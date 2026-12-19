@@ -1,0 +1,175 @@
+# Releases the iOS app (ios/) from dev to TestFlight on a GitHub-hosted macOS runner (free on a public
+# repo): it generates the project, archives with Xcode's automatic signing, exports for App Store
+# Connect and uploads, then tags ios/vX.Y.Z-bN and creates the GitHub release. Runs at noon and 6 p.m.
+# Central when ios/ changed since the last release, or when dispatched from dev (ios/docs/releasing.md).
+#
+# - plan runs no repo code that holds a secret: it decides whether to release and the build number
+#   (run number + OFFSET, so it only goes up; App Store Connect rejects a number it has seen).
+# - build holds the release secrets in the release environment, which only allows dev; fork pull
+#   requests never see them. The distribution certificate goes into a keychain made for this run and
+#   deleted with it; the App Store Connect key is a file in the runner's temp folder. Automatic signing
+#   with that key (-allowProvisioningUpdates) registers the app's identifiers, app group and profiles
+#   on the team, so nothing is set up by hand.
+name: iOS release
+
+on:
+  schedule:
+    # GitHub cron is UTC. These cover noon and 6 p.m. in both CST and CDT; the hour check drops the
+    # two that don't match.
+    - cron: "0 0,17,18,23 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+env:
+  TEAM_ID: F7ZKH4JV8X
+  # The first OpenRho TestFlight build is 101; earlier numbers were never uploaded.
+  OFFSET: "100"
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      skip: ${{ steps.plan.outputs.skip }}
+      build: ${{ steps.plan.outputs.build }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          skip() { echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Skipped: $*" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
+          # A scheduled run skips quietly; a dispatch says why it can't release.
+          refuse() { if [ "$EVENT" = schedule ]; then skip "$*"; fi; echo "::error::$*"; exit 1; }
+          [ "$REF_NAME" = dev ] || { echo "::error::Releases run from dev, not $REF_NAME."; exit 1; }
+          if [ "$EVENT" = schedule ]; then
+            hour=$(TZ=America/Chicago date +%H)
+            [ "$hour" = 12 ] || [ "$hour" = 18 ] || skip "Not a release hour in Chicago ($hour)."
+          fi
+          last=$(git tag --list 'ios/v*' --sort=-creatordate | head -1)
+          if [ -n "$last" ]; then
+            [ "$(git rev-list -n1 "$last")" != "$(git rev-parse HEAD)" ] || refuse "dev is already released as $last"
+            [ -n "$(git diff --name-only "$last" HEAD -- ios .github/workflows/ios-release.yml)" ] || refuse "Nothing under ios/ changed since $last"
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+          echo "build=$((RUN_NUMBER + OFFSET))" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.skip != 'true'
+    runs-on: macos-26
+    timeout-minutes: 120
+    environment: release
+    permissions:
+      contents: write
+    env:
+      BUILD: ${{ needs.plan.outputs.build }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Pick the newest Xcode 26
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
+      - name: Put the distribution certificate in a keychain for this run
+        env:
+          IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
+          IOS_DIST_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/release.keychain-db"
+          pass=$(openssl rand -hex 24)
+          security create-keychain -p "$pass" "$keychain"
+          security set-keychain-settings -lut 7200 "$keychain"
+          security unlock-keychain -p "$pass" "$keychain"
+          p12="$RUNNER_TEMP/dist.p12"
+          (umask 077; base64 -d <<< "$IOS_DIST_P12_BASE64" > "$p12")
+          security import "$p12" -k "$keychain" -P "$IOS_DIST_P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          rm -f "$p12"
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pass" "$keychain" > /dev/null
+          security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$keychain" | grep -q "Apple Distribution" || { echo "::error::No Apple Distribution identity in the certificate secret."; exit 1; }
+
+      - name: Write the App Store Connect key
+        env:
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: (umask 077; base64 -d <<< "$ASC_KEY_P8_BASE64" > "$RUNNER_TEMP/AuthKey.p8")
+
+      - name: Generate the project and resolve packages
+        env:
+          OPENRHO_TEAM: ${{ env.TEAM_ID }}
+        run: |
+          # The macros of pinned packages can't show Xcode's trust prompt on a runner.
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          ios/scripts/ensure-project.sh
+          xcodebuild -resolvePackageDependencies -project ios/OpenCode.xcodeproj -scheme OpenCode
+
+      - name: Archive
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          OPENRHO_TEAM: ${{ env.TEAM_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild archive -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Release \
+            -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/OpenRho.xcarchive" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Distribution" \
+            CURRENT_PROJECT_VERSION="$BUILD" | tee "$RUNNER_TEMP/archive.log" | grep -E '^(\*\*|error:|warning: .*[Ss]ign)|error:' || true
+          [ -d "$RUNNER_TEMP/OpenRho.xcarchive" ] || { tail -80 "$RUNNER_TEMP/archive.log"; exit 1; }
+
+      - name: Export and upload to App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -o pipefail
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/OpenRho.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -40
+          echo "Uploaded build $BUILD to App Store Connect; TestFlight processes it next." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Tag and create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(ios/scripts/version.sh HEAD)
+          tag="ios/v$version-b$BUILD"
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" \
+            --title "iOS $version (build $BUILD)" --generate-notes --latest=false
+          echo "Released $tag." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Clean up the keychain and key
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/release.keychain-db" 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/AuthKey.p8"
