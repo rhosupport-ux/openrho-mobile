@@ -87,9 +87,12 @@ jobs:
           sudo xcode-select -s "$xcode"
           xcodebuild -version
 
-      - name: Put the distribution certificate in a keychain for this run
+      # The archive signs for development and the export re-signs for distribution, so both
+      # certificates go in; with their keys present, Xcode never mints new ones on a fresh runner.
+      - name: Put the signing certificates in a keychain for this run
         env:
           IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
+          IOS_DEV_P12_BASE64: ${{ secrets.IOS_DEV_P12_BASE64 }}
           IOS_DIST_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
         run: |
           keychain="$RUNNER_TEMP/release.keychain-db"
@@ -97,13 +100,16 @@ jobs:
           security create-keychain -p "$pass" "$keychain"
           security set-keychain-settings -lut 7200 "$keychain"
           security unlock-keychain -p "$pass" "$keychain"
-          p12="$RUNNER_TEMP/dist.p12"
-          (umask 077; base64 -d <<< "$IOS_DIST_P12_BASE64" > "$p12")
-          security import "$p12" -k "$keychain" -P "$IOS_DIST_P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
-          rm -f "$p12"
+          p12="$RUNNER_TEMP/cert.p12"
+          for b64 in "$IOS_DIST_P12_BASE64" "$IOS_DEV_P12_BASE64"; do
+            (umask 077; base64 -d <<< "$b64" > "$p12")
+            security import "$p12" -k "$keychain" -P "$IOS_DIST_P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+            rm -f "$p12"
+          done
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pass" "$keychain" > /dev/null
           security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
-          security find-identity -v -p codesigning "$keychain" | grep -q "Apple Distribution" || { echo "::error::No Apple Distribution identity in the certificate secret."; exit 1; }
+          ids=$(security find-identity -v -p codesigning "$keychain")
+          grep -q "Apple Distribution" <<< "$ids" && grep -q "Apple Development" <<< "$ids" || { echo "::error::The certificate secrets must hold an Apple Distribution and an Apple Development identity."; exit 1; }
 
       - name: Write the App Store Connect key
         env:
@@ -130,8 +136,7 @@ jobs:
             -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/OpenRho.xcarchive" \
             -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic CODE_SIGN_IDENTITY="Apple Distribution" \
-            CURRENT_PROJECT_VERSION="$BUILD" | tee "$RUNNER_TEMP/archive.log" | grep -E '^(\*\*|error:|warning: .*[Ss]ign)|error:' || true
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD" | tee "$RUNNER_TEMP/archive.log" | grep -E '^(\*\*|error:|warning: .*[Ss]ign)|error:' || true
           [ -d "$RUNNER_TEMP/OpenRho.xcarchive" ] || { tail -80 "$RUNNER_TEMP/archive.log"; exit 1; }
 
       - name: Export and upload to App Store Connect

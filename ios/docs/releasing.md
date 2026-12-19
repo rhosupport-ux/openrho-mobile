@@ -27,8 +27,10 @@ The short rules are in AGENTS.md. This is the detail.
   App Store Connect API key (`-allowProvisioningUpdates`, which registers identifiers, the app
   group and profiles on the team), exports for App Store Connect and uploads. Then it tags
   `ios/v<version>-b<build>` and creates the GitHub release.
-- Environment secrets: `IOS_DIST_P12_BASE64` and `IOS_DIST_P12_PASSWORD` (the Apple Distribution
-  certificate and key, imported into a keychain made for the run and deleted after it),
+- Environment secrets: `IOS_DIST_P12_BASE64`, `IOS_DEV_P12_BASE64` and `IOS_DIST_P12_PASSWORD` (the
+  Apple Distribution and Apple Development certificates and keys, one password; the archive signs for
+  development and the export re-signs for distribution; both go into a keychain made for the run and
+  deleted after it),
   `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8_BASE64` (an App Store Connect API key with the
   Admin role, which automatic signing needs to manage profiles).
 - After the upload, App Store Connect processes the build (usually 10–30 minutes); then it
