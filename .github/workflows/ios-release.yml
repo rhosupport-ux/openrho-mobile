@@ -116,6 +116,27 @@ jobs:
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
         run: (umask 077; base64 -d <<< "$ASC_KEY_P8_BASE64" > "$RUNNER_TEMP/AuthKey.p8")
 
+      # Fails fast, before the long archive, when the key, its id or the issuer don't sign in. Prints
+      # only the HTTP status.
+      - name: Check the App Store Connect key
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/jwt" && "$RUNNER_TEMP/jwt/bin/pip" install -q pyjwt==2.10.1 cryptography==44.0.2
+          token=$("$RUNNER_TEMP/jwt/bin/python" - <<'EOF'
+          import os, time, jwt
+          key = open(os.environ["RUNNER_TEMP"] + "/AuthKey.p8").read()
+          now = int(time.time())
+          print(jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": now, "exp": now + 600, "aud": "appstoreconnect-v1"},
+                           key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"]}))
+          EOF
+          )
+          echo "::add-mask::$token"
+          status=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $token" "https://api.appstoreconnect.apple.com/v1/apps?limit=1")
+          echo "App Store Connect answered $status"
+          [ "$status" = 200 ] || { echo "::error::The App Store Connect key secrets don't sign in (HTTP $status)."; exit 1; }
+
       - name: Generate the project and resolve packages
         env:
           OPENRHO_TEAM: ${{ env.TEAM_ID }}
