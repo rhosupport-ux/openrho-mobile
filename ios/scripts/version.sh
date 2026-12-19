@@ -11,9 +11,9 @@
 # Commits before the baseline keep BASE_VERSION.
 set -eu
 
-# Last mobile dev before the iOS cutover; carry forward opencode-ios main at 529f5059.
-BASE_COMMIT=3c420950b9b28861463ed0ef167e1c3c009b727b
-BASE_VERSION=0.557.0
+# The first public OpenRho Mobile commit (rhosupport-ux/openrho-mobile); versions count from it.
+BASE_COMMIT=e088dd1282645d48aa8b2e74df95d33c05e4eba6
+BASE_VERSION=0.1.0
 MINOR_LINES=400
 
 target=${1:-HEAD}
