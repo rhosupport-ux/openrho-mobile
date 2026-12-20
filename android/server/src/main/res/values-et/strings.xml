@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho\'i serveriga ei saanud ühendust</string>
     <string name="server_error_folder_gone">Kausta pole enam</string>
-    <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Uuenda arvutis OpenRho\'i.</string>
-    <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Uuenda OpenRho\'i oma arvutis.</string>
+    <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Uuenda OpenRho\'i oma serveris.</string>
+    <string name="server_error_archiving_unsupported">See server ei toeta arhiveerimist. Uuenda OpenRho\'i oma serveris.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho\'il pole luba kohaliku võrgu seadmetega ühendust luua. Luba seadetes OpenRho\'ile juurdepääs läheduses olevatele seadmetele ja proovi uuesti.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Serveri üksikasjade laadimine ebaõnnestus</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">See sidumiskood on aegunud või juba kasutatud. Käivita uuesti `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">See server ei toeta sidumislinke. Uuenda arvutis OpenRho\'i või sisesta server käsitsi.</string>
+    <string name="server_error_pairing_expired">See sidumiskood on aegunud või juba kasutatud. Tee uus OpenRho töölauarakenduses (Seaded → Sidumine).</string>
+    <string name="server_error_pairing_unsupported">See server ei toeta sidumislinke. Uuenda OpenRho\'i oma serveris või lisa server käsitsi.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Sisesta kehtiv serveri HTTP- või HTTPS-URL.</string>

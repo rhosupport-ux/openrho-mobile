@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">入力を確認するか、別の言葉で検索してください。</string>
     <string name="composer_model_load_failed_title">モデルを読み込めませんでした</string>
     <string name="composer_model_empty_title">モデルがありません</string>
-    <string name="composer_model_empty_message">パソコンのOpenRhoでプロバイダーに接続してから、もう一度試してください。</string>
+    <string name="composer_model_empty_message">サーバー上のOpenRhoでプロバイダーを接続してから、もう一度試してください。</string>
     <string name="composer_model_unfavorite">お気に入りを解除</string>
     <string name="composer_model_favorite">お気に入りに登録</string>
     <string name="composer_model_choose_description">モデルを選択</string>

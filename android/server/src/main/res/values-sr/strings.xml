@@ -70,8 +70,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Није могуће приступити OpenRho серверу</string>
     <string name="server_error_folder_gone">Фасцикла више не постоји</string>
-    <string name="server_error_uploads_unsupported">Овај сервер не подржава прилагање датотека. Ажурирајте OpenRho на рачунару.</string>
-    <string name="server_error_archiving_unsupported">Овај сервер не подржава архивирање. Ажурирајте OpenRho на свом рачунару.</string>
+    <string name="server_error_uploads_unsupported">Овај сервер не подржава прилоге датотека. Ажурирајте OpenRho на вашем серверу.</string>
+    <string name="server_error_archiving_unsupported">Овај сервер не подржава архивирање. Ажурирајте OpenRho на вашем серверу.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho нема дозволу за приступ уређајима на локалној мрежи. У подешавањима укључите дозволу „Уређаји у близини“ за OpenRho, па покушајте поново.</string>
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">Није могуће учитати детаље сервера</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Овај код за упаривање је истекао или је већ искоришћен. Поново покрените `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Овај сервер не подржава везе за упаривање. Ажурирајте OpenRho на рачунару или ручно унесите сервер.</string>
+    <string name="server_error_pairing_expired">Овај код за упаривање је истекао или је већ искоришћен. Направите нови у OpenRho десктопу (Подешавања → Упаривање).</string>
+    <string name="server_error_pairing_unsupported">Овај сервер не подржава везе за упаривање. Ажурирајте OpenRho на вашем серверу или унесите сервер ручно.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Унесите важећи HTTP или HTTPS URL сервера.</string>

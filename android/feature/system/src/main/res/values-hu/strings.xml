@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Sikertelen mentés az OpenRho számára</string>
     <string name="system_share_continue_description">Folytatás az OpenRho-ban</string>
     <string name="system_share_no_server_title">Előbb csatlakozzon egy kiszolgálóhoz</string>
-    <string name="system_share_no_server_message">Nyissa meg az OpenRho-ot, csatlakozzon a számítógépéhez, majd ossza meg újra.</string>
+    <string name="system_share_no_server_message">Nyissa meg az OpenRho-ot, és csatlakozzon a kiszolgálójához, majd ossza meg újra.</string>
     <string name="system_share_send_later">Küldés később</string>
     <string name="system_share_saved_continue">Mentve. A folytatáshoz nyissa meg az OpenRho-ot</string>
     <string name="system_share_loading_description">Megosztott elemek betöltése</string>

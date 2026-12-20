@@ -58,8 +58,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">เชื่อมต่อเซิร์ฟเวอร์ OpenRho ไม่ได้</string>
     <string name="server_error_folder_gone">ไม่มีโฟลเดอร์นี้แล้ว</string>
-    <string name="server_error_uploads_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับไฟล์แนบ โปรดอัปเดต OpenRho บนคอมพิวเตอร์</string>
-    <string name="server_error_archiving_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับการจัดเก็บ โปรดอัปเดต OpenRho บนคอมพิวเตอร์ของคุณ</string>
+    <string name="server_error_uploads_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับไฟล์แนบ อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ</string>
+    <string name="server_error_archiving_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับการเก็บถาวร อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ไม่ได้รับอนุญาตให้เชื่อมต่ออุปกรณ์ในเครือข่ายภายในของคุณ เปิดสิทธิ์อุปกรณ์ใกล้เคียงให้ OpenRho ในการตั้งค่า แล้วลองอีกครั้ง</string>
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">โหลดรายละเอียดเซิร์ฟเวอร์ไม่ได้</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือใช้ไปแล้ว เรียกใช้ `opencode pair --remote` อีกครั้ง</string>
-    <string name="server_error_pairing_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต OpenRho บนคอมพิวเตอร์ หรือป้อนข้อมูลเซิร์ฟเวอร์เอง</string>
+    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือถูกใช้ไปแล้ว สร้างรหัสใหม่ใน OpenRho เดสก์ท็อป (การตั้งค่า → กำลังจับคู่)</string>
+    <string name="server_error_pairing_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ หรือเพิ่มเซิร์ฟเวอร์ด้วยตนเอง</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ป้อน URL เซิร์ฟเวอร์แบบ HTTP หรือ HTTPS ที่ถูกต้อง</string>

@@ -58,8 +58,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRhoサーバーに接続できませんでした</string>
     <string name="server_error_folder_gone">フォルダが見つかりません</string>
-    <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。パソコンのOpenRhoを更新してください。</string>
-    <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。コンピューターのOpenRhoを更新してください。</string>
+    <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。サーバー上のOpenRhoを更新してください。</string>
+    <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。サーバー上のOpenRhoを更新してください。</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRhoにはローカルネットワーク上のデバイスへの接続が許可されていません。設定でOpenRhoの「付近のデバイス」を許可してから、もう一度試してください。</string>
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">サーバーの詳細を読み込めませんでした</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">このペアリングコードは期限切れか、使用済みです。`opencode pair --remote`をもう一度実行してください。</string>
-    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していません。パソコンのOpenRhoを更新するか、サーバーを手動で入力してください。</string>
+    <string name="server_error_pairing_expired">このペアリングコードは有効期限が切れたか、すでに使用されています。OpenRhoデスクトップ（設定 → ペアリング）で新しく発行してください。</string>
+    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していません。サーバー上のOpenRhoを更新するか、サーバーを手動で追加してください。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>

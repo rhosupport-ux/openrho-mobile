@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">මගේ අවධානය අවශ්‍ය විට පමණි</string>
     <string name="settings_notifications_off_footer">සැසියක් අවසන් වූ විට, ප්‍රශ්නයක් ඇසූ විට හෝ අවසරය අවශ්‍ය වූ විට දැනුම්දීමක් ලබාගන්න.</string>
     <string name="settings_notifications_blocked_footer">Android සැකසීම් තුළ OpenRho සඳහා දැනුම්දීම් අක්‍රිය කර ඇත.</string>
-    <string name="settings_notifications_unsupported_footer">මෙම සේවාදායකය දැනුම්දීම්වලට සහය නොදක්වයි. ඔබේ පරිගණකයේ OpenRho යාවත්කාලීන කරන්න.</string>
+    <string name="settings_notifications_unsupported_footer">මෙම සේවාදායකය දැනුම්දීම් සඳහා සහාය නොදක්වයි. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න.</string>
     <string name="settings_notifications_open_android_settings">Android සැකසුම් විවෘත කරන්න</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">සේවාදායකයන්</string>
     <string name="settings_servers_edit_server">%1$s සංස්කරණය කරන්න…</string>
-    <string name="settings_servers_rename_message">මෙම නම භාවිත වන්නේ මෙම %1$s තුළ පමණි. පරිගණකයේ නම භාවිත කිරීමට හිස්ව තබන්න.</string>
+    <string name="settings_servers_rename_message">මෙම නම භාවිත කරන්නේ මේ %1$s ට පමණි. සේවාදායකයේම නම භාවිත කිරීමට එය හිස්ව තබන්න.</string>
     <string name="settings_servers_remove_title">%1$s ඉවත් කරන්නද?</string>
     <string name="settings_servers_remove_message">මෙම %1$s තුළ සුරැකි ලිපිනය සහ මුරපදය ඉවත් වේ. සේවාදායකයේ සැසිවලට බලපෑමක් නැත.</string>
     <string name="settings_servers_remove_server">සේවාදායකය ඉවත් කරන්න</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">අලවන්න</string>
     <string name="settings_pairing_no_camera_title">කැමරාවක් නොමැත</string>
-    <string name="settings_pairing_no_camera_message">ඔබේ පරිගණකයේ `opencode pair` පෙන්වන සබැඳිය පිටපත් කර මෙහි අලවන්න.</string>
+    <string name="settings_pairing_no_camera_message">ඔබේ සේවාදායකයේ OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කිරීම වෙතින් යුගල කිරීමේ සබැඳිය පිටපත් කර, මෙහි අලවන්න.</string>
     <string name="settings_pairing_camera_off_title">කැමරා ප්‍රවේශය අක්‍රියයි</string>
-    <string name="settings_pairing_camera_off_message">QR කේතය පරිලෝකනය කිරීමට සැකසීම් තුළ කැමරා ප්‍රවේශයට ඉඩ දෙන්න, නැතහොත් `opencode pair` පෙන්වන සබැඳිය අලවන්න.</string>
+    <string name="settings_pairing_camera_off_message">QR කේතය පරිලෝකනය කිරීමට සැකසීම් තුළ කැමරා ප්‍රවේශය ඉඩ දෙන්න, නැතහොත් OpenRho ඩෙස්ක්ටොප් වෙතින් යුගල කිරීමේ සබැඳිය අලවන්න.</string>
     <string name="settings_pairing_nothing_to_paste_title">ඇලවීමට කිසිවක් නැත</string>
-    <string name="settings_pairing_nothing_to_paste_message">පසුරු පුවරුවේ යුගල කිරීමේ සබැඳියක් නැත. opencode pair පෙන්වන සබැඳිය පිටපත් කර නැවත උත්සාහ කරන්න.</string>
+    <string name="settings_pairing_nothing_to_paste_message">ඔබේ ක්ලිප්බෝඩ් එකේ යුගල කිරීමේ සබැඳියක් නැත. OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කිරීම වෙතින් එය පිටපත් කර, නැවත උත්සාහ කරන්න.</string>
     <string name="settings_pairing_point_camera">කැමරාව QR කේතය වෙත යොමු කරන්න</string>
     <string name="settings_pairing_paste_link">යුගල කිරීමේ සබැඳිය අලවන්න</string>
-    <string name="settings_pairing_computer_hint">ඔබේ පරිගණකයේ OpenRho හි සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක %1$s ධාවනය කරන්න.</string>
+    <string name="settings_pairing_computer_hint">ඔබේ සේවාදායකයේ, OpenRho ඩෙස්ක්ටොප් තුළ සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක දී rho pair ධාවනය කරන්න.</string>
 </resources>

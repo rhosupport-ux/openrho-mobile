@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Ýazylyşyny barlaň ýa-da başgaça gözläň.</string>
     <string name="composer_model_load_failed_title">Modelleri ýükläp bolmady</string>
     <string name="composer_model_empty_title">Model ýok</string>
-    <string name="composer_model_empty_message">Kompýuteriňizdäki OpenRho-da üpjün edijini birikdiriň, soň täzeden synanyşyň.</string>
+    <string name="composer_model_empty_message">Serweriňizdäki OpenRho-da üpjün ediji birikdiriň, soň täzeden synanyş.</string>
     <string name="composer_model_unfavorite">Halanlardan aýyr</string>
     <string name="composer_model_favorite">Halanlara goş</string>
     <string name="composer_model_choose_description">Model saýlaň</string>

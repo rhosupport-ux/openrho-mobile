@@ -76,8 +76,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Не удалось подключиться к серверу OpenRho</string>
     <string name="server_error_folder_gone">Папка больше не существует</string>
-    <string name="server_error_uploads_unsupported">Этот сервер не поддерживает вложения файлов. Обновите OpenRho на компьютере.</string>
-    <string name="server_error_archiving_unsupported">Этот сервер не поддерживает архивацию. Обновите OpenRho на компьютере.</string>
+    <string name="server_error_uploads_unsupported">Этот сервер не поддерживает прикрепление файлов. Обновите OpenRho на вашем сервере.</string>
+    <string name="server_error_archiving_unsupported">Этот сервер не поддерживает архивирование. Обновите OpenRho на вашем сервере.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">У OpenRho нет доступа к устройствам в локальной сети. В настройках разрешите OpenRho доступ к устройствам поблизости и попробуйте снова.</string>
@@ -124,8 +124,8 @@
     <string name="server_error_load_server_details">Не удалось загрузить сведения о сервере</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Этот код сопряжения истёк или уже использован. Снова выполните `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Этот сервер не поддерживает ссылки для сопряжения. Обновите OpenRho на компьютере или добавьте сервер вручную.</string>
+    <string name="server_error_pairing_expired">Срок действия этого кода сопряжения истёк, или он уже был использован. Создайте новый в OpenRho на десктопе (Настройки → Сопряжение).</string>
+    <string name="server_error_pairing_unsupported">Этот сервер не поддерживает ссылки сопряжения. Обновите OpenRho на вашем сервере или добавьте сервер вручную.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Введите корректный URL сервера с HTTP или HTTPS.</string>

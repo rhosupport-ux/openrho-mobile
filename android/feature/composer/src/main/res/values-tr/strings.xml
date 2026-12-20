@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Yazımı kontrol edin veya yeni bir arama yapın.</string>
     <string name="composer_model_load_failed_title">Modeller yüklenemedi</string>
     <string name="composer_model_empty_title">Model yok</string>
-    <string name="composer_model_empty_message">Bilgisayarınızdaki OpenRho\'da bir sağlayıcı bağlayıp tekrar deneyin.</string>
+    <string name="composer_model_empty_message">Sunucunuzdaki OpenRho\'da bir sağlayıcı bağlayın, sonra tekrar deneyin.</string>
     <string name="composer_model_unfavorite">Favorilerden kaldır</string>
     <string name="composer_model_favorite">Favorilere ekle</string>
     <string name="composer_model_choose_description">Model seç</string>

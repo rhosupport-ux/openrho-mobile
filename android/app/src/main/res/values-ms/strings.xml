@@ -15,7 +15,7 @@
     <string name="app_servers_title">Pelayan</string>
     <string name="app_servers_back_description">Kembali ke %1$s</string>
     <string name="app_server_fallback_name">pelayan</string>
-    <string name="app_connection_intro_returning">Sambung dari tempat anda berhenti, atau pasangkan komputer lain.</string>
+    <string name="app_connection_intro_returning">Sambung daripada tempat anda berhenti, atau pasangkan pelayan lain.</string>
     <string name="app_connection_enter_manually">Masukkan pelayan secara manual</string>
     <string name="app_connection_scan_pairing_code">Imbas kod pemasangan</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Log masuk RHOBEAR anda telah tamat. Log masuk semula untuk melihat pelayan anda.</string>
     <string name="app_account_expired">Log masuk itu mengambil masa terlalu lama dan telah luput. Cuba lagi.</string>
     <string name="app_account_failed">Log masuk tidak selesai (%1$s). Cuba lagi.</string>
-    <string name="app_pairing_invalid_code">Itu bukan kod pemasangan OpenRho. Jalankan opencode pair --remote pada komputer anda, kemudian imbas kod QR atau tampal pautan yang dipaparkan.</string>
+    <string name="app_pairing_invalid_code">Itu bukan kod pasangan OpenRho. Dalam OpenRho desktop pada pelayan anda, buka Tetapan → Memasangkan, kemudian imbas kod QR atau salin pautannya.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” daripada kod pemasangan ini: ia %2$s.</string>
-    <string name="app_pairing_loopback">Pelayan itu hanya menerima sambungan di localhost, jadi %1$s ini tidak dapat mengaksesnya. Jalankan opencode pair --remote pada komputer anda supaya boleh disambungkan dari mana-mana rangkaian.</string>
+    <string name="app_pairing_loopback">Pelayan itu hanya mendengar pada localhost, jadi %1$s ini tidak dapat menghubunginya. Sebaliknya, pasangkan melalui Tetapan → Memasangkan dalam OpenRho desktop, yang berfungsi dari mana-mana rangkaian.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Pelayan yang anda kongsikan item kepadanya tidak lagi disimpan pada peranti ini. Sambung semula, kemudian kongsi lagi.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">kali terakhir digunakan</string>
-    <string name="app_server_form_hint_new">Tampal pautan yang dipaparkan oleh `opencode pair --remote` untuk berpasangan, atau gunakan alamat dan kata laluan pelayan OpenRho anda. Nama pengguna biasanya opencode.</string>
+    <string name="app_server_form_hint_new">Tampal pautan pasangan daripada Tetapan → Memasangkan dalam OpenRho desktop, atau gunakan alamat dan kata laluan yang digunakan oleh pelayan OpenRho anda. Nama pengguna biasanya ialah opencode.</string>
     <string name="app_server_form_hint_edit_paired">Perubahan disimpan setelah pelayan ini disambungkan. Pelayan ini telah dipasangkan, jadi kata laluannya ialah token sesi; imbas kod pemasangan baharu dan bukannya menukarnya.</string>
     <string name="app_server_form_hint_edit">Perubahan disimpan setelah pelayan ini disambungkan.</string>
 </resources>

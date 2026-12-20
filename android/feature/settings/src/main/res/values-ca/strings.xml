@@ -60,7 +60,7 @@
     <string name="settings_notifications_level_attention">Només quan em necessiti</string>
     <string name="settings_notifications_off_footer">Rep una notificació quan una sessió acabi, faci una pregunta o necessiti permís.</string>
     <string name="settings_notifications_blocked_footer">Les notificacions d\'OpenRho estan desactivades a la configuració d\'Android.</string>
-    <string name="settings_notifications_unsupported_footer">Aquest servidor no admet notificacions. Actualitza OpenRho al teu ordinador.</string>
+    <string name="settings_notifications_unsupported_footer">Aquest servidor no admet notificacions. Actualitza OpenRho al teu servidor.</string>
     <string name="settings_notifications_open_android_settings">Obre la configuració d\'Android</string>
 
     <!-- Sessions -->
@@ -297,7 +297,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Servidors</string>
     <string name="settings_servers_edit_server">Edita %1$s…</string>
-    <string name="settings_servers_rename_message">Només aquest %1$s fa servir el nom. Deixa\'l en blanc per fer servir el de l\'ordinador.</string>
+    <string name="settings_servers_rename_message">Només aquest %1$s fa servir el nom. Deixa\'l en blanc per fer servir el del servidor.</string>
     <string name="settings_servers_remove_title">Vols eliminar %1$s?</string>
     <string name="settings_servers_remove_message">S\'esborraran l\'adreça i la contrasenya d\'aquest %1$s. Les sessions del servidor no es veuran afectades.</string>
     <string name="settings_servers_remove_server">Elimina el servidor</string>
@@ -314,12 +314,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Enganxa</string>
     <string name="settings_pairing_no_camera_title">No hi ha cap càmera disponible</string>
-    <string name="settings_pairing_no_camera_message">Copia l\'enllaç que mostra `opencode pair` a l\'ordinador i enganxa\'l aquí.</string>
+    <string name="settings_pairing_no_camera_message">Copia l\'enllaç d\'aparellament de Configuració → Aparellament a l\'OpenRho d\'escriptori del teu servidor i enganxa\'l aquí.</string>
     <string name="settings_pairing_camera_off_title">L\'accés a la càmera està desactivat</string>
-    <string name="settings_pairing_camera_off_message">Permet l\'accés a la càmera a Configuració per escanejar el codi QR, o enganxa l\'enllaç que mostra `opencode pair`.</string>
+    <string name="settings_pairing_camera_off_message">Permet l\'accés a la càmera a la configuració per escanejar el codi QR o enganxa l\'enllaç d\'aparellament de l\'OpenRho d\'escriptori.</string>
     <string name="settings_pairing_nothing_to_paste_title">No hi ha res per enganxar</string>
-    <string name="settings_pairing_nothing_to_paste_message">El porta-retalls no conté cap enllaç d\'aparellament. Copia l\'enllaç que mostra opencode pair i torna-ho a provar.</string>
+    <string name="settings_pairing_nothing_to_paste_message">No hi ha cap enllaç d\'aparellament al porta-retalls. Copia\'l des de Configuració → Aparellament de l\'OpenRho d\'escriptori i torna-ho a provar.</string>
     <string name="settings_pairing_point_camera">Apunta la càmera al codi QR</string>
     <string name="settings_pairing_paste_link">Enganxa l\'enllaç d\'aparellament</string>
-    <string name="settings_pairing_computer_hint">A l\'ordinador, obre Configuració → Aparellament d\'OpenRho, o executa %1$s en un terminal.</string>
+    <string name="settings_pairing_computer_hint">Al teu servidor, obre Configuració → Aparellament a l\'OpenRho d\'escriptori, o executa rho pair en un terminal.</string>
 </resources>

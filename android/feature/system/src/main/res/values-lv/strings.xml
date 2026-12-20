@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">Neizdevās saglabāt OpenRho</string>
     <string name="system_share_continue_description">Turpināt OpenRho</string>
     <string name="system_share_no_server_title">Vispirms pievienojies serverim</string>
-    <string name="system_share_no_server_message">Atver OpenRho un pievienojies savam datoram, tad kopīgo vēlreiz.</string>
+    <string name="system_share_no_server_message">Atver OpenRho un pievienojies savam serverim, tad kopīgo vēlreiz.</string>
     <string name="system_share_send_later">Sūtīt vēlāk</string>
     <string name="system_share_saved_continue">Saglabāts. Atver OpenRho, lai turpinātu</string>
     <string name="system_share_loading_description">Ielādē kopīgotos vienumus</string>

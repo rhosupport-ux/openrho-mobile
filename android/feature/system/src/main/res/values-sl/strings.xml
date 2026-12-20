@@ -202,7 +202,7 @@
     <string name="system_share_save_failed_title">Shranjevanje za OpenRho ni uspelo</string>
     <string name="system_share_continue_description">Nadaljuj v OpenRho</string>
     <string name="system_share_no_server_title">Najprej se poveži s strežnikom</string>
-    <string name="system_share_no_server_message">Odpri OpenRho in se poveži z računalnikom, nato poskusi znova deliti.</string>
+    <string name="system_share_no_server_message">Odpri OpenRho in se poveži z vašim strežnikom, nato deli znova.</string>
     <string name="system_share_send_later">Pošlji pozneje</string>
     <string name="system_share_saved_continue">Shranjeno. Za nadaljevanje odpri OpenRho</string>
     <string name="system_share_loading_description">Nalaganje deljenih elementov</string>

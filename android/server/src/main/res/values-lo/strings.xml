@@ -58,8 +58,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">ເຊື່ອມຕໍ່ກັບເຊີບເວີ OpenRho ບໍ່ໄດ້</string>
     <string name="server_error_folder_gone">ໂຟນເດີບໍ່ຢູ່ແລ້ວ</string>
-    <string name="server_error_uploads_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບໄຟລ໌ແນບ. ອັບເດດ OpenRho ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
-    <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການຮວບຮວມ. ອັບເດດ OpenRho ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="server_error_uploads_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບໄຟລ໌ແນບ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
+    <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການເກັບໃສ່ຄັງ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງເຈົ້າ. ເປີດສິດອຸປະກອນໃກ້ຄຽງໃຫ້ OpenRho ໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">ໂຫຼດລາຍລະອຽດເຊີບເວີບໍ່ໄດ້</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ລະຫັດຈັບຄູ່ນີ້ໝົດອາຍຸ ຫຼືຖືກໃຊ້ແລ້ວ. ແລ່ນ `opencode pair --remote` ອີກຄັ້ງ.</string>
-    <string name="server_error_pairing_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ OpenRho ໃນຄອມພິວເຕີ ຫຼືປ້ອນເຊີບເວີເອງ.</string>
+    <string name="server_error_pairing_expired">ລະຫັດຈັບຄູ່ນີ້ໝົດເວລາ ຫຼືຖືກໃຊ້ໄປແລ້ວ. ສ້າງລະຫັດໃໝ່ໃນ OpenRho ເດັສທັອບ (ການຕັ້ງຄ່າ → ການຈັບຄູ່).</string>
+    <string name="server_error_pairing_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ ຫຼື ໃສ່ເຊີບເວີດ້ວຍຕົນເອງ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ປ້ອນ URL ເຊີບເວີ HTTP ຫຼື HTTPS ທີ່ຖືກຕ້ອງ.</string>

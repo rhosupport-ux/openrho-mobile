@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Δεν ήταν δυνατή η σύνδεση στον διακομιστή OpenRho</string>
     <string name="server_error_folder_gone">Ο φάκελος δεν υπάρχει πια</string>
-    <string name="server_error_uploads_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνημμένα αρχεία. Ενημερώστε το OpenRho στον υπολογιστή σας.</string>
-    <string name="server_error_archiving_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει αρχειοθέτηση. Ενημερώστε το OpenRho στον υπολογιστή σας.</string>
+    <string name="server_error_uploads_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνημμένα αρχεία. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
+    <string name="server_error_archiving_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει αρχειοθέτηση. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">Το OpenRho δεν έχει άδεια πρόσβασης σε συσκευές του τοπικού δικτύου σας. Ενεργοποιήστε την άδεια «Κοντινές συσκευές» για το OpenRho στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Αδυναμία φόρτωσης στοιχείων διακομιστή</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Εκτελέστε ξανά `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το OpenRho στον υπολογιστή σας ή προσθέστε τον διακομιστή χειροκίνητα.</string>
+    <string name="server_error_pairing_expired">Αυτός ο κωδικός ζευγοποίησης έληξε ή έχει ήδη χρησιμοποιηθεί. Δημιουργήστε έναν νέο στο OpenRho στον υπολογιστή (Ρυθμίσεις → Ζευγοποίηση).</string>
+    <string name="server_error_pairing_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνδέσμους ζευγοποίησης. Ενημερώστε το OpenRho στον διακομιστή σας ή προσθέστε τον διακομιστή χειροκίνητα.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Εισαγάγετε έγκυρο URL διακομιστή HTTP ή HTTPS.</string>

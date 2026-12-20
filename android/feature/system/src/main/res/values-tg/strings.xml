@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Барои OpenRho захира кардан нашуд</string>
     <string name="system_share_continue_description">Дар OpenRho идома диҳед</string>
     <string name="system_share_no_server_title">Аввал ба сервер пайваст шавед</string>
-    <string name="system_share_no_server_message">OpenRho-ро кушоед ва ба компютери худ пайваст шавед, баъд аз нав мубодила кунед.</string>
+    <string name="system_share_no_server_message">OpenRho-ро кушоед ва ба сервери худ пайваст кунед, сипас аз нав мубодила кунед.</string>
     <string name="system_share_send_later">Баъдтар фиристед</string>
     <string name="system_share_saved_continue">Захира шуд. Барои идома OpenRho-ро кушоед</string>
     <string name="system_share_loading_description">Маводҳои мубодилашуда бор карда мешаванд</string>

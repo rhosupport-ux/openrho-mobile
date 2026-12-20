@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Ստուգեք ուղղագրությունը կամ այլ բան որոնեք։</string>
     <string name="composer_model_load_failed_title">Չհաջողվեց բեռնել մոդելները</string>
     <string name="composer_model_empty_title">Մոդելներ չկան</string>
-    <string name="composer_model_empty_message">Ձեր համակարգչի OpenRho-ում կապվեք մատակարարին, ապա կրկին փորձեք։</string>
+    <string name="composer_model_empty_message">Ձեր սերվերի OpenRho-ում միացրեք մատակարար, ապա կրկին փորձեք։</string>
     <string name="composer_model_unfavorite">Հեռացնել ընտրյալներից</string>
     <string name="composer_model_favorite">Ավելացնել ընտրյալներին</string>
     <string name="composer_model_choose_description">Ընտրեք մոդել</string>

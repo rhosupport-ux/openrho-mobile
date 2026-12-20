@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Kontrollera stavningen eller prova en ny sökning.</string>
     <string name="composer_model_load_failed_title">Kunde inte ladda modeller</string>
     <string name="composer_model_empty_title">Inga modeller</string>
-    <string name="composer_model_empty_message">Anslut en leverantör i OpenRho på datorn och försök igen.</string>
+    <string name="composer_model_empty_message">Anslut en leverantör i OpenRho på din server och försök igen.</string>
     <string name="composer_model_unfavorite">Ta bort favorit</string>
     <string name="composer_model_favorite">Markera som favorit</string>
     <string name="composer_model_choose_description">Välj modell</string>

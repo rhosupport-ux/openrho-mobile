@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Ekki tókst að vista fyrir OpenRho</string>
     <string name="system_share_continue_description">Halda áfram í OpenRho</string>
     <string name="system_share_no_server_title">Tengstu fyrst netþjóni</string>
-    <string name="system_share_no_server_message">Opnaðu OpenRho og tengstu tölvunni þinni, deildu svo aftur.</string>
+    <string name="system_share_no_server_message">Opnaðu OpenRho og tengstu netþjóninum þínum og deildu síðan aftur.</string>
     <string name="system_share_send_later">Senda síðar</string>
     <string name="system_share_saved_continue">Vistað. Opnaðu OpenRho til að halda áfram</string>
     <string name="system_share_loading_description">Hleður deildu efni</string>

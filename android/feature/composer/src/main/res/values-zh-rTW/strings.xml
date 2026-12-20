@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">請檢查拼字或換個關鍵字搜尋。</string>
     <string name="composer_model_load_failed_title">無法載入模型</string>
     <string name="composer_model_empty_title">沒有模型</string>
-    <string name="composer_model_empty_message">請在電腦上的 OpenRho 連線提供者後再試一次。</string>
+    <string name="composer_model_empty_message">在你的伺服器上的 OpenRho 中連線提供者，然後再試一次。</string>
     <string name="composer_model_unfavorite">取消收藏</string>
     <string name="composer_model_favorite">收藏</string>
     <string name="composer_model_choose_description">選擇模型</string>

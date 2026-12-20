@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_attention">Chỉ khi cần tôi</string>
     <string name="settings_notifications_off_footer">Nhận thông báo khi phiên hoàn tất, đặt câu hỏi hoặc cần cấp quyền.</string>
     <string name="settings_notifications_blocked_footer">Thông báo cho OpenRho đang tắt trong cài đặt Android.</string>
-    <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật OpenRho trên máy tính của bạn.</string>
+    <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật OpenRho trên máy chủ của bạn.</string>
     <string name="settings_notifications_open_android_settings">Mở cài đặt Android</string>
 
     <!-- Sessions -->
@@ -287,7 +287,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Máy chủ</string>
     <string name="settings_servers_edit_server">Chỉnh sửa %1$s…</string>
-    <string name="settings_servers_rename_message">Tên này chỉ dùng trên %1$s này. Để trống để dùng tên của máy tính.</string>
+    <string name="settings_servers_rename_message">Chỉ %1$s này dùng tên này. Để trống để dùng tên mặc định của máy chủ.</string>
     <string name="settings_servers_remove_title">Xóa %1$s?</string>
     <string name="settings_servers_remove_message">Thao tác này xóa địa chỉ và mật khẩu đã lưu trên %1$s này. Các phiên trên máy chủ không bị ảnh hưởng.</string>
     <string name="settings_servers_remove_server">Xóa máy chủ</string>
@@ -304,12 +304,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Dán</string>
     <string name="settings_pairing_no_camera_title">Không có camera</string>
-    <string name="settings_pairing_no_camera_message">Sao chép liên kết mà `opencode pair` hiển thị trên máy tính, rồi dán vào đây.</string>
+    <string name="settings_pairing_no_camera_message">Sao chép liên kết ghép cặp trong Cài đặt → Ghép cặp của OpenRho desktop trên máy chủ của bạn, rồi dán vào đây.</string>
     <string name="settings_pairing_camera_off_title">Quyền truy cập camera đang tắt</string>
-    <string name="settings_pairing_camera_off_message">Cho phép truy cập camera trong Cài đặt để quét mã QR, hoặc dán liên kết mà `opencode pair` hiển thị.</string>
+    <string name="settings_pairing_camera_off_message">Cho phép truy cập camera trong Cài đặt để quét mã QR, hoặc dán liên kết ghép cặp từ OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Không có gì để dán</string>
-    <string name="settings_pairing_nothing_to_paste_message">Bảng tạm không có liên kết ghép cặp. Sao chép liên kết mà opencode pair hiển thị, rồi thử lại.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Bộ nhớ tạm không có liên kết ghép cặp. Sao chép từ Cài đặt → Ghép cặp trong OpenRho desktop, rồi thử lại.</string>
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
-    <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenRho, hoặc chạy %1$s trong terminal.</string>
+    <string name="settings_pairing_computer_hint">Trên máy chủ của bạn, mở Cài đặt → Ghép cặp trong OpenRho trên desktop, hoặc chạy rho pair trong terminal.</string>
 </resources>

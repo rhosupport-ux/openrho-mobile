@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">Salvarea pentru OpenRho a eșuat</string>
     <string name="system_share_continue_description">Continuă în OpenRho</string>
     <string name="system_share_no_server_title">Conectează-te întâi la un server</string>
-    <string name="system_share_no_server_message">Deschide OpenRho și conectează-te la computerul tău, apoi distribuie din nou.</string>
+    <string name="system_share_no_server_message">Deschide OpenRho și conectează-te la serverul tău, apoi distribuie din nou.</string>
     <string name="system_share_send_later">Trimite mai târziu</string>
     <string name="system_share_saved_continue">Salvat. Deschide OpenRho pentru a continua</string>
     <string name="system_share_loading_description">Se încarcă elementele distribuite</string>

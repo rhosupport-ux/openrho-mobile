@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">Impossible d’enregistrer pour OpenRho</string>
     <string name="system_share_continue_description">Continuer dans OpenRho</string>
     <string name="system_share_no_server_title">Connectez-vous d’abord à un serveur</string>
-    <string name="system_share_no_server_message">Ouvrez OpenRho et connectez-vous à votre ordinateur, puis partagez à nouveau.</string>
+    <string name="system_share_no_server_message">Ouvrez OpenRho et connectez-vous à votre serveur, puis partagez à nouveau.</string>
     <string name="system_share_send_later">Envoyer plus tard</string>
     <string name="system_share_saved_continue">Enregistré. Ouvrez OpenRho pour continuer</string>
     <string name="system_share_loading_description">Chargement des éléments partagés</string>

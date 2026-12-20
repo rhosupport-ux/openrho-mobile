@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Неуспешно запазване за OpenRho</string>
     <string name="system_share_continue_description">Продължи в OpenRho</string>
     <string name="system_share_no_server_title">Първо се свържете със сървър</string>
-    <string name="system_share_no_server_message">Отворете OpenRho и се свържете с компютъра си, след което споделете отново.</string>
+    <string name="system_share_no_server_message">Отворете OpenRho и се свържете с вашия сървър, след което споделете отново.</string>
     <string name="system_share_send_later">Изпрати по-късно</string>
     <string name="system_share_saved_continue">Запазено. Отворете OpenRho, за да продължите</string>
     <string name="system_share_loading_description">Зареждане на споделените елементи</string>

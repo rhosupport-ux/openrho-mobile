@@ -15,7 +15,7 @@
     <string name="app_servers_title">Netþjónar</string>
     <string name="app_servers_back_description">Til baka í %1$s</string>
     <string name="app_server_fallback_name">netþjónn</string>
-    <string name="app_connection_intro_returning">Haltu áfram þar sem frá var horfið eða paraðu aðra tölvu.</string>
+    <string name="app_connection_intro_returning">Haltu áfram þar sem frá var horfið eða paraðu annan netþjón.</string>
     <string name="app_connection_enter_manually">Slá inn netþjón handvirkt</string>
     <string name="app_connection_scan_pairing_code">Skanna pörunarkóða</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">RHOBEAR-innskráningin þín lauk. Skráðu þig aftur inn til að sjá netþjónana þína.</string>
     <string name="app_account_expired">Innskráningin tók of langan tíma og rann út. Reyndu aftur.</string>
     <string name="app_account_failed">Innskráningin kláraðist ekki (%1$s). Reyndu aftur.</string>
-    <string name="app_pairing_invalid_code">Þetta er ekki OpenRho pörunarkóði. Keyrðu opencode pair --remote á tölvunni þinni og skannaðu svo QR kóðann eða límdu tengilinn sem birtist.</string>
+    <string name="app_pairing_invalid_code">Þetta er ekki OpenRho-pörunarkóði. Opnaðu Stillingar → Parar í OpenRho-tölvuforritinu á netþjóninum þínum og skannaðu síðan QR-kóðann eða afritaðu tengilinn.</string>
     <string name="app_pairing_unusable_address">Ekki tókst að nota „%1$s“ úr þessum pörunarkóða: það %2$s.</string>
-    <string name="app_pairing_loopback">Þessi netþjónn hlustar aðeins á localhost, svo þetta tæki (%1$s) nær ekki sambandi við hann. Keyrðu frekar opencode pair --remote á tölvunni þinni. Það virkar á hvaða neti sem er.</string>
+    <string name="app_pairing_loopback">Netþjónninn hlustar aðeins á localhost, svo þessi %1$s nær ekki sambandi við hann. Opnaðu í staðinn Stillingar → Parar í OpenRho-tölvuforritinu og paraðu þaðan; það virkar á hvaða neti sem er.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Netþjónninn sem þú deildir með er ekki lengur vistaður á þessu tæki. Tengstu honum aftur og deildu svo aftur.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">síðast notað</string>
-    <string name="app_server_form_hint_new">Límdu tengilinn sem `opencode pair --remote` birtir til að para, eða notaðu vistfang og lykilorð OpenRho netþjónsins þíns. Notandanafnið er yfirleitt opencode.</string>
+    <string name="app_server_form_hint_new">Límdu pörunartengilinn úr OpenRho-tölvuforritinu (Stillingar → Parar) eða notaðu heimilisfangið og lykilorðið sem OpenRho-netþjónninn þinn notar. Notandanafnið er venjulega opencode.</string>
     <string name="app_server_form_hint_edit_paired">Breytingar vistast þegar tenging næst við þennan netþjón. Hann var paraður, svo lykilorðið er setutóki. Skannaðu nýjan pörunarkóða í stað þess að breyta því.</string>
     <string name="app_server_form_hint_edit">Breytingar vistast þegar tenging næst við þennan netþjón.</string>
 </resources>

@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Tjek stavningen, eller prøv en ny søgning.</string>
     <string name="composer_model_load_failed_title">Kunne ikke indlæse modeller</string>
     <string name="composer_model_empty_title">Ingen modeller</string>
-    <string name="composer_model_empty_message">Forbind en udbyder i OpenRho på din computer, og prøv igen.</string>
+    <string name="composer_model_empty_message">Forbind en udbyder i OpenRho på din server, og prøv derefter igen.</string>
     <string name="composer_model_unfavorite">Fjern favorit</string>
     <string name="composer_model_favorite">Gør til favorit</string>
     <string name="composer_model_choose_description">Vælg model</string>

@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Pārbaudi pareizrakstību vai meklē ko citu.</string>
     <string name="composer_model_load_failed_title">Neizdevās ielādēt modeļus</string>
     <string name="composer_model_empty_title">Nav modeļu</string>
-    <string name="composer_model_empty_message">Pievieno nodrošinātāju OpenRho datorā un mēģini vēlreiz.</string>
+    <string name="composer_model_empty_message">Pievieno pakalpojumu sniedzēju OpenRho savā serverī, tad mēģini vēlreiz.</string>
     <string name="composer_model_unfavorite">Noņemt no izlases</string>
     <string name="composer_model_favorite">Pievienot izlasei</string>
     <string name="composer_model_choose_description">Izvēlies modeli</string>

@@ -76,8 +76,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nepavyko pasiekti OpenRho serverio</string>
     <string name="server_error_folder_gone">Aplanko nebėra</string>
-    <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenRho kompiuteryje.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenRho savo kompiuteryje.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenRho savo serveryje.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenRho savo serveryje.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho neleidžiama pasiekti vietinio tinklo įrenginių. Nustatymuose suteikite OpenRho leidimą pasiekti netoliese esančius įrenginius ir bandykite dar kartą.</string>
@@ -124,8 +124,8 @@
     <string name="server_error_load_server_details">Nepavyko įkelti serverio informacijos</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau panaudotas. Dar kartą paleiskite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite OpenRho kompiuteryje arba įveskite serverį rankiniu būdu.</string>
+    <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau buvo panaudotas. Sukurkite naują OpenRho darbalaukyje (Nustatymai → Susiejimas).</string>
+    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite OpenRho savo serveryje arba pridėkite serverį rankiniu būdu.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Įveskite tinkamą serverio HTTP arba HTTPS URL.</string>

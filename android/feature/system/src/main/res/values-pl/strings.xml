@@ -202,7 +202,7 @@
     <string name="system_share_save_failed_title">Nie udało się zapisać dla OpenRho</string>
     <string name="system_share_continue_description">Kontynuuj w OpenRho</string>
     <string name="system_share_no_server_title">Najpierw połącz się z serwerem</string>
-    <string name="system_share_no_server_message">Otwórz OpenRho i połącz się ze swoim komputerem, a potem udostępnij ponownie.</string>
+    <string name="system_share_no_server_message">Otwórz OpenRho i połącz się z twoim serwerem, a potem udostępnij ponownie.</string>
     <string name="system_share_send_later">Wyślij później</string>
     <string name="system_share_saved_continue">Zapisano. Otwórz OpenRho, aby kontynuować</string>
     <string name="system_share_loading_description">Ładowanie udostępnionych elementów</string>

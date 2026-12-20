@@ -76,8 +76,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Povezava s strežnikom OpenRho ni mogoča</string>
     <string name="server_error_folder_gone">Mapa ne obstaja več</string>
-    <string name="server_error_uploads_unsupported">Ta strežnik ne podpira datotečnih prilog. Posodobi OpenRho v računalniku.</string>
-    <string name="server_error_archiving_unsupported">Ta strežnik ne podpira arhiviranja. Posodobite OpenRho na svojem računalniku.</string>
+    <string name="server_error_uploads_unsupported">Ta strežnik ne podpira datotečnih prilog. Posodobite OpenRho na svojem strežniku.</string>
+    <string name="server_error_archiving_unsupported">Ta strežnik ne podpira arhiviranja. Posodobite OpenRho na svojem strežniku.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nima dovoljenja za dostop do naprav v lokalnem omrežju. V nastavitvah za OpenRho omogoči Naprave v bližini in poskusi znova.</string>
@@ -124,8 +124,8 @@
     <string name="server_error_load_server_details">Podrobnosti strežnika ni bilo mogoče naložiti</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ta koda za seznanjanje je potekla ali je že uporabljena. Znova zaženite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ta strežnik ne podpira povezav za seznanjanje. Posodobite OpenRho v računalniku ali ročno vnesite strežnik.</string>
+    <string name="server_error_pairing_expired">Ta koda za seznanjanje je potekla ali je bila že uporabljena. Ustvarite novo v namizni različici OpenRho (Nastavitve → Seznanjanje).</string>
+    <string name="server_error_pairing_unsupported">Ta strežnik ne podpira povezav za seznanjanje. Posodobite OpenRho na svojem strežniku ali vnesite strežnik ročno.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Vnesite veljaven URL strežnika HTTP ali HTTPS.</string>

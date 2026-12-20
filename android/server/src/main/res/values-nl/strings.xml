@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">De OpenRho-server kon niet worden bereikt</string>
     <string name="server_error_folder_gone">De map bestaat niet meer</string>
-    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk OpenRho bij op je computer.</string>
-    <string name="server_error_archiving_unsupported">Deze server ondersteunt archiveren niet. Werk OpenRho bij op je computer.</string>
+    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk OpenRho op je server bij.</string>
+    <string name="server_error_archiving_unsupported">Deze server ondersteunt geen archiveren. Werk OpenRho op je server bij.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor OpenRho in Instellingen en probeer het opnieuw.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Servergegevens laden mislukt</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Deze koppelcode is verlopen of al gebruikt. Voer `opencode pair --remote` opnieuw uit.</string>
-    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppellinks. Werk OpenRho op je computer bij of voer de server handmatig in.</string>
+    <string name="server_error_pairing_expired">Deze koppelcode is verlopen of is al gebruikt. Maak een nieuwe aan in OpenRho desktop (Instellingen → Koppelen).</string>
+    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppelingslinks. Werk OpenRho op je server bij of voeg de server handmatig toe.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Voer een geldige HTTP- of HTTPS-server-URL in.</string>

@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Az OpenRho-kiszolgáló nem érhető el</string>
     <string name="server_error_folder_gone">A mappa már nem létezik</string>
-    <string name="server_error_uploads_unsupported">Ez a kiszolgáló nem támogatja a fájlmellékleteket. Frissítse az OpenRho-ot a számítógépén.</string>
-    <string name="server_error_archiving_unsupported">Ez a kiszolgáló nem támogatja az archiválást. Frissítse az OpenRho-ot a számítógépén.</string>
+    <string name="server_error_uploads_unsupported">Ez a kiszolgáló nem támogatja a fájlmellékleteket. Frissítse az OpenRho-ot a kiszolgálóján.</string>
+    <string name="server_error_archiving_unsupported">Ez a kiszolgáló nem támogatja az archiválást. Frissítse az OpenRho-ot a kiszolgálóján.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">Az OpenRho nem férhet hozzá a helyi hálózat eszközeihez. Engedélyezze a Közeli eszközök hozzáférést az OpenRho számára a Beállításokban, majd próbálja újra.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Nem sikerült betölteni a kiszolgáló adatait</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. Futtassa újra az `opencode pair --remote` parancsot.</string>
-    <string name="server_error_pairing_unsupported">Ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az OpenRho alkalmazást a számítógépén, vagy adja meg kézzel a kiszolgálót.</string>
+    <string name="server_error_pairing_expired">Ez a párosítási kód lejárt, vagy már felhasználták. Készítsen újat az OpenRho asztali verziójában (Beállítások → Párosítás).</string>
+    <string name="server_error_pairing_unsupported">Ez a kiszolgáló nem támogatja a párosítási linkeket. Frissítse az OpenRho-ot a kiszolgálóján, vagy adja hozzá a kiszolgálót kézzel.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Adjon meg egy érvényes HTTP vagy HTTPS kiszolgáló-URL-t.</string>

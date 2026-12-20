@@ -15,7 +15,7 @@
     <string name="app_servers_title">සේවාදායකයන්</string>
     <string name="app_servers_back_description">%1$s වෙත ආපසු</string>
     <string name="app_server_fallback_name">සේවාදායකය</string>
-    <string name="app_connection_intro_returning">නැවැත්වූ තැනින් දිගටම කරගෙන යන්න, නැත්නම් වෙනත් පරිගණකයක් යුගල කරන්න.</string>
+    <string name="app_connection_intro_returning">ඔබ නැවැත්වූ තැනින් ආරම්භ කරන්න, නැතහොත් තවත් සේවාදායකයක් යුගල කරන්න.</string>
     <string name="app_connection_enter_manually">සේවාදායකයක් අතින් ඇතුළත් කරන්න</string>
     <string name="app_connection_scan_pairing_code">යුගල කිරීමේ කේතය පරිලෝකනය කරන්න</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">ඔබේ RHOBEAR පුරනය වීම අවසන් විය. ඔබේ සේවාදායකයන් බැලීමට නැවත පුරනය වන්න.</string>
     <string name="app_account_expired">එම පුරනය වීමට වැඩි කාලයක් ගත වී එය කල් ඉකුත් විය. නැවත උත්සාහ කරන්න.</string>
     <string name="app_account_failed">පුරනය වීම සම්පූර්ණ වූයේ නැත (%1$s). නැවත උත්සාහ කරන්න.</string>
-    <string name="app_pairing_invalid_code">එය OpenRho යුගල කිරීමේ කේතයක් නොවේ. ඔබේ පරිගණකයේ opencode pair --remote ක්‍රියාත්මක කර, එහි QR කේතය පරිලෝකනය කරන්න හෝ එය පෙන්වන සබැඳිය අලවන්න.</string>
+    <string name="app_pairing_invalid_code">එය OpenRho යුගල කිරීමේ කේතයක් නොවේ. ඔබේ සේවාදායකයේ ඇති OpenRho ඩෙස්ක්ටොප් තුළ සැකසීම් → යුගල කරමින් විවෘත කර, අනතුරුව එහි QR කේතය පරිලෝකනය කරන්න හෝ එහි සබැඳිය පිටපත් කරන්න.</string>
     <string name="app_pairing_unusable_address">මෙම යුගල කිරීමේ කේතයේ “%1$s” භාවිත කිරීමට නොහැකි විය: එය %2$s.</string>
-    <string name="app_pairing_loopback">එම සේවාදායකය සම්බන්ධතා භාරගන්නේ localhost හරහා පමණක් නිසා මේ %1$s වෙතින් එයට සම්බන්ධ විය නොහැකියි. ඒ වෙනුවට ඔබේ පරිගණකයේ opencode pair --remote ක්‍රියාත්මක කරන්න. එය ඕනෑම ජාලයකින් ක්‍රියා කරයි.</string>
+    <string name="app_pairing_loopback">එම සේවාදායකය localhost හි පමණක් සවන් දෙන නිසා, මෙම %1$s මගින් එයට ළඟා විය නොහැක. ඒ වෙනුවට OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් යුගල කරන්න — එය ඕනෑම ජාලයකින් ක්‍රියා කරයි.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ඔබ බෙදාගත් සේවාදායකය තවදුරටත් මෙම උපාංගයේ සුරැකී නැහැ. නැවත එයට සම්බන්ධ වී, යළි බෙදාගන්න.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">අවසන් වරට භාවිත කළ</string>
-    <string name="app_server_form_hint_new">යුගල කිරීමට `opencode pair --remote` පෙන්වන සබැඳිය අලවන්න, නැත්නම් ඔබේ OpenRho සේවාදායකයේ ලිපිනය සහ මුරපදය භාවිත කරන්න. පරිශීලක නම සාමාන්‍යයෙන් opencode වේ.</string>
+    <string name="app_server_form_hint_new">OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් යුගල කිරීමේ සබැඳිය අලවන්න, නැතහොත් ඔබේ OpenRho සේවාදායකය ක්‍රියාත්මක වන ලිපිනය සහ මුරපදය භාවිත කරන්න. පරිශීලක නම සාමාන්‍යයෙන් opencode වේ.</string>
     <string name="app_server_form_hint_edit_paired">මෙම සේවාදායකයට සම්බන්ධ වූ විට වෙනස්කම් සුරැකේ. මෙය යුගල කළ සේවාදායකයක් නිසා එහි මුරපදය සැසි ටෝකනයකි; එය වෙනස් කරනවා වෙනුවට නව යුගල කිරීමේ කේතයක් පරිලෝකනය කරන්න.</string>
     <string name="app_server_form_hint_edit">මෙම සේවාදායකයට සම්බන්ධ වූ විට වෙනස්කම් සුරැකේ.</string>
 </resources>

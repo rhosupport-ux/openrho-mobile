@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">Чување за OpenRho није успело</string>
     <string name="system_share_continue_description">Настави у OpenRho</string>
     <string name="system_share_no_server_title">Прво се повежи са сервером</string>
-    <string name="system_share_no_server_message">Отвори OpenRho и повежи се са рачунаром, па поново подели.</string>
+    <string name="system_share_no_server_message">Отворите OpenRho и повежите се на ваш сервер, па поделите поново.</string>
     <string name="system_share_send_later">Пошаљи касније</string>
     <string name="system_share_saved_continue">Сачувано. Отвори OpenRho за наставак</string>
     <string name="system_share_loading_description">Учитавање дељених ставки</string>

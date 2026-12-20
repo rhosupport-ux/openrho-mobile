@@ -70,8 +70,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">No se pudo conectar con el servidor de OpenRho</string>
     <string name="server_error_folder_gone">La carpeta ya no existe</string>
-    <string name="server_error_uploads_unsupported">Este servidor no admite archivos adjuntos. Actualiza OpenRho en tu ordenador.</string>
-    <string name="server_error_archiving_unsupported">Este servidor no permite archivar. Actualiza OpenRho en tu equipo.</string>
+    <string name="server_error_uploads_unsupported">Este servidor no permite adjuntar archivos. Actualiza OpenRho en tu servidor.</string>
+    <string name="server_error_archiving_unsupported">Este servidor no admite el archivado. Actualiza OpenRho en tu servidor.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho no tiene permiso para acceder a dispositivos de tu red local. Activa Dispositivos cercanos para OpenRho en Ajustes y vuelve a intentarlo.</string>
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">No se pudieron cargar los detalles del servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Este código de emparejamiento ha caducado o ya se ha usado. Ejecuta `opencode pair --remote` de nuevo.</string>
-    <string name="server_error_pairing_unsupported">Este servidor no admite enlaces de emparejamiento. Actualiza OpenRho en tu ordenador o añade el servidor manualmente.</string>
+    <string name="server_error_pairing_expired">Este código de emparejamiento ha caducado o ya se ha usado. Crea uno nuevo en OpenRho para escritorio (Ajustes → Emparejamiento).</string>
+    <string name="server_error_pairing_unsupported">Este servidor no admite enlaces de emparejamiento. Actualiza OpenRho en tu servidor o añádelo manualmente.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introduce una URL de servidor HTTP o HTTPS válida.</string>

@@ -15,7 +15,7 @@
     <string name="app_servers_title">Palvelimet</string>
     <string name="app_servers_back_description">Takaisin: %1$s</string>
     <string name="app_server_fallback_name">palvelin</string>
-    <string name="app_connection_intro_returning">Jatka siitä, mihin jäit, tai muodosta laitepari toisen tietokoneen kanssa.</string>
+    <string name="app_connection_intro_returning">Jatka siitä, mihin jäit, tai muodosta laitepari toisen palvelimen kanssa.</string>
     <string name="app_connection_enter_manually">Anna palvelimen tiedot käsin</string>
     <string name="app_connection_scan_pairing_code">Skannaa pariliitoskoodi</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">RHOBEAR-kirjautumisesi päättyi. Kirjaudu uudelleen nähdäksesi palvelimesi.</string>
     <string name="app_account_expired">Kirjautuminen kesti liian kauan ja vanheni. Yritä uudelleen.</string>
     <string name="app_account_failed">Kirjautuminen jäi kesken (%1$s). Yritä uudelleen.</string>
-    <string name="app_pairing_invalid_code">Tämä ei ole OpenRhon pariliitoskoodi. Suorita tietokoneellasi opencode pair --remote ja skannaa sen QR-koodi tai liitä sen tulostama linkki.</string>
+    <string name="app_pairing_invalid_code">Tuo ei ole OpenRho-pariliitoskoodi. Avaa palvelimellasi OpenRho-työpöytäsovelluksessa Asetukset → Laiteparin muodostus ja skannaa sen QR-koodi tai kopioi linkki.</string>
     <string name="app_pairing_unusable_address">Pariliitoskoodin osoitetta ”%1$s” ei voitu käyttää: se %2$s.</string>
-    <string name="app_pairing_loopback">Palvelin kuuntelee vain localhost-osoitetta, joten laite %1$s ei saa siihen yhteyttä. Suorita tietokoneellasi sen sijaan opencode pair --remote, joka toimii mistä tahansa verkosta.</string>
+    <string name="app_pairing_loopback">Palvelin kuuntelee vain osoitetta localhost, joten tämä %1$s ei saa siihen yhteyttä. Muodosta laitepari sen sijaan OpenRho-työpöytäsovelluksessa kohdassa Asetukset → Laiteparin muodostus. Näin se onnistuu mistä tahansa verkosta.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Palvelinta, jolle jaoit, ei enää ole tallennettu tälle laitteelle. Yhdistä siihen uudelleen ja yritä jakamista uudestaan.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">viimeksi käytetty</string>
-    <string name="app_server_form_hint_new">Muodosta laitepari liittämällä komennon `opencode pair --remote` tulostama linkki tai käytä OpenRho-palvelimesi osoitetta ja salasanaa. Käyttäjätunnus on yleensä opencode.</string>
+    <string name="app_server_form_hint_new">Liitä pariliitoslinkki OpenRho-työpöytäsovelluksen kohdasta Asetukset → Laiteparin muodostus tai käytä OpenRho-palvelimesi käyttämää osoitetta ja salasanaa. Käyttäjätunnus on yleensä opencode.</string>
     <string name="app_server_form_hint_edit_paired">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu. Palvelimeen on muodostettu laitepari, joten sen salasana on istuntotunniste. Skannaa uusi pariliitoskoodi salasanan muuttamisen sijaan.</string>
     <string name="app_server_form_hint_edit">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu.</string>
 </resources>

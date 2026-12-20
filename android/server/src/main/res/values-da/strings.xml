@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Kunne ikke få forbindelse til OpenRho-serveren</string>
     <string name="server_error_folder_gone">Mappen findes ikke længere</string>
-    <string name="server_error_uploads_unsupported">Denne server understøtter ikke vedhæftede filer. Opdater OpenRho på din computer.</string>
-    <string name="server_error_archiving_unsupported">Denne server understøtter ikke arkivering. Opdater OpenRho på din computer.</string>
+    <string name="server_error_uploads_unsupported">Denne server understøtter ikke vedhæftede filer. Opdater OpenRho på din server.</string>
+    <string name="server_error_archiving_unsupported">Denne server understøtter ikke arkivering. Opdater OpenRho på din server.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho har ikke tilladelse til at kontakte enheder på dit lokale netværk. Slå Enheder i nærheden til for OpenRho i Indstillinger, og prøv igen.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Kunne ikke indlæse serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Denne parringskode er udløbet eller allerede brugt. Kør `opencode pair --remote` igen.</string>
-    <string name="server_error_pairing_unsupported">Denne server understøtter ikke parringslinks. Opdater OpenRho på din computer, eller tilføj serveren manuelt.</string>
+    <string name="server_error_pairing_expired">Denne parringskode er udløbet eller er allerede brugt. Lav en ny i OpenRho desktop (Indstillinger → Parring).</string>
+    <string name="server_error_pairing_unsupported">Denne server understøtter ikke parringslinks. Opdater OpenRho på din server, eller tilføj serveren manuelt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Indtast en gyldig HTTP- eller HTTPS-URL til serveren.</string>

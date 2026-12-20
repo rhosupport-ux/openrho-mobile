@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Kunne ikke gemme til OpenRho</string>
     <string name="system_share_continue_description">Fortsæt i OpenRho</string>
     <string name="system_share_no_server_title">Forbind til en server først</string>
-    <string name="system_share_no_server_message">Åbn OpenRho, og forbind til din computer. Prøv så at dele igen.</string>
+    <string name="system_share_no_server_message">Åbn OpenRho, og forbind til din server. Del derefter igen.</string>
     <string name="system_share_send_later">Send senere</string>
     <string name="system_share_saved_continue">Gemt. Åbn OpenRho for at fortsætte</string>
     <string name="system_share_loading_description">Indlæser delte elementer</string>

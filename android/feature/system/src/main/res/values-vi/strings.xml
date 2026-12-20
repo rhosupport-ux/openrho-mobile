@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">Không thể lưu cho OpenRho</string>
     <string name="system_share_continue_description">Tiếp tục trong OpenRho</string>
     <string name="system_share_no_server_title">Kết nối với máy chủ trước</string>
-    <string name="system_share_no_server_message">Mở OpenRho và kết nối với máy tính của bạn, rồi chia sẻ lại.</string>
+    <string name="system_share_no_server_message">Mở OpenRho và kết nối với máy chủ của bạn, rồi chia sẻ lại.</string>
     <string name="system_share_send_later">Gửi sau</string>
     <string name="system_share_saved_continue">Đã lưu. Mở OpenRho để tiếp tục</string>
     <string name="system_share_loading_description">Đang tải các mục được chia sẻ</string>

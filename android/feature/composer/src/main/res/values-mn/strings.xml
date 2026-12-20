@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Зөв бичсэн эсэхээ шалгах эсвэл өөрөөр хайна уу.</string>
     <string name="composer_model_load_failed_title">Загваруудыг ачаалж чадсангүй</string>
     <string name="composer_model_empty_title">Загвар алга</string>
-    <string name="composer_model_empty_message">Компьютер дээрх OpenRho-д үйлчилгээ үзүүлэгч холбоод дахин оролдоно уу.</string>
+    <string name="composer_model_empty_message">Сервер дээрх OpenRho-д үйлчилгээ үзүүлэгч холбоод, дахин оролдоно уу.</string>
     <string name="composer_model_unfavorite">Дуртайгаас хасах</string>
     <string name="composer_model_favorite">Дуртайд нэмэх</string>
     <string name="composer_model_choose_description">Загвар сонгох</string>

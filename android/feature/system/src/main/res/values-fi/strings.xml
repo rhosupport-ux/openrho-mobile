@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Tallennus OpenRhoa varten epäonnistui</string>
     <string name="system_share_continue_description">Jatka OpenRhossa</string>
     <string name="system_share_no_server_title">Yhdistä ensin palvelimeen</string>
-    <string name="system_share_no_server_message">Avaa OpenRho ja yhdistä tietokoneeseesi. Jaa sitten uudelleen.</string>
+    <string name="system_share_no_server_message">Avaa OpenRho, yhdistä palvelimeesi ja jaa uudelleen.</string>
     <string name="system_share_send_later">Lähetä myöhemmin</string>
     <string name="system_share_saved_continue">Tallennettu. Jatka avaamalla OpenRho</string>
     <string name="system_share_loading_description">Ladataan jaettuja kohteita</string>

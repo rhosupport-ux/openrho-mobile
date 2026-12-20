@@ -70,8 +70,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">No s\'ha pogut contactar amb el servidor d\'OpenRho</string>
     <string name="server_error_folder_gone">La carpeta ja no existeix</string>
-    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza OpenRho a l\'ordinador.</string>
-    <string name="server_error_archiving_unsupported">Aquest servidor no permet arxivar. Actualitza OpenRho al teu ordinador.</string>
+    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza OpenRho al teu servidor.</string>
+    <string name="server_error_archiving_unsupported">Aquest servidor no admet l\'arxivament. Actualitza OpenRho al teu servidor.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a OpenRho a Configuració i torna-ho a provar.</string>
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">No s\'han pogut carregar els detalls del servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha fet servir. Torna a executar `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza OpenRho a l\'ordinador o afegeix el servidor manualment.</string>
+    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha utilitzat. Crea\'n un de nou a l\'escriptori d\'OpenRho (Configuració → Aparellament).</string>
+    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza OpenRho al teu servidor o introdueix el servidor manualment.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdueix un URL de servidor HTTP o HTTPS vàlid.</string>

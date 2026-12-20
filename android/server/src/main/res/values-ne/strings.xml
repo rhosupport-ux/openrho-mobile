@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho सर्भरमा जडान गर्न सकिएन</string>
     <string name="server_error_folder_gone">फोल्डर अब छैन</string>
-    <string name="server_error_uploads_unsupported">यो सर्भरले फाइल संलग्नकहरू समर्थन गर्दैन। कम्प्युटरमा OpenRho अपडेट गर्नुहोस्।</string>
-    <string name="server_error_archiving_unsupported">यो सर्भरले अभिलेख राख्न समर्थन गर्दैन। आफ्नो कम्प्युटरमा OpenRho अपडेट गर्नुहोस्।</string>
+    <string name="server_error_uploads_unsupported">यो सर्भरमा फाइल संलग्न गर्ने सुविधा छैन। तपाईंको सर्भरमा OpenRho अपडेट गर्नुहोस्।</string>
+    <string name="server_error_archiving_unsupported">यो सर्भरमा आर्काइभ गर्ने सुविधा छैन। तपाईंको सर्भरमा OpenRho अपडेट गर्नुहोस्।</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho लाई तपाईंको स्थानीय नेटवर्कका उपकरणहरूसँग जडान गर्ने अनुमति छैन। सेटिङहरूमा OpenRho का लागि नजिकका उपकरणहरूको अनुमति दिनुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">सर्भरको विवरण लोड गर्न सकिएन</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">यो जोडा बनाउने कोडको म्याद सकियो वा पहिले नै प्रयोग भयो। `opencode pair --remote` फेरि चलाउनुहोस्।</string>
-    <string name="server_error_pairing_unsupported">यो सर्भरले जोडा बनाउने लिङ्कहरू समर्थन गर्दैन। कम्प्युटरमा OpenRho अपडेट गर्नुहोस् वा सर्भर आफैँ प्रविष्ट गर्नुहोस्।</string>
+    <string name="server_error_pairing_expired">यो जोड्ने कोडको म्याद सकियो वा पहिले नै प्रयोग भइसक्यो। OpenRho डेस्कटपमा (सेटिङहरू → जोड्दै) नयाँ कोड बनाउनुहोस्।</string>
+    <string name="server_error_pairing_unsupported">यो सर्भरले जोडी लिङ्कहरू समर्थन गर्दैन। तपाईंको सर्भरमा OpenRho अपडेट गर्नुहोस्, वा सर्भर आफैं थप्नुहोस्।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP वा HTTPS सर्भर URL प्रविष्ट गर्नुहोस्।</string>

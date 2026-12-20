@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Tarkista oikeinkirjoitus tai kokeile uutta hakua.</string>
     <string name="composer_model_load_failed_title">Mallien lataus epäonnistui</string>
     <string name="composer_model_empty_title">Ei malleja</string>
-    <string name="composer_model_empty_message">Yhdistä palveluntarjoaja tietokoneesi OpenRhossa ja yritä uudelleen.</string>
+    <string name="composer_model_empty_message">Yhdistä palveluntarjoaja OpenRhossa palvelimellasi ja yritä sitten uudelleen.</string>
     <string name="composer_model_unfavorite">Poista suosikeista</string>
     <string name="composer_model_favorite">Lisää suosikkeihin</string>
     <string name="composer_model_choose_description">Valitse malli</string>

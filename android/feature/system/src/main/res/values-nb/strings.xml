@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Kunne ikke lagre for OpenRho</string>
     <string name="system_share_continue_description">Fortsett i OpenRho</string>
     <string name="system_share_no_server_title">Koble til en server først</string>
-    <string name="system_share_no_server_message">Åpne OpenRho og koble til datamaskinen din, og del deretter på nytt.</string>
+    <string name="system_share_no_server_message">Åpne OpenRho og koble til serveren din, og del på nytt.</string>
     <string name="system_share_send_later">Send senere</string>
     <string name="system_share_saved_continue">Lagret. Åpne OpenRho for å fortsette</string>
     <string name="system_share_loading_description">Laster delte elementer</string>

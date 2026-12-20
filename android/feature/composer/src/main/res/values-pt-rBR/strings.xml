@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Confira a digitação ou tente outra busca.</string>
     <string name="composer_model_load_failed_title">Não foi possível carregar os modelos</string>
     <string name="composer_model_empty_title">Nenhum modelo</string>
-    <string name="composer_model_empty_message">Conecte um provedor no OpenRho no computador e tente novamente.</string>
+    <string name="composer_model_empty_message">Conecte um provedor no OpenRho do seu servidor e tente novamente.</string>
     <string name="composer_model_unfavorite">Remover dos favoritos</string>
     <string name="composer_model_favorite">Favoritar</string>
     <string name="composer_model_choose_description">Escolher modelo</string>

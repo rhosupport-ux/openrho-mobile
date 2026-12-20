@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho uchun saqlab bo‘lmadi</string>
     <string name="system_share_continue_description">OpenRho’da davom eting</string>
     <string name="system_share_no_server_title">Avval serverga ulaning</string>
-    <string name="system_share_no_server_message">OpenRho’ni ochib, kompyuteringizga ulaning, keyin qayta ulashing.</string>
+    <string name="system_share_no_server_message">OpenRho’ni oching va serveringizga ulaning, so‘ngra yana ulashing.</string>
     <string name="system_share_send_later">Keyinroq yuborish</string>
     <string name="system_share_saved_continue">Saqlandi. Davom etish uchun OpenRho’ni oching</string>
     <string name="system_share_loading_description">Ulashilgan elementlar yuklanmoqda</string>

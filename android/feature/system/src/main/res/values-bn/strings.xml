@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho-এর জন্য সংরক্ষণ করা যায়নি</string>
     <string name="system_share_continue_description">OpenRho-এ চালিয়ে যান</string>
     <string name="system_share_no_server_title">আগে একটি সার্ভারে সংযোগ করুন</string>
-    <string name="system_share_no_server_message">OpenRho খুলে আপনার কম্পিউটারে সংযোগ করুন, তারপর আবার শেয়ার করুন।</string>
+    <string name="system_share_no_server_message">OpenRho খুলুন এবং আপনার সার্ভারে সংযোগ করুন, তারপর আবার শেয়ার করুন।</string>
     <string name="system_share_send_later">পরে পাঠান</string>
     <string name="system_share_saved_continue">সংরক্ষণ করা হয়েছে। চালিয়ে যেতে OpenRho খুলুন</string>
     <string name="system_share_loading_description">শেয়ার করা আইটেম লোড হচ্ছে</string>

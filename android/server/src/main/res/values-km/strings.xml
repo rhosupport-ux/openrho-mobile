@@ -58,8 +58,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេ OpenRho បាន</string>
     <string name="server_error_folder_gone">ថតនេះលែងមានហើយ</string>
-    <string name="server_error_uploads_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រឯកសារភ្ជាប់ទេ។ សូមធ្វើបច្ចុប្បន្នភាព OpenRho នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
-    <string name="server_error_archiving_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រការដាក់ក្នុងបណ្ណសារទេ។ សូមធ្វើបច្ចុប្បន្នភាព OpenRho លើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="server_error_uploads_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រឯកសារភ្ជាប់ទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើម៉ាស៊ីនមេរបស់អ្នក។</string>
+    <string name="server_error_archiving_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រការដាក់បណ្ណសារទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើម៉ាស៊ីនមេរបស់អ្នក។</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho មិនត្រូវបានអនុញ្ញាតឱ្យភ្ជាប់ទៅឧបករណ៍នៅលើបណ្តាញមូលដ្ឋានរបស់អ្នកទេ។ សូមបើកសិទ្ធិឧបករណ៍នៅក្បែរសម្រាប់ OpenRho ក្នុងការកំណត់ រួចព្យាយាមម្តងទៀត។</string>
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">មិនអាចផ្ទុកព័ត៌មានលម្អិតម៉ាស៊ីនមេបាន</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">កូដផ្គូផ្គងនេះផុតកំណត់ ឬបានប្រើរួចហើយ។ ដំណើរការ `opencode pair --remote` ម្តងទៀត។</string>
-    <string name="server_error_pairing_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រតំណផ្គូផ្គងទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើកុំព្យូទ័ររបស់អ្នក ឬបញ្ចូលម៉ាស៊ីនមេដោយដៃ។</string>
+    <string name="server_error_pairing_expired">កូដផ្គូផ្គងនេះផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ។ សូមបង្កើតកូដថ្មីនៅក្នុង OpenRho លើដេស្កតុប (ការកំណត់ → ការផ្គូផ្គង)។</string>
+    <string name="server_error_pairing_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រតំណផ្គូផ្គងទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើម៉ាស៊ីនមេរបស់អ្នក ឬបញ្ចូលម៉ាស៊ីនមេដោយដៃ។</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">បញ្ចូល URL ម៉ាស៊ីនមេ HTTP ឬ HTTPS ដែលត្រឹមត្រូវ។</string>

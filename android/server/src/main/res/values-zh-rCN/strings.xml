@@ -58,8 +58,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">无法连接到 OpenRho 服务器</string>
     <string name="server_error_folder_gone">文件夹已不存在</string>
-    <string name="server_error_uploads_unsupported">此服务器不支持文件附件。请更新电脑上的 OpenRho。</string>
-    <string name="server_error_archiving_unsupported">此服务器不支持归档。请更新电脑上的 OpenRho。</string>
+    <string name="server_error_uploads_unsupported">此服务器不支持文件附件。请更新服务器上的 OpenRho。</string>
+    <string name="server_error_archiving_unsupported">此服务器不支持归档。请更新服务器上的 OpenRho。</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho 无权访问局域网中的设备。请在设置中为 OpenRho 开启“附近的设备”权限，然后重试。</string>
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">无法加载服务器详情</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">此配对码已过期或已使用。请重新运行 `opencode pair --remote`。</string>
-    <string name="server_error_pairing_unsupported">此服务器不支持配对链接。请更新电脑上的 OpenRho，或手动输入服务器信息。</string>
+    <string name="server_error_pairing_expired">配对码已过期或已被使用。请在 OpenRho 桌面端重新生成一个（设置 → 配对）。</string>
+    <string name="server_error_pairing_unsupported">此服务器不支持配对链接。请更新服务器上的 OpenRho，或手动添加服务器。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">请输入有效的 HTTP 或 HTTPS 服务器 URL。</string>

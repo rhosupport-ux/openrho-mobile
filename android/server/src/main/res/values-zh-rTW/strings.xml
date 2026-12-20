@@ -58,8 +58,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">無法連線至 OpenRho 伺服器</string>
     <string name="server_error_folder_gone">資料夾已不存在</string>
-    <string name="server_error_uploads_unsupported">此伺服器不支援檔案附件。請更新電腦上的 OpenRho。</string>
-    <string name="server_error_archiving_unsupported">此伺服器不支援封存。請更新電腦上的 OpenRho。</string>
+    <string name="server_error_uploads_unsupported">此伺服器不支援檔案附件。請更新伺服器上的 OpenRho。</string>
+    <string name="server_error_archiving_unsupported">此伺服器不支援封存。請更新伺服器上的 OpenRho。</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho 未獲准存取區域網路上的裝置。請在設定中開啟 OpenRho 的「附近的裝置」權限，然後再試一次。</string>
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">無法載入伺服器詳細資訊</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">此配對碼已過期或已使用。請重新執行 `opencode pair --remote`。</string>
-    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新電腦上的 OpenRho，或手動輸入伺服器資訊。</string>
+    <string name="server_error_pairing_expired">此配對碼已過期或已被使用。請在 OpenRho 桌面版建立新的配對碼（設定 → 配對）。</string>
+    <string name="server_error_pairing_unsupported">此伺服器不支援配對連結。請更新伺服器上的 OpenRho，或手動新增伺服器。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">請輸入有效的 HTTP 或 HTTPS 伺服器 URL。</string>

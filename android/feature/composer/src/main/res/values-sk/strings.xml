@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Skontrolujte preklepy alebo skúste iné hľadanie.</string>
     <string name="composer_model_load_failed_title">Nepodarilo sa načítať modely</string>
     <string name="composer_model_empty_title">Žiadne modely</string>
-    <string name="composer_model_empty_message">Pripojte poskytovateľa v OpenRho na počítači a skúste znova.</string>
+    <string name="composer_model_empty_message">Pripojte poskytovateľa v OpenRho na vašom serveri a potom skúste znova.</string>
     <string name="composer_model_unfavorite">Odstrániť z obľúbených</string>
     <string name="composer_model_favorite">Pridať k obľúbeným</string>
     <string name="composer_model_choose_description">Vybrať model</string>

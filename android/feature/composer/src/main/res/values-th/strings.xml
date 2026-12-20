@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">ตรวจสอบตัวสะกดหรือลองค้นหาใหม่</string>
     <string name="composer_model_load_failed_title">โหลดโมเดลไม่ได้</string>
     <string name="composer_model_empty_title">ไม่มีโมเดล</string>
-    <string name="composer_model_empty_message">เชื่อมต่อผู้ให้บริการใน OpenRho บนคอมพิวเตอร์ แล้วลองอีกครั้ง</string>
+    <string name="composer_model_empty_message">เชื่อมต่อผู้ให้บริการใน OpenRho บนเซิร์ฟเวอร์ของคุณ แล้วลองอีกครั้ง</string>
     <string name="composer_model_unfavorite">เลิกชื่นชอบ</string>
     <string name="composer_model_favorite">ชื่นชอบ</string>
     <string name="composer_model_choose_description">เลือกโมเดล</string>

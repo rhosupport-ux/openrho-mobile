@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Αδυναμία αποθήκευσης για το OpenRho</string>
     <string name="system_share_continue_description">Συνέχεια στο OpenRho</string>
     <string name="system_share_no_server_title">Συνδεθείτε πρώτα σε διακομιστή</string>
-    <string name="system_share_no_server_message">Ανοίξτε το OpenRho και συνδεθείτε στον υπολογιστή σας. Έπειτα κοινοποιήστε ξανά.</string>
+    <string name="system_share_no_server_message">Ανοίξτε το OpenRho, συνδεθείτε με τον διακομιστή σας και κοινοποιήστε ξανά.</string>
     <string name="system_share_send_later">Αποστολή αργότερα</string>
     <string name="system_share_saved_continue">Αποθηκεύτηκε. Ανοίξτε το OpenRho για συνέχεια</string>
     <string name="system_share_loading_description">Φόρτωση κοινοποιημένων στοιχείων</string>

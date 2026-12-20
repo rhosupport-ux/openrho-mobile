@@ -15,7 +15,7 @@
     <string name="app_servers_title">Servery</string>
     <string name="app_servers_back_description">Späť na %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Pokračujte tam, kde ste skončili, alebo spárujte ďalší počítač.</string>
+    <string name="app_connection_intro_returning">Pokračujte tam, kde ste skončili, alebo spárujte ďalší server.</string>
     <string name="app_connection_enter_manually">Zadať server ručne</string>
     <string name="app_connection_scan_pairing_code">Naskenovať párovací kód</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Vaše prihlásenie do RHOBEAR skončilo. Prihláste sa znova, aby ste videli svoje servery.</string>
     <string name="app_account_expired">Prihlasovanie trvalo príliš dlho a vypršalo. Skúste znova.</string>
     <string name="app_account_failed">Prihlásenie sa nedokončilo (%1$s). Skúste znova.</string>
-    <string name="app_pairing_invalid_code">Toto nie je párovací kód OpenRho. Spustite na počítači opencode pair --remote a potom naskenujte QR kód alebo prilepte vypísaný odkaz.</string>
+    <string name="app_pairing_invalid_code">To nie je párovací kód OpenRho. V OpenRho desktop na vašom serveri otvorte Nastavenia → Párovanie a potom naskenujte jeho QR kód alebo skopírujte jeho odkaz.</string>
     <string name="app_pairing_unusable_address">Nepodarilo sa použiť „%1$s“ z tohto párovacieho kódu: %2$s.</string>
-    <string name="app_pairing_loopback">Tento server prijíma pripojenia len cez localhost, takže zariadenie %1$s sa k nemu nedostane. Namiesto toho spustite na počítači opencode pair --remote, čo funguje z akejkoľvek siete.</string>
+    <string name="app_pairing_loopback">Tento server počúva len na localhoste, takže sa k nemu tento %1$s nedokáže pripojiť. Spárujte radšej v OpenRho desktope: Nastavenia → Párovanie — funguje z akejkoľvek siete.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Server, na ktorý ste zdieľali, už nie je uložený na tomto zariadení. Znova sa k nemu pripojte a skúste zdieľať znova.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">naposledy použité</string>
-    <string name="app_server_form_hint_new">Na spárovanie prilepte odkaz vypísaný príkazom `opencode pair --remote` alebo použite adresu a heslo svojho servera OpenRho. Používateľské meno je zvyčajne opencode.</string>
+    <string name="app_server_form_hint_new">Prilepte párovací odkaz z Nastavenia → Párovanie v OpenRho desktop, alebo použite adresu a heslo, s ktorými beží váš OpenRho server. Používateľské meno je zvyčajne opencode.</string>
     <string name="app_server_form_hint_edit_paired">Zmeny sa uložia po pripojení k tomuto serveru. Server bol spárovaný, takže jeho heslo je token relácie. Namiesto zmeny hesla naskenujte nový párovací kód.</string>
     <string name="app_server_form_hint_edit">Zmeny sa uložia po pripojení k tomuto serveru.</string>
 </resources>

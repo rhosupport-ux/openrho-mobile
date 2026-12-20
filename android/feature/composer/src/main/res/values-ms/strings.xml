@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">Semak ejaan atau cuba carian baharu.</string>
     <string name="composer_model_load_failed_title">Tidak dapat memuatkan model</string>
     <string name="composer_model_empty_title">Tiada model</string>
-    <string name="composer_model_empty_message">Sambungkan penyedia dalam OpenRho pada komputer anda, kemudian cuba lagi.</string>
+    <string name="composer_model_empty_message">Sambung penyedia dalam OpenRho pada pelayan anda, kemudian cuba lagi.</string>
     <string name="composer_model_unfavorite">Buang kegemaran</string>
     <string name="composer_model_favorite">Jadikan kegemaran</string>
     <string name="composer_model_choose_description">Pilih model</string>

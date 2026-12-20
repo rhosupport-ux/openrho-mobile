@@ -58,8 +58,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Tidak dapat menjangkau server OpenRho</string>
     <string name="server_error_folder_gone">Folder sudah tidak ada</string>
-    <string name="server_error_uploads_unsupported">Server ini tidak mendukung lampiran berkas. Perbarui OpenRho di komputer Anda.</string>
-    <string name="server_error_archiving_unsupported">Server ini tidak mendukung pengarsipan. Perbarui OpenRho di komputer Anda.</string>
+    <string name="server_error_uploads_unsupported">Server ini tidak mendukung lampiran berkas. Perbarui OpenRho di server Anda.</string>
+    <string name="server_error_archiving_unsupported">Server ini tidak mendukung pengarsipan. Perbarui OpenRho di server Anda.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho tidak diizinkan mengakses perangkat di jaringan lokal Anda. Aktifkan Perangkat di sekitar untuk OpenRho di Pengaturan, lalu coba lagi.</string>
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">Gagal memuat detail server</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah digunakan. Jalankan `opencode pair --remote` lagi.</string>
-    <string name="server_error_pairing_unsupported">Server ini tidak mendukung tautan pemasangan. Perbarui OpenRho di komputer Anda, atau masukkan server secara manual.</string>
+    <string name="server_error_pairing_expired">Kode pemasangan ini sudah kedaluwarsa atau sudah pernah digunakan. Buat kode baru di Desktop OpenRho (Pengaturan → Memasangkan).</string>
+    <string name="server_error_pairing_unsupported">Server ini tidak mendukung tautan pemasangan. Perbarui OpenRho di server Anda, atau masukkan server secara manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL server HTTP atau HTTPS yang valid.</string>

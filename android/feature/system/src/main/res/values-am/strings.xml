@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">ለOpenRho ማስቀመጥ አልተቻለም</string>
     <string name="system_share_continue_description">በOpenRho ቀጥል</string>
     <string name="system_share_no_server_title">መጀመሪያ ከአገልጋይ ጋር ተገናኝ</string>
-    <string name="system_share_no_server_message">OpenRhoን ክፈትና ከኮምፒውተርህ ጋር ተገናኝ፣ ከዚያ እንደገና አጋራ።</string>
+    <string name="system_share_no_server_message">OpenRhoን ይክፈቱና ከእርስዎ አገልጋይ ጋር ይገናኙ፣ ከዚያ እንደገና ያጋሩ።</string>
     <string name="system_share_send_later">በኋላ ላክ</string>
     <string name="system_share_saved_continue">ተቀምጧል። ለመቀጠል OpenRhoን ክፈት</string>
     <string name="system_share_loading_description">የተጋሩ ንጥሎችን በመጫን ላይ</string>

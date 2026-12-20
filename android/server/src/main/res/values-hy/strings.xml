@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Չհաջողվեց կապվել OpenRho սերվերին</string>
     <string name="server_error_folder_gone">Թղթապանակն այլևս չկա</string>
-    <string name="server_error_uploads_unsupported">Այս սերվերը չի աջակցում ֆայլեր կցելուն։ Թարմացրեք OpenRho-ը ձեր համակարգչում։</string>
-    <string name="server_error_archiving_unsupported">Այս սերվերը չի աջակցում արխիվացմանը։ Թարմացրեք OpenRho-ը ձեր համակարգչում։</string>
+    <string name="server_error_uploads_unsupported">Այս սերվերը չի աջակցում ֆայլերի կցորդներ։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
+    <string name="server_error_archiving_unsupported">Այս սերվերը չի աջակցում արխիվացումը։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-ին թույլատրված չէ կապվել ձեր տեղական ցանցի սարքերին։ Կարգավորումներում OpenRho-ի համար միացրեք «Մոտակա սարքեր» թույլտվությունը և կրկին փորձեք։</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Չհաջողվեց բեռնել սերվերի մանրամասները</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Զույգագրման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Կրկին գործարկեք `opencode pair --remote`։</string>
-    <string name="server_error_pairing_unsupported">Այս սերվերը չի աջակցում զույգագրման հղումներին։ Թարմացրեք OpenRho-ը համակարգչում կամ ձեռքով մուտքագրեք սերվերը։</string>
+    <string name="server_error_pairing_expired">Այս զուգակցման կոդը ժամկետանց է կամ արդեն օգտագործված է։ Ստեղծեք նորը OpenRho դեսքթոփում (Կարգավորումներ → Զուգակցում)։</string>
+    <string name="server_error_pairing_unsupported">Այս սերվերը չի աջակցում զուգակցման հղումներ։ Թարմացրեք OpenRho-ը ձեր սերվերում կամ ավելացրեք սերվերը ձեռքով։</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS URL։</string>

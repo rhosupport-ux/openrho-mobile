@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">บันทึกไว้สำหรับ OpenRho ไม่ได้</string>
     <string name="system_share_continue_description">ดำเนินการต่อใน OpenRho</string>
     <string name="system_share_no_server_title">เชื่อมต่อเซิร์ฟเวอร์ก่อน</string>
-    <string name="system_share_no_server_message">เปิด OpenRho แล้วเชื่อมต่อกับคอมพิวเตอร์ของคุณ จากนั้นแชร์อีกครั้ง</string>
+    <string name="system_share_no_server_message">เปิด OpenRho และเชื่อมต่อกับเซิร์ฟเวอร์ของคุณ จากนั้นแชร์อีกครั้ง</string>
     <string name="system_share_send_later">ส่งภายหลัง</string>
     <string name="system_share_saved_continue">บันทึกแล้ว เปิด OpenRho เพื่อดำเนินการต่อ</string>
     <string name="system_share_loading_description">กำลังโหลดรายการที่แชร์</string>

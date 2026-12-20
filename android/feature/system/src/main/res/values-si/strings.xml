@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho සඳහා සුරැකීමට නොහැකි විය</string>
     <string name="system_share_continue_description">OpenRho තුළ දිගටම කරගෙන යන්න</string>
     <string name="system_share_no_server_title">පළමුව සේවාදායකයකට සම්බන්ධ වන්න</string>
-    <string name="system_share_no_server_message">OpenRho විවෘත කර ඔබේ පරිගණකයට සම්බන්ධ වන්න. ඉන්පසු නැවත බෙදාගන්න.</string>
+    <string name="system_share_no_server_message">OpenRho විවෘත කර ඔබේ සේවාදායකය සම්බන්ධ කරන්න, පසුව නැවත බෙදාගන්න.</string>
     <string name="system_share_send_later">පසුව යවන්න</string>
     <string name="system_share_saved_continue">සුරැකුවා. දිගටම කරගෙන යාමට OpenRho විවෘත කරන්න</string>
     <string name="system_share_loading_description">බෙදාගත් අයිතම පූරණය කරමින්</string>

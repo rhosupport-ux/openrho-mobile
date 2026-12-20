@@ -15,7 +15,7 @@
     <string name="app_servers_title">Сервери</string>
     <string name="app_servers_back_description">Назад до %1$s</string>
     <string name="app_server_fallback_name">сервер</string>
-    <string name="app_connection_intro_returning">Продовжуйте з того ж місця або сполучіть інший комп’ютер.</string>
+    <string name="app_connection_intro_returning">Продовжте з того місця, де зупинилися, або сполучіть інший сервер.</string>
     <string name="app_connection_enter_manually">Ввести сервер вручну</string>
     <string name="app_connection_scan_pairing_code">Сканувати код сполучення</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Ваш вхід у RHOBEAR завершився. Увійдіть ще раз, щоб побачити свої сервери.</string>
     <string name="app_account_expired">Вхід тривав занадто довго, і строк його дії минув. Спробуйте ще раз.</string>
     <string name="app_account_failed">Не вдалося завершити вхід (%1$s). Спробуйте ще раз.</string>
-    <string name="app_pairing_invalid_code">Це не код сполучення OpenRho. Виконайте opencode pair --remote на комп’ютері, а потім відскануйте QR-код або вставте посилання, яке виведе команда.</string>
+    <string name="app_pairing_invalid_code">Це не код сполучення OpenRho. У десктопній версії OpenRho на вашому сервері відкрийте Налаштування → Сполучення, потім скануйте його QR-код або скопіюйте посилання.</string>
     <string name="app_pairing_unusable_address">Не вдалося використати адресу «%1$s» із цього коду сполучення: вона %2$s.</string>
-    <string name="app_pairing_loopback">Цей сервер приймає підключення лише через localhost, тому цей пристрій (%1$s) не може до нього підключитися. Натомість виконайте opencode pair --remote на комп’ютері — це дає змогу підключатися з будь-якої мережі.</string>
+    <string name="app_pairing_loopback">Цей сервер прослуховує лише localhost, тому цей %1$s не може до нього підключитися. Натомість сполучіть через Налаштування → Сполучення у десктопній версії OpenRho — це працює з будь-якої мережі.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сервер, на який ви надсилали дані, більше не збережено на цьому пристрої. Підключіться до нього знову й повторіть надсилання.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">востаннє використано</string>
-    <string name="app_server_form_hint_new">Для сполучення вставте посилання, яке виведе `opencode pair --remote`, або вкажіть адресу й пароль вашого сервера OpenRho. Ім’я користувача зазвичай opencode.</string>
+    <string name="app_server_form_hint_new">Вставте посилання для сполучення з розділу Налаштування → Сполучення у десктопній версії OpenRho або вкажіть адресу й пароль, з якими працює ваш сервер OpenRho. Ім’я користувача — зазвичай opencode.</string>
     <string name="app_server_form_hint_edit_paired">Зміни збережуться після підключення до цього сервера. Його додано через сполучення, тому пароль — це токен сесії. Замість зміни пароля відскануйте новий код сполучення.</string>
     <string name="app_server_form_hint_edit">Зміни збережуться після підключення до цього сервера.</string>
 </resources>

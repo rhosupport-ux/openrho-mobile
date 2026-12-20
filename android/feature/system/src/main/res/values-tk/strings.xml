@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho üçin saklap bolmady</string>
     <string name="system_share_continue_description">OpenRho-da dowam et</string>
     <string name="system_share_no_server_title">Ilki serwere birigiň</string>
-    <string name="system_share_no_server_message">OpenRho-y açyp, kompýuteriňize birigiň, soň täzeden paýlaşyň.</string>
+    <string name="system_share_no_server_message">OpenRho-y açyň, serweriňize birikdiriň, soňra täzeden paýlaş.</string>
     <string name="system_share_send_later">Soň iber</string>
     <string name="system_share_saved_continue">Ýatda saklandy. Dowam etmek üçin OpenRho-y açyň</string>
     <string name="system_share_loading_description">Paýlaşylan zatlar ýüklenýär</string>

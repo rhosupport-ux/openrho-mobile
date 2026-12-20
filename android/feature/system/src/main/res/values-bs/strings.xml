@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">Nije moguće sačuvati za OpenRho</string>
     <string name="system_share_continue_description">Nastavi u OpenRho</string>
     <string name="system_share_no_server_title">Prvo se poveži sa serverom</string>
-    <string name="system_share_no_server_message">Otvori OpenRho i poveži se sa svojim računarom, pa ponovo podijeli.</string>
+    <string name="system_share_no_server_message">Otvori OpenRho i poveži se sa svojim serverom, pa podijeli ponovo.</string>
     <string name="system_share_send_later">Pošalji kasnije</string>
     <string name="system_share_saved_continue">Sačuvano. Otvori OpenRho za nastavak</string>
     <string name="system_share_loading_description">Učitavanje podijeljenih stavki</string>

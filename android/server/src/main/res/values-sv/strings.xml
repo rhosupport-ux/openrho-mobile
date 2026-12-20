@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Kunde inte nå OpenRho-servern</string>
     <string name="server_error_folder_gone">Mappen finns inte längre</string>
-    <string name="server_error_uploads_unsupported">Servern stöder inte filbilagor. Uppdatera OpenRho på datorn.</string>
-    <string name="server_error_archiving_unsupported">Servern stöder inte arkivering. Uppdatera OpenRho på din dator.</string>
+    <string name="server_error_uploads_unsupported">Den här servern stöder inte bilagor. Uppdatera OpenRho på din server.</string>
+    <string name="server_error_archiving_unsupported">Den här servern stöder inte arkivering. Uppdatera OpenRho på din server.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho får inte nå enheter i ditt lokala nätverk. Aktivera Enheter i närheten för OpenRho i Inställningar och försök igen.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Kunde inte ladda serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Parkopplingskoden har gått ut eller har redan använts. Kör `opencode pair --remote` igen.</string>
-    <string name="server_error_pairing_unsupported">Servern stöder inte parkopplingslänkar. Uppdatera OpenRho på datorn eller ange servern manuellt.</string>
+    <string name="server_error_pairing_expired">Den här parkopplingskoden har gått ut eller redan använts. Skapa en ny i OpenRho på datorn (Inställningar → Parar ihop).</string>
+    <string name="server_error_pairing_unsupported">Den här servern stöder inte parningslänkar. Uppdatera OpenRho på din server eller lägg till servern manuellt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Ange en giltig server-URL med HTTP eller HTTPS.</string>

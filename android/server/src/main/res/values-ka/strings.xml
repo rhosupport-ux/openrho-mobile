@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho სერვერთან დაკავშირება ვერ მოხერხდა</string>
     <string name="server_error_folder_gone">საქაღალდე აღარ არსებობს</string>
-    <string name="server_error_uploads_unsupported">ამ სერვერს ფაილების მიმაგრების მხარდაჭერა არ აქვს. განაახლეთ OpenRho კომპიუტერზე.</string>
-    <string name="server_error_archiving_unsupported">ამ სერვერს არქივში გადატანის მხარდაჭერა არ აქვს. განაახლეთ OpenRho თქვენს კომპიუტერზე.</string>
+    <string name="server_error_uploads_unsupported">ეს სერვერი არ უჭერს მხარს ფაილების დანართებს. განაახლეთ OpenRho თქვენს სერვერზე.</string>
+    <string name="server_error_archiving_unsupported">ეს სერვერი არ უჭერს მხარს არქივირებას. განაახლეთ OpenRho თქვენს სერვერზე.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-ს ადგილობრივი ქსელის მოწყობილობებთან წვდომის ნებართვა არ აქვს. პარამეტრებში OpenRho-სთვის ჩართეთ „ახლომდებარე მოწყობილობები“ და ხელახლა სცადეთ.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">სერვერის დეტალები ვერ ჩაიტვირთა</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">დაწყვილების კოდს ვადა გაუვიდა ან უკვე გამოყენებულია. ხელახლა გაუშვით `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">ამ სერვერს დაწყვილების ბმულების მხარდაჭერა არ აქვს. განაახლეთ OpenRho კომპიუტერზე ან ხელით დაამატეთ სერვერი.</string>
+    <string name="server_error_pairing_expired">ეს დაწყვილების კოდი ვადაგასულია ან უკვე გამოყენებულია. ახალი კოდი შექმენით OpenRho-ს დესკტოპში (პარამეტრები → დაწყვილება).</string>
+    <string name="server_error_pairing_unsupported">ეს სერვერი არ უჭერს მხარს დაწყვილების ბმულებს. განაახლეთ OpenRho თქვენს სერვერზე ან შეიყვანეთ სერვერი ხელით.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">შეიყვანეთ სერვერის სწორი HTTP ან HTTPS URL.</string>

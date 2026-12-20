@@ -15,7 +15,7 @@
     <string name="app_servers_title">Sunucular</string>
     <string name="app_servers_back_description">%1$s ekranına dön</string>
     <string name="app_server_fallback_name">sunucu</string>
-    <string name="app_connection_intro_returning">Kaldığınız yerden devam edin veya başka bir bilgisayar eşleştirin.</string>
+    <string name="app_connection_intro_returning">Kaldığınız yerden devam edin veya başka bir sunucuyu eşleştirin.</string>
     <string name="app_connection_enter_manually">Elle sunucu ekle</string>
     <string name="app_connection_scan_pairing_code">Eşleştirme kodunu tara</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">RHOBEAR oturumunuz sona erdi. Sunucularınızı görmek için yeniden oturum açın.</string>
     <string name="app_account_expired">Oturum açma çok uzun sürdü ve süresi doldu. Tekrar deneyin.</string>
     <string name="app_account_failed">Oturum açma tamamlanamadı (%1$s). Tekrar deneyin.</string>
-    <string name="app_pairing_invalid_code">Bu bir OpenRho eşleştirme kodu değil. Bilgisayarınızda opencode pair --remote komutunu çalıştırın, ardından QR kodunu tarayın veya çıkan bağlantıyı yapıştırın.</string>
+    <string name="app_pairing_invalid_code">Bu bir OpenRho eşleştirme kodu değil. Sunucunuzdaki OpenRho masaüstünde Ayarlar → Eşleştirme bölümünü açın, sonra QR kodunu tarayın veya bağlantısını kopyalayın.</string>
     <string name="app_pairing_unusable_address">Bu eşleştirme kodundaki “%1$s” kullanılamadı: %2$s.</string>
-    <string name="app_pairing_loopback">Bu sunucu yalnızca localhost üzerinden bağlantı kabul ediyor, bu yüzden bu %1$s sunucuya erişemiyor. Bunun yerine bilgisayarınızda her ağdan bağlantı sağlayan opencode pair --remote komutunu çalıştırın.</string>
+    <string name="app_pairing_loopback">Bu sunucu yalnızca localhost\'ta dinliyor, bu yüzden bu %1$s ona erişemiyor. Bunun yerine OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden eşleştirin; bu yöntem her ağda çalışır.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Paylaşım yaptığınız sunucu artık bu cihazda kayıtlı değil. Sunucuya yeniden bağlanıp tekrar paylaşın.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">son kullanılan</string>
-    <string name="app_server_form_hint_new">Eşleştirmek için `opencode pair --remote` komutunun verdiği bağlantıyı yapıştırın veya OpenRho sunucunuzun adresini ve parolasını kullanın. Kullanıcı adı genellikle opencode olur.</string>
+    <string name="app_server_form_hint_new">OpenRho masaüstündeki Ayarlar → Eşleştirme bölümünden eşleştirme bağlantısını yapıştırın ya da OpenRho sunucunuzun adresini ve parolasını kullanın. Kullanıcı adı genellikle opencode olur.</string>
     <string name="app_server_form_hint_edit_paired">Değişiklikler bu sunucuya bağlanınca kaydedilir. Bu sunucu eşleştirildiği için parolası bir oturum belirtecidir; değiştirmek yerine yeni bir eşleştirme kodu tarayın.</string>
     <string name="app_server_form_hint_edit">Değişiklikler bu sunucuya bağlanınca kaydedilir.</string>
 </resources>

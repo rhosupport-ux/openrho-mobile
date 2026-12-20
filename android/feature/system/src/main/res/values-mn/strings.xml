@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho-д зориулж хадгалж чадсангүй</string>
     <string name="system_share_continue_description">OpenRho-д үргэлжлүүлэх</string>
     <string name="system_share_no_server_title">Эхлээд серверт холбогдоно уу</string>
-    <string name="system_share_no_server_message">OpenRho-ийг нээж компьютертээ холбогдоод дахин хуваалцаарай.</string>
+    <string name="system_share_no_server_message">OpenRho-г нээж, таны сервертэй холбогдоод, дахин хуваалцаарай.</string>
     <string name="system_share_send_later">Дараа илгээх</string>
     <string name="system_share_saved_continue">Хадгаллаа. Үргэлжлүүлэхийн тулд OpenRho-ийг нээнэ үү</string>
     <string name="system_share_loading_description">Хуваалцсан зүйлсийг ачаалж байна</string>

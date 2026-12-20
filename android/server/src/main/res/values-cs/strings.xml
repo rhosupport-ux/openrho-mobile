@@ -76,8 +76,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nepodařilo se spojit se serverem OpenRho</string>
     <string name="server_error_folder_gone">Složka už neexistuje</string>
-    <string name="server_error_uploads_unsupported">Tento server nepodporuje přílohy souborů. Aktualizujte OpenRho na počítači.</string>
-    <string name="server_error_archiving_unsupported">Tento server nepodporuje archivaci. Aktualizujte OpenRho na svém počítači.</string>
+    <string name="server_error_uploads_unsupported">Tento server nepodporuje přílohy. Aktualizujte OpenRho na svém serveru.</string>
+    <string name="server_error_archiving_unsupported">Tento server nepodporuje archivaci. Aktualizujte OpenRho na svém serveru.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nemá povolený přístup k zařízením v místní síti. V nastavení povolte pro OpenRho oprávnění Zařízení v okolí a zkuste to znovu.</string>
@@ -124,8 +124,8 @@
     <string name="server_error_load_server_details">Nepodařilo se načíst podrobnosti o serveru</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Platnost tohoto párovacího kódu vypršela nebo už byl použit. Spusťte znovu `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Tento server nepodporuje párovací odkazy. Aktualizujte OpenRho na počítači nebo zadejte server ručně.</string>
+    <string name="server_error_pairing_expired">Tento párovací kód vypršel nebo už byl použit. Vytvořte nový v OpenRho na desktopu (Nastavení → Párování).</string>
+    <string name="server_error_pairing_unsupported">Tento server nepodporuje párovací odkazy. Aktualizujte OpenRho na svém serveru nebo server přidejte ručně.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Zadejte platnou URL serveru s HTTP nebo HTTPS.</string>

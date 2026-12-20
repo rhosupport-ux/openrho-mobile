@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">የOpenRho አገልጋይን ማግኘት አልተቻለም</string>
     <string name="server_error_folder_gone">አቃፊው ከእንግዲህ የለም</string>
-    <string name="server_error_uploads_unsupported">ይህ አገልጋይ ፋይሎችን ማያያዝ አይደግፍም። በኮምፒውተርዎ ላይ OpenRhoን ያዘምኑ።</string>
-    <string name="server_error_archiving_unsupported">ይህ አገልጋይ በማህደር ማስቀመጥን አይደግፍም። በኮምፒውተርዎ ላይ OpenRhoን ያዘምኑ።</string>
+    <string name="server_error_uploads_unsupported">ይህ አገልጋይ የፋይል አባሪዎችን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ።</string>
+    <string name="server_error_archiving_unsupported">ይህ አገልጋይ ማህደረ መቃኘትን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ።</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho በአካባቢዎ አውታረ መረብ ያሉ መሣሪያዎችን እንዲያገኝ አልተፈቀደለትም። በቅንብሮች ውስጥ ለOpenRho በአቅራቢያ ያሉ መሣሪያዎችን ፈቃድ ያብሩ፣ ከዚያ እንደገና ይሞክሩ።</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">የአገልጋዩን ዝርዝሮች መጫን አልተቻለም</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ይህ የማጣመሪያ ኮድ ጊዜው አልፏል ወይም አስቀድሞ ጥቅም ላይ ውሏል። `opencode pair --remote` እንደገና አሂድ።</string>
-    <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን አይደግፍም። በኮምፒውተርህ ላይ OpenRhoን አዘምን ወይም አገልጋዩን በእጅ አስገባ።</string>
+    <string name="server_error_pairing_expired">ይህ የማጣመሪያ ኮድ ጊዜው አልፏል ወይም አስቀድሞ ጥቅም ላይ ውሏል። በOpenRho ዴስክቶፕ ላይ (ቅንብሮች → ማጣመር) አዲስ ኮድ አውጣ።</string>
+    <string name="server_error_pairing_unsupported">ይህ አገልጋይ የማጣመሪያ አገናኞችን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ፣ ወይም አገልጋዩን በእጅ ያስገቡ።</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ URL አስገባ።</string>

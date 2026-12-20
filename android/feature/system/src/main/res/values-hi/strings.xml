@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho के लिए सहेज नहीं सके</string>
     <string name="system_share_continue_description">OpenRho में जारी रखें</string>
     <string name="system_share_no_server_title">पहले सर्वर से कनेक्ट करें</string>
-    <string name="system_share_no_server_message">OpenRho खोलकर अपने कंप्यूटर से कनेक्ट करें, फिर दोबारा शेयर करें।</string>
+    <string name="system_share_no_server_message">OpenRho खोलें और अपने सर्वर से कनेक्ट करें, फिर दोबारा शेयर करें।</string>
     <string name="system_share_send_later">बाद में भेजें</string>
     <string name="system_share_saved_continue">सहेज लिया। जारी रखने के लिए OpenRho खोलें</string>
     <string name="system_share_loading_description">शेयर किए गए आइटम लोड हो रहे हैं</string>

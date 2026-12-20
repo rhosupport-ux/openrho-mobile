@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">मेरो ध्यान चाहिँदा मात्र</string>
     <string name="settings_notifications_off_footer">सत्र सकिँदा, प्रश्न सोध्दा वा अनुमति चाहिँदा सूचना पाउनुहोस्।</string>
     <string name="settings_notifications_blocked_footer">Android सेटिङहरूमा OpenRho का लागि सूचनाहरू बन्द गरिएका छन्।</string>
-    <string name="settings_notifications_unsupported_footer">यो सर्भरले सूचनाहरू समर्थन गर्दैन। आफ्नो कम्प्युटरमा OpenRho अपडेट गर्नुहोस्।</string>
+    <string name="settings_notifications_unsupported_footer">यो सर्भरले सूचनाहरू समर्थन गर्दैन। आफ्नो सर्भरमा OpenRho अपडेट गर्नुहोस्।</string>
     <string name="settings_notifications_open_android_settings">Android सेटिङहरू खोल्नुहोस्</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">सर्भरहरू</string>
     <string name="settings_servers_edit_server">%1$s सम्पादन गर्नुहोस्…</string>
-    <string name="settings_servers_rename_message">यो नाम यही %1$s मा मात्र प्रयोग हुन्छ। कम्प्युटरको नाम प्रयोग गर्न खाली छोड्नुहोस्।</string>
+    <string name="settings_servers_rename_message">यो नाम %1$s मात्रले प्रयोग गर्छ। सर्भरकै नाम प्रयोग गर्न खाली छोड्नुहोस्।</string>
     <string name="settings_servers_remove_title">%1$s हटाउने?</string>
     <string name="settings_servers_remove_message">यसले यो %1$s मा बचत गरिएको ठेगाना र पासवर्ड हटाउँछ। सर्भरका सत्रहरूमा असर पर्दैन।</string>
     <string name="settings_servers_remove_server">सर्भर हटाउनुहोस्</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">टाँस्नुहोस्</string>
     <string name="settings_pairing_no_camera_title">क्यामेरा उपलब्ध छैन</string>
-    <string name="settings_pairing_no_camera_message">कम्प्युटरमा `opencode pair` ले देखाएको लिङ्क प्रतिलिपि गरेर यहाँ टाँस्नुहोस्।</string>
+    <string name="settings_pairing_no_camera_message">आफ्नो सर्भरमा OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट जोडी लिङ्क प्रतिलिपि गर्नुहोस्, त्यसपछि यहाँ टाँस्नुहोस्।</string>
     <string name="settings_pairing_camera_off_title">क्यामेराको अनुमति बन्द छ</string>
-    <string name="settings_pairing_camera_off_message">QR कोड स्क्यान गर्न सेटिङहरूमा क्यामेराको अनुमति दिनुहोस्, वा `opencode pair` ले देखाएको लिङ्क टाँस्नुहोस्।</string>
+    <string name="settings_pairing_camera_off_message">QR कोड स्क्यान गर्न सेटिङहरूमा क्यामेराको पहुँच अनुमति दिनुहोस्, वा OpenRho डेस्कटपबाट जोडी लिङ्क टाँस्नुहोस्।</string>
     <string name="settings_pairing_nothing_to_paste_title">टाँस्न केही छैन</string>
-    <string name="settings_pairing_nothing_to_paste_message">क्लिपबोर्डमा जोड्ने लिङ्क छैन। opencode pair ले देखाएको लिङ्क प्रतिलिपि गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="settings_pairing_nothing_to_paste_message">तपाईंको क्लिपबोर्डमा जोडी लिङ्क छैन। OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट प्रतिलिपि गर्नुहोस्, त्यसपछि फेरि प्रयास गर्नुहोस्।</string>
     <string name="settings_pairing_point_camera">क्यामेरा QR कोडतिर फर्काउनुहोस्</string>
     <string name="settings_pairing_paste_link">जोड्ने लिङ्क टाँस्नुहोस्</string>
-    <string name="settings_pairing_computer_hint">कम्प्युटरमा OpenRho को सेटिङहरू → जोड्दै खोल्नुहोस्, वा टर्मिनलमा %1$s चलाउनुहोस्।</string>
+    <string name="settings_pairing_computer_hint">तपाईंको सर्भरमा OpenRho डेस्कटपमा सेटिङहरू → जोड्दै खोल्नुहोस्, वा टर्मिनलमा rho pair चलाउनुहोस्।</string>
 </resources>

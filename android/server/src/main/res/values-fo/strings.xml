@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Fekk ikki samband við OpenRho-ambætaran</string>
     <string name="server_error_folder_gone">Mappan er burtur</string>
-    <string name="server_error_uploads_unsupported">Hesin ambætarin stuðlar ikki viðheftum fílum. Dagfør OpenRho á telduni.</string>
-    <string name="server_error_archiving_unsupported">Hesin ambætarin stuðlar ikki arkivering. Dagfør OpenRho á telduni.</string>
+    <string name="server_error_uploads_unsupported">Hesin ambætarin stuðlar ikki fíluviðheft. Dagfør OpenRho á tínum ambætara.</string>
+    <string name="server_error_archiving_unsupported">Hesin ambætarin stuðlar ikki arkivering. Dagfør OpenRho á tínum ambætara.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho hevur ikki loyvi at fáa samband við eindir á tínum lokalneti. Slá Eindir í nánd til fyri OpenRho í Innstillingum og royn aftur.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Kundi ikki lesa ambætaraupplýsingar inn</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Henda paringarkodan er útgingin ella longu brúkt. Koyr `opencode pair --remote` aftur.</string>
-    <string name="server_error_pairing_unsupported">Hesin ambætarin stuðlar ikki paringarleinkjum. Dagfør OpenRho á telduni, ella skriva ambætaran inn manuelt.</string>
+    <string name="server_error_pairing_expired">Hendan paringarkotan er útrunnin ella longu brúkt. Ger eina nýggja í OpenRho á skriviborðinum (Innstillingar → Parar).</string>
+    <string name="server_error_pairing_unsupported">Hesin ambætarin stuðlar ikki paringarleinkjur. Dagfør OpenRho á tínum ambætara, ella legg ambætaran til manuelt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriva eina gilda HTTP- ella HTTPS-URL til ambætaran.</string>

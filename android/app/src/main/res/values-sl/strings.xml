@@ -15,7 +15,7 @@
     <string name="app_servers_title">Strežniki</string>
     <string name="app_servers_back_description">Nazaj na %1$s</string>
     <string name="app_server_fallback_name">strežnik</string>
-    <string name="app_connection_intro_returning">Nadaljujte, kjer ste ostali, ali seznanite drug računalnik.</string>
+    <string name="app_connection_intro_returning">Nadaljujte, kjer ste ostali, ali seznanite drug strežnik.</string>
     <string name="app_connection_enter_manually">Ročno vnesi strežnik</string>
     <string name="app_connection_scan_pairing_code">Skeniraj kodo za seznanjanje</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Vaša prijava v RHOBEAR se je končala. Za ogled strežnikov se prijavite znova.</string>
     <string name="app_account_expired">Prijava je trajala predolgo in je potekla. Poskusite znova.</string>
     <string name="app_account_failed">Prijava ni bila dokončana (%1$s). Poskusite znova.</string>
-    <string name="app_pairing_invalid_code">To ni koda za seznanjanje OpenRho. V računalniku zaženite opencode pair --remote, nato skenirajte prikazano QR kodo ali prilepite izpisano povezavo.</string>
+    <string name="app_pairing_invalid_code">To ni koda za seznanjanje OpenRho. V namizni aplikaciji OpenRho na svojem strežniku odprite Nastavitve → Seznanjanje, nato skenirajte kodo QR ali kopirajte povezavo.</string>
     <string name="app_pairing_unusable_address">Naslova »%1$s« iz te kode za seznanjanje ni mogoče uporabiti, ker %2$s.</string>
-    <string name="app_pairing_loopback">Ta strežnik posluša le na lokalnem gostitelju, zato naprava %1$s ne more dostopati do njega. V računalniku raje zaženite opencode pair --remote, ki deluje iz katerega koli omrežja.</string>
+    <string name="app_pairing_loopback">Ta strežnik posluša samo na localhost, zato ga ta %1$s ne more doseči. Namesto tega v namizni aplikaciji OpenRho izberite Nastavitve → Seznanjanje in od tam izvedite seznanjanje, kar deluje iz katerega koli omrežja.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Strežnik, v katerega ste delili vsebino, ni več shranjen v tej napravi. Znova se povežite z njim in ponovite deljenje.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">nazadnje uporabljen</string>
-    <string name="app_server_form_hint_new">Za seznanjanje prilepite povezavo, ki jo izpiše `opencode pair --remote`, ali uporabite naslov in geslo strežnika OpenRho. Uporabniško ime je običajno opencode.</string>
+    <string name="app_server_form_hint_new">Prilepite povezavo za seznanjanje iz Nastavitve → Seznanjanje v namizni aplikaciji OpenRho ali uporabite naslov in geslo, s katerima deluje vaš strežnik OpenRho. Uporabniško ime je običajno opencode.</string>
     <string name="app_server_form_hint_edit_paired">Spremembe se shranijo, ko se vzpostavi povezava s tem strežnikom. Strežnik je bil seznanjen, zato je njegovo geslo žeton seje; namesto spreminjanja gesla skenirajte novo kodo za seznanjanje.</string>
     <string name="app_server_form_hint_edit">Spremembe se shranijo, ko se vzpostavi povezava s tem strežnikom.</string>
 </resources>

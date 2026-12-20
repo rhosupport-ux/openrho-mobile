@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Kundi ikki goyma til OpenRho</string>
     <string name="system_share_continue_description">Halt fram í OpenRho</string>
     <string name="system_share_no_server_title">Fá fyrst samband við ein ambætara</string>
-    <string name="system_share_no_server_message">Opna OpenRho og fá samband við telduna, og deil so aftur.</string>
+    <string name="system_share_no_server_message">Opna OpenRho og set samband við tín ambætara, og deil so aftur.</string>
     <string name="system_share_send_later">Send seinni</string>
     <string name="system_share_saved_continue">Goymt. Opna OpenRho fyri at halda fram</string>
     <string name="system_share_loading_description">Heintar deildar lutir</string>

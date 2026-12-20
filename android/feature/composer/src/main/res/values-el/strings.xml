@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Ελέγξτε την ορθογραφία ή δοκιμάστε νέα αναζήτηση.</string>
     <string name="composer_model_load_failed_title">Αδυναμία φόρτωσης μοντέλων</string>
     <string name="composer_model_empty_title">Δεν υπάρχουν μοντέλα</string>
-    <string name="composer_model_empty_message">Συνδέστε έναν πάροχο στο OpenRho στον υπολογιστή σας και δοκιμάστε ξανά.</string>
+    <string name="composer_model_empty_message">Συνδέστε έναν πάροχο στο OpenRho στον διακομιστή σας και μετά δοκιμάστε ξανά.</string>
     <string name="composer_model_unfavorite">Αφαίρεση από τα αγαπημένα</string>
     <string name="composer_model_favorite">Προσθήκη στα αγαπημένα</string>
     <string name="composer_model_choose_description">Επιλογή μοντέλου</string>

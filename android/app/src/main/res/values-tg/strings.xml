@@ -15,7 +15,7 @@
     <string name="app_servers_title">Серверҳо</string>
     <string name="app_servers_back_description">Бозгашт ба %1$s</string>
     <string name="app_server_fallback_name">сервер</string>
-    <string name="app_connection_intro_returning">Аз ҷои қатъшуда идома диҳед ё компютери дигарро ҷуфт кунед.</string>
+    <string name="app_connection_intro_returning">Аз ҷое, ки гузоштаед, идома диҳед, ё сервери дигарро ҷуфт кунед.</string>
     <string name="app_connection_enter_manually">Серверро дастӣ ворид кунед</string>
     <string name="app_connection_scan_pairing_code">Рамзи ҷуфткуниро скан кунед</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Воридшавии шумо ба RHOBEAR анҷом ёфт. Барои дидани серверҳо аз нав ворид шавед.</string>
     <string name="app_account_expired">Ин воридшавӣ хеле тӯл кашид ва муҳлаш гузашт. Аз нав кӯшиш кунед.</string>
     <string name="app_account_failed">Воридшавӣ пурра нашуд (%1$s). Аз нав кӯшиш кунед.</string>
-    <string name="app_pairing_invalid_code">Ин рамзи ҷуфткунии OpenRho нест. Дар компютери худ opencode pair --remote-ро иҷро кунед, сипас рамзи QR-и онро скан кунед ё истиноди нишон додаашро часбонед.</string>
+    <string name="app_pairing_invalid_code">Ин коди ҷуфткунии OpenRho нест. Дар OpenRho Десктоп дар сервери шумо, Танзимотҳо → Ҷуфткуниро кушоед, баъд QR-коди онро скан кунед ё пайванди онро нусхабардорӣ кунед.</string>
     <string name="app_pairing_unusable_address">Истифодаи «%1$s» аз ин рамзи ҷуфткунӣ нашуд: он %2$s.</string>
-    <string name="app_pairing_loopback">Он сервер танҳо дар localhost пайваст қабул мекунад, бинобар ин ин %1$s ба он пайваст шуда наметавонад. Ба ҷояш дар компютери худ opencode pair --remote-ро иҷро кунед — он аз ҳар шабака кор мекунад.</string>
+    <string name="app_pairing_loopback">Он сервер танҳо дар localhost кор мекунад, барои ҳамин ин %1$s ба он дастрасӣ надорад. Ба ҷои он дар OpenRho Десктоп тавассути Танзимотҳо → Ҷуфткунӣ ҷуфт кунед — ин аз ҳар шабакае кор мекунад.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сервере, ки ба он мавод фиристодед, дигар дар ин дастгоҳ захира нест. Ба он аз нав пайваст шавед ва маводро дубора фиристед.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">бори охир истифода шуд</string>
-    <string name="app_server_form_hint_new">Барои ҷуфткунӣ истинодеро, ки `opencode pair --remote` нишон медиҳад, часбонед ё суроға ва пароли сервери OpenRho-и худро истифода баред. Номи корбар одатан opencode аст.</string>
+    <string name="app_server_form_hint_new">Пайванди ҷуфткуниро аз Танзимотҳо → Ҷуфткунӣ дар OpenRho Десктоп часбонед, ё суроға ва рамзи сервери OpenRho-и худро истифода баред. Номи корбар одатан opencode аст.</string>
     <string name="app_server_form_hint_edit_paired">Тағйирот пас аз пайваст шудани ин сервер захира мешаванд. Ин сервер ҷуфт шудааст ва паролаш токени сессия аст; ба ҷойи иваз кардани он рамзи нави ҷуфткуниро скан кунед.</string>
     <string name="app_server_form_hint_edit">Тағйирот пас аз пайваст шудани ин сервер захира мешаванд.</string>
 </resources>

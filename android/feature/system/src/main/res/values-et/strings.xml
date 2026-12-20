@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho\'i jaoks salvestamine ebaõnnestus</string>
     <string name="system_share_continue_description">Jätka OpenRho\'is</string>
     <string name="system_share_no_server_title">Ühenda esmalt serveriga</string>
-    <string name="system_share_no_server_message">Ava OpenRho ja ühenda oma arvutiga, seejärel jaga uuesti.</string>
+    <string name="system_share_no_server_message">Ava OpenRho ja ühendu oma serveriga, seejärel jaga uuesti.</string>
     <string name="system_share_send_later">Saada hiljem</string>
     <string name="system_share_saved_continue">Salvestatud. Jätkamiseks ava OpenRho</string>
     <string name="system_share_loading_description">Jagatud üksuste laadimine</string>

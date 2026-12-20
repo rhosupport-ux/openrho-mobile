@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho sunucusuna ulaşılamadı</string>
     <string name="server_error_folder_gone">Klasör artık mevcut değil</string>
-    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Bilgisayarınızdaki OpenRho\'u güncelleyin.</string>
-    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Bilgisayarınızdaki OpenRho\'u güncelleyin.</string>
+    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
+    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho\'un yerel ağınızdaki cihazlara erişim izni yok. Ayarlar\'da OpenRho için Yakındaki cihazlar iznini açıp tekrar deneyin.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Sunucu ayrıntıları yüklenemedi</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu veya kod zaten kullanıldı. `opencode pair --remote` komutunu yeniden çalıştırın.</string>
-    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Bilgisayarınızdaki OpenRho\'u güncelleyin veya sunucuyu elle girin.</string>
+    <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu ya da zaten kullanıldı. OpenRho masaüstünde yenisini oluşturun (Ayarlar → Eşleştiriliyor).</string>
+    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin ya da sunucuyu elle girin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Geçerli bir HTTP veya HTTPS sunucu URL\'si girin.</string>

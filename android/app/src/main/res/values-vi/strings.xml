@@ -15,7 +15,7 @@
     <string name="app_servers_title">Máy chủ</string>
     <string name="app_servers_back_description">Quay lại %1$s</string>
     <string name="app_server_fallback_name">máy chủ</string>
-    <string name="app_connection_intro_returning">Tiếp tục từ chỗ đã dừng hoặc ghép cặp với máy tính khác.</string>
+    <string name="app_connection_intro_returning">Tiếp tục từ chỗ bạn dừng, hoặc ghép cặp máy chủ khác.</string>
     <string name="app_connection_enter_manually">Nhập máy chủ thủ công</string>
     <string name="app_connection_scan_pairing_code">Quét mã ghép cặp</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Phiên đăng nhập RHOBEAR của bạn đã kết thúc. Đăng nhập lại để xem máy chủ của bạn.</string>
     <string name="app_account_expired">Đăng nhập mất quá lâu và đã hết hạn. Thử lại.</string>
     <string name="app_account_failed">Đăng nhập chưa hoàn tất (%1$s). Thử lại.</string>
-    <string name="app_pairing_invalid_code">Đó không phải mã ghép cặp OpenRho. Chạy opencode pair --remote trên máy tính, rồi quét mã QR hoặc dán liên kết được in ra.</string>
+    <string name="app_pairing_invalid_code">Đó không phải là mã ghép cặp OpenRho. Trong OpenRho desktop trên máy chủ của bạn, mở Cài đặt → Ghép cặp, rồi quét mã QR hoặc sao chép liên kết của nó.</string>
     <string name="app_pairing_unusable_address">Không thể dùng “%1$s” từ mã ghép cặp này vì địa chỉ này %2$s.</string>
-    <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost nên %1$s này không thể kết nối. Hãy chạy opencode pair --remote trên máy tính để kết nối từ bất kỳ mạng nào.</string>
+    <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost, nên %1$s này không thể truy cập được. Thay vào đó, hãy ghép cặp từ Cài đặt → Ghép cặp trong OpenRho desktop, cách này hoạt động trên mọi mạng.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Máy chủ bạn đã chia sẻ đến không còn được lưu trên thiết bị này. Hãy kết nối lại rồi chia sẻ lần nữa.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">dùng lần cuối</string>
-    <string name="app_server_form_hint_new">Dán liên kết do `opencode pair --remote` in ra để ghép cặp, hoặc dùng địa chỉ và mật khẩu của máy chủ OpenRho. Tên người dùng thường là opencode.</string>
+    <string name="app_server_form_hint_new">Dán liên kết ghép cặp từ Cài đặt → Ghép cặp trong OpenRho desktop, hoặc dùng địa chỉ và mật khẩu mà máy chủ OpenRho của bạn đang chạy với. Tên người dùng thường là opencode.</string>
     <string name="app_server_form_hint_edit_paired">Thay đổi sẽ được lưu khi kết nối với máy chủ này. Máy chủ đã được ghép cặp nên mật khẩu là mã thông báo phiên; hãy quét mã ghép cặp mới thay vì đổi mật khẩu.</string>
     <string name="app_server_form_hint_edit">Thay đổi sẽ được lưu khi kết nối với máy chủ này.</string>
 </resources>

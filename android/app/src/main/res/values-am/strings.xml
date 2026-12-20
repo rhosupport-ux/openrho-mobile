@@ -15,7 +15,7 @@
     <string name="app_servers_title">አገልጋዮች</string>
     <string name="app_servers_back_description">ወደ %1$s ተመለስ</string>
     <string name="app_server_fallback_name">አገልጋይ</string>
-    <string name="app_connection_intro_returning">ካቆሙበት ይቀጥሉ፣ ወይም ሌላ ኮምፒውተር ያጣምሩ።</string>
+    <string name="app_connection_intro_returning">ካቆምክበት ቀጥል፣ ወይም ሌላ አገልጋይ አጣምር።</string>
     <string name="app_connection_enter_manually">አገልጋይ በእጅ አስገባ</string>
     <string name="app_connection_scan_pairing_code">የማጣመሪያ ኮድ ቃኝ</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">የRHOBEAR መግባትዎ ተጠናቋል። አገልጋዮችዎን ለማየት እንደገና ይግቡ።</string>
     <string name="app_account_expired">ያ መግባት ቆይቶ ጊዜው አልፏል። እንደገና ይሞክሩ።</string>
     <string name="app_account_failed">መግባት አልተጠናቀቀም (%1$s)። እንደገና ይሞክሩ።</string>
-    <string name="app_pairing_invalid_code">ይህ የOpenRho ማጣመሪያ ኮድ አይደለም። በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፣ ከዚያ የQR ኮዱን ይቃኙ ወይም የሚያሳየውን አገናኝ ይለጥፉ።</string>
+    <string name="app_pairing_invalid_code">ያ የOpenRho ማጣመሪያ ኮድ አይደለም። በአገልጋይህ ላይ ባለው OpenRho ዴስክቶፕ ውስጥ ቅንብሮች → ማጣመር ክፈት፣ ከዚያ QR ኮዱን ቃኝ ወይም አገናኙን ኮፒ አድርግ።</string>
     <string name="app_pairing_unusable_address">ከዚህ የማጣመሪያ ኮድ “%1$s”ን መጠቀም አልተቻለም፦ %2$s።</string>
-    <string name="app_pairing_loopback">ይህ አገልጋይ በlocalhost ብቻ ስለሚያዳምጥ፣ ይህ %1$s ሊደርስበት አይችልም። በምትኩ በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፤ ይህ ከማንኛውም አውታረ መረብ ይሠራል።</string>
+    <string name="app_pairing_loopback">ያ አገልጋይ በlocalhost ላይ ብቻ ስለሚያዳምጥ ይህ %1$s ሊደርስበት አይችልም። በምትክ በOpenRho ዴስክቶፕ ውስጥ ቅንብሮች → ማጣመር ከፍተህ አጣምር፤ ይህ ከማንኛውም አውታረ መረብ ይሰራል።</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ያጋሩለት አገልጋይ ከእንግዲህ በዚህ መሣሪያ ላይ አልተቀመጠም። እንደገና ያገናኙት፣ ከዚያ እንደገና ያጋሩ።</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ለመጨረሻ ጊዜ የተጠቀሙበት</string>
-    <string name="app_server_form_hint_new">ለማጣመር `opencode pair --remote` የሚያሳየውን አገናኝ ይለጥፉ፣ ወይም የOpenRho አገልጋይዎን አድራሻ እና የይለፍ ቃል ይጠቀሙ። የተጠቃሚ ስሙ ብዙውን ጊዜ opencode ነው።</string>
+    <string name="app_server_form_hint_new">በOpenRho ዴስክቶፕ ውስጥ ቅንብሮች → ማጣመር ያለውን የማጣመሪያ አገናኝ ለጥፍ፣ ወይም OpenRho አገልጋይህ የሚሰራባቸውን አድራሻና የይለፍ ቃል ተጠቀም። የተጠቃሚ ስሙ በተለምዶ opencode ነው።</string>
     <string name="app_server_form_hint_edit_paired">ይህ አገልጋይ ሲገናኝ ለውጦቹ ይቀመጣሉ። ይህ አገልጋይ በማጣመር ስለተገናኘ፣ የይለፍ ቃሉ የክፍለ ጊዜ ቶከን ነው፤ ከመቀየር ይልቅ አዲስ የማጣመሪያ ኮድ ይቃኙ።</string>
     <string name="app_server_form_hint_edit">ይህ አገልጋይ ሲገናኝ ለውጦቹ ይቀመጣሉ።</string>
 </resources>

@@ -242,11 +242,6 @@ struct ResonanceScanPage: View {
     guard screen.camera == .unavailable else {
       return AttributedString("Allow camera access in Settings to scan a pairing code, or paste the link instead.")
     }
-    var text = AttributedString("Copy the link that ")
-    var command = AttributedString("opencode pair --remote")
-    command.inlinePresentationIntent = .code
-    text.append(command)
-    text.append(AttributedString(" prints on your server, then paste it here."))
-    return text
+    return AttributedString("Copy the pairing link from Settings → Pairing in OpenRho desktop on your server, then paste it here.")
   }
 }

@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Проверете правописа или опитайте друго търсене.</string>
     <string name="composer_model_load_failed_title">Неуспешно зареждане на моделите</string>
     <string name="composer_model_empty_title">Няма модели</string>
-    <string name="composer_model_empty_message">Свържете доставчик в OpenRho на компютъра си и опитайте отново.</string>
+    <string name="composer_model_empty_message">Свържете доставчик в OpenRho на вашия сървър, след което опитайте отново.</string>
     <string name="composer_model_unfavorite">Премахване от любими</string>
     <string name="composer_model_favorite">Добавяне в любими</string>
     <string name="composer_model_choose_description">Изберете модел</string>

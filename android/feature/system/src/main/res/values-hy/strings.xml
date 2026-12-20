@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Չհաջողվեց պահել OpenRho-ի համար</string>
     <string name="system_share_continue_description">Շարունակել OpenRho-ում</string>
     <string name="system_share_no_server_title">Նախ կապվեք սերվերին</string>
-    <string name="system_share_no_server_message">Բացեք OpenRho-ը և կապվեք ձեր համակարգչին, ապա կրկին կիսվեք։</string>
+    <string name="system_share_no_server_message">Բացեք OpenRho-ը, կապվեք ձեր սերվերի հետ և նորից կիսվեք։</string>
     <string name="system_share_send_later">Ուղարկել ավելի ուշ</string>
     <string name="system_share_saved_continue">Պահված է։ Բացեք OpenRho-ը՝ շարունակելու համար</string>
     <string name="system_share_loading_description">Կիսված տարրերը բեռնվում են</string>

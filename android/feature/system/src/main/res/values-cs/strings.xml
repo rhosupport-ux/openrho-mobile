@@ -202,7 +202,7 @@
     <string name="system_share_save_failed_title">Nepodařilo se uložit pro OpenRho</string>
     <string name="system_share_continue_description">Pokračujte v OpenRho</string>
     <string name="system_share_no_server_title">Nejprve se připojte k serveru</string>
-    <string name="system_share_no_server_message">Otevřete OpenRho, připojte se k počítači a zkuste sdílení znovu.</string>
+    <string name="system_share_no_server_message">Otevřete OpenRho a připojte se k vašemu serveru, pak sdílejte znovu.</string>
     <string name="system_share_send_later">Odeslat později</string>
     <string name="system_share_saved_continue">Uloženo. Pokračujte otevřením OpenRho</string>
     <string name="system_share_loading_description">Načítání sdílených položek</string>

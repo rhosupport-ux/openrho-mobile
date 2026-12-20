@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">শুধু আমাকে প্রয়োজন হলে</string>
     <string name="settings_notifications_off_footer">কোনো সেশন শেষ হলে, প্রশ্ন করলে বা অনুমতির প্রয়োজন হলে বিজ্ঞপ্তি পান।</string>
     <string name="settings_notifications_blocked_footer">Android সেটিংসে OpenRho-এর জন্য বিজ্ঞপ্তি বন্ধ করা আছে।</string>
-    <string name="settings_notifications_unsupported_footer">এই সার্ভার বিজ্ঞপ্তি সমর্থন করে না। আপনার কম্পিউটারে OpenRho আপডেট করুন।</string>
+    <string name="settings_notifications_unsupported_footer">এই সার্ভারটি বিজ্ঞপ্তি সমর্থন করে না। আপনার সার্ভারে OpenRho আপডেট করুন।</string>
     <string name="settings_notifications_open_android_settings">Android সেটিংস খুলুন</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">সার্ভার</string>
     <string name="settings_servers_edit_server">%1$s সম্পাদনা করুন…</string>
-    <string name="settings_servers_rename_message">নামটি শুধু এই %1$s-এ ব্যবহৃত হবে। কম্পিউটারের নাম ব্যবহার করতে ফাঁকা রাখুন।</string>
+    <string name="settings_servers_rename_message">এই নামটি শুধু এই %1$s-এ ব্যবহার করা হয়। সার্ভারের নিজের নাম ব্যবহার করতে এটি খালি রাখুন।</string>
     <string name="settings_servers_remove_title">%1$s সরাবেন?</string>
     <string name="settings_servers_remove_message">এতে এই %1$s থেকে ঠিকানা ও পাসওয়ার্ড মুছে যাবে। সার্ভারের সেশন অপরিবর্তিত থাকবে।</string>
     <string name="settings_servers_remove_server">সার্ভার সরান</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">পেস্ট করুন</string>
     <string name="settings_pairing_no_camera_title">কোনো ক্যামেরা নেই</string>
-    <string name="settings_pairing_no_camera_message">কম্পিউটারে `opencode pair` চালালে যে লিঙ্ক দেখায়, সেটি কপি করে এখানে পেস্ট করুন।</string>
+    <string name="settings_pairing_no_camera_message">আপনার সার্ভারের OpenRho ডেস্কটপে সেটিংস → পেয়ারিং থেকে পেয়ারিং লিঙ্ক কপি করুন, তারপর এখানে পেস্ট করুন।</string>
     <string name="settings_pairing_camera_off_title">ক্যামেরার অনুমতি বন্ধ</string>
-    <string name="settings_pairing_camera_off_message">QR কোড স্ক্যান করতে সেটিংসে ক্যামেরার অনুমতি দিন, অথবা `opencode pair` চালালে যে লিঙ্ক দেখায়, সেটি পেস্ট করুন।</string>
+    <string name="settings_pairing_camera_off_message">QR কোড স্ক্যান করতে সেটিংসে ক্যামেরা ব্যবহারের অনুমতি দিন, অথবা OpenRho ডেস্কটপ থেকে পেয়ারিং লিঙ্ক পেস্ট করুন।</string>
     <string name="settings_pairing_nothing_to_paste_title">পেস্ট করার কিছু নেই</string>
-    <string name="settings_pairing_nothing_to_paste_message">ক্লিপবোর্ডে কোনো পেয়ারিং লিঙ্ক নেই। opencode pair চালালে যে লিঙ্ক দেখায়, সেটি কপি করে আবার চেষ্টা করুন।</string>
+    <string name="settings_pairing_nothing_to_paste_message">আপনার ক্লিপবোর্ডে পেয়ারিং লিঙ্ক নেই। OpenRho ডেস্কটপের সেটিংস → পেয়ারিং থেকে এটি কপি করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="settings_pairing_point_camera">ক্যামেরা QR কোডের দিকে ধরুন</string>
     <string name="settings_pairing_paste_link">পেয়ারিং লিঙ্ক পেস্ট করুন</string>
-    <string name="settings_pairing_computer_hint">কম্পিউটারে OpenRho-এর সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে %1$s চালান।</string>
+    <string name="settings_pairing_computer_hint">আপনার সার্ভারে, OpenRho ডেস্কটপে সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে rho pair চালান।</string>
 </resources>

@@ -70,8 +70,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nije moguće pristupiti poslužitelju OpenRho</string>
     <string name="server_error_folder_gone">Mapa više ne postoji</string>
-    <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava privitke. Ažurirajte OpenRho na računalu.</string>
-    <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažurirajte OpenRho na svom računalu.</string>
+    <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava datotečne privitke. Ažuriraj OpenRho na svom poslužitelju.</string>
+    <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažuriraj OpenRho na svom poslužitelju.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nema dopuštenje za pristup uređajima na lokalnoj mreži. U postavkama uključite dopuštenje Uređaji u blizini za OpenRho pa pokušajte ponovno.</string>
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">Nije moguće učitati pojedinosti o poslužitelju</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Ponovno pokrenite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ovaj poslužitelj ne podržava veze za uparivanje. Ažurirajte OpenRho na računalu ili ručno unesite poslužitelj.</string>
+    <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Napravite novi u OpenRho desktopu (Postavke → Uparivanje).</string>
+    <string name="server_error_pairing_unsupported">Ovaj poslužitelj ne podržava poveznice za uparivanje. Ažuriraj OpenRho na svom poslužitelju ili ručno unesi poslužitelj.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesite valjani HTTP ili HTTPS URL poslužitelja.</string>

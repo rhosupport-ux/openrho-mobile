@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Kunde inte spara för OpenRho</string>
     <string name="system_share_continue_description">Fortsätt i OpenRho</string>
     <string name="system_share_no_server_title">Anslut till en server först</string>
-    <string name="system_share_no_server_message">Öppna OpenRho och anslut till din dator. Försök sedan dela igen.</string>
+    <string name="system_share_no_server_message">Öppna OpenRho och anslut till din server, dela sedan igen.</string>
     <string name="system_share_send_later">Skicka senare</string>
     <string name="system_share_saved_continue">Sparat. Öppna OpenRho för att fortsätta</string>
     <string name="system_share_loading_description">Laddar delade objekt</string>

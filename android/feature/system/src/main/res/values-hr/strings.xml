@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">Spremanje za OpenRho nije uspjelo</string>
     <string name="system_share_continue_description">Nastavi u aplikaciji OpenRho</string>
     <string name="system_share_no_server_title">Prvo se poveži s poslužiteljem</string>
-    <string name="system_share_no_server_message">Otvori OpenRho i poveži se sa svojim računalom, zatim ponovno podijeli.</string>
+    <string name="system_share_no_server_message">Otvorite OpenRho i povežite se s vašim poslužiteljem, a zatim podijelite ponovno.</string>
     <string name="system_share_send_later">Pošalji kasnije</string>
     <string name="system_share_saved_continue">Spremljeno. Otvori OpenRho za nastavak</string>
     <string name="system_share_loading_description">Učitavanje podijeljenih stavki</string>

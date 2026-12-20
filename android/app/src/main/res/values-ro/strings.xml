@@ -15,7 +15,7 @@
     <string name="app_servers_title">Servere</string>
     <string name="app_servers_back_description">Înapoi la %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Continuă de unde ai rămas sau asociază alt computer.</string>
+    <string name="app_connection_intro_returning">Continuă de unde ai rămas sau asociază alt server.</string>
     <string name="app_connection_enter_manually">Introdu un server manual</string>
     <string name="app_connection_scan_pairing_code">Scanează codul de asociere</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Autentificarea în RHOBEAR s-a încheiat. Autentifică-te din nou ca să vezi serverele.</string>
     <string name="app_account_expired">Autentificarea a durat prea mult și a expirat. Încearcă din nou.</string>
     <string name="app_account_failed">Autentificarea nu s-a finalizat (%1$s). Încearcă din nou.</string>
-    <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere OpenRho. Rulează opencode pair --remote pe computer, apoi scanează codul QR sau lipește linkul afișat.</string>
+    <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere OpenRho. În OpenRho desktop pe serverul tău, deschide Settings → Pairing, apoi scanează codul QR sau copiază linkul.</string>
     <string name="app_pairing_unusable_address">Nu s-a putut folosi adresa „%1$s” din acest cod de asociere: %2$s.</string>
-    <string name="app_pairing_loopback">Serverul acceptă conexiuni doar pe localhost, deci acest %1$s nu îl poate accesa. Rulează în schimb opencode pair --remote pe computer, pentru a te conecta din orice rețea.</string>
+    <string name="app_pairing_loopback">Acest server ascultă doar pe localhost, așa că nu te poți conecta la el de pe %1$s. Asociază în schimb din Settings → Pairing în OpenRho desktop, care funcționează din orice rețea.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serverul către care ai distribuit nu mai este salvat pe acest dispozitiv. Conectează-te din nou la el, apoi distribuie din nou.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">folosit ultima dată</string>
-    <string name="app_server_form_hint_new">Pentru asociere, lipește linkul afișat de `opencode pair --remote` sau folosește adresa și parola serverului OpenRho. Numele de utilizator este de obicei opencode.</string>
+    <string name="app_server_form_hint_new">Lipește aici linkul de asociere din Settings → Pairing în OpenRho desktop sau folosește adresa și parola cu care rulează serverul tău OpenRho. Numele de utilizator este de obicei opencode.</string>
     <string name="app_server_form_hint_edit_paired">Modificările se salvează când serverul se conectează. Acest server a fost asociat, deci parola sa este un token de sesiune; scanează un cod de asociere nou în loc să o schimbi.</string>
     <string name="app_server_form_hint_edit">Modificările se salvează când serverul se conectează.</string>
 </resources>

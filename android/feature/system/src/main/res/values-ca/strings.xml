@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">No s\'ha pogut desar per a OpenRho</string>
     <string name="system_share_continue_description">Continua a OpenRho</string>
     <string name="system_share_no_server_title">Connecta primer a un servidor</string>
-    <string name="system_share_no_server_message">Obre OpenRho i connecta amb el teu ordinador. Després, torna a compartir.</string>
+    <string name="system_share_no_server_message">Obre OpenRho, connecta\'t al teu servidor i torna a compartir.</string>
     <string name="system_share_send_later">Envia més tard</string>
     <string name="system_share_saved_continue">Desat. Obre OpenRho per continuar</string>
     <string name="system_share_loading_description">S\'estan carregant els elements compartits</string>

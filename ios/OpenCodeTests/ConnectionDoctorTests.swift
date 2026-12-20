@@ -67,7 +67,7 @@ struct ConnectionDoctorTests {
       isActiveTest: false
     )
     #expect(cellular.cause == .cellularVsLAN)
-    #expect(cellular.suggestedCommand == "opencode pair --remote")
+    #expect(cellular.suggestedCommand == nil, "OpenRho has no CLI release yet: pairing goes through OpenRho desktop")
     #expect(cellular.checks.last?.detail == "Not reachable over cellular")
 
     let subnet = ConnectionDoctorEngine.classify(

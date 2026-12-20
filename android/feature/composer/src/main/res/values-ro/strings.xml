@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Verifică ortografia sau încearcă altă căutare.</string>
     <string name="composer_model_load_failed_title">Nu s-au putut încărca modelele</string>
     <string name="composer_model_empty_title">Niciun model</string>
-    <string name="composer_model_empty_message">Conectează un furnizor în OpenRho pe computer, apoi încearcă din nou.</string>
+    <string name="composer_model_empty_message">Conectează un furnizor în OpenRho pe serverul tău, apoi încearcă din nou.</string>
     <string name="composer_model_unfavorite">Elimină din favorite</string>
     <string name="composer_model_favorite">Adaugă la favorite</string>
     <string name="composer_model_choose_description">Alege modelul</string>

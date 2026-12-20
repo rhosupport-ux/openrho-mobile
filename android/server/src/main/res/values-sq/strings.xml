@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nuk u arrit dot serveri OpenRho</string>
     <string name="server_error_folder_gone">Dosja nuk ekziston më</string>
-    <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitjen e skedarëve. Përditëso OpenRho në kompjuter.</string>
-    <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenRho në kompjuterin tënd.</string>
+    <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitje skedarësh. Përditëso OpenRho në serverin tënd.</string>
+    <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenRho në serverin tënd.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nuk ka leje të lidhet me pajisjet në rrjetin lokal. Aktivizo Pajisjet në afërsi për OpenRho te Cilësimet, pastaj provo sërish.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Nuk u ngarkuan dot detajet e serverit</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ky kod çiftimi ka skaduar ose është përdorur tashmë. Ekzekuto sërish `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ky server nuk mbështet lidhje çiftimi. Përditëso OpenRho në kompjuter ose shto serverin manualisht.</string>
+    <string name="server_error_pairing_expired">Ky kod çiftimi ka skaduar ose është përdorur tashmë. Krijo një kod të ri në OpenRho Desktop (Cilësimet → Çiftimi).</string>
+    <string name="server_error_pairing_unsupported">Ky server nuk mbështet lidhje çiftimi. Përditëso OpenRho në serverin tënd ose shtoje serverin manualisht.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Fut një URL të vlefshme HTTP ose HTTPS të serverit.</string>

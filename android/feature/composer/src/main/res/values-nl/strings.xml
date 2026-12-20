@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Controleer de spelling of zoek iets anders.</string>
     <string name="composer_model_load_failed_title">Modellen laden mislukt</string>
     <string name="composer_model_empty_title">Geen modellen</string>
-    <string name="composer_model_empty_message">Verbind een aanbieder in OpenRho op je computer en probeer het opnieuw.</string>
+    <string name="composer_model_empty_message">Verbind een aanbieder in OpenRho op je server en probeer het daarna opnieuw.</string>
     <string name="composer_model_unfavorite">Favoriet verwijderen</string>
     <string name="composer_model_favorite">Favoriet maken</string>
     <string name="composer_model_choose_description">Model kiezen</string>

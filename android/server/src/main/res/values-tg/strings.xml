@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Ба сервери OpenRho пайваст шудан нашуд</string>
     <string name="server_error_folder_gone">Папка дигар вуҷуд надорад</string>
-    <string name="server_error_uploads_unsupported">Ин сервер замимаи файлҳоро дастгирӣ намекунад. OpenRho-ро дар компютератон навсозӣ кунед.</string>
-    <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenRho-ро дар компютери худ навсозӣ кунед.</string>
+    <string name="server_error_uploads_unsupported">Ин сервер замимаҳои файлро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед.</string>
+    <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho барои дастрасӣ ба дастгоҳҳои шабакаи маҳаллии шумо иҷозат надорад. Дар танзимотҳо «Дастгоҳҳои наздик»-ро барои OpenRho фаъол кунед ва аз нав кӯшиш кунед.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Бор кардани тафсилоти сервер нашуд</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Муҳлати ин рамзи ҷуфткунӣ гузаштааст ё он аллакай истифода шудааст. `opencode pair --remote`-ро аз нав иҷро кунед.</string>
-    <string name="server_error_pairing_unsupported">Ин сервер истинодҳои ҷуфткуниро дастгирӣ намекунад. OpenRho-ро дар компютери худ навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
+    <string name="server_error_pairing_expired">Ин рамзи ҷуфткунӣ муҳлаташ гузаштааст ё аллакай истифода шудааст. Дар OpenRho-и десктоп рамзи нав созед (Танзимотҳо → Ҷуфткунӣ).</string>
+    <string name="server_error_pairing_unsupported">Ин сервер пайвандҳои ҷуфткуниро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед, ё серверро дастӣ ворид кунед.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">URL-и дурусти HTTP ё HTTPS-и серверро ворид кунед.</string>

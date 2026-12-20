@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">OpenRho གི་དོན་ལུ་བསྲུང་མ་ཚུགས།</string>
     <string name="system_share_continue_description">OpenRho ནང་འཕྲོ་མཐུད།</string>
     <string name="system_share_no_server_title">ཧེ་མ་སར་བར་ལུ་མཐུད།</string>
-    <string name="system_share_no_server_message">OpenRho ཁ་ཕྱེ་སྟེ་ཁྱོད་ཀྱི་གློག་རིག་ལུ་མཐུད། དེ་ལས་ལོག་བགོ་བཤའ་རྐྱབས།</string>
+    <string name="system_share_no_server_message">OpenRho ཁ་ཕྱེ་སྟེ ཁྱོད་ཀྱི་སར་བར་དང་མཐུད་ དེ་ལས་ཡང་བསྐྱར་བགོ་བཤའ་རྐྱབས།</string>
     <string name="system_share_send_later">ཤུལ་ལས་གཏང་།</string>
     <string name="system_share_saved_continue">བསྲུངས་ཡོདཔ། འཕྲོ་མཐུད་ནི་ལུ་ OpenRho ཁ་ཕྱེ།</string>
     <string name="system_share_loading_description">བགོ་བཤའ་རྐྱབ་མི་ཅ་ལ་ཚུ་མངོན་གསལ་འབད་དོ།</string>

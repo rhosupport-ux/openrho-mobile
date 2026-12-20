@@ -202,7 +202,7 @@
     <string name="system_share_save_failed_title">Nepavyko išsaugoti OpenRho</string>
     <string name="system_share_continue_description">Tęsti OpenRho</string>
     <string name="system_share_no_server_title">Pirmiausia prisijunkite prie serverio</string>
-    <string name="system_share_no_server_message">Atidarykite OpenRho ir prisijunkite prie savo kompiuterio, tada bendrinkite dar kartą.</string>
+    <string name="system_share_no_server_message">Atidarykite OpenRho, prisijunkite prie jūsų serverio ir vėl bendrinkite.</string>
     <string name="system_share_send_later">Siųsti vėliau</string>
     <string name="system_share_saved_continue">Išsaugota. Norėdami tęsti, atidarykite OpenRho</string>
     <string name="system_share_loading_description">Įkeliami bendrinami elementai</string>

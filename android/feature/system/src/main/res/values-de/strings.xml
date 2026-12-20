@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Speichern für OpenRho fehlgeschlagen</string>
     <string name="system_share_continue_description">In OpenRho fortfahren</string>
     <string name="system_share_no_server_title">Zuerst mit einem Server verbinden</string>
-    <string name="system_share_no_server_message">Öffne OpenRho und verbinde dich mit deinem Computer. Teile dann erneut.</string>
+    <string name="system_share_no_server_message">Öffne OpenRho, verbinde dich mit deinem Server und teile dann erneut.</string>
     <string name="system_share_send_later">Später senden</string>
     <string name="system_share_saved_continue">Gespeichert. Öffne OpenRho, um fortzufahren</string>
     <string name="system_share_loading_description">Geteilte Inhalte werden geladen</string>

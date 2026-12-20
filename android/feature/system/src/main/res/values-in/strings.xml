@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">Gagal menyimpan untuk OpenRho</string>
     <string name="system_share_continue_description">Lanjutkan di OpenRho</string>
     <string name="system_share_no_server_title">Hubungkan ke server dulu</string>
-    <string name="system_share_no_server_message">Buka OpenRho dan hubungkan ke komputer Anda, lalu bagikan lagi.</string>
+    <string name="system_share_no_server_message">Buka OpenRho dan hubungkan ke server Anda, lalu bagikan lagi.</string>
     <string name="system_share_send_later">Kirim nanti</string>
     <string name="system_share_saved_continue">Tersimpan. Buka OpenRho untuk melanjutkan</string>
     <string name="system_share_loading_description">Memuat item yang dibagikan</string>

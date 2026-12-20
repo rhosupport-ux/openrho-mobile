@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Vain kun minua tarvitaan</string>
     <string name="settings_notifications_off_footer">Saat ilmoituksen, kun istunto valmistuu, esittää kysymyksen tai tarvitsee luvan.</string>
     <string name="settings_notifications_blocked_footer">OpenRhon ilmoitukset on poistettu käytöstä Androidin asetuksissa.</string>
-    <string name="settings_notifications_unsupported_footer">Tämä palvelin ei tue ilmoituksia. Päivitä OpenRho tietokoneellasi.</string>
+    <string name="settings_notifications_unsupported_footer">Tämä palvelin ei tue ilmoituksia. Päivitä OpenRho palvelimellasi.</string>
     <string name="settings_notifications_open_android_settings">Avaa Android-asetukset</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Palvelimet</string>
     <string name="settings_servers_edit_server">Muokkaa: %1$s…</string>
-    <string name="settings_servers_rename_message">Vain tämä %1$s käyttää nimeä. Jätä tyhjäksi, niin käytetään tietokoneen nimeä.</string>
+    <string name="settings_servers_rename_message">Vain tämä %1$s käyttää nimeä. Jätä kenttä tyhjäksi käyttääksesi palvelimen omaa nimeä.</string>
     <string name="settings_servers_remove_title">Poistetaanko %1$s?</string>
     <string name="settings_servers_remove_message">Osoite ja salasana poistetaan tästä laitteesta (%1$s). Tämä ei vaikuta palvelimen istuntoihin.</string>
     <string name="settings_servers_remove_server">Poista palvelin</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Liitä</string>
     <string name="settings_pairing_no_camera_title">Kameraa ei ole käytettävissä</string>
-    <string name="settings_pairing_no_camera_message">Kopioi tietokoneella komennon `opencode pair` tulostama linkki ja liitä se tähän.</string>
+    <string name="settings_pairing_no_camera_message">Kopioi pariliitoslinkki palvelimellasi olevan OpenRho-työpöytäsovelluksen kohdasta Asetukset → Muodostetaan laiteparia ja liitä se tähän.</string>
     <string name="settings_pairing_camera_off_title">Kameran käyttö on estetty</string>
-    <string name="settings_pairing_camera_off_message">Salli kameran käyttö asetuksissa QR-koodin skannaamista varten tai liitä komennon `opencode pair` tulostama linkki.</string>
+    <string name="settings_pairing_camera_off_message">Salli kameran käyttö asetuksissa, jotta voit skannata QR-koodin, tai liitä pariliitoslinkki OpenRho-työpöytäsovelluksesta.</string>
     <string name="settings_pairing_nothing_to_paste_title">Ei liitettävää</string>
-    <string name="settings_pairing_nothing_to_paste_message">Leikepöydällä ei ole pariliitoslinkkiä. Kopioi komennon opencode pair tulostama linkki ja yritä uudelleen.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Leikepöydälläsi ei ole pariliitoslinkkiä. Kopioi se OpenRho-työpöytäsovelluksen kohdasta Asetukset → Muodostetaan laiteparia ja yritä sitten uudelleen.</string>
     <string name="settings_pairing_point_camera">Suuntaa kamera QR-koodiin</string>
     <string name="settings_pairing_paste_link">Liitä pariliitoslinkki</string>
-    <string name="settings_pairing_computer_hint">Avaa tietokoneella OpenRho ja valitse Asetukset → Laiteparin muodostus tai suorita %1$s terminaalissa.</string>
+    <string name="settings_pairing_computer_hint">Avaa palvelimellasi OpenRho-työpöytäsovelluksessa kohta Asetukset → Muodostetaan laiteparia tai suorita rho pair terminaalissa.</string>
 </resources>

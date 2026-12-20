@@ -15,7 +15,7 @@
     <string name="app_servers_title">Servere</string>
     <string name="app_servers_back_description">Tilbage til %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Fortsæt, hvor du slap, eller par med en anden computer.</string>
+    <string name="app_connection_intro_returning">Fortsæt, hvor du slap, eller par med en anden server.</string>
     <string name="app_connection_enter_manually">Indtast en server manuelt</string>
     <string name="app_connection_scan_pairing_code">Scan parringskode</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Din RHOBEAR-login er afsluttet. Log ind igen for at se dine servere.</string>
     <string name="app_account_expired">Loginet tog for lang tid og udløb. Prøv igen.</string>
     <string name="app_account_failed">Loginet blev ikke fuldført (%1$s). Prøv igen.</string>
-    <string name="app_pairing_invalid_code">Det er ikke en OpenRho-parringskode. Kør opencode pair --remote på din computer, og scan QR-koden, eller indsæt det link, kommandoen viser.</string>
+    <string name="app_pairing_invalid_code">Det er ikke en OpenRho-parringskode. Åbn Indstillinger → Parrer i OpenRho desktop på din server, og scan derefter QR-koden eller kopier linket.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruge “%1$s” fra denne parringskode, fordi den %2$s.</string>
-    <string name="app_pairing_loopback">Serveren lytter kun på localhost, så denne %1$s kan ikke nå den. Kør i stedet opencode pair --remote på din computer. Det virker fra alle netværk.</string>
+    <string name="app_pairing_loopback">Den server lytter kun på localhost, så denne %1$s kan ikke få forbindelse til den. Par i stedet via Indstillinger → Parrer i OpenRho desktop, som virker fra ethvert netværk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveren, du delte til, er ikke længere gemt på denne enhed. Forbind til den igen, og del igen.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sidst brugt</string>
-    <string name="app_server_form_hint_new">Indsæt linket fra `opencode pair --remote` for at parre, eller brug din OpenRho-servers adresse og adgangskode. Brugernavnet er normalt opencode.</string>
+    <string name="app_server_form_hint_new">Indsæt parringslinket fra Indstillinger → Parrer i OpenRho desktop, eller brug adressen og adgangskoden, som din OpenRho-server kører med. Brugernavnet er som regel opencode.</string>
     <string name="app_server_form_hint_edit_paired">Ændringer gemmes, når serveren forbindes. Denne server blev parret, så adgangskoden er et sessionstoken. Scan en ny parringskode i stedet for at ændre den.</string>
     <string name="app_server_form_hint_edit">Ændringer gemmes, når serveren forbindes.</string>
 </resources>

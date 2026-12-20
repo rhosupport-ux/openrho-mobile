@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho üçün saxlamaq mümkün olmadı</string>
     <string name="system_share_continue_description">OpenRho-da davam et</string>
     <string name="system_share_no_server_title">Əvvəlcə serverə qoşulun</string>
-    <string name="system_share_no_server_message">OpenRho-u açıb kompüterinizə qoşulun, sonra yenidən paylaşın.</string>
+    <string name="system_share_no_server_message">OpenRho-u aç və serverinizə qoş, sonra yenidən paylaş.</string>
     <string name="system_share_send_later">Sonra göndər</string>
     <string name="system_share_saved_continue">Saxlanılıb. Davam etmək üçün OpenRho-u açın</string>
     <string name="system_share_loading_description">Paylaşılan elementlər yüklənir</string>

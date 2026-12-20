@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Nuk u ruajt dot për OpenRho</string>
     <string name="system_share_continue_description">Vazhdoni në OpenRho</string>
     <string name="system_share_no_server_title">Lidhu fillimisht me një server</string>
-    <string name="system_share_no_server_message">Hap OpenRho dhe lidhu me kompjuterin tënd, pastaj ndaj sërish.</string>
+    <string name="system_share_no_server_message">Hap OpenRho dhe lidhu me serverin tënd, pastaj ndaj sërish.</string>
     <string name="system_share_send_later">Dërgo më vonë</string>
     <string name="system_share_saved_continue">U ruajt. Hap OpenRho për të vazhduar</string>
     <string name="system_share_loading_description">Po ngarkohen artikujt e ndarë</string>

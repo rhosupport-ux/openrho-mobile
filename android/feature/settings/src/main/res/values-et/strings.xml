@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Ainult siis, kui mind on vaja</string>
     <string name="settings_notifications_off_footer">Saad teavituse, kui seanss lõpeb, esitab küsimuse või vajab luba.</string>
     <string name="settings_notifications_blocked_footer">OpenRho\'i teavitused on Androidi seadetes välja lülitatud.</string>
-    <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda OpenRho\'i oma arvutis.</string>
+    <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda oma serveris OpenRho\'i.</string>
     <string name="settings_notifications_open_android_settings">Ava Androidi seaded</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Serverid</string>
     <string name="settings_servers_edit_server">Muuda %1$s…</string>
-    <string name="settings_servers_rename_message">Nime kasutab ainult see %1$s. Jäta tühjaks, et kasutada arvuti nime.</string>
+    <string name="settings_servers_rename_message">Seda nime kasutab ainult see %1$s. Jäta väli tühjaks, et kasutada serveri enda nime.</string>
     <string name="settings_servers_remove_title">Kas eemaldada %1$s?</string>
     <string name="settings_servers_remove_message">See %1$s unustab aadressi ja parooli. Serveris olevaid seansse see ei mõjuta.</string>
     <string name="settings_servers_remove_server">Eemalda server</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Kleebi</string>
     <string name="settings_pairing_no_camera_title">Kaamera pole saadaval</string>
-    <string name="settings_pairing_no_camera_message">Kopeeri link, mille `opencode pair` arvutis väljastab, ja kleebi see siia.</string>
+    <string name="settings_pairing_no_camera_message">Kopeeri oma serveris asuva OpenRho töölauarakenduse jaotisest Seaded → Sidumine sidumislink ja kleebi see siia.</string>
     <string name="settings_pairing_camera_off_title">Juurdepääs kaamerale on keelatud</string>
-    <string name="settings_pairing_camera_off_message">Luba seadetes juurdepääs kaamerale, et skaneerida QR-kood, või kleebi link, mille `opencode pair` väljastab.</string>
+    <string name="settings_pairing_camera_off_message">QR-koodi skaneerimiseks luba seadetes kaamera kasutamist või kleebi sidumislink OpenRho töölauarakendusest.</string>
     <string name="settings_pairing_nothing_to_paste_title">Pole midagi kleepida</string>
-    <string name="settings_pairing_nothing_to_paste_message">Lõikelaual pole sidumislinki. Kopeeri link, mille opencode pair väljastab, ja proovi uuesti.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Lõikelaual pole sidumislinki. Kopeeri see OpenRho töölauarakenduse jaotisest Seaded → Sidumine ja proovi seejärel uuesti.</string>
     <string name="settings_pairing_point_camera">Suuna kaamera QR-koodile</string>
     <string name="settings_pairing_paste_link">Kleebi sidumislink</string>
-    <string name="settings_pairing_computer_hint">Ava arvutis OpenRho’i Seaded → Sidumine või käivita terminalis %1$s.</string>
+    <string name="settings_pairing_computer_hint">Ava oma serveris OpenRho töölauarakenduses Seaded → Sidumine või käivita terminalis käsk rho pair.</string>
 </resources>

@@ -256,7 +256,12 @@ fun ResonanceView(
 }
 
 private const val BASE_BOTTOM = 28f
-private const val PAIR_COMMAND = "opencode pair --remote"
+private const val PAIR_COMMAND = "rho pair"
+
+/**
+ * The Desktop/CLI switch and the CLI's steps show now that OpenRho's CLI (`rho`) has a release (2.5.5, 2026-12-20).
+ */
+private const val CLI_RELEASED = true
 
 /** Where pages sit and whether they flow. */
 @Immutable
@@ -383,9 +388,13 @@ private fun ResonanceOnboardingWords(
         modifier = Modifier.semantics { heading() },
     )
     Spacer(Modifier.height(7.dp))
-    ResonanceModePicker(mode, palette, layout.reduceMotion, onSelect = { send(ResonanceFeature.Action.ModeTapped(it)) })
-    Spacer(Modifier.height(15.dp))
-    ResonanceSteps(mode, palette, layout, onCopy)
+    if (CLI_RELEASED) {
+        ResonanceModePicker(mode, palette, layout.reduceMotion, onSelect = { send(ResonanceFeature.Action.ModeTapped(it)) })
+        Spacer(Modifier.height(15.dp))
+    } else {
+        Spacer(Modifier.height(8.dp))
+    }
+    ResonanceSteps(if (CLI_RELEASED) mode else ResonanceFeature.Mode.desktop, palette, layout, onCopy)
 }
 
 /** Desktop or CLI: a two-segment control whose thumb slides. */

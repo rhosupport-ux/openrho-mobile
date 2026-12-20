@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_attention">ང་དགོཔ་ད་རྐྱངམ་ཅིག</string>
     <string name="settings_notifications_off_footer">ལཱ་ཡུན་མཇུག་བསྡུཝ་ད་ དྲི་བ་འདྲིཝ་ད་ ཡང་ན་གནང་བ་དགོཔ་ད་ བརྡ་བསྐུལ་ཐོབ་ཨིན།</string>
     <string name="settings_notifications_blocked_footer">Android སྒྲིག་སྟངས་ནང་ OpenRho གི་བརྡ་བསྐུལ་ཚུ་ཁ་བསྡམས་ཡོདཔ་ཨིན།</string>
-    <string name="settings_notifications_unsupported_footer">སར་བར་འདི་གིས་བརྡ་བསྐུལ་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenRho དུས་མཐུན་བཟོ།</string>
+    <string name="settings_notifications_unsupported_footer">སར་བར་འདི་ལུ་བརྡ་བསྐུལ་ཚུ་ཀྱི་རྒྱབ་སྐྱོར་མེད། ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho དུས་མཐུན་བཟོ།</string>
     <string name="settings_notifications_open_android_settings">Android སྒྲིག་སྟངས་ཁ་ཕྱེ།</string>
 
     <!-- Sessions -->
@@ -287,7 +287,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">སར་བར་ཚུ།</string>
     <string name="settings_servers_edit_server">%1$s ཞུན་དག་འབད…</string>
-    <string name="settings_servers_rename_message">མིང་འདི་ %1$s འདི་གུ་རྐྱངམ་ཅིག་ལག་ལེན་འཐབ་ཨིན། གློག་རིག་གི་མིང་ལག་ལེན་འཐབ་ནི་ལུ་སྟོངམ་བཞག</string>
+    <string name="settings_servers_rename_message">%1$s འདི་རྐྱངམ་ཅིག་གིས་མིང་འདི་ལག་ལེན་འཐབ། སར་བར་རང་གི་མིང་ལག་ལེན་འཐབ་ནི་ནི་ཅིག་ སྟོངམ་ཅིག་བཞག།</string>
     <string name="settings_servers_remove_title">%1$s རྩ་བསྐྲད་གཏང་ནི་ཨིན་ན?</string>
     <string name="settings_servers_remove_message">འདི་གིས་ %1$s འདི་གུ་ཡོད་པའི་ཁ་བྱང་དང་ཆོག་ཡིག་བཏོན་གཏངམ་ཨིན། སར་བར་གུ་ཡོད་པའི་ལཱ་ཡུན་ཚུ་ལུ་གནོད་པ་མེད།</string>
     <string name="settings_servers_remove_server">སར་བར་རྩ་བསྐྲད་གཏང་།</string>
@@ -304,12 +304,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">སྦྱར།</string>
     <string name="settings_pairing_no_camera_title">པར་ཆས་མེད།</string>
-    <string name="settings_pairing_no_camera_message">ཁྱོད་ཀྱི་གློག་རིག་གུ་ `opencode pair` གིས་སྟོན་པའི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད་དེ་ ནཱ་ལུ་སྦྱར།</string>
+    <string name="settings_pairing_no_camera_message">ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho ཌེཀསི་ཊོཔ་གྱི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་ཆ་སྒྲིག་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད་དེ་ འ་དི་སྦྱར།</string>
     <string name="settings_pairing_camera_off_title">པར་ཆས་ལག་ལེན་གྱི་གནང་བ་མེད།</string>
-    <string name="settings_pairing_camera_off_message">QR གསང་གྲངས་པར་བཤུས་ནི་ལུ་ སྒྲིག་སྟངས་ནང་པར་ཆས་ལག་ལེན་གྱི་གནང་བ་བྱིན། ཡང་ན་ `opencode pair` གིས་སྟོན་པའི་འབྲེལ་མཐུད་སྦྱར།</string>
+    <string name="settings_pairing_camera_off_message">QR ཨང་རྟགས་པར་བཤུས་འབད་ནི་ལུ་ སྒྲིག་སྟངས་ཚུ་ནང་པར་ཆས་ལག་ལེན་འཐབ་ནིའི་གནང་བ་བྱིན། ཡང་ན་ OpenRho ཌེཀསི་ཊོཔ་ནང་གི་ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
     <string name="settings_pairing_nothing_to_paste_title">སྦྱར་ནི་ག་ནི་ཡང་མེད།</string>
-    <string name="settings_pairing_nothing_to_paste_message">ཁྱོད་ཀྱི་འཛིན་པང་ནང་ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད། opencode pair གིས་སྟོན་པའི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད་དེ་ ལོག་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_pairing_nothing_to_paste_message">ཁྱོད་ཀྱི་ཀླིཔ་བོརཌི་ནང་ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད། OpenRho ཌེཀསི་ཊོཔ་གྱི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་འདྲ་བཤུས་འབད་དེ་ བསྐྱར་དུ་ཚོད་ལྟ་</string>
     <string name="settings_pairing_point_camera">པར་ཆས་ QR གསང་གྲངས་ལུ་གཏད།</string>
     <string name="settings_pairing_paste_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
-    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenRho གི་སྒྲིག་སྟངས་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ %1$s གཡོག་བཀོལ།</string>
+    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho ཌེཀསི་ཊོཔ་ནང་ སྒྲིག་སྟངས་ཚུ → ཆ་སྒྲིག་ཁ་ཕྱེ། ཡངན་ ཊར་མི་ནཱལ་ནང་ rho pair གཡོག་བཀོལ།</string>
 </resources>

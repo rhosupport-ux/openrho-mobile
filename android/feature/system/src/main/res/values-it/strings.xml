@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">Impossibile salvare per OpenRho</string>
     <string name="system_share_continue_description">Continua in OpenRho</string>
     <string name="system_share_no_server_title">Prima connettiti a un server</string>
-    <string name="system_share_no_server_message">Apri OpenRho e connettiti al tuo computer, poi condividi di nuovo.</string>
+    <string name="system_share_no_server_message">Apri OpenRho e connettiti al tuo server, poi condividi di nuovo.</string>
     <string name="system_share_send_later">Invia più tardi</string>
     <string name="system_share_saved_continue">Salvato. Apri OpenRho per continuare</string>
     <string name="system_share_loading_description">Caricamento degli elementi condivisi</string>

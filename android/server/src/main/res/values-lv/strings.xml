@@ -70,8 +70,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Neizdevās sasniegt OpenRho serveri</string>
     <string name="server_error_folder_gone">Mape vairs nepastāv</string>
-    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini OpenRho savā datorā.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini OpenRho savā datorā.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini OpenRho savā serverī.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini OpenRho savā serverī.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nav atļauts piekļūt ierīcēm tavā lokālajā tīklā. Iestatījumos atļauj OpenRho piekļūt tuvumā esošajām ierīcēm un mēģini vēlreiz.</string>
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">Neizdevās ielādēt servera informāciju</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Šis savienošanas kods ir beidzies vai jau izmantots. Palaid `opencode pair --remote` vēlreiz.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta savienošanas saites. Atjaunini OpenRho datorā vai ievadi serveri manuāli.</string>
+    <string name="server_error_pairing_expired">Šis savienošanas kods ir beidzies vai jau izmantots. Izveido jaunu kodu OpenRho datora lietotnē (Iestatījumi → Savieno pārī).</string>
+    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta saites savienošanai pārī. Atjaunini OpenRho savā serverī vai pievieno serveri manuāli.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Ievadi derīgu servera HTTP vai HTTPS URL.</string>

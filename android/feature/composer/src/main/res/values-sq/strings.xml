@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Kontrollo drejtshkrimin ose provo një kërkim tjetër.</string>
     <string name="composer_model_load_failed_title">Nuk u ngarkuan dot modelet</string>
     <string name="composer_model_empty_title">Nuk ka modele</string>
-    <string name="composer_model_empty_message">Lidh një ofrues në OpenRho në kompjuterin tënd, pastaj provo sërish.</string>
+    <string name="composer_model_empty_message">Lidh një ofrues në OpenRho në serverin tënd, pastaj provo sërish.</string>
     <string name="composer_model_unfavorite">Hiq nga të preferuarat</string>
     <string name="composer_model_favorite">Shto te të preferuarat</string>
     <string name="composer_model_choose_description">Zgjidhni modelin</string>

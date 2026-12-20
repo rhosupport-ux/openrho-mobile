@@ -70,8 +70,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nu s-a putut contacta serverul OpenRho</string>
     <string name="server_error_folder_gone">Folderul nu mai există</string>
-    <string name="server_error_uploads_unsupported">Acest server nu acceptă atașamente. Actualizează OpenRho pe computer.</string>
-    <string name="server_error_archiving_unsupported">Acest server nu acceptă arhivarea. Actualizează OpenRho pe computerul tău.</string>
+    <string name="server_error_uploads_unsupported">Acest server nu acceptă atașamente de fișiere. Actualizează OpenRho pe serverul tău.</string>
+    <string name="server_error_archiving_unsupported">Acest server nu acceptă arhivarea. Actualizează OpenRho pe serverul tău.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nu are permisiunea să acceseze dispozitivele din rețeaua locală. Activează Dispozitive din apropiere pentru OpenRho în Setări, apoi încearcă din nou.</string>
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">Nu s-au putut încărca detaliile serverului</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Acest cod de asociere a expirat sau a fost deja folosit. Rulează din nou `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Acest server nu acceptă linkuri de asociere. Actualizează OpenRho pe computer sau adaugă serverul manual.</string>
+    <string name="server_error_pairing_expired">Acest cod de asociere a expirat sau a fost folosit deja. Generează unul nou în OpenRho desktop (Setări → Asociere).</string>
+    <string name="server_error_pairing_unsupported">Acest server nu acceptă linkuri de asociere. Actualizează OpenRho pe serverul tău sau adaugă serverul manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdu un URL de server HTTP sau HTTPS valid.</string>

@@ -15,7 +15,7 @@
     <string name="app_servers_title">Servrar</string>
     <string name="app_servers_back_description">Tillbaka till %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Fortsätt där du slutade eller para ihop en annan dator.</string>
+    <string name="app_connection_intro_returning">Fortsätt där du slutade, eller para ihop en annan server.</string>
     <string name="app_connection_enter_manually">Ange en server manuellt</string>
     <string name="app_connection_scan_pairing_code">Skanna parkopplingskod</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">Din RHOBEAR-inloggning har upphört. Logga in igen för att se dina servrar.</string>
     <string name="app_account_expired">Inloggningen tog för lång tid och gick ut. Försök igen.</string>
     <string name="app_account_failed">Inloggningen slutfördes inte (%1$s). Försök igen.</string>
-    <string name="app_pairing_invalid_code">Det är ingen parkopplingskod för OpenRho. Kör opencode pair --remote på datorn och skanna sedan QR-koden eller klistra in länken som visas.</string>
+    <string name="app_pairing_invalid_code">Det där är ingen OpenRho-parningskod. Öppna Inställningar → Parning i OpenRho på datorn på din server och skanna sedan QR-koden eller kopiera länken.</string>
     <string name="app_pairing_unusable_address">Kunde inte använda ”%1$s” från parkopplingskoden eftersom den %2$s.</string>
-    <string name="app_pairing_loopback">Servern lyssnar bara på localhost, så denna %1$s kan inte nå den. Kör i stället opencode pair --remote på datorn. Det fungerar från alla nätverk.</string>
+    <string name="app_pairing_loopback">Den servern lyssnar bara på localhost, så den här %1$s kan inte nå den. Para ihop från Inställningar → Parning i OpenRho på datorn i stället – det fungerar från vilket nätverk som helst.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Servern du delade till är inte längre sparad på den här enheten. Anslut till den igen och dela sedan på nytt.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">senast använd</string>
-    <string name="app_server_form_hint_new">Klistra in länken som `opencode pair --remote` visar för att para ihop, eller använd adressen och lösenordet för din OpenRho-server. Användarnamnet är oftast opencode.</string>
+    <string name="app_server_form_hint_new">Klistra in parningslänken från Inställningar → Parning i OpenRho på datorn, eller använd adressen och lösenordet som din OpenRho-server körs med. Användarnamnet är oftast opencode.</string>
     <string name="app_server_form_hint_edit_paired">Ändringarna sparas när servern ansluter. Servern har parkopplats, så lösenordet är en sessionstoken. Skanna en ny parkopplingskod i stället för att ändra det.</string>
     <string name="app_server_form_hint_edit">Ändringarna sparas när servern ansluter.</string>
 </resources>

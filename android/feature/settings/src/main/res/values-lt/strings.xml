@@ -61,7 +61,7 @@
     <string name="settings_notifications_level_attention">Tik kai manęs reikia</string>
     <string name="settings_notifications_off_footer">Gaukite pranešimą, kai seansas baigia darbą, užduoda klausimą arba jam reikia leidimo.</string>
     <string name="settings_notifications_blocked_footer">OpenRho pranešimai išjungti Android nustatymuose.</string>
-    <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite OpenRho savo kompiuteryje.</string>
+    <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite OpenRho savo serveryje.</string>
     <string name="settings_notifications_open_android_settings">Atidaryti Android nustatymus</string>
 
     <!-- Sessions -->
@@ -302,7 +302,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Serveriai</string>
     <string name="settings_servers_edit_server">Redaguoti %1$s…</string>
-    <string name="settings_servers_rename_message">Šį pavadinimą naudoja tik %1$s. Palikite tuščią, jei norite naudoti kompiuterio pavadinimą.</string>
+    <string name="settings_servers_rename_message">Pavadinimą naudoja tik %1$s. Palikite lauką tuščią, kad būtų naudojamas serverio pavadinimas.</string>
     <string name="settings_servers_remove_title">Pašalinti %1$s?</string>
     <string name="settings_servers_remove_message">Šiame įrenginyje (%1$s) bus pašalintas išsaugotas adresas ir slaptažodis. Seansai serveryje liks nepakeisti.</string>
     <string name="settings_servers_remove_server">Pašalinti serverį</string>
@@ -319,12 +319,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Įklijuoti</string>
     <string name="settings_pairing_no_camera_title">Kamera nepasiekiama</string>
-    <string name="settings_pairing_no_camera_message">Nukopijuokite nuorodą, kurią kompiuteryje pateikia `opencode pair`, ir įklijuokite čia.</string>
+    <string name="settings_pairing_no_camera_message">Nukopijuokite susiejimo nuorodą iš serverio OpenRho darbalaukio programos Nustatymai → Susiejimas ir įklijuokite ją čia.</string>
     <string name="settings_pairing_camera_off_title">Prieiga prie kameros išjungta</string>
-    <string name="settings_pairing_camera_off_message">Nustatymuose leiskite naudoti kamerą QR kodui nuskaityti arba įklijuokite nuorodą, kurią pateikia `opencode pair`.</string>
+    <string name="settings_pairing_camera_off_message">Nustatymuose leiskite naudoti kamerą, kad galėtumėte nuskaityti QR kodą, arba įklijuokite susiejimo nuorodą iš OpenRho darbalaukio programos.</string>
     <string name="settings_pairing_nothing_to_paste_title">Nėra ką įklijuoti</string>
-    <string name="settings_pairing_nothing_to_paste_message">Mainų srityje nėra susiejimo nuorodos. Nukopijuokite nuorodą, kurią pateikia opencode pair, ir bandykite dar kartą.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Iškarpinėje nėra susiejimo nuorodos. Nukopijuokite ją iš OpenRho darbalaukio programos Nustatymai → Susiejimas ir bandykite dar kartą.</string>
     <string name="settings_pairing_point_camera">Nukreipkite kamerą į QR kodą</string>
     <string name="settings_pairing_paste_link">Įklijuoti susiejimo nuorodą</string>
-    <string name="settings_pairing_computer_hint">Kompiuteryje atidarykite OpenRho nustatymus → Susiejimas arba terminale paleiskite %1$s.</string>
+    <string name="settings_pairing_computer_hint">Jūsų serveryje atidarykite Nustatymai → Susiejama OpenRho darbalaukyje arba paleiskite rho pair terminale.</string>
 </resources>

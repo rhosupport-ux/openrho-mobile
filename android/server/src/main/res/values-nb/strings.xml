@@ -64,8 +64,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Kunne ikke nå OpenRho-serveren</string>
     <string name="server_error_folder_gone">Mappen finnes ikke lenger</string>
-    <string name="server_error_uploads_unsupported">Denne serveren støtter ikke filvedlegg. Oppdater OpenRho på datamaskinen.</string>
-    <string name="server_error_archiving_unsupported">Denne serveren støtter ikke arkivering. Oppdater OpenRho på datamaskinen din.</string>
+    <string name="server_error_uploads_unsupported">Denne serveren støtter ikke filvedlegg. Oppdater OpenRho på serveren din.</string>
+    <string name="server_error_archiving_unsupported">Denne serveren støtter ikke arkivering. Oppdater OpenRho på serveren din.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho har ikke tilgang til enheter på lokalnettverket ditt. Slå på Enheter i nærheten for OpenRho i Innstillinger, og prøv igjen.</string>
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Kunne ikke laste inn serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Denne sammenkoblingskoden er utløpt eller allerede brukt. Kjør `opencode pair --remote` på nytt.</string>
-    <string name="server_error_pairing_unsupported">Denne serveren støtter ikke sammenkoblingslenker. Oppdater OpenRho på datamaskinen, eller legg til serveren manuelt.</string>
+    <string name="server_error_pairing_expired">Denne sammenkoblingskoden har utløpt eller er allerede brukt. Lag en ny i OpenRho-skrivebordsappen (Innstillinger → Sammenkobling).</string>
+    <string name="server_error_pairing_unsupported">Denne serveren støtter ikke paringslenker. Oppdater OpenRho på serveren din, eller legg til serveren manuelt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriv inn en gyldig HTTP- eller HTTPS-URL til serveren.</string>

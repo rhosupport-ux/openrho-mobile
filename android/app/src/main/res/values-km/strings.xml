@@ -15,7 +15,7 @@
     <string name="app_servers_title">ម៉ាស៊ីនមេ</string>
     <string name="app_servers_back_description">ត្រឡប់ទៅ %1$s</string>
     <string name="app_server_fallback_name">ម៉ាស៊ីនមេ</string>
-    <string name="app_connection_intro_returning">បន្តពីកន្លែងដែលអ្នកបានឈប់ ឬផ្គូផ្គងកុំព្យូទ័រមួយទៀត។</string>
+    <string name="app_connection_intro_returning">បន្តការងារពីចំណុចដែលអ្នកបានឈប់ ឬផ្គូផ្គងម៉ាស៊ីនមេមួយទៀត។</string>
     <string name="app_connection_enter_manually">បញ្ចូលម៉ាស៊ីនមេដោយដៃ</string>
     <string name="app_connection_scan_pairing_code">ស្កេនកូដផ្គូផ្គង</string>
 
@@ -114,16 +114,16 @@
     <string name="app_account_signed_out">ការចូលគណនី RHOBEAR របស់អ្នកបានបញ្ចប់។ ចូលគណនីម្តងទៀតដើម្បីមើលម៉ាស៊ីនមេរបស់អ្នក។</string>
     <string name="app_account_expired">ការចូលគណនីនេះចំណាយពេលយូរពេកទាល់តែផុតកំណត់។ ព្យាយាមម្តងទៀត។</string>
     <string name="app_account_failed">ការចូលគណនីមិនបានបញ្ចប់ (%1$s)។ ព្យាយាមម្តងទៀត។</string>
-    <string name="app_pairing_invalid_code">នេះមិនមែនជាកូដផ្គូផ្គង OpenRho ទេ។ ដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នក រួចស្កេនកូដ QR ឬបិទភ្ជាប់តំណដែលវាបង្ហាញ។</string>
+    <string name="app_pairing_invalid_code">កូដនោះមិនមែនជាកូដផ្គូផ្គងរបស់ OpenRho ទេ។ ក្នុង OpenRho សម្រាប់ដេស្កតុបលើម៉ាស៊ីនមេរបស់អ្នក សូមបើកការកំណត់ → ការផ្គូផ្គង រួចស្កេនកូដ QR ឬចម្លងតំណពីទីនោះ។</string>
     <string name="app_pairing_unusable_address">មិនអាចប្រើ “%1$s” ពីកូដផ្គូផ្គងនេះបានទេ៖ វា%2$s។</string>
-    <string name="app_pairing_loopback">ម៉ាស៊ីនមេនោះទទួលការតភ្ជាប់តែលើ localhost ដូច្នេះ %1$s នេះមិនអាចភ្ជាប់ទៅវាបានទេ។ សូមដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នកជំនួសវិញ ដើម្បីភ្ជាប់ពីបណ្តាញណាក៏បាន។</string>
+    <string name="app_pairing_loopback">ម៉ាស៊ីនមេនោះរង់ចាំការភ្ជាប់តែលើ localhost ប៉ុណ្ណោះ ដូច្នេះ %1$s នេះមិនអាចភ្ជាប់ទៅវាបានទេ។ សូមផ្គូផ្គងតាមការកំណត់ → ការផ្គូផ្គង ក្នុង OpenRho សម្រាប់ដេស្កតុបជំនួសវិញ ព្រោះវិធីនេះដំណើរការបានពីគ្រប់បណ្តាញ។</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ម៉ាស៊ីនមេដែលអ្នកបានចែករំលែកទៅ លែងត្រូវបានរក្សាទុកលើឧបករណ៍នេះហើយ។ ភ្ជាប់ទៅវាម្តងទៀត រួចចែករំលែកម្តងទៀត។</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">បានប្រើចុងក្រោយ</string>
-    <string name="app_server_form_hint_new">បិទភ្ជាប់តំណដែល `opencode pair --remote` បង្ហាញ ដើម្បីផ្គូផ្គង ឬប្រើអាសយដ្ឋាន និងពាក្យសម្ងាត់ដែលម៉ាស៊ីនមេ OpenRho របស់អ្នកប្រើ។ ជាទូទៅ ឈ្មោះអ្នកប្រើគឺ opencode។</string>
+    <string name="app_server_form_hint_new">បិទភ្ជាប់តំណផ្គូផ្គងពីការកំណត់ → ការផ្គូផ្គង ក្នុង OpenRho សម្រាប់ដេស្កតុប ឬប្រើអាសយដ្ឋាន និងពាក្យសម្ងាត់ដែលម៉ាស៊ីនមេ OpenRho របស់អ្នកដំណើរការជាមួយ។ ជាធម្មតា ឈ្មោះអ្នកប្រើគឺ opencode។</string>
     <string name="app_server_form_hint_edit_paired">ការផ្លាស់ប្តូរនឹងត្រូវបានរក្សាទុក ពេលភ្ជាប់ទៅម៉ាស៊ីនមេនេះបាន។ ម៉ាស៊ីនមេនេះបានផ្គូផ្គងរួច ដូច្នេះពាក្យសម្ងាត់របស់វាជាថូខឹនសម័យ។ សូមស្កេនកូដផ្គូផ្គងថ្មី ជំនួសឱ្យការប្តូរពាក្យសម្ងាត់។</string>
     <string name="app_server_form_hint_edit">ការផ្លាស់ប្តូរនឹងត្រូវបានរក្សាទុក ពេលភ្ជាប់ទៅម៉ាស៊ីនមេនេះបាន។</string>
 </resources>

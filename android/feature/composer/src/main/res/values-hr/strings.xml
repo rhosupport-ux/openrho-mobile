@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Provjerite pravopis ili pokušajte novu pretragu.</string>
     <string name="composer_model_load_failed_title">Nije moguće učitati modele</string>
     <string name="composer_model_empty_title">Nema modela</string>
-    <string name="composer_model_empty_message">Povežite pružatelja usluga u aplikaciji OpenRho na računalu pa pokušajte ponovno.</string>
+    <string name="composer_model_empty_message">Poveži pružatelja usluga u aplikaciji OpenRho na svom poslužitelju, a zatim pokušaj ponovno.</string>
     <string name="composer_model_unfavorite">Ukloni iz omiljenih</string>
     <string name="composer_model_favorite">Dodaj u omiljene</string>
     <string name="composer_model_choose_description">Odaberite model</string>

@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">无法为 OpenRho 保存内容</string>
     <string name="system_share_continue_description">在 OpenRho 中继续</string>
     <string name="system_share_no_server_title">请先连接服务器</string>
-    <string name="system_share_no_server_message">打开 OpenRho 并连接到你的电脑，然后重新分享。</string>
+    <string name="system_share_no_server_message">打开 OpenRho 并连接到你的服务器，然后再次分享。</string>
     <string name="system_share_send_later">稍后发送</string>
     <string name="system_share_saved_continue">已保存。打开 OpenRho 以继续</string>
     <string name="system_share_loading_description">正在加载分享的内容</string>

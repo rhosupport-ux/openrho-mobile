@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho-სთვის შენახვა ვერ მოხერხდა</string>
     <string name="system_share_continue_description">OpenRho-ში გაგრძელება</string>
     <string name="system_share_no_server_title">ჯერ სერვერს დაუკავშირდით</string>
-    <string name="system_share_no_server_message">გახსენით OpenRho და დაუკავშირდით თქვენს კომპიუტერს, შემდეგ ხელახლა გააზიარეთ.</string>
+    <string name="system_share_no_server_message">გახსენით OpenRho და დაუკავშირდით თქვენს სერვერს, შემდეგ ხელახლა გააზიარეთ.</string>
     <string name="system_share_send_later">მოგვიანებით გაგზავნა</string>
     <string name="system_share_saved_continue">შენახულია. გასაგრძელებლად გახსენით OpenRho</string>
     <string name="system_share_loading_description">იტვირთება გაზიარებული ელემენტები</string>

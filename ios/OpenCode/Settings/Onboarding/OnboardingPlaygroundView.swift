@@ -213,7 +213,7 @@ private struct OnboardingPages: View {
         Text("Run this on your server:")
           .foregroundStyle(.secondary)
           .entrance(on, 1)
-        Text("opencode pair --remote")
+        Text("rho pair")
           .font(.custom("BerkeleyMonoVariable-Regular", size: 15, relativeTo: .callout))
           .padding(.horizontal, 10)
           .padding(.vertical, 6)
@@ -300,7 +300,7 @@ private struct OnboardingPages: View {
           .contentTransition(.opacity)
           .entrance(on, 0)
         Text(wrongCode
-             ? "Open Settings › Pairing in OpenRho Desktop or run opencode pair --remote, then scan the new code."
+             ? "Open Settings › Pairing in OpenRho desktop, or run rho pair in a terminal, then scan the new code."
              : "Check that OpenRho is running on your server, then try again.")
           .foregroundStyle(.secondary)
           .contentTransition(.opacity)

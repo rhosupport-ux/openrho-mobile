@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">OpenRho用に保存できませんでした</string>
     <string name="system_share_continue_description">OpenRhoで続行</string>
     <string name="system_share_no_server_title">まずサーバーに接続</string>
-    <string name="system_share_no_server_message">OpenRhoを開いてパソコンに接続してから、もう一度共有してください。</string>
+    <string name="system_share_no_server_message">OpenRhoを開いてサーバーに接続してから、もう一度共有してください。</string>
     <string name="system_share_send_later">あとで送信</string>
     <string name="system_share_saved_continue">保存しました。OpenRhoを開いて続行してください</string>
     <string name="system_share_loading_description">共有アイテムを読み込み中</string>
