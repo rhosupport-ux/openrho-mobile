@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectado a %1$s</string>
+    <string name="app_account_your_servers">Tus servidores</string>
+    <string name="app_account_sign_in_hint">Inicia sesión en RHOBEAR para acceder a los servidores de tu cuenta desde cualquier lugar, sin dirección ni contraseña.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Envíame un enlace de inicio de sesión por correo</string>
+    <string name="app_account_email_label">Correo electrónico</string>
+    <string name="app_account_email_send">Enviar el enlace</string>
+    <string name="app_account_email_sent">Enviamos un enlace de inicio de sesión a %1$s. Ábrelo en este teléfono.</string>
+    <string name="app_account_signed_in_as">Sesión iniciada como %1$s</string>
+    <string name="app_account_sign_out">Cerrar sesión</string>
+    <string name="app_account_no_servers">Aún no hay servidores en tu cuenta. Abre OpenRho Escritorio en tu servidor e inicia sesión allí con la misma cuenta.</string>
+    <string name="app_account_server_online">En línea</string>
+    <string name="app_account_server_offline">Sin conexión</string>
+    <string name="app_account_no_browser">Este teléfono no tiene navegador para iniciar sesión. Instala o activa un navegador y vuelve a intentarlo.</string>
+    <string name="app_account_other_sign_in">Ese enlace de inicio de sesión se inició en otro teléfono o en un intento anterior. Empieza de nuevo aquí.</string>
+    <string name="app_account_offline">No se puede conectar con RHOBEAR. Comprueba tu conexión y vuelve a intentarlo.</string>
+    <string name="app_account_signed_out">Tu sesión de RHOBEAR ha finalizado. Inicia sesión de nuevo para ver tus servidores.</string>
+    <string name="app_account_expired">El inicio de sesión tardó demasiado y ha expirado. Vuelve a intentarlo.</string>
+    <string name="app_account_failed">El inicio de sesión no se completó (%1$s). Vuelve a intentarlo.</string>
     <string name="app_pairing_invalid_code">Ese no es un código de emparejamiento de OpenRho. En OpenRho para escritorio de tu servidor, abre Ajustes → Emparejamiento y escanea su código QR o copia su enlace.</string>
     <string name="app_pairing_unusable_address">No se pudo usar «%1$s» de este código de emparejamiento: %2$s.</string>
     <string name="app_pairing_loopback">Ese servidor solo escucha en localhost, así que este %1$s no puede acceder a él. En su lugar, empareja desde Ajustes → Emparejamiento en OpenRho para escritorio, que funciona desde cualquier red.</string>

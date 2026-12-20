@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Έγινε σύνδεση με %1$s</string>
+    <string name="app_account_your_servers">Οι διακομιστές σας</string>
+    <string name="app_account_sign_in_hint">Συνδεθείτε στο RHOBEAR για πρόσβαση στους διακομιστές του λογαριασμού σας από οπουδήποτε, χωρίς διεύθυνση ή κωδικό πρόσβασης.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Στείλτε μου σύνδεσμο σύνδεσης με email</string>
+    <string name="app_account_email_label">Διεύθυνση email</string>
+    <string name="app_account_email_send">Αποστολή συνδέσμου</string>
+    <string name="app_account_email_sent">Στείλαμε σύνδεσμο σύνδεσης στο %1$s. Ανοίξτε τον σε αυτό το κινητό.</string>
+    <string name="app_account_signed_in_as">Συνδεδεμένοι ως %1$s</string>
+    <string name="app_account_sign_out">Αποσύνδεση</string>
+    <string name="app_account_no_servers">Δεν υπάρχουν ακόμη διακομιστές στον λογαριασμό σας. Ανοίξτε το OpenRho για υπολογιστή στον διακομιστή σας και συνδεθείτε εκεί με τον ίδιο λογαριασμό.</string>
+    <string name="app_account_server_online">Σε σύνδεση</string>
+    <string name="app_account_server_offline">Εκτός σύνδεσης</string>
+    <string name="app_account_no_browser">Δεν υπάρχει πρόγραμμα περιήγησης σε αυτό το κινητό για τη σύνδεση. Εγκαταστήστε ή ενεργοποιήστε ένα πρόγραμμα περιήγησης και δοκιμάστε ξανά.</string>
+    <string name="app_account_other_sign_in">Αυτός ο σύνδεσμος σύνδεσης ξεκίνησε σε άλλο κινητό ή σε προηγούμενη προσπάθεια. Ξεκινήστε ξανά από εδώ.</string>
+    <string name="app_account_offline">Δεν είναι δυνατή η πρόσβαση στο RHOBEAR. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="app_account_signed_out">Η σύνδεσή σας στο RHOBEAR τερματίστηκε. Συνδεθείτε ξανά για να δείτε τους διακομιστές σας.</string>
+    <string name="app_account_expired">Η σύνδεση άργησε πολύ και έληξε. Δοκιμάστε ξανά.</string>
+    <string name="app_account_failed">Η σύνδεση δεν ολοκληρώθηκε (%1$s). Δοκιμάστε ξανά.</string>
     <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης OpenRho. Στον διακομιστή σας, ανοίξτε Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές και μετά σαρώστε τον κωδικό QR ή αντιγράψτε τον σύνδεσμο ζευγοποίησης.</string>
     <string name="app_pairing_unusable_address">Αδυναμία χρήσης του «%1$s» από αυτόν τον κωδικό ζευγοποίησης: %2$s.</string>
     <string name="app_pairing_loopback">Αυτός ο διακομιστής ακούει μόνο στο localhost, οπότε αυτό το %1$s δεν μπορεί να συνδεθεί σε αυτόν. Εναλλακτικά, κάντε ζευγοποίηση από Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές, κάτι που λειτουργεί από οποιοδήποτε δίκτυο.</string>

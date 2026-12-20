@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Koblet til %1$s</string>
+    <string name="app_account_your_servers">Serverne dine</string>
+    <string name="app_account_sign_in_hint">Logg inn på RHOBEAR for å nå serverne på kontoen din fra hvor som helst, uten adresse eller passord.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Send meg en påloggingslenke i stedet</string>
+    <string name="app_account_email_label">E-post</string>
+    <string name="app_account_email_send">Send lenken</string>
+    <string name="app_account_email_sent">Vi sendte en påloggingslenke til %1$s. Åpne den på denne telefonen.</string>
+    <string name="app_account_signed_in_as">Innlogget som %1$s</string>
+    <string name="app_account_sign_out">Logg ut</string>
+    <string name="app_account_no_servers">Ingen servere på kontoen din ennå. Åpne OpenRho-skrivebordsappen på serveren din og logg inn der med samme konto.</string>
+    <string name="app_account_server_online">Tilkoblet</string>
+    <string name="app_account_server_offline">Frakoblet</string>
+    <string name="app_account_no_browser">Denne telefonen har ingen nettleser å logge inn med. Installer eller slå på en nettleser, og prøv igjen.</string>
+    <string name="app_account_other_sign_in">Den påloggingslenken ble startet på en annen telefon eller i et tidligere forsøk. Start på nytt her.</string>
+    <string name="app_account_offline">Får ikke kontakt med RHOBEAR. Sjekk tilkoblingen din og prøv igjen.</string>
+    <string name="app_account_signed_out">RHOBEAR-påloggingen din er avsluttet. Logg inn igjen for å se serverne dine.</string>
+    <string name="app_account_expired">Påloggingen tok for lang tid og utløp. Prøv igjen.</string>
+    <string name="app_account_failed">Påloggingen ble ikke fullført (%1$s). Prøv igjen.</string>
     <string name="app_pairing_invalid_code">Det er ikke en OpenRho-paringskode. Åpne Innstillinger → Sammenkobling i OpenRho-skrivebordsappen på serveren din, og skann deretter QR-koden eller kopier lenken.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
     <string name="app_pairing_loopback">Den serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Koble sammen via Innstillinger → Sammenkobling i OpenRho-skrivebordsappen i stedet. Det fungerer fra alle nettverk.</string>

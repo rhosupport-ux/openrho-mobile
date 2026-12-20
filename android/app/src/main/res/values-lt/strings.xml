@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Prisijungta prie %1$s</string>
+    <string name="app_account_your_servers">Jūsų serveriai</string>
+    <string name="app_account_sign_in_hint">Prisijunkite prie RHOBEAR, kad iš bet kur pasiektumėte savo paskyros serverius – adreso ar slaptažodžio nereikia.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Prisijungimo nuorodą atsiųskite el. paštu</string>
+    <string name="app_account_email_label">El. paštas</string>
+    <string name="app_account_email_send">Siųsti nuorodą</string>
+    <string name="app_account_email_sent">Išsiuntėme prisijungimo nuorodą į %1$s. Atidarykite ją šiame telefone.</string>
+    <string name="app_account_signed_in_as">Prisijungta kaip %1$s</string>
+    <string name="app_account_sign_out">Atsijungti</string>
+    <string name="app_account_no_servers">Jūsų paskyroje dar nėra serverių. Atidarykite OpenRho darbalaukyje savo serveryje ir prisijunkite ten ta pačia paskyra.</string>
+    <string name="app_account_server_online">Prisijungęs</string>
+    <string name="app_account_server_offline">Neprisijungęs</string>
+    <string name="app_account_no_browser">Šiame telefone nėra naršyklės, kuria galima prisijungti. Įdiekite arba įjunkite naršyklę ir pabandykite dar kartą.</string>
+    <string name="app_account_other_sign_in">Ši prisijungimo nuoroda buvo pradėta kitame telefone arba ankstesniu bandymu. Pradėkite iš naujo čia.</string>
+    <string name="app_account_offline">Nepavyksta pasiekti RHOBEAR. Patikrinkite jungtį ir pabandykite dar kartą.</string>
+    <string name="app_account_signed_out">Jūsų RHOBEAR prisijungimas baigėsi. Prisijunkite dar kartą, kad matytumėte savo serverius.</string>
+    <string name="app_account_expired">Prisijungimas per ilgai užtruko ir baigė galioti. Bandykite dar kartą.</string>
+    <string name="app_account_failed">Prisijungimas nebaigtas (%1$s). Bandykite dar kartą.</string>
     <string name="app_pairing_invalid_code">Tai nėra OpenRho susiejimo kodas. Savo serverio OpenRho darbalaukio programoje atidarykite Nustatymai → Susiejimas, tada nuskaitykite QR kodą arba nukopijuokite nuorodą.</string>
     <string name="app_pairing_unusable_address">Nepavyko naudoti „%1$s“ iš šio susiejimo kodo: %2$s.</string>
     <string name="app_pairing_loopback">Šis serveris klauso tik per localhost, todėl %1$s jo pasiekti negali. Vietoj to susiekite per OpenRho darbalaukio programos Nustatymai → Susiejimas – tai veikia iš bet kurio tinklo.</string>

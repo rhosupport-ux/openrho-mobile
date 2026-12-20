@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Terhubung ke %1$s</string>
+    <string name="app_account_your_servers">Server Anda</string>
+    <string name="app_account_sign_in_hint">Masuk ke RHOBEAR untuk mengakses server di akun Anda dari mana saja, tanpa alamat atau kata sandi.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Kirim tautan masuk via email</string>
+    <string name="app_account_email_label">Email</string>
+    <string name="app_account_email_send">Kirim tautannya</string>
+    <string name="app_account_email_sent">Kami mengirim tautan masuk ke %1$s. Buka di ponsel ini.</string>
+    <string name="app_account_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="app_account_sign_out">Keluar</string>
+    <string name="app_account_no_servers">Belum ada server di akun Anda. Buka OpenRho desktop di server Anda dan masuk di sana dengan akun yang sama.</string>
+    <string name="app_account_server_online">Daring</string>
+    <string name="app_account_server_offline">Luring</string>
+    <string name="app_account_no_browser">Tidak ada peramban di ponsel ini untuk masuk. Pasang atau aktifkan peramban, lalu coba lagi.</string>
+    <string name="app_account_other_sign_in">Tautan masuk itu dimulai di ponsel lain atau dari percobaan sebelumnya. Mulai lagi di sini.</string>
+    <string name="app_account_offline">Tidak bisa menghubungi RHOBEAR. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="app_account_signed_out">Sesi masuk RHOBEAR Anda berakhir. Masuk lagi untuk melihat server Anda.</string>
+    <string name="app_account_expired">Proses masuk terlalu lama dan kedaluwarsa. Coba lagi.</string>
+    <string name="app_account_failed">Masuk tidak selesai (%1$s). Coba lagi.</string>
     <string name="app_pairing_invalid_code">Itu bukan kode pemasangan OpenRho. Di OpenRho desktop pada server Anda, buka Pengaturan → Memasangkan, lalu pindai kode QR atau salin tautannya.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” dari kode pemasangan ini: alamat tersebut %2$s.</string>
     <string name="app_pairing_loopback">Server itu hanya mendengarkan koneksi di localhost, jadi %1$s ini tidak dapat mengaksesnya. Sebagai gantinya, pasangkan melalui Pengaturan → Memasangkan di OpenRho desktop, yang berfungsi dari jaringan mana pun.</string>

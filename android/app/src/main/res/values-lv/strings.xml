@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Savienojums ar %1$s izveidots</string>
+    <string name="app_account_your_servers">Tavi serveri</string>
+    <string name="app_account_sign_in_hint">Pieraksties RHOBEAR, lai no jebkuras vietas piekļūtu sava konta serveriem — nav vajadzīga ne adrese, ne parole.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Tā vietā sūtīt pierakstīšanās saiti</string>
+    <string name="app_account_email_label">E-pasts</string>
+    <string name="app_account_email_send">Nosūtīt saiti</string>
+    <string name="app_account_email_sent">Nosūtījām pierakstīšanās saiti uz %1$s. Atver to šajā tālrunī.</string>
+    <string name="app_account_signed_in_as">Pierakstījies kā %1$s</string>
+    <string name="app_account_sign_out">Izrakstīties</string>
+    <string name="app_account_no_servers">Tavā kontā vēl nav serveru. Atver OpenRho datora lietotni savā serverī un pieraksties tur ar to pašu kontu.</string>
+    <string name="app_account_server_online">Tiešsaistē</string>
+    <string name="app_account_server_offline">Bezsaistē</string>
+    <string name="app_account_no_browser">Šajā tālrunī nav pārlūkprogrammas, ar kuru pierakstīties. Instalē vai ieslēdz pārlūkprogrammu un mēģini vēlreiz.</string>
+    <string name="app_account_other_sign_in">Šī pierakstīšanās saite tika uzsākta citā tālrunī vai iepriekšējā mēģinājumā. Sāc vēlreiz šeit.</string>
+    <string name="app_account_offline">Neizdodas sasniegt RHOBEAR. Pārbaudi savienojumu un mēģini vēlreiz.</string>
+    <string name="app_account_signed_out">Tava RHOBEAR pierakstīšanās ir beigusies. Pieraksties vēlreiz, lai redzētu savus serverus.</string>
+    <string name="app_account_expired">Pierakstīšanās aizņēma pārāk ilgu laiku un beidzās. Mēģini vēlreiz.</string>
+    <string name="app_account_failed">Pierakstīšanās netika pabeigta (%1$s). Mēģini vēlreiz.</string>
     <string name="app_pairing_invalid_code">Tas nav OpenRho kods savienošanai pārī. Savā serverī atver OpenRho datora lietotnes sadaļu Iestatījumi → Savieno pārī, pēc tam skenē QR kodu vai kopē saiti savienošanai pārī.</string>
     <string name="app_pairing_unusable_address">Neizdevās izmantot adresi “%1$s” no šī pāra izveides koda: tā %2$s.</string>
     <string name="app_pairing_loopback">Šis serveris pieņem savienojumus tikai no localhost, tāpēc šis %1$s nevar tam piekļūt. Tā vietā savieno pārī OpenRho datora lietotnes sadaļā Iestatījumi → Savieno pārī; tas darbojas no jebkura tīkla.</string>

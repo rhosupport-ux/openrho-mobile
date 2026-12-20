@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connectat a %1$s</string>
+    <string name="app_account_your_servers">Els teus servidors</string>
+    <string name="app_account_sign_in_hint">Inicia la sessió a RHOBEAR per accedir als servidors del teu compte des de qualsevol lloc, sense adreça ni contrasenya.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Envia\'m un enllaç d\'inici de sessió per correu</string>
+    <string name="app_account_email_label">Correu electrònic</string>
+    <string name="app_account_email_send">Envia l\'enllaç</string>
+    <string name="app_account_email_sent">Hem enviat un enllaç d\'inici de sessió a %1$s. Obre\'l en aquest mòbil.</string>
+    <string name="app_account_signed_in_as">Sessió iniciada com a %1$s</string>
+    <string name="app_account_sign_out">Tanca la sessió</string>
+    <string name="app_account_no_servers">Encara no hi ha servidors al teu compte. Obre OpenRho a l\'escriptori del teu servidor i inicia la sessió allà amb el mateix compte.</string>
+    <string name="app_account_server_online">En línia</string>
+    <string name="app_account_server_offline">Sense connexió</string>
+    <string name="app_account_no_browser">Aquest mòbil no té navegador per iniciar-hi la sessió. Instal·la o activa un navegador i torna-ho a provar.</string>
+    <string name="app_account_other_sign_in">Aquest enllaç d\'inici de sessió es va iniciar en un altre mòbil o en un intent anterior. Comença de nou aquí.</string>
+    <string name="app_account_offline">No es pot connectar amb RHOBEAR. Comprova la connexió i torna-ho a provar.</string>
+    <string name="app_account_signed_out">La sessió a RHOBEAR ha finalitzat. Torna a iniciar la sessió per veure els teus servidors.</string>
+    <string name="app_account_expired">L\'inici de sessió ha trigat massa i ha caducat. Torna-ho a provar.</string>
+    <string name="app_account_failed">L\'inici de sessió no s\'ha completat (%1$s). Torna-ho a provar.</string>
     <string name="app_pairing_invalid_code">Aquest no és un codi d\'aparellament d\'OpenRho. A l\'OpenRho d\'escriptori del teu servidor, obre Configuració → Aparellament i escaneja\'n el codi QR o copia\'n l\'enllaç.</string>
     <string name="app_pairing_unusable_address">No s\'ha pogut fer servir «%1$s» d\'aquest codi d\'aparellament: %2$s.</string>
     <string name="app_pairing_loopback">Aquest servidor només escolta a localhost, així que aquest %1$s no s\'hi pot connectar. En lloc d\'això, aparella des de Configuració → Aparellament a l\'OpenRho d\'escriptori, que funciona des de qualsevol xarxa.</string>

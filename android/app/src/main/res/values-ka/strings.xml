@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-თან კავშირი დამყარებულია</string>
+    <string name="app_account_your_servers">თქვენი სერვერები</string>
+    <string name="app_account_sign_in_hint">შედით RHOBEAR-ში, რომ თქვენს ანგარიშზე არსებულ სერვერებზე წვდომა გქონდეთ ნებისმიერი ადგილიდან — მისამართი და პაროლი არ დაგჭირდებათ.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">მაგიერად გამომიგზავნეთ ბმული ელფოსტაზე</string>
+    <string name="app_account_email_label">ელფოსტა</string>
+    <string name="app_account_email_send">ბმულის გაგზავნა</string>
+    <string name="app_account_email_sent">შესვლის ბმული გავგზავნეთ %1$s-ზე. გახსენით ამ ტელეფონზე.</string>
+    <string name="app_account_signed_in_as">შესული ხართ როგორც %1$s</string>
+    <string name="app_account_sign_out">გამოსვლა</string>
+    <string name="app_account_no_servers">თქვენს ანგარიშზე ჯერ სერვერები არაა. გახსენით OpenRho დესკტოპი თქვენს სერვერზე და იქ შედით იმავე ანგარიშით.</string>
+    <string name="app_account_server_online">ქსელშია</string>
+    <string name="app_account_server_offline">ქსელგარეშე</string>
+    <string name="app_account_no_browser">ამ ტელეფონზე ბრაუზერი არ არის, რომლითაც შესვლა შეიძლება. დააყენეთ ან ჩართეთ ბრაუზერი და ხელახლა სცადეთ.</string>
+    <string name="app_account_other_sign_in">ეს შესვლის ბმული სხვა ტელეფონზე ან წინა მცდელობაზე დაიწყო. დაიწყეთ ხელახლა აქ.</string>
+    <string name="app_account_offline">RHOBEAR მიუწვდომელია. შეამოწმეთ კავშირი და ხელახლა სცადეთ.</string>
+    <string name="app_account_signed_out">თქვენი შესვლა RHOBEAR-ში დასრულდა. ხელახლა შედით, რომ თქვენი სერვერები ნახოთ.</string>
+    <string name="app_account_expired">შესვლა ძალიან დიდხანს გაგრძელდა და ვადა ამოიწურა. ხელახლა სცადეთ.</string>
+    <string name="app_account_failed">შესვლა არ დასრულდა (%1$s). ხელახლა სცადეთ.</string>
     <string name="app_pairing_invalid_code">ეს OpenRho-ის დაწყვილების კოდი არ არის. თქვენს სერვერზე OpenRho-ს დესკტოპ აპში გახსენით პარამეტრები → დაწყვილება, შემდეგ დაასკანირეთ QR კოდი ან დააკოპირეთ ბმული.</string>
     <string name="app_pairing_unusable_address">დაწყვილების კოდიდან „%1$s“ ვერ გამოვიყენეთ: ის %2$s.</string>
     <string name="app_pairing_loopback">ეს სერვერი მხოლოდ localhost-ზე უსმენს, ამიტომ ეს %1$s მასთან ვერ დაკავშირდება. ამის ნაცვლად დააწყვილეთ OpenRho-ს დესკტოპ აპში, პარამეტრები → დაწყვილება განყოფილებიდან — ეს მეთოდი ნებისმიერი ქსელიდან მუშაობს.</string>

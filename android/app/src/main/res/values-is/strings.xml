@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Tengt við %1$s</string>
+    <string name="app_account_your_servers">Netþjónarnir þínir</string>
+    <string name="app_account_sign_in_hint">Skráðu þig inn í RHOBEAR til að fá aðgang að netþjónum reikningsins þíns hvar sem þú ert, án heimilisfangs eða lykilorðs.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Sendu mér innskráningartengil í staðinn</string>
+    <string name="app_account_email_label">Netfang</string>
+    <string name="app_account_email_send">Senda tengilinn</string>
+    <string name="app_account_email_sent">Við sendum innskráningartengil á %1$s. Opnaðu hann á þessum síma.</string>
+    <string name="app_account_signed_in_as">Skráð inn sem %1$s</string>
+    <string name="app_account_sign_out">Skrá út</string>
+    <string name="app_account_no_servers">Engir netþjónar á reikningnum þínum ennþá. Opnaðu OpenRho-tölvuforritið á netþjóninum þínum og skráðu þig inn þar með sama reikningi.</string>
+    <string name="app_account_server_online">Tengdur</string>
+    <string name="app_account_server_offline">Ótengdur</string>
+    <string name="app_account_no_browser">Það er enginn vafri á þessum síma til að skrá sig inn með. Settu upp eða kveiktu á vafra og reyndu aftur.</string>
+    <string name="app_account_other_sign_in">Þessi innskráningartengill var hafinn á öðrum síma eða í fyrri tilraun. Byrjaðu aftur hér.</string>
+    <string name="app_account_offline">Ekki næst í RHOBEAR. Athugaðu tenginguna og reyndu aftur.</string>
+    <string name="app_account_signed_out">RHOBEAR-innskráningin þín lauk. Skráðu þig aftur inn til að sjá netþjónana þína.</string>
+    <string name="app_account_expired">Innskráningin tók of langan tíma og rann út. Reyndu aftur.</string>
+    <string name="app_account_failed">Innskráningin kláraðist ekki (%1$s). Reyndu aftur.</string>
     <string name="app_pairing_invalid_code">Þetta er ekki OpenRho-pörunarkóði. Opnaðu Stillingar → Parar í OpenRho-tölvuforritinu á netþjóninum þínum og skannaðu síðan QR-kóðann eða afritaðu tengilinn.</string>
     <string name="app_pairing_unusable_address">Ekki tókst að nota „%1$s“ úr þessum pörunarkóða: það %2$s.</string>
     <string name="app_pairing_loopback">Netþjónninn hlustar aðeins á localhost, svo þessi %1$s nær ekki sambandi við hann. Opnaðu í staðinn Stillingar → Parar í OpenRho-tölvuforritinu og paraðu þaðan; það virkar á hvaða neti sem er.</string>

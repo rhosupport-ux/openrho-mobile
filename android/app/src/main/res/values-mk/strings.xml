@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Поврзано со %1$s</string>
+    <string name="app_account_your_servers">Твоите сервери</string>
+    <string name="app_account_sign_in_hint">Најави се на RHOBEAR за од било каде да пристапиш до серверите на сметката, без адреса или лозинка.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Испрати ми врска за најава по е-пошта</string>
+    <string name="app_account_email_label">Е-пошта</string>
+    <string name="app_account_email_send">Испрати ја врската</string>
+    <string name="app_account_email_sent">Испративме врска за најава до %1$s. Отвори ја на овој телефон.</string>
+    <string name="app_account_signed_in_as">Најавен како %1$s</string>
+    <string name="app_account_sign_out">Одјави се</string>
+    <string name="app_account_no_servers">На сметката сè уште нема сервери. Отвори го OpenRho десктоп на серверот и најави се таму со истата сметка.</string>
+    <string name="app_account_server_online">Има врска</string>
+    <string name="app_account_server_offline">Нема врска</string>
+    <string name="app_account_no_browser">На овој телефон нема прелистувач за најава. Инсталирај или вклучи прелистувач, па обиди се повторно.</string>
+    <string name="app_account_other_sign_in">Врската за најава е започната на друг телефон или при поранешен обид. Започни повторно тука.</string>
+    <string name="app_account_offline">Нема врска со RHOBEAR. Провери ја врската и обиди се повторно.</string>
+    <string name="app_account_signed_out">Твојата најава на RHOBEAR заврши. Најави се повторно за да ги видиш серверите.</string>
+    <string name="app_account_expired">Најавата трае предолго и истече. Обиди се повторно.</string>
+    <string name="app_account_failed">Најавата не заврши (%1$s). Обиди се повторно.</string>
     <string name="app_pairing_invalid_code">Тоа не е код за спарување на OpenRho. Во OpenRho за десктоп на твојот сервер, отвори Поставки → Спарување, па скенирај го QR-кодот или копирај ја врската.</string>
     <string name="app_pairing_unusable_address">Не може да се користи „%1$s“ од овој код за спарување: %2$s.</string>
     <string name="app_pairing_loopback">Тој сервер слуша само на localhost, затоа овој %1$s не може да се поврзе со него. Наместо тоа, спари преку Поставки → Спарување во OpenRho за десктоп, што работи од секоја мрежа.</string>

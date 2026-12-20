@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sga ulandi</string>
+    <string name="app_account_your_servers">Serverlaringiz</string>
+    <string name="app_account_sign_in_hint">RHOBEAR’ga kiring va hisobingizdagi serverlarga istalgan joydan ulaning — manzil yoki parol kerak emas.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Kirish havolasini emailga yuborish</string>
+    <string name="app_account_email_label">Email</string>
+    <string name="app_account_email_send">Havolani yuborish</string>
+    <string name="app_account_email_sent">Kirish havolasini %1$s manziliga yubordik. Uni shu telefonda oching.</string>
+    <string name="app_account_signed_in_as">%1$s sifatida kirdingiz</string>
+    <string name="app_account_sign_out">Chiqish</string>
+    <string name="app_account_no_servers">Hisobingizda hali serverlar yo‘q. Serveringizda OpenRho desktopni oching va u yerda xuddi shu hisob bilan kiring.</string>
+    <string name="app_account_server_online">Onlayn</string>
+    <string name="app_account_server_offline">Oflayn</string>
+    <string name="app_account_no_browser">Bu telefonda kirish uchun brauzer topilmadi. Brauzerni o‘rnating yoki yoqing, so‘ng qayta urinib ko‘ring.</string>
+    <string name="app_account_other_sign_in">Bu kirish havolasi boshqa telefonda yoki avvalgi urinishda boshlangan. Qaytadan shu yerdan boshlang.</string>
+    <string name="app_account_offline">RHOBEAR’ga ulanib bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
+    <string name="app_account_signed_out">RHOBEAR’dagi kirishingiz tugadi. Serverlaringizni ko‘rish uchun qaytadan kiring.</string>
+    <string name="app_account_expired">Kirish juda uzoq cho‘zilib, muddati tugadi. Qayta urinib ko‘ring.</string>
+    <string name="app_account_failed">Kirish yakunlanmadi (%1$s). Qayta urinib ko‘ring.</string>
     <string name="app_pairing_invalid_code">Bu OpenRho juftlash kodi emas. Serveringizdagi OpenRho desktop ilovasida Sozlamalar → Juftlash bo\'limini oching, so\'ng QR kodini skanerlang yoki havolasini nusxalang.</string>
     <string name="app_pairing_unusable_address">Bu juftlash kodidagi “%1$s” manzilidan foydalanib bo‘lmadi: u %2$s.</string>
     <string name="app_pairing_loopback">Bu server faqat localhost da ishlaydi, shuning uchun bu %1$s unga ulana olmaydi. Buning o\'rniga OpenRho desktop ilovasida Sozlamalar → Juftlash orqali juftlang — bu har qanday tarmoqda ishlaydi.</string>

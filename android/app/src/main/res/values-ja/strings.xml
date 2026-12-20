@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sに接続しました</string>
+    <string name="app_account_your_servers">あなたのサーバー</string>
+    <string name="app_account_sign_in_hint">RHOBEARにサインインすると、アカウントのサーバーにどこからでもアクセスできます。アドレスやパスワードは不要です。</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">代わりにサインインリンクをメールで送信</string>
+    <string name="app_account_email_label">メールアドレス</string>
+    <string name="app_account_email_send">リンクを送信</string>
+    <string name="app_account_email_sent">%1$sにサインインリンクを送信しました。このスマホで開いてください。</string>
+    <string name="app_account_signed_in_as">%1$sとしてサインイン中</string>
+    <string name="app_account_sign_out">サインアウト</string>
+    <string name="app_account_no_servers">アカウントにはまだサーバーがありません。あなたのサーバーでOpenRhoデスクトップを開き、同じアカウントでサインインしてください。</string>
+    <string name="app_account_server_online">オンライン</string>
+    <string name="app_account_server_offline">オフライン</string>
+    <string name="app_account_no_browser">このスマホにはサインインに使えるブラウザーがありません。ブラウザーをインストールするか有効にしてから、もう一度試してください。</string>
+    <string name="app_account_other_sign_in">このサインインリンクは、別のスマホまたは前回の操作で開始されたものです。ここでもう一度やり直してください。</string>
+    <string name="app_account_offline">RHOBEARに接続できません。接続を確認して、もう一度試してください。</string>
+    <string name="app_account_signed_out">RHOBEARのサインインが終了しました。サーバーを表示するには、もう一度サインインしてください。</string>
+    <string name="app_account_expired">サインインに時間がかかりすぎて、期限切れになりました。もう一度試してください。</string>
+    <string name="app_account_failed">サインインが完了しませんでした（%1$s）。もう一度試してください。</string>
     <string name="app_pairing_invalid_code">これはOpenRhoのペアリングコードではありません。サーバー上のOpenRhoデスクトップで設定 → ペアリングを開き、QRコードをスキャンするか、リンクをコピーしてください。</string>
     <string name="app_pairing_unusable_address">このペアリングコードの「%1$s」は使えませんでした。理由: %2$s。</string>
     <string name="app_pairing_loopback">そのサーバーはlocalhostでのみ待ち受けているため、この%1$sからは接続できません。代わりに、OpenRhoデスクトップの設定 → ペアリングからペアリングしてください。この方法なら、どのネットワークからでも接続できます。</string>

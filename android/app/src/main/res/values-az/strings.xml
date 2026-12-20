@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ilə bağlantı quruldu</string>
+    <string name="app_account_your_servers">Serverləriniz</string>
+    <string name="app_account_sign_in_hint">Hesabınızdakı serverlərə istənilən yerdən çatmaq üçün RHOBEAR-a daxil olun — ünvan və şifrə lazım deyil.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Bunun əvəzinə giriş linkini e-poçtla göndərin</string>
+    <string name="app_account_email_label">E-poçt</string>
+    <string name="app_account_email_send">Linki göndər</string>
+    <string name="app_account_email_sent">Giriş linkini %1$s ünvanına göndərdik. Onu bu telefonda açın.</string>
+    <string name="app_account_signed_in_as">%1$s kimi daxil olmusunuz</string>
+    <string name="app_account_sign_out">Çıxış</string>
+    <string name="app_account_no_servers">Hesabınızda hələ server yoxdur. Serverinizdə OpenRho masaüstünü açın və orada eyni hesabla daxil olun.</string>
+    <string name="app_account_server_online">Onlayn</string>
+    <string name="app_account_server_offline">Oflayn</string>
+    <string name="app_account_no_browser">Bu telefonda giriş üçün brauzer yoxdur. Brauzer quraşdır və ya işə sal, sonra yenidən cəhd et.</string>
+    <string name="app_account_other_sign_in">Bu giriş linki başqa telefonda və ya əvvəlki cəhddə başladılıb. Buradan yenidən başlayın.</string>
+    <string name="app_account_offline">RHOBEAR-a çatmaq olmur. Əlaqəni yoxla və yenidən cəhd et.</string>
+    <string name="app_account_signed_out">RHOBEAR girişiniz bitdi. Serverlərinizi görmək üçün yenidən daxil olun.</string>
+    <string name="app_account_expired">Bu giriş çox vaxt çəkdi və vaxtı bitdi. Yenidən cəhd et.</string>
+    <string name="app_account_failed">Giriş tamamlanmadı (%1$s). Yenidən cəhd et.</string>
     <string name="app_pairing_invalid_code">Bu OpenRho cütləşdirmə kodu deyil. Serverinizdəki OpenRho masaüstü tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın, sonra QR kodunu skan edin və ya linkini kopyalayın.</string>
     <string name="app_pairing_unusable_address">Bu cütləşdirmə kodundakı “%1$s” istifadə edilə bilmədi: bu ünvan %2$s.</string>
     <string name="app_pairing_loopback">Bu serverə yalnız localhost üzərindən qoşulmaq olar, buna görə bu %1$s serverə qoşula bilmir. Bunun əvəzinə OpenRho masaüstü tətbiqinin Tənzimləmələr → Cütləşdirmə bölməsindən cütləşdirin; bu üsul istənilən şəbəkədən işləyir.</string>

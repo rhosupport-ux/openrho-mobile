@@ -362,6 +362,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                     ) {
                         intro()
                         SavedServerList(store, savedServers)
+                        YourServersSection(store)
                         if (accessibilitySize) PairingActionsButtons(store)
                     }
                 }

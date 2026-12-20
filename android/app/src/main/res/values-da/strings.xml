@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Forbundet til %1$s</string>
+    <string name="app_account_your_servers">Dine servere</string>
+    <string name="app_account_sign_in_hint">Log ind på RHOBEAR for at nå serverne på din konto fra hvor som helst – helt uden adresse eller adgangskode.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Send mig et loginlink i stedet</string>
+    <string name="app_account_email_label">E-mail</string>
+    <string name="app_account_email_send">Send linket</string>
+    <string name="app_account_email_sent">Vi har sendt et loginlink til %1$s. Åbn det på denne telefon.</string>
+    <string name="app_account_signed_in_as">Logget ind som %1$s</string>
+    <string name="app_account_sign_out">Log ud</string>
+    <string name="app_account_no_servers">Der er endnu ingen servere på din konto. Åbn OpenRho desktop på din server og log ind dér med samme konto.</string>
+    <string name="app_account_server_online">Online</string>
+    <string name="app_account_server_offline">Offline</string>
+    <string name="app_account_no_browser">Der er ingen browser på denne telefon til at logge ind med. Installér eller aktivér en browser, og prøv igen.</string>
+    <string name="app_account_other_sign_in">Det loginlink blev startet på en anden telefon eller ved et tidligere forsøg. Start forfra her.</string>
+    <string name="app_account_offline">Kan ikke nå RHOBEAR. Tjek din forbindelse, og prøv igen.</string>
+    <string name="app_account_signed_out">Din RHOBEAR-login er afsluttet. Log ind igen for at se dine servere.</string>
+    <string name="app_account_expired">Loginet tog for lang tid og udløb. Prøv igen.</string>
+    <string name="app_account_failed">Loginet blev ikke fuldført (%1$s). Prøv igen.</string>
     <string name="app_pairing_invalid_code">Det er ikke en OpenRho-parringskode. Åbn Indstillinger → Parrer i OpenRho desktop på din server, og scan derefter QR-koden eller kopier linket.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruge “%1$s” fra denne parringskode, fordi den %2$s.</string>
     <string name="app_pairing_loopback">Den server lytter kun på localhost, så denne %1$s kan ikke få forbindelse til den. Par i stedet via Indstillinger → Parrer i OpenRho desktop, som virker fra ethvert netværk.</string>

@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s bilen birikdirildi</string>
+    <string name="app_account_your_servers">Serwerleriňiz</string>
+    <string name="app_account_sign_in_hint">RHOBEAR-a giriň we islendik ýerden hasabyňyzdaky serwerlere baglanyň: salgy ýa-da parol gerek däl.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Giriş baglanyşygyny e-poçta bilen iberiň</string>
+    <string name="app_account_email_label">E-poçta</string>
+    <string name="app_account_email_send">Baglanyşygy iberiň</string>
+    <string name="app_account_email_sent">%1$s salgysyna giriş baglanyşygyny iberdik. Ony şu telefonda açyň.</string>
+    <string name="app_account_signed_in_as">%1$s hödürligi bilen girdiňiz</string>
+    <string name="app_account_sign_out">Hasapdan çyk</string>
+    <string name="app_account_no_servers">Hasabyňyzda entek serwer ýok. Serweriňizde OpenRho desktop-y açyň we şol ýerde şol bir hasap bilen giriň.</string>
+    <string name="app_account_server_online">Onlaýn</string>
+    <string name="app_account_server_offline">Oflaýn</string>
+    <string name="app_account_no_browser">Bu telefonda giriş üçin brauzer ýok. Brauzeri gurnaň ýa-da işlediň, soňra täzeden synanyşyň.</string>
+    <string name="app_account_other_sign_in">Şu giriş baglanyşygy başga telefonda ýa-da öňki synanyşda başlandy. Bu ýerde täzeden başlaň.</string>
+    <string name="app_account_offline">RHOBEAR-a baglanyp bolmady. Baglanyşygyňyzy barlaň we täzeden synanyşyň.</string>
+    <string name="app_account_signed_out">RHOBEAR girişiňiz tamamlandy. Serwerleriňizi görmek üçin täzeden giriň.</string>
+    <string name="app_account_expired">Şu giriş köp wagt aldy we möhleti gutardy. Täzeden synanyşyň.</string>
+    <string name="app_account_failed">Giriş tamamlanmady (%1$s). Täzeden synanyşyň.</string>
     <string name="app_pairing_invalid_code">Bu OpenRho jübütleme kody däl. Serweriňizdäki OpenRho desktop programmasynda Sazlamalar → Jübütleşdirilýär bölümini açyň, soňra onuň QR koduny skanirläň ýa-da baglanyşygyny göçüriň.</string>
     <string name="app_pairing_unusable_address">Bu jübütleşdiriş kodundaky “%1$s” salgysyny ulanyp bolmady: ol %2$s.</string>
     <string name="app_pairing_loopback">Şu serwer diňe localhost-da işleýär, şonuň üçin bu %1$s oňa birikip bilmeýär. Munuň ýerine OpenRho desktop programmasyndaky Sazlamalar → Jübütleşdirilýär arkaly jübütleşdiriň — bu islendik tordan işleýär.</string>

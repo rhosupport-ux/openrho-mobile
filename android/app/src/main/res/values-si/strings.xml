@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s වෙත සම්බන්ධ වුණා</string>
+    <string name="app_account_your_servers">ඔබේ සේවාදායකයන්</string>
+    <string name="app_account_sign_in_hint">RHOBEAR වෙත පුරනය වන්න, එවිට ලිපිනයක් හෝ මුරපදයක් අවශ්‍ය නැතිව ඕනෑම තැනකින් ඔබේ ගිණුමේ සේවාදායකයන් වෙත ළඟා විය හැකිය.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">වෙනුවට මට පුරනය වීමේ සබැඳියක් ඊමේල් කරන්න</string>
+    <string name="app_account_email_label">ඊමේල්</string>
+    <string name="app_account_email_send">සබැඳිය යවන්න</string>
+    <string name="app_account_email_sent">පුරනය වීමේ සබැඳියක් %1$s වෙත යැව්වා. එය මෙම දුරකථනයෙන් විවෘත කරන්න.</string>
+    <string name="app_account_signed_in_as">%1$s ලෙස පුරනය වී ඇත</string>
+    <string name="app_account_sign_out">පිටවන්න</string>
+    <string name="app_account_no_servers">ඔබේ ගිණුමේ තවම සේවාදායකයන් නැත. ඔබේ සේවාදායකයේ OpenRho ඩෙස්ක්ටොප් විවෘත කර එහි එම ගිණුමෙන්ම පුරනය වන්න.</string>
+    <string name="app_account_server_online">සම්බන්ධිතයි</string>
+    <string name="app_account_server_offline">නොබැඳි</string>
+    <string name="app_account_no_browser">පුරනය වීමට මෙම දුරකථනයේ බ්‍රවුසරයක් නැත. බ්‍රවුසරයක් ස්ථාපනය කරන්න හෝ සක්‍රිය කරන්න, ඉන්පසු නැවත උත්සාහ කරන්න.</string>
+    <string name="app_account_other_sign_in">එම පුරනය වීමේ සබැඳිය වෙනත් දුරකථනයක හෝ පෙර උත්සාහයකදී ආරම්භ වී ඇත. මෙතනින් නැවත අරඹන්න.</string>
+    <string name="app_account_offline">RHOBEAR වෙත ළඟා විය නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="app_account_signed_out">ඔබේ RHOBEAR පුරනය වීම අවසන් විය. ඔබේ සේවාදායකයන් බැලීමට නැවත පුරනය වන්න.</string>
+    <string name="app_account_expired">එම පුරනය වීමට වැඩි කාලයක් ගත වී එය කල් ඉකුත් විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="app_account_failed">පුරනය වීම සම්පූර්ණ වූයේ නැත (%1$s). නැවත උත්සාහ කරන්න.</string>
     <string name="app_pairing_invalid_code">එය OpenRho යුගල කිරීමේ කේතයක් නොවේ. ඔබේ සේවාදායකයේ ඇති OpenRho ඩෙස්ක්ටොප් තුළ සැකසීම් → යුගල කරමින් විවෘත කර, අනතුරුව එහි QR කේතය පරිලෝකනය කරන්න හෝ එහි සබැඳිය පිටපත් කරන්න.</string>
     <string name="app_pairing_unusable_address">මෙම යුගල කිරීමේ කේතයේ “%1$s” භාවිත කිරීමට නොහැකි විය: එය %2$s.</string>
     <string name="app_pairing_loopback">එම සේවාදායකය localhost හි පමණක් සවන් දෙන නිසා, මෙම %1$s මගින් එයට ළඟා විය නොහැක. ඒ වෙනුවට OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් යුගල කරන්න — එය ඕනෑම ජාලයකින් ක්‍රියා කරයි.</string>

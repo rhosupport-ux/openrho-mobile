@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Свързано с %1$s</string>
+    <string name="app_account_your_servers">Вашите сървъри</string>
+    <string name="app_account_sign_in_hint">Влезте в RHOBEAR, за да отваряте сървърите от акаунта си отвсякъде, без адрес или парола.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Вместо това ми изпратете връзка за вход по имейл</string>
+    <string name="app_account_email_label">Имейл</string>
+    <string name="app_account_email_send">Изпрати връзката</string>
+    <string name="app_account_email_sent">Изпратихме връзка за вход до %1$s. Отворете я на този телефон.</string>
+    <string name="app_account_signed_in_as">Влезли сте като %1$s</string>
+    <string name="app_account_sign_out">Изход</string>
+    <string name="app_account_no_servers">Още няма сървъри в акаунта ви. Отворете OpenRho за десктоп на сървъра си и влезте там със същия акаунт.</string>
+    <string name="app_account_server_online">Онлайн</string>
+    <string name="app_account_server_offline">Офлайн</string>
+    <string name="app_account_no_browser">На този телефон няма браузър, с който да влезете. Инсталирайте или включете браузър и опитайте отново.</string>
+    <string name="app_account_other_sign_in">Тази връзка за вход е започната на друг телефон или при предишен опит. Започнете отново тук.</string>
+    <string name="app_account_offline">Няма връзка с RHOBEAR. Проверете връзката си и опитайте отново.</string>
+    <string name="app_account_signed_out">Входът ви в RHOBEAR приключи. Влезте отново, за да видите сървърите си.</string>
+    <string name="app_account_expired">Влизането отне твърде дълго и изтече. Опитайте отново.</string>
+    <string name="app_account_failed">Влизането не завърши (%1$s). Опитайте отново.</string>
     <string name="app_pairing_invalid_code">Това не е код за сдвояване на OpenRho. В десктоп приложението OpenRho на вашия сървър отворете Настройки → Сдвояване, след което сканирайте QR кода или копирайте връзката за сдвояване.</string>
     <string name="app_pairing_unusable_address">„%1$s“ от този код за сдвояване не може да се използва: %2$s.</string>
     <string name="app_pairing_loopback">Този сървър приема връзки само на localhost, затова този %1$s не може да се свърже с него. Вместо това използвайте Настройки → Сдвояване в десктоп приложението OpenRho — сдвояването оттам работи от всяка мрежа.</string>

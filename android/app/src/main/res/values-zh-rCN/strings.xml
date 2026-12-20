@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已连接到 %1$s</string>
+    <string name="app_account_your_servers">你的服务器</string>
+    <string name="app_account_sign_in_hint">登录 RHOBEAR，即可随时随地访问你账户中的服务器，无需地址或密码。</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">改为通过电子邮件发送登录链接</string>
+    <string name="app_account_email_label">电子邮件</string>
+    <string name="app_account_email_send">发送链接</string>
+    <string name="app_account_email_sent">我们已将登录链接发送至 %1$s。请在此手机上打开。</string>
+    <string name="app_account_signed_in_as">登录身份：%1$s</string>
+    <string name="app_account_sign_out">退出登录</string>
+    <string name="app_account_no_servers">你的账户中还没有服务器。在你的服务器上打开 OpenRho 桌面端，并使用同一账户登录。</string>
+    <string name="app_account_server_online">在线</string>
+    <string name="app_account_server_offline">离线</string>
+    <string name="app_account_no_browser">此手机上没有可用于登录的浏览器。请安装或启用浏览器后再试一次。</string>
+    <string name="app_account_other_sign_in">该登录链接是在其他手机或之前的尝试中发起的。请在这里重新开始。</string>
+    <string name="app_account_offline">无法连接 RHOBEAR。请检查网络连接后再试一次。</string>
+    <string name="app_account_signed_out">你的 RHOBEAR 登录已结束。请重新登录以查看你的服务器。</string>
+    <string name="app_account_expired">登录耗时过长，已过期。请再试一次。</string>
+    <string name="app_account_failed">登录未完成（%1$s）。请再试一次。</string>
     <string name="app_pairing_invalid_code">这不是 OpenRho 配对码。在你的服务器上打开 OpenRho 桌面端，进入设置 → 配对，然后扫码或复制其链接。</string>
     <string name="app_pairing_unusable_address">无法使用此配对码中的“%1$s”：它%2$s。</string>
     <string name="app_pairing_loopback">该服务器只监听 localhost，因此此 %1$s 无法连接它。请改为在 OpenRho 桌面端的设置 → 配对中配对，此方法在任何网络下都可用。</string>

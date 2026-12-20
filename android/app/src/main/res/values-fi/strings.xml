@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Yhdistetty palvelimeen %1$s</string>
+    <string name="app_account_your_servers">Palvelimesi</string>
+    <string name="app_account_sign_in_hint">Kirjaudu RHOBEARiin, niin näet tilisi palvelimet mistä vain – osoitetta tai salasanaa ei tarvita.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Lähetä kirjautumislinkki sähköpostitse</string>
+    <string name="app_account_email_label">Sähköposti</string>
+    <string name="app_account_email_send">Lähetä linkki</string>
+    <string name="app_account_email_sent">Lähetimme kirjautumislinkin osoitteeseen %1$s. Avaa se tässä puhelimessa.</string>
+    <string name="app_account_signed_in_as">Kirjautunut: %1$s</string>
+    <string name="app_account_sign_out">Kirjaudu ulos</string>
+    <string name="app_account_no_servers">Tililläsi ei vielä ole palvelimia. Avaa OpenRho-työpöytäsovellus palvelimellasi ja kirjaudu siellä samalla tilillä.</string>
+    <string name="app_account_server_online">Yhteydessä</string>
+    <string name="app_account_server_offline">Ei yhteyttä</string>
+    <string name="app_account_no_browser">Tässä puhelimessa ei ole kirjautumiseen tarvittavaa selainta. Asenna tai ota selain käyttöön ja yritä uudelleen.</string>
+    <string name="app_account_other_sign_in">Tämä kirjautumislinkki aloitettiin toisella puhelimella tai aiemmassa yrityksessä. Aloita uudelleen tässä.</string>
+    <string name="app_account_offline">RHOBEARiin ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="app_account_signed_out">RHOBEAR-kirjautumisesi päättyi. Kirjaudu uudelleen nähdäksesi palvelimesi.</string>
+    <string name="app_account_expired">Kirjautuminen kesti liian kauan ja vanheni. Yritä uudelleen.</string>
+    <string name="app_account_failed">Kirjautuminen jäi kesken (%1$s). Yritä uudelleen.</string>
     <string name="app_pairing_invalid_code">Tuo ei ole OpenRho-pariliitoskoodi. Avaa palvelimellasi OpenRho-työpöytäsovelluksessa Asetukset → Laiteparin muodostus ja skannaa sen QR-koodi tai kopioi linkki.</string>
     <string name="app_pairing_unusable_address">Pariliitoskoodin osoitetta ”%1$s” ei voitu käyttää: se %2$s.</string>
     <string name="app_pairing_loopback">Palvelin kuuntelee vain osoitetta localhost, joten tämä %1$s ei saa siihen yhteyttä. Muodosta laitepari sen sijaan OpenRho-työpöytäsovelluksessa kohdassa Asetukset → Laiteparin muodostus. Näin se onnistuu mistä tahansa verkosta.</string>

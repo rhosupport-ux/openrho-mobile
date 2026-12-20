@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Połączono z %1$s</string>
+    <string name="app_account_your_servers">Twoje serwery</string>
+    <string name="app_account_sign_in_hint">Zaloguj się do RHOBEAR, aby mieć dostęp do serwerów na twoim koncie z dowolnego miejsca — bez adresu i hasła.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Zamiast tego wyślij mi link do logowania</string>
+    <string name="app_account_email_label">E-mail</string>
+    <string name="app_account_email_send">Wyślij link</string>
+    <string name="app_account_email_sent">Wysłaliśmy link do logowania na adres %1$s. Otwórz go na tym telefonie.</string>
+    <string name="app_account_signed_in_as">Zalogowano jako %1$s</string>
+    <string name="app_account_sign_out">Wyloguj się</string>
+    <string name="app_account_no_servers">Na twoim koncie nie ma jeszcze serwerów. Otwórz OpenRho desktop na swoim serwerze i zaloguj się tam tym samym kontem.</string>
+    <string name="app_account_server_online">Połączono</string>
+    <string name="app_account_server_offline">Brak połączenia</string>
+    <string name="app_account_no_browser">Na tym telefonie nie ma przeglądarki, w której można się zalogować. Zainstaluj lub włącz przeglądarkę i spróbuj ponownie.</string>
+    <string name="app_account_other_sign_in">Ten link do logowania został rozpoczęty na innym telefonie lub podczas wcześniejszej próby. Zacznij go tutaj od nowa.</string>
+    <string name="app_account_offline">Nie można połączyć się z RHOBEAR. Sprawdź połączenie i spróbuj ponownie.</string>
+    <string name="app_account_signed_out">Logowanie do RHOBEAR zostało zakończone. Zaloguj się ponownie, aby zobaczyć swoje serwery.</string>
+    <string name="app_account_expired">Logowanie trwało zbyt długo i wygasło. Spróbuj ponownie.</string>
+    <string name="app_account_failed">Nie udało się dokończyć logowania (%1$s). Spróbuj ponownie.</string>
     <string name="app_pairing_invalid_code">To nie jest kod parowania OpenRho. W aplikacji OpenRho desktop na serwerze otwórz Ustawienia → Parowanie, a potem zeskanuj kod QR albo skopiuj link.</string>
     <string name="app_pairing_unusable_address">Nie można użyć adresu „%1$s” z tego kodu parowania: %2$s.</string>
     <string name="app_pairing_loopback">Ten serwer nasłuchuje tylko na localhost, więc ten %1$s nie może się z nim połączyć. Sparuj raczej przez Ustawienia → Parowanie w OpenRho desktop — to działa z dowolnej sieci.</string>

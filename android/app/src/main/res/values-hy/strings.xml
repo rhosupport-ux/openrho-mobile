@@ -96,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Կապվել է %1$s-ի հետ</string>
+    <string name="app_account_your_servers">Ձեր սերվերները</string>
+    <string name="app_account_sign_in_hint">Մուտք գործեք RHOBEAR՝ ձեր հաշվի սերվերներին ցանկացած վայրից միանալու համար, առանց հասցեի և գաղտնաբառի։</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Փոխարենը մուտքի հղումն ուղարկել էլ. փոստով</string>
+    <string name="app_account_email_label">Էլ. փոստ</string>
+    <string name="app_account_email_send">Ուղարկել հղումը</string>
+    <string name="app_account_email_sent">Մուտքի հղումն ուղարկվել է %1$s-ին։ Բացեք այն այս հեռախոսում։</string>
+    <string name="app_account_signed_in_as">Մուտք եք գործել որպես %1$s</string>
+    <string name="app_account_sign_out">Ելք</string>
+    <string name="app_account_no_servers">Ձեր հաշվի վրա դեռ սերվերներ չկան։ Բացեք OpenRho դեսքթոփը ձեր սերվերում և մուտք գործեք այնտեղ նույն հաշվով։</string>
+    <string name="app_account_server_online">Առցանց</string>
+    <string name="app_account_server_offline">Անցանց</string>
+    <string name="app_account_no_browser">Այս հեռախոսում բրաուզեր չկա մուտք գործելու համար։ Տեղադրեք կամ միացրեք բրաուզերը և կրկին փորձեք։</string>
+    <string name="app_account_other_sign_in">Այդ մուտքի հղումը սկսվել է այլ հեռախոսում կամ ավելի վաղ փորձում։ Նորից սկսեք այստեղ։</string>
+    <string name="app_account_offline">RHOBEAR-ը հասանելի չէ։ Ստուգեք միացումը և կրկին փորձեք։</string>
+    <string name="app_account_signed_out">Ձեր RHOBEAR մուտքն ավարտվել է։ Նորից մուտք գործեք՝ ձեր սերվերները տեսնելու համար։</string>
+    <string name="app_account_expired">Մուտքը չափազանց երկար տևեց և ժամանակը սպառվեց։ Կրկին փորձեք։</string>
+    <string name="app_account_failed">Մուտքը չավարտվեց (%1$s)։ Կրկին փորձեք։</string>
     <string name="app_pairing_invalid_code">Սա OpenRho-ի զուգակցման կոդ չէ։ Ձեր սերվերում բացեք OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժինը, ապա սկանավորեք QR կոդը կամ պատճենեք հղումը։</string>
     <string name="app_pairing_unusable_address">Չհաջողվեց օգտագործել այս զուգակցման կոդի «%1$s» հասցեն․ այն %2$s։</string>
     <string name="app_pairing_loopback">Այդ սերվերը մատչելի է միայն localhost-ում, ուստի այս %1$s-ը չի կարող կապվել դրան։ Փոխարենը զուգակցեք OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժնից։ Այս եղանակը աշխատում է ցանկացած ցանցից։</string>
