@@ -6,18 +6,14 @@
     {
       "layers" : [
         {
-          "glass" : true,
+          "glass" : false,
           "image-name" : "claw.png",
           "name" : "claw"
         }
       ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.4
-      },
       "translucency" : {
-        "enabled" : true,
-        "value" : 0.4
+        "enabled" : false,
+        "value" : 0
       }
     }
   ],
