@@ -51,7 +51,13 @@ nonisolated extension OpenCodeClient {
     @Dependency(\.openCodeTransport) var transport
     // Spelled out piece by piece: Xcode 26.6's Debug build crashed type-checking this as one call.
     let label = isServerRead ? (isMachineRead ? "GET " + OpenCodeServer.machineFileReadPath : "GET /api/fs/read") : "GET image"
-    let reachable: (@Sendable () async -> Void)? = isServerRead ? { @Sendable in await ServerContact.shared.next(from: contact) } : nil
+    // An if, not a ternary: Xcode 26.6 crashes type-checking an async closure inside `? :`.
+    let reachable: (@Sendable () async -> Void)?
+    if isServerRead {
+      reachable = { @Sendable in await ServerContact.shared.next(from: contact) }
+    } else {
+      reachable = nil
+    }
     func read(_: Int) async throws(OpenCodeClientError) -> Data {
       let observation = NetworkObservation(
         request: request,

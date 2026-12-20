@@ -351,10 +351,14 @@ actor ProjectIconLoader: CoalescedLoaderActor {
     }
 #endif
     let contact = server.persistenceID
-    // Both types spelled out: Xcode 26.6 can't infer them here ("failed to produce diagnostic").
-    let reachable: (@Sendable () async -> Void)? = isServerRoute
-      ? { @Sendable in await ServerContact.shared.next(from: contact) }
-      : nil
+    // An if, not a ternary, and the operation's type spelled out: Xcode 26.6 crashes type-checking an async
+    // closure inside `? :` ("failed to produce diagnostic").
+    let reachable: (@Sendable () async -> Void)?
+    if isServerRoute {
+      reachable = { @Sendable in await ServerContact.shared.next(from: contact) }
+    } else {
+      reachable = nil
+    }
     return try await NetworkRetry.run(
       idempotency: .idempotent,
       label: "GET project icon",
