@@ -496,18 +496,10 @@ struct AppView: View {
           .accessibilityLabel("Server address")
       }
 
-      field(label: "Username", field: .username) {
-        // No username/password content types: these are server credentials,
-        // and iOS would offer to save even a rejected password to Keychain.
-        TextField("Username", text: $store.username, prompt: placeholder("opencode"))
-          .textInputAutocapitalization(.never)
-          .autocorrectionDisabled()
-          .submitLabel(.next)
-          .onSubmit { focusedCredentialField = CredentialField.username.next }
-          .accessibilityLabel("Username")
-      }
-
+      // No username field: rho serve accepts only its fixed username, which the app sends for you.
       field(label: "Password", field: .password) {
+        // No password content type: this is a server credential, and iOS would
+        // offer to save even a rejected password to Keychain.
         HStack {
           Group {
             if revealsPassword {
@@ -604,7 +596,7 @@ struct AppView: View {
 
   private var editHint: String {
     guard let editing = store.editingSavedServer else {
-      return "Paste the pairing link from Settings › Pairing in OpenRho desktop, or use the address and password your OpenRho server runs with. The username is usually opencode."
+      return "Paste the pairing link from Settings › Pairing in OpenRho desktop, or use the address and password your OpenRho server runs with."
     }
     return editing.usesPairingToken
       ? "Changes are saved once this server connects. This server was paired, so its password is a session token; scan a new pairing code instead of changing it."
@@ -791,14 +783,12 @@ private extension View {
 nonisolated enum CredentialField: Hashable, Sendable, CaseIterable {
   case name
   case address
-  case username
   case password
 
   var next: Self? {
     switch self {
     case .name: .address
-    case .address: .username
-    case .username: .password
+    case .address: .password
     case .password: nil
     }
   }

@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Salasana (valinnainen)</string>
     <string name="settings_resonance_hide_password">Piilota salasana</string>
     <string name="settings_resonance_show_password">Näytä salasana</string>
-    <string name="settings_resonance_password_hint">Käytä salasanaa, jonka annoit OpenRho-palvelimellesi käyttöönoton yhteydessä.</string>
+    <string name="settings_resonance_password_hint">Käytä salasanaa, jolla OpenRho-palvelimesi otettiin käyttöön. Näet sen suorittamalla komennon rho service get password kyseisellä tietokoneella.</string>
     <string name="settings_resonance_address_problem">Anna kelvollinen HTTP- tai HTTPS-palvelinosoite.</string>
     <string name="settings_resonance_no_link_prompt">Eikö pariliitoslinkkiä ole?</string>
     <string name="settings_resonance_enter_address">Anna palvelimen osoite</string>
     <string name="settings_resonance_have_link_prompt">Onko sinulla pariliitoslinkki?</string>
     <string name="settings_resonance_use_link">Käytä pariliitoslinkkiä</string>
-    <string name="settings_resonance_username_header">Käyttäjätunnus</string>
     <string name="settings_resonance_headers_header">Otsakkeet</string>
     <string name="settings_resonance_header_name">Nimi</string>
     <string name="settings_resonance_header_name_description">Otsakkeen %1$d nimi</string>

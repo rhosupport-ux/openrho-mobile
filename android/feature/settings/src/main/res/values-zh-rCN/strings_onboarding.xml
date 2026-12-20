@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">密码（可选）</string>
     <string name="settings_resonance_hide_password">隐藏密码</string>
     <string name="settings_resonance_show_password">显示密码</string>
-    <string name="settings_resonance_password_hint">使用设置 OpenRho 服务器时设定的密码。</string>
+    <string name="settings_resonance_password_hint">使用你设置 OpenRho 服务器时用的密码。要查看密码，请在那台电脑上运行 rho service get password。</string>
     <string name="settings_resonance_address_problem">请输入有效的 HTTP 或 HTTPS 服务器地址。</string>
     <string name="settings_resonance_no_link_prompt">没有配对链接？</string>
     <string name="settings_resonance_enter_address">输入服务器 URL</string>
     <string name="settings_resonance_have_link_prompt">已有配对链接？</string>
     <string name="settings_resonance_use_link">使用配对链接</string>
-    <string name="settings_resonance_username_header">用户名</string>
     <string name="settings_resonance_headers_header">请求头</string>
     <string name="settings_resonance_header_name">名称</string>
     <string name="settings_resonance_header_name_description">请求头 %1$d 的名称</string>

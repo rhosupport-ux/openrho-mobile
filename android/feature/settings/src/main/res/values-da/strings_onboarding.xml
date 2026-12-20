@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Adgangskode (valgfrit)</string>
     <string name="settings_resonance_hide_password">Skjul adgangskode</string>
     <string name="settings_resonance_show_password">Vis adgangskode</string>
-    <string name="settings_resonance_password_hint">Brug adgangskoden fra opsætningen af din OpenRho-server.</string>
+    <string name="settings_resonance_password_hint">Brug den adgangskode, din OpenRho-server blev sat op med. Kør rho service get password på den computer for at se den.</string>
     <string name="settings_resonance_address_problem">Indtast en gyldig HTTP- eller HTTPS-serveradresse.</string>
     <string name="settings_resonance_no_link_prompt">Intet parringslink?</string>
     <string name="settings_resonance_enter_address">Indtast en serveradresse</string>
     <string name="settings_resonance_have_link_prompt">Har du et parringslink?</string>
     <string name="settings_resonance_use_link">Brug parringslink</string>
-    <string name="settings_resonance_username_header">Brugernavn</string>
     <string name="settings_resonance_headers_header">Headere</string>
     <string name="settings_resonance_header_name">Navn</string>
     <string name="settings_resonance_header_name_description">Navn på header %1$d</string>

@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">एउटा उपकरण असफल भएर काम रोकियो</string>
     <string name="server_run_error_free_limit">तपाईंले आजका नि:शुल्क सन्देशहरू प्रयोग गरिसक्नुभयो।</string>
     <string name="server_run_error_free_limit_reset">तपाईंले आजका नि:शुल्क सन्देशहरू प्रयोग गरिसक्नुभयो। यी %1$s मा रिसेट हुन्छन्।</string>
-    <string name="server_run_error_go_limit">तपाईंको OpenCode Go प्रयोग सीमा पुग्यो।</string>
-    <string name="server_run_error_go_limit_reset">तपाईंको OpenCode Go प्रयोग सीमा पुग्यो। यो %1$s मा रिसेट हुन्छ।</string>
+    <string name="server_run_error_go_limit">तपाईंको प्रयोग सीमा पुग्यो।</string>
+    <string name="server_run_error_go_limit_reset">तपाईंको प्रयोग सीमा पुग्यो। यो %1$s मा रिसेट हुन्छ।</string>
     <string name="server_run_error_budget_limit">कार्यस्थान बजेट पुग्यो · रिसेट नहुन्जेल सशुल्क मोडेलहरू रोकिएका छन् · नि:शुल्क मोडेलहरू अझै चल्छन्</string>
     <string name="server_run_error_budget_limit_reset">कार्यस्थान बजेट पुग्यो · %1$s सम्म सशुल्क मोडेलहरू रोकिएका छन् · नि:शुल्क मोडेलहरू अझै चल्छन्</string>
     <string name="server_run_error_model_budget_limit">मोडेल बजेट पुग्यो · रिसेट नहुन्जेल यो मोडेल रोकिएको छ</string>

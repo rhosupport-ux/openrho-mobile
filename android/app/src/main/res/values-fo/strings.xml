@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Rætta ambætara</string>
     <string name="app_server_form_name">Navn</string>
     <string name="app_server_form_address">Ambætaraadressa</string>
-    <string name="app_server_form_username">Brúkaranavn</string>
     <string name="app_server_form_password">Loyniorð</string>
     <string name="app_server_form_hide_password_description">Goym loyniorð</string>
     <string name="app_server_form_show_password_description">Vís loyniorð</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">seinast brúktur</string>
-    <string name="app_server_form_hint_new">Set paringarleinkjan úr Innstillingar → Parar í OpenRho á skriviborðinum inn, ella brúka adressuna og loyniorðið, sum tín OpenRho-ambætari koyrir við. Brúkaranavnið er vanliga opencode.</string>
+    <string name="app_server_form_hint_new">Set paringarleinkjuna inn frá Innstillingar → Parar í OpenRho á skriviborði, ella brúka adressuna og loyniorðið, ið tín OpenRho-ambætari koyrir við.</string>
     <string name="app_server_form_hint_edit_paired">Broytingar verða goymdar, tá samband fæst við ambætaran. Hesin ambætarin varð paraður, so loyniorðið er eitt setumerki; skanna eina nýggja paringarkotu heldur enn at broyta tað.</string>
     <string name="app_server_form_hint_edit">Broytingar verða goymdar, tá samband fæst við ambætaran.</string>
 </resources>

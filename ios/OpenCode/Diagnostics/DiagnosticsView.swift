@@ -43,7 +43,7 @@ struct DiagnosticsView: View {
           send(.developerModeChanged(on))
           reload()
         }))
-        .accessibilityHint("Adds Report a Problem to the session menu and uploads voice calls to the OpenCode log server")
+        .accessibilityHint("Adds Report a Problem to the session menu and uploads voice calls to the log server")
         Toggle("Record Diagnostics", isOn: Binding(get: { enabled }, set: { value in
           enabled = value
           diagnostics.setEnabled(value)
@@ -96,7 +96,7 @@ struct DiagnosticsView: View {
         } footer: {
           Text(teamEnrollment != nil
             ? "Hold three fingers anywhere to record voice, taps, drawings, screen frames and redacted diagnostics for the shared Team Feedback queue."
-            : "Open your personal opencode://team/join link to send three-finger Scrawl recordings and redacted diagnostics to the shared Team Feedback queue.")
+            : "Open your personal team link to send three-finger Scrawl recordings and redacted diagnostics to the shared Team Feedback queue.")
         }
       }
 

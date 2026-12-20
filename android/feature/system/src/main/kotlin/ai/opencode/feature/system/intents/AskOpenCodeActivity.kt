@@ -175,13 +175,13 @@ class AskOpenCodeModel : ViewModel() {
             val target = current.session?.id?.takeIf { it != SessionEntity.LAST_VIEWED_ID }
             try {
                 val sent = SystemPromptSender.send(current.message, target, current.delivery.delivery)
-                AppLog.send.info { "Ask OpenCode sent newSession=${sent.isNewSession} delivery=${sent.delivery.rawValue}" }
+                AppLog.send.info { "Ask OpenRho sent newSession=${sent.isNewSession} delivery=${sent.delivery.rawValue}" }
                 haptics.play(Haptic.success)
                 mutableState.update { it.copy(isSending = false, result = sent.confirmation) }
                 delay(confirmationLinger)
                 mutableState.update { it.copy(finished = true) }
             } catch (failure: SystemPromptSender.Failure) {
-                AppLog.send.error("Ask OpenCode couldn’t send")
+                AppLog.send.error("Ask OpenRho couldn’t send")
                 haptics.play(Haptic.error)
                 mutableState.update { it.copy(isSending = false, result = failure.message, failed = true) }
             }

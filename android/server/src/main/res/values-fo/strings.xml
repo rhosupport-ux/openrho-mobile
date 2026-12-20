@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Eitt tól miseydnaðist, og koyringin steðgaði</string>
     <string name="server_run_error_free_limit">Tú hevur brúkt dagsins ókeypis boð.</string>
     <string name="server_run_error_free_limit_reset">Tú hevur brúkt dagsins ókeypis boð. Tey nullstillast kl. %1$s.</string>
-    <string name="server_run_error_go_limit">Tú hevur nátt títt nýtslumark fyri OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Tú hevur nátt títt nýtslumark fyri OpenCode Go. Tað nullstillast kl. %1$s.</string>
+    <string name="server_run_error_go_limit">Tú hevur nátt títt nýtslumark.</string>
+    <string name="server_run_error_go_limit_reset">Tú hevur nátt títt nýtslumark. Tað verður nullstillað %1$s.</string>
     <string name="server_run_error_budget_limit">Fíggjarætlanin hjá workspace er nátt · gjaldsmodell eru steðgað fyribils, til hon nullstillast · ókeypis modell virka enn</string>
     <string name="server_run_error_budget_limit_reset">Fíggjarætlanin hjá workspace er nátt · gjaldsmodell eru steðgað fyribils til %1$s · ókeypis modell virka enn</string>
     <string name="server_run_error_model_budget_limit">Fíggjarætlanin fyri modellið er nátt · hetta modellið er steðgað fyribils, til hon nullstillast</string>

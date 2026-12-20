@@ -103,7 +103,6 @@ internal fun ResonanceManualSheet(
     reduceMotion: Boolean,
     onLinkChange: (String) -> Unit,
     onNameChange: (String) -> Unit,
-    onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onHeadersChange: (List<OpenCodeServer.Header>) -> Unit,
     send: (ResonanceFeature.Action) -> Unit,
@@ -146,7 +145,6 @@ internal fun ResonanceManualSheet(
             reduceMotion,
             onLinkChange,
             onNameChange,
-            onUsernameChange,
             onPasswordChange,
             onHeadersChange,
             send,
@@ -163,7 +161,6 @@ private fun ResonanceManualForm(
     reduceMotion: Boolean,
     onLinkChange: (String) -> Unit,
     onNameChange: (String) -> Unit,
-    onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onHeadersChange: (List<OpenCodeServer.Header>) -> Unit,
     send: (ResonanceFeature.Action) -> Unit,
@@ -228,7 +225,7 @@ private fun ResonanceManualForm(
                 .animateContentSize(Motion.layout.animation(reduceMotion = reduceMotion)),
             link = { ResonanceLinkFields(content, palette, linkFocus, onLinkChange, connect, send) },
             address = {
-                ResonanceAddressFields(content, palette, addressFocus, onLinkChange, onUsernameChange, onPasswordChange, connect)
+                ResonanceAddressFields(content, palette, addressFocus, onLinkChange, onPasswordChange, connect)
             },
         )
 
@@ -369,7 +366,6 @@ private fun ResonanceAddressFields(
     palette: ResonancePalette,
     focus: FocusRequester,
     onAddressChange: (String) -> Unit,
-    onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     connect: () -> Unit,
 ) {
@@ -393,21 +389,7 @@ private fun ResonanceAddressFields(
             modifier = Modifier.weight(1f).focusRequester(focus),
         )
     }
-    val usernameLabel = stringResource(R.string.settings_resonance_username_header)
-    ResonanceGroupHead(usernameLabel, palette, Modifier.padding(top = 16.dp))
-    ResonanceFieldRow(palette, Modifier.padding(top = 8.dp)) {
-        ResonanceTextField(
-            value = content.entry.username,
-            onValueChange = onUsernameChange,
-            placeholder = USERNAME_PLACEHOLDER,
-            style = ResonanceText.field,
-            palette = palette,
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
-            keyboardActions = KeyboardActions.Default,
-            accessibilityLabel = usernameLabel,
-            modifier = Modifier.weight(1f),
-        )
-    }
+    // No username field: rho serve accepts only its fixed username, which the app sends for you.
     val passwordLabel = stringResource(R.string.settings_resonance_password_header)
     ResonanceGroupHead(passwordLabel, palette, Modifier.padding(top = 16.dp))
     var revealsPassword by rememberSaveable { mutableStateOf(false) }
@@ -566,7 +548,6 @@ private fun ResonanceHeaderFields(
 }
 
 private const val ADDRESS_PLACEHOLDER = "http://192.168.1.20:4096"
-private const val USERNAME_PLACEHOLDER = "opencode"
 
 @Composable
 private fun ResonanceGroupHead(text: String, palette: ResonancePalette, modifier: Modifier = Modifier) {

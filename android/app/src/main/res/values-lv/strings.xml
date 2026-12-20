@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Rediģēt serveri</string>
     <string name="app_server_form_name">Nosaukums</string>
     <string name="app_server_form_address">Servera adrese</string>
-    <string name="app_server_form_username">Lietotājvārds</string>
     <string name="app_server_form_password">Parole (nav obligāti)</string>
     <string name="app_server_form_hide_password_description">Slēpt paroli</string>
     <string name="app_server_form_show_password_description">Rādīt paroli</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">pēdējoreiz izmantots</string>
-    <string name="app_server_form_hint_new">Ielīmē saiti savienošanai pārī no OpenRho datora lietotnes sadaļas Iestatījumi → Savieno pārī vai ievadi adresi un paroli, ko izmanto tavs OpenRho serveris. Lietotājvārds parasti ir opencode.</string>
+    <string name="app_server_form_hint_new">Ielīmē savienošanas saiti no OpenRho datora lietotnes sadaļas Iestatījumi → Savieno pārī vai izmanto adresi un paroli, ar kuru darbojas tavs OpenRho serveris.</string>
     <string name="app_server_form_hint_edit_paired">Izmaiņas tiks saglabātas, kad izdosies pievienoties serverim. Šis serveris tika savienots pārī, tāpēc tā parole ir sesijas pilnvara; paroles maiņas vietā skenē jaunu pāra izveides kodu.</string>
     <string name="app_server_form_hint_edit">Izmaiņas tiks saglabātas, kad izdosies pievienoties serverim.</string>
 </resources>

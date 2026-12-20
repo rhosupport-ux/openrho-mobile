@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">သင့်ကလစ်ဘုတ်တွင် Pairing လင့်ခ် မရှိပါ။ OpenRho ဒက်စ်တော့၏ ဆက်တင်များ → Pairing မှ ကူးယူပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="settings_pairing_point_camera">ကင်မရာကို QR ကုဒ်ဆီ ချိန်ပါ</string>
     <string name="settings_pairing_paste_link">တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ</string>
-    <string name="settings_pairing_computer_hint">သင့်ဆာဗာတွင် OpenRho ဒက်စ်တော့ရှိ ဆက်တင်များ → တွဲချိတ်ခြင်း ကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တွင် rho pair ကို လုပ်ဆောင်ပါ။</string>
+    <string name="settings_pairing_computer_hint">သင့်ဆာဗာတွင် OpenRho ဒက်စ်တော့၏ ဆက်တင်များ → တွဲချိတ်ခြင်း ကို ဖွင့်ပါ၊ သို့မဟုတ် terminal တစ်ခုတွင် rho pair ကို လုပ်ဆောင်ပါ။</string>
 </resources>

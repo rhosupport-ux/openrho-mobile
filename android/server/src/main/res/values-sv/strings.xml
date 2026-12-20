@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Ett verktyg misslyckades och körningen stoppades</string>
     <string name="server_run_error_free_limit">Du har använt dagens gratismeddelanden.</string>
     <string name="server_run_error_free_limit_reset">Du har använt dagens gratismeddelanden. De återställs %1$s.</string>
-    <string name="server_run_error_go_limit">Du har nått din användningsgräns för OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Du har nått din användningsgräns för OpenCode Go. Den återställs %1$s.</string>
+    <string name="server_run_error_go_limit">Du har nått din användningsgräns.</string>
+    <string name="server_run_error_go_limit_reset">Du har nått din användningsgräns. Den nollställs kl. %1$s.</string>
     <string name="server_run_error_budget_limit">Arbetsytans budget har nåtts · betalmodeller pausade tills den återställs · gratismodeller fungerar fortfarande</string>
     <string name="server_run_error_budget_limit_reset">Arbetsytans budget har nåtts · betalmodeller pausade till %1$s · gratismodeller fungerar fortfarande</string>
     <string name="server_run_error_model_budget_limit">Modellbudgeten har nåtts · den här modellen är pausad tills den återställs</string>

@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Bir araç hata verdi ve çalışma durdu</string>
     <string name="server_run_error_free_limit">Bugünkü ücretsiz mesaj hakkınızı kullandınız.</string>
     <string name="server_run_error_free_limit_reset">Bugünkü ücretsiz mesaj hakkınızı kullandınız. %1$s itibarıyla sıfırlanır.</string>
-    <string name="server_run_error_go_limit">OpenCode Go kullanım sınırınıza ulaştınız.</string>
-    <string name="server_run_error_go_limit_reset">OpenCode Go kullanım sınırınıza ulaştınız. %1$s itibarıyla sıfırlanır.</string>
+    <string name="server_run_error_go_limit">Kullanım sınırınıza ulaştınız.</string>
+    <string name="server_run_error_go_limit_reset">Kullanım sınırınıza ulaştınız. %1$s itibarıyla sıfırlanır.</string>
     <string name="server_run_error_budget_limit">Çalışma alanı bütçesine ulaşıldı · ücretli modeller sıfırlanana kadar duraklatıldı · ücretsiz modeller çalışmaya devam ediyor</string>
     <string name="server_run_error_budget_limit_reset">Çalışma alanı bütçesine ulaşıldı · ücretli modeller duraklatıldı (sıfırlanma: %1$s) · ücretsiz modeller çalışmaya devam ediyor</string>
     <string name="server_run_error_model_budget_limit">Model bütçesine ulaşıldı · bu model sıfırlanana kadar duraklatıldı</string>

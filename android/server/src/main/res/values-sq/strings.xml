@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Një mjet dështoi dhe ekzekutimi u ndal</string>
     <string name="server_run_error_free_limit">I ke përdorur mesazhet falas të sotme.</string>
     <string name="server_run_error_free_limit_reset">I ke përdorur mesazhet falas të sotme. Rivendosen në %1$s.</string>
-    <string name="server_run_error_go_limit">Ke arritur kufirin e përdorimit të OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Ke arritur kufirin e përdorimit të OpenCode Go. Rivendoset në %1$s.</string>
+    <string name="server_run_error_go_limit">Ke arritur kufirin e përdorimit.</string>
+    <string name="server_run_error_go_limit_reset">Ke arritur kufirin e përdorimit. Riniset në %1$s.</string>
     <string name="server_run_error_budget_limit">U arrit buxheti i hapësirës së punës · modelet me pagesë në pauzë derisa të rivendoset · modelet falas punojnë ende</string>
     <string name="server_run_error_budget_limit_reset">U arrit buxheti i hapësirës së punës · modelet me pagesë në pauzë deri në %1$s · modelet falas punojnë ende</string>
     <string name="server_run_error_model_budget_limit">U arrit buxheti i modelit · ky model është në pauzë derisa të rivendoset</string>

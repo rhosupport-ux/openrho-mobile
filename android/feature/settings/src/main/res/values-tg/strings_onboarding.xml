@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Рамз (ихтиёрӣ)</string>
     <string name="settings_resonance_hide_password">Паролро пинҳон кунед</string>
     <string name="settings_resonance_show_password">Паролро нишон диҳед</string>
-    <string name="settings_resonance_password_hint">Рамзеро истифода баред, ки сервери OpenRho-и шумо бо он танзим шудааст</string>
+    <string name="settings_resonance_password_hint">Паролеро истифода баред, ки сервери OpenRho-и шумо бо он танзим шудааст. Барои дидани он, фармони rho service get password-ро дар ҳамон компютер иҷро кунед.</string>
     <string name="settings_resonance_address_problem">Суроғаи дурусти сервери HTTP ё HTTPS-ро ворид кунед.</string>
     <string name="settings_resonance_no_link_prompt">Пайванди ҷуфткунӣ надоред?</string>
     <string name="settings_resonance_enter_address">Суроғаи серверро ворид кунед</string>
     <string name="settings_resonance_have_link_prompt">Пайванди ҷуфткунӣ доред?</string>
     <string name="settings_resonance_use_link">Истифодаи пайванди ҷуфткунӣ</string>
-    <string name="settings_resonance_username_header">Номи корбар</string>
     <string name="settings_resonance_headers_header">Сарлавҳаҳо</string>
     <string name="settings_resonance_header_name">Ном</string>
     <string name="settings_resonance_header_name_description">Номи сарлавҳаи %1$d</string>

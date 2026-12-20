@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Rediger server</string>
     <string name="app_server_form_name">Navn</string>
     <string name="app_server_form_address">Server-URL</string>
-    <string name="app_server_form_username">Brukernavn</string>
     <string name="app_server_form_password">Passord (valgfritt)</string>
     <string name="app_server_form_hide_password_description">Skjul passord</string>
     <string name="app_server_form_show_password_description">Vis passord</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sist brukt</string>
-    <string name="app_server_form_hint_new">Lim inn paringslenken fra Innstillinger → Sammenkobling i OpenRho-skrivebordsappen, eller bruk adressen og passordet som OpenRho-serveren din bruker. Brukernavnet er vanligvis opencode.</string>
+    <string name="app_server_form_hint_new">Lim inn paringslenken fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen, eller bruk adressen og passordet OpenRho-serveren din kjører med.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
 </resources>

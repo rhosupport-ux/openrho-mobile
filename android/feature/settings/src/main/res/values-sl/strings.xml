@@ -326,5 +326,5 @@
     <string name="settings_pairing_nothing_to_paste_message">V odložišču ni povezave za seznanjanje. Kopirajte jo iz Nastavitve → Seznanjanje v OpenRho namizju in poskusite znova.</string>
     <string name="settings_pairing_point_camera">Usmeri kamero proti kodi QR</string>
     <string name="settings_pairing_paste_link">Prilepi povezavo za seznanjanje</string>
-    <string name="settings_pairing_computer_hint">Na vašem strežniku odprite Nastavitve → Seznanjanje v namiznem OpenRho ali zaženite rho pair v terminalu.</string>
+    <string name="settings_pairing_computer_hint">Na svojem strežniku odprite Nastavitve → Seznanjanje v namizni aplikaciji OpenRho, ali zaženite rho pair v terminalu.</string>
 </resources>

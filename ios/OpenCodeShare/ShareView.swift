@@ -50,7 +50,7 @@ struct ShareView: View {
   private var navigation: some View {
     NavigationStack {
       rootContent
-        .navigationTitle("OpenCode")
+        .navigationTitle("OpenRho")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
           ToolbarItem(placement: .cancellationAction) {

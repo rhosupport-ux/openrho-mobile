@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Дар буфери мубодилаи шумо пайванди ҷуфткунӣ нест. Онро аз Танзимотҳо → Ҷуфткунӣ дар OpenRho-и десктоп нусхабардорӣ кунед ва аз нав кӯшиш кунед.</string>
     <string name="settings_pairing_point_camera">Камераро ба рамзи QR равона кунед</string>
     <string name="settings_pairing_paste_link">Истиноди ҷуфткуниро часбонед</string>
-    <string name="settings_pairing_computer_hint">Дар сервери худ дар OpenRho Десктоп Танзимотҳо → Ҷуфткуниро кушоед, ё фармони rho pair-ро дар терминал иҷро кунед.</string>
+    <string name="settings_pairing_computer_hint">Дар сервери шумо, дар OpenRho Desktop, Танзимотҳо → Ҷуфткуниро кушоед ё фармони rho pair-ро дар терминал иҷро кунед.</string>
 </resources>

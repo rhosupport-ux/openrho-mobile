@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ຄລິບບອດຂອງເຈົ້າບໍ່ມີລິ້ງຈັບຄູ່. ສຳເນົາລິ້ງຈັບຄູ່ຈາກ ການຕັ້ງຄ່າ → ກຳລັງຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ ແລ້ວລອງໃໝ່.</string>
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
-    <string name="settings_pairing_computer_hint">ໃນເຊີບເວີຂອງເຈົ້າ, ເປີດການຕັ້ງຄ່າ → ການຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ ຫຼື ແລ່ນ rho pair ໃນ terminal</string>
+    <string name="settings_pairing_computer_hint">ໃນເຊີບເວີຂອງເຈົ້າ, ເປີດ ການຕັ້ງຄ່າ → ກຳລັງຈັບຄູ່ ໃນ ເດັສທັອບ OpenRho ຫຼື ແລ່ນ rho pair ໃນ terminal</string>
 </resources>

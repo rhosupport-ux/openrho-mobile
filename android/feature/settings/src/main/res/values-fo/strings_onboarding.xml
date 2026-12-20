@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Loyniorð</string>
     <string name="settings_resonance_hide_password">Goym loyniorð</string>
     <string name="settings_resonance_show_password">Vís loyniorð</string>
-    <string name="settings_resonance_password_hint">Brúka loyniorðið, sum OpenRho-ambætarin tín varð settur upp við.</string>
+    <string name="settings_resonance_password_hint">Brúka loyniorðið, sum tínur OpenRho-ambætari varð settur upp við. Fyri at síggja tað, koyr rho service get password á teirri telduni.</string>
     <string name="settings_resonance_address_problem">Skriva eina gilda HTTP- ella HTTPS-ambætaraadressu.</string>
     <string name="settings_resonance_no_link_prompt">Einki paringarleinki?</string>
     <string name="settings_resonance_enter_address">Skriva ambætaraadressu</string>
     <string name="settings_resonance_have_link_prompt">Hevur tú eitt paringarleinki?</string>
     <string name="settings_resonance_use_link">Brúka paringarleinki</string>
-    <string name="settings_resonance_username_header">Brúkaranavn</string>
     <string name="settings_resonance_headers_header">Hausar</string>
     <string name="settings_resonance_header_name">Navn</string>
     <string name="settings_resonance_header_name_description">Navn á hausi %1$d</string>

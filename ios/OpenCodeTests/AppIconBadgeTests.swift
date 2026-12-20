@@ -336,7 +336,7 @@ struct AppIconBadgeTests {
     #expect(blocked == nil)
     // The same fallback is delivered on timeout; the app can retry the box later.
     let fallback = NotificationContent.content(original, verified: blocked)
-    #expect(fallback.title == "OpenCode")
+    #expect(fallback.title == "OpenRho")
     #expect(fallback.body == "New activity")
     #expect(fallback.threadIdentifier.isEmpty)
     #expect(fallback.badge == nil)

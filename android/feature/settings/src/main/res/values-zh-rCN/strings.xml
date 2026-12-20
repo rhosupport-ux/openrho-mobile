@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">剪贴板里没有配对链接。请在 OpenRho 桌面端的「设置 → 配对」中复制，然后再试一次。</string>
     <string name="settings_pairing_point_camera">将相机对准二维码</string>
     <string name="settings_pairing_paste_link">粘贴配对链接</string>
-    <string name="settings_pairing_computer_hint">在你的服务器上，打开 OpenRho 桌面端中的设置 → 正在配对，或在终端中运行 rho pair。</string>
+    <string name="settings_pairing_computer_hint">在你的服务器上，打开 OpenRho 桌面端中的设置 → 配对，或在终端中运行 rho pair。</string>
 </resources>

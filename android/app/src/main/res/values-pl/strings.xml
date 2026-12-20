@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Edytuj serwer</string>
     <string name="app_server_form_name">Nazwa</string>
     <string name="app_server_form_address">Adres URL serwera</string>
-    <string name="app_server_form_username">Nazwa użytkownika</string>
     <string name="app_server_form_password">Hasło (opcjonalnie)</string>
     <string name="app_server_form_hide_password_description">Ukryj hasło</string>
     <string name="app_server_form_show_password_description">Pokaż hasło</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ostatnio używany</string>
-    <string name="app_server_form_hint_new">Wklej link parowania z Ustawienia → Parowanie w OpenRho desktop albo podaj adres i hasło, z którymi działa twój serwer OpenRho. Nazwa użytkownika to zwykle opencode.</string>
+    <string name="app_server_form_hint_new">Wklej link parowania z Ustawienia → Parowanie w aplikacji OpenRho Desktop albo użyj adresu i hasła, z którymi działa twój serwer OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Zmiany zostaną zapisane po połączeniu z tym serwerem. Ten serwer został sparowany, więc jego hasło jest tokenem sesji. Zamiast je zmieniać, zeskanuj nowy kod parowania.</string>
     <string name="app_server_form_hint_edit">Zmiany zostaną zapisane po połączeniu z tym serwerem.</string>
 </resources>

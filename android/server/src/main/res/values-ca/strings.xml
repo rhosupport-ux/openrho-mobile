@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">Una eina ha fallat i l\'execució s\'ha aturat</string>
     <string name="server_run_error_free_limit">Has esgotat els missatges gratuïts d\'avui.</string>
     <string name="server_run_error_free_limit_reset">Has esgotat els missatges gratuïts d\'avui. Es restableixen a les %1$s.</string>
-    <string name="server_run_error_go_limit">Has arribat al teu límit d\'ús d\'OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Has arribat al teu límit d\'ús d\'OpenCode Go. Es restableix a les %1$s.</string>
+    <string name="server_run_error_go_limit">Has arribat al límit d\'ús.</string>
+    <string name="server_run_error_go_limit_reset">Has arribat al límit d\'ús. Es restableix a les %1$s.</string>
     <string name="server_run_error_budget_limit">S\'ha arribat al pressupost de l\'espai de treball · models de pagament en pausa fins que es restableixi · els models gratuïts continuen funcionant</string>
     <string name="server_run_error_budget_limit_reset">S\'ha arribat al pressupost de l\'espai de treball · models de pagament en pausa fins a %1$s · els models gratuïts continuen funcionant</string>
     <string name="server_run_error_model_budget_limit">S\'ha arribat al pressupost del model · aquest model està en pausa fins que es restableixi</string>

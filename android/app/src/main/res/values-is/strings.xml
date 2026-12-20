@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Breyta miðlara</string>
     <string name="app_server_form_name">Nafn</string>
     <string name="app_server_form_address">Heimilisfang netþjóns</string>
-    <string name="app_server_form_username">Notandanafn</string>
     <string name="app_server_form_password">Lykilorð (valfrjálst)</string>
     <string name="app_server_form_hide_password_description">Fela lykilorð</string>
     <string name="app_server_form_show_password_description">Sýna lykilorð</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">síðast notað</string>
-    <string name="app_server_form_hint_new">Límdu pörunartengilinn úr OpenRho-tölvuforritinu (Stillingar → Parar) eða notaðu heimilisfangið og lykilorðið sem OpenRho-netþjónninn þinn notar. Notandanafnið er venjulega opencode.</string>
+    <string name="app_server_form_hint_new">Límaðu pörunartengilinn úr Stillingar → Parar í OpenRho-tölvuforritinu, eða notaðu heimilisfangið og lykilorðið sem OpenRho-netþjónninn þinn keyrir með.</string>
     <string name="app_server_form_hint_edit_paired">Breytingar vistast þegar tenging næst við þennan netþjón. Hann var paraður, svo lykilorðið er setutóki. Skannaðu nýjan pörunarkóða í stað þess að breyta því.</string>
     <string name="app_server_form_hint_edit">Breytingar vistast þegar tenging næst við þennan netþjón.</string>
 </resources>

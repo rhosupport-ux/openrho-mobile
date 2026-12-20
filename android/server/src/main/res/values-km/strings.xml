@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">ឧបករណ៍មួយបានបរាជ័យ ហើយការដំណើរការបានឈប់</string>
     <string name="server_run_error_free_limit">អ្នកបានប្រើសារឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។</string>
     <string name="server_run_error_free_limit_reset">អ្នកបានប្រើសារឥតគិតថ្លៃសម្រាប់ថ្ងៃនេះអស់ហើយ។ វានឹងកំណត់ឡើងវិញនៅ %1$s។</string>
-    <string name="server_run_error_go_limit">អ្នកបានដល់ដែនកំណត់ការប្រើប្រាស់ OpenCode Go របស់អ្នកហើយ។</string>
-    <string name="server_run_error_go_limit_reset">អ្នកបានដល់ដែនកំណត់ការប្រើប្រាស់ OpenCode Go របស់អ្នកហើយ។ វានឹងកំណត់ឡើងវិញនៅ %1$s។</string>
+    <string name="server_run_error_go_limit">អ្នកបានដល់ដែនកំណត់ការប្រើប្រាស់ហើយ។</string>
+    <string name="server_run_error_go_limit_reset">អ្នកបានដល់ដែនកំណត់ការប្រើប្រាស់ហើយ។ វានឹងកំណត់ឡើងវិញនៅ %1$s។</string>
     <string name="server_run_error_budget_limit">បានដល់ថវិកាកន្លែងធ្វើការ · ម៉ូដែលបង់ប្រាក់ត្រូវបានផ្អាករហូតដល់កំណត់ឡើងវិញ · ម៉ូដែលឥតគិតថ្លៃនៅតែដំណើរការ</string>
     <string name="server_run_error_budget_limit_reset">បានដល់ថវិកាកន្លែងធ្វើការ · ម៉ូដែលបង់ប្រាក់ត្រូវបានផ្អាករហូតដល់ %1$s · ម៉ូដែលឥតគិតថ្លៃនៅតែដំណើរការ</string>
     <string name="server_run_error_model_budget_limit">បានដល់ថវិកាម៉ូដែល · ម៉ូដែលនេះត្រូវបានផ្អាករហូតដល់កំណត់ឡើងវិញ</string>

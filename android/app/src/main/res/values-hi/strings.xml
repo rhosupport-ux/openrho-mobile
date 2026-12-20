@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">सर्वर संपादित करें</string>
     <string name="app_server_form_name">नाम</string>
     <string name="app_server_form_address">सर्वर पता</string>
-    <string name="app_server_form_username">उपयोगकर्ता नाम</string>
     <string name="app_server_form_password">पासवर्ड (वैकल्पिक)</string>
     <string name="app_server_form_hide_password_description">पासवर्ड छिपाएँ</string>
     <string name="app_server_form_show_password_description">पासवर्ड दिखाएँ</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">पिछली बार इस्तेमाल</string>
-    <string name="app_server_form_hint_new">OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग से पेयरिंग लिंक पेस्ट करें, या अपने OpenRho सर्वर को चलाते समय इस्तेमाल होने वाला पता और पासवर्ड डालें। उपयोगकर्ता नाम आमतौर पर opencode होता है।</string>
+    <string name="app_server_form_hint_new">OpenRho डेस्कटॉप की सेटिंग्स → पेयरिंग से पेयरिंग लिंक पेस्ट करें, या उस पते और पासवर्ड का उपयोग करें जिसके साथ आपका OpenRho सर्वर चलता है।</string>
     <string name="app_server_form_hint_edit_paired">इस सर्वर से कनेक्ट होते ही बदलाव सहेजे जाएँगे। यह सर्वर पेयर किया गया था, इसलिए इसका पासवर्ड एक सेशन टोकन है; इसे बदलने के बजाय नया पेयरिंग कोड स्कैन करें।</string>
     <string name="app_server_form_hint_edit">इस सर्वर से कनेक्ट होते ही बदलाव सहेजे जाएँगे।</string>
 </resources>

@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">Một công cụ bị lỗi khiến lượt chạy dừng lại</string>
     <string name="server_run_error_free_limit">Bạn đã dùng hết tin nhắn miễn phí hôm nay.</string>
     <string name="server_run_error_free_limit_reset">Bạn đã dùng hết tin nhắn miễn phí hôm nay. Đặt lại vào %1$s.</string>
-    <string name="server_run_error_go_limit">Bạn đã đạt giới hạn sử dụng OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Bạn đã đạt giới hạn sử dụng OpenCode Go. Đặt lại vào %1$s.</string>
+    <string name="server_run_error_go_limit">Bạn đã đạt giới hạn sử dụng.</string>
+    <string name="server_run_error_go_limit_reset">Bạn đã đạt giới hạn sử dụng. Sẽ đặt lại vào %1$s.</string>
     <string name="server_run_error_budget_limit">Đã đạt ngân sách không gian làm việc · mô hình trả phí tạm dừng đến khi được đặt lại · mô hình miễn phí vẫn hoạt động</string>
     <string name="server_run_error_budget_limit_reset">Đã đạt ngân sách không gian làm việc · mô hình trả phí tạm dừng đến %1$s · mô hình miễn phí vẫn hoạt động</string>
     <string name="server_run_error_model_budget_limit">Đã đạt ngân sách mô hình · mô hình này tạm dừng đến khi được đặt lại</string>

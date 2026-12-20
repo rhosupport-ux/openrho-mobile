@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">Alat gagal dan proses berhenti</string>
     <string name="server_run_error_free_limit">Anda telah menghabiskan pesan gratis hari ini.</string>
     <string name="server_run_error_free_limit_reset">Anda telah menghabiskan pesan gratis hari ini. Diatur ulang pada %1$s.</string>
-    <string name="server_run_error_go_limit">Anda telah mencapai batas penggunaan OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Anda telah mencapai batas penggunaan OpenCode Go. Diatur ulang pada %1$s.</string>
+    <string name="server_run_error_go_limit">Anda telah mencapai batas penggunaan.</string>
+    <string name="server_run_error_go_limit_reset">Anda telah mencapai batas penggunaan. Akan direset pada %1$s.</string>
     <string name="server_run_error_budget_limit">Anggaran ruang kerja tercapai · model berbayar dijeda hingga diatur ulang · model gratis tetap berfungsi</string>
     <string name="server_run_error_budget_limit_reset">Anggaran ruang kerja tercapai · model berbayar dijeda hingga %1$s · model gratis tetap berfungsi</string>
     <string name="server_run_error_model_budget_limit">Anggaran model tercapai · model ini dijeda hingga diatur ulang</string>

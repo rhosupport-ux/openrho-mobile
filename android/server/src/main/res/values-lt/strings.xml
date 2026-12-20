@@ -63,8 +63,8 @@
     <string name="server_run_error_tool_execution">Įrankio klaida sustabdė vykdymą</string>
     <string name="server_run_error_free_limit">Išnaudojote šios dienos nemokamas žinutes.</string>
     <string name="server_run_error_free_limit_reset">Išnaudojote šios dienos nemokamas žinutes. Jos atsinaujins %1$s.</string>
-    <string name="server_run_error_go_limit">Pasiekėte savo OpenCode Go naudojimo limitą.</string>
-    <string name="server_run_error_go_limit_reset">Pasiekėte savo OpenCode Go naudojimo limitą. Jis atsinaujins %1$s.</string>
+    <string name="server_run_error_go_limit">Pasiekėte naudojimo limitą.</string>
+    <string name="server_run_error_go_limit_reset">Pasiekėte naudojimo limitą. Jis atsinaujins %1$s.</string>
     <string name="server_run_error_budget_limit">Darbo srities biudžetas išnaudotas · mokami modeliai pristabdyti, kol jis atsinaujins · nemokami modeliai vis dar veikia</string>
     <string name="server_run_error_budget_limit_reset">Darbo srities biudžetas išnaudotas · mokami modeliai pristabdyti iki %1$s · nemokami modeliai vis dar veikia</string>
     <string name="server_run_error_model_budget_limit">Modelio biudžetas išnaudotas · šis modelis pristabdytas, kol biudžetas atsinaujins</string>

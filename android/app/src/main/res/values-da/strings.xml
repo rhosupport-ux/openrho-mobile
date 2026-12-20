@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Rediger server</string>
     <string name="app_server_form_name">Navn</string>
     <string name="app_server_form_address">Serveradresse</string>
-    <string name="app_server_form_username">Brugernavn</string>
     <string name="app_server_form_password">Adgangskode (valgfrit)</string>
     <string name="app_server_form_hide_password_description">Skjul adgangskode</string>
     <string name="app_server_form_show_password_description">Vis adgangskode</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sidst brugt</string>
-    <string name="app_server_form_hint_new">Indsæt parringslinket fra Indstillinger → Parrer i OpenRho desktop, eller brug adressen og adgangskoden, som din OpenRho-server kører med. Brugernavnet er som regel opencode.</string>
+    <string name="app_server_form_hint_new">Indsæt parringslinket fra Indstillinger → Parrer i OpenRho desktop, eller brug den adresse og adgangskode, din OpenRho-server kører med.</string>
     <string name="app_server_form_hint_edit_paired">Ændringer gemmes, når serveren forbindes. Denne server blev parret, så adgangskoden er et sessionstoken. Scan en ny parringskode i stedet for at ændre den.</string>
     <string name="app_server_form_hint_edit">Ændringer gemmes, når serveren forbindes.</string>
 </resources>

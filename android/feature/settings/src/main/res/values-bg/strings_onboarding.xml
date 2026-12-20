@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Парола (по избор)</string>
     <string name="settings_resonance_hide_password">Скриване на паролата</string>
     <string name="settings_resonance_show_password">Показване на паролата</string>
-    <string name="settings_resonance_password_hint">Използвайте паролата, зададена при настройването на вашия сървър OpenRho.</string>
+    <string name="settings_resonance_password_hint">Използвайте паролата, с която е настроен вашият OpenRho сървър. За да я видите, изпълнете rho service get password на съответния компютър.</string>
     <string name="settings_resonance_address_problem">Въведете валиден HTTP или HTTPS адрес на сървър.</string>
     <string name="settings_resonance_no_link_prompt">Нямате връзка за сдвояване?</string>
     <string name="settings_resonance_enter_address">Въведете адрес на сървър</string>
     <string name="settings_resonance_have_link_prompt">Имате ли връзка за сдвояване?</string>
     <string name="settings_resonance_use_link">Използване на връзка за сдвояване</string>
-    <string name="settings_resonance_username_header">Потребителско име</string>
     <string name="settings_resonance_headers_header">Заглавки</string>
     <string name="settings_resonance_header_name">Име</string>
     <string name="settings_resonance_header_name_description">Име на заглавка %1$d</string>

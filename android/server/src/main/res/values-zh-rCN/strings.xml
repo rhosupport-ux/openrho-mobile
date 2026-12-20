@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">工具执行失败，运行已停止</string>
     <string name="server_run_error_free_limit">今天的免费消息已用完。</string>
     <string name="server_run_error_free_limit_reset">今天的免费消息已用完，将于 %1$s 重置。</string>
-    <string name="server_run_error_go_limit">你的 OpenCode Go 用量已达上限。</string>
-    <string name="server_run_error_go_limit_reset">你的 OpenCode Go 用量已达上限，将于 %1$s 重置。</string>
+    <string name="server_run_error_go_limit">你已达到使用额度上限。</string>
+    <string name="server_run_error_go_limit_reset">你已达到使用额度上限。将于 %1$s 重置。</string>
     <string name="server_run_error_budget_limit">已达工作区预算上限 · 付费模型已暂停，重置后恢复 · 免费模型仍可使用</string>
     <string name="server_run_error_budget_limit_reset">已达工作区预算上限 · 付费模型已暂停至 %1$s · 免费模型仍可使用</string>
     <string name="server_run_error_model_budget_limit">已达模型预算上限 · 此模型已暂停，重置后恢复</string>

@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">កែសម្រួលម៉ាស៊ីនមេ</string>
     <string name="app_server_form_name">ឈ្មោះ</string>
     <string name="app_server_form_address">អាសយដ្ឋានម៉ាស៊ីនមេ</string>
-    <string name="app_server_form_username">ឈ្មោះអ្នកប្រើ</string>
     <string name="app_server_form_password">ពាក្យសម្ងាត់ (ជាជម្រើស)</string>
     <string name="app_server_form_hide_password_description">លាក់ពាក្យសម្ងាត់</string>
     <string name="app_server_form_show_password_description">បង្ហាញពាក្យសម្ងាត់</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">បានប្រើចុងក្រោយ</string>
-    <string name="app_server_form_hint_new">បិទភ្ជាប់តំណផ្គូផ្គងពីការកំណត់ → ការផ្គូផ្គង ក្នុង OpenRho សម្រាប់ដេស្កតុប ឬប្រើអាសយដ្ឋាន និងពាក្យសម្ងាត់ដែលម៉ាស៊ីនមេ OpenRho របស់អ្នកដំណើរការជាមួយ។ ជាធម្មតា ឈ្មោះអ្នកប្រើគឺ opencode។</string>
+    <string name="app_server_form_hint_new">បិទភ្ជាប់តំណផ្គូផ្គងពីការកំណត់ → ការផ្គូផ្គងក្នុង OpenRho ដេស្កតុប ឬប្រើអាសយដ្ឋាន និងពាក្យសម្ងាត់ដែលម៉ាស៊ីនមេ OpenRho របស់អ្នកដំណើរការជាមួយ។</string>
     <string name="app_server_form_hint_edit_paired">ការផ្លាស់ប្តូរនឹងត្រូវបានរក្សាទុក ពេលភ្ជាប់ទៅម៉ាស៊ីនមេនេះបាន។ ម៉ាស៊ីនមេនេះបានផ្គូផ្គងរួច ដូច្នេះពាក្យសម្ងាត់របស់វាជាថូខឹនសម័យ។ សូមស្កេនកូដផ្គូផ្គងថ្មី ជំនួសឱ្យការប្តូរពាក្យសម្ងាត់។</string>
     <string name="app_server_form_hint_edit">ការផ្លាស់ប្តូរនឹងត្រូវបានរក្សាទុក ពេលភ្ជាប់ទៅម៉ាស៊ីនមេនេះបាន។</string>
 </resources>

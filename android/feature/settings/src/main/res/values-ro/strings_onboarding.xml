@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Parolă (opțional)</string>
     <string name="settings_resonance_hide_password">Ascunde parola</string>
     <string name="settings_resonance_show_password">Arată parola</string>
-    <string name="settings_resonance_password_hint">Folosește parola cu care a fost configurat serverul tău OpenRho.</string>
+    <string name="settings_resonance_password_hint">Folosește parola cu care a fost configurat serverul tău OpenRho. Pentru a o vedea, rulează rho service get password pe acel computer.</string>
     <string name="settings_resonance_address_problem">Introdu o adresă de server HTTP sau HTTPS validă.</string>
     <string name="settings_resonance_no_link_prompt">Nu ai link de asociere?</string>
     <string name="settings_resonance_enter_address">Introdu adresa unui server</string>
     <string name="settings_resonance_have_link_prompt">Ai un link de asociere?</string>
     <string name="settings_resonance_use_link">Folosește linkul de asociere</string>
-    <string name="settings_resonance_username_header">Nume de utilizator</string>
     <string name="settings_resonance_headers_header">Antete</string>
     <string name="settings_resonance_header_name">Nume</string>
     <string name="settings_resonance_header_name_description">Numele antetului %1$d</string>

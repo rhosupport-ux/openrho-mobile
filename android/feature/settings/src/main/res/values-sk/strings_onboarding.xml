@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Heslo (voliteľné)</string>
     <string name="settings_resonance_hide_password">Skryť heslo</string>
     <string name="settings_resonance_show_password">Zobraziť heslo</string>
-    <string name="settings_resonance_password_hint">Použite heslo nastavené pre váš OpenRho server.</string>
+    <string name="settings_resonance_password_hint">Použite heslo, ktoré bolo nastavené pre váš server OpenRho. Ak ho chcete zobraziť, spustite na danom počítači príkaz rho service get password.</string>
     <string name="settings_resonance_address_problem">Zadajte platnú HTTP alebo HTTPS adresu servera.</string>
     <string name="settings_resonance_no_link_prompt">Nemáte párovací odkaz?</string>
     <string name="settings_resonance_enter_address">Zadať adresu servera</string>
     <string name="settings_resonance_have_link_prompt">Máte párovací odkaz?</string>
     <string name="settings_resonance_use_link">Použiť párovací odkaz</string>
-    <string name="settings_resonance_username_header">Používateľské meno</string>
     <string name="settings_resonance_headers_header">Hlavičky</string>
     <string name="settings_resonance_header_name">Názov</string>
     <string name="settings_resonance_header_name_description">Názov hlavičky %1$d</string>

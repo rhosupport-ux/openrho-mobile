@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Editar servidor</string>
     <string name="app_server_form_name">Nombre</string>
     <string name="app_server_form_address">URL del servidor</string>
-    <string name="app_server_form_username">Nombre de usuario</string>
     <string name="app_server_form_password">Contraseña (opcional)</string>
     <string name="app_server_form_hide_password_description">Ocultar contraseña</string>
     <string name="app_server_form_show_password_description">Mostrar contraseña</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">último uso</string>
-    <string name="app_server_form_hint_new">Pega el enlace de emparejamiento de Ajustes → Emparejamiento en OpenRho para escritorio, o usa la dirección y la contraseña con las que se ejecuta tu servidor de OpenRho. El nombre de usuario suele ser opencode.</string>
+    <string name="app_server_form_hint_new">Pega el enlace de emparejamiento desde Ajustes → Emparejando en OpenRho de escritorio, o usa la dirección y la contraseña con las que se ejecuta tu servidor de OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Los cambios se guardan al conectarse a este servidor. Este servidor se emparejó, así que su contraseña es un token de sesión; escanea un nuevo código de emparejamiento en vez de cambiarla.</string>
     <string name="app_server_form_hint_edit">Los cambios se guardan al conectarse a este servidor.</string>
 </resources>

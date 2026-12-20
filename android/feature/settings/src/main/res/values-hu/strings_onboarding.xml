@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Jelszó (nem kötelező)</string>
     <string name="settings_resonance_hide_password">Jelszó elrejtése</string>
     <string name="settings_resonance_show_password">Jelszó megjelenítése</string>
-    <string name="settings_resonance_password_hint">Használja az OpenRho-kiszolgáló beállításakor megadott jelszót.</string>
+    <string name="settings_resonance_password_hint">Használja azt a jelszót, amellyel az OpenRho-kiszolgálóját beállította. Megtekintéséhez futtassa a rho service get password parancsot azon a számítógépen.</string>
     <string name="settings_resonance_address_problem">Adjon meg egy érvényes HTTP- vagy HTTPS-szervercímet.</string>
     <string name="settings_resonance_no_link_prompt">Nincs párosítási linkje?</string>
     <string name="settings_resonance_enter_address">Szerver címének megadása</string>
     <string name="settings_resonance_have_link_prompt">Van párosítási linkje?</string>
     <string name="settings_resonance_use_link">Párosítási link használata</string>
-    <string name="settings_resonance_username_header">Felhasználónév</string>
     <string name="settings_resonance_headers_header">Fejlécek</string>
     <string name="settings_resonance_header_name">Név</string>
     <string name="settings_resonance_header_name_description">%1$d. fejléc neve</string>

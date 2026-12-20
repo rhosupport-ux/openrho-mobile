@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Нууц үг (заавал биш)</string>
     <string name="settings_resonance_hide_password">Нууц үгийг нуух</string>
     <string name="settings_resonance_show_password">Нууц үгийг үзүүлэх</string>
-    <string name="settings_resonance_password_hint">OpenRho серверээ тохируулахад ашигласан нууц үгээ ашиглана уу.</string>
+    <string name="settings_resonance_password_hint">OpenRho серверээ тохируулахад ашигласан нууц үгээ ашиглаарай. Үүнийг харахын тулд тэр компьютер дээрээ rho service get password тушаалыг ажиллуулаарай.</string>
     <string name="settings_resonance_address_problem">Зөв HTTP эсвэл HTTPS серверийн хаяг оруулна уу.</string>
     <string name="settings_resonance_no_link_prompt">Хослуулах холбоос алга уу?</string>
     <string name="settings_resonance_enter_address">Серверийн хаяг оруулах</string>
     <string name="settings_resonance_have_link_prompt">Хослуулах холбоос байгаа юу?</string>
     <string name="settings_resonance_use_link">Хослуулах холбоос ашиглах</string>
-    <string name="settings_resonance_username_header">Хэрэглэгчийн нэр</string>
     <string name="settings_resonance_headers_header">Толгой талбарууд</string>
     <string name="settings_resonance_header_name">Нэр</string>
     <string name="settings_resonance_header_name_description">%1$d-р толгой талбарын нэр</string>

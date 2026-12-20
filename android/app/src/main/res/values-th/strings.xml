@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">แก้ไขเซิร์ฟเวอร์</string>
     <string name="app_server_form_name">ชื่อ</string>
     <string name="app_server_form_address">URL เซิร์ฟเวอร์</string>
-    <string name="app_server_form_username">ชื่อผู้ใช้</string>
     <string name="app_server_form_password">รหัสผ่าน (ไม่บังคับ)</string>
     <string name="app_server_form_hide_password_description">ซ่อนรหัสผ่าน</string>
     <string name="app_server_form_show_password_description">แสดงรหัสผ่าน</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ใช้ล่าสุด</string>
-    <string name="app_server_form_hint_new">วางลิงก์จับคู่จากการตั้งค่า → การจับคู่ใน OpenRho เดสก์ท็อป หรือใช้ที่อยู่และรหัสผ่านที่ใช้รันเซิร์ฟเวอร์ OpenRho ของคุณ ชื่อผู้ใช้มักเป็น opencode</string>
+    <string name="app_server_form_hint_new">วางลิงก์จับคู่จากการตั้งค่า → จับคู่ใน OpenRho เดสก์ท็อป หรือใช้ที่อยู่และรหัสผ่านของเซิร์ฟเวอร์ OpenRho ของคุณ</string>
     <string name="app_server_form_hint_edit_paired">การเปลี่ยนแปลงจะบันทึกเมื่อเชื่อมต่อเซิร์ฟเวอร์นี้สำเร็จ เซิร์ฟเวอร์นี้เคยจับคู่ไว้ รหัสผ่านจึงเป็นโทเค็นเซสชัน ให้สแกนรหัสจับคู่ใหม่แทนการเปลี่ยนรหัสผ่าน</string>
     <string name="app_server_form_hint_edit">การเปลี่ยนแปลงจะบันทึกเมื่อเชื่อมต่อเซิร์ฟเวอร์นี้สำเร็จ</string>
 </resources>

@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Redigera server</string>
     <string name="app_server_form_name">Namn</string>
     <string name="app_server_form_address">Serveradress</string>
-    <string name="app_server_form_username">Användarnamn</string>
     <string name="app_server_form_password">Lösenord (valfritt)</string>
     <string name="app_server_form_hide_password_description">Göm lösenord</string>
     <string name="app_server_form_show_password_description">Visa lösenord</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">senast använd</string>
-    <string name="app_server_form_hint_new">Klistra in parningslänken från Inställningar → Parning i OpenRho på datorn, eller använd adressen och lösenordet som din OpenRho-server körs med. Användarnamnet är oftast opencode.</string>
+    <string name="app_server_form_hint_new">Klistra in parningslänken från Inställningar → Parar ihop i datorappen OpenRho, eller använd adressen och lösenordet som din OpenRho-server körs med.</string>
     <string name="app_server_form_hint_edit_paired">Ändringarna sparas när servern ansluter. Servern har parkopplats, så lösenordet är en sessionstoken. Skanna en ny parkopplingskod i stället för att ändra det.</string>
     <string name="app_server_form_hint_edit">Ändringarna sparas när servern ansluter.</string>
 </resources>

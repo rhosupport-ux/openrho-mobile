@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Serweri redaktirläň</string>
     <string name="app_server_form_name">Ady</string>
     <string name="app_server_form_address">Serwer salgysy</string>
-    <string name="app_server_form_username">Ulanyjy ady</string>
     <string name="app_server_form_password">Parol (islege görä)</string>
     <string name="app_server_form_hide_password_description">Paroly gizle</string>
     <string name="app_server_form_show_password_description">Paroly görkez</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">soňky ulanylan</string>
-    <string name="app_server_form_hint_new">OpenRho desktop programmasyndaky Sazlamalar → Jübütleşdirilýär bölümindäki jübütleme baglanyşygyny goýuň, ýa-da OpenRho serweriňiziň işleýän salgysyny we parolyny ulanyň. Ulanyjy ady adatça opencode bolýar.</string>
+    <string name="app_server_form_hint_new">OpenRho Desktop-yň Sazlamalar → Jübütleşdirilýär bölüminden jübütleme baglanyşygyny goý, ýa-da OpenRho serweriňiziň ulanýan salgysyny we parolyny ulanyň.</string>
     <string name="app_server_form_hint_edit_paired">Üýtgeşmeler bu serwere birigilende saklanýar. Bu serwer jübütleşdirilen, şonuň üçin onuň paroly sessiýa tokenidir; ony üýtgetmegiň ýerine täze jübütleşdiriş koduny skanirläň.</string>
     <string name="app_server_form_hint_edit">Üýtgeşmeler bu serwere birigilende saklanýar.</string>
 </resources>

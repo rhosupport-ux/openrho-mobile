@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Επεξεργασία διακομιστή</string>
     <string name="app_server_form_name">Όνομα</string>
     <string name="app_server_form_address">Διεύθυνση διακομιστή</string>
-    <string name="app_server_form_username">Όνομα χρήστη</string>
     <string name="app_server_form_password">Κωδικός πρόσβασης (προαιρετικό)</string>
     <string name="app_server_form_hide_password_description">Απόκρυψη κωδικού πρόσβασης</string>
     <string name="app_server_form_show_password_description">Εμφάνιση κωδικού πρόσβασης</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">τελευταία χρήση</string>
-    <string name="app_server_form_hint_new">Επικολλήστε τον σύνδεσμο ζευγοποίησης από Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης που χρησιμοποιεί ο διακομιστής OpenRho σας. Το όνομα χρήστη είναι συνήθως opencode.</string>
+    <string name="app_server_form_hint_new">Επικολλήστε τον σύνδεσμο ζευγοποίησης από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστή, ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης με τους οποίους εκτελείται ο διακομιστής OpenRho σας.</string>
     <string name="app_server_form_hint_edit_paired">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής. Έχει γίνει ζευγοποίηση, οπότε ο κωδικός πρόσβασής του είναι διακριτικό συνεδρίας. Σαρώστε νέο κωδικό ζευγοποίησης αντί να τον αλλάξετε.</string>
     <string name="app_server_form_hint_edit">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής.</string>
 </resources>

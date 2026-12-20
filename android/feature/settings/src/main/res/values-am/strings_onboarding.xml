@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">የይለፍ ቃል (አማራጭ)</string>
     <string name="settings_resonance_hide_password">የይለፍ ቃል ደብቅ</string>
     <string name="settings_resonance_show_password">የይለፍ ቃል አሳይ</string>
-    <string name="settings_resonance_password_hint">OpenRho አገልጋይዎን ሲያዋቅሩት ያስገቡትን የይለፍ ቃል ይጠቀሙ።</string>
+    <string name="settings_resonance_password_hint">የOpenRho አገልጋይዎ ሲዋቀር የተጠቀሙትን የይለፍ ቃል ይጠቀሙ። ለማየት፣ በዚያ ኮምፒውተር ላይ rho service get password የሚለውን ትዕዛዝ ያሂዱ።</string>
     <string name="settings_resonance_address_problem">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ አድራሻ አስገባ።</string>
     <string name="settings_resonance_no_link_prompt">የማጣመሪያ አገናኝ የለዎትም?</string>
     <string name="settings_resonance_enter_address">የአገልጋይ አድራሻ አስገባ</string>
     <string name="settings_resonance_have_link_prompt">የማጣመሪያ አገናኝ አለዎት?</string>
     <string name="settings_resonance_use_link">የማጣመሪያ አገናኝ ተጠቀም</string>
-    <string name="settings_resonance_username_header">የተጠቃሚ ስም</string>
     <string name="settings_resonance_headers_header">ራስጌዎች</string>
     <string name="settings_resonance_header_name">ስም</string>
     <string name="settings_resonance_header_name_description">የራስጌ %1$d ስም</string>

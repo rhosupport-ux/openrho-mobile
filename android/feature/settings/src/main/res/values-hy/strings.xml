@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Ձեր կլիպբորդում զուգակցման հղում չկա։ Պատճենեք այն OpenRho-ի դեսքթոփ տարբերակի Կարգավորումներ → Զուգակցում բաժնից, ապա կրկին փորձեք։</string>
     <string name="settings_pairing_point_camera">Տեսախցիկն ուղղեք դեպի QR կոդը</string>
     <string name="settings_pairing_paste_link">Տեղադրել զուգակցման հղումը</string>
-    <string name="settings_pairing_computer_hint">Ձեր սերվերում բացեք Կարգավորումներ → Զուգակցում OpenRho դեսքթոփում, կամ տերմինալում գործարկեք rho pair։</string>
+    <string name="settings_pairing_computer_hint">Ձեր սերվերում բացեք OpenRho դեսքթոփի Կարգավորումներ → Զուգակցումը, կամ գործարկեք rho pair տերմինալում։</string>
 </resources>

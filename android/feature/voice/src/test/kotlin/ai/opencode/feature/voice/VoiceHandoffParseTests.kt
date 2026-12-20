@@ -277,7 +277,7 @@ class VoiceSteeringInstructionsTests {
                 val text = VoiceInstructions.build(context, engine = engine)
                 assertTrue("$engine", text.contains("\"relay\"") && text.contains("\"have them\"") && text.contains("never call a session \"they\" or \"them\""))
                 assertTrue("$engine", text.contains("without saying how the request will be framed or passed on"))
-                assertTrue("$engine", text.contains("(\"Saved a private note in your notes\", \"Sent that to the OPENCODE IOS session\")"))
+                assertTrue("$engine", text.contains("(\"Saved a private note in your notes\", \"Sent that to the TRAIL NOTES session\")"))
             }
         }
         val delegator = VoiceDelegator.instructions

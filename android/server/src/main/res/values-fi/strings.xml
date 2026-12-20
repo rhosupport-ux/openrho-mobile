@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Työkalu epäonnistui ja suoritus pysähtyi</string>
     <string name="server_run_error_free_limit">Olet käyttänyt tämän päivän ilmaiset viestit.</string>
     <string name="server_run_error_free_limit_reset">Olet käyttänyt tämän päivän ilmaiset viestit. Ne nollautuvat %1$s.</string>
-    <string name="server_run_error_go_limit">Olet saavuttanut OpenCode Go -käyttörajasi.</string>
-    <string name="server_run_error_go_limit_reset">Olet saavuttanut OpenCode Go -käyttörajasi. Se nollautuu %1$s.</string>
+    <string name="server_run_error_go_limit">Käyttörajasi on täynnä.</string>
+    <string name="server_run_error_go_limit_reset">Käyttörajasi on täynnä. Se nollautuu %1$s.</string>
     <string name="server_run_error_budget_limit">Työtilan budjetti saavutettu · maksulliset mallit keskeytetty nollautumiseen asti · ilmaiset mallit toimivat yhä</string>
     <string name="server_run_error_budget_limit_reset">Työtilan budjetti saavutettu · maksulliset mallit keskeytetty %1$s asti · ilmaiset mallit toimivat yhä</string>
     <string name="server_run_error_model_budget_limit">Mallin budjetti saavutettu · tämä malli on keskeytetty nollautumiseen asti</string>

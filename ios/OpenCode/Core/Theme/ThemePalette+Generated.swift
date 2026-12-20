@@ -7,7 +7,7 @@ import Foundation
 nonisolated extension ThemePalette {
   static let opencode = ThemeDefinition(
     id: .opencode,
-    title: "OpenCode",
+    title: "Classic",
     light: ThemeVariant(
       canvas: ThemeRGBA(r: 0.9725, g: 0.9725, b: 0.9725) /* #f8f8f8 · oklch(0.9791 0 0deg) */,
       canvasWeak: ThemeRGBA(r: 0.9294, g: 0.9294, b: 0.9294) /* #ededed · oklch(0.9461 0 0deg) */,

@@ -55,7 +55,7 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
     case "provider.rate-limit": "Rate limit reached"
     case "provider.quota": "Usage limit reached"
     case "provider.free-limit": "Free usage limit reached"
-    case "provider.go-limit": "OpenCode Go usage limit reached"
+    case "provider.go-limit": "Usage limit reached"
     case "provider.budget-limit": "Workspace usage limit reached"
     case "provider.model-budget-limit": "Model spend limit reached"
     case "provider.chatgpt-limit", "provider.chatgpt-workspace-limit": "ChatGPT usage limit reached"

@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">ကိရိယာတစ်ခု မအောင်မြင်သဖြင့် လုပ်ဆောင်မှု ရပ်သွားသည်</string>
     <string name="server_run_error_free_limit">ယနေ့အတွက် အခမဲ့ မက်ဆေ့ဂျ်များ သုံးပြီးပါပြီ။</string>
     <string name="server_run_error_free_limit_reset">ယနေ့အတွက် အခမဲ့ မက်ဆေ့ဂျ်များ သုံးပြီးပါပြီ။ %1$s တွင် ပြန်စပါမည်။</string>
-    <string name="server_run_error_go_limit">သင့် OpenCode Go အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပါပြီ။</string>
-    <string name="server_run_error_go_limit_reset">သင့် OpenCode Go အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပါပြီ။ %1$s တွင် ပြန်စပါမည်။</string>
+    <string name="server_run_error_go_limit">သင့် အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပြီ။</string>
+    <string name="server_run_error_go_limit_reset">သင့် အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပြီ။ %1$s တွင် ပြန်စတင်ပါမည်။</string>
     <string name="server_run_error_budget_limit">အလုပ်နေရာ ဘတ်ဂျက် ပြည့်သွားပါပြီ · အခပေး မော်ဒယ်များကို ပြန်စချိန်အထိ ခဏရပ်ထားသည် · အခမဲ့ မော်ဒယ်များ ဆက်သုံးနိုင်သည်</string>
     <string name="server_run_error_budget_limit_reset">အလုပ်နေရာ ဘတ်ဂျက် ပြည့်သွားပါပြီ · အခပေး မော်ဒယ်များကို %1$s အထိ ခဏရပ်ထားသည် · အခမဲ့ မော်ဒယ်များ ဆက်သုံးနိုင်သည်</string>
     <string name="server_run_error_model_budget_limit">မော်ဒယ် ဘတ်ဂျက် ပြည့်သွားပါပြီ · ဤမော်ဒယ်ကို ပြန်စချိန်အထိ ခဏရပ်ထားသည်</string>

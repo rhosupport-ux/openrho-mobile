@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">სერვერის რედაქტირება</string>
     <string name="app_server_form_name">სახელი</string>
     <string name="app_server_form_address">სერვერის მისამართი</string>
-    <string name="app_server_form_username">მომხმარებლის სახელი</string>
     <string name="app_server_form_password">პაროლი (არასავალდებულო)</string>
     <string name="app_server_form_hide_password_description">პაროლის დამალვა</string>
     <string name="app_server_form_show_password_description">პაროლის ჩვენება</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ბოლოს გამოყენებული</string>
-    <string name="app_server_form_hint_new">OpenRho-ს დესკტოპ აპში პარამეტრები → დაწყვილება განყოფილებიდან ჩასვით დაწყვილების ბმული ან გამოიყენეთ მისამართი და პაროლი, რომლითაც თქვენი OpenRho სერვერი მუშაობს. მომხმარებლის სახელი ჩვეულებრივ opencode არის.</string>
+    <string name="app_server_form_hint_new">ჩასვით დაწყვილების ბმული OpenRho დესკტოპიდან (პარამეტრები → დაწყვილება) ან გამოიყენეთ მისამართი და პაროლი, რომლებითაც თქვენი OpenRho სერვერი მუშაობს.</string>
     <string name="app_server_form_hint_edit_paired">ცვლილებები სერვერთან დაკავშირებისას შეინახება. ეს სერვერი დაწყვილებულია, ამიტომ მისი პაროლი სესიის ტოკენია; შეცვლის ნაცვლად დაასკანირეთ დაწყვილების ახალი კოდი.</string>
     <string name="app_server_form_hint_edit">ცვლილებები სერვერთან დაკავშირებისას შეინახება.</string>
 </resources>

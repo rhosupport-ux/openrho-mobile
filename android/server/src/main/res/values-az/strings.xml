@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Alətdə xəta yarandı və icra dayandı</string>
     <string name="server_run_error_free_limit">Bugünkü pulsuz mesajlarınız bitdi.</string>
     <string name="server_run_error_free_limit_reset">Bugünkü pulsuz mesajlarınız bitdi. Sıfırlanma vaxtı: %1$s.</string>
-    <string name="server_run_error_go_limit">OpenCode Go istifadə limitinə çatdınız.</string>
-    <string name="server_run_error_go_limit_reset">OpenCode Go istifadə limitinə çatdınız. Sıfırlanma vaxtı: %1$s.</string>
+    <string name="server_run_error_go_limit">İstifadə limitinə çatdınız.</string>
+    <string name="server_run_error_go_limit_reset">İstifadə limitinə çatdınız. Sıfırlanma vaxtı: %1$s.</string>
     <string name="server_run_error_budget_limit">İş sahəsi büdcəsinə çatıldı · sıfırlanana qədər ödənişli modellərə fasilə verilib · pulsuz modellər hələ də işləyir</string>
     <string name="server_run_error_budget_limit_reset">İş sahəsi büdcəsinə çatıldı · ödənişli modellərə fasilə verilib (sıfırlanma: %1$s) · pulsuz modellər hələ də işləyir</string>
     <string name="server_run_error_model_budget_limit">Model büdcəsinə çatıldı · sıfırlanana qədər bu modelə fasilə verilib</string>

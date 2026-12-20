@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Лозинка (изборно)</string>
     <string name="settings_resonance_hide_password">Сокриј лозинка</string>
     <string name="settings_resonance_show_password">Прикажи лозинка</string>
-    <string name="settings_resonance_password_hint">Користи ја лозинката со која е поставен твојот OpenRho сервер.</string>
+    <string name="settings_resonance_password_hint">Користи ја лозинката со која е поставен твојот OpenRho сервер. За да ја видиш, изврши ја наредбата rho service get password на тој компјутер.</string>
     <string name="settings_resonance_address_problem">Внеси важечка HTTP или HTTPS адреса на серверот.</string>
     <string name="settings_resonance_no_link_prompt">Немате врска за спарување?</string>
     <string name="settings_resonance_enter_address">Внеси адреса на сервер</string>
     <string name="settings_resonance_have_link_prompt">Имате врска за спарување?</string>
     <string name="settings_resonance_use_link">Користи врска за спарување</string>
-    <string name="settings_resonance_username_header">Корисничко име</string>
     <string name="settings_resonance_headers_header">Заглавија</string>
     <string name="settings_resonance_header_name">Име</string>
     <string name="settings_resonance_header_name_description">Име на заглавие %1$d</string>

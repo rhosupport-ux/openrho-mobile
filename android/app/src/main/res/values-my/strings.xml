@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">ဆာဗာကို တည်းဖြတ်ပါ။</string>
     <string name="app_server_form_name">အမည်</string>
     <string name="app_server_form_address">ဆာဗာလိပ်စာ</string>
-    <string name="app_server_form_username">အသုံးပြုသူအမည်</string>
     <string name="app_server_form_password">စကားဝှက် (ချန်လှပ်ထားနိုင်သည်)</string>
     <string name="app_server_form_hide_password_description">စကားဝှက်ကို ဖျောက်ရန်</string>
     <string name="app_server_form_show_password_description">စကားဝှက်ကို ပြရန်</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">နောက်ဆုံးအသုံးပြုခဲ့သည်</string>
-    <string name="app_server_form_hint_new">OpenRho ဒက်စ်တော့ရဲ့ ဆက်တင်များ → တွဲချိတ်ခြင်း က Pairing လင့်ခ်ကို ကူးထည့်ပါ၊ ဒါမှမဟုတ် သင့် OpenRho ဆာဗာက သုံးနေတဲ့ လိပ်စာနဲ့ စကားဝှက်ကိုသုံးပါ။ အသုံးပြုသူအမည်က ပုံမှန်အားဖြင့် opencode ဖြစ်ပါတယ်။</string>
+    <string name="app_server_form_hint_new">OpenRho ဒက်စ်တော့ရှိ ဆက်တင်များ → တွဲချိတ်ခြင်းမှ တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ၊ သို့မဟုတ် သင့် OpenRho ဆာဗာအတွက် သုံးထားသည့် လိပ်စာနှင့် စကားဝှက်ကို သုံးပါ။</string>
     <string name="app_server_form_hint_edit_paired">ဒီဆာဗာနှင့် ချိတ်ဆက်ပြီးမှ အပြောင်းအလဲများကို သိမ်းဆည်းပါမည်။ ဒီဆာဗာကို တွဲချိတ်ထားသဖြင့် ၎င်း၏ စကားဝှက်သည် စက်ရှင်တိုကင် ဖြစ်သည်။ စကားဝှက်ကို ပြောင်းမည့်အစား တွဲချိတ်ကုဒ်အသစ်ကို စကင်ဖတ်ပါ။</string>
     <string name="app_server_form_hint_edit">ဒီဆာဗာနှင့် ချိတ်ဆက်ပြီးမှ အပြောင်းအလဲများကို သိမ်းဆည်းပါမည်။</string>
 </resources>

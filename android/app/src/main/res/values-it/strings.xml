@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Modifica server</string>
     <string name="app_server_form_name">Nome</string>
     <string name="app_server_form_address">Indirizzo del server</string>
-    <string name="app_server_form_username">Nome utente</string>
     <string name="app_server_form_password">Password (facoltativa)</string>
     <string name="app_server_form_hide_password_description">Nascondi password</string>
     <string name="app_server_form_show_password_description">Mostra password</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ultimo utilizzo</string>
-    <string name="app_server_form_hint_new">Incolla il link di abbinamento disponibile in Impostazioni → Associazione di OpenRho desktop oppure usa l\'indirizzo e la password configurati per il tuo server OpenRho. Il nome utente di solito è opencode.</string>
+    <string name="app_server_form_hint_new">Incolla il link di abbinamento da Impostazioni → Associazione in OpenRho desktop, oppure usa l\'indirizzo e la password con cui viene eseguito il tuo server OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Le modifiche vengono salvate quando il server si connette. Questo server è stato associato, quindi la password è un token di sessione: scansiona un nuovo codice di associazione anziché modificarla.</string>
     <string name="app_server_form_hint_edit">Le modifiche vengono salvate quando il server si connette.</string>
 </resources>

@@ -176,7 +176,7 @@ struct RequestAndRunErrorRegressionTests {
 
     let mappedLimits: [(String, String)] = [
       ("provider.free-limit", "Free usage limit reached"),
-      ("provider.go-limit", "OpenCode Go usage limit reached"),
+      ("provider.go-limit", "Usage limit reached"),
       ("provider.budget-limit", "Workspace usage limit reached"),
       ("provider.model-budget-limit", "Model spend limit reached"),
       ("provider.chatgpt-limit", "ChatGPT usage limit reached"),

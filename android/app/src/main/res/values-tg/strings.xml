@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Серверро таҳрир кунед</string>
     <string name="app_server_form_name">Ном</string>
     <string name="app_server_form_address">Суроғаи сервер</string>
-    <string name="app_server_form_username">Номи корбар</string>
     <string name="app_server_form_password">Рамз (ихтиёрӣ)</string>
     <string name="app_server_form_hide_password_description">Паролро пинҳон кунед</string>
     <string name="app_server_form_show_password_description">Паролро нишон диҳед</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">бори охир истифода шуд</string>
-    <string name="app_server_form_hint_new">Пайванди ҷуфткуниро аз Танзимотҳо → Ҷуфткунӣ дар OpenRho Десктоп часбонед, ё суроға ва рамзи сервери OpenRho-и худро истифода баред. Номи корбар одатан opencode аст.</string>
+    <string name="app_server_form_hint_new">Пайванди ҷуфткуниро аз Танзимотҳо → Ҷуфткунӣ дар десктопи OpenRho часбонед, ё суроға ва паролеро, ки сервери OpenRho-и шумо бо он кор мекунад, истифода баред.</string>
     <string name="app_server_form_hint_edit_paired">Тағйирот пас аз пайваст шудани ин сервер захира мешаванд. Ин сервер ҷуфт шудааст ва паролаш токени сессия аст; ба ҷойи иваз кардани он рамзи нави ҷуфткуниро скан кунед.</string>
     <string name="app_server_form_hint_edit">Тағйирот пас аз пайваст шудани ин сервер захира мешаванд.</string>
 </resources>

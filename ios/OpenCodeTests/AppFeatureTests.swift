@@ -584,8 +584,7 @@ struct AppFeatureTests {
   @Test
   func credentialFieldFocusOrderAndNamePromptUsesFriendlyName() {
     #expect(CredentialField.name.next == .address)
-    #expect(CredentialField.address.next == .username)
-    #expect(CredentialField.username.next == .password)
+    #expect(CredentialField.address.next == .password)
     #expect(CredentialField.password.next == nil)
 
     var state = AppFeature.State()

@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Խմբագրել սերվերը</string>
     <string name="app_server_form_name">Անուն</string>
     <string name="app_server_form_address">Սերվերի հասցեն</string>
-    <string name="app_server_form_username">Օգտանուն</string>
     <string name="app_server_form_password">Գաղտնաբառ (ըստ ցանկության)</string>
     <string name="app_server_form_hide_password_description">Թաքցնել գաղտնաբառը</string>
     <string name="app_server_form_show_password_description">Ցույց տալ գաղտնաբառը</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">վերջին օգտագործումը</string>
-    <string name="app_server_form_hint_new">Տեղադրեք զուգակցման հղումը OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժնից կամ օգտագործեք հասցեն ու գաղտնաբառը, որոնցով աշխատում է ձեր OpenRho սերվերը։ Օգտանունը սովորաբար opencode է։</string>
+    <string name="app_server_form_hint_new">Տեղադրեք զուգակցման հղումը OpenRho դեսքթոփի Կարգավորումներ → Զուգակցում բաժնից, կամ օգտագործեք այն հասցեն և գաղտնաբառը, որոնցով աշխատում է ձեր OpenRho սերվերը։</string>
     <string name="app_server_form_hint_edit_paired">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։ Այս սերվերը զուգակցված է, ուստի դրա գաղտնաբառը նիստի թոքեն է․ այն փոխելու փոխարեն սկանավորեք նոր զուգակցման կոդ։</string>
     <string name="app_server_form_hint_edit">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։</string>
 </resources>

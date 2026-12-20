@@ -285,7 +285,7 @@ struct VoiceSteeringInstructionsTests {
         let text = VoiceInstructions.build(context, engine: engine)
         #expect(text.contains("\"relay\"") && text.contains("\"have them\"") && text.contains("never call a session \"they\" or \"them\""), "\(engine)")
         #expect(text.contains("without saying how the request will be framed or passed on"), "\(engine)")
-        #expect(text.contains("(\"Saved a private note in your notes\", \"Sent that to the OPENCODE IOS session\")"), "\(engine)")
+        #expect(text.contains("(\"Saved a private note in your notes\", \"Sent that to the TRAIL NOTES session\")"), "\(engine)")
       }
     }
     let delegator = VoiceDelegator.instructions
