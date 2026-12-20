@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">通话会等你说完</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">语音智能体不再抢话：进展播报会等你说完，你开口打断时它也会停止说话。</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">语音通话有专属音效</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">语音通话有专属音效</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">通话开始时，轻柔的呼吸声伴着连接中的微弱流光音，接通时响起提示音；智能体查看、打开或运行内容时会轻响，结束时则是一声轻叹。可在设置 › 音色 › 通话音效中选择其他音效。</string>
-
-    <!-- 2026-10-30-03-wisp-orb -->
     <string name="settings_whatsnew_entry_wisp_orb_title">语音球体现在更名为 Rho</string>
     <string name="settings_whatsnew_entry_wisp_orb_summary">通话球体现在是 Rho：多层玻璃膜覆盖在等离子虹膜上，灯光随通话游动——连接、聆听、工作、说话和等待。这是唯一的球体样式，因此旧样式和球体设置已移除。</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">文件夹没了，会话还在</string>

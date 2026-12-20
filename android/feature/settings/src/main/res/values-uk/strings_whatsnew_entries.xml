@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Дзвінки чекають, поки ви договорите</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Голосовий агент більше не перебиває: він озвучує оновлення, лише коли ви договорите, і замовкає, якщо ви починаєте говорити.</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Голосові виклики мають власні звуки</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Голосові виклики мають власні звуки</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Дзвінки починаються з легкого подиху на тлі тихого мерехтливого звуку з’єднання. Після підключення лунає дзвін, під час перегляду, відкриття чи запуску дій агентом — тихе цокання, а наприкінці — зітхання. Інший набір можна вибрати в Налаштування › Голос › Звуки дзвінків.</string>
-
-    <!-- 2026-10-30-03-wisp-orb -->
     <string name="settings_whatsnew_entry_wisp_orb_title">Голосова сфера тепер Rho</string>
     <string name="settings_whatsnew_entry_wisp_orb_summary">Сфера виклику — це Rho: багатошарові скляні мембрани над плазмовою райдужкою, з плаваючими вогниками, які слідкують за викликом — підключення, прослуховування, робота, говоріння та очікування на вас. Це єдиний стиль сфери, тому старі стилі та налаштування сфери зникли.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Сесії живуть і без своєї папки</string>

@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">कॉल में पहले अपनी बात पूरी करें</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">वॉइस एजेंट अब आपकी बात नहीं काटता: अपडेट आपके बोलने के बाद दिए जाते हैं, और उसके बोलते समय आप बोलें तो वह रुक जाता है।</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">वॉइस कॉल्स के अपने साउंड हैं</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">वॉइस कॉल्स के अपने साउंड हैं</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">कॉल शुरू होते समय धीमी झंकार के साथ हल्की साँस की ध्वनि आती है। कनेक्ट होने पर घंटी, एजेंट के देखने, खोलने या चलाने पर हल्की टिक और कॉल खत्म होने पर साँस छोड़ने की ध्वनि आती है। सेटिंग्स › आवाज़ › कॉल की ध्वनियाँ में दूसरा सेट चुनें।</string>
-
-    <!-- 2026-10-30-03-wisp-orb -->
     <string name="settings_whatsnew_entry_wisp_orb_title">वॉइस ऑर्ब अब Rho है</string>
     <string name="settings_whatsnew_entry_wisp_orb_summary">कॉल का ऑर्ब Rho है: प्लाज़्मा आइरिस के ऊपर परतदार कांच की झिल्लियाँ, तैरती रोशनियों के साथ जो कॉल का अनुसरण करती हैं — कनेक्ट करते हुए, सुनते हुए, काम करते हुए, बोलते हुए और आपका इंतज़ार करते हुए। यह एकमात्र ऑर्ब स्टाइल है, इसलिए पुराने स्टाइल और ऑर्ब सेटिंग्स चले गए हैं।</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">फ़ोल्डर हटे, सेशन बना रहे</string>

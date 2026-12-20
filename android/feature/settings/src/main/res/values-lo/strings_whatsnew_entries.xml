@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">ການໂທລໍຖ້າເຈົ້າເວົ້າຈົບ</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">ຕົວແທນສຽງຈະບໍ່ເວົ້າແຊກເຈົ້າອີກ: ມັນຈະລໍຖ້າເຈົ້າເວົ້າຈົບກ່ອນແຈ້ງຄວາມຄືບໜ້າ ແລະຈະຢຸດເມື່ອເຈົ້າເວົ້າແຊກ.</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">ການໂທດັ່ງສຽງມີສຽງສ່ວນຕົນເອງ</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">ການໂທດັ່ງສຽງມີສຽງສ່ວນຕົນເອງ</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">ການໂທເລີ່ມດ້ວຍສຽງຫາຍໃຈເບົາໆ ພ້ອມສຽງກັງວານຄ່ອຍໆ ຂະນະເຊື່ອມຕໍ່, ມີສຽງກະດິ່ງເມື່ອຕໍ່ສຳເລັດ, ສຽງຕິກເບົາໆ ເມື່ອຕົວແທນເບິ່ງ, ເປີດ ຫຼືແລ່ນສິ່ງຕ່າງໆ ແລະສຽງຖອນຫາຍໃຈເມື່ອວາງສາຍ. ເລືອກຊຸດອື່ນໄດ້ໃນການຕັ້ງຄ່າ › ສຽງ › ສຽງການໂທ.</string>
-
-    <!-- 2026-10-30-03-wisp-orb -->
     <string name="settings_whatsnew_entry_wisp_orb_title">ວົງກົມສຽງແມ່ນ Rho ແລ້ວ</string>
     <string name="settings_whatsnew_entry_wisp_orb_summary">ວົງກົມຂອງການໂທແມ່ນ Rho: ເຍື່ອກັບຫຼາຍຊັ້ນຢູ່ເທິງອິຣິດພາຊະລັອ, ພ້ອມກັບແສງສີທີ່ລອຍຫາຍຕິດຕາມການໂທ — ການເຊື່ອມຕໍ່, ການຟັງ, ການເຮັດວຽກ, ການເວົ້າ ແລະ ການລໍຖ້າເຈົ້າ. ມັນເປັນຮູບແບບວົງກົມດຽວ, ດັ່ງນັ້ນຮູບແບບເກົ່າ ແລະ ການຕັ້ງຄ່າວົງກົມຈຶ່ງບໍ່ມີອີກແລ້ວ.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">ໂຟນເດີຫາຍ ເຊດຊັນຍັງຢູ່</string>

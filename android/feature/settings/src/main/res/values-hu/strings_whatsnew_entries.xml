@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">A hívás megvárja, amíg befejezi</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">A hangalapú ügynök már nem vág a szavába: csak akkor ad helyzetjelentést, ha Ön befejezte a mondandóját, és elhallgat, ha közbeszól.</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">A hanghívásoknak saját hangjaik vannak</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">A hanghívásoknak saját hangjaik vannak</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">A hívás halk lehelettel és finom, csillogó hanggal indul, kapcsolódáskor csilingel, az ügynök kereséseit, megnyitásait és futtatásait halk kattanás jelzi, a végét pedig sóhaj. Másik hangkészletet a Beállítások › Hang › Híváshangok alatt választhat.</string>
-
-    <!-- 2026-10-30-03-wisp-orb -->
     <string name="settings_whatsnew_entry_wisp_orb_title">A hangorb mostantól Rho</string>
     <string name="settings_whatsnew_entry_wisp_orb_summary">A hívás orbja a Rho: rétegzett üvegmembránok plazmaírisz felett, úszó fényekkel, amelyek követik a hívást – kapcsolódás, hallgatás, munka, beszéd és várakozás rád. Ez az egyetelen orbstílus, ezért a régi stílusok és az Orb-beállítások eltűntek.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">A munkamenet túléli a mappáját</string>

@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Qo‘ng‘iroqda gapingiz tugashi kutiladi</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Ovozli agent endi gapingizni bo‘lmaydi: yangiliklarni aytish uchun gapirib bo‘lishingizni kutadi. U gapirayotganda so‘z boshlasangiz, to‘xtaydi.</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Ovozli qo‘ng‘iroqlar o‘ziga xos tovushlarga ega</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Ovozli qo‘ng‘iroqlar o‘ziga xos tovushlarga ega</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Qo‘ng‘iroq sokin ulanish jarangi ustidagi mayin nafas bilan boshlanadi, ulanganda jiringlaydi. Agent qidirganda, biror narsani ochganda yoki ishga tushirganda yengil chiqillaydi, tugaganda esa xo‘rsinadi. Boshqa to‘plamni Sozlamalar › Ovoz › Qo‘ng‘iroq tovushlari ichida tanlang.</string>
-
-    <!-- 2026-10-30-03-wisp-orb -->
     <string name="settings_whatsnew_entry_wisp_orb_title">Ovozli shar endi Rho</string>
     <string name="settings_whatsnew_entry_wisp_orb_summary">Qo‘ng‘iroq shari Rho: plazma iris ustida qatlam-qatlam shisha membranalar, qo‘ng‘iroq holatiga qarab suzib yuruvchi yorug‘liklar bilan — ulanish, tinglash, ishlash, gapirish va sizni kutish. Bu yagona shar uslubi, shuning uchun eski uslublar va Shar sozlamalari olib tashlandi.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Jild o‘chsa ham sessiyalar qoladi</string>

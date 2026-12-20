@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Panggilan menunggu Anda selesai</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Agen suara tidak lagi menyela Anda: pembaruan menunggu hingga Anda selesai bicara, dan agen berhenti bicara saat Anda menyela.</string>
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Panggilan Suara Memiliki Suara Sendiri</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Panggilan Suara Memiliki Suara Sendiri</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Panggilan dimulai dengan embusan lembut diiringi gemerincing lirih saat menghubungkan, berdenting saat terhubung, berdetik pelan saat agen melihat, membuka, atau menjalankan sesuatu, lalu menghela napas saat berakhir. Pilih rangkaian bunyi lain di Pengaturan › Suara › Bunyi panggilan.</string>
-
-    <!-- 2026-10-30-03-wisp-orb -->
     <string name="settings_whatsnew_entry_wisp_orb_title">Bola Suara Kini Adalah Rho</string>
     <string name="settings_whatsnew_entry_wisp_orb_summary">Bola panggilan adalah Rho: membran kaca berlapis di atas iris plasma, dengan lampu yang bergerak mengikuti panggilan — menghubungkan, mendengarkan, bekerja, berbicara, dan menunggu Anda. Ini satu-satunya gaya bola, jadi gaya lama dan pengaturan Bola sudah tidak ada lagi.</string>
+
+    <!-- 2026-10-30-03-wisp-orb -->
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Sesi tetap ada meski folder hilang</string>
