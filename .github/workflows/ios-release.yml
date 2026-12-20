@@ -1,15 +1,18 @@
 # Releases the iOS app (ios/) from dev to TestFlight on a GitHub-hosted macOS runner (free on a public
-# repo): it generates the project, archives with Xcode's automatic signing, exports for App Store
-# Connect and uploads, then tags ios/vX.Y.Z-bN and creates the GitHub release. Runs at noon and 6 p.m.
-# Central when ios/ changed since the last release, or when dispatched from dev (ios/docs/releasing.md).
+# repo): it makes App Store profiles with the App Store Connect API, generates the project, archives
+# signed for distribution, exports for App Store Connect and uploads, then tags ios/vX.Y.Z-bN and
+# creates the GitHub release. Runs at noon and 6 p.m. Central when ios/ changed since the last
+# release, or when dispatched from dev (ios/docs/releasing.md). A dispatch with app_store builds the
+# App Store variant (APP_STORE=1, version 1.0) for App Review and tags it ios/appstore/vX.Y-bN.
 #
 # - plan runs no repo code that holds a secret: it decides whether to release and the build number
 #   (run number + OFFSET, so it only goes up; App Store Connect rejects a number it has seen).
 # - build holds the release secrets in the release environment, which only allows dev; fork pull
 #   requests never see them. The distribution certificate goes into a keychain made for this run and
-#   deleted with it; the App Store Connect key is a file in the runner's temp folder. Automatic signing
-#   with that key (-allowProvisioningUpdates) registers the app's identifiers, app group and profiles
-#   on the team, so nothing is set up by hand.
+#   deleted with it; the App Store Connect key is a file in the runner's temp folder. Signing is
+#   manual: Xcode's automatic signing with an API key can't add the App Group to an identifier (it
+#   fails with "Authentication failed ... bearer token"), and Apple's API can't either, so the App
+#   Group is registered once in the developer portal and the profiles are made fresh each run.
 name: iOS release
 
 on:
@@ -18,6 +21,11 @@ on:
     # two that don't match.
     - cron: "0 0,17,18,23 * * *"
   workflow_dispatch:
+    inputs:
+      app_store:
+        description: Build the App Store variant (APP_STORE=1) for App Review
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -48,6 +56,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
           RUN_NUMBER: ${{ github.run_number }}
+          APP_STORE: ${{ inputs.app_store && '1' || '' }}
         run: |
           skip() { echo "skip=true" >> "$GITHUB_OUTPUT"; echo "Skipped: $*" >> "$GITHUB_STEP_SUMMARY"; exit 0; }
           # A scheduled run skips quietly; a dispatch says why it can't release.
@@ -58,7 +67,8 @@ jobs:
             [ "$hour" = 12 ] || [ "$hour" = 18 ] || skip "Not a release hour in Chicago ($hour)."
           fi
           last=$(git tag --list 'ios/v*' --sort=-creatordate | head -1)
-          if [ -n "$last" ]; then
+          # An App Store build may be the same commit TestFlight already has.
+          if [ -n "$last" ] && [ -z "$APP_STORE" ]; then
             [ "$(git rev-list -n1 "$last")" != "$(git rev-parse HEAD)" ] || refuse "dev is already released as $last"
             [ -n "$(git diff --name-only "$last" HEAD -- ios .github/workflows/ios-release.yml)" ] || refuse "Nothing under ios/ changed since $last"
           fi
@@ -75,6 +85,7 @@ jobs:
       contents: write
     env:
       BUILD: ${{ needs.plan.outputs.build }}
+      APP_STORE: ${{ inputs.app_store && '1' || '' }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -87,12 +98,9 @@ jobs:
           sudo xcode-select -s "$xcode"
           xcodebuild -version
 
-      # The archive signs for development and the export re-signs for distribution, so both
-      # certificates go in; with their keys present, Xcode never mints new ones on a fresh runner.
-      - name: Put the signing certificates in a keychain for this run
+      - name: Put the distribution certificate in a keychain for this run
         env:
           IOS_DIST_P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
-          IOS_DEV_P12_BASE64: ${{ secrets.IOS_DEV_P12_BASE64 }}
           IOS_DIST_P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
         run: |
           keychain="$RUNNER_TEMP/release.keychain-db"
@@ -101,15 +109,13 @@ jobs:
           security set-keychain-settings -lut 7200 "$keychain"
           security unlock-keychain -p "$pass" "$keychain"
           p12="$RUNNER_TEMP/cert.p12"
-          for b64 in "$IOS_DIST_P12_BASE64" "$IOS_DEV_P12_BASE64"; do
-            (umask 077; base64 -d <<< "$b64" > "$p12")
-            security import "$p12" -k "$keychain" -P "$IOS_DIST_P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
-            rm -f "$p12"
-          done
+          (umask 077; base64 -d <<< "$IOS_DIST_P12_BASE64" > "$p12")
+          security import "$p12" -k "$keychain" -P "$IOS_DIST_P12_PASSWORD" -T /usr/bin/codesign -T /usr/bin/security
+          rm -f "$p12"
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$pass" "$keychain" > /dev/null
           security list-keychains -d user -s "$keychain" $(security list-keychains -d user | tr -d '"')
           ids=$(security find-identity -v -p codesigning "$keychain")
-          grep -q "Apple Distribution" <<< "$ids" && grep -q "Apple Development" <<< "$ids" || { echo "::error::The certificate secrets must hold an Apple Distribution and an Apple Development identity."; exit 1; }
+          grep -q "Apple Distribution" <<< "$ids" || { echo "::error::IOS_DIST_P12_BASE64 must hold an Apple Distribution identity."; exit 1; }
 
       - name: Write the App Store Connect key
         env:
@@ -137,9 +143,27 @@ jobs:
           echo "App Store Connect answered $status"
           [ "$status" = 200 ] || { echo "::error::The App Store Connect key secrets don't sign in (HTTP $status)."; exit 1; }
 
+      # One profile per target, named for its bundle identifier (Project.swift signs with that name).
+      # Stops here, before the long archive, when the App Group isn't on an identifier yet.
+      - name: Make the App Store profiles
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          serial=$(security find-certificate -c "Apple Distribution" -p "$RUNNER_TEMP/release.keychain-db" | openssl x509 -noout -serial | cut -d= -f2)
+          ASC_KEY_PATH="$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/jwt/bin/python" .github/release/ios/app_store_profiles.py "$serial" "$RUNNER_TEMP/profiles" \
+            ai.rhobear.openrho=ios/OpenCode/OpenCode.entitlements \
+            ai.rhobear.openrho.share=ios/OpenCodeShare/OpenCodeShare.entitlements \
+            ai.rhobear.openrho.notifications=ios/OpenCodeNotifications/OpenCodeNotifications.entitlements \
+            ai.rhobear.openrho.widgets=ios/OpenCodeWidgets/OpenCodeWidgets.entitlements
+          for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$dir" && cp "$RUNNER_TEMP"/profiles/*.mobileprovision "$dir/"
+          done
+
       - name: Generate the project and resolve packages
         env:
           OPENRHO_TEAM: ${{ env.TEAM_ID }}
+          OPENRHO_APP_STORE_PROFILES: "1"
         run: |
           # The macros of pinned packages can't show Xcode's trust prompt on a runner.
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
@@ -148,16 +172,13 @@ jobs:
 
       - name: Archive
         env:
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
-          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           OPENRHO_TEAM: ${{ env.TEAM_ID }}
+          OPENRHO_APP_STORE_PROFILES: "1"
         run: |
           set -o pipefail
           xcodebuild archive -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Release \
             -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/OpenRho.xcarchive" \
-            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
-            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGN_STYLE=Automatic CURRENT_PROJECT_VERSION="$BUILD" | tee "$RUNNER_TEMP/archive.log" | grep -E '^(\*\*|error:|warning: .*[Ss]ign)|error:' || true
+            CURRENT_PROJECT_VERSION="$BUILD" | tee "$RUNNER_TEMP/archive.log" | grep -E '^(\*\*|error:|warning: .*[Ss]ign)|error:' || true
           [ -d "$RUNNER_TEMP/OpenRho.xcarchive" ] || { tail -80 "$RUNNER_TEMP/archive.log"; exit 1; }
 
       - name: Export and upload to App Store Connect
@@ -172,15 +193,22 @@ jobs:
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>upload</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
             <key>teamID</key><string>$TEAM_ID</string>
+            <key>provisioningProfiles</key><dict>
+              <key>ai.rhobear.openrho</key><string>OpenRho ai.rhobear.openrho App Store</string>
+              <key>ai.rhobear.openrho.share</key><string>OpenRho ai.rhobear.openrho.share App Store</string>
+              <key>ai.rhobear.openrho.notifications</key><string>OpenRho ai.rhobear.openrho.notifications App Store</string>
+              <key>ai.rhobear.openrho.widgets</key><string>OpenRho ai.rhobear.openrho.widgets App Store</string>
+            </dict>
             <key>manageAppVersionAndBuildNumber</key><false/>
             <key>uploadSymbols</key><true/>
           </dict></plist>
           EOF
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/OpenRho.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export" \
-            -allowProvisioningUpdates -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" | tail -40
           echo "Uploaded build $BUILD to App Store Connect; TestFlight processes it next." >> "$GITHUB_STEP_SUMMARY"
 
@@ -188,14 +216,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(ios/scripts/version.sh HEAD)
-          tag="ios/v$version-b$BUILD"
+          if [ -n "$APP_STORE" ]; then
+            version=$(sed -n 's/^let appStoreVersion = "\(.*\)"$/\1/p' ios/Project.swift)
+            tag="ios/appstore/v$version-b$BUILD"
+            title="iOS App Store $version (build $BUILD)"
+          else
+            version=$(ios/scripts/version.sh HEAD)
+            tag="ios/v$version-b$BUILD"
+            title="iOS $version (build $BUILD)"
+          fi
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" \
-            --title "iOS $version (build $BUILD)" --generate-notes --latest=false
+            --title "$title" --generate-notes --latest=false
           echo "Released $tag." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Clean up the keychain and key
+      - name: Clean up the keychain, key and profiles
         if: always()
         run: |
           security delete-keychain "$RUNNER_TEMP/release.keychain-db" 2>/dev/null || true
-          rm -f "$RUNNER_TEMP/AuthKey.p8"
+          rm -rf "$RUNNER_TEMP/AuthKey.p8" "$RUNNER_TEMP/profiles"

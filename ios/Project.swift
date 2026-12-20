@@ -17,7 +17,14 @@ let platform = Platform.iOS("26.0")
 // exists. An empty team builds for the simulator; device installs and
 // distribution wait on the team (recorded in docs/ios/OPENRHO-ADOPTION.md).
 let teamID = Env.string("OPENRHO_TEAM", default: "")
-let signing = Settings.signing(team: teamID)
+/// The iOS release workflow sets `OPENRHO_APP_STORE_PROFILES=1`: every target then signs manually
+/// with the Apple Distribution identity and the App Store profile named for its bundle identifier,
+/// which the workflow makes with the App Store Connect API (docs/releasing.md#releasing-to-testflight).
+let appStoreProfiles = Env.flag("OPENRHO_APP_STORE_PROFILES")
+let signing = appStoreProfiles
+    ? Settings.signing(team: teamID, style: .manual, identity: "Apple Distribution")
+        <> .set("PROVISIONING_PROFILE_SPECIFIER", "OpenRho $(PRODUCT_BUNDLE_IDENTIFIER) App Store")
+    : Settings.signing(team: teamID)
 /// Runtime shared-keychain wiring for the app and every extension. Each source
 /// Info.plist explicitly declares OpenRhoTeamID = $(AppIdentifierPrefix);
 /// user-defined INFOPLIST_KEY_* settings cannot generate that custom key.
@@ -120,7 +127,6 @@ let openCodeNotifications = ExtensionTarget(
         asserting: [
             appGroup.capability,
             notifyKeychain.capability,
-            .communicationNotifications,
         ]
     ),
     settings: signing <> runtimeIdentity <> versioning <> .swift(.v6) <> nonTestableDebug <> appStoreConditions
@@ -188,7 +194,8 @@ var openCode = AppTarget(
             // applinks:opencode.ai removed: OpenRho holds no opencode.ai domain.
             // Universal links return with a RHOBEAR domain (adoption doc follow-up).
             .pushNotifications,
-            .communicationNotifications,
+            // Communication Notifications is left out until OpenRho runs a notification relay
+            // (NOTIFY_RELAY_URL is empty): Apple's API can't turn the capability on.
         ]
     ),
     settings: signing

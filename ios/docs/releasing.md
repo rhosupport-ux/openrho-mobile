@@ -22,17 +22,23 @@ The short rules are in AGENTS.md. This is the detail.
   changed since the last release. To release now: `gh workflow run ios-release.yml --ref dev`
   (a dispatch fails instead of skipping).
 - It runs on a GitHub-hosted macOS runner (free on this public repo), in the `release`
-  environment, which only allows `dev`. It generates the project (`scripts/ensure-project.sh`
-  with `OPENRHO_TEAM`), resolves packages, archives with Xcode's automatic signing and the
-  App Store Connect API key (`-allowProvisioningUpdates`, which registers identifiers, the app
-  group and profiles on the team), exports for App Store Connect and uploads. Then it tags
+  environment, which only allows `dev`. It makes a fresh App Store profile for each target with
+  the App Store Connect API (`.github/release/ios/app_store_profiles.py`, named
+  `OpenRho <bundle id> App Store`), generates the project with `OPENRHO_TEAM` and
+  `OPENRHO_APP_STORE_PROFILES=1` (every target signs manually with Apple Distribution and its
+  profile), resolves packages, archives, exports for App Store Connect and uploads. Then it tags
   `ios/v<version>-b<build>` and creates the GitHub release.
-- Environment secrets: `IOS_DIST_P12_BASE64`, `IOS_DEV_P12_BASE64` and `IOS_DIST_P12_PASSWORD` (the
-  Apple Distribution and Apple Development certificates and keys, one password; the archive signs for
-  development and the export re-signs for distribution; both go into a keychain made for the run and
-  deleted after it),
+- Signing is manual because Xcode's automatic signing with an API key can't put the App Group on
+  an identifier (it fails with "Authentication failed ... bearer token"), and Apple's API has no
+  App Group calls at all. So the App Group is set up once by the account holder in the developer
+  portal (Certificates, Identifiers & Profiles > Identifiers): register `group.ai.rhobear.openrho`,
+  then tick it under App Groups on `ai.rhobear.openrho`, `.share` and `.notifications`. The
+  profile step stops the run, before the archive, while a profile lacks the group. A capability
+  changed in the portal is in the next run, because the profiles are made fresh every time.
+- Environment secrets: `IOS_DIST_P12_BASE64` and `IOS_DIST_P12_PASSWORD` (the Apple Distribution
+  certificate and key; it goes into a keychain made for the run and deleted after it),
   `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8_BASE64` (an App Store Connect API key with the
-  Admin role, which automatic signing needs to manage profiles).
+  Admin role, which making profiles needs).
 - After the upload, App Store Connect processes the build (usually 10–30 minutes); then it
   appears in TestFlight for the internal testing group. `ITSAppUsesNonExemptEncryption` is
   false in Info.plist, so no export-compliance question blocks it. External testing needs Beta
@@ -98,6 +104,7 @@ scripts/ensure-project.sh             # back to the normal project
 Run unit tests the same way: generate with `APP_STORE=1`, then build and test as usual.
 `AppStoreBuildTests` runs only there; suites for compiled-out features skip themselves.
 
-Shipping it to App Review is an archive of the same `dev` commit with `APP_STORE=1` set when the
-project is generated, uploaded the same way. Choosing its build for the App Store version and
+Shipping it to App Review is the same workflow dispatched with `app_store`
+(`gh workflow run ios-release.yml --ref dev -f app_store=true`): it generates the project with
+`APP_STORE=1`, uploads the build as version `appStoreVersion`, and tags `ios/appstore/v<version>-b<build>`. Choosing its build for the App Store version and
 submitting it are the maintainers' call.
