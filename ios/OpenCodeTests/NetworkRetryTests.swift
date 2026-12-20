@@ -357,20 +357,23 @@ enum RetryScopeProbe: Equatable {
 
   @Test func serverContactWakesOnlyThatServersWaiters() async {
     let contact = ServerContact()
-    let woke = Mutex<[String]>([])
     let mine = contact.answers(from: "a")
     let other = contact.answers(from: "b")
     let waiters = Task {
-      await withTaskGroup(of: Void.self) { group in
-        group.addTask { for await _ in mine { woke.withLock { $0.append("a") }; return } }
-        group.addTask { for await _ in other { woke.withLock { $0.append("b") }; return } }
-        await group.next()
+      await withTaskGroup(of: String?.self) { group in
+        group.addTask { for await _ in mine { return "a" }; return nil }
+        group.addTask { for await _ in other { return "b" }; return nil }
+        let first = await group.next() ?? nil
         group.cancelAll()
+        var woke = [first].compactMap { $0 }
+        for await result in group {
+          if let result { woke.append(result) }
+        }
+        return woke
       }
     }
     contact.heard(from: "a")
-    await waiters.value
-    #expect(woke.withLock { $0 } == ["a"])
+    #expect(await waiters.value == ["a"])
   }
 
   @Test func stopsAtTheRetryWindowEvenWithAttemptsLeft() async {
