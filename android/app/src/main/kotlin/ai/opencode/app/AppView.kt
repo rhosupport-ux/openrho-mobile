@@ -262,6 +262,9 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
     }
     val edited = { store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited)) }
     var showsAccount by rememberSaveable { mutableStateOf(false) }
+    val accountAction = onboardingAccountAction(store) { showsAccount = true }
+    // The sheet and its button come and go together: once the cloud offers nothing (a failed refresh), never a blank sheet.
+    LaunchedEffect(accountAction == null) { if (accountAction == null) showsAccount = false }
     // Its own touches only: the Home loading under it stays out of reach.
     Box(Modifier.fillMaxSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
         ResonanceView(
@@ -291,7 +294,7 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
             onCopyErrorReport = { store.send(AppFeature.Action.CopyErrorReportTapped) },
             onPasteLink = { store.send(AppFeature.Action.PastePairingCodeTapped) },
             modifier = Modifier.fillMaxSize(),
-            extraAction = onboardingAccountAction(store) { showsAccount = true },
+            extraAction = accountAction,
         )
     }
     if (showsAccount && !isLeaving) AccountSheet(store) { showsAccount = false }
