@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 import Security
 import Synchronization
 
@@ -52,7 +53,8 @@ nonisolated struct KeychainStorage: Hashable, Sendable {
     do {
       try write(data, for: key)
     } catch {
-      AppLog.network.error("Keychain write failed")
+      // os.Logger, not AppLog: the share and widget extensions compile this file without AppLog.
+      Logger(subsystem: OpenRhoIdentity.logSubsystem, category: "network").error("Keychain write failed")
     }
   }
 
