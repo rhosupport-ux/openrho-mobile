@@ -72,7 +72,7 @@ class LinkPreviewFrameworkTests {
         val block = with(LinkBlocks) {
             paragraph(
                 0,
-                text("See "), link("the ", docs), link("OpenRho", docs), link(" docs", docs), text(", "),
+                text("See "), link("the ", docs), link("OpenCode", docs), link(" docs", docs), text(", "),
                 link("  Guide \n", "https://guide.example.com/a"), text(", "),
                 link("https://url.example.com/b", "https://url.example.com/b"), text(", "),
                 link("host.example.com", "https://host.example.com/c"), text(", "),
