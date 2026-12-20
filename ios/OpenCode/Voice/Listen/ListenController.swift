@@ -71,16 +71,19 @@ private final class ListenAudioPlayer: NSObject, AVAudioPlayerDelegate {
   }
 
   nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+    // Only the player's identity crosses to the main actor: AVAudioPlayer isn't Sendable.
+    let finished = ObjectIdentifier(player)
     Task { @MainActor in
-      guard let current = self.current, current.player === player else { return }
+      guard let current = self.current, ObjectIdentifier(current.player) == finished else { return }
       self.current = nil
       current.continuation.resume()
     }
   }
 
   nonisolated func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error _: (any Error)?) {
+    let failed = ObjectIdentifier(player)
     Task { @MainActor in
-      guard let current = self.current, current.player === player else { return }
+      guard let current = self.current, ObjectIdentifier(current.player) == failed else { return }
       self.current = nil
       current.continuation.resume(throwing: ListenError.playback)
     }
