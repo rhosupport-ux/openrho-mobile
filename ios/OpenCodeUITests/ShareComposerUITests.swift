@@ -134,7 +134,7 @@ final class ShareComposerUITests: SessionLabUITestCase {
     try await shareArticleToOpenCode()
     try await waitUntil(timeout: 10) { self.messageField.exists }
     messageField.typeText(message)
-    let continueButton = safari.buttons["Continue in OpenCode"]
+    let continueButton = safari.buttons["Continue in OpenRho"]
     XCTAssertTrue(continueButton.waitForExistence(timeout: 5))
     attach("01-before-continue")
     continueButton.tap()

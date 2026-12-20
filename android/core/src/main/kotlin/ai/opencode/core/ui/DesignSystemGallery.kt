@@ -228,7 +228,7 @@ private fun NoticesSection() = Section("Notices") {
     OpenCodeNotice("Reconnecting to Studio...", tone = OpenCodeNoticeTone.progress)
     OpenCodeNotice("Couldn’t connect to Studio", action = "Try Again", onClick = {})
     OpenCodeNotice("Couldn’t sign in to Studio", tone = OpenCodeNoticeTone.attention, symbol = SFSymbol.KeyFill, action = "Pair Again", onClick = {})
-    OpenCodeNotice("Couldn’t archive 3 sessions", detail = "Couldn’t reach the OpenCode server")
+    OpenCodeNotice("Couldn’t archive 3 sessions", detail = "Couldn’t reach the OpenRho server")
 }
 
 @Composable
@@ -280,7 +280,7 @@ private fun DesignSystemGalleryLightPreview() = DesignSystemGallery(initialAppea
 @Composable
 private fun DesignSystemGalleryDarkPreview() = DesignSystemGallery(initialAppearance = AppearanceColorScheme.Dark)
 
-@Preview(name = "Design system · OpenCode dark", heightDp = 2400)
+@Preview(name = "Design system · OpenRho dark", heightDp = 2400)
 @Composable
 private fun DesignSystemGalleryOpenCodePreview() =
     DesignSystemGallery(initialTheme = AppTheme.OpenCode, initialAppearance = AppearanceColorScheme.Dark)

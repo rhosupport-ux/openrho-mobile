@@ -18,7 +18,7 @@ import kotlin.time.Duration
 class AppLog private constructor(val category: String, subsystem: String = SUBSYSTEM, private val traces: Boolean = false) {
     /** Reads only the app's own subsystem, so `opencode.perf` marks stay out of reports. */
     private val recorded = subsystem == SUBSYSTEM
-    private val tag = if (subsystem == SUBSYSTEM) "OpenCode/$category" else "$subsystem/$category"
+    private val tag = if (subsystem == SUBSYSTEM) "OpenRho/$category" else "$subsystem/$category"
 
     fun debug(message: () -> String) = log(Log.DEBUG, "debug", message)
     fun info(message: () -> String) = log(Log.INFO, "info", message)

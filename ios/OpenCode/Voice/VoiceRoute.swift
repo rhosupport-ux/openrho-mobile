@@ -31,7 +31,7 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     var message: String {
       switch self {
 #if APP_STORE
-      case .missingPhoneKey: "Couldn’t find an OpenCode server for voice calls. Set up voice on your server to call."
+      case .missingPhoneKey: "Couldn’t find an OpenRho server for voice calls. Set up voice on your server to call."
 #else
       case let .missingPhoneKey(engine): "Add your \(engine.provider.name) API key in Settings to use Voice."
 #endif

@@ -182,7 +182,7 @@ internal class McpAppBridge(
         if (method == "ui/request-display-mode") return buildJsonObject { put("mode", "inline") }
         // Messages and context updates from a view would reach the model unseen.
         if (method == "ui/message" || method == "ui/update-model-context") {
-            throw McpAppRpcError(-32000, "OpenCode does not accept this from MCP Apps yet")
+            throw McpAppRpcError(-32000, "OpenRho does not accept this from MCP Apps yet")
         }
         throw McpAppRpcError(-32601, "Method not found: $method")
     }

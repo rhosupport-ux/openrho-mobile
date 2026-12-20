@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">ཁྱོད་ཀྱི་འཛིན་པང་སྟོངམ་འདུག</string>
     <string name="settings_resonance_link_problem">སྒྲིག་སྟངས་ → ཆ་སྒྲིག ཡང་ན་ opencode pair --remote ལས་ ཆ་སྒྲིག་འབྲེལ་མཐུད་ཆ་ཚང་ཅིག་བཙུགས།</string>
     <string name="settings_resonance_title">ཁྱོད་ཀྱི་གློག་རིག་དང་ཆ་སྒྲིག་འབད།</string>
-    <string name="settings_resonance_mode_label">OpenCode གཡོག་བཀོལ་ས།</string>
+    <string name="settings_resonance_mode_label">OpenRho གཡོག་བཀོལ་ས།</string>
     <string name="settings_resonance_mode_desktop">ཌེཀསི་ཊོཔ།</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">ཁྱོད་ཀྱི་གློག་རིག་ནང་ **OpenCode** ཁ་ཕྱེ།</string>
+    <string name="settings_resonance_desktop_step_open">ཁྱོད་ཀྱི་གློག་རིག་ནང་ **OpenRho** ཁ་ཕྱེ།</string>
     <string name="settings_resonance_desktop_step_settings">**སྒྲིག་སྟངས་ → ཆ་སྒྲིག** ལུ་འགྱོ།</string>
     <string name="settings_resonance_desktop_step_pair">**ཐབས་འཕྲུལ་ཆ་སྒྲིག་འབད** ལུ་ཨེབ།</string>
     <string name="settings_resonance_cli_step_run">ཁྱོད་ཀྱི་ཊར་མི་ནཱལ་ནང་གཡོག་བཀོལ།</string>

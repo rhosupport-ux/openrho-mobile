@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Kujtesa e fragmenteve është bosh</string>
     <string name="settings_resonance_link_problem">Shkruaj një lidhje të plotë çiftimi nga Cilësimet → Çiftimi ose opencode pair --remote.</string>
     <string name="settings_resonance_title">Çifto me kompjuterin tënd</string>
-    <string name="settings_resonance_mode_label">Ku ekzekutohet OpenCode</string>
+    <string name="settings_resonance_mode_label">Ku ekzekutohet OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Hap **OpenCode** në kompjuterin tënd</string>
+    <string name="settings_resonance_desktop_step_open">Hap **OpenRho** në kompjuterin tënd</string>
     <string name="settings_resonance_desktop_step_settings">Shko te **Cilësimet → Çiftimi**</string>
     <string name="settings_resonance_desktop_step_pair">Kliko **Çifto pajisjen**</string>
     <string name="settings_resonance_cli_step_run">Ekzekuto në terminalin tënd</string>

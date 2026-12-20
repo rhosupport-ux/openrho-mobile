@@ -20,7 +20,7 @@ struct ModelListEmptyState: View {
       ContentUnavailableView(
         "No Models",
         systemImage: "cpu",
-        description: Text("Connect a provider in OpenCode on your computer, then try again.")
+        description: Text("Connect a provider in OpenRho on your computer, then try again.")
       )
     }
   }

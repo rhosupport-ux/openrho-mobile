@@ -74,13 +74,13 @@
     <string name="server_run_retry_now">%1$s · bandoma dar kartą</string>
 
     <!-- OpenCodeClientError.kt -->
-    <string name="server_error_unreachable">Nepavyko pasiekti OpenCode serverio</string>
+    <string name="server_error_unreachable">Nepavyko pasiekti OpenRho serverio</string>
     <string name="server_error_folder_gone">Aplanko nebėra</string>
-    <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenCode kompiuteryje.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenCode savo kompiuteryje.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenRho kompiuteryje.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenRho savo kompiuteryje.</string>
 
     <!-- LocalNetworkPermission.kt -->
-    <string name="server_local_network_denied">OpenCode neleidžiama pasiekti vietinio tinklo įrenginių. Nustatymuose suteikite OpenCode leidimą pasiekti netoliese esančius įrenginius ir bandykite dar kartą.</string>
+    <string name="server_local_network_denied">OpenRho neleidžiama pasiekti vietinio tinklo įrenginių. Nustatymuose suteikite OpenRho leidimą pasiekti netoliese esančius įrenginius ir bandykite dar kartą.</string>
 
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Seansas be pavadinimo</string>
@@ -125,7 +125,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau panaudotas. Dar kartą paleiskite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite OpenCode kompiuteryje arba įveskite serverį rankiniu būdu.</string>
+    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite OpenRho kompiuteryje arba įveskite serverį rankiniu būdu.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Įveskite tinkamą serverio HTTP arba HTTPS URL.</string>

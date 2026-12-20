@@ -59,8 +59,8 @@
     <string name="settings_notifications_level_all">Totul</string>
     <string name="settings_notifications_level_attention">Doar când are nevoie de mine</string>
     <string name="settings_notifications_off_footer">Primești o notificare când o sesiune se încheie, pune o întrebare sau necesită permisiune.</string>
-    <string name="settings_notifications_blocked_footer">Notificările pentru OpenCode sunt dezactivate în setările Android.</string>
-    <string name="settings_notifications_unsupported_footer">Acest server nu acceptă notificări. Actualizează OpenCode pe computerul tău.</string>
+    <string name="settings_notifications_blocked_footer">Notificările pentru OpenRho sunt dezactivate în setările Android.</string>
+    <string name="settings_notifications_unsupported_footer">Acest server nu acceptă notificări. Actualizează OpenRho pe computerul tău.</string>
     <string name="settings_notifications_open_android_settings">Deschide setările Android</string>
 
     <!-- Sessions -->
@@ -127,7 +127,7 @@
     <string name="settings_connections_connect_title">Conectează %1$s</string>
     <string name="settings_connections_methods_description">Alege cum să conectezi %1$s.</string>
     <string name="settings_connections_environment_only">%1$s este configurat cu variabile de mediu pe %2$s. Nu ai nimic de conectat de pe %3$s.</string>
-    <string name="settings_connections_key_description">Introdu cheia API %1$s pentru a folosi modelele %1$s în OpenCode.</string>
+    <string name="settings_connections_key_description">Introdu cheia API %1$s pentru a folosi modelele %1$s în OpenRho.</string>
     <string name="settings_connections_key_label">Cheie API %1$s</string>
     <string name="settings_connections_continue">Continuă</string>
     <string name="settings_connections_skip">Omite</string>
@@ -184,9 +184,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s” este pe alt server. Alege unul de pe acest server sau schimbă serverul.</string>
-    <string name="settings_delegator_mode_footer">Modul integrat folosește OpenAI, fără sesiune. Modul Sesiune OpenCode funcționează într-o sesiune pe serverul tău.</string>
+    <string name="settings_delegator_mode_footer">Modul integrat folosește OpenAI, fără sesiune. Modul Sesiune OpenRho funcționează într-o sesiune pe serverul tău.</string>
     <string name="settings_delegator_built_in">Integrat</string>
-    <string name="settings_delegator_opencode_session">Sesiune OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesiune OpenRho</string>
     <string name="settings_delegator_target_header">Sesiune țintă</string>
     <string name="settings_delegator_target_footer">Automat folosește o sesiune „Voice” de pe acest server. Sesiunea afișată o folosește pe cea de pe ecran.</string>
     <string name="settings_delegator_automatic">Automat</string>
@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Clipboardul nu conține un link de asociere. Copiază linkul afișat de opencode pair, apoi încearcă din nou.</string>
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
-    <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în OpenCode sau rulează %1$s într-un terminal.</string>
+    <string name="settings_pairing_computer_hint">Pe computer, deschide Setări → Asociere în OpenRho sau rulează %1$s într-un terminal.</string>
 </resources>

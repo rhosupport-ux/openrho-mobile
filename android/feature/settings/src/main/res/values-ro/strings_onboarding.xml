@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Clipboardul este gol</string>
     <string name="settings_resonance_link_problem">Introdu un link complet de asociere din Setări → Asociere sau opencode pair --remote.</string>
     <string name="settings_resonance_title">Asociază cu computerul tău</string>
-    <string name="settings_resonance_mode_label">Unde rulează OpenCode</string>
+    <string name="settings_resonance_mode_label">Unde rulează OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Deschide **OpenCode** pe computerul tău</string>
+    <string name="settings_resonance_desktop_step_open">Deschide **OpenRho** pe computerul tău</string>
     <string name="settings_resonance_desktop_step_settings">Mergi la **Setări → Asociere**</string>
     <string name="settings_resonance_desktop_step_pair">Fă clic pe **Asociază dispozitiv**</string>
     <string name="settings_resonance_cli_step_run">Rulează în terminal</string>

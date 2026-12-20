@@ -77,7 +77,7 @@ struct VoiceAIConsentSheet: View {
         if provider == .rhobear {
           Text("Voice calls send your microphone audio to your configured RHOBEAR voice gateway, so it can hear you and answer. RHOBEAR handles it under its own privacy policy.")
         } else {
-          Text("Voice calls send your microphone audio to \(company) through your OpenCode server, so it can hear you and answer. \(company) handles it under its own privacy policy.")
+          Text("Voice calls send your microphone audio to \(company) through your OpenRho server, so it can hear you and answer. \(company) handles it under its own privacy policy.")
         }
         Text("Dictation stays on this \(ThisDevice.name). You can turn Voice off in Settings at any time.")
           .foregroundStyle(.secondary)

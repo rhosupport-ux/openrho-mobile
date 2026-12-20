@@ -58,8 +58,8 @@
     <string name="settings_notifications_level_all">Ählisi</string>
     <string name="settings_notifications_level_attention">Diňe ünsüm gerek bolanda</string>
     <string name="settings_notifications_off_footer">Sessiýa tamamlananda, sorag berende ýa-da rugsat gerek bolanda bildiriş alyň.</string>
-    <string name="settings_notifications_blocked_footer">Android sazlamalarynda OpenCode üçin bildirişler öçürilen.</string>
-    <string name="settings_notifications_unsupported_footer">Bu serwer bildirişleri goldamaýar. Kompýuteriňizde OpenCode-y täzeläň.</string>
+    <string name="settings_notifications_blocked_footer">Android sazlamalarynda OpenRho üçin bildirişler öçürilen.</string>
+    <string name="settings_notifications_unsupported_footer">Bu serwer bildirişleri goldamaýar. Kompýuteriňizde OpenRho-y täzeläň.</string>
     <string name="settings_notifications_open_android_settings">Android sazlamalaryny açyň</string>
 
     <!-- Sessions -->
@@ -124,7 +124,7 @@
     <string name="settings_connections_connect_title">%1$s birikdiriň</string>
     <string name="settings_connections_methods_description">%1$s birikdirmek usulyny saýlaň.</string>
     <string name="settings_connections_environment_only">%1$s daşky gurşaw üýtgeýjileri bilen %2$s-de sazlanan. Bu %3$s arkaly birikdirmeli zat ýok.</string>
-    <string name="settings_connections_key_description">OpenCode-da %1$s modellerini ulanmak üçin %1$s API açaryňyzy giriziň.</string>
+    <string name="settings_connections_key_description">OpenRho-da %1$s modellerini ulanmak üçin %1$s API açaryňyzy giriziň.</string>
     <string name="settings_connections_key_label">%1$s API açary</string>
     <string name="settings_connections_continue">Dowam et</string>
     <string name="settings_connections_skip">Geç</string>
@@ -181,9 +181,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Iş tabşyryjy</string>
     <string name="settings_delegator_other_server_note">“%1$s” başga serwerde. Bu serwerden birini saýlaň ýa-da serweri çalşyň.</string>
-    <string name="settings_delegator_mode_footer">Içerki görnüş OpenAI arkaly sessiýasyz işleýär. OpenCode sessiýasy serweriňizdäki sessiýada işleýär.</string>
+    <string name="settings_delegator_mode_footer">Içerki görnüş OpenAI arkaly sessiýasyz işleýär. OpenRho sessiýasy serweriňizdäki sessiýada işleýär.</string>
     <string name="settings_delegator_built_in">Içerki</string>
-    <string name="settings_delegator_opencode_session">OpenCode sessiýasy</string>
+    <string name="settings_delegator_opencode_session">OpenRho sessiýasy</string>
     <string name="settings_delegator_target_header">Ulanyljak sessiýa</string>
     <string name="settings_delegator_target_footer">Awtomatik saýlaw bu serwerdäki “Ses” sessiýasyny ulanýar. Görülýän sessiýa ekrandaky sessiýany ulanýar.</string>
     <string name="settings_delegator_automatic">Awtomatik</string>
@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Göçürme paneliňizde jübütleşdiriş baglanyşygy ýok. opencode pair buýrugynyň görkezýän baglanyşygyny göçüriň we täzeden synanyşyň.</string>
     <string name="settings_pairing_point_camera">Kamerany QR koduna gönükdiriň</string>
     <string name="settings_pairing_paste_link">Jübütleşdiriş baglanyşygyny goý</string>
-    <string name="settings_pairing_computer_hint">Kompýuteriňizde OpenCode programmasynyň Sazlamalar → Jübütleşdiriş bölümini açyň ýa-da terminalda %1$s işlediň.</string>
+    <string name="settings_pairing_computer_hint">Kompýuteriňizde OpenRho programmasynyň Sazlamalar → Jübütleşdiriş bölümini açyň ýa-da terminalda %1$s işlediň.</string>
 </resources>

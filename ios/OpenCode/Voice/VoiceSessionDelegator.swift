@@ -331,7 +331,7 @@ nonisolated enum VoiceSessionDelegator {
       if code.contains("tools.slack") { return "Checking Slack" }
       if code.contains("tools.browser") { return "Using browser" }
       if code.contains("tools.rooms") { return "Checking Rooms" }
-      if code.contains("tools.opencode") { return "Managing OpenCode" }
+      if code.contains("tools.opencode") { return "Managing OpenRho" }
       return "Running script"
     default:
       let words = short.replacingOccurrences(of: "_", with: " ").replacingOccurrences(of: "-", with: " ")

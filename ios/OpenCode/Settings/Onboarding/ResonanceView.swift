@@ -379,7 +379,7 @@ private struct ResonanceOnboardingPage: View {
 
   /// One numbered step: a 25 pt number column and its words (with the command
   /// well under the first CLI step, 4 pt above its 44 pt frame). The row reads
-  /// as one element, “1, Open OpenCode on your computer”.
+  /// as one element, “1, Open OpenRho on your computer”.
   private func step(_ number: Int, _ markdown: String, command: String? = nil) -> some View {
     let text = stepText(markdown)
     return HStack(alignment: .firstTextBaseline, spacing: 0) {

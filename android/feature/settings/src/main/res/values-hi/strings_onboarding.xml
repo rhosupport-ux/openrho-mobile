@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">आपका क्लिपबोर्ड खाली है</string>
     <string name="settings_resonance_link_problem">सेटिंग्स → पेयरिंग या opencode pair --remote से पूरा पेयरिंग लिंक दर्ज करें।</string>
     <string name="settings_resonance_title">अपने कंप्यूटर से पेयर करें</string>
-    <string name="settings_resonance_mode_label">OpenCode कहाँ चलता है</string>
+    <string name="settings_resonance_mode_label">OpenRho कहाँ चलता है</string>
     <string name="settings_resonance_mode_desktop">डेस्कटॉप</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">अपने कंप्यूटर पर **OpenCode** खोलें</string>
+    <string name="settings_resonance_desktop_step_open">अपने कंप्यूटर पर **OpenRho** खोलें</string>
     <string name="settings_resonance_desktop_step_settings">**सेटिंग्स → पेयरिंग** पर जाएँ</string>
     <string name="settings_resonance_desktop_step_pair">**डिवाइस पेयर करें** पर क्लिक करें</string>
     <string name="settings_resonance_cli_step_run">अपने टर्मिनल में चलाएँ</string>

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Το πρόχειρό σας είναι άδειο</string>
     <string name="settings_resonance_link_problem">Εισαγάγετε έναν πλήρη σύνδεσμο ζευγοποίησης από Ρυθμίσεις → Ζευγοποίηση ή opencode pair --remote.</string>
     <string name="settings_resonance_title">Ζευγοποίηση με τον υπολογιστή σας</string>
-    <string name="settings_resonance_mode_label">Πού εκτελείται το OpenCode</string>
+    <string name="settings_resonance_mode_label">Πού εκτελείται το OpenRho</string>
     <string name="settings_resonance_mode_desktop">Υπολογιστής</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Ανοίξτε το **OpenCode** στον υπολογιστή σας</string>
+    <string name="settings_resonance_desktop_step_open">Ανοίξτε το **OpenRho** στον υπολογιστή σας</string>
     <string name="settings_resonance_desktop_step_settings">Μεταβείτε στις **Ρυθμίσεις → Ζευγοποίηση**</string>
     <string name="settings_resonance_desktop_step_pair">Κάντε κλικ στο **Ζευγοποίηση συσκευής**</string>
     <string name="settings_resonance_cli_step_run">Εκτελέστε στο τερματικό σας</string>

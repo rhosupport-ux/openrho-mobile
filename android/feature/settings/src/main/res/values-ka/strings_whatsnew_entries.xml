@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">აპის მოქმედებები და მალსახმობები</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">დაიწყეთ ზარი ან სესია, ან გაგზავნეთ შეტყობინება Google Assistant-ის App Actions-იდან, აპის მალსახმობებიდან ან სწრაფი პარამეტრებიდან.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">ბოლო სესიების სანახავად გეჭიროთ აპის ხატულაზე.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">თქვით: „Hey Google, დაიწყე ხმოვანი ზარი OpenCode-ში“</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">თქვით: „Hey Google, დაიწყე ხმოვანი ზარი OpenRho-ში“</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">სტატუსის სფერო</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">გაგზავნა გაზიარების პანელიდან</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">გააზიარეთ ნებისმიერი რამ OpenCode-ში, აირჩიეთ სესია, დაამატეთ შეტყობინება და გაგზავნეთ აპის გახსნის გარეშე.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">გააზიარეთ ნებისმიერი რამ OpenRho-ში, აირჩიეთ სესია, დაამატეთ შეტყობინება და გაგზავნეთ აპის გახსნის გარეშე.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">ბოლო სესიები გაზიარების პანელის ზედა რიგში ჩანს.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON ფაილები და ექსპორტირებული მონაცემები ფაილებად ერთვის და სახელებს უცვლელად ინარჩუნებს.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">„OpenCode-ში გაგრძელება“ ხსნის სესიას და გაზიარებულ მასალას შეტყობინების ველში ათავსებს.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">„OpenRho-ში გაგრძელება“ ხსნის სესიას და გაზიარებულ მასალას შეტყობინების ველში ათავსებს.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">თუ გაგზავნა ვერ ხერხდება, „მოგვიანებით გაგზავნა“ მას აპის შემდეგ გახსნაზე გაგზავნის.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">გააზიარეთ ეკრანის სურათი OpenCode-ში, დაწერეთ კითხვა და შეეხეთ „გაგზავნას“</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">გააზიარეთ ეკრანის სურათი OpenRho-ში, დაწერეთ კითხვა და შეეხეთ „გაგზავნას“</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">კლავიატურა პანელს მიჰყვება</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">„ზარის დაწყება“ ზარს არჩეულ ან ახალ სესიაში იწყებს. თუ არ შეცვლით, ზარი ბოლოს ნანახ სესიაში დაიწყება.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">აირჩიეთ ჩამაგრებული და ბოლო სესიებიდან; ღილაკზე სესიის მიმდინარე სათაური ჩანს.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">ღილაკები მხოლოდ აპს ხსნის: არაფერი გაიგზავნება, სანამ არ ისაუბრებთ ან დაწერთ.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">გახსენით სწრაფი პარამეტრები, შეეხეთ „რედაქტირებას“ და OpenCode-ის ღილაკი „სესიის გახსნა“ სასურველ ადგილას გადაიტანეთ</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">გახსენით სწრაფი პარამეტრები, შეეხეთ „რედაქტირებას“ და OpenRho-ის ღილაკი „სესიის გახსნა“ სასურველ ადგილას გადაიტანეთ</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">პარამეტრები კლავიატურის გარეშე</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">გაშლის ანიმაცია გახსნისას</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">აპის თავიდან გაშვებისას OpenCode-ის ნიშანი იკუმშება, შემდეგ კი იშლება და თქვენს სესიას აჩენს.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">აპის თავიდან გაშვებისას OpenRho-ის ნიშანი იკუმშება, შემდეგ კი იშლება და თქვენს სესიას აჩენს.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">გადაათრიეთ სესია ჩასამაგრებლად</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">თუ ბუფერი ცარიელია, ჩასმის მცდელობისას ეს „ჩასმის“ გვერდით ჩანს, გამართვა კი დისტანციურ წვდომას ნახევარ წუთში აღარ გპირდებათ.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">დაწყვილება OpenCode აპიდან</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">მისალმების ეკრანი კომპიუტერის OpenCode-ში „პარამეტრები → დაწყვილება“ განყოფილებაზე ან ტერმინალში /pair ბრძანებაზე მიგითითებთ. თუ OpenCode ჯერ არ გაქვთ, დაყენების ბრძანებაც მოცემულია.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">დაწყვილება OpenRho აპიდან</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">მისალმების ეკრანი კომპიუტერის OpenRho-ში „პარამეტრები → დაწყვილება“ განყოფილებაზე ან ტერმინალში /pair ბრძანებაზე მიგითითებთ. თუ OpenRho ჯერ არ გაქვთ, დაყენების ბრძანებაც მოცემულია.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">სესიების ბმულები</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">ID-ის დასაკოპირებლად ხანგრძლივად შეეხეთ მას.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ამ სერვერისთვის უცნობი ID შემოკლებით ჩანს.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">სთხოვეთ აგენტს, სხვა სესია მისი ID-ით დაასახელოს, შემდეგ სათაურს შეეხეთ.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">ჩამოთვალე ჩემი ბოლო ხუთი OpenCode სესია მათი სესიის ID-ებით.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">ჩამოთვალე ჩემი ბოლო ხუთი OpenRho სესია მათი სესიის ID-ებით.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">რამდენიმე ფანჯარა პლანშეტზე</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">მარტივი გაშვება</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode სადა ეკრანით იხსნება და სესიის მზადყოფნისთანავე პირდაპირ მასზე გადადის, ჩატვირთვის ანიმაციის გარეშე.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenRho სადა ეკრანით იხსნება და სესიის მზადყოფნისთანავე პირდაპირ მასზე გადადის, ჩატვირთვის ანიმაციის გარეშე.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">ზარის უფრო რბილი ხმები</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live-ის გასაღებები</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live ზარებისთვის შეგიძლიათ გამოიყენოთ თქვენი OpenAI გასაღები, სერვერის OpenAI გასაღები ან სერვერის OpenCode Console კავშირი.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live ზარებისთვის შეგიძლიათ გამოიყენოთ თქვენი OpenAI გასაღები, სერვერის OpenAI გასაღები ან სერვერის OpenRho Console კავშირი.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">გააგრძელეთ იქიდან, სადაც შეჩერდით</string>
@@ -840,14 +840,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">უფრო საიმედო კავშირი სერვერებთან</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode სერვერის ყველა მისამართს ერთდროულად ამოწმებს და პირველსავე მოპასუხეს იყენებს. სახლიდან გასვლისას კავშირი VPN-ის გამორთვა-ჩართვის გარეშე აღდგება.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenRho სერვერის ყველა მისამართს ერთდროულად ამოწმებს და პირველსავე მოპასუხეს იყენებს. სახლიდან გასვლისას კავშირი VPN-ის გამორთვა-ჩართვის გარეშე აღდგება.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">სახლის ქსელში მომუშავე მისამართი სხვა ქსელებში პირველი აღარ მოწმდება.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">როცა კავშირი ცოტა ხნით წყდება, თქვენი %1$s განიბლოკება ან სწრაფ პარამეტრებს ჩამოსწევთ, ბანერი წამიერად აღარ ჩნდება. „ხელახლა უკავშირდება“ რამდენიმე წამში ჩნდება, „ქსელგარეშე“ კი — დაახლოებით 12 წამში, ან 4 წამში, როცა თქვენი %1$s ქსელის გარეშეა.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale-ით დაწყვილებულ სერვერზე სესიის გახსნის შემდეგ გამორთეთ Wi-Fi და განაგრძეთ მუშაობა</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">ზარები სერვერის გასაღებებით</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">სერვერის ხმა ახლა ყველასთვის ჩართულია, გადამრთველის გარეშე. ზარებისთვის შეგიძლიათ თქვენი OpenCode სერვერის გასაღებები გამოიყენოთ, ასე რომ, ეს %1$s აღარ საჭიროებს საკუთარ OpenAI გასაღებს.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">სერვერის ხმა ახლა ყველასთვის ჩართულია, გადამრთველის გარეშე. ზარებისთვის შეგიძლიათ თქვენი OpenRho სერვერის გასაღებები გამოიყენოთ, ასე რომ, ეს %1$s აღარ საჭიროებს საკუთარ OpenAI გასაღებს.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">როცა „ავტომატური არჩევა“ ჩართულია, ზარები ჯერ იმ სერვერს იყენებს, რომელზეც ხართ, შემდეგ — თქვენს OpenAI გასაღებს, რომელსაც ეს %1$s ინახავს, ბოლოს კი — სხვა შენახულ სერვერს, რომელიც მზად არის.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">თუ ეს %1$s და თქვენი სერვერი ორივე ინახავს OpenAI გასაღებს, ზარები ახლა სერვერისას იყენებს. თუ გსურთ თქვენი გასაღების გამოყენება გააგრძელოთ, განყოფილებაში „ხმის პროვაიდერი“ გახსენით „თქვენი OpenAI ანგარიში“ და შეეხეთ ღილაკს „ზარებისთვის გამოყენება“.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live ახლა ასევე ხელმისაწვდომია პროვაიდერად სერვერებზე, რომლებსაც Gemini გასაღები აქვს.</string>
@@ -874,7 +874,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">ახალი სესიები ნაგულისხმევ მოდელს იყენებს</string>
-    <string name="settings_whatsnew_entry_default_model_summary">ახალი სესიები წინა სესიის მოდელის ნაცვლად OpenCode-ში ნაგულისხმევად დაყენებული მოდელით იწყება, მისთვის ბოლოს არჩეული ფიქრის დონით.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">ახალი სესიები წინა სესიის მოდელის ნაცვლად OpenRho-ში ნაგულისხმევად დაყენებული მოდელით იწყება, მისთვის ბოლოს არჩეული ფიქრის დონით.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">პასუხის გახსნა წერის პროცესში</string>
@@ -893,8 +893,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">შეაჩერეთ დემო შესაცვლელ ეკრანზე, შემოხაზეთ დეტალი და დაამატეთ მონახაზს.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">სერვერების სახელები OpenCode Console-დან</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console-დან დაწყვილებულ სერვერს სახელიც მოჰყვება, მაგალითად, „Anomaly Box“.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">სერვერების სახელები OpenRho Console-დან</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenRho Console-დან დაწყვილებულ სერვერს სახელიც მოჰყვება, მაგალითად, „Anomaly Box“.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">სესიის მედია</string>
@@ -916,9 +916,9 @@
 
     <!-- 2026-12-10-01-connect-providers -->
     <string name="settings_whatsnew_entry_connect_providers_title">პროვაიდერების დაკავშირება</string>
-    <string name="settings_whatsnew_entry_connect_providers_summary">პარამეტრები › კავშირები საშუალებას გაძლევთ, თქვენს OpenCode სერვერზე მოდელის პროვაიდერები თქვენი %1$s-დან დააკავშიროთ, ხოლო შეტყობინების რედაქტორში /connect მას ხსნის.</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">პარამეტრები › კავშირები საშუალებას გაძლევთ, თქვენს OpenRho სერვერზე მოდელის პროვაიდერები თქვენი %1$s-დან დააკავშიროთ, ხოლო შეტყობინების რედაქტორში /connect მას ხსნის.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_1">მოძებნეთ და დაამატეთ პროვაიდერი სიიდან, ნაბიჯ-ნაბიჯ.</string>
-    <string name="settings_whatsnew_entry_connect_providers_detail_2">შედით ბრაუზერში, შეინახეთ API გასაღები ან გამოიყენეთ თქვენს OpenCode სერვერზე უკვე არსებული შესვლის მონაცემები.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">შედით ბრაუზერში, შეინახეთ API გასაღები ან გამოიყენეთ თქვენს OpenRho სერვერზე უკვე არსებული შესვლის მონაცემები.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">დაიწყეთ /connect ბრძანებით, რათა დაკავშირებისთანავე აირჩიოთ ერთ-ერთი ახალი მოდელი. ნებისმიერ დროს შეგიძლიათ ანგარიშების გადართვა, გადარქმევა ან წაშლა.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">აკრიფეთ /connect შეტყობინების რედაქტორში და აირჩიეთ პროვაიდერი</string>
 </resources>

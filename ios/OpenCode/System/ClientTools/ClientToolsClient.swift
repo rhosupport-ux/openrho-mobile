@@ -43,14 +43,14 @@ nonisolated enum ClientTool: String, CaseIterable, Sendable {
       "Open a session on the phone during a live voice call. Returns opened only after navigation and drawer closure."
 #if !APP_STORE
     case .voiceRequestScreen:
-      "During a voice call, ask the user to share the OpenCode iOS app's screen. They see a card with Share and Not Now; on Share you get a JPEG of the app's own window (never other apps). Refused when they say no, don't answer within a minute, the call ends, or a password, pairing or Settings screen shows."
+      "During a voice call, ask the user to share the OpenRho iOS app's screen. They see a card with Share and Not Now; on Share you get a JPEG of the app's own window (never other apps). Refused when they say no, don't answer within a minute, the call ends, or a password, pairing or Settings screen shows."
 #endif
     case .voicePlayAudio:
-      "During a live voice call in the OpenCode iOS app, play music or a sound clip on the call (MP3, M4A/AAC, WAV, AIFF or CAF, up to 200 MB). The phone downloads the https URL and returns once it is playing, replacing anything already playing; it ducks while anyone speaks and stops when the call ends. For a file on this machine, make it reachable over https first (upload it, or serve it where the phone can reach it). Refused when there's no live call."
+      "During a live voice call in the OpenRho iOS app, play music or a sound clip on the call (MP3, M4A/AAC, WAV, AIFF or CAF, up to 200 MB). The phone downloads the https URL and returns once it is playing, replacing anything already playing; it ducks while anyone speaks and stops when the call ends. For a file on this machine, make it reachable over https first (upload it, or serve it where the phone can reach it). Refused when there's no live call."
     case .voiceAudioControl:
       "Pause, resume or stop the audio playing on the user's voice call (started with voice_play_audio)."
     case .voiceOpenURL:
-      "During a voice call, open a link on the user's iPhone: an https link (universal links open their app when it's installed, such as https://m.uber.com/ul/…, else Safari) or an app's own link scheme. They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the call ends, the phone isn't showing OpenCode (then text them the link), or the link isn't https or an app link (no http, javascript, file, data, tel, sms, facetime or mailto)."
+      "During a voice call, open a link on the user's iPhone: an https link (universal links open their app when it's installed, such as https://m.uber.com/ul/…, else Safari) or an app's own link scheme. They see a card with Open and Not Now; you hear whether it opened. Refused when they say no, don't answer within a minute, the call ends, the phone isn't showing OpenRho (then text them the link), or the link isn't https or an app link (no http, javascript, file, data, tel, sms, facetime or mailto)."
     }
   }
 
@@ -415,7 +415,7 @@ private nonisolated enum ClientMcpSocket {
   /// A torn-down socket stays this long, so replies already on their way
   /// (a call's own reason) land before the generic refusal.
   static let closeGrace: Duration = .milliseconds(250)
-  static let refusal = "The OpenCode iOS app disconnected before the user answered."
+  static let refusal = "The OpenRho iOS app disconnected before the user answered."
 
   static func connect(_ target: ClientToolsTarget, session: URLSession, sockets: ClientMcpSockets) -> AsyncStream<ClientToolsEvent> {
     AsyncStream { continuation in

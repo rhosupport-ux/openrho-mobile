@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Papan klip Anda kosong</string>
     <string name="settings_resonance_link_problem">Masukkan tautan pemasangan lengkap dari Pengaturan → Pemasangan atau opencode pair --remote.</string>
     <string name="settings_resonance_title">Pasangkan dengan komputer Anda</string>
-    <string name="settings_resonance_mode_label">Tempat OpenCode berjalan</string>
+    <string name="settings_resonance_mode_label">Tempat OpenRho berjalan</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Buka **OpenCode** di komputer Anda</string>
+    <string name="settings_resonance_desktop_step_open">Buka **OpenRho** di komputer Anda</string>
     <string name="settings_resonance_desktop_step_settings">Buka **Pengaturan → Pemasangan**</string>
     <string name="settings_resonance_desktop_step_pair">Klik **Pasangkan perangkat**</string>
     <string name="settings_resonance_cli_step_run">Jalankan di terminal Anda</string>

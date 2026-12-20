@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">ඔබේ පසුරු පුවරුව හිස්ය</string>
     <string name="settings_resonance_link_problem">සැකසීම් → යුගල කිරීම හෝ opencode pair --remote වෙතින් සම්පූර්ණ යුගල කිරීමේ සබැඳියක් ඇතුළත් කරන්න.</string>
     <string name="settings_resonance_title">ඔබේ පරිගණකය සමඟ යුගල කරන්න</string>
-    <string name="settings_resonance_mode_label">OpenCode ධාවනය වන තැන</string>
+    <string name="settings_resonance_mode_label">OpenRho ධාවනය වන තැන</string>
     <string name="settings_resonance_mode_desktop">ඩෙස්ක්ටොප්</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">ඔබේ පරිගණකයේ **OpenCode** විවෘත කරන්න</string>
+    <string name="settings_resonance_desktop_step_open">ඔබේ පරිගණකයේ **OpenRho** විවෘත කරන්න</string>
     <string name="settings_resonance_desktop_step_settings">**සැකසීම් → යුගල කිරීම** වෙත යන්න</string>
     <string name="settings_resonance_desktop_step_pair">**උපාංගය යුගල කරන්න** ක්ලික් කරන්න</string>
     <string name="settings_resonance_cli_step_run">ඔබේ පර්යන්තයේ ධාවනය කරන්න</string>

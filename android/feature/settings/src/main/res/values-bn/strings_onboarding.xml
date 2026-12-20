@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">আপনার ক্লিপবোর্ড খালি</string>
     <string name="settings_resonance_link_problem">সেটিংস → পেয়ারিং বা opencode pair --remote থেকে পুরো পেয়ারিং লিঙ্কটি লিখুন।</string>
     <string name="settings_resonance_title">আপনার কম্পিউটারের সাথে পেয়ার করুন</string>
-    <string name="settings_resonance_mode_label">যেখানে OpenCode চলে</string>
+    <string name="settings_resonance_mode_label">যেখানে OpenRho চলে</string>
     <string name="settings_resonance_mode_desktop">ডেস্কটপ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">আপনার কম্পিউটারে **OpenCode** খুলুন</string>
+    <string name="settings_resonance_desktop_step_open">আপনার কম্পিউটারে **OpenRho** খুলুন</string>
     <string name="settings_resonance_desktop_step_settings">**সেটিংস → পেয়ারিং**-এ যান</string>
     <string name="settings_resonance_desktop_step_pair">**ডিভাইস পেয়ার করুন**-এ ক্লিক করুন</string>
     <string name="settings_resonance_cli_step_run">আপনার টার্মিনালে চালান</string>

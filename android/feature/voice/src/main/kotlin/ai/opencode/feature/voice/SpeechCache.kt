@@ -81,6 +81,6 @@ class SpeechCache(
 
     companion object {
         /** `Caches/OpenCode/speech` (Android: `cacheDir/OpenCode/speech`). */
-        fun defaultDirectory(): File = File(File(dependency(AppContext).cacheDir, "OpenCode"), "speech")
+        fun defaultDirectory(): File = File(File(dependency(AppContext).cacheDir, "OpenRho"), "speech")
     }
 }

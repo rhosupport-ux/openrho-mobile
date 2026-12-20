@@ -6,7 +6,7 @@ import Foundation
 
 struct OpenSessionIntent: OpenIntent {
   static let title: LocalizedStringResource = "Open Session"
-  static let description = IntentDescription("Opens a session in OpenCode.")
+  static let description = IntentDescription("Opens a session in OpenRho.")
   static let supportedModes: IntentModes = .foreground
 
   @Parameter(title: "Session")
@@ -26,7 +26,7 @@ struct OpenSessionIntent: OpenIntent {
 
 struct NewSessionIntent: AppIntent {
   static let title: LocalizedStringResource = "New Session"
-  static let description = IntentDescription("Starts a new session in OpenCode.")
+  static let description = IntentDescription("Starts a new session in OpenRho.")
   static let supportedModes: IntentModes = .foreground
 
   @Parameter(title: "Project")
@@ -49,7 +49,7 @@ struct NewSessionIntent: AppIntent {
 /// at. Its Session can instead be New Session or any session.
 struct StartVoiceCallIntent: AppIntent {
   static let title: LocalizedStringResource = "Start Voice Call"
-  static let description = IntentDescription("Starts a voice call with OpenCode in a session. Without a session, the call starts in the one you viewed last.")
+  static let description = IntentDescription("Starts a voice call with OpenRho in a session. Without a session, the call starts in the one you viewed last.")
   static let supportedModes: IntentModes = .foreground
 
   @Parameter(title: "Session")
@@ -83,7 +83,7 @@ struct StartVoiceCallIntent: AppIntent {
 /// the app as Start Voice Call does.
 struct StartBackgroundVoiceCallIntent: AudioRecordingIntent, LiveActivityIntent {
   static let title: LocalizedStringResource = "Start Voice Call in Background"
-  static let description = IntentDescription("Starts a voice call with OpenCode without opening the app. The call shows in the Dynamic Island and on the Lock Screen.")
+  static let description = IntentDescription("Starts a voice call with OpenRho without opening the app. The call shows in the Dynamic Island and on the Lock Screen.")
   static let supportedModes: IntentModes = [.background, .foreground(.dynamic)]
 
   /// How long the call has to reach Connecting before the app opens instead.

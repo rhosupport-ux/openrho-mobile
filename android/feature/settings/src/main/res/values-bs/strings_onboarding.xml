@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Međuspremnik je prazan</string>
     <string name="settings_resonance_link_problem">Unesi puni link za uparivanje iz Postavke → Uparivanje ili opencode pair --remote.</string>
     <string name="settings_resonance_title">Upari se sa svojim računarom</string>
-    <string name="settings_resonance_mode_label">Gdje radi OpenCode</string>
+    <string name="settings_resonance_mode_label">Gdje radi OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Otvori **OpenCode** na svom računaru</string>
+    <string name="settings_resonance_desktop_step_open">Otvori **OpenRho** na svom računaru</string>
     <string name="settings_resonance_desktop_step_settings">Idi na **Postavke → Uparivanje**</string>
     <string name="settings_resonance_desktop_step_pair">Klikni na **Upari uređaj**</string>
     <string name="settings_resonance_cli_step_run">Pokreni u terminalu</string>

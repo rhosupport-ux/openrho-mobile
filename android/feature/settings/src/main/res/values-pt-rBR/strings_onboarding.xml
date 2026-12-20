@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Sua área de transferência está vazia</string>
     <string name="settings_resonance_link_problem">Insira um link de emparelhamento completo de Configurações → Emparelhamento ou opencode pair --remote.</string>
     <string name="settings_resonance_title">Emparelhar com seu computador</string>
-    <string name="settings_resonance_mode_label">Onde o OpenCode roda</string>
+    <string name="settings_resonance_mode_label">Onde o OpenRho roda</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Abra o **OpenCode** no seu computador</string>
+    <string name="settings_resonance_desktop_step_open">Abra o **OpenRho** no seu computador</string>
     <string name="settings_resonance_desktop_step_settings">Acesse **Configurações → Emparelhamento**</string>
     <string name="settings_resonance_desktop_step_pair">Clique em **Emparelhar dispositivo**</string>
     <string name="settings_resonance_cli_step_run">Execute no seu terminal</string>

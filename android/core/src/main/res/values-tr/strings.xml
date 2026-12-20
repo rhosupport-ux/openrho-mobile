@@ -18,7 +18,7 @@
     <string name="core_experiment_hide_models_title">Kullanılmayan modelleri gizle</string>
     <string name="core_experiment_auto_accept_permissions_title">İzinleri otomatik kabul et</string>
     <string name="core_experiment_background_call_intent_title">Arka planda arama kısayolu</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode oturum yönlendiricisi</string>
+    <string name="core_experiment_voice_session_delegator_title">OpenRho oturum yönlendiricisi</string>
     <string name="core_experiment_share_screen_with_agents_title">Ekranı ajanlarla paylaş</string>
     <string name="core_experiment_inbox_sidebar_title">Gelen kutusu yan paneli</string>
     <string name="core_experiment_session_list_title">Oturum listesi seçenekleri</string>

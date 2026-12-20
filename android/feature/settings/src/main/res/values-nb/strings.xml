@@ -58,8 +58,8 @@
     <string name="settings_notifications_level_all">Alt</string>
     <string name="settings_notifications_level_attention">Bare når den trenger meg</string>
     <string name="settings_notifications_off_footer">Få varsel når en sesjon er ferdig, stiller et spørsmål eller trenger tillatelse.</string>
-    <string name="settings_notifications_blocked_footer">Varsler er slått av for OpenCode i Android-innstillingene.</string>
-    <string name="settings_notifications_unsupported_footer">Denne serveren støtter ikke varsler. Oppdater OpenCode på datamaskinen din.</string>
+    <string name="settings_notifications_blocked_footer">Varsler er slått av for OpenRho i Android-innstillingene.</string>
+    <string name="settings_notifications_unsupported_footer">Denne serveren støtter ikke varsler. Oppdater OpenRho på datamaskinen din.</string>
     <string name="settings_notifications_open_android_settings">Åpne Android-innstillinger</string>
 
     <!-- Sessions -->
@@ -124,7 +124,7 @@
     <string name="settings_connections_connect_title">Koble til %1$s</string>
     <string name="settings_connections_methods_description">Velg hvordan du vil koble til %1$s.</string>
     <string name="settings_connections_environment_only">%1$s er satt opp med miljøvariabler på %2$s. Det er ingenting å koble til fra %3$s.</string>
-    <string name="settings_connections_key_description">Skriv inn API-nøkkelen din for %1$s for å bruke modeller fra %1$s i OpenCode.</string>
+    <string name="settings_connections_key_description">Skriv inn API-nøkkelen din for %1$s for å bruke modeller fra %1$s i OpenRho.</string>
     <string name="settings_connections_key_label">API-nøkkel for %1$s</string>
     <string name="settings_connections_continue">Fortsett</string>
     <string name="settings_connections_skip">Hopp over</string>
@@ -181,9 +181,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegering</string>
     <string name="settings_delegator_other_server_note">«%1$s» er på en annen server. Velg en på denne serveren, eller bytt server.</string>
-    <string name="settings_delegator_mode_footer">Innebygd kjører på OpenAI, uten en sesjon. OpenCode-sesjon bruker en sesjon på serveren din.</string>
+    <string name="settings_delegator_mode_footer">Innebygd kjører på OpenAI, uten en sesjon. OpenRho-sesjon bruker en sesjon på serveren din.</string>
     <string name="settings_delegator_built_in">Innebygd</string>
-    <string name="settings_delegator_opencode_session">OpenCode-sesjon</string>
+    <string name="settings_delegator_opencode_session">OpenRho-sesjon</string>
     <string name="settings_delegator_target_header">Målsesjon</string>
     <string name="settings_delegator_target_footer">Automatisk bruker en «Voice»-sesjon på denne serveren. Vist sesjon bruker den på skjermen.</string>
     <string name="settings_delegator_automatic">Automatisk</string>
@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Utklippstavlen har ingen sammenkoblingslenke. Kopier lenken som opencode pair skriver ut, og prøv igjen.</string>
     <string name="settings_pairing_point_camera">Rett kameraet mot QR-koden</string>
     <string name="settings_pairing_paste_link">Lim inn sammenkoblingslenke</string>
-    <string name="settings_pairing_computer_hint">Åpne Innstillinger → Sammenkobling i OpenCode på datamaskinen, eller kjør %1$s i en terminal.</string>
+    <string name="settings_pairing_computer_hint">Åpne Innstillinger → Sammenkobling i OpenRho på datamaskinen, eller kjør %1$s i en terminal.</string>
 </resources>

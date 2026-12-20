@@ -227,7 +227,7 @@ nonisolated enum ServerVoiceError: Error, Equatable, LocalizedError, Sendable {
   case rejected(status: Int, message: String)
   case invalidResponse
 
-  static let unsupportedServerNotice = "This server needs a newer OpenCode for voice calls"
+  static let unsupportedServerNotice = "This server needs a newer OpenRho for voice calls"
   /// A call that didn't start because the server's voice models list no key for it.
   static let missingKeyNotice = "This server doesn’t have a key for voice calls"
 

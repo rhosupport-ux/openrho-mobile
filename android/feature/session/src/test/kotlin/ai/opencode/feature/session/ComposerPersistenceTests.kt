@@ -66,7 +66,7 @@ import kotlin.time.Duration.Companion.seconds
  */
 class ComposerPersistenceTests {
     private val server = OpenCodeServer(url = "http://localhost:9", username = "opencode", password = "pw")
-    private val project = OpenCodeProject(id = "proj_1", name = "OpenCode", directory = "/Users/kit/code/opencode")
+    private val project = OpenCodeProject(id = "proj_1", name = "OpenRho", directory = "/Users/kit/code/opencode")
     private val session = OpenCodeSession(
         id = "ses_1",
         serverTitle = "Durable drafts",

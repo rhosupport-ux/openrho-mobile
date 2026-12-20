@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Буфери шумо холист</string>
     <string name="settings_resonance_link_problem">Пайванди пурраи ҷуфткуниро аз Танзимот → Ҷуфткунӣ ё opencode pair --remote ворид кунед.</string>
     <string name="settings_resonance_title">Бо компютери худ ҷуфт кунед</string>
-    <string name="settings_resonance_mode_label">OpenCode дар куҷо иҷро мешавад</string>
+    <string name="settings_resonance_mode_label">OpenRho дар куҷо иҷро мешавад</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">**OpenCode**-ро дар компютери худ кушоед</string>
+    <string name="settings_resonance_desktop_step_open">**OpenRho**-ро дар компютери худ кушоед</string>
     <string name="settings_resonance_desktop_step_settings">Ба **Танзимот → Ҷуфткунӣ** гузаред</string>
     <string name="settings_resonance_desktop_step_pair">**Дастгоҳро ҷуфт кунед**-ро пахш кунед</string>
     <string name="settings_resonance_cli_step_run">Дар терминали худ иҷро кунед</string>

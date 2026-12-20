@@ -353,7 +353,7 @@ struct VoiceOpenLinkTests {
     await store.finish()
     #expect(replies.value == [
       .failure(VoiceOpenLinkFeature.Refusal.scheme("tel")),
-      .failure("The phone isn’t showing OpenCode, so I couldn’t open it. Text the link instead."),
+      .failure("The phone isn’t showing OpenRho, so I couldn’t open it. Text the link instead."),
     ])
   }
 

@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Appåtgärder och genvägar</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Starta ett samtal eller en session, eller skicka ett meddelande, via App Actions i Google Assistant, appgenvägar eller snabbinställningar.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Håll inne appikonen för att se dina senaste sessioner.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Säg ”Hey Google, starta ett röstsamtal i OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Säg ”Hey Google, starta ett röstsamtal i OpenRho”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Statuskula</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Skicka från delningsmenyn</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Dela vad som helst till OpenCode, välj en session, lägg till ett meddelande och skicka utan att öppna appen.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Dela vad som helst till OpenRho, välj en session, lägg till ett meddelande och skicka utan att öppna appen.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Dina senaste sessioner visas på delningsmenyns översta rad.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON-filer och exporter bifogas som filer med sina namn kvar.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Fortsätt i OpenCode öppnar sessionen med det du delade i meddelanderutan.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Fortsätt i OpenRho öppnar sessionen med det du delade i meddelanderutan.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Om det inte går att skicka skickar Skicka senare det nästa gång du öppnar appen.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Dela en skärmbild till OpenCode, skriv en fråga och tryck på Skicka</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Dela en skärmbild till OpenRho, skriv en fråga och tryck på Skicka</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Tangentbordet följer sidomenyn</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Starta samtal kan ringa upp i en vald eller ny session. Som standard används sessionen du tittade på senast.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Välj bland dina fästa och senaste sessioner. Knappen visar sessionens aktuella titel.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Knapparna öppnar bara appen: inget skickas förrän du pratar eller skriver.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Öppna snabbinställningarna, tryck på Redigera och dra OpenCodes knapp Öppna session på plats</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Öppna snabbinställningarna, tryck på Redigera och dra OpenRhos knapp Öppna session på plats</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Inget tangentbord över inställningarna</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Mjuk startanimation</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">När appen startas från helt stängt läge dras OpenCode-symbolen ihop och vecklas ut till din session.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">När appen startas från helt stängt läge dras OpenRho-symbolen ihop och vecklas ut till din session.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Dra en session för att fästa</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Om du klistrar in när urklipp är tomt visas det bredvid Klistra in, och inställningsguiden lovar inte längre fjärråtkomst på en halv minut.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Para ihop från OpenCode-appen</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Välkomstskärmen hänvisar till Inställningar → Parkoppling i OpenCode på datorn eller /pair i terminalen, med installationskommandot för den som inte har OpenCode än.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Para ihop från OpenRho-appen</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Välkomstskärmen hänvisar till Inställningar → Parkoppling i OpenRho på datorn eller /pair i terminalen, med installationskommandot för den som inte har OpenRho än.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Sessionslänkar</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Håll inne en länk för att kopiera dess ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Ett ID som servern inte känner till visas förkortat.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Be agenten hänvisa till en annan session med dess ID och tryck sedan på titeln.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Lista mina fem senaste OpenCode-sessioner med deras sessions-ID:n.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Lista mina fem senaste OpenRho-sessioner med deras sessions-ID:n.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Flera fönster på surfplattor</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Enkel start</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode öppnas med en enkel skärm och växlar direkt till din session så snart den är klar, utan laddningsanimering.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenRho öppnas med en enkel skärm och växlar direkt till din session så snart den är klar, utan laddningsanimering.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Mjukare samtalsljud</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live-nycklar</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-samtal kan använda din egen OpenAI-nyckel, serverns OpenAI-nyckel eller dess anslutning till OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-samtal kan använda din egen OpenAI-nyckel, serverns OpenAI-nyckel eller dess anslutning till OpenRho Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Fortsätt där du slutade</string>
@@ -840,14 +840,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Stabilare serveranslutningar</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode provar serverns alla adresser samtidigt och använder den som svarar först. Då återansluter appen när du lämnar hemmet utan att du behöver slå av och på VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenRho provar serverns alla adresser samtidigt och använder den som svarar först. Då återansluter appen när du lämnar hemmet utan att du behöver slå av och på VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">En adress som fungerade i hemnätverket provas inte längre först överallt annars.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Ett kort avbrott, att låsa upp din %1$s eller dra ned Snabbinställningar får inte längre en banner att blinka till. Återansluter visas efter några sekunder och Offline efter cirka 12, eller 4 när din %1$s saknar nätverk.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Öppna en session på en server som parats ihop via Tailscale, stäng av Wi-Fi och fortsätt arbeta</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Samtal med serverns nycklar</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Serverröst är nu på för alla, utan reglage. Samtal kan använda nycklarna på din OpenCode-server, så denna %1$s behöver ingen egen OpenAI-nyckel.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Serverröst är nu på för alla, utan reglage. Samtal kan använda nycklarna på din OpenRho-server, så denna %1$s behöver ingen egen OpenAI-nyckel.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">När Välj automatiskt är på använder samtal den server du är på, sedan din OpenAI-nyckel på denna %1$s och därefter en annan sparad server som är redo.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Om både denna %1$s och din server har en OpenAI-nyckel använder samtal nu serverns. För att fortsätta använda din egen öppnar du Ditt OpenAI-konto i Röstleverantör och trycker på Använd för samtal.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live finns nu också som leverantör på servrar med en Gemini-nyckel.</string>
@@ -874,7 +874,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nya sessioner använder din standardmodell</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nya sessioner startar med din standardmodell i OpenCode och den resonemangsnivå du senast valde för den, i stället för den senaste sessionens modell.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nya sessioner startar med din standardmodell i OpenRho och den resonemangsnivå du senast valde för den, i stället för den senaste sessionens modell.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Öppna ett svar medan det skrivs</string>
@@ -893,8 +893,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Pausa en demo vid vyn som behöver ändras, ringa in detaljen och lägg till den i ditt utkast.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Namngivna servrar från OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">En server som du parar ihop från OpenCode Console får med sig sitt namn, till exempel ”Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Namngivna servrar från OpenRho Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">En server som du parar ihop från OpenRho Console får med sig sitt namn, till exempel ”Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Sessionsmedia</string>
@@ -916,9 +916,9 @@
 
     <!-- 2026-12-10-01-connect-providers -->
     <string name="settings_whatsnew_entry_connect_providers_title">Anslut leverantörer</string>
-    <string name="settings_whatsnew_entry_connect_providers_summary">Under Inställningar › Anslutningar kan du ansluta modelleverantörer på din OpenCode-server från din %1$s, och /connect i meddelandefältet öppnar sidan.</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Under Inställningar › Anslutningar kan du ansluta modelleverantörer på din OpenRho-server från din %1$s, och /connect i meddelandefältet öppnar sidan.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_1">Lägg till en leverantör från en sökbar lista, ett steg i taget.</string>
-    <string name="settings_whatsnew_entry_connect_providers_detail_2">Logga in i webbläsaren, spara en API-nyckel eller använd en inloggning som redan finns på din OpenCode-server.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Logga in i webbläsaren, spara en API-nyckel eller använd en inloggning som redan finns på din OpenRho-server.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Börja med /connect för att välja en av de nya modellerna direkt efter anslutning. Växla mellan, byt namn på eller ta bort konton när som helst.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Skriv /connect i meddelandefältet och välj en leverantör</string>
 </resources>

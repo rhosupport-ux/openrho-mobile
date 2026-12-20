@@ -178,9 +178,9 @@ class VoiceFeatureTestsCallLog {
                 OutcomeCase(
                     label = "unreachable",
                     reply = null,
-                    failure = OpenCodeClientError(message = "Couldn’t reach the OpenCode server"),
+                    failure = OpenCodeClientError(message = "Couldn’t reach the OpenRho server"),
                     expectsFailedSpan = true,
-                    expectedNoticeSubstring = "Couldn’t reach the OpenCode server while waiting for “Blog game”",
+                    expectedNoticeSubstring = "Couldn’t reach the OpenRho server while waiting for “Blog game”",
                 ),
             )
         }
@@ -336,7 +336,7 @@ class VoiceFeatureTestsCallLog {
                 }
                 this[OpenCodeClient] = this[OpenCodeClient].copy(
                     transcript = { _, _, _ -> listOf(OpenCodeTranscriptItem.AssistantMarkdown(id = "m1", text = "Earlier reply")) },
-                    isSessionActive = { _, _ -> throw OpenCodeClientError(message = "Couldn’t reach the OpenCode server") },
+                    isSessionActive = { _, _ -> throw OpenCodeClientError(message = "Couldn’t reach the OpenRho server") },
                 )
                 voiceCall { copy(completeFunction = { _, _ -> }, end = {}) }
             }
@@ -347,7 +347,7 @@ class VoiceFeatureTestsCallLog {
             store.receive(Action.DelegatorFinished::class)
 
             val output = toolOutputs.value.firstOrNull() ?: throw AssertionError("No tool output")
-            assertEquals("""{"error":"Couldn’t reach the OpenCode server"}""", output)
+            assertEquals("""{"error":"Couldn’t reach the OpenRho server"}""", output)
             assertFalse(output.contains(""""working":false"""))
 
             store.send(Action.EndTapped)

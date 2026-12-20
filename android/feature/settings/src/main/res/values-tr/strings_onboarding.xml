@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Panonuz boş</string>
     <string name="settings_resonance_link_problem">Ayarlar → Eşleştirme bölümünden veya opencode pair --remote komutundan tam eşleştirme bağlantısını girin.</string>
     <string name="settings_resonance_title">Bilgisayarınızla eşleştirin</string>
-    <string name="settings_resonance_mode_label">OpenCode\'un çalıştığı yer</string>
+    <string name="settings_resonance_mode_label">OpenRho\'un çalıştığı yer</string>
     <string name="settings_resonance_mode_desktop">Masaüstü</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Bilgisayarınızda **OpenCode**\'u açın</string>
+    <string name="settings_resonance_desktop_step_open">Bilgisayarınızda **OpenRho**\'u açın</string>
     <string name="settings_resonance_desktop_step_settings">**Ayarlar → Eşleştirme** bölümüne gidin</string>
     <string name="settings_resonance_desktop_step_pair">**Cihaz eşleştir**\'e tıklayın</string>
     <string name="settings_resonance_cli_step_run">Terminalinizde çalıştırın</string>

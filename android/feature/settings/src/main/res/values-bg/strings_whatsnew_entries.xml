@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Действия и преки пътища</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Започнете обаждане или сесия, или изпратете съобщение чрез App Actions на Google Assistant, преките пътища на приложението или бързите настройки.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Задръжте иконата на приложението, за да видите последните си сесии.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Кажете „Hey Google, start a voice call in OpenCode“</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Кажете „Hey Google, start a voice call in OpenRho“</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Индикатор за състоянието</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Изпращане от менюто за споделяне</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Споделете съдържание към OpenCode, изберете сесия, добавете съобщение и го изпратете, без да отваряте приложението.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Споделете съдържание към OpenRho, изберете сесия, добавете съобщение и го изпратете, без да отваряте приложението.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Последните ви сесии се показват на най-горния ред в менюто за споделяне.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON файловете и експортираните данни се прикачват като файлове със запазени имена.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">„Продължи в OpenCode“ отваря сесията със споделеното в полето за съобщение.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">„Продължи в OpenRho“ отваря сесията със споделеното в полето за съобщение.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Ако изпращането не успее, „Изпрати по-късно“ го изпраща при следващото отваряне на приложението.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Споделете екранна снимка с OpenCode, напишете въпрос и докоснете „Изпрати“</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Споделете екранна снимка с OpenRho, напишете въпрос и докоснете „Изпрати“</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Клавиатурата се плъзга с менюто</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">„Започване на обаждане“ може да започне обаждане в избрана или нова сесия. По подразбиране използва последно разглежданата сесия.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Изберете от закачените и последните си сесии. Плочката показва текущото заглавие на сесията.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Плочките само отварят приложението: нищо не се изпраща, докато не заговорите или не въведете текст.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Отворете бързите настройки, докоснете „Редактиране“ и плъзнете плочката „Отваряне на сесия“ на OpenCode на желаното място</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Отворете бързите настройки, докоснете „Редактиране“ и плъзнете плочката „Отваряне на сесия“ на OpenRho на желаното място</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Клавиатурата не закрива настройките</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Разгръщане при стартиране</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">При първоначално стартиране логото на OpenCode се свива, после се разгръща и разкрива сесията ви.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">При първоначално стартиране логото на OpenRho се свива, после се разгръща и разкрива сесията ви.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Плъзнете сесия, за да я закачите</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">При поставяне от празен клипборд се появява съобщение до „Поставяне“, а настройката вече не обещава отдалечен достъп за половин минута.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Сдвояване от приложението OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Началният екран ви насочва към Настройки → Сдвояване в OpenCode на компютъра или към /pair в терминала и показва командата за инсталиране, ако още нямате OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Сдвояване от приложението OpenRho</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Началният екран ви насочва към Настройки → Сдвояване в OpenRho на компютъра или към /pair в терминала и показва командата за инсталиране, ако още нямате OpenRho.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Връзки към сесии</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Задръжте заглавието, за да копирате идентификатора.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Идентификатор, непознат за този сървър, се показва съкратено.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Помолете агента да посочи друга сесия по идентификатора ѝ, после докоснете заглавието.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Избройте петте ми последни сесии в OpenCode с техните идентификатори.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Избройте петте ми последни сесии в OpenRho с техните идентификатори.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Няколко прозореца на таблет</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Изчистено стартиране</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode се отваря с изчистен екран и преминава направо към сесията ви, щом е готова, без анимация за зареждане.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenRho се отваря с изчистен екран и преминава направо към сесията ви, щом е готова, без анимация за зареждане.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">По-меки звуци при обаждане</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Ключове за GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Обажданията с GPT-Live могат да използват вашия OpenAI ключ, OpenAI ключа на сървъра или връзката му с OpenCode Console.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Обажданията с GPT-Live могат да използват вашия OpenAI ключ, OpenAI ключа на сървъра или връзката му с OpenRho Console.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Продължете оттам, докъдето стигнахте</string>
@@ -840,14 +840,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">По-стабилни връзки със сървъри</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode пробва всички адреси на сървъра едновременно и използва първия, който отговори. Така връзката се възстановява, когато излезете от дома, без да изключвате и включвате VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenRho пробва всички адреси на сървъра едновременно и използва първия, който отговори. Така връзката се възстановява, когато излезете от дома, без да изключвате и включвате VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Адрес, който е работил в домашната ви мрежа, вече не се пробва първи навсякъде другаде.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Кратко прекъсване, отключване на вашия %1$s или издърпване на Бързи настройки вече не показва за кратко банер. „Повторно свързване“ се появява след няколко секунди, а „Офлайн“ – след около 12, или след 4, когато вашият %1$s няма мрежа.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">При отворена сесия на сървър, сдвоен чрез Tailscale, изключете Wi-Fi и продължете да работите</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Обаждания с ключовете на сървъра</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Глас през сървъра вече е включен за всички, без превключвател. Обажданията могат да използват ключовете на вашия OpenCode сървър, така че този %1$s няма нужда от собствен ключ за OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Глас през сървъра вече е включен за всички, без превключвател. Обажданията могат да използват ключовете на вашия OpenRho сървър, така че този %1$s няма нужда от собствен ключ за OpenAI.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">При включен „Автоматичен избор“ обажданията използват сървъра, на който сте, след това вашия ключ за OpenAI на този %1$s, а после друг запазен сървър, който е готов.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Ако и този %1$s, и сървърът ви имат ключ за OpenAI, обажданията вече използват ключа на сървъра. За да продължите да използвате своя, отворете „Вашият акаунт в OpenAI“ в „Доставчик на глас“ и докоснете „Използване за обаждания“.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live вече също е доставчик за сървъри с ключ за Gemini.</string>
@@ -874,7 +874,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Новите сесии използват модела по подразбиране</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Новите сесии започват с модела по подразбиране в OpenCode и последното избрано за него ниво на мислене, вместо с модела от последната сесия.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Новите сесии започват с модела по подразбиране в OpenRho и последното избрано за него ниво на мислене, вместо с модела от последната сесия.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Отворете отговор, докато се получава</string>
@@ -893,8 +893,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Спрете демонстрацията на пауза на екрана, който се нуждае от промяна, оградете детайла и добавете кадъра към черновата си.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Сървъри с имена от OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Сървърът, който сдвоите чрез OpenCode Console, се добавя с името си, например „Anomaly Box“.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Сървъри с имена от OpenRho Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Сървърът, който сдвоите чрез OpenRho Console, се добавя с името си, например „Anomaly Box“.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Медия в сесията</string>
@@ -916,9 +916,9 @@
 
     <!-- 2026-12-10-01-connect-providers -->
     <string name="settings_whatsnew_entry_connect_providers_title">Свързване на доставчици</string>
-    <string name="settings_whatsnew_entry_connect_providers_summary">В Настройки › Връзки можете да свързвате доставчици на модели на вашия OpenCode сървър от %1$s, а /connect в редактора на съобщения отваря раздела.</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">В Настройки › Връзки можете да свързвате доставчици на модели на вашия OpenRho сървър от %1$s, а /connect в редактора на съобщения отваря раздела.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_1">Добавете доставчик от списък с търсене, стъпка по стъпка.</string>
-    <string name="settings_whatsnew_entry_connect_providers_detail_2">Влезте през браузъра, запазете API ключ или използвайте данни за вход, които вече са на вашия OpenCode сървър.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Влезте през браузъра, запазете API ключ или използвайте данни за вход, които вече са на вашия OpenRho сървър.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Започнете от /connect, за да изберете един от новите модели веднага след свързването. Сменяйте, преименувайте или премахвайте акаунти по всяко време.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Напишете /connect в редактора на съобщения и изберете доставчик</string>
 </resources>

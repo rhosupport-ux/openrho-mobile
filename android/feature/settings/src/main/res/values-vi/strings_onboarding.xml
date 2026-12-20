@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Bảng tạm đang trống</string>
     <string name="settings_resonance_link_problem">Nhập đầy đủ liên kết ghép cặp từ Cài đặt → Ghép cặp hoặc opencode pair --remote.</string>
     <string name="settings_resonance_title">Ghép cặp với máy tính của bạn</string>
-    <string name="settings_resonance_mode_label">Nơi chạy OpenCode</string>
+    <string name="settings_resonance_mode_label">Nơi chạy OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Mở **OpenCode** trên máy tính của bạn</string>
+    <string name="settings_resonance_desktop_step_open">Mở **OpenRho** trên máy tính của bạn</string>
     <string name="settings_resonance_desktop_step_settings">Vào **Cài đặt → Ghép cặp**</string>
     <string name="settings_resonance_desktop_step_pair">Nhấn **Ghép cặp thiết bị**</string>
     <string name="settings_resonance_cli_step_run">Chạy trong terminal của bạn</string>

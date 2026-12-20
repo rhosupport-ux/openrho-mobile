@@ -83,7 +83,7 @@ nonisolated enum LocationClientError: Error, Equatable, LocalizedError {
 
   var errorDescription: String? {
     switch self {
-    case .denied: "Location access is off for OpenCode. Turn it on in Settings."
+    case .denied: "Location access is off for OpenRho. Turn it on in Settings."
     case .unavailable: "Couldn’t find your location."
     }
   }

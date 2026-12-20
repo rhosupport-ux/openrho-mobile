@@ -11,7 +11,7 @@ import Testing
 /// answer once the conversation has gone on.
 struct VoiceLateResultTests {
   private let server = OpenCodeServer(url: "http://localhost:4096", username: "", password: "")
-  private let prompt = ReplyWatch.Prompt(promptID: "msg_ios", sessionID: "ses_ios", title: "OpenCode iOS")
+  private let prompt = ReplyWatch.Prompt(promptID: "msg_ios", sessionID: "ses_ios", title: "OpenRho iOS")
 
   private func resolved(after acts: Int, outcome: (inout ReplyWatch) -> [ReplyWatch.Effect]) -> [ReplyWatch.Effect] {
     var watch = ReplyWatch(callPhase: .live)
@@ -21,14 +21,14 @@ struct VoiceLateResultTests {
   }
 
   private func reply(_ text: String) -> String {
-    ReplyWatch.Outcome.replied(text).notice(for: "OpenCode iOS")
+    ReplyWatch.Outcome.replied(text).notice(for: "OpenRho iOS")
   }
 
   /// "Done — fixed X" is an answer, not a mere confirmation.
   @Test func aResultOnTimeIsSpokenAsItIs() {
     for text in ["Done — fixed the drawer animation.", "Okay, all 11 tests passed.", "Sent the iMessage to Olive: on my way."] {
       let effects = resolved(after: 0) { $0.step(.waitSucceeded(promptID: "msg_ios", reply: text)) }
-      #expect(effects == [.cancelWatch(promptID: "msg_ios"), .announce(sessionID: "ses_ios", promptIDs: ["msg_ios"], text: reply(text)), .findBackgroundWork(sessionID: "ses_ios", promptID: "msg_ios", title: "OpenCode iOS", turn: 0, reply: text)], "\(text)")
+      #expect(effects == [.cancelWatch(promptID: "msg_ios"), .announce(sessionID: "ses_ios", promptIDs: ["msg_ios"], text: reply(text)), .findBackgroundWork(sessionID: "ses_ios", promptID: "msg_ios", title: "OpenRho iOS", turn: 0, reply: text)], "\(text)")
     }
     #expect(reply("x").contains("if nothing is new, say nothing"))
   }
@@ -49,11 +49,11 @@ struct VoiceLateResultTests {
   @Test func aLateResultNamesTheRequestItAnswers() {
     let topic = "Rename Seer to Opticon and redo its icon"
     var watch = ReplyWatch(callPhase: .live)
-    _ = watch.step(.sent([.init(promptID: "msg_rename", sessionID: "ses_ios", title: "OpenCode iOS", topic: topic)]))
+    _ = watch.step(.sent([.init(promptID: "msg_rename", sessionID: "ses_ios", title: "OpenRho iOS", topic: topic)]))
     watch.noteUserActed()
     let text = "Renamed it and drew the new icon."
     let effects = watch.step(.waitSucceeded(promptID: "msg_rename", reply: text))
-    let notice = ReplyWatch.Outcome.replied(text).notice(for: "OpenCode iOS", answering: [topic], alreadyTold: nil)
+    let notice = ReplyWatch.Outcome.replied(text).notice(for: "OpenRho iOS", answering: [topic], alreadyTold: nil)
     let spoken = VoiceHandoff.earlierRequest(notice, topic: topic)
     #expect(spoken.hasPrefix(VoiceHandoff.earlierRequestLead + VoiceHandoff.earlierTopicLead + topic + "”. "))
     #expect(effects.contains(.announce(sessionID: "ses_ios", promptIDs: ["msg_rename"], text: spoken)))
@@ -64,7 +64,7 @@ struct VoiceLateResultTests {
   }
 
   @Test func failuresSpeak() {
-    let notice = ReplyWatch.Outcome.failed("The build broke").notice(for: "OpenCode iOS")
+    let notice = ReplyWatch.Outcome.failed("The build broke").notice(for: "OpenRho iOS")
     #expect(resolved(after: 0) { $0.step(.waitFailed(promptID: "msg_ios", .failed("The build broke"))) }
       .contains(.announce(sessionID: "ses_ios", promptIDs: ["msg_ios"], text: notice)))
     #expect(resolved(after: 1) { $0.step(.waitFailed(promptID: "msg_ios", .failed("The build broke"))) }
@@ -74,7 +74,7 @@ struct VoiceLateResultTests {
   /// In the call: "Is it done yet?", the status read, then the result lands
   /// and is announced, not silenced.
   @Test func theCallAnnouncesAResultAfterAStatusCheck() async {
-    var voice = VoiceFeature.State(server: server, session: OpenCodeSession(id: "ses_ios", title: "OpenCode iOS", projectID: "p", directory: "/Users/kit/ios", updatedAt: .distantPast))
+    var voice = VoiceFeature.State(server: server, session: OpenCodeSession(id: "ses_ios", title: "OpenRho iOS", projectID: "p", directory: "/Users/kit/ios", updatedAt: .distantPast))
     voice.phase = .live
     _ = voice.replyWatch.step(.sent([prompt]))
     let announced = LockIsolated<[String]>([])

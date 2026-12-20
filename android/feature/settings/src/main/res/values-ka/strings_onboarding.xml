@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">თქვენი ბუფერი ცარიელია</string>
     <string name="settings_resonance_link_problem">შეიყვანეთ დაწყვილების სრული ბმული მენიუდან პარამეტრები → დაწყვილება ან ბრძანებიდან opencode pair --remote.</string>
     <string name="settings_resonance_title">კომპიუტერთან დაწყვილება</string>
-    <string name="settings_resonance_mode_label">სად მუშაობს OpenCode</string>
+    <string name="settings_resonance_mode_label">სად მუშაობს OpenRho</string>
     <string name="settings_resonance_mode_desktop">დესკტოპი</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">გახსენით **OpenCode** თქვენს კომპიუტერზე</string>
+    <string name="settings_resonance_desktop_step_open">გახსენით **OpenRho** თქვენს კომპიუტერზე</string>
     <string name="settings_resonance_desktop_step_settings">გადადით მენიუში **პარამეტრები → დაწყვილება**</string>
     <string name="settings_resonance_desktop_step_pair">დააჭირეთ ღილაკს **მოწყობილობის დაწყვილება**</string>
     <string name="settings_resonance_cli_step_run">გაუშვით თქვენს ტერმინალში</string>

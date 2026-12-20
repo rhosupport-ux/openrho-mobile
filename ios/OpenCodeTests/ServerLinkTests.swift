@@ -58,7 +58,7 @@ nonisolated struct ServerLinkTests {
     OpenCodeClientError(message: "The server returned HTTP 302.", statusCode: 302),
     OpenCodeClientError(message: "The server response does not match the current OpenCode V2 contract."),
     OpenCodeClientError(message: "The server rejected these credentials.", statusCode: 401),
-    OpenCodeClientError(message: "A different OpenCode server answered at this address."),
+    OpenCodeClientError(message: "A different OpenRho server answered at this address."),
   ])
   func aForeignAnswerOnTheLANNeverBeatsTheRealServer(_ foreign: OpenCodeClientError) async throws {
     let store = ServerLinkStore(health: { server throws(OpenCodeClientError) in

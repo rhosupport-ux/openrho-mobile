@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">तपाईंको क्लिपबोर्ड खाली छ</string>
     <string name="settings_resonance_link_problem">सेटिङहरू → जोड्दै वा opencode pair --remote बाट पूरा जोडी लिङ्क प्रविष्ट गर्नुहोस्।</string>
     <string name="settings_resonance_title">आफ्नो कम्प्युटरसँग जोड्नुहोस्</string>
-    <string name="settings_resonance_mode_label">OpenCode कहाँ चल्छ</string>
+    <string name="settings_resonance_mode_label">OpenRho कहाँ चल्छ</string>
     <string name="settings_resonance_mode_desktop">डेस्कटप</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">आफ्नो कम्प्युटरमा **OpenCode** खोल्नुहोस्</string>
+    <string name="settings_resonance_desktop_step_open">आफ्नो कम्प्युटरमा **OpenRho** खोल्नुहोस्</string>
     <string name="settings_resonance_desktop_step_settings">**सेटिङहरू → जोड्दै** मा जानुहोस्</string>
     <string name="settings_resonance_desktop_step_pair">**उपकरण जोड्नुहोस्** मा क्लिक गर्नुहोस्</string>
     <string name="settings_resonance_cli_step_run">आफ्नो टर्मिनलमा चलाउनुहोस्</string>

@@ -39,7 +39,7 @@ class ProjectIconTests {
 
         // Org prefixes (`opencode-`, `anomaly-`) strip only when followed by a disambiguating suffix.
         assertEquals("O", ProjectMark.initial("opencode"))
-        assertEquals("O", ProjectMark.initial("OpenCode"))
+        assertEquals("O", ProjectMark.initial("OpenRho"))
         assertEquals("C", ProjectMark.initial("opencode-console"))
         assertEquals("C", ProjectMark.initial("OpenCode Console"))
         assertEquals("I", ProjectMark.initial("opencode-ios"))

@@ -364,7 +364,7 @@ object VoiceHandoff {
 
     fun completion(reply: String): String {
         val trimmed = reply.trim()
-        if (trimmed.isEmpty()) return "[COMPLETE] OpenCode finished without a text reply."
+        if (trimmed.isEmpty()) return "[COMPLETE] OpenRho finished without a text reply."
         val cleaned = LiveContentChunker.collapseCodeBlocks(trimmed)
         val text = cleaned.take(replyLimit)
         return "[COMPLETE] $text"
@@ -397,7 +397,7 @@ object VoiceHandoff {
         return "The screen moved here from $session $secondsAgo s ago; if the user's words were about that session, act there."
     }
 
-    fun failure(message: String): String = "[COMPLETE] The OpenCode session could not take that request: $message"
+    fun failure(message: String): String = "[COMPLETE] The OpenRho session could not take that request: $message"
 
     /**
      * A prompt `format` wrote, read back for display. Null for anything else,
@@ -631,7 +631,7 @@ object VoiceInstructions {
 
     val delegateTool = RealtimeFunctionTool(
         name = "delegate",
-        description = "Delegate the user's request to the OpenCode coding session: inspecting or changing code, running commands, research, or status of ongoing work. Returns the session's reply. While earlier work is still running, a new request or follow-up steers the session at its next step.",
+        description = "Delegate the user's request to the OpenRho coding session: inspecting or changing code, running commands, research, or status of ongoing work. Returns the session's reply. While earlier work is still running, a new request or follow-up steers the session at its next step.",
         parameters = RealtimeJSONs.obj(
             "type" to RealtimeJSONs.string("object"),
             "additionalProperties" to RealtimeJSONs.bool(false),

@@ -42,9 +42,9 @@ struct VoiceScreenRequestFeature {
     static let callEnded = "The call ended before the user answered the screen request."
     static let busy = "The user is already being asked to share their screen."
     static let otherRequest = "The user is already answering another request on the phone."
-    static let noCall = "Screen sharing works only during a voice call in the OpenCode iOS app."
-    static let background = "The OpenCode iOS app is in the background, so the user can’t see the screen request."
-    static let covered = "The user has another screen open in the OpenCode iOS app, so they can’t see the screen request."
+    static let noCall = "Screen sharing works only during a voice call in the OpenRho iOS app."
+    static let background = "The OpenRho iOS app is in the background, so the user can’t see the screen request."
+    static let covered = "The user has another screen open in the OpenRho iOS app, so they can’t see the screen request."
 
     static func failed(_ failure: VoiceScreenshotClient.Failure) -> String {
       switch failure {
@@ -125,7 +125,7 @@ struct VoiceScreenRequestFeature {
 
   /// The line beside the image: what it is, never what's in it.
   nonisolated static func caption(_ capture: VoiceScreenshotClient.Capture) -> String {
-    var parts = ["The user shared the OpenCode iOS app's screen"]
+    var parts = ["The user shared the OpenRho iOS app's screen"]
     if let screen = capture.screen { parts.append("screen: \(screen)") }
     if let style = capture.appearance?.style { parts.append("\(style) mode") }
     return parts.joined(separator: "; ") + "."

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Gli appunti sono vuoti</string>
     <string name="settings_resonance_link_problem">Inserisci un link di abbinamento completo da Impostazioni → Associazione o opencode pair --remote.</string>
     <string name="settings_resonance_title">Associa al tuo computer</string>
-    <string name="settings_resonance_mode_label">Dove viene eseguito OpenCode</string>
+    <string name="settings_resonance_mode_label">Dove viene eseguito OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Apri **OpenCode** sul tuo computer</string>
+    <string name="settings_resonance_desktop_step_open">Apri **OpenRho** sul tuo computer</string>
     <string name="settings_resonance_desktop_step_settings">Vai su **Impostazioni → Associazione**</string>
     <string name="settings_resonance_desktop_step_pair">Fai clic su **Associa dispositivo**</string>
     <string name="settings_resonance_cli_step_run">Esegui nel terminale</string>

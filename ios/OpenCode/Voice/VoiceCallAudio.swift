@@ -38,7 +38,7 @@ nonisolated enum CallAudioFailure: Error, Equatable, Sendable {
 
   var message: String {
     switch self {
-    case .noCall: "Audio plays only during a live voice call in the OpenCode iOS app."
+    case .noCall: "Audio plays only during a live voice call in the OpenRho iOS app."
     case let .download(reason): "The phone couldn’t download the audio (\(reason))."
     case .tooLarge: "The audio is larger than \(CallAudioPlayer.maxBytes / 1_000_000) MB."
     case .unsupported: "The phone couldn’t read that audio. Use an MP3, M4A/AAC, WAV, AIFF or CAF file."

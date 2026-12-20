@@ -58,8 +58,8 @@
     <string name="settings_notifications_level_all">সবকিছু</string>
     <string name="settings_notifications_level_attention">শুধু আমাকে প্রয়োজন হলে</string>
     <string name="settings_notifications_off_footer">কোনো সেশন শেষ হলে, প্রশ্ন করলে বা অনুমতির প্রয়োজন হলে বিজ্ঞপ্তি পান।</string>
-    <string name="settings_notifications_blocked_footer">Android সেটিংসে OpenCode-এর জন্য বিজ্ঞপ্তি বন্ধ করা আছে।</string>
-    <string name="settings_notifications_unsupported_footer">এই সার্ভার বিজ্ঞপ্তি সমর্থন করে না। আপনার কম্পিউটারে OpenCode আপডেট করুন।</string>
+    <string name="settings_notifications_blocked_footer">Android সেটিংসে OpenRho-এর জন্য বিজ্ঞপ্তি বন্ধ করা আছে।</string>
+    <string name="settings_notifications_unsupported_footer">এই সার্ভার বিজ্ঞপ্তি সমর্থন করে না। আপনার কম্পিউটারে OpenRho আপডেট করুন।</string>
     <string name="settings_notifications_open_android_settings">Android সেটিংস খুলুন</string>
 
     <!-- Sessions -->
@@ -124,7 +124,7 @@
     <string name="settings_connections_connect_title">%1$s সংযোগ করুন</string>
     <string name="settings_connections_methods_description">%1$s কীভাবে সংযোগ করবেন তা বেছে নিন।</string>
     <string name="settings_connections_environment_only">%2$s-এ এনভায়রনমেন্ট ভেরিয়েবল দিয়ে %1$s সেট আপ করা আছে। এই %3$s থেকে সংযোগ করার কিছু নেই।</string>
-    <string name="settings_connections_key_description">OpenCode-এ %1$s মডেল ব্যবহার করতে আপনার %1$s API কী লিখুন।</string>
+    <string name="settings_connections_key_description">OpenRho-এ %1$s মডেল ব্যবহার করতে আপনার %1$s API কী লিখুন।</string>
     <string name="settings_connections_key_label">%1$s API কী</string>
     <string name="settings_connections_continue">চালিয়ে যান</string>
     <string name="settings_connections_skip">এড়িয়ে যান</string>
@@ -181,9 +181,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">ডেলিগেটর</string>
     <string name="settings_delegator_other_server_note">“%1$s” অন্য সার্ভারে আছে। এই সার্ভার থেকে একটি বেছে নিন, অথবা সার্ভার বদলান।</string>
-    <string name="settings_delegator_mode_footer">বিল্ট-ইন কোনো সেশন ছাড়াই OpenAI-এ চলে। OpenCode সেশন আপনার সার্ভারের একটি সেশনে কাজ করে।</string>
+    <string name="settings_delegator_mode_footer">বিল্ট-ইন কোনো সেশন ছাড়াই OpenAI-এ চলে। OpenRho সেশন আপনার সার্ভারের একটি সেশনে কাজ করে।</string>
     <string name="settings_delegator_built_in">বিল্ট-ইন</string>
-    <string name="settings_delegator_opencode_session">OpenCode সেশন</string>
+    <string name="settings_delegator_opencode_session">OpenRho সেশন</string>
     <string name="settings_delegator_target_header">লক্ষ্য সেশন</string>
     <string name="settings_delegator_target_footer">স্বয়ংক্রিয় বেছে নিলে এই সার্ভারের “Voice” সেশন ব্যবহার হয়। স্ক্রিনের সেশন বেছে নিলে পর্দায় খোলা সেশন ব্যবহার হয়।</string>
     <string name="settings_delegator_automatic">স্বয়ংক্রিয়</string>
@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ক্লিপবোর্ডে কোনো পেয়ারিং লিঙ্ক নেই। opencode pair চালালে যে লিঙ্ক দেখায়, সেটি কপি করে আবার চেষ্টা করুন।</string>
     <string name="settings_pairing_point_camera">ক্যামেরা QR কোডের দিকে ধরুন</string>
     <string name="settings_pairing_paste_link">পেয়ারিং লিঙ্ক পেস্ট করুন</string>
-    <string name="settings_pairing_computer_hint">কম্পিউটারে OpenCode-এর সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে %1$s চালান।</string>
+    <string name="settings_pairing_computer_hint">কম্পিউটারে OpenRho-এর সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে %1$s চালান।</string>
 </resources>

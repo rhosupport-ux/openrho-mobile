@@ -330,7 +330,7 @@ private fun TopBar(state: ShareModel.State, actions: ShareActions) {
             style = OpenCodeIconButtonStyle.Standard,
         )
         Text(
-            "OpenCode",
+            "OpenRho",
             style = OpenCodeTextStyles.headline,
             modifier = Modifier.align(Alignment.Center).semantics { heading() },
         )
