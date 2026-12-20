@@ -242,7 +242,7 @@ struct AppView: View {
               .scaledToFit()
               .frame(width: 200, height: 36, alignment: .leading)
               .accessibilityLabel("OpenRho")
-            Text("Pick up where you left off, or pair another computer.")
+            Text("Pick up where you left off, or pair another server.")
               .font(.body)
               .foregroundStyle(.secondary)
               .fixedSize(horizontal: false, vertical: true)

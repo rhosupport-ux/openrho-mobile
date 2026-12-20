@@ -309,7 +309,7 @@ private fun ResonanceStatusAnnouncement(screen: ResonanceScreen) {
     )
 }
 
-/** Pair with your computer: Desktop or CLI steps, Scan Code and Add Server Manually. */
+/** Pair with your server: Desktop or CLI steps, Scan Code and Add Server Manually. */
 @Composable
 private fun ResonanceOnboardingPage(
     screen: ResonanceScreen,

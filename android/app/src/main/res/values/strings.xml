@@ -16,7 +16,7 @@
     <string name="app_servers_title">Servers</string>
     <string name="app_servers_back_description">Back to %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Pick up where you left off, or pair another computer.</string>
+    <string name="app_connection_intro_returning">Pick up where you left off, or pair another server.</string>
     <string name="app_connection_enter_manually">Enter a Server Manually</string>
     <string name="app_connection_scan_pairing_code">Scan Pairing Code</string>
 
@@ -97,9 +97,9 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connected to %1$s</string>
-    <string name="app_pairing_invalid_code">That isn’t an OpenRho pairing code. Run opencode pair --remote on your computer, then scan its QR code or paste the link it prints.</string>
+    <string name="app_pairing_invalid_code">That isn’t an OpenRho pairing code. Run opencode pair --remote on your server, then scan its QR code or paste the link it prints.</string>
     <string name="app_pairing_unusable_address">Couldn’t use “%1$s” from this pairing code: it %2$s.</string>
-    <string name="app_pairing_loopback">That server only listens on localhost, so this %1$s can’t reach it. Run opencode pair --remote on your computer instead, which works from any network.</string>
+    <string name="app_pairing_loopback">That server only listens on localhost, so this %1$s can’t reach it. Run opencode pair --remote on your server instead, which works from any network.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">The server you shared to is no longer saved on this device. Connect to it again, then share again.</string>

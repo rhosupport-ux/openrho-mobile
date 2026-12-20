@@ -83,7 +83,7 @@ struct ShareView: View {
       ContentUnavailableView(
         "Connect to a Server First",
         systemImage: "desktopcomputer",
-        description: Text("Open OpenRho and connect to your computer, then share again.")
+        description: Text("Open OpenRho and connect to your server, then share again.")
       )
     } else {
       composer

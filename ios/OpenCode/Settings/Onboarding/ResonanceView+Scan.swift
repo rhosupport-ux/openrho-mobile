@@ -116,7 +116,7 @@ struct ResonanceScanPage: View {
       }
     } actions: {
       if hasCameraLayout {
-        Text(screen.scanProblem ?? "Point at the code on your computer")
+        Text(screen.scanProblem ?? "Point at the code on your server")
           .resonanceText(.body)
           .foregroundStyle(screen.scanProblem == nil ? palette.fg2 : palette.problem)
           .multilineTextAlignment(.center)
@@ -204,7 +204,7 @@ struct ResonanceScanPage: View {
         .accessibilityLabel("Scan the Code on the Clipboard")
         .position(x: finderCenter.x, y: finderCenter.y)
       }
-      Text(screen.scanProblem ?? "Point at the code on your computer")
+      Text(screen.scanProblem ?? "Point at the code on your server")
         .resonanceText(.body)
         .foregroundStyle(screen.scanProblem == nil ? palette.fg2 : palette.problem)
         .multilineTextAlignment(.center)
@@ -246,7 +246,7 @@ struct ResonanceScanPage: View {
     var command = AttributedString("opencode pair --remote")
     command.inlinePresentationIntent = .code
     text.append(command)
-    text.append(AttributedString(" prints on your computer, then paste it here."))
+    text.append(AttributedString(" prints on your server, then paste it here."))
     return text
   }
 }
