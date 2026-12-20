@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Check the spelling or try a new search.</string>
     <string name="composer_model_load_failed_title">Couldn’t Load Models</string>
     <string name="composer_model_empty_title">No Models</string>
-    <string name="composer_model_empty_message">Connect a provider in OpenRho on your computer, then try again.</string>
+    <string name="composer_model_empty_message">Connect a provider in OpenRho on your server, then try again.</string>
     <string name="composer_model_unfavorite">Unfavorite</string>
     <string name="composer_model_favorite">Favorite</string>
     <string name="composer_model_choose_description">Choose model</string>

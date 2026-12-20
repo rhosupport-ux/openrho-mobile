@@ -32,7 +32,7 @@ struct PairingScannerView: View {
           fallback(
             symbol: "camera.metering.unknown",
             title: "No Camera Available",
-            message: "Copy the link that `opencode pair --remote` prints on your computer, then paste it here."
+            message: "Copy the link that `opencode pair --remote` prints on your server, then paste it here."
           )
         } else if isAccessDenied {
           fallback(
@@ -93,7 +93,7 @@ struct PairingScannerView: View {
       VStack(spacing: 6) {
         Text("Point your camera at the QR code")
           .font(.headline)
-        Text("Run \(Text("opencode pair --remote").font(.custom("BerkeleyMonoVariable-Regular", size: 15, relativeTo: .subheadline))) on your computer to show it.")
+        Text("Run \(Text("opencode pair --remote").font(.custom("BerkeleyMonoVariable-Regular", size: 15, relativeTo: .subheadline))) on your server to show it.")
           .font(.subheadline)
           .foregroundStyle(.white.opacity(0.8))
       }

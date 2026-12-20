@@ -51,7 +51,7 @@ data class ResonanceScreen(
     val namePrompt: String = "",
 ) {
     sealed interface Page {
-        /** Pair with your computer: Desktop or CLI steps, Scan Code, Add Server Manually. */
+        /** Pair with your server: Desktop or CLI steps, Scan Code, Add Server Manually. */
         data object Onboarding : Page
 
         /** The scanner: a live camera, or no camera (denied or none). */
