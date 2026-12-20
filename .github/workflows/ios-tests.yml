@@ -50,12 +50,18 @@ jobs:
           xcodebuild test -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" \
             -resultBundlePath "$RUNNER_TEMP/unit.xcresult" CODE_SIGNING_ALLOWED=NO \
             | tee "$RUNNER_TEMP/test.log" | grep -E '^\*\*|error:|failed|Test run with' || true
-          grep -q '\*\* TEST SUCCEEDED \*\*' "$RUNNER_TEMP/test.log" || { tail -120 "$RUNNER_TEMP/test.log"; exit 1; }
+          grep -q '\*\* TEST SUCCEEDED \*\*' "$RUNNER_TEMP/test.log" && exit 0
+          # Every compiler error and crash with its context, then the end of the run.
+          grep -n -B2 -A12 -E 'error:|Stack dump|PLEASE submit|Killed|signal [0-9]|Test case .* failed' "$RUNNER_TEMP/test.log" | head -400
+          tail -60 "$RUNNER_TEMP/test.log"
+          exit 1
 
       - name: Keep the results
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: ios-unit-results
-          path: ${{ runner.temp }}/unit.xcresult
+          path: |
+            ${{ runner.temp }}/unit.xcresult
+            ${{ runner.temp }}/test.log
           retention-days: 7
