@@ -22,7 +22,7 @@ PLACEHOLDER = re.compile(r'placeholder\w*\s*[:=(]\s*"opencode"|USERNAME_PLACEHOL
 # usually a wire value (the server's username, a provider id, a URL scheme), so it is checked only here.
 SHOWN = re.compile(
     r'\b(?:Text|Label|Button|Toggle|Section|navigationTitle|accessibilityLabel|accessibilityHint|accessibilityValue'
-    r'|contentDescription|title|subtitle)\s*[(=:]\s*(?:text\s*=\s*)?"((?:[^"\\\n]|\\.)*)"'
+    r'|contentDescription|title|subtitle)\s*[(=:]\s*(?:(?:text\s*=|verbatim:)\s*)?"((?:[^"\\\n]|\\.)*)"'
 )
 SHOWN_WORD = re.compile(r'(?<![\w.@/-])opencode(?![\w./-])', re.IGNORECASE)
 
