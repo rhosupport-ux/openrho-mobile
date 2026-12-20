@@ -497,8 +497,10 @@ struct HomeFeature {
         return true
       }
       if let refresh = topDetail?.refresh {
-        return [.open, .resume, .reconnect].contains(refresh.reason)
-          || refresh.followup.map([.open, .resume, .reconnect].contains) == true
+        // Typed and called in a closure: Xcode 26.6 can't infer `.map([...].contains)`.
+        let startsDetail: [SessionFeature.RefreshReason] = [.open, .resume, .reconnect]
+        return startsDetail.contains(refresh.reason)
+          || refresh.followup.map { startsDetail.contains($0) } == true
       }
       return false
     }
