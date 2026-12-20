@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">ツールの失敗により実行が停止しました</string>
     <string name="server_run_error_free_limit">今日の無料メッセージを使い切りました。</string>
     <string name="server_run_error_free_limit_reset">今日の無料メッセージを使い切りました。%1$sにリセットされます。</string>
-    <string name="server_run_error_go_limit">OpenRho Goの使用制限に達しました。</string>
-    <string name="server_run_error_go_limit_reset">OpenRho Goの使用制限に達しました。%1$sにリセットされます。</string>
+    <string name="server_run_error_go_limit">使用制限に達しました。</string>
+    <string name="server_run_error_go_limit_reset">使用制限に達しました。%1$s にリセットされます。</string>
     <string name="server_run_error_budget_limit">ワークスペースの予算に達しました · 有料モデルはリセットまで一時停止中 · 無料モデルは引き続き使えます</string>
     <string name="server_run_error_budget_limit_reset">ワークスペースの予算に達しました · 有料モデルは%1$sまで一時停止中 · 無料モデルは引き続き使えます</string>
     <string name="server_run_error_model_budget_limit">モデルの予算に達しました · このモデルはリセットまで一時停止中</string>

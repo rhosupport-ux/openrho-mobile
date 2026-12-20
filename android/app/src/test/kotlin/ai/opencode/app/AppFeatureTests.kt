@@ -974,13 +974,15 @@ class AppFeatureTests {
             it.copy(headers = listOf(OpenCodeServer.Header("X-Custom", "1")))
         }
 
+        // A typed username never reaches the server: rho serve accepts only its own.
         val expectedDraft = OpenCodeServer(
-            url = "http://my-mac.local:4096", username = "kit", password = "secret", name = "Work Mac",
+            url = "http://my-mac.local:4096", username = "opencode", password = "secret", name = "Work Mac",
             headers = listOf(OpenCodeServer.Header("X-Custom", "1")),
         )
 
         store.send(AppFeature.Action.ConnectButtonTapped) {
             it.copy(
+                username = "opencode",
                 manualEntryDraft = expectedDraft,
                 connection = AppFeature.State.Connection.Connecting,
                 connectionGeneration = 1,
@@ -999,7 +1001,7 @@ class AppFeatureTests {
         assertTrue(store.state.isEditingServer)
         assertEquals("Work Mac", store.state.serverName)
         assertEquals("http://my-mac.local:4096", store.state.serverURL)
-        assertEquals("kit", store.state.username)
+        assertEquals("opencode", store.state.username)
         assertEquals("secret", store.state.password)
         assertEquals(listOf(OpenCodeServer.Header("X-Custom", "1")), store.state.headers)
         assertEquals("Work Mac", store.state.errorContext?.friendlyName)
@@ -1130,8 +1132,9 @@ class AppFeatureTests {
 
     @Test
     fun reconnectingTheSameAddressWithNewCredentialsReplacesTheSavedEntry() = runTest {
-        val old = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "old")
-        val renamed = OpenCodeServer(url = old.url, username = "kit", password = "new")
+        // Saved by an older build under another username; the app now always connects with the fixed one.
+        val old = OpenCodeServer(url = "http://192.168.1.20:4096", username = "kit", password = "old")
+        val renamed = OpenCodeServer(url = old.url, username = "opencode", password = "new")
         val other = OpenCodeServer(url = "http://10.0.0.5:4096", username = "opencode", password = "pw")
         val initialState = shared.appState().load(renamed)
         saveAll(listOf(old, other))
@@ -1214,6 +1217,32 @@ class AppFeatureTests {
         store.receiveCase<AppFeature.Action.HealthResponse>()
         assertEquals(listOf(original), savedServers)
         assertEquals(original, savedServer)
+        store.finish()
+    }
+
+    @Test
+    fun editingAServerSavedWithAnotherUsernameConnectsWithTheServersOwn() = runTest {
+        // Older builds had a username field; rho serve accepts only its fixed one, and the field is gone.
+        val original = OpenCodeServer(url = "http://192.168.1.20:4096", username = "kit", password = "secret")
+        val attempted = Locked<List<OpenCodeServer>>(emptyList())
+        val state = shared.appState()
+        save(original)
+        saveAll(listOf(original))
+        val store = store(
+            state,
+            OpenCodeClient.testValue.copy(health = { server -> attempted.update { it + server } }, homeSnapshot = { emptySnapshot }),
+        )
+        store.exhaustive = false
+
+        store.send(AppFeature.Action.EditServerTapped(original))
+        store.send(AppFeature.Action.ConnectButtonTapped)
+        store.receiveCase<AppFeature.Action.HealthResponse>()
+        store.receiveCase<AppFeature.Action.HomeResponse>()
+
+        val mended = original.copy(username = "opencode")
+        assertEquals(listOf("opencode"), attempted.value.map { it.username })
+        assertEquals(listOf(mended), savedServers)
+        assertEquals(mended, savedServer)
         store.finish()
     }
 

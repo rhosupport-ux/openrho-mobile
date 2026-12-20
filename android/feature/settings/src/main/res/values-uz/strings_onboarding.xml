@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Parol (ixtiyoriy)</string>
     <string name="settings_resonance_hide_password">Parolni yashirish</string>
     <string name="settings_resonance_show_password">Parolni ko\'rsatish</string>
-    <string name="settings_resonance_password_hint">OpenRho serveringiz sozlangan paroldan foydalaning.</string>
+    <string name="settings_resonance_password_hint">OpenRho serveringiz sozlangan paroldan foydalaning. Uni ko\'rish uchun o\'sha kompyuterda rho service get password buyrug\'ini ishga tushiring.</string>
     <string name="settings_resonance_address_problem">Yaroqli HTTP yoki HTTPS server manzilini kiriting.</string>
     <string name="settings_resonance_no_link_prompt">Ulash havolasi yo‘qmi?</string>
     <string name="settings_resonance_enter_address">Server manzilini kiritish</string>
     <string name="settings_resonance_have_link_prompt">Ulash havolasi bormi?</string>
     <string name="settings_resonance_use_link">Ulash havolasidan foydalanish</string>
-    <string name="settings_resonance_username_header">Foydalanuvchi nomi</string>
     <string name="settings_resonance_headers_header">Sarlavhalar</string>
     <string name="settings_resonance_header_name">Nomi</string>
     <string name="settings_resonance_header_name_description">%1$d-sarlavha nomi</string>

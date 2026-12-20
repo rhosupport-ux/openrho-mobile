@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">စကားဝှက် (ချန်လှပ်ထားနိုင်သည်)</string>
     <string name="settings_resonance_hide_password">စကားဝှက်ကို ဖျောက်ရန်</string>
     <string name="settings_resonance_show_password">စကားဝှက်ကို ပြရန်</string>
-    <string name="settings_resonance_password_hint">သင့် OpenRho ဆာဗာကို စနစ်ထည့်သွင်းစဉ် အသုံးပြုခဲ့သည့် စကားဝှက်ကို သုံးပါ။</string>
+    <string name="settings_resonance_password_hint">OpenRho ဆာဗာကို စနစ်ထည့်သွင်းစဉ် သုံးခဲ့သည့် စကားဝှက်ကို သုံးပါ။ ၎င်းကို ကြည့်ရန် ထိုကွန်ပျူတာတွင် rho service get password ကို လုပ်ဆောင်ပါ။</string>
     <string name="settings_resonance_address_problem">မှန်ကန်သော HTTP သို့မဟုတ် HTTPS ဆာဗာလိပ်စာ ထည့်ပါ။</string>
     <string name="settings_resonance_no_link_prompt">Pairing လင့်ခ် မရှိဘူးလား။</string>
     <string name="settings_resonance_enter_address">ဆာဗာလိပ်စာ ရိုက်ထည့်ပါ</string>
     <string name="settings_resonance_have_link_prompt">Pairing လင့်ခ် ရှိလား။</string>
     <string name="settings_resonance_use_link">Pairing လင့်ခ် အသုံးပြုရန်</string>
-    <string name="settings_resonance_username_header">အသုံးပြုသူအမည်</string>
     <string name="settings_resonance_headers_header">ခေါင်းစီးများ</string>
     <string name="settings_resonance_header_name">အမည်</string>
     <string name="settings_resonance_header_name_description">ခေါင်းစီး %1$d အမည်</string>

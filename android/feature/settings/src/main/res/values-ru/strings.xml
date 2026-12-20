@@ -326,5 +326,5 @@
     <string name="settings_pairing_nothing_to_paste_message">В буфере обмена нет ссылки сопряжения. Скопируйте её из «Настройки → Сопряжение» в OpenRho Десктоп и попробуйте снова.</string>
     <string name="settings_pairing_point_camera">Наведите камеру на QR-код</string>
     <string name="settings_pairing_paste_link">Вставить ссылку сопряжения</string>
-    <string name="settings_pairing_computer_hint">На вашем сервере откройте «Настройки → Сопряжение» в десктопном OpenRho или выполните rho pair в терминале.</string>
+    <string name="settings_pairing_computer_hint">На вашем сервере откройте Настройки → Сопряжение в OpenRho на десктопе или выполните rho pair в терминале.</string>
 </resources>

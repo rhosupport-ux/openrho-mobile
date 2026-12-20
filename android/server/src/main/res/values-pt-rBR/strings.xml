@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">Uma ferramenta falhou e a execução parou</string>
     <string name="server_run_error_free_limit">Você já usou as mensagens gratuitas de hoje.</string>
     <string name="server_run_error_free_limit_reset">Você já usou as mensagens gratuitas de hoje. Elas serão redefinidas às %1$s.</string>
-    <string name="server_run_error_go_limit">Você atingiu seu limite de uso do OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Você atingiu seu limite de uso do OpenCode Go. Ele será redefinido às %1$s.</string>
+    <string name="server_run_error_go_limit">Você atingiu seu limite de uso.</string>
+    <string name="server_run_error_go_limit_reset">Você atingiu seu limite de uso. Ele é renovado às %1$s.</string>
     <string name="server_run_error_budget_limit">Orçamento do espaço de trabalho atingido · modelos pagos pausados até a redefinição · modelos gratuitos continuam funcionando</string>
     <string name="server_run_error_budget_limit_reset">Orçamento do espaço de trabalho atingido · modelos pagos pausados até %1$s · modelos gratuitos continuam funcionando</string>
     <string name="server_run_error_model_budget_limit">Orçamento do modelo atingido · este modelo está pausado até a redefinição</string>

@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Server bearbeiten</string>
     <string name="app_server_form_name">Name</string>
     <string name="app_server_form_address">Serveradresse</string>
-    <string name="app_server_form_username">Benutzername</string>
     <string name="app_server_form_password">Passwort (optional)</string>
     <string name="app_server_form_hide_password_description">Passwort verstecken</string>
     <string name="app_server_form_show_password_description">Passwort zeigen</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">zuletzt verwendet</string>
-    <string name="app_server_form_hint_new">Füge den Kopplungslink aus Einstellungen → Kopplung in OpenRho Desktop ein oder verwende die Adresse und das Passwort, mit denen dein OpenRho-Server läuft. Der Benutzername ist normalerweise opencode.</string>
+    <string name="app_server_form_hint_new">Füge den Kopplungslink aus Einstellungen → Kopplung in OpenRho Desktop ein, oder verwende die Adresse und das Passwort, mit denen dein OpenRho-Server läuft.</string>
     <string name="app_server_form_hint_edit_paired">Änderungen werden gespeichert, sobald die Verbindung steht. Dieser Server wurde gekoppelt, daher ist sein Passwort ein Sitzungstoken. Scanne einen neuen Kopplungscode, statt es zu ändern.</string>
     <string name="app_server_form_hint_edit">Änderungen werden gespeichert, sobald die Verbindung steht.</string>
 </resources>

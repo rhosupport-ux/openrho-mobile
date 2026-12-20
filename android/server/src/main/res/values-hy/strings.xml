@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Գործիքը ձախողվել է, և աշխատանքը դադարել է</string>
     <string name="server_run_error_free_limit">Դուք սպառել եք այսօրվա անվճար հաղորդագրությունները։</string>
     <string name="server_run_error_free_limit_reset">Դուք սպառել եք այսօրվա անվճար հաղորդագրությունները։ Դրանք վերակայվում են %1$s-ին։</string>
-    <string name="server_run_error_go_limit">OpenCode Go-ի ձեր օգտագործման սահմանաչափը լրացել է։</string>
-    <string name="server_run_error_go_limit_reset">OpenCode Go-ի ձեր օգտագործման սահմանաչափը լրացել է։ Այն վերակայվում է %1$s-ին։</string>
+    <string name="server_run_error_go_limit">Ձեր օգտագործման սահմանաչափը լրացել է։</string>
+    <string name="server_run_error_go_limit_reset">Ձեր օգտագործման սահմանաչափը լրացել է։ Կվերականգնվի %1$s-ին։</string>
     <string name="server_run_error_budget_limit">Աշխատանքային տարածքի բյուջեն սպառված է · վճարովի մոդելները դադարեցված են մինչև վերակայվելը · անվճար մոդելները դեռ աշխատում են</string>
     <string name="server_run_error_budget_limit_reset">Աշխատանքային տարածքի բյուջեն սպառված է · վճարովի մոդելները դադարեցված են մինչև %1$s · անվճար մոդելները դեռ աշխատում են</string>
     <string name="server_run_error_model_budget_limit">Մոդելի բյուջեն սպառված է · այս մոդելը դադարեցված է մինչև վերակայվելը</string>

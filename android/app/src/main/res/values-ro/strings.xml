@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Editează server</string>
     <string name="app_server_form_name">Nume</string>
     <string name="app_server_form_address">Adresă server</string>
-    <string name="app_server_form_username">Nume de utilizator</string>
     <string name="app_server_form_password">Parolă (opțional)</string>
     <string name="app_server_form_hide_password_description">Ascunde parola</string>
     <string name="app_server_form_show_password_description">Arată parola</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">folosit ultima dată</string>
-    <string name="app_server_form_hint_new">Lipește aici linkul de asociere din Settings → Pairing în OpenRho desktop sau folosește adresa și parola cu care rulează serverul tău OpenRho. Numele de utilizator este de obicei opencode.</string>
+    <string name="app_server_form_hint_new">Lipește linkul de asociere din Setări → Asociere în OpenRho desktop sau folosește adresa și parola cu care rulează serverul tău OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Modificările se salvează când serverul se conectează. Acest server a fost asociat, deci parola sa este un token de sesiune; scanează un cod de asociere nou în loc să o schimbi.</string>
     <string name="app_server_form_hint_edit">Modificările se salvează când serverul se conectează.</string>
 </resources>

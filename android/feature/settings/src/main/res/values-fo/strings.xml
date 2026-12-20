@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Tað er ongin paringarleinki at seta inn. Avrita hann frá Innstillingar → Parar í OpenRho-skriviborðsforritinum, og royn so aftur.</string>
     <string name="settings_pairing_point_camera">Vend myndatólinum móti QR-kotuni</string>
     <string name="settings_pairing_paste_link">Set paringarleinkju inn</string>
-    <string name="settings_pairing_computer_hint">Á tínum ambætara, opna Innstillingar → Parar í OpenRho á skriviborði, ella koyr rho pair í eini farstøð.</string>
+    <string name="settings_pairing_computer_hint">Á tínum ambætara, opna Innstillingar → Parar í OpenRho á skriviborðinum, ella koyr rho pair í einari farstøð.</string>
 </resources>

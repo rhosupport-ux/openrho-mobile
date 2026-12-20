@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Serveri redaktə et</string>
     <string name="app_server_form_name">Ad</string>
     <string name="app_server_form_address">Server ünvanı</string>
-    <string name="app_server_form_username">İstifadəçi adı</string>
     <string name="app_server_form_password">Şifrə (istəyə bağlı)</string>
     <string name="app_server_form_hide_password_description">Şifrəni gizlət</string>
     <string name="app_server_form_show_password_description">Şifrəni göstər</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">son istifadə</string>
-    <string name="app_server_form_hint_new">OpenRho masaüstü tətbiqinin Tənzimləmələr → Cütləşdirmə bölməsindəki cütləşdirmə linkini yapışdırın və ya OpenRho serverinizin ünvanını və şifrəsini daxil edin. İstifadəçi adı adətən opencode olur.</string>
+    <string name="app_server_form_hint_new">OpenRho masaüstündə Tənzimləmələr → Cütləşdirmə bölməsindəki cütləşdirmə linkini yapışdırın, ya da OpenRho serverinizin işlədiyi ünvan və şifrədən istifadə edin.</string>
     <string name="app_server_form_hint_edit_paired">Dəyişikliklər serverə qoşulduqda saxlanılır. Bu server cütləşdirilib, ona görə də parolu sessiya tokenidir; onu dəyişmək əvəzinə yeni cütləşdirmə kodunu skan edin.</string>
     <string name="app_server_form_hint_edit">Dəyişikliklər serverə qoşulduqda saxlanılır.</string>
 </resources>

@@ -156,9 +156,9 @@ private struct OnboardingPages: View {
 
   private func welcome(_ on: Bool) -> some View {
     OnboardingPageLayout(isActive: on, id: "welcome", onClose: closeWhenControlsHidden) {
-      Text("opencode")
+      Text("openrho")
         .font(.custom("BerkeleyMonoVariable-Regular", size: 44, relativeTo: .largeTitle).weight(.bold))
-        .accessibilityLabel("OpenCode")
+        .accessibilityLabel("OpenRho")
         .entrance(on, 0)
     } centre: {
       Color.clear.frame(height: 120)

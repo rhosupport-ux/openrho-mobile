@@ -63,8 +63,8 @@
     <string name="server_run_error_tool_execution">Błąd narzędzia zatrzymał działanie</string>
     <string name="server_run_error_free_limit">Wykorzystano dzisiejsze darmowe wiadomości.</string>
     <string name="server_run_error_free_limit_reset">Wykorzystano dzisiejsze darmowe wiadomości. Reset o %1$s.</string>
-    <string name="server_run_error_go_limit">Osiągnięto limit użycia OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Osiągnięto limit użycia OpenCode Go. Reset o %1$s.</string>
+    <string name="server_run_error_go_limit">Osiągnięto twój limit użycia.</string>
+    <string name="server_run_error_go_limit_reset">Osiągnięto twój limit użycia. Resetuje się o %1$s.</string>
     <string name="server_run_error_budget_limit">Osiągnięto budżet obszaru roboczego · płatne modele wstrzymane do resetu · darmowe modele nadal działają</string>
     <string name="server_run_error_budget_limit_reset">Osiągnięto budżet obszaru roboczego · płatne modele wstrzymane do %1$s · darmowe modele nadal działają</string>
     <string name="server_run_error_model_budget_limit">Osiągnięto budżet modelu · ten model jest wstrzymany do resetu</string>

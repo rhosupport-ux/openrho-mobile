@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Lõikelaual pole sidumislinki. Kopeeri see OpenRho töölauarakenduse jaotisest Seaded → Sidumine ja proovi seejärel uuesti.</string>
     <string name="settings_pairing_point_camera">Suuna kaamera QR-koodile</string>
     <string name="settings_pairing_paste_link">Kleebi sidumislink</string>
-    <string name="settings_pairing_computer_hint">Ava oma serveris OpenRho töölauarakenduses Seaded → Sidumine või käivita terminalis käsk rho pair.</string>
+    <string name="settings_pairing_computer_hint">Sinu serveris ava OpenRho töölauarakenduses Seaded → Sidumine või käivita terminalis rho pair.</string>
 </resources>

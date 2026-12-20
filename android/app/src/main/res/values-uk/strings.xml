@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Редагувати сервер</string>
     <string name="app_server_form_name">Назва</string>
     <string name="app_server_form_address">Адреса сервера</string>
-    <string name="app_server_form_username">Ім’я користувача</string>
     <string name="app_server_form_password">Пароль (необов\'язково)</string>
     <string name="app_server_form_hide_password_description">Приховати пароль</string>
     <string name="app_server_form_show_password_description">Показати пароль</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">востаннє використано</string>
-    <string name="app_server_form_hint_new">Вставте посилання для сполучення з розділу Налаштування → Сполучення у десктопній версії OpenRho або вкажіть адресу й пароль, з якими працює ваш сервер OpenRho. Ім’я користувача — зазвичай opencode.</string>
+    <string name="app_server_form_hint_new">Вставте посилання для сполучення з розділу Налаштування → Сполучення у десктопному OpenRho або використайте адресу й пароль, з якими працює ваш сервер OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Зміни збережуться після підключення до цього сервера. Його додано через сполучення, тому пароль — це токен сесії. Замість зміни пароля відскануйте новий код сполучення.</string>
     <string name="app_server_form_hint_edit">Зміни збережуться після підключення до цього сервера.</string>
 </resources>

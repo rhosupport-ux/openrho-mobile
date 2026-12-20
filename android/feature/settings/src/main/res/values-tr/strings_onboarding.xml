@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Parola (isteğe bağlı)</string>
     <string name="settings_resonance_hide_password">Parolayı gizle</string>
     <string name="settings_resonance_show_password">Parolayı göster</string>
-    <string name="settings_resonance_password_hint">OpenRho sunucunuzun kurulumunda kullanılan parolayı kullanın.</string>
+    <string name="settings_resonance_password_hint">OpenRho sunucunuzun kurulumunda kullanılan parolayı kullanın. Görmek için o bilgisayarda rho service get password komutunu çalıştırın.</string>
     <string name="settings_resonance_address_problem">Geçerli bir HTTP veya HTTPS sunucu adresi girin.</string>
     <string name="settings_resonance_no_link_prompt">Eşleştirme bağlantınız yok mu?</string>
     <string name="settings_resonance_enter_address">Sunucu URL\'si gir</string>
     <string name="settings_resonance_have_link_prompt">Eşleştirme bağlantınız var mı?</string>
     <string name="settings_resonance_use_link">Eşleştirme bağlantısı kullan</string>
-    <string name="settings_resonance_username_header">Kullanıcı adı</string>
     <string name="settings_resonance_headers_header">Başlıklar</string>
     <string name="settings_resonance_header_name">Ad</string>
     <string name="settings_resonance_header_name_description">%1$d. başlığın adı</string>

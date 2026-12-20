@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">ពាក្យសម្ងាត់ (ជាជម្រើស)</string>
     <string name="settings_resonance_hide_password">លាក់ពាក្យសម្ងាត់</string>
     <string name="settings_resonance_show_password">បង្ហាញពាក្យសម្ងាត់</string>
-    <string name="settings_resonance_password_hint">ប្រើពាក្យសម្ងាត់ដែលអ្នកបានកំណត់សម្រាប់ម៉ាស៊ីនមេ OpenRho របស់អ្នក។</string>
+    <string name="settings_resonance_password_hint">ប្រើពាក្យសម្ងាត់ដែលបានរៀបចំសម្រាប់ម៉ាស៊ីនមេ OpenRho របស់អ្នក។ ដើម្បីមើលវា ដំណើរការ rho service get password លើកុំព្យូទ័រនោះ។</string>
     <string name="settings_resonance_address_problem">បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ HTTP ឬ HTTPS ដែលត្រឹមត្រូវ។</string>
     <string name="settings_resonance_no_link_prompt">គ្មានតំណផ្គូផ្គង?</string>
     <string name="settings_resonance_enter_address">បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ</string>
     <string name="settings_resonance_have_link_prompt">មានតំណផ្គូផ្គង?</string>
     <string name="settings_resonance_use_link">ប្រើតំណផ្គូផ្គង</string>
-    <string name="settings_resonance_username_header">ឈ្មោះអ្នកប្រើ</string>
     <string name="settings_resonance_headers_header">បឋមកថា</string>
     <string name="settings_resonance_header_name">ឈ្មោះ</string>
     <string name="settings_resonance_header_name_description">ឈ្មោះបឋមកថា %1$d</string>

@@ -63,8 +63,8 @@
     <string name="server_run_error_tool_execution">Помилка інструмента зупинила виконання</string>
     <string name="server_run_error_free_limit">Ви використали сьогоднішні безкоштовні повідомлення.</string>
     <string name="server_run_error_free_limit_reset">Ви використали сьогоднішні безкоштовні повідомлення. Вони оновляться о %1$s.</string>
-    <string name="server_run_error_go_limit">Ви досягли ліміту використання OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Ви досягли ліміту використання OpenCode Go. Він оновиться о %1$s.</string>
+    <string name="server_run_error_go_limit">Ви досягли ліміту використання.</string>
+    <string name="server_run_error_go_limit_reset">Ви досягли ліміту використання. Він відновиться о %1$s.</string>
     <string name="server_run_error_budget_limit">Бюджет робочого простору вичерпано · платні моделі на паузі до оновлення · безкоштовні моделі й далі працюють</string>
     <string name="server_run_error_budget_limit_reset">Бюджет робочого простору вичерпано · платні моделі на паузі до %1$s · безкоштовні моделі й далі працюють</string>
     <string name="server_run_error_model_budget_limit">Бюджет моделі вичерпано · ця модель на паузі до оновлення</string>

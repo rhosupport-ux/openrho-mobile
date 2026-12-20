@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Et verktøy feilet, og kjøringen stoppet</string>
     <string name="server_run_error_free_limit">Du har brukt opp dagens gratis meldinger.</string>
     <string name="server_run_error_free_limit_reset">Du har brukt opp dagens gratis meldinger. De tilbakestilles %1$s.</string>
-    <string name="server_run_error_go_limit">Du har nådd bruksgrensen din for OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Du har nådd bruksgrensen din for OpenCode Go. Den tilbakestilles %1$s.</string>
+    <string name="server_run_error_go_limit">Du har nådd bruksrensen din.</string>
+    <string name="server_run_error_go_limit_reset">Du har nådd bruksrensen din. Den nullstilles %1$s.</string>
     <string name="server_run_error_budget_limit">Arbeidsområdets budsjett er nådd · betalte modeller satt på pause til det tilbakestilles · gratis modeller fungerer fortsatt</string>
     <string name="server_run_error_budget_limit_reset">Arbeidsområdets budsjett er nådd · betalte modeller satt på pause til %1$s · gratis modeller fungerer fortsatt</string>
     <string name="server_run_error_model_budget_limit">Modellbudsjettet er nådd · denne modellen er satt på pause til det tilbakestilles</string>

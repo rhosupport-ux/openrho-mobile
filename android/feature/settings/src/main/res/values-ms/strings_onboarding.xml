@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Kata laluan (pilihan)</string>
     <string name="settings_resonance_hide_password">Sembunyi kata laluan</string>
     <string name="settings_resonance_show_password">Tunjukkan kata laluan</string>
-    <string name="settings_resonance_password_hint">Gunakan kata laluan yang digunakan semasa menyediakan pelayan OpenRho anda.</string>
+    <string name="settings_resonance_password_hint">Guna kata laluan yang digunakan untuk menyediakan pelayan OpenRho anda. Untuk melihatnya, jalankan rho service get password pada komputer tersebut.</string>
     <string name="settings_resonance_address_problem">Masukkan alamat pelayan HTTP atau HTTPS yang sah.</string>
     <string name="settings_resonance_no_link_prompt">Tiada pautan pasangan?</string>
     <string name="settings_resonance_enter_address">Masukkan alamat pelayan</string>
     <string name="settings_resonance_have_link_prompt">Ada pautan pasangan?</string>
     <string name="settings_resonance_use_link">Gunakan pautan pasangan</string>
-    <string name="settings_resonance_username_header">Nama pengguna</string>
     <string name="settings_resonance_headers_header">Pengepala</string>
     <string name="settings_resonance_header_name">Nama</string>
     <string name="settings_resonance_header_name_description">Nama pengepala %1$d</string>

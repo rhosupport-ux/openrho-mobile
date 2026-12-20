@@ -336,7 +336,7 @@ struct AppIconBadgeTests {
     #expect(blocked == nil)
     // The same fallback is delivered on timeout; the app can retry the box later.
     let fallback = NotificationContent.content(original, verified: blocked)
-    #expect(fallback.title == "OpenCode")
+    #expect(fallback.title == "OpenRho")
     #expect(fallback.body == "New activity")
     #expect(fallback.threadIdentifier.isEmpty)
     #expect(fallback.badge == nil)
@@ -577,8 +577,9 @@ struct AppIconBadgeTests {
   }
 
   @Test func rePairingForgetsTheOldIdentityEvenWhenItsSessionsFailToLoad() async {
-    let old = OpenCodeServer(url: "http://192.168.1.20:4096", username: "opencode", password: "old")
-    let repaired = OpenCodeServer(url: old.url, username: "kit", password: "new")
+    // Saved by an older build under another username; the app now always connects with the fixed one.
+    let old = OpenCodeServer(url: "http://192.168.1.20:4096", username: "kit", password: "old")
+    let repaired = OpenCodeServer(url: old.url, username: "opencode", password: "new")
     let forgotten = Forgotten()
     var initialState = AppFeature.State()
     initialState.load(repaired)

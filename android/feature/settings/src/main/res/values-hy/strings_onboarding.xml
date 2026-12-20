@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Գաղտնաբառ (ըստ ցանկության)</string>
     <string name="settings_resonance_hide_password">Թաքցնել գաղտնաբառը</string>
     <string name="settings_resonance_show_password">Ցույց տալ գաղտնաբառը</string>
-    <string name="settings_resonance_password_hint">Օգտագործեք ձեր OpenRho սերվերը կարգավորելիս սահմանած գաղտնաբառը։</string>
+    <string name="settings_resonance_password_hint">Օգտագործեք ձեր OpenRho սերվերի կարգավորման գաղտնաբառը։ Տեսնելու համար գործարկեք rho service get password այդ համակարգչում։</string>
     <string name="settings_resonance_address_problem">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS հասցե։</string>
     <string name="settings_resonance_no_link_prompt">Զուգակցման հղում չկա՞</string>
     <string name="settings_resonance_enter_address">Մուտքագրել սերվերի հասցեն</string>
     <string name="settings_resonance_have_link_prompt">Զուգակցման հղում ունե՞ք</string>
     <string name="settings_resonance_use_link">Օգտագործել զուգակցման հղում</string>
-    <string name="settings_resonance_username_header">Օգտանուն</string>
     <string name="settings_resonance_headers_header">Վերնագրեր</string>
     <string name="settings_resonance_header_name">Անուն</string>
     <string name="settings_resonance_header_name_description">Վերնագիր %1$d-ի անունը</string>

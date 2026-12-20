@@ -40,8 +40,8 @@ final class ShareComposerUITests: SessionLabUITestCase {
       safari.buttons[label].tap()
     }
     try await openShareSheet()
-    let openCode = shareSheetApp("OpenCode")
-    XCTAssertTrue(openCode.waitForExistence(timeout: 8), "OpenCode is in the share sheet")
+    let openCode = shareSheetApp("OpenRho")
+    XCTAssertTrue(openCode.waitForExistence(timeout: 8), "OpenRho is in the share sheet")
     openCode.tap()
   }
 

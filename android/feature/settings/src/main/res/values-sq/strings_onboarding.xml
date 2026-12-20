@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Fjalëkalimi (opsionale)</string>
     <string name="settings_resonance_hide_password">Fshih fjalëkalimin</string>
     <string name="settings_resonance_show_password">Trego fjalëkalimin</string>
-    <string name="settings_resonance_password_hint">Përdor fjalëkalimin me të cilin u konfigurua serveri yt OpenRho.</string>
+    <string name="settings_resonance_password_hint">Përdor fjalëkalimin me të cilin u konfigurua serveri yt OpenRho. Për ta parë, ekzekuto rho service get password në atë kompjuter.</string>
     <string name="settings_resonance_address_problem">Fut një adresë të vlefshme serveri HTTP ose HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Nuk keni lidhje çiftimi?</string>
     <string name="settings_resonance_enter_address">Shkruaj adresën e serverit</string>
     <string name="settings_resonance_have_link_prompt">Keni lidhje çiftimi?</string>
     <string name="settings_resonance_use_link">Përdor lidhjen e çiftimit</string>
-    <string name="settings_resonance_username_header">Emri i përdoruesit</string>
     <string name="settings_resonance_headers_header">Kryefushat</string>
     <string name="settings_resonance_header_name">Emri</string>
     <string name="settings_resonance_header_name_description">Emri i kryefushës %1$d</string>

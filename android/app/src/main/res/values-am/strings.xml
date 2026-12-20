@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">አገልጋይ አርትዕ</string>
     <string name="app_server_form_name">ስም</string>
     <string name="app_server_form_address">የአገልጋይ አድራሻ</string>
-    <string name="app_server_form_username">የተጠቃሚ ስም</string>
     <string name="app_server_form_password">የይለፍ ቃል (አማራጭ)</string>
     <string name="app_server_form_hide_password_description">የይለፍ ቃል ደብቅ</string>
     <string name="app_server_form_show_password_description">የይለፍ ቃል አሳይ</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ለመጨረሻ ጊዜ የተጠቀሙበት</string>
-    <string name="app_server_form_hint_new">በOpenRho ዴስክቶፕ ውስጥ ቅንብሮች → ማጣመር ያለውን የማጣመሪያ አገናኝ ለጥፍ፣ ወይም OpenRho አገልጋይህ የሚሰራባቸውን አድራሻና የይለፍ ቃል ተጠቀም። የተጠቃሚ ስሙ በተለምዶ opencode ነው።</string>
+    <string name="app_server_form_hint_new">በOpenRho ዴስክቶፕ ውስጥ ከቅንብሮች → በማጣመር ላይ ያለውን የማጣመሪያ አገናኝ ለጥፍ፣ ወይም የእርስዎ OpenRho አገልጋይ በሚሰራበት አድራሻና የይለፍ ቃል ተጠቀም።</string>
     <string name="app_server_form_hint_edit_paired">ይህ አገልጋይ ሲገናኝ ለውጦቹ ይቀመጣሉ። ይህ አገልጋይ በማጣመር ስለተገናኘ፣ የይለፍ ቃሉ የክፍለ ጊዜ ቶከን ነው፤ ከመቀየር ይልቅ አዲስ የማጣመሪያ ኮድ ይቃኙ።</string>
     <string name="app_server_form_hint_edit">ይህ አገልጋይ ሲገናኝ ለውጦቹ ይቀመጣሉ።</string>
 </resources>

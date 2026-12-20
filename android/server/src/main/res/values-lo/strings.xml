@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">ເຄື່ອງມືລົ້ມເຫລວ ແລະການເຮັດວຽກຢຸດລົງ</string>
     <string name="server_run_error_free_limit">ເຈົ້າໃຊ້ຂໍ້ຄວາມຟຣີຂອງມື້ນີ້ໝົດແລ້ວ.</string>
     <string name="server_run_error_free_limit_reset">ເຈົ້າໃຊ້ຂໍ້ຄວາມຟຣີຂອງມື້ນີ້ໝົດແລ້ວ. ຈະຣີເຊັດຕອນ %1$s.</string>
-    <string name="server_run_error_go_limit">ຮອດຂີດຈຳກັດການໃຊ້ງານ OpenCode Go ຂອງເຈົ້າແລ້ວ.</string>
-    <string name="server_run_error_go_limit_reset">ຮອດຂີດຈຳກັດການໃຊ້ງານ OpenCode Go ຂອງເຈົ້າແລ້ວ. ຈະຣີເຊັດຕອນ %1$s.</string>
+    <string name="server_run_error_go_limit">ເຈົ້າຮອດຂີດຈຳກັດການໃຊ້ງານແລ້ວ</string>
+    <string name="server_run_error_go_limit_reset">ເຈົ້າຮອດຂີດຈຳກັດການໃຊ້ງານແລ້ວ. ຈະຣີເຊັດເວລາ %1$s.</string>
     <string name="server_run_error_budget_limit">ຮອດງົບປະມານພື້ນທີ່ເຮັດວຽກແລ້ວ · ຕົວແບບເສຍເງິນຢຸດຊົ່ວຄາວຈົນກວ່າຈະຣີເຊັດ · ຕົວແບບຟຣີຍັງໃຊ້ໄດ້</string>
     <string name="server_run_error_budget_limit_reset">ຮອດງົບປະມານພື້ນທີ່ເຮັດວຽກແລ້ວ · ຕົວແບບເສຍເງິນຢຸດຊົ່ວຄາວຈົນຮອດ %1$s · ຕົວແບບຟຣີຍັງໃຊ້ໄດ້</string>
     <string name="server_run_error_model_budget_limit">ຮອດງົບປະມານຕົວແບບແລ້ວ · ຕົວແບບນີ້ຢຸດຊົ່ວຄາວຈົນກວ່າຈະຣີເຊັດ</string>

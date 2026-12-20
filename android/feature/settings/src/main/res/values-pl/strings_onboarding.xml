@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Hasło (opcjonalnie)</string>
     <string name="settings_resonance_hide_password">Ukryj hasło</string>
     <string name="settings_resonance_show_password">Pokaż hasło</string>
-    <string name="settings_resonance_password_hint">Użyj hasła ustawionego dla twojego serwera OpenRho.</string>
+    <string name="settings_resonance_password_hint">Użyj hasła, które ustawiono dla twojego serwera OpenRho. Aby je zobaczyć, uruchom polecenie rho service get password na tym komputerze.</string>
     <string name="settings_resonance_address_problem">Wpisz prawidłowy adres serwera HTTP lub HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Nie masz linku parowania?</string>
     <string name="settings_resonance_enter_address">Wpisz adres serwera</string>
     <string name="settings_resonance_have_link_prompt">Masz link parowania?</string>
     <string name="settings_resonance_use_link">Użyj linku parowania</string>
-    <string name="settings_resonance_username_header">Nazwa użytkownika</string>
     <string name="settings_resonance_headers_header">Nagłówki</string>
     <string name="settings_resonance_header_name">Nazwa</string>
     <string name="settings_resonance_header_name_description">Nazwa nagłówka %1$d</string>

@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Contrasenya (opcional)</string>
     <string name="settings_resonance_hide_password">Amaga la contrasenya</string>
     <string name="settings_resonance_show_password">Mostra la contrasenya</string>
-    <string name="settings_resonance_password_hint">Fes servir la contrasenya amb què vas configurar el teu servidor d\'OpenRho.</string>
+    <string name="settings_resonance_password_hint">Fes servir la contrasenya amb què es va configurar el teu servidor d\'OpenRho. Per veure-la, executa rho service get password a aquell ordinador.</string>
     <string name="settings_resonance_address_problem">Introdueix una adreça de servidor HTTP o HTTPS vàlida.</string>
     <string name="settings_resonance_no_link_prompt">No tens cap enllaç d\'aparellament?</string>
     <string name="settings_resonance_enter_address">Introdueix l\'adreça d\'un servidor</string>
     <string name="settings_resonance_have_link_prompt">Tens un enllaç d\'aparellament?</string>
     <string name="settings_resonance_use_link">Utilitza un enllaç d\'aparellament</string>
-    <string name="settings_resonance_username_header">Nom d\'usuari</string>
     <string name="settings_resonance_headers_header">Capçaleres</string>
     <string name="settings_resonance_header_name">Nom</string>
     <string name="settings_resonance_header_name_description">Nom de la capçalera %1$d</string>

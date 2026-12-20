@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Uredi poslužitelj</string>
     <string name="app_server_form_name">Naziv</string>
     <string name="app_server_form_address">Adresa poslužitelja</string>
-    <string name="app_server_form_username">Korisničko ime</string>
     <string name="app_server_form_password">Lozinka (nije obavezno)</string>
     <string name="app_server_form_hide_password_description">Sakrij lozinku</string>
     <string name="app_server_form_show_password_description">Prikaži lozinku</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">zadnje korišteno</string>
-    <string name="app_server_form_hint_new">Zalijepite poveznicu za uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktopu ili koristite adresu i lozinku s kojima je pokrenut vaš OpenRho poslužitelj. Korisničko ime obično je opencode.</string>
+    <string name="app_server_form_hint_new">Zalijepi poveznicu za uparivanje iz Postavke → Uparivanje u OpenRho desktopu ili koristi adresu i lozinku s kojima radi vaš OpenRho poslužitelj.</string>
     <string name="app_server_form_hint_edit_paired">Promjene se spremaju nakon povezivanja s ovim poslužiteljem. Poslužitelj je uparen, pa je njegova lozinka token sesije; umjesto promjene lozinke skenirajte novi kod za uparivanje.</string>
     <string name="app_server_form_hint_edit">Promjene se spremaju nakon povezivanja s ovim poslužiteljem.</string>
 </resources>

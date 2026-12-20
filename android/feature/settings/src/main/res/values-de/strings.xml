@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Deine Zwischenablage enthält keinen Kopplungslink. Kopiere ihn in OpenRho Desktop unter Einstellungen → Kopplung und versuche es dann erneut.</string>
     <string name="settings_pairing_point_camera">Richte die Kamera auf den QR-Code</string>
     <string name="settings_pairing_paste_link">Kopplungslink einfügen</string>
-    <string name="settings_pairing_computer_hint">Öffne auf deinem Server in OpenRho Desktop Einstellungen → Kopplung, oder führe rho pair im Terminal aus.</string>
+    <string name="settings_pairing_computer_hint">Öffne auf deinem Server in OpenRho Desktop „Einstellungen → Kopplung“, oder führe rho pair im Terminal aus.</string>
 </resources>

@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">クリップボードにペアリングリンクがありません。OpenRhoデスクトップの「設定 → ペアリング」でリンクをコピーしてから、もう一度試してください。</string>
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
-    <string name="settings_pairing_computer_hint">あなたのサーバーで、OpenRhoデスクトップの「設定 → ペアリング」を開くか、ターミナルで rho pair を実行してください。</string>
+    <string name="settings_pairing_computer_hint">あなたのサーバー上で、OpenRhoデスクトップの「設定 → ペアリング」を開くか、ターミナルでrho pairを実行してください。</string>
 </resources>

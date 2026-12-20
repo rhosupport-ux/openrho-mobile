@@ -63,8 +63,8 @@
     <string name="server_run_error_tool_execution">Orodje ni uspelo, izvajanje se je ustavilo</string>
     <string name="server_run_error_free_limit">Porabili ste današnja brezplačna sporočila.</string>
     <string name="server_run_error_free_limit_reset">Porabili ste današnja brezplačna sporočila. Ponastavijo se ob %1$s.</string>
-    <string name="server_run_error_go_limit">Dosegli ste omejitev uporabe za OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Dosegli ste omejitev uporabe za OpenCode Go. Ponastavi se ob %1$s.</string>
+    <string name="server_run_error_go_limit">Dosegli ste omejitev uporabe.</string>
+    <string name="server_run_error_go_limit_reset">Dosegli ste omejitev uporabe. Ponastavi se ob %1$s.</string>
     <string name="server_run_error_budget_limit">Dosežen je proračun delovnega prostora · plačljivi modeli so začasno ustavljeni do ponastavitve · brezplačni modeli še vedno delujejo</string>
     <string name="server_run_error_budget_limit_reset">Dosežen je proračun delovnega prostora · plačljivi modeli so začasno ustavljeni do %1$s · brezplačni modeli še vedno delujejo</string>
     <string name="server_run_error_model_budget_limit">Dosežen je proračun modela · ta model je začasno ustavljen do ponastavitve</string>

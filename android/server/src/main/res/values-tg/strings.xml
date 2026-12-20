@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Абзор ноком шуд ва иҷро қатъ гардид</string>
     <string name="server_run_error_free_limit">Шумо паёмҳои ройгони имрӯзаро истифода бурдед.</string>
     <string name="server_run_error_free_limit_reset">Шумо паёмҳои ройгони имрӯзаро истифода бурдед. Онҳо дар %1$s аз нав барқарор мешаванд.</string>
-    <string name="server_run_error_go_limit">Шумо ба ҳадди истифодаи OpenCode Go расидед.</string>
-    <string name="server_run_error_go_limit_reset">Шумо ба ҳадди истифодаи OpenCode Go расидед. Он дар %1$s аз нав барқарор мешавад.</string>
+    <string name="server_run_error_go_limit">Шумо ба ҳадди истифодаи худ расидед.</string>
+    <string name="server_run_error_go_limit_reset">Шумо ба ҳадди истифодаи худ расидед. Он дар %1$s аз нав оғоз мешавад.</string>
     <string name="server_run_error_budget_limit">Ба ҳадди буҷаи фазои корӣ расид · моделҳои пулакӣ то аз нав барқарор шудан таваққуф шудаанд · моделҳои ройгон ҳоло ҳам кор мекунанд</string>
     <string name="server_run_error_budget_limit_reset">Ба ҳадди буҷаи фазои корӣ расид · моделҳои пулакӣ то %1$s таваққуф шудаанд · моделҳои ройгон ҳоло ҳам кор мекунанд</string>
     <string name="server_run_error_model_budget_limit">Ба ҳадди буҷаи модел расид · ин модел то аз нав барқарор шудан таваққуф шудааст</string>

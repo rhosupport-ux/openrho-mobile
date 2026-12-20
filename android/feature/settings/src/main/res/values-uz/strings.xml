@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Klipboardingizda ulash havolasi yo‘q. Uni OpenRho desktop ilovasining Sozlamalar → Juftlash bo‘limidan nusxalang va qayta urinib ko‘ring.</string>
     <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
     <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
-    <string name="settings_pairing_computer_hint">Serveringizda OpenRho desktop ilovasida Sozlamalar → Juftlash bo\'limini oching yoki terminalda rho pair buyrug\'ini bajaring.</string>
+    <string name="settings_pairing_computer_hint">Serveringizdagi OpenRho desktop ilovasida Sozlamalar → Juftlanmoqda bo\'limini oching yoki terminalda rho pair buyrug\'ini ishga tushiring.</string>
 </resources>

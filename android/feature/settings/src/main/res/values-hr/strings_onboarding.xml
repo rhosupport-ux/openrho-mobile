@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">Lozinka (nije obavezno)</string>
     <string name="settings_resonance_hide_password">Sakrij lozinku</string>
     <string name="settings_resonance_show_password">Prikaži lozinku</string>
-    <string name="settings_resonance_password_hint">Koristi lozinku zadanu prilikom postavljanja svog OpenRho poslužitelja.</string>
+    <string name="settings_resonance_password_hint">Koristite lozinku kojom je postavljen vaš OpenRho poslužitelj. Da je vidite, pokrenite rho service get password na tom računalu.</string>
     <string name="settings_resonance_address_problem">Unesite valjanu HTTP ili HTTPS adresu poslužitelja.</string>
     <string name="settings_resonance_no_link_prompt">Nemate poveznicu za uparivanje?</string>
     <string name="settings_resonance_enter_address">Unesi adresu poslužitelja</string>
     <string name="settings_resonance_have_link_prompt">Imate poveznicu za uparivanje?</string>
     <string name="settings_resonance_use_link">Koristi poveznicu za uparivanje</string>
-    <string name="settings_resonance_username_header">Korisničko ime</string>
     <string name="settings_resonance_headers_header">Zaglavlja</string>
     <string name="settings_resonance_header_name">Naziv</string>
     <string name="settings_resonance_header_name_description">Naziv zaglavlja %1$d</string>

@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Редактировать сервер</string>
     <string name="app_server_form_name">Имя</string>
     <string name="app_server_form_address">URL сервера</string>
-    <string name="app_server_form_username">Имя пользователя</string>
     <string name="app_server_form_password">Пароль (необязательно)</string>
     <string name="app_server_form_hide_password_description">Скрыть пароль</string>
     <string name="app_server_form_show_password_description">Показать пароль</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последнее использование</string>
-    <string name="app_server_form_hint_new">Вставьте ссылку сопряжения из «Настройки → Сопряжение» в OpenRho desktop или используйте адрес и пароль, с которыми запущен ваш сервер OpenRho. Имя пользователя — обычно opencode.</string>
+    <string name="app_server_form_hint_new">Вставьте ссылку сопряжения из раздела «Настройки → Сопряжение» в десктопной версии OpenRho или используйте адрес и пароль, с которыми запущен ваш сервер OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Изменения сохранятся после подключения к серверу. Этот сервер добавлен через сопряжение, поэтому его пароль — токен сессии. Не меняйте его, а отсканируйте новый код сопряжения.</string>
     <string name="app_server_form_hint_edit">Изменения сохранятся после подключения к серверу.</string>
 </resources>

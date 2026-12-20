@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">Алат није успео, па је извршавање заустављено</string>
     <string name="server_run_error_free_limit">Искористили сте данашње бесплатне поруке.</string>
     <string name="server_run_error_free_limit_reset">Искористили сте данашње бесплатне поруке. Ресетују се у %1$s.</string>
-    <string name="server_run_error_go_limit">Достигли сте ограничење потрошње за OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Достигли сте ограничење потрошње за OpenCode Go. Ресетује се у %1$s.</string>
+    <string name="server_run_error_go_limit">Достигли сте ограничење употребе.</string>
+    <string name="server_run_error_go_limit_reset">Достигли сте ограничење употребе. Обнавља се у %1$s.</string>
     <string name="server_run_error_budget_limit">Достигнут је буџет радног простора · плаћени модели су паузирани до ресетовања · бесплатни модели и даље раде</string>
     <string name="server_run_error_budget_limit_reset">Достигнут је буџет радног простора · плаћени модели су паузирани до %1$s · бесплатни модели и даље раде</string>
     <string name="server_run_error_model_budget_limit">Достигнут је буџет модела · овај модел је паузиран до ресетовања</string>

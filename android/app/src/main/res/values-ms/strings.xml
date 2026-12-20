@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Edit pelayan</string>
     <string name="app_server_form_name">Nama</string>
     <string name="app_server_form_address">Alamat pelayan</string>
-    <string name="app_server_form_username">Nama pengguna</string>
     <string name="app_server_form_password">Kata laluan (pilihan)</string>
     <string name="app_server_form_hide_password_description">Sembunyi kata laluan</string>
     <string name="app_server_form_show_password_description">Tunjukkan kata laluan</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">kali terakhir digunakan</string>
-    <string name="app_server_form_hint_new">Tampal pautan pasangan daripada Tetapan → Memasangkan dalam OpenRho desktop, atau gunakan alamat dan kata laluan yang digunakan oleh pelayan OpenRho anda. Nama pengguna biasanya ialah opencode.</string>
+    <string name="app_server_form_hint_new">Tampal pautan pasangan daripada Tetapan → Memasangkan dalam OpenRho desktop, atau gunakan alamat dan kata laluan yang digunakan oleh pelayan OpenRho anda.</string>
     <string name="app_server_form_hint_edit_paired">Perubahan disimpan setelah pelayan ini disambungkan. Pelayan ini telah dipasangkan, jadi kata laluannya ialah token sesi; imbas kod pemasangan baharu dan bukannya menukarnya.</string>
     <string name="app_server_form_hint_edit">Perubahan disimpan setelah pelayan ini disambungkan.</string>
 </resources>

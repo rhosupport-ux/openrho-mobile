@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">클립보드에 페어링 링크가 없어요. OpenRho 데스크톱의 설정 → 페어링에서 링크를 복사한 다음 다시 시도하세요.</string>
     <string name="settings_pairing_point_camera">카메라로 QR 코드를 비추세요</string>
     <string name="settings_pairing_paste_link">페어링 링크 붙여넣기</string>
-    <string name="settings_pairing_computer_hint">내 서버에서 OpenRho 데스크톱의 설정 → 페어링을 열거나, 터미널에서 rho pair를 실행하세요.</string>
+    <string name="settings_pairing_computer_hint">내 서버의 OpenRho 데스크톱에서 설정 → 페어링을 열거나, 터미널에서 rho pair를 실행하세요.</string>
 </resources>

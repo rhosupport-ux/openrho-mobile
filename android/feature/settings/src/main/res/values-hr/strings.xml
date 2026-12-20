@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Međuspremnik ne sadrži poveznicu za uparivanje. Kopiraj je iz odjeljka Postavke → Uparivanje u aplikaciji OpenRho za desktop, a zatim pokušaj ponovno.</string>
     <string name="settings_pairing_point_camera">Usmjerite kameru prema QR kodu</string>
     <string name="settings_pairing_paste_link">Zalijepi vezu za uparivanje</string>
-    <string name="settings_pairing_computer_hint">Na vašem poslužitelju otvorite Postavke → Uparivanje u OpenRho Desktopu ili pokrenite rho pair u terminalu.</string>
+    <string name="settings_pairing_computer_hint">Na vašem poslužitelju otvorite Postavke → Uparivanje u OpenRho desktopu ili pokrenite rho pair u terminalu.</string>
 </resources>

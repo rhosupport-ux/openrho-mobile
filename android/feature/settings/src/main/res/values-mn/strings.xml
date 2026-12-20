@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Таны клипбордод хослуулах холбоос алга байна. OpenRho десктопын Тохиргоо → Хослуулж байна хэсгээс хуулаад, дахин оролдоорой.</string>
     <string name="settings_pairing_point_camera">Камераа QR код руу чиглүүлнэ үү</string>
     <string name="settings_pairing_paste_link">Хослуулах холбоосыг буулгах</string>
-    <string name="settings_pairing_computer_hint">Сервер дээрээ OpenRho десктоп апп дотор Тохиргоо → Хослуулахыг нээ, эсвэл терминал дээр rho pair ажиллуулна уу.</string>
+    <string name="settings_pairing_computer_hint">Таны сервер дээр OpenRho десктопын Тохиргоо → Хослуулж байна цэсийг нээх, эсвэл терминал дээр rho pair ажиллуулна уу.</string>
 </resources>

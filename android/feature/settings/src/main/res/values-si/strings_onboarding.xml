@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">මුරපදය (විකල්ප)</string>
     <string name="settings_resonance_hide_password">මුරපදය සඟවන්න</string>
     <string name="settings_resonance_show_password">මුරපදය පෙන්වන්න</string>
-    <string name="settings_resonance_password_hint">ඔබේ OpenRho සේවාදායකය සකසා ඇති මුරපදය භාවිත කරන්න.</string>
+    <string name="settings_resonance_password_hint">ඔබේ OpenRho සේවාදායකය සැකසුණු මුරපදය භාවිත කරන්න. එය දැකගැනීමට, එම පරිගණකයේ rho service get password ධාවනය කරන්න.</string>
     <string name="settings_resonance_address_problem">වලංගු HTTP හෝ HTTPS සේවාදායක ලිපිනයක් ඇතුළත් කරන්න.</string>
     <string name="settings_resonance_no_link_prompt">යුගල කිරීමේ සබැඳියක් නැද්ද?</string>
     <string name="settings_resonance_enter_address">සේවාදායක ලිපිනයක් ඇතුළත් කරන්න</string>
     <string name="settings_resonance_have_link_prompt">යුගල කිරීමේ සබැඳියක් තිබේද?</string>
     <string name="settings_resonance_use_link">යුගල කිරීමේ සබැඳිය භාවිතා කරන්න</string>
-    <string name="settings_resonance_username_header">පරිශීලක නම</string>
     <string name="settings_resonance_headers_header">ශීර්ෂ</string>
     <string name="settings_resonance_header_name">නම</string>
     <string name="settings_resonance_header_name_description">%1$d වන ශීර්ෂයේ නම</string>

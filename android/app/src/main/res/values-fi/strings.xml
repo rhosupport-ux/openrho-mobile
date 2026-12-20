@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Muokkaa palvelinta</string>
     <string name="app_server_form_name">Nimi</string>
     <string name="app_server_form_address">Palvelimen osoite</string>
-    <string name="app_server_form_username">Käyttäjätunnus</string>
     <string name="app_server_form_password">Salasana (valinnainen)</string>
     <string name="app_server_form_hide_password_description">Piilota salasana</string>
     <string name="app_server_form_show_password_description">Näytä salasana</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">viimeksi käytetty</string>
-    <string name="app_server_form_hint_new">Liitä pariliitoslinkki OpenRho-työpöytäsovelluksen kohdasta Asetukset → Laiteparin muodostus tai käytä OpenRho-palvelimesi käyttämää osoitetta ja salasanaa. Käyttäjätunnus on yleensä opencode.</string>
+    <string name="app_server_form_hint_new">Liitä pariliitoslinkki OpenRho-työpöytäsovelluksen Asetukset → Muodostetaan laiteparia -kohdasta tai käytä osoitetta ja salasanaa, joilla OpenRho-palvelimesi toimii.</string>
     <string name="app_server_form_hint_edit_paired">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu. Palvelimeen on muodostettu laitepari, joten sen salasana on istuntotunniste. Skannaa uusi pariliitoskoodi salasanan muuttamisen sijaan.</string>
     <string name="app_server_form_hint_edit">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu.</string>
 </resources>

@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Gural şowsuz boldy we iş togtady</string>
     <string name="server_run_error_free_limit">Bu günki mugt habarlaryňyzy ulanyp gutardyňyz.</string>
     <string name="server_run_error_free_limit_reset">Bu günki mugt habarlaryňyzy ulanyp gutardyňyz. Täzelenýän wagty: %1$s.</string>
-    <string name="server_run_error_go_limit">OpenCode Go ulanyş çägiňize ýetdiňiz.</string>
-    <string name="server_run_error_go_limit_reset">OpenCode Go ulanyş çägiňize ýetdiňiz. Täzelenýän wagty: %1$s.</string>
+    <string name="server_run_error_go_limit">Ulanyş çägiňize ýetdiňiz.</string>
+    <string name="server_run_error_go_limit_reset">Ulanyş çägiňize ýetdiňiz. Ol %1$s-da ýeniden başlaýar.</string>
     <string name="server_run_error_budget_limit">Workspace býudjetine ýetildi · tölegli modeller täzelenýänçä sägindirildi · mugt modeller henizem işleýär</string>
     <string name="server_run_error_budget_limit_reset">Workspace býudjetine ýetildi · tölegli modeller täzelenýänçä (%1$s) sägindirildi · mugt modeller henizem işleýär</string>
     <string name="server_run_error_model_budget_limit">Model býudjetine ýetildi · bu model täzelenýänçä sägindirildi</string>

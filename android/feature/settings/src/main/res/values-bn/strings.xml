@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">আপনার ক্লিপবোর্ডে পেয়ারিং লিঙ্ক নেই। OpenRho ডেস্কটপের সেটিংস → পেয়ারিং থেকে এটি কপি করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="settings_pairing_point_camera">ক্যামেরা QR কোডের দিকে ধরুন</string>
     <string name="settings_pairing_paste_link">পেয়ারিং লিঙ্ক পেস্ট করুন</string>
-    <string name="settings_pairing_computer_hint">আপনার সার্ভারে, OpenRho ডেস্কটপে সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে rho pair চালান।</string>
+    <string name="settings_pairing_computer_hint">আপনার সার্ভারে OpenRho ডেস্কটপে সেটিংস → পেয়ারিং খুলুন, অথবা টার্মিনালে rho pair চালান।</string>
 </resources>

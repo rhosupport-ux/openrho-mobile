@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">Un instrument a eșuat și execuția s-a oprit</string>
     <string name="server_run_error_free_limit">Ai folosit mesajele gratuite de astăzi.</string>
     <string name="server_run_error_free_limit_reset">Ai folosit mesajele gratuite de astăzi. Se resetează la %1$s.</string>
-    <string name="server_run_error_go_limit">Ai atins limita de utilizare OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Ai atins limita de utilizare OpenCode Go. Se resetează la %1$s.</string>
+    <string name="server_run_error_go_limit">Ai atins limita de utilizare.</string>
+    <string name="server_run_error_go_limit_reset">Ai atins limita de utilizare. Se resetează la %1$s.</string>
     <string name="server_run_error_budget_limit">Bugetul spațiului de lucru a fost atins · modelele cu plată sunt în pauză până la resetare · modelele gratuite încă funcționează</string>
     <string name="server_run_error_budget_limit_reset">Bugetul spațiului de lucru a fost atins · modelele cu plată sunt în pauză până la %1$s · modelele gratuite încă funcționează</string>
     <string name="server_run_error_model_budget_limit">Bugetul modelului a fost atins · acest model este în pauză până la resetare</string>

@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">Alat nije uspio pa je izvršavanje zaustavljeno</string>
     <string name="server_run_error_free_limit">Današnje besplatne poruke su iskorištene.</string>
     <string name="server_run_error_free_limit_reset">Današnje besplatne poruke su iskorištene. Resetuju se u %1$s.</string>
-    <string name="server_run_error_go_limit">Dostignut je tvoj limit korištenja za OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Dostignut je tvoj limit korištenja za OpenCode Go. Resetuje se u %1$s.</string>
+    <string name="server_run_error_go_limit">Dostigao si limit korištenja.</string>
+    <string name="server_run_error_go_limit_reset">Dostigao si limit korištenja. Resetuje se u %1$s.</string>
     <string name="server_run_error_budget_limit">Budžet radnog prostora je dostignut · plaćeni modeli su pauzirani dok se ne resetuje · besplatni modeli i dalje rade</string>
     <string name="server_run_error_budget_limit_reset">Budžet radnog prostora je dostignut · plaćeni modeli su pauzirani do %1$s · besplatni modeli i dalje rade</string>
     <string name="server_run_error_model_budget_limit">Budžet modela je dostignut · ovaj model je pauziran dok se ne resetuje</string>

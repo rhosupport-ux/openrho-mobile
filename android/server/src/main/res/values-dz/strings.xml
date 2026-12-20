@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">ལག་ཆ་ཅིག་མཐར་མ་འཁྱོལཝ་ལས་ལཱ་བཀག་ཡོདཔ།</string>
     <string name="server_run_error_free_limit">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ཡོདཔ་ཨིན།</string>
     <string name="server_run_error_free_limit_reset">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ཡོདཔ་ཨིན། དེ་ཚུ་ %1$s ལུ་སླར་སྒྲིག་འབདཝ་ཨིན།</string>
-    <string name="server_run_error_go_limit">ཁྱོད་ཀྱི་ OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ་ཨིན།</string>
-    <string name="server_run_error_go_limit_reset">ཁྱོད་ཀྱི་ OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ་ཨིན། དེ་ %1$s ལུ་སླར་སྒྲིག་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_go_limit">ཁྱོད་ཀྱི་ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ།</string>
+    <string name="server_run_error_go_limit_reset">ཁྱོད་ཀྱི་ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ། དེ་ %1$s ལུ་ཡང་བསྐྱར་འགོ་འདོན་འདུག</string>
     <string name="server_run_error_budget_limit">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · གླ་ཆ་ཅན་གྱི་དཔེ་ཚད་ཚུ་སླར་སྒྲིག་མ་འབད་ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ · རིན་མེད་དཔེ་ཚད་ཚུ་ད་ལྟོ་ཡང་ལཱ་འབདཝ་ཨིན།</string>
     <string name="server_run_error_budget_limit_reset">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · གླ་ཆ་ཅན་གྱི་དཔེ་ཚད་ཚུ་ %1$s ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ · རིན་མེད་དཔེ་ཚད་ཚུ་ད་ལྟོ་ཡང་ལཱ་འབདཝ་ཨིན།</string>
     <string name="server_run_error_model_budget_limit">དཔེ་ཚད་ཀྱི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · དཔེ་ཚད་འདི་སླར་སྒྲིག་མ་འབད་ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ་ཨིན།</string>

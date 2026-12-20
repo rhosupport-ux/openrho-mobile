@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">L’échec d’un outil a arrêté l’exécution</string>
     <string name="server_run_error_free_limit">Vous avez utilisé vos messages gratuits du jour.</string>
     <string name="server_run_error_free_limit_reset">Vous avez utilisé vos messages gratuits du jour. Réinitialisation à %1$s.</string>
-    <string name="server_run_error_go_limit">Vous avez atteint votre limite d’utilisation OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Vous avez atteint votre limite d’utilisation OpenCode Go. Réinitialisation à %1$s.</string>
+    <string name="server_run_error_go_limit">Vous avez atteint votre limite d’utilisation.</string>
+    <string name="server_run_error_go_limit_reset">Vous avez atteint votre limite d’utilisation. Elle se réinitialise à %1$s.</string>
     <string name="server_run_error_budget_limit">Budget de l’espace de travail atteint · modèles payants en pause jusqu’à la réinitialisation · les modèles gratuits fonctionnent toujours</string>
     <string name="server_run_error_budget_limit_reset">Budget de l’espace de travail atteint · modèles payants en pause jusqu’à %1$s · les modèles gratuits fonctionnent toujours</string>
     <string name="server_run_error_model_budget_limit">Budget du modèle atteint · ce modèle est en pause jusqu’à la réinitialisation</string>

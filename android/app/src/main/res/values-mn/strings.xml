@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Сервер засах</string>
     <string name="app_server_form_name">Нэр</string>
     <string name="app_server_form_address">Серверийн хаяг</string>
-    <string name="app_server_form_username">Хэрэглэгчийн нэр</string>
     <string name="app_server_form_password">Нууц үг (заавал биш)</string>
     <string name="app_server_form_hide_password_description">Нууц үгийг нуух</string>
     <string name="app_server_form_show_password_description">Нууц үгийг үзүүлэх</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">сүүлд ашигласан</string>
-    <string name="app_server_form_hint_new">OpenRho десктоп аппын Тохиргоо → Хослуулах хэсгээс хослуулах холбоосыг буулгах эсвэл OpenRho серверээ ажиллуулахдаа ашигладаг хаяг, нууц үгийг ашиглана уу. Хэрэглэгчийн нэр ихэвчлэн opencode байдаг.</string>
+    <string name="app_server_form_hint_new">OpenRho десктопын Тохиргоо → Хослуулах хэсгээс хослуулах холбоосыг буулгах, эсвэл OpenRho серверээ ажиллуулахад ашигладаг хаяг, нууц үгийг ашиглана уу.</string>
     <string name="app_server_form_hint_edit_paired">Энэ серверт холбогдоход өөрчлөлтүүд хадгалагдана. Энэ серверийг хослуулсан тул нууц үг нь сессийн токен юм. Үүнийг солихын оронд шинэ хослуулах код сканнердана уу.</string>
     <string name="app_server_form_hint_edit">Энэ серверт холбогдоход өөрчлөлтүүд хадгалагдана.</string>
 </resources>

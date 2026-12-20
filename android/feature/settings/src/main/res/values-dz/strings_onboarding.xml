@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">ཆོག་ཡིག་</string>
     <string name="settings_resonance_hide_password">ཆོག་ཡིག་སྦ་བཞག</string>
     <string name="settings_resonance_show_password">ཆོག་ཡིག་སྟོན།</string>
-    <string name="settings_resonance_password_hint">ཁྱོད་ཀྱི་ OpenRho སར་བར་གཞི་སྒྲིག་འབད་སྐབས་བཙུགས་པའི་ཆོག་ཡིག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_resonance_password_hint">ཁྱོད་ཀྱི་ OpenRho སར་བར་གཞི་སྒྲིག་འབད་སྐབས་ཀྱི་ཆོག་ཡིག་དེ་ལག་ལེན་འཐབ། དེ་སྟོན་ནིའི་དོན་ལུ་ ཀོམ་པིའུ་ཊར་དེ་གུ་ rho service get password གཡོག་བཀོལ།</string>
     <string name="settings_resonance_address_problem">ནུས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS སར་བར་ཁ་བྱང་བཙུགས།</string>
     <string name="settings_resonance_no_link_prompt">ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད་ག?</string>
     <string name="settings_resonance_enter_address">སར་བར་ཁ་བྱང་བཙུགས།</string>
     <string name="settings_resonance_have_link_prompt">ཆ་སྒྲིག་འབྲེལ་མཐུད་ཡོད་ག?</string>
     <string name="settings_resonance_use_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་ལག་ལེན་འཐབ།</string>
-    <string name="settings_resonance_username_header">ལག་ལེན་པའི་མིང་།</string>
     <string name="settings_resonance_headers_header">མགོ་ཡིག་ཚུ།</string>
     <string name="settings_resonance_header_name">མིང་།</string>
     <string name="settings_resonance_header_name_description">མགོ་ཡིག་ %1$d གི་མིང་།</string>

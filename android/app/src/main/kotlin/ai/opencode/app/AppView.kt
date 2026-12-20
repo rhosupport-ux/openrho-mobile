@@ -275,10 +275,6 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
                 edited()
             },
             onNameChange = { store.send(AppFeature.Action.ServerNameChanged(it)) },
-            onUsernameChange = {
-                store.send(AppFeature.Action.UsernameChanged(it))
-                edited()
-            },
             onPasswordChange = {
                 store.send(AppFeature.Action.PasswordChanged(it))
                 edited()
@@ -735,15 +731,7 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                 modifier = Modifier.fillMaxWidth(),
             )
-            OpenCodeTextField(
-                value = state.username,
-                onValueChange = { store.send(AppFeature.Action.UsernameChanged(it)) },
-                label = stringResource(R.string.app_server_form_username),
-                placeholder = "opencode",
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
-                modifier = Modifier.fillMaxWidth(),
-            )
+            // No username field: rho serve accepts only its fixed username, which the app sends for you.
             // A new field each time the password is shown or hidden: Compose keeps a field's first
             // password flag (foundation 1.12's `CoreTextFieldSemanticsModifierNode` never stores a
             // new one), so TalkBack would read a shown password as hidden. Input focus carries over

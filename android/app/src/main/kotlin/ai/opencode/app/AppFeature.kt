@@ -735,7 +735,9 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         var next = state
         // Opened over Home from the drawer: a failure offers the way back.
         state.homeServer?.let { next = next.copy(returnServer = it) }
-        next = next.copy(serverURL = withDefaultScheme(state.serverURL.trim()))
+        // rho serve accepts only its fixed username and the form has no field for it, so a server saved
+        // with another one is mended here when it's edited.
+        next = next.copy(serverURL = withDefaultScheme(state.serverURL.trim()), username = "opencode")
         val original = next.editingSavedServer
         // A changed address replaces the old one; stale pairing alternates must not silently
         // reconnect to the address the user just edited.

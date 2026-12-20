@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Редактиране на сървъра</string>
     <string name="app_server_form_name">Име</string>
     <string name="app_server_form_address">Адрес на сървъра</string>
-    <string name="app_server_form_username">Потребителско име</string>
     <string name="app_server_form_password">Парола (по избор)</string>
     <string name="app_server_form_hide_password_description">Скриване на паролата</string>
     <string name="app_server_form_show_password_description">Показване на паролата</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последно използван</string>
-    <string name="app_server_form_hint_new">Поставете връзката за сдвояване от Настройки → Сдвояване в десктоп приложението OpenRho или използвайте адреса и паролата, с които работи вашият сървър OpenRho. Потребителското име обикновено е opencode.</string>
+    <string name="app_server_form_hint_new">Поставете връзката за сдвояване от Настройки → Сдвояване в OpenRho за десктоп или използвайте адреса и паролата, с които работи вашият OpenRho сървър.</string>
     <string name="app_server_form_hint_edit_paired">Промените се запазват при свързване със сървъра. Този сървър е сдвоен, затова паролата му е токен за сесията. Вместо да я променяте, сканирайте нов код за сдвояване.</string>
     <string name="app_server_form_hint_edit">Промените се запазват при свързване със сървъра.</string>
 </resources>

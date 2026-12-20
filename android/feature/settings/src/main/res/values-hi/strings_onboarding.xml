@@ -55,13 +55,12 @@
     <string name="settings_resonance_password_header">पासवर्ड (वैकल्पिक)</string>
     <string name="settings_resonance_hide_password">पासवर्ड छिपाएँ</string>
     <string name="settings_resonance_show_password">पासवर्ड दिखाएँ</string>
-    <string name="settings_resonance_password_hint">वही पासवर्ड उपयोग करें जो आपने OpenRho सर्वर सेट अप करते समय रखा था।</string>
+    <string name="settings_resonance_password_hint">अपने OpenRho सर्वर का वही पासवर्ड उपयोग करें जिससे वह सेट अप किया गया था। इसे देखने के लिए उस कंप्यूटर पर rho service get password चलाएँ।</string>
     <string name="settings_resonance_address_problem">मान्य HTTP या HTTPS सर्वर पता दर्ज करें।</string>
     <string name="settings_resonance_no_link_prompt">पेयरिंग लिंक नहीं है?</string>
     <string name="settings_resonance_enter_address">सर्वर का पता दर्ज करें</string>
     <string name="settings_resonance_have_link_prompt">पेयरिंग लिंक है?</string>
     <string name="settings_resonance_use_link">पेयरिंग लिंक का उपयोग करें</string>
-    <string name="settings_resonance_username_header">उपयोगकर्ता नाम</string>
     <string name="settings_resonance_headers_header">हेडर</string>
     <string name="settings_resonance_header_name">नाम</string>
     <string name="settings_resonance_header_name_description">हेडर %1$d का नाम</string>

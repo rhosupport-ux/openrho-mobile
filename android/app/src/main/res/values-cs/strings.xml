@@ -38,7 +38,6 @@
     <string name="app_server_form_edit_title">Upravit server</string>
     <string name="app_server_form_name">Název</string>
     <string name="app_server_form_address">Adresa serveru</string>
-    <string name="app_server_form_username">Uživatelské jméno</string>
     <string name="app_server_form_password">Heslo (volitelné)</string>
     <string name="app_server_form_hide_password_description">Skrýt heslo</string>
     <string name="app_server_form_show_password_description">Zobrazit heslo</string>
@@ -124,7 +123,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">naposledy použitý</string>
-    <string name="app_server_form_hint_new">Vložte párovací odkaz z Nastavení → Párování v desktopové aplikaci OpenRho, nebo použijte adresu a heslo, se kterými váš server OpenRho běží. Uživatelské jméno je obvykle opencode.</string>
+    <string name="app_server_form_hint_new">Vložte párovací odkaz z Nastavení → Párování v desktopové aplikaci OpenRho, nebo použijte adresu a heslo, se kterými váš OpenRho server běží.</string>
     <string name="app_server_form_hint_edit_paired">Změny se uloží po připojení k serveru. Tento server byl spárován, takže jeho heslo je token relace. Místo změny hesla naskenujte nový párovací kód.</string>
     <string name="app_server_form_hint_edit">Změny se uloží po připojení k serveru.</string>
 </resources>

@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Ein Tool ist fehlgeschlagen und der Lauf wurde gestoppt</string>
     <string name="server_run_error_free_limit">Du hast deine kostenlosen Nachrichten für heute aufgebraucht.</string>
     <string name="server_run_error_free_limit_reset">Du hast deine kostenlosen Nachrichten für heute aufgebraucht. Sie werden um %1$s zurückgesetzt.</string>
-    <string name="server_run_error_go_limit">Du hast dein Nutzungslimit für OpenCode Go erreicht.</string>
-    <string name="server_run_error_go_limit_reset">Du hast dein Nutzungslimit für OpenCode Go erreicht. Es wird um %1$s zurückgesetzt.</string>
+    <string name="server_run_error_go_limit">Du hast dein Nutzungslimit erreicht.</string>
+    <string name="server_run_error_go_limit_reset">Du hast dein Nutzungslimit erreicht. Es wird um %1$s zurückgesetzt.</string>
     <string name="server_run_error_budget_limit">Arbeitsbereichsbudget erreicht · kostenpflichtige Modelle bis zur Zurücksetzung pausiert · kostenlose Modelle funktionieren weiterhin</string>
     <string name="server_run_error_budget_limit_reset">Arbeitsbereichsbudget erreicht · kostenpflichtige Modelle bis %1$s pausiert · kostenlose Modelle funktionieren weiterhin</string>
     <string name="server_run_error_model_budget_limit">Modellbudget erreicht · dieses Modell ist bis zur Zurücksetzung pausiert</string>
