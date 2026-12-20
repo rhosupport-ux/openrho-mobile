@@ -757,6 +757,9 @@ struct AppFeature {
         // Opened over Home from the drawer: a failure offers the way back.
         if let current = state.home?.server { state.returnServer = current }
         state.serverURL = Self.withDefaultScheme(state.serverURL.trimmingCharacters(in: .whitespacesAndNewlines))
+        // rho serve accepts only its fixed username and the form has no field for it, so a server saved
+        // with another one is mended here when it's edited.
+        state.username = "opencode"
         if let original = state.editingSavedServer, state.serverURL != original.url {
           // A changed address replaces the old one; stale pairing alternates
           // and reported hostname must not stick to a different server.

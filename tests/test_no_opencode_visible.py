@@ -1,8 +1,8 @@
 """No user-visible text says OpenCode: the app is OpenRho and its commands are rho.
 
 Reads the shipped sources on both platforms: every Android string resource in every language (any spelling), every manifest label, and
-every Kotlin and Swift string literal that names OpenCode as a word or gives an `opencode` command, and any field that
-shows "opencode" as its placeholder. Code identifiers (OpenCodeClient, ai.opencode.*, OpenCode/ paths, X-OpenCode-* headers) are not
+every Kotlin and Swift string literal that names OpenCode as a word or gives an `opencode` command, any field that
+shows "opencode" as its placeholder, and any spelling handed straight to a view (Text, Label, a title...). Code identifiers (OpenCodeClient, ai.opencode.*, OpenCode/ paths, X-OpenCode-* headers) are not
 words and pass. Tests, debug-only source sets and the exceptions in ALLOWED below are left out.
 """
 from pathlib import Path
@@ -18,6 +18,13 @@ WORD = re.compile(r'(?<![\w.@/-])(?:OpenCode|OPENCODE)(?![\w./-])')
 COMMAND = re.compile(r'\bopencode (?:pair|serve|service|web|run|auth)\b|\bopencode://team', re.IGNORECASE)
 # The server's fixed username is a wire value; showing it as a field's placeholder is not.
 PLACEHOLDER = re.compile(r'placeholder\w*\s*[:=(]\s*"opencode"|USERNAME_PLACEHOLDER\s*=\s*"opencode"', re.IGNORECASE)
+# Any spelling, even lowercase, as a word in text handed straight to a view. Lowercase `opencode` elsewhere is
+# usually a wire value (the server's username, a provider id, a URL scheme), so it is checked only here.
+SHOWN = re.compile(
+    r'\b(?:Text|Label|Button|Toggle|Section|navigationTitle|accessibilityLabel|accessibilityHint|accessibilityValue'
+    r'|contentDescription|title|subtitle)\s*[(=:]\s*(?:text\s*=\s*)?"((?:[^"\\\n]|\\.)*)"'
+)
+SHOWN_WORD = re.compile(r'(?<![\w.@/-])opencode(?![\w./-])', re.IGNORECASE)
 
 
 def visible(text):
@@ -93,6 +100,9 @@ def literal_hits():
                 continue
             if PLACEHOLDER.search(line):
                 yield f'{path.relative_to(ROOT)}:{number}: opencode as a placeholder'
+            for match in SHOWN.finditer(line):
+                if SHOWN_WORD.search(match.group(1)) and not visible(match.group(1)) and not allowed(path, line, match.group(1)):
+                    yield f'{path.relative_to(ROOT)}:{number}: shown: "{match.group(1)[:100]}"'
             for match in LITERAL.finditer(line):
                 text = match.group(1)
                 if visible(text) and not allowed(path, line, text):

@@ -1203,15 +1203,17 @@ struct AppFeatureTests {
       $0.headers = [.init(name: "X-Custom", value: "1")]
     }
 
+    // A typed username never reaches the server: rho serve accepts only its own.
     let expectedDraft = OpenCodeServer(
       url: "http://my-mac.local:4096",
-      username: "kit",
+      username: "opencode",
       password: "secret",
       name: "Work Mac",
       headers: [.init(name: "X-Custom", value: "1")]
     )
 
     await store.send(.connectButtonTapped) {
+      $0.username = "opencode"
       $0.manualEntryDraft = expectedDraft
       $0.connection = .connecting
       $0.connectionGeneration = 1
@@ -1227,7 +1229,7 @@ struct AppFeatureTests {
     #expect(store.state.isEditingServer)
     #expect(store.state.serverName == "Work Mac")
     #expect(store.state.serverURL == "http://my-mac.local:4096")
-    #expect(store.state.username == "kit")
+    #expect(store.state.username == "opencode")
     #expect(store.state.password == "secret")
     #expect(store.state.headers == [.init(name: "X-Custom", value: "1")])
     #expect(store.state.errorContext?.friendlyName == "Work Mac")
@@ -1401,8 +1403,9 @@ struct AppFeatureTests {
 
   @Test
   func reconnectingTheSameAddressWithNewCredentialsReplacesTheSavedEntry() async {
-    let old = OpenCodeServer(url: "http://192.168.1.20:4096", username: "opencode", password: "old")
-    let renamed = OpenCodeServer(url: old.url, username: "kit", password: "new")
+    // Saved by an older build under another username; the app now always connects with the fixed one.
+    let old = OpenCodeServer(url: "http://192.168.1.20:4096", username: "kit", password: "old")
+    let renamed = OpenCodeServer(url: old.url, username: "opencode", password: "new")
     let other = OpenCodeServer(url: "http://10.0.0.5:4096", username: "opencode", password: "pw")
     var initialState = AppFeature.State()
     initialState.load(renamed)
@@ -1494,6 +1497,35 @@ struct AppFeatureTests {
     await store.receive(\.healthResponse)
     #expect(store.state.savedServers == [original])
     #expect(store.state.savedServer == original)
+    await store.finish()
+  }
+
+  @Test
+  func editingAServerSavedWithAnotherUsernameConnectsWithTheServersOwn() async {
+    // Older builds had a username field; rho serve accepts only its fixed one, and the field is gone.
+    let original = OpenCodeServer(url: "http://192.168.1.20:4096", username: "kit", password: "secret")
+    let attempted = LockIsolated<[OpenCodeServer]>([])
+    let state = AppFeature.State()
+    state.$savedServer.withLock { $0 = original }
+    state.$savedServers.withLock { $0 = [original] }
+    let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+      $0.openCodeClient.health = { server throws(OpenCodeClientError) in attempted.withValue { $0.append(server) } }
+      $0.openCodeClient.homeSnapshot = { _ throws(OpenCodeClientError) in
+        OpenCodeHomeSnapshot(projects: [], sessions: [], activeSessionIDs: [])
+      }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+
+    await store.send(.editServerTapped(original))
+    await store.send(.connectButtonTapped)
+    await store.receive(\.healthResponse)
+    await store.receive(\.homeResponse)
+
+    var mended = original
+    mended.username = "opencode"
+    #expect(attempted.value.map(\.username) == ["opencode"])
+    #expect(store.state.savedServers == [mended])
+    #expect(store.state.savedServer == mended)
     await store.finish()
   }
 

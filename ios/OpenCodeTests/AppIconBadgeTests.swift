@@ -577,8 +577,9 @@ struct AppIconBadgeTests {
   }
 
   @Test func rePairingForgetsTheOldIdentityEvenWhenItsSessionsFailToLoad() async {
-    let old = OpenCodeServer(url: "http://192.168.1.20:4096", username: "opencode", password: "old")
-    let repaired = OpenCodeServer(url: old.url, username: "kit", password: "new")
+    // Saved by an older build under another username; the app now always connects with the fixed one.
+    let old = OpenCodeServer(url: "http://192.168.1.20:4096", username: "kit", password: "old")
+    let repaired = OpenCodeServer(url: old.url, username: "opencode", password: "new")
     let forgotten = Forgotten()
     var initialState = AppFeature.State()
     initialState.load(repaired)
