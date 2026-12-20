@@ -154,6 +154,9 @@ nonisolated enum VoicePreviewRequest {
     case .xAI:
       url = xaiTTSURL
       body = try JSONEncoder().encode(XAIPayload(text: voice.previewPrompt, voice_id: voice.rawValue))
+    case .rhobear:
+      // RHOBEAR's voices speak through the account's gateway, not a key on this phone: no preview clip here.
+      throw VoicePreviewError.failed
     }
     var request = URLRequest(url: url)
     request.httpMethod = "POST"
