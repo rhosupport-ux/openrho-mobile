@@ -1,0 +1,61 @@
+name: iOS unit tests
+
+# The OpenCode scheme's unit tests (TestPlans/Unit.xctestplan, about 3 minutes)
+# on a simulator, for every PR that touches ios/. No signing: an empty
+# OPENRHO_TEAM builds for the simulator (Project.swift). macOS runners are
+# free on this public repository.
+
+on:
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Pick the newest Xcode 26
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
+      - name: Generate the project and resolve packages
+        run: |
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          ios/scripts/ensure-project.sh
+          xcodebuild -resolvePackageDependencies -project ios/OpenCode.xcodeproj -scheme OpenCode
+
+      - name: Unit tests
+        run: |
+          set -o pipefail
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = [d for runtime, ds in json.load(sys.stdin)["devices"].items() if "iOS" in runtime for d in ds]
+          print(next(d["udid"] for d in reversed(devices) if d["name"].startswith("iPhone")))')
+          xcodebuild test -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" \
+            -resultBundlePath "$RUNNER_TEMP/unit.xcresult" CODE_SIGNING_ALLOWED=NO \
+            | tee "$RUNNER_TEMP/test.log" | grep -E '^\*\*|error:|failed|Test run with' || true
+          grep -q '\*\* TEST SUCCEEDED \*\*' "$RUNNER_TEMP/test.log" || { tail -120 "$RUNNER_TEMP/test.log"; exit 1; }
+
+      - name: Keep the results
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ios-unit-results
+          path: ${{ runner.temp }}/unit.xcresult
+          retention-days: 7

@@ -53,7 +53,8 @@ nonisolated extension OpenCodeClient {
       idempotency: .idempotent,
       label: isServerRead ? (isMachineRead ? "GET " + OpenCodeServer.machineFileReadPath : "GET /api/fs/read") : "GET image",
       reachable: isServerRead ? { @Sendable in await ServerContact.shared.next(from: contact) } : nil,
-      operation: { _ throws(OpenCodeClientError) in
+      // Typed out in full: Xcode 26.6's Debug build can't infer it (it crashes on this call).
+      operation: { (_: Int) async throws(OpenCodeClientError) -> Data in
         let observation = NetworkObservation(
           request: request,
           diagnosticPath: isServerRead ? (isMachineRead ? OpenCodeServer.machineFileReadPath : "/api/fs/read/<redacted>") : "/external/image",

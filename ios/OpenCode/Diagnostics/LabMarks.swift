@@ -187,6 +187,12 @@ struct LabTraceWindow {
   private var window: UIWindow?
   private weak var element: UIView?
 
+  // Spelled out: Xcode 26.6's Swift makes the memberwise one private because of the private properties.
+  init(identifier: String, label: String) {
+    self.identifier = identifier
+    self.label = label
+  }
+
   var value: String? {
     get { element?.accessibilityValue }
     set { element?.accessibilityValue = newValue }
