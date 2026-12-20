@@ -34,7 +34,8 @@ struct RhoVoiceTests {
     $credential.withLock { $0 = RhoVoiceCredential(gateway: gateway, token: token) }
   }
 
-  private func http(_ status: Int, url: URL) -> HTTPURLResponse {
+  // Called from the client's @Sendable transport closures, off the main actor.
+  private nonisolated func http(_ status: Int, url: URL) -> HTTPURLResponse {
     HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!
   }
 
