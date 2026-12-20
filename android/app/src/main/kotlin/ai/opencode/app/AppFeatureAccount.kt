@@ -91,8 +91,10 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             val callback = RhobearAccountClient.callback(action.url) ?: return Reduced(state)
             val pending = flow.pending
             when {
+                // Only the sign-in this phone is waiting on can fail: a stray link (any app can open one) changes nothing.
                 callback is RhobearAccountClient.Callback.Failed ->
-                    Reduced(with(flow.copy(pending = null, isWorking = false, error = returnProblem(callback.reason))))
+                    if (pending == null || pending.handoff != callback.handoff) Reduced(state)
+                    else Reduced(with(flow.copy(pending = null, isWorking = false, error = returnProblem(callback.reason))))
                 callback !is RhobearAccountClient.Callback.Done -> Reduced(state)
                 // A link from another phone or an older try: its secret isn't here, so it can't finish.
                 pending == null || pending.handoff != callback.handoff ->

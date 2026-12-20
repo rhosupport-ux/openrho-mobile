@@ -72,8 +72,9 @@ class RhobearAccountTests {
             RhobearAccountClient.Callback.Done(handoff = "rho_app_hand_openrho.h1", code = "rho_app_code_c1"),
             RhobearAccountClient.callback("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=rho_app_code_c1"),
         )
-        assertEquals(RhobearAccountClient.Callback.Failed("expired"), RhobearAccountClient.callback("openrho://auth/done?handoff=h&error=expired"))
-        assertEquals(RhobearAccountClient.Callback.Failed("not_finished"), RhobearAccountClient.callback("openrho://auth/done?handoff=h"))
+        assertEquals(RhobearAccountClient.Callback.Failed("expired", "h"), RhobearAccountClient.callback("openrho://auth/done?handoff=h&error=expired"))
+        assertEquals(RhobearAccountClient.Callback.Failed("not_finished", "h"), RhobearAccountClient.callback("openrho://auth/done?handoff=h"))
+        assertEquals(RhobearAccountClient.Callback.Failed("expired", null), RhobearAccountClient.callback("openrho://auth/done?error=expired"))
         for (other in listOf("opencode://auth/done?handoff=h&code=c", "openrho://pair?code=c", "https://auth/done?handoff=h&code=c", "not a link")) {
             assertNull(other, RhobearAccountClient.callback(other))
         }

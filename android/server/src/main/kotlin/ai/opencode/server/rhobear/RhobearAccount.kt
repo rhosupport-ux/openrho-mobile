@@ -61,7 +61,8 @@ class RhobearAccountClient(
 
     sealed interface Callback {
         data class Done(val handoff: String, val code: String) : Callback
-        data class Failed(val reason: String) : Callback
+        /** [handoff] says which sign-in failed; only the phone that started that one acts on it. */
+        data class Failed(val reason: String, val handoff: String? = null) : Callback
     }
 
     /** `GET /v1/auth/rhobear/options`: the ways in the cloud offers right now, none until RHOBEAR sign-in is switched on. */
@@ -168,10 +169,10 @@ class RhobearAccountClient(
             if (!link.startsWith("openrho://auth/done")) return null
             val url = ("https://" + link.removePrefix("openrho://")).toHttpUrlOrNull() ?: return null
             if (url.host != "auth" || url.encodedPath != "/done") return null
-            url.queryParameter("error")?.let { return Callback.Failed(it) }
-            val handoff = url.queryParameter("handoff")
+            val handoff = url.queryParameter("handoff")?.ifEmpty { null }
+            url.queryParameter("error")?.let { return Callback.Failed(it, handoff) }
             val code = url.queryParameter("code")
-            return if (handoff.isNullOrEmpty() || code.isNullOrEmpty()) Callback.Failed("not_finished") else Callback.Done(handoff, code)
+            return if (handoff == null || code.isNullOrEmpty()) Callback.Failed("not_finished", handoff) else Callback.Done(handoff, code)
         }
 
         /** Whether [server] came from "Your servers" (a session, not a password), so signing out removes it. */

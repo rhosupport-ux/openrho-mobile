@@ -120,6 +120,19 @@ class AccountSignInTests {
     }
 
     @Test
+    fun aStrayFailureLinkLeavesTheSignInThisPhoneIsWaitingOn() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val pending = AccountFlow.PendingSignIn("h1", "s1", "apple")
+        val store = store(shared.appState().copy(account = AccountFlow(pending = pending)), effects)
+        for (link in listOf("openrho://auth/done?handoff=someone_else&error=expired", "openrho://auth/done?error=not_signed_in")) {
+            store.send(account(AccountAction.BrowserReturned(link)))
+            assertEquals(link, pending, store.state.account.pending)
+            assertNull(link, store.state.account.error)
+        }
+        effects.skipInFlightEffects()
+    }
+
+    @Test
     fun anEmailedLinkWaitsWithoutOpeningABrowser() = runBlocking {
         val emailCloud = WireFixture { Reply.Json(200, """{"handoff":"h2","secret":"s2","method":"email","sent":true}""") }
         try {
