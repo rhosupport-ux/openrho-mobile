@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">ကိရိယာတစ်ခု မအောင်မြင်သဖြင့် လုပ်ဆောင်မှု ရပ်သွားသည်</string>
     <string name="server_run_error_free_limit">ယနေ့အတွက် အခမဲ့ မက်ဆေ့ဂျ်များ သုံးပြီးပါပြီ။</string>
     <string name="server_run_error_free_limit_reset">ယနေ့အတွက် အခမဲ့ မက်ဆေ့ဂျ်များ သုံးပြီးပါပြီ။ %1$s တွင် ပြန်စပါမည်။</string>
-    <string name="server_run_error_go_limit">သင့် OpenCode Go အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပါပြီ။</string>
-    <string name="server_run_error_go_limit_reset">သင့် OpenCode Go အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပါပြီ။ %1$s တွင် ပြန်စပါမည်။</string>
+    <string name="server_run_error_go_limit">သင့် အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပြီ။</string>
+    <string name="server_run_error_go_limit_reset">သင့် အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပြီ။ %1$s တွင် ပြန်စတင်ပါမည်။</string>
     <string name="server_run_error_budget_limit">အလုပ်နေရာ ဘတ်ဂျက် ပြည့်သွားပါပြီ · အခပေး မော်ဒယ်များကို ပြန်စချိန်အထိ ခဏရပ်ထားသည် · အခမဲ့ မော်ဒယ်များ ဆက်သုံးနိုင်သည်</string>
     <string name="server_run_error_budget_limit_reset">အလုပ်နေရာ ဘတ်ဂျက် ပြည့်သွားပါပြီ · အခပေး မော်ဒယ်များကို %1$s အထိ ခဏရပ်ထားသည် · အခမဲ့ မော်ဒယ်များ ဆက်သုံးနိုင်သည်</string>
     <string name="server_run_error_model_budget_limit">မော်ဒယ် ဘတ်ဂျက် ပြည့်သွားပါပြီ · ဤမော်ဒယ်ကို ပြန်စချိန်အထိ ခဏရပ်ထားသည်</string>
@@ -55,11 +55,11 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d စက္ကန့်အကြာတွင် ထပ်မံကြိုးစားမည်</string>
     <string name="server_run_retry_now">%1$s · ထပ်မံကြိုးစားနေသည်</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho ဆာဗာကို မချိတ်ဆက်နိုင်ပါ</string>
     <string name="server_error_folder_gone">ဖိုင်တွဲ မရှိတော့ပါ</string>
-    <string name="server_error_uploads_unsupported">ဒီဆာဗာက ဖိုင်ပူးတွဲခြင်းကို မပံ့ပိုးပါ။ ကွန်ပျူတာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
-    <string name="server_error_archiving_unsupported">ဤဆာဗာက မှတ်တမ်းသိမ်းခြင်းကို မပံ့ပိုးပါ။ သင့်ကွန်ပျူတာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <string name="server_error_uploads_unsupported">ဤဆာဗာသည် ပူးတွဲဖိုင်များကို မပံ့ပိုးပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
+    <string name="server_error_archiving_unsupported">ဤဆာဗာသည် မော်ကွန်းသိမ်းဆည်းခြင်းကို မပံ့ပိုးပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho သည် သင့်စက်တွင်းကွန်ရက်ရှိ စက်များကို ချိတ်ဆက်ခွင့် မရှိပါ။ ဆက်တင်များတွင် OpenRho အတွက် အနီးအနားရှိစက်များ ခွင့်ပြုချက်ကို ဖွင့်ပြီး ပြန်ကြိုးစားပါ။</string>
@@ -67,7 +67,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">အမည်မပေးရသေးသော စက်ရှင်</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">shell</string>
     <string name="server_tool_shell_killed">shell ကို အတင်းရပ်တန့်လိုက်သည်</string>
     <string name="server_tool_shell_exit_code">အမိန့်သည် ကုဒ် %1$d ဖြင့် ပြီးဆုံးသွားသည်</string>
@@ -79,12 +79,12 @@
     <string name="server_connection_resolved_address">ရှာတွေ့သည့်လိပ်စာ (မအောင်မြင်ပြီးနောက် ရှာဖွေမှု): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">ဒီ tailnet အမည်အတွက် ရှာတွေ့သည့်လိပ်စာသည် Tailscale ၏ လိပ်စာအပိုင်းအခြားပြင်ပတွင် ရှိနေသဖြင့် Tailscale DNS ကို အသုံးပြုနေခြင်း မရှိနိုင်ပါ။ Tailscale အက်ပ်တွင် Tailscale DNS ဆက်တင်များ အသုံးပြုရန်ကို ဖွင့်ပြီး သီးသန့် DNS သို့မဟုတ် DNS ပြောင်းလဲသည့် VPN ပရိုဖိုင်ကို ပိတ်ပါ။</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">စက်တွင်းကွန်ရက်</string>
     <string name="server_connection_route_loopback">မိမိစက်သို့ ပြန်ချိတ်ဆက်မှု</string>
     <string name="server_connection_route_internet">အင်တာနက်</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">ဝဘ်လိပ်စာ မဟုတ်ပါ</string>
     <string name="server_pairing_origin_bad_scheme">http:// သို့မဟုတ် https:// ဖြင့် မစပါ</string>
     <string name="server_pairing_origin_no_host">ဟို့စ်အမည် မပါပါ</string>
@@ -93,11 +93,11 @@
     <string name="server_pairing_origin_port">ပေါက်နံပါတ်သည် 1–65535 အတွင်း မရှိပါ</string>
     <string name="server_pairing_origin_path">လမ်းကြောင်း ပါဝင်နေပြီး ဆာဗာသည် ၎င်း၏လိပ်စာ အမြစ်တွင် ရှိရပါမည်</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">ဆာဗာ</string>
     <string name="server_friendly_name_numbered">ဆာဗာ %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">မက်ဆေ့ဂျ်ပို့ပြီးနောက် ချိတ်ဆက်မှု ပြတ်သွားသဖြင့် မက်ဆေ့ဂျ် ရောက်ပြီးသား ဖြစ်နိုင်သည်။</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">ဆာဗာအသေးစိတ်ကို မတင်နိုင်ပါ</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ဒီချိတ်ဆက်ကုဒ် သက်တမ်းကုန်သွားပြီ သို့မဟုတ် သုံးပြီးသားဖြစ်နေသည်။ `opencode pair --remote` ကို ပြန်လုပ်ပါ။</string>
-    <string name="server_error_pairing_unsupported">ဒီဆာဗာက ချိတ်ဆက်လင့်ခ်များကို မပံ့ပိုးပါ။ ကွန်ပျူတာပေါ်ရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ၊ သို့မဟုတ် ဆာဗာကို ကိုယ်တိုင်ထည့်ပါ။</string>
+    <string name="server_error_pairing_expired">ဒီတွဲချိတ်ကုဒ် သက်တမ်းကုန်သွားပြီ၊ ဒါမှမဟုတ် အသုံးပြုပြီးသွားပါပြီ။ OpenRho ဒက်စ်တော့မှာ အသစ်တစ်ခု ပြန်လုပ်ပါ (ဆက်တင်များ → တွဲချိတ်မှု)။</string>
+    <string name="server_error_pairing_unsupported">ဤဆာဗာသည် တွဲချိတ်လင့်ခ်များကို မပံ့ပိုးပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ သို့မဟုတ် ဆာဗာကို ကိုယ်တိုင်ထည့်ပါ။</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">မှန်ကန်သော HTTP သို့မဟုတ် HTTPS ဆာဗာ URL ကို ထည့်ပါ။</string>
@@ -121,7 +121,7 @@
     <string name="server_tool_failed">ကိရိယာ လုပ်ဆောင်မှု မအောင်မြင်ပါ</string>
     <string name="server_error_list_folder">ဆာဗာက ဒီဖိုင်တွဲရှိ အရာများကို စာရင်းမပြနိုင်ပါ</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ပရောဂျက်များနှင့် စက်ရှင်များကို မတင်နိုင်ပါ</string>
     <string name="server_error_load_session_family">ဆက်စပ်စက်ရှင်အစုကို မတင်နိုင်ပါ</string>
     <string name="server_error_load_session_ancestry">လက်ရှိစက်ရှင်၏ မူလစက်ရှင်အဆက်ဆက်ကို မတင်နိုင်ပါ</string>

@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Алатка не успеа и извршувањето запре</string>
     <string name="server_run_error_free_limit">Ги искористи денешните бесплатни пораки.</string>
     <string name="server_run_error_free_limit_reset">Ги искористи денешните бесплатни пораки. Се ресетираат во %1$s.</string>
-    <string name="server_run_error_go_limit">Го достигна ограничувањето за користење на OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Го достигна ограничувањето за користење на OpenCode Go. Се ресетира во %1$s.</string>
+    <string name="server_run_error_go_limit">Го достигна своето ограничување за користење.</string>
+    <string name="server_run_error_go_limit_reset">Го достигна своето ограничување за користење. Се ресетира во %1$s.</string>
     <string name="server_run_error_budget_limit">Буџетот на работниот простор е достигнат · платените модели се паузирани додека не се ресетира · бесплатните модели сѐ уште работат</string>
     <string name="server_run_error_budget_limit_reset">Буџетот на работниот простор е достигнат · платените модели се паузирани до %1$s · бесплатните модели сѐ уште работат</string>
     <string name="server_run_error_model_budget_limit">Буџетот на моделот е достигнат · овој модел е паузиран додека не се ресетира</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · се обидува повторно за %2$d с</string>
     <string name="server_run_retry_now">%1$s · се обидува повторно</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Не може да се пристапи до серверот OpenRho</string>
     <string name="server_error_folder_gone">Папката повеќе не постои</string>
-    <string name="server_error_uploads_unsupported">Овој сервер не поддржува приложување датотеки. Ажурирај го OpenRho на компјутерот.</string>
-    <string name="server_error_archiving_unsupported">Овој сервер не поддржува архивирање. Ажурирај OpenRho на твојот компјутер.</string>
+    <string name="server_error_uploads_unsupported">Овој сервер не поддржува прикачување датотеки. Ажурирај го OpenRho на твојот сервер.</string>
+    <string name="server_error_archiving_unsupported">Овој сервер не поддржува архивирање. Ажурирај го OpenRho на твојот сервер.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho нема дозвола за пристап до уреди на локалната мрежа. Во Поставки, вклучи „Уреди во близина“ за OpenRho, па обиди се повторно.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сесија без наслов</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Школка</string>
     <string name="server_tool_shell_killed">Школката е присилно запрена</string>
     <string name="server_tool_shell_exit_code">Наредбата заврши со код %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Разрешена адреса (проверка по неуспехот): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ова име на tailnet се разреши во адреса надвор од опсегот на Tailscale, па можеби не се користи DNS на Tailscale. Во апликацијата Tailscale, вклучи „Користи ги поставките за DNS на Tailscale“ и исклучи „Приватен DNS“ или кој било VPN-профил што го менува DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Локална мрежа</string>
     <string name="server_connection_route_loopback">Повратна врска</string>
     <string name="server_connection_route_internet">Интернет</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">не е веб-адреса</string>
     <string name="server_pairing_origin_bad_scheme">не почнува со http:// или https://</string>
     <string name="server_pairing_origin_no_host">нема име на хост</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">има порта надвор од опсегот 1–65535</string>
     <string name="server_pairing_origin_path">содржи патека, а серверот мора да биде во коренот на адресата</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Врската се прекина по испраќањето на пораката, па таа можеби пристигнала.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Не успеа вчитувањето на деталите за серверот</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Кодот за спарување истече или веќе е искористен. Изврши `opencode pair --remote` повторно.</string>
-    <string name="server_error_pairing_unsupported">Овој сервер не поддржува врски за спарување. Ажурирај го OpenRho на компјутерот или внеси го серверот рачно.</string>
+    <string name="server_error_pairing_expired">Овој код за спарување истече или веќе е искористен. Направете нов во OpenRho десктоп (Поставки → Спарување).</string>
+    <string name="server_error_pairing_unsupported">Овој сервер не поддржува врски за спарување. Ажурирај го OpenRho на твојот сервер или внеси го серверот рачно.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Внеси важечки HTTP или HTTPS URL на серверот.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Алатката не успеа</string>
     <string name="server_error_list_folder">Серверот не успеа да ја прикаже содржината на папката</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Не успеа вчитувањето на проектите и сесиите</string>
     <string name="server_error_load_session_family">Не успеа вчитувањето на групата поврзани сесии</string>
     <string name="server_error_load_session_ancestry">Не успеа вчитувањето на матичните сесии на активната сесија</string>

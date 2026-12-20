@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">Alat nije uspio pa je izvođenje zaustavljeno</string>
     <string name="server_run_error_free_limit">Iskoristili ste današnje besplatne poruke.</string>
     <string name="server_run_error_free_limit_reset">Iskoristili ste današnje besplatne poruke. Resetiraju se u %1$s.</string>
-    <string name="server_run_error_go_limit">Dosegnuli ste ograničenje upotrebe za OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Dosegnuli ste ograničenje upotrebe za OpenCode Go. Resetira se u %1$s.</string>
+    <string name="server_run_error_go_limit">Dosegli ste ograničenje upotrebe.</string>
+    <string name="server_run_error_go_limit_reset">Dosegli ste ograničenje upotrebe. Resetira se u %1$s.</string>
     <string name="server_run_error_budget_limit">Budžet radnog prostora je dosegnut · plaćeni modeli pauzirani do resetiranja · besplatni modeli i dalje rade</string>
     <string name="server_run_error_budget_limit_reset">Budžet radnog prostora je dosegnut · plaćeni modeli pauzirani do %1$s · besplatni modeli i dalje rade</string>
     <string name="server_run_error_model_budget_limit">Budžet modela je dosegnut · ovaj model je pauziran do resetiranja</string>
@@ -67,11 +67,11 @@
     <string name="server_run_retry_in_seconds">%1$s · ponovni pokušaj za %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponovni pokušaj</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nije moguće pristupiti poslužitelju OpenRho</string>
     <string name="server_error_folder_gone">Mapa više ne postoji</string>
-    <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava privitke. Ažurirajte OpenRho na računalu.</string>
-    <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažurirajte OpenRho na svom računalu.</string>
+    <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava datotečne privitke. Ažuriraj OpenRho na svom poslužitelju.</string>
+    <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažuriraj OpenRho na svom poslužitelju.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nema dopuštenje za pristup uređajima na lokalnoj mreži. U postavkama uključite dopuštenje Uređaji u blizini za OpenRho pa pokušajte ponovno.</string>
@@ -79,7 +79,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesija bez naslova</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Ljuska</string>
     <string name="server_tool_shell_killed">Ljuska je prisilno zaustavljena</string>
     <string name="server_tool_shell_exit_code">Naredba je završila s kodom %1$d</string>
@@ -91,12 +91,12 @@
     <string name="server_connection_resolved_address">Razriješena adresa (provjera nakon neuspjeha): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ovaj naziv mreže tailnet razriješen je u adresu izvan raspona Tailscalea pa se možda ne koristi Tailscale DNS. U aplikaciji Tailscale uključite upotrebu DNS postavki Tailscalea i isključite privatni DNS ili VPN profil koji mijenja DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lokalna mreža</string>
     <string name="server_connection_route_loopback">Povratna petlja</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nije web-adresa</string>
     <string name="server_pairing_origin_bad_scheme">ne počinje s http:// ili https://</string>
     <string name="server_pairing_origin_no_host">nema naziv poslužitelja</string>
@@ -105,11 +105,11 @@
     <string name="server_pairing_origin_port">ima port izvan raspona 1–65535</string>
     <string name="server_pairing_origin_path">sadrži putanju, a poslužitelj mora biti u korijenu svoje adrese</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Poslužitelj</string>
     <string name="server_friendly_name_numbered">Poslužitelj %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Veza je prekinuta nakon slanja poruke pa je poruka možda stigla.</string>
 
     <!-- LiveCatalog.kt -->
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">Nije moguće učitati pojedinosti o poslužitelju</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Ponovno pokrenite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ovaj poslužitelj ne podržava veze za uparivanje. Ažurirajte OpenRho na računalu ili ručno unesite poslužitelj.</string>
+    <string name="server_error_pairing_expired">Ovaj kod za uparivanje je istekao ili je već iskorišten. Napravite novi u OpenRho desktopu (Postavke → Uparivanje).</string>
+    <string name="server_error_pairing_unsupported">Ovaj poslužitelj ne podržava poveznice za uparivanje. Ažuriraj OpenRho na svom poslužitelju ili ručno unesi poslužitelj.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Unesite valjani HTTP ili HTTPS URL poslužitelja.</string>
@@ -133,7 +133,7 @@
     <string name="server_tool_failed">Alat nije uspio</string>
     <string name="server_error_list_folder">Poslužitelj nije mogao prikazati sadržaj ove mape</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nije moguće učitati projekte i sesije</string>
     <string name="server_error_load_session_family">Nije moguće učitati povezane sesije</string>
     <string name="server_error_load_session_ancestry">Nije moguće učitati lanac nadređenih sesija aktivne sesije</string>

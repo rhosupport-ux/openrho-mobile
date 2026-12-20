@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Preverite zapis ali poskusite z drugim iskanjem.</string>
     <string name="composer_model_load_failed_title">Modelov ni bilo mogoče naložiti</string>
     <string name="composer_model_empty_title">Ni modelov</string>
-    <string name="composer_model_empty_message">Povežite ponudnika v OpenRho na računalniku in poskusite znova.</string>
+    <string name="composer_model_empty_message">Poveži ponudnika v OpenRho na vašem strežniku, nato poskusi znova.</string>
     <string name="composer_model_unfavorite">Odstrani iz priljubljenih</string>
     <string name="composer_model_favorite">Dodaj med priljubljene</string>
     <string name="composer_model_choose_description">Izberite model</string>
@@ -194,7 +194,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Nalaganje, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Zahteve ni bilo mogoče odpustiti</string>
     <string name="composer_request_answer_failed">Odgovora ni bilo mogoče poslati</string>

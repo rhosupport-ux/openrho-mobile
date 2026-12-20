@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">አጻጻፉን ያረጋግጡ ወይም አዲስ ፍለጋ ይሞክሩ።</string>
     <string name="composer_model_load_failed_title">ሞዴሎችን መጫን አልተቻለም</string>
     <string name="composer_model_empty_title">ሞዴሎች የሉም</string>
-    <string name="composer_model_empty_message">በኮምፒውተርዎ ላይ ባለው OpenRho ውስጥ አቅራቢ ያገናኙ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="composer_model_empty_message">በአገልጋይዎ ላይ ባለው OpenRho ውስጥ አቅራቢን አገናኝ፣ ከዚያ እንደገና ሞክር።</string>
     <string name="composer_model_unfavorite">ከተወዳጆች አስወግድ</string>
     <string name="composer_model_favorite">ወደ ተወዳጆች አክል</string>
     <string name="composer_model_choose_description">ሞዴል ምረጥ</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">በመስቀል ላይ፣ %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ጥያቄውን ማሰናበት አልተቻለም</string>
     <string name="composer_request_answer_failed">መልሱን መላክ አልተቻለም</string>

@@ -21,7 +21,7 @@ nonisolated enum VoiceKeySource: Equatable, Sendable {
   var footer: String {
     switch self {
 #if APP_STORE
-    case .phone: "Calls go through your OpenCode server, using its OpenAI key or its OpenCode Console connection."
+    case .phone: "Calls go through your OpenRho server and use its OpenAI key."
 #else
     case .phone: "Calls use your own OpenAI or xAI key."
 #endif

@@ -25,7 +25,7 @@ nonisolated enum AppTheme: String, Codable, CaseIterable, Equatable, Hashable, I
     switch self {
     case .system: "System"
     case .openrho: "OpenRho"
-    case .opencode: "OpenCode"
+    case .opencode: "Classic"
     case .tokyonight: "Tokyo Night"
     case .catppuccin: "Catppuccin"
     case .dracula: "Dracula"

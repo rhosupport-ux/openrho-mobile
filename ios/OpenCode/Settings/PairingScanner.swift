@@ -32,13 +32,13 @@ struct PairingScannerView: View {
           fallback(
             symbol: "camera.metering.unknown",
             title: "No Camera Available",
-            message: "Copy the link that `opencode pair --remote` prints on your server, then paste it here."
+            message: "Copy the pairing link from Settings › Pairing in OpenRho desktop on your server, then paste it here."
           )
         } else if isAccessDenied {
           fallback(
             symbol: "camera.fill",
             title: "Camera Access Is Off",
-            message: "Allow camera access in Settings to scan the QR code, or paste the link that `opencode pair --remote` prints.",
+            message: "Allow camera access in Settings to scan the QR code, or paste the pairing link from OpenRho desktop.",
             settings: cameraAccess == .denied
           )
         } else {
@@ -71,7 +71,7 @@ struct PairingScannerView: View {
       .alert("Nothing to Paste", isPresented: $pasteFailed) {
         Button("OK", role: .cancel) {}
       } message: {
-        Text("Your clipboard doesn’t have a pairing link. Copy the link that opencode pair --remote prints, then try again.")
+        Text("Your clipboard doesn’t have a pairing link. Copy it from Settings › Pairing in OpenRho desktop, then try again.")
       }
       .task {
         guard cameraAccess == .notDetermined, PairingScannerView.isCameraAvailable else { return }
@@ -93,7 +93,7 @@ struct PairingScannerView: View {
       VStack(spacing: 6) {
         Text("Point your camera at the QR code")
           .font(.headline)
-        Text("Run \(Text("opencode pair --remote").font(.custom("BerkeleyMonoVariable-Regular", size: 15, relativeTo: .subheadline))) on your server to show it.")
+        Text("On your server, open Settings › Pairing in OpenRho desktop, or run rho pair in a terminal, to show it.")
           .font(.subheadline)
           .foregroundStyle(.white.opacity(0.8))
       }

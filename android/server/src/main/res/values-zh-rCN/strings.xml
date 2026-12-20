@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">工具执行失败，运行已停止</string>
     <string name="server_run_error_free_limit">今天的免费消息已用完。</string>
     <string name="server_run_error_free_limit_reset">今天的免费消息已用完，将于 %1$s 重置。</string>
-    <string name="server_run_error_go_limit">你的 OpenCode Go 用量已达上限。</string>
-    <string name="server_run_error_go_limit_reset">你的 OpenCode Go 用量已达上限，将于 %1$s 重置。</string>
+    <string name="server_run_error_go_limit">你已达到使用额度上限。</string>
+    <string name="server_run_error_go_limit_reset">你已达到使用额度上限。将于 %1$s 重置。</string>
     <string name="server_run_error_budget_limit">已达工作区预算上限 · 付费模型已暂停，重置后恢复 · 免费模型仍可使用</string>
     <string name="server_run_error_budget_limit_reset">已达工作区预算上限 · 付费模型已暂停至 %1$s · 免费模型仍可使用</string>
     <string name="server_run_error_model_budget_limit">已达模型预算上限 · 此模型已暂停，重置后恢复</string>
@@ -55,11 +55,11 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d 秒后重试</string>
     <string name="server_run_retry_now">%1$s · 重试中</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">无法连接到 OpenRho 服务器</string>
     <string name="server_error_folder_gone">文件夹已不存在</string>
-    <string name="server_error_uploads_unsupported">此服务器不支持文件附件。请更新电脑上的 OpenRho。</string>
-    <string name="server_error_archiving_unsupported">此服务器不支持归档。请更新电脑上的 OpenRho。</string>
+    <string name="server_error_uploads_unsupported">此服务器不支持文件附件。请更新服务器上的 OpenRho。</string>
+    <string name="server_error_archiving_unsupported">此服务器不支持归档。请更新服务器上的 OpenRho。</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho 无权访问局域网中的设备。请在设置中为 OpenRho 开启“附近的设备”权限，然后重试。</string>
@@ -67,7 +67,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">未命名会话</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell 已被终止</string>
     <string name="server_tool_shell_exit_code">命令已退出，退出码为 %1$d</string>
@@ -79,12 +79,12 @@
     <string name="server_connection_resolved_address">解析地址（失败后查询）：%1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">此 tailnet 名称解析到了 Tailscale 范围之外的地址，可能未使用 Tailscale DNS。请在 Tailscale 应用中开启“使用 Tailscale DNS 设置”，并关闭私人 DNS 或任何会更改 DNS 的 VPN 配置。</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">局域网</string>
     <string name="server_connection_route_loopback">环回</string>
     <string name="server_connection_route_internet">互联网</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">不是网址</string>
     <string name="server_pairing_origin_bad_scheme">不是以 http:// 或 https:// 开头</string>
     <string name="server_pairing_origin_no_host">缺少主机名</string>
@@ -93,11 +93,11 @@
     <string name="server_pairing_origin_port">端口不在 1–65535 范围内</string>
     <string name="server_pairing_origin_path">包含路径，而服务器地址必须位于根目录</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">服务器</string>
     <string name="server_friendly_name_numbered">服务器 %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">消息发出后连接断开，消息可能已送达。</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">无法加载服务器详情</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">此配对码已过期或已使用。请重新运行 `opencode pair --remote`。</string>
-    <string name="server_error_pairing_unsupported">此服务器不支持配对链接。请更新电脑上的 OpenRho，或手动输入服务器信息。</string>
+    <string name="server_error_pairing_expired">配对码已过期或已被使用。请在 OpenRho 桌面端重新生成一个（设置 → 配对）。</string>
+    <string name="server_error_pairing_unsupported">此服务器不支持配对链接。请更新服务器上的 OpenRho，或手动添加服务器。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">请输入有效的 HTTP 或 HTTPS 服务器 URL。</string>
@@ -121,7 +121,7 @@
     <string name="server_tool_failed">工具执行失败</string>
     <string name="server_error_list_folder">服务器无法列出此文件夹的内容</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">无法加载项目和会话</string>
     <string name="server_error_load_session_family">无法加载关联会话</string>
     <string name="server_error_load_session_ancestry">无法加载活跃会话的上级会话</string>

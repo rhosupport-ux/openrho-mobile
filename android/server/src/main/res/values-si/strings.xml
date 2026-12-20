@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">මෙවලමක් අසාර්ථක වී ධාවනය නැවතුණා</string>
     <string name="server_run_error_free_limit">ඔබ අද නොමිලේ පණිවිඩ භාවිත කර අවසන්.</string>
     <string name="server_run_error_free_limit_reset">ඔබ අද නොමිලේ පණිවිඩ භාවිත කර අවසන්. ඒවා %1$s ට යළි පිහිටුවේ.</string>
-    <string name="server_run_error_go_limit">ඔබේ OpenCode Go භාවිත සීමාවට ළඟා වුණා.</string>
-    <string name="server_run_error_go_limit_reset">ඔබේ OpenCode Go භාවිත සීමාවට ළඟා වුණා. එය %1$s ට යළි පිහිටුවේ.</string>
+    <string name="server_run_error_go_limit">ඔබේ භාවිත සීමාවට ළඟා වුණා.</string>
+    <string name="server_run_error_go_limit_reset">ඔබේ භාවිත සීමාවට ළඟා වුණා. එය %1$s ට නැවත සකස් වේ.</string>
     <string name="server_run_error_budget_limit">වැඩබිම් අයවැයට ළඟා විය · යළි පිහිටුවන තෙක් ගෙවන ආකෘති විරාම කර ඇත · නොමිලේ ආකෘති තවමත් වැඩ කරයි</string>
     <string name="server_run_error_budget_limit_reset">වැඩබිම් අයවැයට ළඟා විය · %1$s තෙක් ගෙවන ආකෘති විරාම කර ඇත · නොමිලේ ආකෘති තවමත් වැඩ කරයි</string>
     <string name="server_run_error_model_budget_limit">ආකෘති අයවැයට ළඟා විය · යළි පිහිටුවන තෙක් මෙම ආකෘතිය විරාම කර ඇත</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · තත්පර %2$dකින් නැවත උත්සාහ කරනවා</string>
     <string name="server_run_retry_now">%1$s · නැවත උත්සාහ කරනවා</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho සේවාදායකයට සම්බන්ධ වීමට නොහැකි වුණා</string>
     <string name="server_error_folder_gone">ෆෝල්ඩරය තවදුරටත් නැහැ</string>
-    <string name="server_error_uploads_unsupported">මෙම සේවාදායකය ගොනු ඇමුණුම් සඳහා සහය නොදක්වයි. ඔබේ පරිගණකයේ OpenRho යාවත්කාලීන කරන්න.</string>
-    <string name="server_error_archiving_unsupported">මෙම සේවාදායකය සංරක්ෂණයට සහය නොදක්වයි. ඔබේ පරිගණකයේ OpenRho යාවත්කාලීන කරන්න.</string>
+    <string name="server_error_uploads_unsupported">මෙම සේවාදායකයට ගොනු ඇමුණුම් සඳහා සහාය නැත. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න.</string>
+    <string name="server_error_archiving_unsupported">මෙම සේවාදායකයට සංරක්ෂණය සඳහා සහාය නැත. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">ඔබේ දේශීය ජාලයේ උපාංග වෙත සම්බන්ධ වීමට OpenRho හට අවසර නැහැ. සැකසීම් තුළ OpenRho සඳහා අවට උපාංග අවසරය සක්‍රිය කර නැවත උත්සාහ කරන්න.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">නම් නොකළ සැසිය</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">ෂෙල්</string>
     <string name="server_tool_shell_killed">ෂෙල් නවතා දැමුවා</string>
     <string name="server_tool_shell_exit_code">විධානය %1$d කේතය සමඟ අවසන් වුණා</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">සොයාගත් ලිපිනය (අසාර්ථක වූ පසු සෙවූ): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">මෙම tailnet නමට ලැබුණු ලිපිනය Tailscale පරාසයෙන් පිටත නිසා Tailscale DNS භාවිත නොවනවා විය හැකියි. Tailscale යෙදුමේ Tailscale DNS සැකසීම් භාවිතය සක්‍රිය කර, පුද්ගලික DNS හෝ DNS වෙනස් කරන VPN පැතිකඩක් ඇත්නම් අක්‍රිය කරන්න.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">දේශීය ජාලය</string>
     <string name="server_connection_route_loopback">ලූප්බැක්</string>
     <string name="server_connection_route_internet">අන්තර්ජාලය</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">වෙබ් ලිපිනයක් නොවේ</string>
     <string name="server_pairing_origin_bad_scheme">http:// හෝ https:// වලින් ආරම්භ නොවේ</string>
     <string name="server_pairing_origin_no_host">සත්කාරක නමක් නැහැ</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">1–65535 පරාසයෙන් පිටත පෝට් අංකයක් ඇත</string>
     <string name="server_pairing_origin_path">මාර්ගයක් අඩංගුයි; සේවාදායකය එහි ලිපිනයේ මූලයේ තිබිය යුතුයි</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">සේවාදායකය</string>
     <string name="server_friendly_name_numbered">සේවාදායකය %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">පණිවිඩය යැවූ පසු සම්බන්ධතාවය බිඳ වැටුණා. ඒ නිසා එය ලැබී තිබිය හැකියි.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">සේවාදායක විස්තර පූරණය කිරීමට නොහැකි විය</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">මෙම යුගල කිරීමේ කේතය කල් ඉකුත් වී හෝ දැනටමත් භාවිත කර ඇත. නැවත `opencode pair --remote` ක්‍රියාත්මක කරන්න.</string>
-    <string name="server_error_pairing_unsupported">මෙම සේවාදායකය යුගල කිරීමේ සබැඳි සඳහා සහාය නොදක්වයි. පරිගණකයේ OpenRho යාවත්කාලීන කරන්න, නැත්නම් සේවාදායක විස්තර අතින් ඇතුළත් කරන්න.</string>
+    <string name="server_error_pairing_expired">මෙම යුගල කිරීමේ කේතය කල් ඉකුත් වී ඇත හෝ දැනටමත් භාවිත කර ඇත. OpenRho ඩෙස්ක්ටොප් එකේ (සැකසීම් → යුගල කරමින්) අලුත් කේතයක් සාදන්න.</string>
+    <string name="server_error_pairing_unsupported">මෙම සේවාදායකයට යුගල කිරීමේ සබැඳි සඳහා සහාය නැත. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න, නැතහොත් සේවාදායකය අතින් ඇතුළත් කරන්න.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">වලංගු HTTP හෝ HTTPS සේවාදායක URL එකක් ඇතුළත් කරන්න.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">මෙවලම අසාර්ථකයි</string>
     <string name="server_error_list_folder">සේවාදායකයට මෙම ෆෝල්ඩරයේ අන්තර්ගතය ලැයිස්තුගත කිරීමට නොහැකි විය</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ව්‍යාපෘති සහ සැසි පූරණය කිරීමට නොහැකි විය</string>
     <string name="server_error_load_session_family">අදාළ සැසි සමූහය පූරණය කිරීමට නොහැකි විය</string>
     <string name="server_error_load_session_ancestry">සක්‍රිය සැසියේ මව් සැසි පෙළ පූරණය කිරීමට නොහැකි විය</string>

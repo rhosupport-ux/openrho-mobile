@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_attention">対応が必要なときのみ</string>
     <string name="settings_notifications_off_footer">セッションが完了したときや、質問・許可が必要なときに通知を受け取ります。</string>
     <string name="settings_notifications_blocked_footer">Androidの設定でOpenRhoの通知がオフになっています。</string>
-    <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。コンピューターのOpenRhoを更新してください。</string>
+    <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。サーバー上のOpenRhoを更新してください。</string>
     <string name="settings_notifications_open_android_settings">Androidの設定を開く</string>
 
     <!-- Sessions -->
@@ -287,7 +287,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">サーバー</string>
     <string name="settings_servers_edit_server">%1$sを編集…</string>
-    <string name="settings_servers_rename_message">この名前はこの%1$sでのみ使われます。空欄にするとコンピューター側の名前を使います。</string>
+    <string name="settings_servers_rename_message">この名前はこの%1$sでのみ使用されます。空欄にすると、サーバー側の名前を使用します。</string>
     <string name="settings_servers_remove_title">%1$sを削除しますか？</string>
     <string name="settings_servers_remove_message">この%1$sに保存されたアドレスとパスワードを削除します。サーバー上のセッションには影響しません。</string>
     <string name="settings_servers_remove_server">サーバーを削除</string>
@@ -304,12 +304,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">貼り付け</string>
     <string name="settings_pairing_no_camera_title">利用可能なカメラがありません</string>
-    <string name="settings_pairing_no_camera_message">コンピューターで`opencode pair`が表示するリンクをコピーして、ここに貼り付けてください。</string>
+    <string name="settings_pairing_no_camera_message">サーバー上のOpenRhoデスクトップの「設定 → ペアリング」でペアリングリンクをコピーし、ここに貼り付けてください。</string>
     <string name="settings_pairing_camera_off_title">カメラへのアクセスがオフです</string>
-    <string name="settings_pairing_camera_off_message">設定でカメラへのアクセスを許可してQRコードをスキャンするか、`opencode pair`が表示するリンクを貼り付けてください。</string>
+    <string name="settings_pairing_camera_off_message">QRコードをスキャンするには、設定でカメラへのアクセスを許可してください。または、OpenRhoデスクトップのペアリングリンクを貼り付けてください。</string>
     <string name="settings_pairing_nothing_to_paste_title">貼り付けるものがありません</string>
-    <string name="settings_pairing_nothing_to_paste_message">クリップボードにペアリングリンクがありません。opencode pairが表示するリンクをコピーして、もう一度試してください。</string>
+    <string name="settings_pairing_nothing_to_paste_message">クリップボードにペアリングリンクがありません。OpenRhoデスクトップの「設定 → ペアリング」でリンクをコピーしてから、もう一度試してください。</string>
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
-    <string name="settings_pairing_computer_hint">コンピューターでOpenRhoの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
+    <string name="settings_pairing_computer_hint">あなたのサーバー上で、OpenRhoデスクトップの「設定 → ペアリング」を開くか、ターミナルでrho pairを実行してください。</string>
 </resources>

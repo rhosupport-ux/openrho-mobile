@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">เครื่องมือล้มเหลวและการทำงานหยุดลง</string>
     <string name="server_run_error_free_limit">คุณใช้ข้อความฟรีของวันนี้หมดแล้ว</string>
     <string name="server_run_error_free_limit_reset">คุณใช้ข้อความฟรีของวันนี้หมดแล้ว จะรีเซ็ตตอน %1$s</string>
-    <string name="server_run_error_go_limit">คุณใช้งาน OpenCode Go ถึงขีดจำกัดแล้ว</string>
-    <string name="server_run_error_go_limit_reset">คุณใช้งาน OpenCode Go ถึงขีดจำกัดแล้ว จะรีเซ็ตตอน %1$s</string>
+    <string name="server_run_error_go_limit">คุณถึงขีดจำกัดการใช้งานแล้ว</string>
+    <string name="server_run_error_go_limit_reset">คุณถึงขีดจำกัดการใช้งานแล้ว จะรีเซ็ตใหม่เมื่อ %1$s</string>
     <string name="server_run_error_budget_limit">ถึงงบประมาณพื้นที่ทำงานแล้ว · หยุดใช้โมเดลแบบเสียเงินชั่วคราวจนกว่าจะรีเซ็ต · โมเดลฟรียังใช้งานได้</string>
     <string name="server_run_error_budget_limit_reset">ถึงงบประมาณพื้นที่ทำงานแล้ว · หยุดใช้โมเดลแบบเสียเงินชั่วคราวจนถึง %1$s · โมเดลฟรียังใช้งานได้</string>
     <string name="server_run_error_model_budget_limit">ถึงงบประมาณโมเดลแล้ว · หยุดใช้โมเดลนี้ชั่วคราวจนกว่าจะรีเซ็ต</string>
@@ -55,11 +55,11 @@
     <string name="server_run_retry_in_seconds">%1$s · จะลองใหม่ใน %2$d วินาที</string>
     <string name="server_run_retry_now">%1$s · กำลังลองใหม่</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">เชื่อมต่อเซิร์ฟเวอร์ OpenRho ไม่ได้</string>
     <string name="server_error_folder_gone">ไม่มีโฟลเดอร์นี้แล้ว</string>
-    <string name="server_error_uploads_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับไฟล์แนบ โปรดอัปเดต OpenRho บนคอมพิวเตอร์</string>
-    <string name="server_error_archiving_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับการจัดเก็บ โปรดอัปเดต OpenRho บนคอมพิวเตอร์ของคุณ</string>
+    <string name="server_error_uploads_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับไฟล์แนบ อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ</string>
+    <string name="server_error_archiving_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับการเก็บถาวร อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ไม่ได้รับอนุญาตให้เชื่อมต่ออุปกรณ์ในเครือข่ายภายในของคุณ เปิดสิทธิ์อุปกรณ์ใกล้เคียงให้ OpenRho ในการตั้งค่า แล้วลองอีกครั้ง</string>
@@ -67,7 +67,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">เซสชันไม่มีชื่อ</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">เชลล์</string>
     <string name="server_tool_shell_killed">เชลล์ถูกบังคับให้หยุด</string>
     <string name="server_tool_shell_exit_code">คำสั่งจบการทำงานด้วยรหัส %1$d</string>
@@ -79,12 +79,12 @@
     <string name="server_connection_resolved_address">ที่อยู่ที่ค้นพบ (ค้นหาหลังเชื่อมต่อไม่สำเร็จ): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">ชื่อ tailnet นี้ชี้ไปยังที่อยู่นอกช่วงของ Tailscale จึงอาจไม่ได้ใช้ DNS ของ Tailscale ในแอป Tailscale ให้เปิดใช้การตั้งค่า DNS ของ Tailscale แล้วปิด DNS ส่วนตัวหรือโปรไฟล์ VPN ที่เปลี่ยน DNS</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">เครือข่ายภายใน</string>
     <string name="server_connection_route_loopback">วนกลับในเครื่อง</string>
     <string name="server_connection_route_internet">อินเทอร์เน็ต</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">ไม่ใช่ที่อยู่เว็บ</string>
     <string name="server_pairing_origin_bad_scheme">ไม่ได้ขึ้นต้นด้วย http:// หรือ https://</string>
     <string name="server_pairing_origin_no_host">ไม่มีชื่อโฮสต์</string>
@@ -93,11 +93,11 @@
     <string name="server_pairing_origin_port">มีพอร์ตนอกช่วง 1–65535</string>
     <string name="server_pairing_origin_path">มีพาธ แต่เซิร์ฟเวอร์ต้องอยู่ที่รากของที่อยู่</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">เซิร์ฟเวอร์</string>
     <string name="server_friendly_name_numbered">เซิร์ฟเวอร์ %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">การเชื่อมต่อหลุดหลังส่งข้อความ ข้อความจึงอาจส่งถึงแล้ว</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">โหลดรายละเอียดเซิร์ฟเวอร์ไม่ได้</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือใช้ไปแล้ว เรียกใช้ `opencode pair --remote` อีกครั้ง</string>
-    <string name="server_error_pairing_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต OpenRho บนคอมพิวเตอร์ หรือป้อนข้อมูลเซิร์ฟเวอร์เอง</string>
+    <string name="server_error_pairing_expired">รหัสจับคู่นี้หมดอายุหรือถูกใช้ไปแล้ว สร้างรหัสใหม่ใน OpenRho เดสก์ท็อป (การตั้งค่า → กำลังจับคู่)</string>
+    <string name="server_error_pairing_unsupported">เซิร์ฟเวอร์นี้ไม่รองรับลิงก์จับคู่ อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ หรือเพิ่มเซิร์ฟเวอร์ด้วยตนเอง</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ป้อน URL เซิร์ฟเวอร์แบบ HTTP หรือ HTTPS ที่ถูกต้อง</string>
@@ -121,7 +121,7 @@
     <string name="server_tool_failed">เครื่องมือทำงานล้มเหลว</string>
     <string name="server_error_list_folder">เซิร์ฟเวอร์แสดงรายการในโฟลเดอร์นี้ไม่ได้</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">โหลดโปรเจกต์และเซสชันไม่ได้</string>
     <string name="server_error_load_session_family">โหลดกลุ่มเซสชันไม่ได้</string>
     <string name="server_error_load_session_ancestry">โหลดลำดับเซสชันต้นทางของเซสชันที่ใช้งานอยู่ไม่ได้</string>

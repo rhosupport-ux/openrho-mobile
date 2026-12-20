@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">साझा गरिएका सामग्री थप्न सकिएन</string>
     <string name="app_alert_open_session_failed_title">सत्र खोल्न सकिएन</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">सर्भरहरू</string>
     <string name="app_servers_back_description">%1$s मा फर्कनुहोस्</string>
     <string name="app_server_fallback_name">सर्भर</string>
-    <string name="app_connection_intro_returning">छोडेकै ठाउँबाट जारी राख्नुहोस् वा अर्को कम्प्युटर जोड्नुहोस्।</string>
+    <string name="app_connection_intro_returning">तपाईंले छोडेकै ठाउँबाट जारी राख्नुहोस्, वा अर्को सर्भर जोड्नुहोस्।</string>
     <string name="app_connection_enter_manually">सर्भर आफैँ प्रविष्ट गर्नुहोस्</string>
     <string name="app_connection_scan_pairing_code">जोड्ने कोड स्क्यान गर्नुहोस्</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">सर्भर सम्पादन गर्नुहोस्</string>
     <string name="app_server_form_name">नाम</string>
     <string name="app_server_form_address">सर्भर ठेगाना</string>
-    <string name="app_server_form_username">प्रयोगकर्ता नाम</string>
     <string name="app_server_form_password">पासवर्ड (वैकल्पिक)</string>
     <string name="app_server_form_hide_password_description">पासवर्ड लुकाउनुहोस्</string>
     <string name="app_server_form_show_password_description">पासवर्ड देखाउनुहोस्</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s सँग जडान भयो</string>
-    <string name="app_pairing_invalid_code">त्यो OpenRho को जोड्ने कोड होइन। कम्प्युटरमा opencode pair --remote चलाउनुहोस्, अनि त्यसको QR कोड स्क्यान गर्नुहोस् वा त्यसले देखाएको लिङ्क टाँस्नुहोस्।</string>
+    <string name="app_account_your_servers">तपाईंका सर्भरहरू</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR सँग साइन इन गर्नुहोस्</string>
+    <string name="app_account_sign_in_hint">RHOBEAR मा साइन इन गर्नुहोस्, अनि जहाँबाट पनि तपाईंको खाताका सर्भरहरूमा पुग्न सकिन्छ — ठेगाना वा पासवर्ड चाहिँदैन।</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">साइन इन लिङ्क इमेलमा पठाउनुहोस्</string>
+    <string name="app_account_email_label">इमेल</string>
+    <string name="app_account_email_send">लिङ्क पठाउनुहोस्</string>
+    <string name="app_account_email_sent">%1$s मा साइन इन लिङ्क पठाइयो। यो फोनमा त्यो खोल्नुहोस्।</string>
+    <string name="app_account_signed_in_as">%1$s को रूपमा साइन इन गरिएको</string>
+    <string name="app_account_sign_out">साइन आउट</string>
+    <string name="app_account_no_servers">अझै तपाईंको खातामा कुनै सर्भर छैन। तपाईंको सर्भरमा OpenRho डेस्कटप खोलेर त्यहीँ उही खाताले साइन इन गर्नुहोस्।</string>
+    <string name="app_account_server_online">अनलाइन</string>
+    <string name="app_account_server_offline">अफलाइन</string>
+    <string name="app_account_no_browser">यो फोनमा साइन इन गर्न ब्राउजर छैन। ब्राउजर इन्स्टल वा सक्षम गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="app_account_other_sign_in">त्यो साइन इन लिङ्क अर्को फोन वा पहिलेको प्रयासबाट सुरु भएको थियो। यहाँबाट फेरि सुरु गर्नुहोस्।</string>
+    <string name="app_account_offline">RHOBEAR पुग्न सकिएन। जडान जाँचेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="app_account_signed_out">तपाईंको RHOBEAR साइन इन सकियो। सर्भरहरू हेर्न फेरि साइन इन गर्नुहोस्।</string>
+    <string name="app_account_expired">त्यो साइन इन धेरै बेर लागेर समय सकियो। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="app_account_failed">साइन इन पूरा भएन (%1$s)। फेरि प्रयास गर्नुहोस्।</string>
+    <string name="app_pairing_invalid_code">यो OpenRho जोड्ने कोड होइन। तपाईंको सर्भरको OpenRho डेस्कटपमा सेटिङहरू → जोड्दै खोल्नुहोस्, अनि त्यसको QR कोड स्क्यान गर्नुहोस् वा लिङ्क प्रतिलिपि गर्नुहोस्।</string>
     <string name="app_pairing_unusable_address">यो जोड्ने कोडको “%1$s” प्रयोग गर्न सकिएन: यो %2$s।</string>
-    <string name="app_pairing_loopback">त्यो सर्भर localhost मा मात्र चल्छ, त्यसैले यो %1$s बाट जडान हुन सक्दैन। यसको सट्टा कम्प्युटरमा opencode pair --remote चलाउनुहोस्, जुन कुनै पनि नेटवर्कबाट चल्छ।</string>
+    <string name="app_pairing_loopback">यो सर्भर localhost मा मात्र सुन्छ, त्यसैले यो %1$s ले यसमा पुग्न सक्दैन। यसको सट्टा OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट जोड्नुहोस्, जुन कुनै पनि नेटवर्कबाट काम गर्छ।</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">तपाईंले साझा गरेको सर्भर अब यो उपकरणमा सुरक्षित छैन। त्यसमा फेरि जडान गरेर पुनः साझा गर्नुहोस्।</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">पछिल्लो प्रयोग</string>
-    <string name="app_server_form_hint_new">जोड्न `opencode pair --remote` ले देखाएको लिङ्क टाँस्नुहोस्, वा तपाईंको OpenRho सर्भरको ठेगाना र पासवर्ड प्रयोग गर्नुहोस्। प्रयोगकर्ता नाम प्रायः opencode हुन्छ।</string>
+    <string name="app_server_form_hint_new">OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट जोडी लिङ्क टाँस्नुहोस्, वा तपाईंको OpenRho सर्भर चलाउँदा लाग्ने ठेगाना र पासवर्ड प्रयोग गर्नुहोस्।</string>
     <string name="app_server_form_hint_edit_paired">यो सर्भर जडान भएपछि परिवर्तनहरू सुरक्षित हुन्छन्। यो सर्भर कोडबाट जोडिएको थियो, त्यसैले यसको पासवर्ड सत्र टोकन हो; यसलाई बदल्नुको सट्टा नयाँ जोड्ने कोड स्क्यान गर्नुहोस्।</string>
     <string name="app_server_form_hint_edit">यो सर्भर जडान भएपछि परिवर्तनहरू सुरक्षित हुन्छन्।</string>
 </resources>

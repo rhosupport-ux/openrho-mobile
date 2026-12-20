@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Faqat e’tiborim kerak bo‘lganda</string>
     <string name="settings_notifications_off_footer">Sessiya yakunlanganda, savol berganda yoki ruxsat kerak bo‘lganda bildirishnoma oling.</string>
     <string name="settings_notifications_blocked_footer">Android sozlamalarida OpenRho uchun bildirishnomalar o‘chirilgan.</string>
-    <string name="settings_notifications_unsupported_footer">Bu server bildirishnomalarni qo‘llab-quvvatlamaydi. Kompyuteringizda OpenRho’ni yangilang.</string>
+    <string name="settings_notifications_unsupported_footer">Bu server bildirishnomalarni qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang.</string>
     <string name="settings_notifications_open_android_settings">Android sozlamalarini ochish</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Serverlar</string>
     <string name="settings_servers_edit_server">%1$s ni tahrirlash…</string>
-    <string name="settings_servers_rename_message">Bu nom faqat shu %1$s uchun ishlatiladi. Kompyuterdagi nomdan foydalanish uchun bo‘sh qoldiring.</string>
+    <string name="settings_servers_rename_message">Bu nom faqat shu %1$s uchun ishlatiladi. Serverning o‘z nomini ishlatish uchun uni bo‘sh qoldiring.</string>
     <string name="settings_servers_remove_title">%1$s olib tashlansinmi?</string>
     <string name="settings_servers_remove_message">Bu %1$s da saqlangan manzil va parol o‘chiriladi. Serverdagi sessiyalarga ta’sir qilmaydi.</string>
     <string name="settings_servers_remove_server">Serverni olib tashlash</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Joylashtirish</string>
     <string name="settings_pairing_no_camera_title">Kamera mavjud emas</string>
-    <string name="settings_pairing_no_camera_message">Kompyuteringizda `opencode pair` chiqargan havolani nusxalab, shu yerga joylashtiring.</string>
+    <string name="settings_pairing_no_camera_message">Serveringizdagi OpenRho desktop ilovasining Sozlamalar → Juftlash bo‘limidan ulash havolasini nusxalang va uni bu yerga joylashtiring.</string>
     <string name="settings_pairing_camera_off_title">Kameraga ruxsat berilmagan</string>
-    <string name="settings_pairing_camera_off_message">QR kodini skanerlash uchun Sozlamalarda kameraga ruxsat bering yoki `opencode pair` chiqargan havolani joylashtiring.</string>
+    <string name="settings_pairing_camera_off_message">QR kodni skanerlash uchun Sozlamalarda kameraga ruxsat bering yoki OpenRho desktop ilovasidan ulash havolasini joylashtiring.</string>
     <string name="settings_pairing_nothing_to_paste_title">Joylashtirish uchun hech narsa yo‘q</string>
-    <string name="settings_pairing_nothing_to_paste_message">Buferda juftlash havolasi yo‘q. opencode pair chiqargan havolani nusxalab, qayta urinib ko‘ring.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Klipboardingizda ulash havolasi yo‘q. Uni OpenRho desktop ilovasining Sozlamalar → Juftlash bo‘limidan nusxalang va qayta urinib ko‘ring.</string>
     <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
     <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
-    <string name="settings_pairing_computer_hint">Kompyuteringizda OpenRho ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
+    <string name="settings_pairing_computer_hint">Serveringizdagi OpenRho desktop ilovasida Sozlamalar → Juftlanmoqda bo\'limini oching yoki terminalda rho pair buyrug\'ini ishga tushiring.</string>
 </resources>

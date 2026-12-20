@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Controlla l\'ortografia o prova una nuova ricerca.</string>
     <string name="composer_model_load_failed_title">Impossibile caricare i modelli</string>
     <string name="composer_model_empty_title">Nessun modello</string>
-    <string name="composer_model_empty_message">Connetti un provider in OpenRho sul computer, poi riprova.</string>
+    <string name="composer_model_empty_message">Connetti un provider in OpenRho sul tuo server, poi riprova.</string>
     <string name="composer_model_unfavorite">Rimuovi dai preferiti</string>
     <string name="composer_model_favorite">Aggiungi ai preferiti</string>
     <string name="composer_model_choose_description">Scegli modello</string>
@@ -191,7 +191,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Caricamento, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Impossibile ignorare la richiesta</string>
     <string name="composer_request_answer_failed">Impossibile inviare la risposta</string>

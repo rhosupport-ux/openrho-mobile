@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">Rīka kļūdas dēļ izpilde apstājās</string>
     <string name="server_run_error_free_limit">Šodienas bezmaksas ziņas ir izmantotas.</string>
     <string name="server_run_error_free_limit_reset">Šodienas bezmaksas ziņas ir izmantotas. Tās atjaunosies %1$s.</string>
-    <string name="server_run_error_go_limit">Sasniegts tavs OpenCode Go lietošanas limits.</string>
-    <string name="server_run_error_go_limit_reset">Sasniegts tavs OpenCode Go lietošanas limits. Tas atiestatīsies %1$s.</string>
+    <string name="server_run_error_go_limit">Sasniedzi lietošanas limitu.</string>
+    <string name="server_run_error_go_limit_reset">Sasniedzi lietošanas limitu. Tas atiestatīsies %1$s.</string>
     <string name="server_run_error_budget_limit">Sasniegts darbvietas budžets · maksas modeļi pauzēti līdz atiestatīšanai · bezmaksas modeļi joprojām darbojas</string>
     <string name="server_run_error_budget_limit_reset">Sasniegts darbvietas budžets · maksas modeļi pauzēti līdz %1$s · bezmaksas modeļi joprojām darbojas</string>
     <string name="server_run_error_model_budget_limit">Sasniegts modeļa budžets · šis modelis ir pauzēts līdz atiestatīšanai</string>
@@ -67,11 +67,11 @@
     <string name="server_run_retry_in_seconds">%1$s · atkārtos pēc %2$d s</string>
     <string name="server_run_retry_now">%1$s · atkārto</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Neizdevās sasniegt OpenRho serveri</string>
     <string name="server_error_folder_gone">Mape vairs nepastāv</string>
-    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini OpenRho savā datorā.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini OpenRho savā datorā.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris neatbalsta failu pielikumus. Atjaunini OpenRho savā serverī.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris neatbalsta arhivēšanu. Atjaunini OpenRho savā serverī.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nav atļauts piekļūt ierīcēm tavā lokālajā tīklā. Iestatījumos atļauj OpenRho piekļūt tuvumā esošajām ierīcēm un mēģini vēlreiz.</string>
@@ -79,7 +79,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesija bez nosaukuma</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Čaula</string>
     <string name="server_tool_shell_killed">Čaula piespiedu kārtā apturēta</string>
     <string name="server_tool_shell_exit_code">Komanda beidza darbu ar kodu %1$d</string>
@@ -91,12 +91,12 @@
     <string name="server_connection_resolved_address">Noteiktā adrese (meklēta pēc kļūmes): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Šim tailnet nosaukumam noteiktā adrese ir ārpus Tailscale diapazona, tāpēc Tailscale DNS, iespējams, netiek izmantots. Tailscale lietotnē ieslēdz Tailscale DNS iestatījumu izmantošanu un izslēdz privāto DNS vai jebkuru VPN profilu, kas maina DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lokālais tīkls</string>
     <string name="server_connection_route_loopback">Atgriezeniskā cilpa</string>
     <string name="server_connection_route_internet">Internets</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nav tīmekļa adrese</string>
     <string name="server_pairing_origin_bad_scheme">nesākas ar http:// vai https://</string>
     <string name="server_pairing_origin_no_host">nesatur resursdatora nosaukumu</string>
@@ -105,11 +105,11 @@
     <string name="server_pairing_origin_port">satur portu ārpus diapazona 1–65535</string>
     <string name="server_pairing_origin_path">satur ceļu, bet serverim jābūt adreses saknē</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serveris</string>
     <string name="server_friendly_name_numbered">Serveris %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Pēc ziņas nosūtīšanas savienojums pārtrūka, tāpēc ziņa, iespējams, ir saņemta.</string>
 
     <!-- LiveCatalog.kt -->
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">Neizdevās ielādēt servera informāciju</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Šis savienošanas kods ir beidzies vai jau izmantots. Palaid `opencode pair --remote` vēlreiz.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta savienošanas saites. Atjaunini OpenRho datorā vai ievadi serveri manuāli.</string>
+    <string name="server_error_pairing_expired">Šis savienošanas kods ir beidzies vai jau izmantots. Izveido jaunu kodu OpenRho datora lietotnē (Iestatījumi → Savieno pārī).</string>
+    <string name="server_error_pairing_unsupported">Šis serveris neatbalsta saites savienošanai pārī. Atjaunini OpenRho savā serverī vai pievieno serveri manuāli.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Ievadi derīgu servera HTTP vai HTTPS URL.</string>
@@ -133,7 +133,7 @@
     <string name="server_tool_failed">Instrumenta darbība neizdevās</string>
     <string name="server_error_list_folder">Serveris nevarēja nolasīt mapes saturu</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Neizdevās ielādēt projektus un sesijas</string>
     <string name="server_error_load_session_family">Neizdevās ielādēt sesiju saimi</string>
     <string name="server_error_load_session_ancestry">Neizdevās ielādēt aktīvās sesijas priekštečus</string>

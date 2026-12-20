@@ -61,7 +61,7 @@
     <string name="settings_notifications_level_attention">Len keď ma potrebuje</string>
     <string name="settings_notifications_off_footer">Dostávajte upozornenia, keď sa relácia dokončí, položí otázku alebo bude potrebovať povolenie.</string>
     <string name="settings_notifications_blocked_footer">Upozornenia pre OpenRho sú v nastaveniach Androidu vypnuté.</string>
-    <string name="settings_notifications_unsupported_footer">Tento server nepodporuje upozornenia. Aktualizujte OpenRho na svojom počítači.</string>
+    <string name="settings_notifications_unsupported_footer">Tento server nepodporuje upozornenia. Aktualizujte OpenRho na vašom serveri.</string>
     <string name="settings_notifications_open_android_settings">Otvoriť nastavenia Androidu</string>
 
     <!-- Sessions -->
@@ -302,7 +302,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Servery</string>
     <string name="settings_servers_edit_server">Upraviť %1$s…</string>
-    <string name="settings_servers_rename_message">Názov sa používa iba na zariadení %1$s. Ak ho necháte prázdny, použije sa názov počítača.</string>
+    <string name="settings_servers_rename_message">Názov používa iba tento %1$s. Ak ho necháte prázdne, použije sa názov zo servera.</string>
     <string name="settings_servers_remove_title">Odstrániť %1$s?</string>
     <string name="settings_servers_remove_message">Zo zariadenia %1$s sa odstráni adresa a heslo. Relácie na serveri sa nezmenia.</string>
     <string name="settings_servers_remove_server">Odstrániť server</string>
@@ -319,12 +319,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Prilepiť</string>
     <string name="settings_pairing_no_camera_title">Fotoaparát nie je dostupný</string>
-    <string name="settings_pairing_no_camera_message">Skopírujte odkaz, ktorý na počítači vypíše `opencode pair`, a prilepte ho sem.</string>
+    <string name="settings_pairing_no_camera_message">Skopírujte párovací odkaz z Nastavenia → Párovanie v OpenRho desktop na vašom serveri a potom ho sem prilepte.</string>
     <string name="settings_pairing_camera_off_title">Prístup k fotoaparátu je vypnutý</string>
-    <string name="settings_pairing_camera_off_message">V nastaveniach povoľte prístup k fotoaparátu na naskenovanie QR kódu alebo prilepte odkaz, ktorý vypíše `opencode pair`.</string>
+    <string name="settings_pairing_camera_off_message">Povoľte v Nastaveniach prístup k fotoaparátu a naskenujte QR kód, alebo prilepte párovací odkaz z OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Nie je čo prilepiť</string>
-    <string name="settings_pairing_nothing_to_paste_message">V schránke nie je odkaz na párovanie. Skopírujte odkaz, ktorý vypíše opencode pair, a skúste znova.</string>
+    <string name="settings_pairing_nothing_to_paste_message">V schránke nie je párovací odkaz. Skopírujte ho z Nastavenia → Párovanie v OpenRho desktop a potom to skúste znova.</string>
     <string name="settings_pairing_point_camera">Namierte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Prilepiť odkaz na párovanie</string>
-    <string name="settings_pairing_computer_hint">Na počítači otvorte v OpenRho Nastavenia → Párovanie alebo spustite %1$s v termináli.</string>
+    <string name="settings_pairing_computer_hint">Na svojom serveri otvorte v OpenRho desktop Nastavenia → Párovanie, alebo spustite rho pair v termináli.</string>
 </resources>

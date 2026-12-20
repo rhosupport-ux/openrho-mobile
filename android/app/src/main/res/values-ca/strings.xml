@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">No s\'han pogut afegir els elements compartits</string>
     <string name="app_alert_open_session_failed_title">No s\'ha pogut obrir la sessió</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Servidors</string>
     <string name="app_servers_back_description">Torna a %1$s</string>
     <string name="app_server_fallback_name">servidor</string>
-    <string name="app_connection_intro_returning">Continua on ho vas deixar o aparella un altre ordinador.</string>
+    <string name="app_connection_intro_returning">Continua on ho havies deixat o aparella un altre servidor.</string>
     <string name="app_connection_enter_manually">Introdueix un servidor manualment</string>
     <string name="app_connection_scan_pairing_code">Escaneja el codi d\'aparellament</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">Edita el servidor</string>
     <string name="app_server_form_name">Nom</string>
     <string name="app_server_form_address">Adreça del servidor</string>
-    <string name="app_server_form_username">Nom d\'usuari</string>
     <string name="app_server_form_password">Contrasenya (opcional)</string>
     <string name="app_server_form_hide_password_description">Amaga la contrasenya</string>
     <string name="app_server_form_show_password_description">Mostra la contrasenya</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connectat a %1$s</string>
-    <string name="app_pairing_invalid_code">Això no és un codi d\'aparellament d\'OpenRho. Executa opencode pair --remote a l\'ordinador i escaneja el codi QR o enganxa l\'enllaç que mostra.</string>
+    <string name="app_account_your_servers">Els teus servidors</string>
+    <string name="app_account_sign_in_rhobear">Inicia la sessió amb RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Inicia la sessió a RHOBEAR per accedir als servidors del teu compte des de qualsevol lloc, sense adreça ni contrasenya.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Envia\'m un enllaç d\'inici de sessió per correu</string>
+    <string name="app_account_email_label">Correu electrònic</string>
+    <string name="app_account_email_send">Envia l\'enllaç</string>
+    <string name="app_account_email_sent">Hem enviat un enllaç d\'inici de sessió a %1$s. Obre\'l en aquest mòbil.</string>
+    <string name="app_account_signed_in_as">Sessió iniciada com a %1$s</string>
+    <string name="app_account_sign_out">Tanca la sessió</string>
+    <string name="app_account_no_servers">Encara no hi ha servidors al teu compte. Obre OpenRho a l\'escriptori del teu servidor i inicia la sessió allà amb el mateix compte.</string>
+    <string name="app_account_server_online">En línia</string>
+    <string name="app_account_server_offline">Sense connexió</string>
+    <string name="app_account_no_browser">Aquest mòbil no té navegador per iniciar-hi la sessió. Instal·la o activa un navegador i torna-ho a provar.</string>
+    <string name="app_account_other_sign_in">Aquest enllaç d\'inici de sessió es va iniciar en un altre mòbil o en un intent anterior. Comença de nou aquí.</string>
+    <string name="app_account_offline">No es pot connectar amb RHOBEAR. Comprova la connexió i torna-ho a provar.</string>
+    <string name="app_account_signed_out">La sessió a RHOBEAR ha finalitzat. Torna a iniciar la sessió per veure els teus servidors.</string>
+    <string name="app_account_expired">L\'inici de sessió ha trigat massa i ha caducat. Torna-ho a provar.</string>
+    <string name="app_account_failed">L\'inici de sessió no s\'ha completat (%1$s). Torna-ho a provar.</string>
+    <string name="app_pairing_invalid_code">Aquest no és un codi d\'aparellament d\'OpenRho. A l\'OpenRho d\'escriptori del teu servidor, obre Configuració → Aparellament i escaneja\'n el codi QR o copia\'n l\'enllaç.</string>
     <string name="app_pairing_unusable_address">No s\'ha pogut fer servir «%1$s» d\'aquest codi d\'aparellament: %2$s.</string>
-    <string name="app_pairing_loopback">Aquest servidor només escolta a localhost i aquest %1$s no hi pot accedir. Executa opencode pair --remote a l\'ordinador per connectar-t\'hi des de qualsevol xarxa.</string>
+    <string name="app_pairing_loopback">Aquest servidor només escolta a localhost, així que aquest %1$s no s\'hi pot connectar. En lloc d\'això, aparella des de Configuració → Aparellament a l\'OpenRho d\'escriptori, que funciona des de qualsevol xarxa.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">El servidor on has compartit ja no està desat en aquest dispositiu. Torna a connectar-t\'hi i a compartir.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">últim ús</string>
-    <string name="app_server_form_hint_new">Enganxa l\'enllaç que mostra `opencode pair --remote` per fer l\'aparellament, o fes servir l\'adreça i la contrasenya del teu servidor OpenRho. El nom d\'usuari sol ser opencode.</string>
+    <string name="app_server_form_hint_new">Enganxa l\'enllaç d\'aparellament de Configuració → Aparellament a l\'OpenRho d\'escriptori, o fes servir l\'adreça i la contrasenya amb què s\'executa el teu servidor OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Els canvis es desen quan es connecta aquest servidor. Com que es va aparellar, la contrasenya és un testimoni de sessió; escaneja un codi d\'aparellament nou en lloc de canviar-la.</string>
     <string name="app_server_form_hint_edit">Els canvis es desen quan es connecta aquest servidor.</string>
 </resources>

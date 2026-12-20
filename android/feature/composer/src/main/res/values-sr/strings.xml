@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Проверите правопис или покушајте другу претрагу.</string>
     <string name="composer_model_load_failed_title">Није могуће учитати моделе</string>
     <string name="composer_model_empty_title">Нема модела</string>
-    <string name="composer_model_empty_message">Повежите добављача у OpenRho на рачунару, па покушајте поново.</string>
+    <string name="composer_model_empty_message">Повежи добављача у OpenRho на вашем серверу, па покушај поново.</string>
     <string name="composer_model_unfavorite">Уклони из омиљених</string>
     <string name="composer_model_favorite">Додај у омиљене</string>
     <string name="composer_model_choose_description">Изаберите модел</string>
@@ -191,7 +191,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Отпремање, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Није могуће одбацити захтев</string>
     <string name="composer_request_answer_failed">Није могуће послати одговор</string>

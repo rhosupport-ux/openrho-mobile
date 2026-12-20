@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">বানান দেখুন বা নতুন করে অনুসন্ধান করুন।</string>
     <string name="composer_model_load_failed_title">মডেল লোড করা যায়নি</string>
     <string name="composer_model_empty_title">কোন মডেল নেই</string>
-    <string name="composer_model_empty_message">কম্পিউটারে OpenRho-এ একটি প্রদানকারী সংযোগ করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="composer_model_empty_message">আপনার সার্ভারের OpenRho-এ একটি প্রদানকারী সংযুক্ত করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="composer_model_unfavorite">পছন্দের তালিকা থেকে সরান</string>
     <string name="composer_model_favorite">পছন্দের তালিকায় যোগ করুন</string>
     <string name="composer_model_choose_description">মডেল নির্বাচন করুন</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">আপলোড হচ্ছে, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">অনুরোধ খারিজ করা যায়নি</string>
     <string name="composer_request_answer_failed">উত্তর পাঠানো যায়নি</string>

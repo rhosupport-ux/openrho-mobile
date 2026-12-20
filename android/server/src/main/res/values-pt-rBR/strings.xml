@@ -57,8 +57,8 @@
     <string name="server_run_error_tool_execution">Uma ferramenta falhou e a execução parou</string>
     <string name="server_run_error_free_limit">Você já usou as mensagens gratuitas de hoje.</string>
     <string name="server_run_error_free_limit_reset">Você já usou as mensagens gratuitas de hoje. Elas serão redefinidas às %1$s.</string>
-    <string name="server_run_error_go_limit">Você atingiu seu limite de uso do OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Você atingiu seu limite de uso do OpenCode Go. Ele será redefinido às %1$s.</string>
+    <string name="server_run_error_go_limit">Você atingiu seu limite de uso.</string>
+    <string name="server_run_error_go_limit_reset">Você atingiu seu limite de uso. Ele é renovado às %1$s.</string>
     <string name="server_run_error_budget_limit">Orçamento do espaço de trabalho atingido · modelos pagos pausados até a redefinição · modelos gratuitos continuam funcionando</string>
     <string name="server_run_error_budget_limit_reset">Orçamento do espaço de trabalho atingido · modelos pagos pausados até %1$s · modelos gratuitos continuam funcionando</string>
     <string name="server_run_error_model_budget_limit">Orçamento do modelo atingido · este modelo está pausado até a redefinição</string>
@@ -67,11 +67,11 @@
     <string name="server_run_retry_in_seconds">%1$s · tentando novamente em %2$d s</string>
     <string name="server_run_retry_now">%1$s · tentando novamente</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Não foi possível acessar o servidor OpenRho</string>
     <string name="server_error_folder_gone">A pasta não existe mais</string>
-    <string name="server_error_uploads_unsupported">Este servidor não aceita anexos de arquivos. Atualize o OpenRho no computador.</string>
-    <string name="server_error_archiving_unsupported">Este servidor não permite arquivar sessões. Atualize o OpenRho no seu computador.</string>
+    <string name="server_error_uploads_unsupported">Este servidor não suporta anexos de arquivos. Atualize o OpenRho no seu servidor.</string>
+    <string name="server_error_archiving_unsupported">Este servidor não suporta arquivamento. Atualize o OpenRho no seu servidor.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">O OpenRho não tem permissão para acessar dispositivos na sua rede local. Ative Dispositivos próximos para o OpenRho nas Configurações e tente novamente.</string>
@@ -79,7 +79,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sessão sem título</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">O shell foi encerrado à força</string>
     <string name="server_tool_shell_exit_code">O comando terminou com o código %1$d</string>
@@ -91,12 +91,12 @@
     <string name="server_connection_resolved_address">Endereço resolvido (consulta após a falha): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Este nome da tailnet foi resolvido para um endereço fora da faixa do Tailscale, então o DNS do Tailscale pode não estar em uso. No app Tailscale, ative Usar configurações de DNS do Tailscale e desative o DNS privado ou qualquer perfil de VPN que altere o DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Rede local</string>
     <string name="server_connection_route_loopback">Loopback</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">não é um endereço web</string>
     <string name="server_pairing_origin_bad_scheme">não começa com http:// ou https://</string>
     <string name="server_pairing_origin_no_host">não tem nome de host</string>
@@ -105,11 +105,11 @@
     <string name="server_pairing_origin_port">tem uma porta fora do intervalo 1–65535</string>
     <string name="server_pairing_origin_path">tem um caminho, e o servidor deve estar na raiz do endereço</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Servidor</string>
     <string name="server_friendly_name_numbered">Servidor %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">A conexão caiu após o envio da mensagem, então ela pode ter chegado.</string>
 
     <!-- LiveCatalog.kt -->
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">Não foi possível carregar os detalhes do servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Este código de emparelhamento expirou ou já foi usado. Execute `opencode pair --remote` novamente.</string>
-    <string name="server_error_pairing_unsupported">Este servidor não aceita links de emparelhamento. Atualize o OpenRho no computador ou adicione o servidor manualmente.</string>
+    <string name="server_error_pairing_expired">Este código de emparelhamento expirou ou já foi usado. Gere um novo no OpenRho desktop (Configurações → Emparelhando).</string>
+    <string name="server_error_pairing_unsupported">Este servidor não suporta links de emparelhamento. Atualize o OpenRho no seu servidor ou adicione o servidor manualmente.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Digite uma URL HTTP ou HTTPS válida para o servidor.</string>
@@ -133,7 +133,7 @@
     <string name="server_tool_failed">A ferramenta falhou</string>
     <string name="server_error_list_folder">O servidor não conseguiu listar esta pasta</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Não foi possível carregar projetos e sessões</string>
     <string name="server_error_load_session_family">Não foi possível carregar a família de sessões</string>
     <string name="server_error_load_session_ancestry">Não foi possível carregar as sessões ancestrais da sessão ativa</string>

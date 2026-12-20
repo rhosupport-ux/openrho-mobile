@@ -43,6 +43,15 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="opencode" />
             </intent-filter>
+            <!-- openrho://auth/done: RHOBEAR's sign-in page coming back to the phone that started it (RhobearAccountClient). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="openrho" />
+                <data android:host="auth" />
+                <data android:path="/done" />
+            </intent-filter>
             <!-- The pairing link's non-fetching deep link (`OpenCodePairingLink.deepLinkURL`). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

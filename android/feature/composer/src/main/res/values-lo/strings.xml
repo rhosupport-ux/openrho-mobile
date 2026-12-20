@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">ກວດກາການສະກົດ ຫຼືລອງຄົ້ນຫາໃໝ່.</string>
     <string name="composer_model_load_failed_title">ໂຫຼດຕົວແບບບໍ່ໄດ້</string>
     <string name="composer_model_empty_title">ບໍ່ມີຕົວແບບ</string>
-    <string name="composer_model_empty_message">ເຊື່ອມຕໍ່ຜູ້ໃຫ້ບໍລິການໃນ OpenRho ເທິງຄອມພິວເຕີຂອງເຈົ້າ ແລ້ວລອງໃໝ່.</string>
+    <string name="composer_model_empty_message">ເຊື່ອມຕໍ່ຜູ້ໃຫ້ບໍລິການໃນ OpenRho ບນເຊີບເວີຂອງເຈົ້າ, ແລ້ວລອງໃໝ່.</string>
     <string name="composer_model_unfavorite">ເລີກມັກ</string>
     <string name="composer_model_favorite">ມັກ</string>
     <string name="composer_model_choose_description">ເລືອກຕົວແບບ</string>
@@ -185,7 +185,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">ກຳລັງອັບໂຫຼດ, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">ປິດຄຳຮ້ອງຂໍບໍ່ໄດ້</string>
     <string name="composer_request_answer_failed">ສົ່ງຄຳຕອບບໍ່ໄດ້</string>

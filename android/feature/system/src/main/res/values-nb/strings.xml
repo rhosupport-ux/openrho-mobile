@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Sesjon</string>
     <string name="system_project_type_name">Prosjekt</string>
     <string name="system_intent_open_session_description">Åpner en sesjon i OpenRho.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Kunne ikke lagre for OpenRho</string>
     <string name="system_share_continue_description">Fortsett i OpenRho</string>
     <string name="system_share_no_server_title">Koble til en server først</string>
-    <string name="system_share_no_server_message">Åpne OpenRho og koble til datamaskinen din, og del deretter på nytt.</string>
+    <string name="system_share_no_server_message">Åpne OpenRho og koble til serveren din, og del på nytt.</string>
     <string name="system_share_send_later">Send senere</string>
     <string name="system_share_saved_continue">Lagret. Åpne OpenRho for å fortsette</string>
     <string name="system_share_loading_description">Laster delte elementer</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sesjoner</string>
     <string name="system_share_pinned_header">Festede</string>
     <string name="system_share_recents_header">Nylige</string>
-
-    <!-- Widget configuration -->
 </resources>

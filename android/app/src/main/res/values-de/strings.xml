@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Geteilte Inhalte konnten nicht hinzugefügt werden</string>
     <string name="app_alert_open_session_failed_title">Sitzung konnte nicht geöffnet werden</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Server</string>
     <string name="app_servers_back_description">Zurück zu %1$s</string>
     <string name="app_server_fallback_name">Server</string>
-    <string name="app_connection_intro_returning">Mach weiter, wo du aufgehört hast, oder kopple einen weiteren Computer.</string>
+    <string name="app_connection_intro_returning">Mach dort weiter, wo du aufgehört hast, oder kopple einen anderen Server.</string>
     <string name="app_connection_enter_manually">Server manuell eingeben</string>
     <string name="app_connection_scan_pairing_code">Kopplungscode scannen</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">Server bearbeiten</string>
     <string name="app_server_form_name">Name</string>
     <string name="app_server_form_address">Serveradresse</string>
-    <string name="app_server_form_username">Benutzername</string>
     <string name="app_server_form_password">Passwort (optional)</string>
     <string name="app_server_form_hide_password_description">Passwort verstecken</string>
     <string name="app_server_form_show_password_description">Passwort zeigen</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Mit %1$s verbunden</string>
-    <string name="app_pairing_invalid_code">Das ist kein OpenRho-Kopplungscode. Führe opencode pair --remote auf deinem Computer aus. Scanne dann den QR-Code oder füge den ausgegebenen Link ein.</string>
+    <string name="app_account_your_servers">Deine Server</string>
+    <string name="app_account_sign_in_rhobear">Mit RHOBEAR anmelden</string>
+    <string name="app_account_sign_in_hint">Melde dich bei RHOBEAR an, um von überall auf die Server deines Kontos zuzugreifen – ganz ohne Adresse oder Passwort.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Anmeldelink stattdessen per E-Mail senden</string>
+    <string name="app_account_email_label">E-Mail</string>
+    <string name="app_account_email_send">Link senden</string>
+    <string name="app_account_email_sent">Wir haben einen Anmeldelink an %1$s gesendet. Öffne ihn auf diesem Handy.</string>
+    <string name="app_account_signed_in_as">Angemeldet als %1$s</string>
+    <string name="app_account_sign_out">Abmelden</string>
+    <string name="app_account_no_servers">Auf deinem Konto gibt es noch keine Server. Öffne OpenRho Desktop auf deinem Server und melde dich dort mit demselben Konto an.</string>
+    <string name="app_account_server_online">Online</string>
+    <string name="app_account_server_offline">Offline</string>
+    <string name="app_account_no_browser">Auf diesem Handy gibt es keinen Browser für die Anmeldung. Installiere oder aktiviere einen Browser und versuch es erneut.</string>
+    <string name="app_account_other_sign_in">Dieser Anmeldelink wurde auf einem anderen Handy oder bei einem früheren Versuch gestartet. Starte ihn hier erneut.</string>
+    <string name="app_account_offline">RHOBEAR ist nicht erreichbar. Prüfe deine Verbindung und versuch es erneut.</string>
+    <string name="app_account_signed_out">Deine RHOBEAR-Anmeldung ist beendet. Melde dich erneut an, um deine Server zu sehen.</string>
+    <string name="app_account_expired">Die Anmeldung hat zu lange gedauert und ist abgelaufen. Versuch es erneut.</string>
+    <string name="app_account_failed">Die Anmeldung wurde nicht abgeschlossen (%1$s). Versuch es erneut.</string>
+    <string name="app_pairing_invalid_code">Das ist kein OpenRho-Kopplungscode. Öffne in OpenRho Desktop auf deinem Server Einstellungen → Kopplung und scanne dann den QR-Code oder kopiere den Link.</string>
     <string name="app_pairing_unusable_address">„%1$s“ aus diesem Kopplungscode konnte nicht verwendet werden: Die Adresse %2$s.</string>
-    <string name="app_pairing_loopback">Dieser Server lauscht nur auf localhost und ist daher von diesem %1$s aus nicht erreichbar. Führe stattdessen opencode pair --remote auf deinem Computer aus. Das funktioniert aus jedem Netzwerk.</string>
+    <string name="app_pairing_loopback">Dieser Server ist nur über localhost erreichbar, daher kann dieses %1$s ihn nicht erreichen. Kopple stattdessen in OpenRho Desktop über Einstellungen → Kopplung. Das funktioniert aus jedem Netzwerk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Der Server, mit dem du Inhalte geteilt hast, ist auf diesem Gerät nicht mehr gespeichert. Verbinde dich erneut und teile die Inhalte noch einmal.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">zuletzt verwendet</string>
-    <string name="app_server_form_hint_new">Füge zum Koppeln den Link ein, den `opencode pair --remote` ausgibt, oder nutze die Adresse und das Passwort deines OpenRho-Servers. Der Benutzername ist meist opencode.</string>
+    <string name="app_server_form_hint_new">Füge den Kopplungslink aus Einstellungen → Kopplung in OpenRho Desktop ein, oder verwende die Adresse und das Passwort, mit denen dein OpenRho-Server läuft.</string>
     <string name="app_server_form_hint_edit_paired">Änderungen werden gespeichert, sobald die Verbindung steht. Dieser Server wurde gekoppelt, daher ist sein Passwort ein Sitzungstoken. Scanne einen neuen Kopplungscode, statt es zu ändern.</string>
     <string name="app_server_form_hint_edit">Änderungen werden gespeichert, sobald die Verbindung steht.</string>
 </resources>

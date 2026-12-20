@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Сесс</string>
     <string name="system_project_type_name">Төсөл</string>
     <string name="system_intent_open_session_description">OpenRho-д сесс нээнэ.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho-д зориулж хадгалж чадсангүй</string>
     <string name="system_share_continue_description">OpenRho-д үргэлжлүүлэх</string>
     <string name="system_share_no_server_title">Эхлээд серверт холбогдоно уу</string>
-    <string name="system_share_no_server_message">OpenRho-ийг нээж компьютертээ холбогдоод дахин хуваалцаарай.</string>
+    <string name="system_share_no_server_message">OpenRho-г нээж, таны сервертэй холбогдоод, дахин хуваалцаарай.</string>
     <string name="system_share_send_later">Дараа илгээх</string>
     <string name="system_share_saved_continue">Хадгаллаа. Үргэлжлүүлэхийн тулд OpenRho-ийг нээнэ үү</string>
     <string name="system_share_loading_description">Хуваалцсан зүйлсийг ачаалж байна</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Хурал</string>
     <string name="system_share_pinned_header">Бэхэлсэн</string>
     <string name="system_share_recents_header">Сүүлийн</string>
-
-    <!-- Widget configuration -->
 </resources>

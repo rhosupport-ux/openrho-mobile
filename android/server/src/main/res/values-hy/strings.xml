@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Գործիքը ձախողվել է, և աշխատանքը դադարել է</string>
     <string name="server_run_error_free_limit">Դուք սպառել եք այսօրվա անվճար հաղորդագրությունները։</string>
     <string name="server_run_error_free_limit_reset">Դուք սպառել եք այսօրվա անվճար հաղորդագրությունները։ Դրանք վերակայվում են %1$s-ին։</string>
-    <string name="server_run_error_go_limit">OpenCode Go-ի ձեր օգտագործման սահմանաչափը լրացել է։</string>
-    <string name="server_run_error_go_limit_reset">OpenCode Go-ի ձեր օգտագործման սահմանաչափը լրացել է։ Այն վերակայվում է %1$s-ին։</string>
+    <string name="server_run_error_go_limit">Ձեր օգտագործման սահմանաչափը լրացել է։</string>
+    <string name="server_run_error_go_limit_reset">Ձեր օգտագործման սահմանաչափը լրացել է։ Կվերականգնվի %1$s-ին։</string>
     <string name="server_run_error_budget_limit">Աշխատանքային տարածքի բյուջեն սպառված է · վճարովի մոդելները դադարեցված են մինչև վերակայվելը · անվճար մոդելները դեռ աշխատում են</string>
     <string name="server_run_error_budget_limit_reset">Աշխատանքային տարածքի բյուջեն սպառված է · վճարովի մոդելները դադարեցված են մինչև %1$s · անվճար մոդելները դեռ աշխատում են</string>
     <string name="server_run_error_model_budget_limit">Մոդելի բյուջեն սպառված է · այս մոդելը դադարեցված է մինչև վերակայվելը</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · կրկին փորձում է %2$d վ անց</string>
     <string name="server_run_retry_now">%1$s · կրկին փորձում</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Չհաջողվեց կապվել OpenRho սերվերին</string>
     <string name="server_error_folder_gone">Թղթապանակն այլևս չկա</string>
-    <string name="server_error_uploads_unsupported">Այս սերվերը չի աջակցում ֆայլեր կցելուն։ Թարմացրեք OpenRho-ը ձեր համակարգչում։</string>
-    <string name="server_error_archiving_unsupported">Այս սերվերը չի աջակցում արխիվացմանը։ Թարմացրեք OpenRho-ը ձեր համակարգչում։</string>
+    <string name="server_error_uploads_unsupported">Այս սերվերը չի աջակցում ֆայլերի կցորդներ։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
+    <string name="server_error_archiving_unsupported">Այս սերվերը չի աջակցում արխիվացումը։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-ին թույլատրված չէ կապվել ձեր տեղական ցանցի սարքերին։ Կարգավորումներում OpenRho-ի համար միացրեք «Մոտակա սարքեր» թույլտվությունը և կրկին փորձեք։</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Անանուն նիստ</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell-ը հարկադրաբար դադարեցվել է</string>
     <string name="server_tool_shell_exit_code">Հրամանն ավարտվել է %1$d կոդով</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Որոշված հասցե (որոնում ձախողումից հետո)՝ %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Այս tailnet անվան համար որոշված հասցեն Tailscale-ի տիրույթից դուրս է, ուստի Tailscale DNS-ը գուցե չի օգտագործվում։ Tailscale հավելվածում միացրեք «Օգտագործել Tailscale DNS կարգավորումները» և անջատեք «Մասնավոր DNS»-ը կամ DNS-ը փոխող ցանկացած VPN պրոֆիլ։</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Տեղական ցանց</string>
     <string name="server_connection_route_loopback">Հետադարձ կապ</string>
     <string name="server_connection_route_internet">Համացանց</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">վեբ հասցե չէ</string>
     <string name="server_pairing_origin_bad_scheme">չի սկսվում http:// կամ https://-ով</string>
     <string name="server_pairing_origin_no_host">չունի հոսթի անուն</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">ունի 1–65535 միջակայքից դուրս պորտ</string>
     <string name="server_pairing_origin_path">պարունակում է ուղի, իսկ սերվերը պետք է լինի իր հասցեի արմատում</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Սերվեր</string>
     <string name="server_friendly_name_numbered">Սերվեր %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Հաղորդագրությունն ուղարկելուց հետո կապն ընդհատվել է, ուստի այն գուցե հասել է։</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Չհաջողվեց բեռնել սերվերի մանրամասները</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Զույգագրման այս կոդը ժամկետանց է կամ արդեն օգտագործվել է։ Կրկին գործարկեք `opencode pair --remote`։</string>
-    <string name="server_error_pairing_unsupported">Այս սերվերը չի աջակցում զույգագրման հղումներին։ Թարմացրեք OpenRho-ը համակարգչում կամ ձեռքով մուտքագրեք սերվերը։</string>
+    <string name="server_error_pairing_expired">Այս զուգակցման կոդը ժամկետանց է կամ արդեն օգտագործված է։ Ստեղծեք նորը OpenRho դեսքթոփում (Կարգավորումներ → Զուգակցում)։</string>
+    <string name="server_error_pairing_unsupported">Այս սերվերը չի աջակցում զուգակցման հղումներ։ Թարմացրեք OpenRho-ը ձեր սերվերում կամ ավելացրեք սերվերը ձեռքով։</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS URL։</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Գործիքի աշխատանքը ձախողվեց</string>
     <string name="server_error_list_folder">Սերվերը չկարողացավ ցուցադրել այս թղթապանակի բովանդակությունը</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Չհաջողվեց բեռնել նախագծերն ու նիստերը</string>
     <string name="server_error_load_session_family">Չհաջողվեց բեռնել փոխկապակցված նիստերը</string>
     <string name="server_error_load_session_ancestry">Չհաջողվեց բեռնել ակտիվ նիստի վերադաս նիստերը</string>

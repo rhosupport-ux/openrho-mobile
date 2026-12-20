@@ -27,7 +27,7 @@ nonisolated enum NotificationContent {
 
   static func placeholder(_ original: UNNotificationContent) -> UNMutableNotificationContent {
     let content = UNMutableNotificationContent()
-    content.title = "OpenCode"
+    content.title = "OpenRho"
     content.body = "New activity"
     content.sound = original.sound
     return content

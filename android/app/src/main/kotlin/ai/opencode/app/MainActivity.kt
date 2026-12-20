@@ -7,6 +7,7 @@ import ai.opencode.feature.system.share.ShareConversation
 import ai.opencode.server.LocalNetworkPermission
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.TranscriptCachePersistence
+import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.diagnostics.PerfFrameSampler
 import ai.opencode.core.diagnostics.PerfTimeline
@@ -282,7 +283,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
-        /** A notification tap, an `opencode://` system action link, or a pairing link. */
+        /** A notification tap, an `opencode://` system action link, a pairing link, or a RHOBEAR sign-in coming back. */
         fun route(intent: Intent?): AppFeature.Action? {
             intent ?: return null
             if (intent.action == NotificationDestination.ACTION_OPEN) {
@@ -294,6 +295,7 @@ class MainActivity : ComponentActivity() {
             val url = intent.dataString ?: return null
             val host = intent.data?.host?.lowercase()
             if (host == "scrawl" || host == "tether") return null
+            if (RhobearAccountClient.callback(url) != null) return AppFeature.Action.Account(AccountAction.BrowserReturned(url))
             // Continue in OpenCode: the share waiting in Shares/ says where to go.
             if (ShareConversation.isContinueURL(url)) return AppFeature.Action.PendingSharesRequested
             SystemAction.fromUrl(url)?.let { return AppFeature.Action.SystemActionReceived(it) }

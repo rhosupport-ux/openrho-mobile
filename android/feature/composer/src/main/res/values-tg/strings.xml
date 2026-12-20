@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Имлоро санҷед ё ҷустуҷӯи нав кунед.</string>
     <string name="composer_model_load_failed_title">Бор кардани моделҳо нашуд</string>
     <string name="composer_model_empty_title">Моделҳо нестанд</string>
-    <string name="composer_model_empty_message">Дар OpenRho дар компютери худ таъминкунандаро пайваст кунед ва аз нав кӯшиш кунед.</string>
+    <string name="composer_model_empty_message">Дар OpenRho дар сервери шумо таъминкунандаро пайваст кунед ва баъд аз нав кӯшиш кунед.</string>
     <string name="composer_model_unfavorite">Аз баргузидаҳо хориҷ кунед</string>
     <string name="composer_model_favorite">Ба баргузидаҳо илова кунед</string>
     <string name="composer_model_choose_description">Модели интихоб кунед</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Бор карда мешавад, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Рад кардани дархост нашуд</string>
     <string name="composer_request_answer_failed">Фиристодани ҷавоб нашуд</string>

@@ -644,14 +644,14 @@ class LiveCallCoordinatorTests {
         record = record.record(LiveCallCoordinator.earlierConnectionLead + "Started that in HOME.")
         record = record.record("Result of the request you acknowledged with “Opening.”: Opened OPENCODE IOS.")
         record = record.record(VoiceHandoff.earlierRequest("The session “Blog” finished the work you started there without a text reply. Tell the user briefly that “Blog” finished its steps.", topic = "Draft the launch post"))
-        record = record.record("Sent that to the OPENCODE IOS session.")
-        record = record.record("Sent that to the OPENCODE IOS session.")
+        record = record.record("Sent that to the TRAIL NOTES session.")
+        record = record.record("Sent that to the TRAIL NOTES session.")
         assertEquals(
             listOf(
                 "Started that in HOME.",
                 "Opened OPENCODE IOS.",
                 "The session “Blog” finished the work you started there without a text reply.",
-                "Sent that to the OPENCODE IOS session.",
+                "Sent that to the TRAIL NOTES session.",
             ),
             record.entries,
         )

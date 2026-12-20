@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">無法新增分享的項目</string>
     <string name="app_alert_open_session_failed_title">無法開啟工作階段</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">伺服器</string>
     <string name="app_servers_back_description">返回 %1$s</string>
     <string name="app_server_fallback_name">伺服器</string>
-    <string name="app_connection_intro_returning">接續上次的工作，或配對另一台電腦。</string>
+    <string name="app_connection_intro_returning">接續上次的進度，或配對另一台伺服器。</string>
     <string name="app_connection_enter_manually">手動輸入伺服器</string>
     <string name="app_connection_scan_pairing_code">掃描配對碼</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">編輯伺服器</string>
     <string name="app_server_form_name">名稱</string>
     <string name="app_server_form_address">伺服器 URL</string>
-    <string name="app_server_form_username">使用者名稱</string>
     <string name="app_server_form_password">密碼（選填）</string>
     <string name="app_server_form_hide_password_description">隱藏密碼</string>
     <string name="app_server_form_show_password_description">顯示密碼</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已連線至 %1$s</string>
-    <string name="app_pairing_invalid_code">這不是 OpenRho 配對碼。請在電腦上執行 opencode pair --remote，再掃描產生的 QR 碼或貼上輸出的連結。</string>
+    <string name="app_account_your_servers">你的伺服器</string>
+    <string name="app_account_sign_in_rhobear">使用 RHOBEAR 登入</string>
+    <string name="app_account_sign_in_hint">登入 RHOBEAR，即可從任何地方連上你帳戶裡的伺服器，不需要位址或密碼。</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">改以電子郵件傳送登入連結</string>
+    <string name="app_account_email_label">電子郵件</string>
+    <string name="app_account_email_send">傳送連結</string>
+    <string name="app_account_email_sent">已將登入連結傳送至 %1$s。請在這台手機上開啟。</string>
+    <string name="app_account_signed_in_as">已以 %1$s 登入</string>
+    <string name="app_account_sign_out">登出</string>
+    <string name="app_account_no_servers">你的帳戶還沒有伺服器。請在伺服器上開啟 OpenRho 桌面版，並用同一個帳戶登入。</string>
+    <string name="app_account_server_online">線上</string>
+    <string name="app_account_server_offline">離線</string>
+    <string name="app_account_no_browser">這台手機上沒有可用來登入的瀏覽器。請安裝或啟用瀏覽器後再試一次。</string>
+    <string name="app_account_other_sign_in">這個登入連結來自其他手機或稍早的嘗試。請在這裡重新開始。</string>
+    <string name="app_account_offline">無法連上 RHOBEAR。請檢查你的連線後再試一次。</string>
+    <string name="app_account_signed_out">你的 RHOBEAR 登入已結束。請重新登入以查看你的伺服器。</string>
+    <string name="app_account_expired">這次登入耗時過久，已經失效。請再試一次。</string>
+    <string name="app_account_failed">登入未完成（%1$s）。請再試一次。</string>
+    <string name="app_pairing_invalid_code">這不是 OpenRho 配對碼。請在你伺服器上的 OpenRho 桌面版開啟「設定」→「配對」，然後掃描 QR 碼或複製連結。</string>
     <string name="app_pairing_unusable_address">無法使用此配對碼中的「%1$s」：該位址%2$s。</string>
-    <string name="app_pairing_loopback">該伺服器只監聽 localhost，因此這台 %1$s 無法連線。請改在電腦上執行 opencode pair --remote，即可從任何網路連線。</string>
+    <string name="app_pairing_loopback">該伺服器只監聽 localhost，所以這台 %1$s 無法連上。請改為從 OpenRho 桌面版的「設定」→「配對」進行配對，在任何網路都能運作。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">此裝置已不再儲存你分享內容的目標伺服器。請重新連線後再分享一次。</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">上次使用</string>
-    <string name="app_server_form_hint_new">貼上 `opencode pair --remote` 輸出的連結來配對，或使用 OpenRho 伺服器的位址和密碼。使用者名稱通常是 opencode。</string>
+    <string name="app_server_form_hint_new">貼上 OpenRho 桌面版「設定 → 配對」中的配對連結，或使用你的 OpenRho 伺服器執行時的位址與密碼。</string>
     <string name="app_server_form_hint_edit_paired">連線至此伺服器後才會儲存變更。此伺服器已配對，密碼是工作階段權杖；請掃描新的配對碼，不要直接修改密碼。</string>
     <string name="app_server_form_hint_edit">連線至此伺服器後才會儲存變更。</string>
 </resources>

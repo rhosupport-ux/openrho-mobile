@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Endast när jag behövs</string>
     <string name="settings_notifications_off_footer">Få en avisering när en session blir klar, ställer en fråga eller behöver behörighet.</string>
     <string name="settings_notifications_blocked_footer">Aviseringar är avstängda för OpenRho i Androids inställningar.</string>
-    <string name="settings_notifications_unsupported_footer">Den här servern stöder inte aviseringar. Uppdatera OpenRho på din dator.</string>
+    <string name="settings_notifications_unsupported_footer">Den här servern har inte stöd för aviseringar. Uppdatera OpenRho på din server.</string>
     <string name="settings_notifications_open_android_settings">Öppna Android-inställningar</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Servrar</string>
     <string name="settings_servers_edit_server">Redigera %1$s…</string>
-    <string name="settings_servers_rename_message">Namnet används bara på denna %1$s. Lämna tomt för att använda datorns namn.</string>
+    <string name="settings_servers_rename_message">Bara den här %1$s använder namnet. Lämna fältet tomt för att använda serverns eget namn.</string>
     <string name="settings_servers_remove_title">Ta bort %1$s?</string>
     <string name="settings_servers_remove_message">Adressen och lösenordet tas bort från denna %1$s. Sessioner på servern påverkas inte.</string>
     <string name="settings_servers_remove_server">Ta bort server</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Klistra in</string>
     <string name="settings_pairing_no_camera_title">Ingen kamera tillgänglig</string>
-    <string name="settings_pairing_no_camera_message">Kopiera länken som `opencode pair` skriver ut på datorn och klistra in den här.</string>
+    <string name="settings_pairing_no_camera_message">Kopiera parningslänken från Inställningar → Parar ihop i OpenRho-datorappen på din server och klistra in den här.</string>
     <string name="settings_pairing_camera_off_title">Kameraåtkomst är avstängd</string>
-    <string name="settings_pairing_camera_off_message">Tillåt kameraåtkomst i inställningarna för att skanna QR-koden, eller klistra in länken som `opencode pair` skriver ut.</string>
+    <string name="settings_pairing_camera_off_message">Tillåt åtkomst till kameran i Inställningar för att skanna QR-koden, eller klistra in parningslänken från OpenRho-datorappen.</string>
     <string name="settings_pairing_nothing_to_paste_title">Inget att klistra in</string>
-    <string name="settings_pairing_nothing_to_paste_message">Urklipp innehåller ingen parkopplingslänk. Kopiera länken som opencode pair skriver ut och försök igen.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Det finns ingen parningslänk i urklipp. Kopiera den från Inställningar → Parar ihop i OpenRho-datorappen och försök igen.</string>
     <string name="settings_pairing_point_camera">Rikta kameran mot QR-koden</string>
     <string name="settings_pairing_paste_link">Klistra in parkopplingslänk</string>
-    <string name="settings_pairing_computer_hint">Öppna Inställningar → Parkoppling i OpenRho på datorn, eller kör %1$s i en terminal.</string>
+    <string name="settings_pairing_computer_hint">Öppna Inställningar → Parar ihop i OpenRho-datorappen på din server, eller kör rho pair i en terminal.</string>
 </resources>

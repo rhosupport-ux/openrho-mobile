@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Sesija</string>
     <string name="system_project_type_name">Projekts</string>
     <string name="system_intent_open_session_description">Atver sesiju lietotnē OpenRho.</string>
@@ -189,7 +189,7 @@
     <string name="system_share_save_failed_title">Neizdevās saglabāt OpenRho</string>
     <string name="system_share_continue_description">Turpināt OpenRho</string>
     <string name="system_share_no_server_title">Vispirms pievienojies serverim</string>
-    <string name="system_share_no_server_message">Atver OpenRho un pievienojies savam datoram, tad kopīgo vēlreiz.</string>
+    <string name="system_share_no_server_message">Atver OpenRho un pievienojies savam serverim, tad kopīgo vēlreiz.</string>
     <string name="system_share_send_later">Sūtīt vēlāk</string>
     <string name="system_share_saved_continue">Saglabāts. Atver OpenRho, lai turpinātu</string>
     <string name="system_share_loading_description">Ielādē kopīgotos vienumus</string>
@@ -205,6 +205,4 @@
     <string name="system_share_sessions_title">Sesijas</string>
     <string name="system_share_pinned_header">Piespraustās</string>
     <string name="system_share_recents_header">Nesen lietotie</string>
-
-    <!-- Widget configuration -->
 </resources>

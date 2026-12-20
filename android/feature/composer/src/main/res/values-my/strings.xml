@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">စာလုံးပေါင်း စစ်ပါ သို့မဟုတ် အသစ်ပြန်ရှာပါ။</string>
     <string name="composer_model_load_failed_title">မော်ဒယ်များကို မတင်နိုင်ပါ</string>
     <string name="composer_model_empty_title">မော်ဒယ်များ မရှိပါ</string>
-    <string name="composer_model_empty_message">ကွန်ပျူတာရှိ OpenRho တွင် ဝန်ဆောင်မှုပေးသူတစ်ခုကို ချိတ်ဆက်ပြီး ပြန်ကြိုးစားပါ။</string>
+    <string name="composer_model_empty_message">သင့်ဆာဗာရှိ OpenRho တွင် ဝန်ဆောင်မှုပေးသူ ချိတ်ဆက်ပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="composer_model_unfavorite">အကြိုက်ဆုံးမှ ဖယ်ရှားပါ</string>
     <string name="composer_model_favorite">အကြိုက်ဆုံးအဖြစ် မှတ်ပါ</string>
     <string name="composer_model_choose_description">မော်ဒယ်ကို ရွေးပါ။</string>
@@ -185,7 +185,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">အပ်လုဒ်လုပ်နေသည်၊ %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">တောင်းဆိုမှုကို မပယ်နိုင်ပါ</string>
     <string name="composer_request_answer_failed">အဖြေ မပို့နိုင်ပါ</string>

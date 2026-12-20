@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">Alat gagal dan proses terhenti</string>
     <string name="server_run_error_free_limit">Anda telah menggunakan mesej percuma hari ini.</string>
     <string name="server_run_error_free_limit_reset">Anda telah menggunakan mesej percuma hari ini. Ia ditetapkan semula pada %1$s.</string>
-    <string name="server_run_error_go_limit">Anda telah mencapai had penggunaan OpenCode Go anda.</string>
-    <string name="server_run_error_go_limit_reset">Anda telah mencapai had penggunaan OpenCode Go anda. Ia ditetapkan semula pada %1$s.</string>
+    <string name="server_run_error_go_limit">Anda telah mencapai had penggunaan.</string>
+    <string name="server_run_error_go_limit_reset">Anda telah mencapai had penggunaan. Ia akan diset semula pada %1$s.</string>
     <string name="server_run_error_budget_limit">Bajet ruang kerja dicapai · model berbayar dijeda sehingga ditetapkan semula · model percuma masih berfungsi</string>
     <string name="server_run_error_budget_limit_reset">Bajet ruang kerja dicapai · model berbayar dijeda sehingga %1$s · model percuma masih berfungsi</string>
     <string name="server_run_error_model_budget_limit">Bajet model dicapai · model ini dijeda sehingga ditetapkan semula</string>
@@ -55,11 +55,11 @@
     <string name="server_run_retry_in_seconds">%1$s · cuba semula dalam %2$d s</string>
     <string name="server_run_retry_now">%1$s · cuba semula</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Tidak dapat menghubungi pelayan OpenRho</string>
     <string name="server_error_folder_gone">Folder sudah tiada</string>
-    <string name="server_error_uploads_unsupported">Pelayan ini tidak menyokong lampiran fail. Kemas kini OpenRho pada komputer anda.</string>
-    <string name="server_error_archiving_unsupported">Pelayan ini tidak menyokong pengarkiban. Kemas kini OpenRho pada komputer anda.</string>
+    <string name="server_error_uploads_unsupported">Pelayan ini tidak menyokong lampiran fail. Kemas kini OpenRho pada pelayan anda.</string>
+    <string name="server_error_archiving_unsupported">Pelayan ini tidak menyokong pengarkiban. Kemas kini OpenRho pada pelayan anda.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho tidak dibenarkan mengakses peranti pada rangkaian setempat anda. Hidupkan Peranti berdekatan untuk OpenRho dalam Tetapan, kemudian cuba lagi.</string>
@@ -67,7 +67,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesi tanpa tajuk</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell ditamatkan</string>
     <string name="server_tool_shell_exit_code">Arahan tamat dengan kod %1$d</string>
@@ -79,12 +79,12 @@
     <string name="server_connection_resolved_address">Alamat hasil carian (selepas kegagalan): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Nama tailnet ini dipadankan dengan alamat di luar julat Tailscale, jadi DNS Tailscale mungkin tidak digunakan. Dalam aplikasi Tailscale, hidupkan Gunakan tetapan DNS Tailscale, dan matikan DNS peribadi atau mana-mana profil VPN yang mengubah DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Rangkaian setempat</string>
     <string name="server_connection_route_loopback">Gelung balik</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">bukan alamat web</string>
     <string name="server_pairing_origin_bad_scheme">tidak bermula dengan http:// atau https://</string>
     <string name="server_pairing_origin_no_host">tiada nama hos</string>
@@ -93,11 +93,11 @@
     <string name="server_pairing_origin_port">mempunyai port di luar julat 1–65535</string>
     <string name="server_pairing_origin_path">mengandungi laluan, sedangkan pelayan mesti berada di akar alamatnya</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Pelayan</string>
     <string name="server_friendly_name_numbered">Pelayan %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Sambungan terputus selepas mesej dihantar, jadi mesej mungkin sudah diterima.</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">Tidak dapat memuatkan butiran pelayan</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Kod pemasangan ini telah tamat tempoh atau sudah digunakan. Jalankan `opencode pair --remote` sekali lagi.</string>
-    <string name="server_error_pairing_unsupported">Pelayan ini tidak menyokong pautan pemasangan. Kemas kini OpenRho pada komputer anda, atau masukkan pelayan secara manual.</string>
+    <string name="server_error_pairing_expired">Kod pemasangan ini telah tamat tempoh atau sudah digunakan. Buat kod baharu dalam OpenRho desktop (Tetapan → Pemasangan).</string>
+    <string name="server_error_pairing_unsupported">Pelayan ini tidak menyokong pautan pemasangan. Kemas kini OpenRho pada pelayan anda, atau masukkan pelayan secara manual.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Masukkan URL pelayan HTTP atau HTTPS yang sah.</string>
@@ -121,7 +121,7 @@
     <string name="server_tool_failed">Alat gagal</string>
     <string name="server_error_list_folder">Pelayan tidak dapat menyenaraikan kandungan folder ini</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Tidak dapat memuatkan projek dan sesi</string>
     <string name="server_error_load_session_family">Tidak dapat memuatkan kumpulan sesi berkaitan</string>
     <string name="server_error_load_session_ancestry">Tidak dapat memuatkan rantaian induk sesi aktif</string>

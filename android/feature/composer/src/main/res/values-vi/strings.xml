@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">Kiểm tra chính tả hoặc thử tìm kiếm khác.</string>
     <string name="composer_model_load_failed_title">Không thể tải mô hình</string>
     <string name="composer_model_empty_title">Không có mô hình</string>
-    <string name="composer_model_empty_message">Kết nối nhà cung cấp trong OpenRho trên máy tính rồi thử lại.</string>
+    <string name="composer_model_empty_message">Kết nối nhà cung cấp trong OpenRho trên máy chủ của bạn, rồi thử lại.</string>
     <string name="composer_model_unfavorite">Bỏ yêu thích</string>
     <string name="composer_model_favorite">Yêu thích</string>
     <string name="composer_model_choose_description">Chọn mô hình</string>
@@ -185,7 +185,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Đang tải lên, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Không thể bỏ qua yêu cầu</string>
     <string name="composer_request_answer_failed">Không thể gửi câu trả lời</string>

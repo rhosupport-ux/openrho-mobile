@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">እኔን ሲፈልግ ብቻ</string>
     <string name="settings_notifications_off_footer">ክፍለ ጊዜ ሲጠናቀቅ፣ ጥያቄ ሲጠይቅ ወይም ፈቃድ ሲፈልግ ማሳወቂያ ያግኙ።</string>
     <string name="settings_notifications_blocked_footer">በAndroid ቅንብሮች ውስጥ ለOpenRho ማሳወቂያዎች ጠፍተዋል።</string>
-    <string name="settings_notifications_unsupported_footer">ይህ አገልጋይ ማሳወቂያዎችን አይደግፍም። በኮምፒውተርዎ ላይ OpenRhoን ያዘምኑ።</string>
+    <string name="settings_notifications_unsupported_footer">ይህ አገልጋይ ማሳወቂያዎችን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ።</string>
     <string name="settings_notifications_open_android_settings">የAndroid ቅንብሮችን ክፈት</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">አገልጋዮች</string>
     <string name="settings_servers_edit_server">%1$s አርትዕ…</string>
-    <string name="settings_servers_rename_message">ስሙን የሚጠቀመው ይህ %1$s ብቻ ነው። የኮምፒውተሩን ስም ለመጠቀም ባዶ ይተዉት።</string>
+    <string name="settings_servers_rename_message">ይህ %1$s ብቻ ስሙን ይጠቀማል። የአገልጋዩን ስም ለመጠቀም ባዶ ይተውት።</string>
     <string name="settings_servers_remove_title">%1$s ይወገድ?</string>
     <string name="settings_servers_remove_message">በዚህ %1$s ላይ የተቀመጡት አድራሻና የይለፍ ቃል ይሰረዛሉ። በአገልጋዩ ላይ ያሉ ክፍለ ጊዜዎች አይነኩም።</string>
     <string name="settings_servers_remove_server">አገልጋይ አስወግድ</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">ለጥፍ</string>
     <string name="settings_pairing_no_camera_title">ካሜራ የለም</string>
-    <string name="settings_pairing_no_camera_message">በኮምፒውተርዎ ላይ `opencode pair` የሚያሳየውን አገናኝ ኮፒ ያድርጉና እዚህ ይለጥፉት።</string>
+    <string name="settings_pairing_no_camera_message">በአገልጋይዎ ላይ ካለው OpenRho ዴስክቶፕ ውስጥ ከቅንብሮች → በማጣመር ላይ የማጣመሪያ አገናኙን ኮፒ አድርገው እዚህ ይለጥፉ።</string>
     <string name="settings_pairing_camera_off_title">የካሜራ ፈቃድ ጠፍቷል</string>
-    <string name="settings_pairing_camera_off_message">QR ኮዱን ለመቃኘት በቅንብሮች ውስጥ የካሜራ ፈቃድ ይስጡ፣ ወይም `opencode pair` የሚያሳየውን አገናኝ ይለጥፉ።</string>
+    <string name="settings_pairing_camera_off_message">QR ኮዱን ለመቃኘት በቅንብሮች ውስጥ የካሜራ ፈቃድ ይስጡ፣ ወይም ከOpenRho ዴስክቶፕ የማጣመሪያ አገናኙን ይለጥፉ።</string>
     <string name="settings_pairing_nothing_to_paste_title">የሚለጠፍ ነገር የለም</string>
-    <string name="settings_pairing_nothing_to_paste_message">በቅንጥብ ሰሌዳዎ ላይ የማጣመሪያ አገናኝ የለም። opencode pair የሚያሳየውን አገናኝ ኮፒ ያድርጉና እንደገና ይሞክሩ።</string>
+    <string name="settings_pairing_nothing_to_paste_message">በቅንጥብ ሰሌዳዎ ላይ የማጣመሪያ አገናኝ የለም። አገናኙን ከOpenRho ዴስክቶፕ ቅንብሮች → በማጣመር ላይ ኮፒ አድርገው እንደገና ይሞክሩ።</string>
     <string name="settings_pairing_point_camera">ካሜራዎን ወደ QR ኮዱ ያነጣጥሩ</string>
     <string name="settings_pairing_paste_link">የማጣመሪያ አገናኝ ለጥፍ</string>
-    <string name="settings_pairing_computer_hint">በኮምፒውተርዎ ላይ የOpenRho ቅንብሮች → ማጣመር ይክፈቱ፣ ወይም በተርሚናል ውስጥ %1$s ያሂዱ።</string>
+    <string name="settings_pairing_computer_hint">በእርስዎ አገልጋይ ላይ፣ በOpenRho ዴስክቶፕ ውስጥ ቅንብሮች → በማጣመር ላይ ይክፈቱ፣ ወይም rho pair በተርሚናል ውስጥ ያሂዱ።</string>
 </resources>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">无法添加分享的内容</string>
     <string name="app_alert_open_session_failed_title">无法打开会话</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">服务器</string>
     <string name="app_servers_back_description">返回%1$s</string>
     <string name="app_server_fallback_name">服务器</string>
-    <string name="app_connection_intro_returning">继续上次的会话，或配对另一台电脑。</string>
+    <string name="app_connection_intro_returning">接着上次继续，或配对其他服务器。</string>
     <string name="app_connection_enter_manually">手动输入服务器</string>
     <string name="app_connection_scan_pairing_code">扫描配对码</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">编辑服务器</string>
     <string name="app_server_form_name">名称</string>
     <string name="app_server_form_address">服务器 URL</string>
-    <string name="app_server_form_username">用户名</string>
     <string name="app_server_form_password">密码（可选）</string>
     <string name="app_server_form_hide_password_description">隐藏密码</string>
     <string name="app_server_form_show_password_description">显示密码</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已连接到 %1$s</string>
-    <string name="app_pairing_invalid_code">这不是 OpenRho 配对码。请在电脑上运行 opencode pair --remote，然后扫描生成的二维码或粘贴输出的链接。</string>
+    <string name="app_account_your_servers">你的服务器</string>
+    <string name="app_account_sign_in_rhobear">使用 RHOBEAR 登录</string>
+    <string name="app_account_sign_in_hint">登录 RHOBEAR，即可随时随地访问你账户中的服务器，无需地址或密码。</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">改为通过电子邮件发送登录链接</string>
+    <string name="app_account_email_label">电子邮件</string>
+    <string name="app_account_email_send">发送链接</string>
+    <string name="app_account_email_sent">我们已将登录链接发送至 %1$s。请在此手机上打开。</string>
+    <string name="app_account_signed_in_as">登录身份：%1$s</string>
+    <string name="app_account_sign_out">退出登录</string>
+    <string name="app_account_no_servers">你的账户中还没有服务器。在你的服务器上打开 OpenRho 桌面端，并使用同一账户登录。</string>
+    <string name="app_account_server_online">在线</string>
+    <string name="app_account_server_offline">离线</string>
+    <string name="app_account_no_browser">此手机上没有可用于登录的浏览器。请安装或启用浏览器后再试一次。</string>
+    <string name="app_account_other_sign_in">该登录链接是在其他手机或之前的尝试中发起的。请在这里重新开始。</string>
+    <string name="app_account_offline">无法连接 RHOBEAR。请检查网络连接后再试一次。</string>
+    <string name="app_account_signed_out">你的 RHOBEAR 登录已结束。请重新登录以查看你的服务器。</string>
+    <string name="app_account_expired">登录耗时过长，已过期。请再试一次。</string>
+    <string name="app_account_failed">登录未完成（%1$s）。请再试一次。</string>
+    <string name="app_pairing_invalid_code">这不是 OpenRho 配对码。在你的服务器上打开 OpenRho 桌面端，进入设置 → 配对，然后扫码或复制其链接。</string>
     <string name="app_pairing_unusable_address">无法使用此配对码中的“%1$s”：它%2$s。</string>
-    <string name="app_pairing_loopback">该服务器仅监听 localhost，因此这台 %1$s 无法访问。请改为在电脑上运行 opencode pair --remote，即可通过任意网络连接。</string>
+    <string name="app_pairing_loopback">该服务器只监听 localhost，因此此 %1$s 无法连接它。请改为在 OpenRho 桌面端的设置 → 配对中配对，此方法在任何网络下都可用。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">此设备上已不再保存你分享内容到的服务器。请重新连接后再分享。</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">上次使用</string>
-    <string name="app_server_form_hint_new">粘贴 `opencode pair --remote` 输出的链接进行配对，或使用 OpenRho 服务器运行时的地址和密码。用户名通常为 opencode。</string>
+    <string name="app_server_form_hint_new">粘贴 OpenRho 桌面端“设置 → 配对”中的配对链接，或使用你的 OpenRho 服务器对应的地址和密码。</string>
     <string name="app_server_form_hint_edit_paired">连接此服务器后将保存更改。此服务器已通过配对连接，密码是会话令牌；请扫描新的配对码，不要修改密码。</string>
     <string name="app_server_form_hint_edit">连接此服务器后将保存更改。</string>
 </resources>

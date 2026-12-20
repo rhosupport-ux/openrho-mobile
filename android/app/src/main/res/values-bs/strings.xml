@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nije moguće dodati podijeljene stavke</string>
     <string name="app_alert_open_session_failed_title">Nije moguće otvoriti sesiju</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Serveri</string>
     <string name="app_servers_back_description">Nazad na %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Nastavi gdje si stao ili upari drugi računar.</string>
+    <string name="app_connection_intro_returning">Nastavi tamo gdje si stao ili upari drugi server.</string>
     <string name="app_connection_enter_manually">Ručno unesi server</string>
     <string name="app_connection_scan_pairing_code">Skeniraj kod za uparivanje</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">Uredi server</string>
     <string name="app_server_form_name">Naziv</string>
     <string name="app_server_form_address">URL servera</string>
-    <string name="app_server_form_username">Korisničko ime</string>
     <string name="app_server_form_password">Lozinka (opcionalno)</string>
     <string name="app_server_form_hide_password_description">Sakrij lozinku</string>
     <string name="app_server_form_show_password_description">Prikaži lozinku</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Povezano sa %1$s</string>
-    <string name="app_pairing_invalid_code">To nije OpenRho kod za uparivanje. Pokreni opencode pair --remote na računaru, zatim skeniraj prikazani QR kod ili zalijepi ispisani link.</string>
+    <string name="app_account_your_servers">Tvoji serveri</string>
+    <string name="app_account_sign_in_rhobear">Prijavi se s RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Prijavi se na RHOBEAR da s bilo kojeg mjesta dođeš do servera na svom računu, bez adrese ili lozinke.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Pošalji mi link za prijavu e-poštom</string>
+    <string name="app_account_email_label">E-pošta</string>
+    <string name="app_account_email_send">Pošalji link</string>
+    <string name="app_account_email_sent">Poslali smo link za prijavu na %1$s. Otvori ga na ovom telefonu.</string>
+    <string name="app_account_signed_in_as">Prijavljen si kao %1$s</string>
+    <string name="app_account_sign_out">Odjavi se</string>
+    <string name="app_account_no_servers">Još nema servera na tvom računu. Otvori OpenRho desktop na svom serveru i prijavi se tamo s istim računom.</string>
+    <string name="app_account_server_online">Na mreži</string>
+    <string name="app_account_server_offline">Van mreže</string>
+    <string name="app_account_no_browser">Na ovom telefonu nema preglednika za prijavu. Instaliraj ili uključi preglednik, pa pokušaj ponovo.</string>
+    <string name="app_account_other_sign_in">Taj link za prijavu je pokrenut na drugom telefonu ili u ranijem pokušaju. Počni ponovo ovdje.</string>
+    <string name="app_account_offline">RHOBEAR nije dostupan. Provjeri vezu i pokušaj ponovo.</string>
+    <string name="app_account_signed_out">Tvoja RHOBEAR prijava je završila. Prijavi se ponovo da vidiš svoje servere.</string>
+    <string name="app_account_expired">Prijava je trajala predugo i istekla je. Pokušaj ponovo.</string>
+    <string name="app_account_failed">Prijava nije završena (%1$s). Pokušaj ponovo.</string>
+    <string name="app_pairing_invalid_code">To nije OpenRho kod za uparivanje. U OpenRho desktop aplikaciji na svom serveru otvori Postavke → Uparivanje, pa skeniraj QR kod ili kopiraj link.</string>
     <string name="app_pairing_unusable_address">Nije moguće koristiti „%1$s” iz ovog koda za uparivanje jer %2$s.</string>
-    <string name="app_pairing_loopback">Taj server prihvata veze samo na localhost, pa mu uređaj %1$s ne može pristupiti. Umjesto toga pokreni opencode pair --remote na računaru za pristup s bilo koje mreže.</string>
+    <string name="app_pairing_loopback">Taj server osluškuje samo na adresi localhost, pa mu ovaj %1$s ne može pristupiti. Umjesto toga pokreni uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktop aplikaciji; to radi s bilo koje mreže.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Server na koji si podijelio sadržaj više nije sačuvan na ovom uređaju. Ponovo se poveži s njim pa ponovi dijeljenje.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">zadnje korišteno</string>
-    <string name="app_server_form_hint_new">Za uparivanje zalijepi link koji ispiše `opencode pair --remote` ili koristi adresu i lozinku svog OpenRho servera. Korisničko ime je obično opencode.</string>
+    <string name="app_server_form_hint_new">Zalijepi link za uparivanje iz Postavke → Uparivanje u OpenRho desktopu, ili koristi adresu i lozinku s kojima radi tvoj OpenRho server.</string>
     <string name="app_server_form_hint_edit_paired">Promjene se čuvaju kad se ovaj server poveže. Server je uparen, pa je njegova lozinka token sesije; umjesto izmjene lozinke skeniraj novi kod za uparivanje.</string>
     <string name="app_server_form_hint_edit">Promjene se čuvaju kad se ovaj server poveže.</string>
 </resources>

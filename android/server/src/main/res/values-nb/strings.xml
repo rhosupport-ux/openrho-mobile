@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Et verktøy feilet, og kjøringen stoppet</string>
     <string name="server_run_error_free_limit">Du har brukt opp dagens gratis meldinger.</string>
     <string name="server_run_error_free_limit_reset">Du har brukt opp dagens gratis meldinger. De tilbakestilles %1$s.</string>
-    <string name="server_run_error_go_limit">Du har nådd bruksgrensen din for OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Du har nådd bruksgrensen din for OpenCode Go. Den tilbakestilles %1$s.</string>
+    <string name="server_run_error_go_limit">Du har nådd bruksrensen din.</string>
+    <string name="server_run_error_go_limit_reset">Du har nådd bruksrensen din. Den nullstilles %1$s.</string>
     <string name="server_run_error_budget_limit">Arbeidsområdets budsjett er nådd · betalte modeller satt på pause til det tilbakestilles · gratis modeller fungerer fortsatt</string>
     <string name="server_run_error_budget_limit_reset">Arbeidsområdets budsjett er nådd · betalte modeller satt på pause til %1$s · gratis modeller fungerer fortsatt</string>
     <string name="server_run_error_model_budget_limit">Modellbudsjettet er nådd · denne modellen er satt på pause til det tilbakestilles</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · prøver på nytt om %2$d s</string>
     <string name="server_run_retry_now">%1$s · prøver på nytt</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Kunne ikke nå OpenRho-serveren</string>
     <string name="server_error_folder_gone">Mappen finnes ikke lenger</string>
-    <string name="server_error_uploads_unsupported">Denne serveren støtter ikke filvedlegg. Oppdater OpenRho på datamaskinen.</string>
-    <string name="server_error_archiving_unsupported">Denne serveren støtter ikke arkivering. Oppdater OpenRho på datamaskinen din.</string>
+    <string name="server_error_uploads_unsupported">Denne serveren støtter ikke filvedlegg. Oppdater OpenRho på serveren din.</string>
+    <string name="server_error_archiving_unsupported">Denne serveren støtter ikke arkivering. Oppdater OpenRho på serveren din.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho har ikke tilgang til enheter på lokalnettverket ditt. Slå på Enheter i nærheten for OpenRho i Innstillinger, og prøv igjen.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesjon uten tittel</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Skall</string>
     <string name="server_tool_shell_killed">Skallet ble tvangsavsluttet</string>
     <string name="server_tool_shell_exit_code">Kommandoen ble avsluttet med kode %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Oppslått adresse (oppslag etter feil): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Dette tailnet-navnet ble slått opp til en adresse utenfor Tailscales adresseområde, så Tailscale DNS er kanskje ikke i bruk. Slå på Bruk Tailscale DNS-innstillinger i Tailscale-appen, og slå av Privat DNS eller VPN-profiler som endrer DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lokalnettverk</string>
     <string name="server_connection_route_loopback">Loopback</string>
     <string name="server_connection_route_internet">Internett</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">er ikke en nettadresse</string>
     <string name="server_pairing_origin_bad_scheme">begynner ikke med http:// eller https://</string>
     <string name="server_pairing_origin_no_host">mangler vertsnavn</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">har en port utenfor området 1–65535</string>
     <string name="server_pairing_origin_path">har en sti, og serveren må ligge på roten av adressen</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Tilkoblingen ble brutt etter at meldingen ble sendt, så den kan ha kommet frem.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Kunne ikke laste inn serverdetaljer</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Denne sammenkoblingskoden er utløpt eller allerede brukt. Kjør `opencode pair --remote` på nytt.</string>
-    <string name="server_error_pairing_unsupported">Denne serveren støtter ikke sammenkoblingslenker. Oppdater OpenRho på datamaskinen, eller legg til serveren manuelt.</string>
+    <string name="server_error_pairing_expired">Denne sammenkoblingskoden har utløpt eller er allerede brukt. Lag en ny i OpenRho-skrivebordsappen (Innstillinger → Sammenkobling).</string>
+    <string name="server_error_pairing_unsupported">Denne serveren støtter ikke paringslenker. Oppdater OpenRho på serveren din, eller legg til serveren manuelt.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Skriv inn en gyldig HTTP- eller HTTPS-URL til serveren.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Verktøyet mislyktes</string>
     <string name="server_error_list_folder">Serveren kunne ikke vise innholdet i denne mappen</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Kunne ikke laste inn prosjekter og sesjoner</string>
     <string name="server_error_load_session_family">Kunne ikke laste inn sesjonsfamilien</string>
     <string name="server_error_load_session_ancestry">Kunne ikke laste inn overordnede sesjoner til den aktive sesjonen</string>

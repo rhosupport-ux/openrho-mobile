@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">ክፍለ ጊዜ</string>
     <string name="system_project_type_name">ፕሮጀክት</string>
     <string name="system_intent_open_session_description">በOpenRho ክፍለ ጊዜ ይከፍታል።</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">ለOpenRho ማስቀመጥ አልተቻለም</string>
     <string name="system_share_continue_description">በOpenRho ቀጥል</string>
     <string name="system_share_no_server_title">መጀመሪያ ከአገልጋይ ጋር ተገናኝ</string>
-    <string name="system_share_no_server_message">OpenRhoን ክፈትና ከኮምፒውተርህ ጋር ተገናኝ፣ ከዚያ እንደገና አጋራ።</string>
+    <string name="system_share_no_server_message">OpenRhoን ይክፈቱና ከእርስዎ አገልጋይ ጋር ይገናኙ፣ ከዚያ እንደገና ያጋሩ።</string>
     <string name="system_share_send_later">በኋላ ላክ</string>
     <string name="system_share_saved_continue">ተቀምጧል። ለመቀጠል OpenRhoን ክፈት</string>
     <string name="system_share_loading_description">የተጋሩ ንጥሎችን በመጫን ላይ</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">ክፍለ-ጊዜዎች</string>
     <string name="system_share_pinned_header">የተሰኩ</string>
     <string name="system_share_recents_header">የቅርብ ጊዜ</string>
-
-    <!-- Widget configuration -->
 </resources>

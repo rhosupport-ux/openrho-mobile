@@ -66,12 +66,12 @@
             android:theme="@style/Theme.OpenCode.SystemDialog"
             android:windowSoftInputMode="adjustResize|stateVisible" />
 
-        <!-- The share sheet (iOS OpenCodeShare). -->
+        <!-- The share sheet (iOS OpenCodeShare), titled with the app's name. -->
         <activity
             android:name=".share.ShareActivity"
             android:excludeFromRecents="true"
             android:exported="true"
-            android:label="OpenCode"
+            android:label="OpenRho"
             android:taskAffinity=""
             android:theme="@style/Theme.OpenCode.ShareSheet"
             android:windowSoftInputMode="adjustResize|stateVisible">

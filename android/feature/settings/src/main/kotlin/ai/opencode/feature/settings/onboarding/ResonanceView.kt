@@ -97,10 +97,13 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
+/** One more way in on the pairing page, under Add Server Manually: the host app's own (RHOBEAR sign-in). */
+data class ResonanceExtraAction(val label: String, val onClick: () -> Unit)
+
 /**
  * The Resonance onboarding's root: the field under every page, the page [screen] says shows, the
  * scanner's camera, the Add Server sheet and the deep link dialog. [onPasteLink] pairs from the
- * clipboard (the scanner's Paste Link).
+ * clipboard (the scanner's Paste Link). [extraAction], when there is one, sits under Add Server Manually.
  */
 @Composable
 fun ResonanceView(
@@ -108,7 +111,6 @@ fun ResonanceView(
     entry: ResonanceManualEntry,
     onLinkChange: (String) -> Unit,
     onNameChange: (String) -> Unit,
-    onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onHeadersChange: (List<OpenCodeServer.Header>) -> Unit,
     send: (ResonanceFeature.Action) -> Unit,
@@ -118,6 +120,7 @@ fun ResonanceView(
     onCopyErrorReport: () -> Unit,
     onPasteLink: () -> Unit,
     modifier: Modifier = Modifier,
+    extraAction: ResonanceExtraAction? = null,
 ) {
     val reduceMotion = rememberReduceMotion()
     val highContrast = rememberHighContrast()
@@ -225,7 +228,7 @@ fun ResonanceView(
             val shownPalette = if (shown.isOverCamera) cameraPalette else basePalette
             ResonanceColumnWidth {
                 when (shown.page) {
-                    ResonanceScreen.Page.Onboarding -> ResonanceOnboardingPage(shown, shownPalette, layout, send, onCopy, onOverflow, onTextTop)
+                    ResonanceScreen.Page.Onboarding -> ResonanceOnboardingPage(shown, shownPalette, layout, send, onCopy, onOverflow, onTextTop, extraAction)
                     ResonanceScreen.Page.Scan -> ResonanceScanPage(shown, shownPalette, layout, send, onPasteLink, onOverflow)
                     is ResonanceScreen.Page.Pairing -> ResonancePairingPage(shown, shownPalette, layout, send, onOverflow)
                     ResonanceScreen.Page.Connected -> ResonanceConnectedPage(shown, shownPalette, layout, onOverflow)
@@ -243,7 +246,6 @@ fun ResonanceView(
             reduceMotion = reduceMotion,
             onLinkChange = onLinkChange,
             onNameChange = onNameChange,
-            onUsernameChange = onUsernameChange,
             onPasswordChange = onPasswordChange,
             onHeadersChange = onHeadersChange,
             send = send,
@@ -256,7 +258,12 @@ fun ResonanceView(
 }
 
 private const val BASE_BOTTOM = 28f
-private const val PAIR_COMMAND = "opencode pair --remote"
+private const val PAIR_COMMAND = "rho pair"
+
+/**
+ * The Desktop/CLI switch and the CLI's steps show now that OpenRho's CLI (`rho`) has a release (2.5.5, 2026-12-20).
+ */
+private const val CLI_RELEASED = true
 
 /** Where pages sit and whether they flow. */
 @Immutable
@@ -319,6 +326,7 @@ private fun ResonanceOnboardingPage(
     onCopy: (String) -> Unit,
     onOverflow: () -> Unit,
     onTextTop: (Float) -> Unit,
+    extraAction: ResonanceExtraAction?,
 ) {
     val actions: @Composable () -> Unit = {
         ResonanceActions {
@@ -329,6 +337,7 @@ private fun ResonanceOnboardingPage(
                 symbol = SFSymbol.QrcodeViewfinder,
             )
             ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
+            extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
         }
     }
     if (!layout.flowing) {
@@ -358,6 +367,7 @@ private fun ResonanceOnboardingPage(
                     symbol = SFSymbol.QrcodeViewfinder,
                 )
                 ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
+                extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
             },
         ) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -383,9 +393,13 @@ private fun ResonanceOnboardingWords(
         modifier = Modifier.semantics { heading() },
     )
     Spacer(Modifier.height(7.dp))
-    ResonanceModePicker(mode, palette, layout.reduceMotion, onSelect = { send(ResonanceFeature.Action.ModeTapped(it)) })
-    Spacer(Modifier.height(15.dp))
-    ResonanceSteps(mode, palette, layout, onCopy)
+    if (CLI_RELEASED) {
+        ResonanceModePicker(mode, palette, layout.reduceMotion, onSelect = { send(ResonanceFeature.Action.ModeTapped(it)) })
+        Spacer(Modifier.height(15.dp))
+    } else {
+        Spacer(Modifier.height(8.dp))
+    }
+    ResonanceSteps(if (CLI_RELEASED) mode else ResonanceFeature.Mode.desktop, palette, layout, onCopy)
 }
 
 /** Desktop or CLI: a two-segment control whose thumb slides. */

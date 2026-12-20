@@ -63,8 +63,8 @@
     <string name="server_run_error_tool_execution">Nástroj selhal a běh se zastavil</string>
     <string name="server_run_error_free_limit">Vyčerpali jste dnešní bezplatné zprávy.</string>
     <string name="server_run_error_free_limit_reset">Vyčerpali jste dnešní bezplatné zprávy. Obnoví se v %1$s.</string>
-    <string name="server_run_error_go_limit">Dosáhli jste limitu využití OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Dosáhli jste limitu využití OpenCode Go. Obnoví se v %1$s.</string>
+    <string name="server_run_error_go_limit">Dosáhli jste limitu využití.</string>
+    <string name="server_run_error_go_limit_reset">Dosáhli jste limitu využití. Obnoví se v %1$s.</string>
     <string name="server_run_error_budget_limit">Rozpočet pracovního prostoru vyčerpán · placené modely pozastaveny do obnovení · bezplatné modely stále fungují</string>
     <string name="server_run_error_budget_limit_reset">Rozpočet pracovního prostoru vyčerpán · placené modely pozastaveny do %1$s · bezplatné modely stále fungují</string>
     <string name="server_run_error_model_budget_limit">Rozpočet modelu vyčerpán · tento model je pozastaven do obnovení</string>
@@ -73,11 +73,11 @@
     <string name="server_run_retry_in_seconds">%1$s · další pokus za %2$d s</string>
     <string name="server_run_retry_now">%1$s · opakování pokusu</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nepodařilo se spojit se serverem OpenRho</string>
     <string name="server_error_folder_gone">Složka už neexistuje</string>
-    <string name="server_error_uploads_unsupported">Tento server nepodporuje přílohy souborů. Aktualizujte OpenRho na počítači.</string>
-    <string name="server_error_archiving_unsupported">Tento server nepodporuje archivaci. Aktualizujte OpenRho na svém počítači.</string>
+    <string name="server_error_uploads_unsupported">Tento server nepodporuje přílohy. Aktualizujte OpenRho na svém serveru.</string>
+    <string name="server_error_archiving_unsupported">Tento server nepodporuje archivaci. Aktualizujte OpenRho na svém serveru.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nemá povolený přístup k zařízením v místní síti. V nastavení povolte pro OpenRho oprávnění Zařízení v okolí a zkuste to znovu.</string>
@@ -85,7 +85,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Relace bez názvu</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell byl násilně ukončen</string>
     <string name="server_tool_shell_exit_code">Příkaz skončil s kódem %1$d</string>
@@ -97,12 +97,12 @@
     <string name="server_connection_resolved_address">Zjištěná adresa (vyhledaná po selhání): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Tento název v síti tailnet se přeložil na adresu mimo rozsah Tailscale, takže se možná nepoužívá DNS Tailscale. V aplikaci Tailscale zapněte Používat nastavení DNS Tailscale a vypněte Soukromé DNS nebo jakýkoli profil VPN, který mění DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Místní síť</string>
     <string name="server_connection_route_loopback">Zpětná smyčka</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">není webová adresa</string>
     <string name="server_pairing_origin_bad_scheme">nezačíná na http:// ani https://</string>
     <string name="server_pairing_origin_no_host">neobsahuje název hostitele</string>
@@ -111,11 +111,11 @@
     <string name="server_pairing_origin_port">má port mimo rozsah 1–65535</string>
     <string name="server_pairing_origin_path">obsahuje cestu, ale server musí být v kořeni adresy</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Spojení se po odeslání zprávy přerušilo, takže zpráva možná dorazila.</string>
 
     <!-- LiveCatalog.kt -->
@@ -124,8 +124,8 @@
     <string name="server_error_load_server_details">Nepodařilo se načíst podrobnosti o serveru</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Platnost tohoto párovacího kódu vypršela nebo už byl použit. Spusťte znovu `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Tento server nepodporuje párovací odkazy. Aktualizujte OpenRho na počítači nebo zadejte server ručně.</string>
+    <string name="server_error_pairing_expired">Tento párovací kód vypršel nebo už byl použit. Vytvořte nový v OpenRho na desktopu (Nastavení → Párování).</string>
+    <string name="server_error_pairing_unsupported">Tento server nepodporuje párovací odkazy. Aktualizujte OpenRho na svém serveru nebo server přidejte ručně.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Zadejte platnou URL serveru s HTTP nebo HTTPS.</string>
@@ -139,7 +139,7 @@
     <string name="server_tool_failed">Nástroj selhal</string>
     <string name="server_error_list_folder">Server nemohl vypsat obsah této složky</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nepodařilo se načíst projekty a relace</string>
     <string name="server_error_load_session_family">Nepodařilo se načíst skupinu souvisejících relací</string>
     <string name="server_error_load_session_ancestry">Nepodařilo se načíst nadřazené relace aktivní relace</string>

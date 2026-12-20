@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Bir araç hata verdi ve çalışma durdu</string>
     <string name="server_run_error_free_limit">Bugünkü ücretsiz mesaj hakkınızı kullandınız.</string>
     <string name="server_run_error_free_limit_reset">Bugünkü ücretsiz mesaj hakkınızı kullandınız. %1$s itibarıyla sıfırlanır.</string>
-    <string name="server_run_error_go_limit">OpenCode Go kullanım sınırınıza ulaştınız.</string>
-    <string name="server_run_error_go_limit_reset">OpenCode Go kullanım sınırınıza ulaştınız. %1$s itibarıyla sıfırlanır.</string>
+    <string name="server_run_error_go_limit">Kullanım sınırınıza ulaştınız.</string>
+    <string name="server_run_error_go_limit_reset">Kullanım sınırınıza ulaştınız. %1$s itibarıyla sıfırlanır.</string>
     <string name="server_run_error_budget_limit">Çalışma alanı bütçesine ulaşıldı · ücretli modeller sıfırlanana kadar duraklatıldı · ücretsiz modeller çalışmaya devam ediyor</string>
     <string name="server_run_error_budget_limit_reset">Çalışma alanı bütçesine ulaşıldı · ücretli modeller duraklatıldı (sıfırlanma: %1$s) · ücretsiz modeller çalışmaya devam ediyor</string>
     <string name="server_run_error_model_budget_limit">Model bütçesine ulaşıldı · bu model sıfırlanana kadar duraklatıldı</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d sn sonra yeniden denenecek</string>
     <string name="server_run_retry_now">%1$s · yeniden deneniyor</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho sunucusuna ulaşılamadı</string>
     <string name="server_error_folder_gone">Klasör artık mevcut değil</string>
-    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Bilgisayarınızdaki OpenRho\'u güncelleyin.</string>
-    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Bilgisayarınızdaki OpenRho\'u güncelleyin.</string>
+    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
+    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho\'un yerel ağınızdaki cihazlara erişim izni yok. Ayarlar\'da OpenRho için Yakındaki cihazlar iznini açıp tekrar deneyin.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Adsız oturum</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Kabuk</string>
     <string name="server_tool_shell_killed">Kabuk zorla sonlandırıldı</string>
     <string name="server_tool_shell_exit_code">Komut %1$d koduyla sonlandı</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Çözümlenen adres (hata sonrası sorgulama): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Bu tailnet adı Tailscale aralığı dışındaki bir adrese çözümlendi. Tailscale DNS kullanılmıyor olabilir. Tailscale uygulamasında Tailscale DNS ayarlarını kullan seçeneğini açın; Özel DNS\'i veya DNS\'i değiştiren VPN profillerini kapatın.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Yerel ağ</string>
     <string name="server_connection_route_loopback">Geri döngü</string>
     <string name="server_connection_route_internet">İnternet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">bir web adresi değil</string>
     <string name="server_pairing_origin_bad_scheme">http:// veya https:// ile başlamıyor</string>
     <string name="server_pairing_origin_no_host">sunucu adı yok</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">bağlantı noktası 1–65535 aralığında değil</string>
     <string name="server_pairing_origin_path">bir yol içeriyor; sunucu, adresin kökünde olmalı</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Sunucu</string>
     <string name="server_friendly_name_numbered">Sunucu %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Mesaj gönderildikten sonra bağlantı koptu. Mesaj ulaşmış olabilir.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Sunucu ayrıntıları yüklenemedi</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu veya kod zaten kullanıldı. `opencode pair --remote` komutunu yeniden çalıştırın.</string>
-    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Bilgisayarınızdaki OpenRho\'u güncelleyin veya sunucuyu elle girin.</string>
+    <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu ya da zaten kullanıldı. OpenRho masaüstünde yenisini oluşturun (Ayarlar → Eşleştiriliyor).</string>
+    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin ya da sunucuyu elle girin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Geçerli bir HTTP veya HTTPS sunucu URL\'si girin.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Araç başarısız oldu</string>
     <string name="server_error_list_folder">Sunucu bu klasörün içeriğini listeleyemedi</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projeler ve oturumlar yüklenemedi</string>
     <string name="server_error_load_session_family">Oturum ailesi yüklenemedi</string>
     <string name="server_error_load_session_ancestry">Etkin oturumun üst oturumları yüklenemedi</string>

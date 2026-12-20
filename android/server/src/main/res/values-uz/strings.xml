@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Vosita xatosi tufayli ish to‘xtadi</string>
     <string name="server_run_error_free_limit">Bugungi bepul xabarlarni ishlatib bo‘ldingiz.</string>
     <string name="server_run_error_free_limit_reset">Bugungi bepul xabarlarni ishlatib bo‘ldingiz. Ular %1$s da yangilanadi.</string>
-    <string name="server_run_error_go_limit">OpenCode Go foydalanish chegarasiga yetdingiz.</string>
-    <string name="server_run_error_go_limit_reset">OpenCode Go foydalanish chegarasiga yetdingiz. %1$s da yangilanadi.</string>
+    <string name="server_run_error_go_limit">Foydalanish chegarangizga yetdingiz.</string>
+    <string name="server_run_error_go_limit_reset">Foydalanish chegarangizga yetdingiz. U %1$s da yangilanadi.</string>
     <string name="server_run_error_budget_limit">Ish maydoni byudjetiga yetildi · pulli modellar byudjet yangilanguncha pauzada · bepul modellar hamon ishlaydi</string>
     <string name="server_run_error_budget_limit_reset">Ish maydoni byudjetiga yetildi · pulli modellar %1$s gacha pauzada · bepul modellar hamon ishlaydi</string>
     <string name="server_run_error_model_budget_limit">Model byudjetiga yetildi · bu model byudjet yangilanguncha pauzada</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d soniyadan keyin qayta urinish</string>
     <string name="server_run_retry_now">%1$s · qayta urinish</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho serveriga ulanib bo‘lmadi</string>
     <string name="server_error_folder_gone">Jild endi mavjud emas</string>
-    <string name="server_error_uploads_unsupported">Bu server fayl biriktirishni qo‘llamaydi. Kompyuteringizdagi OpenRho ilovasini yangilang.</string>
-    <string name="server_error_archiving_unsupported">Bu server arxivlashni qo‘llab-quvvatlamaydi. Kompyuteringizda OpenRho’ni yangilang.</string>
+    <string name="server_error_uploads_unsupported">Bu server fayl biriktirmalarini qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang.</string>
+    <string name="server_error_archiving_unsupported">Bu server arxivlashni qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho mahalliy tarmog‘ingizdagi qurilmalarga ulanishga ruxsati yo‘q. Sozlamalarda OpenRho uchun Yaqin-atrofdagi qurilmalar ruxsatini yoqing va qayta urinib ko‘ring.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Nomsiz sessiya</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell majburan to‘xtatildi</string>
     <string name="server_tool_shell_exit_code">Buyruq %1$d kodi bilan tugadi</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Aniqlangan manzil (xatodan keyingi qidiruv): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Bu tailnet nomi Tailscale diapazonidan tashqaridagi manzilga olib keldi, demak Tailscale DNS ishlatilmayotgan bo‘lishi mumkin. Tailscale ilovasida Tailscale DNS sozlamalaridan foydalanishni yoqing, Maxfiy DNS yoki DNSni o‘zgartiradigan VPN profilini o‘chiring.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Mahalliy tarmoq</string>
     <string name="server_connection_route_loopback">Qaytma ulanish</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">veb-manzil emas</string>
     <string name="server_pairing_origin_bad_scheme">http:// yoki https:// bilan boshlanmaydi</string>
     <string name="server_pairing_origin_no_host">xost nomi yo‘q</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">porti 1–65535 oralig‘ida emas</string>
     <string name="server_pairing_origin_path">yo‘lni o‘z ichiga oladi, server esa manzilining ildizida bo‘lishi kerak</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Xabar yuborilgach ulanish uzildi, shuning uchun xabar yetib borgan bo‘lishi mumkin.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Server tafsilotlarini yuklab bo‘lmadi</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Bu ulash kodining muddati tugagan yoki u allaqachon ishlatilgan. `opencode pair --remote` buyrug‘ini qayta ishga tushiring.</string>
-    <string name="server_error_pairing_unsupported">Bu server ulash havolalarini qo‘llamaydi. Kompyuteringizdagi OpenRho ilovasini yangilang yoki serverni qo‘lda kiriting.</string>
+    <string name="server_error_pairing_expired">Bu juftlash kodi muddati tugagan yoki allaqachon ishlatilgan. OpenRho desktop ilovasida yangisini yarating (Sozlamalar → Juftlash).</string>
+    <string name="server_error_pairing_unsupported">Bu server juftlash havolalarini qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang yoki serverni qo‘lda kiriting.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Serverning yaroqli HTTP yoki HTTPS URL manzilini kiriting.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Vosita ishi muvaffaqiyatsiz tugadi</string>
     <string name="server_error_list_folder">Server bu jild tarkibini ko‘rsata olmadi</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Loyihalar va seanslarni yuklab bo‘lmadi</string>
     <string name="server_error_load_session_family">Sessiya guruhini yuklab bo‘lmadi</string>
     <string name="server_error_load_session_ancestry">Faol sessiyaning ajdod sessiyalarini yuklab bo‘lmadi</string>

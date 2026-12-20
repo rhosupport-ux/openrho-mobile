@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">მხოლოდ როცა ვჭირდები</string>
     <string name="settings_notifications_off_footer">მიიღეთ შეტყობინება, როცა სესია დასრულდება, კითხვას დასვამს ან ნებართვა დასჭირდება.</string>
     <string name="settings_notifications_blocked_footer">OpenRho-ის შეტყობინებები გამორთულია Android-ის პარამეტრებში.</string>
-    <string name="settings_notifications_unsupported_footer">ამ სერვერს შეტყობინებების მხარდაჭერა არ აქვს. განაახლეთ OpenRho თქვენს კომპიუტერზე.</string>
+    <string name="settings_notifications_unsupported_footer">ეს სერვერი შეტყობინებებს არ უჭერს მხარს. განაახლეთ OpenRho თქვენს სერვერზე.</string>
     <string name="settings_notifications_open_android_settings">Android პარამეტრების გახსნა</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">სერვერები</string>
     <string name="settings_servers_edit_server">%1$s-ის რედაქტირება…</string>
-    <string name="settings_servers_rename_message">ეს სახელი მხოლოდ ამ %1$s-ზე გამოიყენება. კომპიუტერის სახელის გამოსაყენებლად დატოვეთ ცარიელი.</string>
+    <string name="settings_servers_rename_message">მხოლოდ ეს %1$s იყენებს ამ სახელს. დატოვეთ ცარიელი, რომ სერვერის საკუთარი სახელი გამოიყენოთ.</string>
     <string name="settings_servers_remove_title">წაიშალოს %1$s?</string>
     <string name="settings_servers_remove_message">ამ %1$s-ზე შენახული მისამართი და პაროლი წაიშლება. სერვერზე არსებული სესიები უცვლელი დარჩება.</string>
     <string name="settings_servers_remove_server">სერვერის წაშლა</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">ჩასმა</string>
     <string name="settings_pairing_no_camera_title">კამერა მიუწვდომელია</string>
-    <string name="settings_pairing_no_camera_message">დააკოპირეთ ბმული, რომელსაც `opencode pair` თქვენს კომპიუტერზე აჩვენებს, შემდეგ კი აქ ჩასვით.</string>
+    <string name="settings_pairing_no_camera_message">დააკოპირეთ დაწყვილების ბმული თქვენს სერვერზე არსებული OpenRho დესკტოპის „პარამეტრები → დაწყვილება“-დან, შემდეგ ჩასვით აქ.</string>
     <string name="settings_pairing_camera_off_title">კამერაზე წვდომა გამორთულია</string>
-    <string name="settings_pairing_camera_off_message">QR კოდის სკანირებისთვის პარამეტრებში დაუშვით კამერაზე წვდომა, ან ჩასვით ბმული, რომელსაც `opencode pair` აჩვენებს.</string>
+    <string name="settings_pairing_camera_off_message">QR კოდის სკანირებისთვის დაუშვით კამერაზე წვდომა პარამეტრებში, ან ჩასვით დაწყვილების ბმული OpenRho დესკტოპიდან.</string>
     <string name="settings_pairing_nothing_to_paste_title">ჩასასმელი არაფერია</string>
-    <string name="settings_pairing_nothing_to_paste_message">ბუფერში დაწყვილების ბმული არ არის. დააკოპირეთ ბმული, რომელსაც opencode pair აჩვენებს, შემდეგ ხელახლა სცადეთ.</string>
+    <string name="settings_pairing_nothing_to_paste_message">დაკოპირებულ ტექსტში დაწყვილების ბმული არ არის. დააკოპირეთ ის OpenRho დესკტოპის „პარამეტრები → დაწყვილება“-დან, შემდეგ ხელახლა სცადეთ.</string>
     <string name="settings_pairing_point_camera">მიმართეთ კამერა QR კოდისკენ</string>
     <string name="settings_pairing_paste_link">დაწყვილების ბმულის ჩასმა</string>
-    <string name="settings_pairing_computer_hint">კომპიუტერზე გახსენით OpenRho-ის პარამეტრები → დაწყვილება, ან ტერმინალში გაუშვით %1$s.</string>
+    <string name="settings_pairing_computer_hint">თქვენს სერვერზე გახსენით პარამეტრები → დაწყვილება OpenRho-ის დესკტოპში, ან გაუშვით rho pair ტერმინალში.</string>
 </resources>

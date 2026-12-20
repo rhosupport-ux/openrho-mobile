@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Patikrinkite rašybą arba ieškokite kitaip.</string>
     <string name="composer_model_load_failed_title">Nepavyko įkelti modelių</string>
     <string name="composer_model_empty_title">Modelių nėra</string>
-    <string name="composer_model_empty_message">Prijunkite teikėją kompiuterio OpenRho programoje ir bandykite dar kartą.</string>
+    <string name="composer_model_empty_message">Prijunkite teikėją OpenRho savo serveryje, tada bandykite dar kartą.</string>
     <string name="composer_model_unfavorite">Pašalinti iš mėgstamiausių</string>
     <string name="composer_model_favorite">Pridėti prie mėgstamiausių</string>
     <string name="composer_model_choose_description">Pasirinkite modelį</string>
@@ -194,7 +194,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Įkeliama, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nepavyko atsisakyti užklausos</string>
     <string name="composer_request_answer_failed">Nepavyko išsiųsti atsakymo</string>

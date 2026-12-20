@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Seja</string>
     <string name="system_project_type_name">Projekt</string>
     <string name="system_intent_open_session_description">Odpre sejo v OpenRho.</string>
@@ -202,7 +202,7 @@
     <string name="system_share_save_failed_title">Shranjevanje za OpenRho ni uspelo</string>
     <string name="system_share_continue_description">Nadaljuj v OpenRho</string>
     <string name="system_share_no_server_title">Najprej se poveži s strežnikom</string>
-    <string name="system_share_no_server_message">Odpri OpenRho in se poveži z računalnikom, nato poskusi znova deliti.</string>
+    <string name="system_share_no_server_message">Odpri OpenRho in se poveži z vašim strežnikom, nato deli znova.</string>
     <string name="system_share_send_later">Pošlji pozneje</string>
     <string name="system_share_saved_continue">Shranjeno. Za nadaljevanje odpri OpenRho</string>
     <string name="system_share_loading_description">Nalaganje deljenih elementov</string>
@@ -218,6 +218,4 @@
     <string name="system_share_sessions_title">Seje</string>
     <string name="system_share_pinned_header">Pripete</string>
     <string name="system_share_recents_header">Nedavne</string>
-
-    <!-- Widget configuration -->
 </resources>

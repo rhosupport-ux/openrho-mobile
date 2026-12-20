@@ -144,7 +144,7 @@ final class ShareViewController: UIViewController {
   /// stands in when the app doesn't open.
   private func continueInApp() {
     guard let model, model.saveToContinue() else { return }
-    let title = model.destination?.title ?? "OpenCode"
+    let title = model.destination?.title ?? "OpenRho"
     openApp(ShareConversation.continueURL) { [weak self] opened in
       Task { @MainActor in
         if opened {

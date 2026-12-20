@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Një mjet dështoi dhe ekzekutimi u ndal</string>
     <string name="server_run_error_free_limit">I ke përdorur mesazhet falas të sotme.</string>
     <string name="server_run_error_free_limit_reset">I ke përdorur mesazhet falas të sotme. Rivendosen në %1$s.</string>
-    <string name="server_run_error_go_limit">Ke arritur kufirin e përdorimit të OpenCode Go.</string>
-    <string name="server_run_error_go_limit_reset">Ke arritur kufirin e përdorimit të OpenCode Go. Rivendoset në %1$s.</string>
+    <string name="server_run_error_go_limit">Ke arritur kufirin e përdorimit.</string>
+    <string name="server_run_error_go_limit_reset">Ke arritur kufirin e përdorimit. Riniset në %1$s.</string>
     <string name="server_run_error_budget_limit">U arrit buxheti i hapësirës së punës · modelet me pagesë në pauzë derisa të rivendoset · modelet falas punojnë ende</string>
     <string name="server_run_error_budget_limit_reset">U arrit buxheti i hapësirës së punës · modelet me pagesë në pauzë deri në %1$s · modelet falas punojnë ende</string>
     <string name="server_run_error_model_budget_limit">U arrit buxheti i modelit · ky model është në pauzë derisa të rivendoset</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · duke u përpjekur përsëri pas %2$d s</string>
     <string name="server_run_retry_now">%1$s · duke u përpjekur përsëri</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nuk u arrit dot serveri OpenRho</string>
     <string name="server_error_folder_gone">Dosja nuk ekziston më</string>
-    <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitjen e skedarëve. Përditëso OpenRho në kompjuter.</string>
-    <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenRho në kompjuterin tënd.</string>
+    <string name="server_error_uploads_unsupported">Ky server nuk mbështet bashkëngjitje skedarësh. Përditëso OpenRho në serverin tënd.</string>
+    <string name="server_error_archiving_unsupported">Ky server nuk mbështet arkivimin. Përditëso OpenRho në serverin tënd.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nuk ka leje të lidhet me pajisjet në rrjetin lokal. Aktivizo Pajisjet në afërsi për OpenRho te Cilësimet, pastaj provo sërish.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesion pa titull</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Guaska</string>
     <string name="server_tool_shell_killed">Guaska u ndal me forcë</string>
     <string name="server_tool_shell_exit_code">Komanda përfundoi me kodin %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Adresa e gjetur (kërkim pas dështimit): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ky emër tailnet u zgjidh në një adresë jashtë intervalit të Tailscale, ndaj DNS i Tailscale mund të mos jetë në përdorim. Në aplikacionin Tailscale, aktivizo Përdor cilësimet DNS të Tailscale dhe çaktivizo DNS privat ose çdo profil VPN që ndryshon DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Rrjet lokal</string>
     <string name="server_connection_route_loopback">Lidhje me vetveten</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nuk është adresë uebi</string>
     <string name="server_pairing_origin_bad_scheme">nuk fillon me http:// ose https://</string>
     <string name="server_pairing_origin_no_host">nuk ka emër pritësi</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">ka një port jashtë intervalit 1–65535</string>
     <string name="server_pairing_origin_path">përmban një shteg, por serveri duhet të jetë në rrënjën e adresës së tij</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serveri</string>
     <string name="server_friendly_name_numbered">Serveri %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Lidhja u ndërpre pasi u dërgua mesazhi, ndaj ai mund të ketë mbërritur.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Nuk u ngarkuan dot detajet e serverit</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Ky kod çiftimi ka skaduar ose është përdorur tashmë. Ekzekuto sërish `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Ky server nuk mbështet lidhje çiftimi. Përditëso OpenRho në kompjuter ose shto serverin manualisht.</string>
+    <string name="server_error_pairing_expired">Ky kod çiftimi ka skaduar ose është përdorur tashmë. Krijo një kod të ri në OpenRho Desktop (Cilësimet → Çiftimi).</string>
+    <string name="server_error_pairing_unsupported">Ky server nuk mbështet lidhje çiftimi. Përditëso OpenRho në serverin tënd ose shtoje serverin manualisht.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Fut një URL të vlefshme HTTP ose HTTPS të serverit.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Mjeti dështoi</string>
     <string name="server_error_list_folder">Serveri nuk e listoi dot përmbajtjen e kësaj dosjeje</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nuk u ngarkuan dot projektet dhe sesionet</string>
     <string name="server_error_load_session_family">Nuk u ngarkua dot familja e sesionit</string>
     <string name="server_error_load_session_ancestry">Nuk u ngarkua dot prejardhja e sesionit aktiv</string>

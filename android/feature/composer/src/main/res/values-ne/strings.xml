@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">हिज्जे जाँच्नुहोस् वा नयाँ खोज गर्नुहोस्।</string>
     <string name="composer_model_load_failed_title">मोडेलहरू लोड गर्न सकिएन</string>
     <string name="composer_model_empty_title">कुनै मोडेल छैन</string>
-    <string name="composer_model_empty_message">आफ्नो कम्प्युटरको OpenRho मा प्रदायक जडान गरेर फेरि प्रयास गर्नुहोस्।</string>
+    <string name="composer_model_empty_message">तपाईंको सर्भरमा OpenRho मा प्रदायक जडान गर्नुहोस्, अनि फेरि प्रयास गर्नुहोस्।</string>
     <string name="composer_model_unfavorite">मनपर्नेबाट हटाउनुहोस्</string>
     <string name="composer_model_favorite">मनपर्नेमा राख्नुहोस्</string>
     <string name="composer_model_choose_description">मोडेल छान्नुहोस्</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">अपलोड गर्दै, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">अनुरोध खारेज गर्न सकिएन</string>
     <string name="composer_request_answer_failed">उत्तर पठाउन सकिएन</string>

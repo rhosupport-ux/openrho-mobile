@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Sesi</string>
     <string name="system_project_type_name">Projek</string>
     <string name="system_intent_open_session_description">Membuka sesi dalam OpenRho.</string>
@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">Tidak dapat menyimpan untuk OpenRho</string>
     <string name="system_share_continue_description">Teruskan dalam OpenRho</string>
     <string name="system_share_no_server_title">Sambung ke pelayan dahulu</string>
-    <string name="system_share_no_server_message">Buka OpenRho dan sambung ke komputer anda, kemudian kongsi semula.</string>
+    <string name="system_share_no_server_message">Buka OpenRho dan sambung ke pelayan anda, kemudian kongsi semula.</string>
     <string name="system_share_send_later">Hantar kemudian</string>
     <string name="system_share_saved_continue">Disimpan. Buka OpenRho untuk teruskan</string>
     <string name="system_share_loading_description">Memuatkan item dikongsi</string>
@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">Sesi</string>
     <string name="system_share_pinned_header">Disematkan</string>
     <string name="system_share_recents_header">Terkini</string>
-
-    <!-- Widget configuration -->
 </resources>

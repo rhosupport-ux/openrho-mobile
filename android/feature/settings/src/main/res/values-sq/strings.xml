@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Vetëm kur ka nevojë për mua</string>
     <string name="settings_notifications_off_footer">Merr një njoftim kur një sesion përfundon, bën një pyetje ose kërkon leje.</string>
     <string name="settings_notifications_blocked_footer">Njoftimet janë çaktivizuar për OpenRho në cilësimet e Android.</string>
-    <string name="settings_notifications_unsupported_footer">Ky server nuk mbështet njoftime. Përditëso OpenRho në kompjuterin tënd.</string>
+    <string name="settings_notifications_unsupported_footer">Ky server nuk mbështet njoftime. Përditëso OpenRho në serverin tënd.</string>
     <string name="settings_notifications_open_android_settings">Hap cilësimet e Android</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Serverët</string>
     <string name="settings_servers_edit_server">Redakto %1$s…</string>
-    <string name="settings_servers_rename_message">Vetëm ky %1$s e përdor emrin. Lëre bosh për të përdorur emrin e kompjuterit.</string>
+    <string name="settings_servers_rename_message">Vetëm ky %1$s e përdor këtë emër. Lëre bosh për të përdorur emrin e serverit.</string>
     <string name="settings_servers_remove_title">Të hiqet %1$s?</string>
     <string name="settings_servers_remove_message">Kjo fshin adresën dhe fjalëkalimin nga ky %1$s. Sesionet në server nuk preken.</string>
     <string name="settings_servers_remove_server">Hiq serverin</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Ngjit</string>
     <string name="settings_pairing_no_camera_title">Nuk ka kamerë të disponueshme</string>
-    <string name="settings_pairing_no_camera_message">Kopjo lidhjen që shfaq `opencode pair` në kompjuterin tënd, pastaj ngjite këtu.</string>
+    <string name="settings_pairing_no_camera_message">Në OpenRho desktop në serverin tënd, kopjo lidhjen e çiftimit nga Cilësimet → Çiftimi, pastaj ngjite këtu.</string>
     <string name="settings_pairing_camera_off_title">Qasja te kamera është çaktivizuar</string>
-    <string name="settings_pairing_camera_off_message">Lejo qasjen te kamera te Cilësimet për të skanuar kodin QR, ose ngjit lidhjen që shfaq `opencode pair`.</string>
+    <string name="settings_pairing_camera_off_message">Lejo qasjen e kamerës në Cilësimet për të skanuar kodin QR, ose ngjit lidhjen e çiftimit nga OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Asgjë për të ngjitur</string>
-    <string name="settings_pairing_nothing_to_paste_message">Nuk ke lidhje çiftimi në kujtesën e fragmenteve. Kopjo lidhjen që shfaq opencode pair, pastaj provo sërish.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Nuk ka lidhje çiftimi në Clipboard-in tënd. Kopjoje nga Cilësimet → Çiftimi në OpenRho desktop, pastaj provo sërish.</string>
     <string name="settings_pairing_point_camera">Drejto kamerën nga kodi QR</string>
     <string name="settings_pairing_paste_link">Ngjit lidhjen e çiftimit</string>
-    <string name="settings_pairing_computer_hint">Në kompjuterin tënd, hap Cilësimet → Çiftimi në OpenRho, ose ekzekuto %1$s në një terminal.</string>
+    <string name="settings_pairing_computer_hint">Në serverin tënd, hap Cilësimet → Çiftimi në OpenRho desktop, ose ekzekuto rho pair në një terminal.</string>
 </resources>

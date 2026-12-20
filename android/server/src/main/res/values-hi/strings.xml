@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">टूल असफल होने से काम रुक गया</string>
     <string name="server_run_error_free_limit">आपने आज के मुफ़्त संदेश इस्तेमाल कर लिए हैं।</string>
     <string name="server_run_error_free_limit_reset">आपने आज के मुफ़्त संदेश इस्तेमाल कर लिए हैं। ये %1$s पर रीसेट होंगे।</string>
-    <string name="server_run_error_go_limit">आपकी OpenCode Go उपयोग सीमा पूरी हो गई है।</string>
-    <string name="server_run_error_go_limit_reset">आपकी OpenCode Go उपयोग सीमा पूरी हो गई है। यह %1$s पर रीसेट होगी।</string>
+    <string name="server_run_error_go_limit">आपकी उपयोग सीमा पूरी हो गई है।</string>
+    <string name="server_run_error_go_limit_reset">आपकी उपयोग सीमा पूरी हो गई है। यह %1$s पर रीसेट होगी।</string>
     <string name="server_run_error_budget_limit">वर्कस्पेस बजट पूरा हो गया · पेड मॉडल रीसेट होने तक रुके हुए हैं · मुफ़्त मॉडल अभी भी काम करते हैं</string>
     <string name="server_run_error_budget_limit_reset">वर्कस्पेस बजट पूरा हो गया · पेड मॉडल %1$s तक रुके हुए हैं · मुफ़्त मॉडल अभी भी काम करते हैं</string>
     <string name="server_run_error_model_budget_limit">मॉडल बजट पूरा हो गया · यह मॉडल रीसेट होने तक रुका हुआ है</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d सेकंड में दोबारा प्रयास होगा</string>
     <string name="server_run_retry_now">%1$s · दोबारा प्रयास हो रहा है</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho सर्वर से संपर्क नहीं हो सका</string>
     <string name="server_error_folder_gone">फ़ोल्डर अब मौजूद नहीं है</string>
-    <string name="server_error_uploads_unsupported">यह सर्वर फ़ाइल अटैचमेंट का समर्थन नहीं करता। अपने कंप्यूटर पर OpenRho अपडेट करें।</string>
-    <string name="server_error_archiving_unsupported">यह सर्वर सेशन संग्रहित करने का समर्थन नहीं करता। अपने कंप्यूटर पर OpenRho अपडेट करें।</string>
+    <string name="server_error_uploads_unsupported">यह सर्वर फ़ाइल अटैचमेंट सपोर्ट नहीं करता है। अपने सर्वर पर OpenRho अपडेट करें।</string>
+    <string name="server_error_archiving_unsupported">यह सर्वर आर्काइविंग सपोर्ट नहीं करता है। अपने सर्वर पर OpenRho अपडेट करें।</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho को आपके स्थानीय नेटवर्क के डिवाइस से जुड़ने की अनुमति नहीं है। सेटिंग्स में OpenRho के लिए आस-पास के डिवाइस की अनुमति चालू करें, फिर से कोशिश करें।</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">बिना शीर्षक का सेशन</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">शेल</string>
     <string name="server_tool_shell_killed">शेल को बंद कर दिया गया</string>
     <string name="server_tool_shell_exit_code">कमांड कोड %1$d के साथ समाप्त हुई</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">मिला पता (असफल होने के बाद खोजा गया): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">इस टेलनेट नाम का पता Tailscale की रेंज से बाहर मिला, इसलिए शायद Tailscale DNS इस्तेमाल नहीं हो रहा है। Tailscale ऐप में Tailscale DNS सेटिंग्स का उपयोग चालू करें और निजी DNS या DNS बदलने वाली किसी भी VPN प्रोफ़ाइल को बंद करें।</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">स्थानीय नेटवर्क</string>
     <string name="server_connection_route_loopback">लूपबैक</string>
     <string name="server_connection_route_internet">इंटरनेट</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">यह वेब पता नहीं है</string>
     <string name="server_pairing_origin_bad_scheme">यह http:// या https:// से शुरू नहीं होता</string>
     <string name="server_pairing_origin_no_host">इसमें होस्ट का नाम नहीं है</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">इसका पोर्ट 1–65535 की सीमा से बाहर है</string>
     <string name="server_pairing_origin_path">इसमें पाथ है, जबकि सर्वर अपने पते के रूट पर होना चाहिए</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">सर्वर</string>
     <string name="server_friendly_name_numbered">सर्वर %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">संदेश भेजने के बाद संबंध टूट गया, इसलिए हो सकता है कि वह पहुँच गया हो।</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">सर्वर का विवरण लोड नहीं हो सका</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">यह पेयरिंग कोड समाप्त हो गया है या पहले इस्तेमाल हो चुका है। `opencode pair --remote` फिर से चलाएँ।</string>
-    <string name="server_error_pairing_unsupported">यह सर्वर पेयरिंग लिंक का समर्थन नहीं करता। अपने कंप्यूटर पर OpenRho अपडेट करें या सर्वर मैन्युअल रूप से दर्ज करें।</string>
+    <string name="server_error_pairing_expired">यह पेयरिंग कोड एक्सपायर हो चुका है या पहले ही इस्तेमाल किया जा चुका है। OpenRho डेस्कटॉप में नया कोड बनाएँ (सेटिंग्स → पेयरिंग)।</string>
+    <string name="server_error_pairing_unsupported">यह सर्वर पेयरिंग लिंक सपोर्ट नहीं करता है। अपने सर्वर पर OpenRho अपडेट करें, या सर्वर मैन्युअल रूप से दर्ज करें।</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">मान्य HTTP या HTTPS सर्वर URL दर्ज करें।</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">टूल असफल</string>
     <string name="server_error_list_folder">सर्वर इस फ़ोल्डर की सूची नहीं दिखा सका</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">प्रोजेक्ट और सेशन लोड नहीं हो सके</string>
     <string name="server_error_load_session_family">सेशन समूह लोड नहीं हो सका</string>
     <string name="server_error_load_session_ancestry">सक्रिय सेशन के मूल सेशन की कड़ी लोड नहीं हो सकी</string>

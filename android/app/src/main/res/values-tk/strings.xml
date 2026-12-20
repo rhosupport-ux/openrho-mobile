@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Paýlaşylan zatlary goşup bolmady</string>
     <string name="app_alert_open_session_failed_title">Sessiýany açyp bolmady</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Serwerler</string>
     <string name="app_servers_back_description">%1$s bölümine dolan</string>
     <string name="app_server_fallback_name">serwer</string>
-    <string name="app_connection_intro_returning">Galan ýeriňizden dowam ediň ýa-da başga kompýuteri jübütleşdiriň.</string>
+    <string name="app_connection_intro_returning">Giden ýeriňizden dowam ediň ýa-da başga serweri jübütleşdiriň.</string>
     <string name="app_connection_enter_manually">Serweri el bilen giriziň</string>
     <string name="app_connection_scan_pairing_code">Jübütleşdiriş koduny skanirläň</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">Serweri redaktirläň</string>
     <string name="app_server_form_name">Ady</string>
     <string name="app_server_form_address">Serwer salgysy</string>
-    <string name="app_server_form_username">Ulanyjy ady</string>
     <string name="app_server_form_password">Parol (islege görä)</string>
     <string name="app_server_form_hide_password_description">Paroly gizle</string>
     <string name="app_server_form_show_password_description">Paroly görkez</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s bilen birikdirildi</string>
-    <string name="app_pairing_invalid_code">Bu OpenRho jübütleşdiriş kody däl. Kompýuteriňizde opencode pair --remote buýrugyny işlediň, soňra onuň QR koduny skanirläň ýa-da çykaran baglanyşygyny goýuň.</string>
+    <string name="app_account_your_servers">Serwerleriňiz</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR bilen giriň</string>
+    <string name="app_account_sign_in_hint">RHOBEAR-a giriň we islendik ýerden hasabyňyzdaky serwerlere baglanyň: salgy ýa-da parol gerek däl.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Giriş baglanyşygyny e-poçta bilen iberiň</string>
+    <string name="app_account_email_label">E-poçta</string>
+    <string name="app_account_email_send">Baglanyşygy iberiň</string>
+    <string name="app_account_email_sent">%1$s salgysyna giriş baglanyşygyny iberdik. Ony şu telefonda açyň.</string>
+    <string name="app_account_signed_in_as">%1$s hödürligi bilen girdiňiz</string>
+    <string name="app_account_sign_out">Hasapdan çyk</string>
+    <string name="app_account_no_servers">Hasabyňyzda entek serwer ýok. Serweriňizde OpenRho desktop-y açyň we şol ýerde şol bir hasap bilen giriň.</string>
+    <string name="app_account_server_online">Onlaýn</string>
+    <string name="app_account_server_offline">Oflaýn</string>
+    <string name="app_account_no_browser">Bu telefonda giriş üçin brauzer ýok. Brauzeri gurnaň ýa-da işlediň, soňra täzeden synanyşyň.</string>
+    <string name="app_account_other_sign_in">Şu giriş baglanyşygy başga telefonda ýa-da öňki synanyşda başlandy. Bu ýerde täzeden başlaň.</string>
+    <string name="app_account_offline">RHOBEAR-a baglanyp bolmady. Baglanyşygyňyzy barlaň we täzeden synanyşyň.</string>
+    <string name="app_account_signed_out">RHOBEAR girişiňiz tamamlandy. Serwerleriňizi görmek üçin täzeden giriň.</string>
+    <string name="app_account_expired">Şu giriş köp wagt aldy we möhleti gutardy. Täzeden synanyşyň.</string>
+    <string name="app_account_failed">Giriş tamamlanmady (%1$s). Täzeden synanyşyň.</string>
+    <string name="app_pairing_invalid_code">Bu OpenRho jübütleme kody däl. Serweriňizdäki OpenRho desktop programmasynda Sazlamalar → Jübütleşdirilýär bölümini açyň, soňra onuň QR koduny skanirläň ýa-da baglanyşygyny göçüriň.</string>
     <string name="app_pairing_unusable_address">Bu jübütleşdiriş kodundaky “%1$s” salgysyny ulanyp bolmady: ol %2$s.</string>
-    <string name="app_pairing_loopback">Bu serwer diňe localhost arkaly birikmeleri kabul edýär, şonuň üçin bu %1$s oňa birigip bilmeýär. Munuň ýerine kompýuteriňizde opencode pair --remote buýrugyny işlediň. Ol islendik tordan işleýär.</string>
+    <string name="app_pairing_loopback">Şu serwer diňe localhost-da işleýär, şonuň üçin bu %1$s oňa birikip bilmeýär. Munuň ýerine OpenRho desktop programmasyndaky Sazlamalar → Jübütleşdirilýär arkaly jübütleşdiriň — bu islendik tordan işleýär.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Paýlaşan serweriňiz indi bu enjamda saklanan däl. Oňa täzeden birigiň, soňra gaýtadan paýlaşyň.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">soňky ulanylan</string>
-    <string name="app_server_form_hint_new">Jübütleşdirmek üçin `opencode pair --remote` buýrugynyň çykaran baglanyşygyny goýuň ýa-da OpenRho serweriňiziň salgysyny we parolyny ulanyň. Ulanyjy ady adatça opencode bolýar.</string>
+    <string name="app_server_form_hint_new">OpenRho Desktop-yň Sazlamalar → Jübütleşdirilýär bölüminden jübütleme baglanyşygyny goý, ýa-da OpenRho serweriňiziň ulanýan salgysyny we parolyny ulanyň.</string>
     <string name="app_server_form_hint_edit_paired">Üýtgeşmeler bu serwere birigilende saklanýar. Bu serwer jübütleşdirilen, şonuň üçin onuň paroly sessiýa tokenidir; ony üýtgetmegiň ýerine täze jübütleşdiriş koduny skanirläň.</string>
     <string name="app_server_form_hint_edit">Üýtgeşmeler bu serwere birigilende saklanýar.</string>
 </resources>

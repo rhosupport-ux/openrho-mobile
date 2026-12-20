@@ -45,8 +45,8 @@
     <string name="server_run_error_tool_execution">ལག་ཆ་ཅིག་མཐར་མ་འཁྱོལཝ་ལས་ལཱ་བཀག་ཡོདཔ།</string>
     <string name="server_run_error_free_limit">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ཡོདཔ་ཨིན།</string>
     <string name="server_run_error_free_limit_reset">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ཡོདཔ་ཨིན། དེ་ཚུ་ %1$s ལུ་སླར་སྒྲིག་འབདཝ་ཨིན།</string>
-    <string name="server_run_error_go_limit">ཁྱོད་ཀྱི་ OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ་ཨིན།</string>
-    <string name="server_run_error_go_limit_reset">ཁྱོད་ཀྱི་ OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ་ཨིན། དེ་ %1$s ལུ་སླར་སྒྲིག་འབདཝ་ཨིན།</string>
+    <string name="server_run_error_go_limit">ཁྱོད་ཀྱི་ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ།</string>
+    <string name="server_run_error_go_limit_reset">ཁྱོད་ཀྱི་ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ། དེ་ %1$s ལུ་ཡང་བསྐྱར་འགོ་འདོན་འདུག</string>
     <string name="server_run_error_budget_limit">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · གླ་ཆ་ཅན་གྱི་དཔེ་ཚད་ཚུ་སླར་སྒྲིག་མ་འབད་ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ · རིན་མེད་དཔེ་ཚད་ཚུ་ད་ལྟོ་ཡང་ལཱ་འབདཝ་ཨིན།</string>
     <string name="server_run_error_budget_limit_reset">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · གླ་ཆ་ཅན་གྱི་དཔེ་ཚད་ཚུ་ %1$s ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ · རིན་མེད་དཔེ་ཚད་ཚུ་ད་ལྟོ་ཡང་ལཱ་འབདཝ་ཨིན།</string>
     <string name="server_run_error_model_budget_limit">དཔེ་ཚད་ཀྱི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ · དཔེ་ཚད་འདི་སླར་སྒྲིག་མ་འབད་ཚུན་ཚོད་ཐེངས་ཅིག་བཀག་ཡོདཔ་ཨིན།</string>
@@ -55,11 +55,11 @@
     <string name="server_run_retry_in_seconds">%1$s · སྐར་ཆ་ %2$d གི་ཤུལ་ལས་ལོག་འབད་རྩོལ་བསྐྱེད་ནི།</string>
     <string name="server_run_retry_now">%1$s · ལོག་འབད་རྩོལ་བསྐྱེད་དོ།</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho སར་བར་ལུ་མཐུད་མ་ཚུགས།</string>
     <string name="server_error_folder_gone">སྣོད་འཛིན་འདི་མེདཔ་ཐལ་ནུག།</string>
-    <string name="server_error_uploads_unsupported">སར་བར་འདི་གིས་ཡིག་སྣོད་མཉམ་སྦྲགས་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་རའི་གློག་རིག་གུ་ OpenRho དུས་མཐུན་བཟོ།</string>
-    <string name="server_error_archiving_unsupported">སར་བར་འདི་གིས་གཏན་མཛོད་ནང་བཞག་ནི་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་གློག་རིག་གུ་ OpenRho དུས་མཐུན་བཟོ།</string>
+    <string name="server_error_uploads_unsupported">སར་བར་འདི་གིས་ཡིག་སྣོད་མཉམ་སྦྲགས་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་སར་བར་ནང་ OpenRho དུས་མཐུན་བཟོ།</string>
+    <string name="server_error_archiving_unsupported">སར་བར་འདི་གིས་གསོག་ཉར་འབད་ནི་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་སར་བར་ནང་ OpenRho དུས་མཐུན་བཟོ།</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ལུ་ཁྱོད་ཀྱི་ས་གནས་ཡོངས་འབྲེལ་ནང་གི་ཐབས་འཕྲུལ་ཚུ་ལུ་མཐུད་ནིའི་གནང་བ་མིན་འདུག། སྒྲིག་སྟངས་ཚུ་ནང་ OpenRho གི་དོན་ལུ་ཉེ་འདབས་ཀྱི་ཐབས་འཕྲུལ་ཚུ་ཨོན་འབད་ཞིནམ་ལས་ བསྐྱར་དུ་ཚོད་ལྟ།</string>
@@ -67,7 +67,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">མགོ་མིང་མེད་པའི་ལཱ་ཡུན།</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell བཙན་ཤེད་ཀྱིས་བཀག་ཡོདཔ།</string>
     <string name="server_tool_shell_exit_code">བརྡ་བཀོད་འདི་ཕྱིར་ཐོན་ཨང་ %1$d དང་བཅས་མཇུག་བསྡུ་ཡོདཔ།</string>
@@ -79,12 +79,12 @@
     <string name="server_connection_resolved_address">འཚོལ་ཐོབ་པའི་ཁ་བྱང་ (མཐར་མ་འཁྱོལ་བའི་ཤུལ་ལས་འཚོལ་ཡོདཔ)། %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">tailnet མིང་འདི་གི་ཁ་བྱང་འདི་ Tailscale གི་ཁྱབ་ཚད་ཀྱི་ཕྱི་ཁར་ཨིནམ་ལས་ Tailscale DNS ལག་ལེན་འཐབ་མ་འཐབ་འོང་། Tailscale གློག་རིམ་ནང་ Tailscale DNS སྒྲིག་སྟངས་ལག་ལེན་འཐབ་ནི་ཨོན་འབད། སྒེར་གྱི་ DNS ཡང་ན་ DNS སོར་མི་ VPN སྒྲིག་སྟངས་ཚུ་ཨོཕ་འབད།</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">ས་གནས་ཡོངས་འབྲེལ།</string>
     <string name="server_connection_route_loopback">རང་ལུ་ལོག་མཐུད།</string>
     <string name="server_connection_route_internet">ཨིན་ཊར་ནེཊ།</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">ཝེབ་ཁ་བྱང་མེན་པས།</string>
     <string name="server_pairing_origin_bad_scheme">http:// ཡང་ན་ https:// གིས་འགོ་མི་བཙུགས་པས།</string>
     <string name="server_pairing_origin_no_host">ཧོསཊ་མིང་མིན་འདུག།</string>
@@ -93,11 +93,11 @@
     <string name="server_pairing_origin_port">པོརཊ་ཨང་འདི་ 1–65535 གི་ཕྱི་ཁར་ཨིན་པས།</string>
     <string name="server_pairing_origin_path">འགྲུལ་ལམ་ཅིག་ཚུད་ནུག། སར་བར་འདི་ཁ་བྱང་གི་ར་ཏོག་ལུ་འོང་དགོ།</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">སར་བར།</string>
     <string name="server_friendly_name_numbered">སར་བར་ %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">འཕྲིན་དོན་བཏང་བའི་ཤུལ་ལས་མཐུད་ལམ་ཆད་སོངམ་ལས་ འཕྲིན་དོན་ལྷོད་ཡོདཔ་འོང་།</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">སར་བར་གྱི་ཁ་གསལ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ཆ་སྒྲིག་ཨང་རྟགས་འདི་དུས་ཡོལ་སོང་ནུག་ ཡང་ན་ ཧེ་མ་ལས་ལག་ལེན་འཐབ་ནུག། `opencode pair --remote` ལོག་གཡོག་བཀོལ།</string>
-    <string name="server_error_pairing_unsupported">སར་བར་འདི་གིས་ཆ་སྒྲིག་འབྲེལ་མཐུད་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་རའི་གློག་རིག་ནང་ OpenRho དུས་མཐུན་བཟོ་ ཡང་ན་ སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
+    <string name="server_error_pairing_expired">ཆ་སྒྲིག་ཨང་རྟགས་འདི་དུས་ཡོལ་ནུག་ ཡང་ན་ ཧེ་མ་ལས་ལག་ལེན་འཐབ་ནུག། OpenRho ཌེཀསི་ཊོཔ་ནང་ལུ་ཨང་རྟགས་གསརཔ་ཅིག་བཟོ། (སྒྲིག་སྟངས་ཚུ་ → ཆ་སྒྲིག་འབད་དོ།)</string>
+    <string name="server_error_pairing_unsupported">སར་བར་འདི་གིས་ཆ་སྒྲིག་འབྲེལ་མཐུད་ཚུ་ལུ་རྒྱབ་སྐྱོར་མི་འབད། ཁྱོད་ཀྱི་སར་བར་ནང་ OpenRho དུས་མཐུན་བཟོ། ཡང་ན་སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ནུས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS སར་བར་ URL བཙུགས།</string>
@@ -121,7 +121,7 @@
     <string name="server_tool_failed">ལག་ཆ་མཐར་མ་འཁྱོལ་བ།</string>
     <string name="server_error_list_folder">སར་བར་གྱིས་སྣོད་འཛིན་འདིའི་ཐོ་སྟོན་མ་ཚུགས།</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ལས་གཞི་དང་ལཱ་ཡུན་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
     <string name="server_error_load_session_family">འབྲེལ་ཡོད་ལཱ་ཡུན་སྡེ་ཚན་མངོན་གསལ་འབད་མ་ཚུགས།</string>
     <string name="server_error_load_session_ancestry">ཤུགས་ལྡན་ལཱ་ཡུན་གྱི་བརྒྱུད་རིམ་མངོན་གསལ་འབད་མ་ཚུགས།</string>

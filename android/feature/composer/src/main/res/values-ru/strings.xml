@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Проверьте написание или измените запрос.</string>
     <string name="composer_model_load_failed_title">Не удалось загрузить модели</string>
     <string name="composer_model_empty_title">Нет моделей</string>
-    <string name="composer_model_empty_message">Подключите провайдера в OpenRho на компьютере и попробуйте снова.</string>
+    <string name="composer_model_empty_message">Подключите провайдера в OpenRho на вашем сервере, затем попробуйте снова.</string>
     <string name="composer_model_unfavorite">Из избранного</string>
     <string name="composer_model_favorite">В избранное</string>
     <string name="composer_model_choose_description">Выбрать модель</string>
@@ -194,7 +194,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Загрузка, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Не удалось закрыть запрос</string>
     <string name="composer_request_answer_failed">Не удалось отправить ответ</string>

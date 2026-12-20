@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">共有項目を追加できませんでした</string>
     <string name="app_alert_open_session_failed_title">セッションを開けませんでした</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">サーバー</string>
     <string name="app_servers_back_description">%1$sに戻る</string>
     <string name="app_server_fallback_name">サーバー</string>
-    <string name="app_connection_intro_returning">前回の続きを始めるか、別のパソコンとペアリングしましょう。</string>
+    <string name="app_connection_intro_returning">前回の続きから再開するか、別のサーバーをペアリングしてください。</string>
     <string name="app_connection_enter_manually">サーバーを手動で入力</string>
     <string name="app_connection_scan_pairing_code">ペアリングコードをスキャン</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">サーバーを編集</string>
     <string name="app_server_form_name">名前</string>
     <string name="app_server_form_address">サーバーURL</string>
-    <string name="app_server_form_username">ユーザー名</string>
     <string name="app_server_form_password">パスワード (オプション)</string>
     <string name="app_server_form_hide_password_description">パスワードを非表示</string>
     <string name="app_server_form_show_password_description">パスワードを表示</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sに接続しました</string>
-    <string name="app_pairing_invalid_code">OpenRhoのペアリングコードではありません。パソコンでopencode pair --remoteを実行し、表示されたQRコードをスキャンするか、リンクを貼り付けてください。</string>
+    <string name="app_account_your_servers">あなたのサーバー</string>
+    <string name="app_account_sign_in_rhobear">RHOBEARでサインイン</string>
+    <string name="app_account_sign_in_hint">RHOBEARにサインインすると、アカウントのサーバーにどこからでもアクセスできます。アドレスやパスワードは不要です。</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">代わりにサインインリンクをメールで送信</string>
+    <string name="app_account_email_label">メールアドレス</string>
+    <string name="app_account_email_send">リンクを送信</string>
+    <string name="app_account_email_sent">%1$sにサインインリンクを送信しました。このスマホで開いてください。</string>
+    <string name="app_account_signed_in_as">%1$sとしてサインイン中</string>
+    <string name="app_account_sign_out">サインアウト</string>
+    <string name="app_account_no_servers">アカウントにはまだサーバーがありません。あなたのサーバーでOpenRhoデスクトップを開き、同じアカウントでサインインしてください。</string>
+    <string name="app_account_server_online">オンライン</string>
+    <string name="app_account_server_offline">オフライン</string>
+    <string name="app_account_no_browser">このスマホにはサインインに使えるブラウザーがありません。ブラウザーをインストールするか有効にしてから、もう一度試してください。</string>
+    <string name="app_account_other_sign_in">このサインインリンクは、別のスマホまたは前回の操作で開始されたものです。ここでもう一度やり直してください。</string>
+    <string name="app_account_offline">RHOBEARに接続できません。接続を確認して、もう一度試してください。</string>
+    <string name="app_account_signed_out">RHOBEARのサインインが終了しました。サーバーを表示するには、もう一度サインインしてください。</string>
+    <string name="app_account_expired">サインインに時間がかかりすぎて、期限切れになりました。もう一度試してください。</string>
+    <string name="app_account_failed">サインインが完了しませんでした（%1$s）。もう一度試してください。</string>
+    <string name="app_pairing_invalid_code">これはOpenRhoのペアリングコードではありません。サーバー上のOpenRhoデスクトップで設定 → ペアリングを開き、QRコードをスキャンするか、リンクをコピーしてください。</string>
     <string name="app_pairing_unusable_address">このペアリングコードの「%1$s」は使えませんでした。理由: %2$s。</string>
-    <string name="app_pairing_loopback">このサーバーはlocalhostでのみ接続を受け付けるため、この%1$sからは接続できません。代わりにパソコンでopencode pair --remoteを実行すると、どのネットワークからでも接続できます。</string>
+    <string name="app_pairing_loopback">そのサーバーはlocalhostでのみ待ち受けているため、この%1$sからは接続できません。代わりに、OpenRhoデスクトップの設定 → ペアリングからペアリングしてください。この方法なら、どのネットワークからでも接続できます。</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">共有先のサーバーは、この端末にはもう保存されていません。もう一度接続してから、共有し直してください。</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">前回使用</string>
-    <string name="app_server_form_hint_new">`opencode pair --remote`で表示されるリンクを貼り付けてペアリングするか、OpenRhoサーバーのアドレスとパスワードを入力してください。ユーザー名は通常opencodeです。</string>
+    <string name="app_server_form_hint_new">OpenRhoデスクトップの「設定 → ペアリング」からペアリングリンクを貼り付けるか、OpenRhoサーバーの起動に使っているアドレスとパスワードを使用してください。</string>
     <string name="app_server_form_hint_edit_paired">変更はこのサーバーに接続すると保存されます。このサーバーはペアリング済みのため、パスワードはセッショントークンです。変更せずに、新しいペアリングコードをスキャンしてください。</string>
     <string name="app_server_form_hint_edit">変更はこのサーバーに接続すると保存されます。</string>
 </resources>

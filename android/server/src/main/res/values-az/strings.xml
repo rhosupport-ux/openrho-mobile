@@ -51,8 +51,8 @@
     <string name="server_run_error_tool_execution">Alətdə xəta yarandı və icra dayandı</string>
     <string name="server_run_error_free_limit">Bugünkü pulsuz mesajlarınız bitdi.</string>
     <string name="server_run_error_free_limit_reset">Bugünkü pulsuz mesajlarınız bitdi. Sıfırlanma vaxtı: %1$s.</string>
-    <string name="server_run_error_go_limit">OpenCode Go istifadə limitinə çatdınız.</string>
-    <string name="server_run_error_go_limit_reset">OpenCode Go istifadə limitinə çatdınız. Sıfırlanma vaxtı: %1$s.</string>
+    <string name="server_run_error_go_limit">İstifadə limitinə çatdınız.</string>
+    <string name="server_run_error_go_limit_reset">İstifadə limitinə çatdınız. Sıfırlanma vaxtı: %1$s.</string>
     <string name="server_run_error_budget_limit">İş sahəsi büdcəsinə çatıldı · sıfırlanana qədər ödənişli modellərə fasilə verilib · pulsuz modellər hələ də işləyir</string>
     <string name="server_run_error_budget_limit_reset">İş sahəsi büdcəsinə çatıldı · ödənişli modellərə fasilə verilib (sıfırlanma: %1$s) · pulsuz modellər hələ də işləyir</string>
     <string name="server_run_error_model_budget_limit">Model büdcəsinə çatıldı · sıfırlanana qədər bu modelə fasilə verilib</string>
@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d san. sonra yenidən cəhd ediləcək</string>
     <string name="server_run_retry_now">%1$s · yenidən cəhd edilir</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho serverinə qoşulmaq alınmadı</string>
     <string name="server_error_folder_gone">Qovluq artıq mövcud deyil</string>
-    <string name="server_error_uploads_unsupported">Bu server fayl əlavələrini dəstəkləmir. Kompüterinizdə OpenRho-u yeniləyin.</string>
-    <string name="server_error_archiving_unsupported">Bu server arxivləməni dəstəkləmir. Kompüterinizdə OpenRho-u yeniləyin.</string>
+    <string name="server_error_uploads_unsupported">Bu server fayl əlavələrini dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>
+    <string name="server_error_archiving_unsupported">Bu server arxivləşdirməni dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-un yerli şəbəkənizdəki cihazlara qoşulmasına icazə verilməyib. Tənzimləmələrdə OpenRho üçün Yaxınlıqdakı cihazlar icazəsini aktivləşdirin və yenidən cəhd edin.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Adsız sessiya</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell məcburi dayandırıldı</string>
     <string name="server_tool_shell_exit_code">Əmr %1$d kodu ilə başa çatdı</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Müəyyən edilmiş ünvan (uğursuz cəhddən sonrakı axtarış): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Bu tailnet adına uyğun ünvan Tailscale diapazonundan kənardadır, buna görə Tailscale DNS istifadə olunmaya bilər. Tailscale tətbiqində Tailscale DNS tənzimləmələrindən istifadəni aktivləşdirin, Şəxsi DNS-i və ya DNS-i dəyişən VPN profilini söndürün.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Yerli şəbəkə</string>
     <string name="server_connection_route_loopback">Geri dövrə</string>
     <string name="server_connection_route_internet">İnternet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">veb ünvanı deyil</string>
     <string name="server_pairing_origin_bad_scheme">http:// və ya https:// ilə başlamır</string>
     <string name="server_pairing_origin_no_host">host adı yoxdur</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">portu 1–65535 aralığından kənardadır</string>
     <string name="server_pairing_origin_path">yol ehtiva edir, amma server ünvanın kökündə olmalıdır</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Mesaj göndərildikdən sonra əlaqə kəsildi, buna görə mesaj çatmış ola bilər.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Server məlumatları yüklənə bilmədi</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Bu cütləşdirmə kodunun vaxtı bitib və ya artıq istifadə olunub. `opencode pair --remote` əmrini yenidən işlədin.</string>
-    <string name="server_error_pairing_unsupported">Bu server cütləşdirmə linklərini dəstəkləmir. Kompüterinizdə OpenRho-u yeniləyin və ya serveri əl ilə daxil edin.</string>
+    <string name="server_error_pairing_expired">Bu cütləşdirmə kodunun vaxtı keçib və ya artıq istifadə olunub. OpenRho masaüstü tətbiqində yenisini yaradın (Tənzimləmələr → Cütləşdirmə).</string>
+    <string name="server_error_pairing_unsupported">Bu server cütləşdirmə linklərini dəstəkləmir. Serverinizdə OpenRho-u yeniləyin və ya serveri əl ilə daxil edin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Düzgün HTTP və ya HTTPS server URL-i daxil edin.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Alət uğursuz oldu</string>
     <string name="server_error_list_folder">Server bu qovluğun məzmununu siyahılaya bilmədi</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Layihələr və sessiyalar yüklənə bilmədi</string>
     <string name="server_error_load_session_family">Sessiya ailəsi yüklənə bilmədi</string>
     <string name="server_error_load_session_ancestry">Aktiv sessiyanın üst sessiyaları yüklənə bilmədi</string>

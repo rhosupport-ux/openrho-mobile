@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Хуваалцсан зүйлсийг нэмж чадсангүй</string>
     <string name="app_alert_open_session_failed_title">Сессийг нээж чадсангүй</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Серверүүд</string>
     <string name="app_servers_back_description">%1$s рүү буцах</string>
     <string name="app_server_fallback_name">сервер</string>
-    <string name="app_connection_intro_returning">Орхисон газраасаа үргэлжлүүлэх эсвэл өөр компьютер хослуулаарай.</string>
+    <string name="app_connection_intro_returning">Өмнөх ажлаа үргэлжлүүлэх эсвэл өөр сервер хослуулна уу.</string>
     <string name="app_connection_enter_manually">Серверийг гараар оруулах</string>
     <string name="app_connection_scan_pairing_code">Хослуулах кодыг сканнердах</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">Сервер засах</string>
     <string name="app_server_form_name">Нэр</string>
     <string name="app_server_form_address">Серверийн хаяг</string>
-    <string name="app_server_form_username">Хэрэглэгчийн нэр</string>
     <string name="app_server_form_password">Нууц үг (заавал биш)</string>
     <string name="app_server_form_hide_password_description">Нууц үгийг нуух</string>
     <string name="app_server_form_show_password_description">Нууц үгийг үзүүлэх</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s рүү холбогдлоо</string>
-    <string name="app_pairing_invalid_code">Энэ OpenRho хослуулах код биш байна. Компьютер дээрээ opencode pair --remote ажиллуулаад, гарч ирэх QR кодыг сканнердах эсвэл холбоосыг нь буулгана уу.</string>
+    <string name="app_account_your_servers">Таны серверүүд</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR-аар нэвтрэх</string>
+    <string name="app_account_sign_in_hint">RHOBEAR-д нэвтэрснээр бүртгэл дээрх серверүүдэдээ хаанаас ч хандах боломжтой, хаяг, нууц үг хэрэггүй.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Оронд нь нэвтрэх холбоосыг имэйлээр илгээх</string>
+    <string name="app_account_email_label">Имэйл</string>
+    <string name="app_account_email_send">Холбоосыг илгээх</string>
+    <string name="app_account_email_sent">%1$s рүү нэвтрэх холбоос илгээлээ. Үүнийг энэ утсан дээр нээ.</string>
+    <string name="app_account_signed_in_as">%1$s нэрээр нэвтэрсэн</string>
+    <string name="app_account_sign_out">Гарах</string>
+    <string name="app_account_no_servers">Таны бүртгэлд одоогоор сервер алга. Сервер дээрээ OpenRho десктопыг нээж, ижил бүртгэлээрээ нэвтэрч орно уу.</string>
+    <string name="app_account_server_online">Онлайн</string>
+    <string name="app_account_server_offline">Офлайн</string>
+    <string name="app_account_no_browser">Энэ утсан дээр нэвтрэх хөтөч алга. Хөтөч суулгаж эсвэл асаагаад, дахин оролдоно уу.</string>
+    <string name="app_account_other_sign_in">Энэ нэвтрэх холбоос өөр утас эсвэл өмнөх оролдлого дээр эхэлсэн байна. Эндээс дахин эхэлгээрэй.</string>
+    <string name="app_account_offline">RHOBEAR-д холбогдож чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
+    <string name="app_account_signed_out">Таны RHOBEAR нэвтрэлт дууслаа. Серверүүдээ харахын тулд дахин нэвтэрнэ үү.</string>
+    <string name="app_account_expired">Энэ нэвтрэлт хэт удаан үргэлжилж, хугацаа нь дууслаа. Дахин оролдоно уу.</string>
+    <string name="app_account_failed">Нэвтрэлт дууссангүй (%1$s). Дахин оролдоно уу.</string>
+    <string name="app_pairing_invalid_code">Энэ OpenRho-ийн хослуулах код биш байна. Сервер дээрх OpenRho десктоп аппын Тохиргоо → Хослуулах хэсгийг нээгээд QR кодыг сканнердах эсвэл холбоосыг нь хуулна уу.</string>
     <string name="app_pairing_unusable_address">Энэ хослуулах кодын “%1$s” хаягийг ашиглаж чадсангүй: %2$s.</string>
-    <string name="app_pairing_loopback">Энэ сервер зөвхөн localhost дээр холболт хүлээн авдаг тул энэ %1$s төхөөрөмжөөс холбогдох боломжгүй. Компьютер дээрээ opencode pair --remote ажиллуулбал аль ч сүлжээнээс холбогдоно.</string>
+    <string name="app_pairing_loopback">Энэ сервер зөвхөн localhost дээр сонсдог тул энэ %1$s түүнд хандaж чадахгүй. Үүний оронд OpenRho десктоп аппын Тохиргоо → Хослуулах хэсгээс хослуулна уу. Энэ арга аль ч сүлжээнээс ажиллана.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Таны хуваалцсан сервер энэ төхөөрөмжид хадгалагдахаа больсон байна. Дахин холбогдоод, дахин хуваалцана уу.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">сүүлд ашигласан</string>
-    <string name="app_server_form_hint_new">Хослуулахын тулд `opencode pair --remote` ажиллуулахад гарах холбоосыг буулгана уу. Эсвэл OpenRho серверийнхээ хаяг, нууц үгийг ашиглана уу. Хэрэглэгчийн нэр нь ихэвчлэн opencode байдаг.</string>
+    <string name="app_server_form_hint_new">OpenRho десктопын Тохиргоо → Хослуулах хэсгээс хослуулах холбоосыг буулгах, эсвэл OpenRho серверээ ажиллуулахад ашигладаг хаяг, нууц үгийг ашиглана уу.</string>
     <string name="app_server_form_hint_edit_paired">Энэ серверт холбогдоход өөрчлөлтүүд хадгалагдана. Энэ серверийг хослуулсан тул нууц үг нь сессийн токен юм. Үүнийг солихын оронд шинэ хослуулах код сканнердана уу.</string>
     <string name="app_server_form_hint_edit">Энэ серверт холбогдоход өөрчлөлтүүд хадгалагдана.</string>
 </resources>

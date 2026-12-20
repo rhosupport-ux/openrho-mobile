@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Kunne ikke legge til delte elementer</string>
     <string name="app_alert_open_session_failed_title">Kunne ikke åpne sesjonen</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Servere</string>
     <string name="app_servers_back_description">Tilbake til %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Fortsett der du slapp, eller koble sammen med en annen datamaskin.</string>
+    <string name="app_connection_intro_returning">Fortsett der du slapp, eller koble sammen med en annen server.</string>
     <string name="app_connection_enter_manually">Legg inn en server manuelt</string>
     <string name="app_connection_scan_pairing_code">Skann sammenkoblingskode</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">Rediger server</string>
     <string name="app_server_form_name">Navn</string>
     <string name="app_server_form_address">Server-URL</string>
-    <string name="app_server_form_username">Brukernavn</string>
     <string name="app_server_form_password">Passord (valgfritt)</string>
     <string name="app_server_form_hide_password_description">Skjul passord</string>
     <string name="app_server_form_show_password_description">Vis passord</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Koblet til %1$s</string>
-    <string name="app_pairing_invalid_code">Dette er ikke en sammenkoblingskode for OpenRho. Kjør opencode pair --remote på datamaskinen, og skann QR-koden eller lim inn lenken som vises.</string>
+    <string name="app_account_your_servers">Serverne dine</string>
+    <string name="app_account_sign_in_rhobear">Logg inn med RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Logg inn på RHOBEAR for å nå serverne på kontoen din fra hvor som helst, uten adresse eller passord.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Send meg en påloggingslenke i stedet</string>
+    <string name="app_account_email_label">E-post</string>
+    <string name="app_account_email_send">Send lenken</string>
+    <string name="app_account_email_sent">Vi sendte en påloggingslenke til %1$s. Åpne den på denne telefonen.</string>
+    <string name="app_account_signed_in_as">Innlogget som %1$s</string>
+    <string name="app_account_sign_out">Logg ut</string>
+    <string name="app_account_no_servers">Ingen servere på kontoen din ennå. Åpne OpenRho-skrivebordsappen på serveren din og logg inn der med samme konto.</string>
+    <string name="app_account_server_online">Tilkoblet</string>
+    <string name="app_account_server_offline">Frakoblet</string>
+    <string name="app_account_no_browser">Denne telefonen har ingen nettleser å logge inn med. Installer eller slå på en nettleser, og prøv igjen.</string>
+    <string name="app_account_other_sign_in">Den påloggingslenken ble startet på en annen telefon eller i et tidligere forsøk. Start på nytt her.</string>
+    <string name="app_account_offline">Får ikke kontakt med RHOBEAR. Sjekk tilkoblingen din og prøv igjen.</string>
+    <string name="app_account_signed_out">RHOBEAR-påloggingen din er avsluttet. Logg inn igjen for å se serverne dine.</string>
+    <string name="app_account_expired">Påloggingen tok for lang tid og utløp. Prøv igjen.</string>
+    <string name="app_account_failed">Påloggingen ble ikke fullført (%1$s). Prøv igjen.</string>
+    <string name="app_pairing_invalid_code">Det er ikke en OpenRho-paringskode. Åpne Innstillinger → Sammenkobling i OpenRho-skrivebordsappen på serveren din, og skann deretter QR-koden eller kopier lenken.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
-    <string name="app_pairing_loopback">Denne serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Kjør heller opencode pair --remote på datamaskinen. Det fungerer fra alle nettverk.</string>
+    <string name="app_pairing_loopback">Den serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Koble sammen via Innstillinger → Sammenkobling i OpenRho-skrivebordsappen i stedet. Det fungerer fra alle nettverk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveren du delte til, er ikke lenger lagret på denne enheten. Koble til den igjen, og del på nytt.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sist brukt</string>
-    <string name="app_server_form_hint_new">Lim inn lenken fra `opencode pair --remote` for å koble sammen, eller bruk adressen og passordet til OpenRho-serveren. Brukernavnet er vanligvis opencode.</string>
+    <string name="app_server_form_hint_new">Lim inn paringslenken fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen, eller bruk adressen og passordet OpenRho-serveren din kjører med.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
 </resources>

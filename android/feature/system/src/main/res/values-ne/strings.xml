@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">सत्र</string>
     <string name="system_project_type_name">परियोजना</string>
     <string name="system_intent_open_session_description">OpenRho मा सत्र खोल्छ।</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho का लागि बचत गर्न सकिएन</string>
     <string name="system_share_continue_description">OpenRho मा जारी राख्नुहोस्</string>
     <string name="system_share_no_server_title">पहिले सर्भरमा जडान गर्नुहोस्</string>
-    <string name="system_share_no_server_message">OpenRho खोल्नुहोस् र आफ्नो कम्प्युटरमा जडान गर्नुहोस्, अनि फेरि साझा गर्नुहोस्।</string>
+    <string name="system_share_no_server_message">OpenRho खोल्नुहोस् र तपाईंको सर्भरमा जडान गर्नुहोस्, त्यसपछि फेरि साझा गर्नुहोस्।</string>
     <string name="system_share_send_later">पछि पठाउनुहोस्</string>
     <string name="system_share_saved_continue">सुरक्षित गरियो। जारी राख्न OpenRho खोल्नुहोस्</string>
     <string name="system_share_loading_description">साझा गरिएका सामग्री लोड गर्दै</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">सत्रहरू</string>
     <string name="system_share_pinned_header">पिन गरिएका</string>
     <string name="system_share_recents_header">भर्खरका</string>
-
-    <!-- Widget configuration -->
 </resources>

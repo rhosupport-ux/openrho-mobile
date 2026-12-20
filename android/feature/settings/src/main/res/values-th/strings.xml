@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_attention">เฉพาะเมื่อรอคุณดำเนินการ</string>
     <string name="settings_notifications_off_footer">รับการแจ้งเตือนเมื่อเซสชันทำงานเสร็จ มีคำถาม หรือต้องการการอนุญาต</string>
     <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ OpenRho ปิดอยู่ในการตั้งค่า Android</string>
-    <string name="settings_notifications_unsupported_footer">เซิร์ฟเวอร์นี้ไม่รองรับการแจ้งเตือน อัปเดต OpenRho บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_notifications_unsupported_footer">เซิร์ฟเวอร์นี้ไม่รองรับการแจ้งเตือน อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ</string>
     <string name="settings_notifications_open_android_settings">เปิดการตั้งค่า Android</string>
 
     <!-- Sessions -->
@@ -287,7 +287,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">เซิร์ฟเวอร์</string>
     <string name="settings_servers_edit_server">แก้ไข %1$s…</string>
-    <string name="settings_servers_rename_message">ชื่อนี้ใช้เฉพาะบน %1$s เครื่องนี้ เว้นว่างไว้เพื่อใช้ชื่อของคอมพิวเตอร์</string>
+    <string name="settings_servers_rename_message">ใช้ชื่อนี้เฉพาะ %1$s นี้เท่านั้น หากเว้นว่างไว้จะใช้ชื่อของเซิร์ฟเวอร์เอง</string>
     <string name="settings_servers_remove_title">เอา %1$s ออกไหม?</string>
     <string name="settings_servers_remove_message">จะลบที่อยู่และรหัสผ่านที่บันทึกไว้บน %1$s เครื่องนี้ โดยไม่กระทบเซสชันบนเซิร์ฟเวอร์</string>
     <string name="settings_servers_remove_server">เอาเซิร์ฟเวอร์ออก</string>
@@ -304,12 +304,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">วาง</string>
     <string name="settings_pairing_no_camera_title">ไม่มีกล้องที่ใช้งานได้</string>
-    <string name="settings_pairing_no_camera_message">คัดลอกลิงก์ที่ `opencode pair` แสดงบนคอมพิวเตอร์ แล้ววางที่นี่</string>
+    <string name="settings_pairing_no_camera_message">คัดลอกลิงก์จับคู่จากการตั้งค่า → การจับคู่ ใน OpenRho เดสก์ท็อปบนเซิร์ฟเวอร์ของคุณ แล้ววางไว้ที่นี่</string>
     <string name="settings_pairing_camera_off_title">ปิดการเข้าถึงกล้องอยู่</string>
-    <string name="settings_pairing_camera_off_message">อนุญาตให้เข้าถึงกล้องในการตั้งค่าเพื่อสแกนรหัส QR หรือวางลิงก์ที่ `opencode pair` แสดง</string>
+    <string name="settings_pairing_camera_off_message">อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อสแกนรหัส QR หรือวางลิงก์จับคู่จาก OpenRho เดสก์ท็อป</string>
     <string name="settings_pairing_nothing_to_paste_title">ไม่มีอะไรให้วาง</string>
-    <string name="settings_pairing_nothing_to_paste_message">ไม่มีลิงก์จับคู่ในคลิปบอร์ด คัดลอกลิงก์ที่ opencode pair แสดง แล้วลองอีกครั้ง</string>
+    <string name="settings_pairing_nothing_to_paste_message">คลิปบอร์ดของคุณไม่มีลิงก์จับคู่ คัดลอกจากการตั้งค่า → การจับคู่ ใน OpenRho เดสก์ท็อป แล้วลองอีกครั้ง</string>
     <string name="settings_pairing_point_camera">หันกล้องไปที่รหัส QR</string>
     <string name="settings_pairing_paste_link">วางลิงก์จับคู่</string>
-    <string name="settings_pairing_computer_hint">บนคอมพิวเตอร์ เปิดการตั้งค่า → การจับคู่ใน OpenRho หรือเรียกใช้ %1$s ในเทอร์มินัล</string>
+    <string name="settings_pairing_computer_hint">บนเซิร์ฟเวอร์ของคุณ ให้เปิด การตั้งค่า → จับคู่ ใน OpenRho เดสก์ท็อป หรือเรียกใช้ rho pair ในเทอร์มินัล</string>
 </resources>

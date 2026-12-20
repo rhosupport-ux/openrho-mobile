@@ -60,7 +60,7 @@
     <string name="settings_notifications_level_attention">Só quando precisar de mim</string>
     <string name="settings_notifications_off_footer">Receba uma notificação quando uma sessão terminar, fizer uma pergunta ou precisar de permissão.</string>
     <string name="settings_notifications_blocked_footer">As notificações do OpenRho estão desativadas nas configurações do Android.</string>
-    <string name="settings_notifications_unsupported_footer">Este servidor não tem suporte a notificações. Atualize o OpenRho no seu computador.</string>
+    <string name="settings_notifications_unsupported_footer">Este servidor não suporta notificações. Atualize o OpenRho no seu servidor.</string>
     <string name="settings_notifications_open_android_settings">Abrir configurações do Android</string>
 
     <!-- Sessions -->
@@ -297,7 +297,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Servidores</string>
     <string name="settings_servers_edit_server">Editar %1$s…</string>
-    <string name="settings_servers_rename_message">Só este %1$s usa o nome. Deixe em branco para usar o nome do computador.</string>
+    <string name="settings_servers_rename_message">Somente este %1$s usa o nome. Deixe em branco para usar o nome do próprio servidor.</string>
     <string name="settings_servers_remove_title">Remover %1$s?</string>
     <string name="settings_servers_remove_message">Isso apaga o endereço e a senha neste %1$s. As sessões no servidor não são afetadas.</string>
     <string name="settings_servers_remove_server">Remover servidor</string>
@@ -314,12 +314,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Colar</string>
     <string name="settings_pairing_no_camera_title">Nenhuma câmera disponível</string>
-    <string name="settings_pairing_no_camera_message">Copie o link que `opencode pair` exibe no computador e cole aqui.</string>
+    <string name="settings_pairing_no_camera_message">Copie o link de emparelhamento em Configurações → Emparelhando no OpenRho desktop do seu servidor e cole aqui.</string>
     <string name="settings_pairing_camera_off_title">Acesso à câmera desativado</string>
-    <string name="settings_pairing_camera_off_message">Permita o acesso à câmera nas configurações para digitalizar o código QR ou cole o link que `opencode pair` exibe.</string>
+    <string name="settings_pairing_camera_off_message">Permita o acesso à câmera em Configurações para escanear o código QR ou cole o link de emparelhamento do OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Nada para colar</string>
-    <string name="settings_pairing_nothing_to_paste_message">Não há link de emparelhamento na área de transferência. Copie o link que opencode pair exibe e tente novamente.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Sua área de transferência não tem um link de emparelhamento. Copie o link em Configurações → Emparelhando no OpenRho desktop e tente novamente.</string>
     <string name="settings_pairing_point_camera">Aponte a câmera para o código QR</string>
     <string name="settings_pairing_paste_link">Colar link de emparelhamento</string>
-    <string name="settings_pairing_computer_hint">No computador, abra Configurações → Emparelhamento no OpenRho ou execute %1$s em um terminal.</string>
+    <string name="settings_pairing_computer_hint">No seu servidor, abra Configurações → Emparelhamento no OpenRho desktop, ou execute rho pair em um terminal.</string>
 </resources>

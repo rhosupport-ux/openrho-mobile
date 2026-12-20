@@ -828,13 +828,13 @@ struct LiveCallCoordinatorTests {
     record.record(LiveCallCoordinator.earlierConnectionLead + "Started that in HOME.")
     record.record("Result of the request you acknowledged with “Opening.”: Opened OPENCODE IOS.")
     record.record(VoiceHandoff.earlierRequest("The session “Blog” finished the work you started there without a text reply. Tell the user briefly that “Blog” finished its steps.", topic: "Draft the launch post"))
-    record.record("Sent that to the OPENCODE IOS session.")
-    record.record("Sent that to the OPENCODE IOS session.")
+    record.record("Sent that to the TRAIL NOTES session.")
+    record.record("Sent that to the TRAIL NOTES session.")
     #expect(record.entries == [
       "Started that in HOME.",
       "Opened OPENCODE IOS.",
       "The session “Blog” finished the work you started there without a text reply.",
-      "Sent that to the OPENCODE IOS session.",
+      "Sent that to the TRAIL NOTES session.",
     ])
     for index in 0..<10 { record.record("Result \(index). " + String(repeating: "x", count: 400)) }
     #expect(record.entries.count == VoiceResultRecord.maxEntries)

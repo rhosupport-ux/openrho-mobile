@@ -261,6 +261,10 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
         ResonanceManualEntry(it.serverURL, it.serverName, it.username, it.password, it.headers, it.headerProblem)
     }
     val edited = { store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited)) }
+    var showsAccount by rememberSaveable { mutableStateOf(false) }
+    val accountAction = onboardingAccountAction(store) { showsAccount = true }
+    // The sheet and its button come and go together: once the cloud offers nothing (a failed refresh), never a blank sheet.
+    LaunchedEffect(accountAction == null) { if (accountAction == null) showsAccount = false }
     // Its own touches only: the Home loading under it stays out of reach.
     Box(Modifier.fillMaxSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
         ResonanceView(
@@ -271,10 +275,6 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
                 edited()
             },
             onNameChange = { store.send(AppFeature.Action.ServerNameChanged(it)) },
-            onUsernameChange = {
-                store.send(AppFeature.Action.UsernameChanged(it))
-                edited()
-            },
             onPasswordChange = {
                 store.send(AppFeature.Action.PasswordChanged(it))
                 edited()
@@ -290,8 +290,10 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
             onCopyErrorReport = { store.send(AppFeature.Action.CopyErrorReportTapped) },
             onPasteLink = { store.send(AppFeature.Action.PastePairingCodeTapped) },
             modifier = Modifier.fillMaxSize(),
+            extraAction = accountAction,
         )
     }
+    if (showsAccount && !isLeaving) AccountSheet(store) { showsAccount = false }
 }
 
 @Composable
@@ -362,6 +364,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
                     ) {
                         intro()
                         SavedServerList(store, savedServers)
+                        YourServersSection(store)
                         if (accessibilitySize) PairingActionsButtons(store)
                     }
                 }
@@ -728,15 +731,7 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, autoCorrectEnabled = false, imeAction = ImeAction.Next),
                 modifier = Modifier.fillMaxWidth(),
             )
-            OpenCodeTextField(
-                value = state.username,
-                onValueChange = { store.send(AppFeature.Action.UsernameChanged(it)) },
-                label = stringResource(R.string.app_server_form_username),
-                placeholder = "opencode",
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = ImeAction.Next),
-                modifier = Modifier.fillMaxWidth(),
-            )
+            // No username field: rho serve accepts only its fixed username, which the app sends for you.
             // A new field each time the password is shown or hidden: Compose keeps a field's first
             // password flag (foundation 1.12's `CoreTextFieldSemanticsModifierNode` never stores a
             // new one), so TalkBack would read a shown password as hidden. Input focus carries over

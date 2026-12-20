@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">የተጋሩ ነገሮችን ማከል አልተቻለም</string>
     <string name="app_alert_open_session_failed_title">ክፍለ ጊዜውን መክፈት አልተቻለም</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">አገልጋዮች</string>
     <string name="app_servers_back_description">ወደ %1$s ተመለስ</string>
     <string name="app_server_fallback_name">አገልጋይ</string>
-    <string name="app_connection_intro_returning">ካቆሙበት ይቀጥሉ፣ ወይም ሌላ ኮምፒውተር ያጣምሩ።</string>
+    <string name="app_connection_intro_returning">ካቆምክበት ቀጥል፣ ወይም ሌላ አገልጋይ አጣምር።</string>
     <string name="app_connection_enter_manually">አገልጋይ በእጅ አስገባ</string>
     <string name="app_connection_scan_pairing_code">የማጣመሪያ ኮድ ቃኝ</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">አገልጋይ አርትዕ</string>
     <string name="app_server_form_name">ስም</string>
     <string name="app_server_form_address">የአገልጋይ አድራሻ</string>
-    <string name="app_server_form_username">የተጠቃሚ ስም</string>
     <string name="app_server_form_password">የይለፍ ቃል (አማራጭ)</string>
     <string name="app_server_form_hide_password_description">የይለፍ ቃል ደብቅ</string>
     <string name="app_server_form_show_password_description">የይለፍ ቃል አሳይ</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ከ%1$s ጋር ተገናኝቷል</string>
-    <string name="app_pairing_invalid_code">ይህ የOpenRho ማጣመሪያ ኮድ አይደለም። በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፣ ከዚያ የQR ኮዱን ይቃኙ ወይም የሚያሳየውን አገናኝ ይለጥፉ።</string>
+    <string name="app_account_your_servers">የእርስዎ አገልጋዮች</string>
+    <string name="app_account_sign_in_rhobear">በRHOBEAR ይግቡ</string>
+    <string name="app_account_sign_in_hint">በRHOBEAR ይግቡ፤ የመለያዎን አገልጋዮች ከማንኛውም ቦታ ማግኘት ይችላሉ፤ አድራሻ ወይም የይለፍ ቃል አያስፈልግም።</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">የመግባት አገናኝ በኢሜይል ይላኩልኝ</string>
+    <string name="app_account_email_label">ኢሜይል</string>
+    <string name="app_account_email_send">አገናኙን ላክ</string>
+    <string name="app_account_email_sent">የመግባት አገናኝ ወደ %1$s ተልኳል። በዚህ ስልክ ላይ ይክፈቱ።</string>
+    <string name="app_account_signed_in_as">እንደ %1$s ገብተዋል</string>
+    <string name="app_account_sign_out">መውጣት</string>
+    <string name="app_account_no_servers">በመለያዎ ላይ ገና አገልጋዮች የሉም። OpenRho ዴስክቶፕን በአገልጋይዎ ላይ ክፈቱ፣ እዚያ በተመሳሳይ መለያ ይግቡ።</string>
+    <string name="app_account_server_online">በመስመር ላይ</string>
+    <string name="app_account_server_offline">ከመስመር ውጭ</string>
+    <string name="app_account_no_browser">በዚህ ስልክ ላይ ለመግባት አሳሽ የለም። አሳሽ ይጫኑ ወይም ያንቁ፤ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="app_account_other_sign_in">ያ የመግባት አገናኝ በሌላ ስልክ ወይም በቀደመ ሙከራ ተጀምሯል። እዚህ እንደገና ይጀምሩ።</string>
+    <string name="app_account_offline">RHOBEARን ማግኘት አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+    <string name="app_account_signed_out">የRHOBEAR መግባትዎ ተጠናቋል። አገልጋዮችዎን ለማየት እንደገና ይግቡ።</string>
+    <string name="app_account_expired">ያ መግባት ቆይቶ ጊዜው አልፏል። እንደገና ይሞክሩ።</string>
+    <string name="app_account_failed">መግባት አልተጠናቀቀም (%1$s)። እንደገና ይሞክሩ።</string>
+    <string name="app_pairing_invalid_code">ያ የOpenRho ማጣመሪያ ኮድ አይደለም። በአገልጋይህ ላይ ባለው OpenRho ዴስክቶፕ ውስጥ ቅንብሮች → ማጣመር ክፈት፣ ከዚያ QR ኮዱን ቃኝ ወይም አገናኙን ኮፒ አድርግ።</string>
     <string name="app_pairing_unusable_address">ከዚህ የማጣመሪያ ኮድ “%1$s”ን መጠቀም አልተቻለም፦ %2$s።</string>
-    <string name="app_pairing_loopback">ይህ አገልጋይ በlocalhost ብቻ ስለሚያዳምጥ፣ ይህ %1$s ሊደርስበት አይችልም። በምትኩ በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፤ ይህ ከማንኛውም አውታረ መረብ ይሠራል።</string>
+    <string name="app_pairing_loopback">ያ አገልጋይ በlocalhost ላይ ብቻ ስለሚያዳምጥ ይህ %1$s ሊደርስበት አይችልም። በምትክ በOpenRho ዴስክቶፕ ውስጥ ቅንብሮች → ማጣመር ከፍተህ አጣምር፤ ይህ ከማንኛውም አውታረ መረብ ይሰራል።</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ያጋሩለት አገልጋይ ከእንግዲህ በዚህ መሣሪያ ላይ አልተቀመጠም። እንደገና ያገናኙት፣ ከዚያ እንደገና ያጋሩ።</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ለመጨረሻ ጊዜ የተጠቀሙበት</string>
-    <string name="app_server_form_hint_new">ለማጣመር `opencode pair --remote` የሚያሳየውን አገናኝ ይለጥፉ፣ ወይም የOpenRho አገልጋይዎን አድራሻ እና የይለፍ ቃል ይጠቀሙ። የተጠቃሚ ስሙ ብዙውን ጊዜ opencode ነው።</string>
+    <string name="app_server_form_hint_new">በOpenRho ዴስክቶፕ ውስጥ ከቅንብሮች → በማጣመር ላይ ያለውን የማጣመሪያ አገናኝ ለጥፍ፣ ወይም የእርስዎ OpenRho አገልጋይ በሚሰራበት አድራሻና የይለፍ ቃል ተጠቀም።</string>
     <string name="app_server_form_hint_edit_paired">ይህ አገልጋይ ሲገናኝ ለውጦቹ ይቀመጣሉ። ይህ አገልጋይ በማጣመር ስለተገናኘ፣ የይለፍ ቃሉ የክፍለ ጊዜ ቶከን ነው፤ ከመቀየር ይልቅ አዲስ የማጣመሪያ ኮድ ይቃኙ።</string>
     <string name="app_server_form_hint_edit">ይህ አገልጋይ ሲገናኝ ለውጦቹ ይቀመጣሉ።</string>
 </resources>

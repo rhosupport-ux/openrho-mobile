@@ -587,8 +587,8 @@ nonisolated enum ConnectionDoctorEngine {
         ? "Your server is reachable on \(primary?.endpoint ?? "the network") — only the one-time QR code expired or was already used."
         : "Pairing codes are single-use and expire quickly."
       return make(.pairingCodeExpired, "Pairing code expired", note,
-        steps: ["Generate a fresh QR code in OpenRho Desktop or run `opencode pair --remote`.", "Scan the new code right away."],
-        command: "opencode pair --remote", action: .scanNewQR)
+        steps: ["Make a fresh QR code in OpenRho desktop (Settings › Pairing).", "Scan the new code right away."],
+        action: .scanNewQR)
     }
 
     if priorStatuses.contains(404) || probes.contains(where: { $0.http == .notFound }) {
@@ -601,8 +601,8 @@ nonisolated enum ConnectionDoctorEngine {
     if !probes.isEmpty && probes.allSatisfy({ $0.route == ConnectionRoute.loopback.rawValue }) {
       return make(.loopbackAddress, "Server is only listening locally",
         "The address is loopback (127.0.0.1), which another device can’t reach.",
-        steps: ["Run `opencode pair --remote` on your server to create a reachable link."],
-        command: "opencode pair --remote", action: .scanNewQR)
+        steps: ["Pair from Settings › Pairing in OpenRho desktop, which makes a link that works from anywhere."],
+        action: .scanNewQR)
     }
 
     if let redir = probes.first(where: { $0.http == .redirected }) {
@@ -615,8 +615,8 @@ nonisolated enum ConnectionDoctorEngine {
     if let tls = probes.first(where: { $0.http == .tlsError }) {
       return make(.tlsUntrusted, "HTTPS certificate isn’t trusted",
         "iOS rejected the TLS certificate for \(tls.host).",
-        steps: ["Use a trusted HTTPS certificate (such as Tailscale HTTPS or Let’s Encrypt), or run `opencode pair --remote`."],
-        command: "opencode pair --remote", action: .editServer)
+        steps: ["Use a trusted HTTPS certificate (such as Tailscale HTTPS or Let’s Encrypt), or pair from Settings › Pairing in OpenRho desktop."],
+        action: .editServer)
     }
 
     if let ats = probes.first(where: { $0.http == .atsBlocked }) {
@@ -652,15 +652,15 @@ nonisolated enum ConnectionDoctorEngine {
     if device.isCellular && onlyLAN {
       return make(.cellularVsLAN, "Connected to cellular, not Wi-Fi",
         "This server only has a local Wi-Fi address (\(primary?.host ?? "LAN")), which isn’t reachable over 5G or LTE.",
-        steps: ["Join the same Wi-Fi network as your server, or run `opencode pair --remote` to connect from anywhere."],
-        command: "opencode pair --remote", action: .scanNewQR)
+        steps: ["Join the same Wi-Fi network as your server, or pair from Settings › Pairing in OpenRho desktop to connect from anywhere."],
+        action: .scanNewQR)
     }
 
     if device.isWiFi && onlyLAN, let lan = primary, device.isOnSameWiFiSubnet(lan.host) == false {
       return make(.differentWiFiSubnet, "Different Wi-Fi network than your server",
         "This \(deviceName) is on \(device.wifiIPv4 ?? "another subnet"), while your server is on \(lan.host) (such as Guest Wi-Fi).",
-        steps: ["Switch both devices to the same Wi-Fi network, or run `opencode pair --remote`."],
-        command: "opencode pair --remote", action: .scanNewQR)
+        steps: ["Switch both devices to the same Wi-Fi network, or pair from Settings › Pairing in OpenRho desktop."],
+        action: .scanNewQR)
     }
 
     if let mismatch = probes.first(where: { $0.hasTailnetDNSMismatch }) {
@@ -687,8 +687,8 @@ nonisolated enum ConnectionDoctorEngine {
     if let refused = probes.first(where: { $0.tcp == .refused }) {
       return make(.portNotListening, "Nothing is listening on port \(refused.port)",
         "Your server (\(refused.host)) answered on the network, but refused port \(refused.port).",
-        steps: ["Make sure OpenRho is running on your server, or run `opencode pair --remote`."],
-        command: "opencode pair --remote", action: isPairing ? .scanNewQR : .retry)
+        steps: ["Make sure OpenRho desktop is running on your server, or pair it again from Settings › Pairing."],
+        action: isPairing ? .scanNewQR : .retry)
     }
 
     if let ok = probes.first(where: { $0.http == .ok }) {
@@ -722,15 +722,15 @@ nonisolated enum ConnectionDoctorEngine {
       }
       return make(.firewallOrAsleep, headline, explanation,
         steps: isLAN
-          ? ["Allow OpenRho in macOS System Settings → Network → Firewall.", "Make sure your server is awake, or run `opencode pair --remote`."]
-          : ["Make sure your server is awake and running OpenRho, or run `opencode pair --remote`."],
-        command: "opencode pair --remote", action: .retry)
+          ? ["Allow OpenRho in macOS System Settings → Network → Firewall.", "Make sure your server is awake and OpenRho desktop is running."]
+          : ["Make sure your server is awake and running OpenRho desktop."],
+        action: .retry)
     }
 
     return make(.unknown, "Couldn’t reach \(primary?.host ?? "the server")",
       input.errorMessage,
-      steps: ["Make sure OpenRho is running on your server, or run `opencode pair --remote`."],
-      command: "opencode pair --remote", action: .retry)
+      steps: ["Make sure OpenRho desktop is running on your server, or pair it again from Settings › Pairing."],
+      action: .retry)
   }
 
   private static func buildChecks(

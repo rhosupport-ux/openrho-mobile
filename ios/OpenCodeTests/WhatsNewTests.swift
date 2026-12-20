@@ -23,22 +23,6 @@ struct WhatsNewTests {
     return home
   }
 
-  /// Every ID What’s New listed before features and smaller changes, as of
-  /// anomaly/main 275b42b3. Seen state is stored by these IDs.
-  static let previousIDs: Set<String> = [
-    "transcript-keyboard-space", "share-sheet-sends", "run-error-line", "model-list-and-level-meter",
-    "new-messages-divider", "answer-from-the-bar", "browser-push-in", "stop-runs-your-steer", "model-switch-rule",
-    "new-session-recent-projects", "steer-moves-work-to-background", "ride-out-drops", "drawer-title-dims-offline",
-    "paste-as-a-card", "drawer-one-edge", "call-voice", "share-opened-files", "connection-heartbeat", "shell-glyph",
-    "server-switcher", "always-notify", "send-never-waits", "hold-stop-to-call", "working-orb", "math-and-diagrams",
-    "session-switch-cache", "request-dock", "siri-shortcuts-spotlight", "dictation-keeps-going", "photos-zoom",
-    "drawer-peek", "steering-menu", "link-previews", "retry-failed-send", "pair-from-anywhere", "mute-sessions",
-    "tool-images-whole", "voice-webrtc-weak-connection", "status-orb-and-arrival-glow", "media-drag-to-dismiss",
-    "attachment-menu-hold", "dictation-send", "voice-manages-sessions", "notify-when-done", "voice-messages",
-    "catch-up-shortcuts", "voice-gpt-live", "voice-live-activity", "voice-call-captions", "problem-reports",
-    "camera-controls", "voice-calls-keep-going", "voice-calls-from-composer", "app-icon-badge", "drawer-keeps-keyboard",
-  ]
-
   @Test
   func onlyUnseenFeaturesShowTheButton() {
     @Shared(.whatsNewSeenIDs) var seenIDs
@@ -133,54 +117,6 @@ struct WhatsNewTests {
     let withFeature = WhatsNewFeature.State(entries: [feature("b", day: "2026-10-20"), feature("a")])
     #expect(withFeature.unseenFeatures.map(\.id) == ["b"])
     #expect(withFeature.showsButton)
-  }
-
-  /// The entries shipped after the split: every day after it, plus the few
-  /// added on the split day itself.
-  static var addedSinceSplit: [String] {
-    WhatsNewEntry.all
-      .filter { addedOnSplitDay.contains($0.id) || WhatsNewDay(day: $0.day, entries: []).id > "2026-10-12" }
-      .map(\.id)
-  }
-
-  static let addedOnSplitDay: Set<String> = [
-    "whats-new-page", "transcript-day-stamps", "catch-up-returns-to-drawer", "rich-link-previews",
-  ]
-
-  @Test
-  func splitDayAdditionsEachNameAnEntry() {
-    let all = Set(WhatsNewEntry.all.map(\.id))
-    #expect(addedOnSplitDayMissing(from: all).isEmpty, "No entry with this ID: \(addedOnSplitDayMissing(from: all))")
-    #expect(Self.addedOnSplitDay.isDisjoint(with: Self.previousIDs))
-  }
-
-  private func addedOnSplitDayMissing(from all: Set<String>) -> [String] {
-    Self.addedOnSplitDay.subtracting(all).sorted()
-  }
-
-  /// Someone who saw every entry before the split sees nothing new: merged
-  /// features kept their newest entry’s ID.
-  @Test
-  func seenIDsCarryOverFromTheEntriesBeforeTheSplit() {
-    @Shared(.whatsNewSeenIDs) var seenIDs
-    // Entries shipped after the split: new to everyone, not carried over.
-    let added = Set(Self.addedSinceSplit)
-    let addedFeatures = WhatsNewEntry.features.filter { added.contains($0.id) }.map(\.id)
-    let shipped = Set(WhatsNewEntry.all.map(\.id)).subtracting(added)
-    #expect(shipped.isSubset(of: Self.previousIDs), "Every entry keeps an ID people may already have seen")
-
-    $seenIDs.withLock { $0 = Self.previousIDs }
-    let state = WhatsNewFeature.State()
-    #expect(state.unseenFeatures.map(\.id) == addedFeatures, "Only features shipped since are new")
-
-    // Seen everything but the newest of the merged voice entries: Voice Calls is new.
-    $seenIDs.withLock { $0 = Self.previousIDs.union(added).subtracting(["call-voice"]) }
-    #expect(WhatsNewFeature.State().unseenFeatures.map(\.id) == ["call-voice"])
-
-    // Seen only that newest one: the whole merged feature counts as seen.
-    $seenIDs.withLock { $0 = Self.previousIDs.union(added).subtracting(["voice-gpt-live", "voice-live-activity", "hold-stop-to-call"]) }
-    #expect(WhatsNewFeature.State().unseenFeatures.isEmpty)
-    #expect(!WhatsNewFeature.State().showsButton)
   }
 
   @Test
@@ -521,8 +457,6 @@ struct WhatsNewTests {
     #expect(state.developerFeatures == [dev])
     #expect(state.unseenFeatures.isEmpty)
     #expect(!state.showsButton, "Developer-only entries never bring back the drawer What’s New button")
-    #expect(WhatsNewEntry.developerFeatures.map(\.id).contains("mac-motion-playgrounds"))
-    #expect(!WhatsNewEntry.features.map(\.id).contains("mac-motion-playgrounds"))
   }
 
   @Test
@@ -532,9 +466,7 @@ struct WhatsNewTests {
     let dates = entries.compactMap { Calendar.current.date(from: $0.day) }
     #expect(dates.count == entries.count)
     #expect(dates == dates.sorted(by: >), "Newest first")
-    #expect(WhatsNewEntry.features.count >= 10)
-    #expect(!WhatsNewEntry.developerFeatures.isEmpty)
-    #expect(!WhatsNewEntry.smallerChanges.isEmpty)
+    #expect(entries.contains { $0.id == "openrho-1-0" && $0.kind == .feature }, "OpenRho's own notes start at 1.0")
     #expect(WhatsNewEntry.features.count + WhatsNewEntry.developerFeatures.count + WhatsNewEntry.smallerChanges.count == entries.count)
     #expect(!entries.contains { $0.id == "problem-reports" }, "Report a Problem is gone from the app")
     for entry in entries {
@@ -549,6 +481,7 @@ struct WhatsNewTests {
       ] {
         #expect(!text.contains(stale), "\(entry.id) names \(stale), which no longer exists")
       }
+      #expect(!text.contains("OpenCode"), "\(entry.id) names OpenCode; these are OpenRho's notes")
       #expect(text.range(of: "\\bchat\\b", options: [.regularExpression, .caseInsensitive]) == nil,
               "\(entry.id) says “chat”; the app says “session”")
       switch entry.kind {
@@ -567,7 +500,6 @@ struct WhatsNewTests {
         #expect(!text.isEmpty, "\(entry.id) types a prompt")
       }
     }
-    #expect(entries.contains { $0.destination == .open(.themes) }, "Themes opens its page")
   }
 }
 

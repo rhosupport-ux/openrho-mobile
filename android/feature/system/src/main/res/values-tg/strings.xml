@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Сессия</string>
     <string name="system_project_type_name">Лоиҳа</string>
     <string name="system_intent_open_session_description">Сессияро дар OpenRho мекушояд.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Барои OpenRho захира кардан нашуд</string>
     <string name="system_share_continue_description">Дар OpenRho идома диҳед</string>
     <string name="system_share_no_server_title">Аввал ба сервер пайваст шавед</string>
-    <string name="system_share_no_server_message">OpenRho-ро кушоед ва ба компютери худ пайваст шавед, баъд аз нав мубодила кунед.</string>
+    <string name="system_share_no_server_message">OpenRho-ро кушоед ва ба сервери худ пайваст кунед, сипас аз нав мубодила кунед.</string>
     <string name="system_share_send_later">Баъдтар фиристед</string>
     <string name="system_share_saved_continue">Захира шуд. Барои идома OpenRho-ро кушоед</string>
     <string name="system_share_loading_description">Маводҳои мубодилашуда бор карда мешаванд</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Сеансхо</string>
     <string name="system_share_pinned_header">Собитшуда</string>
     <string name="system_share_recents_header">Охиринҳо</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Само кога бара внимание</string>
     <string name="settings_notifications_off_footer">Добивај известување кога сесија ќе заврши, ќе постави прашање или ќе побара дозвола.</string>
     <string name="settings_notifications_blocked_footer">Известувањата за OpenRho се исклучени во поставките на Android.</string>
-    <string name="settings_notifications_unsupported_footer">Овој сервер не поддржува известувања. Ажурирај го OpenRho на твојот компјутер.</string>
+    <string name="settings_notifications_unsupported_footer">Овој сервер не поддржува известувања. Ажурирај OpenRho на твојот сервер.</string>
     <string name="settings_notifications_open_android_settings">Отвори ги поставките на Android</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Сервери</string>
     <string name="settings_servers_edit_server">Уреди %1$s…</string>
-    <string name="settings_servers_rename_message">Името се користи само на овој %1$s. Остави празно за името на компјутерот.</string>
+    <string name="settings_servers_rename_message">Само овој %1$s го користи името. Остави го празно за да се користи името на серверот.</string>
     <string name="settings_servers_remove_title">Да се отстрани %1$s?</string>
     <string name="settings_servers_remove_message">Адресата и лозинката ќе се избришат од овој %1$s. Сесиите на серверот нема да се променат.</string>
     <string name="settings_servers_remove_server">Отстрани сервер</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Залепи</string>
     <string name="settings_pairing_no_camera_title">Нема достапна камера</string>
-    <string name="settings_pairing_no_camera_message">Копирај ја врската што `opencode pair` ја прикажува на компјутерот, па залепи ја тука.</string>
+    <string name="settings_pairing_no_camera_message">Копирај ја врската за спарување од Поставки → Се спарува во OpenRho десктоп на твојот сервер, па залепи ја тука.</string>
     <string name="settings_pairing_camera_off_title">Пристапот до камерата е исклучен</string>
-    <string name="settings_pairing_camera_off_message">Дозволи пристап до камерата во Поставки за да го скенираш QR кодот или залепи ја врската што ја прикажува `opencode pair`.</string>
+    <string name="settings_pairing_camera_off_message">Дозволете пристап до камерата во Поставки за да го скенирате QR кодот, или залепете ја врската за спарување од OpenRho десктоп.</string>
     <string name="settings_pairing_nothing_to_paste_title">Нема што да се залепи</string>
-    <string name="settings_pairing_nothing_to_paste_message">Во таблата со исечоци нема врска за спарување. Копирај ја врската што ја прикажува opencode pair, па обиди се повторно.</string>
+    <string name="settings_pairing_nothing_to_paste_message">На твојот клипборд нема врска за спарување. Копирај ја од Поставки → Се спарува во OpenRho десктоп, па обиди се повторно.</string>
     <string name="settings_pairing_point_camera">Насочи ја камерата кон QR кодот</string>
     <string name="settings_pairing_paste_link">Залепи врска за спарување</string>
-    <string name="settings_pairing_computer_hint">На компјутерот, отвори Поставки → Спарување во OpenRho или изврши %1$s во терминал.</string>
+    <string name="settings_pairing_computer_hint">На твојот сервер, отвори Поставки → Спарување во OpenRho десктоп, или изврши rho pair во терминал.</string>
 </resources>

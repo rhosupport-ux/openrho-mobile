@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Jaettujen kohteiden lisäys epäonnistui</string>
     <string name="app_alert_open_session_failed_title">Istunnon avaaminen epäonnistui</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Palvelimet</string>
     <string name="app_servers_back_description">Takaisin: %1$s</string>
     <string name="app_server_fallback_name">palvelin</string>
-    <string name="app_connection_intro_returning">Jatka siitä, mihin jäit, tai muodosta laitepari toisen tietokoneen kanssa.</string>
+    <string name="app_connection_intro_returning">Jatka siitä, mihin jäit, tai muodosta laitepari toisen palvelimen kanssa.</string>
     <string name="app_connection_enter_manually">Anna palvelimen tiedot käsin</string>
     <string name="app_connection_scan_pairing_code">Skannaa pariliitoskoodi</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">Muokkaa palvelinta</string>
     <string name="app_server_form_name">Nimi</string>
     <string name="app_server_form_address">Palvelimen osoite</string>
-    <string name="app_server_form_username">Käyttäjätunnus</string>
     <string name="app_server_form_password">Salasana (valinnainen)</string>
     <string name="app_server_form_hide_password_description">Piilota salasana</string>
     <string name="app_server_form_show_password_description">Näytä salasana</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Yhdistetty palvelimeen %1$s</string>
-    <string name="app_pairing_invalid_code">Tämä ei ole OpenRhon pariliitoskoodi. Suorita tietokoneellasi opencode pair --remote ja skannaa sen QR-koodi tai liitä sen tulostama linkki.</string>
+    <string name="app_account_your_servers">Palvelimesi</string>
+    <string name="app_account_sign_in_rhobear">Kirjaudu RHOBEARilla</string>
+    <string name="app_account_sign_in_hint">Kirjaudu RHOBEARiin, niin näet tilisi palvelimet mistä vain – osoitetta tai salasanaa ei tarvita.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Lähetä kirjautumislinkki sähköpostitse</string>
+    <string name="app_account_email_label">Sähköposti</string>
+    <string name="app_account_email_send">Lähetä linkki</string>
+    <string name="app_account_email_sent">Lähetimme kirjautumislinkin osoitteeseen %1$s. Avaa se tässä puhelimessa.</string>
+    <string name="app_account_signed_in_as">Kirjautunut: %1$s</string>
+    <string name="app_account_sign_out">Kirjaudu ulos</string>
+    <string name="app_account_no_servers">Tililläsi ei vielä ole palvelimia. Avaa OpenRho-työpöytäsovellus palvelimellasi ja kirjaudu siellä samalla tilillä.</string>
+    <string name="app_account_server_online">Yhteydessä</string>
+    <string name="app_account_server_offline">Ei yhteyttä</string>
+    <string name="app_account_no_browser">Tässä puhelimessa ei ole kirjautumiseen tarvittavaa selainta. Asenna tai ota selain käyttöön ja yritä uudelleen.</string>
+    <string name="app_account_other_sign_in">Tämä kirjautumislinkki aloitettiin toisella puhelimella tai aiemmassa yrityksessä. Aloita uudelleen tässä.</string>
+    <string name="app_account_offline">RHOBEARiin ei saada yhteyttä. Tarkista yhteys ja yritä uudelleen.</string>
+    <string name="app_account_signed_out">RHOBEAR-kirjautumisesi päättyi. Kirjaudu uudelleen nähdäksesi palvelimesi.</string>
+    <string name="app_account_expired">Kirjautuminen kesti liian kauan ja vanheni. Yritä uudelleen.</string>
+    <string name="app_account_failed">Kirjautuminen jäi kesken (%1$s). Yritä uudelleen.</string>
+    <string name="app_pairing_invalid_code">Tuo ei ole OpenRho-pariliitoskoodi. Avaa palvelimellasi OpenRho-työpöytäsovelluksessa Asetukset → Laiteparin muodostus ja skannaa sen QR-koodi tai kopioi linkki.</string>
     <string name="app_pairing_unusable_address">Pariliitoskoodin osoitetta ”%1$s” ei voitu käyttää: se %2$s.</string>
-    <string name="app_pairing_loopback">Palvelin kuuntelee vain localhost-osoitetta, joten laite %1$s ei saa siihen yhteyttä. Suorita tietokoneellasi sen sijaan opencode pair --remote, joka toimii mistä tahansa verkosta.</string>
+    <string name="app_pairing_loopback">Palvelin kuuntelee vain osoitetta localhost, joten tämä %1$s ei saa siihen yhteyttä. Muodosta laitepari sen sijaan OpenRho-työpöytäsovelluksessa kohdassa Asetukset → Laiteparin muodostus. Näin se onnistuu mistä tahansa verkosta.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Palvelinta, jolle jaoit, ei enää ole tallennettu tälle laitteelle. Yhdistä siihen uudelleen ja yritä jakamista uudestaan.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">viimeksi käytetty</string>
-    <string name="app_server_form_hint_new">Muodosta laitepari liittämällä komennon `opencode pair --remote` tulostama linkki tai käytä OpenRho-palvelimesi osoitetta ja salasanaa. Käyttäjätunnus on yleensä opencode.</string>
+    <string name="app_server_form_hint_new">Liitä pariliitoslinkki OpenRho-työpöytäsovelluksen Asetukset → Muodostetaan laiteparia -kohdasta tai käytä osoitetta ja salasanaa, joilla OpenRho-palvelimesi toimii.</string>
     <string name="app_server_form_hint_edit_paired">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu. Palvelimeen on muodostettu laitepari, joten sen salasana on istuntotunniste. Skannaa uusi pariliitoskoodi salasanan muuttamisen sijaan.</string>
     <string name="app_server_form_hint_edit">Muutokset tallennetaan, kun yhteys palvelimeen muodostuu.</string>
 </resources>

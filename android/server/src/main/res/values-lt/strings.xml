@@ -63,8 +63,8 @@
     <string name="server_run_error_tool_execution">Įrankio klaida sustabdė vykdymą</string>
     <string name="server_run_error_free_limit">Išnaudojote šios dienos nemokamas žinutes.</string>
     <string name="server_run_error_free_limit_reset">Išnaudojote šios dienos nemokamas žinutes. Jos atsinaujins %1$s.</string>
-    <string name="server_run_error_go_limit">Pasiekėte savo OpenCode Go naudojimo limitą.</string>
-    <string name="server_run_error_go_limit_reset">Pasiekėte savo OpenCode Go naudojimo limitą. Jis atsinaujins %1$s.</string>
+    <string name="server_run_error_go_limit">Pasiekėte naudojimo limitą.</string>
+    <string name="server_run_error_go_limit_reset">Pasiekėte naudojimo limitą. Jis atsinaujins %1$s.</string>
     <string name="server_run_error_budget_limit">Darbo srities biudžetas išnaudotas · mokami modeliai pristabdyti, kol jis atsinaujins · nemokami modeliai vis dar veikia</string>
     <string name="server_run_error_budget_limit_reset">Darbo srities biudžetas išnaudotas · mokami modeliai pristabdyti iki %1$s · nemokami modeliai vis dar veikia</string>
     <string name="server_run_error_model_budget_limit">Modelio biudžetas išnaudotas · šis modelis pristabdytas, kol biudžetas atsinaujins</string>
@@ -73,11 +73,11 @@
     <string name="server_run_retry_in_seconds">%1$s · bus bandoma dar kartą po %2$d s</string>
     <string name="server_run_retry_now">%1$s · bandoma dar kartą</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nepavyko pasiekti OpenRho serverio</string>
     <string name="server_error_folder_gone">Aplanko nebėra</string>
-    <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenRho kompiuteryje.</string>
-    <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenRho savo kompiuteryje.</string>
+    <string name="server_error_uploads_unsupported">Šis serveris nepalaiko failų priedų. Atnaujinkite OpenRho savo serveryje.</string>
+    <string name="server_error_archiving_unsupported">Šis serveris nepalaiko archyvavimo. Atnaujinkite OpenRho savo serveryje.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho neleidžiama pasiekti vietinio tinklo įrenginių. Nustatymuose suteikite OpenRho leidimą pasiekti netoliese esančius įrenginius ir bandykite dar kartą.</string>
@@ -85,7 +85,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Seansas be pavadinimo</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Apvalkalas</string>
     <string name="server_tool_shell_killed">Apvalkalas priverstinai sustabdytas</string>
     <string name="server_tool_shell_exit_code">Komanda baigta su kodu %1$d</string>
@@ -97,12 +97,12 @@
     <string name="server_connection_resolved_address">Nustatytas adresas (paieška po nesėkmės): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Šį tailnet pavadinimą atitinkantis adresas nepatenka į Tailscale diapazoną, tad Tailscale DNS gali būti nenaudojamas. Tailscale programoje įjunkite Tailscale DNS nustatymų naudojimą ir išjunkite privatų DNS arba bet kurį DNS keičiantį VPN profilį.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Vietinis tinklas</string>
     <string name="server_connection_route_loopback">Grįžtamasis ryšys</string>
     <string name="server_connection_route_internet">Internetas</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nėra žiniatinklio adresas</string>
     <string name="server_pairing_origin_bad_scheme">neprasideda http:// arba https://</string>
     <string name="server_pairing_origin_no_host">neturi serverio pavadinimo</string>
@@ -111,11 +111,11 @@
     <string name="server_pairing_origin_port">turi prievadą už 1–65535 ribų</string>
     <string name="server_pairing_origin_path">turi kelią, o serveris turi būti adreso šaknyje</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serveris</string>
     <string name="server_friendly_name_numbered">Serveris %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Ryšys nutrūko išsiuntus pranešimą, tad jis galėjo būti gautas.</string>
 
     <!-- LiveCatalog.kt -->
@@ -124,8 +124,8 @@
     <string name="server_error_load_server_details">Nepavyko įkelti serverio informacijos</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau panaudotas. Dar kartą paleiskite `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite OpenRho kompiuteryje arba įveskite serverį rankiniu būdu.</string>
+    <string name="server_error_pairing_expired">Šis susiejimo kodas nebegalioja arba jau buvo panaudotas. Sukurkite naują OpenRho darbalaukyje (Nustatymai → Susiejimas).</string>
+    <string name="server_error_pairing_unsupported">Šis serveris nepalaiko susiejimo nuorodų. Atnaujinkite OpenRho savo serveryje arba pridėkite serverį rankiniu būdu.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Įveskite tinkamą serverio HTTP arba HTTPS URL.</string>
@@ -139,7 +139,7 @@
     <string name="server_tool_failed">Įrankio vykdymas nepavyko</string>
     <string name="server_error_list_folder">Serveriui nepavyko gauti šio aplanko turinio</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nepavyko įkelti projektų ir seansų</string>
     <string name="server_error_load_session_family">Nepavyko įkelti susijusių seansų</string>
     <string name="server_error_load_session_ancestry">Nepavyko įkelti aktyvaus seanso pirminių seansų</string>

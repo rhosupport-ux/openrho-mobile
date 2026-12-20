@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Tidak dapat menambah item dikongsi</string>
     <string name="app_alert_open_session_failed_title">Tidak dapat membuka sesi</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Pelayan</string>
     <string name="app_servers_back_description">Kembali ke %1$s</string>
     <string name="app_server_fallback_name">pelayan</string>
-    <string name="app_connection_intro_returning">Sambung dari tempat anda berhenti, atau pasangkan komputer lain.</string>
+    <string name="app_connection_intro_returning">Sambung daripada tempat anda berhenti, atau pasangkan pelayan lain.</string>
     <string name="app_connection_enter_manually">Masukkan pelayan secara manual</string>
     <string name="app_connection_scan_pairing_code">Imbas kod pemasangan</string>
 
@@ -33,7 +38,6 @@
     <string name="app_server_form_edit_title">Edit pelayan</string>
     <string name="app_server_form_name">Nama</string>
     <string name="app_server_form_address">Alamat pelayan</string>
-    <string name="app_server_form_username">Nama pengguna</string>
     <string name="app_server_form_password">Kata laluan (pilihan)</string>
     <string name="app_server_form_hide_password_description">Sembunyi kata laluan</string>
     <string name="app_server_form_show_password_description">Tunjukkan kata laluan</string>
@@ -91,16 +95,35 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Disambungkan ke %1$s</string>
-    <string name="app_pairing_invalid_code">Itu bukan kod pemasangan OpenRho. Jalankan opencode pair --remote pada komputer anda, kemudian imbas kod QR atau tampal pautan yang dipaparkan.</string>
+    <string name="app_account_your_servers">Pelayan anda</string>
+    <string name="app_account_sign_in_rhobear">Log masuk dengan RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Log masuk ke RHOBEAR untuk mencapai pelayan dalam akaun anda dari mana-mana sahaja, tanpa alamat atau kata laluan.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">E-melkan pautan log masuk kepada saya</string>
+    <string name="app_account_email_label">E-mel</string>
+    <string name="app_account_email_send">Hantar pautan</string>
+    <string name="app_account_email_sent">Kami menghantar pautan log masuk ke %1$s. Buka pada telefon ini.</string>
+    <string name="app_account_signed_in_as">Log masuk sebagai %1$s</string>
+    <string name="app_account_sign_out">Log keluar</string>
+    <string name="app_account_no_servers">Belum ada pelayan dalam akaun anda. Buka OpenRho desktop pada pelayan anda dan log masuk di sana dengan akaun yang sama.</string>
+    <string name="app_account_server_online">Dalam talian</string>
+    <string name="app_account_server_offline">Luar talian</string>
+    <string name="app_account_no_browser">Tiada pelayar pada telefon ini untuk log masuk. Pasang atau dayakan pelayar, kemudian cuba lagi.</string>
+    <string name="app_account_other_sign_in">Pautan log masuk itu dimulakan pada telefon lain atau percubaan sebelum ini. Mulakan semula di sini.</string>
+    <string name="app_account_offline">Tidak dapat menghubungi RHOBEAR. Semak sambungan anda dan cuba lagi.</string>
+    <string name="app_account_signed_out">Log masuk RHOBEAR anda telah tamat. Log masuk semula untuk melihat pelayan anda.</string>
+    <string name="app_account_expired">Log masuk itu mengambil masa terlalu lama dan telah luput. Cuba lagi.</string>
+    <string name="app_account_failed">Log masuk tidak selesai (%1$s). Cuba lagi.</string>
+    <string name="app_pairing_invalid_code">Itu bukan kod pasangan OpenRho. Dalam OpenRho desktop pada pelayan anda, buka Tetapan → Memasangkan, kemudian imbas kod QR atau salin pautannya.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” daripada kod pemasangan ini: ia %2$s.</string>
-    <string name="app_pairing_loopback">Pelayan itu hanya menerima sambungan di localhost, jadi %1$s ini tidak dapat mengaksesnya. Jalankan opencode pair --remote pada komputer anda supaya boleh disambungkan dari mana-mana rangkaian.</string>
+    <string name="app_pairing_loopback">Pelayan itu hanya mendengar pada localhost, jadi %1$s ini tidak dapat menghubunginya. Sebaliknya, pasangkan melalui Tetapan → Memasangkan dalam OpenRho desktop, yang berfungsi dari mana-mana rangkaian.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Pelayan yang anda kongsikan item kepadanya tidak lagi disimpan pada peranti ini. Sambung semula, kemudian kongsi lagi.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">kali terakhir digunakan</string>
-    <string name="app_server_form_hint_new">Tampal pautan yang dipaparkan oleh `opencode pair --remote` untuk berpasangan, atau gunakan alamat dan kata laluan pelayan OpenRho anda. Nama pengguna biasanya opencode.</string>
+    <string name="app_server_form_hint_new">Tampal pautan pasangan daripada Tetapan → Memasangkan dalam OpenRho desktop, atau gunakan alamat dan kata laluan yang digunakan oleh pelayan OpenRho anda.</string>
     <string name="app_server_form_hint_edit_paired">Perubahan disimpan setelah pelayan ini disambungkan. Pelayan ini telah dipasangkan, jadi kata laluannya ialah token sesi; imbas kod pemasangan baharu dan bukannya menukarnya.</string>
     <string name="app_server_form_hint_edit">Perubahan disimpan setelah pelayan ini disambungkan.</string>
 </resources>

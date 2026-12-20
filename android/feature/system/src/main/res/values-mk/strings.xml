@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Сесија</string>
     <string name="system_project_type_name">Проект</string>
     <string name="system_intent_open_session_description">Отвора сесија во OpenRho.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Не успеа зачувувањето за OpenRho</string>
     <string name="system_share_continue_description">Продолжи во OpenRho</string>
     <string name="system_share_no_server_title">Прво поврзи се со сервер</string>
-    <string name="system_share_no_server_message">Отвори го OpenRho и поврзи се со компјутерот, па сподели повторно.</string>
+    <string name="system_share_no_server_message">Отвори го OpenRho и поврзи се со твојот сервер, па сподели повторно.</string>
     <string name="system_share_send_later">Испрати подоцна</string>
     <string name="system_share_saved_continue">Зачувано. Отвори го OpenRho за да продолжиш</string>
     <string name="system_share_loading_description">Се вчитуваат споделените ставки</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Сесии</string>
     <string name="system_share_pinned_header">Закачени</string>
     <string name="system_share_recents_header">Неодамнешни</string>
-
-    <!-- Widget configuration -->
 </resources>

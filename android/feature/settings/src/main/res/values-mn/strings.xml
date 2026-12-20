@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Зөвхөн миний оролцоо хэрэгтэй үед</string>
     <string name="settings_notifications_off_footer">Сесс дуусах, асуулт асуух эсвэл зөвшөөрөл хэрэгтэй үед мэдэгдэл авна.</string>
     <string name="settings_notifications_blocked_footer">Android-ын тохиргоонд OpenRho-ийн мэдэгдэл унтраалттай байна.</string>
-    <string name="settings_notifications_unsupported_footer">Энэ сервер мэдэгдэл дэмждэггүй. Компьютер дээрээ OpenRho-ийг шинэчилнэ үү.</string>
+    <string name="settings_notifications_unsupported_footer">Энэ сервер мэдэгдлийг дэмждэггүй. Таны сервер дээр OpenRho-ийг шинэчлээрэй.</string>
     <string name="settings_notifications_open_android_settings">Android тохиргоог нээх</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Серверүүд</string>
     <string name="settings_servers_edit_server">%1$s засварлах…</string>
-    <string name="settings_servers_rename_message">Энэ нэрийг зөвхөн энэ %1$s ашиглана. Компьютерийн нэрийг ашиглах бол хоосон үлдээнэ үү.</string>
+    <string name="settings_servers_rename_message">Энэ нэрийг зөвхөн энэ %1$s ашиглана. Хоосон орхиход серверийн өөрийн нэр ашиглагдана.</string>
     <string name="settings_servers_remove_title">%1$s арилгах уу?</string>
     <string name="settings_servers_remove_message">Энэ %1$s дээр хадгалсан хаяг, нууц үгийг арилгана. Сервер дээрх сессүүдэд нөлөөлөхгүй.</string>
     <string name="settings_servers_remove_server">Сервер арилгах</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Буулгах</string>
     <string name="settings_pairing_no_camera_title">Камер байхгүй байна</string>
-    <string name="settings_pairing_no_camera_message">Компьютер дээрээ `opencode pair` ажиллуулахад гарсан холбоосыг хуулаад энд буулгана уу.</string>
+    <string name="settings_pairing_no_camera_message">Таны сервер дээрх OpenRho десктопын Тохиргоо → Хослуулж байна хэсгээс хослуулах холбоосыг хуулж, энд буулгаарай.</string>
     <string name="settings_pairing_camera_off_title">Камер ашиглах эрх хаалттай</string>
-    <string name="settings_pairing_camera_off_message">QR кодыг сканнердахын тулд Тохиргооноос камер ашиглахыг зөвшөөрөх эсвэл `opencode pair` ажиллуулахад гарсан холбоосыг буулгана уу.</string>
+    <string name="settings_pairing_camera_off_message">QR кодыг сканнердахын тулд Тохиргоонд камерийн эрхийг зөвшөөрөөрэй, эсвэл OpenRho десктопоос хослуулах холбоосыг буулгаарай.</string>
     <string name="settings_pairing_nothing_to_paste_title">Буулгах зүйл алга</string>
-    <string name="settings_pairing_nothing_to_paste_message">Түр санах ойд хослуулах холбоос алга. opencode pair ажиллуулахад гарсан холбоосыг хуулаад дахин оролдоно уу.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Таны клипбордод хослуулах холбоос алга байна. OpenRho десктопын Тохиргоо → Хослуулж байна хэсгээс хуулаад, дахин оролдоорой.</string>
     <string name="settings_pairing_point_camera">Камераа QR код руу чиглүүлнэ үү</string>
     <string name="settings_pairing_paste_link">Хослуулах холбоосыг буулгах</string>
-    <string name="settings_pairing_computer_hint">Компьютер дээрээ OpenRho-ийн Тохиргоо → Хослуулах хэсгийг нээх эсвэл терминалд %1$s ажиллуулна уу.</string>
+    <string name="settings_pairing_computer_hint">Таны сервер дээр OpenRho десктопын Тохиргоо → Хослуулж байна цэсийг нээх, эсвэл терминал дээр rho pair ажиллуулна уу.</string>
 </resources>
