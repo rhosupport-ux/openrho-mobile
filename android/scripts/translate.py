@@ -343,8 +343,11 @@ def contexts(english_path):
     return result
 
 
-def existing_translations(qualifier):
-    """English text -> this app's translation, for short strings already translated."""
+def existing_translations(qualifier, redo=frozenset()):
+    """English text -> this app's translation, for short strings already translated.
+
+    A string being redone is left out: its old translation would sit under its new English text and be copied back.
+    """
     result = {}
     for english_path in english_files():
         path = translated_path(english_path, qualifier)
@@ -353,7 +356,7 @@ def existing_translations(qualifier):
         english = read_strings(english_path)
         translated = read_strings(path)
         for name, item in translated.items():
-            if name not in english or item["kind"] != "string":
+            if name not in english or name in redo or item["kind"] != "string":
                 continue
             text = android_to_plain(english[name]["text"])
             if len(text.split()) <= 4 and name != "core_language_tag":
@@ -428,7 +431,7 @@ def translate_file(language, english_path, terms, guidance, model, workdir, revi
         failed = []
         for start in range(0, len(pending), CHUNK_SIZE * (2 if review else 1)):
             chunk = pending[start : start + CHUNK_SIZE * (2 if review else 1)]
-            existing = existing_translations(qualifier)
+            existing = existing_translations(qualifier, redo)
             rules = REVIEW_RULES if review else RULES
             review_of = translations if review else None
             prompt = build_prompt(rules, language, chunk, english, context, terms, guidance, existing, review_of)

@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Перевірте написання або змініть запит.</string>
     <string name="composer_model_load_failed_title">Не вдалося завантажити моделі</string>
     <string name="composer_model_empty_title">Немає моделей</string>
-    <string name="composer_model_empty_message">Підключіть провайдера в OpenRho на комп’ютері та спробуйте ще раз.</string>
+    <string name="composer_model_empty_message">Підключіть провайдера в OpenRho на вашому сервері, а потім спробуйте ще раз.</string>
     <string name="composer_model_unfavorite">Видалити з обраного</string>
     <string name="composer_model_favorite">Додати до обраного</string>
     <string name="composer_model_choose_description">Вибрати модель</string>
@@ -194,7 +194,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Завантаження, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Не вдалося відхилити запит</string>
     <string name="composer_request_answer_failed">Не вдалося надіслати відповідь</string>

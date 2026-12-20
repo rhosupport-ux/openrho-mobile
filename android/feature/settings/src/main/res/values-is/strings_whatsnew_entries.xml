@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Símtöl bíða þar til þú klárar</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Raddfulltrúinn grípur ekki lengur fram í: uppfærslur bíða þar til þú hefur lokið máli þínu og hann þagnar ef þú byrjar að tala.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Raddsímtöl hafa sín eigin hljóð</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Raddsímtöl hafa sín eigin hljóð</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Símtöl byrja með mjúkum andardrætti yfir lágum tengitóni. Hljómur heyrist þegar tenging næst, mjúkir smellir þegar fulltrúinn skoðar, opnar eða keyrir eitthvað og andvarp þegar símtali lýkur. Veldu önnur hljóð í Stillingar › Rödd › Símtalshljóð.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">Raddkúlan er nú Rho</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">Kúla símtalsins er Rho: lagskiptar glerhimnan yfir plasma-regnboga, með fljótandi ljósum sem fylgja símtalinu — tengingu, hlustun, vinnu, tal og bið eftir þér. Þetta er eini kúlustíllinn, svo gamlir stílar og stillingar kúlu eru horfnir.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">Raddkúlan er nú Rho</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">Kúla símtalsins er Rho: lagskiptar glerhimnan yfir plasma-regnboga, með fljótandi ljósum sem fylgja símtalinu — tengingu, hlustun, vinnu, tal og bið eftir þér. Þetta er eini kúlustíllinn, svo gamlir stílar og stillingar kúlu eru horfnir.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Setur lifa möppurnar af</string>

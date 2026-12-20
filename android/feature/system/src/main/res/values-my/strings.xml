@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">စက်ရှင်</string>
     <string name="system_project_type_name">ပရောဂျက်</string>
     <string name="system_intent_open_session_description">OpenRho တွင် စက်ရှင်တစ်ခုကို ဖွင့်ပါမည်။</string>
@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">OpenRho အတွက် မသိမ်းနိုင်ပါ</string>
     <string name="system_share_continue_description">OpenRho တွင် ဆက်လုပ်ပါ</string>
     <string name="system_share_no_server_title">ဆာဗာကို အရင်ချိတ်ဆက်ပါ</string>
-    <string name="system_share_no_server_message">OpenRho ကိုဖွင့်ပြီး သင့်ကွန်ပျူတာနှင့် ချိတ်ဆက်ပါ။ ထို့နောက် ပြန်မျှဝေပါ။</string>
+    <string name="system_share_no_server_message">OpenRho ကို ဖွင့်ပြီး သင့်ဆာဗာနှင့် ချိတ်ဆက်ကာ ပြန်မျှဝေပါ။</string>
     <string name="system_share_send_later">နောက်မှ ပို့ပါ</string>
     <string name="system_share_saved_continue">သိမ်းပြီးပါပြီ။ ဆက်လုပ်ရန် OpenRho ကို ဖွင့်ပါ</string>
     <string name="system_share_loading_description">မျှဝေထားသော အရာများကို တင်နေသည်</string>
@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">ဆက်ရှင်များ</string>
     <string name="system_share_pinned_header">ထိပ်တွင် ချိတ်ထားသည်များ</string>
     <string name="system_share_recents_header">လတ်တလော</string>
-
-    <!-- Widget configuration -->
 </resources>

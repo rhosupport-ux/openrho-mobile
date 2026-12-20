@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nije moguće dodati podijeljene stavke</string>
     <string name="app_alert_open_session_failed_title">Nije moguće otvoriti sesiju</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Poslužitelji</string>
     <string name="app_servers_back_description">Nazad na %1$s</string>
     <string name="app_server_fallback_name">poslužitelj</string>
-    <string name="app_connection_intro_returning">Nastavite gdje ste stali ili uparite drugo računalo.</string>
+    <string name="app_connection_intro_returning">Nastavite tamo gdje ste stali ili uparite drugi poslužitelj.</string>
     <string name="app_connection_enter_manually">Ručno unesi poslužitelj</string>
     <string name="app_connection_scan_pairing_code">Skeniraj kod za uparivanje</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Povezano s %1$s</string>
-    <string name="app_pairing_invalid_code">To nije kod za uparivanje za OpenRho. Pokrenite opencode pair --remote na računalu, zatim skenirajte QR kod ili zalijepite ispisanu vezu.</string>
+    <string name="app_pairing_invalid_code">To nije kod za uparivanje aplikacije OpenRho. U OpenRho desktopu na svom poslužitelju otvorite Postavke → Uparivanje, a zatim skenirajte QR kod ili kopirajte poveznicu.</string>
     <string name="app_pairing_unusable_address">Nije moguće upotrijebiti „%1$s” iz ovog koda za uparivanje: %2$s.</string>
-    <string name="app_pairing_loopback">Taj poslužitelj prihvaća veze samo na localhost, pa mu uređaj %1$s ne može pristupiti. Umjesto toga pokrenite opencode pair --remote na računalu za pristup s bilo koje mreže.</string>
+    <string name="app_pairing_loopback">Taj poslužitelj osluškuje samo na adresi localhost, pa mu ovaj %1$s ne može pristupiti. Umjesto toga uparite uređaj u OpenRho desktopu, u odjeljku Postavke → Uparivanje; to funkcionira s bilo koje mreže.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Poslužitelj na koji ste dijelili više nije spremljen na ovom uređaju. Ponovno se povežite s njim pa ponovno podijelite.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">zadnje korišteno</string>
-    <string name="app_server_form_hint_new">Za uparivanje zalijepite vezu koju ispiše `opencode pair --remote` ili upotrijebite adresu i lozinku svog poslužitelja OpenRho. Korisničko ime obično je opencode.</string>
+    <string name="app_server_form_hint_new">Zalijepite poveznicu za uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktopu ili koristite adresu i lozinku s kojima je pokrenut vaš OpenRho poslužitelj. Korisničko ime obično je opencode.</string>
     <string name="app_server_form_hint_edit_paired">Promjene se spremaju nakon povezivanja s ovim poslužiteljem. Poslužitelj je uparen, pa je njegova lozinka token sesije; umjesto promjene lozinke skenirajte novi kod za uparivanje.</string>
     <string name="app_server_form_hint_edit">Promjene se spremaju nakon povezivanja s ovim poslužiteljem.</string>
 </resources>

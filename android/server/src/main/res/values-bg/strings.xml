@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · повторен опит след %2$d сек</string>
     <string name="server_run_retry_now">%1$s · повторен опит</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Няма връзка със сървъра на OpenRho</string>
     <string name="server_error_folder_gone">Папката вече не съществува</string>
-    <string name="server_error_uploads_unsupported">Този сървър не поддържа прикачени файлове. Актуализирайте OpenRho на компютъра си.</string>
-    <string name="server_error_archiving_unsupported">Този сървър не поддържа архивиране. Актуализирайте OpenRho на компютъра си.</string>
+    <string name="server_error_uploads_unsupported">Този сървър не поддържа прикачени файлове. Актуализирайте OpenRho на вашия сървър.</string>
+    <string name="server_error_archiving_unsupported">Този сървър не поддържа архивиране. Актуализирайте OpenRho на вашия сървър.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho няма разрешение за достъп до устройства в локалната ви мрежа. Включете „Устройства в близост“ за OpenRho в настройките и опитайте отново.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сесия без заглавие</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Черупка</string>
     <string name="server_tool_shell_killed">Черупката е прекратена принудително</string>
     <string name="server_tool_shell_exit_code">Командата приключи с код %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Определен адрес (проверка след неуспеха): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Това име в мрежата на Tailscale сочи към адрес извън диапазона на Tailscale, така че DNS на Tailscale може да не се използва. В приложението Tailscale включете „Използване на DNS настройките на Tailscale“ и изключете „Частен DNS“ или всеки VPN профил, който променя DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Локална мрежа</string>
     <string name="server_connection_route_loopback">Обратна връзка</string>
     <string name="server_connection_route_internet">Интернет</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">не е уеб адрес</string>
     <string name="server_pairing_origin_bad_scheme">не започва с http:// или https://</string>
     <string name="server_pairing_origin_no_host">няма име на хост</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">има порт извън диапазона 1–65535</string>
     <string name="server_pairing_origin_path">съдържа път, а сървърът трябва да е в корена на адреса си</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сървър</string>
     <string name="server_friendly_name_numbered">Сървър %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Връзката прекъсна след изпращането на съобщението, така че то може да е получено.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Неуспешно зареждане на данните за сървъра</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Изпълнете `opencode pair --remote` отново.</string>
-    <string name="server_error_pairing_unsupported">Този сървър не поддържа връзки за сдвояване. Актуализирайте OpenRho на компютъра си или въведете сървъра ръчно.</string>
+    <string name="server_error_pairing_expired">Този код за сдвояване е изтекъл или вече е използван. Създайте нов в OpenRho десктоп (Настройки → Сдвояване).</string>
+    <string name="server_error_pairing_unsupported">Този сървър не поддържа връзки за сдвояване. Актуализирайте OpenRho на вашия сървър или въведете сървъра ръчно.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Въведете валиден HTTP или HTTPS URL на сървъра.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Неуспешно изпълнение на инструмента</string>
     <string name="server_error_list_folder">Сървърът не успя да покаже съдържанието на тази папка</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Неуспешно зареждане на проектите и сесиите</string>
     <string name="server_error_load_session_family">Неуспешно зареждане на свързаните сесии</string>
     <string name="server_error_load_session_ancestry">Неуспешно зареждане на родителските сесии на активната сесия</string>

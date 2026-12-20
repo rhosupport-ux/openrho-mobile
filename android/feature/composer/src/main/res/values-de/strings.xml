@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Prüfe die Schreibweise oder suche nach etwas anderem.</string>
     <string name="composer_model_load_failed_title">Modelle konnten nicht geladen werden</string>
     <string name="composer_model_empty_title">Keine Modelle</string>
-    <string name="composer_model_empty_message">Verbinde einen Anbieter in OpenRho auf deinem Computer und versuche es erneut.</string>
+    <string name="composer_model_empty_message">Verbinde einen Anbieter in OpenRho auf deinem Server und versuche es dann erneut.</string>
     <string name="composer_model_unfavorite">Favorit entfernen</string>
     <string name="composer_model_favorite">Als Favorit markieren</string>
     <string name="composer_model_choose_description">Modell auswählen</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Wird hochgeladen, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Anfrage konnte nicht verworfen werden</string>
     <string name="composer_request_answer_failed">Antwort konnte nicht gesendet werden</string>

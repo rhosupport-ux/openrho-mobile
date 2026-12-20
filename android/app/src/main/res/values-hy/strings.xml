@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Չհաջողվեց ավելացնել կիսված տարրերը</string>
     <string name="app_alert_open_session_failed_title">Չհաջողվեց բացել նիստը</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Սերվերներ</string>
     <string name="app_servers_back_description">Հետ դեպի %1$s</string>
     <string name="app_server_fallback_name">սերվեր</string>
-    <string name="app_connection_intro_returning">Շարունակեք այնտեղից, որտեղ կանգ եք առել, կամ զուգակցեք մեկ այլ համակարգիչ։</string>
+    <string name="app_connection_intro_returning">Շարունակեք այնտեղից, որտեղ կանգնել էիք, կամ զուգակցեք այլ սերվեր։</string>
     <string name="app_connection_enter_manually">Ձեռքով մուտքագրել սերվերը</string>
     <string name="app_connection_scan_pairing_code">Սկանավորել զուգակցման կոդը</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Կապվել է %1$s-ի հետ</string>
-    <string name="app_pairing_invalid_code">Սա OpenRho-ի զուգակցման կոդ չէ։ Համակարգչում գործարկեք opencode pair --remote, ապա սկանավորեք դրա QR կոդը կամ տեղադրեք ստացված հղումը։</string>
+    <string name="app_pairing_invalid_code">Սա OpenRho-ի զուգակցման կոդ չէ։ Ձեր սերվերում բացեք OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժինը, ապա սկանավորեք QR կոդը կամ պատճենեք հղումը։</string>
     <string name="app_pairing_unusable_address">Չհաջողվեց օգտագործել այս զուգակցման կոդի «%1$s» հասցեն․ այն %2$s։</string>
-    <string name="app_pairing_loopback">Այդ սերվերը կապեր է ընդունում միայն localhost-ով, ուստի այս %1$s-ը չի կարող կապվել դրան։ Փոխարենը համակարգչում գործարկեք opencode pair --remote, որն աշխատում է ցանկացած ցանցից։</string>
+    <string name="app_pairing_loopback">Այդ սերվերը մատչելի է միայն localhost-ում, ուստի այս %1$s-ը չի կարող կապվել դրան։ Փոխարենը զուգակցեք OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժնից։ Այս եղանակը աշխատում է ցանկացած ցանցից։</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Սերվերը, որի հետ կիսվել եք, այլևս պահված չէ այս սարքում։ Կրկին կապվեք դրան, ապա նորից կիսվեք։</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">վերջին օգտագործումը</string>
-    <string name="app_server_form_hint_new">Զուգակցելու համար տեղադրեք `opencode pair --remote` հրամանի տված հղումը կամ օգտագործեք ձեր OpenRho սերվերի հասցեն ու գաղտնաբառը։ Օգտանունը սովորաբար opencode է։</string>
+    <string name="app_server_form_hint_new">Տեղադրեք զուգակցման հղումը OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժնից կամ օգտագործեք հասցեն ու գաղտնաբառը, որոնցով աշխատում է ձեր OpenRho սերվերը։ Օգտանունը սովորաբար opencode է։</string>
     <string name="app_server_form_hint_edit_paired">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։ Այս սերվերը զուգակցված է, ուստի դրա գաղտնաբառը նիստի թոքեն է․ այն փոխելու փոխարեն սկանավորեք նոր զուգակցման կոդ։</string>
     <string name="app_server_form_hint_edit">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։</string>
 </resources>

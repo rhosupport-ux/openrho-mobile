@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_attention">តែពេលត្រូវការខ្ញុំ</string>
     <string name="settings_notifications_off_footer">ទទួលការជូនដំណឹងនៅពេលសម័យបញ្ចប់ សួរសំណួរ ឬត្រូវការការអនុញ្ញាត។</string>
     <string name="settings_notifications_blocked_footer">ការជូនដំណឹងត្រូវបានបិទសម្រាប់ OpenRho នៅក្នុងការកំណត់ Android។</string>
-    <string name="settings_notifications_unsupported_footer">ម៉ាស៊ីនមេនេះមិនគាំទ្រការជូនដំណឹងទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="settings_notifications_unsupported_footer">ម៉ាស៊ីនមេនេះមិនគាំទ្រការជូនដំណឹងទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើម៉ាស៊ីនមេរបស់អ្នក។</string>
     <string name="settings_notifications_open_android_settings">បើកការកំណត់ Android</string>
 
     <!-- Sessions -->
@@ -287,7 +287,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">ម៉ាស៊ីនមេ</string>
     <string name="settings_servers_edit_server">កែសម្រួល %1$s…</string>
-    <string name="settings_servers_rename_message">មានតែ %1$s នេះប៉ុណ្ណោះដែលប្រើឈ្មោះនេះ។ ទុកទទេដើម្បីប្រើឈ្មោះរបស់កុំព្យូទ័រ។</string>
+    <string name="settings_servers_rename_message">ឈ្មោះនេះប្រើតែលើ %1$s នេះប៉ុណ្ណោះ។ ទុកឱ្យទំនេរ ដើម្បីប្រើឈ្មោះដើមរបស់ម៉ាស៊ីនមេ។</string>
     <string name="settings_servers_remove_title">ដក %1$s ចេញ?</string>
     <string name="settings_servers_remove_message">វានឹងលុបអាសយដ្ឋាន និងពាក្យសម្ងាត់ដែលបានរក្សាទុកលើ %1$s នេះ។ សម័យនៅលើម៉ាស៊ីនមេមិនរងផលប៉ះពាល់ទេ។</string>
     <string name="settings_servers_remove_server">ដកម៉ាស៊ីនមេចេញ</string>
@@ -304,12 +304,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">បិទភ្ជាប់</string>
     <string name="settings_pairing_no_camera_title">គ្មានកាមេរ៉ា</string>
-    <string name="settings_pairing_no_camera_message">ចម្លងតំណដែល `opencode pair` បង្ហាញលើកុំព្យូទ័ររបស់អ្នក រួចបិទភ្ជាប់នៅទីនេះ។</string>
+    <string name="settings_pairing_no_camera_message">ចម្លងតំណផ្គូផ្គងពី ការកំណត់ → កំពុងផ្គូផ្គង ក្នុង OpenRho លើដេស្កតុប នៅលើម៉ាស៊ីនមេរបស់អ្នក រួចបិទភ្ជាប់វានៅទីនេះ។</string>
     <string name="settings_pairing_camera_off_title">ការចូលប្រើកាមេរ៉ាត្រូវបានបិទ</string>
-    <string name="settings_pairing_camera_off_message">អនុញ្ញាតឱ្យប្រើកាមេរ៉ាក្នុងការកំណត់ ដើម្បីស្កេនកូដ QR ឬបិទភ្ជាប់តំណដែល `opencode pair` បង្ហាញ។</string>
+    <string name="settings_pairing_camera_off_message">អនុញ្ញាតឱ្យប្រើកាមេរ៉ាក្នុង ការកំណត់ ដើម្បីស្កេនកូដ QR ឬបិទភ្ជាប់តំណផ្គូផ្គងពី OpenRho លើដេស្កតុប។</string>
     <string name="settings_pairing_nothing_to_paste_title">គ្មានអ្វីសម្រាប់បិទភ្ជាប់</string>
-    <string name="settings_pairing_nothing_to_paste_message">ក្ដារតម្បៀតខ្ទាស់របស់អ្នកគ្មានតំណផ្គូផ្គងទេ។ ចម្លងតំណដែល opencode pair បង្ហាញ រួចព្យាយាមម្តងទៀត។</string>
+    <string name="settings_pairing_nothing_to_paste_message">ក្តារតម្បៀតខ្ទាស់របស់អ្នកគ្មានតំណផ្គូផ្គងទេ។ ចម្លងតំណនោះពី ការកំណត់ → កំពុងផ្គូផ្គង ក្នុង OpenRho លើដេស្កតុប រួចព្យាយាមម្តងទៀត។</string>
     <string name="settings_pairing_point_camera">តម្រង់កាមេរ៉ាទៅកូដ QR</string>
     <string name="settings_pairing_paste_link">បិទភ្ជាប់តំណផ្គូផ្គង</string>
-    <string name="settings_pairing_computer_hint">នៅលើកុំព្យូទ័រ បើកការកំណត់ → កំពុងផ្គូផ្គង របស់ OpenRho ឬដំណើរការ %1$s ក្នុងស្ថានីយ។</string>
+    <string name="settings_pairing_computer_hint">នៅលើម៉ាស៊ីនមេរបស់អ្នក បើក ការកំណត់ → កំពុងផ្គូផ្គង ក្នុង OpenRho លើដេស្កតុប។</string>
 </resources>

@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · yritetään uudelleen %2$d s kuluttua</string>
     <string name="server_run_retry_now">%1$s · yritetään uudelleen</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho-palvelimeen ei saatu yhteyttä</string>
     <string name="server_error_folder_gone">Kansiota ei enää ole</string>
-    <string name="server_error_uploads_unsupported">Tämä palvelin ei tue tiedostoliitteitä. Päivitä OpenRho tietokoneellasi.</string>
-    <string name="server_error_archiving_unsupported">Tämä palvelin ei tue arkistointia. Päivitä OpenRho tietokoneellasi.</string>
+    <string name="server_error_uploads_unsupported">Tämä palvelin ei tue tiedostoliitteitä. Päivitä OpenRho palvelimellasi.</string>
+    <string name="server_error_archiving_unsupported">Tämä palvelin ei tue arkistointia. Päivitä OpenRho palvelimellasi.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ei saa muodostaa yhteyttä lähiverkon laitteisiin. Salli OpenRholle lähellä olevien laitteiden käyttö asetuksissa ja yritä uudelleen.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Nimetön istunto</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Komentotulkki</string>
     <string name="server_tool_shell_killed">Komentotulkki lopetettiin</string>
     <string name="server_tool_shell_exit_code">Komento päättyi koodilla %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Selvitetty osoite (haku virheen jälkeen): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Tämä tailnet-nimi osoitti Tailscalen osoitealueen ulkopuolelle, joten Tailscale-DNS ei ehkä ole käytössä. Ota Tailscale-sovelluksessa käyttöön Tailscalen DNS-asetukset ja poista käytöstä yksityinen DNS sekä DNS-asetuksia muuttavat VPN-profiilit.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lähiverkko</string>
     <string name="server_connection_route_loopback">Silmukkayhteys</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">ei ole verkko-osoite</string>
     <string name="server_pairing_origin_bad_scheme">ei ala merkkijonolla http:// tai https://</string>
     <string name="server_pairing_origin_no_host">ei sisällä palvelinnimeä</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">sisältää portin, joka ei ole välillä 1–65535</string>
     <string name="server_pairing_origin_path">sisältää polun, mutta palvelimen on oltava osoitteensa juuressa</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Palvelin</string>
     <string name="server_friendly_name_numbered">Palvelin %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Yhteys katkesi viestin lähettämisen jälkeen, joten viesti saattoi mennä perille.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Palvelimen tietojen lataus epäonnistui</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Tämä pariliitoskoodi on vanhentunut tai jo käytetty. Suorita `opencode pair --remote` uudelleen.</string>
-    <string name="server_error_pairing_unsupported">Tämä palvelin ei tue pariliitoslinkkejä. Päivitä OpenRho tietokoneellasi tai lisää palvelin käsin.</string>
+    <string name="server_error_pairing_expired">Tämä pariliitoskoodi on vanhentunut tai jo käytetty. Tee uusi OpenRho-työpöytäsovelluksessa (Asetukset → Laitepari).</string>
+    <string name="server_error_pairing_unsupported">Tämä palvelin ei tue pariliitoslinkkejä. Päivitä OpenRho palvelimellasi tai lisää palvelin käsin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Anna kelvollinen palvelimen HTTP- tai HTTPS-URL-osoite.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Työkalu epäonnistui</string>
     <string name="server_error_list_folder">Palvelin ei voinut luetella kansion sisältöä</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projektien ja istuntojen lataus epäonnistui</string>
     <string name="server_error_load_session_family">Istuntoperheen lataus epäonnistui</string>
     <string name="server_error_load_session_ancestry">Aktiivisen istunnon edeltäjien lataus epäonnistui</string>

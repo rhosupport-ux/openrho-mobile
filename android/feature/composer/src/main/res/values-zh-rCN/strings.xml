@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">请检查拼写或尝试其他搜索词。</string>
     <string name="composer_model_load_failed_title">无法加载模型</string>
     <string name="composer_model_empty_title">暂无模型</string>
-    <string name="composer_model_empty_message">请在电脑上的 OpenRho 中连接提供商，然后重试。</string>
+    <string name="composer_model_empty_message">在服务器上的 OpenRho 中连接提供商，然后再试一次。</string>
     <string name="composer_model_unfavorite">取消收藏</string>
     <string name="composer_model_favorite">收藏</string>
     <string name="composer_model_choose_description">选择模型</string>
@@ -185,7 +185,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">正在上传，%1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">无法忽略请求</string>
     <string name="composer_request_answer_failed">无法发送答案</string>

@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">वर्तनी जाँचें या कुछ और खोजें।</string>
     <string name="composer_model_load_failed_title">मॉडल लोड नहीं हो सके</string>
     <string name="composer_model_empty_title">कोई मॉडल नहीं</string>
-    <string name="composer_model_empty_message">अपने कंप्यूटर पर OpenRho में कोई प्रोवाइडर कनेक्ट करें, फिर कोशिश करें।</string>
+    <string name="composer_model_empty_message">अपने सर्वर पर OpenRho में प्रोवाइडर कनेक्ट करें और फिर से कोशिश करें।</string>
     <string name="composer_model_unfavorite">पसंदीदा से हटाएँ</string>
     <string name="composer_model_favorite">पसंदीदा बनाएँ</string>
     <string name="composer_model_choose_description">मॉडल चुनें</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">अपलोड हो रहा है, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">अनुरोध नहीं हटाया जा सका</string>
     <string name="composer_request_answer_failed">उत्तर नहीं भेजा जा सका</string>

@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Sprawdź pisownię lub poszukaj czegoś innego.</string>
     <string name="composer_model_load_failed_title">Nie udało się wczytać modeli</string>
     <string name="composer_model_empty_title">Brak modeli</string>
-    <string name="composer_model_empty_message">Połącz dostawcę w OpenRho na komputerze i spróbuj ponownie.</string>
+    <string name="composer_model_empty_message">Połącz dostawcę w OpenRho na twoim serwerze, a potem spróbuj ponownie.</string>
     <string name="composer_model_unfavorite">Usuń z ulubionych</string>
     <string name="composer_model_favorite">Dodaj do ulubionych</string>
     <string name="composer_model_choose_description">Wybierz model</string>
@@ -194,7 +194,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Przesyłanie, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nie udało się odrzucić prośby</string>
     <string name="composer_request_answer_failed">Nie udało się wysłać odpowiedzi</string>

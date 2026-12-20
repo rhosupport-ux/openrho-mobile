@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">L’agent vous laisse finir</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">L’agent vocal ne vous coupe plus la parole : il attend que vous ayez fini pour vous informer et s’arrête si vous l’interrompez.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Les appels vocaux ont leurs propres sons</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Les appels vocaux ont leurs propres sons</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Les appels débutent par un souffle doux sur un léger son scintillant pendant la connexion, puis un carillon retentit. De petits clics accompagnent les recherches, ouvertures et exécutions de l’agent, et un soupir marque la fin. Choisissez d’autres sons dans Paramètres › Voix › Sons d’appel.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">L’orbe vocale est désormais Rho</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">L’orbe d’appel est Rho: des membranes de verre superposées sur un iris de plasma, avec des lumières ondoyantes qui suivent l’appel — connexion, écoute, travail, parole et attente de votre réponse. C’est le seul style d’orbe, les anciens styles et les réglages de l’orbe ont donc disparu.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">L’orbe vocale est désormais Rho</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">L’orbe d’appel est Rho: des membranes de verre superposées sur un iris de plasma, avec des lumières ondoyantes qui suivent l’appel — connexion, écoute, travail, parole et attente de votre réponse. C’est le seul style d’orbe, les anciens styles et les réglages de l’orbe ont donc disparu.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Sessions sans leur dossier</string>

@@ -112,7 +112,7 @@
     <string name="composer_model_no_results_message">Zkontrolujte překlepy nebo zkuste hledat jinak.</string>
     <string name="composer_model_load_failed_title">Nepodařilo se načíst modely</string>
     <string name="composer_model_empty_title">Žádné modely</string>
-    <string name="composer_model_empty_message">Připojte poskytovatele v OpenRho na počítači a zkuste to znovu.</string>
+    <string name="composer_model_empty_message">Připojte poskytovatele v OpenRho na svém serveru a zkuste to znovu.</string>
     <string name="composer_model_unfavorite">Odebrat z oblíbených</string>
     <string name="composer_model_favorite">Přidat do oblíbených</string>
     <string name="composer_model_choose_description">Vyberte model</string>
@@ -194,7 +194,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Nahrávání, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nepodařilo se odmítnout požadavek</string>
     <string name="composer_request_answer_failed">Nepodařilo se odeslat odpověď</string>

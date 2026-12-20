@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">ጥሪዎች ንግግርዎን እስኪጨርሱ ይጠብቃሉ</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">የድምፅ ወኪሉ ከእንግዲህ ንግግርዎን አያቋርጥም፤ የሁኔታ መረጃ ለመስጠት ንግግርዎን እስኪጨርሱ ይጠብቃል፣ እሱ ሲናገር ከተናገሩም ያቆማል።</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">የድምፅ ጥሪዎች የራሳቸው ድምፅ አላቸው</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">የድምፅ ጥሪዎች የራሳቸው ድምፅ አላቸው</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">ጥሪዎች በለስላሳ ትንፋሽና በዝግታ በሚርገበገብ የመገናኘት ድምጽ ይጀምራሉ። ሲገናኙ ያቃጭላሉ፣ ወኪሉ ነገሮችን ሲመለከት፣ ሲከፍት ወይም ሲያስኬድ ቀስ ብለው ይቆረቁራሉ፣ ሲያበቁም ትንፋሽ ያሰማሉ። በቅንብሮች › ድምፅ › የጥሪ ድምጾች ውስጥ ሌላ ስብስብ ይምረጡ።</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">የድምፅ ኦርብ አሁን Rho ነው</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">የጥሪው ኦርብ Rho ነው: በፕላዝማ አይሪስ ላይ የተደረደሩ የመስታወት ሽፋኖች, ጥሪውን የሚከተሉ የሚንስሩ ብርሃኖች ጋር — በማገናኘት, በመስማት, በመስራት, በመናገር እና እርስዎን በመጠባበቅ. ብቸኛው የኦርብ ዘይቤ ነው, ስለዚህ የቀድሞ ዘይቤዎች እና የኦርብ ቅንብሮች ጠፍተዋል.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">የድምፅ ኦርብ አሁን Rho ነው</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">የጥሪው ኦርብ Rho ነው: በፕላዝማ አይሪስ ላይ የተደረደሩ የመስታወት ሽፋኖች, ጥሪውን የሚከተሉ የሚንስሩ ብርሃኖች ጋር — በማገናኘት, በመስማት, በመስራት, በመናገር እና እርስዎን በመጠባበቅ. ብቸኛው የኦርብ ዘይቤ ነው, ስለዚህ የቀድሞ ዘይቤዎች እና የኦርብ ቅንብሮች ጠፍተዋል.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">አቃፊያቸው ቢጠፋም ክፍለ-ጊዜዎች ይቀጥላሉ</string>

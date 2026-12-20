@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">ເພີ່ມລາຍການທີ່ແບ່ງປັນບໍ່ໄດ້</string>
     <string name="app_alert_open_session_failed_title">ເປີດເຊດຊັນບໍ່ໄດ້</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">ເຊີບເວີ</string>
     <string name="app_servers_back_description">ກັບໄປທີ່ %1$s</string>
     <string name="app_server_fallback_name">ເຊີບເວີ</string>
-    <string name="app_connection_intro_returning">ສືບຕໍ່ຈາກບ່ອນທີ່ຄ້າງໄວ້ ຫຼື ຈັບຄູ່ກັບຄອມພິວເຕີອີກເຄື່ອງ.</string>
+    <string name="app_connection_intro_returning">ສືບຕໍ່ຈາກບ່ອນທີ່ເຈົ້າຢຸດໄວ້, ຫຼືຈັບຄູ່ເຊີບເວີອື່ນ.</string>
     <string name="app_connection_enter_manually">ປ້ອນເຊີບເວີເອງ</string>
     <string name="app_connection_scan_pairing_code">ສະແກນລະຫັດຈັບຄູ່</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ເຊື່ອມຕໍ່ກັບ %1$s ແລ້ວ</string>
-    <string name="app_pairing_invalid_code">ນັ້ນບໍ່ແມ່ນລະຫັດຈັບຄູ່ OpenRho. ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າ ແລ້ວສະແກນ QR code ຫຼື ວາງລິ້ງທີ່ສະແດງຂຶ້ນ.</string>
+    <string name="app_pairing_invalid_code">ລະຫັດນີ້ບໍ່ແມ່ນລະຫັດຈັບຄູ່ຂອງ OpenRho. ໃນ OpenRho ເດັສທັອບເທິງເຊີບເວີຂອງເຈົ້າ, ເປີດການຕັ້ງຄ່າ → ການຈັບຄູ່, ແລ້ວສະແກນລະຫັດ QR ຫຼືສຳເນົາລິ້ງຈັບຄູ່.</string>
     <string name="app_pairing_unusable_address">ໃຊ້ “%1$s” ຈາກລະຫັດຈັບຄູ່ນີ້ບໍ່ໄດ້: ມັນ%2$s.</string>
-    <string name="app_pairing_loopback">ເຊີບເວີນັ້ນຮັບການເຊື່ອມຕໍ່ຜ່ານ localhost ເທົ່ານັ້ນ, %1$s ນີ້ຈຶ່ງເຂົ້າເຖິງບໍ່ໄດ້. ໃຫ້ແລ່ນ opencode pair --remote ໃນຄອມພິວເຕີຂອງເຈົ້າແທນ ເພື່ອໃຊ້ໄດ້ຈາກທຸກເຄືອຂ່າຍ.</string>
+    <string name="app_pairing_loopback">ເຊີບເວີນັ້ນຮັບການເຊື່ອມຕໍ່ສະເພາະ localhost ເທົ່ານັ້ນ, %1$s ນີ້ຈຶ່ງເຂົ້າເຖິງບໍ່ໄດ້. ໃຫ້ຈັບຄູ່ຜ່ານການຕັ້ງຄ່າ → ການຈັບຄູ່ ໃນ OpenRho ເດັສທັອບແທນ, ເຊິ່ງໃຊ້ໄດ້ຈາກທຸກເຄືອຂ່າຍ.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ເຊີບເວີທີ່ເຈົ້າແບ່ງປັນໄປຫາບໍ່ໄດ້ບັນທຶກໄວ້ໃນອຸປະກອນນີ້ແລ້ວ. ເຊື່ອມຕໍ່ອີກຄັ້ງ ແລ້ວແບ່ງປັນໃໝ່.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ໃຊ້ງານຫຼ້າສຸດ</string>
-    <string name="app_server_form_hint_new">ວາງລິ້ງທີ່ `opencode pair --remote` ສະແດງເພື່ອຈັບຄູ່ ຫຼື ໃຊ້ທີ່ຢູ່ ແລະ ລະຫັດຜ່ານຂອງເຊີບເວີ OpenRho ຂອງເຈົ້າ. ຊື່ຜູ້ໃຊ້ສ່ວນໃຫຍ່ແມ່ນ opencode.</string>
+    <string name="app_server_form_hint_new">ວາງລິ້ງຈັບຄູ່ຈາກການຕັ້ງຄ່າ → ການຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ, ຫຼືໃຊ້ທີ່ຢູ່ ແລະລະຫັດຜ່ານທີ່ເຈົ້າໃຊ້ແລ່ນເຊີບເວີ OpenRho. ຊື່ຜູ້ໃຊ້ປົກກະຕິແມ່ນ opencode.</string>
     <string name="app_server_form_hint_edit_paired">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່. ເຊີບເວີນີ້ເຄີຍຈັບຄູ່ແລ້ວ, ລະຫັດຜ່ານຈຶ່ງເປັນໂທເຄັນເຊດຊັນ; ໃຫ້ສະແກນລະຫັດຈັບຄູ່ໃໝ່ແທນການປ່ຽນມັນ.</string>
     <string name="app_server_form_hint_edit">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່.</string>
 </resources>

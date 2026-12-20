@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Seta</string>
     <string name="system_project_type_name">Verkefni</string>
     <string name="system_intent_open_session_description">Opnar setu í OpenRho.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Ekki tókst að vista fyrir OpenRho</string>
     <string name="system_share_continue_description">Halda áfram í OpenRho</string>
     <string name="system_share_no_server_title">Tengstu fyrst netþjóni</string>
-    <string name="system_share_no_server_message">Opnaðu OpenRho og tengstu tölvunni þinni, deildu svo aftur.</string>
+    <string name="system_share_no_server_message">Opnaðu OpenRho og tengstu netþjóninum þínum og deildu síðan aftur.</string>
     <string name="system_share_send_later">Senda síðar</string>
     <string name="system_share_saved_continue">Vistað. Opnaðu OpenRho til að halda áfram</string>
     <string name="system_share_loading_description">Hleður deildu efni</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Fundir</string>
     <string name="system_share_pinned_header">Festar</string>
     <string name="system_share_recents_header">Nýlegt</string>
-
-    <!-- Widget configuration -->
 </resources>

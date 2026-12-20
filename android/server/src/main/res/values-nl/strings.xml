@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · opnieuw proberen over %2$d s</string>
     <string name="server_run_retry_now">%1$s · opnieuw proberen</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">De OpenRho-server kon niet worden bereikt</string>
     <string name="server_error_folder_gone">De map bestaat niet meer</string>
-    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk OpenRho bij op je computer.</string>
-    <string name="server_error_archiving_unsupported">Deze server ondersteunt archiveren niet. Werk OpenRho bij op je computer.</string>
+    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk OpenRho op je server bij.</string>
+    <string name="server_error_archiving_unsupported">Deze server ondersteunt geen archiveren. Werk OpenRho op je server bij.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor OpenRho in Instellingen en probeer het opnieuw.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Naamloze sessie</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell is geforceerd gestopt</string>
     <string name="server_tool_shell_exit_code">Opdracht beëindigd met code %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Gevonden adres (opgezocht na fout): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Deze tailnet-naam verwijst naar een adres buiten het bereik van Tailscale. Mogelijk wordt Tailscale DNS niet gebruikt. Schakel in de Tailscale-app Tailscale DNS-instellingen gebruiken in en schakel Privé-DNS of een VPN-profiel dat DNS wijzigt uit.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lokaal netwerk</string>
     <string name="server_connection_route_loopback">Loopback</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">is geen webadres</string>
     <string name="server_pairing_origin_bad_scheme">begint niet met http:// of https://</string>
     <string name="server_pairing_origin_no_host">heeft geen hostnaam</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">heeft een poort buiten het bereik 1–65535</string>
     <string name="server_pairing_origin_path">bevat een pad, maar de server moet op het basisadres staan</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">De verbinding viel weg nadat het bericht was verstuurd. Het is mogelijk wel aangekomen.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Servergegevens laden mislukt</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Deze koppelcode is verlopen of al gebruikt. Voer `opencode pair --remote` opnieuw uit.</string>
-    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppellinks. Werk OpenRho op je computer bij of voer de server handmatig in.</string>
+    <string name="server_error_pairing_expired">Deze koppelcode is verlopen of is al gebruikt. Maak een nieuwe aan in OpenRho desktop (Instellingen → Koppelen).</string>
+    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppelingslinks. Werk OpenRho op je server bij of voeg de server handmatig toe.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Voer een geldige HTTP- of HTTPS-server-URL in.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Hulpmiddel mislukt</string>
     <string name="server_error_list_folder">De server kon de inhoud van deze map niet tonen</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projecten en sessies laden mislukt</string>
     <string name="server_error_load_session_family">Sessiefamilie laden mislukt</string>
     <string name="server_error_load_session_ancestry">Bovenliggende sessies van de actieve sessie laden mislukt</string>

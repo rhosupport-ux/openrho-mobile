@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_attention">ສະເພາະເມື່ອຕ້ອງການຂ້ອຍ</string>
     <string name="settings_notifications_off_footer">ຮັບການແຈ້ງເຕືອນເມື່ອເຊດຊັນສຳເລັດ, ຖາມຄຳຖາມ ຫຼື ຕ້ອງການການອະນຸຍາດ.</string>
     <string name="settings_notifications_blocked_footer">ການແຈ້ງເຕືອນສຳລັບ OpenRho ຖືກປິດໄວ້ໃນການຕັ້ງຄ່າ Android.</string>
-    <string name="settings_notifications_unsupported_footer">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ອັບເດດ OpenRho ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_notifications_unsupported_footer">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
     <string name="settings_notifications_open_android_settings">ເປີດການຕັ້ງຄ່າ Android</string>
 
     <!-- Sessions -->
@@ -287,7 +287,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">ເຊີບເວີ</string>
     <string name="settings_servers_edit_server">ແກ້ໄຂ %1$s…</string>
-    <string name="settings_servers_rename_message">ຊື່ນີ້ໃຊ້ສະເພາະໃນ %1$s ນີ້. ປະວ່າງໄວ້ເພື່ອໃຊ້ຊື່ຂອງຄອມພິວເຕີ.</string>
+    <string name="settings_servers_rename_message">ຊື່ນີ້ໃຊ້ສະເພາະ %1$s ນີ້ເທົ່ານັ້ນ. ເວັ້ນວ່າງໄວ້ເພື່ອໃຊ້ຊື່ຂອງເຊີບເວີເອງ.</string>
     <string name="settings_servers_remove_title">ເອົາ %1$s ອອກບໍ?</string>
     <string name="settings_servers_remove_message">ຈະລຶບທີ່ຢູ່ ແລະ ລະຫັດຜ່ານທີ່ບັນທຶກໄວ້ໃນ %1$s ນີ້. ບໍ່ກະທົບຕໍ່ເຊດຊັນໃນເຊີບເວີ.</string>
     <string name="settings_servers_remove_server">ເອົາເຊີບເວີອອກ</string>
@@ -304,12 +304,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">ວາງ</string>
     <string name="settings_pairing_no_camera_title">ບໍ່ມີກ້ອງໃຫ້ໃຊ້</string>
-    <string name="settings_pairing_no_camera_message">ສຳເນົາລິ້ງທີ່ `opencode pair` ສະແດງໃນຄອມພິວເຕີ ແລ້ວວາງໃສ່ບ່ອນນີ້.</string>
+    <string name="settings_pairing_no_camera_message">ສຳເນົາລິ້ງຈັບຄູ່ຈາກ ການຕັ້ງຄ່າ → ກຳລັງຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ ເທິງເຊີບເວີຂອງເຈົ້າ ແລ້ວນຳມາວາງທີ່ນີ້.</string>
     <string name="settings_pairing_camera_off_title">ປິດການເຂົ້າເຖິງກ້ອງຢູ່</string>
-    <string name="settings_pairing_camera_off_message">ອະນຸຍາດໃຫ້ໃຊ້ກ້ອງໃນການຕັ້ງຄ່າເພື່ອສະແກນ QR code ຫຼື ວາງລິ້ງທີ່ `opencode pair` ສະແດງ.</string>
+    <string name="settings_pairing_camera_off_message">ອະນຸຍາດການເຂົ້າເຖິງກ້ອງໃນການຕັ້ງຄ່າເພື່ອສະແກນລະຫັດ QR, ຫຼືວາງລິ້ງຈັບຄູ່ຈາກ OpenRho ເດັສທັອບ.</string>
     <string name="settings_pairing_nothing_to_paste_title">ບໍ່ມີຫຍັງໃຫ້ວາງ</string>
-    <string name="settings_pairing_nothing_to_paste_message">ຄລິບບອດບໍ່ມີລິ້ງຈັບຄູ່. ສຳເນົາລິ້ງທີ່ opencode pair ສະແດງ ແລ້ວລອງໃໝ່.</string>
+    <string name="settings_pairing_nothing_to_paste_message">ຄລິບບອດຂອງເຈົ້າບໍ່ມີລິ້ງຈັບຄູ່. ສຳເນົາລິ້ງຈັບຄູ່ຈາກ ການຕັ້ງຄ່າ → ກຳລັງຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ ແລ້ວລອງໃໝ່.</string>
     <string name="settings_pairing_point_camera">ເລັງກ້ອງໄປທີ່ QR code</string>
     <string name="settings_pairing_paste_link">ວາງລິ້ງຈັບຄູ່</string>
-    <string name="settings_pairing_computer_hint">ໃນຄອມພິວເຕີ ເປີດການຕັ້ງຄ່າຂອງ OpenRho → ການຈັບຄູ່ ຫຼື ແລ່ນ %1$s ໃນສະຖານີ.</string>
+    <string name="settings_pairing_computer_hint">ໃນເຊີບເວີຂອງເຈົ້າ ເປີດ OpenRho ເດັສທັອບ ແລ້ວໄປທີ່ ການຕັ້ງຄ່າ → ກຳລັງຈັບຄູ່.</string>
 </resources>

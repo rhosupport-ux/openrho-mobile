@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">Periksa ejaan atau coba pencarian lain.</string>
     <string name="composer_model_load_failed_title">Gagal memuat model</string>
     <string name="composer_model_empty_title">Tidak ada model</string>
-    <string name="composer_model_empty_message">Hubungkan penyedia di OpenRho pada komputer Anda, lalu coba lagi.</string>
+    <string name="composer_model_empty_message">Hubungkan penyedia di OpenRho pada server Anda, lalu coba lagi.</string>
     <string name="composer_model_unfavorite">Hapus dari favorit</string>
     <string name="composer_model_favorite">Jadikan favorit</string>
     <string name="composer_model_choose_description">Pilih model</string>
@@ -185,7 +185,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Mengunggah, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Gagal menutup permintaan</string>
     <string name="composer_request_answer_failed">Gagal mengirim jawaban</string>

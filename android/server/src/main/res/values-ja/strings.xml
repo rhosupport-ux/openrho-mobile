@@ -55,11 +55,11 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d秒後に再試行</string>
     <string name="server_run_retry_now">%1$s · 再試行中</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRhoサーバーに接続できませんでした</string>
     <string name="server_error_folder_gone">フォルダが見つかりません</string>
-    <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。パソコンのOpenRhoを更新してください。</string>
-    <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。コンピューターのOpenRhoを更新してください。</string>
+    <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。サーバー上のOpenRhoを更新してください。</string>
+    <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。サーバー上のOpenRhoを更新してください。</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRhoにはローカルネットワーク上のデバイスへの接続が許可されていません。設定でOpenRhoの「付近のデバイス」を許可してから、もう一度試してください。</string>
@@ -67,7 +67,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">無題のセッション</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">シェル</string>
     <string name="server_tool_shell_killed">シェルが強制終了されました</string>
     <string name="server_tool_shell_exit_code">コマンドが終了コード%1$dで終了しました</string>
@@ -79,12 +79,12 @@
     <string name="server_connection_resolved_address">名前解決後のアドレス（接続失敗後に取得）: %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">このtailnet名はTailscaleの範囲外のアドレスに解決されたため、Tailscale DNSが使われていない可能性があります。Tailscaleアプリで「Tailscale DNS設定を使用」をオンにし、プライベートDNSやDNSを変更するVPNプロファイルをオフにしてください。</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">ローカルネットワーク</string>
     <string name="server_connection_route_loopback">ループバック</string>
     <string name="server_connection_route_internet">インターネット</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">ウェブアドレスではありません</string>
     <string name="server_pairing_origin_bad_scheme">http:// または https:// で始まっていません</string>
     <string name="server_pairing_origin_no_host">ホスト名がありません</string>
@@ -93,11 +93,11 @@
     <string name="server_pairing_origin_port">ポート番号が1–65535の範囲外です</string>
     <string name="server_pairing_origin_path">パスが含まれています。サーバーはアドレスのルートにある必要があります</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">サーバー</string>
     <string name="server_friendly_name_numbered">サーバー %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">メッセージの送信後に接続が切れたため、届いている可能性があります。</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">サーバーの詳細を読み込めませんでした</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">このペアリングコードは期限切れか、使用済みです。`opencode pair --remote`をもう一度実行してください。</string>
-    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していません。パソコンのOpenRhoを更新するか、サーバーを手動で入力してください。</string>
+    <string name="server_error_pairing_expired">このペアリングコードは有効期限が切れたか、すでに使用されています。OpenRhoデスクトップ（設定 → ペアリング）で新しく発行してください。</string>
+    <string name="server_error_pairing_unsupported">このサーバーはペアリングリンクに対応していません。サーバー上のOpenRhoを更新するか、サーバーを手動で追加してください。</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>
@@ -121,7 +121,7 @@
     <string name="server_tool_failed">ツールが失敗しました</string>
     <string name="server_error_list_folder">サーバーがこのフォルダの内容を取得できませんでした</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">プロジェクトとセッションを読み込めませんでした</string>
     <string name="server_error_load_session_family">セッションの親子関係を読み込めませんでした</string>
     <string name="server_error_load_session_ancestry">アクティブなセッションの上位セッションを読み込めませんでした</string>

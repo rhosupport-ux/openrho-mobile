@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Զանգերը սպասում են՝ ավարտեք խոսքը</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Ձայնային գործակալն այլևս չի ընդհատում ձեզ․ նոր տեղեկությունները հայտնում է ձեր խոսքն ավարտելուց հետո, իսկ եթե սկսում եք խոսել, լռում է։</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Ձայնային զանգերն ունեն իրենց հնչյունները</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Ձայնային զանգերն ունեն իրենց հնչյունները</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Զանգերը սկսվում են մեղմ շնչով ու միացման հանդարտ ղողանջով, կապը հաստատվելիս հնչում է զանգակ, գործակալի որոնելիս, բացելիս կամ գործարկելիս՝ մեղմ կտկտոց, իսկ ավարտին՝ հառաչ։ Այլ հավաքածու ընտրեք Կարգավորումներ › Ձայն › Զանգի ձայներ բաժնում։</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">Ձայնային գունդը այժմ Rho-ն է</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">Զանգի գունդը Rho-ն է՝ շերտավար ապակե մեմբրաններ պլազմային իրիսի վրա, լողացող լույսերով, որոնք հետևում են զանգին՝ միանալիս, լսելիս, աշխատելիս, խոսելիս և ձեզ սպասելիս։ Սա գնդի միակ ոճն է, այնպես որ հին ոճերը և «Գունդ» կարգավորումները հեռացված են։</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">Ձայնային գունդը այժմ Rho-ն է</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">Զանգի գունդը Rho-ն է՝ շերտավար ապակե մեմբրաններ պլազմային իրիսի վրա, լողացող լույսերով, որոնք հետևում են զանգին՝ միանալիս, լսելիս, աշխատելիս, խոսելիս և ձեզ սպասելիս։ Սա գնդի միակ ոճն է, այնպես որ հին ոճերը և «Գունդ» կարգավորումները հեռացված են։</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Նիստերը մնում են առանց թղթապանակի էլ</string>

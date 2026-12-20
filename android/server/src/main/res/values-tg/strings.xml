@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · кӯшиши дубора пас аз %2$d с</string>
     <string name="server_run_retry_now">%1$s · дубора кӯшиш кардан</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Ба сервери OpenRho пайваст шудан нашуд</string>
     <string name="server_error_folder_gone">Папка дигар вуҷуд надорад</string>
-    <string name="server_error_uploads_unsupported">Ин сервер замимаи файлҳоро дастгирӣ намекунад. OpenRho-ро дар компютератон навсозӣ кунед.</string>
-    <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenRho-ро дар компютери худ навсозӣ кунед.</string>
+    <string name="server_error_uploads_unsupported">Ин сервер замимаҳои файлро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед.</string>
+    <string name="server_error_archiving_unsupported">Ин сервер архивкуниро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho барои дастрасӣ ба дастгоҳҳои шабакаи маҳаллии шумо иҷозат надорад. Дар танзимотҳо «Дастгоҳҳои наздик»-ро барои OpenRho фаъол кунед ва аз нав кӯшиш кунед.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сессияи беном</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell маҷбуран қатъ шуд</string>
     <string name="server_tool_shell_exit_code">Фармон бо рамзи %1$d анҷом ёфт</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Суроғаи муайяншуда (ҷустуҷӯ пас аз нокомӣ): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ин номи tailnet ба суроғае берун аз доираи Tailscale табдил ёфт, пас шояд DNS-и Tailscale истифода намешавад. Дар барномаи Tailscale «Истифодаи танзимоти DNS-и Tailscale»-ро фаъол кунед ва DNS-и хусусӣ ё профили VPN-и тағйирдиҳандаи DNS-ро хомӯш кунед.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Шабакаи маҳаллӣ</string>
     <string name="server_connection_route_loopback">Пайвастшавӣ ба худ</string>
     <string name="server_connection_route_internet">Интернет</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">суроғаи веб нест</string>
     <string name="server_pairing_origin_bad_scheme">бо http:// ё https:// оғоз намешавад</string>
     <string name="server_pairing_origin_no_host">номи мизбон надорад</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">порти берун аз доираи 1–65535 дорад</string>
     <string name="server_pairing_origin_path">роҳ дорад, вале сервер бояд дар решаи суроғааш бошад</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Пайвастшавӣ пас аз фиристодани паём канда шуд, пас шояд паём расида бошад.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Бор кардани тафсилоти сервер нашуд</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Муҳлати ин рамзи ҷуфткунӣ гузаштааст ё он аллакай истифода шудааст. `opencode pair --remote`-ро аз нав иҷро кунед.</string>
-    <string name="server_error_pairing_unsupported">Ин сервер истинодҳои ҷуфткуниро дастгирӣ намекунад. OpenRho-ро дар компютери худ навсозӣ кунед ё серверро дастӣ ворид кунед.</string>
+    <string name="server_error_pairing_expired">Ин рамзи ҷуфткунӣ муҳлаташ гузаштааст ё аллакай истифода шудааст. Дар OpenRho-и десктоп рамзи нав созед (Танзимотҳо → Ҷуфткунӣ).</string>
+    <string name="server_error_pairing_unsupported">Ин сервер пайвандҳои ҷуфткуниро дастгирӣ намекунад. OpenRho-ро дар сервери худ навсозӣ кунед, ё серверро дастӣ ворид кунед.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">URL-и дурусти HTTP ё HTTPS-и серверро ворид кунед.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Абзор ноком шуд</string>
     <string name="server_error_list_folder">Сервер натавонист муҳтавои ин папкаро рӯйхат кунад</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Бор кардани лоиҳаҳо ва сессияҳо нашуд</string>
     <string name="server_error_load_session_family">Бор кардани гурӯҳи сессияҳои вобаста нашуд</string>
     <string name="server_error_load_session_ancestry">Бор кардани занҷираи сессияҳои волидайни сессияи фаъол нашуд</string>

@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">세션</string>
     <string name="system_project_type_name">프로젝트</string>
     <string name="system_intent_open_session_description">OpenRho에서 세션을 엽니다.</string>
@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">OpenRho용으로 저장할 수 없어요</string>
     <string name="system_share_continue_description">OpenRho에서 계속하기</string>
     <string name="system_share_no_server_title">먼저 서버에 연결해 주세요</string>
-    <string name="system_share_no_server_message">OpenRho를 열고 컴퓨터에 연결한 뒤 다시 공유해 주세요.</string>
+    <string name="system_share_no_server_message">OpenRho를 열고 내 서버에 연결한 다음 다시 공유해 주세요.</string>
     <string name="system_share_send_later">나중에 보내기</string>
     <string name="system_share_saved_continue">저장됐어요. OpenRho를 열어 계속해 주세요</string>
     <string name="system_share_loading_description">공유 항목 로딩 중</string>
@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">세션</string>
     <string name="system_share_pinned_header">고정됨</string>
     <string name="system_share_recents_header">최근</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -55,11 +55,11 @@
     <string name="server_run_retry_in_seconds">%1$s · ຈະລອງໃໝ່ໃນ %2$d ວິນາທີ</string>
     <string name="server_run_retry_now">%1$s · ກຳລັງລອງໃໝ່</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">ເຊື່ອມຕໍ່ກັບເຊີບເວີ OpenRho ບໍ່ໄດ້</string>
     <string name="server_error_folder_gone">ໂຟນເດີບໍ່ຢູ່ແລ້ວ</string>
-    <string name="server_error_uploads_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບໄຟລ໌ແນບ. ອັບເດດ OpenRho ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
-    <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການຮວບຮວມ. ອັບເດດ OpenRho ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="server_error_uploads_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບໄຟລ໌ແນບ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
+    <string name="server_error_archiving_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການເກັບໃສ່ຄັງ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ບໍ່ໄດ້ຮັບອະນຸຍາດໃຫ້ເຂົ້າເຖິງອຸປະກອນໃນເຄືອຂ່າຍທ້ອງຖິ່ນຂອງເຈົ້າ. ເປີດສິດອຸປະກອນໃກ້ຄຽງໃຫ້ OpenRho ໃນການຕັ້ງຄ່າ ແລ້ວລອງໃໝ່.</string>
@@ -67,7 +67,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">ເຊດຊັນບໍ່ມີຊື່</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">shell</string>
     <string name="server_tool_shell_killed">shell ຖືກບັງຄັບໃຫ້ຢຸດ</string>
     <string name="server_tool_shell_exit_code">ຄຳສັ່ງສິ້ນສຸດດ້ວຍລະຫັດ %1$d</string>
@@ -79,12 +79,12 @@
     <string name="server_connection_resolved_address">ທີ່ຢູ່ທີ່ຄົ້ນພົບ (ຄົ້ນຫາຫຼັງລົ້ມເຫລວ): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">ຊື່ tailnet ນີ້ຊີ້ໄປຫາທີ່ຢູ່ນອກຊ່ວງຂອງ Tailscale, ຈຶ່ງອາດບໍ່ໄດ້ໃຊ້ DNS ຂອງ Tailscale. ໃນແອັບ Tailscale, ເປີດໃຊ້ການຕັ້ງຄ່າ DNS ຂອງ Tailscale ແລະປິດ DNS ສ່ວນຕົວ ຫຼືໂປຣໄຟລ໌ VPN ທີ່ປ່ຽນ DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">ເຄືອຂ່າຍທ້ອງຖິ່ນ</string>
     <string name="server_connection_route_loopback">ວົນກັບເຄື່ອງຕົນເອງ</string>
     <string name="server_connection_route_internet">ອິນເຕີເນັດ</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">ບໍ່ແມ່ນທີ່ຢູ່ເວັບ</string>
     <string name="server_pairing_origin_bad_scheme">ບໍ່ໄດ້ຂຶ້ນຕົ້ນດ້ວຍ http:// ຫຼື https://</string>
     <string name="server_pairing_origin_no_host">ບໍ່ມີຊື່ໂຮສ</string>
@@ -93,11 +93,11 @@
     <string name="server_pairing_origin_port">ມີພອດນອກຊ່ວງ 1–65535</string>
     <string name="server_pairing_origin_path">ມີເສັ້ນທາງ, ແຕ່ເຊີບເວີຕ້ອງຢູ່ທີ່ຮາກຂອງທີ່ຢູ່</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">ເຊີບເວີ</string>
     <string name="server_friendly_name_numbered">ເຊີບເວີ %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">ການເຊື່ອມຕໍ່ຂາດຫຼັງຈາກສົ່ງຂໍ້ຄວາມ, ດັ່ງນັ້ນຂໍ້ຄວາມອາດໄປຮອດແລ້ວ.</string>
 
     <!-- LiveCatalog.kt -->
@@ -106,8 +106,8 @@
     <string name="server_error_load_server_details">ໂຫຼດລາຍລະອຽດເຊີບເວີບໍ່ໄດ້</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">ລະຫັດຈັບຄູ່ນີ້ໝົດອາຍຸ ຫຼືຖືກໃຊ້ແລ້ວ. ແລ່ນ `opencode pair --remote` ອີກຄັ້ງ.</string>
-    <string name="server_error_pairing_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ OpenRho ໃນຄອມພິວເຕີ ຫຼືປ້ອນເຊີບເວີເອງ.</string>
+    <string name="server_error_pairing_expired">ລະຫັດຈັບຄູ່ນີ້ໝົດເວລາ ຫຼືຖືກໃຊ້ໄປແລ້ວ. ສ້າງລະຫັດໃໝ່ໃນ OpenRho ເດັສທັອບ (ການຕັ້ງຄ່າ → ການຈັບຄູ່).</string>
+    <string name="server_error_pairing_unsupported">ເຊີບເວີນີ້ບໍ່ຮອງຮັບລິ້ງຈັບຄູ່. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ ຫຼື ໃສ່ເຊີບເວີດ້ວຍຕົນເອງ.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">ປ້ອນ URL ເຊີບເວີ HTTP ຫຼື HTTPS ທີ່ຖືກຕ້ອງ.</string>
@@ -121,7 +121,7 @@
     <string name="server_tool_failed">ເຄື່ອງມືລົ້ມເຫລວ</string>
     <string name="server_error_list_folder">ເຊີບເວີສະແດງລາຍການໃນໂຟນເດີນີ້ບໍ່ໄດ້</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">ໂຫຼດໂຄງການ ແລະເຊດຊັນບໍ່ໄດ້</string>
     <string name="server_error_load_session_family">ໂຫຼດກຸ່ມເຊດຊັນທີ່ກ່ຽວຂ້ອງບໍ່ໄດ້</string>
     <string name="server_error_load_session_ancestry">ໂຫຼດລຳດັບເຊດຊັນຕົ້ນທາງຂອງເຊດຊັນທີ່ໃຊ້ຢູ່ບໍ່ໄດ້</string>

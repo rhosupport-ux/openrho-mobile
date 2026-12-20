@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_attention">僅在需要我處理時</string>
     <string name="settings_notifications_off_footer">在工作階段完成、提出問題或需要權限時收到通知。</string>
     <string name="settings_notifications_blocked_footer">已在 Android 設定中關閉 OpenRho 的通知。</string>
-    <string name="settings_notifications_unsupported_footer">此伺服器不支援通知。請更新電腦上的 OpenRho。</string>
+    <string name="settings_notifications_unsupported_footer">此伺服器不支援通知。請在你的伺服器上更新 OpenRho。</string>
     <string name="settings_notifications_open_android_settings">開啟 Android 設定</string>
 
     <!-- Sessions -->
@@ -287,7 +287,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">伺服器</string>
     <string name="settings_servers_edit_server">編輯 %1$s…</string>
-    <string name="settings_servers_rename_message">只有這台 %1$s 使用此名稱。留空則使用電腦的名稱。</string>
+    <string name="settings_servers_rename_message">只有這個 %1$s 會使用這個名稱。留空即可使用伺服器原本的名稱。</string>
     <string name="settings_servers_remove_title">移除 %1$s？</string>
     <string name="settings_servers_remove_message">這會清除這台 %1$s 上儲存的位址和密碼，不影響伺服器上的工作階段。</string>
     <string name="settings_servers_remove_server">移除伺服器</string>
@@ -304,12 +304,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">貼上</string>
     <string name="settings_pairing_no_camera_title">無可用的相機</string>
-    <string name="settings_pairing_no_camera_message">複製電腦上 `opencode pair` 顯示的連結，再貼到這裡。</string>
+    <string name="settings_pairing_no_camera_message">在你的伺服器上，從 OpenRho 桌面版的「設定 → 配對」複製配對連結，然後貼到這裡。</string>
     <string name="settings_pairing_camera_off_title">相機權限已關閉</string>
-    <string name="settings_pairing_camera_off_message">在設定中允許存取相機以掃描 QR 碼，或貼上 `opencode pair` 顯示的連結。</string>
+    <string name="settings_pairing_camera_off_message">在「設定」中允許相機存取權以掃描 QR 碼，或貼上 OpenRho 桌面版的配對連結。</string>
     <string name="settings_pairing_nothing_to_paste_title">沒有可貼上的內容</string>
-    <string name="settings_pairing_nothing_to_paste_message">剪貼簿中沒有配對連結。請複製 opencode pair 顯示的連結，再試一次。</string>
+    <string name="settings_pairing_nothing_to_paste_message">你的剪貼簿中沒有配對連結。請從 OpenRho 桌面版的「設定 → 配對」複製，然後再試一次。</string>
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
-    <string name="settings_pairing_computer_hint">在電腦上開啟 OpenRho 的「設定 → 配對」，或在終端機執行 %1$s。</string>
+    <string name="settings_pairing_computer_hint">在你的伺服器上，開啟 OpenRho 桌面版的「設定 → 配對」。</string>
 </resources>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Неуспешно добавяне на споделените елементи</string>
     <string name="app_alert_open_session_failed_title">Неуспешно отваряне на сесията</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Сървъри</string>
     <string name="app_servers_back_description">Назад към %1$s</string>
     <string name="app_server_fallback_name">сървър</string>
-    <string name="app_connection_intro_returning">Продължете оттам, докъдето стигнахте, или сдвоете друг компютър.</string>
+    <string name="app_connection_intro_returning">Продължете оттам, където спряхте, или сдвоете друг сървър.</string>
     <string name="app_connection_enter_manually">Ръчно въвеждане на сървър</string>
     <string name="app_connection_scan_pairing_code">Сканиране на код за сдвояване</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Свързано с %1$s</string>
-    <string name="app_pairing_invalid_code">Това не е код за сдвояване с OpenRho. Изпълнете opencode pair --remote на компютъра си, след което сканирайте QR кода или поставете изведената връзка.</string>
+    <string name="app_pairing_invalid_code">Това не е код за сдвояване на OpenRho. В десктоп приложението OpenRho на вашия сървър отворете Настройки → Сдвояване, след което сканирайте QR кода или копирайте връзката за сдвояване.</string>
     <string name="app_pairing_unusable_address">„%1$s“ от този код за сдвояване не може да се използва: %2$s.</string>
-    <string name="app_pairing_loopback">Този сървър приема връзки само на localhost, затова това устройство (%1$s) няма достъп до него. Вместо това изпълнете opencode pair --remote на компютъра си — така ще имате достъп от всяка мрежа.</string>
+    <string name="app_pairing_loopback">Този сървър приема връзки само на localhost, затова този %1$s не може да се свърже с него. Вместо това използвайте Настройки → Сдвояване в десктоп приложението OpenRho — сдвояването оттам работи от всяка мрежа.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сървърът, към който споделихте, вече не е запазен на това устройство. Свържете се с него отново и споделете пак.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последно използван</string>
-    <string name="app_server_form_hint_new">За сдвояване поставете връзката, изведена от `opencode pair --remote`, или използвайте адреса и паролата на вашия OpenRho сървър. Потребителското име обикновено е opencode.</string>
+    <string name="app_server_form_hint_new">Поставете връзката за сдвояване от Настройки → Сдвояване в десктоп приложението OpenRho или използвайте адреса и паролата, с които работи вашият сървър OpenRho. Потребителското име обикновено е opencode.</string>
     <string name="app_server_form_hint_edit_paired">Промените се запазват при свързване със сървъра. Този сървър е сдвоен, затова паролата му е токен за сесията. Вместо да я променяте, сканирайте нов код за сдвояване.</string>
     <string name="app_server_form_hint_edit">Промените се запазват при свързване със сървъра.</string>
 </resources>

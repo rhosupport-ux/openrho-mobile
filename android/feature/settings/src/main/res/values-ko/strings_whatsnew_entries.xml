@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">말이 끝날 때까지 기다리는 통화</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">음성 에이전트가 이제 말을 끊지 않아요. 말을 마친 뒤에 진행 상황을 알려 주고, 에이전트가 말할 때 끼어들면 말을 멈춰요.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">음성 통화 전용 사운드</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">음성 통화 전용 사운드</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">통화를 시작하면 잔잔하게 반짝이는 연결음 위로 부드러운 숨소리가 나고, 연결되면 알림음이 울려요. 에이전트가 살펴보거나 열거나 실행할 때는 가볍게 톡톡 소리가 나고, 통화가 끝나면 한숨 소리가 나요. 설정 › 목소리 › 통화 소리에서 다른 사운드를 고를 수 있어요.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">음성 오브가 이제 Rho입니다</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">통화 오브가 Rho입니다. 플라즈마 홍체 위에 겹겹의 유리 막을 쌓고, 통화를 따라 떠다니는 빛을 더해 연결, 듣기, 작업, 말하기, 그리고 당신을 기다리는 상태를 표현합니다. 이제 유일한 오브 스타일이므로 기존 스타일과 오브 설정은 사라졌습니다.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">음성 오브가 이제 Rho입니다</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">통화 오브가 Rho입니다. 플라즈마 홍체 위에 겹겹의 유리 막을 쌓고, 통화를 따라 떠다니는 빛을 더해 연결, 듣기, 작업, 말하기, 그리고 당신을 기다리는 상태를 표현합니다. 이제 유일한 오브 스타일이므로 기존 스타일과 오브 설정은 사라졌습니다.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">폴더가 없어져도 세션은 계속</string>

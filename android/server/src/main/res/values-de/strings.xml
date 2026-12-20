@@ -61,11 +61,11 @@
     <string name="server_run_retry_in_seconds">%1$s · Erneuter Versuch in %2$d s</string>
     <string name="server_run_retry_now">%1$s · Erneuter Versuch</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho-Server nicht erreichbar</string>
     <string name="server_error_folder_gone">Der Ordner ist nicht mehr vorhanden</string>
-    <string name="server_error_uploads_unsupported">Dieser Server unterstützt keine Dateianhänge. Aktualisiere OpenRho auf deinem Computer.</string>
-    <string name="server_error_archiving_unsupported">Dieser Server unterstützt kein Archivieren. Aktualisiere OpenRho auf deinem Computer.</string>
+    <string name="server_error_uploads_unsupported">Dieser Server unterstützt keine Dateianhänge. Aktualisiere OpenRho auf deinem Server.</string>
+    <string name="server_error_archiving_unsupported">Dieser Server unterstützt keine Archivierung. Aktualisiere OpenRho auf deinem Server.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho darf nicht auf Geräte in deinem lokalen Netzwerk zugreifen. Aktiviere in den Einstellungen „Geräte in der Nähe“ für OpenRho und versuche es erneut.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Unbenannte Sitzung</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell wurde zwangsweise beendet</string>
     <string name="server_tool_shell_exit_code">Befehl mit Code %1$d beendet</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Aufgelöste Adresse (Abfrage nach Fehler): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Dieser Tailnet-Name wurde in eine Adresse außerhalb des Tailscale-Bereichs aufgelöst. Möglicherweise wird Tailscale-DNS nicht verwendet. Aktiviere in der Tailscale-App „Tailscale-DNS-Einstellungen verwenden“ und deaktiviere privates DNS sowie VPN-Profile, die DNS-Einstellungen ändern.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lokales Netzwerk</string>
     <string name="server_connection_route_loopback">Loopback</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">ist keine Webadresse</string>
     <string name="server_pairing_origin_bad_scheme">beginnt nicht mit http:// oder https://</string>
     <string name="server_pairing_origin_no_host">hat keinen Hostnamen</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">hat einen Port außerhalb von 1–65535</string>
     <string name="server_pairing_origin_path">enthält einen Pfad, aber der Server muss direkt unter seiner Basisadresse erreichbar sein</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Die Verbindung wurde nach dem Senden unterbrochen. Die Nachricht ist möglicherweise angekommen.</string>
 
     <!-- LiveCatalog.kt -->
@@ -112,8 +112,8 @@
     <string name="server_error_load_server_details">Serverdetails konnten nicht geladen werden</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Führe `opencode pair --remote` erneut aus.</string>
-    <string name="server_error_pairing_unsupported">Dieser Server unterstützt keine Kopplungslinks. Aktualisiere OpenRho auf deinem Computer oder gib den Server manuell ein.</string>
+    <string name="server_error_pairing_expired">Dieser Kopplungscode ist abgelaufen oder wurde bereits verwendet. Erstelle in OpenRho Desktop einen neuen (Einstellungen → Kopplung).</string>
+    <string name="server_error_pairing_unsupported">Dieser Server unterstützt keine Kopplungslinks. Aktualisiere OpenRho auf deinem Server oder gib den Server manuell ein.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Gib eine gültige HTTP- oder HTTPS-Server-URL ein.</string>
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Tool fehlgeschlagen</string>
     <string name="server_error_list_folder">Der Server konnte den Ordnerinhalt nicht auflisten</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projekte und Sitzungen konnten nicht geladen werden</string>
     <string name="server_error_load_session_family">Die Sitzungsfamilie konnte nicht geladen werden</string>
     <string name="server_error_load_session_ancestry">Übergeordnete Sitzungen der aktiven Sitzung konnten nicht geladen werden</string>

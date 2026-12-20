@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Οι κλήσεις περιμένουν να τελειώσετε</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Ο φωνητικός πράκτορας δεν σας διακόπτει πια: οι ενημερώσεις περιμένουν να τελειώσετε και, αν μιλήσετε ενώ μιλάει, σταματά.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Οι φωνητικές κλήσεις έχουν τους δικούς τους ήχους</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Οι φωνητικές κλήσεις έχουν τους δικούς τους ήχους</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Οι κλήσεις ξεκινούν με μια απαλή ανάσα πάνω από έναν διακριτικό ήχο σύνδεσης. Ακούγεται ένα κουδούνισμα όταν συνδεθούν, απαλά τικ όσο ο πράκτορας εξετάζει, ανοίγει ή εκτελεί κάτι και ένας αναστεναγμός όταν τελειώσουν. Επιλέξτε άλλο σύνολο στις Ρυθμίσεις › Φωνή › Ήχοι κλήσεων.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">Η φωνητική σφαίρα είναι τώρα Rho</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">Η σφαίρα της κλήσης είναι Rho: πολυστρωματικές γυάλινες μεμβράνες πάνω σε ίριδα πλάσματος, με κινούμενα φώτα που ακολουθούν την κλήση — σύνδεση, ακρόαση, εργασία, ομιλία και αναμονή για εσάς. Είναι το μοναδικό στυλ σφαίρας, οπότε τα παλιά στυλ και οι ρυθμίσεις σφαίρας δεν υπάρχουν πλέον.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">Η φωνητική σφαίρα είναι τώρα Rho</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">Η σφαίρα της κλήσης είναι Rho: πολυστρωματικές γυάλινες μεμβράνες πάνω σε ίριδα πλάσματος, με κινούμενα φώτα που ακολουθούν την κλήση — σύνδεση, ακρόαση, εργασία, ομιλία και αναμονή για εσάς. Είναι το μοναδικό στυλ σφαίρας, οπότε τα παλιά στυλ και οι ρυθμίσεις σφαίρας δεν υπάρχουν πλέον.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Συνεδρίες και χωρίς τον φάκελό τους</string>

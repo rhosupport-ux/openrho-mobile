@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Συνεδρία</string>
     <string name="system_project_type_name">Έργο</string>
     <string name="system_intent_open_session_description">Ανοίγει μια συνεδρία στο OpenRho.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Αδυναμία αποθήκευσης για το OpenRho</string>
     <string name="system_share_continue_description">Συνέχεια στο OpenRho</string>
     <string name="system_share_no_server_title">Συνδεθείτε πρώτα σε διακομιστή</string>
-    <string name="system_share_no_server_message">Ανοίξτε το OpenRho και συνδεθείτε στον υπολογιστή σας. Έπειτα κοινοποιήστε ξανά.</string>
+    <string name="system_share_no_server_message">Ανοίξτε το OpenRho, συνδεθείτε με τον διακομιστή σας και κοινοποιήστε ξανά.</string>
     <string name="system_share_send_later">Αποστολή αργότερα</string>
     <string name="system_share_saved_continue">Αποθηκεύτηκε. Ανοίξτε το OpenRho για συνέχεια</string>
     <string name="system_share_loading_description">Φόρτωση κοινοποιημένων στοιχείων</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Συνεδρίες</string>
     <string name="system_share_pinned_header">Καρφιτσωμένες</string>
     <string name="system_share_recents_header">Πρόσφατα</string>
-
-    <!-- Widget configuration -->
 </resources>

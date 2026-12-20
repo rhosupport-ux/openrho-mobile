@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Ellenőrizze a helyesírást, vagy keressen másra.</string>
     <string name="composer_model_load_failed_title">Nem sikerült betölteni a modelleket</string>
     <string name="composer_model_empty_title">Nincsenek modellek</string>
-    <string name="composer_model_empty_message">Csatlakoztasson egy szolgáltatót a számítógépén az OpenRho-ban, majd próbálja újra.</string>
+    <string name="composer_model_empty_message">Csatlakoztasson egy szolgáltatót a kiszolgálóján futó OpenRho-ban, majd próbálja újra.</string>
     <string name="composer_model_unfavorite">Eltávolítás a kedvencekből</string>
     <string name="composer_model_favorite">Kedvencekhez adás</string>
     <string name="composer_model_choose_description">Válasszon modellt</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Feltöltés, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Nem sikerült elvetni a kérést</string>
     <string name="composer_request_answer_failed">Nem sikerült elküldeni a választ</string>

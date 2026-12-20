@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Neizdevās pievienot kopīgotos vienumus</string>
     <string name="app_alert_open_session_failed_title">Neizdevās atvērt sesiju</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Serveri</string>
     <string name="app_servers_back_description">Atpakaļ uz %1$s</string>
     <string name="app_server_fallback_name">serveris</string>
-    <string name="app_connection_intro_returning">Turpini no vietas, kur apstājies, vai savieno pārī citu datoru.</string>
+    <string name="app_connection_intro_returning">Turpini darbu no turienes, kur to pārtrauci, vai savieno pārī citu serveri.</string>
     <string name="app_connection_enter_manually">Ievadīt serveri manuāli</string>
     <string name="app_connection_scan_pairing_code">Skenēt pāra izveides kodu</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Savienojums ar %1$s izveidots</string>
-    <string name="app_pairing_invalid_code">Tas nav OpenRho pāra izveides kods. Datorā palaid opencode pair --remote, tad skenē parādīto QR kodu vai ielīmē izvadīto saiti.</string>
+    <string name="app_pairing_invalid_code">Tas nav OpenRho kods savienošanai pārī. Savā serverī atver OpenRho datora lietotnes sadaļu Iestatījumi → Savieno pārī, pēc tam skenē QR kodu vai kopē saiti savienošanai pārī.</string>
     <string name="app_pairing_unusable_address">Neizdevās izmantot adresi “%1$s” no šī pāra izveides koda: tā %2$s.</string>
-    <string name="app_pairing_loopback">Šis serveris pieņem savienojumus tikai localhost adresē, tāpēc no šī %1$s tam nevar piekļūt. Datorā palaid opencode pair --remote, kas ļauj pievienoties no jebkura tīkla.</string>
+    <string name="app_pairing_loopback">Šis serveris pieņem savienojumus tikai no localhost, tāpēc šis %1$s nevar tam piekļūt. Tā vietā savieno pārī OpenRho datora lietotnes sadaļā Iestatījumi → Savieno pārī; tas darbojas no jebkura tīkla.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveris, uz kuru kopīgoji, vairs nav saglabāts šajā ierīcē. Pievienojies tam vēlreiz, tad kopīgo vēlreiz.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">pēdējoreiz izmantots</string>
-    <string name="app_server_form_hint_new">Lai savienotu pārī, ielīmē saiti, ko izvada `opencode pair --remote`, vai izmanto sava OpenRho servera adresi un paroli. Lietotājvārds parasti ir opencode.</string>
+    <string name="app_server_form_hint_new">Ielīmē saiti savienošanai pārī no OpenRho datora lietotnes sadaļas Iestatījumi → Savieno pārī vai ievadi adresi un paroli, ko izmanto tavs OpenRho serveris. Lietotājvārds parasti ir opencode.</string>
     <string name="app_server_form_hint_edit_paired">Izmaiņas tiks saglabātas, kad izdosies pievienoties serverim. Šis serveris tika savienots pārī, tāpēc tā parole ir sesijas pilnvara; paroles maiņas vietā skenē jaunu pāra izveides kodu.</string>
     <string name="app_server_form_hint_edit">Izmaiņas tiks saglabātas, kad izdosies pievienoties serverim.</string>
 </resources>

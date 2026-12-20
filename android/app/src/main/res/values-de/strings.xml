@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Geteilte Inhalte konnten nicht hinzugefügt werden</string>
     <string name="app_alert_open_session_failed_title">Sitzung konnte nicht geöffnet werden</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Server</string>
     <string name="app_servers_back_description">Zurück zu %1$s</string>
     <string name="app_server_fallback_name">Server</string>
-    <string name="app_connection_intro_returning">Mach weiter, wo du aufgehört hast, oder kopple einen weiteren Computer.</string>
+    <string name="app_connection_intro_returning">Mach dort weiter, wo du aufgehört hast, oder kopple einen anderen Server.</string>
     <string name="app_connection_enter_manually">Server manuell eingeben</string>
     <string name="app_connection_scan_pairing_code">Kopplungscode scannen</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Mit %1$s verbunden</string>
-    <string name="app_pairing_invalid_code">Das ist kein OpenRho-Kopplungscode. Führe opencode pair --remote auf deinem Computer aus. Scanne dann den QR-Code oder füge den ausgegebenen Link ein.</string>
+    <string name="app_pairing_invalid_code">Das ist kein OpenRho-Kopplungscode. Öffne in OpenRho Desktop auf deinem Server Einstellungen → Kopplung und scanne dann den QR-Code oder kopiere den Link.</string>
     <string name="app_pairing_unusable_address">„%1$s“ aus diesem Kopplungscode konnte nicht verwendet werden: Die Adresse %2$s.</string>
-    <string name="app_pairing_loopback">Dieser Server lauscht nur auf localhost und ist daher von diesem %1$s aus nicht erreichbar. Führe stattdessen opencode pair --remote auf deinem Computer aus. Das funktioniert aus jedem Netzwerk.</string>
+    <string name="app_pairing_loopback">Dieser Server ist nur über localhost erreichbar, daher kann dieses %1$s ihn nicht erreichen. Kopple stattdessen in OpenRho Desktop über Einstellungen → Kopplung. Das funktioniert aus jedem Netzwerk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Der Server, mit dem du Inhalte geteilt hast, ist auf diesem Gerät nicht mehr gespeichert. Verbinde dich erneut und teile die Inhalte noch einmal.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">zuletzt verwendet</string>
-    <string name="app_server_form_hint_new">Füge zum Koppeln den Link ein, den `opencode pair --remote` ausgibt, oder nutze die Adresse und das Passwort deines OpenRho-Servers. Der Benutzername ist meist opencode.</string>
+    <string name="app_server_form_hint_new">Füge den Kopplungslink aus Einstellungen → Kopplung in OpenRho Desktop ein oder verwende die Adresse und das Passwort, mit denen dein OpenRho-Server läuft. Der Benutzername ist normalerweise opencode.</string>
     <string name="app_server_form_hint_edit_paired">Änderungen werden gespeichert, sobald die Verbindung steht. Dieser Server wurde gekoppelt, daher ist sein Passwort ein Sitzungstoken. Scanne einen neuen Kopplungscode, statt es zu ändern.</string>
     <string name="app_server_form_hint_edit">Änderungen werden gespeichert, sobald die Verbindung steht.</string>
 </resources>

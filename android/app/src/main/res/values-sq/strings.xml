@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nuk u shtuan dot artikujt e ndarë</string>
     <string name="app_alert_open_session_failed_title">Nuk u hap dot sesioni</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Serverët</string>
     <string name="app_servers_back_description">Kthehu te %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Vazhdo aty ku e le ose çifto një kompjuter tjetër.</string>
+    <string name="app_connection_intro_returning">Vazhdo aty ku e ndërpreve, ose çifto një server tjetër.</string>
     <string name="app_connection_enter_manually">Shto një server manualisht</string>
     <string name="app_connection_scan_pairing_code">Skano kodin e çiftimit</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">U lidh me %1$s</string>
-    <string name="app_pairing_invalid_code">Ky nuk është kod çiftimi i OpenRho. Ekzekuto opencode pair --remote në kompjuter, pastaj skano kodin QR ose ngjit lidhjen që shfaqet.</string>
+    <string name="app_pairing_invalid_code">Ky nuk është një kod çiftimi i OpenRho. Në OpenRho desktop në serverin tënd, hap Cilësimet → Çiftimi, pastaj skano kodin QR ose kopjo lidhjen.</string>
     <string name="app_pairing_unusable_address">Nuk u përdor dot adresa “%1$s” nga ky kod çiftimi: ajo %2$s.</string>
-    <string name="app_pairing_loopback">Ky server pranon lidhje vetëm në localhost, ndaj ky %1$s nuk mund të lidhet me të. Ekzekuto opencode pair --remote në kompjuter, që të mund të lidhesh nga çdo rrjet.</string>
+    <string name="app_pairing_loopback">Ai server pranon lidhje vetëm në localhost, ndaj ky %1$s nuk mund ta arrijë. Bëj çiftimin nga Cilësimet → Çiftimi në OpenRho desktop; kjo funksionon nga çdo rrjet.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveri ku ndave artikujt nuk është më i ruajtur në këtë pajisje. Lidhu sërish me të, pastaj ndaji përsëri.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">përdorur së fundi</string>
-    <string name="app_server_form_hint_new">Për çiftim, ngjit lidhjen që shfaq `opencode pair --remote`, ose përdor adresën dhe fjalëkalimin e serverit tënd OpenRho. Emri i përdoruesit zakonisht është opencode.</string>
+    <string name="app_server_form_hint_new">Ngjit lidhjen e çiftimit nga Cilësimet → Çiftimi në OpenRho desktop, ose përdor adresën dhe fjalëkalimin me të cilët funksionon serveri yt OpenRho. Emri i përdoruesit është zakonisht opencode.</string>
     <string name="app_server_form_hint_edit_paired">Ndryshimet ruhen sapo të lidhet ky server. Ky server është çiftuar, ndaj fjalëkalimi i tij është një token sesioni; skano një kod të ri çiftimi në vend që ta ndryshosh.</string>
     <string name="app_server_form_hint_edit">Ndryshimet ruhen sapo të lidhet ky server.</string>
 </resources>

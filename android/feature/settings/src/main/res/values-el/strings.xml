@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Μόνο όταν με χρειάζεται</string>
     <string name="settings_notifications_off_footer">Λάβετε ειδοποίηση όταν μια συνεδρία ολοκληρωθεί, κάνει μια ερώτηση ή χρειαστεί άδεια.</string>
     <string name="settings_notifications_blocked_footer">Οι ειδοποιήσεις για το OpenRho είναι απενεργοποιημένες στις ρυθμίσεις του Android.</string>
-    <string name="settings_notifications_unsupported_footer">Αυτός ο διακομιστής δεν υποστηρίζει ειδοποιήσεις. Ενημερώστε το OpenRho στον υπολογιστή σας.</string>
+    <string name="settings_notifications_unsupported_footer">Αυτός ο διακομιστής δεν υποστηρίζει ειδοποιήσεις. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
     <string name="settings_notifications_open_android_settings">Άνοιγμα ρυθμίσεων Android</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Διακομιστές</string>
     <string name="settings_servers_edit_server">Επεξεργασία %1$s…</string>
-    <string name="settings_servers_rename_message">Το όνομα χρησιμοποιείται μόνο σε αυτό το %1$s. Αφήστε το κενό για το όνομα του υπολογιστή.</string>
+    <string name="settings_servers_rename_message">Το όνομα ισχύει μόνο για αυτό το %1$s. Αφήστε το πεδίο κενό για να χρησιμοποιείται το όνομα του διακομιστή.</string>
     <string name="settings_servers_remove_title">Αφαίρεση %1$s;</string>
     <string name="settings_servers_remove_message">Η διεύθυνση και ο κωδικός πρόσβασης διαγράφονται από αυτό το %1$s. Οι συνεδρίες στον διακομιστή δεν επηρεάζονται.</string>
     <string name="settings_servers_remove_server">Αφαίρεση διακομιστή</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Επικόλληση</string>
     <string name="settings_pairing_no_camera_title">Δεν υπάρχει διαθέσιμη κάμερα</string>
-    <string name="settings_pairing_no_camera_message">Αντιγράψτε τον σύνδεσμο που εμφανίζει η εντολή `opencode pair` στον υπολογιστή σας και επικολλήστε τον εδώ.</string>
+    <string name="settings_pairing_no_camera_message">Αντιγράψτε τον σύνδεσμο ζευγοποίησης από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho desktop του διακομιστή σας και μετά επικολλήστε τον εδώ.</string>
     <string name="settings_pairing_camera_off_title">Η πρόσβαση στην κάμερα είναι ανενεργή</string>
-    <string name="settings_pairing_camera_off_message">Επιτρέψτε την πρόσβαση στην κάμερα από τις Ρυθμίσεις για σάρωση του κωδικού QR ή επικολλήστε τον σύνδεσμο που εμφανίζει η εντολή `opencode pair`.</string>
+    <string name="settings_pairing_camera_off_message">Επιτρέψτε την πρόσβαση στην κάμερα στις Ρυθμίσεις για να σαρώσετε τον κωδικό QR ή επικολλήστε τον σύνδεσμο ζευγοποίησης από το OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Δεν υπάρχει κάτι για επικόλληση</string>
-    <string name="settings_pairing_nothing_to_paste_message">Το πρόχειρο δεν περιέχει σύνδεσμο ζευγοποίησης. Αντιγράψτε τον σύνδεσμο που εμφανίζει η εντολή opencode pair και δοκιμάστε ξανά.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Δεν υπάρχει σύνδεσμος ζευγοποίησης στο πρόχειρο. Αντιγράψτε τον από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho desktop και μετά δοκιμάστε ξανά.</string>
     <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
     <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
-    <string name="settings_pairing_computer_hint">Στον υπολογιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση του OpenRho ή εκτελέστε %1$s σε ένα τερματικό.</string>
+    <string name="settings_pairing_computer_hint">Στον διακομιστή σας, ανοίξτε το OpenRho desktop και μεταβείτε στις Ρυθμίσεις → Ζευγοποίηση.</string>
 </resources>

@@ -604,7 +604,7 @@ struct AppView: View {
 
   private var editHint: String {
     guard let editing = store.editingSavedServer else {
-      return "Paste the link the server's pair command prints (`opencode pair --remote` today) to pair, or use the address and password your OpenRho server runs with. The username is usually opencode."
+      return "Paste the pairing link from Settings › Pairing in OpenRho desktop, or use the address and password your OpenRho server runs with. The username is usually opencode."
     }
     return editing.usesPairingToken
       ? "Changes are saved once this server connects. This server was paired, so its password is a session token; scan a new pairing code instead of changing it."

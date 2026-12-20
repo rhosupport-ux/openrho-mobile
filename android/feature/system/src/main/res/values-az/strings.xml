@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Sessiya</string>
     <string name="system_project_type_name">Layihə</string>
     <string name="system_intent_open_session_description">OpenRho-da sessiya açır.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho üçün saxlamaq mümkün olmadı</string>
     <string name="system_share_continue_description">OpenRho-da davam et</string>
     <string name="system_share_no_server_title">Əvvəlcə serverə qoşulun</string>
-    <string name="system_share_no_server_message">OpenRho-u açıb kompüterinizə qoşulun, sonra yenidən paylaşın.</string>
+    <string name="system_share_no_server_message">OpenRho-u aç və serverinizə qoş, sonra yenidən paylaş.</string>
     <string name="system_share_send_later">Sonra göndər</string>
     <string name="system_share_saved_continue">Saxlanılıb. Davam etmək üçün OpenRho-u açın</string>
     <string name="system_share_loading_description">Paylaşılan elementlər yüklənir</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sessiyalar</string>
     <string name="system_share_pinned_header">Bərkidilmiş</string>
     <string name="system_share_recents_header">Son istifadə olunanlar</string>
-
-    <!-- Widget configuration -->
 </resources>

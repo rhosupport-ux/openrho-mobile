@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">შეამოწმეთ მართლწერა ან სცადეთ სხვა სიტყვით ძებნა.</string>
     <string name="composer_model_load_failed_title">მოდელები ვერ ჩაიტვირთა</string>
     <string name="composer_model_empty_title">მოდელები არ არის</string>
-    <string name="composer_model_empty_message">კომპიუტერზე OpenRho-ში დააკავშირეთ პროვაიდერი და ხელახლა სცადეთ.</string>
+    <string name="composer_model_empty_message">თქვენს სერვერზე OpenRho-ში დააკავშირეთ პროვაიდერი, შემდეგ კი სცადეთ ხელახლა.</string>
     <string name="composer_model_unfavorite">რჩეულებიდან წაშლა</string>
     <string name="composer_model_favorite">რჩეულებში დამატება</string>
     <string name="composer_model_choose_description">აირჩიე მოდელი</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">იტვირთება, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">მოთხოვნის დატოვება ვერ მოხერხდა</string>
     <string name="composer_request_answer_failed">პასუხი ვერ გაიგზავნა</string>

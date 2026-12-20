@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Aramalar sözünüzün bitmesini bekler</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Sesli ajan artık sözünüzü kesmez: bilgi vermek için konuşmanızın bitmesini bekler, siz konuşmaya başladığınızda da susar.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Sesli aramaların kendi sesleri var</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Sesli aramaların kendi sesleri var</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Aramalar, hafif bağlantı tınısı üzerinde yumuşak bir nefesle başlar; bağlanınca bir zil çalar. Ajan bir şeye bakarken, açarken veya çalıştırırken hafif tıklar, arama bitince bir iç çekiş duyulur. Ayarlar › Ses › Arama sesleri\'nden başka bir set seçebilirsiniz.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">Ses küresi artık Rho</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">Aramanın küresi Rho: plazma iris üzerinde katmanlı cam zarları ve aramayı takip eden yüzen ışıklarla — bağlanıyor, dinliyor, çalışıyor, konuşuyor ve sizi bekliyor. Bu tek küre stili; bu yüzden eski stiller ve Küre ayarları kaldırıldı.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">Ses küresi artık Rho</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">Aramanın küresi Rho: plazma iris üzerinde katmanlı cam zarları ve aramayı takip eden yüzen ışıklarla — bağlanıyor, dinliyor, çalışıyor, konuşuyor ve sizi bekliyor. Bu tek küre stili; bu yüzden eski stiller ve Küre ayarları kaldırıldı.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Klasör gitse de oturum kalır</string>

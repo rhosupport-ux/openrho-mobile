@@ -285,12 +285,7 @@ struct ResonanceManualSheet: View {
     settings.font = .system(size: hintStrongSize, weight: .medium)
     settings.foregroundColor = palette.fg2
     text.append(settings)
-    text.append(AttributedString(" on Desktop, or run "))
-    var command = AttributedString("opencode pair --remote")
-    command.font = .system(size: hintCodeSize, design: .monospaced)
-    command.foregroundColor = palette.fg2
-    text.append(command)
-    text.append(AttributedString("."))
+    text.append(AttributedString(" in OpenRho desktop."))
     return text
   }
 

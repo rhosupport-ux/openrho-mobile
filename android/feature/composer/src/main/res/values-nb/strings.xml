@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Sjekk stavemåten eller prøv et nytt søk.</string>
     <string name="composer_model_load_failed_title">Kunne ikke laste inn modeller</string>
     <string name="composer_model_empty_title">Ingen modeller</string>
-    <string name="composer_model_empty_message">Koble til en leverandør i OpenRho på datamaskinen, og prøv igjen.</string>
+    <string name="composer_model_empty_message">Koble til en leverandør i OpenRho på serveren din, og prøv igjen.</string>
     <string name="composer_model_unfavorite">Fjern fra favoritter</string>
     <string name="composer_model_favorite">Legg til i favoritter</string>
     <string name="composer_model_choose_description">Velg modell</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Laster opp, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Kunne ikke avvise forespørselen</string>
     <string name="composer_request_answer_failed">Kunne ikke sende svaret</string>

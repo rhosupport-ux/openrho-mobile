@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Не успеа додавањето споделени ставки</string>
     <string name="app_alert_open_session_failed_title">Не успеа отворањето на сесијата</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Сервери</string>
     <string name="app_servers_back_description">Назад кон %1$s</string>
     <string name="app_server_fallback_name">сервер</string>
-    <string name="app_connection_intro_returning">Продолжи каде што застана или спари друг компјутер.</string>
+    <string name="app_connection_intro_returning">Продолжи од таму каде што застана, или спари друг сервер.</string>
     <string name="app_connection_enter_manually">Внеси сервер рачно</string>
     <string name="app_connection_scan_pairing_code">Скенирај код за спарување</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Поврзано со %1$s</string>
-    <string name="app_pairing_invalid_code">Тоа не е код за спарување со OpenRho. Изврши opencode pair --remote на компјутерот, па скенирај го QR кодот или залепи ја прикажаната врска.</string>
+    <string name="app_pairing_invalid_code">Тоа не е код за спарување на OpenRho. Во OpenRho за десктоп на твојот сервер, отвори Поставки → Спарување, па скенирај го QR-кодот или копирај ја врската.</string>
     <string name="app_pairing_unusable_address">Не може да се користи „%1$s“ од овој код за спарување: %2$s.</string>
-    <string name="app_pairing_loopback">Тој сервер слуша само на localhost, па не е достапен од овој %1$s. Наместо тоа, изврши opencode pair --remote на компјутерот, што работи од секоја мрежа.</string>
+    <string name="app_pairing_loopback">Тој сервер слуша само на localhost, затоа овој %1$s не може да се поврзе со него. Наместо тоа, спари преку Поставки → Спарување во OpenRho за десктоп, што работи од секоја мрежа.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Серверот на кој сподели повеќе не е зачуван на овој уред. Поврзи се повторно со него, па сподели повторно.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последно користен</string>
-    <string name="app_server_form_hint_new">За спарување, залепи ја врската што ја прикажува `opencode pair --remote` или користи ги адресата и лозинката на твојот OpenRho сервер. Корисничкото име обично е opencode.</string>
+    <string name="app_server_form_hint_new">Залепи ја врската за спарување од Поставки → Спарување во OpenRho за десктоп или користи ги адресата и лозинката со кои работи твојот OpenRho сервер. Корисничкото име обично е opencode.</string>
     <string name="app_server_form_hint_edit_paired">Промените се зачувуваат кога серверот ќе се поврзе. Овој сервер е спарен, па лозинката е токен на сесијата; скенирај нов код за спарување наместо да ја менуваш.</string>
     <string name="app_server_form_hint_edit">Промените се зачувуваат кога серверот ќе се поврзе.</string>
 </resources>

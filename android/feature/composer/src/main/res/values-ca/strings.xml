@@ -110,7 +110,7 @@
     <string name="composer_model_no_results_message">Comprova l\'ortografia o prova una altra cerca.</string>
     <string name="composer_model_load_failed_title">No s\'han pogut carregar els models</string>
     <string name="composer_model_empty_title">No hi ha models</string>
-    <string name="composer_model_empty_message">Connecta un proveïdor a OpenRho a l\'ordinador i torna-ho a provar.</string>
+    <string name="composer_model_empty_message">Connecta un proveïdor a OpenRho al teu servidor i torna-ho a provar.</string>
     <string name="composer_model_unfavorite">Desmarca com a preferit</string>
     <string name="composer_model_favorite">Marca com a preferit</string>
     <string name="composer_model_choose_description">Tria el model</string>
@@ -191,7 +191,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">S\'està pujant, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">No s\'ha pogut descartar la sol·licitud</string>
     <string name="composer_request_answer_failed">No s\'ha pogut enviar la resposta</string>

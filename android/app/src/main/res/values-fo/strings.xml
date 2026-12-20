@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Kundi ikki leggja deildar lutir afturat</string>
     <string name="app_alert_open_session_failed_title">Kundi ikki opna setuna</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Ambætarar</string>
     <string name="app_servers_back_description">Aftur til %1$s</string>
     <string name="app_server_fallback_name">ambætari</string>
-    <string name="app_connection_intro_returning">Halt fram, har tú slepti, ella para eina aðra teldu.</string>
+    <string name="app_connection_intro_returning">Halt fram har tú steðgaði, ella para ein annan ambætara.</string>
     <string name="app_connection_enter_manually">Skriva ambætara inn sjálv/ur</string>
     <string name="app_connection_scan_pairing_code">Skanna paringarkotu</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Samband við %1$s</string>
-    <string name="app_pairing_invalid_code">Hetta er ikki ein OpenRho-paringarkota. Koyr opencode pair --remote á telduni, og skanna so QR-kotuna ella set leinkjuna inn, sum verður víst.</string>
+    <string name="app_pairing_invalid_code">Tað er ikki ein OpenRho-paringarkota. Opna Innstillingar → Parar í OpenRho á skriviborðinum á tínum ambætara, og skanna so QR-kotuna ella avrita leinkjuna.</string>
     <string name="app_pairing_unusable_address">Kundi ikki brúka „%1$s“ úr hesi paringarkotuni: hon %2$s.</string>
-    <string name="app_pairing_loopback">Hesin ambætarin lurtar bara á localhost, so hesin %1$s fær ikki samband við hann. Koyr heldur opencode pair --remote á telduni; tað riggar á øllum netum.</string>
+    <string name="app_pairing_loopback">Ambætarin lurar bert á localhost, so %1$s fær ikki samband við hann. Opna í staðin Innstillingar → Parar í OpenRho á skriviborðinum og para har; tað virkar frá øllum netum.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Ambætarin, tú deildi til, er ikki longur goymdur á hesum tólinum. Fá samband við hann aftur, og deil so av nýggjum.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">seinast brúktur</string>
-    <string name="app_server_form_hint_new">Set leinkjuna inn, sum `opencode pair --remote` vísir, fyri at para, ella brúka adressuna og loyniorðið hjá tínum OpenRho-ambætara. Brúkaranavnið er vanliga opencode.</string>
+    <string name="app_server_form_hint_new">Set paringarleinkjan úr Innstillingar → Parar í OpenRho á skriviborðinum inn, ella brúka adressuna og loyniorðið, sum tín OpenRho-ambætari koyrir við. Brúkaranavnið er vanliga opencode.</string>
     <string name="app_server_form_hint_edit_paired">Broytingar verða goymdar, tá samband fæst við ambætaran. Hesin ambætarin varð paraður, so loyniorðið er eitt setumerki; skanna eina nýggja paringarkotu heldur enn at broyta tað.</string>
     <string name="app_server_form_hint_edit">Broytingar verða goymdar, tá samband fæst við ambætaran.</string>
 </resources>

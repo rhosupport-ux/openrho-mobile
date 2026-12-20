@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Hovory počkají, až domluvíte</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Hlasový agent vám už neskáče do řeči: s novinkami počká, až domluvíte, a když mu skočíte do řeči vy, přestane mluvit.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Hlasové hovory mají své vlastní zvuky</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Hlasové hovory mají své vlastní zvuky</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Hovory začínají jemným nádechem s tichým třpytivým zvukem připojování. Po spojení zazní tón, při hledání, otevírání nebo spouštění se ozývá jemné tikání a na konci povzdech. Jinou sadu vyberete v Nastavení › Hlas › Zvuky hovorů.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">Hlasový orb je nyní Rho</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">Orb hovoru je Rho: vrstvené skleněné membrány nad plazmovou duhovkou a plavající světla, která sledují hovor — připojování, naslouchání, zpracování, mluvení a čekání na vás. Je to jediný styl orbu, takže staré styly a nastavení orbu jsou pryč.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">Hlasový orb je nyní Rho</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">Orb hovoru je Rho: vrstvené skleněné membrány nad plazmovou duhovkou a plavající světla, která sledují hovor — připojování, naslouchání, zpracování, mluvení a čekání na vás. Je to jediný styl orbu, takže staré styly a nastavení orbu jsou pryč.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Relace přežijí svou složku</string>

@@ -319,8 +319,12 @@ private struct ResonanceOnboardingPage: View {
     VStack(spacing: 0) {
       title
         .padding(.bottom, 9.6)
-      ResonanceSegmentedControl(selection: mode, palette: palette, onSelect: onMode)
-        .padding(.bottom, 17.4)
+      if resonanceCLIReleased {
+        ResonanceSegmentedControl(selection: mode, palette: palette, onSelect: onMode)
+          .padding(.bottom, 17.4)
+      } else {
+        Spacer().frame(height: 8)
+      }
       steps
     }
     .padding(.horizontal, 24)
@@ -348,12 +352,15 @@ private struct ResonanceOnboardingPage: View {
   /// or two, the other waiting clear and soft 18 pt to its side.
   private var steps: some View {
     ZStack(alignment: .leading) {
-      desktopSteps(shown: mode == .desktop)
-      cliSteps(shown: mode == .cli)
+      desktopSteps(shown: shownMode == .desktop)
+      cliSteps(shown: shownMode == .cli)
     }
     .modifier(StepsBlock(isAccessibilitySize: dynamicTypeSize.isAccessibilitySize))
     .animation(ResonanceTunables.steps.animation(reduceMotion: reduceMotion), value: mode)
   }
+
+  /// Only OpenRho desktop's steps until the CLI has a release (`resonanceCLIReleased`).
+  private var shownMode: ResonanceFeature.Mode { resonanceCLIReleased ? mode : .desktop }
 
   /// The design's rows are 12 pt apart, and each grows by the step number's
   /// baseline offset (`align-items: baseline`), which the browser's SF Mono

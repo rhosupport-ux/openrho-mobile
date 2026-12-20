@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">เพิ่มรายการที่แชร์ไม่ได้</string>
     <string name="app_alert_open_session_failed_title">เปิดเซสชันไม่ได้</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">เซิร์ฟเวอร์</string>
     <string name="app_servers_back_description">กลับไปที่ %1$s</string>
     <string name="app_server_fallback_name">เซิร์ฟเวอร์</string>
-    <string name="app_connection_intro_returning">ทำต่อจากที่ค้างไว้ หรือจับคู่คอมพิวเตอร์อีกเครื่อง</string>
+    <string name="app_connection_intro_returning">กลับมาทำต่อจากเดิม หรือจับคู่เซิร์ฟเวอร์อื่น</string>
     <string name="app_connection_enter_manually">ป้อนเซิร์ฟเวอร์เอง</string>
     <string name="app_connection_scan_pairing_code">สแกนรหัสจับคู่</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">เชื่อมต่อกับ %1$s แล้ว</string>
-    <string name="app_pairing_invalid_code">นี่ไม่ใช่รหัสจับคู่ OpenRho เรียกใช้ opencode pair --remote บนคอมพิวเตอร์ แล้วสแกนรหัส QR หรือวางลิงก์ที่แสดง</string>
+    <string name="app_pairing_invalid_code">รหัสนี้ไม่ใช่รหัสจับคู่ของ OpenRho ให้เปิดการตั้งค่า → การจับคู่ใน OpenRho เดสก์ท็อปบนเซิร์ฟเวอร์ของคุณ แล้วสแกนรหัส QR หรือคัดลอกลิงก์ที่นั่น</string>
     <string name="app_pairing_unusable_address">ใช้ “%1$s” จากรหัสจับคู่นี้ไม่ได้ เนื่องจาก%2$s</string>
-    <string name="app_pairing_loopback">เซิร์ฟเวอร์นั้นรับการเชื่อมต่อผ่าน localhost เท่านั้น %1$sเครื่องนี้จึงเชื่อมต่อไม่ได้ ให้เรียกใช้ opencode pair --remote บนคอมพิวเตอร์แทน ซึ่งใช้ได้จากทุกเครือข่าย</string>
+    <string name="app_pairing_loopback">เซิร์ฟเวอร์นี้รับการเชื่อมต่อเฉพาะ localhost เท่านั้น %1$s เครื่องนี้จึงเข้าถึงไม่ได้ ให้จับคู่ผ่านการตั้งค่า → การจับคู่ใน OpenRho เดสก์ท็อปแทน ซึ่งใช้ได้จากเครือข่ายใดก็ได้</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">เซิร์ฟเวอร์ที่คุณแชร์ไปไม่ได้บันทึกไว้ในอุปกรณ์นี้แล้ว เชื่อมต่ออีกครั้ง แล้วลองแชร์ใหม่</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">ใช้ล่าสุด</string>
-    <string name="app_server_form_hint_new">วางลิงก์ที่ได้จาก `opencode pair --remote` เพื่อจับคู่ หรือใช้ที่อยู่และรหัสผ่านของเซิร์ฟเวอร์ OpenRho โดยปกติชื่อผู้ใช้คือ opencode</string>
+    <string name="app_server_form_hint_new">วางลิงก์จับคู่จากการตั้งค่า → การจับคู่ใน OpenRho เดสก์ท็อป หรือใช้ที่อยู่และรหัสผ่านที่ใช้รันเซิร์ฟเวอร์ OpenRho ของคุณ ชื่อผู้ใช้มักเป็น opencode</string>
     <string name="app_server_form_hint_edit_paired">การเปลี่ยนแปลงจะบันทึกเมื่อเชื่อมต่อเซิร์ฟเวอร์นี้สำเร็จ เซิร์ฟเวอร์นี้เคยจับคู่ไว้ รหัสผ่านจึงเป็นโทเค็นเซสชัน ให้สแกนรหัสจับคู่ใหม่แทนการเปลี่ยนรหัสผ่าน</string>
     <string name="app_server_form_hint_edit">การเปลี่ยนแปลงจะบันทึกเมื่อเชื่อมต่อเซิร์ฟเวอร์นี้สำเร็จ</string>
 </resources>

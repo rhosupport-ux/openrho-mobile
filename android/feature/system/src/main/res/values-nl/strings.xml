@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Sessie</string>
     <string name="system_project_type_name">Project</string>
     <string name="system_intent_open_session_description">Opent een sessie in OpenRho.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Opslaan voor OpenRho mislukt</string>
     <string name="system_share_continue_description">Doorgaan in OpenRho</string>
     <string name="system_share_no_server_title">Maak eerst verbinding met een server</string>
-    <string name="system_share_no_server_message">Open OpenRho en maak verbinding met je computer. Deel daarna opnieuw.</string>
+    <string name="system_share_no_server_message">Open OpenRho, verbind met je server en deel daarna opnieuw.</string>
     <string name="system_share_send_later">Later verzenden</string>
     <string name="system_share_saved_continue">Opgeslagen. Open OpenRho om door te gaan</string>
     <string name="system_share_loading_description">Gedeelde items laden</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sessies</string>
     <string name="system_share_pinned_header">Vastgezet</string>
     <string name="system_share_recents_header">Recent</string>
-
-    <!-- Widget configuration -->
 </resources>

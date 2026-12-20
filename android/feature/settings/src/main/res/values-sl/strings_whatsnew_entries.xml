@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Klici počakajo, da končaš</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Glasovni agent te ne prekinja več: s poročanjem počaka, da nehaš govoriti, če mu sežeš v besedo, pa utihne.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Glasovni klici imajo svoje zvoke</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Glasovni klici imajo svoje zvoke</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Klici se začnejo z nežnim vdihom ob tihem zvenenju med povezovanjem, ob povezavi zazvonijo, nežno tiktakajo, ko agent pregleduje, odpira ali zaganja stvari, in se končajo z vzdihom. Drug nabor izberi v Nastavitve › Glas › Zvoki klicev.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">Glasovna krogla je zdaj Rho</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">Krogla klica je Rho: plastnate steklene membrane nad plazemsko šarenico, s plavajočimi lučmi, ki sledijo klicu — povezovanje, poslušanje, delo, govor in čakanje na vas. To je edini slog krogle, zato so stari slogi in nastavitve krogle odstranjeni.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">Glasovna krogla je zdaj Rho</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">Krogla klica je Rho: plastnate steklene membrane nad plazemsko šarenico, s plavajočimi lučmi, ki sledijo klicu — povezovanje, poslušanje, delo, govor in čakanje na vas. To je edini slog krogle, zato so stari slogi in nastavitve krogle odstranjeni.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Seje ostanejo tudi brez mape</string>

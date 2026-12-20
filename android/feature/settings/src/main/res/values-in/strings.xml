@@ -58,7 +58,7 @@
     <string name="settings_notifications_level_attention">Hanya saat memerlukan saya</string>
     <string name="settings_notifications_off_footer">Dapatkan notifikasi saat sesi selesai, mengajukan pertanyaan, atau memerlukan izin.</string>
     <string name="settings_notifications_blocked_footer">Notifikasi untuk OpenRho dinonaktifkan di pengaturan Android.</string>
-    <string name="settings_notifications_unsupported_footer">Server ini tidak mendukung notifikasi. Perbarui OpenRho di komputer Anda.</string>
+    <string name="settings_notifications_unsupported_footer">Server ini tidak mendukung notifikasi. Perbarui OpenRho di server Anda.</string>
     <string name="settings_notifications_open_android_settings">Buka pengaturan Android</string>
 
     <!-- Sessions -->
@@ -287,7 +287,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Server</string>
     <string name="settings_servers_edit_server">Sunting %1$s…</string>
-    <string name="settings_servers_rename_message">Nama ini hanya dipakai di %1$s ini. Kosongkan untuk memakai nama komputer.</string>
+    <string name="settings_servers_rename_message">Hanya %1$s ini yang memakai nama ini. Kosongkan untuk memakai nama asli server.</string>
     <string name="settings_servers_remove_title">Hapus %1$s?</string>
     <string name="settings_servers_remove_message">Alamat dan kata sandi akan dihapus dari %1$s ini. Sesi di server tidak terpengaruh.</string>
     <string name="settings_servers_remove_server">Hapus server</string>
@@ -304,12 +304,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Tempel</string>
     <string name="settings_pairing_no_camera_title">Kamera tidak tersedia</string>
-    <string name="settings_pairing_no_camera_message">Salin tautan yang ditampilkan `opencode pair` di komputer Anda, lalu tempel di sini.</string>
+    <string name="settings_pairing_no_camera_message">Salin tautan pemasangan dari Pengaturan → Memasangkan di OpenRho desktop pada server Anda, lalu tempel di sini.</string>
     <string name="settings_pairing_camera_off_title">Akses kamera nonaktif</string>
-    <string name="settings_pairing_camera_off_message">Izinkan akses kamera di Pengaturan untuk memindai kode QR, atau tempel tautan yang ditampilkan `opencode pair`.</string>
+    <string name="settings_pairing_camera_off_message">Izinkan akses kamera di Pengaturan untuk memindai kode QR, atau tempel tautan pemasangan dari OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Tidak ada yang bisa ditempel</string>
-    <string name="settings_pairing_nothing_to_paste_message">Papan klip Anda tidak berisi tautan pemasangan. Salin tautan yang ditampilkan opencode pair, lalu coba lagi.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Papan klip Anda tidak berisi tautan pemasangan. Salin dari Pengaturan → Memasangkan di OpenRho desktop, lalu coba lagi.</string>
     <string name="settings_pairing_point_camera">Arahkan kamera ke kode QR</string>
     <string name="settings_pairing_paste_link">Tempel tautan pemasangan</string>
-    <string name="settings_pairing_computer_hint">Di komputer Anda, buka Pengaturan → Pemasangan di OpenRho, atau jalankan %1$s di terminal.</string>
+    <string name="settings_pairing_computer_hint">Di server Anda, buka Pengaturan → Memasangkan di OpenRho desktop.</string>
 </resources>

@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">සැසිය</string>
     <string name="system_project_type_name">ව්යාපෘතිය</string>
     <string name="system_intent_open_session_description">OpenRho තුළ සැසියක් විවෘත කරයි.</string>
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">OpenRho සඳහා සුරැකීමට නොහැකි විය</string>
     <string name="system_share_continue_description">OpenRho තුළ දිගටම කරගෙන යන්න</string>
     <string name="system_share_no_server_title">පළමුව සේවාදායකයකට සම්බන්ධ වන්න</string>
-    <string name="system_share_no_server_message">OpenRho විවෘත කර ඔබේ පරිගණකයට සම්බන්ධ වන්න. ඉන්පසු නැවත බෙදාගන්න.</string>
+    <string name="system_share_no_server_message">OpenRho විවෘත කර ඔබේ සේවාදායකය සම්බන්ධ කරන්න, පසුව නැවත බෙදාගන්න.</string>
     <string name="system_share_send_later">පසුව යවන්න</string>
     <string name="system_share_saved_continue">සුරැකුවා. දිගටම කරගෙන යාමට OpenRho විවෘත කරන්න</string>
     <string name="system_share_loading_description">බෙදාගත් අයිතම පූරණය කරමින්</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">සැසි</string>
     <string name="system_share_pinned_header">ඉහළ රඳවා ඇති</string>
     <string name="system_share_recents_header">මෑත</string>
-
-    <!-- Widget configuration -->
 </resources>

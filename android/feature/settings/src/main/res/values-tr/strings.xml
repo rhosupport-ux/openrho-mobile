@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Yalnızca beni beklediğinde</string>
     <string name="settings_notifications_off_footer">Bir oturum tamamlandığında, soru sorduğunda veya izin gerektiğinde bildirim alın.</string>
     <string name="settings_notifications_blocked_footer">Android ayarlarında OpenRho için bildirimler kapalı.</string>
-    <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Bilgisayarınızdaki OpenRho\'u güncelleyin.</string>
+    <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
     <string name="settings_notifications_open_android_settings">Android ayarlarını aç</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Sunucular</string>
     <string name="settings_servers_edit_server">%1$s sunucusunu düzenle…</string>
-    <string name="settings_servers_rename_message">Bu ad yalnızca bu %1$s üzerinde kullanılır. Bilgisayarın adını kullanmak için boş bırakın.</string>
+    <string name="settings_servers_rename_message">Bu adı yalnızca bu %1$s kullanır. Sunucunun kendi adını kullanmak için boş bırakın.</string>
     <string name="settings_servers_remove_title">%1$s kaldırılsın mı?</string>
     <string name="settings_servers_remove_message">Bu %1$s üzerinde kayıtlı adres ve parola silinir. Sunucudaki oturumlar etkilenmez.</string>
     <string name="settings_servers_remove_server">Sunucuyu kaldır</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Yapıştır</string>
     <string name="settings_pairing_no_camera_title">Kamera yok</string>
-    <string name="settings_pairing_no_camera_message">Bilgisayarınızda `opencode pair` komutunun gösterdiği bağlantıyı kopyalayıp buraya yapıştırın.</string>
+    <string name="settings_pairing_no_camera_message">Sunucunuzdaki OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden eşleştirme bağlantısını kopyalayıp buraya yapıştırın.</string>
     <string name="settings_pairing_camera_off_title">Kamera erişimi kapalı</string>
-    <string name="settings_pairing_camera_off_message">QR kodunu taramak için Ayarlar\'dan kamera erişimine izin verin veya `opencode pair` komutunun gösterdiği bağlantıyı yapıştırın.</string>
+    <string name="settings_pairing_camera_off_message">QR kodunu taramak için Ayarlar\'dan kameraya erişim izni verin ya da OpenRho masaüstünden eşleştirme bağlantısını yapıştırın.</string>
     <string name="settings_pairing_nothing_to_paste_title">Yapıştırılacak bir şey yok</string>
-    <string name="settings_pairing_nothing_to_paste_message">Panonuzda eşleştirme bağlantısı yok. opencode pair komutunun gösterdiği bağlantıyı kopyalayıp tekrar deneyin.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Panonuzda eşleştirme bağlantısı yok. OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden kopyalayın, sonra tekrar deneyin.</string>
     <string name="settings_pairing_point_camera">Kameranızı QR koduna doğrultun</string>
     <string name="settings_pairing_paste_link">Eşleştirme bağlantısını yapıştır</string>
-    <string name="settings_pairing_computer_hint">Bilgisayarınızda OpenRho\'un Ayarlar → Eşleştirme bölümünü açın veya terminalde %1$s komutunu çalıştırın.</string>
+    <string name="settings_pairing_computer_hint">Sunucunuzdaki OpenRho masaüstünde Ayarlar → Eşleştirme bölümünü açın.</string>
 </resources>

@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Не удалось добавить переданные элементы</string>
     <string name="app_alert_open_session_failed_title">Не удалось открыть сессию</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Серверы</string>
     <string name="app_servers_back_description">Назад к %1$s</string>
     <string name="app_server_fallback_name">сервер</string>
-    <string name="app_connection_intro_returning">Продолжите с того же места или создайте пару с другим компьютером.</string>
+    <string name="app_connection_intro_returning">Продолжите с того места, где остановились, или создайте пару с другим сервером.</string>
     <string name="app_connection_enter_manually">Ввести сервер вручную</string>
     <string name="app_connection_scan_pairing_code">Сканировать код сопряжения</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Подключено к %1$s</string>
-    <string name="app_pairing_invalid_code">Это не код сопряжения OpenRho. Запустите opencode pair --remote на компьютере, затем отсканируйте QR-код или вставьте ссылку из вывода команды.</string>
+    <string name="app_pairing_invalid_code">Это не код сопряжения OpenRho. В OpenRho desktop на вашем сервере откройте «Настройки → Сопряжение», затем отсканируйте его QR-код или скопируйте ссылку.</string>
     <string name="app_pairing_unusable_address">Не удалось использовать «%1$s» из этого кода сопряжения: адрес %2$s.</string>
-    <string name="app_pairing_loopback">Сервер принимает подключения только на localhost, поэтому с устройства %1$s к нему не подключиться. Вместо этого запустите opencode pair --remote на компьютере — так можно подключиться из любой сети.</string>
+    <string name="app_pairing_loopback">Этот сервер слушает только localhost, поэтому подключиться к нему с %1$s не получится. Вместо этого создайте пару через «Настройки → Сопряжение» в OpenRho desktop — это работает из любой сети.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Сервер, на который вы отправили данные, больше не сохранён на этом устройстве. Подключитесь к нему снова и повторите отправку.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">последнее использование</string>
-    <string name="app_server_form_hint_new">Для сопряжения вставьте ссылку из вывода `opencode pair --remote` или укажите адрес и пароль вашего сервера OpenRho. Имя пользователя обычно opencode.</string>
+    <string name="app_server_form_hint_new">Вставьте ссылку сопряжения из «Настройки → Сопряжение» в OpenRho desktop или используйте адрес и пароль, с которыми запущен ваш сервер OpenRho. Имя пользователя — обычно opencode.</string>
     <string name="app_server_form_hint_edit_paired">Изменения сохранятся после подключения к серверу. Этот сервер добавлен через сопряжение, поэтому его пароль — токен сессии. Не меняйте его, а отсканируйте новый код сопряжения.</string>
     <string name="app_server_form_hint_edit">Изменения сохранятся после подключения к серверу.</string>
 </resources>

@@ -67,11 +67,11 @@
     <string name="server_run_retry_in_seconds">%1$s · es tornarà a provar d\'aquí a %2$d s</string>
     <string name="server_run_retry_now">%1$s · tornant a provar</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">No s\'ha pogut contactar amb el servidor d\'OpenRho</string>
     <string name="server_error_folder_gone">La carpeta ja no existeix</string>
-    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza OpenRho a l\'ordinador.</string>
-    <string name="server_error_archiving_unsupported">Aquest servidor no permet arxivar. Actualitza OpenRho al teu ordinador.</string>
+    <string name="server_error_uploads_unsupported">Aquest servidor no admet fitxers adjunts. Actualitza OpenRho al teu servidor.</string>
+    <string name="server_error_archiving_unsupported">Aquest servidor no admet l\'arxivament. Actualitza OpenRho al teu servidor.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho no té permís per accedir als dispositius de la xarxa local. Activa Dispositius propers per a OpenRho a Configuració i torna-ho a provar.</string>
@@ -79,7 +79,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sessió sense títol</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Intèrpret d\'ordres</string>
     <string name="server_tool_shell_killed">S\'ha aturat forçosament l\'intèrpret d\'ordres</string>
     <string name="server_tool_shell_exit_code">L\'ordre ha acabat amb el codi %1$d</string>
@@ -91,12 +91,12 @@
     <string name="server_connection_resolved_address">Adreça resolta (consulta després de l\'error): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Aquest nom de tailnet s\'ha resolt en una adreça fora del rang de Tailscale, de manera que potser no s\'està fent servir el DNS de Tailscale. A l\'aplicació Tailscale, activa l\'opció d\'utilitzar la configuració DNS de Tailscale i desactiva el DNS privat o qualsevol perfil VPN que modifiqui el DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Xarxa local</string>
     <string name="server_connection_route_loopback">Bucle local</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">no és una adreça web</string>
     <string name="server_pairing_origin_bad_scheme">no comença per http:// o https://</string>
     <string name="server_pairing_origin_no_host">no té nom d\'amfitrió</string>
@@ -105,11 +105,11 @@
     <string name="server_pairing_origin_port">té un port fora de l\'interval 1–65535</string>
     <string name="server_pairing_origin_path">té un camí i el servidor ha de ser a l\'arrel de l\'adreça</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Servidor</string>
     <string name="server_friendly_name_numbered">Servidor %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">S\'ha perdut la connexió després d\'enviar el missatge, així que pot haver arribat.</string>
 
     <!-- LiveCatalog.kt -->
@@ -118,8 +118,8 @@
     <string name="server_error_load_server_details">No s\'han pogut carregar els detalls del servidor</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha fet servir. Torna a executar `opencode pair --remote`.</string>
-    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza OpenRho a l\'ordinador o afegeix el servidor manualment.</string>
+    <string name="server_error_pairing_expired">Aquest codi d\'aparellament ha caducat o ja s\'ha utilitzat. Crea\'n un de nou a l\'escriptori d\'OpenRho (Configuració → Aparellament).</string>
+    <string name="server_error_pairing_unsupported">Aquest servidor no admet enllaços d\'aparellament. Actualitza OpenRho al teu servidor o introdueix el servidor manualment.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdueix un URL de servidor HTTP o HTTPS vàlid.</string>
@@ -133,7 +133,7 @@
     <string name="server_tool_failed">L\'eina ha fallat</string>
     <string name="server_error_list_folder">El servidor no ha pogut llistar el contingut d\'aquesta carpeta</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">No s\'han pogut carregar els projectes i les sessions</string>
     <string name="server_error_load_session_family">No s\'ha pogut carregar la família de sessions</string>
     <string name="server_error_load_session_ancestry">No s\'ha pogut carregar l\'ascendència de la sessió activa</string>

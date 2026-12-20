@@ -237,7 +237,7 @@ class AppFeatureTests {
             // A second attempt (e.g. after a browser preview consumed the code) fails once with 401 and no retry.
             val error = expectClientError { OpenCodeClient.liveValue.redeemPairing(link) }
             assertEquals(401, error.statusCode)
-            assertEquals("This pairing code expired or was already used. Run `opencode pair --remote` again.", error.message)
+            assertEquals("This pairing code expired or was already used. Make a fresh one in OpenRho desktop (Settings → Pairing).", error.message)
             assertEquals(2, fixture.requests.count { it.path == "/auth/connect/synth_code_1" })
         } finally {
             fixture.close()

@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">ལཱ་ཡུན།</string>
     <string name="system_project_type_name">ལས༌འགུལ</string>
     <string name="system_intent_open_session_description">OpenRho ནང་ལཱ་ཡུན་ཁ་ཕྱེཝ་ཨིན།</string>
@@ -163,7 +163,7 @@
     <string name="system_share_save_failed_title">OpenRho གི་དོན་ལུ་བསྲུང་མ་ཚུགས།</string>
     <string name="system_share_continue_description">OpenRho ནང་འཕྲོ་མཐུད།</string>
     <string name="system_share_no_server_title">ཧེ་མ་སར་བར་ལུ་མཐུད།</string>
-    <string name="system_share_no_server_message">OpenRho ཁ་ཕྱེ་སྟེ་ཁྱོད་ཀྱི་གློག་རིག་ལུ་མཐུད། དེ་ལས་ལོག་བགོ་བཤའ་རྐྱབས།</string>
+    <string name="system_share_no_server_message">OpenRho ཁ་ཕྱེ་སྟེ ཁྱོད་ཀྱི་སར་བར་དང་མཐུད་ དེ་ལས་ཡང་བསྐྱར་བགོ་བཤའ་རྐྱབས།</string>
     <string name="system_share_send_later">ཤུལ་ལས་གཏང་།</string>
     <string name="system_share_saved_continue">བསྲུངས་ཡོདཔ། འཕྲོ་མཐུད་ནི་ལུ་ OpenRho ཁ་ཕྱེ།</string>
     <string name="system_share_loading_description">བགོ་བཤའ་རྐྱབ་མི་ཅ་ལ་ཚུ་མངོན་གསལ་འབད་དོ།</string>
@@ -179,6 +179,4 @@
     <string name="system_share_sessions_title">ལཱ་ཡུན་ཚུ།</string>
     <string name="system_share_pinned_header">གཏན་བཟུང་འབད་ཡོདཔ།</string>
     <string name="system_share_recents_header">འཕྲལ་གྱི།</string>
-
-    <!-- Widget configuration -->
 </resources>

@@ -61,7 +61,7 @@
     <string name="settings_notifications_level_attention">Samo, ko me potrebuje</string>
     <string name="settings_notifications_off_footer">Prejmite obvestilo, ko se seja konča, postavi vprašanje ali potrebuje dovoljenje.</string>
     <string name="settings_notifications_blocked_footer">Obvestila za OpenRho so v nastavitvah sistema Android izklopljena.</string>
-    <string name="settings_notifications_unsupported_footer">Ta strežnik ne podpira obvestil. Posodobite OpenRho na svojem računalniku.</string>
+    <string name="settings_notifications_unsupported_footer">Ta strežnik ne podpira obvestil. Posodobite OpenRho na svojem strežniku.</string>
     <string name="settings_notifications_open_android_settings">Odpri nastavitve Androida</string>
 
     <!-- Sessions -->
@@ -302,7 +302,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Strežniki</string>
     <string name="settings_servers_edit_server">Uredi %1$s…</string>
-    <string name="settings_servers_rename_message">Ime velja le za ta %1$s. Pusti prazno za ime računalnika.</string>
+    <string name="settings_servers_rename_message">To ime uporablja samo ta %1$s. Pustite prazno, da se uporabi strežnikovo ime.</string>
     <string name="settings_servers_remove_title">Odstrani %1$s?</string>
     <string name="settings_servers_remove_message">S tem se na tem %1$s izbrišeta naslov in geslo. Seje na strežniku ostanejo nespremenjene.</string>
     <string name="settings_servers_remove_server">Odstrani strežnik</string>
@@ -319,12 +319,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Prilepi</string>
     <string name="settings_pairing_no_camera_title">Kamera ni na voljo</string>
-    <string name="settings_pairing_no_camera_message">Kopiraj povezavo, ki jo `opencode pair` izpiše na računalniku, in jo prilepi sem.</string>
+    <string name="settings_pairing_no_camera_message">Kopirajte povezavo za seznanjanje iz Nastavitve → Seznanjanje v OpenRho namizju na svojem strežniku in jo prilepite tukaj.</string>
     <string name="settings_pairing_camera_off_title">Dostop do kamere je izklopljen</string>
-    <string name="settings_pairing_camera_off_message">V nastavitvah dovoli dostop do kamere za skeniranje kode QR ali prilepi povezavo, ki jo izpiše `opencode pair`.</string>
+    <string name="settings_pairing_camera_off_message">Če želite skenirati kodo QR, v Nastavitvah dovolite dostop do kamere, ali pa prilepite povezavo za seznanjanje iz OpenRho namizja.</string>
     <string name="settings_pairing_nothing_to_paste_title">Ničesar ni za prilepiti</string>
-    <string name="settings_pairing_nothing_to_paste_message">V odložišču ni povezave za seznanjanje. Kopiraj povezavo, ki jo izpiše opencode pair, in poskusi znova.</string>
+    <string name="settings_pairing_nothing_to_paste_message">V odložišču ni povezave za seznanjanje. Kopirajte jo iz Nastavitve → Seznanjanje v OpenRho namizju in poskusite znova.</string>
     <string name="settings_pairing_point_camera">Usmeri kamero proti kodi QR</string>
     <string name="settings_pairing_paste_link">Prilepi povezavo za seznanjanje</string>
-    <string name="settings_pairing_computer_hint">Na računalniku v OpenRho odpri Nastavitve → Seznanjanje ali v terminalu zaženi %1$s.</string>
+    <string name="settings_pairing_computer_hint">V OpenRho namizju na svojem strežniku odprite Nastavitve → Seznanjanje.</string>
 </resources>

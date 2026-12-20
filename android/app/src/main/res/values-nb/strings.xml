@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Kunne ikke legge til delte elementer</string>
     <string name="app_alert_open_session_failed_title">Kunne ikke åpne sesjonen</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">Servere</string>
     <string name="app_servers_back_description">Tilbake til %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_returning">Fortsett der du slapp, eller koble sammen med en annen datamaskin.</string>
+    <string name="app_connection_intro_returning">Fortsett der du slapp, eller koble sammen med en annen server.</string>
     <string name="app_connection_enter_manually">Legg inn en server manuelt</string>
     <string name="app_connection_scan_pairing_code">Skann sammenkoblingskode</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Koblet til %1$s</string>
-    <string name="app_pairing_invalid_code">Dette er ikke en sammenkoblingskode for OpenRho. Kjør opencode pair --remote på datamaskinen, og skann QR-koden eller lim inn lenken som vises.</string>
+    <string name="app_pairing_invalid_code">Det er ikke en OpenRho-paringskode. Åpne Innstillinger → Sammenkobling i OpenRho-skrivebordsappen på serveren din, og skann deretter QR-koden eller kopier lenken.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
-    <string name="app_pairing_loopback">Denne serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Kjør heller opencode pair --remote på datamaskinen. Det fungerer fra alle nettverk.</string>
+    <string name="app_pairing_loopback">Den serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Koble sammen via Innstillinger → Sammenkobling i OpenRho-skrivebordsappen i stedet. Det fungerer fra alle nettverk.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serveren du delte til, er ikke lenger lagret på denne enheten. Koble til den igjen, og del på nytt.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sist brukt</string>
-    <string name="app_server_form_hint_new">Lim inn lenken fra `opencode pair --remote` for å koble sammen, eller bruk adressen og passordet til OpenRho-serveren. Brukernavnet er vanligvis opencode.</string>
+    <string name="app_server_form_hint_new">Lim inn paringslenken fra Innstillinger → Sammenkobling i OpenRho-skrivebordsappen, eller bruk adressen og passordet som OpenRho-serveren din bruker. Brukernavnet er vanligvis opencode.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
 </resources>

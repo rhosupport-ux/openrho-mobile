@@ -59,7 +59,7 @@
     <string name="settings_notifications_level_attention">Aðeins þegar mín er þörf</string>
     <string name="settings_notifications_off_footer">Fáðu tilkynningu þegar setu lýkur, hún spyr spurningar eða þarf heimild.</string>
     <string name="settings_notifications_blocked_footer">Slökkt er á tilkynningum fyrir OpenRho í stillingum Android.</string>
-    <string name="settings_notifications_unsupported_footer">Þessi netþjónn styður ekki tilkynningar. Uppfærðu OpenRho á tölvunni þinni.</string>
+    <string name="settings_notifications_unsupported_footer">Þessi netþjónn styður ekki tilkynningar. Uppfærðu OpenRho á netþjóninum þínum.</string>
     <string name="settings_notifications_open_android_settings">Opna Android-stillingar</string>
 
     <!-- Sessions -->
@@ -292,7 +292,7 @@
     <!-- Servers section -->
     <string name="settings_servers_header">Netþjónar</string>
     <string name="settings_servers_edit_server">Breyta %1$s…</string>
-    <string name="settings_servers_rename_message">Aðeins þetta %1$s notar nafnið. Hafðu reitinn auðan til að nota nafn tölvunnar.</string>
+    <string name="settings_servers_rename_message">Aðeins þessi %1$s notar nafnið. Skildu reitinn eftir auðan til að nota nafn netþjónsins.</string>
     <string name="settings_servers_remove_title">Fjarlægja %1$s?</string>
     <string name="settings_servers_remove_message">Þetta eyðir vistuðu heimilisfangi og lykilorði á þessu %1$s. Setur á netþjóninum verða óbreyttar.</string>
     <string name="settings_servers_remove_server">Fjarlægja netþjón</string>
@@ -309,12 +309,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Líma</string>
     <string name="settings_pairing_no_camera_title">Engin myndavél tiltæk</string>
-    <string name="settings_pairing_no_camera_message">Afritaðu tengilinn sem `opencode pair` birtir á tölvunni þinni og límdu hann hér.</string>
+    <string name="settings_pairing_no_camera_message">Afritaðu pörunartengilinn úr Stillingar → Parar í OpenRho-tölvuforritinu á netþjóninum þínum og límdu hann síðan hér.</string>
     <string name="settings_pairing_camera_off_title">Aðgangur að myndavél óvirkur</string>
-    <string name="settings_pairing_camera_off_message">Leyfðu aðgang að myndavél í stillingum til að skanna QR kóðann eða límdu tengilinn sem `opencode pair` birtir.</string>
+    <string name="settings_pairing_camera_off_message">Leyfðu aðgang að myndavélinni í Stillingum til að skanna QR-kóðann eða límdu pörunartengilinn úr OpenRho-tölvuforritinu.</string>
     <string name="settings_pairing_nothing_to_paste_title">Ekkert til að líma</string>
-    <string name="settings_pairing_nothing_to_paste_message">Enginn pörunartengill er á klemmuspjaldinu. Afritaðu tengilinn sem opencode pair birtir og reyndu aftur.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Það er enginn pörunartengill á klippiborðinu. Afritaðu hann úr Stillingar → Parar í OpenRho-tölvuforritinu og reyndu síðan aftur.</string>
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
-    <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Pörun í OpenRho á tölvunni þinni eða keyrðu %1$s í skel.</string>
+    <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Parar í OpenRho-tölvuforritinu á netþjóninum þínum.</string>
 </resources>

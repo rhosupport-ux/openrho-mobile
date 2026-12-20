@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Athugaðu stafsetningu eða prófaðu nýja leit.</string>
     <string name="composer_model_load_failed_title">Ekki tókst að hlaða fyrirmyndum</string>
     <string name="composer_model_empty_title">Engar fyrirmyndir</string>
-    <string name="composer_model_empty_message">Tengdu þjónustuveitu í OpenRho á tölvunni þinni og reyndu aftur.</string>
+    <string name="composer_model_empty_message">Tengdu þjónustuveitu í OpenRho á netþjóninum þínum og reyndu svo aftur.</string>
     <string name="composer_model_unfavorite">Fjarlægja úr eftirlæti</string>
     <string name="composer_model_favorite">Setja í eftirlæti</string>
     <string name="composer_model_choose_description">Veldu líkan</string>
@@ -188,7 +188,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Hleður upp, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Ekki tókst að loka beiðni</string>
     <string name="composer_request_answer_failed">Ekki tókst að senda svar</string>

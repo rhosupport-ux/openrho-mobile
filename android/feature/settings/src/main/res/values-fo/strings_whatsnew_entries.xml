@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Samrøður bíða, til tú ert liðug</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Røddaragenturin tosar ikki longur í munnin á tær: dagføringar bíða, til tú ert liðug at tosa, og byrjar tú at tosa, meðan hann tosar, steðgar hann.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Talvur hava síni egnu ljóð</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Talvur hava síni egnu ljóð</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Samrøður byrja við einum mjúkum andadrátti oman á einum lágmæltum sambandsljóði, ringja, tá samband fæst, tikka stillisliga, meðan agenturin hyggur, opnar ella koyrir okkurt, og suffa, tá tær enda. Vel onnur ljóð í Innstillingar › Rødd › Samrøðuljóð.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">Røddarkúlan er nú Rho</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">Kúlan í talvuni er Rho: lagdar glashitir yvir plasma-íris, við svimjandi ljós sum fylgja talvuni — tá ið hon tengir, lurtar, arbeiðir, talar og bíðar eftir tær. Tað er einasti kúlustílurin, so eru gomlu stílarnir og stillingarnar fyri kúlu horvnir.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">Røddarkúlan er nú Rho</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">Kúlan í talvuni er Rho: lagdar glashitir yvir plasma-íris, við svimjandi ljós sum fylgja talvuni — tá ið hon tengir, lurtar, arbeiðir, talar og bíðar eftir tær. Tað er einasti kúlustílurin, so eru gomlu stílarnir og stillingarnar fyri kúlu horvnir.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Setur liva longur enn mappan</string>

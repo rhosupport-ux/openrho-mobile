@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">བགོ་བཤའ་རྐྱབ་མི་ཚུ་ཁ་སྐོང་འབད་མ་ཚུགས།</string>
     <string name="app_alert_open_session_failed_title">ལཱ་ཡུན་ཁ་ཕྱེ་མ་ཚུགས།</string>
@@ -10,7 +15,7 @@
     <string name="app_servers_title">སར་བར་ཚུ།</string>
     <string name="app_servers_back_description">%1$s ལུ་ལོག་འགྱོ།</string>
     <string name="app_server_fallback_name">སར་བར།</string>
-    <string name="app_connection_intro_returning">བཞག་ས་ལས་འཕྲོ་མཐུད་ ཡང་ན་གློག་རིག་གཞན་ཅིག་དང་ཆ་སྒྲིག་འབད།</string>
+    <string name="app_connection_intro_returning">ཁྱོད་ཀྱིས་ལཱ་མཚམས་བཞག་ས་ལས་མུ་མཐུད་འབད། ཡང་ན་སར་བར་གཞན་ཅིག་ཆ་སྒྲིག་འབད།</string>
     <string name="app_connection_enter_manually">སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
     <string name="app_connection_scan_pairing_code">ཆ་སྒྲིག་ཨང་རྟགས་པར་བཤུས།</string>
 
@@ -91,16 +96,16 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ལུ་མཐུད་ཡོདཔ།</string>
-    <string name="app_pairing_invalid_code">འདི་ OpenRho ཆ་སྒྲིག་ཨང་རྟགས་མེན་པས། ཁྱོད་ཀྱི་གློག་རིག་ནང་ opencode pair --remote གཡོག་བཀོལ་ཏེ་ དེའི་ QR ཨང་རྟགས་པར་བཤུས་ ཡང་ན་ དེ་གིས་སྟོན་མི་འབྲེལ་མཐུད་སྦྱར།</string>
+    <string name="app_pairing_invalid_code">དེ་ OpenRho གི་ཆ་སྒྲིག་ཨང་རྟགས་མེན། ཁྱོད་ཀྱི་སར་བར་ནང་གི་ OpenRho ཌེཀསི་ཊོཔ་ནང་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ཁ་ཕྱེ། དེ་ལས་དེ་གི་ QR ཨང་རྟགས་པར་བཤུས་འབད། ཡང་ན་དེ་གི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད།</string>
     <string name="app_pairing_unusable_address">ཆ་སྒྲིག་ཨང་རྟགས་འདི་ནང་གི་ “%1$s” ལག་ལེན་འཐབ་མ་ཚུགས། རྒྱུ་མཚན་: %2$s</string>
-    <string name="app_pairing_loopback">སར་བར་འདི་ localhost ལས་རྐྱངམ་ཅིག་མཐུད་བཏུབ་ལས་ %1$s འདི་གིས་མཐུད་མི་ཚུགས། དེ་གི་ཚབ་ལུ་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ opencode pair --remote གཡོག་བཀོལ། འདི་ཡོངས་འབྲེལ་གང་རུང་ལས་ལཱ་འབད་བཏུབ།</string>
+    <string name="app_pairing_loopback">སར་བར་དེ་གིས་ localhost གུ་རྐྱངམ་ཅིག་ཉན་གྱི་ཡོདཔ་ལས་ %1$s འདི་གིས་དེ་ལུ་འབྱོན་མ་ཚུགས། དེའི་ཚབ་ལུ་ OpenRho ཌེཀསི་ཊོཔ་ནང་གི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་ཆ་སྒྲིག་འབད། དེ་ཡོངས་འབྲེལ་གང་རུང་ལས་ལག་ལེན་འཐབ་ཚུགས།</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">ཁྱོད་ཀྱིས་བགོ་བཤའ་རྐྱབ་སའི་སར་བར་འདི་ ཐབས་འཕྲུལ་འདི་ནང་ད་མེདཔ་ཨིན། དེ་ལུ་ལོག་མཐུད་དེ་ ལོག་བགོ་བཤའ་རྐྱབས།</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">མཇུག་ལག་ལེན་འཐབ་ཡོདཔ།</string>
-    <string name="app_server_form_hint_new">ཆ་སྒྲིག་འབད་ནི་ལུ་ `opencode pair --remote` གིས་སྟོན་མི་འབྲེལ་མཐུད་སྦྱར་ ཡང་ན་ ཁྱོད་ཀྱི་ OpenRho སར་བར་གྱི་ཁ་བྱང་དང་ཆོག་ཡིག་ལག་ལེན་འཐབ། སྤྱིར་བཏང་ལག་ལེན་པའི་མིང་འདི་ opencode ཨིན།</string>
+    <string name="app_server_form_hint_new">OpenRho ཌེཀསི་ཊོཔ་ནང་གི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར། ཡང་ན་ཁྱོད་ཀྱི་ OpenRho སར་བར་གྱི་ཁ་བྱང་དང་ཆོག་ཡིག་ལག་ལེན་འཐབ། ལག་ལེན་པའི་མིང་ས་ཁྱོན་ཆ་བཞག་ opencode ཨིན།</string>
     <string name="app_server_form_hint_edit_paired">སར་བར་འདི་མཐུདཔ་ད་ བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འོང་། སར་བར་འདི་ཆ་སྒྲིག་འབད་ཡོདཔ་ལས་ དེའི་ཆོག་ཡིག་འདི་ལཱ་ཡུན་གྱི་ངོས་འཛིན་རྟགས་ཨིན། འདི་མ་སོར་བར་ ཆ་སྒྲིག་ཨང་རྟགས་གསརཔ་པར་བཤུས།</string>
     <string name="app_server_form_hint_edit">སར་བར་འདི་མཐུདཔ་ད་ བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འོང་།</string>
 </resources>
