@@ -113,7 +113,7 @@
     <string name="voice_key_source_server_row_title">Chiave sul tuo server</string>
     <string name="voice_key_source_phone_footer">Le chiamate usano la tua chiave OpenAI o xAI.</string>
     <string name="voice_key_source_server_footer">Le chiamate usano la chiave %1$s del tuo server.</string>
-    <string name="voice_key_source_opencode_footer">Le chiamate vengono addebitate al tuo spazio di lavoro OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Le chiamate vengono addebitate al tuo spazio di lavoro OpenRho Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Configura su questo telefono</string>

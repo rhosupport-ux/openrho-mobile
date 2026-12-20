@@ -113,7 +113,7 @@
     <string name="voice_key_source_server_row_title">Ključ na vašem poslužitelju</string>
     <string name="voice_key_source_phone_footer">Pozivi koriste vaš ključ za OpenAI ili xAI.</string>
     <string name="voice_key_source_server_footer">Pozivi koriste ključ za %1$s s vašeg poslužitelja.</string>
-    <string name="voice_key_source_opencode_footer">Pozivi se naplaćuju vašem radnom prostoru u OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Pozivi se naplaćuju vašem radnom prostoru u OpenRho Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Postavi na ovom telefonu</string>

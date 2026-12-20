@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Çalyşyk buferiňiz boş</string>
     <string name="settings_resonance_link_problem">Sazlamalar → Jübütleşdiriş bölüminden ýa-da opencode pair --remote buýrugyndan doly jübütleme baglanyşygyny giriziň.</string>
     <string name="settings_resonance_title">Kompýuteriňiz bilen jübütleşdiriň</string>
-    <string name="settings_resonance_mode_label">OpenCode-yň işleýän ýeri</string>
+    <string name="settings_resonance_mode_label">OpenRho-yň işleýän ýeri</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Kompýuteriňizde **OpenCode**-y açyň</string>
+    <string name="settings_resonance_desktop_step_open">Kompýuteriňizde **OpenRho**-y açyň</string>
     <string name="settings_resonance_desktop_step_settings">**Sazlamalar → Jübütleşdiriş** bölümine geçiň</string>
     <string name="settings_resonance_desktop_step_pair">**Enjamy jübütleşdir** düwmesine basyň</string>
     <string name="settings_resonance_cli_step_run">Terminalyňyzda işlediň</string>

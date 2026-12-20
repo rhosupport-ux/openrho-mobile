@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Таблата со исечоци е празна</string>
     <string name="settings_resonance_link_problem">Внеси целосна врска за спарување од Поставки → Спарување или opencode pair --remote.</string>
     <string name="settings_resonance_title">Спари со твојот компјутер</string>
-    <string name="settings_resonance_mode_label">Каде работи OpenCode</string>
+    <string name="settings_resonance_mode_label">Каде работи OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Отвори го **OpenCode** на твојот компјутер</string>
+    <string name="settings_resonance_desktop_step_open">Отвори го **OpenRho** на твојот компјутер</string>
     <string name="settings_resonance_desktop_step_settings">Оди во **Поставки → Спарување**</string>
     <string name="settings_resonance_desktop_step_pair">Кликни на **Спари уред**</string>
     <string name="settings_resonance_cli_step_run">Изврши во твојот терминал</string>

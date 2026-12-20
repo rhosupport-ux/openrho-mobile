@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">剪貼簿是空的</string>
     <string name="settings_resonance_link_problem">請輸入「設定 → 配對」或 opencode pair --remote 提供的完整配對連結。</string>
     <string name="settings_resonance_title">與電腦配對</string>
-    <string name="settings_resonance_mode_label">OpenCode 執行位置</string>
+    <string name="settings_resonance_mode_label">OpenRho 執行位置</string>
     <string name="settings_resonance_mode_desktop">桌面版</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">在電腦上開啟 **OpenCode**</string>
+    <string name="settings_resonance_desktop_step_open">在電腦上開啟 **OpenRho**</string>
     <string name="settings_resonance_desktop_step_settings">前往**設定 → 配對**</string>
     <string name="settings_resonance_desktop_step_pair">點選**配對裝置**</string>
     <string name="settings_resonance_cli_step_run">在終端機中執行</string>

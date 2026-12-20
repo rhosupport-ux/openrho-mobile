@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">クリップボードは空です</string>
     <string name="settings_resonance_link_problem">設定 → ペアリング、または opencode pair --remote で表示されるペアリングリンク全体を入力してください。</string>
     <string name="settings_resonance_title">コンピューターとペアリング</string>
-    <string name="settings_resonance_mode_label">OpenCodeの実行環境</string>
+    <string name="settings_resonance_mode_label">OpenRhoの実行環境</string>
     <string name="settings_resonance_mode_desktop">デスクトップ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">コンピューターで**OpenCode**を開く</string>
+    <string name="settings_resonance_desktop_step_open">コンピューターで**OpenRho**を開く</string>
     <string name="settings_resonance_desktop_step_settings">**設定 → ペアリング**を開く</string>
     <string name="settings_resonance_desktop_step_pair">**デバイスをペアリング**をクリック</string>
     <string name="settings_resonance_cli_step_run">ターミナルで実行</string>

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Klemmuspjaldið þitt er tómt</string>
     <string name="settings_resonance_link_problem">Sláðu inn fullan pörunartengil úr Stillingar → Pörun eða opencode pair --remote.</string>
     <string name="settings_resonance_title">Para við tölvuna þína</string>
-    <string name="settings_resonance_mode_label">Hvar OpenCode keyrir</string>
+    <string name="settings_resonance_mode_label">Hvar OpenRho keyrir</string>
     <string name="settings_resonance_mode_desktop">Tölvuforrit</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Opnaðu **OpenCode** í tölvunni þinni</string>
+    <string name="settings_resonance_desktop_step_open">Opnaðu **OpenRho** í tölvunni þinni</string>
     <string name="settings_resonance_desktop_step_settings">Farðu í **Stillingar → Pörun**</string>
     <string name="settings_resonance_desktop_step_pair">Smelltu á **Para tæki**</string>
     <string name="settings_resonance_cli_step_run">Keyrðu í skelinni þinni</string>

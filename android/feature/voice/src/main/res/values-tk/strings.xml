@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Serweriňizdäki açar</string>
     <string name="voice_key_source_phone_footer">Jaňlar öz OpenAI ýa-da xAI açaryňyzy ulanýar.</string>
     <string name="voice_key_source_server_footer">Jaňlar serweriňiziň %1$s açaryny ulanýar.</string>
-    <string name="voice_key_source_opencode_footer">Jaňlaryň tölegi OpenCode Console iş giňişligiňiziň hasabyna ýazylýar.</string>
+    <string name="voice_key_source_opencode_footer">Jaňlaryň tölegi OpenRho Console iş giňişligiňiziň hasabyna ýazylýar.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Bu telefonda sazla</string>

@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">App Actions dan pintasan</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Mulai panggilan atau sesi, atau kirim pesan, lewat App Actions Google Assistant, pintasan aplikasi, atau Pengaturan cepat.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Tekan tahan ikon aplikasi untuk melihat sesi terbaru.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Ucapkan “Hey Google, mulai panggilan suara di OpenCode”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Ucapkan “Hey Google, mulai panggilan suara di OpenRho”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Bola status</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Kirim dari panel berbagi</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Bagikan apa saja ke OpenCode, pilih sesi, tambahkan pesan, lalu kirim tanpa membuka aplikasi.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Bagikan apa saja ke OpenRho, pilih sesi, tambahkan pesan, lalu kirim tanpa membuka aplikasi.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Sesi terbaru Anda muncul di baris teratas panel berbagi.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">Berkas JSON dan hasil ekspor dilampirkan sebagai berkas dengan nama tetap utuh.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Lanjutkan di OpenCode membuka sesi dengan konten yang Anda bagikan di kotak pesan.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Lanjutkan di OpenRho membuka sesi dengan konten yang Anda bagikan di kotak pesan.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Jika belum bisa dikirim, Kirim nanti akan mengirimnya saat Anda membuka aplikasi lagi.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Bagikan tangkapan layar ke OpenCode, tulis pertanyaan, lalu ketuk Kirim</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Bagikan tangkapan layar ke OpenRho, tulis pertanyaan, lalu ketuk Kirim</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Keyboard bergeser bersama panel samping</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Mulai panggilan bisa menelepon di sesi pilihan Anda atau sesi baru. Jika tidak diubah, sesi yang terakhir Anda lihat akan digunakan.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Pilih dari sesi yang disematkan dan sesi terbaru; ubin menampilkan judul sesi saat ini.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Ubin hanya membuka aplikasi: tidak ada yang dikirim sampai Anda berbicara atau mengetik.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Buka Pengaturan cepat, ketuk Sunting, lalu seret ubin Buka sesi OpenCode ke tempatnya</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Buka Pengaturan cepat, ketuk Sunting, lalu seret ubin Buka sesi OpenRho ke tempatnya</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Keyboard tak menutupi pengaturan</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Animasi mekar saat dibuka</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Saat aplikasi dibuka dari keadaan tertutup, logo OpenCode mengerut lalu mekar ke tampilan sesi Anda.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Saat aplikasi dibuka dari keadaan tertutup, logo OpenRho mengerut lalu mekar ke tampilan sesi Anda.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Seret sesi untuk menyematkan</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Jika papan klip kosong saat menempel, keterangannya muncul di samping Tempel. Penyiapan juga tidak lagi menjanjikan akses jarak jauh dalam setengah menit.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Pasangkan dari aplikasi OpenCode</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Layar sambutan mengarahkan Anda ke Pengaturan → Memasangkan di OpenCode pada komputer, atau /pair di terminal, beserta perintah instalasi bagi yang belum memiliki OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Pasangkan dari aplikasi OpenRho</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Layar sambutan mengarahkan Anda ke Pengaturan → Memasangkan di OpenRho pada komputer, atau /pair di terminal, beserta perintah instalasi bagi yang belum memiliki OpenRho.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Tautan sesi</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Tekan lama untuk menyalin ID-nya.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID yang tidak dikenali server ini ditampilkan lebih singkat.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Minta agen menyebutkan sesi lain berdasarkan ID-nya, lalu ketuk judulnya.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Tampilkan lima sesi OpenCode terbaru saya beserta ID sesinya.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Tampilkan lima sesi OpenRho terbaru saya beserta ID sesinya.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Beberapa jendela di tablet</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Tampilan awal sederhana</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode dibuka dengan layar polos dan langsung beralih ke sesi begitu siap, tanpa animasi pemuatan.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenRho dibuka dengan layar polos dan langsung beralih ke sesi begitu siap, tanpa animasi pemuatan.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Suara panggilan lebih lembut</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">Kunci GPT-Live</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Panggilan GPT-Live bisa memakai kunci OpenAI Anda sendiri, kunci OpenAI server, atau koneksi OpenCode Console milik server.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">Panggilan GPT-Live bisa memakai kunci OpenAI Anda sendiri, kunci OpenAI server, atau koneksi OpenRho Console milik server.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Lanjutkan sesi sebelumnya</string>
@@ -840,14 +840,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Koneksi server lebih stabil</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode mencoba semua alamat server sekaligus dan memakai yang merespons lebih dulu, sehingga koneksi pulih saat Anda meninggalkan rumah tanpa perlu mematikan lalu menyalakan VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenRho mencoba semua alamat server sekaligus dan memakai yang merespons lebih dulu, sehingga koneksi pulih saat Anda meninggalkan rumah tanpa perlu mematikan lalu menyalakan VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Alamat yang berhasil di jaringan rumah tidak lagi selalu dicoba lebih dulu di jaringan lain.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Koneksi terputus sebentar, membuka kunci %1$s Anda, atau menarik turun Pengaturan Cepat tidak lagi memunculkan banner sekilas. Menghubungkan kembali muncul setelah beberapa detik, dan Luring setelah sekitar 12 detik, atau 4 detik saat %1$s Anda tidak memiliki jaringan.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Saat sesi terbuka di server yang dipasangkan lewat Tailscale, matikan Wi-Fi dan terus bekerja</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Panggilan memakai kunci server</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Suara server kini aktif untuk semua orang, tanpa sakelar. Panggilan dapat menggunakan kunci server OpenCode Anda, jadi %1$s ini tidak memerlukan kunci OpenAI sendiri.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Suara server kini aktif untuk semua orang, tanpa sakelar. Panggilan dapat menggunakan kunci server OpenRho Anda, jadi %1$s ini tidak memerlukan kunci OpenAI sendiri.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Saat Pilih otomatis aktif, panggilan menggunakan server yang sedang Anda gunakan, lalu kunci OpenAI Anda di %1$s ini, lalu server tersimpan lain yang siap.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Jika %1$s ini dan server Anda sama-sama memiliki kunci OpenAI, panggilan kini menggunakan kunci milik server. Untuk tetap menggunakan milik Anda, buka Akun OpenAI Anda di Penyedia suara dan ketuk Gunakan untuk panggilan.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live kini juga tersedia sebagai penyedia di server yang memiliki kunci Gemini.</string>
@@ -874,7 +874,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Sesi baru memakai model bawaan Anda</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Sesi baru dimulai dengan model bawaan yang Anda atur di OpenCode dan tingkat berpikir terakhir yang Anda pilih untuk model itu, bukan model dari sesi terakhir.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Sesi baru dimulai dengan model bawaan yang Anda atur di OpenRho dan tingkat berpikir terakhir yang Anda pilih untuk model itu, bukan model dari sesi terakhir.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Buka balasan yang masih mengalir</string>
@@ -893,8 +893,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Jeda demo pada layar yang perlu diubah, lingkari detailnya, lalu tambahkan ke draf Anda.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Server bernama dari OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Server yang Anda pasangkan dari OpenCode Console sudah dilengkapi namanya, seperti “Anomaly Box”.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Server bernama dari OpenRho Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Server yang Anda pasangkan dari OpenRho Console sudah dilengkapi namanya, seperti “Anomaly Box”.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Media sesi</string>
@@ -916,9 +916,9 @@
 
     <!-- 2026-12-10-01-connect-providers -->
     <string name="settings_whatsnew_entry_connect_providers_title">Hubungkan penyedia</string>
-    <string name="settings_whatsnew_entry_connect_providers_summary">Di Pengaturan › Koneksi, Anda bisa menghubungkan penyedia model di server OpenCode dari %1$s Anda, dan /connect di kolom pesan akan membukanya.</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Di Pengaturan › Koneksi, Anda bisa menghubungkan penyedia model di server OpenRho dari %1$s Anda, dan /connect di kolom pesan akan membukanya.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_1">Tambahkan penyedia dari daftar yang bisa dicari, langkah demi langkah.</string>
-    <string name="settings_whatsnew_entry_connect_providers_detail_2">Masuk di peramban Anda, simpan kunci API, atau gunakan login yang sudah ada di server OpenCode Anda.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Masuk di peramban Anda, simpan kunci API, atau gunakan login yang sudah ada di server OpenRho Anda.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Mulai dari /connect untuk memilih salah satu model baru langsung setelah terhubung. Pindah akun, ganti nama, atau hapus kapan saja.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Ketik /connect di kolom pesan lalu pilih penyedia</string>
 </resources>

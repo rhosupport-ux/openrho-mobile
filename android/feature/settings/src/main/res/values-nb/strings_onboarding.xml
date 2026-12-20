@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Utklippstavlen er tom</string>
     <string name="settings_resonance_link_problem">Skriv inn en fullstendig paringslenke fra Innstillinger → Sammenkobling eller opencode pair --remote.</string>
     <string name="settings_resonance_title">Koble sammen med datamaskinen</string>
-    <string name="settings_resonance_mode_label">Hvor OpenCode kjører</string>
+    <string name="settings_resonance_mode_label">Hvor OpenRho kjører</string>
     <string name="settings_resonance_mode_desktop">Skrivebordsapp</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Åpne **OpenCode** på datamaskinen din</string>
+    <string name="settings_resonance_desktop_step_open">Åpne **OpenRho** på datamaskinen din</string>
     <string name="settings_resonance_desktop_step_settings">Gå til **Innstillinger → Sammenkobling**</string>
     <string name="settings_resonance_desktop_step_pair">Klikk på **Koble sammen enhet**</string>
     <string name="settings_resonance_cli_step_run">Kjør i terminalen</string>

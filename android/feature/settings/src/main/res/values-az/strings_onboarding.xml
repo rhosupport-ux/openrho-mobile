@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Buferiniz boşdur</string>
     <string name="settings_resonance_link_problem">Tənzimləmələr → Cütləşdirmə və ya opencode pair --remote əmrindən tam cütləşdirmə linki daxil edin.</string>
     <string name="settings_resonance_title">Kompüterinizlə cütləşdirin</string>
-    <string name="settings_resonance_mode_label">OpenCode harada işləyir</string>
+    <string name="settings_resonance_mode_label">OpenRho harada işləyir</string>
     <string name="settings_resonance_mode_desktop">Masaüstü</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Kompüterinizdə **OpenCode**-u açın</string>
+    <string name="settings_resonance_desktop_step_open">Kompüterinizdə **OpenRho**-u açın</string>
     <string name="settings_resonance_desktop_step_settings">**Tənzimləmələr → Cütləşdirmə** bölməsinə keçin</string>
     <string name="settings_resonance_desktop_step_pair">**Cihazı cütləşdir** düyməsinə klikləyin</string>
     <string name="settings_resonance_cli_step_run">Terminalınızda işə salın</string>

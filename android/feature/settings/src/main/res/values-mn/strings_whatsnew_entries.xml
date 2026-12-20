@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Аппын үйлдэл ба товчлолууд</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Google Assistant-ийн App Actions, аппын товчлол эсвэл Шуурхай тохиргооноос дуудлага, сесс эхлүүлэх, мессеж илгээх боломжтой.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Аппын дүрсийг удаан дарж сүүлийн сессүүдээ хараарай.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, OpenCode дээр дуут дуудлага эхлүүл” гэж хэлээрэй</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">“Hey Google, OpenRho дээр дуут дуудлага эхлүүл” гэж хэлээрэй</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Төлөвийн бөмбөлөг</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Хуваалцах цэсээс илгээх</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Дурын зүйлээ OpenCode руу хуваалцаад, сесс сонгож, мессеж нэмээд аппыг нээлгүй илгээгээрэй.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Дурын зүйлээ OpenRho руу хуваалцаад, сесс сонгож, мессеж нэмээд аппыг нээлгүй илгээгээрэй.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Сүүлийн сессүүд хуваалцах цэсийн дээд мөрөнд харагдана.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON файл болон экспортолсон зүйлс нэрээ хадгалсан файл хэлбэрээр хавсарна.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«OpenCode-д үргэлжлүүлэх» нь хуваалцсан зүйлсийг мессеж бичих талбарт оруулж, сессийг нээнэ.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">«OpenRho-д үргэлжлүүлэх» нь хуваалцсан зүйлсийг мессеж бичих талбарт оруулж, сессийг нээнэ.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Илгээж чадахгүй бол «Дараа илгээх» нь аппыг дараагийн удаа нээхэд илгээнэ.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Дэлгэцийн зургаа OpenCode руу хуваалцаж, асуултаа бичээд «Илгээх» дээр товшино уу</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Дэлгэцийн зургаа OpenRho руу хуваалцаж, асуултаа бичээд «Илгээх» дээр товшино уу</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Гар хажуугийн цэстэй хамт гулсана</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">«Дуудлага эхлүүлэх» нь сонгосон эсвэл шинэ сесст дуудлага эхлүүлнэ. Өөрчлөхгүй бол хамгийн сүүлд үзсэн сесст дуудлага хийнэ.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Бэхэлсэн болон сүүлийн сессүүдээсээ сонгоорой. Товчлуур дээр сессийн одоогийн гарчиг харагдана.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Товчлуурууд зөвхөн аппыг нээнэ. Таныг ярих эсвэл бичих хүртэл юу ч илгээхгүй.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Шуурхай тохиргоог нээгээд «Засварлах»-ыг товшиж, OpenCode-ийн «Сесс нээх» товчлуурыг чирж байрлуулаарай</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Шуурхай тохиргоог нээгээд «Засварлах»-ыг товшиж, OpenRho-ийн «Сесс нээх» товчлуурыг чирж байрлуулаарай</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Гар тохиргоог халхлахгүй</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Нээх үеийн дэлгэгдэх хөдөлгөөн</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Аппыг шинээр нээхэд OpenCode тэмдэг агшиж, дараа нь дэлгэгдэн таны сессийг нээнэ.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Аппыг шинээр нээхэд OpenRho тэмдэг агшиж, дараа нь дэлгэгдэн таны сессийг нээнэ.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Сессийг чирж бэхлэх</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Түр санах ой хоосон үед буулгахыг оролдвол «Буулгах»-ын хажууд мэдэгдэнэ. Мөн анхны тохиргоонд хагас минутын дотор алсаас хандах боломжтой болно гэж амлахаа болилоо.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenCode апп дотроос хослуулах</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Эхлэх дэлгэц компьютерын OpenCode доторх Тохиргоо → Хослуулж байна хэсэг эсвэл терминалын /pair тушаалыг зааж өгнө. OpenCode суулгаагүй бол суулгах тушаал ч бий.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">OpenRho апп дотроос хослуулах</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Эхлэх дэлгэц компьютерын OpenRho доторх Тохиргоо → Хослуулж байна хэсэг эсвэл терминалын /pair тушаалыг зааж өгнө. OpenRho суулгаагүй бол суулгах тушаал ч бий.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Сессийн холбоосууд</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Удаан дарж ID-г нь хуулна.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Энэ серверт байхгүй ID хураангуй харагдана.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Өөр сессийг ID-гаар нь дурдахыг агентаас хүсээд гарчгийг нь товшоорой.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Миний хамгийн сүүлийн таван OpenCode сессийг ID-тай нь жагсаа.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Миний хамгийн сүүлийн таван OpenRho сессийг ID-тай нь жагсаа.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Таблет дээр олон цонх</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Энгийн эхлэл</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode энгийн дэлгэцээр нээгдэж, сесс бэлэн болмогц шууд шилжинэ. Ачаалах хөдөлгөөнт дүрсгүй.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenRho энгийн дэлгэцээр нээгдэж, сесс бэлэн болмогц шууд шилжинэ. Ачаалах хөдөлгөөнт дүрсгүй.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Дуудлагын дуу зөөлөн боллоо</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live түлхүүрүүд</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live дуудлагад өөрийн OpenAI түлхүүр, серверийн OpenAI түлхүүр эсвэл серверийн OpenCode Console холболтыг ашиглаж болно.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live дуудлагад өөрийн OpenAI түлхүүр, серверийн OpenAI түлхүүр эсвэл серверийн OpenRho Console холболтыг ашиглаж болно.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Орхисон газраасаа үргэлжлүүлэх</string>
@@ -840,14 +840,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Серверийн холболт тогтвортой боллоо</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode серверийн бүх хаягт зэрэг холбогдож үзээд, эхэлж хариу өгснийг ашиглана. Тиймээс гэрээс гарахад VPN-ээ унтрааж асаахгүйгээр дахин холбогдоно.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenRho серверийн бүх хаягт зэрэг холбогдож үзээд, эхэлж хариу өгснийг ашиглана. Тиймээс гэрээс гарахад VPN-ээ унтрааж асаахгүйгээр дахин холбогдоно.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Гэрийн сүлжээнд ажилласан хаягийг бусад сүлжээнд үргэлж эхэлж туршихаа болилоо.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Холболт түр тасрах, таны %1$s түгжээнээс гарах эсвэл Шуурхай тохиргоог доош татахад баннер анивчихаа больсон. Хэдхэн секундийн дараа “Дахин холбож байна”, ойролцоогоор 12 секундийн дараа (таны %1$s сүлжээгүй үед 4 секундийн дараа) “Офлайн” гэж харагдана.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale-ээр хослуулсан серверт сесс нээгээд, Wi-Fi-гаа унтраан ажлаа үргэлжлүүлээрэй</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Серверийн түлхүүрээр дуудлага хийх</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Серверийн дуу хоолой одоо хүн бүрт унтраалгагүйгээр асаалттай байна. Дуудлага таны OpenCode серверийн түлхүүрүүдийг ашиглах боломжтой тул энэ %1$s өөрийн OpenAI түлхүүртэй байх шаардлагагүй.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Серверийн дуу хоолой одоо хүн бүрт унтраалгагүйгээр асаалттай байна. Дуудлага таны OpenRho серверийн түлхүүрүүдийг ашиглах боломжтой тул энэ %1$s өөрийн OpenAI түлхүүртэй байх шаардлагагүй.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">“Автоматаар сонгох” асаалттай үед дуудлага эхлээд таны холбогдсон серверийг, дараа нь энэ %1$s дээрх таны OpenAI түлхүүрийг, эцэст нь бэлэн байгаа өөр хадгалсан серверийг ашиглана.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Хэрэв энэ %1$s болон таны сервер хоёулаа OpenAI түлхүүртэй бол дуудлага одоо серверийнхийг ашиглана. Өөрийнхийгөө үргэлжлүүлэн ашиглахын тулд “Дуу хоолойн үйлчилгээ үзүүлэгч” хэсгээс “Таны OpenAI бүртгэл”-ийг нээгээд “Дуудлагад ашиглах” дээр товшино уу.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini түлхүүртэй серверт Gemini Live-ийг мөн үйлчилгээ үзүүлэгчээр сонгож болно.</string>
@@ -874,7 +874,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Шинэ сессүүд өгөгдмөл загварыг ашиглана</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Шинэ сессүүд өмнөх сессийн загварын оронд OpenCode-д өгөгдмөлөөр тохируулсан загвараар, түүнд сүүлд сонгосон бодох түвшнээр эхэлнэ.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Шинэ сессүүд өмнөх сессийн загварын оронд OpenRho-д өгөгдмөлөөр тохируулсан загвараар, түүнд сүүлд сонгосон бодох түвшнээр эхэлнэ.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Ирж буй хариултыг нээж унших</string>
@@ -893,8 +893,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Үзүүлэн видеог өөрчлөх шаардлагатай дэлгэц дээр түр зогсоогоод тухайн хэсгийг дугуйлж, ноорогтоо нэмээрэй.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenCode Console-оос нэртэй сервер нэмэх</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenCode Console-оос хослуулсан сервер «Anomaly Box» гэх мэт нэртэйгээ нэмэгдэнэ.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">OpenRho Console-оос нэртэй сервер нэмэх</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">OpenRho Console-оос хослуулсан сервер «Anomaly Box» гэх мэт нэртэйгээ нэмэгдэнэ.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Сессийн медиа</string>
@@ -916,9 +916,9 @@
 
     <!-- 2026-12-10-01-connect-providers -->
     <string name="settings_whatsnew_entry_connect_providers_title">Үйлчилгээ үзүүлэгч холбох</string>
-    <string name="settings_whatsnew_entry_connect_providers_summary">Тохиргоо › Холболтууд цэсээр %1$s дээрээсээ OpenCode сервертээ загварын үйлчилгээ үзүүлэгчдийг холбох боломжтой, мөн мессеж бичих хэсэгт /connect гэж бичээд нээж болно.</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Тохиргоо › Холболтууд цэсээр %1$s дээрээсээ OpenRho сервертээ загварын үйлчилгээ үзүүлэгчдийг холбох боломжтой, мөн мессеж бичих хэсэгт /connect гэж бичээд нээж болно.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_1">Хайх боломжтой жагсаалтаас үйлчилгээ үзүүлэгчийг алхам алхмаар нэмээрэй.</string>
-    <string name="settings_whatsnew_entry_connect_providers_detail_2">Хөтөч дээрээ нэвтэрч, API түлхүүр хадгалж эсвэл OpenCode сервер дээрээ аль хэдийн байгаа нэвтрэх мэдээллийг ашиглаж болно.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Хөтөч дээрээ нэвтэрч, API түлхүүр хадгалж эсвэл OpenRho сервер дээрээ аль хэдийн байгаа нэвтрэх мэдээллийг ашиглаж болно.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">/connect командаар эхэлж, холбосны дараа шинэ загваруудаас шууд сонгоорой. Бүртгэлүүдээ хүссэн үедээ сольж, нэрийг нь өөрчилж эсвэл арилгаж болно.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Мессеж бичих хэсэгт /connect гэж бичээд үйлчилгээ үзүүлэгч сонгоорой</string>
 </resources>

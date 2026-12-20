@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Клуч на твојот сервер</string>
     <string name="voice_key_source_phone_footer">Повиците го користат твојот клуч за OpenAI или xAI.</string>
     <string name="voice_key_source_server_footer">Повиците го користат клучот за %1$s на твојот сервер.</string>
-    <string name="voice_key_source_opencode_footer">Повиците се наплаќаат на твојот работен простор во OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Повиците се наплаќаат на твојот работен простор во OpenRho Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Постави на овој телефон</string>

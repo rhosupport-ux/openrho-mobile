@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Nøgle på din server</string>
     <string name="voice_key_source_phone_footer">Opkald bruger din egen OpenAI- eller xAI-nøgle.</string>
     <string name="voice_key_source_server_footer">Opkald bruger din servers %1$s-nøgle.</string>
-    <string name="voice_key_source_opencode_footer">Opkald faktureres til dit OpenCode Console-arbejdsområde.</string>
+    <string name="voice_key_source_opencode_footer">Opkald faktureres til dit OpenRho Console-arbejdsområde.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Opsæt på denne telefon</string>

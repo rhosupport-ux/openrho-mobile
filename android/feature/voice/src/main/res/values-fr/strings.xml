@@ -113,7 +113,7 @@
     <string name="voice_key_source_server_row_title">Clé sur votre serveur</string>
     <string name="voice_key_source_phone_footer">Les appels utilisent votre propre clé OpenAI ou xAI.</string>
     <string name="voice_key_source_server_footer">Les appels utilisent la clé %1$s de votre serveur.</string>
-    <string name="voice_key_source_opencode_footer">Les appels sont facturés à votre espace de travail OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Les appels sont facturés à votre espace de travail OpenRho Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Configurer sur ce téléphone</string>

@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Serveringizdagi kalit</string>
     <string name="voice_key_source_phone_footer">Qo‘ng‘iroqlarda shaxsiy OpenAI yoki xAI kalitingiz ishlatiladi.</string>
     <string name="voice_key_source_server_footer">Qo‘ng‘iroqlarda serveringizdagi %1$s kaliti ishlatiladi.</string>
-    <string name="voice_key_source_opencode_footer">Qo‘ng‘iroq haqi OpenCode Console ish maydoningiz hisobidan olinadi.</string>
+    <string name="voice_key_source_opencode_footer">Qo‘ng‘iroq haqi OpenRho Console ish maydoningiz hisobidan olinadi.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Bu telefonda sozlash</string>

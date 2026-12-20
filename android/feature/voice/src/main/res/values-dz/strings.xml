@@ -109,7 +109,7 @@
     <string name="voice_key_source_server_row_title">ཁྱོད་ཀྱི་སར་བར་གུའི་ལྡེ་མིག།</string>
     <string name="voice_key_source_phone_footer">བོད་བརྡ་ཚུ་གིས་ ཁྱོད་རའི་ OpenAI ཡང་ན་ xAI ལྡེ་མིག་ལག་ལེན་འཐབ་ཨིན།</string>
     <string name="voice_key_source_server_footer">བོད་བརྡ་ཚུ་གིས་ ཁྱོད་ཀྱི་སར་བར་གྱི་ %1$s ལྡེ་མིག་ལག་ལེན་འཐབ་ཨིན།</string>
-    <string name="voice_key_source_opencode_footer">བོད་བརྡའི་འཐུས་ཚུ་ ཁྱོད་ཀྱི་ OpenCode Console ལཱ་གི་ས་སྒོ་ལུ་བཀལཝ་ཨིན།</string>
+    <string name="voice_key_source_opencode_footer">བོད་བརྡའི་འཐུས་ཚུ་ ཁྱོད་ཀྱི་ OpenRho Console ལཱ་གི་ས་སྒོ་ལུ་བཀལཝ་ཨིན།</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">འགྲུལ་འཕྲིན་འདི་གུ་གཞི་སྒྲིག་འབད།</string>

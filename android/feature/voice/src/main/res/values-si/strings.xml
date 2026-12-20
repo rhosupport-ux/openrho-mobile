@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">ඔබේ සේවාදායකයේ යතුර</string>
     <string name="voice_key_source_phone_footer">ඇමතුම් සඳහා ඔබේම OpenAI හෝ xAI යතුර භාවිත කරයි.</string>
     <string name="voice_key_source_server_footer">ඇමතුම් සඳහා ඔබේ සේවාදායකයේ %1$s යතුර භාවිත කරයි.</string>
-    <string name="voice_key_source_opencode_footer">ඇමතුම් ගාස්තු ඔබේ OpenCode Console වැඩබිමට අය කෙරේ.</string>
+    <string name="voice_key_source_opencode_footer">ඇමතුම් ගාස්තු ඔබේ OpenRho Console වැඩබිමට අය කෙරේ.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">මෙම දුරකථනයේ සකසන්න</string>

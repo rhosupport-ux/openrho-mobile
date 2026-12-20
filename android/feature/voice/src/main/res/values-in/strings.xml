@@ -109,7 +109,7 @@
     <string name="voice_key_source_server_row_title">Kunci di server Anda</string>
     <string name="voice_key_source_phone_footer">Panggilan menggunakan kunci OpenAI atau xAI Anda sendiri.</string>
     <string name="voice_key_source_server_footer">Panggilan menggunakan kunci %1$s di server Anda.</string>
-    <string name="voice_key_source_opencode_footer">Biaya panggilan dibebankan ke ruang kerja OpenCode Console Anda.</string>
+    <string name="voice_key_source_opencode_footer">Biaya panggilan dibebankan ke ruang kerja OpenRho Console Anda.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Siapkan di ponsel ini</string>

@@ -109,7 +109,7 @@
     <string name="voice_key_source_server_row_title">내 서버의 키</string>
     <string name="voice_key_source_phone_footer">통화에 내 OpenAI 또는 xAI 키를 사용해요.</string>
     <string name="voice_key_source_server_footer">통화에 내 서버의 %1$s 키를 사용해요.</string>
-    <string name="voice_key_source_opencode_footer">통화 요금은 내 OpenCode Console 작업 공간에 청구돼요.</string>
+    <string name="voice_key_source_opencode_footer">통화 요금은 내 OpenRho Console 작업 공간에 청구돼요.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">이 휴대폰에서 설정</string>

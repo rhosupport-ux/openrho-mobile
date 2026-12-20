@@ -26,7 +26,7 @@ Android 13 or newer.
    [opencode-android.apk](https://github.com/anomalyco/opencode-mobile/releases/latest/download/opencode-android.apk).
 2. Open the downloaded file. Android asks to allow installing apps from your browser: tap
    **Settings**, turn on **Allow from this source**, then go back and tap **Install**.
-3. Open **OpenCode** and pair with your computer: run `opencode pair --remote` there (works from
+3. Open **OpenRho** and pair with your computer: run `opencode pair --remote` there (works from
    any network) or type `/pair` in OpenCode, then scan the code. **Enter a Server Manually**
    works too.
 

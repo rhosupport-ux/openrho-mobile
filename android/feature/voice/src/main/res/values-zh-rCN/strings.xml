@@ -109,7 +109,7 @@
     <string name="voice_key_source_server_row_title">服务器上的密钥</string>
     <string name="voice_key_source_phone_footer">通话使用你自己的 OpenAI 或 xAI 密钥。</string>
     <string name="voice_key_source_server_footer">通话使用你服务器上的 %1$s 密钥。</string>
-    <string name="voice_key_source_opencode_footer">通话费用计入你的 OpenCode Console 工作区。</string>
+    <string name="voice_key_source_opencode_footer">通话费用计入你的 OpenRho Console 工作区。</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">在此手机上设置</string>

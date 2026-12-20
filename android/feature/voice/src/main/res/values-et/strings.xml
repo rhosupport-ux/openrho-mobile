@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Klahv sinu serveris</string>
     <string name="voice_key_source_phone_footer">Kõned kasutavad sinu OpenAI või xAI klahvi.</string>
     <string name="voice_key_source_server_footer">Kõned kasutavad sinu serveri %1$s klahvi.</string>
-    <string name="voice_key_source_opencode_footer">Kõnede eest tasutakse sinu OpenCode Console\'i tööruumi kaudu.</string>
+    <string name="voice_key_source_opencode_footer">Kõnede eest tasutakse sinu OpenRho Console\'i tööruumi kaudu.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Seadista selles telefonis</string>

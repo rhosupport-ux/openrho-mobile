@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Калид дар сервери шумо</string>
     <string name="voice_key_source_phone_footer">Зангҳо калиди шахсии OpenAI ё xAI-и шуморо истифода мебаранд.</string>
     <string name="voice_key_source_server_footer">Зангҳо калиди %1$s-и сервери шуморо истифода мебаранд.</string>
-    <string name="voice_key_source_opencode_footer">Ҳаққи зангҳо аз ҳисоби фазои кории шумо дар OpenCode Console гирифта мешавад.</string>
+    <string name="voice_key_source_opencode_footer">Ҳаққи зангҳо аз ҳисоби фазои кории шумо дар OpenRho Console гирифта мешавад.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Дар ин телефон танзим кунед</string>

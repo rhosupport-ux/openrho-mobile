@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">应用操作与快捷方式</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">通过 Google 助理的应用操作、应用快捷方式或快捷设置，即可发起通话、新建会话或发送消息。</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">长按应用图标即可查看最近会话。</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">说“嘿 Google，在 OpenCode 中发起语音通话”</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">说“嘿 Google，在 OpenRho 中发起语音通话”</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">状态球</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">从分享面板直接发送</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">将内容分享到 OpenCode，选择会话、补充消息即可发送，无需打开应用。</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">将内容分享到 OpenRho，选择会话、补充消息即可发送，无需打开应用。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">最近使用的会话会显示在分享面板的第一行。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON 文件和导出内容会作为文件附件添加，并保留原文件名。</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">点按“在 OpenCode 中继续”会打开会话，并将分享的内容放入消息框。</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">点按“在 OpenRho 中继续”会打开会话，并将分享的内容放入消息框。</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">如果无法发送，选择“稍后发送”，下次打开应用时就会发送。</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">将截图分享到 OpenCode，输入问题，然后点按“发送”</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">将截图分享到 OpenRho，输入问题，然后点按“发送”</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">键盘随侧边栏滑动</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">“开始通话”可在选定的会话或新会话中发起通话。默认使用你上次查看的会话，也可自行更改。</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">可从已置顶和最近使用的会话中选择，图块会显示会话的当前标题。</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">图块只会打开应用，在你说话或输入之前不会发送任何内容。</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">打开快捷设置，点按“编辑”，将 OpenCode 的“打开会话”图块拖到所需位置</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">打开快捷设置，点按“编辑”，将 OpenRho 的“打开会话”图块拖到所需位置</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">键盘不再遮挡设置</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">绽放启动动画</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">冷启动应用时，OpenCode 标志会先收拢，再绽放展开，进入你的会话。</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">冷启动应用时，OpenRho 标志会先收拢，再绽放展开，进入你的会话。</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">拖动会话即可置顶</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">剪贴板为空时点击粘贴，会在“粘贴”旁显示提示；设置流程也不再承诺半分钟内即可远程访问。</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">从 OpenCode 应用配对</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">欢迎页面会引导你前往电脑上 OpenCode 的“设置 → 配对”，或在终端中使用 /pair；尚未安装 OpenCode 的用户也能找到安装命令。</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">从 OpenRho 应用配对</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">欢迎页面会引导你前往电脑上 OpenRho 的“设置 → 配对”，或在终端中使用 /pair；尚未安装 OpenRho 的用户也能找到安装命令。</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">会话链接</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">长按即可复制其 ID。</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">服务器无法识别的 ID 会缩短显示。</string>
     <string name="settings_whatsnew_entry_session_id_links_example">让智能体用 ID 提及另一个会话，再点击显示的标题。</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">列出我最近的五个 OpenCode 会话及其会话 ID。</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">列出我最近的五个 OpenRho 会话及其会话 ID。</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">平板多窗口</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">简洁启动</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode 启动时显示简洁页面，会话准备好后便直接切换过去，不显示加载动画。</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenRho 启动时显示简洁页面，会话准备好后便直接切换过去，不显示加载动画。</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">通话音效更柔和</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live 密钥</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live 通话可以使用你自己的 OpenAI 密钥、服务器的 OpenAI 密钥，或服务器的 OpenCode Console 连接。</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live 通话可以使用你自己的 OpenAI 密钥、服务器的 OpenAI 密钥，或服务器的 OpenRho Console 连接。</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">接着上次继续</string>
@@ -840,14 +840,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">服务器连接更稳定</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode 会同时尝试服务器的所有地址，使用最先响应的地址。离开家后也能重新连接，无需关闭再开启 VPN。</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenRho 会同时尝试服务器的所有地址，使用最先响应的地址。离开家后也能重新连接，无需关闭再开启 VPN。</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">离开家庭网络后，不再优先尝试曾在家中可用的地址。</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">短暂断连、解锁%1$s或下拉快捷设置时，不再闪现横幅。几秒后会显示“正在重新连接”，约 12 秒后显示“离线”（当你的%1$s没有网络时约为 4 秒）。</string>
     <string name="settings_whatsnew_entry_server_addresses_example">在通过 Tailscale 配对的服务器上打开会话，关闭 Wi-Fi，继续工作</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">使用服务器密钥通话</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">服务器语音现已面向所有用户开启，无需开关。通话可使用你的 OpenCode 服务器密钥，所以此%1$s无需单独的 OpenAI 密钥。</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">服务器语音现已面向所有用户开启，无需开关。通话可使用你的 OpenRho 服务器密钥，所以此%1$s无需单独的 OpenAI 密钥。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">开启“自动选择”后，通话会优先使用当前连接的服务器，其次是此%1$s上的 OpenAI 密钥，最后是其他已保存且就绪的服务器。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">如果此%1$s和你的服务器都有 OpenAI 密钥，通话现在会使用服务器的密钥。如需继续使用你自己的密钥，请在“语音提供商”中打开“你的 OpenAI 账户”，然后点按“用于通话”。</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">配置了 Gemini 密钥的服务器，现在也可以使用 Gemini Live 作为提供商。</string>
@@ -874,7 +874,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">新会话使用你的默认模型</string>
-    <string name="settings_whatsnew_entry_default_model_summary">新会话会使用你在 OpenCode 中设置的默认模型，并沿用你上次为它选择的思考强度，不再使用上个会话的模型。</string>
+    <string name="settings_whatsnew_entry_default_model_summary">新会话会使用你在 OpenRho 中设置的默认模型，并沿用你上次为它选择的思考强度，不再使用上个会话的模型。</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">边生成边查看回复</string>
@@ -893,8 +893,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">将演示视频暂停在需要修改的画面，圈出细节，再添加到草稿中。</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">从 OpenCode Console 配对时保留服务器名称</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">通过 OpenCode Console 配对的服务器会自带名称，例如“Anomaly Box”。</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">从 OpenRho Console 配对时保留服务器名称</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">通过 OpenRho Console 配对的服务器会自带名称，例如“Anomaly Box”。</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">会话媒体</string>
@@ -916,9 +916,9 @@
 
     <!-- 2026-12-10-01-connect-providers -->
     <string name="settings_whatsnew_entry_connect_providers_title">连接提供商</string>
-    <string name="settings_whatsnew_entry_connect_providers_summary">在“设置 › 连接”中，你可以在 %1$s 上为你的 OpenCode 服务器连接模型提供商，在输入框中输入 /connect 也能打开。</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">在“设置 › 连接”中，你可以在 %1$s 上为你的 OpenRho 服务器连接模型提供商，在输入框中输入 /connect 也能打开。</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_1">从可搜索的列表中一步步添加提供商。</string>
-    <string name="settings_whatsnew_entry_connect_providers_detail_2">在浏览器中登录、保存 API 密钥，或使用 OpenCode 服务器上已有的登录信息。</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">在浏览器中登录、保存 API 密钥，或使用 OpenRho 服务器上已有的登录信息。</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">从 /connect 开始，连接后即可直接选择新模型。随时可以切换、重命名或移除账户。</string>
     <string name="settings_whatsnew_entry_connect_providers_example">在输入框中输入 /connect 并选择提供商</string>
 </resources>

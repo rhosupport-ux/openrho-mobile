@@ -115,7 +115,7 @@
     <string name="voice_key_source_server_row_title">Ключ на вашому сервері</string>
     <string name="voice_key_source_phone_footer">Для дзвінків використовується ваш ключ OpenAI або xAI.</string>
     <string name="voice_key_source_server_footer">Для дзвінків використовується ключ %1$s з вашого сервера.</string>
-    <string name="voice_key_source_opencode_footer">Оплата дзвінків стягується з вашого робочого простору OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Оплата дзвінків стягується з вашого робочого простору OpenRho Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Налаштувати на цьому телефоні</string>

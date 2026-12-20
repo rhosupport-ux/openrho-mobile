@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Nøkkel på serveren din</string>
     <string name="voice_key_source_phone_footer">Samtaler bruker din egen OpenAI- eller xAI-nøkkel.</string>
     <string name="voice_key_source_server_footer">Samtaler bruker serverens %1$s-nøkkel.</string>
-    <string name="voice_key_source_opencode_footer">Samtaler faktureres til arbeidsområdet ditt i OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Samtaler faktureres til arbeidsområdet ditt i OpenRho Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Sett opp på denne telefonen</string>

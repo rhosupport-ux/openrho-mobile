@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Буфер обмена пуст</string>
     <string name="settings_resonance_link_problem">Введите полную ссылку сопряжения из «Настройки → Сопряжение» или opencode pair --remote.</string>
     <string name="settings_resonance_title">Создать пару с компьютером</string>
-    <string name="settings_resonance_mode_label">Где запущен OpenCode</string>
+    <string name="settings_resonance_mode_label">Где запущен OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Откройте **OpenCode** на компьютере</string>
+    <string name="settings_resonance_desktop_step_open">Откройте **OpenRho** на компьютере</string>
     <string name="settings_resonance_desktop_step_settings">Перейдите в **Настройки → Сопряжение**</string>
     <string name="settings_resonance_desktop_step_pair">Нажмите **Создать пару с устройством**</string>
     <string name="settings_resonance_cli_step_run">Выполните в терминале</string>

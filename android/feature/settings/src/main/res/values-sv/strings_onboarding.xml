@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Ditt urklipp är tomt</string>
     <string name="settings_resonance_link_problem">Ange en fullständig parningslänk från Inställningar → Parkoppling eller opencode pair --remote.</string>
     <string name="settings_resonance_title">Para ihop med din dator</string>
-    <string name="settings_resonance_mode_label">Var OpenCode körs</string>
+    <string name="settings_resonance_mode_label">Var OpenRho körs</string>
     <string name="settings_resonance_mode_desktop">Datorapp</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Öppna **OpenCode** på din dator</string>
+    <string name="settings_resonance_desktop_step_open">Öppna **OpenRho** på din dator</string>
     <string name="settings_resonance_desktop_step_settings">Gå till **Inställningar → Parkoppling**</string>
     <string name="settings_resonance_desktop_step_pair">Klicka på **Para ihop enhet**</string>
     <string name="settings_resonance_cli_step_run">Kör i din terminal</string>

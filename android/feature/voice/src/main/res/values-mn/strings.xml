@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Таны сервер дээрх түлхүүр</string>
     <string name="voice_key_source_phone_footer">Дуудлагад таны OpenAI эсвэл xAI түлхүүрийг ашиглана.</string>
     <string name="voice_key_source_server_footer">Дуудлагад таны серверийн %1$s түлхүүрийг ашиглана.</string>
-    <string name="voice_key_source_opencode_footer">Дуудлагын төлбөрийг таны OpenCode Console ажлын талбарт тооцно.</string>
+    <string name="voice_key_source_opencode_footer">Дуудлагын төлбөрийг таны OpenRho Console ажлын талбарт тооцно.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Энэ утсан дээр тохируулах</string>

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">คลิปบอร์ดของคุณว่างเปล่า</string>
     <string name="settings_resonance_link_problem">ป้อนลิงก์จับคู่แบบเต็มจากการตั้งค่า → การจับคู่ หรือ opencode pair --remote</string>
     <string name="settings_resonance_title">จับคู่กับคอมพิวเตอร์ของคุณ</string>
-    <string name="settings_resonance_mode_label">ตำแหน่งที่เรียกใช้ OpenCode</string>
+    <string name="settings_resonance_mode_label">ตำแหน่งที่เรียกใช้ OpenRho</string>
     <string name="settings_resonance_mode_desktop">เดสก์ท็อป</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">เปิด **OpenCode** บนคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_resonance_desktop_step_open">เปิด **OpenRho** บนคอมพิวเตอร์ของคุณ</string>
     <string name="settings_resonance_desktop_step_settings">ไปที่ **การตั้งค่า → การจับคู่**</string>
     <string name="settings_resonance_desktop_step_pair">คลิก **จับคู่อุปกรณ์**</string>
     <string name="settings_resonance_cli_step_run">เรียกใช้ในเทอร์มินัลของคุณ</string>

@@ -47,7 +47,7 @@
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_title">Forritsaðgerðir og flýtileiðir</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_summary">Byrjaðu símtal eða setu, eða sendu skilaboð, með forritsaðgerðum Google Assistant, flýtileiðum forritsins eða flýtistillingum.</string>
     <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_detail_1">Haltu táknmynd forritsins inni til að sjá nýlegar setur.</string>
-    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Segðu „Hey Google, byrjaðu raddsímtal í OpenCode“</string>
+    <string name="settings_whatsnew_entry_siri_shortcuts_spotlight_example">Segðu „Hey Google, byrjaðu raddsímtal í OpenRho“</string>
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Stöðukúla</string>
@@ -165,12 +165,12 @@
 
     <!-- 2026-10-12-07-share-sheet-sends -->
     <string name="settings_whatsnew_entry_share_sheet_sends_title">Sendu úr deilivalmyndinni</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Deildu hverju sem er í OpenCode, veldu setu, bættu við skilaboðum og sendu án þess að opna forritið.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_summary">Deildu hverju sem er í OpenRho, veldu setu, bættu við skilaboðum og sendu án þess að opna forritið.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_1">Nýlegar setur birtast í efstu röð deilivalmyndarinnar.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_2">JSON-skrár og útflutt gögn fylgja sem skrár með óbreyttum nöfnum.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Halda áfram í OpenCode opnar setuna með því sem þú deildir í skilaboðareitnum.</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_detail_3">Halda áfram í OpenRho opnar setuna með því sem þú deildir í skilaboðareitnum.</string>
     <string name="settings_whatsnew_entry_share_sheet_sends_detail_4">Ef sending tekst ekki sendir Senda síðar það næst þegar þú opnar forritið.</string>
-    <string name="settings_whatsnew_entry_share_sheet_sends_example">Deildu skjámynd í OpenCode, skrifaðu spurningu og pikkaðu á Senda</string>
+    <string name="settings_whatsnew_entry_share_sheet_sends_example">Deildu skjámynd í OpenRho, skrifaðu spurningu og pikkaðu á Senda</string>
 
     <!-- 2026-10-12-09-drawer-keeps-keyboard -->
     <string name="settings_whatsnew_entry_drawer_keeps_keyboard_title">Lyklaborðið fylgir hliðarvalmyndinni</string>
@@ -267,7 +267,7 @@
     <string name="settings_whatsnew_entry_control_center_sessions_detail_2">Hefja símtal getur hringt í valda setu eða nýja setu. Sjálfgefið er hringt í setuna sem þú skoðaðir síðast.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_3">Veldu úr festum og nýlegum fundum. Flýtihnappurinn sýnir núverandi titil setunnar.</string>
     <string name="settings_whatsnew_entry_control_center_sessions_detail_4">Flýtihnappar opna aðeins appið. Ekkert er sent fyrr en þú talar eða skrifar.</string>
-    <string name="settings_whatsnew_entry_control_center_sessions_example">Opnaðu hraðstillingar, ýttu á Breyta og dragðu OpenCode-hnappinn Opna setu á sinn stað</string>
+    <string name="settings_whatsnew_entry_control_center_sessions_example">Opnaðu hraðstillingar, ýttu á Breyta og dragðu OpenRho-hnappinn Opna setu á sinn stað</string>
 
     <!-- 2026-10-15-01-settings-keyboard-down -->
     <string name="settings_whatsnew_entry_settings_keyboard_down_title">Lyklaborðið hylur ekki stillingar</string>
@@ -364,7 +364,7 @@
 
     <!-- 2026-10-18-04-launch-bloom -->
     <string name="settings_whatsnew_entry_launch_bloom_title">Ný ræsingarhreyfing</string>
-    <string name="settings_whatsnew_entry_launch_bloom_summary">Þegar forritið er ræst frá grunni dregst OpenCode-merkið saman og opnast svo inn í setuna þína.</string>
+    <string name="settings_whatsnew_entry_launch_bloom_summary">Þegar forritið er ræst frá grunni dregst OpenRho-merkið saman og opnast svo inn í setuna þína.</string>
 
     <!-- 2026-10-18-05-drag-to-pin -->
     <string name="settings_whatsnew_entry_drag_to_pin_title">Dragðu setu til að festa hana</string>
@@ -530,8 +530,8 @@
     <string name="settings_whatsnew_entry_first_run_pairing_fixes_summary">Ef þú reynir að líma af tómu klippispjaldi birtist tilkynning við Líma og uppsetningin lofar ekki lengur fjaraðgangi á hálfri mínútu.</string>
 
     <!-- 2026-10-21-07-welcome-pairing-copy -->
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Para úr OpenCode-forritinu</string>
-    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Upphafsskjárinn vísar á Stillingar → Pörun í OpenCode á tölvunni þinni eða /pair í skelinni og sýnir uppsetningarskipun fyrir þau sem eru ekki enn með OpenCode.</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_title">Para úr OpenRho-forritinu</string>
+    <string name="settings_whatsnew_entry_welcome_pairing_copy_summary">Upphafsskjárinn vísar á Stillingar → Pörun í OpenRho á tölvunni þinni eða /pair í skelinni og sýnir uppsetningarskipun fyrir þau sem eru ekki enn með OpenRho.</string>
 
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Tenglar á setur</string>
@@ -540,7 +540,7 @@
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Haltu inni tengli til að afrita auðkennið.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">Auðkenni sem netþjónninn þekkir ekki birtist stytt.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Biddu fulltrúann að vísa í aðra setu með auðkenni hennar og pikkaðu svo á titilinn.</string>
-    <string name="settings_whatsnew_entry_session_id_links_prompt">Sýndu fimm nýjustu OpenCode-seturnar mínar ásamt auðkennum þeirra.</string>
+    <string name="settings_whatsnew_entry_session_id_links_prompt">Sýndu fimm nýjustu OpenRho-seturnar mínar ásamt auðkennum þeirra.</string>
 
     <!-- 2026-10-21-10-ipad-multiple-windows -->
     <string name="settings_whatsnew_entry_ipad_multiple_windows_title">Margir gluggar á spjaldtölvum</string>
@@ -553,7 +553,7 @@
 
     <!-- 2026-10-21-11-plain-launch -->
     <string name="settings_whatsnew_entry_plain_launch_title">Einföld ræsing</string>
-    <string name="settings_whatsnew_entry_plain_launch_summary">OpenCode opnast á einföldum skjá og fer beint í setuna þína um leið og hún er tilbúin, án hleðsluhreyfimyndar.</string>
+    <string name="settings_whatsnew_entry_plain_launch_summary">OpenRho opnast á einföldum skjá og fer beint í setuna þína um leið og hún er tilbúin, án hleðsluhreyfimyndar.</string>
 
     <!-- 2026-10-21-12-breath-ping-call-sounds -->
     <string name="settings_whatsnew_entry_breath_ping_call_sounds_title">Mýkri símtalshljóð</string>
@@ -585,7 +585,7 @@
 
     <!-- 2026-10-23-02-gpt-live-own-key -->
     <string name="settings_whatsnew_entry_gpt_live_own_key_title">GPT-Live-lyklar</string>
-    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-símtöl geta notað þinn eigin OpenAI-lykil, OpenAI-lykil netþjónsins eða OpenCode Console-tengingu hans.</string>
+    <string name="settings_whatsnew_entry_gpt_live_own_key_summary">GPT-Live-símtöl geta notað þinn eigin OpenAI-lykil, OpenAI-lykil netþjónsins eða OpenRho Console-tengingu hans.</string>
 
     <!-- 2026-10-23-03-pair-opens-drawer -->
     <string name="settings_whatsnew_entry_pair_opens_drawer_title">Haltu áfram þar sem frá var horfið</string>
@@ -840,14 +840,14 @@
 
     <!-- 2026-11-06-02-server-addresses -->
     <string name="settings_whatsnew_entry_server_addresses_title">Stöðugri tengingar við netþjóna</string>
-    <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode prófar öll heimilisföng netþjóns í einu og notar það sem svarar fyrst. Þannig tengist það aftur þegar þú ferð að heiman án þess að þú þurfir að slökkva og kveikja á VPN.</string>
+    <string name="settings_whatsnew_entry_server_addresses_summary">OpenRho prófar öll heimilisföng netþjóns í einu og notar það sem svarar fyrst. Þannig tengist það aftur þegar þú ferð að heiman án þess að þú þurfir að slökkva og kveikja á VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Heimilisfang sem virkaði á heimanetinu er ekki lengur prófað fyrst alls staðar annars staðar.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_2">Borði blikkar ekki lengur við stutt rof, þegar þessi %1$s fer úr lás eða þegar flýtistillingar eru dregnar niður. Tengist aftur birtist eftir nokkrar sekúndur og Ótengdur eftir um 12, eða 4 þegar þessi %1$s er án nets.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Hafðu setu opna á netþjóni sem er paraður með Tailscale, slökktu á Wi-Fi og haltu áfram að vinna</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Símtöl með lyklum netþjónsins</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Rödd á netþjóni er nú virk fyrir alla, án rofa. Símtöl geta notað lykla OpenCode-netþjónsins þíns, svo þessi %1$s þarf ekki eigin OpenAI-lykil.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Rödd á netþjóni er nú virk fyrir alla, án rofa. Símtöl geta notað lykla OpenRho-netþjónsins þíns, svo þessi %1$s þarf ekki eigin OpenAI-lykil.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_1">Þegar kveikt er á Velja sjálfkrafa nota símtöl netþjóninn sem þú ert á, síðan OpenAI-lykilinn þinn sem þessi %1$s er með og loks annan vistaðan netþjón sem er tilbúinn.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_2">Ef bæði þessi %1$s og netþjónninn þinn eru með OpenAI-lykil nota símtöl núna lykil netþjónsins. Til að halda áfram að nota þinn skaltu opna OpenAI-reikninginn þinn í Raddþjónustuveitu og pikka á Nota fyrir símtöl.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live er nú líka í boði sem þjónustuveita á netþjónum með lykil fyrir Gemini.</string>
@@ -874,7 +874,7 @@
 
     <!-- 2026-11-08-02-default-model -->
     <string name="settings_whatsnew_entry_default_model_title">Nýjar setur nota sjálfgefna líkanið þitt</string>
-    <string name="settings_whatsnew_entry_default_model_summary">Nýjar setur byrja með sjálfgefna líkaninu þínu í OpenCode og hugsunarstiginu sem þú valdir síðast fyrir það, í stað líkansins úr síðustu setu.</string>
+    <string name="settings_whatsnew_entry_default_model_summary">Nýjar setur byrja með sjálfgefna líkaninu þínu í OpenRho og hugsunarstiginu sem þú valdir síðast fyrir það, í stað líkansins úr síðustu setu.</string>
 
     <!-- 2026-11-11-01-streamed-reply-prefix -->
     <string name="settings_whatsnew_entry_streamed_reply_prefix_title">Opna svar í vinnslu</string>
@@ -893,8 +893,8 @@
     <string name="settings_whatsnew_entry_fullscreen_viewer_example">Gerðu hlé á kynningarmyndbandi þar sem breyta þarf skjámyndinni, dragðu hring utan um smáatriðið og bættu myndinni við drögin þín.</string>
 
     <!-- 2026-11-15-01-pairing-link-name -->
-    <string name="settings_whatsnew_entry_pairing_link_name_title">Nafngreindir netþjónar úr OpenCode Console</string>
-    <string name="settings_whatsnew_entry_pairing_link_name_summary">Netþjónn sem þú parar úr OpenCode Console fær nafnið sitt með, til dæmis „Anomaly Box“.</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_title">Nafngreindir netþjónar úr OpenRho Console</string>
+    <string name="settings_whatsnew_entry_pairing_link_name_summary">Netþjónn sem þú parar úr OpenRho Console fær nafnið sitt með, til dæmis „Anomaly Box“.</string>
 
     <!-- 2026-11-17-01-session-media -->
     <string name="settings_whatsnew_entry_session_media_title">Margmiðlun setu</string>
@@ -916,9 +916,9 @@
 
     <!-- 2026-12-10-01-connect-providers -->
     <string name="settings_whatsnew_entry_connect_providers_title">Tengja veitendur</string>
-    <string name="settings_whatsnew_entry_connect_providers_summary">Undir Stillingar › Tengingar geturðu tengt líkanaveitendur á OpenCode-netþjóninum þínum frá %1$s og /connect í innslættinum opnar síðuna.</string>
+    <string name="settings_whatsnew_entry_connect_providers_summary">Undir Stillingar › Tengingar geturðu tengt líkanaveitendur á OpenRho-netþjóninum þínum frá %1$s og /connect í innslættinum opnar síðuna.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_1">Bættu við þjónustuveitu úr lista með leit, eitt skref í einu.</string>
-    <string name="settings_whatsnew_entry_connect_providers_detail_2">Skráðu þig inn í vafranum, vistaðu API lykil eða notaðu innskráningu sem er þegar á OpenCode-netþjóninum þínum.</string>
+    <string name="settings_whatsnew_entry_connect_providers_detail_2">Skráðu þig inn í vafranum, vistaðu API lykil eða notaðu innskráningu sem er þegar á OpenRho-netþjóninum þínum.</string>
     <string name="settings_whatsnew_entry_connect_providers_detail_3">Byrjaðu á /connect til að velja eitt af nýju líkönunum strax eftir tengingu. Skiptu um reikninga, endurnefndu þá eða fjarlægðu hvenær sem er.</string>
     <string name="settings_whatsnew_entry_connect_providers_example">Sláðu inn /connect í innslættinum og veldu þjónustuveitu</string>
 </resources>

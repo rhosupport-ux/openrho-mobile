@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Schlüssel auf deinem Server</string>
     <string name="voice_key_source_phone_footer">Anrufe verwenden deinen eigenen OpenAI- oder xAI-Schlüssel.</string>
     <string name="voice_key_source_server_footer">Anrufe verwenden den %1$s-Schlüssel auf deinem Server.</string>
-    <string name="voice_key_source_opencode_footer">Anrufe werden über deinen OpenCode Console-Arbeitsbereich abgerechnet.</string>
+    <string name="voice_key_source_opencode_footer">Anrufe werden über deinen OpenRho Console-Arbeitsbereich abgerechnet.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Auf diesem Handy einrichten</string>

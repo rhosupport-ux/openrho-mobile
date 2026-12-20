@@ -109,7 +109,7 @@
     <string name="voice_key_source_server_row_title">ລະຫັດໃນເຊີບເວີຂອງເຈົ້າ</string>
     <string name="voice_key_source_phone_footer">ການໂທໃຊ້ລະຫັດ OpenAI ຫຼື xAI ຂອງເຈົ້າເອງ.</string>
     <string name="voice_key_source_server_footer">ການໂທໃຊ້ລະຫັດ %1$s ໃນເຊີບເວີຂອງເຈົ້າ.</string>
-    <string name="voice_key_source_opencode_footer">ຄ່າໂທຈະຖືກເກັບຈາກພື້ນທີ່ເຮັດວຽກ OpenCode Console ຂອງເຈົ້າ.</string>
+    <string name="voice_key_source_opencode_footer">ຄ່າໂທຈະຖືກເກັບຈາກພື້ນທີ່ເຮັດວຽກ OpenRho Console ຂອງເຈົ້າ.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">ຕັ້ງຄ່າໃນໂທລະສັບນີ້</string>

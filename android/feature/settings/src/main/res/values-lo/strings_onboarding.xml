@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">ຄລິບບອດຂອງເຈົ້າຫວ່າງເປົ່າ</string>
     <string name="settings_resonance_link_problem">ໃສ່ລິ້ງຈັບຄູ່ແບບເຕັມຈາກ ການຕັ້ງຄ່າ → ການຈັບຄູ່ ຫຼື opencode pair --remote.</string>
     <string name="settings_resonance_title">ຈັບຄູ່ກັບຄອມພິວເຕີຂອງເຈົ້າ</string>
-    <string name="settings_resonance_mode_label">ບ່ອນທີ່ OpenCode ແລ່ນ</string>
+    <string name="settings_resonance_mode_label">ບ່ອນທີ່ OpenRho ແລ່ນ</string>
     <string name="settings_resonance_mode_desktop">ເດັສທັອບ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">ເປີດ **OpenCode** ໃນຄອມພິວເຕີຂອງເຈົ້າ</string>
+    <string name="settings_resonance_desktop_step_open">ເປີດ **OpenRho** ໃນຄອມພິວເຕີຂອງເຈົ້າ</string>
     <string name="settings_resonance_desktop_step_settings">ໄປທີ່ **ການຕັ້ງຄ່າ → ການຈັບຄູ່**</string>
     <string name="settings_resonance_desktop_step_pair">ຄລິກ **ຈັບຄູ່ອຸປະກອນ**</string>
     <string name="settings_resonance_cli_step_run">ແລ່ນໃນ terminal ຂອງເຈົ້າ</string>

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Je klembord is leeg</string>
     <string name="settings_resonance_link_problem">Voer een volledige koppelingslink in uit Instellingen → Koppelen of opencode pair --remote.</string>
     <string name="settings_resonance_title">Koppelen met je computer</string>
-    <string name="settings_resonance_mode_label">Waar OpenCode draait</string>
+    <string name="settings_resonance_mode_label">Waar OpenRho draait</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Open **OpenCode** op je computer</string>
+    <string name="settings_resonance_desktop_step_open">Open **OpenRho** op je computer</string>
     <string name="settings_resonance_desktop_step_settings">Ga naar **Instellingen → Koppelen**</string>
     <string name="settings_resonance_desktop_step_pair">Klik op **Apparaat koppelen**</string>
     <string name="settings_resonance_cli_step_run">Voer uit in je terminal</string>

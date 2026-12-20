@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Leikepöytä on tyhjä</string>
     <string name="settings_resonance_link_problem">Anna koko pariliitoslinkki kohdasta Asetukset → Pariliitos tai komennolla opencode pair --remote.</string>
     <string name="settings_resonance_title">Muodosta laitepari tietokoneen kanssa</string>
-    <string name="settings_resonance_mode_label">Missä OpenCode on käynnissä</string>
+    <string name="settings_resonance_mode_label">Missä OpenRho on käynnissä</string>
     <string name="settings_resonance_mode_desktop">Työpöytä</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Avaa **OpenCode** tietokoneellasi</string>
+    <string name="settings_resonance_desktop_step_open">Avaa **OpenRho** tietokoneellasi</string>
     <string name="settings_resonance_desktop_step_settings">Siirry kohtaan **Asetukset → Pariliitos**</string>
     <string name="settings_resonance_desktop_step_pair">Klikkaa **Muodosta laitepari**</string>
     <string name="settings_resonance_cli_step_run">Suorita terminaalissa</string>

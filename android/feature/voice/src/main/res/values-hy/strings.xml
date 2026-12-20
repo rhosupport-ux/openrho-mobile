@@ -111,7 +111,7 @@
     <string name="voice_key_source_server_row_title">Բանալի՝ ձեր սերվերում</string>
     <string name="voice_key_source_phone_footer">Զանգերն օգտագործում են ձեր OpenAI կամ xAI բանալին։</string>
     <string name="voice_key_source_server_footer">Զանգերն օգտագործում են ձեր սերվերի %1$s բանալին։</string>
-    <string name="voice_key_source_opencode_footer">Զանգերի վճարը գանձվում է ձեր OpenCode Console աշխատանքային տարածքից։</string>
+    <string name="voice_key_source_opencode_footer">Զանգերի վճարը գանձվում է ձեր OpenRho Console աշխատանքային տարածքից։</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Կարգավորել այս հեռախոսում</string>

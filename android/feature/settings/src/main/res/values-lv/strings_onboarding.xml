@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Starpliktuve ir tukša</string>
     <string name="settings_resonance_link_problem">Ievadi pilnu saiti savienošanai pārī no Iestatījumi → Savienošana pārī vai opencode pair --remote.</string>
     <string name="settings_resonance_title">Savienot pārī ar savu datoru</string>
-    <string name="settings_resonance_mode_label">Kur darbojas OpenCode</string>
+    <string name="settings_resonance_mode_label">Kur darbojas OpenRho</string>
     <string name="settings_resonance_mode_desktop">Datora lietotne</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Atver **OpenCode** savā datorā</string>
+    <string name="settings_resonance_desktop_step_open">Atver **OpenRho** savā datorā</string>
     <string name="settings_resonance_desktop_step_settings">Dodies uz **Iestatījumi → Savienošana pārī**</string>
     <string name="settings_resonance_desktop_step_pair">Noklikšķini uz **Savienot ierīci pārī**</string>
     <string name="settings_resonance_cli_step_run">Palaid savā terminālī</string>

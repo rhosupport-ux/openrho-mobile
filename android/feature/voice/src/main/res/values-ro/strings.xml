@@ -113,7 +113,7 @@
     <string name="voice_key_source_server_row_title">Cheie pe serverul tău</string>
     <string name="voice_key_source_phone_footer">Apelurile folosesc cheia ta OpenAI sau xAI.</string>
     <string name="voice_key_source_server_footer">Apelurile folosesc cheia %1$s de pe serverul tău.</string>
-    <string name="voice_key_source_opencode_footer">Apelurile sunt facturate în spațiul tău de lucru OpenCode Console.</string>
+    <string name="voice_key_source_opencode_footer">Apelurile sunt facturate în spațiul tău de lucru OpenRho Console.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Configurează pe acest telefon</string>

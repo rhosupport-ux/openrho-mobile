@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">A vágólap üres</string>
     <string name="settings_resonance_link_problem">Adjon meg egy teljes párosítási linket a Beállítások → Párosítás menüből vagy az opencode pair --remote segítségével.</string>
     <string name="settings_resonance_title">Párosítás a számítógéppel</string>
-    <string name="settings_resonance_mode_label">Hol fut az OpenCode</string>
+    <string name="settings_resonance_mode_label">Hol fut az OpenRho</string>
     <string name="settings_resonance_mode_desktop">Asztali</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Nyissa meg az **OpenCode**-ot a számítógépén</string>
+    <string name="settings_resonance_desktop_step_open">Nyissa meg az **OpenRho**-ot a számítógépén</string>
     <string name="settings_resonance_desktop_step_settings">Lépjen a **Beállítások → Párosítás** menübe</string>
     <string name="settings_resonance_desktop_step_pair">Kattintson az **Eszköz párosítása** gombra</string>
     <string name="settings_resonance_cli_step_run">Futtassa a terminálban</string>

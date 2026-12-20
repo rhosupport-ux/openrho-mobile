@@ -115,7 +115,7 @@
     <string name="voice_key_source_server_row_title">Raktas jūsų serveryje</string>
     <string name="voice_key_source_phone_footer">Skambučiams naudojamas jūsų OpenAI arba xAI raktas.</string>
     <string name="voice_key_source_server_footer">Skambučiams naudojamas jūsų serverio %1$s raktas.</string>
-    <string name="voice_key_source_opencode_footer">Skambučių mokesčiai priskiriami jūsų OpenCode Console darbo sričiai.</string>
+    <string name="voice_key_source_opencode_footer">Skambučių mokesčiai priskiriami jūsų OpenRho Console darbo sričiai.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Nustatyti šiame telefone</string>
