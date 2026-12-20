@@ -61,7 +61,7 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d सेकेन्डमा पुन: प्रयास गर्दै</string>
     <string name="server_run_retry_now">%1$s · पुन: प्रयास गर्दै</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho सर्भरमा जडान गर्न सकिएन</string>
     <string name="server_error_folder_gone">फोल्डर अब छैन</string>
     <string name="server_error_uploads_unsupported">यो सर्भरले फाइल संलग्नकहरू समर्थन गर्दैन। कम्प्युटरमा OpenRho अपडेट गर्नुहोस्।</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">शीर्षक नभएको सत्र</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">शेल</string>
     <string name="server_tool_shell_killed">शेल बन्द गरियो</string>
     <string name="server_tool_shell_exit_code">आदेश %1$d कोडसहित समाप्त भयो</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">पत्ता लागेको ठेगाना (असफल भएपछि खोजिएको): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">यो टेलनेट नामबाट पत्ता लागेको ठेगाना Tailscale को दायराबाहिर छ, त्यसैले Tailscale DNS प्रयोगमा नहुन सक्छ। Tailscale एपमा Tailscale DNS सेटिङहरू प्रयोग गर्ने विकल्प खोल्नुहोस् र निजी DNS वा DNS बदल्ने कुनै पनि VPN प्रोफाइल बन्द गर्नुहोस्।</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">स्थानीय नेटवर्क</string>
     <string name="server_connection_route_loopback">लुपब्याक</string>
     <string name="server_connection_route_internet">इन्टरनेट</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">वेब ठेगाना होइन</string>
     <string name="server_pairing_origin_bad_scheme">http:// वा https:// बाट सुरु हुँदैन</string>
     <string name="server_pairing_origin_no_host">होस्ट नाम छैन</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">पोर्ट 1–65535 को दायराबाहिर छ</string>
     <string name="server_pairing_origin_path">पाथ छ, तर सर्भर ठेगानाको रूटमा हुनुपर्छ</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">सर्भर</string>
     <string name="server_friendly_name_numbered">सर्भर %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">सन्देश पठाएपछि जडान टुट्यो, त्यसैले सन्देश पुगिसकेको हुन सक्छ।</string>
 
     <!-- LiveCatalog.kt -->
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">उपकरण असफल भयो</string>
     <string name="server_error_list_folder">सर्भरले यो फोल्डरको सूची देखाउन सकेन</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">परियोजनाहरू र सत्रहरू लोड गर्न सकिएन</string>
     <string name="server_error_load_session_family">सम्बन्धित सत्रहरूको समूह लोड गर्न सकिएन</string>
     <string name="server_error_load_session_ancestry">सक्रिय सत्रका पूर्ववर्ती सत्रहरू लोड गर्न सकिएन</string>

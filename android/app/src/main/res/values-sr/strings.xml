@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Није могуће додати дељене ставке</string>
     <string name="app_alert_open_session_failed_title">Није могуће отворити сесију</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Повезано са %1$s</string>
+    <string name="app_account_your_servers">Ваши сервери</string>
+    <string name="app_account_sign_in_hint">Пријавите се на RHOBEAR да бисте са било ког места приступили серверима на свом налогу, без адресе и лозинке.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Пошаљи ми везу за пријаву е-поштом</string>
+    <string name="app_account_email_label">Е-пошта</string>
+    <string name="app_account_email_send">Пошаљи везу</string>
+    <string name="app_account_email_sent">Послали смо везу за пријаву на %1$s. Отворите је на овом телефону.</string>
+    <string name="app_account_signed_in_as">Пријављени сте као %1$s</string>
+    <string name="app_account_sign_out">Одјава</string>
+    <string name="app_account_no_servers">Још нема сервера на вашем налогу. Отворите OpenRho десктоп на вашем серверу и пријавите се тамо са истим налогом.</string>
+    <string name="app_account_server_online">На мрежи</string>
+    <string name="app_account_server_offline">Ван мреже</string>
+    <string name="app_account_no_browser">На овом телефону нема прегледача за пријаву. Инсталирајте или укључите прегледач, па покушајте поново.</string>
+    <string name="app_account_other_sign_in">Та веза за пријаву покренута је на другом телефону или у ранијем покушају. Започните поново овде.</string>
+    <string name="app_account_offline">Не може да се повеже са RHOBEAR. Проверите везу и покушајте поново.</string>
+    <string name="app_account_signed_out">Ваша пријава на RHOBEAR је завршена. Поново се пријавите да видите своје сервере.</string>
+    <string name="app_account_expired">Пријава је трајала предуго и истекла је. Покушајте поново.</string>
+    <string name="app_account_failed">Пријава није завршена (%1$s). Покушајте поново.</string>
     <string name="app_pairing_invalid_code">То није OpenRho код за упаривање. Покрените opencode pair --remote на рачунару, па скенирајте QR код или налепите исписану везу.</string>
     <string name="app_pairing_unusable_address">Није могуће користити „%1$s“ из овог кода за упаривање јер %2$s.</string>
     <string name="app_pairing_loopback">Тај сервер прихвата везе само преко localhost, па му овај уређај (%1$s) не може приступити. Уместо тога, покрените opencode pair --remote на рачунару за приступ са било које мреже.</string>

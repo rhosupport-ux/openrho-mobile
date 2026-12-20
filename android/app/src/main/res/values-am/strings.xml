@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">የተጋሩ ነገሮችን ማከል አልተቻለም</string>
     <string name="app_alert_open_session_failed_title">ክፍለ ጊዜውን መክፈት አልተቻለም</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ከ%1$s ጋር ተገናኝቷል</string>
+    <string name="app_account_your_servers">የእርስዎ አገልጋዮች</string>
+    <string name="app_account_sign_in_hint">በRHOBEAR ይግቡ፤ የመለያዎን አገልጋዮች ከማንኛውም ቦታ ማግኘት ይችላሉ፤ አድራሻ ወይም የይለፍ ቃል አያስፈልግም።</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">የመግባት አገናኝ በኢሜይል ይላኩልኝ</string>
+    <string name="app_account_email_label">ኢሜይል</string>
+    <string name="app_account_email_send">አገናኙን ላክ</string>
+    <string name="app_account_email_sent">የመግባት አገናኝ ወደ %1$s ተልኳል። በዚህ ስልክ ላይ ይክፈቱ።</string>
+    <string name="app_account_signed_in_as">እንደ %1$s ገብተዋል</string>
+    <string name="app_account_sign_out">መውጣት</string>
+    <string name="app_account_no_servers">በመለያዎ ላይ ገና አገልጋዮች የሉም። OpenRho ዴስክቶፕን በአገልጋይዎ ላይ ክፈቱ፣ እዚያ በተመሳሳይ መለያ ይግቡ።</string>
+    <string name="app_account_server_online">በመስመር ላይ</string>
+    <string name="app_account_server_offline">ከመስመር ውጭ</string>
+    <string name="app_account_no_browser">በዚህ ስልክ ላይ ለመግባት አሳሽ የለም። አሳሽ ይጫኑ ወይም ያንቁ፤ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="app_account_other_sign_in">ያ የመግባት አገናኝ በሌላ ስልክ ወይም በቀደመ ሙከራ ተጀምሯል። እዚህ እንደገና ይጀምሩ።</string>
+    <string name="app_account_offline">RHOBEARን ማግኘት አልተቻለም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+    <string name="app_account_signed_out">የRHOBEAR መግባትዎ ተጠናቋል። አገልጋዮችዎን ለማየት እንደገና ይግቡ።</string>
+    <string name="app_account_expired">ያ መግባት ቆይቶ ጊዜው አልፏል። እንደገና ይሞክሩ።</string>
+    <string name="app_account_failed">መግባት አልተጠናቀቀም (%1$s)። እንደገና ይሞክሩ።</string>
     <string name="app_pairing_invalid_code">ይህ የOpenRho ማጣመሪያ ኮድ አይደለም። በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፣ ከዚያ የQR ኮዱን ይቃኙ ወይም የሚያሳየውን አገናኝ ይለጥፉ።</string>
     <string name="app_pairing_unusable_address">ከዚህ የማጣመሪያ ኮድ “%1$s”ን መጠቀም አልተቻለም፦ %2$s።</string>
     <string name="app_pairing_loopback">ይህ አገልጋይ በlocalhost ብቻ ስለሚያዳምጥ፣ ይህ %1$s ሊደርስበት አይችልም። በምትኩ በኮምፒውተርዎ ላይ opencode pair --remote ያሂዱ፤ ይህ ከማንኛውም አውታረ መረብ ይሠራል።</string>

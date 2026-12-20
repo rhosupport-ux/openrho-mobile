@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">ზარები საუბრის დასრულებას გაცლიან</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">ხმოვანი აგენტი საუბარში აღარ გაწყვეტინებთ: სიახლეების სათქმელად თქვენს დასრულებას ელოდება, ხოლო თუ საუბარს დაიწყებთ, ჩერდება.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">ხმოვან ზარებს საკუთარი ხმები აქვთ</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">ხმოვან ზარებს საკუთარი ხმები აქვთ</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">ზარი იწყება რბილი ჩასუნთქვითა და დაკავშირების მშვიდი ჟღერადობით, დაკავშირებისას გაისმის ზარი, აგენტის ძიებას, გახსნასა და გაშვებას ნაზი წკაპუნი ახლავს, დასრულებას კი — ამოსუნთქვა. სხვა ნაკრები აირჩიეთ აქ: პარამეტრები › ხმა › ზარის ხმები.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">ხმოვანი სფერო ახლა Rho-ა</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">ზარის სფერო Rho-ა: ფენოვანი მინის მემბრანები პლაზმურ ბადურის ზემოთ, მოცურავე სინათლეებით, რომლებიც ზარს მიჰყვებიან — დაკავშირებისას, მოსმენისას, მუშაობისას, საუბრისას და მოცდენისას თქვენზე. ეს ერთადერთი სფეროს სტილია, ამიტომ ძველი სტილები და სფეროს პარამეტრები აღარ არსებობს.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">ხმოვანი სფერო ახლა Rho-ა</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">ზარის სფერო Rho-ა: ფენოვანი მინის მემბრანები პლაზმურ ბადურის ზემოთ, მოცურავე სინათლეებით, რომლებიც ზარს მიჰყვებიან — დაკავშირებისას, მოსმენისას, მუშაობისას, საუბრისას და მოცდენისას თქვენზე. ეს ერთადერთი სფეროს სტილია, ამიტომ ძველი სტილები და სფეროს პარამეტრები აღარ არსებობს.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">სესიები საქაღალდის გარეშეც რჩება</string>

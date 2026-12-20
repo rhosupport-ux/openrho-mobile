@@ -73,7 +73,7 @@
     <string name="server_run_retry_in_seconds">%1$s · ponawianie za %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponawianie</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nie udało się połączyć z serwerem OpenRho</string>
     <string name="server_error_folder_gone">Folder już nie istnieje</string>
     <string name="server_error_uploads_unsupported">Ten serwer nie obsługuje załączników. Zaktualizuj OpenRho na komputerze.</string>
@@ -85,7 +85,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesja bez tytułu</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Terminal</string>
     <string name="server_tool_shell_killed">Terminal został zatrzymany</string>
     <string name="server_tool_shell_exit_code">Polecenie zakończyło się z kodem %1$d</string>
@@ -97,12 +97,12 @@
     <string name="server_connection_resolved_address">Ustalony adres (sprawdzony po błędzie): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ta nazwa w sieci Tailscale wskazuje adres spoza zakresu Tailscale, więc DNS Tailscale może nie być używany. W aplikacji Tailscale włącz używanie ustawień DNS Tailscale i wyłącz prywatny DNS oraz profile VPN zmieniające DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Sieć lokalna</string>
     <string name="server_connection_route_loopback">Pętla zwrotna</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nie jest adresem internetowym</string>
     <string name="server_pairing_origin_bad_scheme">nie zaczyna się od http:// ani https://</string>
     <string name="server_pairing_origin_no_host">nie zawiera nazwy hosta</string>
@@ -111,11 +111,11 @@
     <string name="server_pairing_origin_port">zawiera port spoza zakresu 1–65535</string>
     <string name="server_pairing_origin_path">zawiera ścieżkę, a serwer musi być dostępny pod adresem bez ścieżki</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Serwer</string>
     <string name="server_friendly_name_numbered">Serwer %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Połączenie zerwano po wysłaniu wiadomości, więc mogła dotrzeć.</string>
 
     <!-- LiveCatalog.kt -->
@@ -139,7 +139,7 @@
     <string name="server_tool_failed">Błąd narzędzia</string>
     <string name="server_error_list_folder">Serwer nie mógł wyświetlić zawartości tego folderu</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nie udało się wczytać projektów i sesji</string>
     <string name="server_error_load_session_family">Nie udało się wczytać powiązanych sesji</string>
     <string name="server_error_load_session_ancestry">Nie udało się wczytać sesji nadrzędnych aktywnej sesji</string>

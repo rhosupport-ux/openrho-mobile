@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">無法新增分享的項目</string>
     <string name="app_alert_open_session_failed_title">無法開啟工作階段</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已連線至 %1$s</string>
+    <string name="app_account_your_servers">你的伺服器</string>
+    <string name="app_account_sign_in_hint">登入 RHOBEAR，即可從任何地方連上你帳戶裡的伺服器，不需要位址或密碼。</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">改以電子郵件傳送登入連結</string>
+    <string name="app_account_email_label">電子郵件</string>
+    <string name="app_account_email_send">傳送連結</string>
+    <string name="app_account_email_sent">已將登入連結傳送至 %1$s。請在這台手機上開啟。</string>
+    <string name="app_account_signed_in_as">已以 %1$s 登入</string>
+    <string name="app_account_sign_out">登出</string>
+    <string name="app_account_no_servers">你的帳戶還沒有伺服器。請在伺服器上開啟 OpenRho 桌面版，並用同一個帳戶登入。</string>
+    <string name="app_account_server_online">線上</string>
+    <string name="app_account_server_offline">離線</string>
+    <string name="app_account_no_browser">這台手機上沒有可用來登入的瀏覽器。請安裝或啟用瀏覽器後再試一次。</string>
+    <string name="app_account_other_sign_in">這個登入連結來自其他手機或稍早的嘗試。請在這裡重新開始。</string>
+    <string name="app_account_offline">無法連上 RHOBEAR。請檢查你的連線後再試一次。</string>
+    <string name="app_account_signed_out">你的 RHOBEAR 登入已結束。請重新登入以查看你的伺服器。</string>
+    <string name="app_account_expired">這次登入耗時過久，已經失效。請再試一次。</string>
+    <string name="app_account_failed">登入未完成（%1$s）。請再試一次。</string>
     <string name="app_pairing_invalid_code">這不是 OpenRho 配對碼。請在電腦上執行 opencode pair --remote，再掃描產生的 QR 碼或貼上輸出的連結。</string>
     <string name="app_pairing_unusable_address">無法使用此配對碼中的「%1$s」：該位址%2$s。</string>
     <string name="app_pairing_loopback">該伺服器只監聽 localhost，因此這台 %1$s 無法連線。請改在電腦上執行 opencode pair --remote，即可從任何網路連線。</string>

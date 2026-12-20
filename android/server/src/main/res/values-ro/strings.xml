@@ -67,7 +67,7 @@
     <string name="server_run_retry_in_seconds">%1$s · se reîncearcă în %2$d s</string>
     <string name="server_run_retry_now">%1$s · se reîncearcă</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nu s-a putut contacta serverul OpenRho</string>
     <string name="server_error_folder_gone">Folderul nu mai există</string>
     <string name="server_error_uploads_unsupported">Acest server nu acceptă atașamente. Actualizează OpenRho pe computer.</string>
@@ -79,7 +79,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Sesiune fără titlu</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell-ul a fost oprit forțat</string>
     <string name="server_tool_shell_exit_code">Comanda s-a încheiat cu codul %1$d</string>
@@ -91,12 +91,12 @@
     <string name="server_connection_resolved_address">Adresă rezolvată (căutare după eșec): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Acest nume tailnet a fost rezolvat la o adresă din afara intervalului Tailscale, deci este posibil ca DNS-ul Tailscale să nu fie folosit. În aplicația Tailscale, activează Folosește setările DNS Tailscale și dezactivează DNS privat sau orice profil VPN care modifică DNS-ul.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Rețea locală</string>
     <string name="server_connection_route_loopback">Loopback</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nu este o adresă web</string>
     <string name="server_pairing_origin_bad_scheme">nu începe cu http:// sau https://</string>
     <string name="server_pairing_origin_no_host">nu are un nume de gazdă</string>
@@ -105,11 +105,11 @@
     <string name="server_pairing_origin_port">are un port în afara intervalului 1–65535</string>
     <string name="server_pairing_origin_path">conține o cale, iar serverul trebuie să fie la rădăcina adresei</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Conexiunea s-a întrerupt după trimiterea mesajului, deci este posibil ca acesta să fi ajuns.</string>
 
     <!-- LiveCatalog.kt -->
@@ -133,7 +133,7 @@
     <string name="server_tool_failed">Instrumentul a eșuat</string>
     <string name="server_error_list_folder">Serverul nu a putut lista conținutul acestui folder</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nu s-au putut încărca proiectele și sesiunile</string>
     <string name="server_error_load_session_family">Nu s-a putut încărca familia de sesiuni</string>
     <string name="server_error_load_session_ancestry">Nu s-au putut încărca sesiunile părinte ale sesiunii active</string>

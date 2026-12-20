@@ -33,6 +33,16 @@ class RhobearAccountTests {
     private val account = RhobearAccount(token = "rho_session_1", email = "me@example.com", signedInWith = "apple")
 
     @Test
+    fun theSheetOffersOnlyWhatTheCloudHasSwitchedOn() = runTest {
+        withFixture(WireFixture { Reply.Json(200, """{"enabled":true,"methods":["google","email","github","apple"]}""") }) { client ->
+            assertEquals(listOf("google", "email", "github", "apple"), client.options())
+        }
+        withFixture(WireFixture { Reply.Json(200, """{"enabled":false,"methods":["google"]}""") }) { client ->
+            assertEquals(emptyList<String>(), client.options())
+        }
+    }
+
+    @Test
     fun startAsksForOpenRhosOwnReturn() = runTest {
         val fixture = WireFixture { Reply.Json(200, """{"handoff":"rho_app_hand_openrho.h1","secret":"rho_app_secret_s1","method":"apple","url":"https://auth.example/auth/apple/start?x=1"}""") }
         withFixture(fixture) { client ->
@@ -104,6 +114,15 @@ class RhobearAccountTests {
             val request = fixture.requests.single()
             assertEquals("GET /v1/machines", request.route)
             assertEquals("Bearer rho_session_1", request.header("Authorization"))
+        }
+    }
+
+    @Test
+    fun anAnswerInAShapeWeDontKnowIsMalformed() = runTest {
+        for (body in listOf("""{"machines":"bad"}""", """{"machines":[{"name":"no id"}]}""", """{}""", """not json""")) {
+            withFixture(WireFixture { Reply.Json(200, body) }) { client ->
+                assertEquals(body, "malformed_answer", expectError { client.machines(account) }.code)
+            }
         }
     }
 

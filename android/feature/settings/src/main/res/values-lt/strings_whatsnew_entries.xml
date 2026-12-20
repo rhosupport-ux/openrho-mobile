@@ -703,14 +703,14 @@
     <!-- 2026-10-30-01-voice-waits-for-you -->
     <string name="settings_whatsnew_entry_voice_waits_for_you_title">Skambučiai palaukia, kol baigsite</string>
     <string name="settings_whatsnew_entry_voice_waits_for_you_summary">Balso agentas jūsų nebepertraukia: naujienas praneša tik jums baigus kalbėti, o prabilus jums – nutyla.</string>
-    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Balso skambučiai turi savo garsus</string>
 
     <!-- 2026-10-30-02-wisp-call-sounds -->
+    <string name="settings_whatsnew_entry_wisp_call_sounds_title">Balso skambučiai turi savo garsus</string>
     <string name="settings_whatsnew_entry_wisp_call_sounds_summary">Skambučiai prasideda švelniu įkvėpimu ir tyliu jungimosi šnaresiu, prisijungus suskamba, agentui ieškant, atidarant ar vykdant veiksmus tyliai tiksi, o baigiantis atsidūsta. Kitą rinkinį pasirinkite Nustatymuose › Balsas › Skambučių garsai.</string>
-    <string name="settings_whatsnew_entry_wisp_orb_title">Balso rutulys dabar yra Rho</string>
-    <string name="settings_whatsnew_entry_wisp_orb_summary">Skambučio rutulys yra Rho: sluoksniuotos stiklo membranos virš plazminės rainelės, su plaukiojančiomis šviesomis, kurios seka skambutį — prisijungiant, klausant, dirbant, kalbant ir laukiant jūsų. Tai vienintelis rutulio stilius, taigi seni stiliai ir rutulio nustatymai pašalinti.</string>
 
     <!-- 2026-10-30-03-wisp-orb -->
+    <string name="settings_whatsnew_entry_wisp_orb_title">Balso rutulys dabar yra Rho</string>
+    <string name="settings_whatsnew_entry_wisp_orb_summary">Skambučio rutulys yra Rho: sluoksniuotos stiklo membranos virš plazminės rainelės, su plaukiojančiomis šviesomis, kurios seka skambutį — prisijungiant, klausant, dirbant, kalbant ir laukiant jūsų. Tai vienintelis rutulio stilius, taigi seni stiliai ir rutulio nustatymai pašalinti.</string>
 
     <!-- 2026-10-31-02-move-session-folder-gone -->
     <string name="settings_whatsnew_entry_move_session_folder_gone_title">Seansai išlieka ir be aplanko</string>

@@ -1,5 +1,6 @@
 package ai.opencode.server.rhobear
 
+import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
@@ -63,6 +64,13 @@ class RhobearAccountClient(
         data class Failed(val reason: String) : Callback
     }
 
+    /** `GET /v1/auth/rhobear/options`: the ways in the cloud offers right now, none until RHOBEAR sign-in is switched on. */
+    suspend fun options(): List<String> {
+        val answer = call(Request.Builder().url(url("v1/auth/rhobear/options")).get().build())
+        val options = decode { json.decodeFromJsonElement(Options.serializer(), answer) }
+        return if (options.enabled) options.methods else emptyList()
+    }
+
     /** `POST /v1/auth/rhobear/start`: [method] is apple, google, github or email (then [email] gets the link). */
     suspend fun start(method: String, email: String? = null): Started {
         val body = buildJsonObject {
@@ -88,14 +96,13 @@ class RhobearAccountClient(
     /** `GET /v1/machines`: the account's computers, with whether each is dialled in right now. */
     suspend fun machines(account: RhobearAccount): List<RhobearMachine> {
         val answer = call(signed(account, url("v1/machines")).get().build())
-        val list = answer["machines"] ?: throw malformed()
-        return json.decodeFromJsonElement(MachineList.serializer(), buildJsonObject { put("machines", list) }).machines
+        return decode { json.decodeFromJsonElement(MachineList.serializer(), answer).machines }
     }
 
     /** Ends this phone's session only (`DELETE /v1/auth/devices/<current>`); the account's other sign-ins stay. */
     suspend fun signOut(account: RhobearAccount) {
         val devices = call(signed(account, url("v1/auth/devices")).get().build())
-        val current = json.decodeFromJsonElement(DeviceList.serializer(), devices).devices.firstOrNull { it.current } ?: return
+        val current = decode { json.decodeFromJsonElement(DeviceList.serializer(), devices) }.devices.firstOrNull { it.current } ?: return
         call(signed(account, url("v1/auth/devices", current.id)).delete().build())
     }
 
@@ -131,13 +138,21 @@ class RhobearAccountClient(
 
     private fun malformed() = RhobearAccountError("malformed_answer", 200)
 
+    /** A 2xx answer in a shape we don't know is malformed, never the parser's own exception. */
+    private inline fun <T> decode(block: () -> T): T =
+        try { block() } catch (error: IllegalArgumentException) { throw RhobearAccountError("malformed_answer", 200, error) }
+
+    @Serializable private data class Options(val enabled: Boolean = false, val methods: List<String> = emptyList())
+
     @Serializable private data class MachineList(val machines: List<RhobearMachine>)
 
     @Serializable private data class Device(val id: String, val current: Boolean = false)
 
     @Serializable private data class DeviceList(val devices: List<Device> = emptyList())
 
-    companion object {
+    companion object Key : DependencyKey<RhobearAccountClient> {
+        override val liveValue: RhobearAccountClient by lazy { RhobearAccountClient() }
+
         /** RHOBEAR's cloud; a debug build or a test may point elsewhere. */
         const val DEFAULT_BASE_URL = "https://api.rhobear.ai"
 

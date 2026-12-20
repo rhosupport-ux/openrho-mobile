@@ -61,7 +61,7 @@
     <string name="server_run_retry_in_seconds">%1$s · reynir aftur eftir %2$d s</string>
     <string name="server_run_retry_now">%1$s · reynir aftur</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Ekki tókst að ná sambandi við OpenRho-netþjóninn</string>
     <string name="server_error_folder_gone">Mappan er ekki lengur til</string>
     <string name="server_error_uploads_unsupported">Þessi netþjónn styður ekki skráaviðhengi. Uppfærðu OpenRho á tölvunni þinni.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Ónefnd seta</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Skel</string>
     <string name="server_tool_shell_killed">Skelinni var lokað</string>
     <string name="server_tool_shell_exit_code">Skipun lauk með kóðanum %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Vistfang úr uppflettingu eftir bilun: %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Þetta tailnet-heiti gaf vistfang utan vistfangasviðs Tailscale, svo hugsanlega er Tailscale DNS ekki í notkun. Kveiktu á „Use Tailscale DNS settings“ í Tailscale-forritinu og slökktu á einka-DNS eða VPN-sniðum sem breyta DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Staðarnet</string>
     <string name="server_connection_route_loopback">Baklykkja</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">er ekki veffang</string>
     <string name="server_pairing_origin_bad_scheme">byrjar ekki á http:// eða https://</string>
     <string name="server_pairing_origin_no_host">vantar vélarheiti</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">er með gátt utan bilsins 1–65535</string>
     <string name="server_pairing_origin_path">inniheldur slóð, en netþjónninn verður að vera á rót vistfangsins</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Netþjónn</string>
     <string name="server_friendly_name_numbered">Netþjónn %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Tengingin rofnaði eftir að skilaboðin voru send, svo þau gætu hafa borist.</string>
 
     <!-- LiveCatalog.kt -->
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Verkfæri mistókst</string>
     <string name="server_error_list_folder">Netþjónninn gat ekki birt innihald möppunnar</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Ekki tókst að hlaða verkefnum og setum</string>
     <string name="server_error_load_session_family">Ekki tókst að hlaða tengdum setum</string>
     <string name="server_error_load_session_ancestry">Ekki tókst að hlaða upprunakeðju virku setunnar</string>

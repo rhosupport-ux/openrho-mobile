@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Tidak dapat menambah item dikongsi</string>
     <string name="app_alert_open_session_failed_title">Tidak dapat membuka sesi</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Disambungkan ke %1$s</string>
+    <string name="app_account_your_servers">Pelayan anda</string>
+    <string name="app_account_sign_in_hint">Log masuk ke RHOBEAR untuk mencapai pelayan dalam akaun anda dari mana-mana sahaja, tanpa alamat atau kata laluan.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">E-melkan pautan log masuk kepada saya</string>
+    <string name="app_account_email_label">E-mel</string>
+    <string name="app_account_email_send">Hantar pautan</string>
+    <string name="app_account_email_sent">Kami menghantar pautan log masuk ke %1$s. Buka pada telefon ini.</string>
+    <string name="app_account_signed_in_as">Log masuk sebagai %1$s</string>
+    <string name="app_account_sign_out">Log keluar</string>
+    <string name="app_account_no_servers">Belum ada pelayan dalam akaun anda. Buka OpenRho desktop pada pelayan anda dan log masuk di sana dengan akaun yang sama.</string>
+    <string name="app_account_server_online">Dalam talian</string>
+    <string name="app_account_server_offline">Luar talian</string>
+    <string name="app_account_no_browser">Tiada pelayar pada telefon ini untuk log masuk. Pasang atau dayakan pelayar, kemudian cuba lagi.</string>
+    <string name="app_account_other_sign_in">Pautan log masuk itu dimulakan pada telefon lain atau percubaan sebelum ini. Mulakan semula di sini.</string>
+    <string name="app_account_offline">Tidak dapat menghubungi RHOBEAR. Semak sambungan anda dan cuba lagi.</string>
+    <string name="app_account_signed_out">Log masuk RHOBEAR anda telah tamat. Log masuk semula untuk melihat pelayan anda.</string>
+    <string name="app_account_expired">Log masuk itu mengambil masa terlalu lama dan telah luput. Cuba lagi.</string>
+    <string name="app_account_failed">Log masuk tidak selesai (%1$s). Cuba lagi.</string>
     <string name="app_pairing_invalid_code">Itu bukan kod pemasangan OpenRho. Jalankan opencode pair --remote pada komputer anda, kemudian imbas kod QR atau tampal pautan yang dipaparkan.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” daripada kod pemasangan ini: ia %2$s.</string>
     <string name="app_pairing_loopback">Pelayan itu hanya menerima sambungan di localhost, jadi %1$s ini tidak dapat mengaksesnya. Jalankan opencode pair --remote pada komputer anda supaya boleh disambungkan dari mana-mana rangkaian.</string>

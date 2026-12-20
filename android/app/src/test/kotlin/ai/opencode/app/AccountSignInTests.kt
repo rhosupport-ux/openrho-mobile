@@ -1,0 +1,207 @@
+package ai.opencode.app
+
+import ai.opencode.core.sharing.shared
+import android.app.Application
+import android.content.Intent
+import android.net.Uri
+import ai.opencode.core.strings.localized
+import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.media.OpenURLClient
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccount
+import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.rhobear.RhobearMachine
+import ai.opencode.server.testing.WireFixture
+import ai.opencode.server.testing.WireFixture.Reply
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+/** "Sign in with RHOBEAR" and "Your servers" (AppFeatureAccount.kt) against a fake cloud, on real time: the fake answers over a real socket. */
+class AccountSignInTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    private val shared = AppTestShared()
+    private val opened = Locked<List<String>>(emptyList())
+    private val machinesJson = """{"machines":[{"id":"m1","name":"Studio","os":"linux","online":true},{"id":"m2","name":"Laptop","online":false}]}"""
+    private val cloud = WireFixture { request ->
+        when (request.route) {
+            "POST /v1/auth/rhobear/start" -> Reply.Json(200, """{"handoff":"rho_app_hand_openrho.h1","secret":"rho_app_secret_s1","method":"apple","url":"https://auth.example/apple"}""")
+            "POST /v1/auth/rhobear/finish" -> Reply.Json(200, """{"accessToken":"rho_session_1","accountId":"acc_1","signedInWith":"apple","email":"me@example.com"}""")
+            "GET /v1/machines" -> Reply.Json(200, machinesJson)
+            "GET /v1/auth/devices" -> Reply.Json(200, """{"devices":[{"id":"dev_mine","current":true}]}""")
+            else -> Reply.Json(200, """{"ok":true}""")
+        }
+    }
+
+    @After fun closeCloud() = cloud.close()
+
+    private fun store(state: AppFeature.State, effects: kotlinx.coroutines.CoroutineScope) = shared.appStore(state, effects) {
+        this[RhobearAccountClient] = RhobearAccountClient(baseURL = cloud.url)
+        this[OpenURLClient] = OpenURLClient(open = { error("only the in-app browser signs in") }, openInBrowser = { url -> opened.update { it + url }; true })
+    }.apply { exhaustive = false }
+
+    private fun account(action: AccountAction) = AppFeature.Action.Account(action)
+    private val savedAccount get() = shared.run { shared(ServerSharedKeys.rhobearAccount).value }
+
+    @Test
+    fun signingInOpensTheBrowserFinishesOnTheWayBackAndListsYourServers() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(shared.appState(), effects)
+        store.send(account(AccountAction.SignInTapped("apple")))
+        store.receiveCase<AppFeature.Action.Account>()
+        store.receiveCase<AppFeature.Action.Account>()
+        assertEquals(listOf("https://auth.example/apple"), opened.value)
+        assertEquals("apple", store.state.account.pending?.method)
+        assertFalse("the secret never shows in a log line", store.state.account.pending.toString().contains("rho_app_secret"))
+
+        store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=rho_app_code_c1")))
+        store.receiveCase<AppFeature.Action.Account>() // finished
+        store.receiveCase<AppFeature.Action.Account>() // machines requested
+        store.receiveCase<AppFeature.Action.Account>() // machines loaded
+        assertEquals(RhobearAccount("rho_session_1", "me@example.com", "apple"), savedAccount)
+        val finish = cloud.requests.single { it.route == "POST /v1/auth/rhobear/finish" }.json()
+        assertEquals("the start's secret proves this phone started it", "rho_app_secret_s1", finish["secret"]?.jsonPrimitive?.content)
+        assertEquals(listOf("Studio" to true, "Laptop" to false), store.state.account.machines?.map { it.name to it.online })
+        assertNull(store.state.account.pending)
+        assertNull(store.state.account.error)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun theSheetShowsOnlyWhatTheCloudOffersAndNothingOffline() = runBlocking {
+        val offering = WireFixture { Reply.Json(200, """{"enabled":true,"methods":["google","email"]}""") }
+        try {
+            val effects = detachedScope(coroutineContext)
+            val store = shared.appStore(shared.appState(), effects) {
+                this[RhobearAccountClient] = RhobearAccountClient(baseURL = offering.url)
+            }.apply { exhaustive = false }
+            store.send(account(AccountAction.OptionsRequested))
+            store.receiveCase<AppFeature.Action.Account>()
+            assertEquals(listOf("google", "email"), store.state.account.methods)
+            store.send(account(AccountAction.OptionsLoaded(Result.failure(java.io.IOException("offline")))))
+            assertEquals(emptyList<String>(), store.state.account.methods)
+            effects.skipInFlightEffects()
+        } finally {
+            offering.close()
+        }
+    }
+
+    @Test
+    fun aLinkThisPhoneDidntStartCantFinish() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(shared.appState(), effects)
+        store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=someone_else&code=c")))
+        assertEquals(store.withDependencies { localized(R.string.app_account_other_sign_in) }, store.state.account.error)
+        assertTrue("nothing reached the cloud", cloud.requests.isEmpty())
+        assertNull(savedAccount)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun aSignInThatExpiredInTheBrowserSaysSo() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val pending = AccountFlow.PendingSignIn("h1", "s1", "google")
+        val store = store(shared.appState().copy(account = AccountFlow(pending = pending)), effects)
+        store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=h1&error=expired")))
+        assertEquals(store.withDependencies { localized(R.string.app_account_expired) }, store.state.account.error)
+        assertNull(store.state.account.pending)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun anEmailedLinkWaitsWithoutOpeningABrowser() = runBlocking {
+        val emailCloud = WireFixture { Reply.Json(200, """{"handoff":"h2","secret":"s2","method":"email","sent":true}""") }
+        try {
+            val effects = detachedScope(coroutineContext)
+            val store = shared.appStore(shared.appState(), effects) {
+                this[RhobearAccountClient] = RhobearAccountClient(baseURL = emailCloud.url)
+                this[OpenURLClient] = OpenURLClient(open = { error("no browser for an email link") })
+            }.apply { exhaustive = false }
+            store.send(account(AccountAction.SignInTapped("email", "me@example.com")))
+            store.receiveCase<AppFeature.Action.Account>()
+            assertEquals("me@example.com", store.state.account.emailSentTo)
+            assertEquals("h2", store.state.account.pending?.handoff)
+            assertFalse(store.state.account.isWorking)
+            effects.skipInFlightEffects()
+        } finally {
+            emailCloud.close()
+        }
+    }
+
+    @Test
+    fun aServerFromYourServersConnectsThroughTheRelayWithTheSession() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        shared.run { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount("rho_session_1")) }
+        val store = store(shared.appState(), effects)
+        store.send(account(AccountAction.MachineTapped(RhobearMachine(id = "m1", name = "Studio", online = true))))
+        val server = store.state.connectionAttempt?.server
+        assertEquals("${cloud.url.trimEnd('/')}/v1/machines/m1/c", server?.url)
+        assertEquals("Studio", server?.name)
+        assertTrue(server != null && RhobearAccountClient.isSignedInServer(server))
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun signingOutForgetsTheSessionAndOnlyItsServers() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val session = RhobearAccount("rho_session_1")
+        val relayed = RhobearAccountClient(baseURL = cloud.url).server(RhobearMachine(id = "m1", name = "Studio"), session)
+        val paired = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a")
+        shared.run {
+            shared(ServerSharedKeys.rhobearAccount).set(session)
+            shared(ServerSharedKeys.savedServers).set(listOf(relayed, paired))
+        }
+        val store = store(shared.appState(), effects)
+        store.send(account(AccountAction.SignOutTapped))
+        assertNull(savedAccount)
+        assertEquals(listOf(paired), shared.run { shared(ServerSharedKeys.savedServers).value })
+        eventually { cloud.requests.any { it.route == "DELETE /v1/auth/devices/dev_mine" } }
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun aSessionEndedElsewhereSignsThisPhoneOutToo() = runBlocking {
+        val ended = WireFixture { Reply.Json(401, """{"error":"unauthorized"}""") }
+        try {
+            val effects = detachedScope(coroutineContext)
+            shared.run { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount("rho_session_old")) }
+            val store = shared.appStore(shared.appState(), effects) {
+                this[RhobearAccountClient] = RhobearAccountClient(baseURL = ended.url)
+            }.apply { exhaustive = false }
+            store.send(account(AccountAction.MachinesRequested))
+            store.receiveCase<AppFeature.Action.Account>()
+            assertNull(savedAccount)
+            assertEquals(store.withDependencies { localized(R.string.app_account_signed_out) }, store.state.account.error)
+            assertNull(store.state.account.machines)
+            effects.skipInFlightEffects()
+        } finally {
+            ended.close()
+        }
+    }
+
+}
+
+/** The intent filter's link reaches the account flow, not pairing. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class)
+class AccountSignInRouteTests {
+    @Test
+    fun theSignInLinkRoutesToTheAccountFlow() {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("openrho://auth/done?handoff=h&code=c"))
+        assertEquals(
+            AppFeature.Action.Account(AccountAction.BrowserReturned("openrho://auth/done?handoff=h&code=c")),
+            MainActivity.route(intent),
+        )
+    }
+}

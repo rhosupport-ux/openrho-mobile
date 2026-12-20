@@ -55,7 +55,7 @@
     <string name="server_run_retry_in_seconds">%1$s · នឹងព្យាយាមម្តងទៀតក្នុង %2$d វិនាទី</string>
     <string name="server_run_retry_now">%1$s · កំពុងព្យាយាមម្តងទៀត</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">មិនអាចភ្ជាប់ទៅម៉ាស៊ីនមេ OpenRho បាន</string>
     <string name="server_error_folder_gone">ថតនេះលែងមានហើយ</string>
     <string name="server_error_uploads_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រឯកសារភ្ជាប់ទេ។ សូមធ្វើបច្ចុប្បន្នភាព OpenRho នៅលើកុំព្យូទ័ររបស់អ្នក។</string>
@@ -67,7 +67,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">សម័យគ្មានចំណងជើង</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">សែល</string>
     <string name="server_tool_shell_killed">សែលត្រូវបានបញ្ឈប់</string>
     <string name="server_tool_shell_exit_code">ពាក្យបញ្ជាបានបញ្ចប់ដោយលេខកូដ %1$d</string>
@@ -79,12 +79,12 @@
     <string name="server_connection_resolved_address">អាសយដ្ឋានដែលរកឃើញ (ស្វែងរកក្រោយបរាជ័យ)៖ %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">ឈ្មោះ tailnet នេះបានបម្លែងទៅជាអាសយដ្ឋានក្រៅជួររបស់ Tailscale ដូច្នេះប្រហែលជាមិនកំពុងប្រើ DNS របស់ Tailscale ទេ។ ក្នុងកម្មវិធី Tailscale សូមបើកការប្រើការកំណត់ DNS របស់ Tailscale ហើយបិទ DNS ឯកជន ឬទម្រង់ VPN ណាមួយដែលប្តូរ DNS។</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">បណ្តាញមូលដ្ឋាន</string>
     <string name="server_connection_route_loopback">ការតភ្ជាប់ទៅឧបករណ៍ខ្លួនឯង</string>
     <string name="server_connection_route_internet">អ៊ីនធឺណិត</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">មិនមែនជាអាសយដ្ឋានគេហទំព័រ</string>
     <string name="server_pairing_origin_bad_scheme">មិនចាប់ផ្តើមដោយ http:// ឬ https://</string>
     <string name="server_pairing_origin_no_host">គ្មានឈ្មោះម៉ាស៊ីន</string>
@@ -93,11 +93,11 @@
     <string name="server_pairing_origin_port">មានច្រកក្រៅចន្លោះ 1–65535</string>
     <string name="server_pairing_origin_path">មានផ្លូវ ប៉ុន្តែម៉ាស៊ីនមេត្រូវស្ថិតនៅឫសនៃអាសយដ្ឋាន</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">ម៉ាស៊ីនមេ</string>
     <string name="server_friendly_name_numbered">ម៉ាស៊ីនមេ %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">ការតភ្ជាប់បានដាច់បន្ទាប់ពីផ្ញើសារ ដូច្នេះសារប្រហែលជាបានទៅដល់ហើយ។</string>
 
     <!-- LiveCatalog.kt -->
@@ -121,7 +121,7 @@
     <string name="server_tool_failed">ឧបករណ៍បានបរាជ័យ</string>
     <string name="server_error_list_folder">ម៉ាស៊ីនមេមិនអាចបង្ហាញបញ្ជីមាតិកាថតនេះបាន</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">មិនអាចផ្ទុកគម្រោង និងសម័យបាន</string>
     <string name="server_error_load_session_family">មិនអាចផ្ទុកក្រុមសម័យដែលពាក់ព័ន្ធបាន</string>
     <string name="server_error_load_session_ancestry">មិនអាចផ្ទុកលំដាប់សម័យមេរបស់សម័យសកម្មបាន</string>

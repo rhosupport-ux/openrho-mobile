@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Sesioni</string>
     <string name="system_project_type_name">Projekti</string>
     <string name="system_intent_open_session_description">Hap një sesion në OpenRho.</string>
@@ -192,6 +192,4 @@
     <string name="system_share_sessions_title">Sesionet</string>
     <string name="system_share_pinned_header">Të fiksuara</string>
     <string name="system_share_recents_header">Të fundit</string>
-
-    <!-- Widget configuration -->
 </resources>

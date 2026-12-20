@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">မျှဝေထားသည်များကို မထည့်နိုင်ပါ</string>
     <string name="app_alert_open_session_failed_title">စက်ရှင်ကို မဖွင့်နိုင်ပါ</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s သို့ ချိတ်ဆက်ပြီးပါပြီ</string>
+    <string name="app_account_your_servers">သင့်ဆာဗာများ</string>
+    <string name="app_account_sign_in_hint">မည်သည့်နေရာမှမဆို သင့်အကောင့်ရှိ ဆာဗာများကို ချိတ်ဆက်ရန် RHOBEAR တွင် အကောင့်ဝင်ပါ။ လိပ်စာ သို့မဟုတ် စကားဝှက် မလိုအပ်ပါ။</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">အကောင့်ဝင်လင့်ခ်ကို အီးမေးလ်ဖြင့် ပို့ပေးပါ</string>
+    <string name="app_account_email_label">အီးမေးလ်</string>
+    <string name="app_account_email_send">လင့်ခ်ကို ပို့ပါ</string>
+    <string name="app_account_email_sent">အကောင့်ဝင်လင့်ခ်ကို %1$s သို့ ပို့ပြီးပါပြီ။ ဤဖုန်းတွင် ဖွင့်ပါ။</string>
+    <string name="app_account_signed_in_as">%1$s အနေဖြင့် အကောင့်ဝင်ထားသည်</string>
+    <string name="app_account_sign_out">အကောင့်ထွက်ပါ</string>
+    <string name="app_account_no_servers">သင့်အကောင့်တွင် ဆာဗာ မရှိသေးပါ။ သင့်ဆာဗာတွင် OpenRho ဒက်စ်တော့ကို ဖွင့်ပြီး အကောင့်တစ်ခုတည်းဖြင့် ထိုနေရာတွင် အကောင့်ဝင်ပါ။</string>
+    <string name="app_account_server_online">အွန်လိုင်း</string>
+    <string name="app_account_server_offline">အော့ဖ်လိုင်း</string>
+    <string name="app_account_no_browser">ဤဖုန်းတွင် အကောင့်ဝင်ရန် ဘရောက်ဇာ မရှိပါ။ ဘရောက်ဇာကို ထည့်သွင်းပါ သို့မဟုတ် ဖွင့်ပြီး ပြန်ကြိုးစားပါ။</string>
+    <string name="app_account_other_sign_in">ထိုအကောင့်ဝင်လင့်ခ်ကို အခြားဖုန်းတွင် သို့မဟုတ် အရင်အကြိမ်တွင် စတင်ထားပါသည်။ ဤနေရာတွင် ပြန်စပါ။</string>
+    <string name="app_account_offline">RHOBEAR ကို ချိတ်ဆက်မရပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ပြန်ကြိုးစားပါ။</string>
+    <string name="app_account_signed_out">သင့် RHOBEAR အကောင့်ဝင်မှု ပြီးဆုံးသွားပါပြီ။ ဆာဗာများကို ကြည့်ရန် အကောင့်ပြန်ဝင်ပါ။</string>
+    <string name="app_account_expired">အကောင့်ဝင်မှုသည် ကြာလွန်းသဖြင့် သက်တမ်းကုန်သွားပါပြီ။ ပြန်ကြိုးစားပါ။</string>
+    <string name="app_account_failed">အကောင့်ဝင်မှု မပြီးဆုံးပါ (%1$s)။ ပြန်ကြိုးစားပါ။</string>
     <string name="app_pairing_invalid_code">ဒါက OpenRho တွဲချိတ်ကုဒ် မဟုတ်ပါ။ ကွန်ပျူတာတွင် opencode pair --remote ကို လုပ်ဆောင်ပြီး ပြလာသည့် QR ကုဒ်ကို စကင်ဖတ်ပါ သို့မဟုတ် လင့်ခ်ကို ကူးထည့်ပါ။</string>
     <string name="app_pairing_unusable_address">ဒီတွဲချိတ်ကုဒ်မှ “%1$s” ကို မသုံးနိုင်ပါ: %2$s။</string>
     <string name="app_pairing_loopback">ဒီဆာဗာက localhost မှသာ ချိတ်ဆက်မှုကို လက်ခံသဖြင့် ဒီ %1$s မှ ချိတ်ဆက်မရပါ။ ကွန်ပျူတာတွင် opencode pair --remote ကို အစားထိုး လုပ်ဆောင်ပါ။ ကွန်ရက်မရွေး ချိတ်ဆက်နိုင်ပါသည်။</string>

@@ -61,7 +61,7 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d सेकंड में दोबारा प्रयास होगा</string>
     <string name="server_run_retry_now">%1$s · दोबारा प्रयास हो रहा है</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho सर्वर से संपर्क नहीं हो सका</string>
     <string name="server_error_folder_gone">फ़ोल्डर अब मौजूद नहीं है</string>
     <string name="server_error_uploads_unsupported">यह सर्वर फ़ाइल अटैचमेंट का समर्थन नहीं करता। अपने कंप्यूटर पर OpenRho अपडेट करें।</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">बिना शीर्षक का सेशन</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">शेल</string>
     <string name="server_tool_shell_killed">शेल को बंद कर दिया गया</string>
     <string name="server_tool_shell_exit_code">कमांड कोड %1$d के साथ समाप्त हुई</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">मिला पता (असफल होने के बाद खोजा गया): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">इस टेलनेट नाम का पता Tailscale की रेंज से बाहर मिला, इसलिए शायद Tailscale DNS इस्तेमाल नहीं हो रहा है। Tailscale ऐप में Tailscale DNS सेटिंग्स का उपयोग चालू करें और निजी DNS या DNS बदलने वाली किसी भी VPN प्रोफ़ाइल को बंद करें।</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">स्थानीय नेटवर्क</string>
     <string name="server_connection_route_loopback">लूपबैक</string>
     <string name="server_connection_route_internet">इंटरनेट</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">यह वेब पता नहीं है</string>
     <string name="server_pairing_origin_bad_scheme">यह http:// या https:// से शुरू नहीं होता</string>
     <string name="server_pairing_origin_no_host">इसमें होस्ट का नाम नहीं है</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">इसका पोर्ट 1–65535 की सीमा से बाहर है</string>
     <string name="server_pairing_origin_path">इसमें पाथ है, जबकि सर्वर अपने पते के रूट पर होना चाहिए</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">सर्वर</string>
     <string name="server_friendly_name_numbered">सर्वर %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">संदेश भेजने के बाद संबंध टूट गया, इसलिए हो सकता है कि वह पहुँच गया हो।</string>
 
     <!-- LiveCatalog.kt -->
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">टूल असफल</string>
     <string name="server_error_list_folder">सर्वर इस फ़ोल्डर की सूची नहीं दिखा सका</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">प्रोजेक्ट और सेशन लोड नहीं हो सके</string>
     <string name="server_error_load_session_family">सेशन समूह लोड नहीं हो सका</string>
     <string name="server_error_load_session_ancestry">सक्रिय सेशन के मूल सेशन की कड़ी लोड नहीं हो सकी</string>

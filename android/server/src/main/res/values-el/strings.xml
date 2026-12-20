@@ -61,7 +61,7 @@
     <string name="server_run_retry_in_seconds">%1$s · επαναπροσπαθώ σε %2$d δευτ.</string>
     <string name="server_run_retry_now">%1$s · επαναπροσπαθώ</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Δεν ήταν δυνατή η σύνδεση στον διακομιστή OpenRho</string>
     <string name="server_error_folder_gone">Ο φάκελος δεν υπάρχει πια</string>
     <string name="server_error_uploads_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνημμένα αρχεία. Ενημερώστε το OpenRho στον υπολογιστή σας.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Συνεδρία χωρίς τίτλο</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Κέλυφος</string>
     <string name="server_tool_shell_killed">Το κέλυφος τερματίστηκε αναγκαστικά</string>
     <string name="server_tool_shell_exit_code">Η εντολή τερματίστηκε με κωδικό %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Διεύθυνση από επίλυση ονόματος (αναζήτηση μετά την αποτυχία): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Αυτό το όνομα tailnet αντιστοιχεί σε διεύθυνση εκτός του εύρους του Tailscale, οπότε ίσως δεν χρησιμοποιείται το DNS του Tailscale. Στην εφαρμογή Tailscale, ενεργοποιήστε τη «Χρήση ρυθμίσεων DNS του Tailscale» και απενεργοποιήστε το ιδιωτικό DNS ή τυχόν προφίλ VPN που αλλάζει το DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Τοπικό δίκτυο</string>
     <string name="server_connection_route_loopback">Βρόχος επιστροφής</string>
     <string name="server_connection_route_internet">Διαδίκτυο</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">δεν είναι διεύθυνση ιστού</string>
     <string name="server_pairing_origin_bad_scheme">δεν ξεκινά με http:// ή https://</string>
     <string name="server_pairing_origin_no_host">δεν έχει όνομα κεντρικού υπολογιστή</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">έχει θύρα εκτός του εύρους 1–65535</string>
     <string name="server_pairing_origin_path">περιέχει διαδρομή, ενώ ο διακομιστής πρέπει να βρίσκεται στη ρίζα της διεύθυνσής του</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Διακομιστής</string>
     <string name="server_friendly_name_numbered">Διακομιστής %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Η σύνδεση διακόπηκε μετά την αποστολή του μηνύματος, οπότε μπορεί να παραδόθηκε.</string>
 
     <!-- LiveCatalog.kt -->
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Το εργαλείο απέτυχε</string>
     <string name="server_error_list_folder">Ο διακομιστής δεν μπόρεσε να εμφανίσει τα περιεχόμενα αυτού του φακέλου</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Αδυναμία φόρτωσης έργων και συνεδριών</string>
     <string name="server_error_load_session_family">Αδυναμία φόρτωσης της οικογένειας συνεδριών</string>
     <string name="server_error_load_session_ancestry">Αδυναμία φόρτωσης των προγονικών συνεδριών της ενεργής συνεδρίας</string>

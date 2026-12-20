@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Илова кардани маводи мубодилашуда нашуд</string>
     <string name="app_alert_open_session_failed_title">Кушодани сессия нашуд</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ба %1$s пайваст шуд</string>
+    <string name="app_account_your_servers">Серверҳои шумо</string>
+    <string name="app_account_sign_in_hint">Ба RHOBEAR ворид шавед, то серверҳои ҳисоби худро аз ҳар ҷо дастрас кунед — суроға ё парол лозим нест.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Истиноди воридшавиро ба почтаи ман фиристед</string>
+    <string name="app_account_email_label">Почта</string>
+    <string name="app_account_email_send">Истинодро фиристед</string>
+    <string name="app_account_email_sent">Истиноди воридшавӣ ба %1$s фиристода шуд. Онро дар ҳамин телефон кушоед.</string>
+    <string name="app_account_signed_in_as">Ҳамчун %1$s ворид шудаед</string>
+    <string name="app_account_sign_out">Хуруҷ</string>
+    <string name="app_account_no_servers">Дар ҳисоби шумо ҳанӯз сервер нест. OpenRho Десктопро дар сервери худ кушоед ва дар он ҷо бо ҳамон ҳисоб ворид шавед.</string>
+    <string name="app_account_server_online">Онлайн</string>
+    <string name="app_account_server_offline">Офлайн</string>
+    <string name="app_account_no_browser">Дар ин телефон барои воридшавӣ браузер нест. Браузерро насб ё фаъол кунед, баъд аз нав кӯшиш кунед.</string>
+    <string name="app_account_other_sign_in">Ин истиноди воридшавӣ дар телефони дигар ё дар кӯшиши қаблӣ оғоз шуда буд. Аз ин ҷо аз нав оғоз кунед.</string>
+    <string name="app_account_offline">RHOBEAR дастрас нест. Пайвастшавии худро санҷед ва аз нав кӯшиш кунед.</string>
+    <string name="app_account_signed_out">Воридшавии шумо ба RHOBEAR анҷом ёфт. Барои дидани серверҳо аз нав ворид шавед.</string>
+    <string name="app_account_expired">Ин воридшавӣ хеле тӯл кашид ва муҳлаш гузашт. Аз нав кӯшиш кунед.</string>
+    <string name="app_account_failed">Воридшавӣ пурра нашуд (%1$s). Аз нав кӯшиш кунед.</string>
     <string name="app_pairing_invalid_code">Ин рамзи ҷуфткунии OpenRho нест. Дар компютери худ opencode pair --remote-ро иҷро кунед, сипас рамзи QR-и онро скан кунед ё истиноди нишон додаашро часбонед.</string>
     <string name="app_pairing_unusable_address">Истифодаи «%1$s» аз ин рамзи ҷуфткунӣ нашуд: он %2$s.</string>
     <string name="app_pairing_loopback">Он сервер танҳо дар localhost пайваст қабул мекунад, бинобар ин ин %1$s ба он пайваст шуда наметавонад. Ба ҷояш дар компютери худ opencode pair --remote-ро иҷро кунед — он аз ҳар шабака кор мекунад.</string>

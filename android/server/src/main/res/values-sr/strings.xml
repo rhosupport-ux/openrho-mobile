@@ -67,7 +67,7 @@
     <string name="server_run_retry_in_seconds">%1$s · поновни покушај за %2$d с</string>
     <string name="server_run_retry_now">%1$s · поновни покушај</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Није могуће приступити OpenRho серверу</string>
     <string name="server_error_folder_gone">Фасцикла више не постоји</string>
     <string name="server_error_uploads_unsupported">Овај сервер не подржава прилагање датотека. Ажурирајте OpenRho на рачунару.</string>
@@ -79,7 +79,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Сесија без наслова</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell је принудно заустављен</string>
     <string name="server_tool_shell_exit_code">Команда је завршена са кодом %1$d</string>
@@ -91,12 +91,12 @@
     <string name="server_connection_resolved_address">Разрешена адреса (провера након неуспеха): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ово име tailnet мреже разрешено је у адресу ван Tailscale опсега, па се Tailscale DNS можда не користи. У апликацији Tailscale укључите коришћење Tailscale DNS подешавања, а искључите приватни DNS и све VPN профиле који мењају DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Локална мрежа</string>
     <string name="server_connection_route_loopback">Повратна веза</string>
     <string name="server_connection_route_internet">Интернет</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">није веб адреса</string>
     <string name="server_pairing_origin_bad_scheme">не почиње са http:// или https://</string>
     <string name="server_pairing_origin_no_host">нема назив хоста</string>
@@ -105,11 +105,11 @@
     <string name="server_pairing_origin_port">има порт ван опсега 1–65535</string>
     <string name="server_pairing_origin_path">садржи путању, а сервер мора бити у корену адресе</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Сервер</string>
     <string name="server_friendly_name_numbered">Сервер %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Веза је прекинута након слања поруке, па је порука можда стигла.</string>
 
     <!-- LiveCatalog.kt -->
@@ -133,7 +133,7 @@
     <string name="server_tool_failed">Алат није успео</string>
     <string name="server_error_list_folder">Сервер није могао да прикаже садржај ове фасцикле</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Није могуће учитати пројекте и сесије</string>
     <string name="server_error_load_session_family">Није могуће учитати повезане сесије</string>
     <string name="server_error_load_session_ancestry">Није могуће учитати надређене сесије активне сесије</string>

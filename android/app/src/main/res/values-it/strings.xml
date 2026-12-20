@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Impossibile aggiungere gli elementi condivisi</string>
     <string name="app_alert_open_session_failed_title">Impossibile aprire la sessione</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connesso a %1$s</string>
+    <string name="app_account_your_servers">I tuoi server</string>
+    <string name="app_account_sign_in_hint">Accedi a RHOBEAR per raggiungere i server del tuo account da qualsiasi luogo, senza indirizzo né password.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Inviami invece un link di accesso</string>
+    <string name="app_account_email_label">Email</string>
+    <string name="app_account_email_send">Invia il link</string>
+    <string name="app_account_email_sent">Abbiamo inviato un link di accesso a %1$s. Aprilo su questo telefono.</string>
+    <string name="app_account_signed_in_as">Accesso effettuato come %1$s</string>
+    <string name="app_account_sign_out">Esci</string>
+    <string name="app_account_no_servers">Non ci sono ancora server sul tuo account. Apri OpenRho desktop sul tuo server e accedi lì con lo stesso account.</string>
+    <string name="app_account_server_online">Online</string>
+    <string name="app_account_server_offline">Offline</string>
+    <string name="app_account_no_browser">Non c\'è un navigatore su questo telefono per accedere. Installa o attiva un navigatore, poi riprova.</string>
+    <string name="app_account_other_sign_in">Quel link di accesso è stato avviato su un altro telefono o in un tentativo precedente. Ricomincia qui.</string>
+    <string name="app_account_offline">Impossibile raggiungere RHOBEAR. Controlla la connessione e riprova.</string>
+    <string name="app_account_signed_out">L\'accesso a RHOBEAR è terminato. Accedi di nuovo per vedere i tuoi server.</string>
+    <string name="app_account_expired">L\'accesso ha richiesto troppo tempo ed è scaduto. Riprova.</string>
+    <string name="app_account_failed">L\'accesso non è stato completato (%1$s). Riprova.</string>
     <string name="app_pairing_invalid_code">Non è un codice di associazione OpenRho. Esegui opencode pair --remote sul computer, poi scansiona il codice QR o incolla il collegamento generato.</string>
     <string name="app_pairing_unusable_address">Impossibile usare “%1$s” da questo codice di associazione: %2$s.</string>
     <string name="app_pairing_loopback">Quel server è in ascolto solo su localhost, quindi questo %1$s non può raggiungerlo. Esegui invece opencode pair --remote sul computer: funziona da qualsiasi rete.</string>

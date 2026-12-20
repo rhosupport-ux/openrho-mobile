@@ -61,7 +61,7 @@
     <string name="server_run_retry_in_seconds">%1$s · újrapróbálkozás %2$d s múlva</string>
     <string name="server_run_retry_now">%1$s · újrapróbálkozás</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Az OpenRho-kiszolgáló nem érhető el</string>
     <string name="server_error_folder_gone">A mappa már nem létezik</string>
     <string name="server_error_uploads_unsupported">Ez a kiszolgáló nem támogatja a fájlmellékleteket. Frissítse az OpenRho-ot a számítógépén.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Névtelen munkamenet</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">A shell leállítva</string>
     <string name="server_tool_shell_exit_code">A parancs %1$d kóddal lépett ki</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Feloldott cím (a hiba után lekérdezve): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">Ez a tailnet-név a Tailscale tartományán kívüli címre oldódott fel, így lehet, hogy nem a Tailscale DNS van használatban. A Tailscale alkalmazásban kapcsolja be a Tailscale DNS-beállításainak használatát, és kapcsolja ki a Privát DNS-t vagy a DNS-t módosító VPN-profilt.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Helyi hálózat</string>
     <string name="server_connection_route_loopback">Visszacsatolás</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">nem webcím</string>
     <string name="server_pairing_origin_bad_scheme">nem http:// vagy https:// kezdetű</string>
     <string name="server_pairing_origin_no_host">nem tartalmaz gépnevet</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">portszáma kívül esik az 1–65535 tartományon</string>
     <string name="server_pairing_origin_path">útvonalat tartalmaz, pedig a kiszolgálónak a cím gyökerében kell lennie</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Kiszolgáló</string>
     <string name="server_friendly_name_numbered">Kiszolgáló %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Az üzenet elküldése után megszakadt a kapcsolat, így az üzenet megérkezhetett.</string>
 
     <!-- LiveCatalog.kt -->
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Az eszköz futtatása sikertelen</string>
     <string name="server_error_list_folder">A kiszolgáló nem tudta listázni a mappa tartalmát</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Nem sikerült betölteni a projekteket és a munkameneteket</string>
     <string name="server_error_load_session_family">Nem sikerült betölteni a munkamenetcsaládot</string>
     <string name="server_error_load_session_ancestry">Nem sikerült betölteni az aktív munkamenet elődeit</string>

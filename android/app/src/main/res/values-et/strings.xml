@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Jagatud üksuste lisamine ebaõnnestus</string>
     <string name="app_alert_open_session_failed_title">Seansi avamine ebaõnnestus</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ühendatud serveriga %1$s</string>
+    <string name="app_account_your_servers">Sinu serverid</string>
+    <string name="app_account_sign_in_hint">Logi sisse RHOBEAR\'i, et pääseda oma konto serveritele juurde kõikjalt, ilma aadressi ega paroolita.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Saada mulle hoopis sisselogimislink</string>
+    <string name="app_account_email_label">E-post</string>
+    <string name="app_account_email_send">Saada link</string>
+    <string name="app_account_email_sent">Sisselogimislink saadeti aadressile %1$s. Ava see selles telefonis.</string>
+    <string name="app_account_signed_in_as">Sisselogitud kui %1$s</string>
+    <string name="app_account_sign_out">Logi välja</string>
+    <string name="app_account_no_servers">Sinu kontol pole veel servereid. Ava OpenRho töölauarakendus oma serveris ja logi seal sisse sama kontoga.</string>
+    <string name="app_account_server_online">Võrgus</string>
+    <string name="app_account_server_offline">Võrguühenduseta</string>
+    <string name="app_account_no_browser">Selles telefonis pole sisselogimiseks brauserit. Paigalda või luba brauser ja proovi uuesti.</string>
+    <string name="app_account_other_sign_in">See sisselogimislink on alustatud teises telefonis või eelmisel katsel. Alusta siin uuesti.</string>
+    <string name="app_account_offline">RHOBEAR\'iga ei saa ühendust. Kontrolli ühendust ja proovi uuesti.</string>
+    <string name="app_account_signed_out">Sinu RHOBEAR\'i sisselogimine lõppes. Logi uuesti sisse, et näha oma servereid.</string>
+    <string name="app_account_expired">Sisselogimine kestis liiga kaua ja aegus. Proovi uuesti.</string>
+    <string name="app_account_failed">Sisselogimine ei lõppenud (%1$s). Proovi uuesti.</string>
     <string name="app_pairing_invalid_code">See pole OpenRho\'i sidumiskood. Käivita arvutis opencode pair --remote, seejärel skaneeri selle QR-kood või kleebi väljastatud link.</string>
     <string name="app_pairing_unusable_address">Selle sidumiskoodi aadressi „%1$s” ei saanud kasutada: see %2$s.</string>
     <string name="app_pairing_loopback">See server kuulab ainult localhost-aadressil, seega ei pääse see seade (%1$s) sellele ligi. Käivita arvutis hoopis opencode pair --remote, mis töötab igast võrgust.</string>
