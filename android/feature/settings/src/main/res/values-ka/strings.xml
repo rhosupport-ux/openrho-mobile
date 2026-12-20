@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">დაკოპირებულ ტექსტში დაწყვილების ბმული არ არის. დააკოპირეთ ის OpenRho დესკტოპის „პარამეტრები → დაწყვილება“-დან, შემდეგ ხელახლა სცადეთ.</string>
     <string name="settings_pairing_point_camera">მიმართეთ კამერა QR კოდისკენ</string>
     <string name="settings_pairing_paste_link">დაწყვილების ბმულის ჩასმა</string>
-    <string name="settings_pairing_computer_hint">თქვენს სერვერზე გახსენით OpenRho დესკტოპის „პარამეტრები → დაწყვილება“.</string>
+    <string name="settings_pairing_computer_hint">თქვენს სერვერზე OpenRho დესკტოპში გახსენით პარამეტრები → დაწყვილება, ან გაუშვით rho pair ტერმინალში.</string>
 </resources>

@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Nuk ka lidhje çiftimi në Clipboard-in tënd. Kopjoje nga Cilësimet → Çiftimi në OpenRho desktop, pastaj provo sërish.</string>
     <string name="settings_pairing_point_camera">Drejto kamerën nga kodi QR</string>
     <string name="settings_pairing_paste_link">Ngjit lidhjen e çiftimit</string>
-    <string name="settings_pairing_computer_hint">Në serverin tënd, hap Cilësimet → Çiftimi në OpenRho desktop.</string>
+    <string name="settings_pairing_computer_hint">Në serverin tënd, hap Cilësimet → Po çiftohet në OpenRho desktop, ose ekzekuto rho pair në një terminal.</string>
 </resources>

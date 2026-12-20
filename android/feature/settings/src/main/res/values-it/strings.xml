@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Negli appunti non c’è un link di abbinamento. Copialo da Impostazioni → Associazione di OpenRho desktop, poi riprova.</string>
     <string name="settings_pairing_point_camera">Inquadra il codice QR con la fotocamera</string>
     <string name="settings_pairing_paste_link">Incolla collegamento di associazione</string>
-    <string name="settings_pairing_computer_hint">Sul tuo server, apri Impostazioni → Associazione di OpenRho desktop.</string>
+    <string name="settings_pairing_computer_hint">Sul tuo server, apri Impostazioni → Associazione in OpenRho desktop, oppure esegui rho pair in un terminale.</string>
 </resources>

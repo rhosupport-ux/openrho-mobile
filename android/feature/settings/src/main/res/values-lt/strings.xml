@@ -326,5 +326,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Iškarpinėje nėra susiejimo nuorodos. Nukopijuokite ją iš OpenRho darbalaukio programos Nustatymai → Susiejimas ir bandykite dar kartą.</string>
     <string name="settings_pairing_point_camera">Nukreipkite kamerą į QR kodą</string>
     <string name="settings_pairing_paste_link">Įklijuoti susiejimo nuorodą</string>
-    <string name="settings_pairing_computer_hint">Sav serveryje atidarykite OpenRho darbalaukio programos Nustatymai → Susiejimas.</string>
+    <string name="settings_pairing_computer_hint">Jūsų serveryje atidarykite Nustatymai → Susiejama OpenRho darbalaukyje arba paleiskite rho pair terminale.</string>
 </resources>

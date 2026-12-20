@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">На твојот клипборд нема врска за спарување. Копирај ја од Поставки → Се спарува во OpenRho десктоп, па обиди се повторно.</string>
     <string name="settings_pairing_point_camera">Насочи ја камерата кон QR кодот</string>
     <string name="settings_pairing_paste_link">Залепи врска за спарување</string>
-    <string name="settings_pairing_computer_hint">На твојот сервер, отвори Поставки → Се спарува во OpenRho десктоп.</string>
+    <string name="settings_pairing_computer_hint">На твојот сервер отвори Поставки → Спарување во OpenRho десктоп, или изврши rho pair во терминал.</string>
 </resources>

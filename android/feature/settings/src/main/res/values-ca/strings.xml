@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">No hi ha cap enllaç d\'aparellament al porta-retalls. Copia\'l des de Configuració → Aparellament de l\'OpenRho d\'escriptori i torna-ho a provar.</string>
     <string name="settings_pairing_point_camera">Apunta la càmera al codi QR</string>
     <string name="settings_pairing_paste_link">Enganxa l\'enllaç d\'aparellament</string>
-    <string name="settings_pairing_computer_hint">Al teu servidor, obre Configuració → Aparellament de l\'OpenRho d\'escriptori.</string>
+    <string name="settings_pairing_computer_hint">Al teu servidor, obre Configuració → Aparellament a l\'OpenRho d\'escriptori, o executa rho pair en un terminal.</string>
 </resources>

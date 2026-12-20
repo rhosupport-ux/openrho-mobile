@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Sua área de transferência não tem um link de emparelhamento. Copie o link em Configurações → Emparelhando no OpenRho desktop e tente novamente.</string>
     <string name="settings_pairing_point_camera">Aponte a câmera para o código QR</string>
     <string name="settings_pairing_paste_link">Colar link de emparelhamento</string>
-    <string name="settings_pairing_computer_hint">No seu servidor, abra Configurações → Emparelhando no OpenRho desktop.</string>
+    <string name="settings_pairing_computer_hint">No seu servidor, abra Configurações → Emparelhamento no desktop do OpenRho, ou execute rho pair em um terminal.</string>
 </resources>

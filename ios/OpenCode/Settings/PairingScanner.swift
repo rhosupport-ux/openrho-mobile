@@ -93,7 +93,7 @@ struct PairingScannerView: View {
       VStack(spacing: 6) {
         Text("Point your camera at the QR code")
           .font(.headline)
-        Text("On your server, open Settings › Pairing in OpenRho desktop to show it.")
+        Text("On your server, open Settings › Pairing in OpenRho desktop, or run rho pair in a terminal, to show it.")
           .font(.subheadline)
           .foregroundStyle(.white.opacity(0.8))
       }

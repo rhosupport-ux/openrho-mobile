@@ -170,7 +170,7 @@ struct ResonanceView: View {
         onMode: { store.send(.resonance(.modeTapped($0))) },
         onScan: { store.send(.resonance(.scanTapped)) },
         onAddManually: { store.send(.resonance(.addManuallyTapped)) },
-        onCopyCommand: { store.send(.copyTextTapped("opencode pair --remote")) }
+        onCopyCommand: { store.send(.copyTextTapped("rho pair")) }
       )
     case .scan:
       ResonanceScanPage(
@@ -378,7 +378,7 @@ private struct ResonanceOnboardingPage: View {
 
   private func cliSteps(shown: Bool) -> some View {
     VStack(alignment: .leading, spacing: Self.rowGap - 4) {
-      step(1, "Run in your terminal", command: "opencode pair --remote")
+      step(1, "Run in your terminal", command: "rho pair")
       step(2, "Scan the QR code it prints")
     }
     .modifier(StepsPose(hidden: !shown, x: 18, reduceMotion: reduceMotion))

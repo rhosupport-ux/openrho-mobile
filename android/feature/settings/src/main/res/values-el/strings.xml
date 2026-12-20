@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Δεν υπάρχει σύνδεσμος ζευγοποίησης στο πρόχειρο. Αντιγράψτε τον από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho desktop και μετά δοκιμάστε ξανά.</string>
     <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
     <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
-    <string name="settings_pairing_computer_hint">Στον διακομιστή σας, ανοίξτε το OpenRho desktop και μεταβείτε στις Ρυθμίσεις → Ζευγοποίηση.</string>
+    <string name="settings_pairing_computer_hint">Στον διακομιστή σας, ανοίξτε Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστή ή εκτελέστε rho pair σε τερματικό.</string>
 </resources>

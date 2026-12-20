@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">El portapapeles no tiene ningún enlace de emparejamiento. Cópialo desde Ajustes → Emparejamiento en OpenRho de escritorio y vuelve a intentarlo.</string>
     <string name="settings_pairing_point_camera">Apunta la cámara al código QR</string>
     <string name="settings_pairing_paste_link">Pegar enlace de emparejamiento</string>
-    <string name="settings_pairing_computer_hint">En tu servidor, abre Ajustes → Emparejamiento en OpenRho de escritorio.</string>
+    <string name="settings_pairing_computer_hint">En tu servidor, abre Ajustes → Emparejamiento en OpenRho de escritorio, o ejecuta rho pair en una terminal.</string>
 </resources>

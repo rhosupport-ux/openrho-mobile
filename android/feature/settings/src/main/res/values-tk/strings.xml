@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Almaşdyrma buferiňizde jübütleme baglanyşygy ýok. Ony OpenRho desktop-yň Sazlamalar → Jübütleşdirilýär bölüminden göçüriň, soňra täzeden synanyşyň.</string>
     <string name="settings_pairing_point_camera">Kamerany QR koduna gönükdiriň</string>
     <string name="settings_pairing_paste_link">Jübütleşdiriş baglanyşygyny goý</string>
-    <string name="settings_pairing_computer_hint">Serweriňizde OpenRho desktop-yň Sazlamalar → Jübütleşdirilýär bölümini açyň.</string>
+    <string name="settings_pairing_computer_hint">Serweriňizde OpenRho desktopda Sazlamalar → Jübütleşdiriş bölümini açyň ýa-da terminalda rho pair buýrugyny işlediň.</string>
 </resources>

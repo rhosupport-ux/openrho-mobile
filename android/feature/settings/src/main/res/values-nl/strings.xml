@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Er staat geen koppelingslink op je klembord. Kopieer die via Instellingen → Koppelen in OpenRho desktop en probeer het opnieuw.</string>
     <string name="settings_pairing_point_camera">Richt je camera op de QR-code</string>
     <string name="settings_pairing_paste_link">Koppellink plakken</string>
-    <string name="settings_pairing_computer_hint">Open op je server Instellingen → Koppelen in OpenRho desktop.</string>
+    <string name="settings_pairing_computer_hint">Open op je server Instellingen → Koppelen in OpenRho desktop, of voer rho pair uit in een terminal.</string>
 </resources>

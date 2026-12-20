@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">आपके क्लिपबोर्ड में पेयरिंग लिंक नहीं है। इसे OpenRho डेस्कटॉप की सेटिंग्स → पेयरिंग से कॉपी करें, और फिर से कोशिश करें।</string>
     <string name="settings_pairing_point_camera">कैमरा QR कोड की ओर करें</string>
     <string name="settings_pairing_paste_link">पेयरिंग लिंक पेस्ट करें</string>
-    <string name="settings_pairing_computer_hint">अपने सर्वर पर OpenRho डेस्कटॉप की सेटिंग्स → पेयरिंग खोलें।</string>
+    <string name="settings_pairing_computer_hint">अपने सर्वर पर, OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग खोलें, या टर्मिनल में rho pair चलाएँ।</string>
 </resources>

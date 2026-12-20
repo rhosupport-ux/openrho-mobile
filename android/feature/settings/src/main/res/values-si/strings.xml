@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ඔබේ ක්ලිප්බෝඩ් එකේ යුගල කිරීමේ සබැඳියක් නැත. OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කිරීම වෙතින් එය පිටපත් කර, නැවත උත්සාහ කරන්න.</string>
     <string name="settings_pairing_point_camera">කැමරාව QR කේතය වෙත යොමු කරන්න</string>
     <string name="settings_pairing_paste_link">යුගල කිරීමේ සබැඳිය අලවන්න</string>
-    <string name="settings_pairing_computer_hint">ඔබේ සේවාදායකයේ OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කිරීම විවෘත කරන්න.</string>
+    <string name="settings_pairing_computer_hint">ඔබේ සේවාදායකයේ, OpenRho ඩෙස්ක්ටොප් තුළ සැකසීම් → යුගල කිරීම විවෘත කරන්න, නැතහොත් පර්යන්තයක දී rho pair ධාවනය කරන්න.</string>
 </resources>

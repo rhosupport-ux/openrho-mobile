@@ -315,6 +315,5 @@ struct ResonanceFeature {
 /// The sheet's link is neither a pairing link nor a server address.
 let resonanceLinkProblemMessage = "Enter a full pairing link from Settings → Pairing in OpenRho desktop."
 
-/// OpenRho's CLI has no release yet (L0, 12-20): pairing goes through OpenRho desktop, so the Desktop/CLI switch and
-/// the CLI's steps stay hidden. Turn this on when the CLI ships.
-let resonanceCLIReleased = false
+/// The Desktop/CLI switch and the CLI's steps show now that OpenRho's CLI (`rho`) has a release (2.5.5, 2026-12-20).
+let resonanceCLIReleased = true

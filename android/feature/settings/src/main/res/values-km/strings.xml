@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ក្តារតម្បៀតខ្ទាស់របស់អ្នកគ្មានតំណផ្គូផ្គងទេ។ ចម្លងតំណនោះពី ការកំណត់ → កំពុងផ្គូផ្គង ក្នុង OpenRho លើដេស្កតុប រួចព្យាយាមម្តងទៀត។</string>
     <string name="settings_pairing_point_camera">តម្រង់កាមេរ៉ាទៅកូដ QR</string>
     <string name="settings_pairing_paste_link">បិទភ្ជាប់តំណផ្គូផ្គង</string>
-    <string name="settings_pairing_computer_hint">នៅលើម៉ាស៊ីនមេរបស់អ្នក បើក ការកំណត់ → កំពុងផ្គូផ្គង ក្នុង OpenRho លើដេស្កតុប។</string>
+    <string name="settings_pairing_computer_hint">លើម៉ាស៊ីនមេរបស់អ្នក បើកការកំណត់ → កំពុងផ្គូផ្គង ក្នុង OpenCode ដេស្កតុប ឬដំណើរការ rho pair ក្នុងស្ថានីយមួយ។</string>
 </resources>

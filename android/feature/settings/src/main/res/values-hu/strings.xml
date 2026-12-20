@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">A vágólapon nincs párosítási link. Másolja ki az OpenRho asztali verziójának Beállítások → Párosítás menüpontjából, majd próbálja újra.</string>
     <string name="settings_pairing_point_camera">Irányítsa a kamerát a QR-kódra</string>
     <string name="settings_pairing_paste_link">Párosítási link beillesztése</string>
-    <string name="settings_pairing_computer_hint">A kiszolgálóján nyissa meg az OpenRho asztali verziójának Beállítások → Párosítás menüpontját.</string>
+    <string name="settings_pairing_computer_hint">Az Ön kiszolgálóján nyissa meg a Beállítások → Párosítás menüt az OpenRho asztali alkalmazásában, vagy futtassa a rho pair parancsot egy terminálban.</string>
 </resources>

@@ -326,5 +326,5 @@
     <string name="settings_pairing_nothing_to_paste_message">V schránke nie je párovací odkaz. Skopírujte ho z Nastavenia → Párovanie v OpenRho desktop a potom to skúste znova.</string>
     <string name="settings_pairing_point_camera">Namierte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Prilepiť odkaz na párovanie</string>
-    <string name="settings_pairing_computer_hint">Na vašom serveri otvorte Nastavenia → Párovanie v OpenRho desktop.</string>
+    <string name="settings_pairing_computer_hint">Na vašom serveri otvorte v desktope OpenRho Nastavenia → Párovanie, alebo spustite rho pair v termináli.</string>
 </resources>

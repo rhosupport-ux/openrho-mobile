@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">你的剪貼簿中沒有配對連結。請從 OpenRho 桌面版的「設定 → 配對」複製，然後再試一次。</string>
     <string name="settings_pairing_point_camera">將相機對準 QR 碼</string>
     <string name="settings_pairing_paste_link">貼上配對連結</string>
-    <string name="settings_pairing_computer_hint">在你的伺服器上，開啟 OpenRho 桌面版的「設定 → 配對」。</string>
+    <string name="settings_pairing_computer_hint">在你的伺服器上，開啟 OpenRho 桌面版的「設定」→「配對」，或在終端機中執行 rho pair。</string>
 </resources>

@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Det finns ingen parningslänk i urklipp. Kopiera den från Inställningar → Parar ihop i OpenRho-datorappen och försök igen.</string>
     <string name="settings_pairing_point_camera">Rikta kameran mot QR-koden</string>
     <string name="settings_pairing_paste_link">Klistra in parkopplingslänk</string>
-    <string name="settings_pairing_computer_hint">Öppna Inställningar → Parar ihop i OpenRho-datorappen på din server.</string>
+    <string name="settings_pairing_computer_hint">På din server öppnar du Inställningar → Parar ihop i OpenRho-datorappen, eller kör rho pair i en terminal.</string>
 </resources>

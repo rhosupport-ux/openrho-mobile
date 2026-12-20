@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Mübadilə buferinizdə cütləşdirmə linki yoxdur. OpenRho masaüstü tətbiqinin Tənzimləmələr → Cütləşdirilir bölməsindən onu kopyalayın, sonra yenidən cəhd edin.</string>
     <string name="settings_pairing_point_camera">Kameranı QR koda yönəldin</string>
     <string name="settings_pairing_paste_link">Cütləşdirmə linkini yapışdır</string>
-    <string name="settings_pairing_computer_hint">Serverinizdə OpenRho masaüstü tətbiqinin Tənzimləmələr → Cütləşdirilir bölməsini açın.</string>
+    <string name="settings_pairing_computer_hint">Serverinizdə OpenRho masaüstündə Tənzimləmələr → Cütləşdirmə bölməsini açın və ya terminalda rho pair əmrini işə salın.</string>
 </resources>

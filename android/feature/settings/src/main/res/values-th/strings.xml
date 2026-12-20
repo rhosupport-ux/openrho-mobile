@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">คลิปบอร์ดของคุณไม่มีลิงก์จับคู่ คัดลอกจากการตั้งค่า → การจับคู่ ใน OpenRho เดสก์ท็อป แล้วลองอีกครั้ง</string>
     <string name="settings_pairing_point_camera">หันกล้องไปที่รหัส QR</string>
     <string name="settings_pairing_paste_link">วางลิงก์จับคู่</string>
-    <string name="settings_pairing_computer_hint">บนเซิร์ฟเวอร์ของคุณ ให้เปิดการตั้งค่า → การจับคู่ ใน OpenRho เดสก์ท็อป</string>
+    <string name="settings_pairing_computer_hint">บนเซิร์ฟเวอร์ของคุณ เปิดการตั้งค่า → จับคู่ ใน OpenRho เดสก์ท็อป หรือรัน rho pair ในเทอร์มินัล</string>
 </resources>

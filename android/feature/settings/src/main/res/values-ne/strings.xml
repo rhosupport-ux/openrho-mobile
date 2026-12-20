@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">तपाईंको क्लिपबोर्डमा जोडी लिङ्क छैन। OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट प्रतिलिपि गर्नुहोस्, त्यसपछि फेरि प्रयास गर्नुहोस्।</string>
     <string name="settings_pairing_point_camera">क्यामेरा QR कोडतिर फर्काउनुहोस्</string>
     <string name="settings_pairing_paste_link">जोड्ने लिङ्क टाँस्नुहोस्</string>
-    <string name="settings_pairing_computer_hint">आफ्नो सर्भरमा OpenRho डेस्कटपको सेटिङहरू → जोड्दै खोल्नुहोस्।</string>
+    <string name="settings_pairing_computer_hint">तपाईंको सर्भरमा OpenRho डेस्कटपमा सेटिङहरू → जोड्दै खोल्नुहोस्, वा टर्मिनलमा rho pair चलाउनुहोस्।</string>
 </resources>

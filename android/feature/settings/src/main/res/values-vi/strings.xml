@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Bộ nhớ tạm không có liên kết ghép cặp. Sao chép từ Cài đặt → Ghép cặp trong OpenRho desktop, rồi thử lại.</string>
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
-    <string name="settings_pairing_computer_hint">Trên máy chủ của bạn, mở Cài đặt → Ghép cặp trong OpenRho desktop.</string>
+    <string name="settings_pairing_computer_hint">Trên máy chủ của bạn, mở Cài đặt → Ghép cặp trong OpenRho trên desktop, hoặc chạy rho pair trong terminal.</string>
 </resources>

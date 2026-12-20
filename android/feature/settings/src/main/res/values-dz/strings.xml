@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">ཁྱོད་ཀྱི་ཀླིཔ་བོརཌི་ནང་ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད། OpenRho ཌེཀསི་ཊོཔ་གྱི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་འདྲ་བཤུས་འབད་དེ་ བསྐྱར་དུ་ཚོད་ལྟ་</string>
     <string name="settings_pairing_point_camera">པར་ཆས་ QR གསང་གྲངས་ལུ་གཏད།</string>
     <string name="settings_pairing_paste_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
-    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho ཌེཀསི་ཊོཔ་གྱི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ཁ་ཕྱེ།</string>
+    <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho ཌེཀསི་ཊོཔ་ནང་ སྒྲིག་སྟངས་ཚུ → ཆ་སྒྲིག་ཁ་ཕྱེ། ཡངན་ ཊར་མི་ནཱལ་ནང་ rho pair གཡོག་བཀོལ།</string>
 </resources>

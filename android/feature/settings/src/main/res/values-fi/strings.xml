@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Leikepöydälläsi ei ole pariliitoslinkkiä. Kopioi se OpenRho-työpöytäsovelluksen kohdasta Asetukset → Muodostetaan laiteparia ja yritä sitten uudelleen.</string>
     <string name="settings_pairing_point_camera">Suuntaa kamera QR-koodiin</string>
     <string name="settings_pairing_paste_link">Liitä pariliitoslinkki</string>
-    <string name="settings_pairing_computer_hint">Avaa palvelimellasi OpenRho-työpöytäsovelluksessa kohta Asetukset → Muodostetaan laiteparia.</string>
+    <string name="settings_pairing_computer_hint">Avaa palvelimellasi OpenRho-työpöytäsovelluksessa kohta Asetukset → Muodostetaan laiteparia tai suorita rho pair terminaalissa.</string>
 </resources>

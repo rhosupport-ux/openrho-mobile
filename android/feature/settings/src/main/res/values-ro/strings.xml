@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">În clipboard nu e niciun link de asociere. Copiază-l din Setări → Asociere în OpenRho desktop, apoi încearcă din nou.</string>
     <string name="settings_pairing_point_camera">Îndreaptă camera spre codul QR</string>
     <string name="settings_pairing_paste_link">Lipește linkul de asociere</string>
-    <string name="settings_pairing_computer_hint">Pe serverul tău, deschide Setări → Asociere în OpenRho desktop.</string>
+    <string name="settings_pairing_computer_hint">Pe serverul tău, deschide Setări → Asociere în OpenRho desktop sau rulează rho pair într-un terminal.</string>
 </resources>

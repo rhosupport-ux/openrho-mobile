@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Panonuzda eşleştirme bağlantısı yok. OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden kopyalayın, sonra tekrar deneyin.</string>
     <string name="settings_pairing_point_camera">Kameranızı QR koduna doğrultun</string>
     <string name="settings_pairing_paste_link">Eşleştirme bağlantısını yapıştır</string>
-    <string name="settings_pairing_computer_hint">Sunucunuzdaki OpenRho masaüstünde Ayarlar → Eşleştirme bölümünü açın.</string>
+    <string name="settings_pairing_computer_hint">Sunucunuzda OpenRho masaüstünde Ayarlar → Eşleştirme\'yi açın ya da terminalde rho pair komutunu çalıştırın.</string>
 </resources>

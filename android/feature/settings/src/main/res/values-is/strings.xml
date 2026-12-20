@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Það er enginn pörunartengill á klippiborðinu. Afritaðu hann úr Stillingar → Parar í OpenRho-tölvuforritinu og reyndu síðan aftur.</string>
     <string name="settings_pairing_point_camera">Beindu myndavélinni að QR kóðanum</string>
     <string name="settings_pairing_paste_link">Líma pörunartengil</string>
-    <string name="settings_pairing_computer_hint">Opnaðu Stillingar → Parar í OpenRho-tölvuforritinu á netþjóninum þínum.</string>
+    <string name="settings_pairing_computer_hint">Á netþjóninum þínum opnaðu Stillingar → Parar í OpenRho-tölvuforritinu, eða keyrðu rho pair í skel.</string>
 </resources>

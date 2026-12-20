@@ -326,5 +326,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Your clipboard doesn’t have a pairing link. Copy it from Settings → Pairing in OpenRho desktop, then try again.</string>
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
-    <string name="settings_pairing_computer_hint">On your server, open OpenRho desktop’s Settings → Pairing.</string>
+    <string name="settings_pairing_computer_hint">On your server, open Settings → Pairing in OpenRho desktop, or run rho pair in a terminal.</string>
 </resources>

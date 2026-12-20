@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">У остави нема везе за упаривање. Копирајте је из Подешавања → Упаривање у OpenRho десктопу, па покушајте поново.</string>
     <string name="settings_pairing_point_camera">Усмерите камеру ка QR коду</string>
     <string name="settings_pairing_paste_link">Налепи везу за упаривање</string>
-    <string name="settings_pairing_computer_hint">На вашем серверу отворите Подешавања → Упаривање у OpenRho десктопу.</string>
+    <string name="settings_pairing_computer_hint">На вашем серверу отворите Подешавања → Упаривање у OpenRho десктопу, или покрените rho pair у терминалу.</string>
 </resources>

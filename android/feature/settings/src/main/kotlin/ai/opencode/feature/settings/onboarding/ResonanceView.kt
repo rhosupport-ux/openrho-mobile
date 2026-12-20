@@ -256,13 +256,12 @@ fun ResonanceView(
 }
 
 private const val BASE_BOTTOM = 28f
-private const val PAIR_COMMAND = "opencode pair --remote"
+private const val PAIR_COMMAND = "rho pair"
 
 /**
- * OpenRho's CLI has no release yet (L0, 12-20): pairing goes through OpenRho desktop, so the Desktop/CLI switch and
- * the CLI's steps stay hidden. Turn this on when the CLI ships.
+ * The Desktop/CLI switch and the CLI's steps show now that OpenRho's CLI (`rho`) has a release (2.5.5, 2026-12-20).
  */
-private const val CLI_RELEASED = false
+private const val CLI_RELEASED = true
 
 /** Where pages sit and whether they flow. */
 @Immutable
