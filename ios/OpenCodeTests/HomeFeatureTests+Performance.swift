@@ -79,15 +79,17 @@ extension HomeFeatureTests {
     }
     let counts = ProcessInfo.processInfo.environment["FULL_SWITCH_BENCH"] == "1" ? [50, 500] : [50]
     for count in counts {
-      let sessions = (0..<count).map { index in
-        OpenCodeSession(
+      let sessions: [OpenCodeSession] = (0..<count).map { index -> OpenCodeSession in
+        let idle = Int64(1_700_000_000_000 + index * 1_000)
+        let viewed: Int64? = index < 12 ? nil : idle
+        return OpenCodeSession(
           id: "root-\(index)",
           title: "Session title \(index) with detail",
           projectID: "proj_\(index % projects.count)",
           directory: "/tmp/proj_\(index % projects.count)",
           updatedAt: Date(timeIntervalSince1970: 1_700_000_000 + Double((index * 37) % count) * 60),
-          idleMilliseconds: Int64(1_700_000_000_000 + index * 1_000),
-          viewedMilliseconds: index < 12 ? nil : Int64(1_700_000_000_000 + index * 1_000)
+          idleMilliseconds: idle,
+          viewedMilliseconds: viewed
         )
       }
       let parents = Dictionary(uniqueKeysWithValues: (0..<16).flatMap {
