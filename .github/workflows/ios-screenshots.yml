@@ -1,0 +1,82 @@
+name: iOS store screenshots (temporary)
+
+# Real simulator screenshots of the current dev build for the App Store
+# listing. Runs on a PR that touches this file; artifacts are downloaded and
+# the PR is closed without merging.
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/ios-screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      REVIEW_PASSWORD: ${{ secrets.OPENRHO_REVIEW_PASSWORD }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Pick the newest Xcode 26
+        run: |
+          xcode=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
+      - name: Generate the project and resolve packages
+        run: |
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          ios/scripts/ensure-project.sh
+          xcodebuild -resolvePackageDependencies -project ios/OpenCode.xcodeproj -scheme OpenCode
+
+      - name: Boot an iPhone simulator
+        run: |
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = [d for runtime, ds in json.load(sys.stdin)["devices"].items() if "iOS" in runtime for d in ds]
+          print(next(d["udid"] for d in reversed(devices) if d["name"].startswith("iPhone")))')
+          echo "SIM=$sim" >> "$GITHUB_ENV"
+          xcrun simctl boot "$sim" || true
+          xcrun simctl bootstatus "$sim" -b
+
+      - name: Build the app for the simulator
+        run: |
+          xcodebuild build -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Debug \
+            -destination "id=$SIM" -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO \
+            | tee "$RUNNER_TEMP/build.log" | grep -E '^\*\*|error:|BUILD' || true
+          test -d "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/OpenCode.app"
+
+      - name: Capture first launch, connected home, and a new session
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/shots"
+          app="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/OpenCode.app"
+          xcrun simctl install "$SIM" "$app"
+          xcrun simctl launch "$SIM" ai.rhobear.openrho
+          sleep 8
+          xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/shots/01-pair-with-your-server.png"
+          xcrun simctl terminate "$SIM" ai.rhobear.openrho || true
+          export SIMCTL_CHILD_OPENCODE_LAB_SERVER_URL="https://review.openrho.rhobear.ai"
+          export SIMCTL_CHILD_OPENCODE_PASSWORD="$REVIEW_PASSWORD"
+          export SIMCTL_CHILD_OPENCODE_LAB_SERVER_NAME="Review server"
+          xcrun simctl launch "$SIM" ai.rhobear.openrho
+          sleep 18
+          xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/shots/02-connected.png"
+          xcrun simctl openurl "$SIM" "openrho://new-session"
+          sleep 5
+          xcrun simctl io "$SIM" screenshot "$RUNNER_TEMP/shots/03-new-session.png"
+          xcrun simctl terminate "$SIM" ai.rhobear.openrho || true
+
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ios-store-screenshots
+          path: ${{ runner.temp }}/shots/*.png
+          retention-days: 7
