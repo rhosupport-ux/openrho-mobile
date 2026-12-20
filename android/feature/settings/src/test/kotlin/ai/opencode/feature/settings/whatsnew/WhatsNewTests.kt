@@ -136,44 +136,6 @@ class WhatsNewTests {
         }
     }
 
-    @Test
-    fun splitDayAdditionsEachNameAnEntry() {
-        val all = WhatsNewEntry.all.map { it.id }.toSet()
-        val missing = (addedOnSplitDay - all).sorted()
-        assertTrue("No entry with this ID: $missing", missing.isEmpty())
-        assertTrue(addedOnSplitDay.intersect(previousIDs).isEmpty())
-    }
-
-    /**
-     * Someone who saw every entry before the split sees nothing new: merged features kept their
-     * newest entry’s ID.
-     */
-    @Test
-    fun seenIDsCarryOverFromTheEntriesBeforeTheSplit() {
-        val shared = SettingsTestShared()
-        // Entries shipped after the split: new to everyone, not carried over.
-        val added = addedSinceSplit.toSet()
-        val addedFeatures = WhatsNewEntry.features.filter { it.id in added }.map { it.id }
-        val shipped = WhatsNewEntry.all.map { it.id }.toSet() - added
-        assertTrue("Every entry keeps an ID people may already have seen: ${shipped - previousIDs}", previousIDs.containsAll(shipped))
-
-        shared.set(seenIDsKey, previousIDs)
-        shared.read {
-            assertEquals("Only features shipped since are new", addedFeatures, WhatsNewFeature.State().unseenFeatures.map { it.id })
-        }
-
-        // Seen everything but the newest of the merged voice entries: Voice Calls is new.
-        shared.set(seenIDsKey, previousIDs + added - setOf("call-voice"))
-        shared.read { assertEquals(listOf("call-voice"), WhatsNewFeature.State().unseenFeatures.map { it.id }) }
-
-        // Seen only that newest one: the whole merged feature counts as seen.
-        shared.set(seenIDsKey, previousIDs + added - setOf("voice-gpt-live", "voice-live-activity", "hold-stop-to-call"))
-        shared.read {
-            assertTrue(WhatsNewFeature.State().unseenFeatures.isEmpty())
-            assertFalse(WhatsNewFeature.State().showsButton)
-        }
-    }
-
     /**
      * The page the drawer's row pushes keeps its row until it closes; Back at its root closes it
      * (Home then drops Settings) and marks what was read seen.
@@ -280,8 +242,6 @@ class WhatsNewTests {
             assertTrue(state.unseenFeatures.isEmpty())
             assertFalse("Developer-only entries never bring back the drawer What’s New button", state.showsButton)
         }
-        assertTrue(WhatsNewEntry.developerFeatures.map { it.id }.contains("mac-motion-playgrounds"))
-        assertFalse(WhatsNewEntry.features.map { it.id }.contains("mac-motion-playgrounds"))
     }
 
     @Test
@@ -290,9 +250,7 @@ class WhatsNewTests {
         assertEquals("IDs are unique", entries.size, entries.map { it.id }.toSet().size)
         val dates = entries.map { it.day }
         assertEquals("Newest first", dates.sortedDescending(), dates)
-        assertTrue(WhatsNewEntry.features.size >= 10)
-        assertTrue(WhatsNewEntry.developerFeatures.isNotEmpty())
-        assertTrue(WhatsNewEntry.smallerChanges.isNotEmpty())
+        assertTrue("OpenRho's own notes start at 1.0", entries.any { it.id == "openrho-1-0" && it.kind == WhatsNewEntry.Kind.feature })
         assertEquals(entries.size, WhatsNewEntry.features.size + WhatsNewEntry.developerFeatures.size + WhatsNewEntry.smallerChanges.size)
         assertFalse("Report a Problem is gone from the app", entries.any { it.id == "problem-reports" })
         val chat = Regex("\\bchat\\b", RegexOption.IGNORE_CASE)
@@ -307,6 +265,7 @@ class WhatsNewTests {
                 assertFalse("${entry.id} names $stale, which no longer exists", text.contains(stale))
             }
             assertFalse("${entry.id} says “chat”; the app says “session”", chat.containsMatchIn(text))
+            assertFalse("${entry.id} names OpenCode; these are OpenRho's notes", text.contains("OpenCode"))
             when (entry.kind) {
                 WhatsNewEntry.Kind.feature -> {
                     assertTrue("${entry.id} has details for its page", entry.details.isNotEmpty())
@@ -327,37 +286,6 @@ class WhatsNewTests {
                 assertTrue("${entry.id} types a prompt", destination.text.isNotEmpty())
             }
         }
-        assertTrue("Themes opens its page", entries.any { it.destination == WhatsNewEntry.Destination.Open(WhatsNewEntry.SettingsDestination.Themes) })
-    }
-
-    companion object {
-        /** The entries shipped after the split: every day after it, plus the few added on the split day itself. */
-        val addedSinceSplit: List<String>
-            get() = WhatsNewEntry.all
-                .filter { it.id in addedOnSplitDay || WhatsNewDay(it.day, emptyList()).id > "2026-10-12" }
-                .map { it.id }
-
-        val addedOnSplitDay: Set<String> = setOf(
-            "whats-new-page", "transcript-day-stamps", "catch-up-returns-to-drawer", "rich-link-previews",
-        )
-
-        /**
-         * Every ID What’s New listed before features and smaller changes.
-         * Seen state is stored by these IDs.
-         */
-        val previousIDs: Set<String> = setOf(
-            "transcript-keyboard-space", "share-sheet-sends", "run-error-line", "model-list-and-level-meter",
-            "new-messages-divider", "answer-from-the-bar", "browser-push-in", "stop-runs-your-steer", "model-switch-rule",
-            "new-session-recent-projects", "steer-moves-work-to-background", "ride-out-drops", "drawer-title-dims-offline",
-            "paste-as-a-card", "drawer-one-edge", "call-voice", "share-opened-files", "connection-heartbeat", "shell-glyph",
-            "server-switcher", "always-notify", "send-never-waits", "hold-stop-to-call", "working-orb", "math-and-diagrams",
-            "session-switch-cache", "request-dock", "siri-shortcuts-spotlight", "dictation-keeps-going", "photos-zoom",
-            "drawer-peek", "steering-menu", "link-previews", "retry-failed-send", "pair-from-anywhere", "mute-sessions",
-            "tool-images-whole", "voice-webrtc-weak-connection", "status-orb-and-arrival-glow", "media-drag-to-dismiss",
-            "attachment-menu-hold", "dictation-send", "voice-manages-sessions", "notify-when-done", "voice-messages",
-            "catch-up-shortcuts", "voice-gpt-live", "voice-live-activity", "voice-call-captions", "problem-reports",
-            "camera-controls", "voice-calls-keep-going", "voice-calls-from-composer", "app-icon-badge", "drawer-keeps-keyboard",
-        )
     }
 }
 

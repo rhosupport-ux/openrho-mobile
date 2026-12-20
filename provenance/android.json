@@ -8,8 +8,8 @@
       "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
       "license": "MIT",
       "license_snapshot": "provenance/opencode-mobile-LICENSE.txt",
-      "scope": "android/app/build.gradle.kts, android/app/src/main/AndroidManifest.xml, android/app/src/main/kotlin/ai/opencode/app/AppView.kt, android/app/src/main/res/values/{colors.xml,strings.xml}, android/app/src/main/res/drawable/{ic_launcher_foreground.xml,ic_launcher_monochrome.xml}, android/core/src/main/kotlin/ai/opencode/core/ui/{AppTheme.kt,BrandPalette.kt,OpenCodeColors.kt,OpenCodeShapes.kt}, android/core/src/main/res/values/strings.xml, android/feature/*/src/main/res/**/strings*.xml",
-      "changes": "OpenRho identity over the licensed import: application ID and display name, launcher mark redrawn as original OpenRho art (vector), house theme tokens (BrandPalette and friends) retuned to the RHOBEAR palette, OpenCode user-facing names reworded to OpenRho in string resources across modules and locales.",
+      "scope": "android/app/build.gradle.kts, android/app/src/main/AndroidManifest.xml, android/app/src/main/kotlin/ai/opencode/app/AppView.kt, android/app/src/main/res/values/{colors.xml,strings.xml}, android/app/src/main/res/mipmap-anydpi/ic_launcher.xml, android/app/src/main/res/values/themes.xml, android/core/src/main/kotlin/ai/opencode/core/ui/{AppTheme.kt,BrandPalette.kt,OpenCodeColors.kt,OpenCodeShapes.kt}, android/core/src/main/res/values/strings.xml, android/feature/*/src/main/res/**/strings*.xml",
+      "changes": "OpenRho identity over the licensed import: application ID and display name, launcher icon replaced by the OpenRho claw tile and the splash by the Rho orb (see android-openrho-marks), house theme tokens (BrandPalette and friends) retuned to the RHOBEAR palette, OpenCode user-facing names reworded to OpenRho in string resources across modules and locales.",
       "imported_at": "2026-12-14"
     },
     {
@@ -76,6 +76,16 @@
       "scope": "android/core/src/main/res/drawable/ms_*.xml",
       "changes": "Material Symbols Rounded vector drawables kept unmodified from the licensed import; each file carries its Apache-2.0 attribution header.",
       "imported_at": "2026-12-14"
+    },
+    {
+      "id": "android-openrho-marks",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "RHOBEAR (Sun Sponge, LLC) brand assets; used here as OpenRho's own marks",
+      "scope": "android/app/src/main/res/drawable-xxxhdpi/{ic_launcher_claw.png,ic_launcher_claw_monochrome.png,splash_rho.png}, android/scripts/render-openrho-marks.py",
+      "changes": "Launcher icon rendered from rhobear-design marks/rhobear-claw-key.png (the claw tile, OpenRho's approved app icon) and marks/claw-mask.png (themed-icon claw); splash shows a still of the Rho orb (rho1, the orb the PC Rho app loads, rhobear-north-star tools/sprintboard/web/rho1) rendered headless with three.js 0.160.0. Replaces the earlier hand-drawn vector orb (drawable/ic_launcher_foreground.xml, ic_launcher_monochrome.xml), now removed.",
+      "imported_at": "2026-12-20"
     }
   ]
 }

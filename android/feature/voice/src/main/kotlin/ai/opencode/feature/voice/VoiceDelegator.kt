@@ -270,7 +270,6 @@ The voice agent has already acknowledged the request out loud, so lead with the 
         model = model,
         instructions = serviceInstructions(context),
         tools = liveTools,
-        reasoningEffort = "low",
     )
 
     fun serviceInstructions(context: String): String =
@@ -295,7 +294,6 @@ The voice agent has already acknowledged the request out loud, so lead with the 
             "model" to s(model),
             "instructions" to s(instructions),
             "tools" to JsonArray(tools),
-            "reasoning" to prop("effort" to s("low")),
             "input" to JsonArray(
                 input.map { item ->
                     when (item) {

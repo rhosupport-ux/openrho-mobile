@@ -274,7 +274,7 @@ nonisolated enum VoiceDelegator {
       model: model,
       instructions: serviceInstructions(context: context),
       tools: liveTools,
-      reasoningEffort: "low"
+      reasoningEffort: nil
     )
   }
 
@@ -310,7 +310,6 @@ nonisolated enum VoiceDelegator {
       "model": model,
       "instructions": instructions,
       "tools": tools,
-      "reasoning": ["effort": "low"],
       "input": input.map { item -> [String: Any] in
         switch item {
         case let .user(text): ["role": "user", "content": text]
