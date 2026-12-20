@@ -532,7 +532,7 @@ class WireRequestTests {
 
     @Test fun modelCatalogUsesServerProviderNames() = runTest {
         val model = """{"modelID":"gemini-4-neon","providerID":"opencode","name":"Gemini 4 Neon","enabled":true,"status":"active"}"""
-        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenRho", "opencode" to "OpenRho")) {
+        for ((name, expected) in listOf("Anomaly / OpenCode" to "Anomaly / OpenCode", "OpenCode Zen" to "OpenCode", "opencode" to "OpenCode")) {
             val fixture = WireFixture { request ->
                 when (request.route) {
                     "GET /api/model" -> Reply.Json(200, """{"data":[$model]}""")
