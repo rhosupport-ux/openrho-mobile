@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-თან კავშირი დამყარებულია</string>
     <string name="app_account_your_servers">თქვენი სერვერები</string>
+    <string name="app_account_sign_in_rhobear">შესვლა RHOBEAR-ით</string>
     <string name="app_account_sign_in_hint">შედით RHOBEAR-ში, რომ თქვენს ანგარიშზე არსებულ სერვერებზე წვდომა გქონდეთ ნებისმიერი ადგილიდან — მისამართი და პაროლი არ დაგჭირდებათ.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">მაგიერად გამომიგზავნეთ ბმული ელფოსტაზე</string>

@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Yhdistetty palvelimeen %1$s</string>
     <string name="app_account_your_servers">Palvelimesi</string>
+    <string name="app_account_sign_in_rhobear">Kirjaudu RHOBEARilla</string>
     <string name="app_account_sign_in_hint">Kirjaudu RHOBEARiin, niin näet tilisi palvelimet mistä vain – osoitetta tai salasanaa ei tarvita.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Lähetä kirjautumislinkki sähköpostitse</string>

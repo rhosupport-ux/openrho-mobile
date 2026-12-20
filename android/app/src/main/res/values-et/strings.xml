@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ühendatud serveriga %1$s</string>
     <string name="app_account_your_servers">Sinu serverid</string>
+    <string name="app_account_sign_in_rhobear">Logi sisse RHOBEARiga</string>
     <string name="app_account_sign_in_hint">Logi sisse RHOBEAR\'i, et pääseda oma konto serveritele juurde kõikjalt, ilma aadressi ega paroolita.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Saada mulle hoopis sisselogimislink</string>

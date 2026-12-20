@@ -3,15 +3,20 @@ package ai.opencode.app
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeSheetHandle
+import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.server.rhobear.RhobearMachine
+import ai.opencode.feature.settings.onboarding.ResonanceExtraAction
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -20,7 +25,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,11 +36,14 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,6 +64,42 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+
+/**
+ * The pairing page's way into RHOBEAR, once the cloud offers one: "Sign in with RHOBEAR" (or "Your
+ * servers" when signed in) under Add Server Manually, so a first launch can skip pairing.
+ */
+@Composable
+internal fun onboardingAccountAction(store: StoreOf<AppFeature.State, AppFeature.Action>, onOpen: () -> Unit): ResonanceExtraAction? {
+    val signedIn by store.observe { it.rhobearAccount.value != null }
+    val methods by store.observe { it.account.methods }
+    LaunchedEffect(signedIn) { if (!signedIn) store.send(AppFeature.Action.Account(AccountAction.OptionsRequested)) }
+    if (!signedIn && methods.isNullOrEmpty()) return null
+    return ResonanceExtraAction(
+        stringResource(if (signedIn) R.string.app_account_your_servers else R.string.app_account_sign_in_rhobear),
+        onOpen,
+    )
+}
+
+/** [YourServersSection] in a sheet over the onboarding. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun AccountSheet(store: StoreOf<AppFeature.State, AppFeature.Action>, onDismiss: () -> Unit) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.statusBarsPadding(),
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        dragHandle = { OpenCodeSheetHandle() },
+        shape = OpenCodeShape.sheetTop,
+    ) {
+        Column(
+            Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp)
+                .padding(top = 8.dp, bottom = 24.dp).navigationBarsPadding(),
+        ) {
+            YourServersSection(store)
+        }
+    }
+}
 
 /**
  * "Your servers" on the Servers screen: signed out, RHOBEAR's sign-in (the providers' official buttons, then an
