@@ -6,6 +6,10 @@ import Testing
 import UIKit
 @testable import OpenCode
 
+nonisolated private final class TestTimeline: Sendable {
+  let events = Mutex<[String]>([])
+}
+
 @Suite(.serialized)
 struct TestIsolationGuardTests {
   @Test
@@ -132,13 +136,13 @@ struct TestIsolationGuardTests {
   @Test
   func interleavingAsyncScopesSerializeAndNestedScopesDoNotResetLiveState() async {
     let gate = TestIsolationGuard.ScopeGate()
-    let timeline = Mutex<[String]>([])
+    let timeline = TestTimeline()
 
     async let first: [String] = TestIsolationGuard.capturingViolations(
       in: "firstInterleavingAsyncTest()",
       gate: gate
     ) {
-      timeline.withLock { $0.append("first:start") }
+      timeline.events.withLock { $0.append("first:start") }
       AnimationTimeScale.shared.setScale(0.25)
       UIView.setAnimationsEnabled(false)
       try? await Task.sleep(for: .milliseconds(25))
@@ -146,25 +150,25 @@ struct TestIsolationGuardTests {
       #expect(!UIView.areAnimationsEnabled)
       AnimationTimeScale.shared.reset()
       UIView.setAnimationsEnabled(true)
-      timeline.withLock { $0.append("first:end") }
+      timeline.events.withLock { $0.append("first:end") }
     }
 
     async let second: [String] = TestIsolationGuard.capturingViolations(
       in: "secondInterleavingAsyncTest()",
       gate: gate
     ) {
-      timeline.withLock { $0.append("second:start") }
+      timeline.events.withLock { $0.append("second:start") }
       AnimationTimeScale.shared.setScale(0.5)
       try? await Task.sleep(for: .milliseconds(25))
       #expect(AnimationTimeScale.shared.scale == 0.5)
       AnimationTimeScale.shared.reset()
-      timeline.withLock { $0.append("second:end") }
+      timeline.events.withLock { $0.append("second:end") }
     }
 
     let (firstViolations, secondViolations) = await (first, second)
     #expect(firstViolations.isEmpty)
     #expect(secondViolations.isEmpty)
-    let events = timeline.withLock { $0 }
+    let events = timeline.events.withLock { $0 }
     #expect(
       events == ["first:start", "first:end", "second:start", "second:end"]
         || events == ["second:start", "second:end", "first:start", "first:end"]
