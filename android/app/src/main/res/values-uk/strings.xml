@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Підключено до %1$s</string>
     <string name="app_account_your_servers">Ваші сервери</string>
+    <string name="app_account_sign_in_rhobear">Увійти через RHOBEAR</string>
     <string name="app_account_sign_in_hint">Увійдіть до RHOBEAR, щоб мати доступ до серверів облікового запису з будь-якого місця — адреса й пароль не потрібні.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Надіслати посилання для входу на пошту</string>

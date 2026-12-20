@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectado a %1$s</string>
     <string name="app_account_your_servers">Tus servidores</string>
+    <string name="app_account_sign_in_rhobear">Iniciar sesión con RHOBEAR</string>
     <string name="app_account_sign_in_hint">Inicia sesión en RHOBEAR para acceder a los servidores de tu cuenta desde cualquier lugar, sin dirección ni contraseña.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Envíame un enlace de inicio de sesión por correo</string>

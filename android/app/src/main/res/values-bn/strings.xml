@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-এর সাথে সংযুক্ত হয়েছে</string>
     <string name="app_account_your_servers">আপনার সার্ভারগুলো</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR দিয়ে সাইন-ইন করুন</string>
     <string name="app_account_sign_in_hint">যেকোনো জায়গা থেকে আপনার অ্যাকাউন্টের সার্ভারে পৌঁছাতে RHOBEAR-এ সাইন ইন করুন — ঠিকানা বা পাসওয়ার্ডের দরকার নেই।</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">এর বদলে সাইন-ইন লিঙ্ক ইমেলে পাঠান</string>

@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s වෙත සම්බන්ධ වුණා</string>
     <string name="app_account_your_servers">ඔබේ සේවාදායකයන්</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR හරහා පුරනය වන්න</string>
     <string name="app_account_sign_in_hint">RHOBEAR වෙත පුරනය වන්න, එවිට ලිපිනයක් හෝ මුරපදයක් අවශ්‍ය නැතිව ඕනෑම තැනකින් ඔබේ ගිණුමේ සේවාදායකයන් වෙත ළඟා විය හැකිය.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">වෙනුවට මට පුරනය වීමේ සබැඳියක් ඊමේල් කරන්න</string>

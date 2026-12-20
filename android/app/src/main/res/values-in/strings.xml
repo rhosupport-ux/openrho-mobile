@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Terhubung ke %1$s</string>
     <string name="app_account_your_servers">Server Anda</string>
+    <string name="app_account_sign_in_rhobear">Masuk dengan RHOBEAR</string>
     <string name="app_account_sign_in_hint">Masuk ke RHOBEAR untuk mengakses server di akun Anda dari mana saja, tanpa alamat atau kata sandi.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Kirim tautan masuk via email</string>

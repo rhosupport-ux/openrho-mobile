@@ -97,10 +97,13 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
+/** One more way in on the pairing page, under Add Server Manually: the host app's own (RHOBEAR sign-in). */
+data class ResonanceExtraAction(val label: String, val onClick: () -> Unit)
+
 /**
  * The Resonance onboarding's root: the field under every page, the page [screen] says shows, the
  * scanner's camera, the Add Server sheet and the deep link dialog. [onPasteLink] pairs from the
- * clipboard (the scanner's Paste Link).
+ * clipboard (the scanner's Paste Link). [extraAction], when there is one, sits under Add Server Manually.
  */
 @Composable
 fun ResonanceView(
@@ -118,6 +121,7 @@ fun ResonanceView(
     onCopyErrorReport: () -> Unit,
     onPasteLink: () -> Unit,
     modifier: Modifier = Modifier,
+    extraAction: ResonanceExtraAction? = null,
 ) {
     val reduceMotion = rememberReduceMotion()
     val highContrast = rememberHighContrast()
@@ -225,7 +229,7 @@ fun ResonanceView(
             val shownPalette = if (shown.isOverCamera) cameraPalette else basePalette
             ResonanceColumnWidth {
                 when (shown.page) {
-                    ResonanceScreen.Page.Onboarding -> ResonanceOnboardingPage(shown, shownPalette, layout, send, onCopy, onOverflow, onTextTop)
+                    ResonanceScreen.Page.Onboarding -> ResonanceOnboardingPage(shown, shownPalette, layout, send, onCopy, onOverflow, onTextTop, extraAction)
                     ResonanceScreen.Page.Scan -> ResonanceScanPage(shown, shownPalette, layout, send, onPasteLink, onOverflow)
                     is ResonanceScreen.Page.Pairing -> ResonancePairingPage(shown, shownPalette, layout, send, onOverflow)
                     ResonanceScreen.Page.Connected -> ResonanceConnectedPage(shown, shownPalette, layout, onOverflow)
@@ -319,6 +323,7 @@ private fun ResonanceOnboardingPage(
     onCopy: (String) -> Unit,
     onOverflow: () -> Unit,
     onTextTop: (Float) -> Unit,
+    extraAction: ResonanceExtraAction?,
 ) {
     val actions: @Composable () -> Unit = {
         ResonanceActions {
@@ -329,6 +334,7 @@ private fun ResonanceOnboardingPage(
                 symbol = SFSymbol.QrcodeViewfinder,
             )
             ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
+            extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
         }
     }
     if (!layout.flowing) {
@@ -358,6 +364,7 @@ private fun ResonanceOnboardingPage(
                     symbol = SFSymbol.QrcodeViewfinder,
                 )
                 ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
+                extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
             },
         ) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {

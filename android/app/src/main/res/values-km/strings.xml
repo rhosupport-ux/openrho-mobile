@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">បានភ្ជាប់ទៅ %1$s</string>
     <string name="app_account_your_servers">ម៉ាស៊ីនមេរបស់អ្នក</string>
+    <string name="app_account_sign_in_rhobear">ចូលគណនីជាមួយ RHOBEAR</string>
     <string name="app_account_sign_in_hint">ចូលគណនី RHOBEAR ដើម្បីប្រើម៉ាស៊ីនមេនៅលើគណនីរបស់អ្នកពីគ្រប់ទីកន្លែង ដោយមិនចាំបាច់អាសយដ្ឋាន ឬពាក្យសម្ងាត់។</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">ផ្ញើតំណចូលគណនីតាមអ៊ីមែលជំនួសវិញ</string>

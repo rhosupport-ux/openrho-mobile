@@ -261,6 +261,7 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
         ResonanceManualEntry(it.serverURL, it.serverName, it.username, it.password, it.headers, it.headerProblem)
     }
     val edited = { store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited)) }
+    var showsAccount by rememberSaveable { mutableStateOf(false) }
     // Its own touches only: the Home loading under it stays out of reach.
     Box(Modifier.fillMaxSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
         ResonanceView(
@@ -290,8 +291,10 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
             onCopyErrorReport = { store.send(AppFeature.Action.CopyErrorReportTapped) },
             onPasteLink = { store.send(AppFeature.Action.PastePairingCodeTapped) },
             modifier = Modifier.fillMaxSize(),
+            extraAction = onboardingAccountAction(store) { showsAccount = true },
         )
     }
+    if (showsAccount && !isLeaving) AccountSheet(store) { showsAccount = false }
 }
 
 @Composable

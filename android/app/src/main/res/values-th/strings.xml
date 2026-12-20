@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">เชื่อมต่อกับ %1$s แล้ว</string>
     <string name="app_account_your_servers">เซิร์ฟเวอร์ของคุณ</string>
+    <string name="app_account_sign_in_rhobear">ลงชื่อเข้าใช้ด้วย RHOBEAR</string>
     <string name="app_account_sign_in_hint">ลงชื่อเข้าใช้ RHOBEAR เพื่อเข้าถึงเซิร์ฟเวอร์ในบัญชีของคุณจากที่ไหนก็ได้ โดยไม่ต้องใช้ที่อยู่หรือรหัสผ่าน</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">ส่งลิงก์ลงชื่อเข้าใช้ทางอีเมลแทน</string>

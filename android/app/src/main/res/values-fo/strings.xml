@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Samband við %1$s</string>
     <string name="app_account_your_servers">Tínir ambætarar</string>
+    <string name="app_account_sign_in_rhobear">Rita inn við RHOBEAR</string>
     <string name="app_account_sign_in_hint">Rita inn í RHOBEAR fyri at komast til ambætararnar á tíni kontu hvar sum helst – uttan adressu ella loyniorð.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Send mær innritanleinkju ístaðin</string>

@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Csatlakoztatva: %1$s</string>
     <string name="app_account_your_servers">Az Ön kiszolgálói</string>
+    <string name="app_account_sign_in_rhobear">Bejelentkezés RHOBEAR-fiókkal</string>
     <string name="app_account_sign_in_hint">Jelentkezzen be a RHOBEAR-ba, és bárhonnan elérheti a fiókjában lévő kiszolgálókat, cím és jelszó nélkül.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Inkább e-mailben kérek bejelentkezési linket</string>

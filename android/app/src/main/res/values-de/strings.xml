@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Mit %1$s verbunden</string>
     <string name="app_account_your_servers">Deine Server</string>
+    <string name="app_account_sign_in_rhobear">Mit RHOBEAR anmelden</string>
     <string name="app_account_sign_in_hint">Melde dich bei RHOBEAR an, um von überall auf die Server deines Kontos zuzugreifen – ganz ohne Adresse oder Passwort.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Anmeldelink stattdessen per E-Mail senden</string>

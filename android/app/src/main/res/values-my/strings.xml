@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s သို့ ချိတ်ဆက်ပြီးပါပြီ</string>
     <string name="app_account_your_servers">သင့်ဆာဗာများ</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR ဖြင့် အကောင့်ဝင်ပါ</string>
     <string name="app_account_sign_in_hint">မည်သည့်နေရာမှမဆို သင့်အကောင့်ရှိ ဆာဗာများကို ချိတ်ဆက်ရန် RHOBEAR တွင် အကောင့်ဝင်ပါ။ လိပ်စာ သို့မဟုတ် စကားဝှက် မလိုအပ်ပါ။</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">အကောင့်ဝင်လင့်ခ်ကို အီးမေးလ်ဖြင့် ပို့ပေးပါ</string>

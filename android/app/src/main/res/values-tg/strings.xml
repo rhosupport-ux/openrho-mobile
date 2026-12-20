@@ -97,6 +97,7 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ба %1$s пайваст шуд</string>
     <string name="app_account_your_servers">Серверҳои шумо</string>
+    <string name="app_account_sign_in_rhobear">Воридшавӣ тавассути RHOBEAR</string>
     <string name="app_account_sign_in_hint">Ба RHOBEAR ворид шавед, то серверҳои ҳисоби худро аз ҳар ҷо дастрас кунед — суроға ё парол лозим нест.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Истиноди воридшавиро ба почтаи ман фиристед</string>
