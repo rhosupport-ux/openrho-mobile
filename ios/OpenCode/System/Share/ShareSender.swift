@@ -246,8 +246,8 @@ nonisolated struct ShareSender: Sendable {
 
   /// The first of the server's other addresses to answer `/api/info`.
   private func answeringAddress() async -> String? {
-    let transport = transport
     let server = server
+    let transport = transport
     let candidates = server.candidateURLs.filter { $0 != server.url }
     return await withTaskGroup(of: String?.self) { group in
       for candidate in candidates {
