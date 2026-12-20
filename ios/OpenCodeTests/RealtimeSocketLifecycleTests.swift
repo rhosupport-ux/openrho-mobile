@@ -94,7 +94,8 @@ struct RealtimeSocketLifecycleTests {
         Issue.record("Expected cancellation, got \(error)")
       }
     }
-    #expect(ended.value == [("account-token", "grant-1")])
+    // Element-wise: an array of tuples has no == (tuples only conform to ==, not Equatable).
+    #expect(ended.value.count == 1 && ended.value[0].0 == "account-token" && ended.value[0].1 == "grant-1")
   }
 
   @Test func cancelledOpeningRetiresThroughAnUncancelledTransportAndRetriesHTTPFailure() async {
