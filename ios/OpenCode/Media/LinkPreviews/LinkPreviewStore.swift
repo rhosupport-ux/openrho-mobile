@@ -143,6 +143,12 @@ nonisolated struct DeferredRetries<Payload> {
   let limit: Int
   let retryLimit: Int
   private var entries: [String: Entry] = [:]
+
+  // Spelled out: Xcode 26.6's Swift makes the memberwise one private because of the private properties.
+  init(limit: Int, retryLimit: Int) {
+    self.limit = limit
+    self.retryLimit = retryLimit
+  }
   private var order: [String] = []
   private var retries: [String: Int] = [:]
 

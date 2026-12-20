@@ -2,6 +2,7 @@ import AVFoundation
 import CryptoKit
 import Dependencies
 import Foundation
+import os
 import Synchronization
 
 /// Listen: turning a finished reply's text into sound. The synthesizer is a
