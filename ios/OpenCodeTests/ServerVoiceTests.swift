@@ -803,6 +803,8 @@ struct ServerVoiceTests {
     // The real delegator: its model, prompt with the screen, and every tool.
     let delegator = VoiceDelegator.responsesDelegation(context: "Viewing session \"Server Voice\".")
     #expect(delegator.model == VoiceDelegator.model)
+    #expect(delegator.reasoningEffort == nil)
+    #expect(VoiceDelegator.requestBody([], previousResponseID: nil)["reasoning"] == nil)
     #expect(delegator.instructions.hasPrefix(VoiceDelegator.instructions))
     #expect(delegator.instructions.contains("Viewing session \"Server Voice\"."))
     guard case let .array(tools) = delegator.tools else { Issue.record("No tools"); return }
