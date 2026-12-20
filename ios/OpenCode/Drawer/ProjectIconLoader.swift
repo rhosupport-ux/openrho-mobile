@@ -351,11 +351,15 @@ actor ProjectIconLoader: CoalescedLoaderActor {
     }
 #endif
     let contact = server.persistenceID
+    // Both types spelled out: Xcode 26.6 can't infer them here ("failed to produce diagnostic").
+    let reachable: (@Sendable () async -> Void)? = isServerRoute
+      ? { @Sendable in await ServerContact.shared.next(from: contact) }
+      : nil
     return try await NetworkRetry.run(
       idempotency: .idempotent,
       label: "GET project icon",
-      reachable: isServerRoute ? { @Sendable in await ServerContact.shared.next(from: contact) } : nil
-    ) { _ throws(OpenCodeClientError) in
+      reachable: reachable
+    ) { (_: Int) async throws(OpenCodeClientError) -> (Data, URLResponse) in
       do {
         // Both server and external icon fetches use LinkPreviewTransport.fetch,
         // which refuses HTTP redirects (so auth headers never follow a redirect)
