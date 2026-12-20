@@ -329,14 +329,14 @@ struct OpenRhoIdentityTests {
       let plist = try #require(PropertyListSerialization.propertyList(
         from: Data(contentsOf: plistURL), options: [], format: nil
       ) as? [String: Any])
-      #expect(plist["OpenRhoTeamID"] as? String == "$(AppIdentifierPrefix)", target)
+      #expect(plist["OpenRhoTeamID"] as? String == "$(AppIdentifierPrefix)", Comment(rawValue: target))
 
       let entitlementsURL = root.appending(path: "\(target)/\(target).entitlements")
       let entitlements = try #require(PropertyListSerialization.propertyList(
         from: Data(contentsOf: entitlementsURL), options: [], format: nil
       ) as? [String: Any])
       let groups = entitlements["keychain-access-groups"] as? [String] ?? []
-      #expect(groups.allSatisfy { $0.hasPrefix("$(AppIdentifierPrefix)") }, target)
+      #expect(groups.allSatisfy { $0.hasPrefix("$(AppIdentifierPrefix)") }, Comment(rawValue: target))
     }
     let app = try PropertyListSerialization.propertyList(
       from: Data(contentsOf: root.appending(path: "OpenCode/Info.plist")), options: [], format: nil
@@ -347,19 +347,22 @@ struct OpenRhoIdentityTests {
   }
 
   @Test func signedApplicationIdentifierMatchesTheProcessedPrefixWhenAvailable() {
+    // SecTask ships in the macOS SDK only; an iOS simulator host is unsigned
+    // and has no application-identifier to compare. Signed native acceptance
+    // runs on macOS/Catalyst, where the entitlement is present.
+    #if os(macOS) || targetEnvironment(macCatalyst)
     guard let task = SecTaskCreateFromSelf(nil) else {
       Issue.record("Couldn’t inspect the test host's signed entitlements")
       return
     }
     guard let identifier = SecTaskCopyValueForEntitlement(task, "application-identifier" as CFString, nil) as? String else {
-      // Unsigned simulator hosts have no application-identifier. Signed native
-      // acceptance must execute this assertion with the entitlement present.
       return
     }
     let suffix = ".\(OpenRhoIdentity.bundleID)"
     #expect(identifier.hasSuffix(suffix))
     let prefix = String(identifier.dropLast(suffix.count))
     #expect(OpenRhoIdentity.teamID == prefix)
+    #endif
   }
 }
 
