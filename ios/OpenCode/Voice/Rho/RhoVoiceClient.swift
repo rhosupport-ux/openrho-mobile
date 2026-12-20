@@ -94,7 +94,7 @@ nonisolated extension RhoVoiceClient: DependencyKey {
       try await accountSession.data(for: $0)
     }
   ) -> Self {
-    func perform(_ urlRequest: URLRequest, configuration: RhoVoiceConfiguration) async throws -> (Data, HTTPURLResponse) {
+    @Sendable func perform(_ urlRequest: URLRequest, configuration: RhoVoiceConfiguration) async throws -> (Data, HTTPURLResponse) {
       let data: Data
       let response: URLResponse
       do {
@@ -236,7 +236,7 @@ nonisolated private final class RhoVoiceRedirectDelegate: NSObject, URLSessionTa
 }
 
 /// One catalog route's answer, before it merges into `RhoVoiceCatalogAnswer`.
-private enum RhoVoiceRouteAnswer: Equatable {
+private nonisolated enum RhoVoiceRouteAnswer: Equatable {
   case answered(Data)
   case unsupported
   case unauthorized

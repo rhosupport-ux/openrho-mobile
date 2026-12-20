@@ -21,7 +21,8 @@ nonisolated struct RhoVoiceCredential: Codable, Equatable, Sendable {
 }
 
 extension SharedKey where Self == KeychainKey<RhoVoiceCredential>.Default {
-  static var rhoVoiceCredential: Self {
+  // Read off the main actor too, by RhoVoiceConfiguration.current().
+  nonisolated static var rhoVoiceCredential: Self {
     Self[.keychain("rhobear-voice-credential"), default: .empty]
   }
 }
