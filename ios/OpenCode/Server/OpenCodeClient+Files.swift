@@ -49,42 +49,41 @@ nonisolated extension OpenCodeClient {
     let isServerRead = !isExternalURL && (requestURL.path.hasPrefix("/api/fs/read/") || isMachineRead) && server.matchesOrigin(of: requestURL)
     let contact = server.persistenceID
     @Dependency(\.openCodeTransport) var transport
-    guard let data = try? await NetworkRetry.run(
-      idempotency: .idempotent,
-      label: isServerRead ? (isMachineRead ? "GET " + OpenCodeServer.machineFileReadPath : "GET /api/fs/read") : "GET image",
-      reachable: isServerRead ? { @Sendable in await ServerContact.shared.next(from: contact) } : nil,
-      // Typed out in full: Xcode 26.6's Debug build can't infer it (it crashes on this call).
-      operation: { (_: Int) async throws(OpenCodeClientError) -> Data in
-        let observation = NetworkObservation(
-          request: request,
-          diagnosticPath: isServerRead ? (isMachineRead ? OpenCodeServer.machineFileReadPath : "/api/fs/read/<redacted>") : "/external/image",
-          sendsCorrelation: isServerRead
-        )
-        defer { observation.end() }
-        do {
-          let (data, response) = try await transport.measuredRequest.data(for: observation.request, delegate: observation.delegate)
-          observation.received(data, response: response)
-          if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-            throw OpenCodeClientError(
-              message: "The server returned HTTP \(http.statusCode).",
-              statusCode: http.statusCode,
-              retryAfter: OpenCodeClientError.retryAfter(http.value(forHTTPHeaderField: "Retry-After"))
-            )
-          }
-          if isServerRead {
-            ServerContact.shared.heard(from: contact, at: requestURL)
-          }
-          return data
-        } catch let error as OpenCodeClientError {
-          throw error
-        } catch {
-          observation.failed(error)
-          let transport = isServerRead ? TransportFailure(error, requestURL: requestURL, contact: .shared) : TransportFailure(error)
-          throw transport.map(OpenCodeClientError.unreachable)
-            ?? OpenCodeClientError(message: OpenCodeClientError.unreachableMessage)
+    // Spelled out piece by piece: Xcode 26.6's Debug build crashed type-checking this as one call.
+    let label = isServerRead ? (isMachineRead ? "GET " + OpenCodeServer.machineFileReadPath : "GET /api/fs/read") : "GET image"
+    let reachable: (@Sendable () async -> Void)? = isServerRead ? { @Sendable in await ServerContact.shared.next(from: contact) } : nil
+    func read(_: Int) async throws(OpenCodeClientError) -> Data {
+      let observation = NetworkObservation(
+        request: request,
+        diagnosticPath: isServerRead ? (isMachineRead ? OpenCodeServer.machineFileReadPath : "/api/fs/read/<redacted>") : "/external/image",
+        sendsCorrelation: isServerRead
+      )
+      defer { observation.end() }
+      do {
+        let (data, response) = try await transport.measuredRequest.data(for: observation.request, delegate: observation.delegate)
+        observation.received(data, response: response)
+        if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+          throw OpenCodeClientError(
+            message: "The server returned HTTP \(http.statusCode).",
+            statusCode: http.statusCode,
+            retryAfter: OpenCodeClientError.retryAfter(http.value(forHTTPHeaderField: "Retry-After"))
+          )
         }
+        if isServerRead {
+          ServerContact.shared.heard(from: contact, at: requestURL)
+        }
+        return data
+      } catch let error as OpenCodeClientError {
+        throw error
+      } catch {
+        observation.failed(error)
+        let transport = isServerRead ? TransportFailure(error, requestURL: requestURL, contact: .shared) : TransportFailure(error)
+        throw transport.map(OpenCodeClientError.unreachable)
+          ?? OpenCodeClientError(message: OpenCodeClientError.unreachableMessage)
       }
-    ),
+    }
+    let fetched: Data? = try? await NetworkRetry.run(idempotency: .idempotent, label: label, reachable: reachable, operation: read)
+    guard let data = fetched,
       data.count <= 25 * 1024 * 1024,
       let image = UIImage(data: data).map({ $0.preparingForDisplay() ?? $0 })
     else { return nil }
