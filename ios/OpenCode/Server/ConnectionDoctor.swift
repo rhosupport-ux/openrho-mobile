@@ -594,8 +594,8 @@ nonisolated enum ConnectionDoctorEngine {
     if priorStatuses.contains(404) || probes.contains(where: { $0.http == .notFound }) {
       return make(.serverOutdated, "OpenRho on your server needs an update",
         "A server answered on \(primary?.endpoint ?? "that port"), but it doesn’t support V2 pairing.",
-        steps: ["Update OpenRho Desktop or CLI to the latest V2 release, then scan a new QR code."],
-        command: "curl -fsSL https://opencode.ai/v2/install | bash", action: .scanNewQR)
+        steps: ["Update OpenRho from rhobear.ai/openrho, then scan a new QR code."],
+        action: .scanNewQR)
     }
 
     if !probes.isEmpty && probes.allSatisfy({ $0.route == ConnectionRoute.loopback.rawValue }) {

@@ -337,7 +337,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
   case openSettings
 
   /// Where Update OpenCode sends the person.
-  static let downloadURL = URL(string: "https://opencode.ai/download")!
+  static let downloadURL = URL(string: "https://rhobear.ai/openrho")!
 
   /// Where Set Up on iPhone opens Settings: Your OpenAI Account under a
   /// diagnosed failure, else Voice. The App Store build keeps no key on the
