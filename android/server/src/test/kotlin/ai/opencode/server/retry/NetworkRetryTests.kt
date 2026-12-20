@@ -830,7 +830,7 @@ class NetworkRetryWireTests {
             if (request.route.startsWith("GET")) Reply.Json(200, sessionReply(archived = false)) else Reply.status(204)
         }.use { fixture ->
             val error = runCatching { client.archiveSession(fixture.server, "ses_1") }.exceptionOrNull()
-            assertEquals("This server doesn’t support archiving. Update OpenRho on your computer.", error?.message)
+            assertEquals("This server doesn’t support archiving. Update OpenRho on your server.", error?.message)
         }
     }
 

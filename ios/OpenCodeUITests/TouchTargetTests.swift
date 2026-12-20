@@ -367,7 +367,7 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
     // 1. The first run's onboarding and its Add Server sheet at ax5 (dark)
     app.terminate()
     launch(arguments: Config.all[3].arguments, environment: ["OPENCODE_PASSWORD": "", "OPENCODE_LAB_FRESH_INSTALL": "1"])
-    let heading = app.staticTexts["Pair with your computer"]
+    let heading = app.staticTexts["Pair with your server"]
     XCTAssertTrue(heading.waitForExistence(timeout: 10))
     try await Task.sleep(for: .milliseconds(600))
     saveScreenshot("after-onboarding-ax5-dark")
