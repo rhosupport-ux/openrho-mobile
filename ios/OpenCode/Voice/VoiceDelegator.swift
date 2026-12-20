@@ -134,7 +134,7 @@ nonisolated enum VoiceDelegator {
 
   static var tools: [[String: Any]] {
     [
-    function("list_servers", "The user's saved OpenCode servers: server_id, name, and current (the one this call is on). Pass server_id to list_sessions, search_sessions, read_session, wait_for_session, list_requests or list_projects to look at another server; its results name their server.", [:]),
+    function("list_servers", "The user's saved OpenRho servers: server_id, name, and current (the one this call is on). Pass server_id to list_sessions, search_sessions, read_session, wait_for_session, list_requests or list_projects to look at another server; its results name their server.", [:]),
     function("list_sessions", "Recent root sessions, newest first. Each has working, unread, needs_input (a pending permission or question), pinned (with pinned_order), and on_screen; \"unknown\" means the app couldn't tell.", [
       "limit": ["type": "integer", "description": "Max sessions, default 15"],
       "pinned_only": ["type": "boolean", "description": "Only the sessions pinned in the drawer"],

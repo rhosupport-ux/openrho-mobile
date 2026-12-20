@@ -18,7 +18,7 @@ extension SessionFeature.State {
   /// The first computer's ready session when no project folder exists yet
   /// (a brand-new home-folder or 0-project server with no sessions).
   static let firstHomeSessionStarters = [
-    "Help me get set up with OpenCode",
+    "Help me get set up with OpenRho",
     "What can you help me with?",
     "Help me organize a list or plan",
   ]

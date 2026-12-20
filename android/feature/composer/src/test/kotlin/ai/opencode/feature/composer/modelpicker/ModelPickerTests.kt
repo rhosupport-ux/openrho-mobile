@@ -43,7 +43,7 @@ class ModelPickerTests {
 
     @Test fun favoritesThenOneSectionPerProviderInTheServersOrder() {
         val sections = ModelPickerSection.sections(listOf(cirrusZen, cirrusRouter, mini, basalt), setOf(basalt.id, cirrusRouter.id))
-        assertEquals(listOf("Favorites", "OpenCode", "OpenRouter", "Halcyon"), sections.map { it.title })
+        assertEquals(listOf("Favorites", "OpenRho", "OpenRouter", "Halcyon"), sections.map { it.title })
         assertEquals(listOf(cirrusRouter, basalt), sections[0].models)
         assertEquals(listOf(cirrusZen, mini), sections[1].models)
         assertEquals("A favorite stays in its provider's section too", listOf(cirrusRouter), sections[2].models)
@@ -51,7 +51,7 @@ class ModelPickerTests {
 
     @Test fun aModelSeveralProvidersOfferIsListedUnderEach() {
         val sections = ModelPickerSection.sections(listOf(cirrusZen, cirrusRouter), emptySet())
-        assertEquals(listOf("OpenCode", "OpenRouter"), sections.map { it.title })
+        assertEquals(listOf("OpenRho", "OpenRouter"), sections.map { it.title })
         assertEquals(listOf("Cirrus 4", "Cirrus 4"), sections.flatMap { it.models }.map { it.name })
     }
 

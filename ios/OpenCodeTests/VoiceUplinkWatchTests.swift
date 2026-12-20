@@ -117,7 +117,7 @@ nonisolated struct ReplyWatchCoreTests {
           Step(
             event: .waitFailed(
               promptID: "msg_blog",
-              .retryable("Couldn’t reach the OpenCode server"),
+              .retryable("Couldn’t reach the OpenRho server"),
               sessionStillActive: false
             ),
             expectedEffects: [

@@ -184,7 +184,7 @@ private struct OnboardingPages: View {
   }
 
   private func story(_ on: Bool) -> some View {
-    OnboardingPageLayout(isActive: on, id: "story", title: "OpenCode on iPhone", onBack: { store.send(.backTapped) }) {
+    OnboardingPageLayout(isActive: on, id: "story", title: "OpenRho on iPhone", onBack: { store.send(.backTapped) }) {
       Text("Take the work\nwith you.")
         .font(.largeTitle.bold())
         .entrance(on, 0)
@@ -300,8 +300,8 @@ private struct OnboardingPages: View {
           .contentTransition(.opacity)
           .entrance(on, 0)
         Text(wrongCode
-             ? "Open Settings › Pairing in OpenCode Desktop or run opencode pair --remote, then scan the new code."
-             : "Check that OpenCode is running on your computer, then try again.")
+             ? "Open Settings › Pairing in OpenRho Desktop or run opencode pair --remote, then scan the new code."
+             : "Check that OpenRho is running on your computer, then try again.")
           .foregroundStyle(.secondary)
           .contentTransition(.opacity)
           .entrance(on, 1)

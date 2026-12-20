@@ -139,8 +139,8 @@ struct VoiceDelegatorSettingsPage: View {
         }
 
         modeRow(
-          title: "OpenCode Session",
-          subtitle: "Steers a session on your connected OpenCode server",
+          title: "OpenRho Session",
+          subtitle: "Steers a session on your connected OpenRho server",
           isSelected: choice.usesOpenCodeSession && isAvailable,
           isEnabled: isAvailable,
           identifier: "voice-delegator-opencode-session"

@@ -32,7 +32,7 @@ import javax.crypto.spec.SecretKeySpec
  * both phones speak the same bytes to the server.
  */
 object NotificationCrypto {
-    const val CONTEXT = "OpenCode mobile notifications v2"
+    const val CONTEXT = "OpenRho mobile notifications v2"
     const val MAXIMUM_BOX_BYTES = 2700
 
     private const val NONCE_BYTES = 12

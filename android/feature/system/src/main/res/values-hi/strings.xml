@@ -16,29 +16,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">सेशन</string>
     <string name="system_project_type_name">प्रोजेक्ट</string>
-    <string name="system_intent_open_session_description">OpenCode में सेशन खोलता है।</string>
-    <string name="system_intent_new_session_description">OpenCode में नया सेशन शुरू करता है।</string>
+    <string name="system_intent_open_session_description">OpenRho में सेशन खोलता है।</string>
+    <string name="system_intent_new_session_description">OpenRho में नया सेशन शुरू करता है।</string>
     <string name="system_intent_start_voice_call_title">वॉइस कॉल शुरू करें</string>
-    <string name="system_intent_start_voice_call_description">किसी सेशन में OpenCode के साथ वॉइस कॉल शुरू करता है। सेशन न चुनने पर कॉल पिछली बार देखे गए सेशन में शुरू होती है।</string>
+    <string name="system_intent_start_voice_call_description">किसी सेशन में OpenRho के साथ वॉइस कॉल शुरू करता है। सेशन न चुनने पर कॉल पिछली बार देखे गए सेशन में शुरू होती है।</string>
     <string name="system_intent_background_call_title">बैकग्राउंड में वॉइस कॉल शुरू करें</string>
-    <string name="system_intent_background_call_description">ऐप खोले बिना OpenCode के साथ वॉइस कॉल शुरू करता है। कॉल स्टेटस बार और लॉक स्क्रीन पर दिखती है।</string>
+    <string name="system_intent_background_call_description">ऐप खोले बिना OpenRho के साथ वॉइस कॉल शुरू करता है। कॉल स्टेटस बार और लॉक स्क्रीन पर दिखती है।</string>
     <string name="system_delivery_type_name">भेजने का तरीका</string>
     <string name="system_delivery_steer">दिशा दें</string>
     <string name="system_delivery_queue">कतार में रखें</string>
-    <string name="system_ask_title">OpenCode से पूछें</string>
-    <string name="system_ask_description">ऐप खोले बिना OpenCode सेशन में संदेश भेजता है।</string>
+    <string name="system_ask_title">OpenRho से पूछें</string>
+    <string name="system_ask_description">ऐप खोले बिना OpenRho सेशन में संदेश भेजता है।</string>
     <string name="system_ask_message_title">संदेश</string>
-    <string name="system_ask_message_placeholder">OpenCode को क्या करना चाहिए?</string>
+    <string name="system_ask_message_placeholder">OpenRho को क्या करना चाहिए?</string>
     <string name="system_ask_session_title">सेशन</string>
     <string name="system_ask_started_new_session">%1$s में नया सेशन शुरू किया</string>
     <string name="system_ask_queued_for">“%1$s” के लिए कतार में रखा</string>
     <string name="system_ask_sent_to">“%1$s” को भेजा</string>
     <string name="system_ask_your_session">आपका सेशन</string>
-    <string name="system_ask_no_server">पहले OpenCode खोलें और सर्वर से कनेक्ट करें।</string>
-    <string name="system_ask_no_project">पहले OpenCode खोलें और सेशन शुरू करें।</string>
+    <string name="system_ask_no_server">पहले OpenRho खोलें और सर्वर से कनेक्ट करें।</string>
+    <string name="system_ask_no_project">पहले OpenRho खोलें और सेशन शुरू करें।</string>
     <string name="system_ask_empty_message">भेजने के लिए कुछ नहीं है।</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode को भेज नहीं सके। %1$s</string>
+    <string name="system_ask_send_failed">OpenRho को भेज नहीं सके। %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">म्यूट</string>
@@ -139,11 +139,11 @@
     <string name="system_push_action_reply">जवाब दें</string>
     <string name="system_push_action_open">खोलें</string>
     <string name="system_push_hint_answer">अपना जवाब लिखें</string>
-    <string name="system_push_hint_reply">OpenCode को जवाब दें</string>
+    <string name="system_push_hint_reply">OpenRho को जवाब दें</string>
     <string name="system_push_send_failed">भेज नहीं सके। सेशन खोलने के लिए टैप करें।</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode में जारी रखने के लिए टैप करें</string>
+    <string name="system_share_continue_notification_body">OpenRho में जारी रखने के लिए टैप करें</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">आपका सर्वर</string>
@@ -156,7 +156,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s पर फ़ाइलें अपलोड नहीं हो सकीं</string>
     <string name="system_share_problem_sign_in">%1$s में साइन इन नहीं हो सका</string>
     <string name="system_share_problem_send">%1$s को नहीं भेज सके</string>
-    <string name="system_share_problem_no_credentials">यहाँ से भेजने के लिए OpenCode एक बार खोलें</string>
+    <string name="system_share_problem_no_credentials">यहाँ से भेजने के लिए OpenRho एक बार खोलें</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d छवि</item>
         <item quantity="other">%d छवियाँ</item>
@@ -173,12 +173,12 @@
         <item quantity="one">%d फ़ाइल नहीं जोड़ी जा सकी</item>
         <item quantity="other">%d फ़ाइलें नहीं जोड़ी जा सकीं</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode के लिए सहेज नहीं सके</string>
-    <string name="system_share_continue_description">OpenCode में जारी रखें</string>
+    <string name="system_share_save_failed_title">OpenRho के लिए सहेज नहीं सके</string>
+    <string name="system_share_continue_description">OpenRho में जारी रखें</string>
     <string name="system_share_no_server_title">पहले सर्वर से कनेक्ट करें</string>
-    <string name="system_share_no_server_message">OpenCode खोलकर अपने कंप्यूटर से कनेक्ट करें, फिर दोबारा शेयर करें।</string>
+    <string name="system_share_no_server_message">OpenRho खोलकर अपने कंप्यूटर से कनेक्ट करें, फिर दोबारा शेयर करें।</string>
     <string name="system_share_send_later">बाद में भेजें</string>
-    <string name="system_share_saved_continue">सहेज लिया। जारी रखने के लिए OpenCode खोलें</string>
+    <string name="system_share_saved_continue">सहेज लिया। जारी रखने के लिए OpenRho खोलें</string>
     <string name="system_share_loading_description">शेयर किए गए आइटम लोड हो रहे हैं</string>
     <string name="system_share_image_description">छवि</string>
     <string name="system_share_image_position_description">%2$d में से छवि %1$d</string>

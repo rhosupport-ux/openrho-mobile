@@ -170,7 +170,7 @@ struct ConnectionDiagnosisCard: View {
               .foregroundStyle(.secondary)
               .textSelection(.enabled)
           }
-          Text("Phase: \(context.phase.rawValue) · \(context.serverLabel) · OpenCode \(appVersion) (\(appBuild))")
+          Text("Phase: \(context.phase.rawValue) · \(context.serverLabel) · OpenRho \(appVersion) (\(appBuild))")
             .font(.caption)
             .foregroundStyle(.tertiary)
             .textSelection(.enabled)

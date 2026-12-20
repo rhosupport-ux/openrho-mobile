@@ -247,7 +247,7 @@ struct VoiceSteeringInstructionsTests {
         // "backend" appears only in that ban, never as something to echo.
         #expect(text.components(separatedBy: "backend").count == 2, "\(engine)")
         #expect(!text.contains("Backend"))
-        #expect(!text.contains("OpenCode iOS"))
+        #expect(!text.contains("OpenRho iOS"))
         // A natural reaction described, never quoted: GPT-Live copied the
         // quoted "Checking." five times in one call (Oct 15).
         #expect(text.contains("react the way a friend on the phone would: quickly and naturally, to what the user just said") || text.contains("react once the way a friend on the phone would: quickly and naturally, to what the user just said"), "\(engine)")

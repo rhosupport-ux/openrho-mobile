@@ -34,7 +34,7 @@ nonisolated enum ExperimentalFeature: String, CaseIterable, Identifiable, Sendab
     // Starts the microphone with the app in the background.
     case .backgroundCallIntent:
       Row("Background Action Button Call", .calls, "button.programmable", "Calls start without opening the app", joinsAll: false)
-    case .voiceSessionDelegator: Row("OpenCode Session Delegator", .calls, "bubble.left.and.bubble.right")
+    case .voiceSessionDelegator: Row("OpenRho Session Delegator", .calls, "bubble.left.and.bubble.right")
     // Sends a picture of the app to the agent.
     case .shareScreenWithAgents:
       Row("Share Screen with Agents", .calls, "rectangle.on.rectangle", "Agents may ask to see it", joinsAll: false)

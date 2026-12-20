@@ -16,29 +16,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Seja</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Odpre sejo v OpenCode.</string>
-    <string name="system_intent_new_session_description">Začne novo sejo v OpenCode.</string>
+    <string name="system_intent_open_session_description">Odpre sejo v OpenRho.</string>
+    <string name="system_intent_new_session_description">Začne novo sejo v OpenRho.</string>
     <string name="system_intent_start_voice_call_title">Začni glasovni klic</string>
-    <string name="system_intent_start_voice_call_description">Začne glasovni klic z OpenCode v seji. Če seja ni izbrana, se klic začne v nazadnje prikazani seji.</string>
+    <string name="system_intent_start_voice_call_description">Začne glasovni klic z OpenRho v seji. Če seja ni izbrana, se klic začne v nazadnje prikazani seji.</string>
     <string name="system_intent_background_call_title">Začni glasovni klic v ozadju</string>
-    <string name="system_intent_background_call_description">Začne glasovni klic z OpenCode, ne da bi odprl aplikacijo. Klic je prikazan v vrstici stanja in na zaklenjenem zaslonu.</string>
+    <string name="system_intent_background_call_description">Začne glasovni klic z OpenRho, ne da bi odprl aplikacijo. Klic je prikazan v vrstici stanja in na zaklenjenem zaslonu.</string>
     <string name="system_delivery_type_name">Način pošiljanja</string>
     <string name="system_delivery_steer">Usmeri</string>
     <string name="system_delivery_queue">Dodaj v čakalno vrsto</string>
-    <string name="system_ask_title">Vprašaj OpenCode</string>
-    <string name="system_ask_description">Pošlje sporočilo v sejo OpenCode, ne da bi odprl aplikacijo.</string>
+    <string name="system_ask_title">Vprašaj OpenRho</string>
+    <string name="system_ask_description">Pošlje sporočilo v sejo OpenRho, ne da bi odprl aplikacijo.</string>
     <string name="system_ask_message_title">Sporočilo</string>
-    <string name="system_ask_message_placeholder">Kaj naj OpenCode naredi?</string>
+    <string name="system_ask_message_placeholder">Kaj naj OpenRho naredi?</string>
     <string name="system_ask_session_title">Seja</string>
     <string name="system_ask_started_new_session">Nova seja začeta v %1$s</string>
     <string name="system_ask_queued_for">Dodano v čakalno vrsto za »%1$s«</string>
     <string name="system_ask_sent_to">Poslano v »%1$s«</string>
     <string name="system_ask_your_session">vašo sejo</string>
-    <string name="system_ask_no_server">Najprej odprite OpenCode in se povežite s strežnikom.</string>
-    <string name="system_ask_no_project">Najprej odprite OpenCode in začnite sejo.</string>
+    <string name="system_ask_no_server">Najprej odprite OpenRho in se povežite s strežnikom.</string>
+    <string name="system_ask_no_project">Najprej odprite OpenRho in začnite sejo.</string>
     <string name="system_ask_empty_message">Ni ničesar za pošiljanje.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Pošiljanje v OpenCode ni uspelo. %1$s</string>
+    <string name="system_ask_send_failed">Pošiljanje v OpenRho ni uspelo. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Utišano</string>
@@ -157,11 +157,11 @@
     <string name="system_push_action_reply">Odgovori</string>
     <string name="system_push_action_open">Odpri</string>
     <string name="system_push_hint_answer">Vnesi svoj odgovor</string>
-    <string name="system_push_hint_reply">Odgovor za OpenCode</string>
+    <string name="system_push_hint_reply">Odgovor za OpenRho</string>
     <string name="system_push_send_failed">Pošiljanje ni uspelo. Tapni za odprtje seje.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Tapni za nadaljevanje v OpenCode</string>
+    <string name="system_share_continue_notification_body">Tapni za nadaljevanje v OpenRho</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">vaš strežnik</string>
@@ -174,7 +174,7 @@
     <string name="system_share_problem_uploads_unsupported">Nalaganje datotek na %1$s ni uspelo</string>
     <string name="system_share_problem_sign_in">Prijava v %1$s ni uspela</string>
     <string name="system_share_problem_send">Pošiljanje v %1$s ni uspelo</string>
-    <string name="system_share_problem_no_credentials">Za pošiljanje od tu najprej odpri OpenCode</string>
+    <string name="system_share_problem_no_credentials">Za pošiljanje od tu najprej odpri OpenRho</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d slika</item>
         <item quantity="two">%d sliki</item>
@@ -199,12 +199,12 @@
         <item quantity="few">%d datoteke niso bile dodane</item>
         <item quantity="other">%d datotek ni bilo dodanih</item>
     </plurals>
-    <string name="system_share_save_failed_title">Shranjevanje za OpenCode ni uspelo</string>
-    <string name="system_share_continue_description">Nadaljuj v OpenCode</string>
+    <string name="system_share_save_failed_title">Shranjevanje za OpenRho ni uspelo</string>
+    <string name="system_share_continue_description">Nadaljuj v OpenRho</string>
     <string name="system_share_no_server_title">Najprej se poveži s strežnikom</string>
-    <string name="system_share_no_server_message">Odpri OpenCode in se poveži z računalnikom, nato poskusi znova deliti.</string>
+    <string name="system_share_no_server_message">Odpri OpenRho in se poveži z računalnikom, nato poskusi znova deliti.</string>
     <string name="system_share_send_later">Pošlji pozneje</string>
-    <string name="system_share_saved_continue">Shranjeno. Za nadaljevanje odpri OpenCode</string>
+    <string name="system_share_saved_continue">Shranjeno. Za nadaljevanje odpri OpenRho</string>
     <string name="system_share_loading_description">Nalaganje deljenih elementov</string>
     <string name="system_share_image_description">Slika</string>
     <string name="system_share_image_position_description">Slika %1$d od %2$d</string>

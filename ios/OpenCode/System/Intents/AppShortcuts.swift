@@ -21,12 +21,12 @@ nonisolated enum DeliveryOption: String, AppEnum {
 /// Sends a typed or dictated message to a session from Siri, Shortcuts or
 /// the Action button, without opening the app.
 struct AskOpenCodeIntent: AppIntent {
-  static let title: LocalizedStringResource = "Ask OpenCode"
-  static let description = IntentDescription("Sends a message to an OpenCode session without opening the app.")
+  static let title: LocalizedStringResource = "Ask OpenRho"
+  static let description = IntentDescription("Sends a message to an OpenRho session without opening the app.")
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
 
-  @Parameter(title: "Message", inputOptions: .init(multiline: true), requestValueDialog: "What should OpenCode do?")
+  @Parameter(title: "Message", inputOptions: .init(multiline: true), requestValueDialog: "What should OpenRho do?")
   var message: String
 
   @Parameter(title: "Session")
@@ -60,7 +60,7 @@ nonisolated struct OpenCodeShortcuts: AppShortcutsProvider {
         "Send a message to \(.applicationName)",
         "Tell \(.applicationName)",
       ],
-      shortTitle: "Ask OpenCode",
+      shortTitle: "Ask OpenRho",
       systemImageName: "text.bubble"
     )
     AppShortcut(

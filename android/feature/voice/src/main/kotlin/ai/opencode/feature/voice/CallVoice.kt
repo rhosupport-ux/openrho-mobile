@@ -205,7 +205,7 @@ class VoicePreviewCache(val directory: File = defaultDirectory()) {
 
     companion object {
         /** `Caches/OpenCode/voice-previews` (Android: `cacheDir/OpenCode/voice-previews`). */
-        fun defaultDirectory(): File = File(File(dependency(AppContext).cacheDir, "OpenCode"), "voice-previews")
+        fun defaultDirectory(): File = File(File(dependency(AppContext).cacheDir, "OpenRho"), "voice-previews")
     }
 }
 

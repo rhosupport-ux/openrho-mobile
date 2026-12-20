@@ -300,8 +300,8 @@ struct AppFeature {
     func errorReport(appVersion: String, build: String, generatedAt: Date) -> String? {
       guard let message = errorMessage else { return nil }
       var lines = [
-        "OpenCode connection error",
-        "App: OpenCode \(appVersion) (\(build))",
+        "OpenRho connection error",
+        "App: OpenRho \(appVersion) (\(build))",
         "Report generated at: \(generatedAt.ISO8601Format())",
       ]
       if let context = errorContext {

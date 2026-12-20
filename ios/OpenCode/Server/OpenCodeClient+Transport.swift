@@ -244,7 +244,7 @@ nonisolated extension OpenCodeClient {
       failed = false
       return value
     }
-    catch { throw OpenCodeClientError(message: "The \(name) does not match the current OpenCode V2 contract.") }
+    catch { throw OpenCodeClientError(message: "The \(name) does not match the current OpenRho V2 contract.") }
   }
 
   @concurrent

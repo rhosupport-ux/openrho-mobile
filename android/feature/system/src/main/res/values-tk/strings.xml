@@ -16,29 +16,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sessiýa</string>
     <string name="system_project_type_name">Taslama</string>
-    <string name="system_intent_open_session_description">OpenCode-da sessiýa açýar.</string>
-    <string name="system_intent_new_session_description">OpenCode-da täze sessiýa başladýar.</string>
+    <string name="system_intent_open_session_description">OpenRho-da sessiýa açýar.</string>
+    <string name="system_intent_new_session_description">OpenRho-da täze sessiýa başladýar.</string>
     <string name="system_intent_start_voice_call_title">Sesli jaň başlat</string>
-    <string name="system_intent_start_voice_call_description">Sessiýada OpenCode bilen sesli jaň başladýar. Sessiýa saýlanmasa, jaň soňky gören sessiýaňyzda başlanýar.</string>
+    <string name="system_intent_start_voice_call_description">Sessiýada OpenRho bilen sesli jaň başladýar. Sessiýa saýlanmasa, jaň soňky gören sessiýaňyzda başlanýar.</string>
     <string name="system_intent_background_call_title">Fonda sesli jaň başlat</string>
-    <string name="system_intent_background_call_description">Programmany açman OpenCode bilen sesli jaň başladýar. Jaň ýagdaý setirinde we gulp ekranynda görkezilýär.</string>
+    <string name="system_intent_background_call_description">Programmany açman OpenRho bilen sesli jaň başladýar. Jaň ýagdaý setirinde we gulp ekranynda görkezilýär.</string>
     <string name="system_delivery_type_name">Iberiş usuly</string>
     <string name="system_delivery_steer">Ugrukdyr</string>
     <string name="system_delivery_queue">Nobata goý</string>
-    <string name="system_ask_title">OpenCode-dan sora</string>
-    <string name="system_ask_description">Programmany açman OpenCode sessiýasyna habar iberýär.</string>
+    <string name="system_ask_title">OpenRho-dan sora</string>
+    <string name="system_ask_description">Programmany açman OpenRho sessiýasyna habar iberýär.</string>
     <string name="system_ask_message_title">Habar</string>
-    <string name="system_ask_message_placeholder">OpenCode näme etmeli?</string>
+    <string name="system_ask_message_placeholder">OpenRho näme etmeli?</string>
     <string name="system_ask_session_title">Sessiýa</string>
     <string name="system_ask_started_new_session">%1$s içinde täze sessiýa başlandy</string>
     <string name="system_ask_queued_for">“%1$s” üçin nobata goýuldy</string>
     <string name="system_ask_sent_to">“%1$s” üçin iberildi</string>
     <string name="system_ask_your_session">sessiýaňyz</string>
-    <string name="system_ask_no_server">Ilki OpenCode-y açyň we serwere birikdiriň.</string>
-    <string name="system_ask_no_project">Ilki OpenCode-y açyň we sessiýa başladyň.</string>
+    <string name="system_ask_no_server">Ilki OpenRho-y açyň we serwere birikdiriň.</string>
+    <string name="system_ask_no_project">Ilki OpenRho-y açyň we sessiýa başladyň.</string>
     <string name="system_ask_empty_message">Ibermäge zat ýok.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">OpenCode-a iberip bolmady. %1$s</string>
+    <string name="system_ask_send_failed">OpenRho-a iberip bolmady. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Sesi öçürilen</string>
@@ -139,11 +139,11 @@
     <string name="system_push_action_reply">Jogap ber</string>
     <string name="system_push_action_open">Açyň</string>
     <string name="system_push_hint_answer">Öz jogabyňyzy ýazyň</string>
-    <string name="system_push_hint_reply">OpenCode-a jogap beriň</string>
+    <string name="system_push_hint_reply">OpenRho-a jogap beriň</string>
     <string name="system_push_send_failed">Iberip bolmady. Sessiýany açmak üçin basyň.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">OpenCode-da dowam etmek üçin basyň</string>
+    <string name="system_share_continue_notification_body">OpenRho-da dowam etmek üçin basyň</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">serweriňiz</string>
@@ -156,7 +156,7 @@
     <string name="system_share_problem_uploads_unsupported">%1$s üçin faýllary ýükläp bolmady</string>
     <string name="system_share_problem_sign_in">%1$s üçin girip bolmady</string>
     <string name="system_share_problem_send">%1$s üçin iberip bolmady</string>
-    <string name="system_share_problem_no_credentials">Bu ýerden ibermek üçin OpenCode-y bir gezek açyň</string>
+    <string name="system_share_problem_no_credentials">Bu ýerden ibermek üçin OpenRho-y bir gezek açyň</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d surat</item>
         <item quantity="other">%d surat</item>
@@ -173,12 +173,12 @@
         <item quantity="one">%d faýly goşup bolmady</item>
         <item quantity="other">%d faýly goşup bolmady</item>
     </plurals>
-    <string name="system_share_save_failed_title">OpenCode üçin saklap bolmady</string>
-    <string name="system_share_continue_description">OpenCode-da dowam et</string>
+    <string name="system_share_save_failed_title">OpenRho üçin saklap bolmady</string>
+    <string name="system_share_continue_description">OpenRho-da dowam et</string>
     <string name="system_share_no_server_title">Ilki serwere birigiň</string>
-    <string name="system_share_no_server_message">OpenCode-y açyp, kompýuteriňize birigiň, soň täzeden paýlaşyň.</string>
+    <string name="system_share_no_server_message">OpenRho-y açyp, kompýuteriňize birigiň, soň täzeden paýlaşyň.</string>
     <string name="system_share_send_later">Soň iber</string>
-    <string name="system_share_saved_continue">Ýatda saklandy. Dowam etmek üçin OpenCode-y açyň</string>
+    <string name="system_share_saved_continue">Ýatda saklandy. Dowam etmek üçin OpenRho-y açyň</string>
     <string name="system_share_loading_description">Paýlaşylan zatlar ýüklenýär</string>
     <string name="system_share_image_description">Surat</string>
     <string name="system_share_image_position_description">Surat %1$d / %2$d</string>

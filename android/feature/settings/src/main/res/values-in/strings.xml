@@ -57,8 +57,8 @@
     <string name="settings_notifications_level_all">Semuanya</string>
     <string name="settings_notifications_level_attention">Hanya saat memerlukan saya</string>
     <string name="settings_notifications_off_footer">Dapatkan notifikasi saat sesi selesai, mengajukan pertanyaan, atau memerlukan izin.</string>
-    <string name="settings_notifications_blocked_footer">Notifikasi untuk OpenCode dinonaktifkan di pengaturan Android.</string>
-    <string name="settings_notifications_unsupported_footer">Server ini tidak mendukung notifikasi. Perbarui OpenCode di komputer Anda.</string>
+    <string name="settings_notifications_blocked_footer">Notifikasi untuk OpenRho dinonaktifkan di pengaturan Android.</string>
+    <string name="settings_notifications_unsupported_footer">Server ini tidak mendukung notifikasi. Perbarui OpenRho di komputer Anda.</string>
     <string name="settings_notifications_open_android_settings">Buka pengaturan Android</string>
 
     <!-- Sessions -->
@@ -121,7 +121,7 @@
     <string name="settings_connections_connect_title">Hubungkan %1$s</string>
     <string name="settings_connections_methods_description">Pilih cara menghubungkan %1$s.</string>
     <string name="settings_connections_environment_only">%1$s disiapkan dengan variabel lingkungan di %2$s. Tidak ada yang perlu dihubungkan dari %3$s ini.</string>
-    <string name="settings_connections_key_description">Masukkan kunci API %1$s Anda untuk menggunakan model %1$s di OpenCode.</string>
+    <string name="settings_connections_key_description">Masukkan kunci API %1$s Anda untuk menggunakan model %1$s di OpenRho.</string>
     <string name="settings_connections_key_label">Kunci API %1$s</string>
     <string name="settings_connections_continue">Lanjutkan</string>
     <string name="settings_connections_skip">Lewati</string>
@@ -178,9 +178,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Pendelegasi</string>
     <string name="settings_delegator_other_server_note">“%1$s” ada di server lain. Pilih yang ada di server ini, atau ganti server.</string>
-    <string name="settings_delegator_mode_footer">Bawaan berjalan di OpenAI, tanpa sesi. Sesi OpenCode berjalan dalam sesi di server Anda.</string>
+    <string name="settings_delegator_mode_footer">Bawaan berjalan di OpenAI, tanpa sesi. Sesi OpenRho berjalan dalam sesi di server Anda.</string>
     <string name="settings_delegator_built_in">Bawaan</string>
-    <string name="settings_delegator_opencode_session">Sesi OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesi OpenRho</string>
     <string name="settings_delegator_target_header">Sesi tujuan</string>
     <string name="settings_delegator_target_footer">Otomatis memakai sesi “Voice” di server ini. Sesi yang dilihat memakai sesi di layar.</string>
     <string name="settings_delegator_automatic">Otomatis</string>
@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Papan klip Anda tidak berisi tautan pemasangan. Salin tautan yang ditampilkan opencode pair, lalu coba lagi.</string>
     <string name="settings_pairing_point_camera">Arahkan kamera ke kode QR</string>
     <string name="settings_pairing_paste_link">Tempel tautan pemasangan</string>
-    <string name="settings_pairing_computer_hint">Di komputer Anda, buka Pengaturan → Pemasangan di OpenCode, atau jalankan %1$s di terminal.</string>
+    <string name="settings_pairing_computer_hint">Di komputer Anda, buka Pengaturan → Pemasangan di OpenRho, atau jalankan %1$s di terminal.</string>
 </resources>

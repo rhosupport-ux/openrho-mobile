@@ -57,8 +57,8 @@
     <string name="settings_notifications_level_all">すべて</string>
     <string name="settings_notifications_level_attention">対応が必要なときのみ</string>
     <string name="settings_notifications_off_footer">セッションが完了したときや、質問・許可が必要なときに通知を受け取ります。</string>
-    <string name="settings_notifications_blocked_footer">Androidの設定でOpenCodeの通知がオフになっています。</string>
-    <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。コンピューターのOpenCodeを更新してください。</string>
+    <string name="settings_notifications_blocked_footer">Androidの設定でOpenRhoの通知がオフになっています。</string>
+    <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。コンピューターのOpenRhoを更新してください。</string>
     <string name="settings_notifications_open_android_settings">Androidの設定を開く</string>
 
     <!-- Sessions -->
@@ -121,7 +121,7 @@
     <string name="settings_connections_connect_title">%1$sを接続</string>
     <string name="settings_connections_methods_description">%1$sの接続方法を選択してください。</string>
     <string name="settings_connections_environment_only">%1$sは%2$sの環境変数で設定されています。この%3$sから接続する必要はありません。</string>
-    <string name="settings_connections_key_description">OpenCodeで%1$sのモデルを使うには、%1$sのAPIキーを入力してください。</string>
+    <string name="settings_connections_key_description">OpenRhoで%1$sのモデルを使うには、%1$sのAPIキーを入力してください。</string>
     <string name="settings_connections_key_label">%1$sのAPIキー</string>
     <string name="settings_connections_continue">続行</string>
     <string name="settings_connections_skip">スキップ</string>
@@ -178,9 +178,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">デリゲーター</string>
     <string name="settings_delegator_other_server_note">「%1$s」は別のサーバーにあります。このサーバーから選ぶか、サーバーを切り替えてください。</string>
-    <string name="settings_delegator_mode_footer">内蔵機能はセッションを使わずOpenAIで動作します。OpenCodeセッションはサーバー上のセッションで動作します。</string>
+    <string name="settings_delegator_mode_footer">内蔵機能はセッションを使わずOpenAIで動作します。OpenRhoセッションはサーバー上のセッションで動作します。</string>
     <string name="settings_delegator_built_in">内蔵</string>
-    <string name="settings_delegator_opencode_session">OpenCodeセッション</string>
+    <string name="settings_delegator_opencode_session">OpenRhoセッション</string>
     <string name="settings_delegator_target_header">対象セッション</string>
     <string name="settings_delegator_target_footer">「自動」ではこのサーバーの「Voice」セッションを使います。「表示中のセッション」では画面上のセッションを使います。</string>
     <string name="settings_delegator_automatic">自動</string>
@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">クリップボードにペアリングリンクがありません。opencode pairが表示するリンクをコピーして、もう一度試してください。</string>
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
-    <string name="settings_pairing_computer_hint">コンピューターでOpenCodeの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
+    <string name="settings_pairing_computer_hint">コンピューターでOpenRhoの設定 → ペアリングを開くか、ターミナルで%1$sを実行してください。</string>
 </resources>

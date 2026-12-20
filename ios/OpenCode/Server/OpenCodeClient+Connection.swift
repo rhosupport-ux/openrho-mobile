@@ -16,7 +16,7 @@ nonisolated extension OpenCodeClient {
       followsRedirects: false, isConnectionProbe: true, server: server
     )
     guard info.identifies(server) else {
-      throw OpenCodeClientError(message: "A different OpenCode server answered at this address.")
+      throw OpenCodeClientError(message: "A different OpenRho server answered at this address.")
     }
     await OpenCodeReadCache.shared.storeServerVersion(info.version, for: server.persistenceID)
   }
@@ -101,17 +101,17 @@ nonisolated extension OpenCodeClient {
     let details = failures.flatMap(\.connectionFailures)
     if failures.contains(where: { $0.statusCode == 401 }) {
       return OpenCodeClientError(
-        message: "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Settings › Pairing in OpenCode Desktop or run opencode pair --remote to generate a fresh code.",
+        message: "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Settings › Pairing in OpenRho Desktop or run opencode pair --remote to generate a fresh code.",
         statusCode: 401, connectionFailures: details
       )
     }
     if failures.contains(where: { $0.statusCode == 404 }) {
       return OpenCodeClientError(
-        message: "Couldn’t pair because this server doesn’t support pairing links. Update OpenCode Desktop or CLI on your computer, or enter the server manually.",
+        message: "Couldn’t pair because this server doesn’t support pairing links. Update OpenRho Desktop or CLI on your computer, or enter the server manually.",
         statusCode: 404, connectionFailures: details
       )
     }
-    var failure = failures.last ?? OpenCodeClientError(message: "Couldn’t reach the OpenCode server")
+    var failure = failures.last ?? OpenCodeClientError(message: "Couldn’t reach the OpenRho server")
     failure.connectionFailures = details
     return failure
   }

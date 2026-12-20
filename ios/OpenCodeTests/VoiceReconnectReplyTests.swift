@@ -63,7 +63,7 @@ struct VoiceReconnectReplyTests {
     var watch = ReplyWatch(callPhase: .live)
     _ = watch.step(.sent(prompts))
     for prompt in prompts {
-      let retry = watch.step(.waitFailed(promptID: prompt.promptID, .retryable("Couldn’t reach the OpenCode server")))
+      let retry = watch.step(.waitFailed(promptID: prompt.promptID, .retryable("Couldn’t reach the OpenRho server")))
       #expect(retry.contains { if case let .retryWait(waiting, _) = $0 { waiting.promptID == prompt.promptID } else { false } })
     }
     #expect(watch.step(.reconnected) == [.refreshActiveSessions(source: .reconnect)])

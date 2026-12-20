@@ -388,8 +388,8 @@ nonisolated final class MotionWatch: @unchecked Sendable {
   }
 
   static func exportText(_ events: [MotionWatchEvent]) -> String {
-    guard !events.isEmpty else { return "OpenCode Motion Watch\n(no jumps recorded)\n" }
-    var lines = ["OpenCode Motion Watch", "Jumps: \(events.count)", ""]
+    guard !events.isEmpty else { return "OpenRho Motion Watch\n(no jumps recorded)\n" }
+    var lines = ["OpenRho Motion Watch", "Jumps: \(events.count)", ""]
     let clock = Date.ISO8601FormatStyle(timeZone: .gmt).time(includingFractionalSeconds: true)
     for event in events {
       lines.append("[\(event.wallDate.formatted(clock))] f\(event.frame) \(event.summaryLine)")

@@ -153,7 +153,7 @@ struct ServerVoiceTests {
   @Test func serverVoiceErrorMappingFormatsMissingServerKeyAnd404Fallback() {
     let notFound = ServerVoiceError.fromHTTPResponse(statusCode: 404, data: Data("Not Found".utf8))
     #expect(notFound == .unsupportedRoute)
-    #expect(notFound.localizedDescription == "This server needs a newer OpenCode for voice calls")
+    #expect(notFound.localizedDescription == "This server needs a newer OpenRho for voice calls")
 
     let missingOpenAIKeyBody = Data("""
     {

@@ -60,13 +60,13 @@ struct ShareView: View {
           }
           if model.targets != nil {
             ToolbarItem(placement: .primaryAction) {
-              Button("Continue in OpenCode", systemImage: "arrow.up.forward.app", action: onContinue)
+              Button("Continue in OpenRho", systemImage: "arrow.up.forward.app", action: onContinue)
                 .disabled(!model.canContinue && !model.isBusy)
                 .allowsHitTesting(!model.isBusy)
             }
           }
         }
-        .alert("Couldn’t Save for OpenCode", isPresented: saveErrorPresented) {
+        .alert("Couldn’t Save for OpenRho", isPresented: saveErrorPresented) {
           Button("OK") { model.saveError = nil }
         } message: {
           Text(model.saveError ?? "")
@@ -83,7 +83,7 @@ struct ShareView: View {
       ContentUnavailableView(
         "Connect to a Server First",
         systemImage: "desktopcomputer",
-        description: Text("Open OpenCode and connect to your computer, then share again.")
+        description: Text("Open OpenRho and connect to your computer, then share again.")
       )
     } else {
       composer
@@ -149,7 +149,7 @@ struct ShareView: View {
       .transition(.opacity)
     case .continueManually:
       HStack(spacing: 10) {
-        Text("Saved. Open OpenCode to continue")
+        Text("Saved. Open OpenRho to continue")
           .font(.subheadline.weight(.semibold))
           .frame(maxWidth: .infinity, alignment: .leading)
         Button("Done", action: onDone)

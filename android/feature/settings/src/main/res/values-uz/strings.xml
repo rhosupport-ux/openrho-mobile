@@ -58,8 +58,8 @@
     <string name="settings_notifications_level_all">Hammasi</string>
     <string name="settings_notifications_level_attention">Faqat e’tiborim kerak bo‘lganda</string>
     <string name="settings_notifications_off_footer">Sessiya yakunlanganda, savol berganda yoki ruxsat kerak bo‘lganda bildirishnoma oling.</string>
-    <string name="settings_notifications_blocked_footer">Android sozlamalarida OpenCode uchun bildirishnomalar o‘chirilgan.</string>
-    <string name="settings_notifications_unsupported_footer">Bu server bildirishnomalarni qo‘llab-quvvatlamaydi. Kompyuteringizda OpenCode’ni yangilang.</string>
+    <string name="settings_notifications_blocked_footer">Android sozlamalarida OpenRho uchun bildirishnomalar o‘chirilgan.</string>
+    <string name="settings_notifications_unsupported_footer">Bu server bildirishnomalarni qo‘llab-quvvatlamaydi. Kompyuteringizda OpenRho’ni yangilang.</string>
     <string name="settings_notifications_open_android_settings">Android sozlamalarini ochish</string>
 
     <!-- Sessions -->
@@ -124,7 +124,7 @@
     <string name="settings_connections_connect_title">%1$s ni ulash</string>
     <string name="settings_connections_methods_description">%1$s ni qanday ulashni tanlang.</string>
     <string name="settings_connections_environment_only">%1$s %2$s da muhit o‘zgaruvchilari orqali sozlangan. Bu %3$s dan ulanadigan hech narsa yo‘q.</string>
-    <string name="settings_connections_key_description">OpenCode’da %1$s modellaridan foydalanish uchun %1$s API kalitingizni kiriting.</string>
+    <string name="settings_connections_key_description">OpenRho’da %1$s modellaridan foydalanish uchun %1$s API kalitingizni kiriting.</string>
     <string name="settings_connections_key_label">%1$s API kaliti</string>
     <string name="settings_connections_continue">Davom eting</string>
     <string name="settings_connections_skip">O‘tkazib yuborish</string>
@@ -181,9 +181,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Ish topshiruvchi</string>
     <string name="settings_delegator_other_server_note">“%1$s” boshqa serverda. Bu serverdagisini tanlang yoki serverni almashtiring.</string>
-    <string name="settings_delegator_mode_footer">Ichki vosita OpenAI’da sessiyasiz ishlaydi. OpenCode sessiyasi serveringizdagi sessiyada ishlaydi.</string>
+    <string name="settings_delegator_mode_footer">Ichki vosita OpenAI’da sessiyasiz ishlaydi. OpenRho sessiyasi serveringizdagi sessiyada ishlaydi.</string>
     <string name="settings_delegator_built_in">Ichki</string>
-    <string name="settings_delegator_opencode_session">OpenCode sessiyasi</string>
+    <string name="settings_delegator_opencode_session">OpenRho sessiyasi</string>
     <string name="settings_delegator_target_header">Mo‘ljal sessiya</string>
     <string name="settings_delegator_target_footer">Avtomatik rejim bu serverdagi “Voice” sessiyasidan foydalanadi. Ko‘rilayotgan sessiya esa ekrandagi sessiyadan foydalanadi.</string>
     <string name="settings_delegator_automatic">Avtomatik</string>
@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Buferda juftlash havolasi yo‘q. opencode pair chiqargan havolani nusxalab, qayta urinib ko‘ring.</string>
     <string name="settings_pairing_point_camera">Kamerani QR kodiga qarating</string>
     <string name="settings_pairing_paste_link">Juftlash havolasini joylashtirish</string>
-    <string name="settings_pairing_computer_hint">Kompyuteringizda OpenCode ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
+    <string name="settings_pairing_computer_hint">Kompyuteringizda OpenRho ichida Sozlamalar → Juftlash bo‘limini oching yoki terminalda %1$s buyrug‘ini bajaring.</string>
 </resources>

@@ -140,7 +140,7 @@ class ReplyWatchCoreTests {
                         Step(
                             Event.WaitFailed(
                                 promptID = "msg_blog",
-                                error = ReplyWatch.WaitError.Retryable("Couldn’t reach the OpenCode server"),
+                                error = ReplyWatch.WaitError.Retryable("Couldn’t reach the OpenRho server"),
                                 sessionStillActive = false,
                             ),
                             settled(SettlementSource.snapshot),

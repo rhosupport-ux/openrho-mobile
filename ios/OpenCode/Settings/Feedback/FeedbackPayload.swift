@@ -87,7 +87,7 @@ nonisolated struct FeedbackEnvironment: Equatable, Sendable {
 /// The `payload` part. Nil fields are left out.
 nonisolated struct FeedbackPayload: Encodable, Equatable, Sendable {
   struct App: Encodable, Equatable, Sendable {
-    var name = "OpenCode iOS"
+    var name = "OpenRho iOS"
     var version: String
     var build: String
   }

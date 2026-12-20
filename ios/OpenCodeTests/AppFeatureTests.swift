@@ -706,7 +706,7 @@ struct AppFeatureTests {
       try await OpenCodeClient.liveValue.redeemPairing(link)
     }
     #expect(error?.statusCode == 401)
-    #expect(error?.message == "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Settings › Pairing in OpenCode Desktop or run opencode pair --remote to generate a fresh code.")
+    #expect(error?.message == "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Settings › Pairing in OpenRho Desktop or run opencode pair --remote to generate a fresh code.")
     #expect(fixture.requests.filter { $0.path == "/auth/connect/synth_code_1" }.count == 2)
   }
 

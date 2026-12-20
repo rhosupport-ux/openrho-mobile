@@ -31,7 +31,7 @@ struct ControlsAndShortcutsView: View {
     List {
       Section {
       } footer: {
-        Text("OpenCode has no Home Screen widgets. Its widget extension adds the controls and Live Activities below.")
+        Text("OpenRho has no Home Screen widgets. Its widget extension adds the controls and Live Activities below.")
           .accessibilityIdentifier("controls-widget-note")
       }
       controlsSection
@@ -41,7 +41,7 @@ struct ControlsAndShortcutsView: View {
       Section("Share") {
         FeatureRow(
           "Share Sheet", symbol: "square.and.arrow.up", color: .blue,
-          detail: "Share from Photos, Safari or Files, then choose OpenCode to send it to a session."
+          detail: "Share from Photos, Safari or Files, then choose OpenRho to send it to a session."
         )
       }
       Section {
@@ -53,7 +53,7 @@ struct ControlsAndShortcutsView: View {
       } header: {
         Text("Notifications")
       } footer: {
-        Text("Opens OpenCode’s notifications in iOS Settings.")
+        Text("Opens OpenRho’s notifications in iOS Settings.")
       }
     }
     .listSectionSpacing(.compact)
@@ -85,17 +85,17 @@ struct ControlsAndShortcutsView: View {
       StepsRow("Control Center", symbol: "switch.2", color: .gray, steps: [
         "Swipe down from the top-right corner.",
         "Tap + at the top left, then Add a Control.",
-        "Search for OpenCode and tap a control.",
+        "Search for OpenRho and tap a control.",
       ])
       StepsRow("Lock Screen", symbol: "lock.iphone", color: .blue, steps: [
         "Touch and hold the Lock Screen, then tap Customize.",
         "Tap Lock Screen, then tap − on a control at the bottom.",
-        "Tap + where it was, and search for OpenCode.",
+        "Tap + where it was, and search for OpenRho.",
       ])
       StepsRow("Action Button", symbol: "button.programmable", color: .orange, steps: [
         "Open Settings › Action Button.",
         "Swipe to Controls, then tap Choose a Control.",
-        "Search for OpenCode and tap a control.",
+        "Search for OpenRho and tap a control.",
       ])
     } header: {
       Text("Add a Control")
@@ -135,7 +135,7 @@ struct ControlsAndShortcutsView: View {
 
   private var sampleFooter: String {
     guard store.liveActivitiesEnabled else {
-      return "Live Activities are off for OpenCode. Turn them on in Settings › Apps › OpenCode."
+      return "Live Activities are off for OpenRho. Turn them on in Settings › Apps › OpenRho."
     }
     return switch store.sample {
     case .showing: "The sample is on the Lock Screen and in the Dynamic Island. It ends after a minute."
@@ -148,13 +148,13 @@ struct ControlsAndShortcutsView: View {
     Section {
       // The App Shortcuts in AppShortcuts.swift that every build has, one
       // phrase each.
-      FeatureRow("Ask OpenCode", symbol: "text.bubble", color: .blue, detail: "“Ask OpenCode”")
-      FeatureRow("Start Voice Call", symbol: "waveform", color: .indigo, detail: "“Call OpenCode”")
-      FeatureRow("New Session", symbol: "square.and.pencil", color: .blue, detail: "“New OpenCode session”")
-      FeatureRow("Open Session", symbol: "bubble.left", color: .teal, detail: "“Open <session> in OpenCode”")
+      FeatureRow("Ask OpenRho", symbol: "text.bubble", color: .blue, detail: "“Ask OpenRho”")
+      FeatureRow("Start Voice Call", symbol: "waveform", color: .indigo, detail: "“Call OpenRho”")
+      FeatureRow("New Session", symbol: "square.and.pencil", color: .blue, detail: "“New OpenRho session”")
+      FeatureRow("Open Session", symbol: "bubble.left", color: .teal, detail: "“Open <session> in OpenRho”")
       FeatureRow(
         "Home Screen", symbol: "apps.iphone", color: .gray,
-        detail: "Touch and hold the OpenCode icon for New Session and recent sessions."
+        detail: "Touch and hold the OpenRho icon for New Session and recent sessions."
       )
       FeatureRow(
         "Spotlight", symbol: "magnifyingglass", color: .gray,

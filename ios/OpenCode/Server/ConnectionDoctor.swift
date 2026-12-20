@@ -587,14 +587,14 @@ nonisolated enum ConnectionDoctorEngine {
         ? "Your computer is reachable on \(primary?.endpoint ?? "the network") — only the one-time QR code expired or was already used."
         : "Pairing codes are single-use and expire quickly."
       return make(.pairingCodeExpired, "Pairing code expired", note,
-        steps: ["Generate a fresh QR code in OpenCode Desktop or run `opencode pair --remote`.", "Scan the new code right away."],
+        steps: ["Generate a fresh QR code in OpenRho Desktop or run `opencode pair --remote`.", "Scan the new code right away."],
         command: "opencode pair --remote", action: .scanNewQR)
     }
 
     if priorStatuses.contains(404) || probes.contains(where: { $0.http == .notFound }) {
-      return make(.serverOutdated, "OpenCode on your computer needs an update",
+      return make(.serverOutdated, "OpenRho on your computer needs an update",
         "A server answered on \(primary?.endpoint ?? "that port"), but it doesn’t support V2 pairing.",
-        steps: ["Update OpenCode Desktop or CLI to the latest V2 release, then scan a new QR code."],
+        steps: ["Update OpenRho Desktop or CLI to the latest V2 release, then scan a new QR code."],
         command: "curl -fsSL https://opencode.ai/v2/install | bash", action: .scanNewQR)
     }
 
@@ -607,7 +607,7 @@ nonisolated enum ConnectionDoctorEngine {
 
     if let redir = probes.first(where: { $0.http == .redirected }) {
       return make(.proxyOrCaptivePortal, "A proxy or Wi-Fi login intercepted the request",
-        "\(redir.endpoint) redirected to \(redir.redirectHost ?? "another page") instead of answering as OpenCode.",
+        "\(redir.endpoint) redirected to \(redir.redirectHost ?? "another page") instead of answering as OpenRho.",
         steps: ["Finish any hotel/public Wi-Fi sign-in in Safari, or add proxy auth headers in Edit Server."],
         action: .editServer)
     }
@@ -630,7 +630,7 @@ nonisolated enum ConnectionDoctorEngine {
       let status = serverErr.httpStatus ?? 500
       return make(.serverError, "Server returned HTTP \(status)",
         "Your \(deviceName) reached \(serverErr.host), but the server answered HTTP \(status).",
-        steps: ["Wait a moment and tap Retry, or check OpenCode’s logs on your computer."],
+        steps: ["Wait a moment and tap Retry, or check OpenRho’s logs on your computer."],
         action: .retry)
     }
 
@@ -644,8 +644,8 @@ nonisolated enum ConnectionDoctorEngine {
 
     if probes.contains(where: { $0.tcp == .localNetworkDenied }) && device.isWiFi {
       return make(.localNetworkDenied, "Local Network access is off",
-        "iOS blocked OpenCode from reaching local Wi-Fi devices like \(primary?.host ?? "your computer").",
-        steps: ["Open iOS Settings and enable Local Network for OpenCode, then try again."],
+        "iOS blocked OpenRho from reaching local Wi-Fi devices like \(primary?.host ?? "your computer").",
+        steps: ["Open iOS Settings and enable Local Network for OpenRho, then try again."],
         action: .openIOSSettings)
     }
 
@@ -687,7 +687,7 @@ nonisolated enum ConnectionDoctorEngine {
     if let refused = probes.first(where: { $0.tcp == .refused }) {
       return make(.portNotListening, "Nothing is listening on port \(refused.port)",
         "Your computer (\(refused.host)) answered on the network, but refused port \(refused.port).",
-        steps: ["Make sure OpenCode is running on your computer, or run `opencode pair --remote`."],
+        steps: ["Make sure OpenRho is running on your computer, or run `opencode pair --remote`."],
         command: "opencode pair --remote", action: isPairing ? .scanNewQR : .retry)
     }
 
@@ -722,14 +722,14 @@ nonisolated enum ConnectionDoctorEngine {
       }
       return make(.firewallOrAsleep, headline, explanation,
         steps: isLAN
-          ? ["Allow OpenCode in macOS System Settings → Network → Firewall.", "Make sure your computer is awake, or run `opencode pair --remote`."]
-          : ["Make sure your computer is awake and running OpenCode, or run `opencode pair --remote`."],
+          ? ["Allow OpenRho in macOS System Settings → Network → Firewall.", "Make sure your computer is awake, or run `opencode pair --remote`."]
+          : ["Make sure your computer is awake and running OpenRho, or run `opencode pair --remote`."],
         command: "opencode pair --remote", action: .retry)
     }
 
     return make(.unknown, "Couldn’t reach \(primary?.host ?? "the server")",
       input.errorMessage,
-      steps: ["Make sure OpenCode is running on your computer, or run `opencode pair --remote`."],
+      steps: ["Make sure OpenRho is running on your computer, or run `opencode pair --remote`."],
       command: "opencode pair --remote", action: .retry)
   }
 
@@ -788,7 +788,7 @@ nonisolated enum ConnectionDoctorEngine {
       switch http {
       case .ok:
         let expired = priorStatuses.contains(401)
-        let detail = expired ? "Reachable · pairing code expired" : (probe.serverVersion.map { "OpenCode v\($0)" } ?? "OpenCode answered")
+        let detail = expired ? "Reachable · pairing code expired" : (probe.serverVersion.map { "OpenRho v\($0)" } ?? "OpenRho answered")
         checks.append(.init(title: "Server", detail: detail, status: expired ? .warn : .pass))
       case .authRequired:
         if isPairing {

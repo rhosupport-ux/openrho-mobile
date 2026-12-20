@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Koble sammen med %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode prøver %1$s og bytter til den første adressen som svarer.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode kobler sammen med %1$s og bytter til den.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode prøver %1$s og %2$s og bytter til den første som svarer.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode prøver %1$s og %2$s og bytter til den første som svarer.</string>
+    <string name="app_pairing_confirm_try_one">OpenRho prøver %1$s og bytter til den første adressen som svarer.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho kobler sammen med %1$s og bytter til den.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho prøver %1$s og %2$s og bytter til den første som svarer.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho prøver %1$s og %2$s og bytter til den første som svarer.</string>
     <string name="app_pairing_confirm_replaces">%1$s Lagrede påloggingsopplysninger for %2$s kan bli erstattet.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -91,7 +91,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Koblet til %1$s</string>
-    <string name="app_pairing_invalid_code">Dette er ikke en sammenkoblingskode for OpenCode. Kjør opencode pair --remote på datamaskinen, og skann QR-koden eller lim inn lenken som vises.</string>
+    <string name="app_pairing_invalid_code">Dette er ikke en sammenkoblingskode for OpenRho. Kjør opencode pair --remote på datamaskinen, og skann QR-koden eller lim inn lenken som vises.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
     <string name="app_pairing_loopback">Denne serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Kjør heller opencode pair --remote på datamaskinen. Det fungerer fra alle nettverk.</string>
 
@@ -100,7 +100,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">sist brukt</string>
-    <string name="app_server_form_hint_new">Lim inn lenken fra `opencode pair --remote` for å koble sammen, eller bruk adressen og passordet til OpenCode-serveren. Brukernavnet er vanligvis opencode.</string>
+    <string name="app_server_form_hint_new">Lim inn lenken fra `opencode pair --remote` for å koble sammen, eller bruk adressen og passordet til OpenRho-serveren. Brukernavnet er vanligvis opencode.</string>
     <string name="app_server_form_hint_edit_paired">Endringene lagres når serveren er tilkoblet. Denne serveren ble koblet sammen, så passordet er et sesjonstoken. Skann en ny sammenkoblingskode i stedet for å endre det.</string>
     <string name="app_server_form_hint_edit">Endringene lagres når serveren er tilkoblet.</string>
 </resources>

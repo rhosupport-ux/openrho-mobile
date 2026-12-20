@@ -249,17 +249,17 @@ extension AppFeature.State {
       switch allHosts.count {
       case 0, 1:
         if link.redeemOrigins.count > 1 {
-          action = "OpenCode will try \(host)\(name != host ? labelSuffix : "") and switch to the first address that answers."
+          action = "OpenRho will try \(host)\(name != host ? labelSuffix : "") and switch to the first address that answers."
         } else if let name, name != host {
-          action = "OpenCode will pair with \(host) (“\(name)”) and switch to it."
+          action = "OpenRho will pair with \(host) (“\(name)”) and switch to it."
         } else {
-          action = "OpenCode will pair with \(host) and switch to it."
+          action = "OpenRho will pair with \(host) and switch to it."
         }
       case 2:
-        action = "OpenCode will try \(allHosts[0]) and \(allHosts[1])\(labelSuffix) and switch to the first that answers."
+        action = "OpenRho will try \(allHosts[0]) and \(allHosts[1])\(labelSuffix) and switch to the first that answers."
       default:
         let leading = allHosts.dropLast().joined(separator: ", ")
-        action = "OpenCode will try \(leading), and \(allHosts[allHosts.count - 1])\(labelSuffix) and switch to the first that answers."
+        action = "OpenRho will try \(leading), and \(allHosts[allHosts.count - 1])\(labelSuffix) and switch to the first that answers."
       }
       guard !replacedServerNames.isEmpty else { return action }
       let names = replacedServerNames.joined(separator: ", ")
@@ -268,5 +268,5 @@ extension AppFeature.State {
   }
 }
 
-let invalidPairingCodeMessage = "That isn’t an OpenCode pairing code. Open Settings › Pairing in OpenCode Desktop or run opencode pair --remote, then scan the QR code or paste the link."
-let loopbackPairingMessage = "That server only listens on localhost, so this \(ThisDevice.casualName) can’t reach it. Open Settings › Pairing in OpenCode Desktop or run opencode pair --remote to connect from any network."
+let invalidPairingCodeMessage = "That isn’t an OpenRho pairing code. Open Settings › Pairing in OpenRho Desktop or run opencode pair --remote, then scan the QR code or paste the link."
+let loopbackPairingMessage = "That server only listens on localhost, so this \(ThisDevice.casualName) can’t reach it. Open Settings › Pairing in OpenRho Desktop or run opencode pair --remote to connect from any network."

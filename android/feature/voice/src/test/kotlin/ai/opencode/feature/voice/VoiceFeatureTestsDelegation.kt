@@ -215,7 +215,7 @@ class VoiceFeatureTestsDelegation {
                     checkSessionActive = { _, _ -> true },
                     awaitReply = { _, _, _ ->
                         val attempt = attempts.increment()
-                        if (attempt <= 6) throw OpenCodeClientError(message = "Couldn’t reach the OpenCode server")
+                        if (attempt <= 6) throw OpenCodeClientError(message = "Couldn’t reach the OpenRho server")
                         "Finished the 50-minute migration."
                     },
                 )
@@ -368,7 +368,7 @@ class VoiceFeatureTestsDelegation {
 
         assertTrue(abandoned.value.isEmpty())
         assertEquals(listOf("call_2", "call_1"), completed.value.map { it.first })
-        assertEquals("[COMPLETE] OpenCode finished without a text reply.", completed.value.lastOrNull()?.second)
+        assertEquals("[COMPLETE] OpenRho finished without a text reply.", completed.value.lastOrNull()?.second)
         store.finish()
     }
 

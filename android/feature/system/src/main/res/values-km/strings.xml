@@ -16,29 +16,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">សម័យ</string>
     <string name="system_project_type_name">គម្រោង</string>
-    <string name="system_intent_open_session_description">បើកសម័យក្នុង OpenCode។</string>
-    <string name="system_intent_new_session_description">ចាប់ផ្ដើមសម័យថ្មីក្នុង OpenCode។</string>
+    <string name="system_intent_open_session_description">បើកសម័យក្នុង OpenRho។</string>
+    <string name="system_intent_new_session_description">ចាប់ផ្ដើមសម័យថ្មីក្នុង OpenRho។</string>
     <string name="system_intent_start_voice_call_title">ចាប់ផ្ដើមការហៅជាសំឡេង</string>
-    <string name="system_intent_start_voice_call_description">ចាប់ផ្ដើមការហៅជាសំឡេងជាមួយ OpenCode ក្នុងសម័យមួយ។ បើមិនបានជ្រើសរើសសម័យ នោះការហៅនឹងចាប់ផ្ដើមក្នុងសម័យដែលអ្នកបានមើលចុងក្រោយ។</string>
+    <string name="system_intent_start_voice_call_description">ចាប់ផ្ដើមការហៅជាសំឡេងជាមួយ OpenRho ក្នុងសម័យមួយ។ បើមិនបានជ្រើសរើសសម័យ នោះការហៅនឹងចាប់ផ្ដើមក្នុងសម័យដែលអ្នកបានមើលចុងក្រោយ។</string>
     <string name="system_intent_background_call_title">ចាប់ផ្ដើមការហៅជាសំឡេងនៅផ្ទៃខាងក្រោយ</string>
-    <string name="system_intent_background_call_description">ចាប់ផ្ដើមការហៅជាសំឡេងជាមួយ OpenCode ដោយមិនបើកកម្មវិធី។ ការហៅបង្ហាញនៅលើរបារស្ថានភាព និងអេក្រង់ចាក់សោ។</string>
+    <string name="system_intent_background_call_description">ចាប់ផ្ដើមការហៅជាសំឡេងជាមួយ OpenRho ដោយមិនបើកកម្មវិធី។ ការហៅបង្ហាញនៅលើរបារស្ថានភាព និងអេក្រង់ចាក់សោ។</string>
     <string name="system_delivery_type_name">របៀបផ្ញើ</string>
     <string name="system_delivery_steer">ណែនាំ</string>
     <string name="system_delivery_queue">ដាក់ក្នុងជួរ</string>
-    <string name="system_ask_title">សួរ OpenCode</string>
-    <string name="system_ask_description">ផ្ញើសារទៅសម័យ OpenCode ដោយមិនបើកកម្មវិធី។</string>
+    <string name="system_ask_title">សួរ OpenRho</string>
+    <string name="system_ask_description">ផ្ញើសារទៅសម័យ OpenRho ដោយមិនបើកកម្មវិធី។</string>
     <string name="system_ask_message_title">សារ</string>
-    <string name="system_ask_message_placeholder">ចង់ឱ្យ OpenCode ធ្វើអ្វី?</string>
+    <string name="system_ask_message_placeholder">ចង់ឱ្យ OpenRho ធ្វើអ្វី?</string>
     <string name="system_ask_session_title">សម័យ</string>
     <string name="system_ask_started_new_session">បានចាប់ផ្ដើមសម័យថ្មីក្នុង %1$s</string>
     <string name="system_ask_queued_for">បានដាក់ក្នុងជួរសម្រាប់ “%1$s”</string>
     <string name="system_ask_sent_to">បានផ្ញើទៅ “%1$s”</string>
     <string name="system_ask_your_session">សម័យរបស់អ្នក</string>
-    <string name="system_ask_no_server">បើក OpenCode ហើយភ្ជាប់ទៅម៉ាស៊ីនមេជាមុនសិន។</string>
-    <string name="system_ask_no_project">បើក OpenCode ហើយចាប់ផ្ដើមសម័យជាមុនសិន។</string>
+    <string name="system_ask_no_server">បើក OpenRho ហើយភ្ជាប់ទៅម៉ាស៊ីនមេជាមុនសិន។</string>
+    <string name="system_ask_no_project">បើក OpenRho ហើយចាប់ផ្ដើមសម័យជាមុនសិន។</string>
     <string name="system_ask_empty_message">គ្មានអ្វីត្រូវផ្ញើទេ។</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">មិនអាចផ្ញើទៅ OpenCode បានទេ។ %1$s</string>
+    <string name="system_ask_send_failed">មិនអាចផ្ញើទៅ OpenRho បានទេ។ %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">បានបិទសំឡេង</string>
@@ -130,11 +130,11 @@
     <string name="system_push_action_reply">ឆ្លើយតប</string>
     <string name="system_push_action_open">បើក</string>
     <string name="system_push_hint_answer">វាយចម្លើយផ្ទាល់ខ្លួនរបស់អ្នក</string>
-    <string name="system_push_hint_reply">ឆ្លើយតបទៅ OpenCode</string>
+    <string name="system_push_hint_reply">ឆ្លើយតបទៅ OpenRho</string>
     <string name="system_push_send_failed">មិនអាចផ្ញើបាន។ ប៉ះដើម្បីបើកសម័យ។</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">ប៉ះដើម្បីបន្តក្នុង OpenCode</string>
+    <string name="system_share_continue_notification_body">ប៉ះដើម្បីបន្តក្នុង OpenRho</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">ម៉ាស៊ីនមេរបស់អ្នក</string>
@@ -147,7 +147,7 @@
     <string name="system_share_problem_uploads_unsupported">មិនអាចផ្ទុកឯកសារឡើងទៅ %1$s បាន</string>
     <string name="system_share_problem_sign_in">មិនអាចចូលទៅ %1$s បាន</string>
     <string name="system_share_problem_send">មិនអាចផ្ញើទៅ %1$s បាន</string>
-    <string name="system_share_problem_no_credentials">បើក OpenCode ម្តងសិន ដើម្បីផ្ញើពីទីនេះ</string>
+    <string name="system_share_problem_no_credentials">បើក OpenRho ម្តងសិន ដើម្បីផ្ញើពីទីនេះ</string>
     <plurals name="system_share_image_count">
         <item quantity="other">រូបភាព %d</item>
     </plurals>
@@ -160,12 +160,12 @@
     <plurals name="system_share_files_skipped">
         <item quantity="other">មិនអាចបន្ថែមឯកសារ %d បាន</item>
     </plurals>
-    <string name="system_share_save_failed_title">មិនអាចរក្សាទុកសម្រាប់ OpenCode បាន</string>
-    <string name="system_share_continue_description">បន្តក្នុង OpenCode</string>
+    <string name="system_share_save_failed_title">មិនអាចរក្សាទុកសម្រាប់ OpenRho បាន</string>
+    <string name="system_share_continue_description">បន្តក្នុង OpenRho</string>
     <string name="system_share_no_server_title">ភ្ជាប់ទៅម៉ាស៊ីនមេសិន</string>
-    <string name="system_share_no_server_message">បើក OpenCode ហើយភ្ជាប់ទៅកុំព្យូទ័ររបស់អ្នក រួចចែករំលែកម្តងទៀត។</string>
+    <string name="system_share_no_server_message">បើក OpenRho ហើយភ្ជាប់ទៅកុំព្យូទ័ររបស់អ្នក រួចចែករំលែកម្តងទៀត។</string>
     <string name="system_share_send_later">ផ្ញើពេលក្រោយ</string>
-    <string name="system_share_saved_continue">បានរក្សាទុក។ បើក OpenCode ដើម្បីបន្ត</string>
+    <string name="system_share_saved_continue">បានរក្សាទុក។ បើក OpenRho ដើម្បីបន្ត</string>
     <string name="system_share_loading_description">កំពុងផ្ទុកធាតុដែលបានចែករំលែក</string>
     <string name="system_share_image_description">រូបភាព</string>
     <string name="system_share_image_position_description">រូបភាពទី %1$d ក្នុងចំណោម %2$d</string>

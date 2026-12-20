@@ -63,7 +63,7 @@
 
     <!-- Call notification -->
     <string name="voice_notification_channel_name">Trucades</string>
-    <string name="voice_notification_channel_description">Trucades d\'OpenCode en curs</string>
+    <string name="voice_notification_channel_description">Trucades d\'OpenRho en curs</string>
     <string name="voice_notification_connecting">S\'està connectant…</string>
     <string name="voice_notification_reconnecting">S\'està reconnectant…</string>
     <string name="voice_notification_call_ended">Trucada finalitzada</string>
@@ -99,7 +99,7 @@
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">A punt</string>
     <string name="voice_provider_state_no_key">Sense tecla</string>
-    <string name="voice_provider_state_needs_update">Actualitza OpenCode</string>
+    <string name="voice_provider_state_needs_update">Actualitza OpenRho</string>
     <string name="voice_provider_state_offline">Sense connexió</string>
     <string name="voice_provider_place_phone">Aquest mòbil</string>
     <string name="voice_provider_place_tablet">Aquesta tauleta</string>
@@ -119,9 +119,9 @@
     <string name="voice_fix_set_up_on_phone">Configura en aquest mòbil</string>
     <string name="voice_fix_set_up_on_tablet">Configura en aquesta tauleta</string>
     <string name="voice_fix_choose_provider">Tria el proveïdor</string>
-    <string name="voice_fix_update_opencode">Actualitza OpenCode</string>
-    <string name="voice_diagnosis_needs_update">%1$s necessita una versió més recent d\'OpenCode per a les trucades de veu.</string>
-    <string name="voice_diagnosis_your_server_needs_update">El teu servidor necessita una versió més recent d\'OpenCode per a les trucades de veu.</string>
+    <string name="voice_fix_update_opencode">Actualitza OpenRho</string>
+    <string name="voice_diagnosis_needs_update">%1$s necessita una versió més recent d\'OpenRho per a les trucades de veu.</string>
+    <string name="voice_diagnosis_your_server_needs_update">El teu servidor necessita una versió més recent d\'OpenRho per a les trucades de veu.</string>
     <string name="voice_diagnosis_no_key">%1$s no té cap tecla per a les trucades de veu.</string>
     <string name="voice_diagnosis_your_server_no_key">El teu servidor no té cap tecla per a les trucades de veu.</string>
     <string name="voice_diagnosis_unreachable">No s\'ha pogut connectar amb %1$s.</string>
@@ -135,7 +135,7 @@
     <string name="voice_error_microphone_denied">Permet l\'accés al micròfon a Configuració per parlar amb la teva sessió.</string>
     <string name="voice_error_audio_format_unavailable">El format d\'àudio del dispositiu no és compatible.</string>
     <string name="voice_error_audio_engine_rejected">No s\'ha pogut iniciar l\'àudio de la trucada. Torna-ho a provar d\'aquí a un moment.</string>
-    <string name="voice_error_server_unsupported">Aquest servidor necessita una versió més recent d\'OpenCode per a les trucades de veu</string>
+    <string name="voice_error_server_unsupported">Aquest servidor necessita una versió més recent d\'OpenRho per a les trucades de veu</string>
     <string name="voice_error_invalid_server_url">No s\'ha pogut iniciar la veu: introdueix un URL de servidor HTTP o HTTPS vàlid.</string>
     <string name="voice_error_invalid_response">No s\'ha pogut iniciar la veu: el servidor ha retornat una resposta no vàlida.</string>
     <string name="voice_error_start_voice_detail">No s\'ha pogut iniciar la veu: %1$s</string>
@@ -181,8 +181,8 @@
 
     <!-- Delegator choice -->
     <string name="voice_delegator_session_fallback">Sessió</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delega directament a la sessió en pantalla. Tria un proveïdor de veu d\'OpenAI per fer servir una sessió d\'OpenCode.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delega directament a la sessió en pantalla. Canvia el model de veu a GPT-Live per fer servir una sessió d\'OpenCode.</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live delega directament a la sessió en pantalla. Tria un proveïdor de veu d\'OpenAI per fer servir una sessió d\'OpenRho.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s delega directament a la sessió en pantalla. Canvia el model de veu a GPT-Live per fer servir una sessió d\'OpenRho.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>

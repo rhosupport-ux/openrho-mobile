@@ -59,8 +59,8 @@
     <string name="settings_notifications_level_all">Све</string>
     <string name="settings_notifications_level_attention">Само кад захтева пажњу</string>
     <string name="settings_notifications_off_footer">Добијајте обавештење кад се сесија заврши, постави питање или тражи дозволу.</string>
-    <string name="settings_notifications_blocked_footer">Обавештења за OpenCode су искључена у Android подешавањима.</string>
-    <string name="settings_notifications_unsupported_footer">Овај сервер не подржава обавештења. Ажурирајте OpenCode на свом рачунару.</string>
+    <string name="settings_notifications_blocked_footer">Обавештења за OpenRho су искључена у Android подешавањима.</string>
+    <string name="settings_notifications_unsupported_footer">Овај сервер не подржава обавештења. Ажурирајте OpenRho на свом рачунару.</string>
     <string name="settings_notifications_open_android_settings">Отвори Android подешавања</string>
 
     <!-- Sessions -->
@@ -127,7 +127,7 @@
     <string name="settings_connections_connect_title">Повежи %1$s</string>
     <string name="settings_connections_methods_description">Изаберите како да повежете %1$s.</string>
     <string name="settings_connections_environment_only">%1$s је подешен преко променљивих окружења на %2$s. Нема шта да се повеже на овај %3$s.</string>
-    <string name="settings_connections_key_description">Унесите свој %1$s API кључ да бисте користили %1$s моделе у апликацији OpenCode.</string>
+    <string name="settings_connections_key_description">Унесите свој %1$s API кључ да бисте користили %1$s моделе у апликацији OpenRho.</string>
     <string name="settings_connections_key_label">%1$s API кључ</string>
     <string name="settings_connections_continue">Настави</string>
     <string name="settings_connections_skip">Прескочи</string>
@@ -184,9 +184,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Делегатор</string>
     <string name="settings_delegator_other_server_note">„%1$s“ је на другом серверу. Изаберите сесију на овом серверу или промените сервер.</string>
-    <string name="settings_delegator_mode_footer">Уграђени режим користи OpenAI, без сесије. Режим OpenCode сесије ради у сесији на вашем серверу.</string>
+    <string name="settings_delegator_mode_footer">Уграђени режим користи OpenAI, без сесије. Режим OpenRho сесије ради у сесији на вашем серверу.</string>
     <string name="settings_delegator_built_in">Уграђени</string>
-    <string name="settings_delegator_opencode_session">OpenCode сесија</string>
+    <string name="settings_delegator_opencode_session">OpenRho сесија</string>
     <string name="settings_delegator_target_header">Циљна сесија</string>
     <string name="settings_delegator_target_footer">Аутоматски користи сесију „Глас“ на овом серверу. Приказана сесија користи ону на екрану.</string>
     <string name="settings_delegator_automatic">Аутоматски</string>
@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">У међуспремнику нема везе за упаривање. Копирајте везу коју испише opencode pair, па покушајте поново.</string>
     <string name="settings_pairing_point_camera">Усмерите камеру ка QR коду</string>
     <string name="settings_pairing_paste_link">Налепи везу за упаривање</string>
-    <string name="settings_pairing_computer_hint">На рачунару отворите Подешавања → Упаривање у OpenCode или покрените %1$s у терминалу.</string>
+    <string name="settings_pairing_computer_hint">На рачунару отворите Подешавања → Упаривање у OpenRho или покрените %1$s у терминалу.</string>
 </resources>

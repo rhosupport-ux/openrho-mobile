@@ -179,7 +179,7 @@ extension VoiceFeatureTests {
           return value
         }
         if attempt <= 6 {
-          throw OpenCodeClientError(message: "Couldn’t reach the OpenCode server")
+          throw OpenCodeClientError(message: "Couldn’t reach the OpenRho server")
         }
         return "Finished the 50-minute migration."
       }
@@ -306,7 +306,7 @@ extension VoiceFeatureTests {
 
     #expect(abandoned.value.isEmpty)
     #expect(completed.value.map(\.0) == ["call_2", "call_1"])
-    #expect(completed.value.last?.1 == "[COMPLETE] OpenCode finished without a text reply.")
+    #expect(completed.value.last?.1 == "[COMPLETE] OpenRho finished without a text reply.")
     await store.finish()
   }
 

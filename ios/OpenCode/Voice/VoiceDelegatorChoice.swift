@@ -115,9 +115,9 @@ nonisolated enum VoiceDelegatorRouteAvailability: Equatable, Sendable {
     case .available:
       return nil
     case .geminiLive:
-      return "Gemini Live delegates straight to the session on screen. Choose an OpenAI Voice Provider to use an OpenCode session."
+      return "Gemini Live delegates straight to the session on screen. Choose an OpenAI Voice Provider to use an OpenRho session."
     case let .unsupportedEngine(engine):
-      return "\(engine.title) delegates straight to the session on screen. Switch Voice Model to GPT-Live to use an OpenCode session."
+      return "\(engine.title) delegates straight to the session on screen. Switch Voice Model to GPT-Live to use an OpenRho session."
     }
   }
 

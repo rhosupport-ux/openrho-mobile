@@ -179,7 +179,7 @@ data class VoiceProviderOption(
     val title: String
         get() = when (brand) {
             Brand.openAI -> "OpenAI"
-            Brand.openCode -> "OpenCode"
+            Brand.openCode -> "OpenRho"
             Brand.gemini -> "Gemini Live"
             Brand.openAIAccount -> localized(R.string.voice_provider_brand_openai_account)
             Brand.rhobearOmni -> "RHOBEAR Omni"

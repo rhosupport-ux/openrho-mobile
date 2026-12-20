@@ -59,8 +59,8 @@
     <string name="settings_notifications_level_all">Tot</string>
     <string name="settings_notifications_level_attention">Només quan em necessiti</string>
     <string name="settings_notifications_off_footer">Rep una notificació quan una sessió acabi, faci una pregunta o necessiti permís.</string>
-    <string name="settings_notifications_blocked_footer">Les notificacions d\'OpenCode estan desactivades a la configuració d\'Android.</string>
-    <string name="settings_notifications_unsupported_footer">Aquest servidor no admet notificacions. Actualitza OpenCode al teu ordinador.</string>
+    <string name="settings_notifications_blocked_footer">Les notificacions d\'OpenRho estan desactivades a la configuració d\'Android.</string>
+    <string name="settings_notifications_unsupported_footer">Aquest servidor no admet notificacions. Actualitza OpenRho al teu ordinador.</string>
     <string name="settings_notifications_open_android_settings">Obre la configuració d\'Android</string>
 
     <!-- Sessions -->
@@ -127,7 +127,7 @@
     <string name="settings_connections_connect_title">Connecta %1$s</string>
     <string name="settings_connections_methods_description">Tria com connectar %1$s.</string>
     <string name="settings_connections_environment_only">%1$s està configurat amb variables d\'entorn a %2$s. No cal connectar res des d\'aquest %3$s.</string>
-    <string name="settings_connections_key_description">Introdueix la teva clau API de %1$s per fer servir els models de %1$s a OpenCode.</string>
+    <string name="settings_connections_key_description">Introdueix la teva clau API de %1$s per fer servir els models de %1$s a OpenRho.</string>
     <string name="settings_connections_key_label">Clau API de %1$s</string>
     <string name="settings_connections_continue">Continua</string>
     <string name="settings_connections_skip">Omet</string>
@@ -184,9 +184,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegador</string>
     <string name="settings_delegator_other_server_note">«%1$s» és en un altre servidor. Tria\'n un d\'aquest servidor o canvia de servidor.</string>
-    <string name="settings_delegator_mode_footer">L\'integrat funciona amb OpenAI, sense cap sessió. Sessió d\'OpenCode funciona en una sessió al teu servidor.</string>
+    <string name="settings_delegator_mode_footer">L\'integrat funciona amb OpenAI, sense cap sessió. Sessió d\'OpenRho funciona en una sessió al teu servidor.</string>
     <string name="settings_delegator_built_in">Integrat</string>
-    <string name="settings_delegator_opencode_session">Sessió d\'OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sessió d\'OpenRho</string>
     <string name="settings_delegator_target_header">Sessió de destinació</string>
     <string name="settings_delegator_target_footer">Automàtic fa servir una sessió «Veu» en aquest servidor. Sessió en pantalla fa servir la que tens a la pantalla.</string>
     <string name="settings_delegator_automatic">Automàtic</string>
@@ -321,5 +321,5 @@
     <string name="settings_pairing_nothing_to_paste_message">El porta-retalls no conté cap enllaç d\'aparellament. Copia l\'enllaç que mostra opencode pair i torna-ho a provar.</string>
     <string name="settings_pairing_point_camera">Apunta la càmera al codi QR</string>
     <string name="settings_pairing_paste_link">Enganxa l\'enllaç d\'aparellament</string>
-    <string name="settings_pairing_computer_hint">A l\'ordinador, obre Configuració → Aparellament d\'OpenCode, o executa %1$s en un terminal.</string>
+    <string name="settings_pairing_computer_hint">A l\'ordinador, obre Configuració → Aparellament d\'OpenRho, o executa %1$s en un terminal.</string>
 </resources>

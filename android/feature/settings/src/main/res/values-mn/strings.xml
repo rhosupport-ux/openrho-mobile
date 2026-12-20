@@ -58,8 +58,8 @@
     <string name="settings_notifications_level_all">Бүх зүйл</string>
     <string name="settings_notifications_level_attention">Зөвхөн миний оролцоо хэрэгтэй үед</string>
     <string name="settings_notifications_off_footer">Сесс дуусах, асуулт асуух эсвэл зөвшөөрөл хэрэгтэй үед мэдэгдэл авна.</string>
-    <string name="settings_notifications_blocked_footer">Android-ын тохиргоонд OpenCode-ийн мэдэгдэл унтраалттай байна.</string>
-    <string name="settings_notifications_unsupported_footer">Энэ сервер мэдэгдэл дэмждэггүй. Компьютер дээрээ OpenCode-ийг шинэчилнэ үү.</string>
+    <string name="settings_notifications_blocked_footer">Android-ын тохиргоонд OpenRho-ийн мэдэгдэл унтраалттай байна.</string>
+    <string name="settings_notifications_unsupported_footer">Энэ сервер мэдэгдэл дэмждэггүй. Компьютер дээрээ OpenRho-ийг шинэчилнэ үү.</string>
     <string name="settings_notifications_open_android_settings">Android тохиргоог нээх</string>
 
     <!-- Sessions -->
@@ -124,7 +124,7 @@
     <string name="settings_connections_connect_title">%1$s холбох</string>
     <string name="settings_connections_methods_description">%1$s холбох аргыг сонгоно уу.</string>
     <string name="settings_connections_environment_only">%1$s нь %2$s дээр орчны хувьсагчаар тохируулагдсан байна. Энэ %3$s дээр холбох зүйл алга.</string>
-    <string name="settings_connections_key_description">OpenCode дээр %1$s загваруудыг ашиглахын тулд %1$s API түлхүүрээ оруулна уу.</string>
+    <string name="settings_connections_key_description">OpenRho дээр %1$s загваруудыг ашиглахын тулд %1$s API түлхүүрээ оруулна уу.</string>
     <string name="settings_connections_key_label">%1$s API түлхүүр</string>
     <string name="settings_connections_continue">Үргэлжлүүлэх</string>
     <string name="settings_connections_skip">Алгасах</string>
@@ -181,9 +181,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Ажил хуваарилагч</string>
     <string name="settings_delegator_other_server_note">“%1$s” өөр сервер дээр байна. Энэ серверээс сонгох эсвэл серверээ солино уу.</string>
-    <string name="settings_delegator_mode_footer">Суурилуулсан горим нь сессгүйгээр OpenAI дээр ажиллана. OpenCode сесс нь таны сервер дээрх сесс дотор ажиллана.</string>
+    <string name="settings_delegator_mode_footer">Суурилуулсан горим нь сессгүйгээр OpenAI дээр ажиллана. OpenRho сесс нь таны сервер дээрх сесс дотор ажиллана.</string>
     <string name="settings_delegator_built_in">Суурилуулсан</string>
-    <string name="settings_delegator_opencode_session">OpenCode сесс</string>
+    <string name="settings_delegator_opencode_session">OpenRho сесс</string>
     <string name="settings_delegator_target_header">Ашиглах сесс</string>
     <string name="settings_delegator_target_footer">Автомат горим энэ серверийн “Voice” сессийг ашиглана. Харж буй сесс горим дэлгэц дээрх сессийг ашиглана.</string>
     <string name="settings_delegator_automatic">Автомат</string>
@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Түр санах ойд хослуулах холбоос алга. opencode pair ажиллуулахад гарсан холбоосыг хуулаад дахин оролдоно уу.</string>
     <string name="settings_pairing_point_camera">Камераа QR код руу чиглүүлнэ үү</string>
     <string name="settings_pairing_paste_link">Хослуулах холбоосыг буулгах</string>
-    <string name="settings_pairing_computer_hint">Компьютер дээрээ OpenCode-ийн Тохиргоо → Хослуулах хэсгийг нээх эсвэл терминалд %1$s ажиллуулна уу.</string>
+    <string name="settings_pairing_computer_hint">Компьютер дээрээ OpenRho-ийн Тохиргоо → Хослуулах хэсгийг нээх эсвэл терминалд %1$s ажиллуулна уу.</string>
 </resources>

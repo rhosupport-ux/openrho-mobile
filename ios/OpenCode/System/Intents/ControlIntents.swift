@@ -31,7 +31,7 @@ nonisolated struct OpenCodeControlInfo: Identifiable, Sendable {
 
   static let newSession = Self(
     id: OpenCodeControlKind.newSession, title: "New Session", symbol: "square.and.pencil",
-    summary: "Opens a new OpenCode session."
+    summary: "Opens a new OpenRho session."
   )
   static let openSession = Self(
     id: OpenCodeControlKind.openSession, title: "Open Session", symbol: "bubble.left",
@@ -112,7 +112,7 @@ struct OpenSessionControlIntent: AppIntent {
 
 struct NewSessionControlIntent: AppIntent {
   static let title: LocalizedStringResource = "New Session"
-  static let description = IntentDescription("Opens a new OpenCode session.")
+  static let description = IntentDescription("Opens a new OpenRho session.")
   static let supportedModes: IntentModes = .foreground
   static let isDiscoverable = false
 
