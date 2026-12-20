@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Buferingiz bo‘sh</string>
     <string name="settings_resonance_link_problem">Sozlamalar → Juftlash bo‘limidan yoki opencode pair --remote buyrug‘idan olingan to‘liq ulash havolasini kiriting.</string>
     <string name="settings_resonance_title">Kompyuteringiz bilan juftlash</string>
-    <string name="settings_resonance_mode_label">OpenCode qayerda ishlaydi</string>
+    <string name="settings_resonance_mode_label">OpenRho qayerda ishlaydi</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Kompyuteringizda **OpenCode**’ni oching</string>
+    <string name="settings_resonance_desktop_step_open">Kompyuteringizda **OpenRho**’ni oching</string>
     <string name="settings_resonance_desktop_step_settings">**Sozlamalar → Juftlash** bo‘limiga o‘ting</string>
     <string name="settings_resonance_desktop_step_pair">**Qurilmani juftlash** tugmasini bosing</string>
     <string name="settings_resonance_cli_step_run">Terminalda ishga tushiring</string>

@@ -57,8 +57,8 @@
     <string name="settings_notifications_level_all">Mọi thứ</string>
     <string name="settings_notifications_level_attention">Chỉ khi cần tôi</string>
     <string name="settings_notifications_off_footer">Nhận thông báo khi phiên hoàn tất, đặt câu hỏi hoặc cần cấp quyền.</string>
-    <string name="settings_notifications_blocked_footer">Thông báo cho OpenCode đang tắt trong cài đặt Android.</string>
-    <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật OpenCode trên máy tính của bạn.</string>
+    <string name="settings_notifications_blocked_footer">Thông báo cho OpenRho đang tắt trong cài đặt Android.</string>
+    <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật OpenRho trên máy tính của bạn.</string>
     <string name="settings_notifications_open_android_settings">Mở cài đặt Android</string>
 
     <!-- Sessions -->
@@ -121,7 +121,7 @@
     <string name="settings_connections_connect_title">Kết nối %1$s</string>
     <string name="settings_connections_methods_description">Chọn cách kết nối %1$s.</string>
     <string name="settings_connections_environment_only">%1$s được thiết lập bằng biến môi trường trên %2$s. Không cần kết nối từ %3$s này.</string>
-    <string name="settings_connections_key_description">Nhập khóa API %1$s của bạn để dùng mô hình %1$s trong OpenCode.</string>
+    <string name="settings_connections_key_description">Nhập khóa API %1$s của bạn để dùng mô hình %1$s trong OpenRho.</string>
     <string name="settings_connections_key_label">Khóa API %1$s</string>
     <string name="settings_connections_continue">Tiếp tục</string>
     <string name="settings_connections_skip">Bỏ qua</string>
@@ -178,9 +178,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Tác nhân điều phối</string>
     <string name="settings_delegator_other_server_note">“%1$s” ở máy chủ khác. Chọn một tác nhân trên máy chủ này hoặc đổi máy chủ.</string>
-    <string name="settings_delegator_mode_footer">Chế độ tích hợp sẵn chạy trên OpenAI, không cần phiên. Chế độ phiên OpenCode hoạt động trong một phiên trên máy chủ của bạn.</string>
+    <string name="settings_delegator_mode_footer">Chế độ tích hợp sẵn chạy trên OpenAI, không cần phiên. Chế độ phiên OpenRho hoạt động trong một phiên trên máy chủ của bạn.</string>
     <string name="settings_delegator_built_in">Tích hợp sẵn</string>
-    <string name="settings_delegator_opencode_session">Phiên OpenCode</string>
+    <string name="settings_delegator_opencode_session">Phiên OpenRho</string>
     <string name="settings_delegator_target_header">Phiên đích</string>
     <string name="settings_delegator_target_footer">Tự động dùng phiên “Voice” trên máy chủ này. Phiên đang xem dùng phiên trên màn hình.</string>
     <string name="settings_delegator_automatic">Tự động</string>
@@ -311,5 +311,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Bảng tạm không có liên kết ghép cặp. Sao chép liên kết mà opencode pair hiển thị, rồi thử lại.</string>
     <string name="settings_pairing_point_camera">Hướng camera vào mã QR</string>
     <string name="settings_pairing_paste_link">Dán liên kết ghép cặp</string>
-    <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenCode, hoặc chạy %1$s trong terminal.</string>
+    <string name="settings_pairing_computer_hint">Trên máy tính, mở Cài đặt → Ghép cặp trong OpenRho, hoặc chạy %1$s trong terminal.</string>
 </resources>

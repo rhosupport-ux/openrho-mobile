@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Түр санах ой хоосон байна</string>
     <string name="settings_resonance_link_problem">Тохиргоо → Хослуулах хэсгээс эсвэл opencode pair --remote тушаалаас авсан бүрэн хослуулах холбоосыг оруулна уу.</string>
     <string name="settings_resonance_title">Компьютертайгаа хослуулах</string>
-    <string name="settings_resonance_mode_label">OpenCode ажиллаж буй орчин</string>
+    <string name="settings_resonance_mode_label">OpenRho ажиллаж буй орчин</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Компьютер дээрээ **OpenCode**-ийг нээнэ үү</string>
+    <string name="settings_resonance_desktop_step_open">Компьютер дээрээ **OpenRho**-ийг нээнэ үү</string>
     <string name="settings_resonance_desktop_step_settings">**Тохиргоо → Хослуулах** руу орно уу</string>
     <string name="settings_resonance_desktop_step_pair">**Төхөөрөмж хослуулах** дээр дарна уу</string>
     <string name="settings_resonance_cli_step_run">Терминал дээрээ ажиллуулна уу</string>

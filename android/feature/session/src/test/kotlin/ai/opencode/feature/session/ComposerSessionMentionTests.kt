@@ -270,7 +270,7 @@ class ComposerSessionMentionTests {
                 directory = "/Users/kit/code/opencode", updatedAt = Instant.ofEpochSecond(1_000),
             )
             val firstID = "msg_00000000000100000000000000"
-            val mentioned = OpenCodeAutocompleteSession(id = "ses_DrawerPolish00000000000000", title = "Drawer Polish", project = "OpenCode", updatedAt = Instant.ofEpochSecond(900))
+            val mentioned = OpenCodeAutocompleteSession(id = "ses_DrawerPolish00000000000000", title = "Drawer Polish", project = "OpenRho", updatedAt = Instant.ofEpochSecond(900))
             val sessionChip = ComposerAutocompleteChip(AutocompleteItem.session(mentioned), id = UUID.fromString("00000000-0000-0000-0000-000000000901"))
             val sentText = "Ask @session:${mentioned.id} first"
             val firstGate = CompletableDeferred<Unit>()

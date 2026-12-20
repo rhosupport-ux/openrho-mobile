@@ -216,7 +216,7 @@ extension VoiceFeature {
     let recorder = voiceCallLog.recorder
     let log = state.callLogID
     if let recorder, let log {
-      recorder.span(log, track: .delegator, spanID: "sdel-\(callID)", label: "Sending to OpenCode session")
+      recorder.span(log, track: .delegator, spanID: "sdel-\(callID)", label: "Sending to OpenRho session")
     }
     let delegatorClient = voiceSessionDelegator
     let outbox = promptOutbox

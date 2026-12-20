@@ -16,29 +16,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Munkamenet</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Megnyit egy munkamenetet az OpenCode-ban.</string>
-    <string name="system_intent_new_session_description">Új munkamenetet indít az OpenCode-ban.</string>
+    <string name="system_intent_open_session_description">Megnyit egy munkamenetet az OpenRho-ban.</string>
+    <string name="system_intent_new_session_description">Új munkamenetet indít az OpenRho-ban.</string>
     <string name="system_intent_start_voice_call_title">Hanghívás indítása</string>
-    <string name="system_intent_start_voice_call_description">Hanghívást indít az OpenCode-dal egy munkamenetben. Ha nincs megadva munkamenet, a legutóbb megnyitottban indul a hívás.</string>
+    <string name="system_intent_start_voice_call_description">Hanghívást indít az OpenRho-dal egy munkamenetben. Ha nincs megadva munkamenet, a legutóbb megnyitottban indul a hívás.</string>
     <string name="system_intent_background_call_title">Hanghívás indítása a háttérben</string>
-    <string name="system_intent_background_call_description">Hanghívást indít az OpenCode-dal az alkalmazás megnyitása nélkül. A hívás megjelenik az állapotsávon és a zárolási képernyőn.</string>
+    <string name="system_intent_background_call_description">Hanghívást indít az OpenRho-dal az alkalmazás megnyitása nélkül. A hívás megjelenik az állapotsávon és a zárolási képernyőn.</string>
     <string name="system_delivery_type_name">Küldés módja</string>
     <string name="system_delivery_steer">Irányítás</string>
     <string name="system_delivery_queue">Sorba állítás</string>
-    <string name="system_ask_title">Kérdezze az OpenCode-ot</string>
-    <string name="system_ask_description">Üzenetet küld egy OpenCode-munkamenetbe az alkalmazás megnyitása nélkül.</string>
+    <string name="system_ask_title">Kérdezze az OpenRho-ot</string>
+    <string name="system_ask_description">Üzenetet küld egy OpenRho-munkamenetbe az alkalmazás megnyitása nélkül.</string>
     <string name="system_ask_message_title">Üzenet</string>
-    <string name="system_ask_message_placeholder">Mit csináljon az OpenCode?</string>
+    <string name="system_ask_message_placeholder">Mit csináljon az OpenRho?</string>
     <string name="system_ask_session_title">Munkamenet</string>
     <string name="system_ask_started_new_session">Új munkamenet indult itt: %1$s</string>
     <string name="system_ask_queued_for">Sorba állítva: „%1$s”</string>
     <string name="system_ask_sent_to">Elküldve: „%1$s”</string>
     <string name="system_ask_your_session">az Ön munkamenete</string>
-    <string name="system_ask_no_server">Előbb nyissa meg az OpenCode-ot, és csatlakozzon egy kiszolgálóhoz.</string>
-    <string name="system_ask_no_project">Előbb nyissa meg az OpenCode-ot, és indítson egy munkamenetet.</string>
+    <string name="system_ask_no_server">Előbb nyissa meg az OpenRho-ot, és csatlakozzon egy kiszolgálóhoz.</string>
+    <string name="system_ask_no_project">Előbb nyissa meg az OpenRho-ot, és indítson egy munkamenetet.</string>
     <string name="system_ask_empty_message">Nincs mit küldeni.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Nem sikerült elküldeni az OpenCode-nak. %1$s</string>
+    <string name="system_ask_send_failed">Nem sikerült elküldeni az OpenRho-nak. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Némított</string>
@@ -139,11 +139,11 @@
     <string name="system_push_action_reply">Válasz</string>
     <string name="system_push_action_open">Megnyitás</string>
     <string name="system_push_hint_answer">Írja be a saját válaszát</string>
-    <string name="system_push_hint_reply">Válasz az OpenCode-nak</string>
+    <string name="system_push_hint_reply">Válasz az OpenRho-nak</string>
     <string name="system_push_send_failed">Nem sikerült elküldeni. Koppintson a munkamenet megnyitásához.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Koppintson a folytatáshoz az OpenCode-ban</string>
+    <string name="system_share_continue_notification_body">Koppintson a folytatáshoz az OpenRho-ban</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">az Ön kiszolgálója</string>
@@ -156,7 +156,7 @@
     <string name="system_share_problem_uploads_unsupported">Nem sikerült fájlokat feltölteni ide: %1$s</string>
     <string name="system_share_problem_sign_in">Nem sikerült bejelentkezni ide: %1$s</string>
     <string name="system_share_problem_send">Nem sikerült elküldeni ide: %1$s</string>
-    <string name="system_share_problem_no_credentials">Az innen küldéshez nyissa meg egyszer az OpenCode-ot</string>
+    <string name="system_share_problem_no_credentials">Az innen küldéshez nyissa meg egyszer az OpenRho-ot</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d kép</item>
         <item quantity="other">%d kép</item>
@@ -173,12 +173,12 @@
         <item quantity="one">%d fájlt nem sikerült hozzáadni</item>
         <item quantity="other">%d fájlt nem sikerült hozzáadni</item>
     </plurals>
-    <string name="system_share_save_failed_title">Sikertelen mentés az OpenCode számára</string>
-    <string name="system_share_continue_description">Folytatás az OpenCode-ban</string>
+    <string name="system_share_save_failed_title">Sikertelen mentés az OpenRho számára</string>
+    <string name="system_share_continue_description">Folytatás az OpenRho-ban</string>
     <string name="system_share_no_server_title">Előbb csatlakozzon egy kiszolgálóhoz</string>
-    <string name="system_share_no_server_message">Nyissa meg az OpenCode-ot, csatlakozzon a számítógépéhez, majd ossza meg újra.</string>
+    <string name="system_share_no_server_message">Nyissa meg az OpenRho-ot, csatlakozzon a számítógépéhez, majd ossza meg újra.</string>
     <string name="system_share_send_later">Küldés később</string>
-    <string name="system_share_saved_continue">Mentve. A folytatáshoz nyissa meg az OpenCode-ot</string>
+    <string name="system_share_saved_continue">Mentve. A folytatáshoz nyissa meg az OpenRho-ot</string>
     <string name="system_share_loading_description">Megosztott elemek betöltése</string>
     <string name="system_share_image_description">Kép</string>
     <string name="system_share_image_position_description">%1$d. kép, összesen %2$d</string>

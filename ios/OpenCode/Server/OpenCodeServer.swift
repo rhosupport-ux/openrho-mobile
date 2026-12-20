@@ -137,7 +137,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   }
 
   /// Fallback label when only an ephemeral OpenTunnel host is known.
-  static let openTunnelFallbackName = "OpenCode Server"
+  static let openTunnelFallbackName = "OpenRho Server"
 
   /// Whether `host` (with or without a port) is an ephemeral OpenTunnel address
   /// (`*.opentunnel.xyz`), whose random subdomain isn't a readable server name.

@@ -153,7 +153,7 @@ struct ServerVoiceTests {
   @Test func serverVoiceErrorMappingFormatsMissingServerKeyAnd404Fallback() {
     let notFound = ServerVoiceError.fromHTTPResponse(statusCode: 404, data: Data("Not Found".utf8))
     #expect(notFound == .unsupportedRoute)
-    #expect(notFound.localizedDescription == "This server needs a newer OpenCode for voice calls")
+    #expect(notFound.localizedDescription == "This server needs a newer OpenRho for voice calls")
 
     let missingOpenAIKeyBody = Data("""
     {
@@ -803,6 +803,8 @@ struct ServerVoiceTests {
     // The real delegator: its model, prompt with the screen, and every tool.
     let delegator = VoiceDelegator.responsesDelegation(context: "Viewing session \"Server Voice\".")
     #expect(delegator.model == VoiceDelegator.model)
+    #expect(delegator.reasoningEffort == nil)
+    #expect(VoiceDelegator.requestBody([], previousResponseID: nil)["reasoning"] == nil)
     #expect(delegator.instructions.hasPrefix(VoiceDelegator.instructions))
     #expect(delegator.instructions.contains("Viewing session \"Server Voice\"."))
     guard case let .array(tools) = delegator.tools else { Issue.record("No tools"); return }

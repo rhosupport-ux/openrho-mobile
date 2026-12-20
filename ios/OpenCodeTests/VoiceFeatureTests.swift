@@ -380,7 +380,7 @@ struct VoiceFeatureTests {
   /// "not a new request" because the move swapped the call's conversation
   /// for the new session's old one. The conversation is the call's now.
   @Test func wordsSpokenBeforeASwitchDelegateAfterIt() async {
-    let ios = OpenCodeSession(id: "ses_switch_ios", title: "OpenCode iOS", projectID: "p", directory: "/Users/kit/ios", updatedAt: .distantPast)
+    let ios = OpenCodeSession(id: "ses_switch_ios", title: "OpenRho iOS", projectID: "p", directory: "/Users/kit/ios", updatedAt: .distantPast)
     let home = OpenCodeSession(id: "ses_switch_home", title: "Home", projectID: "p", directory: "/Users/kit/home", updatedAt: .distantPast)
     defer { forgetTranscripts([ios.id, home.id]) }
     var voice = delegatorCall(on: ios)
@@ -401,7 +401,7 @@ struct VoiceFeatureTests {
   }
 
   @Test func wordsSpokenBeforeMovingToADraftDelegateAfterIt() async {
-    let ios = OpenCodeSession(id: "ses_switch_draft", title: "OpenCode iOS", projectID: "p", directory: "/Users/kit/ios", updatedAt: .distantPast)
+    let ios = OpenCodeSession(id: "ses_switch_draft", title: "OpenRho iOS", projectID: "p", directory: "/Users/kit/ios", updatedAt: .distantPast)
     defer { forgetTranscripts([ios.id]) }
     var voice = delegatorCall(on: ios)
     voice.tail.record(.user, "Start a session that profiles the scroll view", id: "u1")
@@ -500,7 +500,7 @@ struct VoiceFeatureTests {
   /// only on returning to Home. The topic now follows the call.
   @Test func aTopicFromOneSessionFollowsTheCallAndIsNeverReplayed() async {
     let home = OpenCodeSession(id: "ses_topic_home", title: "Home", projectID: "p", directory: "/Users/kit/home", updatedAt: .distantPast)
-    let ios = OpenCodeSession(id: "ses_topic_ios", title: "OpenCode iOS", projectID: "p", directory: "/Users/kit/ios", updatedAt: .distantPast)
+    let ios = OpenCodeSession(id: "ses_topic_ios", title: "OpenRho iOS", projectID: "p", directory: "/Users/kit/ios", updatedAt: .distantPast)
     defer { forgetTranscripts([home.id, ios.id]) }
     var voice = delegatorCall(on: home)
     voice.tail.record(.user, "Which 1Password item has the Mac rental checkout password?", id: "u1")

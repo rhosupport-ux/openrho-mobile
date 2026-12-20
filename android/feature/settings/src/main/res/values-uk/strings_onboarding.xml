@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Буфер обміну порожній</string>
     <string name="settings_resonance_link_problem">Введіть повне посилання для сполучення з Налаштування → Сполучення або opencode pair --remote.</string>
     <string name="settings_resonance_title">Сполучення з комп’ютером</string>
-    <string name="settings_resonance_mode_label">Де працює OpenCode</string>
+    <string name="settings_resonance_mode_label">Де працює OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Відкрийте **OpenCode** на комп’ютері</string>
+    <string name="settings_resonance_desktop_step_open">Відкрийте **OpenRho** на комп’ютері</string>
     <string name="settings_resonance_desktop_step_settings">Перейдіть до **Налаштування → Сполучення**</string>
     <string name="settings_resonance_desktop_step_pair">Натисніть **Сполучити пристрій**</string>
     <string name="settings_resonance_cli_step_run">Виконайте в терміналі</string>

@@ -234,7 +234,7 @@ nonisolated enum DictationError: Error, LocalizedError, Equatable {
 
   var errorDescription: String? {
     switch self {
-    case .microphoneDenied: "Microphone access is off for OpenCode. Enable it in Settings."
+    case .microphoneDenied: "Microphone access is off for OpenRho. Enable it in Settings."
     case .localeUnsupported: "Dictation isn’t available for your language yet."
     case .audioFormatUnavailable: "Couldn’t start dictation right now"
     }

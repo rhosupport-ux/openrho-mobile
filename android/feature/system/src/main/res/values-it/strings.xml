@@ -16,29 +16,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Sessione</string>
     <string name="system_project_type_name">Progetto</string>
-    <string name="system_intent_open_session_description">Apre una sessione in OpenCode.</string>
-    <string name="system_intent_new_session_description">Avvia una nuova sessione in OpenCode.</string>
+    <string name="system_intent_open_session_description">Apre una sessione in OpenRho.</string>
+    <string name="system_intent_new_session_description">Avvia una nuova sessione in OpenRho.</string>
     <string name="system_intent_start_voice_call_title">Avvia chiamata vocale</string>
-    <string name="system_intent_start_voice_call_description">Avvia una chiamata vocale con OpenCode in una sessione. Se non scegli una sessione, usa l\'ultima visualizzata.</string>
+    <string name="system_intent_start_voice_call_description">Avvia una chiamata vocale con OpenRho in una sessione. Se non scegli una sessione, usa l\'ultima visualizzata.</string>
     <string name="system_intent_background_call_title">Avvia chiamata vocale in background</string>
-    <string name="system_intent_background_call_description">Avvia una chiamata vocale con OpenCode senza aprire l\'app. La chiamata appare nella barra di stato e nella schermata di blocco.</string>
+    <string name="system_intent_background_call_description">Avvia una chiamata vocale con OpenRho senza aprire l\'app. La chiamata appare nella barra di stato e nella schermata di blocco.</string>
     <string name="system_delivery_type_name">Invio</string>
     <string name="system_delivery_steer">Guida</string>
     <string name="system_delivery_queue">Metti in coda</string>
-    <string name="system_ask_title">Chiedi a OpenCode</string>
-    <string name="system_ask_description">Invia un messaggio a una sessione OpenCode senza aprire l\'app.</string>
+    <string name="system_ask_title">Chiedi a OpenRho</string>
+    <string name="system_ask_description">Invia un messaggio a una sessione OpenRho senza aprire l\'app.</string>
     <string name="system_ask_message_title">Messaggio</string>
-    <string name="system_ask_message_placeholder">Cosa deve fare OpenCode?</string>
+    <string name="system_ask_message_placeholder">Cosa deve fare OpenRho?</string>
     <string name="system_ask_session_title">Sessione</string>
     <string name="system_ask_started_new_session">Nuova sessione avviata in %1$s</string>
     <string name="system_ask_queued_for">In coda per “%1$s”</string>
     <string name="system_ask_sent_to">Inviato a “%1$s”</string>
     <string name="system_ask_your_session">la tua sessione</string>
-    <string name="system_ask_no_server">Prima apri OpenCode e connettiti a un server.</string>
-    <string name="system_ask_no_project">Prima apri OpenCode e avvia una sessione.</string>
+    <string name="system_ask_no_server">Prima apri OpenRho e connettiti a un server.</string>
+    <string name="system_ask_no_project">Prima apri OpenRho e avvia una sessione.</string>
     <string name="system_ask_empty_message">Non c\'è nulla da inviare.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Invio a OpenCode non riuscito. %1$s</string>
+    <string name="system_ask_send_failed">Invio a OpenRho non riuscito. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Silenziata</string>
@@ -148,11 +148,11 @@
     <string name="system_push_action_reply">Rispondi</string>
     <string name="system_push_action_open">Apri</string>
     <string name="system_push_hint_answer">Scrivi la tua risposta</string>
-    <string name="system_push_hint_reply">Rispondi a OpenCode</string>
+    <string name="system_push_hint_reply">Rispondi a OpenRho</string>
     <string name="system_push_send_failed">Invio non riuscito. Tocca per aprire la sessione.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Tocca per continuare in OpenCode</string>
+    <string name="system_share_continue_notification_body">Tocca per continuare in OpenRho</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">il tuo server</string>
@@ -165,7 +165,7 @@
     <string name="system_share_problem_uploads_unsupported">Impossibile caricare file su %1$s</string>
     <string name="system_share_problem_sign_in">Impossibile accedere a %1$s</string>
     <string name="system_share_problem_send">Impossibile inviare a %1$s</string>
-    <string name="system_share_problem_no_credentials">Apri OpenCode una volta per inviare da qui</string>
+    <string name="system_share_problem_no_credentials">Apri OpenRho una volta per inviare da qui</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d immagine</item>
         <item quantity="many">%d immagini</item>
@@ -186,12 +186,12 @@
         <item quantity="many">Impossibile aggiungere %d file</item>
         <item quantity="other">Impossibile aggiungere %d file</item>
     </plurals>
-    <string name="system_share_save_failed_title">Impossibile salvare per OpenCode</string>
-    <string name="system_share_continue_description">Continua in OpenCode</string>
+    <string name="system_share_save_failed_title">Impossibile salvare per OpenRho</string>
+    <string name="system_share_continue_description">Continua in OpenRho</string>
     <string name="system_share_no_server_title">Prima connettiti a un server</string>
-    <string name="system_share_no_server_message">Apri OpenCode e connettiti al tuo computer, poi condividi di nuovo.</string>
+    <string name="system_share_no_server_message">Apri OpenRho e connettiti al tuo computer, poi condividi di nuovo.</string>
     <string name="system_share_send_later">Invia più tardi</string>
-    <string name="system_share_saved_continue">Salvato. Apri OpenCode per continuare</string>
+    <string name="system_share_saved_continue">Salvato. Apri OpenRho per continuare</string>
     <string name="system_share_loading_description">Caricamento degli elementi condivisi</string>
     <string name="system_share_image_description">Immagine</string>
     <string name="system_share_image_position_description">Immagine %1$d di %2$d</string>

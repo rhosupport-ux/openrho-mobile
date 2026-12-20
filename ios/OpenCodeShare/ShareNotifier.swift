@@ -28,7 +28,7 @@ enum ShareNotifier {
   static func continueInApp(title: String) async -> Bool {
     let content = UNMutableNotificationContent()
     content.title = title
-    content.body = "Tap to continue in OpenCode"
+    content.body = "Tap to continue in OpenRho"
     return await post(content)
   }
 

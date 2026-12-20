@@ -18,7 +18,7 @@
     <string name="core_experiment_hide_models_title">გამოუყენებელი მოდელების დამალვა</string>
     <string name="core_experiment_auto_accept_permissions_title">ნებართვების ავტომატური მიღება</string>
     <string name="core_experiment_background_call_intent_title">ფონური ზარის მალსახმობი</string>
-    <string name="core_experiment_voice_session_delegator_title">OpenCode სესიების გადამცემი</string>
+    <string name="core_experiment_voice_session_delegator_title">OpenRho სესიების გადამცემი</string>
     <string name="core_experiment_share_screen_with_agents_title">ეკრანის გაზიარება აგენტებთან</string>
     <string name="core_experiment_inbox_sidebar_title">შემოსულების გვერდითი პანელი</string>
     <string name="core_experiment_session_list_title">სესიების სიის პარამეტრები</string>

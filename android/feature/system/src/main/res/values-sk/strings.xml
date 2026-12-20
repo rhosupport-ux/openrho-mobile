@@ -16,29 +16,29 @@
     <!-- Shortcuts and Ask OpenCode -->
     <string name="system_session_type_name">Relácia</string>
     <string name="system_project_type_name">Projekt</string>
-    <string name="system_intent_open_session_description">Otvorí reláciu v OpenCode.</string>
-    <string name="system_intent_new_session_description">Spustí novú reláciu v OpenCode.</string>
+    <string name="system_intent_open_session_description">Otvorí reláciu v OpenRho.</string>
+    <string name="system_intent_new_session_description">Spustí novú reláciu v OpenRho.</string>
     <string name="system_intent_start_voice_call_title">Začať hlasový hovor</string>
-    <string name="system_intent_start_voice_call_description">Začne hlasový hovor s OpenCode v relácii. Ak reláciu nevyberiete, použije naposledy zobrazenú.</string>
+    <string name="system_intent_start_voice_call_description">Začne hlasový hovor s OpenRho v relácii. Ak reláciu nevyberiete, použije naposledy zobrazenú.</string>
     <string name="system_intent_background_call_title">Začať hlasový hovor na pozadí</string>
-    <string name="system_intent_background_call_description">Začne hlasový hovor s OpenCode bez otvorenia aplikácie. Hovor sa zobrazí v stavovom riadku a na uzamknutej obrazovke.</string>
+    <string name="system_intent_background_call_description">Začne hlasový hovor s OpenRho bez otvorenia aplikácie. Hovor sa zobrazí v stavovom riadku a na uzamknutej obrazovke.</string>
     <string name="system_delivery_type_name">Doručenie</string>
     <string name="system_delivery_steer">Usmerniť</string>
     <string name="system_delivery_queue">Zaradiť do frontu</string>
-    <string name="system_ask_title">Opýtať sa OpenCode</string>
-    <string name="system_ask_description">Odošle správu do relácie OpenCode bez otvorenia aplikácie.</string>
+    <string name="system_ask_title">Opýtať sa OpenRho</string>
+    <string name="system_ask_description">Odošle správu do relácie OpenRho bez otvorenia aplikácie.</string>
     <string name="system_ask_message_title">Správa</string>
-    <string name="system_ask_message_placeholder">Čo má OpenCode urobiť?</string>
+    <string name="system_ask_message_placeholder">Čo má OpenRho urobiť?</string>
     <string name="system_ask_session_title">Relácia</string>
     <string name="system_ask_started_new_session">Spustená nová relácia v %1$s</string>
     <string name="system_ask_queued_for">Zaradené do fronty pre „%1$s“</string>
     <string name="system_ask_sent_to">Odoslané do „%1$s“</string>
     <string name="system_ask_your_session">vaša relácia</string>
-    <string name="system_ask_no_server">Najprv otvorte OpenCode a pripojte sa k serveru.</string>
-    <string name="system_ask_no_project">Najprv otvorte OpenCode a spustite reláciu.</string>
+    <string name="system_ask_no_server">Najprv otvorte OpenRho a pripojte sa k serveru.</string>
+    <string name="system_ask_no_project">Najprv otvorte OpenRho a spustite reláciu.</string>
     <string name="system_ask_empty_message">Nie je čo odoslať.</string>
     <!-- The server's error message follows. -->
-    <string name="system_ask_send_failed">Nepodarilo sa odoslať do OpenCode. %1$s</string>
+    <string name="system_ask_send_failed">Nepodarilo sa odoslať do OpenRho. %1$s</string>
 
     <!-- Live Updates: voice call -->
     <string name="system_call_muted">Stlmené</string>
@@ -157,11 +157,11 @@
     <string name="system_push_action_reply">Odpovedať</string>
     <string name="system_push_action_open">Otvoriť</string>
     <string name="system_push_hint_answer">Napíšte vlastnú odpoveď</string>
-    <string name="system_push_hint_reply">Odpovedať OpenCode</string>
+    <string name="system_push_hint_reply">Odpovedať OpenRho</string>
     <string name="system_push_send_failed">Nepodarilo sa odoslať. Ťuknutím otvoríte reláciu.</string>
 
     <!-- Share sheet: notifications -->
-    <string name="system_share_continue_notification_body">Ťuknutím pokračujte v OpenCode</string>
+    <string name="system_share_continue_notification_body">Ťuknutím pokračujte v OpenRho</string>
 
     <!-- Share sheet -->
     <string name="system_share_your_server">váš server</string>
@@ -174,7 +174,7 @@
     <string name="system_share_problem_uploads_unsupported">Nepodarilo sa nahrať súbory na %1$s</string>
     <string name="system_share_problem_sign_in">Nepodarilo sa prihlásiť do %1$s</string>
     <string name="system_share_problem_send">Nepodarilo sa odoslať do %1$s</string>
-    <string name="system_share_problem_no_credentials">Ak chcete odosielať odtiaľto, najprv otvorte OpenCode</string>
+    <string name="system_share_problem_no_credentials">Ak chcete odosielať odtiaľto, najprv otvorte OpenRho</string>
     <plurals name="system_share_image_count">
         <item quantity="one">%d obrázok</item>
         <item quantity="few">%d obrázky</item>
@@ -199,12 +199,12 @@
         <item quantity="many">Nepodarilo sa pridať %d súboru</item>
         <item quantity="other">Nepodarilo sa pridať %d súborov</item>
     </plurals>
-    <string name="system_share_save_failed_title">Nepodarilo sa uložiť pre OpenCode</string>
-    <string name="system_share_continue_description">Pokračovať v OpenCode</string>
+    <string name="system_share_save_failed_title">Nepodarilo sa uložiť pre OpenRho</string>
+    <string name="system_share_continue_description">Pokračovať v OpenRho</string>
     <string name="system_share_no_server_title">Najprv sa pripojte k serveru</string>
-    <string name="system_share_no_server_message">Otvorte OpenCode, pripojte sa k počítaču a skúste zdieľať znova.</string>
+    <string name="system_share_no_server_message">Otvorte OpenRho, pripojte sa k počítaču a skúste zdieľať znova.</string>
     <string name="system_share_send_later">Odoslať neskôr</string>
-    <string name="system_share_saved_continue">Uložené. Pokračujte otvorením OpenCode</string>
+    <string name="system_share_saved_continue">Uložené. Pokračujte otvorením OpenRho</string>
     <string name="system_share_loading_description">Načítavajú sa zdieľané položky</string>
     <string name="system_share_image_description">Obrázok</string>
     <string name="system_share_image_position_description">Obrázok %1$d z %2$d</string>

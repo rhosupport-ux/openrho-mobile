@@ -586,7 +586,7 @@ nonisolated final class DiagnosticsRecorder: Observable, @unchecked Sendable {
   ) -> String {
     var lines: [String] = []
     if let firstMonotonic = values.first?.monotonicSeconds {
-      lines += ["OpenCode diagnostics", "Events: \(values.count)"]
+      lines += ["OpenRho diagnostics", "Events: \(values.count)"]
       if wallClock, let first = values.first, let last = values.last {
         lines.append("From \(first.wallDate.formatted(.iso8601)) to \(last.wallDate.formatted(.iso8601))")
       }
@@ -622,7 +622,7 @@ nonisolated final class DiagnosticsRecorder: Observable, @unchecked Sendable {
         lines.append(pieces.joined(separator: " "))
       }
     } else {
-      lines += ["OpenCode diagnostics", "(no events)"]
+      lines += ["OpenRho diagnostics", "(no events)"]
     }
     if !metricKitPayloads.isEmpty {
       lines.append("")

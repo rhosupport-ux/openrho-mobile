@@ -60,8 +60,8 @@
     <string name="settings_notifications_level_all">Wszystko</string>
     <string name="settings_notifications_level_attention">Tylko gdy wymaga uwagi</string>
     <string name="settings_notifications_off_footer">Otrzymuj powiadomienia, gdy sesja się zakończy, zada pytanie lub będzie wymagać zgody.</string>
-    <string name="settings_notifications_blocked_footer">Powiadomienia dla OpenCode są wyłączone w ustawieniach Androida.</string>
-    <string name="settings_notifications_unsupported_footer">Ten serwer nie obsługuje powiadomień. Zaktualizuj OpenCode na komputerze.</string>
+    <string name="settings_notifications_blocked_footer">Powiadomienia dla OpenRho są wyłączone w ustawieniach Androida.</string>
+    <string name="settings_notifications_unsupported_footer">Ten serwer nie obsługuje powiadomień. Zaktualizuj OpenRho na komputerze.</string>
     <string name="settings_notifications_open_android_settings">Otwórz ustawienia Androida</string>
 
     <!-- Sessions -->
@@ -130,7 +130,7 @@
     <string name="settings_connections_connect_title">Połącz %1$s</string>
     <string name="settings_connections_methods_description">Wybierz, jak połączyć %1$s.</string>
     <string name="settings_connections_environment_only">%1$s skonfigurowano za pomocą zmiennych środowiskowych na %2$s. Ten %3$s nie wymaga łączenia.</string>
-    <string name="settings_connections_key_description">Wpisz klucz API %1$s, aby używać modeli %1$s w OpenCode.</string>
+    <string name="settings_connections_key_description">Wpisz klucz API %1$s, aby używać modeli %1$s w OpenRho.</string>
     <string name="settings_connections_key_label">Klucz API %1$s</string>
     <string name="settings_connections_continue">Kontynuuj</string>
     <string name="settings_connections_skip">Pomiń</string>
@@ -187,9 +187,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">„%1$s” jest na innym serwerze. Wybierz sesję na tym serwerze lub zmień serwer.</string>
-    <string name="settings_delegator_mode_footer">Tryb wbudowany korzysta z OpenAI, bez sesji. Tryb sesji OpenCode działa w sesji na twoim serwerze.</string>
+    <string name="settings_delegator_mode_footer">Tryb wbudowany korzysta z OpenAI, bez sesji. Tryb sesji OpenRho działa w sesji na twoim serwerze.</string>
     <string name="settings_delegator_built_in">Wbudowany</string>
-    <string name="settings_delegator_opencode_session">Sesja OpenCode</string>
+    <string name="settings_delegator_opencode_session">Sesja OpenRho</string>
     <string name="settings_delegator_target_header">Sesja docelowa</string>
     <string name="settings_delegator_target_footer">Tryb automatyczny używa sesji „Voice” na tym serwerze. Wyświetlana sesja to ta widoczna na ekranie.</string>
     <string name="settings_delegator_automatic">Automatycznie</string>
@@ -326,5 +326,5 @@
     <string name="settings_pairing_nothing_to_paste_message">W schowku nie ma linku parowania. Skopiuj link wyświetlony przez opencode pair i spróbuj ponownie.</string>
     <string name="settings_pairing_point_camera">Skieruj aparat na kod QR</string>
     <string name="settings_pairing_paste_link">Wklej link parowania</string>
-    <string name="settings_pairing_computer_hint">Na komputerze otwórz Ustawienia → Parowanie w OpenCode lub uruchom %1$s w terminalu.</string>
+    <string name="settings_pairing_computer_hint">Na komputerze otwórz Ustawienia → Parowanie w OpenRho lub uruchom %1$s w terminalu.</string>
 </resources>

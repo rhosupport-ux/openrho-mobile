@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Deine Zwischenablage ist leer</string>
     <string name="settings_resonance_link_problem">Gib einen vollständigen Kopplungslink aus Einstellungen → Kopplung oder opencode pair --remote ein.</string>
     <string name="settings_resonance_title">Mit deinem Computer koppeln</string>
-    <string name="settings_resonance_mode_label">Wo OpenCode läuft</string>
+    <string name="settings_resonance_mode_label">Wo OpenRho läuft</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Öffne **OpenCode** auf deinem Computer</string>
+    <string name="settings_resonance_desktop_step_open">Öffne **OpenRho** auf deinem Computer</string>
     <string name="settings_resonance_desktop_step_settings">Gehe zu **Einstellungen → Kopplung**</string>
     <string name="settings_resonance_desktop_step_pair">Klicke auf **Gerät koppeln**</string>
     <string name="settings_resonance_cli_step_run">Im Terminal ausführen</string>

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Ձեր սեղմատախտակը դատարկ է</string>
     <string name="settings_resonance_link_problem">Մուտքագրեք զուգակցման ամբողջական հղումը Կարգավորումներ → Զուգակցում բաժնից կամ opencode pair --remote հրամանից։</string>
     <string name="settings_resonance_title">Զուգակցել ձեր համակարգչի հետ</string>
-    <string name="settings_resonance_mode_label">Որտեղ է աշխատում OpenCode-ը</string>
+    <string name="settings_resonance_mode_label">Որտեղ է աշխատում OpenRho-ը</string>
     <string name="settings_resonance_mode_desktop">Դեսքթոփ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Բացեք **OpenCode**-ը ձեր համակարգչում</string>
+    <string name="settings_resonance_desktop_step_open">Բացեք **OpenRho**-ը ձեր համակարգչում</string>
     <string name="settings_resonance_desktop_step_settings">Անցեք **Կարգավորումներ → Զուգակցում**</string>
     <string name="settings_resonance_desktop_step_pair">Սեղմեք **Զուգակցել սարք**</string>
     <string name="settings_resonance_cli_step_run">Գործարկեք ձեր տերմինալում</string>

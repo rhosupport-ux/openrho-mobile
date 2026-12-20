@@ -327,7 +327,7 @@ private struct ResonanceOnboardingPage: View {
   }
 
   private var title: some View {
-    Text("Pair with your computer")
+    Text("Pair with your server")
       .resonanceText(.title)
       .foregroundStyle(palette.fg)
       .multilineTextAlignment(.center)
@@ -362,7 +362,7 @@ private struct ResonanceOnboardingPage: View {
 
   private func desktopSteps(shown: Bool) -> some View {
     VStack(alignment: .leading, spacing: Self.rowGap) {
-      step(1, "Open **your OpenRho server** on your computer")
+      step(1, "Open **OpenRho** on your server")
       step(2, "Go to **Settings → Pairing**")
       step(3, "Click **Pair device**")
     }
@@ -379,7 +379,7 @@ private struct ResonanceOnboardingPage: View {
 
   /// One numbered step: a 25 pt number column and its words (with the command
   /// well under the first CLI step, 4 pt above its 44 pt frame). The row reads
-  /// as one element, “1, Open OpenCode on your computer”.
+  /// as one element, “1, Open OpenRho on your server”.
   private func step(_ number: Int, _ markdown: String, command: String? = nil) -> some View {
     let text = stepText(markdown)
     return HStack(alignment: .firstTextBaseline, spacing: 0) {

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Votre presse-papiers est vide</string>
     <string name="settings_resonance_link_problem">Saisissez un lien d’appairage complet depuis Paramètres → Couplage ou opencode pair --remote.</string>
     <string name="settings_resonance_title">Coupler avec votre ordinateur</string>
-    <string name="settings_resonance_mode_label">Où OpenCode s’exécute</string>
+    <string name="settings_resonance_mode_label">Où OpenRho s’exécute</string>
     <string name="settings_resonance_mode_desktop">Bureau</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Ouvrez **OpenCode** sur votre ordinateur</string>
+    <string name="settings_resonance_desktop_step_open">Ouvrez **OpenRho** sur votre ordinateur</string>
     <string name="settings_resonance_desktop_step_settings">Allez dans **Paramètres → Couplage**</string>
     <string name="settings_resonance_desktop_step_pair">Cliquez sur **Coupler un appareil**</string>
     <string name="settings_resonance_cli_step_run">Exécutez dans votre terminal</string>

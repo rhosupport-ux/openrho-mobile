@@ -81,8 +81,8 @@ struct DiagnosticsTroubleshootingView: View {
     .toolbar {
       ToolbarItemGroup(placement: .topBarTrailing) {
         Menu("Share", systemImage: "square.and.arrow.up") {
-          ShareLink("Text", item: DiagnosticsExport(format: .text, events: events, metricKitPayloads: metricKitPayloads), preview: SharePreview("OpenCode diagnostics"))
-          ShareLink("JSON", item: DiagnosticsExport(format: .json, events: events, metricKitPayloads: metricKitPayloads), preview: SharePreview("OpenCode diagnostics"))
+          ShareLink("Text", item: DiagnosticsExport(format: .text, events: events, metricKitPayloads: metricKitPayloads), preview: SharePreview("OpenRho diagnostics"))
+          ShareLink("JSON", item: DiagnosticsExport(format: .json, events: events, metricKitPayloads: metricKitPayloads), preview: SharePreview("OpenRho diagnostics"))
         }
         .disabled(!InternalBuild.isEnabled && events.isEmpty && metricKitPayloads.isEmpty)
         Button("Clear", systemImage: "trash", role: .destructive) {

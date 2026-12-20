@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Tu portapapeles está vacío</string>
     <string name="settings_resonance_link_problem">Introduce un enlace de emparejamiento completo desde Ajustes → Emparejamiento o con opencode pair --remote.</string>
     <string name="settings_resonance_title">Emparejar con tu equipo</string>
-    <string name="settings_resonance_mode_label">Dónde se ejecuta OpenCode</string>
+    <string name="settings_resonance_mode_label">Dónde se ejecuta OpenRho</string>
     <string name="settings_resonance_mode_desktop">Escritorio</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Abre **OpenCode** en tu equipo</string>
+    <string name="settings_resonance_desktop_step_open">Abre **OpenRho** en tu equipo</string>
     <string name="settings_resonance_desktop_step_settings">Ve a **Ajustes → Emparejamiento**</string>
     <string name="settings_resonance_desktop_step_pair">Haz clic en **Emparejar dispositivo**</string>
     <string name="settings_resonance_cli_step_run">Ejecuta en tu terminal</string>

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Jūsų mainų sritis tuščia</string>
     <string name="settings_resonance_link_problem">Įveskite visą susiejimo nuorodą iš Nustatymai → Susiejimas arba opencode pair --remote.</string>
     <string name="settings_resonance_title">Susieti su kompiuteriu</string>
-    <string name="settings_resonance_mode_label">Kur veikia OpenCode</string>
+    <string name="settings_resonance_mode_label">Kur veikia OpenRho</string>
     <string name="settings_resonance_mode_desktop">Darbalaukis</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Atidarykite **OpenCode** savo kompiuteryje</string>
+    <string name="settings_resonance_desktop_step_open">Atidarykite **OpenRho** savo kompiuteryje</string>
     <string name="settings_resonance_desktop_step_settings">Eikite į **Nustatymai → Susiejimas**</string>
     <string name="settings_resonance_desktop_step_pair">Spustelėkite **Susieti įrenginį**</string>
     <string name="settings_resonance_cli_step_run">Paleiskite terminale</string>

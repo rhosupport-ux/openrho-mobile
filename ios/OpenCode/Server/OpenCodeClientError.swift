@@ -28,7 +28,7 @@ nonisolated struct OpenCodeClientError: Error, Equatable, Sendable {
   /// scoped to (a session's, say) no longer exists on the computer.
   var isLocationMissing: Bool { message == Self.folderGoneMessage }
 
-  static let unreachableMessage = "Couldn’t reach the OpenCode server"
+  static let unreachableMessage = "Couldn’t reach the OpenRho server"
   static let folderGoneMessage = "The folder is gone"
   static let rejectedCredentialsMessage = "The server rejected these credentials."
   static let refusedReplyMessage = "The server refused this reply"
@@ -73,7 +73,7 @@ nonisolated struct OpenCodeClientError: Error, Equatable, Sendable {
   }
 
   static let uploadsUnsupported = Self(
-    message: "This server doesn’t support file attachments. Update OpenCode on your computer.",
+    message: "This server doesn’t support file attachments. Update OpenRho on your server.",
     isUnsupported: true
   )
 }

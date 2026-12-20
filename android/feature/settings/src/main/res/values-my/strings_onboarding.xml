@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">သင့်ကလစ်ဘုတ်တွင် ဘာမှမရှိပါ</string>
     <string name="settings_resonance_link_problem">ဆက်တင်များ → တွဲချိတ်ခြင်း သို့မဟုတ် opencode pair --remote မှ Pairing လင့်ခ် အပြည့်အစုံကို ရိုက်ထည့်ပါ။</string>
     <string name="settings_resonance_title">သင့်ကွန်ပျူတာနှင့် တွဲချိတ်ပါ</string>
-    <string name="settings_resonance_mode_label">OpenCode လုပ်ဆောင်သည့်နေရာ</string>
+    <string name="settings_resonance_mode_label">OpenRho လုပ်ဆောင်သည့်နေရာ</string>
     <string name="settings_resonance_mode_desktop">ဒက်စ်တော့</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">သင့်ကွန်ပျူတာတွင် **OpenCode** ကို ဖွင့်ပါ</string>
+    <string name="settings_resonance_desktop_step_open">သင့်ကွန်ပျူတာတွင် **OpenRho** ကို ဖွင့်ပါ</string>
     <string name="settings_resonance_desktop_step_settings">**ဆက်တင်များ → တွဲချိတ်ခြင်း** သို့ သွားပါ</string>
     <string name="settings_resonance_desktop_step_pair">**စက်ကို တွဲချိတ်ပါ** ကို နှိပ်ပါ</string>
     <string name="settings_resonance_cli_step_run">သင့် terminal တွင် လုပ်ဆောင်ပါ</string>

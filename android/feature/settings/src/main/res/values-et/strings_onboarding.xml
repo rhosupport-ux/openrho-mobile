@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Lõikelaud on tühi</string>
     <string name="settings_resonance_link_problem">Sisesta täielik sidumislink jaotisest Seaded → Sidumine või käsust opencode pair --remote.</string>
     <string name="settings_resonance_title">Seo oma arvutiga</string>
-    <string name="settings_resonance_mode_label">Kus OpenCode töötab</string>
+    <string name="settings_resonance_mode_label">Kus OpenRho töötab</string>
     <string name="settings_resonance_mode_desktop">Töölauarakendus</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Ava oma arvutis **OpenCode**</string>
+    <string name="settings_resonance_desktop_step_open">Ava oma arvutis **OpenRho**</string>
     <string name="settings_resonance_desktop_step_settings">Mine jaotisse **Seaded → Sidumine**</string>
     <string name="settings_resonance_desktop_step_pair">Klõpsa **Seo seade**</string>
     <string name="settings_resonance_cli_step_run">Käivita terminalis</string>

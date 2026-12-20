@@ -24,7 +24,7 @@ struct VoiceBackgroundResultTests {
     let work = VoiceBackgroundWork(sessionID: child, parentSessionID: home, description: "Eye tracking research")
     let eye = ReplyWatch.Prompt(promptID: "msg_eye", sessionID: home, title: "HOME", topic: "Research eye tracking for the Mac")
     let others = [
-      ReplyWatch.Prompt(promptID: "msg_merge", sessionID: "ses_ios", title: "OpenCode iOS", topic: "Fix the merge conflicts"),
+      ReplyWatch.Prompt(promptID: "msg_merge", sessionID: "ses_ios", title: "OpenRho iOS", topic: "Fix the merge conflicts"),
       ReplyWatch.Prompt(promptID: "msg_prune", sessionID: "ses_dots", title: "Dotfiles", topic: "Apply the prune"),
       ReplyWatch.Prompt(promptID: "msg_board", sessionID: "ses_board", title: "Board", topic: "Move OC-12 to Done"),
     ]

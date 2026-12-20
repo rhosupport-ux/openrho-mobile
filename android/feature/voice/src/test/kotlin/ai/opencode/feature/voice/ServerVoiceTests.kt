@@ -156,7 +156,7 @@ class ServerVoiceTests {
     @Test fun serverVoiceErrorMappingFormatsMissingServerKeyAnd404Fallback() {
         val notFound = ServerVoiceError.fromHTTPResponse(statusCode = 404, data = "Not Found".toByteArray())
         assertEquals(ServerVoiceError.UnsupportedRoute, notFound)
-        assertEquals("This server needs a newer OpenCode for voice calls", notFound.errorDescription)
+        assertEquals("This server needs a newer OpenRho for voice calls", notFound.errorDescription)
 
         val missingOpenAIKeyBody = """
             {
@@ -719,6 +719,8 @@ class ServerVoiceTests {
         // The real delegator: its model, prompt with the screen, and every tool.
         val delegator = VoiceDelegator.responsesDelegation(context = "Viewing session \"Server Voice\".")
         assertEquals(VoiceDelegator.model, delegator.model)
+        assertEquals(null, delegator.reasoningEffort)
+        assertEquals(null, VoiceDelegator.requestBody(emptyList(), previousResponseID = null)["reasoning"])
         assertTrue(delegator.instructions.startsWith(VoiceDelegator.instructions))
         assertTrue(delegator.instructions.contains("Viewing session \"Server Voice\"."))
         val tools = delegator.tools as? JsonArray ?: return fail("No tools")

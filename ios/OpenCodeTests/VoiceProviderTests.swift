@@ -93,7 +93,7 @@ struct VoiceProviderTests {
     #expect(VoiceProviderState.phone(hasKey: true) == .ready)
     #expect(VoiceProviderState.phone(hasKey: false) == .noKey)
 
-    #expect([VoiceProviderState.ready, .noKey, .needsUpdate, .offline].map(\.label) == ["Ready", "No key", "Update OpenCode", "Offline"])
+    #expect([VoiceProviderState.ready, .noKey, .needsUpdate, .offline].map(\.label) == ["Ready", "No key", "Update OpenRho", "Offline"])
     #expect(VoiceProviderState.unknown.label == nil && VoiceProviderState.unknown.symbol == nil)
   }
 
@@ -490,7 +490,7 @@ struct VoiceProviderTests {
     #expect(diagnose(rejected, .phoneKey(.gptLive), nil).fix == .setUpOnIPhone)
     let microphone = VoiceAudioError.microphoneDenied.errorDescription ?? ""
     #expect(diagnose(microphone, server).fix == .openSettings)
-    #expect([VoiceCallFix.setUpOnIPhone, .chooseProvider, .updateOpenCode].map(\.title) == ["Set Up on iPhone", "Choose Provider", "Update OpenCode"])
+    #expect([VoiceCallFix.setUpOnIPhone, .chooseProvider, .updateOpenCode].map(\.title) == ["Set Up on iPhone", "Choose Provider", "Update OpenRho"])
   }
 
   /// The card's button opens the page that fixes it: Your OpenAI Account for

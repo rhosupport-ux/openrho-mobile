@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Клипбордът ви е празен</string>
     <string name="settings_resonance_link_problem">Въведете пълна връзка за сдвояване от Настройки → Сдвояване или opencode pair --remote.</string>
     <string name="settings_resonance_title">Сдвояване с компютъра ви</string>
-    <string name="settings_resonance_mode_label">Къде работи OpenCode</string>
+    <string name="settings_resonance_mode_label">Къде работи OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Отворете **OpenCode** на компютъра си</string>
+    <string name="settings_resonance_desktop_step_open">Отворете **OpenRho** на компютъра си</string>
     <string name="settings_resonance_desktop_step_settings">Отидете в **Настройки → Сдвояване**</string>
     <string name="settings_resonance_desktop_step_pair">Натиснете **Сдвояване на устройство**</string>
     <string name="settings_resonance_cli_step_run">Изпълнете в терминала си</string>

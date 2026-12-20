@@ -204,7 +204,7 @@ nonisolated struct VoiceScreenshotClient: Sendable {
       case .noWindow: "Couldn’t take a screenshot: the app has no window on screen."
       case .background: "Couldn’t take a screenshot: the app isn’t in the foreground."
       case .credentials: "Couldn’t take a screenshot: a password or pairing screen is showing."
-      case .severalWindows: "Couldn’t take a screenshot: more than one OpenCode window is open."
+      case .severalWindows: "Couldn’t take a screenshot: more than one OpenRho window is open."
       case .tooLarge: "Couldn’t take a screenshot: the image came out too large."
       }
     }

@@ -58,8 +58,8 @@
     <string name="settings_notifications_level_all">Kõik</string>
     <string name="settings_notifications_level_attention">Ainult siis, kui mind on vaja</string>
     <string name="settings_notifications_off_footer">Saad teavituse, kui seanss lõpeb, esitab küsimuse või vajab luba.</string>
-    <string name="settings_notifications_blocked_footer">OpenCode\'i teavitused on Androidi seadetes välja lülitatud.</string>
-    <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda OpenCode\'i oma arvutis.</string>
+    <string name="settings_notifications_blocked_footer">OpenRho\'i teavitused on Androidi seadetes välja lülitatud.</string>
+    <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda OpenRho\'i oma arvutis.</string>
     <string name="settings_notifications_open_android_settings">Ava Androidi seaded</string>
 
     <!-- Sessions -->
@@ -124,7 +124,7 @@
     <string name="settings_connections_connect_title">Ühenda %1$s</string>
     <string name="settings_connections_methods_description">Vali, kuidas %1$s ühendada.</string>
     <string name="settings_connections_environment_only">%1$s on keskkonnamuutujatega seadistatud (%2$s). Siin (%3$s) pole vaja midagi ühendada.</string>
-    <string name="settings_connections_key_description">Sisesta oma %1$s API klahv, et kasutada OpenCode\'is %1$s mudeleid.</string>
+    <string name="settings_connections_key_description">Sisesta oma %1$s API klahv, et kasutada OpenRho\'is %1$s mudeleid.</string>
     <string name="settings_connections_key_label">%1$s API klahv</string>
     <string name="settings_connections_continue">Jätka</string>
     <string name="settings_connections_skip">Jäta vahele</string>
@@ -181,9 +181,9 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegeerija</string>
     <string name="settings_delegator_other_server_note">„%1$s” on teises serveris. Vali mõni sellest serverist või vaheta serverit.</string>
-    <string name="settings_delegator_mode_footer">Sisseehitatud variant kasutab OpenAI teenust ilma seansita. OpenCode\'i seanss töötab sinu serveris olevas seansis.</string>
+    <string name="settings_delegator_mode_footer">Sisseehitatud variant kasutab OpenAI teenust ilma seansita. OpenRho\'i seanss töötab sinu serveris olevas seansis.</string>
     <string name="settings_delegator_built_in">Sisseehitatud</string>
-    <string name="settings_delegator_opencode_session">OpenCode seanss</string>
+    <string name="settings_delegator_opencode_session">OpenRho seanss</string>
     <string name="settings_delegator_target_header">Sihtseanss</string>
     <string name="settings_delegator_target_footer">Automaatne valik kasutab selle serveri seanssi „Voice“. Kuvatav seanss kasutab ekraanil olevat seanssi.</string>
     <string name="settings_delegator_automatic">Automaatne</string>
@@ -316,5 +316,5 @@
     <string name="settings_pairing_nothing_to_paste_message">Lõikelaual pole sidumislinki. Kopeeri link, mille opencode pair väljastab, ja proovi uuesti.</string>
     <string name="settings_pairing_point_camera">Suuna kaamera QR-koodile</string>
     <string name="settings_pairing_paste_link">Kleebi sidumislink</string>
-    <string name="settings_pairing_computer_hint">Ava arvutis OpenCode’i Seaded → Sidumine või käivita terminalis %1$s.</string>
+    <string name="settings_pairing_computer_hint">Ava arvutis OpenRho’i Seaded → Sidumine või käivita terminalis %1$s.</string>
 </resources>

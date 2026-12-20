@@ -2,22 +2,26 @@
 """Renders OpenRho's brand marks from the RHOBEAR claw key art
 (`refs/rhobear-design/marks/claw-mask.png`) and the bundled Berkeley Mono:
 
-- `AppIcon.icon/Assets/claw.png` — the white claw glyph the Icon Composer
-  stack glasses over the midnight ground (replaces OpenCode's `logo.svg`).
-- `LaunchMark.imageset` — light/dark claw PNGs at the existing 56x70 pt slot.
+- `AppIcon.icon/Assets/claw.png` — the claw tile (`rhobear-claw-key.png`,
+  OpenRho's approved app icon) full bleed: the tile's glass fills the icon
+  and its own rim falls outside, so the system's mask gives it its shape (the
+  Android launcher icon is cut the same way).
+- `LaunchMark.imageset` — Rho, a still of the rho1 orb (the orb the PC Rho app
+  loads, rendered headless on a transparent ground), at the existing 56x70 pt
+  slot; the claw when no orb frame is given.
 - `OpenRhoAppMark.imageset` — light/dark claw PNGs (the unused OpenCode app
   mark's slot, renamed).
 - `OpenRhoWordmark.imageset` / `OpenRhoWordmarkSimple.imageset` — "OpenRho" in
   Berkeley Mono, two-tone and single-tone, light and dark (renamed slots).
 
-Usage: python3 scripts/render-openrho-marks.py [path/to/rhobear-design/marks]
+Usage: python3 scripts/render-openrho-marks.py [path/to/rhobear-design/marks [rho1-frame.png]]
 """
 
 import json
 import os
 import sys
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 IOS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_ROOT = os.path.dirname(IOS_ROOT)
@@ -57,22 +61,56 @@ def centered(canvas_w, canvas_h, glyph, color):
     return canvas
 
 
-def render_claws(marks_dir):
+# The claw tile's glass inside its rim, in the 512 px source (the rim runs from
+# 23 to about 50 px in from each edge), and a rounded rect just inside the rim.
+TILE_GLASS = (56, 456)
+TILE_INNER = (50, 462, 92)
+
+
+def tile_full_bleed(marks_dir, size):
+    tile = Image.open(os.path.join(marks_dir, "rhobear-claw-key.png")).convert("RGBA")
+    scale = size / (TILE_GLASS[1] - TILE_GLASS[0])
+    side = round(tile.width * scale)
+    offset = round(-TILE_GLASS[0] * scale)
+    placed = Image.new("RGBA", (size, size))
+    placed.paste(tile.resize((side, side), Image.LANCZOS), (offset, offset))
+
+    inner = Image.new("L", tile.size, 0)
+    lo, hi, radius = TILE_INNER
+    ImageDraw.Draw(inner).rounded_rectangle((lo, lo, hi, hi), radius, fill=255)
+    inner = inner.filter(ImageFilter.GaussianBlur(4)).resize((side, side), Image.LANCZOS)
+    mask = Image.new("L", (size, size), 0)
+    mask.paste(inner, (offset, offset))
+    mask = ImageChops.multiply(mask, placed.getchannel("A"))
+
+    # A blurred copy of the glass under the corners the rim leaves.
+    fill = tile.crop((120, 120, 392, 392)).resize((size, size), Image.LANCZOS)
+    fill = fill.filter(ImageFilter.GaussianBlur(size / 18)).convert("RGBA")
+    fill.paste(placed, (0, 0), mask)
+    return fill.convert("RGB")
+
+
+def render_claws(marks_dir, orb=None):
     alpha = claw_alpha(marks_dir)
 
-    # App icon layer: white claw holding the central ~52%, like the old mark's
-    # 420/820 box, under Icon Composer's glass.
-    icon_glyph = tinted(fit(alpha, 533, 533), (255, 255, 255))
-    centered(1024, 1024, icon_glyph, (255, 255, 255)).save(os.path.join(ICON, "claw.png"))
+    # App icon layer: the claw tile, full bleed.
+    tile_full_bleed(marks_dir, 1024).save(os.path.join(ICON, "claw.png"))
 
-    # Launch mark: the 56x70 pt slot at 1x/2x/3x, claw fit to a 52 pt square.
+    # Launch mark: the 56x70 pt slot at 1x/2x/3x, Rho (or the claw) fit to a 52 pt square.
     for name, color in (("light", INK_LIGHT), ("dark", INK_DARK)):
         for scale in (1, 2, 3):
             box = 52 * scale
-            glyph = tinted(fit(alpha, box, box), color)
             suffix = "" if scale == 1 else f"@{scale}x"
-            centered(56 * scale, 70 * scale, glyph, color).save(
-                os.path.join(ASSETS, "LaunchMark.imageset", f"launch-mark-{name}{suffix}.png"))
+            path = os.path.join(ASSETS, "LaunchMark.imageset", f"launch-mark-{name}{suffix}.png")
+            if orb is None:
+                centered(56 * scale, 70 * scale, tinted(fit(alpha, box, box), color), color).save(path)
+                continue
+            # The orb's glass is translucent: composite it, so its alpha isn't applied twice.
+            glyph = orb.crop(orb.getbbox())
+            glyph = glyph.resize(fit(glyph.getchannel("A"), box, box).size, Image.LANCZOS)
+            canvas = Image.new("RGBA", (56 * scale, 70 * scale))
+            canvas.alpha_composite(glyph, ((canvas.width - glyph.width) // 2, (canvas.height - glyph.height) // 2))
+            canvas.save(path)
 
     # App mark: the claw at the old SVG's presence (~62% of a 1024 canvas).
     for name, color in (("light", INK_LIGHT), ("dark", (255, 255, 255))):
@@ -138,7 +176,8 @@ def main():
         raise SystemExit(f"marks not found: {marks_dir}")
     for folder in ("OpenRhoAppMark.imageset", "OpenRhoWordmark.imageset", "OpenRhoWordmarkSimple.imageset"):
         os.makedirs(os.path.join(ASSETS, folder), exist_ok=True)
-    render_claws(marks_dir)
+    orb = Image.open(sys.argv[2]).convert("RGBA") if len(sys.argv) > 2 else None
+    render_claws(marks_dir, orb)
     render_wordmarks()
     write_appmark_contents()
     print("Rendered claw.png, LaunchMark x6, OpenRhoAppMark x2, wordmarks x4")

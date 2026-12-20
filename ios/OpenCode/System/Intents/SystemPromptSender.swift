@@ -23,8 +23,8 @@ nonisolated enum SystemPromptSender {
     var message: String
     var errorDescription: String? { message }
 
-    static let noServer = Self(message: "Open OpenCode and connect to a server first.")
-    static let noProject = Self(message: "Open OpenCode and start a session first.")
+    static let noServer = Self(message: "Open OpenRho and connect to a server first.")
+    static let noProject = Self(message: "Open OpenRho and start a session first.")
     static let emptyMessage = Self(message: "There’s nothing to send.")
   }
 
@@ -65,7 +65,7 @@ nonisolated enum SystemPromptSender {
         _ = try await client.sendPromptConfirming(server, sessionID, text, delivery)
       }
     } catch {
-      throw Failure(message: "Couldn’t send to OpenCode. \(error.message)")
+      throw Failure(message: "Couldn’t send to OpenRho. \(error.message)")
     }
     return Sent(sessionTitle: title, delivery: delivery, isNewSession: project != nil)
   }

@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">ቅንጥብ ሰሌዳዎ ባዶ ነው</string>
     <string name="settings_resonance_link_problem">ከቅንብሮች → ማጣመር ወይም opencode pair --remote የተገኘ ሙሉ የማጣመሪያ አገናኝ ያስገቡ።</string>
     <string name="settings_resonance_title">ከኮምፒውተርዎ ጋር ያጣምሩ</string>
-    <string name="settings_resonance_mode_label">OpenCode የሚሰራበት ቦታ</string>
+    <string name="settings_resonance_mode_label">OpenRho የሚሰራበት ቦታ</string>
     <string name="settings_resonance_mode_desktop">ዴስክቶፕ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">በኮምፒውተርዎ ላይ **OpenCode** ይክፈቱ</string>
+    <string name="settings_resonance_desktop_step_open">በኮምፒውተርዎ ላይ **OpenRho** ይክፈቱ</string>
     <string name="settings_resonance_desktop_step_settings">ወደ **ቅንብሮች → ማጣመር** ይሂዱ</string>
     <string name="settings_resonance_desktop_step_pair">**መሣሪያ አጣምር** ላይ ጠቅ ያድርጉ</string>
     <string name="settings_resonance_cli_step_run">በተርሚናልዎ ውስጥ ያሂዱ</string>

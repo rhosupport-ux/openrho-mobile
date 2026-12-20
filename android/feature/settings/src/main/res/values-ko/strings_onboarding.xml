@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">클립보드가 비어 있어요</string>
     <string name="settings_resonance_link_problem">설정 → 페어링 또는 opencode pair --remote에서 받은 전체 페어링 링크를 입력하세요.</string>
     <string name="settings_resonance_title">컴퓨터와 페어링</string>
-    <string name="settings_resonance_mode_label">OpenCode 실행 위치</string>
+    <string name="settings_resonance_mode_label">OpenRho 실행 위치</string>
     <string name="settings_resonance_mode_desktop">데스크톱</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">컴퓨터에서 **OpenCode**를 여세요</string>
+    <string name="settings_resonance_desktop_step_open">컴퓨터에서 **OpenRho**를 여세요</string>
     <string name="settings_resonance_desktop_step_settings">**설정 → 페어링**으로 이동하세요</string>
     <string name="settings_resonance_desktop_step_pair">**기기 페어링**을 클릭하세요</string>
     <string name="settings_resonance_cli_step_run">터미널에서 실행하세요</string>

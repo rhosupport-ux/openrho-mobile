@@ -54,7 +54,7 @@ struct NotificationSettingsView: View {
         }
         .accessibilityElement(children: .combine)
         if store.notifyPlugin == .checked(.missing) || store.notifyPlugin == .checked(.inactive) {
-          Button("Set Up with OpenCode") { store.send(.notifyPluginSetUpTapped) }
+          Button("Set Up with OpenRho") { store.send(.notifyPluginSetUpTapped) }
             .disabled(store.connectionStatus == .disconnected)
         }
         Button("Check Again") { store.send(.notifyPluginCheckRequested) }
@@ -64,11 +64,11 @@ struct NotificationSettingsView: View {
       } footer: {
         switch store.notifyPlugin {
         case .checked(.missing), .checked(.inactive):
-          Text("Set Up opens a new session with a prompt asking OpenCode to add the plugin to your global config. Review it, tap Send, then check again.")
+          Text("Set Up opens a new session with a prompt asking OpenRho to add the plugin to your global config. Review it, tap Send, then check again.")
         case .checked(.active):
           Text("Sessions you start on this \(ThisDevice.name) notify you when they finish.")
         default:
-          Text("The server needs the OpenCode notify plugin to send notifications.")
+          Text("The server needs the OpenRho notify plugin to send notifications.")
         }
       }
 

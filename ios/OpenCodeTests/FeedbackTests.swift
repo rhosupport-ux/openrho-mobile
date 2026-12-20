@@ -31,7 +31,7 @@ struct FeedbackTests {
     #expect(sent["email"] as? String == "dana@example.com")
     #expect(sent["anonymous"] as? Bool == false)
     #expect(sent["install_id"] as? String == "install-1")
-    #expect(sent["app"] as? [String: String] == ["name": "OpenCode iOS", "version": "0.512.10", "build": "37"])
+    #expect(sent["app"] as? [String: String] == ["name": "OpenRho iOS", "version": "0.512.10", "build": "37"])
     #expect(sent["device"] as? [String: String] == ["platform": "ios", "os": "iOS 27.2", "model": "iPhone18,1", "locale": "en-US"])
     #expect(sent["metadata"] as? [String: String] == [
       "screen": "Session", "instance": "Ryan’s Mac", "model": "opencode/big-pickle", "agent": "build", "commit": "abc1234",

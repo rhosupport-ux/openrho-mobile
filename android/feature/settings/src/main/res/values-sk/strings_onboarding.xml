@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Schránka je prázdna</string>
     <string name="settings_resonance_link_problem">Zadajte celý párovací odkaz z Nastavenia → Párovanie alebo príkazu opencode pair --remote.</string>
     <string name="settings_resonance_title">Spárovať s počítačom</string>
-    <string name="settings_resonance_mode_label">Kde beží OpenCode</string>
+    <string name="settings_resonance_mode_label">Kde beží OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Otvorte **OpenCode** na počítači</string>
+    <string name="settings_resonance_desktop_step_open">Otvorte **OpenRho** na počítači</string>
     <string name="settings_resonance_desktop_step_settings">Prejdite do **Nastavenia → Párovanie**</string>
     <string name="settings_resonance_desktop_step_pair">Kliknite na **Spárovať zariadenie**</string>
     <string name="settings_resonance_cli_step_run">Spustite v termináli</string>

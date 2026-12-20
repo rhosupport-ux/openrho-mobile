@@ -350,8 +350,8 @@ enum class VoiceCallFix {
         }
 
     companion object {
-        /** Where Update OpenCode sends the person. */
-        const val downloadURL = "https://opencode.ai/download"
+        /** Where Update OpenRho sends the person: OpenRho's product page, with its downloads. */
+        const val downloadURL = "https://rhobear.ai/openrho"
     }
 }
 

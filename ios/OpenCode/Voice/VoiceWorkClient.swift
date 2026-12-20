@@ -58,7 +58,7 @@ nonisolated extension ReplyWatch.Outcome {
     case let .failed(message):
       return "The session “\(title)” stopped with an error on the work you started there: \(message). Tell the user briefly what failed."
     case let .unreachable(message):
-      return "Couldn’t reach the OpenCode server while waiting for “\(title)” (\(message)). Tell the user the server connection dropped while waiting on “\(title)”, and offer to check it again."
+      return "Couldn’t reach the OpenRho server while waiting for “\(title)” (\(message)). Tell the user the server connection dropped while waiting on “\(title)”, and offer to check it again."
     }
   }
 
@@ -83,7 +83,7 @@ nonisolated extension ReplyWatch.Outcome {
     case let .failed(message):
       return "\(started) stopped with an error: \(message). Tell the user briefly what failed."
     case let .unreachable(message):
-      return "Couldn’t reach the OpenCode server while waiting for the background work “\(work)” in “\(title)” (\(message)). Tell the user the connection dropped while waiting on it, and offer to check it again."
+      return "Couldn’t reach the OpenRho server while waiting for the background work “\(work)” in “\(title)” (\(message)). Tell the user the connection dropped while waiting on it, and offer to check it again."
     }
   }
 

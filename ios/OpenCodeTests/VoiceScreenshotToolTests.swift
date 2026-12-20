@@ -10,7 +10,7 @@ import UIKit
 @MainActor
 struct VoiceScreenshotToolTests {
   private let server = OpenCodeServer(url: "https://kit:hunter2@studio.example.ts.net:4096", username: "kit", password: "hunter2", name: "Studio")
-  private let session = OpenCodeSession(id: "ses_voice", title: "OpenCode iOS", projectID: "p", directory: "/Users/kit/opencode-ios", updatedAt: .distantPast)
+  private let session = OpenCodeSession(id: "ses_voice", title: "OpenRho iOS", projectID: "p", directory: "/Users/kit/opencode-ios", updatedAt: .distantPast)
   private let jpeg = Data([0xFF, 0xD8, 0xFF, 0xE0, 0x01, 0x02, 0xFF, 0xD9])
 
   private struct Sent: Sendable {
@@ -131,7 +131,7 @@ struct VoiceScreenshotToolTests {
     let result = try await object(tools, #"{"text":"The voice row is misaligned.","attach_call_log":true,"attach_app_log":true}"#)
 
     #expect(result["screenshot_attached"] as? Bool == true)
-    #expect(result["sent_to"] as? String == "OpenCode iOS")
+    #expect(result["sent_to"] as? String == "OpenRho iOS")
     #expect(result["screen"] as? String == "Settings › Voice")
     #expect(result["call_log_attached"] as? Bool == true)
     #expect(result["app_log_attached"] as? Bool == true)
@@ -187,13 +187,13 @@ struct VoiceScreenshotToolTests {
   @Test func aFailedSendIsNotReportedAsSent() async throws {
     var client = client(LockIsolated([]))
     client.sendPrompt = { _, _, _, _, _, _, _ throws(OpenCodeClientError) in
-      throw OpenCodeClientError(message: "Couldn’t reach the OpenCode server")
+      throw OpenCodeClientError(message: "Couldn’t reach the OpenRho server")
     }
     let tools = workspace(client, capture: { [jpeg] in .success(.init(jpeg: jpeg)) })
 
     let result = try await object(tools, #"{"text":"Look at this"}"#)
 
-    #expect(result["error"] as? String == "Couldn’t reach the OpenCode server")
+    #expect(result["error"] as? String == "Couldn’t reach the OpenRho server")
     #expect(result["screenshot_attached"] == nil)
   }
 
@@ -214,7 +214,7 @@ struct VoiceScreenshotToolTests {
     #expect(Set(decoded.keys) == ["appVersion", "appearance", "build", "call", "developerMode", "device", "experiments", "home", "screen", "server", "session"])
     #expect(decoded["server"] as? String == "Studio")
     #expect((decoded["session"] as? [String: Any])?["id"] as? String == "ses_voice")
-    #expect((decoded["session"] as? [String: Any])?["title"] as? String == "OpenCode iOS")
+    #expect((decoded["session"] as? [String: Any])?["title"] as? String == "OpenRho iOS")
     #expect((decoded["call"] as? [String: Any])?["phase"] as? String == "live")
     #expect(decoded["experiments"] as? [String] == ["in-app-browser"])
     let composer = try #require((decoded["home"] as? [String: Any])?["composer"] as? [String: Any])

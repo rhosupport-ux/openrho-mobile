@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Din udklipsholder er tom</string>
     <string name="settings_resonance_link_problem">Indtast et fuldt parringslink fra Indstillinger → Parring eller opencode pair --remote.</string>
     <string name="settings_resonance_title">Par med din computer</string>
-    <string name="settings_resonance_mode_label">Hvor OpenCode kører</string>
+    <string name="settings_resonance_mode_label">Hvor OpenRho kører</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Åbn **OpenCode** på din computer</string>
+    <string name="settings_resonance_desktop_step_open">Åbn **OpenRho** på din computer</string>
     <string name="settings_resonance_desktop_step_settings">Gå til **Indstillinger → Parring**</string>
     <string name="settings_resonance_desktop_step_pair">Klik på **Par enhed**</string>
     <string name="settings_resonance_cli_step_run">Kør i din terminal</string>

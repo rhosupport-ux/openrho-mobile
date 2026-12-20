@@ -150,7 +150,7 @@ nonisolated enum ProblemReportBuilder {
   static func summary(_ report: ProblemReport, hasScreenshot: Bool) -> String {
     let device = report.device
     let context = report.context
-    var lines = ["## OpenCode iOS: \(report.title)", ""]
+    var lines = ["## OpenRho iOS: \(report.title)", ""]
     let note = report.note.trimmingCharacters(in: .whitespacesAndNewlines)
     if !note.isEmpty {
       lines += note.split(separator: "\n", omittingEmptySubsequences: false).map { "> " + $0 }
@@ -197,8 +197,8 @@ nonisolated enum ProblemReportBuilder {
     let hasScreenshot = bundle.files[ProblemReportBundle.File.screenshot] != nil
     let traceLine = traceURL.map { "Trace (timeline, app log\(hasScreenshot ? ", screenshot" : "")): \($0.absoluteString)" } ?? failedFallback
     return [
-      "[problem report \(report.shortID) · \(device.model) · OpenCode iOS \(device.appVersion) (\(device.build))]",
-      "Sent from Report a Problem in the OpenCode iOS app (Developer Mode). Report ID: \(report.id.uuidString)",
+      "[problem report \(report.shortID) · \(device.model) · OpenRho iOS \(device.appVersion) (\(device.build))]",
+      "Sent from Report a Problem in the OpenRho iOS app (Developer Mode). Report ID: \(report.id.uuidString)",
       traceLine,
     ]
   }

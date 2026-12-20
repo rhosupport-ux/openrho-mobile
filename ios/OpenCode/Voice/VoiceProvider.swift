@@ -96,7 +96,7 @@ nonisolated enum VoiceProviderState: Equatable, Sendable {
     case .unknown: nil
     case .ready: "Ready"
     case .noKey: "No key"
-    case .needsUpdate: "Update OpenCode"
+    case .needsUpdate: "Update OpenRho"
     case .offline: "Offline"
     }
   }
@@ -337,7 +337,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
   case openSettings
 
   /// Where Update OpenCode sends the person.
-  static let downloadURL = URL(string: "https://opencode.ai/download")!
+  static let downloadURL = URL(string: "https://rhobear.ai/openrho")!
 
   /// Where Set Up on iPhone opens Settings: Your OpenAI Account under a
   /// diagnosed failure, else Voice. The App Store build keeps no key on the
@@ -354,7 +354,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
     switch self {
     case .setUpOnIPhone: "Set Up on iPhone"
     case .chooseProvider: "Choose Provider"
-    case .updateOpenCode: "Update OpenCode"
+    case .updateOpenCode: "Update OpenRho"
     case .openSettings: "Open Settings"
     }
   }
@@ -375,7 +375,7 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     }
     let server = place ?? "Your server"
     if message == ServerVoiceError.unsupportedServerNotice || route == .unavailable(.serverUnsupported) {
-      return VoiceCallDiagnosis(sentence: "\(server) needs a newer OpenCode for voice calls.", fix: .updateOpenCode, place: place)
+      return VoiceCallDiagnosis(sentence: "\(server) needs a newer OpenRho for voice calls.", fix: .updateOpenCode, place: place)
     }
     if case let .unavailable(.missingPhoneKey(engine)) = route {
       return VoiceCallDiagnosis(sentence: missingKey(engine), fix: phoneFix, place: nil)
@@ -417,7 +417,7 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
   private static let phoneFix = VoiceCallFix.chooseProvider
 
   private static func missingKey(_ engine: VoiceEngine) -> String {
-    "Couldn’t find an OpenCode server for voice calls."
+    "Couldn’t find an OpenRho server for voice calls."
   }
 #else
   private static let phoneFix = VoiceCallFix.setUpOnIPhone

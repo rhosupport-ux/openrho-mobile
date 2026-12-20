@@ -236,7 +236,7 @@ extension VoiceFeatureTests {
       .init(
         label: "unreachable",
         reply: nil,
-        failure: OpenCodeClientError(message: "Couldn’t reach the OpenCode server"),
+        failure: OpenCodeClientError(message: "Couldn’t reach the OpenRho server"),
         expectsFailedSpan: true,
         expectedNoticeSubstring: "Couldn’t reach the OpenCode server while waiting for “Blog game”"
       ),
@@ -397,7 +397,7 @@ extension VoiceFeatureTests {
       }
       $0.openCodeClient.transcript = { _, _, _ in [.assistantMarkdown(id: "m1", blocks: OpenCodeMarkdownBlock.blocks(from: "Earlier reply"))] }
       $0.openCodeClient.isSessionActive = { _, _ throws(OpenCodeClientError) in
-        throw OpenCodeClientError(message: "Couldn’t reach the OpenCode server")
+        throw OpenCodeClientError(message: "Couldn’t reach the OpenRho server")
       }
       $0.voiceCall.completeFunction = { _, _ in }
       $0.voiceCall.end = {}
@@ -408,7 +408,7 @@ extension VoiceFeatureTests {
     await store.receive(\.delegatorFinished, timeout: .seconds(5))
 
     let output = try #require(toolOutputs.value.first)
-    #expect(output == #"{"error":"Couldn’t reach the OpenCode server"}"#)
+    #expect(output == #"{"error":"Couldn’t reach the OpenRho server"}"#)
     #expect(!output.contains(#""working":false"#))
 
     await store.send(.endTapped)

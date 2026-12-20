@@ -170,7 +170,7 @@ private fun MainPage(
                 null,
                 state.developerMode,
                 hint = if (state.isInternalBuild) {
-                    "Toggle adding Report a Problem to the session menu and uploading voice calls to the OpenCode log server"
+                    "Toggle adding Report a Problem to the session menu and uploading voice calls to the OpenRho log server"
                 } else {
                     "Toggle the developer tools. A Google Play install keeps every diagnostic on this phone"
                 },

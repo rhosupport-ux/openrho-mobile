@@ -60,10 +60,10 @@
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Kas siduda serveriga %1$s?</string>
-    <string name="app_pairing_confirm_try_one">OpenCode proovib aadressi %1$s ja lülitub esimesele vastavale aadressile.</string>
-    <string name="app_pairing_confirm_pair_one">OpenCode seob end serveriga %1$s ja lülitub sellele.</string>
-    <string name="app_pairing_confirm_try_two">OpenCode proovib aadresse %1$s ja %2$s ning lülitub esimesele, mis vastab.</string>
-    <string name="app_pairing_confirm_try_many">OpenCode proovib aadresse %1$s ja %2$s ning lülitub esimesele, mis vastab.</string>
+    <string name="app_pairing_confirm_try_one">OpenRho proovib aadressi %1$s ja lülitub esimesele vastavale aadressile.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho seob end serveriga %1$s ja lülitub sellele.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho proovib aadresse %1$s ja %2$s ning lülitub esimesele, mis vastab.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho proovib aadresse %1$s ja %2$s ning lülitub esimesele, mis vastab.</string>
     <string name="app_pairing_confirm_replaces">%1$s Serveri %2$s salvestatud sisselogimisandmed võidakse asendada.</string>
 
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
@@ -91,7 +91,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Ühendatud serveriga %1$s</string>
-    <string name="app_pairing_invalid_code">See pole OpenCode\'i sidumiskood. Käivita arvutis opencode pair --remote, seejärel skaneeri selle QR-kood või kleebi väljastatud link.</string>
+    <string name="app_pairing_invalid_code">See pole OpenRho\'i sidumiskood. Käivita arvutis opencode pair --remote, seejärel skaneeri selle QR-kood või kleebi väljastatud link.</string>
     <string name="app_pairing_unusable_address">Selle sidumiskoodi aadressi „%1$s” ei saanud kasutada: see %2$s.</string>
     <string name="app_pairing_loopback">See server kuulab ainult localhost-aadressil, seega ei pääse see seade (%1$s) sellele ligi. Käivita arvutis hoopis opencode pair --remote, mis töötab igast võrgust.</string>
 
@@ -100,7 +100,7 @@
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">viimati kasutatud</string>
-    <string name="app_server_form_hint_new">Sidumiseks kleebi käsu `opencode pair --remote` väljastatud link või kasuta oma OpenCode\'i serveri aadressi ja parooli. Kasutajanimi on tavaliselt opencode.</string>
+    <string name="app_server_form_hint_new">Sidumiseks kleebi käsu `opencode pair --remote` väljastatud link või kasuta oma OpenRho\'i serveri aadressi ja parooli. Kasutajanimi on tavaliselt opencode.</string>
     <string name="app_server_form_hint_edit_paired">Muudatused salvestatakse, kui serveriga on ühendus loodud. See server on seotud, seega on selle parool seansitõend; parooli muutmise asemel skaneeri uus sidumiskood.</string>
     <string name="app_server_form_hint_edit">Muudatused salvestatakse, kui serveriga on ühendus loodud.</string>
 </resources>

@@ -10,7 +10,7 @@ extension PlaygroundFixtureEngine {
     .init(id: "kit-motion", name: "kit-motion", description: "Continuity, spring palette & tunables"),
     .init(id: "puckett", name: "puckett", description: "Interface Craft alignment & edges"),
     .init(id: "plain-prose", name: "plain-prose", description: "Plain, natural prose"),
-    .init(id: "problems-board", name: "problems-board", description: "Operate the OpenCode team board"),
+    .init(id: "problems-board", name: "problems-board", description: "Operate the OpenRho team board"),
     .init(id: "effect", name: "effect", description: "Effect v4 services, layers & schemas"),
     .init(id: "solidjs", name: "solidjs", description: "SolidJS signals, stores & routing"),
     .init(id: "fieldwork-prove", name: "fieldwork-prove", description: "Scoped repeatable proof loops"),

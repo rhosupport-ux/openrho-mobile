@@ -21,10 +21,10 @@
     <string name="settings_resonance_clipboard_empty">Schowek jest pusty</string>
     <string name="settings_resonance_link_problem">Wpisz pełny link parowania z Ustawienia → Parowanie lub opencode pair --remote.</string>
     <string name="settings_resonance_title">Sparuj z komputerem</string>
-    <string name="settings_resonance_mode_label">Gdzie działa OpenCode</string>
+    <string name="settings_resonance_mode_label">Gdzie działa OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
-    <string name="settings_resonance_desktop_step_open">Otwórz **OpenCode** na komputerze</string>
+    <string name="settings_resonance_desktop_step_open">Otwórz **OpenRho** na komputerze</string>
     <string name="settings_resonance_desktop_step_settings">Przejdź do **Ustawienia → Parowanie**</string>
     <string name="settings_resonance_desktop_step_pair">Kliknij **Sparuj urządzenie**</string>
     <string name="settings_resonance_cli_step_run">Uruchom w terminalu</string>

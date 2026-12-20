@@ -226,7 +226,7 @@ class VoiceScreenshotToolTests {
 
     @Test fun aFailedSendIsNotReportedAsSent() = runBlocking<Unit> {
         val client = client(Locked(emptyList())).copy(
-            sendPrompt = { _, _, _, _, _, _, _ -> throw OpenCodeClientError(message = "Couldn’t reach the OpenCode server") },
+            sendPrompt = { _, _, _, _, _, _, _ -> throw OpenCodeClientError(message = "Couldn’t reach the OpenRho server") },
         )
         val tools = workspace(client, capture = {
             VoiceScreenshotClient.Result.Taken(VoiceScreenshotClient.Capture(jpeg = jpeg, screen = null, appearance = null))
@@ -234,7 +234,7 @@ class VoiceScreenshotToolTests {
 
         val result = result(tools, """{"text":"Look at this"}""")
 
-        assertEquals("Couldn’t reach the OpenCode server", result.string("error"))
+        assertEquals("Couldn’t reach the OpenRho server", result.string("error"))
         assertNull(result["screenshot_attached"])
     }
 

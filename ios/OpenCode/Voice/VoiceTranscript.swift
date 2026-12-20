@@ -329,7 +329,7 @@ nonisolated enum VoiceHandoff {
   static func completion(_ reply: String) -> String {
     let trimmed = reply.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else {
-      return "[COMPLETE] OpenCode finished without a text reply."
+      return "[COMPLETE] OpenRho finished without a text reply."
     }
     let cleaned = LiveContentChunker.collapseCodeBlocks(in: trimmed)
     let text = String(cleaned.prefix(replyLimit))
@@ -359,7 +359,7 @@ nonisolated enum VoiceHandoff {
   }
 
   static func failure(_ message: String) -> String {
-    "[COMPLETE] The OpenCode session could not take that request: \(message)"
+    "[COMPLETE] The OpenRho session could not take that request: \(message)"
   }
 
   /// A prompt `format` wrote, read back for display. Nil for anything else,
@@ -488,7 +488,7 @@ nonisolated enum VoiceInstructions {
 
   static let delegateTool = RealtimeFunctionTool(
     name: "delegate",
-    description: "Delegate the user's request to the OpenCode coding session: inspecting or changing code, running commands, research, or status of ongoing work. Returns the session's reply. While earlier work is still running, a new request or follow-up steers the session at its next step.",
+    description: "Delegate the user's request to the OpenRho coding session: inspecting or changing code, running commands, research, or status of ongoing work. Returns the session's reply. While earlier work is still running, a new request or follow-up steers the session at its next step.",
     parameters: .object([
       "type": .string("object"),
       "additionalProperties": .bool(false),

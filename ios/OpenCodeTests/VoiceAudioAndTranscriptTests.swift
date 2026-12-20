@@ -970,7 +970,7 @@ struct VoiceTranscriptTests {
     #expect(decoded["instruction"] == .string("Inspect the failing test."))
     #expect(decoded["transcript_delta"] == .array([.string("user: look at the failing test")]))
 
-    #expect(VoiceHandoff.completion("  ") == "[COMPLETE] OpenCode finished without a text reply.")
+    #expect(VoiceHandoff.completion("  ") == "[COMPLETE] OpenRho finished without a text reply.")
     #expect(VoiceHandoff.completion(String(repeating: "x", count: VoiceHandoff.replyLimit + 400)).count == "[COMPLETE] ".count + VoiceHandoff.replyLimit)
 
     let codeBlock = "```swift\n" + String(repeating: "let value = 42\n", count: 120) + "```"
