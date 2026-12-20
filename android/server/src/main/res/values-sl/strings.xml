@@ -73,7 +73,7 @@
     <string name="server_run_retry_in_seconds">%1$s · ponovni poskus čez %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponovni poskus</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Povezava s strežnikom OpenRho ni mogoča</string>
     <string name="server_error_folder_gone">Mapa ne obstaja več</string>
     <string name="server_error_uploads_unsupported">Ta strežnik ne podpira datotečnih prilog. Posodobi OpenRho v računalniku.</string>
@@ -85,7 +85,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Seja brez naslova</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Lupina</string>
     <string name="server_tool_shell_killed">Lupina je bila prisilno ustavljena</string>
     <string name="server_tool_shell_exit_code">Ukaz se je končal s kodo %1$d</string>
@@ -97,12 +97,12 @@
     <string name="server_connection_resolved_address">Razrešeni naslov (poizvedba po napaki): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">To ime v omrežju tailnet se je razrešilo v naslov zunaj obsega Tailscale, zato DNS Tailscale morda ni v uporabi. V aplikaciji Tailscale vklopi uporabo nastavitev DNS Tailscale in izklopi zasebni DNS ali profil VPN, ki spreminja DNS.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Lokalno omrežje</string>
     <string name="server_connection_route_loopback">Povratna zanka</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">ni spletni naslov</string>
     <string name="server_pairing_origin_bad_scheme">se ne začne s http:// ali https://</string>
     <string name="server_pairing_origin_no_host">nima imena gostitelja</string>
@@ -111,11 +111,11 @@
     <string name="server_pairing_origin_port">ima vrata zunaj razpona 1–65535</string>
     <string name="server_pairing_origin_path">vsebuje pot, strežnik pa mora biti v korenu naslova</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Strežnik</string>
     <string name="server_friendly_name_numbered">Strežnik %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Povezava se je prekinila po pošiljanju sporočila, zato je morda prispelo.</string>
 
     <!-- LiveCatalog.kt -->
@@ -139,7 +139,7 @@
     <string name="server_tool_failed">Izvajanje orodja ni uspelo</string>
     <string name="server_error_list_folder">Strežnik ni mogel izpisati vsebine te mape</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projektov in sej ni bilo mogoče naložiti</string>
     <string name="server_error_load_session_family">Družine sej ni bilo mogoče naložiti</string>
     <string name="server_error_load_session_ancestry">Predhodnih sej aktivne seje ni bilo mogoče naložiti</string>

@@ -57,6 +57,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
@@ -132,6 +133,9 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val savedServers: Shared<List<OpenCodeServer>>,
         val cachedHomeSnapshots: Shared<Map<String, CachedHomeSnapshot>>,
         val lastViewedSessionIDs: Shared<Map<String, String>>,
+        /** The RHOBEAR account "Your servers" lists, kept in the keychain. */
+        val rhobearAccount: Shared<RhobearAccount?> = shared(ServerSharedKeys.rhobearAccount),
+        val account: AccountFlow = AccountFlow(),
     ) {
         sealed interface Connection {
             data object Idle : Connection
@@ -505,6 +509,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object LocalNetworkSettingsTapped : Action
         data class Home(val action: HomeFeature.Action) : Action
         data class Resonance(val action: ResonanceFeature.Action) : Action
+        /** Signing in to RHOBEAR and "Your servers" (AppFeatureAccount.kt). */
+        data class Account(val action: AccountAction) : Action
         data class ClientTools(val action: ClientToolsFeature.Action) : Action
         data class DelegatorClientTools(val action: ClientToolsFeature.Action) : Action
         data class VoiceDelegatorLocated(val location: ClientToolsLocation) : Action
@@ -694,6 +700,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             Reduced(state, Effect.run { localNetwork.openSettings() })
         }
         is Action.CopyTextTapped -> copyText(state, action.text)
+        is Action.Account -> reduceAccount(state, action.action)
         Action.CopyErrorReportTapped -> {
             val report = state.errorReport(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toString(), dependency(DateClient).now())
             copyText(state, report.orEmpty())

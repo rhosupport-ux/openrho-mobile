@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">བགོ་བཤའ་རྐྱབ་མི་ཚུ་ཁ་སྐོང་འབད་མ་ཚུགས།</string>
     <string name="app_alert_open_session_failed_title">ལཱ་ཡུན་ཁ་ཕྱེ་མ་ཚུགས།</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ལུ་མཐུད་ཡོདཔ།</string>
+    <string name="app_account_your_servers">ཁྱོད་ཀྱི་སར་བར་ཚུ།</string>
+    <string name="app_account_sign_in_hint">RHOBEAR ནང་བསྐྱོད་འབད་པ་ཅིན་ ག་ས་ཅིག་ལས་ ཁྱོད་ཀྱི་རྩིས་ཐོའི་སར་བར་ཚུ་ལུ་མཐུད་ཚུགས་ ཁ་བྱང་དང་ཆོག་ཡིག་དགོ་མི་འདུག།</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">དེ་གི་ཚབ་ལུ་ ནང་བསྐྱོད་འབྲེལ་མཐུད་དེ་ གློག་འཕྲིན་ལུ་གཏང་ཨིན།</string>
+    <string name="app_account_email_label">གློག་འཕྲིན།</string>
+    <string name="app_account_email_send">འབྲེལ་མཐུད་གཏང་།</string>
+    <string name="app_account_email_sent">ནང་བསྐྱོད་འབྲེལ་མཐུད་འདི་ %1$s ལུ་བཏང་ཡོདཔ། འགྲུལ་འཕྲིན་འདི་གུ་ལས་ཁ་ཕྱེ།</string>
+    <string name="app_account_signed_in_as">%1$s སྦེ་ནང་བསྐྱོད་འབད་ཡོདཔ།</string>
+    <string name="app_account_sign_out">ཕྱིར་ཐོན།</string>
+    <string name="app_account_no_servers">ཁྱོད་ཀྱི་རྩིས་ཐོ་ནང་ད་ལྟོ་སར་བར་མེད། ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho ཌེཀསི་ཊོཔ་ཁ་ཕྱེ་སྟེ་ལས་ གཅིག་མཚུངས་ཀྱི་རྩིས་ཐོ་གིས་ནང་བསྐྱོད་འབད།</string>
+    <string name="app_account_server_online">མཐུད་ལམ་ཡོད།</string>
+    <string name="app_account_server_offline">མཐུད་ལམ་མེད།</string>
+    <string name="app_account_no_browser">འགྲུལ་འཕྲིན་འདི་གུ་ ནང་བསྐྱོད་འབད་ནི་ལུ་ བརའུ་ཟར་མེད། བརའུ་ཟར་གཅིག་གཞི་བཙུགས་འབད་ཡང་ན་ ལྕོགས་ཅན་བཟོ་སྟེ་ བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="app_account_other_sign_in">ནང་བསྐྱོད་འབྲེལ་མཐུད་འདི་ འགྲུལ་འཕྲིན་གཞན་གུ་ ཡང་ན་ ཧེ་མའི་ཚོད་ལྟ་གུ་ལས་ འགོ་བཙུགས་ཡོདཔ་ཨིན། འདི་ཁར་ལོག་འགོ་བཙུགས།</string>
+    <string name="app_account_offline">RHOBEAR ལུ་མཐུད་མ་ཚུགས། ཁྱོད་ཀྱི་མཐུད་ལམ་ཞིབ་དཔྱད་འབད་སྟེ་ བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="app_account_signed_out">ཁྱོད་ཀྱི་ RHOBEAR ནང་བསྐྱོད་འདི་ མཇུག་བསྡུ་ཡོདཔ། ཁྱོད་ཀྱི་སར་བར་ཚུ་བལྟ་ནི་ལུ་ ལོག་ནང་བསྐྱོད་འབད།</string>
+    <string name="app_account_expired">ནང་བསྐྱོད་འདི་ དུས་ཡུན་མང་སུ་འགོར་ཏེ་ དུས་ཚོད་རྫོགས་ཡོདཔ། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="app_account_failed">ནང་བསྐྱོད་མཇུག་མ་བསྡུ་པར་ (%1$s) ལྷག་ཡོདཔ། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
     <string name="app_pairing_invalid_code">འདི་ OpenRho ཆ་སྒྲིག་ཨང་རྟགས་མེན་པས། ཁྱོད་ཀྱི་གློག་རིག་ནང་ opencode pair --remote གཡོག་བཀོལ་ཏེ་ དེའི་ QR ཨང་རྟགས་པར་བཤུས་ ཡང་ན་ དེ་གིས་སྟོན་མི་འབྲེལ་མཐུད་སྦྱར།</string>
     <string name="app_pairing_unusable_address">ཆ་སྒྲིག་ཨང་རྟགས་འདི་ནང་གི་ “%1$s” ལག་ལེན་འཐབ་མ་ཚུགས། རྒྱུ་མཚན་: %2$s</string>
     <string name="app_pairing_loopback">སར་བར་འདི་ localhost ལས་རྐྱངམ་ཅིག་མཐུད་བཏུབ་ལས་ %1$s འདི་གིས་མཐུད་མི་ཚུགས། དེ་གི་ཚབ་ལུ་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ opencode pair --remote གཡོག་བཀོལ། འདི་ཡོངས་འབྲེལ་གང་རུང་ལས་ལཱ་འབད་བཏུབ།</string>

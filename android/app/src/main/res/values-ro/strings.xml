@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nu s-au putut adăuga elementele partajate</string>
     <string name="app_alert_open_session_failed_title">Nu s-a putut deschide sesiunea</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectat la %1$s</string>
+    <string name="app_account_your_servers">Serverele tale</string>
+    <string name="app_account_sign_in_hint">Autentifică-te în RHOBEAR pentru a ajunge la serverele din contul tău de oriunde, fără adresă sau parolă.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Trimite-mi în schimb un link de autentificare</string>
+    <string name="app_account_email_label">E-mail</string>
+    <string name="app_account_email_send">Trimite linkul</string>
+    <string name="app_account_email_sent">Am trimis un link de autentificare către %1$s. Deschide-l pe acest telefon.</string>
+    <string name="app_account_signed_in_as">Autentificat ca %1$s</string>
+    <string name="app_account_sign_out">Deconectare</string>
+    <string name="app_account_no_servers">Încă nu ai servere în cont. Deschide OpenRho desktop pe serverul tău și autentifică-te acolo cu același cont.</string>
+    <string name="app_account_server_online">Online</string>
+    <string name="app_account_server_offline">Offline</string>
+    <string name="app_account_no_browser">Pe acest telefon nu există un browser pentru autentificare. Instalează sau activează un browser, apoi încearcă din nou.</string>
+    <string name="app_account_other_sign_in">Acest link de autentificare a fost inițiat pe alt telefon sau într-o încercare anterioară. Începe din nou aici.</string>
+    <string name="app_account_offline">Nu se poate ajunge la RHOBEAR. Verifică conexiunea și încearcă din nou.</string>
+    <string name="app_account_signed_out">Autentificarea în RHOBEAR s-a încheiat. Autentifică-te din nou ca să vezi serverele.</string>
+    <string name="app_account_expired">Autentificarea a durat prea mult și a expirat. Încearcă din nou.</string>
+    <string name="app_account_failed">Autentificarea nu s-a finalizat (%1$s). Încearcă din nou.</string>
     <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere OpenRho. Rulează opencode pair --remote pe computer, apoi scanează codul QR sau lipește linkul afișat.</string>
     <string name="app_pairing_unusable_address">Nu s-a putut folosi adresa „%1$s” din acest cod de asociere: %2$s.</string>
     <string name="app_pairing_loopback">Serverul acceptă conexiuni doar pe localhost, deci acest %1$s nu îl poate accesa. Rulează în schimb opencode pair --remote pe computer, pentru a te conecta din orice rețea.</string>

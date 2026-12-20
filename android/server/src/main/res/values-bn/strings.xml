@@ -61,7 +61,7 @@
     <string name="server_run_retry_in_seconds">%1$s · %2$d সেকেন্ড পর আবার চেষ্টা করা হবে</string>
     <string name="server_run_retry_now">%1$s · পুনরায় চেষ্টা করা হচ্ছে</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho সার্ভারে সংযোগ করা যায়নি</string>
     <string name="server_error_folder_gone">ফোল্ডারটি আর নেই</string>
     <string name="server_error_uploads_unsupported">এই সার্ভার ফাইল সংযুক্তি সমর্থন করে না। কম্পিউটারে OpenRho আপডেট করুন।</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">নামহীন সেশন</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">শেল</string>
     <string name="server_tool_shell_killed">শেল জোর করে বন্ধ করা হয়েছে</string>
     <string name="server_tool_shell_exit_code">কমান্ড %1$d কোড দিয়ে শেষ হয়েছে</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">খুঁজে পাওয়া ঠিকানা (ব্যর্থতার পর খোঁজা): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">এই টেইলনেট নামের জন্য পাওয়া ঠিকানা Tailscale-এর সীমার বাইরে, তাই Tailscale DNS ব্যবহৃত না-ও হতে পারে। Tailscale অ্যাপে Tailscale DNS সেটিংস ব্যবহার চালু করুন এবং প্রাইভেট DNS বা DNS বদলায় এমন যেকোনো VPN প্রোফাইল বন্ধ করুন।</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">স্থানীয় নেটওয়ার্ক</string>
     <string name="server_connection_route_loopback">লুপব্যাক</string>
     <string name="server_connection_route_internet">ইন্টারনেট</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">এটি ওয়েব ঠিকানা নয়</string>
     <string name="server_pairing_origin_bad_scheme">এটি http:// বা https:// দিয়ে শুরু হয় না</string>
     <string name="server_pairing_origin_no_host">এতে হোস্টের নাম নেই</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">এতে পোর্ট 1–65535 সীমার বাইরে</string>
     <string name="server_pairing_origin_path">এতে পাথ রয়েছে, কিন্তু সার্ভারকে তার ঠিকানার রুটে থাকতে হবে</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">সার্ভার</string>
     <string name="server_friendly_name_numbered">সার্ভার %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">বার্তা পাঠানোর পর সংযোগ বিচ্ছিন্ন হয়েছে, তাই বার্তাটি পৌঁছে থাকতে পারে।</string>
 
     <!-- LiveCatalog.kt -->
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">টুল ব্যর্থ হয়েছে</string>
     <string name="server_error_list_folder">সার্ভার এই ফোল্ডারের তালিকা দেখাতে পারেনি</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">প্রকল্প ও সেশন লোড করা যায়নি</string>
     <string name="server_error_load_session_family">সংশ্লিষ্ট সেশনগুলো লোড করা যায়নি</string>
     <string name="server_error_load_session_ancestry">সক্রিয় সেশনের পূর্বসূরি সেশনগুলো লোড করা যায়নি</string>

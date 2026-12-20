@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">មិនអាចបន្ថែមធាតុដែលបានចែករំលែកបាន</string>
     <string name="app_alert_open_session_failed_title">មិនអាចបើកសម័យបាន</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">បានភ្ជាប់ទៅ %1$s</string>
+    <string name="app_account_your_servers">ម៉ាស៊ីនមេរបស់អ្នក</string>
+    <string name="app_account_sign_in_hint">ចូលគណនី RHOBEAR ដើម្បីប្រើម៉ាស៊ីនមេនៅលើគណនីរបស់អ្នកពីគ្រប់ទីកន្លែង ដោយមិនចាំបាច់អាសយដ្ឋាន ឬពាក្យសម្ងាត់។</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">ផ្ញើតំណចូលគណនីតាមអ៊ីមែលជំនួសវិញ</string>
+    <string name="app_account_email_label">អ៊ីមែល</string>
+    <string name="app_account_email_send">ផ្ញើតំណ</string>
+    <string name="app_account_email_sent">យើងបានផ្ញើតំណចូលគណនីទៅ %1$s។ បើកវាលើទូរសព្ទនេះ។</string>
+    <string name="app_account_signed_in_as">បានចូលគណនីជា %1$s</string>
+    <string name="app_account_sign_out">ចេញគណនី</string>
+    <string name="app_account_no_servers">មិនទាន់មានម៉ាស៊ីនមេនៅលើគណនីរបស់អ្នកទេ។ បើក OpenRho ដេស្កតុបនៅលើម៉ាស៊ីនមេរបស់អ្នក រួចចូលគណនីនៅទីនោះដោយប្រើគណនីដូចគ្នា។</string>
+    <string name="app_account_server_online">មានអ៊ីនធឺណិត</string>
+    <string name="app_account_server_offline">គ្មានអ៊ីនធឺណិត</string>
+    <string name="app_account_no_browser">ទូរសព្ទនេះគ្មានកម្មវិធីរុករកសម្រាប់ចូលគណនីទេ។ ដំឡើង ឬបើកកម្មវិធីរុករក រួចព្យាយាមម្តងទៀត។</string>
+    <string name="app_account_other_sign_in">តំណចូលគណនីនេះបានចាប់ផ្ដើមពីទូរសព្ទផ្សេង ឬពីការព្យាយាមមុន។ ចាប់ផ្ដើមឡើងវិញនៅទីនេះ។</string>
+    <string name="app_account_offline">មិនអាចទៅដល់ RHOBEAR ទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក រួចព្យាយាមម្តងទៀត។</string>
+    <string name="app_account_signed_out">ការចូលគណនី RHOBEAR របស់អ្នកបានបញ្ចប់។ ចូលគណនីម្តងទៀតដើម្បីមើលម៉ាស៊ីនមេរបស់អ្នក។</string>
+    <string name="app_account_expired">ការចូលគណនីនេះចំណាយពេលយូរពេកទាល់តែផុតកំណត់។ ព្យាយាមម្តងទៀត។</string>
+    <string name="app_account_failed">ការចូលគណនីមិនបានបញ្ចប់ (%1$s)។ ព្យាយាមម្តងទៀត។</string>
     <string name="app_pairing_invalid_code">នេះមិនមែនជាកូដផ្គូផ្គង OpenRho ទេ។ ដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នក រួចស្កេនកូដ QR ឬបិទភ្ជាប់តំណដែលវាបង្ហាញ។</string>
     <string name="app_pairing_unusable_address">មិនអាចប្រើ “%1$s” ពីកូដផ្គូផ្គងនេះបានទេ៖ វា%2$s។</string>
     <string name="app_pairing_loopback">ម៉ាស៊ីនមេនោះទទួលការតភ្ជាប់តែលើ localhost ដូច្នេះ %1$s នេះមិនអាចភ្ជាប់ទៅវាបានទេ។ សូមដំណើរការ opencode pair --remote លើកុំព្យូទ័ររបស់អ្នកជំនួសវិញ ដើម្បីភ្ជាប់ពីបណ្តាញណាក៏បាន។</string>

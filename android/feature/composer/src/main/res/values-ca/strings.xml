@@ -191,7 +191,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">S\'està pujant, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">No s\'ha pogut descartar la sol·licitud</string>
     <string name="composer_request_answer_failed">No s\'ha pogut enviar la resposta</string>

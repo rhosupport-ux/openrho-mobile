@@ -61,7 +61,7 @@
     <string name="server_run_retry_in_seconds">%1$s · uus katse %2$d s pärast</string>
     <string name="server_run_retry_now">%1$s · uuesti proovimine</string>
 
-    <!-- OpenCodeClientError.kt -->
+    <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho\'i serveriga ei saanud ühendust</string>
     <string name="server_error_folder_gone">Kausta pole enam</string>
     <string name="server_error_uploads_unsupported">See server ei toeta failimanuseid. Uuenda arvutis OpenRho\'i.</string>
@@ -73,7 +73,7 @@
     <!-- SessionTitle.kt -->
     <string name="server_session_title_untitled">Pealkirjata seanss</string>
 
-    <!-- OpenCodeToolCall.kt, LiveTranscript.kt -->
+    <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell sundpeatati</string>
     <string name="server_tool_shell_exit_code">Käsk lõppes koodiga %1$d</string>
@@ -85,12 +85,12 @@
     <string name="server_connection_resolved_address">Lahendatud aadress (päring pärast tõrget): %1$s</string>
     <string name="server_connection_tailnet_dns_mismatch">See tailneti nimi lahendati aadressiks väljaspool Tailscale\'i aadressivahemikku, seega ei pruugi Tailscale\'i DNS kasutusel olla. Lülita Tailscale\'i rakenduses sisse Tailscale\'i DNS-i seadete kasutamine ning lülita välja privaatne DNS ja kõik DNS-i muutvad VPN-profiilid.</string>
 
-    <!-- OpenCodeServer.kt: how the phone reaches the server -->
+    <!-- OpenRhoServer.kt: how the phone reaches the server -->
     <string name="server_connection_route_local_network">Kohalik võrk</string>
     <string name="server_connection_route_loopback">Tagasisilmus</string>
     <string name="server_connection_route_internet">Internet</string>
 
-    <!-- OpenCodePairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
+    <!-- OpenRhoPairingLink.kt: each one completes the sentence “Couldn’t use “<address>” from this pairing code: it …” -->
     <string name="server_pairing_origin_not_web_address">pole veebiaadress</string>
     <string name="server_pairing_origin_bad_scheme">ei alga kujul http:// ega https://</string>
     <string name="server_pairing_origin_no_host">ei sisalda hostinime</string>
@@ -99,11 +99,11 @@
     <string name="server_pairing_origin_port">sisaldab porti väljaspool vahemikku 1–65535</string>
     <string name="server_pairing_origin_path">sisaldab teed, kuid server peab asuma aadressi juurel</string>
 
-    <!-- OpenCodeServerFriendlyName.kt: an unnamed server -->
+    <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
     <string name="server_friendly_name_fallback">Server</string>
     <string name="server_friendly_name_numbered">Server %1$s</string>
 
-    <!-- OpenCodeClientOperations.kt -->
+    <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Ühendus katkes pärast sõnumi saatmist, seega võis sõnum kohale jõuda.</string>
 
     <!-- LiveCatalog.kt -->
@@ -127,7 +127,7 @@
     <string name="server_tool_failed">Tööriist lõpetas veaga</string>
     <string name="server_error_list_folder">Server ei saanud selle kausta sisu loetleda</string>
 
-    <!-- LiveFamily.kt, LiveSessions.kt, OpenCodeReadCache.kt -->
+    <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
     <string name="server_error_load_projects_and_sessions">Projektide ja seansside laadimine ebaõnnestus</string>
     <string name="server_error_load_session_family">Seansipere laadimine ebaõnnestus</string>
     <string name="server_error_load_session_ancestry">Aktiivse seansi eellaste laadimine ebaõnnestus</string>

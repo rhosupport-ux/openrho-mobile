@@ -1,5 +1,6 @@
 package ai.opencode.server.rhobear
 
+import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
@@ -60,7 +61,15 @@ class RhobearAccountClient(
 
     sealed interface Callback {
         data class Done(val handoff: String, val code: String) : Callback
-        data class Failed(val reason: String) : Callback
+        /** [handoff] says which sign-in failed; only the phone that started that one acts on it. */
+        data class Failed(val reason: String, val handoff: String? = null) : Callback
+    }
+
+    /** `GET /v1/auth/rhobear/options`: the ways in the cloud offers right now, none until RHOBEAR sign-in is switched on. */
+    suspend fun options(): List<String> {
+        val answer = call(Request.Builder().url(url("v1/auth/rhobear/options")).get().build())
+        val options = decode { json.decodeFromJsonElement(Options.serializer(), answer) }
+        return if (options.enabled) options.methods else emptyList()
     }
 
     /** `POST /v1/auth/rhobear/start`: [method] is apple, google, github or email (then [email] gets the link). */
@@ -88,14 +97,13 @@ class RhobearAccountClient(
     /** `GET /v1/machines`: the account's computers, with whether each is dialled in right now. */
     suspend fun machines(account: RhobearAccount): List<RhobearMachine> {
         val answer = call(signed(account, url("v1/machines")).get().build())
-        val list = answer["machines"] ?: throw malformed()
-        return json.decodeFromJsonElement(MachineList.serializer(), buildJsonObject { put("machines", list) }).machines
+        return decode { json.decodeFromJsonElement(MachineList.serializer(), answer).machines }
     }
 
     /** Ends this phone's session only (`DELETE /v1/auth/devices/<current>`); the account's other sign-ins stay. */
     suspend fun signOut(account: RhobearAccount) {
         val devices = call(signed(account, url("v1/auth/devices")).get().build())
-        val current = json.decodeFromJsonElement(DeviceList.serializer(), devices).devices.firstOrNull { it.current } ?: return
+        val current = decode { json.decodeFromJsonElement(DeviceList.serializer(), devices) }.devices.firstOrNull { it.current } ?: return
         call(signed(account, url("v1/auth/devices", current.id)).delete().build())
     }
 
@@ -131,13 +139,21 @@ class RhobearAccountClient(
 
     private fun malformed() = RhobearAccountError("malformed_answer", 200)
 
+    /** A 2xx answer in a shape we don't know is malformed, never the parser's own exception. */
+    private inline fun <T> decode(block: () -> T): T =
+        try { block() } catch (error: IllegalArgumentException) { throw RhobearAccountError("malformed_answer", 200, error) }
+
+    @Serializable private data class Options(val enabled: Boolean = false, val methods: List<String> = emptyList())
+
     @Serializable private data class MachineList(val machines: List<RhobearMachine>)
 
     @Serializable private data class Device(val id: String, val current: Boolean = false)
 
     @Serializable private data class DeviceList(val devices: List<Device> = emptyList())
 
-    companion object {
+    companion object Key : DependencyKey<RhobearAccountClient> {
+        override val liveValue: RhobearAccountClient by lazy { RhobearAccountClient() }
+
         /** RHOBEAR's cloud; a debug build or a test may point elsewhere. */
         const val DEFAULT_BASE_URL = "https://api.rhobear.ai"
 
@@ -153,10 +169,10 @@ class RhobearAccountClient(
             if (!link.startsWith("openrho://auth/done")) return null
             val url = ("https://" + link.removePrefix("openrho://")).toHttpUrlOrNull() ?: return null
             if (url.host != "auth" || url.encodedPath != "/done") return null
-            url.queryParameter("error")?.let { return Callback.Failed(it) }
-            val handoff = url.queryParameter("handoff")
+            val handoff = url.queryParameter("handoff")?.ifEmpty { null }
+            url.queryParameter("error")?.let { return Callback.Failed(it, handoff) }
             val code = url.queryParameter("code")
-            return if (handoff.isNullOrEmpty() || code.isNullOrEmpty()) Callback.Failed("not_finished") else Callback.Done(handoff, code)
+            return if (handoff == null || code.isNullOrEmpty()) Callback.Failed("not_finished", handoff) else Callback.Done(handoff, code)
         }
 
         /** Whether [server] came from "Your servers" (a session, not a password), so signing out removes it. */

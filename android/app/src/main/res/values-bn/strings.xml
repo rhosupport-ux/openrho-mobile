@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">শেয়ার করা আইটেম যোগ করা যায়নি</string>
     <string name="app_alert_open_session_failed_title">সেশন খোলা যায়নি</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-এর সাথে সংযুক্ত হয়েছে</string>
+    <string name="app_account_your_servers">আপনার সার্ভারগুলো</string>
+    <string name="app_account_sign_in_hint">যেকোনো জায়গা থেকে আপনার অ্যাকাউন্টের সার্ভারে পৌঁছাতে RHOBEAR-এ সাইন ইন করুন — ঠিকানা বা পাসওয়ার্ডের দরকার নেই।</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">এর বদলে সাইন-ইন লিঙ্ক ইমেলে পাঠান</string>
+    <string name="app_account_email_label">ইমেল</string>
+    <string name="app_account_email_send">লিঙ্ক পাঠান</string>
+    <string name="app_account_email_sent">%1$s-এ একটি সাইন-ইন লিঙ্ক পাঠানো হয়েছে। এই ফোনে সেটি খুলুন।</string>
+    <string name="app_account_signed_in_as">%1$s হিসেবে সাইন ইন করেছেন</string>
+    <string name="app_account_sign_out">সাইন আউট</string>
+    <string name="app_account_no_servers">আপনার অ্যাকাউন্টে এখনও কোনো সার্ভার নেই। আপনার সার্ভারে OpenRho ডেস্কটপ খুলুন এবং সেখানে একই অ্যাকাউন্ট দিয়ে সাইন ইন করুন।</string>
+    <string name="app_account_server_online">অনলাইন</string>
+    <string name="app_account_server_offline">অফলাইন</string>
+    <string name="app_account_no_browser">এই ফোনে সাইন ইন করার জন্য কোনো ব্রাউজার নেই। একটি ব্রাউজার ইনস্টল করুন বা চালু করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="app_account_other_sign_in">এই সাইন-ইন লিঙ্কটি অন্য ফোনে বা আগের একটি চেষ্টায় শুরু হয়েছিল। এখানে আবার শুরু করুন।</string>
+    <string name="app_account_offline">RHOBEAR-এ পৌঁছানো যাচ্ছে না। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।</string>
+    <string name="app_account_signed_out">আপনার RHOBEAR সাইন-ইন শেষ হয়েছে। আপনার সার্ভারগুলো দেখতে আবার সাইন ইন করুন।</string>
+    <string name="app_account_expired">সাইন-ইনটি পূর্ণ হতে বেশি সময় লেগেছে এবং তার সময়সীমা শেষ হয়ে গেছে। আবার চেষ্টা করুন।</string>
+    <string name="app_account_failed">সাইন-ইন সম্পূর্ণ হয়নি (%1$s)। আবার চেষ্টা করুন।</string>
     <string name="app_pairing_invalid_code">এটি OpenRho পেয়ারিং কোড নয়। কম্পিউটারে opencode pair --remote চালান, তারপর এর QR কোড স্ক্যান করুন বা দেখানো লিঙ্ক পেস্ট করুন।</string>
     <string name="app_pairing_unusable_address">এই পেয়ারিং কোডের “%1$s” ব্যবহার করা যায়নি: %2$s।</string>
     <string name="app_pairing_loopback">সার্ভারটি শুধু localhost-এ সংযোগ গ্রহণ করে, তাই এই %1$s থেকে এতে সংযোগ করা যায় না। এর বদলে কম্পিউটারে opencode pair --remote চালান, যা যেকোনো নেটওয়ার্ক থেকে কাজ করে।</string>

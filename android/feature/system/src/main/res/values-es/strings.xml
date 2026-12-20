@@ -13,7 +13,7 @@
     <!-- Long label: the session's title, then its project. -->
     <string name="system_quick_action_long_label">%1$s · %2$s</string>
 
-    <!-- Shortcuts and Ask OpenCode -->
+    <!-- Shortcuts and Ask OpenRho -->
     <string name="system_session_type_name">Sesión</string>
     <string name="system_project_type_name">Proyecto</string>
     <string name="system_intent_open_session_description">Abre una sesión en OpenRho.</string>
@@ -205,6 +205,4 @@
     <string name="system_share_sessions_title">Sesiones</string>
     <string name="system_share_pinned_header">Fijadas</string>
     <string name="system_share_recents_header">Recientes</string>
-
-    <!-- Widget configuration -->
 </resources>

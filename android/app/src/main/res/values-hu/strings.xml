@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nem sikerült hozzáadni a megosztott elemeket</string>
     <string name="app_alert_open_session_failed_title">Nem sikerült megnyitni a munkamenetet</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Csatlakoztatva: %1$s</string>
+    <string name="app_account_your_servers">Az Ön kiszolgálói</string>
+    <string name="app_account_sign_in_hint">Jelentkezzen be a RHOBEAR-ba, és bárhonnan elérheti a fiókjában lévő kiszolgálókat, cím és jelszó nélkül.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Inkább e-mailben kérek bejelentkezési linket</string>
+    <string name="app_account_email_label">E-mail</string>
+    <string name="app_account_email_send">A link elküldése</string>
+    <string name="app_account_email_sent">Elküldtük a bejelentkezési linket erre a címre: %1$s. Nyissa meg ezen a telefonon.</string>
+    <string name="app_account_signed_in_as">Bejelentkezve mint %1$s</string>
+    <string name="app_account_sign_out">Kijelentkezés</string>
+    <string name="app_account_no_servers">A fiókjában még nincsenek kiszolgálók. Nyissa meg az OpenRho asztali verzióját a kiszolgálóján, és jelentkezzen be ott ugyanazzal a fiókkal.</string>
+    <string name="app_account_server_online">Elérhető</string>
+    <string name="app_account_server_offline">Nincs kapcsolat</string>
+    <string name="app_account_no_browser">Ezen a telefonon nincs böngésző a bejelentkezéshez. Telepítsen vagy kapcsoljon be egyet, majd próbálja újra.</string>
+    <string name="app_account_other_sign_in">Ez a bejelentkezési link egy másik telefonon vagy egy korábbi próbálkozásnál indult. Kezdje újra itt.</string>
+    <string name="app_account_offline">A RHOBEAR nem érhető el. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
+    <string name="app_account_signed_out">A RHOBEAR-bejelentkezés véget ért. Jelentkezzen be újra a kiszolgálók megtekintéséhez.</string>
+    <string name="app_account_expired">A bejelentkezés túl sokáig tartott, és lejárt. Próbálja újra.</string>
+    <string name="app_account_failed">A bejelentkezés nem fejeződött be (%1$s). Próbálja újra.</string>
     <string name="app_pairing_invalid_code">Ez nem OpenRho-párosítási kód. Futtassa az opencode pair --remote parancsot a számítógépén, majd olvassa be a QR-kódot, vagy illessze be a kiírt linket.</string>
     <string name="app_pairing_unusable_address">A párosítási kódban lévő „%1$s” nem használható: %2$s.</string>
     <string name="app_pairing_loopback">Ez a kiszolgáló csak a localhost címen fogad kapcsolatokat, ezért ez az eszköz (%1$s) nem éri el. Futtassa inkább az opencode pair --remote parancsot a számítógépén; ez bármely hálózatról működik.</string>

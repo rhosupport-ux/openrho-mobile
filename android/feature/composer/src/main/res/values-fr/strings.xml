@@ -191,7 +191,6 @@
 
     <!-- File attachments -->
     <string name="composer_file_uploading_description">Téléversement en cours, %1$s</string>
-    <!-- Diff preview -->
     <!-- Request dock -->
     <string name="composer_request_dismiss_failed">Impossible d’ignorer la demande</string>
     <string name="composer_request_answer_failed">Impossible d’envoyer la réponse</string>

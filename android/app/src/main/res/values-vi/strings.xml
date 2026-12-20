@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Không thể thêm mục được chia sẻ</string>
     <string name="app_alert_open_session_failed_title">Không thể mở phiên</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Đã kết nối với %1$s</string>
+    <string name="app_account_your_servers">Máy chủ của bạn</string>
+    <string name="app_account_sign_in_hint">Đăng nhập RHOBEAR để truy cập các máy chủ trên tài khoản của bạn từ mọi nơi, không cần địa chỉ hay mật khẩu.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Gửi liên kết đăng nhập qua email cho tôi</string>
+    <string name="app_account_email_label">Email</string>
+    <string name="app_account_email_send">Gửi liên kết</string>
+    <string name="app_account_email_sent">Chúng tôi đã gửi liên kết đăng nhập đến %1$s. Mở liên kết trên điện thoại này.</string>
+    <string name="app_account_signed_in_as">Đã đăng nhập với tư cách %1$s</string>
+    <string name="app_account_sign_out">Đăng xuất</string>
+    <string name="app_account_no_servers">Chưa có máy chủ nào trên tài khoản của bạn. Mở OpenRho desktop trên máy chủ của bạn và đăng nhập tại đó bằng cùng một tài khoản.</string>
+    <string name="app_account_server_online">Trực tuyến</string>
+    <string name="app_account_server_offline">Ngoại tuyến</string>
+    <string name="app_account_no_browser">Trên điện thoại này không có trình duyệt để đăng nhập. Hãy cài đặt hoặc bật trình duyệt, rồi thử lại.</string>
+    <string name="app_account_other_sign_in">Liên kết đăng nhập này đã được bắt đầu trên điện thoại khác hoặc từ một lần thử trước. Hãy bắt đầu lại tại đây.</string>
+    <string name="app_account_offline">Không thể kết nối với RHOBEAR. Kiểm tra kết nối và thử lại.</string>
+    <string name="app_account_signed_out">Phiên đăng nhập RHOBEAR của bạn đã kết thúc. Đăng nhập lại để xem máy chủ của bạn.</string>
+    <string name="app_account_expired">Đăng nhập mất quá lâu và đã hết hạn. Thử lại.</string>
+    <string name="app_account_failed">Đăng nhập chưa hoàn tất (%1$s). Thử lại.</string>
     <string name="app_pairing_invalid_code">Đó không phải mã ghép cặp OpenRho. Chạy opencode pair --remote trên máy tính, rồi quét mã QR hoặc dán liên kết được in ra.</string>
     <string name="app_pairing_unusable_address">Không thể dùng “%1$s” từ mã ghép cặp này vì địa chỉ này %2$s.</string>
     <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost nên %1$s này không thể kết nối. Hãy chạy opencode pair --remote trên máy tính để kết nối từ bất kỳ mạng nào.</string>

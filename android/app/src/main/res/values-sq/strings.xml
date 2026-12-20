@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nuk u shtuan dot artikujt e ndarë</string>
     <string name="app_alert_open_session_failed_title">Nuk u hap dot sesioni</string>
@@ -91,6 +96,24 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">U lidh me %1$s</string>
+    <string name="app_account_your_servers">Serverët e tu</string>
+    <string name="app_account_sign_in_hint">Hyr në RHOBEAR për t\'u qasur te serverët e llogarisë tënde nga kudo, pa adresë e pa fjalëkalim.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Më dërgo lidhjen e hyrjes me email</string>
+    <string name="app_account_email_label">Email</string>
+    <string name="app_account_email_send">Dërgo lidhjen</string>
+    <string name="app_account_email_sent">U dërgua një lidhje hyrjeje te %1$s. Hape në këtë telefon.</string>
+    <string name="app_account_signed_in_as">Hyrje si %1$s</string>
+    <string name="app_account_sign_out">Dil</string>
+    <string name="app_account_no_servers">Nuk ka ende serverë në llogarinë tënde. Hap OpenRho desktop në serverin tënd dhe hyr atje me të njëjtën llogari.</string>
+    <string name="app_account_server_online">Në linjë</string>
+    <string name="app_account_server_offline">Jashtë linje</string>
+    <string name="app_account_no_browser">Nuk ka shfletues në këtë telefon për të hyrë. Instalo ose aktivizo një shfletues dhe provo sërish.</string>
+    <string name="app_account_other_sign_in">Kjo lidhje hyrjeje u nis në një telefon tjetër ose në një provë më të hershme. Nise sërish këtu.</string>
+    <string name="app_account_offline">RHOBEAR nuk arrihet dot. Kontrollo lidhjen dhe provo sërish.</string>
+    <string name="app_account_signed_out">Hyrja jote në RHOBEAR përfundoi. Hyr sërish për të parë serverët e tu.</string>
+    <string name="app_account_expired">Hyrja zgjati tepër dhe skadoi. Provo sërish.</string>
+    <string name="app_account_failed">Hyrja nuk përfundoi (%1$s). Provo sërish.</string>
     <string name="app_pairing_invalid_code">Ky nuk është kod çiftimi i OpenRho. Ekzekuto opencode pair --remote në kompjuter, pastaj skano kodin QR ose ngjit lidhjen që shfaqet.</string>
     <string name="app_pairing_unusable_address">Nuk u përdor dot adresa “%1$s” nga ky kod çiftimi: ajo %2$s.</string>
     <string name="app_pairing_loopback">Ky server pranon lidhje vetëm në localhost, ndaj ky %1$s nuk mund të lidhet me të. Ekzekuto opencode pair --remote në kompjuter, që të mund të lidhesh nga çdo rrjet.</string>
