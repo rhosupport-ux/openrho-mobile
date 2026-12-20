@@ -111,7 +111,8 @@ extension SessionView {
     }
     .photosPicker(
       isPresented: $showsAllPhotos,
-      selection: Binding(get: { allPhotosSelection }, set: receiveAllPhotos),
+      // A closure, not the method itself: Xcode 26.6 crashes emitting the method reference's thunk here.
+      selection: Binding(get: { allPhotosSelection }, set: { receiveAllPhotos($0) }),
       maxSelectionCount: AttachmentPickerButton.maxPhotoSelection,
       selectionBehavior: .ordered,
       matching: store.supportsFileUploads ? .any(of: [.images, .videos]) : .images,
