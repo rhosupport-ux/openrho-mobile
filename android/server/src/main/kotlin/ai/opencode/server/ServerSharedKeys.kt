@@ -465,6 +465,9 @@ object ServerSharedKeys {
     /** Every server you've connected to, most recent first. */
     val savedServers = SharedKey.keychain<List<OpenCodeServer>>("saved-servers", emptyList())
 
+    /** The RHOBEAR account "Your servers" signs in with; its session is a credential, kept like a password. */
+    val rhobearAccount = SharedKey.keychain<ai.opencode.server.rhobear.RhobearAccount?>("rhobear-account", null)
+
     /** Agent Selection: the primary agents last listed, for Settings › Composer › Default Agent. */
     val knownPrimaryAgents = SharedKey.fileStorage<List<ai.opencode.server.model.OpenCodeAutocompleteAgent>>(
         FileDirectory.Documents,

@@ -1,0 +1,171 @@
+package ai.opencode.server.rhobear
+
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.OpenCodeTransport
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.put
+import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.IOException
+
+/**
+ * The RHOBEAR account this phone is signed in with, for "Your servers". [token] is a RHOBEAR session: never log it.
+ * Kept in the keychain like a server's password (`ServerSharedKeys.rhobearAccount`).
+ */
+@Serializable
+data class RhobearAccount(val token: String, val email: String? = null, val signedInWith: String? = null)
+
+/** One of the account's computers, as `GET /v1/machines` lists it. */
+@Serializable
+data class RhobearMachine(
+    val id: String,
+    val name: String,
+    val os: String? = null,
+    val version: String? = null,
+    val lastSeenAt: String? = null,
+    val online: Boolean = false,
+)
+
+/** A refused or failed account call: [code] is the cloud's `error` (or `network`), [status] its HTTP status (0 offline). */
+class RhobearAccountError(val code: String, val status: Int, cause: Throwable? = null) : Exception(code, cause) {
+    /** The session no longer signs anything in (signed out from another device, or expired). */
+    val isSignedOut: Boolean get() = status == 401
+}
+
+/**
+ * Sign-in and "Your servers" against RHOBEAR's cloud (cloud/src/auth/rhobear-app.mjs, machines/routes.mjs):
+ * [start] a sign-in and open its address in the browser, catch `openrho://auth/done` ([callback]), [finish] it with the
+ * start's secret (only the phone that started it holds that), then list [machines]. A signed-in [server] is the
+ * relay's address for that machine with the session as its `Authorization`, so the rest of the app talks to it
+ * exactly as to a paired server.
+ */
+class RhobearAccountClient(
+    private val baseURL: String = DEFAULT_BASE_URL,
+    private val http: () -> OkHttpClient = { dependency(OpenCodeTransport).request },
+) {
+    data class Started(val handoff: String, val secret: String, val url: String?)
+
+    sealed interface Callback {
+        data class Done(val handoff: String, val code: String) : Callback
+        data class Failed(val reason: String) : Callback
+    }
+
+    /** `POST /v1/auth/rhobear/start`: [method] is apple, google, github or email (then [email] gets the link). */
+    suspend fun start(method: String, email: String? = null): Started {
+        val body = buildJsonObject {
+            put("method", method)
+            put("returnTo", RETURN_TO)
+            if (email != null) put("email", email)
+        }
+        val answer = call(post("v1/auth/rhobear/start", body))
+        return Started(answer.string("handoff") ?: throw malformed(), answer.string("secret") ?: throw malformed(), answer.string("url"))
+    }
+
+    /** `POST /v1/auth/rhobear/finish`: the code the link brought back, proven with the start's secret. */
+    suspend fun finish(handoff: String, code: String, secret: String): RhobearAccount {
+        val body = buildJsonObject {
+            put("handoff", handoff)
+            put("code", code)
+            put("secret", secret)
+        }
+        val answer = call(post("v1/auth/rhobear/finish", body))
+        return RhobearAccount(answer.string("accessToken") ?: throw malformed(), answer.string("email"), answer.string("signedInWith"))
+    }
+
+    /** `GET /v1/machines`: the account's computers, with whether each is dialled in right now. */
+    suspend fun machines(account: RhobearAccount): List<RhobearMachine> {
+        val answer = call(signed(account, url("v1/machines")).get().build())
+        val list = answer["machines"] ?: throw malformed()
+        return json.decodeFromJsonElement(MachineList.serializer(), buildJsonObject { put("machines", list) }).machines
+    }
+
+    /** Ends this phone's session only (`DELETE /v1/auth/devices/<current>`); the account's other sign-ins stay. */
+    suspend fun signOut(account: RhobearAccount) {
+        val devices = call(signed(account, url("v1/auth/devices")).get().build())
+        val current = json.decodeFromJsonElement(DeviceList.serializer(), devices).devices.firstOrNull { it.current } ?: return
+        call(signed(account, url("v1/auth/devices", current.id)).delete().build())
+    }
+
+    /** The paired-server form of [machine]: the relay's address for it, authorized by the session. */
+    fun server(machine: RhobearMachine, account: RhobearAccount): OpenCodeServer = OpenCodeServer(
+        url = url("v1/machines", machine.id, "c").toString(),
+        username = "",
+        password = "",
+        name = machine.name,
+        headers = listOf(OpenCodeServer.Header("Authorization", "Bearer ${account.token}")),
+    )
+
+    /** [path] is ours (several segments); each of [ids] is one encoded segment, so an id can never add or climb a level. */
+    private fun url(path: String, vararg ids: String): HttpUrl =
+        baseURL.toHttpUrl().newBuilder().addPathSegments(path).apply { ids.forEach { addPathSegment(it) } }.build()
+
+    private fun post(path: String, body: JsonObject): Request =
+        Request.Builder().url(url(path)).post(body.toString().toRequestBody(JSON_TYPE)).build()
+
+    private fun signed(account: RhobearAccount, url: HttpUrl): Request.Builder =
+        Request.Builder().url(url).header("Authorization", "Bearer ${account.token}")
+
+    private suspend fun call(request: Request): JsonObject = withContext(Dispatchers.IO) {
+        val (status, text) = try {
+            http().newCall(request).execute().use { it.code to it.body.string() }
+        } catch (error: IOException) {
+            throw RhobearAccountError("network", 0, error)
+        }
+        val body = runCatching { json.parseToJsonElement(text).jsonObject }.getOrNull()
+        if (status !in 200..299) throw RhobearAccountError(body?.string("error") ?: "http_$status", status)
+        body ?: JsonObject(emptyMap())
+    }
+
+    private fun malformed() = RhobearAccountError("malformed_answer", 200)
+
+    @Serializable private data class MachineList(val machines: List<RhobearMachine>)
+
+    @Serializable private data class Device(val id: String, val current: Boolean = false)
+
+    @Serializable private data class DeviceList(val devices: List<Device> = emptyList())
+
+    companion object {
+        /** RHOBEAR's cloud; a debug build or a test may point elsewhere. */
+        const val DEFAULT_BASE_URL = "https://api.rhobear.ai"
+
+        /** The return the cloud sends OpenRho's sign-ins back to (`openrho://auth/done`). */
+        const val RETURN_TO = "openrho"
+
+        private val JSON_TYPE = "application/json".toMediaType()
+        private val json = Json { ignoreUnknownKeys = true }
+
+        /** The browser's way back: `openrho://auth/done?handoff=…&code=…`, or `…&error=<reason>`. Null for any other link. */
+        fun callback(link: String): Callback? {
+            // HttpUrl parses only http(s); the path and query parse the same once the scheme is swapped.
+            if (!link.startsWith("openrho://auth/done")) return null
+            val url = ("https://" + link.removePrefix("openrho://")).toHttpUrlOrNull() ?: return null
+            if (url.host != "auth" || url.encodedPath != "/done") return null
+            url.queryParameter("error")?.let { return Callback.Failed(it) }
+            val handoff = url.queryParameter("handoff")
+            val code = url.queryParameter("code")
+            return if (handoff.isNullOrEmpty() || code.isNullOrEmpty()) Callback.Failed("not_finished") else Callback.Done(handoff, code)
+        }
+
+        /** Whether [server] came from "Your servers" (a session, not a password), so signing out removes it. */
+        fun isSignedInServer(server: OpenCodeServer): Boolean =
+            server.password.isEmpty() && server.headers.any { it.name.equals("Authorization", ignoreCase = true) && it.value.startsWith("Bearer ") } &&
+                server.url.toHttpUrlOrNull()?.encodedPath?.let { MACHINE_PATH.matches(it) } == true
+
+        private val MACHINE_PATH = Regex("^/v1/machines/[^/]+/c/?$")
+    }
+}
+
+private fun JsonObject.string(name: String): String? = runCatching { this[name]?.jsonPrimitive?.content }.getOrNull()
