@@ -40,7 +40,7 @@ struct ListenControllerTests {
                 gate.withValue { $0.append(continuation) }
               }
             }
-            return try result.get()
+            return try await result.get()
           } onCancel: {
             Task { await stop(id) }
           }

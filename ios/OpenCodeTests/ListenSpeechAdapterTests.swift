@@ -14,8 +14,10 @@ struct ListenSpeechAdapterTests {
     let synthesizer = AVSpeechSynthesizer()
     let first = AVSpeechUtterance(string: "first")
     let second = AVSpeechUtterance(string: "second")
-    let firstID = adapter.register(first)
-    let secondID = adapter.register(second)
+    let firstID = UUID()
+    let secondID = UUID()
+    adapter.register(first, id: firstID)
+    adapter.register(second, id: secondID)
 
     adapter.speechSynthesizer(synthesizer, didCancel: first)
     adapter.speechSynthesizer(synthesizer, didFinish: second)
