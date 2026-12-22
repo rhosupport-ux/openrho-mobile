@@ -241,6 +241,7 @@ class AccountSignInTests {
             "apple" to R.string.app_account_delete_apple_plan,
             // Not known: no store is named rather than the wrong one.
             null to R.string.app_account_delete_failed,
+            "web" to R.string.app_account_delete_failed,
         )) {
             deleting(409, """{"error":"store_plan_still_renewing"}""", status = if (channel == null) """{"active":true}""" else """{"active":true,"channel":"$channel"}""") { state, _, text ->
                 assertEquals("rho_session_1", savedAccount?.token)

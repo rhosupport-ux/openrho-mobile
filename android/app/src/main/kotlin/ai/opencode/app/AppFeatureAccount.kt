@@ -222,8 +222,8 @@ private fun deletionProblem(error: Throwable, billedBy: String?): String = when 
         localized(
             when (billedBy) {
                 "apple" -> R.string.app_account_delete_apple_plan
-                null -> R.string.app_account_delete_failed
-                else -> R.string.app_plans_delete_first
+                "google" -> R.string.app_plans_delete_first
+                else -> R.string.app_account_delete_failed
             },
         )
     null, "network", "unauthorized" -> accountProblem(error)
