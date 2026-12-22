@@ -10,6 +10,7 @@ import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.After
@@ -20,6 +21,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import java.util.concurrent.CountDownLatch
 
 /** The plan on the account and buying one (AppFeaturePlans.kt), against a fake cloud and a fake store. */
 class StorePlansTests {
@@ -36,7 +38,15 @@ class StorePlansTests {
     private val verify = Locked<Reply>(Reply.Json(200, """{"active":true}"""))
     private val cloud = WireFixture { request ->
         when (request.route) {
-            "GET /v1/plans/status" -> if (status.value == "down") Reply.Json(503, "{}") else Reply.Json(200, status.value)
+            "GET /v1/plans/status" -> {
+                onStatus.value()
+                when (val now = status.value) {
+                    "offline" -> Reply.Failure(-1009)
+                    "down" -> Reply.Json(503, "{}")
+                    "out" -> Reply.Json(401, """{"error":"unauthorized"}""")
+                    else -> Reply.Json(200, now)
+                }
+            }
             "POST /v1/plans/store/prepare" -> prepare.value
             "POST /v1/plans/store/verify" -> verify.value.also { onVerify.value() }.also { if (it == Reply.Json(200, """{"active":true}""")) status.update { plan("google") } }
             else -> Reply.Json(200, """{"ok":true}""")
@@ -51,9 +61,10 @@ class StorePlansTests {
     )
     private val owned = Locked<List<StorePurchase>?>(emptyList())
     private val sheet = Locked<StoreAnswer>(StoreAnswer.Bought(StorePurchase("token-1", isPending = false)))
+    private val onStatus = Locked<() -> Unit>({})
     private val onVerify = Locked<() -> Unit>({})
     /** What happens elsewhere while the store's sheet is open. */
-    private val onSheet = Locked<() -> Unit>({})
+    private val onSheet = Locked<suspend () -> Unit>({})
     private val bought = Locked<List<Pair<String, String>>>(emptyList())
 
     @Before fun open() {
@@ -279,18 +290,42 @@ class StorePlansTests {
         val store = store(effects)
         store.send(plans(PlansAction.Loaded(RhobearAccount("rho_session_2", "other@example.com"), PlansFlow(offers = offers))))
         assertEquals(PlansFlow(), store.state.plans)
+        val answered = CountDownLatch(1)
+        onStatus.update { { answered.await() } }
         store.send(plans(PlansAction.Requested))
         store.send(plans(PlansAction.Requested))
+        answered.countDown()
         store.receiveCase<AppFeature.Action.Plans>()
         assertEquals("asked once", 1, calls("GET /v1/plans/status").size)
-        onSheet.update { { Thread.sleep(300) } }
+        // The sheet stays open until every tap below has been sent.
+        val closed = CompletableDeferred<Unit>()
+        onSheet.update { { closed.await() } }
         store.send(plans(PlansAction.BuyTapped("tokens_pro")))
         store.send(plans(PlansAction.BuyTapped("tokens_max")))
         store.send(plans(PlansAction.Requested))
         assertEquals("tokens_pro", store.state.plans.buying)
+        closed.complete(Unit)
         store.receiveCase<AppFeature.Action.Plans>()
         assertEquals("one sheet", 1, bought.value.size)
         effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun aPaymentStillWaitingSellsNothingWhenTheScreenOpensAgain() {
+        owned.update { listOf(StorePurchase("token-9", isPending = true)) }
+        check { flow ->
+            assertEquals(localized(R.string.app_plans_pending), flow.notice)
+            assertTrue(flow.offers.isEmpty())
+            assertTrue(calls("POST /v1/plans/store/verify").isEmpty())
+        }
+    }
+
+    @Test
+    fun anEndedSignInAndNoConnectionSayWhichItIs() {
+        status.update { "out" }
+        check { flow -> assertEquals(localized(R.string.app_account_signed_out), flow.error) }
+        status.update { "offline" }
+        check { flow -> assertEquals(localized(R.string.app_account_offline), flow.error) }
     }
 
     @Test

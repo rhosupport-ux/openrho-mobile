@@ -106,8 +106,9 @@ private fun CurrentPlan(plan: RhobearPlan) {
         }
     }
     // Only the store that bills a plan can change or cancel it. A plan bought elsewhere is shown and left alone.
-    if (plan.channel == "google") {
-        TextButton(onClick = { scope.launch { opener.open(MANAGE + StoreOffer.PRODUCTS[plan.plan].orEmpty()) } }) {
+    val product = StoreOffer.PRODUCTS[plan.plan]
+    if (plan.channel == "google" && product != null) {
+        TextButton(onClick = { scope.launch { opener.open(MANAGE + product) } }) {
             Text(stringResource(R.string.app_plans_manage))
         }
     }

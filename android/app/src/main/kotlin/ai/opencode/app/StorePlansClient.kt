@@ -17,13 +17,16 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.lang.ref.WeakReference
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /** One plan as the store sells it to this person: their price in their currency, and the store's own line about it. */
 data class StoreOffer(val productID: String, val price: String, val description: String = "") {
@@ -70,6 +73,9 @@ class StorePlansClient(
 /** Long enough to add a card in Google's sheet. */
 private const val SHEET_MINUTES = 15
 
+/** For the questions without a sheet: longer than a slow connection, short enough that "Try again" comes. */
+private const val ANSWER_SECONDS = 30
+
 /** [StorePlansClient] on Google Play. Google's client is made on first use, so a build that sells nothing never connects. */
 internal class PlayPlans(private val application: Application) {
     /** The screen Google's sheet opens over. */
@@ -108,7 +114,7 @@ internal class PlayPlans(private val application: Application) {
                 answer?.complete(StoreAnswer.Failed)
             }
         })
-        done.await()
+        withTimeoutOrNull(ANSWER_SECONDS.seconds) { done.await() } ?: false
     }
 
     private suspend fun details(): List<ProductDetails>? {
@@ -119,7 +125,7 @@ internal class PlayPlans(private val application: Application) {
         play.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(asked).build()) { result, found ->
             done.complete(if (result.responseCode == BillingResponseCode.OK) found.productDetailsList else null)
         }
-        return done.await()?.sortedBy { ids.indexOf(it.productId) }
+        return withTimeoutOrNull(ANSWER_SECONDS.seconds) { done.await() }?.sortedBy { ids.indexOf(it.productId) }
     }
 
     /** The plain monthly plan: no trial or discount is ours, so an offer that has one is not picked by accident. */
@@ -135,7 +141,7 @@ internal class PlayPlans(private val application: Application) {
         play.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(ProductType.SUBS).build()) { result, purchases ->
             done.complete(if (result.responseCode == BillingResponseCode.OK) purchases.mapNotNull(::ours) else null)
         }
-        return done.await()
+        return withTimeoutOrNull(ANSWER_SECONDS.seconds) { done.await() }
     }
 
     private suspend fun buy(productID: String, accountToken: String): StoreAnswer {
@@ -153,7 +159,7 @@ internal class PlayPlans(private val application: Application) {
             val opened = withContext(Dispatchers.Main) { front?.get()?.takeIf { !it.isFinishing }?.let { play.launchBillingFlow(it, order) } }
             if (opened == null || opened.responseCode != BillingResponseCode.OK) return owns(opened) ?: StoreAnswer.Failed
             // Google always answers when its sheet closes. Should it ever not, the section must not stay stuck: what is owned decides.
-            (withTimeoutOrNull(SHEET_MINUTES.minutes) { waiting.await() } ?: StoreAnswer.Failed).let { if (it == StoreAnswer.Failed) owned()?.firstOrNull()?.let(StoreAnswer::Bought) ?: it else it }
+            settled(waiting, SHEET_MINUTES.minutes) { owned() }
         } finally {
             answer = null
         }
@@ -168,6 +174,12 @@ internal class PlayPlans(private val application: Application) {
 internal fun ours(purchase: Purchase): StorePurchase? =
     if (purchase.products.none { it in StoreOffer.PRODUCTS.values }) null
     else StorePurchase(purchase.purchaseToken, isPending = purchase.purchaseState != Purchase.PurchaseState.PURCHASED)
+
+/** The sheet's answer; when it failed or never came, what is [owned] decides, so a paid plan is handed in and not sold again. */
+internal suspend fun settled(sheet: Deferred<StoreAnswer>, limit: Duration, owned: suspend () -> List<StorePurchase>?): StoreAnswer {
+    val said = withTimeoutOrNull(limit) { sheet.await() } ?: StoreAnswer.Failed
+    return if (said == StoreAnswer.Failed) owned()?.firstOrNull()?.let(StoreAnswer::Bought) ?: said else said
+}
 
 /** What Google's sheet said when it closed. */
 internal fun answerTo(result: BillingResult, purchases: List<Purchase>?): StoreAnswer = when (result.responseCode) {

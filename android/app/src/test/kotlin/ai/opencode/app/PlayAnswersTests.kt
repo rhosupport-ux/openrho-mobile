@@ -5,6 +5,8 @@ import android.app.Application
 import com.android.billingclient.api.BillingClient.BillingResponseCode
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.Purchase
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -12,6 +14,8 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 
 /** Google's own answers as this app reads them (StorePlansClient.kt). */
 @RunWith(RobolectricTestRunner::class)
@@ -39,6 +43,19 @@ class PlayAnswersTests {
         for (code in listOf(BillingResponseCode.ERROR, BillingResponseCode.NETWORK_ERROR, BillingResponseCode.ITEM_ALREADY_OWNED)) {
             assertEquals(StoreAnswer.Failed, answerTo(result(code), null))
         }
+    }
+
+    @Test
+    fun aSheetThatNeverAnswersLeavesItToWhatIsOwned() = runBlocking {
+        val paid = StorePurchase("token-1", isPending = false)
+        val waiting = StorePurchase("token-2", isPending = true)
+        val silent = CompletableDeferred<StoreAnswer>()
+        assertEquals(StoreAnswer.Bought(paid), settled(silent, 1.milliseconds) { listOf(paid) })
+        assertEquals(StoreAnswer.Bought(waiting), settled(silent, 1.milliseconds) { listOf(waiting) })
+        assertEquals(StoreAnswer.Failed, settled(silent, 1.milliseconds) { emptyList() })
+        assertEquals(StoreAnswer.Failed, settled(silent, 1.milliseconds) { null })
+        assertEquals(StoreAnswer.Bought(paid), settled(CompletableDeferred(StoreAnswer.Failed), 1.minutes) { listOf(paid) })
+        assertEquals("closed by the person: nothing else is asked", StoreAnswer.Cancelled, settled(CompletableDeferred(StoreAnswer.Cancelled), 1.minutes) { error("asked") })
     }
 
     @Test

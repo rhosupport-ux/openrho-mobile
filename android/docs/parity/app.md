@@ -86,7 +86,8 @@ a lower module were ported there under the same suite name.
 | `VoiceOpenLinkTests.swift` | `VoiceOpenLinkTests.kt` | 3 (the App section) | the Feature tests → `:feature:voice`, the Protocol test → `:server` | p245: targets include `voiceOpenSession`; the delegator location is preset. |
 | `VoiceOpenSessionRaceTests.swift` | `VoiceOpenSessionRaceTests.kt` | 6 (+ `navigationToolNeedsNoExperimentAndPinsBothReplySockets` from `VoiceOpenSessionAcknowledgementTests.swift`) | – | Non-exhaustive as iOS; `runBlocking` with `settleUntil` (the store reduces effect-sent actions only when drained). |
 | `VoiceOpenSessionReviewTests.swift` | `VoiceOpenSessionReviewTests.kt` | 2 (`opensUnderSettingsAndAcknowledgesThePendingRequestDock`, `aPushedSubagentsPendingDockAllowsAcknowledgement`) | subagent moves → `:feature:drawer` | The root's pending request is a permission rather than iOS's decoded question form; both dock the same way. |
-| OpenRho addition | `StorePlansTests.kt` | 11 | – | – The plan section against a fake cloud and store: off, no plan, a web plan, buying, a plan bought meanwhile, cancelled, pending, a paid purchase not handed in yet, another account's, the cloud down, signing out. |
+| OpenRho addition | `StorePlansTests.kt` | 21 | – | – The plan section against a fake cloud and store: off, no plan, a web plan, buying, a plan bought meanwhile or first, cancelled, failed, pending, a paid purchase not handed in or not found yet, a refunded one, another account's, the store or the cloud not answering, taps while busy, signing out. |
+| OpenRho addition | `PlayAnswersTests.kt` | 4 | – | – Google Play's answers as the app reads them, and a sheet that never answers. |
 
 Production changes the ports needed: `ThisDevice.isTablet` read `Resources.getSystem()` without a null
 check, so every “this phone” copy threw under JVM tests (`shared:` fix, no device change);
