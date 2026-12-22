@@ -1,6 +1,5 @@
 package ai.opencode.app
 
-import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.feature.system.LeftToRight
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.SystemAction
@@ -301,7 +300,7 @@ class MainActivity : ComponentActivity() {
             val host = intent.data?.host?.lowercase()
             if (host == "scrawl" || host == "tether") return null
             if (RhobearAccountClient.callback(url) != null) {
-                return if (LaunchFeatures.rhobearSignIn) AppFeature.Action.Account(AccountAction.BrowserReturned(url)) else null
+                return AppFeature.Action.Account(AccountAction.BrowserReturned(url))
             }
             // Continue in OpenCode: the share waiting in Shares/ says where to go.
             if (ShareConversation.isContinueURL(url)) return AppFeature.Action.PendingSharesRequested
