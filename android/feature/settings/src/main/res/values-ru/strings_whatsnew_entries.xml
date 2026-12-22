@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Сессии с вашего сервера — на телефоне. Следите за их работой и отправляйте следующий шаг.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Создавайте пару с сервером по коду или адресу и переключайтесь между серверами из списка сессий.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Отправляйте текст, фото и файлы или диктуйте сообщения вместо набора.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Делитесь контентом из любого приложения прямо в сессию.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Откройте список сессий и продолжите с того места, где остановились</string>
+</resources>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">Nije moguće dodati podijeljene stavke</string>
+    <string name="app_alert_open_session_failed_title">Nije moguće otvoriti sesiju</string>
+    <string name="app_alert_pairing_failed_title">Nije moguće upariti se sa serverom</string>
+    <string name="app_pairing_confirm">Upari</string>
+
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho se prošli put zaustavio</string>
+    <string name="app_crash_message">Ovo je zabilježio tvoj telefon. Podijeli to s nama na support@rhobear.ai i možemo to popraviti. Ništa se ne šalje dok ti ne podijeliš.</string>
+    <string name="app_crash_share">Podijeli izvještaj</string>
+    <string name="app_crash_open">Otvori OpenRho</string>
+    <string name="app_crash_subject">Izvještaj o padu aplikacije OpenRho</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">Serveri</string>
+    <string name="app_servers_back_description">Nazad na %1$s</string>
+    <string name="app_server_fallback_name">server</string>
+    <string name="app_connection_intro_returning">Nastavi tamo gdje si stao ili upari drugi server.</string>
+    <string name="app_connection_enter_manually">Ručno unesi server</string>
+    <string name="app_connection_scan_pairing_code">Skeniraj kod za uparivanje</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">Povezivanje</string>
+    <string name="app_servers_edit_description">Uredi %1$s</string>
+    <string name="app_servers_remove_description">Ukloni %1$s</string>
+    <string name="app_servers_remove_confirm_title">Ukloniti %1$s?</string>
+    <string name="app_servers_remove_confirm_message">Ovim se brišu adresa i lozinka na uređaju %1$s. Sesije na serveru ostaju nepromijenjene.</string>
+    <string name="app_servers_remove_confirm">Ukloni server</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">Faza: %1$s</string>
+    <string name="app_error_server">Server: %1$s</string>
+    <string name="app_error_attempt">Pokušaj: %1$d</string>
+    <string name="app_error_copy_report">Kopiraj izvještaj o grešci</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">Novi server</string>
+    <string name="app_server_form_edit_title">Uredi server</string>
+    <string name="app_server_form_name">Naziv</string>
+    <string name="app_server_form_address">URL servera</string>
+    <string name="app_server_form_password">Lozinka (opcionalno)</string>
+    <string name="app_server_form_hide_password_description">Sakrij lozinku</string>
+    <string name="app_server_form_show_password_description">Prikaži lozinku</string>
+    <string name="app_server_form_connect">Poveži se</string>
+    <string name="app_server_form_save_and_connect">Sačuvaj i poveži se</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">Zaglavlja</string>
+    <string name="app_server_form_header_name">Naziv</string>
+    <string name="app_server_form_header_name_description">Naziv zaglavlja %1$d</string>
+    <string name="app_server_form_header_value">Vrijednost</string>
+    <string name="app_server_form_header_value_description">Vrijednost zaglavlja %1$d</string>
+    <string name="app_server_form_header_remove_description">Ukloni zaglavlje %1$d</string>
+    <string name="app_server_form_header_add">Dodaj zaglavlje</string>
+    <string name="app_server_form_headers_detail">Šalju se uz svaki zahtjev, za posrednički server kao što je Cloudflare Access.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">„%1$s” nije važeći naziv zaglavlja</string>
+    <string name="app_server_form_header_invalid_value">Vrijednost za %1$s ne smije sadržavati novi red</string>
+    <string name="app_server_form_name_placeholder">Opcionalno</string>
+    <string name="app_connection_progress_pairing">Uparivanje</string>
+    <string name="app_connection_progress_connecting">Povezivanje</string>
+    <string name="app_connection_progress_loading_sessions">Učitavanje sesija</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">Upariti se sa %1$s?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho će pokušati %1$s i prebaciti se na prvu adresu koja odgovori.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho će se upariti sa %1$s i prebaciti se na taj server.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho će pokušati %1$s i %2$s i prebaciti se na prvu adresu koja odgovori.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho će pokušati %1$s i %2$s i prebaciti se na prvu adresu koja odgovori.</string>
+    <string name="app_pairing_confirm_replaces">%1$s Sačuvani pristupni podaci za %2$s mogu biti zamijenjeni.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">Uparivanje</string>
+    <string name="app_error_phase_connect">Poveži se</string>
+    <string name="app_error_phase_load_sessions">Učitaj sesije</string>
+    <string name="app_error_candidate_detail">Kandidat %1$d: %2$s</string>
+    <string name="app_error_invalid_address">Nedostupno (nevažeća adresa)</string>
+    <string name="app_error_title_pair">Nije moguće uparivanje</string>
+    <string name="app_error_title_load_sessions">Nije moguće učitati sesije</string>
+    <string name="app_error_title_connect">Nije moguće povezati se sa %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">Povezivanje sa %1$s nije uspjelo</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">serverom</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Naziv</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">Međuspremnik je prazan</string>
+    <string name="app_paste_not_a_pairing_link">To nije link za uparivanje</string>
+    <string name="app_server_no_longer_saved">Ovaj server više nije sačuvan na uređaju %1$s. Ponovo se poveži s njim da otvoriš sesiju.</string>
+    <string name="app_session_no_longer_available">Možda je izbrisana ili server nije dostupan.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">Povezano sa %1$s</string>
+    <string name="app_account_your_servers">Tvoji serveri</string>
+    <string name="app_account_sign_in_rhobear">Prijavi se s RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Prijavi se na RHOBEAR da s bilo kojeg mjesta dođeš do servera na svom računu, bez adrese ili lozinke.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Pošalji mi link za prijavu e-poštom</string>
+    <string name="app_account_email_label">E-pošta</string>
+    <string name="app_account_email_send">Pošalji link</string>
+    <string name="app_account_email_sent">Poslali smo link za prijavu na %1$s. Otvori ga na ovom telefonu.</string>
+    <string name="app_account_signed_in_as">Prijavljen si kao %1$s</string>
+    <string name="app_account_sign_out">Odjavi se</string>
+    <string name="app_account_delete">Izbriši račun</string>
+    <string name="app_account_deleting">Brisanje računa…</string>
+    <string name="app_account_delete_title">Izbrisati tvoj RHOBEAR račun?</string>
+    <string name="app_account_delete_message">Ovo briše cijeli tvoj RHOBEAR račun, ne samo ovu aplikaciju: tvoje sačuvane podatke, API ključeve i svaki server koji iznajmljuješ od nas, sa svime na njemu. Neiskorišteni kredit propada. Ovo se ne može poništiti.</string>
+    <string name="app_account_delete_details">Šta se briše, šta moramo zadržati i kako prvo dobiti kopiju: %1$s</string>
+    <string name="app_account_delete_no_copy">Ne treba mi kopija mojih podataka</string>
+    <string name="app_account_deleted">Tvoj RHOBEAR račun je izbrisan.</string>
+    <string name="app_account_delete_pending">Tvoj račun još nije izbrisan. Prvo zaustavljamo naplatu ili tvoj server. Pokušaj ponovo za nekoliko minuta.</string>
+    <string name="app_account_delete_sign_in_again">Da izbrišeš račun, odjavi se, ponovo se prijavi i izbriši ga u roku od 5 minuta. Tako znamo da si to ti.</string>
+    <string name="app_account_delete_apple_plan">Imaš plan preko App Storea. Prvo ga otkaži tamo, pa izbriši račun.</string>
+    <string name="app_account_delete_failed">Račun nije izbrisan. Pokušaj ponovo ili piši na support@rhobear.ai.</string>
+    <string name="app_account_no_servers">Još nema servera na tvom računu. Otvori OpenRho desktop na svom serveru i prijavi se tamo s istim računom.</string>
+    <string name="app_account_server_online">Na mreži</string>
+    <string name="app_account_server_offline">Van mreže</string>
+    <string name="app_account_no_browser">Na ovom telefonu nema preglednika za prijavu. Instaliraj ili uključi preglednik, pa pokušaj ponovo.</string>
+    <string name="app_account_other_sign_in">Taj link za prijavu je pokrenut na drugom telefonu ili u ranijem pokušaju. Počni ponovo ovdje.</string>
+    <string name="app_account_offline">RHOBEAR nije dostupan. Provjeri vezu i pokušaj ponovo.</string>
+    <string name="app_account_signed_out">Tvoja RHOBEAR prijava je završila. Prijavi se ponovo da vidiš svoje servere.</string>
+    <string name="app_account_expired">Prijava je trajala predugo i istekla je. Pokušaj ponovo.</string>
+    <string name="app_account_failed">Prijava nije završena (%1$s). Pokušaj ponovo.</string>
+    <string name="app_pairing_invalid_code">To nije OpenRho kod za uparivanje. U OpenRho desktop aplikaciji na svom serveru otvori Postavke → Uparivanje, pa skeniraj QR kod ili kopiraj link.</string>
+    <string name="app_pairing_unusable_address">Nije moguće koristiti „%1$s” iz ovog koda za uparivanje jer %2$s.</string>
+    <string name="app_pairing_loopback">Taj server osluškuje samo na adresi localhost, pa mu ovaj %1$s ne može pristupiti. Umjesto toga pokreni uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktop aplikaciji; to radi s bilo koje mreže.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">Server na koji si podijelio sadržaj više nije sačuvan na ovom uređaju. Ponovo se poveži s njim pa ponovi dijeljenje.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">zadnje korišteno</string>
+    <string name="app_server_form_hint_new">Zalijepi link za uparivanje iz Postavke → Uparivanje u OpenRho desktopu, ili koristi adresu i lozinku s kojima radi tvoj OpenRho server.</string>
+    <string name="app_server_form_hint_edit_paired">Promjene se čuvaju kad se ovaj server poveže. Server je uparen, pa je njegova lozinka token sesije; umjesto izmjene lozinke skeniraj novi kod za uparivanje.</string>
+    <string name="app_server_form_hint_edit">Promjene se čuvaju kad se ovaj server poveže.</string>
+</resources>

@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "lane": "ios",
+  "branch": "feat/openrho-ios-foundation",
+  "upstream": {
+    "repo": "https://github.com/anomalyco/opencode-mobile",
+    "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+    "license": "MIT",
+    "license_snapshot": "provenance/opencode-mobile-LICENSE.txt"
+  },
+  "origin_header": "// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.",
+  "records": [
+    {
+      "id": "ios-docs",
+      "kind": "licensed-derivative-change",
+      "commit": "63575d98c5ff485aea0aef22947d2526654d0cf7",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "Adoption inventory: docs/ios/OPENRHO-ADOPTION.md.",
+      "original_files": [
+        "docs/ios/OPENRHO-ADOPTION.md"
+      ]
+    },
+    {
+      "id": "ios-identity",
+      "kind": "licensed-derivative-change",
+      "commit": "1746af500ef9379de171e3dc76828f0e34a66063",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "OpenRho bundle identity: bundle IDs ai.rhobear.openrho.*, URL schemes, app group, keychain groups, display name and deep links.",
+      "modified_upstream_files": [
+        "ios/OpenCode/App/AppView.swift",
+        "ios/OpenCode/App/SceneWindows.swift",
+        "ios/OpenCode/Composer/DictationClient.swift",
+        "ios/OpenCode/Core/AppGroup.swift",
+        "ios/OpenCode/Core/AppLog.swift",
+        "ios/OpenCode/Core/Keychain.swift",
+        "ios/OpenCode/Drawer/HomeNotificationsFeature.swift",
+        "ios/OpenCode/Info.plist",
+        "ios/OpenCode/OpenCode.entitlements",
+        "ios/OpenCode/Server/OpenCodePairingLink.swift",
+        "ios/OpenCode/Settings/Onboarding/ResonanceParts.swift",
+        "ios/OpenCode/Settings/Onboarding/ResonanceView.swift",
+        "ios/OpenCode/Settings/QRCodeCamera.swift",
+        "ios/OpenCode/System/Intents/ControlIntents.swift",
+        "ios/OpenCode/System/Intents/QuickActions.swift",
+        "ios/OpenCode/System/Intents/SessionDirectory.swift",
+        "ios/OpenCode/System/Intents/SystemAction.swift",
+        "ios/OpenCode/System/Notifications/NotificationKeyStore.swift",
+        "ios/OpenCode/System/Share/ShareConversation.swift",
+        "ios/OpenCode/System/Share/ShareCredentials.swift",
+        "ios/OpenCode/Voice/VoiceView.swift",
+        "ios/OpenCodeNotifications/Info.plist",
+        "ios/OpenCodeNotifications/OpenCodeNotifications.entitlements",
+        "ios/OpenCodeShare/Info.plist",
+        "ios/OpenCodeShare/OpenCodeShare.entitlements",
+        "ios/OpenCodeWidgets/Info.plist",
+        "ios/OpenCodeWidgets/OpenCodeWidgets.entitlements",
+        "ios/Project.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Core/OpenRhoIdentity.swift"
+      ]
+    },
+    {
+      "id": "ios-voice-engine",
+      "kind": "licensed-derivative-change",
+      "commit": "ca54be9dcafce86dc7fe0382b766054f68637919",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "rhobear-omni voice engine route: Rho client/catalog/session behind the VoiceCallClient seam, server-driven discovery, entitlement-gated availability, hosted OpenAI Realtime kept working.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Session/SessionFeature+State.swift",
+        "ios/OpenCode/Session/SessionFeature.swift",
+        "ios/OpenCode/Settings/VoiceKeyEditor.swift",
+        "ios/OpenCode/Settings/VoiceSettingsView.swift",
+        "ios/OpenCode/Voice/CallVoice.swift",
+        "ios/OpenCode/Voice/LiveProtocol.swift",
+        "ios/OpenCode/Voice/RealtimeClient.swift",
+        "ios/OpenCode/Voice/RealtimeProtocol.swift",
+        "ios/OpenCode/Voice/ServerVoiceClient.swift",
+        "ios/OpenCode/Voice/VoiceAIConsent.swift",
+        "ios/OpenCode/Voice/VoiceCallHost.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Start.swift",
+        "ios/OpenCode/Voice/VoiceFeature.swift",
+        "ios/OpenCode/Voice/VoiceProvider.swift",
+        "ios/OpenCode/Voice/VoiceProviderViews.swift",
+        "ios/OpenCode/Voice/VoiceRoute.swift",
+        "ios/OpenCode/Voice/VoiceRoutePreferences.swift",
+        "ios/OpenCode/Voice/VoiceTranscript.swift",
+        "ios/OpenCodeTests/VoiceRouteTests.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Settings/RhoVoiceSettingsView.swift",
+        "ios/OpenCode/Voice/Rho/RhoVoiceCatalog.swift",
+        "ios/OpenCode/Voice/Rho/RhoVoiceClient.swift",
+        "ios/OpenCode/Voice/Rho/RhoVoiceSession.swift",
+        "ios/OpenCodeTests/RhoVoiceTests.swift"
+      ]
+    },
+    {
+      "id": "ios-entitlement",
+      "kind": "licensed-derivative-change",
+      "commit": "7748188807bd9f05ad0815151dfbb4ec79a7768b",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "RHOBEAR voice entitlement boundary on the one ledger, honest unavailable states, fake-tested.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Session/SessionFeature+State.swift",
+        "ios/OpenCode/Session/SessionFeature.swift",
+        "ios/OpenCode/Settings/RhoVoiceSettingsView.swift",
+        "ios/OpenCode/Settings/VoiceSettingsView.swift",
+        "ios/OpenCode/Voice/RealtimeClient.swift",
+        "ios/OpenCode/Voice/Rho/RhoVoiceCatalog.swift",
+        "ios/OpenCode/Voice/Rho/RhoVoiceClient.swift",
+        "ios/OpenCode/Voice/VoiceFeature.swift",
+        "ios/OpenCode/Voice/VoiceRoutePreferences.swift",
+        "ios/OpenCodeTests/RhoVoiceTests.swift"
+      ]
+    },
+    {
+      "id": "ios-listen",
+      "kind": "licensed-derivative-change",
+      "commit": "7c9396d343f1d700badea0f8570e60713338d8cb",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "Listen on every assistant row: streaming first playback through a replaceable speech client, cache by message id + revision + voice + settings; transcript wiring and pause hand-offs.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Transcript/TranscriptEntryView.swift",
+        "ios/OpenCode/Transcript/TranscriptListViewController+DataSource.swift",
+        "ios/OpenCode/Transcript/TranscriptListViewController.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Voice/Listen/ListenController.swift",
+        "ios/OpenCode/Voice/Listen/ListenSpeech.swift",
+        "ios/OpenCodeTests/ListenControllerTests.swift"
+      ]
+    },
+    {
+      "id": "ios-settings-reducer",
+      "kind": "licensed-derivative-change",
+      "commit": "d8a25c1de1fefa4208e0cc85a306d7c3787632ea",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "RHOBEAR Omni settings moved behind a reducer; correct-check compliance (do/catch + AppLog, no view side effects).",
+      "modified_upstream_files": [
+        "ios/OpenCode/Settings/RhoVoiceSettingsView.swift",
+        "ios/OpenCode/Voice/Rho/RhoVoiceClient.swift",
+        "ios/OpenCode/Voice/VoiceFeature.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Settings/RhoVoiceSettingsFeature.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Finish.swift"
+      ]
+    },
+    {
+      "id": "ios-theme",
+      "kind": "licensed-derivative-change",
+      "commit": "c8fd9801366d501f8247ad3d3afec0f10671d7a8",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "The OpenRho theme (RHOBEAR house tokens, OKLab pipeline port in scripts/generate-openrho-theme.py) as the default app theme.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Core/Theme/Theme.swift",
+        "ios/OpenCode/Drawer/HomeSettingsFeature.swift",
+        "ios/OpenCode/Settings/AppearanceSettingsView.swift",
+        "ios/OpenCode/Settings/SettingsView.swift",
+        "ios/OpenCodeTests/ThemePaletteTests.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Core/Theme/ThemePalette+OpenRho.swift",
+        "ios/scripts/generate-openrho-theme.py"
+      ]
+    },
+    {
+      "id": "ios-marks",
+      "kind": "licensed-derivative-change",
+      "commit": "49221c4f9aed6dd168c94c5a31f88b354602ad73",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "OpenRho marks: the claw tile (rhobear-design marks/rhobear-claw-key.png) full bleed as the app icon, OpenMono wordmark, Rho (a rho1 orb still) as the launch mark and the first screen's mark (Assets.xcassets/ResonanceOrb.imageset); OpenCode marks replaced.",
+      "modified_upstream_files": [
+        "ios/AppIcon.icon/icon.json",
+        "ios/OpenCode/App/AppView.swift",
+        "ios/OpenCode/Assets.xcassets/LaunchBackground.colorset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/LaunchMark.imageset/launch-mark-dark.png",
+        "ios/OpenCode/Assets.xcassets/LaunchMark.imageset/launch-mark-dark@2x.png",
+        "ios/OpenCode/Assets.xcassets/LaunchMark.imageset/launch-mark-dark@3x.png",
+        "ios/OpenCode/Assets.xcassets/LaunchMark.imageset/launch-mark-light.png",
+        "ios/OpenCode/Assets.xcassets/LaunchMark.imageset/launch-mark-light@2x.png",
+        "ios/OpenCode/Assets.xcassets/LaunchMark.imageset/launch-mark-light@3x.png"
+      ],
+      "original_files": [
+        "ios/AppIcon.icon/Assets/claw.png",
+        "ios/OpenCode/Assets.xcassets/OpenRhoAppMark.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/OpenRhoAppMark.imageset/openrho-app-mark-dark.png",
+        "ios/OpenCode/Assets.xcassets/OpenRhoAppMark.imageset/openrho-app-mark-light.png",
+        "ios/OpenCode/Assets.xcassets/OpenRhoWordmark.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/OpenRhoWordmark.imageset/openrho-wordmark-dark.png",
+        "ios/OpenCode/Assets.xcassets/OpenRhoWordmark.imageset/openrho-wordmark-light.png",
+        "ios/scripts/render-openrho-marks.py"
+      ],
+      "removed_upstream_files": [
+        "ios/AppIcon.icon/Assets/logo.svg",
+        "ios/OpenCode/Assets.xcassets/OpenCodeAppMark.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/OpenCodeAppMark.imageset/opencode-app-mark-light.svg",
+        "ios/OpenCode/Assets.xcassets/OpenCodeAppMark.imageset/opencode-app-mark.svg",
+        "ios/OpenCode/Assets.xcassets/OpenCodeWordmark.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/OpenCodeWordmark.imageset/opencode-wordmark-dark.png",
+        "ios/OpenCode/Assets.xcassets/OpenCodeWordmark.imageset/opencode-wordmark-light.png",
+        "ios/OpenCode/Assets.xcassets/OpenCodeWordmarkSimple.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/OpenCodeWordmarkSimple.imageset/opencode-wordmark-simple-dark.png",
+        "ios/OpenCode/Assets.xcassets/OpenCodeWordmarkSimple.imageset/opencode-wordmark-simple-light.png"
+      ]
+    },
+    {
+      "id": "ios-sounds",
+      "kind": "licensed-derivative-change",
+      "commit": "7c2688ed23bcfc8190226bd7cdf8d71f634f8cfd",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "OpenRho call cues and sound effects: original deterministic synthesis (scripts/render-openrho-sounds.py), three house packs + Silent; Wisp CAFs and renderers removed.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Core/AGENTS.md",
+        "ios/OpenCode/Core/SoundEffectsClient.swift",
+        "ios/OpenCode/Core/SoundEffectsPlayback.swift",
+        "ios/OpenCode/Voice/VoiceCallCues.swift",
+        "ios/OpenCode/Voice/VoiceCallSounds.swift",
+        "ios/OpenCodeTests/VoiceCallCueTests.swift",
+        "ios/docs/experiments.md",
+        "ios/docs/voice.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/Core/Sounds/catchUpDone.wav",
+        "ios/OpenCode/Core/Sounds/error.wav",
+        "ios/OpenCode/Core/Sounds/needsInput.wav",
+        "ios/OpenCode/Core/Sounds/replyDone.wav",
+        "ios/OpenCode/Core/Sounds/send.wav",
+        "ios/OpenCode/Voice/Sounds/call_ember_call_start.wav",
+        "ios/OpenCode/Voice/Sounds/call_ember_connect.wav",
+        "ios/OpenCode/Voice/Sounds/call_ember_connecting_loop.wav",
+        "ios/OpenCode/Voice/Sounds/call_ember_hang_up.wav",
+        "ios/OpenCode/Voice/Sounds/call_ember_tool_look.wav",
+        "ios/OpenCode/Voice/Sounds/call_ember_tool_open.wav",
+        "ios/OpenCode/Voice/Sounds/call_ember_tool_steer.wav",
+        "ios/OpenCode/Voice/Sounds/call_ember_tool_step.wav",
+        "ios/OpenCode/Voice/Sounds/call_midnight_call_start.wav",
+        "ios/OpenCode/Voice/Sounds/call_midnight_connect.wav",
+        "ios/OpenCode/Voice/Sounds/call_midnight_connecting_loop.wav",
+        "ios/OpenCode/Voice/Sounds/call_midnight_hang_up.wav",
+        "ios/OpenCode/Voice/Sounds/call_midnight_tool_look.wav",
+        "ios/OpenCode/Voice/Sounds/call_midnight_tool_open.wav",
+        "ios/OpenCode/Voice/Sounds/call_midnight_tool_steer.wav",
+        "ios/OpenCode/Voice/Sounds/call_midnight_tool_step.wav",
+        "ios/OpenCode/Voice/Sounds/call_tide_call_start.wav",
+        "ios/OpenCode/Voice/Sounds/call_tide_connect.wav",
+        "ios/OpenCode/Voice/Sounds/call_tide_connecting_loop.wav",
+        "ios/OpenCode/Voice/Sounds/call_tide_hang_up.wav",
+        "ios/OpenCode/Voice/Sounds/call_tide_tool_look.wav",
+        "ios/OpenCode/Voice/Sounds/call_tide_tool_open.wav",
+        "ios/OpenCode/Voice/Sounds/call_tide_tool_steer.wav",
+        "ios/OpenCode/Voice/Sounds/call_tide_tool_step.wav",
+        "ios/scripts/render-openrho-sounds.py"
+      ],
+      "removed_upstream_files": [
+        "ios/OpenCode/Core/Sounds/catchUpDone.caf",
+        "ios/OpenCode/Core/Sounds/error.caf",
+        "ios/OpenCode/Core/Sounds/needsInput.caf",
+        "ios/OpenCode/Core/Sounds/replyDone.caf",
+        "ios/OpenCode/Core/Sounds/send.caf",
+        "ios/OpenCode/Voice/Sounds/call_aurora_pulse_call_start.caf",
+        "ios/OpenCode/Voice/Sounds/call_aurora_pulse_connect.caf",
+        "ios/OpenCode/Voice/Sounds/call_aurora_pulse_connecting_loop.caf",
+        "ios/OpenCode/Voice/Sounds/call_aurora_pulse_hang_up.caf",
+        "ios/OpenCode/Voice/Sounds/call_aurora_pulse_tool_look.caf",
+        "ios/OpenCode/Voice/Sounds/call_aurora_pulse_tool_open.caf",
+        "ios/OpenCode/Voice/Sounds/call_aurora_pulse_tool_steer.caf",
+        "ios/OpenCode/Voice/Sounds/call_aurora_pulse_tool_step.caf",
+        "ios/OpenCode/Voice/Sounds/call_breath_ping_call_start.caf",
+        "ios/OpenCode/Voice/Sounds/call_breath_ping_connect.caf",
+        "ios/OpenCode/Voice/Sounds/call_breath_ping_connecting_loop.caf",
+        "ios/OpenCode/Voice/Sounds/call_breath_ping_hang_up.caf",
+        "ios/OpenCode/Voice/Sounds/call_breath_ping_tool_look.caf",
+        "ios/OpenCode/Voice/Sounds/call_breath_ping_tool_open.caf",
+        "ios/OpenCode/Voice/Sounds/call_breath_ping_tool_steer.caf",
+        "ios/OpenCode/Voice/Sounds/call_breath_ping_tool_step.caf",
+        "ios/OpenCode/Voice/Sounds/call_crystal_glass_call_start.caf",
+        "ios/OpenCode/Voice/Sounds/call_crystal_glass_connect.caf",
+        "ios/OpenCode/Voice/Sounds/call_crystal_glass_connecting_loop.caf",
+        "ios/OpenCode/Voice/Sounds/call_crystal_glass_hang_up.caf",
+        "ios/OpenCode/Voice/Sounds/call_crystal_glass_tool_look.caf",
+        "ios/OpenCode/Voice/Sounds/call_crystal_glass_tool_open.caf",
+        "ios/OpenCode/Voice/Sounds/call_crystal_glass_tool_steer.caf",
+        "ios/OpenCode/Voice/Sounds/call_crystal_glass_tool_step.caf",
+        "ios/OpenCode/Voice/Sounds/call_velvet_bell_call_start.caf",
+        "ios/OpenCode/Voice/Sounds/call_velvet_bell_connect.caf",
+        "ios/OpenCode/Voice/Sounds/call_velvet_bell_connecting_loop.caf",
+        "ios/OpenCode/Voice/Sounds/call_velvet_bell_hang_up.caf",
+        "ios/OpenCode/Voice/Sounds/call_velvet_bell_tool_look.caf",
+        "ios/OpenCode/Voice/Sounds/call_velvet_bell_tool_open.caf",
+        "ios/OpenCode/Voice/Sounds/call_velvet_bell_tool_steer.caf",
+        "ios/OpenCode/Voice/Sounds/call_velvet_bell_tool_step.caf",
+        "ios/OpenCode/Voice/Sounds/call_warm_analog_call_start.caf",
+        "ios/OpenCode/Voice/Sounds/call_warm_analog_connect.caf",
+        "ios/OpenCode/Voice/Sounds/call_warm_analog_connecting_loop.caf",
+        "ios/OpenCode/Voice/Sounds/call_warm_analog_hang_up.caf",
+        "ios/OpenCode/Voice/Sounds/call_warm_analog_tool_look.caf",
+        "ios/OpenCode/Voice/Sounds/call_warm_analog_tool_open.caf",
+        "ios/OpenCode/Voice/Sounds/call_warm_analog_tool_steer.caf",
+        "ios/OpenCode/Voice/Sounds/call_warm_analog_tool_step.caf",
+        "ios/scripts/render-sound-effects.mjs",
+        "ios/scripts/wisp-call-sounds/main.rs",
+        "ios/scripts/wisp-call-sounds/render.sh"
+      ]
+    },
+    {
+      "id": "ios-orb",
+      "kind": "licensed-derivative-change",
+      "commit": "4a005aa0fd031a6aba2a38f9de3a67939c8f2d79",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "The Rho orb replaces Wisp's orb: original glass sphere + waveform ring + phase signals; Wisp orb sim/personality/parts/tunables/shader removed.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Voice/AGENTS.md",
+        "ios/OpenCode/Voice/FloatingCall.swift",
+        "ios/docs/voice.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/Voice/RhoOrb.metal",
+        "ios/OpenCode/Voice/RhoOrbSim.swift",
+        "ios/OpenCode/Voice/RhoOrbTunables.swift",
+        "ios/OpenCode/Voice/RhoOrbView.swift",
+        "ios/OpenCodeTests/RhoOrbTests.swift"
+      ],
+      "removed_upstream_files": [
+        "ios/OpenCode/Voice/LivingOrbView.swift",
+        "ios/OpenCode/Voice/WispOrb.metal",
+        "ios/OpenCode/Voice/WispOrbParts.swift",
+        "ios/OpenCode/Voice/WispOrbPersonality.swift",
+        "ios/OpenCode/Voice/WispOrbSim.swift",
+        "ios/OpenCode/Voice/WispOrbTunables.swift",
+        "ios/OpenCodeTests/WispOrbTests.swift"
+      ]
+    }
+  ],
+  "excluded_upstream_assets": [
+    {
+      "path": "ios/AppIcon.icon/Assets/logo.svg",
+      "reason": "Upstream OpenCode logo (trade dress); replaced by the original claw mark (scripts/render-openrho-marks.py)."
+    },
+    {
+      "path": "ios/OpenCode/Assets.xcassets/OpenCodeAppMark.imageset",
+      "reason": "Upstream app-mark SVGs (trade dress); replaced by the claw app mark."
+    },
+    {
+      "path": "ios/OpenCode/Assets.xcassets/OpenCodeWordmark.imageset (opencode-wordmark-*.png)",
+      "reason": "Upstream wordmark (trade dress); replaced by an original OpenRho wordmark set in OpenMono (OFL)."
+    },
+    {
+      "path": "ios/OpenCode/Assets.xcassets/OpenCodeWordmarkSimple.imageset (opencode-wordmark-simple-*.png)",
+      "reason": "Upstream wordmark (trade dress); replaced."
+    },
+    {
+      "path": "ios/OpenCode/Voice/Sounds/call_*.caf (40 files)",
+      "reason": "Wisp call-cue audio (wisp b55d486), exact license unverified; replaced by original WAV synthesis (scripts/render-openrho-sounds.py)."
+    },
+    {
+      "path": "ios/OpenCode/Core/Sounds/*.caf (5 files)",
+      "reason": "Wisp-derived sound effects, exact license unverified; replaced by original WAV synthesis."
+    },
+    {
+      "path": "ios/scripts/render-sound-effects.mjs",
+      "reason": "The Wisp-derived sound renderer; removed with its outputs."
+    },
+    {
+      "path": "ios/scripts/wisp-call-sounds/",
+      "reason": "The Wisp call-cue renderer (Rust); removed with its outputs."
+    },
+    {
+      "path": "ios/OpenCode/Voice/WispOrb.metal, WispOrbParts.swift, WispOrbPersonality.swift, WispOrbSim.swift, WispOrbTunables.swift, LivingOrbView.swift, OpenCodeTests/WispOrbTests.swift",
+      "reason": "The Wisp orb port (wisp-orb b55d486); replaced by the original Rho orb (RhoOrb.metal, RhoOrbSim.swift, RhoOrbTunables.swift, RhoOrbView.swift, RhoOrbTests.swift)."
+    }
+  ],
+  "notes": [
+    "Every Swift source file modified from the upstream baseline carries the origin header above; new files are OpenRho-original unless their record says otherwise.",
+    "RhoOrbView.swift's scripted-voice helper (RhoOrbVoiceSignal) is carried over from upstream's LivingOrbVoiceSignal unchanged except the name.",
+    "No upstream source was paraphrase-laundered: modifications are direct licensed edits, recorded per commit."
+  ]
+}

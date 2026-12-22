@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">Ekki tókst að bæta við deildu efni</string>
+    <string name="app_alert_open_session_failed_title">Ekki tókst að opna setu</string>
+    <string name="app_alert_pairing_failed_title">Ekki tókst að para við netþjón</string>
+    <string name="app_pairing_confirm">Para</string>
+
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho stöðvaðist síðast</string>
+    <string name="app_crash_message">Þetta skráði síminn þinn. Deildu því með okkur á support@rhobear.ai svo við getum lagað það. Ekkert er sent nema þú deilir því.</string>
+    <string name="app_crash_share">Deila skýrslu</string>
+    <string name="app_crash_open">Opna OpenRho</string>
+    <string name="app_crash_subject">Hrunskýrsla OpenRho</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">Netþjónar</string>
+    <string name="app_servers_back_description">Til baka í %1$s</string>
+    <string name="app_server_fallback_name">netþjónn</string>
+    <string name="app_connection_intro_returning">Haltu áfram þar sem frá var horfið eða paraðu annan netþjón.</string>
+    <string name="app_connection_enter_manually">Slá inn netþjón handvirkt</string>
+    <string name="app_connection_scan_pairing_code">Skanna pörunarkóða</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">Tengist</string>
+    <string name="app_servers_edit_description">Breyta %1$s</string>
+    <string name="app_servers_remove_description">Fjarlægja %1$s</string>
+    <string name="app_servers_remove_confirm_title">Fjarlægja %1$s?</string>
+    <string name="app_servers_remove_confirm_message">Þetta eyðir vistuðu vistfangi og lykilorði á þessu tæki: %1$s. Fundir á netþjóninum haldast óbreyttir.</string>
+    <string name="app_servers_remove_confirm">Fjarlægja netþjón</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">Skref: %1$s</string>
+    <string name="app_error_server">Netþjónn: %1$s</string>
+    <string name="app_error_attempt">Tilraun: %1$d</string>
+    <string name="app_error_copy_report">Afrita villuskýrslu</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">Nýr netþjónn</string>
+    <string name="app_server_form_edit_title">Breyta miðlara</string>
+    <string name="app_server_form_name">Nafn</string>
+    <string name="app_server_form_address">Heimilisfang netþjóns</string>
+    <string name="app_server_form_password">Lykilorð (valfrjálst)</string>
+    <string name="app_server_form_hide_password_description">Fela lykilorð</string>
+    <string name="app_server_form_show_password_description">Sýna lykilorð</string>
+    <string name="app_server_form_connect">Tengdu</string>
+    <string name="app_server_form_save_and_connect">Vista og tengjast</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">Hausar</string>
+    <string name="app_server_form_header_name">Nafn</string>
+    <string name="app_server_form_header_name_description">Nafn hauss %1$d</string>
+    <string name="app_server_form_header_value">Gildi</string>
+    <string name="app_server_form_header_value_description">Gildi hauss %1$d</string>
+    <string name="app_server_form_header_remove_description">Fjarlægja haus %1$d</string>
+    <string name="app_server_form_header_add">Bæta við haus</string>
+    <string name="app_server_form_headers_detail">Sendir með hverri beiðni, fyrir milliþjón á borð við Cloudflare Access sem er fyrir framan netþjóninn.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">„%1$s“ er ekki gilt heiti á haus</string>
+    <string name="app_server_form_header_invalid_value">Gildið fyrir %1$s má ekki innihalda línuskil</string>
+    <string name="app_server_form_name_placeholder">Valfrjálst</string>
+    <string name="app_connection_progress_pairing">Parar</string>
+    <string name="app_connection_progress_connecting">Tengist</string>
+    <string name="app_connection_progress_loading_sessions">Hleður fundum</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">Para við %1$s?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho prófar %1$s og skiptir yfir á fyrsta vistfangið sem svarar.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho parast við %1$s og skiptir yfir á það.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho prófar %1$s og %2$s og skiptir yfir á það fyrsta sem svarar.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho prófar %1$s og %2$s og skiptir yfir á það fyrsta sem svarar.</string>
+    <string name="app_pairing_confirm_replaces">%1$s Vistuðum innskráningarupplýsingum fyrir %2$s gæti verið skipt út.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">Pörun</string>
+    <string name="app_error_phase_connect">Tengdu</string>
+    <string name="app_error_phase_load_sessions">Hlaða fundum</string>
+    <string name="app_error_candidate_detail">Valkostur %1$d: %2$s</string>
+    <string name="app_error_invalid_address">Ekki tiltækt (ógilt vistfang)</string>
+    <string name="app_error_title_pair">Ekki tókst að para</string>
+    <string name="app_error_title_load_sessions">Ekki tókst að hlaða fundum</string>
+    <string name="app_error_title_connect">Ekki tókst að tengjast %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">Ekki tókst að tengjast %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">netþjóni</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Nafn</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">Klemmuspjaldið er tómt</string>
+    <string name="app_paste_not_a_pairing_link">Þetta er ekki pörunartengill</string>
+    <string name="app_server_no_longer_saved">Þessi netþjónn er ekki lengur vistaður á þessu tæki (%1$s). Tengstu honum aftur til að opna setuna.</string>
+    <string name="app_session_no_longer_available">Henni kann að hafa verið eytt eða netþjónninn er ekki tiltækur.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">Tengt við %1$s</string>
+    <string name="app_account_your_servers">Netþjónarnir þínir</string>
+    <string name="app_account_sign_in_rhobear">Skrá inn með RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Skráðu þig inn í RHOBEAR til að fá aðgang að netþjónum reikningsins þíns hvar sem þú ert, án heimilisfangs eða lykilorðs.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Sendu mér innskráningartengil í staðinn</string>
+    <string name="app_account_email_label">Netfang</string>
+    <string name="app_account_email_send">Senda tengilinn</string>
+    <string name="app_account_email_sent">Við sendum innskráningartengil á %1$s. Opnaðu hann á þessum síma.</string>
+    <string name="app_account_signed_in_as">Skráð inn sem %1$s</string>
+    <string name="app_account_sign_out">Skrá út</string>
+    <string name="app_account_delete">Eyða reikningi</string>
+    <string name="app_account_deleting">Verið er að eyða reikningnum þínum…</string>
+    <string name="app_account_delete_title">Eyða RHOBEAR-reikningnum þínum?</string>
+    <string name="app_account_delete_message">Þetta eyðir öllum RHOBEAR-reikningnum þínum, ekki bara þessu forriti: vistuðum gögnum, API-lyklum og öllum netþjónum sem þú leigir af okkur, með öllu sem á þeim er. Ónotuð inneign tapast. Ekki er hægt að afturkalla þetta.</string>
+    <string name="app_account_delete_details">Hverju er eytt, hvað við verðum að geyma og hvernig þú færð afrit fyrst: %1$s</string>
+    <string name="app_account_delete_no_copy">Ég þarf ekki afrit af gögnunum mínum</string>
+    <string name="app_account_deleted">RHOBEAR-reikningnum þínum hefur verið eytt.</string>
+    <string name="app_account_delete_pending">Reikningnum þínum hefur ekki verið eytt enn. Við stöðvum fyrst greiðslurnar eða netþjóninn þinn. Reyndu aftur eftir nokkrar mínútur.</string>
+    <string name="app_account_delete_sign_in_again">Til að eyða reikningnum skaltu skrá þig út, skrá þig aftur inn og eyða honum innan 5 mínútna. Þannig vitum við að þetta ert þú.</string>
+    <string name="app_account_delete_apple_plan">Þú ert með áskrift í gegnum App Store. Segðu henni upp þar fyrst og eyddu svo reikningnum.</string>
+    <string name="app_account_delete_failed">Ekki tókst að eyða reikningnum þínum. Reyndu aftur eða skrifaðu til support@rhobear.ai.</string>
+    <string name="app_account_no_servers">Engir netþjónar á reikningnum þínum ennþá. Opnaðu OpenRho-tölvuforritið á netþjóninum þínum og skráðu þig inn þar með sama reikningi.</string>
+    <string name="app_account_server_online">Tengdur</string>
+    <string name="app_account_server_offline">Ótengdur</string>
+    <string name="app_account_no_browser">Það er enginn vafri á þessum síma til að skrá sig inn með. Settu upp eða kveiktu á vafra og reyndu aftur.</string>
+    <string name="app_account_other_sign_in">Þessi innskráningartengill var hafinn á öðrum síma eða í fyrri tilraun. Byrjaðu aftur hér.</string>
+    <string name="app_account_offline">Ekki næst í RHOBEAR. Athugaðu tenginguna og reyndu aftur.</string>
+    <string name="app_account_signed_out">RHOBEAR-innskráningin þín lauk. Skráðu þig aftur inn til að sjá netþjónana þína.</string>
+    <string name="app_account_expired">Innskráningin tók of langan tíma og rann út. Reyndu aftur.</string>
+    <string name="app_account_failed">Innskráningin kláraðist ekki (%1$s). Reyndu aftur.</string>
+    <string name="app_pairing_invalid_code">Þetta er ekki OpenRho-pörunarkóði. Opnaðu Stillingar → Parar í OpenRho-tölvuforritinu á netþjóninum þínum og skannaðu síðan QR-kóðann eða afritaðu tengilinn.</string>
+    <string name="app_pairing_unusable_address">Ekki tókst að nota „%1$s“ úr þessum pörunarkóða: það %2$s.</string>
+    <string name="app_pairing_loopback">Netþjónninn hlustar aðeins á localhost, svo þessi %1$s nær ekki sambandi við hann. Opnaðu í staðinn Stillingar → Parar í OpenRho-tölvuforritinu og paraðu þaðan; það virkar á hvaða neti sem er.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">Netþjónninn sem þú deildir með er ekki lengur vistaður á þessu tæki. Tengstu honum aftur og deildu svo aftur.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">síðast notað</string>
+    <string name="app_server_form_hint_new">Límaðu pörunartengilinn úr Stillingar → Parar í OpenRho-tölvuforritinu, eða notaðu heimilisfangið og lykilorðið sem OpenRho-netþjónninn þinn keyrir með.</string>
+    <string name="app_server_form_hint_edit_paired">Breytingar vistast þegar tenging næst við þennan netþjón. Hann var paraður, svo lykilorðið er setutóki. Skannaðu nýjan pörunarkóða í stað þess að breyta því.</string>
+    <string name="app_server_form_hint_edit">Breytingar vistast þegar tenging næst við þennan netþjón.</string>
+</resources>

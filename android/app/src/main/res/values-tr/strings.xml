@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">Paylaşılan öğeler eklenemedi</string>
+    <string name="app_alert_open_session_failed_title">Oturum açılamadı</string>
+    <string name="app_alert_pairing_failed_title">Sunucuyla eşleştirilemedi</string>
+    <string name="app_pairing_confirm">Eşleştir</string>
+
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho geçen sefer durdu</string>
+    <string name="app_crash_message">Telefonunuzun kaydettiği bilgi bu. support@rhobear.ai adresinden bizimle paylaşın, sorunu düzeltebilelim. Siz paylaşmadıkça hiçbir şey gönderilmez.</string>
+    <string name="app_crash_share">Raporu paylaş</string>
+    <string name="app_crash_open">OpenRho’yu aç</string>
+    <string name="app_crash_subject">OpenRho çökme raporu</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">Sunucular</string>
+    <string name="app_servers_back_description">%1$s ekranına dön</string>
+    <string name="app_server_fallback_name">sunucu</string>
+    <string name="app_connection_intro_returning">Kaldığınız yerden devam edin veya başka bir sunucuyu eşleştirin.</string>
+    <string name="app_connection_enter_manually">Elle sunucu ekle</string>
+    <string name="app_connection_scan_pairing_code">Eşleştirme kodunu tara</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">Bağlanılıyor</string>
+    <string name="app_servers_edit_description">%1$s sunucusunu düzenle</string>
+    <string name="app_servers_remove_description">%1$s sunucusunu kaldır</string>
+    <string name="app_servers_remove_confirm_title">%1$s kaldırılsın mı?</string>
+    <string name="app_servers_remove_confirm_message">Bu %1$s üzerinde kayıtlı adres ve parola silinir. Sunucudaki oturumlar etkilenmez.</string>
+    <string name="app_servers_remove_confirm">Sunucuyu kaldır</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">Aşama: %1$s</string>
+    <string name="app_error_server">Sunucu: %1$s</string>
+    <string name="app_error_attempt">Deneme: %1$d</string>
+    <string name="app_error_copy_report">Hata raporunu kopyala</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">Yeni sunucu</string>
+    <string name="app_server_form_edit_title">Sunucuyu düzenle</string>
+    <string name="app_server_form_name">Ad</string>
+    <string name="app_server_form_address">Sunucu URL\'si</string>
+    <string name="app_server_form_password">Parola (isteğe bağlı)</string>
+    <string name="app_server_form_hide_password_description">Parolayı gizle</string>
+    <string name="app_server_form_show_password_description">Parolayı göster</string>
+    <string name="app_server_form_connect">Bağlan</string>
+    <string name="app_server_form_save_and_connect">Kaydet ve bağlan</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">Başlıklar</string>
+    <string name="app_server_form_header_name">Ad</string>
+    <string name="app_server_form_header_name_description">%1$d. başlığın adı</string>
+    <string name="app_server_form_header_value">Değer</string>
+    <string name="app_server_form_header_value_description">%1$d. başlığın değeri</string>
+    <string name="app_server_form_header_remove_description">%1$d. başlığı kaldır</string>
+    <string name="app_server_form_header_add">Başlık ekle</string>
+    <string name="app_server_form_headers_detail">Cloudflare Access gibi sunucunun önündeki bir proxy için her istekte gönderilir.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">“%1$s” geçerli bir başlık adı değil</string>
+    <string name="app_server_form_header_invalid_value">%1$s değeri satır sonu içeremez</string>
+    <string name="app_server_form_name_placeholder">İsteğe bağlı</string>
+    <string name="app_connection_progress_pairing">Eşleştiriliyor</string>
+    <string name="app_connection_progress_connecting">Bağlanılıyor</string>
+    <string name="app_connection_progress_loading_sessions">Oturumlar yükleniyor</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">%1$s ile eşleştirilsin mi?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho, %1$s adresini deneyecek ve ilk yanıt veren adrese geçecek.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho, %1$s ile eşleştirilecek ve ona geçecek.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho, %1$s ve %2$s adreslerini deneyecek ve ilk yanıt verene geçecek.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho, %1$s ve %2$s adreslerini deneyecek ve ilk yanıt verene geçecek.</string>
+    <string name="app_pairing_confirm_replaces">%1$s %2$s için kayıtlı kimlik bilgileri değiştirilebilir.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">Eşleştirme</string>
+    <string name="app_error_phase_connect">Bağlan</string>
+    <string name="app_error_phase_load_sessions">Oturumları yükle</string>
+    <string name="app_error_candidate_detail">Aday %1$d: %2$s</string>
+    <string name="app_error_invalid_address">Mevcut değil (geçersiz adres)</string>
+    <string name="app_error_title_pair">Eşleştirilemedi</string>
+    <string name="app_error_title_load_sessions">Oturumlar yüklenemedi</string>
+    <string name="app_error_title_connect">%1$s ile bağlantı kurulamadı</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s ile bağlantı kurulamadı</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">Sunucu</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Ad</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">Panonuz boş</string>
+    <string name="app_paste_not_a_pairing_link">Bu bir eşleştirme bağlantısı değil</string>
+    <string name="app_server_no_longer_saved">Bu sunucu artık bu %1$s üzerinde kayıtlı değil. Oturumu açmak için sunucuya yeniden bağlanın.</string>
+    <string name="app_session_no_longer_available">Silinmiş olabilir veya sunucuya erişilemiyor olabilir.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">%1$s ile bağlantı kuruldu</string>
+    <string name="app_account_your_servers">Sunucularınız</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR ile oturum aç</string>
+    <string name="app_account_sign_in_hint">Hesabınızdaki sunuculara her yerden erişmek için RHOBEAR\'da oturum açın; adres ya da parola gerekmez.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Bunun yerine oturum açma bağlantısını e-postayla gönder</string>
+    <string name="app_account_email_label">E-posta</string>
+    <string name="app_account_email_send">Bağlantıyı gönder</string>
+    <string name="app_account_email_sent">Oturum açma bağlantısını %1$s adresine gönderdik. Bu telefonda açın.</string>
+    <string name="app_account_signed_in_as">%1$s olarak oturum açıldı</string>
+    <string name="app_account_sign_out">Oturumu kapat</string>
+    <string name="app_account_delete">Hesabı sil</string>
+    <string name="app_account_deleting">Hesabınız siliniyor…</string>
+    <string name="app_account_delete_title">RHOBEAR hesabınız silinsin mi?</string>
+    <string name="app_account_delete_message">Bu işlem yalnızca bu uygulamayı değil, RHOBEAR hesabınızın tamamını siler: kayıtlı verileriniz, API anahtarlarınız ve bizden kiraladığınız tüm sunucular, içindeki her şeyle birlikte. Kullanılmayan kredi kaybolur. Bu geri alınamaz.</string>
+    <string name="app_account_delete_details">Nelerin silindiği, neleri saklamamız gerektiği ve önce nasıl kopya alınacağı: %1$s</string>
+    <string name="app_account_delete_no_copy">Verilerimin bir kopyasına ihtiyacım yok</string>
+    <string name="app_account_deleted">RHOBEAR hesabınız silindi.</string>
+    <string name="app_account_delete_pending">Hesabınız henüz silinmedi. Önce faturalandırmanızı veya sunucunuzu durduruyoruz. Birkaç dakika sonra tekrar deneyin.</string>
+    <string name="app_account_delete_sign_in_again">Hesabınızı silmek için oturumu kapatın, yeniden oturum açın ve 5 dakika içinde silin. Bu, siz olduğunuzdan emin olmamızı sağlar.</string>
+    <string name="app_account_delete_apple_plan">App Store üzerinden bir planınız var. Önce oradan iptal edin, sonra hesabınızı silin.</string>
+    <string name="app_account_delete_failed">Hesabınız silinemedi. Tekrar deneyin veya support@rhobear.ai adresine yazın.</string>
+    <string name="app_account_no_servers">Hesabınızda henüz sunucu yok. Sunucunuzda OpenRho masaüstünü açın ve orada aynı hesapla oturum açın.</string>
+    <string name="app_account_server_online">Çevrimiçi</string>
+    <string name="app_account_server_offline">Çevrimdışı</string>
+    <string name="app_account_no_browser">Bu telefonda oturum açmak için tarayıcı yok. Tarayıcı yükleyin ya da etkinleştirin, sonra tekrar deneyin.</string>
+    <string name="app_account_other_sign_in">Bu oturum açma bağlantısı başka bir telefonda ya da önceki bir denemede başlatıldı. Buradan yeniden başlayın.</string>
+    <string name="app_account_offline">RHOBEAR\'a ulaşılamıyor. Bağlantınızı kontrol edin ve tekrar deneyin.</string>
+    <string name="app_account_signed_out">RHOBEAR oturumunuz sona erdi. Sunucularınızı görmek için yeniden oturum açın.</string>
+    <string name="app_account_expired">Oturum açma çok uzun sürdü ve süresi doldu. Tekrar deneyin.</string>
+    <string name="app_account_failed">Oturum açma tamamlanamadı (%1$s). Tekrar deneyin.</string>
+    <string name="app_pairing_invalid_code">Bu bir OpenRho eşleştirme kodu değil. Sunucunuzdaki OpenRho masaüstünde Ayarlar → Eşleştirme bölümünü açın, sonra QR kodunu tarayın veya bağlantısını kopyalayın.</string>
+    <string name="app_pairing_unusable_address">Bu eşleştirme kodundaki “%1$s” kullanılamadı: %2$s.</string>
+    <string name="app_pairing_loopback">Bu sunucu yalnızca localhost\'ta dinliyor, bu yüzden bu %1$s ona erişemiyor. Bunun yerine OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden eşleştirin; bu yöntem her ağda çalışır.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">Paylaşım yaptığınız sunucu artık bu cihazda kayıtlı değil. Sunucuya yeniden bağlanıp tekrar paylaşın.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">son kullanılan</string>
+    <string name="app_server_form_hint_new">OpenRho masaüstünde Ayarlar → Eşleştiriliyor bölümündeki eşleştirme bağlantısını yapıştırın ya da OpenRho sunucunuzun çalıştığı adres ve parolayı kullanın.</string>
+    <string name="app_server_form_hint_edit_paired">Değişiklikler bu sunucuya bağlanınca kaydedilir. Bu sunucu eşleştirildiği için parolası bir oturum belirtecidir; değiştirmek yerine yeni bir eşleştirme kodu tarayın.</string>
+    <string name="app_server_form_hint_edit">Değişiklikler bu sunucuya bağlanınca kaydedilir.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+    Modified: launcher ground moved to the RHOBEAR house night ground; the iOS
+    AppIcon fill is gone with the upstream mark. See provenance/android.json.
+-->
+<resources>
+    <!-- RHOBEAR house night ground (rb-ground, rhobear-design tokens.css). -->
+    <color name="ic_launcher_background">#10192E</color>
+    <color name="launch_background">#FFFFFF</color>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">သင့်ဆာဗာရှိ စက်ရှင်များကို သင့်ဖုန်းပေါ်တွင် ကြည့်ရှုနိုင်ပါသည်။ အလုပ်လုပ်နေတာကို ဖတ်ကြည့်ပြီး နောက်အဆင့်ကို ပို့နိုင်ပါသည်။</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">ဆာဗာတစ်ခုကို ကုဒ် သို့မဟုတ် ဆာဗာလိပ်စာဖြင့် တွဲချိတ်နိုင်ပြီး စက်ရှင်စာရင်းမှ ဆာဗာများအကြား ပြောင်းနိုင်ပါသည်။</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">စာသား၊ ဓာတ်ပုံများနှင့် ဖိုင်များကို ပို့နိုင်ပြီး ရိုက်စရာမလိုဘဲ အသံဖြင့် ပြောနိုင်ပါသည်။</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">မည်သည့်အက်ပ်မှမဆို စက်ရှင်ထဲသို့ တိုက်ရိုက် မျှဝေနိုင်ပါသည်။</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">စက်ရှင်စာရင်းကို ဖွင့်ပြီး ရပ်ခဲ့သည့်နေရာမှ ဆက်လုပ်ပါ</string>
+</resources>

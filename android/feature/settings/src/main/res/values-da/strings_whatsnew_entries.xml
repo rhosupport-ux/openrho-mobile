@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sessionerne på din server – på din telefon. Følg med, mens de arbejder, og send næste trin.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Par en server med en kode eller dens adresse, og skift mellem servere fra sessionslisten.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Send tekst, fotos og filer, eller diktér i stedet for at skrive.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Del fra enhver app direkte til en session.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Åbn sessionslisten, og fortsæt, hvor du slap</string>
+</resources>
