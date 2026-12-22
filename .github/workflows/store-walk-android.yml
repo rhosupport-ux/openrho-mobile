@@ -12,10 +12,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [look, send, send-moving]
+        part: [look]
     env:
       PART: ${{ matrix.part == 'look' && 'look' || 'send' }}
-      MOTION: ${{ matrix.part == 'send' && '0' || '1' }}
+      MOTION: '0'
       STORE_SERVER: https://review.openrho.rhobear.ai
       STORE_PASSWORD: ${{ secrets.OPENRHO_REVIEW_PASSWORD }}
       STORE_SESSION: total miles

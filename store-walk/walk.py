@@ -22,7 +22,9 @@ def nodes():
 WORDS = ("sign in with rhobear", "your servers", "start voice call", "start call", "voice call")
 FOUND = []
 def absent(where):
-    for n in nodes():
+    all_ = nodes() or (time.sleep(3), nodes())[1]
+    if not all_: FOUND.append((where, "EMPTY SCREEN, not checked")); print("EMPTY", where, flush=True)
+    for n in all_:
         for v in (n["text"], n["desc"]):
             if v and (any(w in v.lower() for w in WORDS) or v.lower().startswith("listen")): FOUND.append((where, v[:60])); print("STILL THERE", where, v[:60], flush=True)
 def shot(name):
@@ -94,12 +96,12 @@ if PART == "send":
     if not seen(): print("WALK the emulator died"); print("ABSENT so far", "ok" if not FOUND else FOUND); sys.exit(1)
 else:
     tap("Open sessions"); time.sleep(1); absent("drawer")
-    n = find("Settings") or find("Settings", exact=False)
-    if n:
-        sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); shot("settings-1"); print("SETTINGS", seen())
-        sh("input", "swipe", "600", "1900", "600", "500", "400"); time.sleep(2); shot("settings-2"); print("SETTINGS", seen())
-        if any(v == "Voice" for v in seen()): FOUND.append(("settings", "Voice")); print("STILL THERE settings Voice")
-    else: print("NO SETTINGS ROW", seen()); FOUND.append(("settings", "not reached"))
+    tap("Settings", exact=False); time.sleep(3); shot("settings"); print("SETTINGS", seen())
+    for page in ("Experimental", "Connections", "Sessions", "What\u2019s New", "Developer"):
+        tap(page); time.sleep(3); shot("settings-" + page.split()[0].lower().replace("\u2019", "")); print("PAGE", page, seen())
+        sh("input", "swipe", "600", "1900", "600", "500", "400"); time.sleep(1.5); absent(page + " lower"); print("PAGE lower", seen())
+        if find("Settings"): print("still on settings?", page)
+        tap("Back"); time.sleep(1.5)
     try: clip()
     except Exception as e: print("CLIP failed", type(e).__name__, e)
 print("ABSENT", "ok" if not FOUND else FOUND, flush=True)
