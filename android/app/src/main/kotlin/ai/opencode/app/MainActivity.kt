@@ -67,6 +67,7 @@ class MainActivity : ComponentActivity() {
         localNetworkRequest = null
     }
     private var removeRequesters: List<() -> Unit> = emptyList()
+    private var showsCrashReport = false
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
@@ -104,6 +105,15 @@ class MainActivity : ComponentActivity() {
             Process.killProcess(Process.myPid())
             return
         }
+        // The last run crashed: its report first, before any of the app's own code.
+        CrashReports.pending(this)?.let { report ->
+            super.onCreate(null)
+            showsCrashReport = true
+            startActivity(CrashReportActivity.intent(this, report))
+            finish()
+            return
+        }
+        (application as OpenCodeApplication).startUp()
         // Debug lab hooks run before anything reads the store.
         if (savedInstanceState == null) LabLaunch.apply(intent)
         // The transcript cache decodes off the main thread; the store's first read takes it.
@@ -252,7 +262,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
-        if (isFinishing) root.activityFinished()
+        if (isFinishing && !showsCrashReport) root.activityFinished()
         super.onDestroy()
     }
 

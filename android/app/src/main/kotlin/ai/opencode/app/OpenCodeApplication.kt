@@ -55,11 +55,14 @@ class OpenCodeApplication : Application(), Configuration.Provider {
             .build()
 
     private var started = false
+    private var watchesCrashes = false
 
     override fun onCreate() {
         super.onCreate()
         // A WebView renderer can run this class in its isolated process, which has no storage.
         if (Process.isIsolated()) return
+        // The crash report's own process runs none of the app.
+        if (getProcessName().endsWith(CrashReportActivity.PROCESS_SUFFIX)) return
         if (UserManagerCompat.isUserUnlocked(this)) {
             startUp()
             return
@@ -92,8 +95,12 @@ class OpenCodeApplication : Application(), Configuration.Provider {
     }
 
     @OptIn(ExperimentalFoundationApi::class)
-    private fun startUp() {
+    internal fun startUp() {
         if (started) return
+        if (!watchesCrashes) CrashReports.install(this)
+        watchesCrashes = true
+        // Start-up crashed last time: MainActivity shows that report, then starts up once it's been seen.
+        if (CrashReports.crashedInStartUp(this)) return
         started = true
         // Compose Foundation 1.12.1 crashes on mouse presses after the last of multiple selectable texts.
         ComposeFoundationFlags.isMouseSelectionBetweenTextEnabled = false
@@ -146,5 +153,6 @@ class OpenCodeApplication : Application(), Configuration.Provider {
                 if (phase == AppPhase.Background) launch(Dispatchers.IO) { voiceCallLog.persistOpenCalls() }
             }
         }
+        CrashReports.startUpFinished()
     }
 }

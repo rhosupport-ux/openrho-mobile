@@ -63,6 +63,13 @@
             </intent-filter>
         </activity>
 
+        <!-- The last crash's report, in its own process so it opens when the app itself can't (CrashReports). -->
+        <activity
+            android:name=".CrashReportActivity"
+            android:exported="false"
+            android:process=":crash"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight" />
+
         <!-- WorkManager starts on demand with OpenCodeApplication's configuration. -->
         <provider
             android:name="androidx.startup.InitializationProvider"
