@@ -236,8 +236,13 @@ class AccountSignInTests {
     /** The cloud says which store still renews the plan, so the person is sent to the right one, plans on sale here or not. */
     @Test
     fun aStorePlanIsCancelledWhereItIsBilledFirst() {
-        for ((channel, message) in listOf("google" to R.string.app_plans_delete_first, "apple" to R.string.app_account_delete_apple_plan)) {
-            deleting(409, """{"error":"store_plan_still_renewing"}""", status = """{"active":true,"channel":"$channel"}""") { state, _, text ->
+        for ((channel, message) in listOf(
+            "google" to R.string.app_plans_delete_first,
+            "apple" to R.string.app_account_delete_apple_plan,
+            // Not known: no store is named rather than the wrong one.
+            null to R.string.app_account_delete_failed,
+        )) {
+            deleting(409, """{"error":"store_plan_still_renewing"}""", status = if (channel == null) """{"active":true}""" else """{"active":true,"channel":"$channel"}""") { state, _, text ->
                 assertEquals("rho_session_1", savedAccount?.token)
                 assertEquals(channel, text(message), state.account.error)
             }

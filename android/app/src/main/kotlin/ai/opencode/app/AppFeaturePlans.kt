@@ -83,10 +83,16 @@ private class PlanDesk(private val account: RhobearAccount, private val cloud: R
     }
 
     /** Gives a paid purchase to the cloud. Null when it is over (refunded or ended), so there is nothing to hand in. */
-    private suspend fun handIn(purchase: StorePurchase): PlansFlow? = try {
-        cloud.verifyPlanPurchase(account, purchase.token)
-        PlansFlow(current = cloud.plan(account))
-    } catch (error: RhobearAccountError) {
+    private suspend fun handIn(purchase: StorePurchase): PlansFlow? {
+        try {
+            cloud.verifyPlanPurchase(account, purchase.token)
+        } catch (error: RhobearAccountError) {
+            return refused(error)
+        }
+        return PlansFlow(current = cloud.plan(account))
+    }
+
+    private suspend fun refused(error: RhobearAccountError): PlansFlow? =
         when (error.code) {
             // "purchase_not_found" is not one of these: a payment of a moment ago can look like that, and must not be sold again.
             "purchase_refunded", "purchase_not_active" -> null
@@ -96,7 +102,6 @@ private class PlanDesk(private val account: RhobearAccount, private val cloud: R
             "purchase_other_account" -> PlansFlow(current = RhobearPlan(), error = localized(R.string.app_plans_other_account))
             else -> PlansFlow(current = RhobearPlan(), error = localized(R.string.app_plans_paid_not_open))
         }
-    }
 
     private suspend fun answered(work: suspend () -> PlansFlow): PlansFlow =
         try { work() } catch (error: RhobearAccountError) { PlansFlow(error = planProblem(error)) }

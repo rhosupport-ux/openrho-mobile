@@ -36,9 +36,9 @@ class StorePlansTests {
     private val verify = Locked<Reply>(Reply.Json(200, """{"active":true}"""))
     private val cloud = WireFixture { request ->
         when (request.route) {
-            "GET /v1/plans/status" -> Reply.Json(200, status.value)
+            "GET /v1/plans/status" -> if (status.value == "down") Reply.Json(503, "{}") else Reply.Json(200, status.value)
             "POST /v1/plans/store/prepare" -> prepare.value
-            "POST /v1/plans/store/verify" -> verify.value.also { if (it == Reply.Json(200, """{"active":true}""")) status.update { plan("google") } }
+            "POST /v1/plans/store/verify" -> verify.value.also { onVerify.value() }.also { if (it == Reply.Json(200, """{"active":true}""")) status.update { plan("google") } }
             else -> Reply.Json(200, """{"ok":true}""")
         }
     }
@@ -51,6 +51,7 @@ class StorePlansTests {
     )
     private val owned = Locked<List<StorePurchase>?>(emptyList())
     private val sheet = Locked<StoreAnswer>(StoreAnswer.Bought(StorePurchase("token-1", isPending = false)))
+    private val onVerify = Locked<() -> Unit>({})
     /** What happens elsewhere while the store's sheet is open. */
     private val onSheet = Locked<() -> Unit>({})
     private val bought = Locked<List<Pair<String, String>>>(emptyList())
@@ -257,6 +258,39 @@ class StorePlansTests {
         assertEquals("web", first.current?.channel)
         assertEquals(localized(R.string.app_plans_has_one), first.notice)
         assertTrue(first.offers.isEmpty())
+    }
+
+    @Test
+    fun anOpenedPlanTheCloudCannotShowYetIsNotCalledUnopened() {
+        owned.update { listOf(StorePurchase("token-9", isPending = false)) }
+        // The cloud takes the purchase, then doesn't answer the question about the plan.
+        val first = Locked(true)
+        verify.update { Reply.Json(200, """{"active":true} """) }
+        onVerify.update { { if (first.value) status.update { "down" }; first.update { false } } }
+        check { flow ->
+            assertEquals(localized(R.string.app_plans_failed), flow.error)
+            assertTrue(flow.offers.isEmpty())
+        }
+    }
+
+    @Test
+    fun anAnswerForAnotherAccountIsDroppedAndASecondQuestionWaits() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(effects)
+        store.send(plans(PlansAction.Loaded(RhobearAccount("rho_session_2", "other@example.com"), PlansFlow(offers = offers))))
+        assertEquals(PlansFlow(), store.state.plans)
+        store.send(plans(PlansAction.Requested))
+        store.send(plans(PlansAction.Requested))
+        store.receiveCase<AppFeature.Action.Plans>()
+        assertEquals("asked once", 1, calls("GET /v1/plans/status").size)
+        onSheet.update { { Thread.sleep(300) } }
+        store.send(plans(PlansAction.BuyTapped("tokens_pro")))
+        store.send(plans(PlansAction.BuyTapped("tokens_max")))
+        store.send(plans(PlansAction.Requested))
+        assertEquals("tokens_pro", store.state.plans.buying)
+        store.receiveCase<AppFeature.Action.Plans>()
+        assertEquals("one sheet", 1, bought.value.size)
+        effects.skipInFlightEffects()
     }
 
     @Test

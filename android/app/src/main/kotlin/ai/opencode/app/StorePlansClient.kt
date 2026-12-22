@@ -21,7 +21,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.lang.ref.WeakReference
+import kotlin.time.Duration.Companion.minutes
 
 /** One plan as the store sells it to this person: their price in their currency, and the store's own line about it. */
 data class StoreOffer(val productID: String, val price: String, val description: String = "") {
@@ -64,6 +66,9 @@ class StorePlansClient(
         override val testValue = liveValue
     }
 }
+
+/** Long enough to add a card in Google's sheet. */
+private const val SHEET_MINUTES = 15
 
 /** [StorePlansClient] on Google Play. Google's client is made on first use, so a build that sells nothing never connects. */
 internal class PlayPlans(private val application: Application) {
@@ -147,7 +152,8 @@ internal class PlayPlans(private val application: Application) {
         return try {
             val opened = withContext(Dispatchers.Main) { front?.get()?.takeIf { !it.isFinishing }?.let { play.launchBillingFlow(it, order) } }
             if (opened == null || opened.responseCode != BillingResponseCode.OK) return owns(opened) ?: StoreAnswer.Failed
-            waiting.await().let { if (it == StoreAnswer.Failed) owned()?.firstOrNull()?.let(StoreAnswer::Bought) ?: it else it }
+            // Google always answers when its sheet closes. Should it ever not, the section must not stay stuck: what is owned decides.
+            (withTimeoutOrNull(SHEET_MINUTES.minutes) { waiting.await() } ?: StoreAnswer.Failed).let { if (it == StoreAnswer.Failed) owned()?.firstOrNull()?.let(StoreAnswer::Bought) ?: it else it }
         } finally {
             answer = null
         }

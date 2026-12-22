@@ -219,7 +219,13 @@ private fun deletionProblem(error: Throwable, billedBy: String?): String = when 
     "account_deletion_needs_a_sign_in_within_5_minutes" -> localized(R.string.app_account_delete_sign_in_again)
     "apple_subscription_still_active" -> localized(R.string.app_account_delete_apple_plan)
     "store_plan_still_renewing" ->
-        localized(if (billedBy == "apple") R.string.app_account_delete_apple_plan else R.string.app_plans_delete_first)
+        localized(
+            when (billedBy) {
+                "apple" -> R.string.app_account_delete_apple_plan
+                null -> R.string.app_account_delete_failed
+                else -> R.string.app_plans_delete_first
+            },
+        )
     null, "network", "unauthorized" -> accountProblem(error)
     else -> localized(R.string.app_account_delete_failed)
 }

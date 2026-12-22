@@ -17,7 +17,7 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], application = Application::class)
 class PlayAnswersTests {
-    /** As Google Play writes it: `purchaseState` 4 is a payment still waiting. */
+    /** As Google Play writes it: in its JSON 4 is a payment still waiting and anything else is paid; the package turns that into its own PENDING and PURCHASED. */
     private fun purchase(product: String, state: Int = 0) =
         Purchase("""{"productIds":["$product"],"purchaseToken":"token-1","purchaseState":$state,"purchaseTime":1}""", "")
 
