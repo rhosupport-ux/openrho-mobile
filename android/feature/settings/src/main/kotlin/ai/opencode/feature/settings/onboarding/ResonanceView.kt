@@ -97,13 +97,13 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/** One more way in on the pairing page, under Add Server Manually: the host app's own (RHOBEAR sign-in). */
+/** One more way in on the pairing page, under Scan Code: the host app's own (RHOBEAR sign-in). */
 data class ResonanceExtraAction(val label: String, val onClick: () -> Unit)
 
 /**
  * The Resonance onboarding's root: the field under every page, the page [screen] says shows, the
  * scanner's camera, the Add Server sheet and the deep link dialog. [onPasteLink] pairs from the
- * clipboard (the scanner's Paste Link). [extraAction], when there is one, sits under Add Server Manually.
+ * clipboard (the scanner's Paste Link). [extraAction], when there is one, sits under Scan Code.
  */
 @Composable
 fun ResonanceView(
@@ -316,7 +316,7 @@ private fun ResonanceStatusAnnouncement(screen: ResonanceScreen) {
     )
 }
 
-/** Pair with your server: Desktop or CLI steps, Scan Code and Add Server Manually. */
+/** Pair with your server: what OpenRho is, Desktop or CLI steps, then the ways in, typing an address last (a small phone scrolls to it). */
 @Composable
 private fun ResonanceOnboardingPage(
     screen: ResonanceScreen,
@@ -336,9 +336,9 @@ private fun ResonanceOnboardingPage(
                 onClick = { send(ResonanceFeature.Action.ScanTapped) },
                 symbol = SFSymbol.QrcodeViewfinder,
             )
-            ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
-            ResonanceQuietButton(stringResource(R.string.settings_resonance_send_link), palette, onClick = { send(ResonanceFeature.Action.SendLinkTapped) })
             extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
+            ResonanceQuietButton(stringResource(R.string.settings_resonance_send_link), palette, onClick = { send(ResonanceFeature.Action.SendLinkTapped) })
+            ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
         }
     }
     if (!layout.flowing) {
@@ -367,9 +367,9 @@ private fun ResonanceOnboardingPage(
                     onClick = { send(ResonanceFeature.Action.ScanTapped) },
                     symbol = SFSymbol.QrcodeViewfinder,
                 )
-                ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
-                ResonanceQuietButton(stringResource(R.string.settings_resonance_send_link), palette, onClick = { send(ResonanceFeature.Action.SendLinkTapped) })
                 extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
+                ResonanceQuietButton(stringResource(R.string.settings_resonance_send_link), palette, onClick = { send(ResonanceFeature.Action.SendLinkTapped) })
+                ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
             },
         ) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -397,7 +397,7 @@ private fun ResonanceOnboardingWords(
     Spacer(Modifier.height(6.dp))
     Text(
         stringResource(R.string.settings_resonance_intro),
-        style = ResonanceText.body,
+        style = ResonanceText.sub,
         color = palette.fg2,
         textAlign = TextAlign.Center,
     )
