@@ -1,0 +1,67 @@
+# Temporary: walks the App Review notes against the review server and keeps the store pictures. Never merged.
+name: Store walk (temporary)
+on:
+  push:
+    branches: [chore/ios-store-walk]
+permissions:
+  contents: read
+concurrency:
+  group: store-walk
+  cancel-in-progress: true
+jobs:
+  walk:
+    runs-on: macos-26-intel
+    timeout-minutes: 240
+    env:
+      APP_STORE: "1"
+      TEST_RUNNER_STORE_SERVER: https://review.openrho.rhobear.ai
+      TEST_RUNNER_STORE_PASSWORD: ${{ secrets.OPENRHO_REVIEW_PASSWORD }}
+      TEST_RUNNER_STORE_SESSION: total miles
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          uname -m; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|Pro Max|iPad Pro 13"
+          # Some Mac images come without the Metal compiler.
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          xcrun metal --version
+          ios/scripts/ensure-project.sh
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build.log 2>&1 \
+            || { grep -E 'error:' build.log | sort -u | head -40; tail -40 build.log; exit 1; }
+      - name: Walk
+        run: |
+          rc=0
+          for want in "iPhone 17 Pro Max" "iPad Pro 13"; do
+            sim=$(xcrun simctl list devices available -j | WANT="$want" python3 -c '
+          import json, os, sys
+          ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
+          print(next(d["udid"] for d in reversed(ds) if d["name"].startswith(os.environ["WANT"])))')
+            dir="$PWD/shots/${want// /-}"; mkdir -p "$dir"
+            xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
+            xcrun simctl ui "$sim" appearance light
+            xcrun simctl status_bar "$sim" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularMode active --cellularBars 4 || true
+            echo "== $want"
+            # A first launch on an Intel Mac is slow enough to time the test out: open the app once, let it settle.
+            app=$(find dd/Build/Products -maxdepth 2 -name "*.app" | grep -v Runner | head -1); id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist"); echo "$app $id"
+            sleep 90; xcrun simctl install "$sim" "$app"; xcrun simctl launch "$sim" "$id" || true; sleep 60; xcrun simctl terminate "$sim" "$id" || true
+            [ "$want" = "iPad Pro 13" ] && export TEST_RUNNER_STORE_MESSAGE="Sort the hikes from shortest to longest" || export TEST_RUNNER_STORE_MESSAGE="Add a search box above the hike list"
+            for try in 1 2 3; do
+            TEST_RUNNER_STORE_SHOTS="$dir" xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals \
+              -destination "id=$sim" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:OpenCodeUITests/StoreWalkTests > walk.log 2>&1 && ok=1 || ok=0
+            grep -E "SHOT|WALK|error:|\*\* TEST" walk.log | sort -u | head -40
+            grep -A120 "^MISSING" walk.log | head -160
+            [ $ok = 1 ] && break; xcrun simctl uninstall "$sim" "$id"; xcrun simctl install "$sim" "$app"; done; [ $ok = 1 ] || rc=1
+            xcrun simctl shutdown "$sim" || true
+          done
+          exit $rc
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: store-shots
+          path: shots
+          retention-days: 7

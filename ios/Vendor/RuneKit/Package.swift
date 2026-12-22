@@ -9,7 +9,7 @@ let package = Package(
         .library(name: "RuneMermaidKit", targets: ["RuneMermaidKit"]),
     ],
     targets: [
-        .binaryTarget(name: "RuneBridge", path: "RuneKit.xcframework"),
+        .target(name: "RuneBridge"),
         .target(name: "RuneSVGKit", dependencies: ["RuneBridge"], swiftSettings: [.swiftLanguageMode(.v6)]),
         .target(name: "RuneMermaidKit", dependencies: ["RuneBridge"], swiftSettings: [.swiftLanguageMode(.v6)]),
     ]
