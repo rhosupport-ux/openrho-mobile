@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Relácie z vášho servera priamo vo vašom telefóne. Sledujte, ako pracujú, a odošlite ďalší krok.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Spárujte server pomocou kódu alebo jeho adresy a prepínajte medzi servermi priamo zo zoznamu relácií.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Odosielajte text, fotografie a súbory alebo namiesto písania diktujte.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Zdieľajte obsah z akejkoľvek aplikácie priamo do relácie.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Otvorte zoznam relácií a pokračujte tam, kde ste skončili</string>
+</resources>

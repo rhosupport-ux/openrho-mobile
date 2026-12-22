@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Seje z vašega strežnika, zdaj na vašem telefonu. Spremljajte njihovo delo in pošljite naslednji korak.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Seznanite strežnik s kodo ali njegovim naslovom in v seznamu sej preklapljajte med strežniki.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Pošiljajte besedilo, fotografije in datoteke ali pa namesto tipkanja uporabite narekovanje.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Delite vsebino iz katere koli aplikacije neposredno v sejo.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Odprite seznam sej in nadaljujte, kjer ste ostali</string>
+</resources>

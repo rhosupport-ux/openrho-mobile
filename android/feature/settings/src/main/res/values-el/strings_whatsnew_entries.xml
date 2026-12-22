@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Οι συνεδρίες του διακομιστή σας, στο κινητό σας. Παρακολουθήστε την εργασία τους και στείλτε το επόμενο βήμα.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Ζευγοποιήστε έναν διακομιστή με κωδικό ή τη διεύθυνσή του και εναλλάσσετε διακομιστές από τη λίστα συνεδριών.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Στείλτε κείμενο, φωτογραφίες και αρχεία ή υπαγορέψτε αντί να πληκτρολογείτε.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Κοινοποιήστε περιεχόμενο από οποιαδήποτε εφαρμογή απευθείας σε μια συνεδρία.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Ανοίξτε τη λίστα συνεδριών και συνεχίστε από εκεί που σταματήσατε</string>
+</resources>

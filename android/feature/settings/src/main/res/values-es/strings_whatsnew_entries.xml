@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Las sesiones de tu servidor, en tu teléfono. Lee cómo trabajan y envía el siguiente paso.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Empareja un servidor con un código o su dirección, y cambia de servidor desde la lista de sesiones.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Envía texto, fotos y archivos, o dicta en lugar de escribir.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Comparte desde cualquier aplicación directamente en una sesión.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Abre la lista de sesiones y continúa donde lo dejaste</string>
+</resources>

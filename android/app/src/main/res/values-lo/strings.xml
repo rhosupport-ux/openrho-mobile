@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">ເພີ່ມລາຍການທີ່ແບ່ງປັນບໍ່ໄດ້</string>
+    <string name="app_alert_open_session_failed_title">ເປີດເຊດຊັນບໍ່ໄດ້</string>
+    <string name="app_alert_pairing_failed_title">ຈັບຄູ່ກັບເຊີບເວີບໍ່ໄດ້</string>
+    <string name="app_pairing_confirm">ຈັບຄູ່</string>
+
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho ໄດ້ຢຸດໃນຄັ້ງກ່ອນ</string>
+    <string name="app_crash_message">ນີ້ແມ່ນສິ່ງທີ່ໂທລະສັບຂອງທ່ານບັນທຶກໄວ້. ແບ່ງປັນໃຫ້ພວກເຮົາທີ່ support@rhobear.ai ແລ້ວພວກເຮົາຈະແກ້ໄຂໄດ້. ບໍ່ມີຫຍັງຖືກສົ່ງ ນອກຈາກທ່ານຈະແບ່ງປັນ.</string>
+    <string name="app_crash_share">ແບ່ງປັນລາຍງານ</string>
+    <string name="app_crash_open">ເປີດ OpenRho</string>
+    <string name="app_crash_subject">ລາຍງານການຂັດຂ້ອງຂອງ OpenRho</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">ເຊີບເວີ</string>
+    <string name="app_servers_back_description">ກັບໄປທີ່ %1$s</string>
+    <string name="app_server_fallback_name">ເຊີບເວີ</string>
+    <string name="app_connection_intro_returning">ສືບຕໍ່ຈາກບ່ອນທີ່ເຈົ້າຢຸດໄວ້, ຫຼືຈັບຄູ່ເຊີບເວີອື່ນ.</string>
+    <string name="app_connection_enter_manually">ປ້ອນເຊີບເວີເອງ</string>
+    <string name="app_connection_scan_pairing_code">ສະແກນລະຫັດຈັບຄູ່</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">ກຳລັງເຊື່ອມຕໍ່</string>
+    <string name="app_servers_edit_description">ແກ້ໄຂ %1$s</string>
+    <string name="app_servers_remove_description">ເອົາ %1$s ອອກ</string>
+    <string name="app_servers_remove_confirm_title">ເອົາ %1$s ອອກບໍ?</string>
+    <string name="app_servers_remove_confirm_message">ຈະລຶບທີ່ຢູ່ ແລະ ລະຫັດຜ່ານທີ່ບັນທຶກໄວ້ໃນ %1$s ນີ້. ເຊດຊັນໃນເຊີບເວີຈະບໍ່ຖືກກະທົບ.</string>
+    <string name="app_servers_remove_confirm">ເອົາເຊີບເວີອອກ</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">ຂັ້ນຕອນ: %1$s</string>
+    <string name="app_error_server">ເຊີບເວີ: %1$s</string>
+    <string name="app_error_attempt">ຄັ້ງທີ່ລອງ: %1$d</string>
+    <string name="app_error_copy_report">ສຳເນົາລາຍງານຄວາມຜິດພາດ</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">ເຊີບເວີໃໝ່</string>
+    <string name="app_server_form_edit_title">ແກ້ໄຂເຊີບເວີ</string>
+    <string name="app_server_form_name">ຊື່</string>
+    <string name="app_server_form_address">ທີ່ຢູ່ເຊີບເວີ</string>
+    <string name="app_server_form_password">ລະຫັດຜ່ານ (ທາງເລືອກ)</string>
+    <string name="app_server_form_hide_password_description">ຫລົບຊ່ອນລະຫັດຜ່ານ</string>
+    <string name="app_server_form_show_password_description">ສະແດງລະຫັດຜ່ານ</string>
+    <string name="app_server_form_connect">ເຊື່ອມຕໍ່</string>
+    <string name="app_server_form_save_and_connect">ບັນທຶກ ແລະ ເຊື່ອມຕໍ່</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">ສ່ວນຫົວ</string>
+    <string name="app_server_form_header_name">ຊື່</string>
+    <string name="app_server_form_header_name_description">ຊື່ສ່ວນຫົວ %1$d</string>
+    <string name="app_server_form_header_value">ຄ່າ</string>
+    <string name="app_server_form_header_value_description">ຄ່າສ່ວນຫົວ %1$d</string>
+    <string name="app_server_form_header_remove_description">ເອົາສ່ວນຫົວ %1$d ອອກ</string>
+    <string name="app_server_form_header_add">ເພີ່ມສ່ວນຫົວ</string>
+    <string name="app_server_form_headers_detail">ສົ່ງໄປກັບທຸກຄຳຂໍ ສຳລັບພຣັອກຊີທີ່ຢູ່ໜ້າເຊີບເວີ ເຊັ່ນ Cloudflare Access.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">“%1$s” ບໍ່ແມ່ນຊື່ສ່ວນຫົວທີ່ຖືກຕ້ອງ</string>
+    <string name="app_server_form_header_invalid_value">ຄ່າຂອງ %1$s ຕ້ອງບໍ່ມີການຂຶ້ນແຖວໃໝ່</string>
+    <string name="app_server_form_name_placeholder">ທາງເລືອກ</string>
+    <string name="app_connection_progress_pairing">ກຳລັງຈັບຄູ່</string>
+    <string name="app_connection_progress_connecting">ກຳລັງເຊື່ອມຕໍ່</string>
+    <string name="app_connection_progress_loading_sessions">ກຳລັງໂຫຼດເຊດຊັນ</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">ຈັບຄູ່ກັບ %1$s ບໍ?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho ຈະລອງ %1$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho ຈະຈັບຄູ່ກັບ %1$s ແລ້ວສະຫຼັບໄປໃຊ້.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho ຈະລອງ %1$s ແລະ %2$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho ຈະລອງ %1$s ແລະ %2$s ແລ້ວສະຫຼັບໄປໃຊ້ທີ່ຢູ່ທຳອິດທີ່ຕອບກັບ.</string>
+    <string name="app_pairing_confirm_replaces">%1$s ຂໍ້ມູນເຂົ້າລະບົບທີ່ບັນທຶກໄວ້ສຳລັບ %2$s ອາດຖືກແທນທີ່.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">ຈັບຄູ່</string>
+    <string name="app_error_phase_connect">ເຊື່ອມຕໍ່</string>
+    <string name="app_error_phase_load_sessions">ໂຫຼດເຊດຊັນ</string>
+    <string name="app_error_candidate_detail">ຕົວເລືອກ %1$d: %2$s</string>
+    <string name="app_error_invalid_address">ບໍ່ພ້ອມໃຊ້ງານ (ທີ່ຢູ່ບໍ່ຖືກຕ້ອງ)</string>
+    <string name="app_error_title_pair">ຈັບຄູ່ບໍ່ໄດ້</string>
+    <string name="app_error_title_load_sessions">ໂຫຼດເຊດຊັນບໍ່ໄດ້</string>
+    <string name="app_error_title_connect">ເຊື່ອມຕໍ່ກັບ %1$s ບໍ່ໄດ້</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">ເຊື່ອມຕໍ່ກັບ %1$s ບໍ່ໄດ້</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">ເຊີບເວີ</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">ຊື່</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">ຄລິບບອດຂອງເຈົ້າວ່າງເປົ່າ</string>
+    <string name="app_paste_not_a_pairing_link">ນັ້ນບໍ່ແມ່ນລິ້ງຈັບຄູ່</string>
+    <string name="app_server_no_longer_saved">ເຊີບເວີນີ້ບໍ່ໄດ້ບັນທຶກໄວ້ໃນ %1$s ນີ້ແລ້ວ. ເຊື່ອມຕໍ່ອີກຄັ້ງເພື່ອເປີດເຊດຊັນ.</string>
+    <string name="app_session_no_longer_available">ອາດຖືກລຶບແລ້ວ ຫຼື ເຊີບເວີອາດບໍ່ພ້ອມໃຊ້ງານ.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">ເຊື່ອມຕໍ່ກັບ %1$s ແລ້ວ</string>
+    <string name="app_account_your_servers">ເຊີບເວີຂອງເຈົ້າ</string>
+    <string name="app_account_sign_in_rhobear">ເຂົ້າສູ່ລະບົບດ້ວຍ RHOBEAR</string>
+    <string name="app_account_sign_in_hint">ເຂົ້າສູ່ລະບົບ RHOBEAR ເພື່ອເຂົ້າເຖິງເຊີບເວີໃນບັນຊີຂອງເຈົ້າຈາກບ່ອນໃດກໍໄດ້, ບໍ່ຕ້ອງໃສ່ທີ່ຢູ່ ຫຼື ລະຫັດຜ່ານ</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">ສົ່ງລິ້ງເຂົ້າສູ່ລະບົບທາງອີເມວແທນ</string>
+    <string name="app_account_email_label">ອີເມວ</string>
+    <string name="app_account_email_send">ສົ່ງລິ້ງ</string>
+    <string name="app_account_email_sent">ສົ່ງລິ້ງເຂົ້າສູ່ລະບົບໄປຫາ %1$s ແລ້ວ. ເປີດມັນໃນໂທລະສັບນີ້.</string>
+    <string name="app_account_signed_in_as">ເຂົ້າສູ່ລະບົບເປັນ %1$s</string>
+    <string name="app_account_sign_out">ອອກຈາກລະບົບ</string>
+    <string name="app_account_no_servers">ຍັງບໍ່ມີເຊີບເວີໃນບັນຊີຂອງເຈົ້າ. ເປີດ OpenRho ເດັສທັອບໃນເຊີບເວີຂອງເຈົ້າ ແລ້ວເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີດຽວກັນ.</string>
+    <string name="app_account_server_online">ອອນລາຍ</string>
+    <string name="app_account_server_offline">ອອບລາຍ</string>
+    <string name="app_account_no_browser">ໂທລະສັບນີ້ບໍ່ມີເບຣາວເຊີເພື່ອໃຊ້ເຂົ້າສູ່ລະບົບ. ຕິດຕັ້ງ ຫຼື ເປີດໃຊ້ເບຣາວເຊີ ແລ້ວລອງໃໝ່.</string>
+    <string name="app_account_other_sign_in">ລິ້ງເຂົ້າສູ່ລະບົບນີ້ເລີ່ມໃນໂທລະສັບອື່ນ ຫຼື ຄັ້ງກ່ອນໜ້າ. ເລີ່ມໃໝ່ຢູ່ນີ້.</string>
+    <string name="app_account_offline">ເຂົ້າເຖິງ RHOBEAR ບໍ່ໄດ້. ກວດການເຊື່ອມຕໍ່ຂອງເຈົ້າ ແລ້ວລອງໃໝ່.</string>
+    <string name="app_account_signed_out">ການເຂົ້າສູ່ລະບົບ RHOBEAR ຂອງເຈົ້າສິ້ນສຸດແລ້ວ. ເຂົ້າສູ່ລະບົບອີກເທື່ອເພື່ອເບິ່ງເຊີບເວີຂອງເຈົ້າ.</string>
+    <string name="app_account_expired">ການເຂົ້າສູ່ລະບົບນີ້ໃຊ້ເວລາດົນເກີນໄປຈຶ່ງໝົດອາຍຸ. ລອງໃໝ່.</string>
+    <string name="app_account_failed">ການເຂົ້າສູ່ລະບົບບໍ່ສຳເລັດ (%1$s). ລອງໃໝ່.</string>
+    <string name="app_pairing_invalid_code">ລະຫັດນີ້ບໍ່ແມ່ນລະຫັດຈັບຄູ່ຂອງ OpenRho. ໃນ OpenRho ເດັສທັອບເທິງເຊີບເວີຂອງເຈົ້າ, ເປີດການຕັ້ງຄ່າ → ການຈັບຄູ່, ແລ້ວສະແກນລະຫັດ QR ຫຼືສຳເນົາລິ້ງຈັບຄູ່.</string>
+    <string name="app_pairing_unusable_address">ໃຊ້ “%1$s” ຈາກລະຫັດຈັບຄູ່ນີ້ບໍ່ໄດ້: ມັນ%2$s.</string>
+    <string name="app_pairing_loopback">ເຊີບເວີນັ້ນຮັບການເຊື່ອມຕໍ່ສະເພາະ localhost ເທົ່ານັ້ນ, %1$s ນີ້ຈຶ່ງເຂົ້າເຖິງບໍ່ໄດ້. ໃຫ້ຈັບຄູ່ຜ່ານການຕັ້ງຄ່າ → ການຈັບຄູ່ ໃນ OpenRho ເດັສທັອບແທນ, ເຊິ່ງໃຊ້ໄດ້ຈາກທຸກເຄືອຂ່າຍ.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">ເຊີບເວີທີ່ເຈົ້າແບ່ງປັນໄປຫາບໍ່ໄດ້ບັນທຶກໄວ້ໃນອຸປະກອນນີ້ແລ້ວ. ເຊື່ອມຕໍ່ອີກຄັ້ງ ແລ້ວແບ່ງປັນໃໝ່.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">ໃຊ້ງານຫຼ້າສຸດ</string>
+    <string name="app_server_form_hint_new">ວາງລິ້ງຈັບຄູ່ຈາກ ການຕັ້ງຄ່າ → ການຈັບຄູ່ ໃນ OpenRho ເດັສທອບ ຫຼື ໃຊ້ທີ່ຢູ່ ແລະ ລະຫັດຜ່ານທີ່ເຊີບເວີ OpenRho ຂອງເຈົ້າແລ່ນດ້ວຍ</string>
+    <string name="app_server_form_hint_edit_paired">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່. ເຊີບເວີນີ້ເຄີຍຈັບຄູ່ແລ້ວ, ລະຫັດຜ່ານຈຶ່ງເປັນໂທເຄັນເຊດຊັນ; ໃຫ້ສະແກນລະຫັດຈັບຄູ່ໃໝ່ແທນການປ່ຽນມັນ.</string>
+    <string name="app_server_form_hint_edit">ການປ່ຽນແປງຈະຖືກບັນທຶກເມື່ອເຊີບເວີນີ້ເຊື່ອມຕໍ່.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Serveringizdagi sessiyalar — endi telefoningizda. Jarayonni o‘qib kuzating va keyingi qadamni yuboring.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Serverni kodi yoki manzili orqali juftlang va sessiyalar ro‘yxatidan serverlar orasida o‘ting.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Matn, surat va fayllar yuboring yoki yozish o‘rniga ovozli kiritishdan foydalaning.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Istalgan ilovadan to‘g‘ridan-to‘g‘ri sessiyaga ulashing.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Sessiyalar ro‘yxatini oching va to‘xtagan joyingizdan davom eting</string>
+</resources>

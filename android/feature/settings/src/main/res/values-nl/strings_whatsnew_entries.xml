@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">De sessies op je server, nu op je telefoon. Lees mee terwijl ze werken en verstuur de volgende stap.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Koppel een server met een code of via het adres en wissel vanuit de sessielijst tussen servers.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Verstuur tekst, foto\'s en bestanden, of dicteer in plaats van te typen.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Deel vanuit elke app rechtstreeks in een sessie.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Open de sessielijst en ga verder waar je gebleven was</string>
+</resources>

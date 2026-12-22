@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Сессияҳои сервери шумо дар телефони шумо. Ҳангоми кор онҳоро хонед ва қадами баъдиро фиристед.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Серверро бо код ё суроғаи он ҷуфт кунед ва аз рӯйхати сессияҳо байни серверҳо гузаред.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Матн, аксҳо ва файлҳо фиристед ё ба ҷои навиштан матнро бо овоз ворид кунед.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Аз ҳар барнома мустақиман бо сессия мубодила кунед.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Рӯйхати сессияҳоро кушоед ва аз ҷое, ки монда будед, идома диҳед</string>
+</resources>

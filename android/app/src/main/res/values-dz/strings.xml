@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">བགོ་བཤའ་རྐྱབ་མི་ཚུ་ཁ་སྐོང་འབད་མ་ཚུགས།</string>
+    <string name="app_alert_open_session_failed_title">ལཱ་ཡུན་ཁ་ཕྱེ་མ་ཚུགས།</string>
+    <string name="app_alert_pairing_failed_title">སར་བར་དང་ཆ་སྒྲིག་འབད་མ་ཚུགས།</string>
+    <string name="app_pairing_confirm">ཆ་སྒྲིག་འབད།</string>
+
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho འདི་ ཧེ་མའི་ཐེངས་ལུ་ བཀག་ཡོདཔ།</string>
+    <string name="app_crash_message">འདི་ ཁྱོད་ཀྱི་བརྒྱུད་འཕྲིན་གྱིས་ ཐོ་བཀོད་འབད་ཡོདཔ་ཨིན། support@rhobear.ai ལུ་ ང་བཅས་དང་བརྗེ་སོར་འབད་བ་ཅིན་ ང་བཅས་ཀྱིས་ བཟོ་བཅོས་འབད་ཚུགས། ཁྱོད་ཀྱིས་ བརྗེ་སོར་མ་འབད་བ་ཅིན་ ག་ནི་ཡང་མི་གཏང་།</string>
+    <string name="app_crash_share">སྙན་ཞུ་བརྗེ་སོར་འབད།</string>
+    <string name="app_crash_open">OpenRho ཁ་ཕྱེ།</string>
+    <string name="app_crash_subject">OpenRho བརྡབ་སྐྱོན་སྙན་ཞུ།</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">སར་བར་ཚུ།</string>
+    <string name="app_servers_back_description">%1$s ལུ་ལོག་འགྱོ།</string>
+    <string name="app_server_fallback_name">སར་བར།</string>
+    <string name="app_connection_intro_returning">ཁྱོད་ཀྱིས་ལཱ་མཚམས་བཞག་ས་ལས་མུ་མཐུད་འབད། ཡང་ན་སར་བར་གཞན་ཅིག་ཆ་སྒྲིག་འབད།</string>
+    <string name="app_connection_enter_manually">སར་བར་ལག་ཐོག་ལས་བཙུགས།</string>
+    <string name="app_connection_scan_pairing_code">ཆ་སྒྲིག་ཨང་རྟགས་པར་བཤུས།</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">མཐུད་དོ།</string>
+    <string name="app_servers_edit_description">%1$s ཞུན་དག་འབད།</string>
+    <string name="app_servers_remove_description">%1$s རྩ་བསྐྲད་གཏང་།</string>
+    <string name="app_servers_remove_confirm_title">%1$s རྩ་བསྐྲད་གཏང་ནི་ཨིན་ན?</string>
+    <string name="app_servers_remove_confirm_message">འདི་གིས་ %1$s འདི་ནང་གི་ཁ་བྱང་དང་གསང་ཨང་བཏོན་གཏངམ་ཨིན། སར་བར་ནང་གི་ལཱ་ཡུན་ཚུ་ལུ་གནོད་སྐྱོན་མེད།</string>
+    <string name="app_servers_remove_confirm">སར་བར་རྩ་བསྐྲད་གཏང་།</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">གོ་རིམ། %1$s</string>
+    <string name="app_error_server">སར་བར། %1$s</string>
+    <string name="app_error_attempt">འབད་རྩོལ། %1$d</string>
+    <string name="app_error_copy_report">འཛོལ་བའི་སྙན་ཞུ་འདྲ་བཤུས།</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">སར་བར་གསརཔ།</string>
+    <string name="app_server_form_edit_title">སར་བར་ཞུན་དག་འབད།</string>
+    <string name="app_server_form_name">མིང་།</string>
+    <string name="app_server_form_address">སར་བར་ཁ་བྱང་།</string>
+    <string name="app_server_form_password">ཆོག་ཡིག་</string>
+    <string name="app_server_form_hide_password_description">ཆོག་ཡིག་སྦ་བཞག</string>
+    <string name="app_server_form_show_password_description">ཆོག་ཡིག་སྟོན།</string>
+    <string name="app_server_form_connect">མཐུད།</string>
+    <string name="app_server_form_save_and_connect">སྲུང་སྐྱོབས་འབད་དེ་མཐུད།</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">མགོ་ཡིག་ཚུ།</string>
+    <string name="app_server_form_header_name">མིང་།</string>
+    <string name="app_server_form_header_name_description">མགོ་ཡིག་ %1$d གི་མིང་།</string>
+    <string name="app_server_form_header_value">བེ་ལུ།</string>
+    <string name="app_server_form_header_value_description">མགོ་ཡིག་ %1$d གི་བེ་ལུ།</string>
+    <string name="app_server_form_header_remove_description">མགོ་ཡིག་ %1$d རྩ་བསྐྲད་གཏང་།</string>
+    <string name="app_server_form_header_add">མགོ་ཡིག་ཁ་སྐོང་འབད།</string>
+    <string name="app_server_form_headers_detail">སར་བར་གྱི་གདོང་ཁར་ཡོད་པའི་ Cloudflare Access བཟུམ་གྱི་པོརོག་སི་ལུ་ ཞུ་བ་རེ་རེ་དང་གཅིག་ཁར་གཏངམ་ཨིན།</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">“%1$s” འདི་ནུས་ཅན་གྱི་མགོ་ཡིག་མིང་མེན་པས།</string>
+    <string name="app_server_form_header_invalid_value">%1$s གི་བེ་ལུ་ནང་གྲལ་ཐིག་བར་བཅད་བཙུགས་མི་ཆོག</string>
+    <string name="app_server_form_name_placeholder">གདམ་ཁ་ཅན།</string>
+    <string name="app_connection_progress_pairing">ཆ་སྒྲིག་འབད་དོ།</string>
+    <string name="app_connection_progress_connecting">མཐུད་དོ།</string>
+    <string name="app_connection_progress_loading_sessions">ལཱ་ཡུན་ཚུ་མངོན་གསལ་འབད་དོ།</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">%1$s དང་ཆ་སྒྲིག་འབད་ནི་ཨིན་ན?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho གིས་ %1$s ཚོད་ལྟ་འབད་དེ་ ལན་ཧེ་མ་འབྱོར་མི་ཁ་བྱང་ལུ་སོར་འོང་།</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho གིས་ %1$s དང་ཆ་སྒྲིག་འབད་དེ་དེ་ལུ་སོར་འོང་།</string>
+    <string name="app_pairing_confirm_try_two">OpenRho གིས་ %1$s དང་ %2$s ཚོད་ལྟ་འབད་དེ་ ལན་ཧེ་མ་འབྱོར་མི་ལུ་སོར་འོང་།</string>
+    <string name="app_pairing_confirm_try_many">OpenRho གིས་ %1$s དང་ %2$s ཚོད་ལྟ་འབད་དེ་ ལན་ཧེ་མ་འབྱོར་མི་ལུ་སོར་འོང་།</string>
+    <string name="app_pairing_confirm_replaces">%1$s %2$s གི་སྲུང་བཞག་ཡོད་པའི་ནང་འཛུལ་ཁ་གསལ་ཚུ་ཚབ་བཙུགས་འོང་།</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">ཆ་སྒྲིག</string>
+    <string name="app_error_phase_connect">མཐུད།</string>
+    <string name="app_error_phase_load_sessions">ལཱ་ཡུན་ཚུ་མངོན་གསལ་འབད།</string>
+    <string name="app_error_candidate_detail">གདམ་ཁ་ %1$d: %2$s</string>
+    <string name="app_error_invalid_address">འཐོབ་མི་ཚུགས་ (ཁ་བྱང་ནུས་མེད།)</string>
+    <string name="app_error_title_pair">ཆ་སྒྲིག་འབད་མ་ཚུགས།</string>
+    <string name="app_error_title_load_sessions">ལཱ་ཡུན་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
+    <string name="app_error_title_connect">%1$s ལུ་མཐུད་མ་ཚུགས།</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s ལུ་མཐུད་མ་ཚུགས།</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">སར་བར</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">མིང་།</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">ཁྱོད་ཀྱི་འཛིན་པང་སྟོངམ་ཨིན་པས།</string>
+    <string name="app_paste_not_a_pairing_link">འདི་ཆ་སྒྲིག་འབྲེལ་མཐུད་མེན་པས།</string>
+    <string name="app_server_no_longer_saved">སར་བར་འདི་ %1$s འདི་ནང་ད་མེདཔ་ཨིན། ལཱ་ཡུན་ཁ་ཕྱེ་ནི་ལུ་ ལོག་མཐུད།</string>
+    <string name="app_session_no_longer_available">འདི་བཏོན་གཏང་ཡོདཔ་ ཡང་ན་ སར་བར་འཐོབ་མི་ཚུགསཔ་འོང་།</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">%1$s ལུ་མཐུད་ཡོདཔ།</string>
+    <string name="app_account_your_servers">ཁྱོད་ཀྱི་སར་བར་ཚུ།</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR ལས་ནང་བསྐྱོད་འབད།</string>
+    <string name="app_account_sign_in_hint">RHOBEAR ནང་བསྐྱོད་འབད་པ་ཅིན་ ག་ས་ཅིག་ལས་ ཁྱོད་ཀྱི་རྩིས་ཐོའི་སར་བར་ཚུ་ལུ་མཐུད་ཚུགས་ ཁ་བྱང་དང་ཆོག་ཡིག་དགོ་མི་འདུག།</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">དེ་གི་ཚབ་ལུ་ ནང་བསྐྱོད་འབྲེལ་མཐུད་དེ་ གློག་འཕྲིན་ལུ་གཏང་ཨིན།</string>
+    <string name="app_account_email_label">གློག་འཕྲིན།</string>
+    <string name="app_account_email_send">འབྲེལ་མཐུད་གཏང་།</string>
+    <string name="app_account_email_sent">ནང་བསྐྱོད་འབྲེལ་མཐུད་འདི་ %1$s ལུ་བཏང་ཡོདཔ། འགྲུལ་འཕྲིན་འདི་གུ་ལས་ཁ་ཕྱེ།</string>
+    <string name="app_account_signed_in_as">%1$s སྦེ་ནང་བསྐྱོད་འབད་ཡོདཔ།</string>
+    <string name="app_account_sign_out">ཕྱིར་ཐོན།</string>
+    <string name="app_account_no_servers">ཁྱོད་ཀྱི་རྩིས་ཐོ་ནང་ད་ལྟོ་སར་བར་མེད། ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho ཌེཀསི་ཊོཔ་ཁ་ཕྱེ་སྟེ་ལས་ གཅིག་མཚུངས་ཀྱི་རྩིས་ཐོ་གིས་ནང་བསྐྱོད་འབད།</string>
+    <string name="app_account_server_online">མཐུད་ལམ་ཡོད།</string>
+    <string name="app_account_server_offline">མཐུད་ལམ་མེད།</string>
+    <string name="app_account_no_browser">འགྲུལ་འཕྲིན་འདི་གུ་ ནང་བསྐྱོད་འབད་ནི་ལུ་ བརའུ་ཟར་མེད། བརའུ་ཟར་གཅིག་གཞི་བཙུགས་འབད་ཡང་ན་ ལྕོགས་ཅན་བཟོ་སྟེ་ བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="app_account_other_sign_in">ནང་བསྐྱོད་འབྲེལ་མཐུད་འདི་ འགྲུལ་འཕྲིན་གཞན་གུ་ ཡང་ན་ ཧེ་མའི་ཚོད་ལྟ་གུ་ལས་ འགོ་བཙུགས་ཡོདཔ་ཨིན། འདི་ཁར་ལོག་འགོ་བཙུགས།</string>
+    <string name="app_account_offline">RHOBEAR ལུ་མཐུད་མ་ཚུགས། ཁྱོད་ཀྱི་མཐུད་ལམ་ཞིབ་དཔྱད་འབད་སྟེ་ བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="app_account_signed_out">ཁྱོད་ཀྱི་ RHOBEAR ནང་བསྐྱོད་འདི་ མཇུག་བསྡུ་ཡོདཔ། ཁྱོད་ཀྱི་སར་བར་ཚུ་བལྟ་ནི་ལུ་ ལོག་ནང་བསྐྱོད་འབད།</string>
+    <string name="app_account_expired">ནང་བསྐྱོད་འདི་ དུས་ཡུན་མང་སུ་འགོར་ཏེ་ དུས་ཚོད་རྫོགས་ཡོདཔ། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="app_account_failed">ནང་བསྐྱོད་མཇུག་མ་བསྡུ་པར་ (%1$s) ལྷག་ཡོདཔ། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="app_pairing_invalid_code">དེ་ OpenRho གི་ཆ་སྒྲིག་ཨང་རྟགས་མེན། ཁྱོད་ཀྱི་སར་བར་ནང་གི་ OpenRho ཌེཀསི་ཊོཔ་ནང་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ཁ་ཕྱེ། དེ་ལས་དེ་གི་ QR ཨང་རྟགས་པར་བཤུས་འབད། ཡང་ན་དེ་གི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད།</string>
+    <string name="app_pairing_unusable_address">ཆ་སྒྲིག་ཨང་རྟགས་འདི་ནང་གི་ “%1$s” ལག་ལེན་འཐབ་མ་ཚུགས། རྒྱུ་མཚན་: %2$s</string>
+    <string name="app_pairing_loopback">སར་བར་དེ་གིས་ localhost གུ་རྐྱངམ་ཅིག་ཉན་གྱི་ཡོདཔ་ལས་ %1$s འདི་གིས་དེ་ལུ་འབྱོན་མ་ཚུགས། དེའི་ཚབ་ལུ་ OpenRho ཌེཀསི་ཊོཔ་ནང་གི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་ཆ་སྒྲིག་འབད། དེ་ཡོངས་འབྲེལ་གང་རུང་ལས་ལག་ལེན་འཐབ་ཚུགས།</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">ཁྱོད་ཀྱིས་བགོ་བཤའ་རྐྱབ་སའི་སར་བར་འདི་ ཐབས་འཕྲུལ་འདི་ནང་ད་མེདཔ་ཨིན། དེ་ལུ་ལོག་མཐུད་དེ་ ལོག་བགོ་བཤའ་རྐྱབས།</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">མཇུག་ལག་ལེན་འཐབ་ཡོདཔ།</string>
+    <string name="app_server_form_hint_new">OpenRho ཌེཀསི་ཊོཔ་ནང་སྒྲིག་སྟངས་ཚུ → ཆ་སྒྲིག་འབད་དོ་ལས་ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར། ཡང་ན་ཁྱོད་ཀྱི་ OpenRho སར་བར་གཡོག་བཀོལ་སའི་ཁ་བྱང་དང་ཆོག་ཡིག་ལག་ལེན་འཐབ།</string>
+    <string name="app_server_form_hint_edit_paired">སར་བར་འདི་མཐུདཔ་ད་ བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འོང་། སར་བར་འདི་ཆ་སྒྲིག་འབད་ཡོདཔ་ལས་ དེའི་ཆོག་ཡིག་འདི་ལཱ་ཡུན་གྱི་ངོས་འཛིན་རྟགས་ཨིན། འདི་མ་སོར་བར་ ཆ་སྒྲིག་ཨང་རྟགས་གསརཔ་པར་བཤུས།</string>
+    <string name="app_server_form_hint_edit">སར་བར་འདི་མཐུདཔ་ད་ བསྒྱུར་བཅོས་ཚུ་སྲུང་བཞག་འོང་།</string>
+</resources>

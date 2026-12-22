@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">မျှဝေထားသည်များကို မထည့်နိုင်ပါ</string>
+    <string name="app_alert_open_session_failed_title">စက်ရှင်ကို မဖွင့်နိုင်ပါ</string>
+    <string name="app_alert_pairing_failed_title">ဆာဗာနှင့် မတွဲချိတ်နိုင်ပါ</string>
+    <string name="app_pairing_confirm">တွဲချိတ်ပါ</string>
+
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho သည် ယခင်တစ်ကြိမ်က ရပ်သွားခဲ့သည်</string>
+    <string name="app_crash_message">ဒါက သင့်ဖုန်းက မှတ်တမ်းတင်ထားတာပါ။ support@rhobear.ai သို့ ကျွန်ုပ်တို့ကို မျှဝေပေးပါက ပြင်ဆင်ပေးနိုင်ပါသည်။ သင်မမျှဝေပါက ဘာမျှ မပို့ပါ။</string>
+    <string name="app_crash_share">အစီရင်ခံစာ မျှဝေပါ</string>
+    <string name="app_crash_open">OpenRho ကို ဖွင့်ပါ</string>
+    <string name="app_crash_subject">OpenRho ပျက်ကျမှု အစီရင်ခံစာ</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">ဆာဗာများ</string>
+    <string name="app_servers_back_description">%1$s သို့ ပြန်သွားရန်</string>
+    <string name="app_server_fallback_name">ဆာဗာ</string>
+    <string name="app_connection_intro_returning">ရပ်ခဲ့တဲ့နေရာကနေ ဆက်လုပ်ပါ၊ ဒါမှမဟုတ် နောက်ထပ် ဆာဗာတစ်ခုကို တွဲချိတ်ပါ။</string>
+    <string name="app_connection_enter_manually">ဆာဗာကို ကိုယ်တိုင်ထည့်ပါ</string>
+    <string name="app_connection_scan_pairing_code">တွဲချိတ်ကုဒ်ကို စကင်ဖတ်ပါ</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">ချိတ်ဆက်နေသည်</string>
+    <string name="app_servers_edit_description">%1$s ကို တည်းဖြတ်ပါ။</string>
+    <string name="app_servers_remove_description">%1$s ကို ဖယ်ရှားပါ</string>
+    <string name="app_servers_remove_confirm_title">%1$s ကို ဖယ်ရှားမလား?</string>
+    <string name="app_servers_remove_confirm_message">ဒီ %1$s တွင် သိမ်းထားသည့် လိပ်စာနှင့် စကားဝှက်ကို ဖယ်ရှားပါမည်။ ဆာဗာပေါ်ရှိ စက်ရှင်များကို မထိခိုက်ပါ။</string>
+    <string name="app_servers_remove_confirm">ဆာဗာကို ဖယ်ရှားပါ</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">အဆင့်: %1$s</string>
+    <string name="app_error_server">ဆာဗာ: %1$s</string>
+    <string name="app_error_attempt">ကြိုးစားမှု: %1$d</string>
+    <string name="app_error_copy_report">အမှားအစီရင်ခံစာကို ကူးယူပါ</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">ဆာဗာအသစ်</string>
+    <string name="app_server_form_edit_title">ဆာဗာကို တည်းဖြတ်ပါ။</string>
+    <string name="app_server_form_name">အမည်</string>
+    <string name="app_server_form_address">ဆာဗာလိပ်စာ</string>
+    <string name="app_server_form_password">စကားဝှက် (ချန်လှပ်ထားနိုင်သည်)</string>
+    <string name="app_server_form_hide_password_description">စကားဝှက်ကို ဖျောက်ရန်</string>
+    <string name="app_server_form_show_password_description">စကားဝှက်ကို ပြရန်</string>
+    <string name="app_server_form_connect">ချိတ်ဆက်ပါ။</string>
+    <string name="app_server_form_save_and_connect">သိမ်းဆည်းပြီး ချိတ်ဆက်ပါ</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">ခေါင်းစီးများ</string>
+    <string name="app_server_form_header_name">အမည်</string>
+    <string name="app_server_form_header_name_description">ခေါင်းစီး %1$d အမည်</string>
+    <string name="app_server_form_header_value">တန်ဖိုး</string>
+    <string name="app_server_form_header_value_description">ခေါင်းစီး %1$d တန်ဖိုး</string>
+    <string name="app_server_form_header_remove_description">ခေါင်းစီး %1$d ကို ဖယ်ရှားပါ</string>
+    <string name="app_server_form_header_add">ခေါင်းစီးထည့်ပါ</string>
+    <string name="app_server_form_headers_detail">ဆာဗာရှေ့ရှိ Cloudflare Access ကဲ့သို့သော ပရောက်စီအတွက် တောင်းဆိုချက်တိုင်းနှင့်အတူ ပို့ပါသည်။</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">“%1$s” သည် မှန်ကန်သော ခေါင်းစီးအမည် မဟုတ်ပါ</string>
+    <string name="app_server_form_header_invalid_value">%1$s ၏ တန်ဖိုးတွင် လိုင်းအသစ် မပါရပါ</string>
+    <string name="app_server_form_name_placeholder">ချန်လှပ်ထားနိုင်သည်</string>
+    <string name="app_connection_progress_pairing">တွဲချိတ်နေသည်</string>
+    <string name="app_connection_progress_connecting">ချိတ်ဆက်နေသည်</string>
+    <string name="app_connection_progress_loading_sessions">စက်ရှင်များကို ဖွင့်နေသည်</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">%1$s နှင့် တွဲချိတ်မလား?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho က %1$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho က %1$s နှင့် တွဲချိတ်ပြီး ၎င်းသို့ ပြောင်းပါမည်။</string>
+    <string name="app_pairing_confirm_try_two">OpenRho က %1$s နှင့် %2$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
+    <string name="app_pairing_confirm_try_many">OpenRho က %1$s နှင့် %2$s ကို စမ်းသပ်ပြီး ပထမဆုံး တုံ့ပြန်သည့်လိပ်စာသို့ ပြောင်းပါမည်။</string>
+    <string name="app_pairing_confirm_replaces">%1$s %2$s အတွက် သိမ်းထားသည့် ဝင်ရောက်ခွင့်အချက်အလက်များကို အစားထိုးနိုင်ပါသည်။</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">တွဲချိတ်ခြင်း</string>
+    <string name="app_error_phase_connect">ချိတ်ဆက်ပါ။</string>
+    <string name="app_error_phase_load_sessions">စက်ရှင်များကို ဖွင့်ပါ</string>
+    <string name="app_error_candidate_detail">ရွေးချယ်စရာ %1$d: %2$s</string>
+    <string name="app_error_invalid_address">မရရှိနိုင်ပါ (လိပ်စာ မမှန်ပါ)</string>
+    <string name="app_error_title_pair">မတွဲချိတ်နိုင်ပါ</string>
+    <string name="app_error_title_load_sessions">စက်ရှင်များကို မဖွင့်နိုင်ပါ</string>
+    <string name="app_error_title_connect">%1$s သို့ မချိတ်ဆက်နိုင်ပါ</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s သို့ မချိတ်ဆက်နိုင်ပါ</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">ဆာဗာ</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">အမည်</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">ကလစ်ဘုတ်တွင် ဘာမှမရှိပါ</string>
+    <string name="app_paste_not_a_pairing_link">ဒါက တွဲချိတ်လင့်ခ် မဟုတ်ပါ</string>
+    <string name="app_server_no_longer_saved">ဒီ %1$s တွင် ဒီဆာဗာကို သိမ်းထားခြင်း မရှိတော့ပါ။ စက်ရှင်ကို ဖွင့်ရန် ဆာဗာသို့ ပြန်ချိတ်ဆက်ပါ။</string>
+    <string name="app_session_no_longer_available">ဖျက်လိုက်ပြီး ဖြစ်နိုင်သည်၊ သို့မဟုတ် ဆာဗာကို မရရှိနိုင်ခြင်း ဖြစ်နိုင်သည်။</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">%1$s သို့ ချိတ်ဆက်ပြီးပါပြီ</string>
+    <string name="app_account_your_servers">သင့်ဆာဗာများ</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR ဖြင့် အကောင့်ဝင်ပါ</string>
+    <string name="app_account_sign_in_hint">မည်သည့်နေရာမှမဆို သင့်အကောင့်ရှိ ဆာဗာများကို ချိတ်ဆက်ရန် RHOBEAR တွင် အကောင့်ဝင်ပါ။ လိပ်စာ သို့မဟုတ် စကားဝှက် မလိုအပ်ပါ။</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">အကောင့်ဝင်လင့်ခ်ကို အီးမေးလ်ဖြင့် ပို့ပေးပါ</string>
+    <string name="app_account_email_label">အီးမေးလ်</string>
+    <string name="app_account_email_send">လင့်ခ်ကို ပို့ပါ</string>
+    <string name="app_account_email_sent">အကောင့်ဝင်လင့်ခ်ကို %1$s သို့ ပို့ပြီးပါပြီ။ ဤဖုန်းတွင် ဖွင့်ပါ။</string>
+    <string name="app_account_signed_in_as">%1$s အနေဖြင့် အကောင့်ဝင်ထားသည်</string>
+    <string name="app_account_sign_out">အကောင့်ထွက်ပါ</string>
+    <string name="app_account_no_servers">သင့်အကောင့်တွင် ဆာဗာ မရှိသေးပါ။ သင့်ဆာဗာတွင် OpenRho ဒက်စ်တော့ကို ဖွင့်ပြီး အကောင့်တစ်ခုတည်းဖြင့် ထိုနေရာတွင် အကောင့်ဝင်ပါ။</string>
+    <string name="app_account_server_online">အွန်လိုင်း</string>
+    <string name="app_account_server_offline">အော့ဖ်လိုင်း</string>
+    <string name="app_account_no_browser">ဤဖုန်းတွင် အကောင့်ဝင်ရန် ဘရောက်ဇာ မရှိပါ။ ဘရောက်ဇာကို ထည့်သွင်းပါ သို့မဟုတ် ဖွင့်ပြီး ပြန်ကြိုးစားပါ။</string>
+    <string name="app_account_other_sign_in">ထိုအကောင့်ဝင်လင့်ခ်ကို အခြားဖုန်းတွင် သို့မဟုတ် အရင်အကြိမ်တွင် စတင်ထားပါသည်။ ဤနေရာတွင် ပြန်စပါ။</string>
+    <string name="app_account_offline">RHOBEAR ကို ချိတ်ဆက်မရပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ပြန်ကြိုးစားပါ။</string>
+    <string name="app_account_signed_out">သင့် RHOBEAR အကောင့်ဝင်မှု ပြီးဆုံးသွားပါပြီ။ ဆာဗာများကို ကြည့်ရန် အကောင့်ပြန်ဝင်ပါ။</string>
+    <string name="app_account_expired">အကောင့်ဝင်မှုသည် ကြာလွန်းသဖြင့် သက်တမ်းကုန်သွားပါပြီ။ ပြန်ကြိုးစားပါ။</string>
+    <string name="app_account_failed">အကောင့်ဝင်မှု မပြီးဆုံးပါ (%1$s)။ ပြန်ကြိုးစားပါ။</string>
+    <string name="app_pairing_invalid_code">ဒါက OpenRho တွဲချိတ်ကုဒ် မဟုတ်ပါ။ သင့်ဆာဗာရှိ OpenRho ဒက်စ်တော့တွင် ဆက်တင်များ → တွဲချိတ်ခြင်း ကိုဖွင့်ပြီး QR ကုဒ်ကို စကင်ဖတ်ပါ၊ ဒါမှမဟုတ် လင့်ခ်ကို ကူးယူပါ။</string>
+    <string name="app_pairing_unusable_address">ဒီတွဲချိတ်ကုဒ်မှ “%1$s” ကို မသုံးနိုင်ပါ: %2$s။</string>
+    <string name="app_pairing_loopback">အဲဒီဆာဗာက localhost ပေါ်မှာသာ နားထောင်နေတာမို့ ဒီ %1$s က ချိတ်ဆက်လို့မရပါ။ ဒါအစား OpenRho ဒက်စ်တော့ရဲ့ ဆက်တင်များ → တွဲချိတ်ခြင်း ကနေ တွဲချိတ်ပါ။ ဒီနည်းက ကွန်ရက်မရွေး အလုပ်လုပ်ပါတယ်။</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">သင်မျှဝေခဲ့သည့် ဆာဗာကို ဒီစက်တွင် သိမ်းထားခြင်း မရှိတော့ပါ။ ဆာဗာသို့ ပြန်ချိတ်ဆက်ပြီး ထပ်မျှဝေပါ။</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">နောက်ဆုံးအသုံးပြုခဲ့သည်</string>
+    <string name="app_server_form_hint_new">OpenRho ဒက်စ်တော့ရှိ ဆက်တင်များ → တွဲချိတ်ခြင်းမှ တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ၊ သို့မဟုတ် သင့် OpenRho ဆာဗာအတွက် သုံးထားသည့် လိပ်စာနှင့် စကားဝှက်ကို သုံးပါ။</string>
+    <string name="app_server_form_hint_edit_paired">ဒီဆာဗာနှင့် ချိတ်ဆက်ပြီးမှ အပြောင်းအလဲများကို သိမ်းဆည်းပါမည်။ ဒီဆာဗာကို တွဲချိတ်ထားသဖြင့် ၎င်း၏ စကားဝှက်သည် စက်ရှင်တိုကင် ဖြစ်သည်။ စကားဝှက်ကို ပြောင်းမည့်အစား တွဲချိတ်ကုဒ်အသစ်ကို စကင်ဖတ်ပါ။</string>
+    <string name="app_server_form_hint_edit">ဒီဆာဗာနှင့် ချိတ်ဆက်ပြီးမှ အပြောင်းအလဲများကို သိမ်းဆည်းပါမည်။</string>
+</resources>

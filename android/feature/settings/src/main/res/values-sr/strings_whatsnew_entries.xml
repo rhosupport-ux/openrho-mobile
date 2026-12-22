@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Сесије са вашег сервера, на вашем телефону. Пратите њихов рад и пошаљите следећи корак.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Упарите сервер помоћу кода или његове адресе и пребацујте се између сервера са листе сесија.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Шаљите текст, фотографије и датотеке или диктирајте уместо да куцате.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Делите садржај из било које апликације директно у сесију.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Отворите листу сесија и наставите тамо где сте стали</string>
+</resources>

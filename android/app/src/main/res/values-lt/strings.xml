@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">Nepavyko pridėti bendrinamų elementų</string>
+    <string name="app_alert_open_session_failed_title">Nepavyko atidaryti seanso</string>
+    <string name="app_alert_pairing_failed_title">Nepavyko susieti su serveriu</string>
+    <string name="app_pairing_confirm">Susieti</string>
+
+    <!-- The last crash's report -->
+    <string name="app_crash_title">Praėjusį kartą „OpenRho“ sustojo</string>
+    <string name="app_crash_message">Štai ką užfiksavo jūsų telefonas. Pasidalykite su mumis adresu support@rhobear.ai ir galėsime tai ištaisyti. Niekas nesiunčiama, kol patys nepasidalijate.</string>
+    <string name="app_crash_share">Bendrinti ataskaitą</string>
+    <string name="app_crash_open">Atidaryti „OpenRho“</string>
+    <string name="app_crash_subject">„OpenRho“ strigties ataskaita</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">Serveriai</string>
+    <string name="app_servers_back_description">Atgal į %1$s</string>
+    <string name="app_server_fallback_name">serveris</string>
+    <string name="app_connection_intro_returning">Tęskite ten, kur baigėte, arba susiekite kitą serverį.</string>
+    <string name="app_connection_enter_manually">Įvesti serverį rankiniu būdu</string>
+    <string name="app_connection_scan_pairing_code">Nuskaityti susiejimo kodą</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">Jungiamasi</string>
+    <string name="app_servers_edit_description">Redaguoti %1$s</string>
+    <string name="app_servers_remove_description">Pašalinti %1$s</string>
+    <string name="app_servers_remove_confirm_title">Pašalinti %1$s?</string>
+    <string name="app_servers_remove_confirm_message">Šiame įrenginyje (%1$s) bus pašalinti išsaugoti adresas ir slaptažodis. Seansai serveryje nepasikeis.</string>
+    <string name="app_servers_remove_confirm">Pašalinti serverį</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">Etapas: %1$s</string>
+    <string name="app_error_server">Serveris: %1$s</string>
+    <string name="app_error_attempt">Bandymas: %1$d</string>
+    <string name="app_error_copy_report">Kopijuoti klaidos ataskaitą</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">Naujas serveris</string>
+    <string name="app_server_form_edit_title">Redaguoti serverį</string>
+    <string name="app_server_form_name">Pavadinimas</string>
+    <string name="app_server_form_address">Serverio adresas</string>
+    <string name="app_server_form_password">Slaptažodis (neprivaloma)</string>
+    <string name="app_server_form_hide_password_description">Slėpti slaptažodį</string>
+    <string name="app_server_form_show_password_description">Rodyti slaptažodį</string>
+    <string name="app_server_form_connect">Prisijunkite</string>
+    <string name="app_server_form_save_and_connect">Išsaugoti ir prisijungti</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">Antraštės</string>
+    <string name="app_server_form_header_name">Pavadinimas</string>
+    <string name="app_server_form_header_name_description">Antraštės %1$d pavadinimas</string>
+    <string name="app_server_form_header_value">Reikšmė</string>
+    <string name="app_server_form_header_value_description">Antraštės %1$d reikšmė</string>
+    <string name="app_server_form_header_remove_description">Pašalinti antraštę %1$d</string>
+    <string name="app_server_form_header_add">Pridėti antraštę</string>
+    <string name="app_server_form_headers_detail">Siunčiamos su kiekviena užklausa tarpiniam serveriui, pvz., Cloudflare Access.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">„%1$s“ nėra tinkamas antraštės pavadinimas</string>
+    <string name="app_server_form_header_invalid_value">%1$s reikšmėje negali būti eilutės lūžio</string>
+    <string name="app_server_form_name_placeholder">Neprivaloma</string>
+    <string name="app_connection_progress_pairing">Susiejama</string>
+    <string name="app_connection_progress_connecting">Jungiamasi</string>
+    <string name="app_connection_progress_loading_sessions">Įkeliami seansai</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">Susieti su %1$s?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho išbandys %1$s ir prisijungs prie pirmo atsakiusio adreso.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho susisies su %1$s ir prie jo prisijungs.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho išbandys %1$s ir %2$s ir prisijungs prie pirmo atsakiusio adreso.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho išbandys %1$s ir %2$s ir prisijungs prie pirmo atsakiusio adreso.</string>
+    <string name="app_pairing_confirm_replaces">%1$s Gali būti pakeisti išsaugoti %2$s prisijungimo duomenys.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">Susiejimas</string>
+    <string name="app_error_phase_connect">Prisijunkite</string>
+    <string name="app_error_phase_load_sessions">Įkelti seansus</string>
+    <string name="app_error_candidate_detail">Variantas %1$d: %2$s</string>
+    <string name="app_error_invalid_address">Nepasiekiamas (netinkamas adresas)</string>
+    <string name="app_error_title_pair">Nepavyko susieti</string>
+    <string name="app_error_title_load_sessions">Nepavyko įkelti seansų</string>
+    <string name="app_error_title_connect">Nepavyko prisijungti prie %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">Nepavyko prisijungti prie %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">serverio</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Pavadinimas</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">Mainų sritis tuščia</string>
+    <string name="app_paste_not_a_pairing_link">Tai nėra susiejimo nuoroda</string>
+    <string name="app_server_no_longer_saved">Šis serveris nebėra išsaugotas šiame įrenginyje (%1$s). Norėdami atidaryti seansą, prisijunkite prie jo iš naujo.</string>
+    <string name="app_session_no_longer_available">Seansas galėjo būti ištrintas arba serveris gali būti nepasiekiamas.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">Prisijungta prie %1$s</string>
+    <string name="app_account_your_servers">Jūsų serveriai</string>
+    <string name="app_account_sign_in_rhobear">Prisijungti su RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Prisijunkite prie RHOBEAR, kad iš bet kur pasiektumėte savo paskyros serverius – adreso ar slaptažodžio nereikia.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Prisijungimo nuorodą atsiųskite el. paštu</string>
+    <string name="app_account_email_label">El. paštas</string>
+    <string name="app_account_email_send">Siųsti nuorodą</string>
+    <string name="app_account_email_sent">Išsiuntėme prisijungimo nuorodą į %1$s. Atidarykite ją šiame telefone.</string>
+    <string name="app_account_signed_in_as">Prisijungta kaip %1$s</string>
+    <string name="app_account_sign_out">Atsijungti</string>
+    <string name="app_account_no_servers">Jūsų paskyroje dar nėra serverių. Atidarykite OpenRho darbalaukyje savo serveryje ir prisijunkite ten ta pačia paskyra.</string>
+    <string name="app_account_server_online">Prisijungęs</string>
+    <string name="app_account_server_offline">Neprisijungęs</string>
+    <string name="app_account_no_browser">Šiame telefone nėra naršyklės, kuria galima prisijungti. Įdiekite arba įjunkite naršyklę ir pabandykite dar kartą.</string>
+    <string name="app_account_other_sign_in">Ši prisijungimo nuoroda buvo pradėta kitame telefone arba ankstesniu bandymu. Pradėkite iš naujo čia.</string>
+    <string name="app_account_offline">Nepavyksta pasiekti RHOBEAR. Patikrinkite jungtį ir pabandykite dar kartą.</string>
+    <string name="app_account_signed_out">Jūsų RHOBEAR prisijungimas baigėsi. Prisijunkite dar kartą, kad matytumėte savo serverius.</string>
+    <string name="app_account_expired">Prisijungimas per ilgai užtruko ir baigė galioti. Bandykite dar kartą.</string>
+    <string name="app_account_failed">Prisijungimas nebaigtas (%1$s). Bandykite dar kartą.</string>
+    <string name="app_pairing_invalid_code">Tai nėra OpenRho susiejimo kodas. Savo serverio OpenRho darbalaukio programoje atidarykite Nustatymai → Susiejimas, tada nuskaitykite QR kodą arba nukopijuokite nuorodą.</string>
+    <string name="app_pairing_unusable_address">Nepavyko naudoti „%1$s“ iš šio susiejimo kodo: %2$s.</string>
+    <string name="app_pairing_loopback">Šis serveris klauso tik per localhost, todėl %1$s jo pasiekti negali. Vietoj to susiekite per OpenRho darbalaukio programos Nustatymai → Susiejimas – tai veikia iš bet kurio tinklo.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">Serveris, į kurį bendrinote, nebėra išsaugotas šiame įrenginyje. Prisijunkite prie jo iš naujo ir bendrinkite dar kartą.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">paskutinį kartą naudotas</string>
+    <string name="app_server_form_hint_new">Įklijuokite susiejimo nuorodą iš OpenRho darbalaukio programos (Nustatymai → Susiejimas) arba naudokite adresą ir slaptažodį, su kuriais veikia jūsų OpenRho serveris.</string>
+    <string name="app_server_form_hint_edit_paired">Pakeitimai išsaugomi prisijungus prie šio serverio. Šis serveris buvo susietas, todėl jo slaptažodis yra seanso prieigos raktas. Užuot jį keitę, nuskaitykite naują susiejimo kodą.</string>
+    <string name="app_server_form_hint_edit">Pakeitimai išsaugomi prisijungus prie šio serverio.</string>
+</resources>

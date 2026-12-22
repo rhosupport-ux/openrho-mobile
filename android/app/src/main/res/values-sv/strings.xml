@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">Kunde inte lägga till delade objekt</string>
+    <string name="app_alert_open_session_failed_title">Kunde inte öppna sessionen</string>
+    <string name="app_alert_pairing_failed_title">Kunde inte para ihop med servern</string>
+    <string name="app_pairing_confirm">Para ihop</string>
+
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho stoppade förra gången</string>
+    <string name="app_crash_message">Det här registrerade din telefon. Dela det med oss på support@rhobear.ai så kan vi rätta felet. Inget skickas om du inte delar det.</string>
+    <string name="app_crash_share">Dela rapport</string>
+    <string name="app_crash_open">Öppna OpenRho</string>
+    <string name="app_crash_subject">Kraschrapport från OpenRho</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">Servrar</string>
+    <string name="app_servers_back_description">Tillbaka till %1$s</string>
+    <string name="app_server_fallback_name">server</string>
+    <string name="app_connection_intro_returning">Fortsätt där du slutade, eller para ihop en annan server.</string>
+    <string name="app_connection_enter_manually">Ange en server manuellt</string>
+    <string name="app_connection_scan_pairing_code">Skanna parkopplingskod</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">Ansluter</string>
+    <string name="app_servers_edit_description">Redigera %1$s</string>
+    <string name="app_servers_remove_description">Ta bort %1$s</string>
+    <string name="app_servers_remove_confirm_title">Ta bort %1$s?</string>
+    <string name="app_servers_remove_confirm_message">Adressen och lösenordet tas bort från din %1$s. Sessionerna på servern påverkas inte.</string>
+    <string name="app_servers_remove_confirm">Ta bort server</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">Fas: %1$s</string>
+    <string name="app_error_server">Server: %1$s</string>
+    <string name="app_error_attempt">Försök: %1$d</string>
+    <string name="app_error_copy_report">Kopiera felrapport</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">Ny server</string>
+    <string name="app_server_form_edit_title">Redigera server</string>
+    <string name="app_server_form_name">Namn</string>
+    <string name="app_server_form_address">Serveradress</string>
+    <string name="app_server_form_password">Lösenord (valfritt)</string>
+    <string name="app_server_form_hide_password_description">Göm lösenord</string>
+    <string name="app_server_form_show_password_description">Visa lösenord</string>
+    <string name="app_server_form_connect">Anslut</string>
+    <string name="app_server_form_save_and_connect">Spara och anslut</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">HTTP-huvuden</string>
+    <string name="app_server_form_header_name">Namn</string>
+    <string name="app_server_form_header_name_description">Namn på HTTP-huvud %1$d</string>
+    <string name="app_server_form_header_value">Värde</string>
+    <string name="app_server_form_header_value_description">Värde för HTTP-huvud %1$d</string>
+    <string name="app_server_form_header_remove_description">Ta bort HTTP-huvud %1$d</string>
+    <string name="app_server_form_header_add">Lägg till HTTP-huvud</string>
+    <string name="app_server_form_headers_detail">Skickas med varje begäran, för en proxy framför servern, till exempel Cloudflare Access.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">”%1$s” är inte ett giltigt namn på ett HTTP-huvud</string>
+    <string name="app_server_form_header_invalid_value">Värdet för %1$s får inte innehålla radbrytningar</string>
+    <string name="app_server_form_name_placeholder">Valfritt</string>
+    <string name="app_connection_progress_pairing">Parar ihop</string>
+    <string name="app_connection_progress_connecting">Ansluter</string>
+    <string name="app_connection_progress_loading_sessions">Laddar sessioner</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">Para ihop med %1$s?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho provar %1$s och växlar till den första adressen som svarar.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho parar ihop med %1$s och växlar dit.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho provar %1$s och %2$s och växlar till den första som svarar.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho provar %1$s och %2$s och växlar till den första som svarar.</string>
+    <string name="app_pairing_confirm_replaces">%1$s Sparade inloggningsuppgifter för %2$s kan ersättas.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">Parkoppling</string>
+    <string name="app_error_phase_connect">Anslut</string>
+    <string name="app_error_phase_load_sessions">Ladda sessioner</string>
+    <string name="app_error_candidate_detail">Kandidat %1$d: %2$s</string>
+    <string name="app_error_invalid_address">Inte tillgänglig (ogiltig adress)</string>
+    <string name="app_error_title_pair">Kunde inte para ihop</string>
+    <string name="app_error_title_load_sessions">Kunde inte ladda sessioner</string>
+    <string name="app_error_title_connect">Kunde inte ansluta till %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">Kunde inte ansluta till %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">servern</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Namn</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">Urklipp är tomt</string>
+    <string name="app_paste_not_a_pairing_link">Det är ingen parkopplingslänk</string>
+    <string name="app_server_no_longer_saved">Servern är inte längre sparad på denna %1$s. Anslut till den igen för att öppna sessionen.</string>
+    <string name="app_session_no_longer_available">Sessionen kan ha raderats, eller så är servern inte tillgänglig.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">Ansluten till %1$s</string>
+    <string name="app_account_your_servers">Dina servrar</string>
+    <string name="app_account_sign_in_rhobear">Logga in med RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Logga in på RHOBEAR för att nå servrarna på ditt konto var som helst – ingen adress eller lösenord behövs.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">Mejla mig en inloggningslänk i stället</string>
+    <string name="app_account_email_label">Mejla</string>
+    <string name="app_account_email_send">Skicka länken</string>
+    <string name="app_account_email_sent">Vi har skickat en inloggningslänk till %1$s. Öppna den på den här telefonen.</string>
+    <string name="app_account_signed_in_as">Inloggad som %1$s</string>
+    <string name="app_account_sign_out">Logga ut</string>
+    <string name="app_account_no_servers">Inga servrar på ditt konto än. Öppna OpenRho-datorappen på din server och logga in där med samma konto.</string>
+    <string name="app_account_server_online">Online</string>
+    <string name="app_account_server_offline">Offline</string>
+    <string name="app_account_no_browser">Det finns ingen webbläsare på den här telefonen att logga in med. Installera eller aktivera en webbläsare och försök igen.</string>
+    <string name="app_account_other_sign_in">Den inloggningslänken påbörjades på en annan telefon eller i ett tidigare försök. Börja om här.</string>
+    <string name="app_account_offline">Kan inte nå RHOBEAR. Kontrollera anslutningen och försök igen.</string>
+    <string name="app_account_signed_out">Din RHOBEAR-inloggning har upphört. Logga in igen för att se dina servrar.</string>
+    <string name="app_account_expired">Inloggningen tog för lång tid och gick ut. Försök igen.</string>
+    <string name="app_account_failed">Inloggningen slutfördes inte (%1$s). Försök igen.</string>
+    <string name="app_pairing_invalid_code">Det där är ingen OpenRho-parningskod. Öppna Inställningar → Parning i OpenRho på datorn på din server och skanna sedan QR-koden eller kopiera länken.</string>
+    <string name="app_pairing_unusable_address">Kunde inte använda ”%1$s” från parkopplingskoden eftersom den %2$s.</string>
+    <string name="app_pairing_loopback">Den servern lyssnar bara på localhost, så den här %1$s kan inte nå den. Para ihop från Inställningar → Parning i OpenRho på datorn i stället – det fungerar från vilket nätverk som helst.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">Servern du delade till är inte längre sparad på den här enheten. Anslut till den igen och dela sedan på nytt.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">senast använd</string>
+    <string name="app_server_form_hint_new">Klistra in parningslänken från Inställningar → Parar ihop i datorappen OpenRho, eller använd adressen och lösenordet som din OpenRho-server körs med.</string>
+    <string name="app_server_form_hint_edit_paired">Ändringarna sparas när servern ansluter. Servern har parkopplats, så lösenordet är en sessionstoken. Skanna en ny parkopplingskod i stället för att ändra det.</string>
+    <string name="app_server_form_hint_edit">Ändringarna sparas när servern ansluter.</string>
+</resources>
