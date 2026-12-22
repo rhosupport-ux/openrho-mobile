@@ -167,8 +167,12 @@ final class DrawerKeyboardTests: GauntletUITestCase {
         space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
       )?.draw(crop, in: CGRect(x: 0, y: 0, width: width, height: height))
     }
-    return stride(from: 0, to: bytes.count, by: 4).map {
-      0.2126 * Double(bytes[$0]) + 0.7152 * Double(bytes[$0 + 1]) + 0.0722 * Double(bytes[$0 + 2])
+    // Typed step by step: as one expression, Xcode 26.6 gives up type-checking it.
+    return stride(from: 0, to: bytes.count, by: 4).map { (i: Int) -> Double in
+      let red = 0.2126 * Double(bytes[i])
+      let green = 0.7152 * Double(bytes[i + 1])
+      let blue = 0.0722 * Double(bytes[i + 2])
+      return red + green + blue
     }
   }
 
