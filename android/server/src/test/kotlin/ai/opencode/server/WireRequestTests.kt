@@ -353,6 +353,22 @@ class WireRequestTests {
         }
     }
 
+    /** A signed-in computer is reached through the relay: its address is a path, and every request goes under it. */
+    @Test
+    fun aSignedInComputersRequestsStayUnderItsRelayAddress() {
+        val relay = "https://api.example/v1/machines/m%2F1/c"
+        for (url in listOf(relay, "$relay/", "$relay?token=x#part")) {
+            val server = OpenCodeServer(url = url, username = "", password = "")
+            assertEquals("$relay/api/info", server.endpoint("/api/info")?.toString())
+            assertEquals("$relay/api/model?directory=/a%20b", server.endpoint("/api/model", listOf("directory" to "/a b"))?.toString())
+            assertEquals("$relay/api/fs/read/a.png", server.imageRequest("/work/a.png", "/work")?.url?.newBuilder()?.query(null)?.build()?.toString())
+        }
+        // Only the relay's own shape is an address; any other typed path is dropped, as before.
+        for (path in listOf("/v1/machines/m1", "/v1/machines/c", "/v1/machines/m1/c/api", "/x/v1/machines/m1/c")) {
+            assertEquals(path, "https://api.example/api/info", OpenCodeServer(url = "https://api.example$path", username = "", password = "").endpoint("/api/info")?.toString())
+        }
+    }
+
     @Test
     fun imageRequestReadsProjectFilesThroughTheServer() {
         val server = OpenCodeServer(url = "https://host.example:4096", username = "u", password = "p")

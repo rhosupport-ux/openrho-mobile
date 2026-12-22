@@ -1,6 +1,7 @@
 package ai.opencode.server.rhobear
 
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.server.live.requestHealth
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.test.runTest
@@ -152,6 +153,17 @@ class RhobearAccountTests {
         // An id is one segment: it can't climb out of /v1/machines.
         assertEquals("https://api.example/v1/machines/..%2Fauth/c", client.server(machine.copy(id = "../auth"), account).url)
         assertTrue(!RhobearAccountClient.isSignedInServer(server.copy(headers = emptyList(), password = "secret")))
+    }
+
+    /** What the app does next with a tapped computer: its first check must reach that computer, not the cloud's own API. */
+    @Test
+    fun aSignedInComputersFirstCheckGoesThroughTheRelay() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"version":"2.5.6","pid":7,"urls":["http://192.168.1.9:4096"]}""") }
+        withFixture(fixture) { client ->
+            requestHealth(client.server(RhobearMachine(id = "m1", name = "Studio", online = true), account))
+            assertEquals(listOf("GET /v1/machines/m1/c/api/info"), fixture.requests.map { it.route })
+            assertEquals("Bearer rho_session_1", fixture.requests.single().header("Authorization"))
+        }
     }
 
     @Test
