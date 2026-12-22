@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Твојата најава на RHOBEAR заврши. Најави се повторно за да ги видиш серверите.</string>
     <string name="app_account_expired">Најавата трае предолго и истече. Обиди се повторно.</string>
     <string name="app_account_failed">Најавата не заврши (%1$s). Обиди се повторно.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">План</string>
+    <string name="app_plans_per_month">%1$s месечно</string>
+    <string name="app_plans_get">Земи %1$s</string>
+    <string name="app_plans_terms">Се обновува секој месец по оваа цена додека не го откажете во Google Play.</string>
+    <string name="app_plans_credits_left">Остануваат %1$s од %2$s кредити</string>
+    <string name="app_plans_renews">Се обновува на %1$s</string>
+    <string name="app_plans_ends">Завршува на %1$s</string>
+    <string name="app_plans_manage">Управувај во Google Play</string>
+    <string name="app_plans_pending">Google Play сè уште ја чека вашата уплата. Планот ќе се отвори кога ќе пристигне.</string>
+    <string name="app_plans_has_one">Оваа сметка веќе има план.</string>
+    <string name="app_plans_other_account">Планот на оваа сметка на Google е на друга сметка на RHOBEAR. Најавете се со неа за да го користите.</string>
+    <string name="app_plans_paid_not_open">Плативте, но сè уште не успеавме да го отвориме планот. Нема да платите двапати.</string>
+    <string name="app_plans_failed">Планот не можеше да се добие. Обидете се повторно.</string>
+    <string name="app_plans_delete_first">Google Play сè уште го обновува вашиот план. Прво откажете го таму, а потоа избришете ја сметката.</string>
     <string name="app_pairing_invalid_code">Тоа не е код за спарување на OpenRho. Во OpenRho за десктоп на твојот сервер, отвори Поставки → Спарување, па скенирај го QR-кодот или копирај ја врската.</string>
     <string name="app_pairing_unusable_address">Не може да се користи „%1$s“ од овој код за спарување: %2$s.</string>
     <string name="app_pairing_loopback">Тој сервер слуша само на localhost, затоа овој %1$s не може да се поврзе со него. Наместо тоа, спари преку Поставки → Спарување во OpenRho за десктоп, што работи од секоја мрежа.</string>

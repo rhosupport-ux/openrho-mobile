@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Deine RHOBEAR-Anmeldung ist beendet. Melde dich erneut an, um deine Server zu sehen.</string>
     <string name="app_account_expired">Die Anmeldung hat zu lange gedauert und ist abgelaufen. Versuch es erneut.</string>
     <string name="app_account_failed">Die Anmeldung wurde nicht abgeschlossen (%1$s). Versuch es erneut.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Tarif</string>
+    <string name="app_plans_per_month">%1$s im Monat</string>
+    <string name="app_plans_get">%1$s holen</string>
+    <string name="app_plans_terms">Verlängert sich jeden Monat zu diesem Preis, bis du in Google Play kündigst.</string>
+    <string name="app_plans_credits_left">%1$s von %2$s Credits übrig</string>
+    <string name="app_plans_renews">Verlängert sich am %1$s</string>
+    <string name="app_plans_ends">Endet am %1$s</string>
+    <string name="app_plans_manage">In Google Play verwalten</string>
+    <string name="app_plans_pending">Google Play wartet noch auf deine Zahlung. Dein Tarif öffnet sich, sobald sie da ist.</string>
+    <string name="app_plans_has_one">Dieses Konto hat schon einen Tarif.</string>
+    <string name="app_plans_other_account">Der Tarif in diesem Google-Konto gehört zu einem anderen RHOBEAR-Konto. Melde dich damit an, um ihn zu nutzen.</string>
+    <string name="app_plans_paid_not_open">Du hast bezahlt, aber wir konnten deinen Tarif noch nicht öffnen. Du zahlst nicht doppelt.</string>
+    <string name="app_plans_failed">Der Tarif konnte nicht geholt werden. Versuch es noch einmal.</string>
+    <string name="app_plans_delete_first">Google Play verlängert deinen Tarif noch. Kündige ihn zuerst dort und lösche dann dein Konto.</string>
     <string name="app_pairing_invalid_code">Das ist kein OpenRho-Kopplungscode. Öffne in OpenRho Desktop auf deinem Server Einstellungen → Kopplung und scanne dann den QR-Code oder kopiere den Link.</string>
     <string name="app_pairing_unusable_address">„%1$s“ aus diesem Kopplungscode konnte nicht verwendet werden: Die Adresse %2$s.</string>
     <string name="app_pairing_loopback">Dieser Server ist nur über localhost erreichbar, daher kann dieses %1$s ihn nicht erreichen. Kopple stattdessen in OpenRho Desktop über Einstellungen → Kopplung. Das funktioniert aus jedem Netzwerk.</string>

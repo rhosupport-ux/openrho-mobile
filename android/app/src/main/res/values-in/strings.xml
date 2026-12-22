@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Sesi masuk RHOBEAR Anda berakhir. Masuk lagi untuk melihat server Anda.</string>
     <string name="app_account_expired">Proses masuk terlalu lama dan kedaluwarsa. Coba lagi.</string>
     <string name="app_account_failed">Masuk tidak selesai (%1$s). Coba lagi.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Paket</string>
+    <string name="app_plans_per_month">%1$s per bulan</string>
+    <string name="app_plans_get">Ambil %1$s</string>
+    <string name="app_plans_terms">Diperpanjang setiap bulan dengan harga ini sampai Anda membatalkannya di Google Play.</string>
+    <string name="app_plans_credits_left">Sisa %1$s dari %2$s kredit</string>
+    <string name="app_plans_renews">Diperpanjang pada %1$s</string>
+    <string name="app_plans_ends">Berakhir pada %1$s</string>
+    <string name="app_plans_manage">Kelola di Google Play</string>
+    <string name="app_plans_pending">Google Play masih menunggu pembayaran Anda. Paket Anda terbuka setelah pembayaran masuk.</string>
+    <string name="app_plans_has_one">Akun ini sudah punya paket.</string>
+    <string name="app_plans_other_account">Paket di akun Google ini milik akun RHOBEAR lain. Masuk dengan akun itu untuk memakainya.</string>
+    <string name="app_plans_paid_not_open">Anda sudah membayar, tetapi kami belum bisa membuka paket Anda. Anda tidak akan membayar dua kali.</string>
+    <string name="app_plans_failed">Tidak dapat mengambil paket. Coba lagi.</string>
+    <string name="app_plans_delete_first">Google Play masih memperpanjang paket Anda. Batalkan di sana dulu, lalu hapus akun Anda.</string>
     <string name="app_pairing_invalid_code">Itu bukan kode pemasangan OpenRho. Di OpenRho desktop pada server Anda, buka Pengaturan → Memasangkan, lalu pindai kode QR atau salin tautannya.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” dari kode pemasangan ini: alamat tersebut %2$s.</string>
     <string name="app_pairing_loopback">Server itu hanya mendengarkan koneksi di localhost, jadi %1$s ini tidak dapat mengaksesnya. Sebagai gantinya, pasangkan melalui Pengaturan → Memasangkan di OpenRho desktop, yang berfungsi dari jaringan mana pun.</string>

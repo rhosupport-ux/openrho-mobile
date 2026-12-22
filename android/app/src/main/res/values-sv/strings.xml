@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Din RHOBEAR-inloggning har upphört. Logga in igen för att se dina servrar.</string>
     <string name="app_account_expired">Inloggningen tog för lång tid och gick ut. Försök igen.</string>
     <string name="app_account_failed">Inloggningen slutfördes inte (%1$s). Försök igen.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Abonnemang</string>
+    <string name="app_plans_per_month">%1$s i månaden</string>
+    <string name="app_plans_get">Skaffa %1$s</string>
+    <string name="app_plans_terms">Förnyas varje månad till det här priset tills du säger upp det i Google Play.</string>
+    <string name="app_plans_credits_left">%1$s av %2$s krediter kvar</string>
+    <string name="app_plans_renews">Förnyas %1$s</string>
+    <string name="app_plans_ends">Slutar %1$s</string>
+    <string name="app_plans_manage">Hantera i Google Play</string>
+    <string name="app_plans_pending">Google Play väntar fortfarande på din betalning. Abonnemanget öppnas när den kommer.</string>
+    <string name="app_plans_has_one">Det här kontot har redan ett abonnemang.</string>
+    <string name="app_plans_other_account">Abonnemanget på det här Google-kontot hör till ett annat RHOBEAR-konto. Logga in med det för att använda det.</string>
+    <string name="app_plans_paid_not_open">Du har betalat, men vi kunde inte öppna ditt abonnemang än. Du betalar inte två gånger.</string>
+    <string name="app_plans_failed">Det gick inte att hämta abonnemanget. Försök igen.</string>
+    <string name="app_plans_delete_first">Google Play förnyar fortfarande ditt abonnemang. Säg upp det där först och ta sedan bort kontot.</string>
     <string name="app_pairing_invalid_code">Det där är ingen OpenRho-parningskod. Öppna Inställningar → Parning i OpenRho på datorn på din server och skanna sedan QR-koden eller kopiera länken.</string>
     <string name="app_pairing_unusable_address">Kunde inte använda ”%1$s” från parkopplingskoden eftersom den %2$s.</string>
     <string name="app_pairing_loopback">Den servern lyssnar bara på localhost, så den här %1$s kan inte nå den. Para ihop från Inställningar → Parning i OpenRho på datorn i stället – det fungerar från vilket nätverk som helst.</string>

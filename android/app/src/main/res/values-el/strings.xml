@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Η σύνδεσή σας στο RHOBEAR τερματίστηκε. Συνδεθείτε ξανά για να δείτε τους διακομιστές σας.</string>
     <string name="app_account_expired">Η σύνδεση άργησε πολύ και έληξε. Δοκιμάστε ξανά.</string>
     <string name="app_account_failed">Η σύνδεση δεν ολοκληρώθηκε (%1$s). Δοκιμάστε ξανά.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Πρόγραμμα</string>
+    <string name="app_plans_per_month">%1$s τον μήνα</string>
+    <string name="app_plans_get">Απόκτηση %1$s</string>
+    <string name="app_plans_terms">Ανανεώνεται κάθε μήνα σε αυτή την τιμή μέχρι να το ακυρώσετε στο Google Play.</string>
+    <string name="app_plans_credits_left">Απομένουν %1$s από %2$s μονάδες</string>
+    <string name="app_plans_renews">Ανανεώνεται στις %1$s</string>
+    <string name="app_plans_ends">Λήγει στις %1$s</string>
+    <string name="app_plans_manage">Διαχείριση στο Google Play</string>
+    <string name="app_plans_pending">Το Google Play περιμένει ακόμη την πληρωμή σας. Το πρόγραμμα θα ανοίξει όταν φτάσει.</string>
+    <string name="app_plans_has_one">Αυτός ο λογαριασμός έχει ήδη πρόγραμμα.</string>
+    <string name="app_plans_other_account">Το πρόγραμμα σε αυτόν τον Λογαριασμό Google ανήκει σε άλλον λογαριασμό RHOBEAR. Συνδεθείτε με εκείνον για να το χρησιμοποιήσετε.</string>
+    <string name="app_plans_paid_not_open">Πληρώσατε, αλλά δεν μπορέσαμε ακόμη να ανοίξουμε το πρόγραμμά σας. Δεν θα πληρώσετε δύο φορές.</string>
+    <string name="app_plans_failed">Δεν ήταν δυνατή η λήψη του προγράμματος. Δοκιμάστε ξανά.</string>
+    <string name="app_plans_delete_first">Το Google Play ανανεώνει ακόμη το πρόγραμμά σας. Ακυρώστε το πρώτα εκεί και μετά διαγράψτε τον λογαριασμό σας.</string>
     <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης OpenRho. Στον διακομιστή σας, ανοίξτε Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές και μετά σαρώστε τον κωδικό QR ή αντιγράψτε τον σύνδεσμο ζευγοποίησης.</string>
     <string name="app_pairing_unusable_address">Αδυναμία χρήσης του «%1$s» από αυτόν τον κωδικό ζευγοποίησης: %2$s.</string>
     <string name="app_pairing_loopback">Αυτός ο διακομιστής ακούει μόνο στο localhost, οπότε αυτό το %1$s δεν μπορεί να συνδεθεί σε αυτόν. Εναλλακτικά, κάντε ζευγοποίηση από Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές, κάτι που λειτουργεί από οποιοδήποτε δίκτυο.</string>

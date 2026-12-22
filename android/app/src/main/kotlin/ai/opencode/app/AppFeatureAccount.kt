@@ -185,7 +185,10 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
 /** Forgets the session and every server it signed in, the same way a deleted server is forgotten. */
 private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     state.rhobearAccount.set(null)
-    var next = state.copy(account = state.account.copy(pending = null, machines = null, isLoadingMachines = false, isDeleting = false))
+    var next = state.copy(
+        account = state.account.copy(pending = null, machines = null, isLoadingMachines = false, isDeleting = false),
+        plans = PlansFlow(),
+    )
     val effects = mutableListOf<Effect<AppFeature.Action>>()
     for (server in next.knownServers.filter(RhobearAccountClient::isSignedInServer)) {
         val removed = serverDeleted(next, server)
@@ -209,6 +212,7 @@ private fun accountProblem(error: Throwable): String {
 private fun deletionProblem(error: Throwable): String = when ((error as? RhobearAccountError)?.code) {
     "account_deletion_needs_a_sign_in_within_5_minutes" -> localized(R.string.app_account_delete_sign_in_again)
     "apple_subscription_still_active" -> localized(R.string.app_account_delete_apple_plan)
+    "store_plan_still_renewing" -> localized(R.string.app_plans_delete_first)
     null, "network", "unauthorized" -> accountProblem(error)
     else -> localized(R.string.app_account_delete_failed)
 }

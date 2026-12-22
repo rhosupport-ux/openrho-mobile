@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">თქვენი შესვლა RHOBEAR-ში დასრულდა. ხელახლა შედით, რომ თქვენი სერვერები ნახოთ.</string>
     <string name="app_account_expired">შესვლა ძალიან დიდხანს გაგრძელდა და ვადა ამოიწურა. ხელახლა სცადეთ.</string>
     <string name="app_account_failed">შესვლა არ დასრულდა (%1$s). ხელახლა სცადეთ.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">გეგმა</string>
+    <string name="app_plans_per_month">თვეში %1$s</string>
+    <string name="app_plans_get">აიღეთ %1$s</string>
+    <string name="app_plans_terms">ყოველთვე ახლდება ამ ფასად, სანამ Google Play-ში არ გააუქმებთ.</string>
+    <string name="app_plans_credits_left">დარჩენილია %1$s კრედიტი %2$s-დან</string>
+    <string name="app_plans_renews">განახლდება: %1$s</string>
+    <string name="app_plans_ends">სრულდება: %1$s</string>
+    <string name="app_plans_manage">მართვა Google Play-ში</string>
+    <string name="app_plans_pending">Google Play ჯერ კიდევ ელოდება თქვენს გადახდას. გეგმა გაიხსნება, როცა ის მოვა.</string>
+    <string name="app_plans_has_one">ამ ანგარიშს უკვე აქვს გეგმა.</string>
+    <string name="app_plans_other_account">ამ Google ანგარიშის გეგმა სხვა RHOBEAR ანგარიშს ეკუთვნის. გამოსაყენებლად შედით იმ ანგარიშით.</string>
+    <string name="app_plans_paid_not_open">თქვენ გადაიხადეთ, მაგრამ გეგმის გახსნა ჯერ ვერ მოხერხდა. ორჯერ არ გადაიხდით.</string>
+    <string name="app_plans_failed">გეგმის მიღება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="app_plans_delete_first">Google Play ჯერ კიდევ აახლებს თქვენს გეგმას. ჯერ იქ გააუქმეთ, შემდეგ წაშალეთ ანგარიში.</string>
     <string name="app_pairing_invalid_code">ეს OpenRho-ის დაწყვილების კოდი არ არის. თქვენს სერვერზე OpenRho-ს დესკტოპ აპში გახსენით პარამეტრები → დაწყვილება, შემდეგ დაასკანირეთ QR კოდი ან დააკოპირეთ ბმული.</string>
     <string name="app_pairing_unusable_address">დაწყვილების კოდიდან „%1$s“ ვერ გამოვიყენეთ: ის %2$s.</string>
     <string name="app_pairing_loopback">ეს სერვერი მხოლოდ localhost-ზე უსმენს, ამიტომ ეს %1$s მასთან ვერ დაკავშირდება. ამის ნაცვლად დააწყვილეთ OpenRho-ს დესკტოპ აპში, პარამეტრები → დაწყვილება განყოფილებიდან — ეს მეთოდი ნებისმიერი ქსელიდან მუშაობს.</string>

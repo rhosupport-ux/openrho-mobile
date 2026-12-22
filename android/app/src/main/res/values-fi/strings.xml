@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">RHOBEAR-kirjautumisesi päättyi. Kirjaudu uudelleen nähdäksesi palvelimesi.</string>
     <string name="app_account_expired">Kirjautuminen kesti liian kauan ja vanheni. Yritä uudelleen.</string>
     <string name="app_account_failed">Kirjautuminen jäi kesken (%1$s). Yritä uudelleen.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Paketti</string>
+    <string name="app_plans_per_month">%1$s kuukaudessa</string>
+    <string name="app_plans_get">Hanki %1$s</string>
+    <string name="app_plans_terms">Uusiutuu joka kuukausi tähän hintaan, kunnes peruutat sen Google Playssa.</string>
+    <string name="app_plans_credits_left">%1$s / %2$s krediittiä jäljellä</string>
+    <string name="app_plans_renews">Uusiutuu %1$s</string>
+    <string name="app_plans_ends">Päättyy %1$s</string>
+    <string name="app_plans_manage">Hallitse Google Playssa</string>
+    <string name="app_plans_pending">Google Play odottaa vielä maksuasi. Paketti avautuu, kun maksu saapuu.</string>
+    <string name="app_plans_has_one">Tällä tilillä on jo paketti.</string>
+    <string name="app_plans_other_account">Tämän Google-tilin paketti kuuluu toiselle RHOBEAR-tilille. Kirjaudu sillä sisään käyttääksesi sitä.</string>
+    <string name="app_plans_paid_not_open">Olet maksanut, mutta emme voineet vielä avata pakettiasi. Et maksa kahdesti.</string>
+    <string name="app_plans_failed">Pakettia ei saatu haettua. Yritä uudelleen.</string>
+    <string name="app_plans_delete_first">Google Play uusii yhä pakettiasi. Peruuta se ensin siellä ja poista sitten tilisi.</string>
     <string name="app_pairing_invalid_code">Tuo ei ole OpenRho-pariliitoskoodi. Avaa palvelimellasi OpenRho-työpöytäsovelluksessa Asetukset → Laiteparin muodostus ja skannaa sen QR-koodi tai kopioi linkki.</string>
     <string name="app_pairing_unusable_address">Pariliitoskoodin osoitetta ”%1$s” ei voitu käyttää: se %2$s.</string>
     <string name="app_pairing_loopback">Palvelin kuuntelee vain osoitetta localhost, joten tämä %1$s ei saa siihen yhteyttä. Muodosta laitepari sen sijaan OpenRho-työpöytäsovelluksessa kohdassa Asetukset → Laiteparin muodostus. Näin se onnistuu mistä tahansa verkosta.</string>

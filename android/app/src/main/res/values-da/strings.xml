@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Din RHOBEAR-login er afsluttet. Log ind igen for at se dine servere.</string>
     <string name="app_account_expired">Loginet tog for lang tid og udløb. Prøv igen.</string>
     <string name="app_account_failed">Loginet blev ikke fuldført (%1$s). Prøv igen.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Abonnement</string>
+    <string name="app_plans_per_month">%1$s om måneden</string>
+    <string name="app_plans_get">Få %1$s</string>
+    <string name="app_plans_terms">Fornyes hver måned til denne pris, indtil du opsiger det i Google Play.</string>
+    <string name="app_plans_credits_left">%1$s af %2$s kreditter tilbage</string>
+    <string name="app_plans_renews">Fornyes den %1$s</string>
+    <string name="app_plans_ends">Slutter den %1$s</string>
+    <string name="app_plans_manage">Administrer i Google Play</string>
+    <string name="app_plans_pending">Google Play venter stadig på din betaling. Dit abonnement åbner, når den kommer.</string>
+    <string name="app_plans_has_one">Denne konto har allerede et abonnement.</string>
+    <string name="app_plans_other_account">Abonnementet på denne Google-konto tilhører en anden RHOBEAR-konto. Log ind med den for at bruge det.</string>
+    <string name="app_plans_paid_not_open">Du har betalt, men vi kunne ikke åbne dit abonnement endnu. Du kommer ikke til at betale to gange.</string>
+    <string name="app_plans_failed">Kunne ikke hente abonnementet. Prøv igen.</string>
+    <string name="app_plans_delete_first">Google Play fornyer stadig dit abonnement. Opsig det først der, og slet så din konto.</string>
     <string name="app_pairing_invalid_code">Det er ikke en OpenRho-parringskode. Åbn Indstillinger → Parrer i OpenRho desktop på din server, og scan derefter QR-koden eller kopier linket.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruge “%1$s” fra denne parringskode, fordi den %2$s.</string>
     <string name="app_pairing_loopback">Den server lytter kun på localhost, så denne %1$s kan ikke få forbindelse til den. Par i stedet via Indstillinger → Parrer i OpenRho desktop, som virker fra ethvert netværk.</string>

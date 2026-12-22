@@ -40,6 +40,19 @@ data class RhobearMachine(
     val online: Boolean = false,
 )
 
+/** The account's plan (`GET /v1/plans/status`). [channel] says who bills it: web, apple or google. */
+@Serializable
+data class RhobearPlan(
+    val active: Boolean = false,
+    val plan: String? = null,
+    val label: String? = null,
+    val channel: String? = null,
+    val credits: Credits? = null,
+) {
+    @Serializable
+    data class Credits(val granted: Double = 0.0, val left: Double = 0.0, val periodEnd: String? = null, val renews: Boolean = true)
+}
+
 /** A refused or failed account call: [code] is the cloud's `error` (or `network`), [status] its HTTP status (0 offline). */
 class RhobearAccountError(val code: String, val status: Int, cause: Throwable? = null) : Exception(code, cause) {
     /** The session no longer signs anything in (signed out from another device, or expired). */
@@ -116,6 +129,33 @@ class RhobearAccountClient(
         val answer = call(signed(account, url("v1/account")).delete(body.toString().toRequestBody(JSON_TYPE)).build())
         return answer.string("erased") == "true"
     }
+
+    /** `GET /v1/plans/status`: the account's plan and what is left of it, whoever bills it (web, App Store, Google Play). */
+    suspend fun plan(account: RhobearAccount): RhobearPlan {
+        val answer = call(signed(account, url("v1/plans/status")).get().build())
+        return decode { json.decodeFromJsonElement(RhobearPlan.serializer(), answer) }
+    }
+
+    /**
+     * `POST /v1/plans/store/prepare`, before Google Play's sheet opens: refused (`pack_active`) while the account has a
+     * plan anywhere. Returns the token that ties the purchase to this account.
+     */
+    suspend fun preparePlanPurchase(account: RhobearAccount): String {
+        val body = buildJsonObject { put("store", "google") }
+        return call(signedPost(account, "v1/plans/store/prepare", body)).string("accountToken") ?: throw malformed()
+    }
+
+    /** `POST /v1/plans/store/verify`: hands in a paid purchase. The cloud asks Google itself; the plan is open when this returns. */
+    suspend fun verifyPlanPurchase(account: RhobearAccount, purchaseToken: String) {
+        val body = buildJsonObject {
+            put("store", "google")
+            put("purchaseToken", purchaseToken)
+        }
+        call(signedPost(account, "v1/plans/store/verify", body))
+    }
+
+    private fun signedPost(account: RhobearAccount, path: String, body: JsonObject): Request =
+        signed(account, url(path)).post(body.toString().toRequestBody(JSON_TYPE)).build()
 
     /** The paired-server form of [machine]: the relay's address for it, authorized by the session. */
     fun server(machine: RhobearMachine, account: RhobearAccount): OpenCodeServer = OpenCodeServer(

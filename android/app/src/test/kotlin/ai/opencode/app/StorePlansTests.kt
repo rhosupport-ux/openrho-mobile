@@ -1,0 +1,201 @@
+// OpenRho origin: new file, plans bought in the app through Google Play.
+package ai.opencode.app
+
+import ai.opencode.core.features.LaunchFeatures
+import ai.opencode.core.sharing.shared
+import ai.opencode.core.strings.localized
+import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccount
+import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.testing.WireFixture
+import ai.opencode.server.testing.WireFixture.Reply
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.jsonPrimitive
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Rule
+import org.junit.Test
+
+/** The plan on the account and buying one (AppFeaturePlans.kt), against a fake cloud and a fake store. */
+class StorePlansTests {
+    @get:Rule val isolation = TestIsolationRule()
+
+    private val shared = AppTestShared()
+    private val account = RhobearAccount("rho_session_1", "me@example.com", "google")
+    private val none = """{"active":false,"credits":null}"""
+    private fun plan(channel: String, renews: Boolean = true) =
+        """{"active":true,"plan":"tokens_pro","label":"Pro","channel":"$channel","credits":{"granted":9000,"spent":1500,"left":7500,"periodEnd":"2027-01-22T10:00:00.000Z","renews":$renews}}"""
+
+    private val status = Locked(none)
+    private val prepare = Locked<Reply>(Reply.Json(200, """{"accountToken":"tok-1","products":{"tokens_lite":"ai.rhobear.openrho.lite","tokens_pro":"ai.rhobear.openrho.pro","tokens_max":"ai.rhobear.openrho.max"}}"""))
+    private val verify = Locked<Reply>(Reply.Json(200, """{"active":true}"""))
+    private val cloud = WireFixture { request ->
+        when (request.route) {
+            "GET /v1/plans/status" -> Reply.Json(200, status.value)
+            "POST /v1/plans/store/prepare" -> prepare.value
+            "POST /v1/plans/store/verify" -> verify.value.also { if (it == Reply.Json(200, """{"active":true}""")) status.update { plan("google") } }
+            else -> Reply.Json(200, """{"ok":true}""")
+        }
+    }
+
+    private val offers = listOf(
+        StoreOffer("ai.rhobear.openrho.lite", "$12.99"),
+        StoreOffer("ai.rhobear.openrho.pro", "$31.99"),
+        StoreOffer("ai.rhobear.openrho.max", "$74.99"),
+    )
+    private val owned = Locked<List<StorePurchase>>(emptyList())
+    private val sheet = Locked<StoreAnswer>(StoreAnswer.Bought(StorePurchase("token-1", isPending = false)))
+    private val bought = Locked<List<Pair<String, String>>>(emptyList())
+
+    @Before fun open() {
+        LaunchFeatures.storePlans = true
+        shared.run { shared(ServerSharedKeys.rhobearAccount).set(account) }
+    }
+
+    @After fun close() {
+        LaunchFeatures.storePlans = false
+        cloud.close()
+    }
+
+    private fun store(effects: kotlinx.coroutines.CoroutineScope) = shared.appStore(shared.appState(), effects) {
+        this[RhobearAccountClient] = RhobearAccountClient(baseURL = cloud.url)
+        this[StorePlansClient] = StorePlansClient(
+            offers = { offers },
+            owned = { owned.value },
+            buy = { product, token -> bought.update { it + (product to token) }; sheet.value },
+        )
+    }.apply { exhaustive = false }
+
+    private fun plans(action: PlansAction) = AppFeature.Action.Plans(action)
+    private fun calls(route: String) = cloud.requests.filter { it.route == route }
+
+    private fun check(answers: Int = 1, act: PlansAction = PlansAction.Requested, then: suspend (PlansFlow) -> Unit) = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(effects)
+        store.send(plans(PlansAction.Requested))
+        store.receiveCase<AppFeature.Action.Plans>()
+        if (act != PlansAction.Requested) {
+            store.send(plans(act))
+            repeat(answers) { store.receiveCase<AppFeature.Action.Plans>() }
+        }
+        then(store.state.plans)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun switchedOffNothingIsAskedAndNothingIsShown() {
+        LaunchFeatures.storePlans = false
+        runBlocking {
+            val effects = detachedScope(coroutineContext)
+            val store = store(effects)
+            store.send(plans(PlansAction.Requested))
+            assertEquals(PlansFlow(), store.state.plans)
+            assertTrue(cloud.requests.isEmpty())
+            effects.skipInFlightEffects()
+        }
+    }
+
+    @Test
+    fun withoutAPlanTheThreePlansShowTheStoresOwnPrices() = check { flow ->
+        assertEquals(listOf("tokens_lite" to "$12.99", "tokens_pro" to "$31.99", "tokens_max" to "$74.99"), flow.offers.map { it.plan to it.price })
+        assertFalse(flow.current!!.active)
+    }
+
+    @Test
+    fun aWebPlanIsShownAndNothingIsForSale() {
+        status.update { plan("web") }
+        check { flow ->
+            assertEquals("Pro", flow.current?.label)
+            assertEquals("web", flow.current?.channel)
+            assertEquals(7500.0, flow.current?.credits?.left)
+            assertTrue("no second plan is ever offered", flow.offers.isEmpty())
+        }
+    }
+
+    @Test
+    fun buyingAsksTheCloudFirstThenTheStoreThenOpensThePlan() = check(act = PlansAction.BuyTapped("tokens_pro")) { flow ->
+        assertEquals("the purchase carries the account it is for", listOf("ai.rhobear.openrho.pro" to "tok-1"), bought.value)
+        val sent = calls("POST /v1/plans/store/verify").single().json()
+        assertEquals("google", sent["store"]?.jsonPrimitive?.content)
+        assertEquals("token-1", sent["purchaseToken"]?.jsonPrimitive?.content)
+        assertEquals("google", flow.current?.channel)
+        assertTrue(flow.offers.isEmpty())
+        assertNull(flow.buying)
+        assertNull(flow.error)
+    }
+
+    @Test
+    fun aPlanBoughtOnTheWebMeanwhileStopsThePurchaseBeforeTheStoresSheet() {
+        prepare.update { Reply.Json(409, """{"error":"pack_active"}""") }
+        check(act = PlansAction.BuyTapped("tokens_lite")) { flow ->
+            assertTrue("the store's sheet never opened", bought.value.isEmpty())
+            assertEquals(localized(R.string.app_plans_has_one), flow.error)
+            assertNull(flow.buying)
+        }
+    }
+
+    @Test
+    fun closingTheStoresSheetIsNotAnError() {
+        sheet.update { StoreAnswer.Cancelled }
+        check(act = PlansAction.BuyTapped("tokens_lite")) { flow ->
+            assertNull(flow.error)
+            assertNull(flow.buying)
+            assertTrue(calls("POST /v1/plans/store/verify").isEmpty())
+        }
+    }
+
+    @Test
+    fun aPaymentStillWaitingSaysSoAndOpensNothing() {
+        sheet.update { StoreAnswer.Bought(StorePurchase("token-1", isPending = true)) }
+        check(act = PlansAction.BuyTapped("tokens_lite")) { flow ->
+            assertEquals(localized(R.string.app_plans_pending), flow.notice)
+            assertTrue(calls("POST /v1/plans/store/verify").isEmpty())
+        }
+    }
+
+    @Test
+    fun aPaidPlanTheCloudHasNotHeardOfIsHandedInWhenTheScreenOpens() {
+        owned.update { listOf(StorePurchase("token-9", isPending = false)) }
+        check { flow ->
+            assertEquals("token-9", calls("POST /v1/plans/store/verify").single().json()["purchaseToken"]?.jsonPrimitive?.content)
+            assertEquals("google", flow.current?.channel)
+        }
+    }
+
+    @Test
+    fun aPaidPlanOfAnotherAccountIsNamedAndSellsNothing() {
+        owned.update { listOf(StorePurchase("token-9", isPending = false)) }
+        verify.update { Reply.Json(409, """{"error":"purchase_other_account"}""") }
+        check { flow ->
+            assertEquals(localized(R.string.app_plans_other_account), flow.error)
+            assertTrue("a second plan on the same Google account would replace the first", flow.offers.isEmpty())
+        }
+    }
+
+    @Test
+    fun paidButTheCloudCannotBeReachedSaysThePlanIsSafe() {
+        verify.update { Reply.Json(503, """{"error":"store_unavailable"}""") }
+        check(act = PlansAction.BuyTapped("tokens_lite")) { flow ->
+            assertEquals(localized(R.string.app_plans_paid_not_open), flow.error)
+            assertTrue("never offered again while a paid one waits", flow.offers.isEmpty())
+        }
+    }
+
+    @Test
+    fun signingOutForgetsThePlan() = runBlocking {
+        status.update { plan("google") }
+        val effects = detachedScope(coroutineContext)
+        val store = store(effects)
+        store.send(plans(PlansAction.Requested))
+        store.receiveCase<AppFeature.Action.Plans>()
+        assertEquals("Pro", store.state.plans.current?.label)
+        store.send(AppFeature.Action.Account(AccountAction.SignOutTapped))
+        assertEquals(PlansFlow(), store.state.plans)
+        effects.skipInFlightEffects()
+    }
+}

@@ -1,6 +1,7 @@
 package ai.opencode.app
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeAlertDialog
@@ -167,6 +168,7 @@ internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Acti
                 }
             }
         }
+        if (signedIn && LaunchFeatures.storePlans) PlanSection(store)
         if (signedIn) {
             TextButton(
                 onClick = { confirmsDelete = true },

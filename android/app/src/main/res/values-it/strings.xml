@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">L\'accesso a RHOBEAR è terminato. Accedi di nuovo per vedere i tuoi server.</string>
     <string name="app_account_expired">L\'accesso ha richiesto troppo tempo ed è scaduto. Riprova.</string>
     <string name="app_account_failed">L\'accesso non è stato completato (%1$s). Riprova.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Piano</string>
+    <string name="app_plans_per_month">%1$s al mese</string>
+    <string name="app_plans_get">Prendi %1$s</string>
+    <string name="app_plans_terms">Si rinnova ogni mese a questo prezzo finché non annulli in Google Play.</string>
+    <string name="app_plans_credits_left">%1$s crediti rimasti su %2$s</string>
+    <string name="app_plans_renews">Si rinnova il %1$s</string>
+    <string name="app_plans_ends">Termina il %1$s</string>
+    <string name="app_plans_manage">Gestisci in Google Play</string>
+    <string name="app_plans_pending">Google Play aspetta ancora il tuo pagamento. Il piano si aprirà quando arriva.</string>
+    <string name="app_plans_has_one">Questo account ha già un piano.</string>
+    <string name="app_plans_other_account">Il piano di questo account Google appartiene a un altro account RHOBEAR. Accedi con quello per usarlo.</string>
+    <string name="app_plans_paid_not_open">Hai pagato, ma non siamo ancora riusciti ad aprire il tuo piano. Non pagherai due volte.</string>
+    <string name="app_plans_failed">Impossibile ottenere il piano. Riprova.</string>
+    <string name="app_plans_delete_first">Google Play rinnova ancora il tuo piano. Prima annullalo lì, poi elimina il tuo account.</string>
     <string name="app_pairing_invalid_code">Non è un codice di associazione OpenRho. In OpenRho desktop sul tuo server, apri Impostazioni → Associazione, quindi scansiona il codice QR o copia il link.</string>
     <string name="app_pairing_unusable_address">Impossibile usare “%1$s” da questo codice di associazione: %2$s.</string>
     <string name="app_pairing_loopback">Questo server è in ascolto solo su localhost, quindi questo %1$s non riesce a raggiungerlo. Esegui invece l\'associazione da Impostazioni → Associazione in OpenRho desktop: funziona da qualsiasi rete.</string>

@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">RHOBEAR-innskráningin þín lauk. Skráðu þig aftur inn til að sjá netþjónana þína.</string>
     <string name="app_account_expired">Innskráningin tók of langan tíma og rann út. Reyndu aftur.</string>
     <string name="app_account_failed">Innskráningin kláraðist ekki (%1$s). Reyndu aftur.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Áskrift</string>
+    <string name="app_plans_per_month">%1$s á mánuði</string>
+    <string name="app_plans_get">Fá %1$s</string>
+    <string name="app_plans_terms">Endurnýjast mánaðarlega á þessu verði þar til þú segir henni upp í Google Play.</string>
+    <string name="app_plans_credits_left">%1$s af %2$s inneignum eftir</string>
+    <string name="app_plans_renews">Endurnýjast %1$s</string>
+    <string name="app_plans_ends">Lýkur %1$s</string>
+    <string name="app_plans_manage">Stjórna í Google Play</string>
+    <string name="app_plans_pending">Google Play bíður enn eftir greiðslunni. Áskriftin opnast þegar hún berst.</string>
+    <string name="app_plans_has_one">Þessi reikningur er þegar með áskrift.</string>
+    <string name="app_plans_other_account">Áskriftin á þessum Google-reikningi tilheyrir öðrum RHOBEAR-reikningi. Skráðu þig inn með honum til að nota hana.</string>
+    <string name="app_plans_paid_not_open">Þú hefur greitt en við gátum ekki opnað áskriftina enn. Þú borgar ekki tvisvar.</string>
+    <string name="app_plans_failed">Ekki tókst að sækja áskriftina. Reyndu aftur.</string>
+    <string name="app_plans_delete_first">Google Play endurnýjar enn áskriftina þína. Segðu henni upp þar fyrst og eyddu svo reikningnum.</string>
     <string name="app_pairing_invalid_code">Þetta er ekki OpenRho-pörunarkóði. Opnaðu Stillingar → Parar í OpenRho-tölvuforritinu á netþjóninum þínum og skannaðu síðan QR-kóðann eða afritaðu tengilinn.</string>
     <string name="app_pairing_unusable_address">Ekki tókst að nota „%1$s“ úr þessum pörunarkóða: það %2$s.</string>
     <string name="app_pairing_loopback">Netþjónninn hlustar aðeins á localhost, svo þessi %1$s nær ekki sambandi við hann. Opnaðu í staðinn Stillingar → Parar í OpenRho-tölvuforritinu og paraðu þaðan; það virkar á hvaða neti sem er.</string>

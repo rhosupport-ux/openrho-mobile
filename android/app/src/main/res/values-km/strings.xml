@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">ការចូលគណនី RHOBEAR របស់អ្នកបានបញ្ចប់។ ចូលគណនីម្តងទៀតដើម្បីមើលម៉ាស៊ីនមេរបស់អ្នក។</string>
     <string name="app_account_expired">ការចូលគណនីនេះចំណាយពេលយូរពេកទាល់តែផុតកំណត់។ ព្យាយាមម្តងទៀត។</string>
     <string name="app_account_failed">ការចូលគណនីមិនបានបញ្ចប់ (%1$s)។ ព្យាយាមម្តងទៀត។</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">គម្រោង</string>
+    <string name="app_plans_per_month">%1$s ក្នុងមួយខែ</string>
+    <string name="app_plans_get">យក %1$s</string>
+    <string name="app_plans_terms">បន្តរៀងរាល់ខែក្នុងតម្លៃនេះ រហូតដល់អ្នកបោះបង់នៅក្នុង Google Play។</string>
+    <string name="app_plans_credits_left">នៅសល់ %1$s ក្នុងចំណោម %2$s ក្រេឌីត</string>
+    <string name="app_plans_renews">បន្តនៅ %1$s</string>
+    <string name="app_plans_ends">បញ្ចប់នៅ %1$s</string>
+    <string name="app_plans_manage">គ្រប់គ្រងក្នុង Google Play</string>
+    <string name="app_plans_pending">Google Play នៅតែរង់ចាំការបង់ប្រាក់របស់អ្នក។ គម្រោងរបស់អ្នកនឹងបើកនៅពេលវាមកដល់។</string>
+    <string name="app_plans_has_one">គណនីនេះមានគម្រោងរួចហើយ។</string>
+    <string name="app_plans_other_account">គម្រោងនៅលើគណនី Google នេះជារបស់គណនី RHOBEAR ផ្សេង។ សូមចូលដោយប្រើគណនីនោះដើម្បីប្រើវា។</string>
+    <string name="app_plans_paid_not_open">អ្នកបានបង់ប្រាក់ហើយ ប៉ុន្តែយើងមិនទាន់អាចបើកគម្រោងរបស់អ្នកបានទេ។ អ្នកនឹងមិនបង់ពីរដងទេ។</string>
+    <string name="app_plans_failed">មិនអាចទទួលយកគម្រោងបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="app_plans_delete_first">Google Play នៅតែបន្តគម្រោងរបស់អ្នក។ សូមបោះបង់វានៅទីនោះសិន រួចលុបគណនីរបស់អ្នក។</string>
     <string name="app_pairing_invalid_code">កូដនោះមិនមែនជាកូដផ្គូផ្គងរបស់ OpenRho ទេ។ ក្នុង OpenRho សម្រាប់ដេស្កតុបលើម៉ាស៊ីនមេរបស់អ្នក សូមបើកការកំណត់ → ការផ្គូផ្គង រួចស្កេនកូដ QR ឬចម្លងតំណពីទីនោះ។</string>
     <string name="app_pairing_unusable_address">មិនអាចប្រើ “%1$s” ពីកូដផ្គូផ្គងនេះបានទេ៖ វា%2$s។</string>
     <string name="app_pairing_loopback">ម៉ាស៊ីនមេនោះរង់ចាំការភ្ជាប់តែលើ localhost ប៉ុណ្ណោះ ដូច្នេះ %1$s នេះមិនអាចភ្ជាប់ទៅវាបានទេ។ សូមផ្គូផ្គងតាមការកំណត់ → ការផ្គូផ្គង ក្នុង OpenRho សម្រាប់ដេស្កតុបជំនួសវិញ ព្រោះវិធីនេះដំណើរការបានពីគ្រប់បណ្តាញ។</string>

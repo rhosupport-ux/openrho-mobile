@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Sinu RHOBEAR\'i sisselogimine lõppes. Logi uuesti sisse, et näha oma servereid.</string>
     <string name="app_account_expired">Sisselogimine kestis liiga kaua ja aegus. Proovi uuesti.</string>
     <string name="app_account_failed">Sisselogimine ei lõppenud (%1$s). Proovi uuesti.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Pakett</string>
+    <string name="app_plans_per_month">%1$s kuus</string>
+    <string name="app_plans_get">Hangi %1$s</string>
+    <string name="app_plans_terms">Uueneb iga kuu selle hinnaga, kuni tühistad selle Google Plays.</string>
+    <string name="app_plans_credits_left">Alles %1$s krediiti %2$s-st</string>
+    <string name="app_plans_renews">Uueneb %1$s</string>
+    <string name="app_plans_ends">Lõpeb %1$s</string>
+    <string name="app_plans_manage">Halda Google Plays</string>
+    <string name="app_plans_pending">Google Play ootab veel sinu makset. Pakett avaneb, kui see kohale jõuab.</string>
+    <string name="app_plans_has_one">Sellel kontol on juba pakett.</string>
+    <string name="app_plans_other_account">Selle Google’i konto pakett kuulub teisele RHOBEARi kontole. Kasutamiseks logi sisse sellega.</string>
+    <string name="app_plans_paid_not_open">Oled maksnud, kuid me ei saanud su paketti veel avada. Kaks korda sa ei maksa.</string>
+    <string name="app_plans_failed">Paketti ei õnnestunud hankida. Proovi uuesti.</string>
+    <string name="app_plans_delete_first">Google Play uuendab veel sinu paketti. Tühista see kõigepealt seal ja kustuta siis konto.</string>
     <string name="app_pairing_invalid_code">See pole OpenRho sidumiskood. Ava oma serveri OpenRho töölauarakenduses jaotis Seaded → Sidumine, seejärel skaneeri sealt QR-kood või kopeeri link.</string>
     <string name="app_pairing_unusable_address">Selle sidumiskoodi aadressi „%1$s” ei saanud kasutada: see %2$s.</string>
     <string name="app_pairing_loopback">See server kuulab ainult aadressil localhost, nii et see %1$s ei saa sellega ühendust. Seo selle asemel OpenRho töölauarakenduse jaotises Seaded → Sidumine; see toimib igas võrgus.</string>

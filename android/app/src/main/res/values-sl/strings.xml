@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Vaša prijava v RHOBEAR se je končala. Za ogled strežnikov se prijavite znova.</string>
     <string name="app_account_expired">Prijava je trajala predolgo in je potekla. Poskusite znova.</string>
     <string name="app_account_failed">Prijava ni bila dokončana (%1$s). Poskusite znova.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Paket</string>
+    <string name="app_plans_per_month">%1$s na mesec</string>
+    <string name="app_plans_get">Izberi %1$s</string>
+    <string name="app_plans_terms">Vsak mesec se podaljša po tej ceni, dokler ga ne prekličete v Googlu Play.</string>
+    <string name="app_plans_credits_left">Preostalo %1$s od %2$s dobroimetij</string>
+    <string name="app_plans_renews">Podaljša se %1$s</string>
+    <string name="app_plans_ends">Konča se %1$s</string>
+    <string name="app_plans_manage">Upravljaj v Googlu Play</string>
+    <string name="app_plans_pending">Google Play še čaka na vaše plačilo. Paket se odpre, ko prispe.</string>
+    <string name="app_plans_has_one">Ta račun že ima paket.</string>
+    <string name="app_plans_other_account">Paket v tem računu Google pripada drugemu računu RHOBEAR. Za uporabo se prijavite z njim.</string>
+    <string name="app_plans_paid_not_open">Plačali ste, vendar vašega paketa še nismo mogli odpreti. Ne boste plačali dvakrat.</string>
+    <string name="app_plans_failed">Paketa ni bilo mogoče pridobiti. Poskusite znova.</string>
+    <string name="app_plans_delete_first">Google Play še podaljšuje vaš paket. Najprej ga prekličite tam, nato izbrišite račun.</string>
     <string name="app_pairing_invalid_code">To ni koda za seznanjanje OpenRho. V namizni aplikaciji OpenRho na svojem strežniku odprite Nastavitve → Seznanjanje, nato skenirajte kodo QR ali kopirajte povezavo.</string>
     <string name="app_pairing_unusable_address">Naslova »%1$s« iz te kode za seznanjanje ni mogoče uporabiti, ker %2$s.</string>
     <string name="app_pairing_loopback">Ta strežnik posluša samo na localhost, zato ga ta %1$s ne more doseči. Namesto tega v namizni aplikaciji OpenRho izberite Nastavitve → Seznanjanje in od tam izvedite seznanjanje, kar deluje iz katerega koli omrežja.</string>

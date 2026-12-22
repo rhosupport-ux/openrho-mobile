@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">ඔබේ RHOBEAR පුරනය වීම අවසන් විය. ඔබේ සේවාදායකයන් බැලීමට නැවත පුරනය වන්න.</string>
     <string name="app_account_expired">එම පුරනය වීමට වැඩි කාලයක් ගත වී එය කල් ඉකුත් විය. නැවත උත්සාහ කරන්න.</string>
     <string name="app_account_failed">පුරනය වීම සම්පූර්ණ වූයේ නැත (%1$s). නැවත උත්සාහ කරන්න.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">සැලැස්ම</string>
+    <string name="app_plans_per_month">මසකට %1$s</string>
+    <string name="app_plans_get">%1$s ගන්න</string>
+    <string name="app_plans_terms">ඔබ Google Play හි අවලංගු කරන තෙක් සෑම මසකම මෙම මිලට අලුත් වේ.</string>
+    <string name="app_plans_credits_left">ණය %2$s න් %1$s ඉතිරියි</string>
+    <string name="app_plans_renews">%1$s දින අලුත් වේ</string>
+    <string name="app_plans_ends">%1$s දින අවසන් වේ</string>
+    <string name="app_plans_manage">Google Play හි කළමනාකරණය කරන්න</string>
+    <string name="app_plans_pending">Google Play තවමත් ඔබේ ගෙවීම බලාපොරොත්තුවෙන් සිටී. එය ලැබුණු විට ඔබේ සැලැස්ම විවෘත වේ.</string>
+    <string name="app_plans_has_one">මෙම ගිණුමට දැනටමත් සැලැස්මක් ඇත.</string>
+    <string name="app_plans_other_account">මෙම Google ගිණුමේ සැලැස්ම වෙනත් RHOBEAR ගිණුමකට අයිතියි. එය භාවිතා කිරීමට එම ගිණුමෙන් පුරන්න.</string>
+    <string name="app_plans_paid_not_open">ඔබ ගෙවා ඇත, නමුත් අපට තවම ඔබේ සැලැස්ම විවෘත කළ නොහැකි විය. ඔබ දෙවරක් නොගෙවනු ඇත.</string>
+    <string name="app_plans_failed">සැලැස්ම ලබා ගත නොහැකි විය. නැවත උත්සාහ කරන්න.</string>
+    <string name="app_plans_delete_first">Google Play තවමත් ඔබේ සැලැස්ම අලුත් කරයි. පළමුව එහි අවලංගු කර, පසුව ඔබේ ගිණුම මකන්න.</string>
     <string name="app_pairing_invalid_code">එය OpenRho යුගල කිරීමේ කේතයක් නොවේ. ඔබේ සේවාදායකයේ ඇති OpenRho ඩෙස්ක්ටොප් තුළ සැකසීම් → යුගල කරමින් විවෘත කර, අනතුරුව එහි QR කේතය පරිලෝකනය කරන්න හෝ එහි සබැඳිය පිටපත් කරන්න.</string>
     <string name="app_pairing_unusable_address">මෙම යුගල කිරීමේ කේතයේ “%1$s” භාවිත කිරීමට නොහැකි විය: එය %2$s.</string>
     <string name="app_pairing_loopback">එම සේවාදායකය localhost හි පමණක් සවන් දෙන නිසා, මෙම %1$s මගින් එයට ළඟා විය නොහැක. ඒ වෙනුවට OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් යුගල කරන්න — එය ඕනෑම ජාලයකින් ක්‍රියා කරයි.</string>

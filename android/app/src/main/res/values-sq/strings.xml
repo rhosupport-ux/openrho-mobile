@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Hyrja jote në RHOBEAR përfundoi. Hyr sërish për të parë serverët e tu.</string>
     <string name="app_account_expired">Hyrja zgjati tepër dhe skadoi. Provo sërish.</string>
     <string name="app_account_failed">Hyrja nuk përfundoi (%1$s). Provo sërish.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plani</string>
+    <string name="app_plans_per_month">%1$s në muaj</string>
+    <string name="app_plans_get">Merr %1$s</string>
+    <string name="app_plans_terms">Rinovohet çdo muaj me këtë çmim derisa ta anulosh në Google Play.</string>
+    <string name="app_plans_credits_left">Kanë mbetur %1$s nga %2$s kredite</string>
+    <string name="app_plans_renews">Rinovohet më %1$s</string>
+    <string name="app_plans_ends">Përfundon më %1$s</string>
+    <string name="app_plans_manage">Menaxho në Google Play</string>
+    <string name="app_plans_pending">Google Play ende po pret pagesën tënde. Plani hapet kur të mbërrijë.</string>
+    <string name="app_plans_has_one">Kjo llogari ka tashmë një plan.</string>
+    <string name="app_plans_other_account">Plani në këtë llogari Google i përket një llogarie tjetër RHOBEAR. Hyr me atë për ta përdorur.</string>
+    <string name="app_plans_paid_not_open">Ke paguar, por ende s’e kemi hapur dot planin tënd. Nuk do të paguash dy herë.</string>
+    <string name="app_plans_failed">Plani s’u mor dot. Provo përsëri.</string>
+    <string name="app_plans_delete_first">Google Play ende e rinovon planin tënd. Anuloje atje së pari, pastaj fshi llogarinë.</string>
     <string name="app_pairing_invalid_code">Ky nuk është një kod çiftimi i OpenRho. Në OpenRho desktop në serverin tënd, hap Cilësimet → Çiftimi, pastaj skano kodin QR ose kopjo lidhjen.</string>
     <string name="app_pairing_unusable_address">Nuk u përdor dot adresa “%1$s” nga ky kod çiftimi: ajo %2$s.</string>
     <string name="app_pairing_loopback">Ai server pranon lidhje vetëm në localhost, ndaj ky %1$s nuk mund ta arrijë. Bëj çiftimin nga Cilësimet → Çiftimi në OpenRho desktop; kjo funksionon nga çdo rrjet.</string>
