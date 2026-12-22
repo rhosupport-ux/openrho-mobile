@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Ваш вхід у RHOBEAR завершився. Увійдіть ще раз, щоб побачити свої сервери.</string>
     <string name="app_account_expired">Вхід тривав занадто довго, і строк його дії минув. Спробуйте ще раз.</string>
     <string name="app_account_failed">Не вдалося завершити вхід (%1$s). Спробуйте ще раз.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Тариф</string>
+    <string name="app_plans_per_month">%1$s на місяць</string>
+    <string name="app_plans_get">Обрати %1$s</string>
+    <string name="app_plans_terms">Поновлюється щомісяця за цією ціною, доки ви не скасуєте його в Google Play.</string>
+    <string name="app_plans_credits_left">Залишилося %1$s з %2$s кредитів</string>
+    <string name="app_plans_renews">Поновиться %1$s</string>
+    <string name="app_plans_ends">Закінчиться %1$s</string>
+    <string name="app_plans_manage">Керувати в Google Play</string>
+    <string name="app_plans_pending">Google Play ще чекає на ваш платіж. Тариф відкриється, коли він надійде.</string>
+    <string name="app_plans_has_one">Цей обліковий запис уже має тариф.</string>
+    <string name="app_plans_other_account">Тариф у цьому обліковому записі Google належить іншому обліковому запису RHOBEAR. Увійдіть у нього, щоб ним користуватися.</string>
+    <string name="app_plans_paid_not_open">Ви заплатили, але нам ще не вдалося відкрити ваш тариф. Двічі платити не доведеться.</string>
+    <string name="app_plans_failed">Не вдалося отримати тариф. Спробуйте ще раз.</string>
+    <string name="app_plans_delete_first">Google Play ще поновлює ваш тариф. Спершу скасуйте його там, а потім видаліть обліковий запис.</string>
     <string name="app_pairing_invalid_code">Це не код сполучення OpenRho. У десктопній версії OpenRho на вашому сервері відкрийте Налаштування → Сполучення, потім скануйте його QR-код або скопіюйте посилання.</string>
     <string name="app_pairing_unusable_address">Не вдалося використати адресу «%1$s» із цього коду сполучення: вона %2$s.</string>
     <string name="app_pairing_loopback">Цей сервер прослуховує лише localhost, тому цей %1$s не може до нього підключитися. Натомість сполучіть через Налаштування → Сполучення у десктопній версії OpenRho — це працює з будь-якої мережі.</string>

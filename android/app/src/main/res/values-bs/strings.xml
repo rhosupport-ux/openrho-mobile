@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Tvoja RHOBEAR prijava je završila. Prijavi se ponovo da vidiš svoje servere.</string>
     <string name="app_account_expired">Prijava je trajala predugo i istekla je. Pokušaj ponovo.</string>
     <string name="app_account_failed">Prijava nije završena (%1$s). Pokušaj ponovo.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plan</string>
+    <string name="app_plans_per_month">%1$s mjesečno</string>
+    <string name="app_plans_get">Uzmi %1$s</string>
+    <string name="app_plans_terms">Obnavlja se svakog mjeseca po ovoj cijeni dok ne otkažete u Google Playu.</string>
+    <string name="app_plans_credits_left">Preostalo %1$s od %2$s kredita</string>
+    <string name="app_plans_renews">Obnavlja se %1$s</string>
+    <string name="app_plans_ends">Završava %1$s</string>
+    <string name="app_plans_manage">Upravljaj u Google Playu</string>
+    <string name="app_plans_pending">Google Play još čeka vašu uplatu. Plan će se otvoriti kada stigne.</string>
+    <string name="app_plans_has_one">Ovaj račun već ima plan.</string>
+    <string name="app_plans_other_account">Plan na ovom Google računu pripada drugom RHOBEAR računu. Prijavite se njime da ga koristite.</string>
+    <string name="app_plans_paid_not_open">Platili ste, ali još nismo uspjeli otvoriti vaš plan. Nećete platiti dva puta.</string>
+    <string name="app_plans_failed">Plan nije moguće dobiti. Pokušajte ponovo.</string>
+    <string name="app_plans_delete_first">Google Play još obnavlja vaš plan. Prvo ga otkažite tamo, a zatim izbrišite račun.</string>
     <string name="app_pairing_invalid_code">To nije OpenRho kod za uparivanje. U OpenRho desktop aplikaciji na svom serveru otvori Postavke → Uparivanje, pa skeniraj QR kod ili kopiraj link.</string>
     <string name="app_pairing_unusable_address">Nije moguće koristiti „%1$s” iz ovog koda za uparivanje jer %2$s.</string>
     <string name="app_pairing_loopback">Taj server osluškuje samo na adresi localhost, pa mu ovaj %1$s ne može pristupiti. Umjesto toga pokreni uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktop aplikaciji; to radi s bilo koje mreže.</string>

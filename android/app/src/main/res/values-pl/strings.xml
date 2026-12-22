@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Logowanie do RHOBEAR zostało zakończone. Zaloguj się ponownie, aby zobaczyć swoje serwery.</string>
     <string name="app_account_expired">Logowanie trwało zbyt długo i wygasło. Spróbuj ponownie.</string>
     <string name="app_account_failed">Nie udało się dokończyć logowania (%1$s). Spróbuj ponownie.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plan</string>
+    <string name="app_plans_per_month">%1$s miesięcznie</string>
+    <string name="app_plans_get">Wybierz %1$s</string>
+    <string name="app_plans_terms">Odnawia się co miesiąc w tej cenie, dopóki nie anulujesz w Google Play.</string>
+    <string name="app_plans_credits_left">Pozostało %1$s z %2$s kredytów</string>
+    <string name="app_plans_renews">Odnowienie: %1$s</string>
+    <string name="app_plans_ends">Koniec: %1$s</string>
+    <string name="app_plans_manage">Zarządzaj w Google Play</string>
+    <string name="app_plans_pending">Google Play wciąż czeka na Twoją płatność. Plan otworzy się, gdy dotrze.</string>
+    <string name="app_plans_has_one">To konto ma już plan.</string>
+    <string name="app_plans_other_account">Plan na tym koncie Google należy do innego konta RHOBEAR. Zaloguj się na nie, aby z niego korzystać.</string>
+    <string name="app_plans_paid_not_open">Płatność przeszła, ale nie udało się jeszcze otworzyć Twojego planu. Nie zapłacisz dwa razy.</string>
+    <string name="app_plans_failed">Nie udało się pobrać planu. Spróbuj ponownie.</string>
+    <string name="app_plans_delete_first">Google Play wciąż odnawia Twój plan. Najpierw anuluj go tam, a potem usuń konto.</string>
     <string name="app_pairing_invalid_code">To nie jest kod parowania OpenRho. W aplikacji OpenRho desktop na serwerze otwórz Ustawienia → Parowanie, a potem zeskanuj kod QR albo skopiuj link.</string>
     <string name="app_pairing_unusable_address">Nie można użyć adresu „%1$s” z tego kodu parowania: %2$s.</string>
     <string name="app_pairing_loopback">Ten serwer nasłuchuje tylko na localhost, więc ten %1$s nie może się z nim połączyć. Sparuj raczej przez Ustawienia → Parowanie w OpenRho desktop — to działa z dowolnej sieci.</string>

@@ -14,4 +14,10 @@ object LaunchFeatures {
     @Volatile var isFirstPlayRelease: Boolean = BuildConfig.FIRST_PLAY_RELEASE
 
     val voiceCalls: Boolean get() = !isFirstPlayRelease
+
+    /**
+     * Lite, Pro and Max on the account, bought through Google Play. Off until the products are in the store and the
+     * cloud sells them; `OC_STORE_PLANS=true` builds an app with it on. Only tests set it.
+     */
+    @Volatile var storePlans: Boolean = BuildConfig.STORE_PLANS
 }

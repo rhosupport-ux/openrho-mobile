@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Вход в RHOBEAR завершился. Войдите снова, чтобы увидеть свои серверы.</string>
     <string name="app_account_expired">Вход занял слишком много времени и истёк. Попробуйте снова.</string>
     <string name="app_account_failed">Вход не завершился (%1$s). Попробуйте снова.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Тариф</string>
+    <string name="app_plans_per_month">%1$s в месяц</string>
+    <string name="app_plans_get">Выбрать %1$s</string>
+    <string name="app_plans_terms">Продлевается каждый месяц по этой цене, пока вы не отмените его в Google Play.</string>
+    <string name="app_plans_credits_left">Осталось %1$s из %2$s кредитов</string>
+    <string name="app_plans_renews">Продлится %1$s</string>
+    <string name="app_plans_ends">Закончится %1$s</string>
+    <string name="app_plans_manage">Управлять в Google Play</string>
+    <string name="app_plans_pending">Google Play ещё ждёт ваш платёж. Тариф откроется, когда он поступит.</string>
+    <string name="app_plans_has_one">У этого аккаунта уже есть тариф.</string>
+    <string name="app_plans_other_account">Тариф в этом аккаунте Google принадлежит другому аккаунту RHOBEAR. Войдите в него, чтобы им пользоваться.</string>
+    <string name="app_plans_paid_not_open">Вы заплатили, но нам пока не удалось открыть ваш тариф. Дважды платить не придётся.</string>
+    <string name="app_plans_failed">Не удалось получить тариф. Попробуйте ещё раз.</string>
+    <string name="app_plans_delete_first">Google Play всё ещё продлевает ваш тариф. Сначала отмените его там, потом удалите аккаунт.</string>
     <string name="app_pairing_invalid_code">Это не код сопряжения OpenRho. В OpenRho desktop на вашем сервере откройте «Настройки → Сопряжение», затем отсканируйте его QR-код или скопируйте ссылку.</string>
     <string name="app_pairing_unusable_address">Не удалось использовать «%1$s» из этого кода сопряжения: адрес %2$s.</string>
     <string name="app_pairing_loopback">Этот сервер слушает только localhost, поэтому подключиться к нему с %1$s не получится. Вместо этого создайте пару через «Настройки → Сопряжение» в OpenRho desktop — это работает из любой сети.</string>

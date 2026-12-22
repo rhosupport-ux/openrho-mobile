@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">RHOBEAR-påloggingen din er avsluttet. Logg inn igjen for å se serverne dine.</string>
     <string name="app_account_expired">Påloggingen tok for lang tid og utløp. Prøv igjen.</string>
     <string name="app_account_failed">Påloggingen ble ikke fullført (%1$s). Prøv igjen.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Abonnement</string>
+    <string name="app_plans_per_month">%1$s i måneden</string>
+    <string name="app_plans_get">Få %1$s</string>
+    <string name="app_plans_terms">Fornyes hver måned til denne prisen til du sier det opp i Google Play.</string>
+    <string name="app_plans_credits_left">%1$s av %2$s kreditter igjen</string>
+    <string name="app_plans_renews">Fornyes %1$s</string>
+    <string name="app_plans_ends">Avsluttes %1$s</string>
+    <string name="app_plans_manage">Administrer i Google Play</string>
+    <string name="app_plans_pending">Google Play venter fortsatt på betalingen din. Abonnementet åpnes når den kommer.</string>
+    <string name="app_plans_has_one">Denne kontoen har allerede et abonnement.</string>
+    <string name="app_plans_other_account">Abonnementet på denne Google-kontoen tilhører en annen RHOBEAR-konto. Logg på med den for å bruke det.</string>
+    <string name="app_plans_paid_not_open">Du har betalt, men vi kunne ikke åpne abonnementet ennå. Du betaler ikke to ganger.</string>
+    <string name="app_plans_failed">Kunne ikke hente abonnementet. Prøv igjen.</string>
+    <string name="app_plans_delete_first">Google Play fornyer fortsatt abonnementet ditt. Si det opp der først, og slett deretter kontoen.</string>
     <string name="app_pairing_invalid_code">Det er ikke en OpenRho-paringskode. Åpne Innstillinger → Sammenkobling i OpenRho-skrivebordsappen på serveren din, og skann deretter QR-koden eller kopier lenken.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruke «%1$s» fra denne sammenkoblingskoden: den %2$s.</string>
     <string name="app_pairing_loopback">Den serveren lytter bare på localhost, så denne %1$s kan ikke nå den. Koble sammen via Innstillinger → Sammenkobling i OpenRho-skrivebordsappen i stedet. Det fungerer fra alle nettverk.</string>

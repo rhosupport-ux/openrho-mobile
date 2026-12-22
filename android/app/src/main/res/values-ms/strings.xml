@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Log masuk RHOBEAR anda telah tamat. Log masuk semula untuk melihat pelayan anda.</string>
     <string name="app_account_expired">Log masuk itu mengambil masa terlalu lama dan telah luput. Cuba lagi.</string>
     <string name="app_account_failed">Log masuk tidak selesai (%1$s). Cuba lagi.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Pelan</string>
+    <string name="app_plans_per_month">%1$s sebulan</string>
+    <string name="app_plans_get">Dapatkan %1$s</string>
+    <string name="app_plans_terms">Diperbaharui setiap bulan pada harga ini sehingga anda membatalkannya di Google Play.</string>
+    <string name="app_plans_credits_left">Baki %1$s daripada %2$s kredit</string>
+    <string name="app_plans_renews">Diperbaharui pada %1$s</string>
+    <string name="app_plans_ends">Tamat pada %1$s</string>
+    <string name="app_plans_manage">Urus di Google Play</string>
+    <string name="app_plans_pending">Google Play masih menunggu bayaran anda. Pelan anda dibuka apabila bayaran tiba.</string>
+    <string name="app_plans_has_one">Akaun ini sudah ada pelan.</string>
+    <string name="app_plans_other_account">Pelan pada akaun Google ini milik akaun RHOBEAR lain. Log masuk dengan akaun itu untuk menggunakannya.</string>
+    <string name="app_plans_paid_not_open">Anda sudah membayar, tetapi kami belum dapat membuka pelan anda. Anda tidak akan membayar dua kali.</string>
+    <string name="app_plans_failed">Tidak dapat mengambil pelan. Cuba lagi.</string>
+    <string name="app_plans_delete_first">Google Play masih memperbaharui pelan anda. Batalkannya di sana dahulu, kemudian padamkan akaun anda.</string>
     <string name="app_pairing_invalid_code">Itu bukan kod pasangan OpenRho. Dalam OpenRho desktop pada pelayan anda, buka Tetapan → Memasangkan, kemudian imbas kod QR atau salin pautannya.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” daripada kod pemasangan ini: ia %2$s.</string>
     <string name="app_pairing_loopback">Pelayan itu hanya mendengar pada localhost, jadi %1$s ini tidak dapat menghubunginya. Sebaliknya, pasangkan melalui Tetapan → Memasangkan dalam OpenRho desktop, yang berfungsi dari mana-mana rangkaian.</string>

@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">Входът ви в RHOBEAR приключи. Влезте отново, за да видите сървърите си.</string>
     <string name="app_account_expired">Влизането отне твърде дълго и изтече. Опитайте отново.</string>
     <string name="app_account_failed">Влизането не завърши (%1$s). Опитайте отново.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">План</string>
+    <string name="app_plans_per_month">%1$s на месец</string>
+    <string name="app_plans_get">Вземете %1$s</string>
+    <string name="app_plans_terms">Подновява се всеки месец на тази цена, докато не го отмените в Google Play.</string>
+    <string name="app_plans_credits_left">Остават %1$s от %2$s кредита</string>
+    <string name="app_plans_renews">Подновява се на %1$s</string>
+    <string name="app_plans_ends">Изтича на %1$s</string>
+    <string name="app_plans_manage">Управление в Google Play</string>
+    <string name="app_plans_pending">Google Play все още чака плащането ви. Планът ще се отвори, когато то пристигне.</string>
+    <string name="app_plans_has_one">Този акаунт вече има план.</string>
+    <string name="app_plans_other_account">Планът в този профил в Google е на друг акаунт в RHOBEAR. Влезте с него, за да го използвате.</string>
+    <string name="app_plans_paid_not_open">Платихте, но още не успяхме да отворим плана ви. Няма да платите два пъти.</string>
+    <string name="app_plans_failed">Планът не можа да се получи. Опитайте отново.</string>
+    <string name="app_plans_delete_first">Google Play все още подновява плана ви. Първо го отменете там, после изтрийте акаунта си.</string>
     <string name="app_pairing_invalid_code">Това не е код за сдвояване на OpenRho. В десктоп приложението OpenRho на вашия сървър отворете Настройки → Сдвояване, след което сканирайте QR кода или копирайте връзката за сдвояване.</string>
     <string name="app_pairing_unusable_address">„%1$s“ от този код за сдвояване не може да се използва: %2$s.</string>
     <string name="app_pairing_loopback">Този сървър приема връзки само на localhost, затова този %1$s не може да се свърже с него. Вместо това използвайте Настройки → Сдвояване в десктоп приложението OpenRho — сдвояването оттам работи от всяка мрежа.</string>

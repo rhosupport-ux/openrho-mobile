@@ -136,6 +136,21 @@
     <string name="app_account_signed_out">ཁྱོད་ཀྱི་ RHOBEAR ནང་བསྐྱོད་འདི་ མཇུག་བསྡུ་ཡོདཔ། ཁྱོད་ཀྱི་སར་བར་ཚུ་བལྟ་ནི་ལུ་ ལོག་ནང་བསྐྱོད་འབད།</string>
     <string name="app_account_expired">ནང་བསྐྱོད་འདི་ དུས་ཡུན་མང་སུ་འགོར་ཏེ་ དུས་ཚོད་རྫོགས་ཡོདཔ། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
     <string name="app_account_failed">ནང་བསྐྱོད་མཇུག་མ་བསྡུ་པར་ (%1$s) ལྷག་ཡོདཔ། བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">འཆར་གཞི</string>
+    <string name="app_plans_per_month">ཟླ་རེར་ %1$s</string>
+    <string name="app_plans_get">%1$s ལེན།</string>
+    <string name="app_plans_terms">ཁྱོད་ཀྱིས་ Google Play ནང་ ཆ་མེད་མ་གཏང་ཚུན་ ཟླ་རེ་བཞིན་ གོང་ཚད་འདི་ནང་ བསྐྱར་གསོ་འབདཝ་ཨིན།</string>
+    <string name="app_plans_credits_left">ཀེརེ་ཌིཊ་ %2$s ལས་ %1$s ལྷག་ཡོད།</string>
+    <string name="app_plans_renews">%1$s ལུ་ བསྐྱར་གསོ་འབདཝ་ཨིན།</string>
+    <string name="app_plans_ends">%1$s ལུ་ མཇུག་བསྡུཝ་ཨིན།</string>
+    <string name="app_plans_manage">Google Play ནང་ འཛིན་སྐྱོང་འཐབ།</string>
+    <string name="app_plans_pending">Google Play གིས་ ཁྱོད་ཀྱི་དངུལ་སྤྲོད་ བསྒུག་སྟེ་ཡོད། འདི་ལྷོདཔ་ད་ ཁྱོད་ཀྱི་འཆར་གཞི་ ཁ་ཕྱེའོང་།</string>
+    <string name="app_plans_has_one">རྩིས་ཐོ་འདི་ལུ་ ཧེ་མ་ལས་ འཆར་གཞི་ཅིག་ཡོད།</string>
+    <string name="app_plans_other_account">Google རྩིས་ཐོ་འདི་ནང་གི་འཆར་གཞི་འདི་ RHOBEAR རྩིས་ཐོ་གཞན་ཅིག་གི་ཨིན། ལག་ལེན་འཐབ་ནིའི་དོན་ལུ་ རྩིས་ཐོ་དེ་གིས་ ནང་བསྐྱོད་འབད།</string>
+    <string name="app_plans_paid_not_open">ཁྱོད་ཀྱིས་ དངུལ་སྤྲོད་ཡི་ དེ་འབདཝ་ད་ ང་བཅས་ཀྱིས་ ཁྱོད་ཀྱི་འཆར་གཞི་ ད་ལྟོ་ཡང་ ཁ་ཕྱེ་མ་ཚུགས། ཁྱོད་ཀྱིས་ ཚར་གཉིས་ སྤྲོད་མི་དགོ།</string>
+    <string name="app_plans_failed">འཆར་གཞི་འདི་ ལེན་མ་ཚུགས། ལོག་སྟེ་ འབད་རྩོལ་བསྐྱེད།</string>
+    <string name="app_plans_delete_first">Google Play གིས་ ཁྱོད་ཀྱི་འཆར་གཞི་ ད་ལྟོ་ཡང་ བསྐྱར་གསོ་འབདཝ་ཨིན། དང་པ་ ཕར་ལུ་ ཆ་མེད་གཏང་སྟེ་ དེ་ལས་ ཁྱོད་ཀྱི་རྩིས་ཐོ་ བཏོན་གཏང་།</string>
     <string name="app_pairing_invalid_code">དེ་ OpenRho གི་ཆ་སྒྲིག་ཨང་རྟགས་མེན། ཁྱོད་ཀྱི་སར་བར་ནང་གི་ OpenRho ཌེཀསི་ཊོཔ་ནང་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ཁ་ཕྱེ། དེ་ལས་དེ་གི་ QR ཨང་རྟགས་པར་བཤུས་འབད། ཡང་ན་དེ་གི་འབྲེལ་མཐུད་འདྲ་བཤུས་འབད།</string>
     <string name="app_pairing_unusable_address">ཆ་སྒྲིག་ཨང་རྟགས་འདི་ནང་གི་ “%1$s” ལག་ལེན་འཐབ་མ་ཚུགས། རྒྱུ་མཚན་: %2$s</string>
     <string name="app_pairing_loopback">སར་བར་དེ་གིས་ localhost གུ་རྐྱངམ་ཅིག་ཉན་གྱི་ཡོདཔ་ལས་ %1$s འདི་གིས་དེ་ལུ་འབྱོན་མ་ཚུགས། དེའི་ཚབ་ལུ་ OpenRho ཌེཀསི་ཊོཔ་ནང་གི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་ཆ་སྒྲིག་འབད། དེ་ཡོངས་འབྲེལ་གང་རུང་ལས་ལག་ལེན་འཐབ་ཚུགས།</string>

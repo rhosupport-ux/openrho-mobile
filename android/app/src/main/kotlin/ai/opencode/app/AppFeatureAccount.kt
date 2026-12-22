@@ -54,7 +54,8 @@ sealed interface AccountAction {
     data object SignOutTapped : AccountAction
     /** The person confirmed deleting the account and wants no copy of their data. */
     data object DeleteConfirmed : AccountAction
-    data class Deleted(val account: RhobearAccount, val result: Result<Boolean>) : AccountAction
+    /** [billedBy]: the store that still renews the plan, when that is why the cloud refused. */
+    data class Deleted(val account: RhobearAccount, val result: Result<Boolean>, val billedBy: String? = null) : AccountAction
     data object ErrorDismissed : AccountAction
 }
 
@@ -164,14 +165,19 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             val client = dependency(RhobearAccountClient)
             Reduced(
                 with(flow.copy(isDeleting = true, notice = null, error = null)),
-                Effect.run { send -> send(AppFeature.Action.Account(AccountAction.Deleted(account, runCatching { client.delete(account) }))) },
+                Effect.run { send ->
+                    val result = runCatching { client.delete(account) }
+                    val renews = (result.exceptionOrNull() as? RhobearAccountError)?.code == "store_plan_still_renewing"
+                    val billedBy = if (renews) runCatching { client.plan(account).channel }.getOrNull() else null
+                    send(AppFeature.Action.Account(AccountAction.Deleted(account, result, billedBy)))
+                },
             )
         }
         is AccountAction.Deleted -> {
             // Signed out, or in as someone else, since: the answer isn't about the account on this phone now.
             if (state.rhobearAccount.value != action.account) return Reduced(state)
             val erased = action.result.getOrElse { error ->
-                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error)))
+                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error, action.billedBy)))
                 return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(failed) else Reduced(failed)
             }
             if (!erased) return Reduced(with(flow.copy(isDeleting = false, notice = localized(R.string.app_account_delete_pending))))
@@ -185,7 +191,10 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
 /** Forgets the session and every server it signed in, the same way a deleted server is forgotten. */
 private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     state.rhobearAccount.set(null)
-    var next = state.copy(account = state.account.copy(pending = null, machines = null, isLoadingMachines = false, isDeleting = false))
+    var next = state.copy(
+        account = state.account.copy(pending = null, machines = null, isLoadingMachines = false, isDeleting = false),
+        plans = PlansFlow(),
+    )
     val effects = mutableListOf<Effect<AppFeature.Action>>()
     for (server in next.knownServers.filter(RhobearAccountClient::isSignedInServer)) {
         val removed = serverDeleted(next, server)
@@ -206,9 +215,17 @@ private fun accountProblem(error: Throwable): String {
 }
 
 /** The refusals of `DELETE /v1/account` a person can act on (rhobear-builds cloud/src/account/delete.mjs). */
-private fun deletionProblem(error: Throwable): String = when ((error as? RhobearAccountError)?.code) {
+private fun deletionProblem(error: Throwable, billedBy: String?): String = when ((error as? RhobearAccountError)?.code) {
     "account_deletion_needs_a_sign_in_within_5_minutes" -> localized(R.string.app_account_delete_sign_in_again)
     "apple_subscription_still_active" -> localized(R.string.app_account_delete_apple_plan)
+    "store_plan_still_renewing" ->
+        localized(
+            when (billedBy) {
+                "apple" -> R.string.app_account_delete_apple_plan
+                "google" -> R.string.app_plans_delete_first
+                else -> R.string.app_account_delete_failed
+            },
+        )
     null, "network", "unauthorized" -> accountProblem(error)
     else -> localized(R.string.app_account_delete_failed)
 }
