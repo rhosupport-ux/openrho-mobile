@@ -5,6 +5,7 @@ on:
     branches: [chore/android-store-walk]
 permissions:
   contents: read
+  actions: read
 jobs:
   walk:
     runs-on: ubuntu-24.04
@@ -43,9 +44,9 @@ jobs:
       - name: Install the newest release and walk
         run: |
           set +e
-          tag=$(gh release list -L 20 --json tagName --jq '[.[].tagName|select(startswith("android/v"))][0]'); echo "$tag"
-          gh release download "$tag" -p '*.apk' -O app.apk; adb install app.apk
-          export STORE_ACTIVITY=$(adb shell cmd package resolve-activity --brief ai.rhobear.openrho | tail -1); echo "$STORE_ACTIVITY"
+          run=$(gh run list --workflow ci.yml --branch android/first-screen-words --status success -L 1 --json databaseId --jq '.[0].databaseId'); echo "CI run $run"
+          gh run download "$run" -D ci; find ci -name '*.apk'; adb install "$(find ci -name '*debug*.apk' | head -1)"
+          export STORE_ACTIVITY=$(adb shell cmd package resolve-activity --brief ai.rhobear.openrho.debug | tail -1); echo "$STORE_ACTIVITY"
           for c in "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" "network -e satellite hide" "network -e airplane hide" "network -e mobile hide" "network -e wifi show -e level 4 -e fully true" "notifications -e visible false"; do
             adb shell am broadcast -a com.android.systemui.demo -e command $c > /dev/null; sleep 1; done
           for k in animator_duration_scale transition_animation_scale window_animation_scale; do adb shell settings put global $k $MOTION; done

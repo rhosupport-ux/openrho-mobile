@@ -74,26 +74,28 @@ def connect():
         back()
     tap("Connect", last=True)
 
-# The opening, filmed on a fresh install, as a stranger sees it.
-rec = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "22", "--bit-rate", "8000000", "/sdcard/opening.mp4"])
-time.sleep(3); sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"]); rec.wait(60); adb("pull", "/sdcard/opening.mp4", f"{OUT}/opening.mp4")
-need("Add Server Manually", 90); say("01-first-screen")
+PKG = "ai.rhobear.openrho.debug"
+def fresh(): sh("am", "force-stop", PKG); sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"]); time.sleep(8)
+def screen(size, density): sh("wm", "size", size); sh("wm", "density", str(density)); time.sleep(2)
+
+sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"])
+need("Add Server Manually", 90); time.sleep(3); say("01-first-screen")
+maybe("CLI"); say("02-cli"); maybe("Desktop")
+if maybe("Send the link", exact=False): say("03-send-the-link"); back()
+maybe("Add Server Manually"); maybe("Enter a Server Address")
+field("Server address"); type_text("http://192.168.1.20:4096"); field("Password"); type_text("wrong"); connect()
+time.sleep(25); say("04-no-answer-at-home"); back(); back()
+fresh(); maybe("Add Server Manually"); maybe("Enter a Server Address")
+field("Server address"); type_text("https://nobody-here.rhobear.invalid"); field("Password"); type_text("wrong"); connect()
+time.sleep(12); say("05-no-such-address"); back(); back()
+# The shapes that could break: a small phone, big text, a long language, a tablet lying down.
+screen("720x1280", 320); fresh(); say("06-small-phone")
+screen("1200x2400", 460); sh("settings", "put", "system", "font_scale", "1.5"); fresh(); say("07-big-text"); sh("settings", "put", "system", "font_scale", "1.0")
+sh("cmd", "locale", "set-app-locales", PKG, "--locales", "de"); fresh(); say("08-german"); screen("720x1280", 320); fresh(); say("09-german-small")
+sh("cmd", "locale", "set-app-locales", PKG, "--locales", "en-US")
+screen("1600x2560", 320); sh("wm", "user-rotation", "lock", "1"); fresh(); say("10-tablet"); sh("wm", "user-rotation", "lock", "0"); screen("1200x2400", 460); fresh()
 maybe("Add Server Manually"); maybe("Enter a Server Address")
 field("Server address"); type_text(os.environ["STORE_SERVER"]); field("Password"); type_text(SECRET); connect()
-need("Open sessions", 90); time.sleep(4); say("11-home")
-n = find("GLM", exact=False)
-if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); say("11b-models"); back()
-maybe("Open sessions"); say("12-sessions")
-n = find("Review")
-if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); say("12b-servers"); back()
-if not find("Settings"): maybe("Open sessions", 3)
-maybe("Settings"); say("13-settings")
-if maybe("Connections"):
-    say("14-connections")
-    if maybe("Add Provider"):
-        say("15-pick-a-provider")
-        for name in ("OpenAI", "Anthropic", "OpenRouter"):
-            if maybe(name, 4): break
-        say("16-one-provider")
-        if maybe("API Key", 5): say("17-paste-a-key")
+need("Open sessions", 90); time.sleep(4); maybe("Open sessions"); maybe("Settings"); say("13-settings")
+if maybe("Connections") and maybe("Add Provider"): say("15-pick-a-provider")
 print("WALK done", flush=True)
