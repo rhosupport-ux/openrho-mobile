@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">ከአገልጋዩ ጋር ማጣመር አልተቻለም</string>
     <string name="app_pairing_confirm">አጣምር</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho ባለፈው ጊዜ ቆሞ ነበር</string>
+    <string name="app_crash_message">ስልክዎ የመዘገበው ይህ ነው። በ support@rhobear.ai ያጋሩን፣ ልናስተካክለው እንችላለን። እርስዎ ካላጋሩ በስተቀር ምንም አይላክም።</string>
+    <string name="app_crash_share">ሪፖርቱን አጋራ</string>
+    <string name="app_crash_open">OpenRhoን ክፈት</string>
+    <string name="app_crash_subject">የ OpenRho የብልሽት ሪፖርት</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">አገልጋዮች</string>
     <string name="app_servers_back_description">ወደ %1$s ተመለስ</string>

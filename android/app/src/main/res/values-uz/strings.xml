@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Server bilan juftlab bo\'lmadi</string>
     <string name="app_pairing_confirm">Juftlash</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">O‘tgan safar OpenRho to‘xtab qoldi</string>
+    <string name="app_crash_message">Telefoningiz shuni yozib oldi. Uni support@rhobear.ai orqali biz bilan ulashing, shunda tuzata olamiz. Siz ulashmaguningizcha hech narsa yuborilmaydi.</string>
+    <string name="app_crash_share">Hisobotni ulashish</string>
+    <string name="app_crash_open">OpenRho’ni ochish</string>
+    <string name="app_crash_subject">OpenRho nosozlik hisoboti</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serverlar</string>
     <string name="app_servers_back_description">%1$s ga qaytish</string>

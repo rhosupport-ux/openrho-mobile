@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nie udało się sparować z serwerem</string>
     <string name="app_pairing_confirm">Sparuj</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho ostatnio się zatrzymało</string>
+    <string name="app_crash_message">Oto, co zapisał Twój telefon. Udostępnij nam to pod adresem support@rhobear.ai, a będziemy mogli to naprawić. Nic nie jest wysyłane, dopóki tego nie udostępnisz.</string>
+    <string name="app_crash_share">Udostępnij raport</string>
+    <string name="app_crash_open">Otwórz OpenRho</string>
+    <string name="app_crash_subject">Raport o awarii OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serwery</string>
     <string name="app_servers_back_description">Powrót do %1$s</string>

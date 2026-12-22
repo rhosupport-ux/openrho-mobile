@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Impossibile associare il server</string>
     <string name="app_pairing_confirm">Associa</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho si è interrotto l’ultima volta</string>
+    <string name="app_crash_message">Questo è ciò che ha registrato il telefono. Condividilo con noi a support@rhobear.ai e potremo correggerlo. Non viene inviato nulla se non lo condividi.</string>
+    <string name="app_crash_share">Condividi segnalazione</string>
+    <string name="app_crash_open">Apri OpenRho</string>
+    <string name="app_crash_subject">Segnalazione di arresto anomalo di OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Server</string>
     <string name="app_servers_back_description">Torna a %1$s</string>

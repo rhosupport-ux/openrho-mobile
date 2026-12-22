@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">មិនអាចផ្គូផ្គងជាមួយម៉ាស៊ីនមេបាន</string>
     <string name="app_pairing_confirm">ផ្គូផ្គង</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho បានឈប់កាលពីលើកមុន</string>
+    <string name="app_crash_message">នេះជាអ្វីដែលទូរសព្ទរបស់អ្នកបានកត់ត្រា។ ចែករំលែកវាមកយើងតាម support@rhobear.ai ហើយយើងអាចជួសជុលវាបាន។ គ្មានអ្វីត្រូវបានផ្ញើទេ លុះត្រាតែអ្នកចែករំលែកវា។</string>
+    <string name="app_crash_share">ចែករំលែករបាយការណ៍</string>
+    <string name="app_crash_open">បើក OpenRho</string>
+    <string name="app_crash_subject">របាយការណ៍គាំងរបស់ OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">ម៉ាស៊ីនមេ</string>
     <string name="app_servers_back_description">ត្រឡប់ទៅ %1$s</string>

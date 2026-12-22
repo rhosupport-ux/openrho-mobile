@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Ҷуфтшавӣ бо сервер нашуд</string>
     <string name="app_pairing_confirm">Ҷуфт кунед</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho бори гузашта қатъ шуд</string>
+    <string name="app_crash_message">Ин чизест, ки телефони шумо сабт кард. Онро бо мо дар support@rhobear.ai мубодила кунед, то ислоҳ карда тавонем. То шумо мубодила накунед, чизе фиристода намешавад.</string>
+    <string name="app_crash_share">Мубодилаи гузориш</string>
+    <string name="app_crash_open">Кушодани OpenRho</string>
+    <string name="app_crash_subject">Гузориши садамаи OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Серверҳо</string>
     <string name="app_servers_back_description">Бозгашт ба %1$s</string>

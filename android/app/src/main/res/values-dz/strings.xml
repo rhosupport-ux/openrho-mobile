@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">སར་བར་དང་ཆ་སྒྲིག་འབད་མ་ཚུགས།</string>
     <string name="app_pairing_confirm">ཆ་སྒྲིག་འབད།</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho འདི་ ཧེ་མའི་ཐེངས་ལུ་ བཀག་ཡོདཔ།</string>
+    <string name="app_crash_message">འདི་ ཁྱོད་ཀྱི་བརྒྱུད་འཕྲིན་གྱིས་ ཐོ་བཀོད་འབད་ཡོདཔ་ཨིན། support@rhobear.ai ལུ་ ང་བཅས་དང་བརྗེ་སོར་འབད་བ་ཅིན་ ང་བཅས་ཀྱིས་ བཟོ་བཅོས་འབད་ཚུགས། ཁྱོད་ཀྱིས་ བརྗེ་སོར་མ་འབད་བ་ཅིན་ ག་ནི་ཡང་མི་གཏང་།</string>
+    <string name="app_crash_share">སྙན་ཞུ་བརྗེ་སོར་འབད།</string>
+    <string name="app_crash_open">OpenRho ཁ་ཕྱེ།</string>
+    <string name="app_crash_subject">OpenRho བརྡབ་སྐྱོན་སྙན་ཞུ།</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">སར་བར་ཚུ།</string>
     <string name="app_servers_back_description">%1$s ལུ་ལོག་འགྱོ།</string>

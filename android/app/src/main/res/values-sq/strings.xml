@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nuk u çiftua dot me serverin</string>
     <string name="app_pairing_confirm">Çifto</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho u ndal herën e kaluar</string>
+    <string name="app_crash_message">Këtë regjistroi telefoni yt. Ndaje me ne te support@rhobear.ai dhe mund ta rregullojmë. Asgjë nuk dërgohet nëse nuk e ndan ti.</string>
+    <string name="app_crash_share">Ndaj raportin</string>
+    <string name="app_crash_open">Hap OpenRho</string>
+    <string name="app_crash_subject">Raport rrëzimi i OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serverët</string>
     <string name="app_servers_back_description">Kthehu te %1$s</string>

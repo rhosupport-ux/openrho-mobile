@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Seznanjanje s strežnikom ni uspelo</string>
     <string name="app_pairing_confirm">Seznani</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho se je zadnjič ustavil</string>
+    <string name="app_crash_message">To je zabeležil vaš telefon. Delite z nami na support@rhobear.ai in napako bomo lahko odpravili. Nič se ne pošlje, če tega ne delite.</string>
+    <string name="app_crash_share">Deli poročilo</string>
+    <string name="app_crash_open">Odpri OpenRho</string>
+    <string name="app_crash_subject">Poročilo o zrušitvi OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Strežniki</string>
     <string name="app_servers_back_description">Nazaj na %1$s</string>

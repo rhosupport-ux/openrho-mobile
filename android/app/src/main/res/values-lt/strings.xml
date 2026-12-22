@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nepavyko susieti su serveriu</string>
     <string name="app_pairing_confirm">Susieti</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">Praėjusį kartą „OpenRho“ sustojo</string>
+    <string name="app_crash_message">Štai ką užfiksavo jūsų telefonas. Pasidalykite su mumis adresu support@rhobear.ai ir galėsime tai ištaisyti. Niekas nesiunčiama, kol patys nepasidalijate.</string>
+    <string name="app_crash_share">Bendrinti ataskaitą</string>
+    <string name="app_crash_open">Atidaryti „OpenRho“</string>
+    <string name="app_crash_subject">„OpenRho“ strigties ataskaita</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serveriai</string>
     <string name="app_servers_back_description">Atgal į %1$s</string>

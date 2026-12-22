@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Serveriga sidumine ebaõnnestus</string>
     <string name="app_pairing_confirm">Seo</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho seiskus eelmisel korral</string>
+    <string name="app_crash_message">Selle salvestas sinu telefon. Jaga seda meiega aadressil support@rhobear.ai ja saame selle parandada. Midagi ei saadeta, kui sa seda ise ei jaga.</string>
+    <string name="app_crash_share">Jaga aruannet</string>
+    <string name="app_crash_open">Ava OpenRho</string>
+    <string name="app_crash_subject">OpenRho krahhiaruanne</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serverid</string>
     <string name="app_servers_back_description">Tagasi: %1$s</string>

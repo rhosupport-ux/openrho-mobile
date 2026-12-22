@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">სერვერთან დაწყვილება ვერ მოხერხდა</string>
     <string name="app_pairing_confirm">დაწყვილება</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho წინა ჯერზე შეჩერდა</string>
+    <string name="app_crash_message">ეს თქვენმა ტელეფონმა ჩაიწერა. გაგვიზიარეთ მისამართზე support@rhobear.ai და შევძლებთ გამოსწორებას. არაფერი იგზავნება, სანამ თქვენ არ გააზიარებთ.</string>
+    <string name="app_crash_share">ანგარიშის გაზიარება</string>
+    <string name="app_crash_open">OpenRho-ს გახსნა</string>
+    <string name="app_crash_subject">OpenRho-ს ავარიის ანგარიში</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">სერვერები</string>
     <string name="app_servers_back_description">%1$s-ზე დაბრუნება</string>

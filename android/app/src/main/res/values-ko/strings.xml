@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">서버와 페어링할 수 없어요</string>
     <string name="app_pairing_confirm">페어링</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">지난번에 OpenRho가 중단됐어요</string>
+    <string name="app_crash_message">휴대폰에 기록된 내용이에요. support@rhobear.ai로 공유해 주시면 문제를 해결할 수 있어요. 공유하지 않으면 아무것도 전송되지 않아요.</string>
+    <string name="app_crash_share">보고서 공유</string>
+    <string name="app_crash_open">OpenRho 열기</string>
+    <string name="app_crash_subject">OpenRho 비정상 종료 보고서</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">서버</string>
     <string name="app_servers_back_description">%1$s 화면으로 돌아가기</string>

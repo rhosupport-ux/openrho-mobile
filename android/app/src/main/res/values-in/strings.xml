@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Gagal memasangkan dengan server</string>
     <string name="app_pairing_confirm">Pasangkan</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho berhenti terakhir kali</string>
+    <string name="app_crash_message">Inilah yang dicatat ponsel Anda. Bagikan kepada kami di support@rhobear.ai agar kami bisa memperbaikinya. Tidak ada yang dikirim kecuali Anda membagikannya.</string>
+    <string name="app_crash_share">Bagikan laporan</string>
+    <string name="app_crash_open">Buka OpenRho</string>
+    <string name="app_crash_subject">Laporan kerusakan OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Server</string>
     <string name="app_servers_back_description">Kembali ke %1$s</string>

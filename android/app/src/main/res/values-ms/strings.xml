@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Tidak dapat berpasangan dengan pelayan</string>
     <string name="app_pairing_confirm">Pasangkan</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho terhenti pada kali terakhir</string>
+    <string name="app_crash_message">Inilah yang direkodkan oleh telefon anda. Kongsi dengan kami di support@rhobear.ai dan kami boleh membaikinya. Tiada apa-apa dihantar melainkan anda mengongsinya.</string>
+    <string name="app_crash_share">Kongsi laporan</string>
+    <string name="app_crash_open">Buka OpenRho</string>
+    <string name="app_crash_subject">Laporan ranap OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Pelayan</string>
     <string name="app_servers_back_description">Kembali ke %1$s</string>

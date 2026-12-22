@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Kopplung mit Server fehlgeschlagen</string>
     <string name="app_pairing_confirm">Koppeln</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho wurde beim letzten Mal beendet</string>
+    <string name="app_crash_message">Das hat dein Telefon aufgezeichnet. Teile es mit uns unter support@rhobear.ai, dann können wir es beheben. Es wird nichts gesendet, solange du es nicht teilst.</string>
+    <string name="app_crash_share">Bericht teilen</string>
+    <string name="app_crash_open">OpenRho öffnen</string>
+    <string name="app_crash_subject">OpenRho-Absturzbericht</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Server</string>
     <string name="app_servers_back_description">Zurück zu %1$s</string>

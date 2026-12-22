@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Không thể ghép cặp với máy chủ</string>
     <string name="app_pairing_confirm">Ghép cặp</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">Lần trước OpenRho đã dừng</string>
+    <string name="app_crash_message">Đây là những gì điện thoại của bạn ghi lại. Hãy chia sẻ với chúng tôi qua support@rhobear.ai để chúng tôi có thể khắc phục. Không có gì được gửi trừ khi bạn chia sẻ.</string>
+    <string name="app_crash_share">Chia sẻ báo cáo</string>
+    <string name="app_crash_open">Mở OpenRho</string>
+    <string name="app_crash_subject">Báo cáo sự cố OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Máy chủ</string>
     <string name="app_servers_back_description">Quay lại %1$s</string>

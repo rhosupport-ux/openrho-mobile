@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Impossible de coupler le serveur</string>
     <string name="app_pairing_confirm">Coupler</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho s’est arrêté la dernière fois</string>
+    <string name="app_crash_message">Voici ce que votre téléphone a enregistré. Partagez-le avec nous à support@rhobear.ai et nous pourrons corriger le problème. Rien n’est envoyé si vous ne le partagez pas.</string>
+    <string name="app_crash_share">Partager le rapport</string>
+    <string name="app_crash_open">Ouvrir OpenRho</string>
+    <string name="app_crash_subject">Rapport de plantage OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serveurs</string>
     <string name="app_servers_back_description">Retour à %1$s</string>

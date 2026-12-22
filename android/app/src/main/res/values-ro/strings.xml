@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nu s-a putut asocia cu serverul</string>
     <string name="app_pairing_confirm">Asociază</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho s-a oprit data trecută</string>
+    <string name="app_crash_message">Iată ce a înregistrat telefonul tău. Trimite-ne raportul la support@rhobear.ai și putem repara problema. Nu se trimite nimic dacă nu îl distribui tu.</string>
+    <string name="app_crash_share">Distribuie raportul</string>
+    <string name="app_crash_open">Deschide OpenRho</string>
+    <string name="app_crash_subject">Raport de eroare OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servere</string>
     <string name="app_servers_back_description">Înapoi la %1$s</string>

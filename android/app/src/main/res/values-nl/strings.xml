@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Koppelen met server mislukt</string>
     <string name="app_pairing_confirm">Koppelen</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho is de vorige keer gestopt</string>
+    <string name="app_crash_message">Dit heeft je telefoon vastgelegd. Deel het met ons via support@rhobear.ai, dan kunnen we het oplossen. Er wordt niets verzonden tenzij je het deelt.</string>
+    <string name="app_crash_share">Rapport delen</string>
+    <string name="app_crash_open">OpenRho openen</string>
+    <string name="app_crash_subject">OpenRho-crashrapport</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servers</string>
     <string name="app_servers_back_description">Terug naar %1$s</string>
