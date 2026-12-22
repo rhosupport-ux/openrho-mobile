@@ -378,6 +378,7 @@
         "ios/OpenCode/Settings/SettingsView.swift",
         "ios/OpenCode/System/AGENTS.md",
         "ios/OpenCode/Transcript/RunError.swift",
+        "ios/OpenCodeTests/SessionLinkTests.swift",
         "ios/docs/drawer-and-settings.md",
         "ios/docs/releasing.md"
       ],
