@@ -22,7 +22,7 @@ Specs: [docs/drawer-and-settings.md](../../docs/drawer-and-settings.md), [docs/e
 
 - **Experimental features off by default:** Every unfinished or experimental feature is a case of `ExperimentalFeature` (`Experimental/ExperimentalFeature.swift`), defaulting to `false` (`docs/experiments.md`).
 - **Pairing scanner simulator support:** `PairingScanner.swift` uses `AVFoundation` (not `DataScannerViewController`) so `isCameraAvailable` is honest on Simulator and falls back cleanly to pasting a pairing link (`{"code","urls"}` JSON or single `https` URL).
-- **Typography:** Onboarding brand marks in `Onboarding/` are the only place in the app permitted to use `BerkeleyMono`; everything else uses SF.
+- **Typography:** SF everywhere; onboarding's brand marks in `Onboarding/` use its monospaced design.
 - **What’s New entries:** Every user-facing change adds one file in `WhatsNew/Entries/` and nothing else; the build generates the list (`docs/drawer-and-settings.md#whats-new`).
 
 ## Verification

@@ -20,7 +20,8 @@ The short rules are in AGENTS.md. This is the detail.
 
 - `.github/workflows/ios-release.yml` releases `dev` at noon and 6 p.m. Central when `ios/`
   changed since the last release. To release now: `gh workflow run ios-release.yml --ref dev`
-  (a dispatch fails instead of skipping).
+  (a dispatch fails instead of skipping). When GitHub drops the job because no arm64 Mac
+  was free ("not acquired by Runner"), add `-f runner=macos-26-intel`: same Xcode, separate machines.
 - It runs on a GitHub-hosted macOS runner (free on this public repo), in the `release`
   environment, which only allows `dev`. It makes a fresh App Store profile for each target with
   the App Store Connect API (`.github/release/ios/app_store_profiles.py`, named

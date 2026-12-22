@@ -30,8 +30,8 @@ internal class ResonanceFieldCells {
     var computerPhase = 0f
     var breathPhase = 0f
     var lock = 0f
-    var halfX = 2 * MU
-    var halfY = 2.5f * MU
+    var halfX = ResonanceGeometry.MARK_RADIUS
+    var halfY = ResonanceGeometry.MARK_RADIUS
     var computerX = 0f
     var computerY = 0f
     var computer = 0f

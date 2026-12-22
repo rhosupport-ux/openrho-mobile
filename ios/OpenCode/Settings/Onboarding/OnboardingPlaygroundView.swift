@@ -157,7 +157,7 @@ private struct OnboardingPages: View {
   private func welcome(_ on: Bool) -> some View {
     OnboardingPageLayout(isActive: on, id: "welcome", onClose: closeWhenControlsHidden) {
       Text("openrho")
-        .font(.custom("BerkeleyMonoVariable-Regular", size: 44, relativeTo: .largeTitle).weight(.bold))
+        .font(.system(.largeTitle, design: .monospaced, weight: .bold))
         .accessibilityLabel("OpenRho")
         .entrance(on, 0)
     } centre: {
@@ -214,7 +214,7 @@ private struct OnboardingPages: View {
           .foregroundStyle(.secondary)
           .entrance(on, 1)
         Text("rho pair")
-          .font(.custom("BerkeleyMonoVariable-Regular", size: 15, relativeTo: .callout))
+          .font(.system(.callout, design: .monospaced))
           .padding(.horizontal, 10)
           .padding(.vertical, 6)
           .background(Color(.tertiarySystemFill), in: .rect(cornerRadius: 8))

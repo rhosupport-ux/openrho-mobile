@@ -1,11 +1,25 @@
 import ComposableArchitecture
 import Foundation
+import Metal
 import Testing
 @testable import OpenCode
 
 /// Focused unit tests for Resonance onboarding, pairing link tolerance, and naming preservation.
 @MainActor
 struct ResonanceOnboardingTests {
+  @Test
+  func theFieldDrawsRhoAsItsMark() throws {
+    let device = try #require(MTLCreateSystemDefaultDevice())
+    let orb = try #require(ResonanceFieldRenderer.makeOrb(device: device))
+    #expect(orb.width == orb.height)
+    var centre = [UInt8](repeating: 0, count: 4)
+    var corner = centre
+    orb.getBytes(&centre, bytesPerRow: 4, from: MTLRegionMake2D(orb.width / 2, orb.height / 2, 1, 1), mipmapLevel: 0)
+    orb.getBytes(&corner, bytesPerRow: 4, from: MTLRegionMake2D(0, 0, 1, 1), mipmapLevel: 0)
+    #expect(centre[3] > 100)
+    #expect(corner[3] == 0)
+  }
+
   @Test
   func pairingLinksTolerateTrailingSlashesAndHarmlessQueryParameters() {
     #expect(

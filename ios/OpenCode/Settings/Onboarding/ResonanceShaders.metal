@@ -13,7 +13,7 @@ using namespace metal;
 
 struct ResonanceUniforms {
   float4 res;     // drawable width px, height px, k (px per pt), time (s)
-  float4 mark;    // mc.x, mc.y (pt), mu (pt), dark 0…1
+  float4 mark;    // mc.x, mc.y (pt), radius (pt), dark 0…1
   float4 st;      // weights: idle, pairing, connected, error
   float4 ev;      // seconds since pairing, connected, error began; w = pairing progress
   float4 ph;      // phases: mark wave, computer wave, slow breath; w = lock
@@ -94,48 +94,23 @@ static float3 resonanceEmber(constant ResonanceUniforms &u) {
   return mix(float3(0.72, 0.24, 0.14), float3(0.87, 0.35, 0.23), u.mark.w);
 }
 
-// The OpenCode mark in units of mu, exactly as opencode-app-mark.svg draws it:
-// a 4x5 frame with a 2x3 opening and a 2x2 block seated in the bottom of the opening.
-static float3 resonanceMarkOver(constant ResonanceUniforms &u, float3 colIn, float2 p, float kk) {
+// Rho, a premultiplied still of the orb, over the field.
+static float3 resonanceMarkOver(constant ResonanceUniforms &u, float3 colIn, float2 p, texture2d<float> orb) {
+  constexpr sampler smp(filter::linear, address::clamp_to_zero);
   float3 col = colIn;
-  float wp = resonanceSat(u.st.y), wc = resonanceSat(u.st.z), we = resonanceSat(u.st.w);
+  float wc = resonanceSat(u.st.z), we = resonanceSat(u.st.w);
   float vis = u.sb.w;
-  float uu = u.mark.z * (1.0 + 0.03 * wc * exp(-u.ev.y * 6.0) * sin(u.ev.y * 15.0));
+  float r = u.mark.z * (1.0 + 0.03 * wc * exp(-u.ev.y * 6.0) * sin(u.ev.y * 15.0));
   float2 q = p - u.mark.xy - float2(we * 3.0 * exp(-u.ev.z * 7.0) * sin(u.ev.z * 36.0), 0.0);
-  float od = resonanceSdBox(q, float2(2.0 * uu, 2.5 * uu));
-  float hd = resonanceSdBox(q, float2(uu, 1.5 * uu));
-  float fd = max(od, -hd);
-  float2 bq = q - float2(0.0, 0.5 * uu);
-  float bd = resonanceSdBox(bq, float2(uu));
-  float away = max(od, 0.0);
+  float away = max(length(q) - r, 0.0);
 
-  // Light the block throws once it is lit, and the low glow of a failure.
-  float flash = exp(-u.ev.y * 1.4);
-  float bloom = wc * (0.085 + 0.2 * flash) * exp(-away / (1.5 * uu));
+  // The light the orb throws once connected, and the low glow of a failure.
+  float bloom = wc * (0.085 + 0.2 * exp(-u.ev.y * 1.4)) * exp(-away / (0.6 * r));
   col = mix(col, mix(float3(1.0), float3(0.92, 0.93, 1.0), u.mark.w), resonanceSat(bloom) * vis);
-  col = mix(col, resonanceEmber(u), we * 0.12 * exp(-away / (1.3 * uu)) * vis);
-  // The frame is bright enough to lift the black right beside it.
-  col += float3(0.05, 0.05, 0.056) * exp(-away / 7.0) * u.mark.w * vis;
+  col = mix(col, resonanceEmber(u), we * 0.12 * exp(-away / (0.52 * r)) * vis);
 
-  float ty = resonanceSat(q.y / (5.0 * uu) + 0.5);
-  float3 frame = mix(mix(float3(0.118, 0.118, 0.129), float3(0.067, 0.067, 0.075), ty),
-                     mix(float3(0.972, 0.972, 0.98), float3(0.875, 0.875, 0.9), ty), u.mark.w);
-  float hair = resonanceSat(0.5 - (q.y + 2.5 * uu - 0.5) * kk);
-  frame = mix(frame, mix(float3(0.30, 0.30, 0.33), float3(1.0), u.mark.w), hair);
-  // Once the block is lit the frame steps back a little, so the block is the brightest thing on screen.
-  frame = mix(frame, mix(float3(0.26, 0.26, 0.28), float3(0.70, 0.70, 0.73), u.mark.w), wc * 0.6);
-
-  // The block: matte and barely breathing at rest, breathing uniformly in silver while pairing, lit once connected.
-  float3 rest = mix(float3(0.80, 0.80, 0.81), float3(0.30, 0.30, 0.315), u.mark.w) * (1.0 + 0.05 * sin(u.ph.z));
-  float3 silver = mix(float3(0.42, 0.42, 0.44), float3(0.72, 0.72, 0.75), u.mark.w);
-  float pbreath = 0.48 + 0.42 * (0.5 + 0.5 * sin(u.ph.x * 1.1));
-  float3 litC = mix(float3(0.067, 0.067, 0.075), float3(1.0), u.mark.w);
-  float3 block = mix(rest, silver, wp * pbreath);
-  block = mix(block, litC, wc);
-  block = mix(block, resonanceEmber(u) * (0.94 + 0.06 * sin(u.ph.z * 1.6)), we);
-  col = mix(col, block, resonanceSat(0.5 - bd * kk) * vis);
-  col = mix(col, frame, resonanceSat(0.5 - fd * kk) * vis);
-  return col;
+  float4 still = orb.sample(smp, q / (2.0 * r) + 0.5) * vis;
+  return col * (1.0 - still.a) + still.rgb;
 }
 
 kernel void resonanceCells(constant ResonanceUniforms &u [[buffer(0)]],
@@ -290,7 +265,8 @@ kernel void resonanceCells(constant ResonanceUniforms &u [[buffer(0)]],
 
 fragment float4 resonanceFragment(float4 position [[position]],
                                   constant ResonanceUniforms &u [[buffer(0)]],
-                                  const device ResonanceCell *cells [[buffer(1)]]) {
+                                  const device ResonanceCell *cells [[buffer(1)]],
+                                  texture2d<float> orb [[texture(0)]]) {
   float k = u.res.z;
   float s = u.sb.z;
   float2 mc = u.mark.xy;
@@ -330,7 +306,7 @@ fragment float4 resonanceFragment(float4 position [[position]],
 
   float3 tone = mix(resonanceInk(u), resonanceEmber(u), warm);
   col = mix(col, tone, resonanceSat(cov + glow));
-  col = resonanceMarkOver(u, col, p, k);
+  col = resonanceMarkOver(u, col, p, orb);
 
   // Over the camera only the needles are drawn, premultiplied.
   float oa = resonanceSat(cov + glow);

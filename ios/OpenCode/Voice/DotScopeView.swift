@@ -394,7 +394,8 @@ nonisolated struct DotScopeMetalShared: @unchecked Sendable {
     in view: MTKView,
     commands: any MTLCommandBuffer,
     uniforms: Uniforms,
-    buffer: (any MTLBuffer)? = nil
+    buffer: (any MTLBuffer)? = nil,
+    texture: (any MTLTexture)? = nil
   ) {
     guard let pass = view.currentRenderPassDescriptor,
           let drawable = view.currentDrawable,
@@ -408,6 +409,9 @@ nonisolated struct DotScopeMetalShared: @unchecked Sendable {
     encoder.setFragmentBytes(&uniforms, length: MemoryLayout<Uniforms>.stride, index: 0)
     if let buffer {
       encoder.setFragmentBuffer(buffer, offset: 0, index: 1)
+    }
+    if let texture {
+      encoder.setFragmentTexture(texture, index: 0)
     }
     encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
     encoder.endEncoding()

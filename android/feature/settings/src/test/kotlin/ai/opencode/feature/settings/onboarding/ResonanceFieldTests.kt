@@ -94,7 +94,7 @@ class ResonanceFieldTests {
     private fun probe() = ResonanceFieldProbe(
         markX = 200.0,
         markY = 300.0,
-        halfWidth = 36.0,
+        halfWidth = 45.0,
         halfHeight = 45.0,
         pitch = 6.0,
         phase = 0.0,
@@ -279,8 +279,19 @@ class ResonanceFieldTests {
             val o = n * ResonanceFieldCells.STRIDE
             val qx = abs(cells.needles[o] - 206f)
             val qy = abs(cells.needles[o + 1] - 262f)
-            assertFalse(qx < 2 * 18f && qy < 2.5f * 18f)
+            assertFalse(qx * qx + qy * qy < 45f * 45f)
         }
+    }
+
+    @Test
+    fun theFieldOpensAroundARoundMark() {
+        val renderer = ResonanceFieldRenderer()
+        renderer.advance(ResonanceFieldScene(), 0.0)
+        val cells = ResonanceFieldCells()
+        renderer.prepareCells(cells)
+        assertEquals(45f, cells.halfX, 0f)
+        assertEquals(45f, cells.halfY, 0f)
+        assertEquals(cells.halfX, ResonanceFieldCells().halfX, 0f)
     }
 
     @Test

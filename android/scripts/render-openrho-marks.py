@@ -13,10 +13,13 @@
   Rho app loads: rhobear-north-star `tools/sprintboard/web/orb.html`, rendered
   headless on a transparent ground at 1200 px, idle frame 8), filling the
   splash icon's 192 dp circle.
+- `resonance_orb.png` (`:feature:settings`) and iOS's `ResonanceOrb.imageset`: the
+  same still, cut from `splash_rho.png`, as the first screen's mark.
 
 Usage: python3 scripts/render-openrho-marks.py path/to/rhobear-design/marks [rho1-frame.png]
 """
 
+import json
 import os
 import sys
 
@@ -107,6 +110,28 @@ def splash(orb):
     return out
 
 
+def first_screen():
+    """The first screen's 90 dp/pt mark, on both phones, cut from the splash."""
+    orb = Image.open(os.path.join(OUT, "splash_rho.png")).convert("RGBA")
+    orb = orb.crop(orb.getbbox())
+    side = max(orb.size)
+    square = Image.new("RGBA", (side, side))
+    square.paste(orb, ((side - orb.width) // 2, (side - orb.height) // 2))
+    folder = os.path.join(ANDROID_ROOT, "feature", "settings", "src", "main", "res", "drawable-nodpi")
+    os.makedirs(folder, exist_ok=True)
+    square.resize((360, 360), Image.LANCZOS).save(os.path.join(folder, "resonance_orb.png"), optimize=True)
+    folder = os.path.join(os.path.dirname(ANDROID_ROOT), "ios", "OpenCode", "Assets.xcassets", "ResonanceOrb.imageset")
+    os.makedirs(folder, exist_ok=True)
+    images = []
+    for scale in (1, 2, 3):
+        name = "resonance-orb.png" if scale == 1 else f"resonance-orb@{scale}x.png"
+        square.resize((90 * scale, 90 * scale), Image.LANCZOS).save(os.path.join(folder, name), optimize=True)
+        images.append({"filename": name, "idiom": "universal", "scale": f"{scale}x"})
+    with open(os.path.join(folder, "Contents.json"), "w") as out:
+        json.dump({"images": images, "info": {"author": "xcode", "version": 1}}, out, indent=2)
+        out.write("\n")
+
+
 def main():
     marks = sys.argv[1] if len(sys.argv) > 1 else None
     if not marks:
@@ -119,6 +144,7 @@ def main():
     if len(sys.argv) > 2:
         orb = Image.open(sys.argv[2]).convert("RGBA")
         splash(orb).save(os.path.join(OUT, "splash_rho.png"), optimize=True)
+    first_screen()
 
 
 if __name__ == "__main__":

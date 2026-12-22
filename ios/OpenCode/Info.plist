@@ -119,10 +119,6 @@
 	<array>
 		<string>audio</string>
 	</array>
-	<key>UIAppFonts</key>
-	<array>
-		<string>BerkeleyMonoVariable.ttf</string>
-	</array>
 	<key>UILaunchScreen</key>
 	<dict>
 		<key>UIColorName</key>
