@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.testing.asFirstPlayRelease
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.ExperimentalGroup
 import ai.opencode.core.haptics.HapticsClient
@@ -147,6 +148,16 @@ class AllExperimentsTests {
         for (feature in ExperimentalFeature.allCases) {
             assertFalse("$feature", shared.on(feature))
             assertFalse("$feature", shared.store.contains(allExperimentsSaved(feature)))
+        }
+    }
+
+    /** The call experiments leave with voice calls; a switch left on from another version reads off. */
+    @Test fun theFirstPlayReleaseHasNoCallExperiments() {
+        assertTrue(ExperimentalGroup.calls.features.isNotEmpty())
+        asFirstPlayRelease {
+            assertEquals(emptyList<ExperimentalFeature>(), ExperimentalGroup.calls.features)
+            assertFalse(ExperimentalFeature.shareScreenWithAgents.isActive(stored = true))
+            assertTrue(ExperimentalFeature.sessionList.isActive(stored = true))
         }
     }
 }

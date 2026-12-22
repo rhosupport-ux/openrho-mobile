@@ -6,6 +6,12 @@ android {
     namespace = "ai.opencode.core"
     // Shared test support (TestIsolationGuard, eventually) for every module's unit tests.
     testFixtures { enable = true }
+    buildFeatures.buildConfig = true
+    defaultConfig {
+        // The first Google Play version's switch (LaunchFeatures).
+        val firstPlayRelease = providers.environmentVariable("OC_FIRST_PLAY_RELEASE").orNull == "true"
+        buildConfigField("boolean", "FIRST_PLAY_RELEASE", firstPlayRelease.toString())
+    }
 }
 
 dependencies {

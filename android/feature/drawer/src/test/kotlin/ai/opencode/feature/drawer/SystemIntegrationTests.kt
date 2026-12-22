@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.testing.asFirstPlayRelease
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.TestClock
@@ -464,4 +465,21 @@ class SystemIntegrationTests {
     }
 
     // endregion
+
+    /** A call shortcut or tile kept from another version opens the session and starts nothing. */
+    @Test
+    fun aCallInTheFirstPlayReleaseOnlyOpensTheSession() = runTest {
+        asFirstPlayRelease {
+            val store = homeStore(backgroundScope, { home(lastViewed = "ses_older", voiceConfigured = true) }) {
+                this[DateClient] = DateClient.constant(Instant.ofEpochSecond(1_000))
+                this[Clock] = TestClock()
+                this[OpenCodeClient] = OpenCodeClient.testValue.copy(getSession = { _, _ -> older }, transcript = hangingTranscript)
+            }
+            store.exhaustive = false
+            store.send(opened(SystemAction.Destination.LastViewed, startsCall = true))
+            assertEquals("ses_older", store.state.sessionDetail?.session?.id)
+            assertNull(store.state.sessionDetail?.voice)
+            assertNull("No Voice settings either", store.state.settings)
+        }
+    }
 }

@@ -1,5 +1,6 @@
 package ai.opencode.app
 
+import ai.opencode.core.testing.asFirstPlayRelease
 import ai.opencode.core.sharing.shared
 import android.app.Application
 import android.content.Intent
@@ -277,5 +278,11 @@ class AccountSignInRouteTests {
             AppFeature.Action.Account(AccountAction.BrowserReturned("openrho://auth/done?handoff=h&code=c")),
             MainActivity.route(intent),
         )
+    }
+
+    @Test
+    fun theFirstPlayReleaseIgnoresTheSignInLink() {
+        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("openrho://auth/done?handoff=h&code=c"))
+        asFirstPlayRelease { assertNull(MainActivity.route(intent)) }
     }
 }

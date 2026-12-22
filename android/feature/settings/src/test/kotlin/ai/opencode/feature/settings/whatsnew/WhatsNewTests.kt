@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.whatsnew
 
+import ai.opencode.core.testing.asFirstPlayRelease
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.SharedStore
@@ -327,6 +328,16 @@ class WhatsNewTryItTests {
         assertEquals(SettingsFeature.State.Root.whatsNew, store.state.root)
 
         store.send(SettingsFeature.Action.BackTapped) { it.copy(path = emptyList()) }
+        store.finish()
+    }
+
+    @Test
+    fun theFirstPlayReleaseNeverOpensVoiceSettings() = runTest {
+        val shared = SettingsTestShared()
+        shared.set(SharedKeys.voiceModeEnabled, false)
+        val store = store(whatsNewSettings(), shared)
+        asFirstPlayRelease { store.send(SettingsFeature.Action.WhatsNew(WhatsNewFeature.Action.TryTapped(WhatsNewEntry.Destination.Call, "call-voice"))) }
+        assertTrue(store.state.path.isEmpty())
         store.finish()
     }
 
