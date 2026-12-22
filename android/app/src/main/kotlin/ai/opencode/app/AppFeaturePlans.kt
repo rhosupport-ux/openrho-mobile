@@ -64,7 +64,7 @@ private class PlanDesk(private val account: RhobearAccount, private val cloud: R
         val owned = store.owned() ?: return@answered PlansFlow(current = plan, error = localized(R.string.app_plans_failed))
         for (paid in owned.filter { !it.isPending }) handIn(paid)?.let { return@answered it }
         if (owned.any { it.isPending }) return@answered PlansFlow(current = plan, notice = localized(R.string.app_plans_pending))
-        PlansFlow(current = plan, offers = store.offers())
+        store.offers()?.let { PlansFlow(current = plan, offers = it) } ?: PlansFlow(current = plan, error = localized(R.string.app_plans_failed))
     }
 
     suspend fun buy(offer: StoreOffer): PlansFlow = answered {

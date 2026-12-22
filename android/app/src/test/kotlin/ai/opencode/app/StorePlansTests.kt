@@ -43,6 +43,7 @@ class StorePlansTests {
         }
     }
 
+    private val sells = Locked(true)
     private val offers = listOf(
         StoreOffer("ai.rhobear.openrho.lite", "$12.99"),
         StoreOffer("ai.rhobear.openrho.pro", "$31.99"),
@@ -50,6 +51,8 @@ class StorePlansTests {
     )
     private val owned = Locked<List<StorePurchase>?>(emptyList())
     private val sheet = Locked<StoreAnswer>(StoreAnswer.Bought(StorePurchase("token-1", isPending = false)))
+    /** What happens elsewhere while the store's sheet is open. */
+    private val onSheet = Locked<() -> Unit>({})
     private val bought = Locked<List<Pair<String, String>>>(emptyList())
 
     @Before fun open() {
@@ -65,9 +68,9 @@ class StorePlansTests {
     private fun store(effects: kotlinx.coroutines.CoroutineScope) = shared.appStore(shared.appState(), effects) {
         this[RhobearAccountClient] = RhobearAccountClient(baseURL = cloud.url)
         this[StorePlansClient] = StorePlansClient(
-            offers = { offers },
+            offers = { offers.takeIf { sells.value } },
             owned = { owned.value },
-            buy = { product, token -> bought.update { it + (product to token) }; sheet.value },
+            buy = { product, token -> bought.update { it + (product to token) }; onSheet.value(); sheet.value },
         )
     }.apply { exhaustive = false }
 
@@ -219,6 +222,41 @@ class StorePlansTests {
             assertTrue(flow.offers.isEmpty())
             assertEquals(localized(R.string.app_plans_failed), flow.error)
         }
+    }
+
+    @Test
+    fun aStoreThatDoesNotAnswerSaysSoInsteadOfVanishing() {
+        sells.update { false }
+        check { flow -> assertEquals(localized(R.string.app_plans_failed), flow.error) }
+    }
+
+    @Test
+    fun aPurchaseTheStoreCouldNotFinishKeepsThePlansAndSaysSo() {
+        sheet.update { StoreAnswer.Failed }
+        check(act = PlansAction.BuyTapped("tokens_pro")) { flow ->
+            assertEquals(3, flow.offers.size)
+            assertEquals(localized(R.string.app_plans_failed), flow.error)
+            assertNull(flow.buying)
+        }
+    }
+
+    @Test
+    fun aPlanThatWasThereFirstIsShownWhenThePurchaseIsHandedIn() {
+        verify.update { Reply.Json(409, """{"error":"pack_active"}""") }
+        val first = runBlocking {
+            val effects = detachedScope(coroutineContext)
+            val store = store(effects)
+            store.send(plans(PlansAction.Requested))
+            store.receiveCase<AppFeature.Action.Plans>()
+            onSheet.update { { status.update { plan("web") } } }
+            store.send(plans(PlansAction.BuyTapped("tokens_pro")))
+            store.receiveCase<AppFeature.Action.Plans>()
+            effects.skipInFlightEffects()
+            store.state.plans
+        }
+        assertEquals("web", first.current?.channel)
+        assertEquals(localized(R.string.app_plans_has_one), first.notice)
+        assertTrue(first.offers.isEmpty())
     }
 
     @Test

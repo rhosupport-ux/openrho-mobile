@@ -51,8 +51,8 @@ sealed interface StoreAnswer {
 
 /** The phone's own store. Nothing here opens a plan: only the cloud does, after asking Google itself. */
 class StorePlansClient(
-    /** The plans on sale, in our order; empty when the store can't be reached or sells none here. */
-    val offers: suspend () -> List<StoreOffer>,
+    /** The plans on sale, in our order; empty when the store sells none here, null when it didn't answer. */
+    val offers: suspend () -> List<StoreOffer>?,
     /** Our plans this store account has now, paid or still waiting; null when the store didn't answer, which is not "none". */
     val owned: suspend () -> List<StorePurchase>?,
     /** Opens the store's sheet for a product, tied to the account's token, and waits for its answer. */
@@ -83,7 +83,7 @@ internal class PlayPlans(private val application: Application) {
     }
 
     val client = StorePlansClient(
-        offers = { details().mapNotNull(::offer) },
+        offers = { details()?.mapNotNull(::offer) },
         owned = { owned() },
         buy = { product, token -> buying.withLock { buy(product, token) } },
     )
@@ -97,20 +97,24 @@ internal class PlayPlans(private val application: Application) {
                 done.complete(result.responseCode == BillingResponseCode.OK)
             }
             // The client reconnects by itself for the next call; a first connection that drops is no answer.
-            override fun onBillingServiceDisconnected() { done.complete(false) }
+            // Google Play gone while its sheet is open won't answer either: what is owned then decides (`buy`).
+            override fun onBillingServiceDisconnected() {
+                done.complete(false)
+                answer?.complete(StoreAnswer.Failed)
+            }
         })
         done.await()
     }
 
-    private suspend fun details(): List<ProductDetails> {
-        if (!connected()) return emptyList()
+    private suspend fun details(): List<ProductDetails>? {
+        if (!connected()) return null
         val ids = StoreOffer.PRODUCTS.values.toList()
         val asked = ids.map { QueryProductDetailsParams.Product.newBuilder().setProductId(it).setProductType(ProductType.SUBS).build() }
-        val done = CompletableDeferred<List<ProductDetails>>()
+        val done = CompletableDeferred<List<ProductDetails>?>()
         play.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder().setProductList(asked).build()) { result, found ->
-            done.complete(if (result.responseCode == BillingResponseCode.OK) found.productDetailsList else emptyList())
+            done.complete(if (result.responseCode == BillingResponseCode.OK) found.productDetailsList else null)
         }
-        return done.await().sortedBy { ids.indexOf(it.productId) }
+        return done.await()?.sortedBy { ids.indexOf(it.productId) }
     }
 
     /** The plain monthly plan: no trial or discount is ours, so an offer that has one is not picked by accident. */
@@ -129,23 +133,20 @@ internal class PlayPlans(private val application: Application) {
         return done.await()
     }
 
-    private fun ours(purchase: Purchase): StorePurchase? =
-        if (purchase.products.none { it in StoreOffer.PRODUCTS.values }) null
-        else StorePurchase(purchase.purchaseToken, isPending = purchase.purchaseState != Purchase.PurchaseState.PURCHASED)
-
     private suspend fun buy(productID: String, accountToken: String): StoreAnswer {
-        val product = details().firstOrNull { it.productId == productID } ?: return StoreAnswer.Failed
+        val product = details()?.firstOrNull { it.productId == productID } ?: return StoreAnswer.Failed
         val plan = monthly(product) ?: return StoreAnswer.Failed
-        val waiting = CompletableDeferred<StoreAnswer>().also { answer = it }
+        val waiting = CompletableDeferred<StoreAnswer>()
         val order = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(
                 listOf(BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(product).setOfferToken(plan.offerToken).build()),
             )
             .setObfuscatedAccountId(accountToken)
             .build()
-        val opened = withContext(Dispatchers.Main) { front?.get()?.takeIf { !it.isFinishing }?.let { play.launchBillingFlow(it, order) } }
-        if (opened == null || opened.responseCode != BillingResponseCode.OK) return owns(opened) ?: StoreAnswer.Failed
+        answer = waiting
         return try {
+            val opened = withContext(Dispatchers.Main) { front?.get()?.takeIf { !it.isFinishing }?.let { play.launchBillingFlow(it, order) } }
+            if (opened == null || opened.responseCode != BillingResponseCode.OK) return owns(opened) ?: StoreAnswer.Failed
             waiting.await().let { if (it == StoreAnswer.Failed) owned()?.firstOrNull()?.let(StoreAnswer::Bought) ?: it else it }
         } finally {
             answer = null
@@ -155,13 +156,19 @@ internal class PlayPlans(private val application: Application) {
     /** "You already have this": bought before, and the cloud may not have heard. */
     private suspend fun owns(result: BillingResult?): StoreAnswer? =
         if (result?.responseCode != BillingResponseCode.ITEM_ALREADY_OWNED) null else owned()?.firstOrNull()?.let(StoreAnswer::Bought)
+}
 
-    private fun answerTo(result: BillingResult, purchases: List<Purchase>?): StoreAnswer = when (result.responseCode) {
-        BillingResponseCode.OK -> purchases?.firstNotNullOfOrNull(::ours)?.let(StoreAnswer::Bought) ?: StoreAnswer.Failed
-        BillingResponseCode.USER_CANCELED -> StoreAnswer.Cancelled
-        else -> {
-            AppLog.app.info { "Google Play purchase didn't finish code=${result.responseCode}" }
-            StoreAnswer.Failed
-        }
+/** A purchase of one of our plans, or null for anything else. */
+internal fun ours(purchase: Purchase): StorePurchase? =
+    if (purchase.products.none { it in StoreOffer.PRODUCTS.values }) null
+    else StorePurchase(purchase.purchaseToken, isPending = purchase.purchaseState != Purchase.PurchaseState.PURCHASED)
+
+/** What Google's sheet said when it closed. */
+internal fun answerTo(result: BillingResult, purchases: List<Purchase>?): StoreAnswer = when (result.responseCode) {
+    BillingResponseCode.OK -> purchases?.firstNotNullOfOrNull(::ours)?.let(StoreAnswer::Bought) ?: StoreAnswer.Failed
+    BillingResponseCode.USER_CANCELED -> StoreAnswer.Cancelled
+    else -> {
+        AppLog.app.info { "Google Play purchase didn't finish code=${result.responseCode}" }
+        StoreAnswer.Failed
     }
 }
