@@ -133,7 +133,7 @@ nonisolated struct RhoOrbSim {
 
   mutating func step(_ dtSecs: Float, user: Float, agent: Float, phase next: RhoOrbPhase, reduceMotion rm: Bool, tuning: RhoOrbTuning) {
     let dt = dtSecs.isFinite ? rhoClamp(dtSecs, 0, 0.25) : 0
-    let (u, a) = (clean(user), clean(agent))
+    let (u, a) = (Self.clean(user), Self.clean(agent))
     if !initialized {
       phase = next
       for p in RhoOrbPhase.allCases { weights[p] = p == next ? 1 : 0 }

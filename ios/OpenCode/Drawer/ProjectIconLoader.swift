@@ -351,11 +351,19 @@ actor ProjectIconLoader: CoalescedLoaderActor {
     }
 #endif
     let contact = server.persistenceID
+    // An if, not a ternary, and the operation's type spelled out: Xcode 26.6 crashes type-checking an async
+    // closure inside `? :` ("failed to produce diagnostic").
+    let reachable: (@Sendable () async -> Void)?
+    if isServerRoute {
+      reachable = { @Sendable in await ServerContact.shared.next(from: contact) }
+    } else {
+      reachable = nil
+    }
     return try await NetworkRetry.run(
       idempotency: .idempotent,
       label: "GET project icon",
-      reachable: isServerRoute ? { @Sendable in await ServerContact.shared.next(from: contact) } : nil
-    ) { _ throws(OpenCodeClientError) in
+      reachable: reachable
+    ) { (_: Int) async throws(OpenCodeClientError) -> (Data, URLResponse) in
       do {
         // Both server and external icon fetches use LinkPreviewTransport.fetch,
         // which refuses HTTP redirects (so auth headers never follow a redirect)
