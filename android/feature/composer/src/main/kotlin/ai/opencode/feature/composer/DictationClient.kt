@@ -604,8 +604,9 @@ internal fun matchingLocale(supported: List<String>, current: Locale = Locale.ge
 
 /**
  * Whether to use the recognizer that stays on the phone: when it has the person's language, or there
- * is no other. Some phones offer one but won't list its languages ([languages] null; Unisoc T606,
- * Android 13) or list none, and it then fails every recording: their normal recognizer is used.
+ * is no other. Some phones offer one but won't list its languages ([languages] null; seen on a
+ * Unisoc T606, Android 13) or list none (Android 13's own virtual phone, where every recording then
+ * failed): their normal recognizer is used.
  */
 internal fun recognizesOnDevice(
     offered: Boolean,

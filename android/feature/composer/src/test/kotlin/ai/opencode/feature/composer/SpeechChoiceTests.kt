@@ -12,7 +12,7 @@ class SpeechChoiceTests {
     private fun onDevice(languages: List<String>?, offered: Boolean = true, normal: Boolean = true, current: Locale = Locale.US) =
         recognizesOnDevice(offered, languages, hasNormalRecognizer = normal, current = current)
 
-    /** A real Unisoc T606 phone on Android 13 offers on-device speech, won't list its languages, then has none. */
+    /** A real Unisoc T606 phone on Android 13 offers on-device speech and won't list its languages. */
     @Test fun aPhoneThatWontSayItsLanguagesUsesItsNormalRecognizer() = assertFalse(onDevice(languages = null))
 
     /** Android 13's own virtual phone answers with an empty list. */
