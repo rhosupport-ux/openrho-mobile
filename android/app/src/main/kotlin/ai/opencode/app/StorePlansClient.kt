@@ -53,8 +53,8 @@ sealed interface StoreAnswer {
 class StorePlansClient(
     /** The plans on sale, in our order; empty when the store can't be reached or sells none here. */
     val offers: suspend () -> List<StoreOffer>,
-    /** Our plans this store account has now, paid or still waiting. */
-    val owned: suspend () -> List<StorePurchase>,
+    /** Our plans this store account has now, paid or still waiting; null when the store didn't answer, which is not "none". */
+    val owned: suspend () -> List<StorePurchase>?,
     /** Opens the store's sheet for a product, tied to the account's token, and waits for its answer. */
     val buy: suspend (productID: String, accountToken: String) -> StoreAnswer,
 ) {
@@ -120,11 +120,11 @@ internal class PlayPlans(private val application: Application) {
         StoreOffer(product.productId, it.pricingPhases.pricingPhaseList.single().formattedPrice, product.description)
     }
 
-    private suspend fun owned(): List<StorePurchase> {
-        if (!connected()) return emptyList()
-        val done = CompletableDeferred<List<StorePurchase>>()
-        play.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(ProductType.SUBS).build()) { _, purchases ->
-            done.complete(purchases.mapNotNull(::ours))
+    private suspend fun owned(): List<StorePurchase>? {
+        if (!connected()) return null
+        val done = CompletableDeferred<List<StorePurchase>?>()
+        play.queryPurchasesAsync(QueryPurchasesParams.newBuilder().setProductType(ProductType.SUBS).build()) { result, purchases ->
+            done.complete(if (result.responseCode == BillingResponseCode.OK) purchases.mapNotNull(::ours) else null)
         }
         return done.await()
     }
@@ -146,7 +146,7 @@ internal class PlayPlans(private val application: Application) {
         val opened = withContext(Dispatchers.Main) { front?.get()?.takeIf { !it.isFinishing }?.let { play.launchBillingFlow(it, order) } }
         if (opened == null || opened.responseCode != BillingResponseCode.OK) return owns(opened) ?: StoreAnswer.Failed
         return try {
-            waiting.await().let { if (it == StoreAnswer.Failed) owned().firstOrNull()?.let(StoreAnswer::Bought) ?: it else it }
+            waiting.await().let { if (it == StoreAnswer.Failed) owned()?.firstOrNull()?.let(StoreAnswer::Bought) ?: it else it }
         } finally {
             answer = null
         }
@@ -154,7 +154,7 @@ internal class PlayPlans(private val application: Application) {
 
     /** "You already have this": bought before, and the cloud may not have heard. */
     private suspend fun owns(result: BillingResult?): StoreAnswer? =
-        if (result?.responseCode != BillingResponseCode.ITEM_ALREADY_OWNED) null else owned().firstOrNull()?.let(StoreAnswer::Bought)
+        if (result?.responseCode != BillingResponseCode.ITEM_ALREADY_OWNED) null else owned()?.firstOrNull()?.let(StoreAnswer::Bought)
 
     private fun answerTo(result: BillingResult, purchases: List<Purchase>?): StoreAnswer = when (result.responseCode) {
         BillingResponseCode.OK -> purchases?.firstNotNullOfOrNull(::ours)?.let(StoreAnswer::Bought) ?: StoreAnswer.Failed

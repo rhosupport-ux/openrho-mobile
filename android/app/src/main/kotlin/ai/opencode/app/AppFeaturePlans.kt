@@ -61,8 +61,8 @@ private class PlanDesk(private val account: RhobearAccount, private val cloud: R
     suspend fun look(): PlansFlow = answered {
         val plan = cloud.plan(account)
         if (plan.active) return@answered PlansFlow(current = plan)
-        val owned = store.owned()
-        owned.firstOrNull { !it.isPending }?.let { paid -> handIn(paid)?.let { return@answered it } }
+        val owned = store.owned() ?: return@answered PlansFlow(current = plan, error = localized(R.string.app_plans_failed))
+        for (paid in owned.filter { !it.isPending }) handIn(paid)?.let { return@answered it }
         if (owned.any { it.isPending }) return@answered PlansFlow(current = plan, notice = localized(R.string.app_plans_pending))
         PlansFlow(current = plan, offers = store.offers())
     }
@@ -88,7 +88,8 @@ private class PlanDesk(private val account: RhobearAccount, private val cloud: R
         PlansFlow(current = cloud.plan(account))
     } catch (error: RhobearAccountError) {
         when (error.code) {
-            "purchase_refunded", "purchase_not_active", "purchase_not_found" -> null
+            // "purchase_not_found" is not one of these: a payment of a moment ago can look like that, and must not be sold again.
+            "purchase_refunded", "purchase_not_active" -> null
             "purchase_pending" -> PlansFlow(current = RhobearPlan(), notice = localized(R.string.app_plans_pending))
             // Another plan was there first: Google gives this one's money back (store-plans.mjs), and the plan shows.
             "pack_active" -> PlansFlow(current = cloud.plan(account), notice = localized(R.string.app_plans_has_one))

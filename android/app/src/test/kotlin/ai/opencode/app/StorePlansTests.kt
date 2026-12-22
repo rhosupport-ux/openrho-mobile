@@ -48,7 +48,7 @@ class StorePlansTests {
         StoreOffer("ai.rhobear.openrho.pro", "$31.99"),
         StoreOffer("ai.rhobear.openrho.max", "$74.99"),
     )
-    private val owned = Locked<List<StorePurchase>>(emptyList())
+    private val owned = Locked<List<StorePurchase>?>(emptyList())
     private val sheet = Locked<StoreAnswer>(StoreAnswer.Bought(StorePurchase("token-1", isPending = false)))
     private val bought = Locked<List<Pair<String, String>>>(emptyList())
 
@@ -183,6 +183,41 @@ class StorePlansTests {
         check(act = PlansAction.BuyTapped("tokens_lite")) { flow ->
             assertEquals(localized(R.string.app_plans_paid_not_open), flow.error)
             assertTrue("never offered again while a paid one waits", flow.offers.isEmpty())
+        }
+    }
+
+    @Test
+    fun aPaidPlanTheStoreCannotFindYetIsNeverSoldAgain() {
+        verify.update { Reply.Json(404, """{"error":"purchase_not_found"}""") }
+        check { flow -> assertEquals(3, flow.offers.size) }
+        owned.update { listOf(StorePurchase("token-9", isPending = false)) }
+        check { flow ->
+            assertTrue(flow.offers.isEmpty())
+            assertEquals(localized(R.string.app_plans_paid_not_open), flow.error)
+        }
+        owned.update { emptyList() }
+        check(act = PlansAction.BuyTapped("tokens_pro")) { flow ->
+            assertTrue(flow.offers.isEmpty())
+            assertEquals(localized(R.string.app_plans_paid_not_open), flow.error)
+        }
+    }
+
+    @Test
+    fun aRefundedPlanDoesNotHideAPaidOne() {
+        verify.update { Reply.Json(409, """{"error":"purchase_refunded"}""") }
+        owned.update { listOf(StorePurchase("token-old", isPending = false), StorePurchase("token-new", isPending = false)) }
+        check { flow ->
+            assertEquals(listOf("token-old", "token-new"), calls("POST /v1/plans/store/verify").map { it.json()["purchaseToken"]?.jsonPrimitive?.content })
+            assertEquals(3, flow.offers.size)
+        }
+    }
+
+    @Test
+    fun aStoreThatDoesNotSayWhatIsOwnedSellsNothing() {
+        owned.update { null }
+        check { flow ->
+            assertTrue(flow.offers.isEmpty())
+            assertEquals(localized(R.string.app_plans_failed), flow.error)
         }
     }
 
