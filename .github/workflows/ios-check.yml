@@ -10,7 +10,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   check:
-    runs-on: macos-26-intel
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26-intel, macos-26, macos-15-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 240
     env:
       APP_STORE: "1"
@@ -28,7 +32,7 @@ jobs:
           xcodebuild -list -project ios/OpenCode.xcodeproj | tail -20
           for scheme in OpenCode OpenCodeApprovals; do
             xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme $scheme \
-              -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-$scheme.log 2>&1 \
+              -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-$scheme.log 2>&1 \
               || { grep -E 'error:' build-$scheme.log | sort -u | head -60; tail -30 build-$scheme.log; exit 1; }
           done
           grep -hE "warning:" build-*.log | grep -E "Account|WebSignIn|Resonance|ConnectionDoctor" | sort -u | head -20
@@ -71,6 +75,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: shots
+          name: shots-${{ matrix.mac }}
           path: shots
           retention-days: 7
