@@ -478,6 +478,7 @@ class SystemIntegrationTests {
             store.exhaustive = false
             store.send(opened(SystemAction.Destination.LastViewed, startsCall = true))
             store.receive(HomeFeature.Action.SessionTapped("ses_older"))
+            store.receive(HomeFeature.Action.SessionNavigationReady("ses_older"))
             assertEquals("ses_older", store.state.sessionDetail?.session?.id)
             assertNull(store.state.sessionDetail?.voice)
             assertNull("No Voice settings either", store.state.settings)
