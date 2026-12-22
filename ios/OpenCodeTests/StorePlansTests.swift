@@ -55,7 +55,7 @@ struct StorePlansTests {
   }
 
   private func store(
-    _ world: World, isOn: Bool = true, owned: [String] = [], answer: StoreAnswer = .bought("t1"), shown: PlanFeature.Shown = .init()
+    _ world: World, isOn: Bool = true, sells: Bool = true, owned: [String] = [], answer: StoreAnswer = .bought("t1"), shown: PlanFeature.Shown = .init()
   ) -> TestStoreOf<PlanFeature> {
     var state = PlanFeature.State()
     state.shown = shown
@@ -64,7 +64,7 @@ struct StorePlansTests {
     let store = TestStore(initialState: state) { PlanFeature() } withDependencies: {
       $0.rhobearAccount = world.cloud
       $0.storePlans = StorePlansClient(
-        isOn: isOn, offers: { offers }, owned: { owned },
+        isOn: isOn, offers: { sells ? offers : nil }, owned: { owned },
         buy: { product, token in
           world.bought.withLock { $0.append("\(product) \(token.uuidString)") }
           return answer
@@ -93,6 +93,14 @@ struct StorePlansTests {
     await store.receive(\.loaded)
     #expect(store.state.shown == onSale)
     #expect(store.state.shown.offers.map(\.name) == ["Lite", "Pro", "Max"])
+  }
+
+  @Test
+  func aStoreThatDoesNotAnswerSaysSo() async {
+    let store = store(World(), sells: false)
+    await store.send(.requested)
+    await store.receive(\.loaded)
+    #expect(store.state.shown.error == "Couldn’t reach the App Store. Try again.")
   }
 
   @Test
@@ -160,6 +168,7 @@ struct StorePlansTests {
   @Test
   func paidButNotOpenedIsNeverOfferedAgainNorForgotten() async {
     for (refusal, message) in [
+      ((404, #"{"error":"purchase_not_found"}"#), "You’ve paid, but we couldn’t open your plan yet. You won’t pay twice."),
       ((503, #"{"error":"store_unavailable"}"#), "You’ve paid, but we couldn’t open your plan yet. You won’t pay twice."),
       ((409, #"{"error":"purchase_other_account"}"#), "The plan on this Apple Account belongs to another RHOBEAR account. Sign in with that one to use it."),
     ] {
@@ -176,10 +185,10 @@ struct StorePlansTests {
   @Test
   func aRefundedPurchaseLeavesThePlansForSale() async {
     let world = World(verify: (409, #"{"error":"purchase_refunded"}"#))
-    let store = store(world, owned: ["t9"])
+    let store = store(world, owned: ["t8", "t9"])
     await store.send(.requested)
     await store.receive(\.loaded)
     #expect(store.state.shown == onSale)
-    #expect(world.finished.withLock { $0 } == ["t9"])
+    #expect(world.finished.withLock { $0 } == ["t8", "t9"])
   }
 }

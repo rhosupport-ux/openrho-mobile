@@ -339,7 +339,7 @@ private func deletionProblem(_ error: RhobearAccountError) -> String {
   case "apple_subscription_still_active":
     "You have a plan with the App Store. Cancel it there first, then delete your account."
   case "store_plan_still_renewing":
-    "Your plan still renews. Cancel it in your subscriptions first, then delete your account."
+    "Your plan still renews. Cancel it where you got it first, then delete your account."
   case "network", "unauthorized":
     accountProblem(error)
   default:

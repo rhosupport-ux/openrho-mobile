@@ -37,8 +37,8 @@ nonisolated enum StoreAnswer: Equatable, Sendable {
 nonisolated struct StorePlansClient: Sendable {
   /// Whether this build sells plans at all.
   var isOn: Bool
-  /// The plans on sale, in our order; empty when the store can't be reached or sells none here.
-  var offers: @Sendable () async -> [StoreOffer]
+  /// The plans on sale, in our order; empty when the store sells none here, nil when it didn't answer.
+  var offers: @Sendable () async -> [StoreOffer]?
   /// The transactions of our plans this Apple Account has now.
   var owned: @Sendable () async -> [String]
   /// Opens the store's sheet for a product, tied to the account's token, and waits for its answer.
@@ -59,7 +59,7 @@ nonisolated extension StorePlansClient: DependencyKey {
   static let liveValue = Self(
     isOn: isBuiltIn,
     offers: {
-      let found = (try? await Product.products(for: StoreOffer.products)) ?? []
+      guard let found = try? await Product.products(for: StoreOffer.products) else { return nil }
       return StoreOffer.products.compactMap { id in
         found.first { $0.id == id }.map { StoreOffer(id: id, price: $0.displayPrice, detail: $0.description) }
       }

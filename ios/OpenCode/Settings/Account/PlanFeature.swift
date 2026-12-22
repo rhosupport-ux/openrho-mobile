@@ -84,8 +84,11 @@ private nonisolated struct PlanDesk: Sendable {
     do throws(RhobearAccountError) {
       let plan = try await cloud.plan(account)
       if plan.active { return .init(current: plan) }
-      if let paid = await store.owned().first, let answer = await handIn(paid) { return answer }
-      return .init(current: plan, offers: await store.offers())
+      for paid in await store.owned() {
+        if let answer = await handIn(paid) { return answer }
+      }
+      guard let offers = await store.offers() else { return .init(current: plan, error: "Couldn’t reach the App Store. Try again.") }
+      return .init(current: plan, offers: offers)
     } catch {
       return .init(error: planProblem(error))
     }
@@ -130,11 +133,15 @@ private nonisolated struct PlanDesk: Sendable {
       return .init(current: try await cloud.plan(account))
     } catch {
       switch error.code {
-      case "purchase_refunded", "purchase_not_active", "purchase_not_found":
+      // "purchase_not_found" is not one of these: a payment of a moment ago can look like that, and must not be sold again.
+      case "purchase_refunded", "purchase_not_active":
         await store.finish(transaction)
         return nil
       case "purchase_pending":
         return .init(current: RhobearPlan.none, notice: pendingMessage)
+      // Another plan was there first (the cloud's own alert goes to us), and the plan shows.
+      case "pack_active":
+        return .init(current: try? await cloud.plan(account), notice: hasPlanMessage)
       case "purchase_other_account":
         return .init(
           current: RhobearPlan.none,
