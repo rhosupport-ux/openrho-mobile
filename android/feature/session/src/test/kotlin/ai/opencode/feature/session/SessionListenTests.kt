@@ -1,11 +1,15 @@
 // OpenRho origin: new test file for OpenRho's universal Listen (spec §13).
 package ai.opencode.feature.session
 
+import ai.opencode.feature.voice.SpeechSupport
+import ai.opencode.feature.voice.SpeechClient
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.HapticsRecorder
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
+import ai.opencode.feature.session.SessionTestSupport.increment
+import ai.opencode.feature.session.SessionTestSupport.settle
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.testServer
 import ai.opencode.feature.transcript.ReplyListenState
@@ -251,5 +255,25 @@ class SessionListenTests {
         assertEquals(1, listen.stops.value)
         oldStore.finish()
         newStore.finish()
+    }
+
+    /** The button shows only where the server says it can speak, and that is asked once per connection. */
+    @Test fun repliesOfferListenOnlyWhereTheServerCanSpeak() = sessionTest { h ->
+        for ((answer, offered) in listOf(SpeechSupport.supported to true, SpeechSupport.unsupported to false, SpeechSupport.unknown to false)) {
+            val harness = SessionTestSupport.Harness(this)
+            val asked = LockIsolated(0)
+            fun store() = harness.store(harness.makeState()) {
+                this[SpeechClient] = SpeechClient(support = { asked.increment(); answer }, synthesize = { _, _ -> error("unused") })
+            }.also { it.exhaustive = false }
+            for (screen in 1..2) {
+                val store = store()
+                assertEquals("Hidden until the server answers", false, store.state.offersListen)
+                store.send(Action.Task)
+                if (offered) store.receive(Action.ListenOffered) else settle()
+                assertEquals("$answer", offered, store.state.offersListen)
+            }
+            assertEquals("$answer: only no answer is asked again", if (answer == SpeechSupport.unknown) 2 else 1, asked.value)
+            harness.skipInFlightEffects()
+        }
     }
 }

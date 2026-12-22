@@ -115,6 +115,8 @@ class TranscriptRowContext(
     val imagePreviews: Boolean = true,
     /** Each reply's Listen glyph state (OpenRho, spec §13); absent reads as [ReplyListenState.Idle]. */
     val listenStates: Map<String, ReplyListenState> = emptyMap(),
+    /** The server can read replies aloud. */
+    val offersListen: Boolean = false,
 )
 
 val LocalTranscriptRowContext = staticCompositionLocalOf {

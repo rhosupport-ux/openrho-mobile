@@ -105,6 +105,7 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
         }
     }
 
+    Action.ListenOffered -> Reduced(state.copy(offersListen = true))
     is Action.ListenTapped -> {
         if (action.texts.isEmpty() || state.isDraft) {
             Reduced(state)

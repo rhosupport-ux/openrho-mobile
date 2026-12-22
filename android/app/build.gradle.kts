@@ -50,6 +50,10 @@ android {
     buildFeatures {
         buildConfig = true
     }
+    // The first Google Play version has no voice calls (LaunchFeatures), so their system entries go too.
+    if (providers.environmentVariable("OC_FIRST_PLAY_RELEASE").orNull == "true") {
+        sourceSets.getByName("release").manifest.srcFile("src/firstPlay/AndroidManifest.xml")
+    }
     androidResources {
         // Library (Material, AndroidX) translations are kept only for the app's own languages, so
         // their labels, e.g. a sheet's "Drag handle", never read in a language the app isn't in.

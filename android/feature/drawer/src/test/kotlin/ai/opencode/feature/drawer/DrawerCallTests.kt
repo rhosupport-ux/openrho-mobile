@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.testing.asFirstPlayRelease
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.TestClock
@@ -210,5 +211,16 @@ class DrawerCallTests {
         store.send(HomeFeature.Action.DrawerCallTapped)
         assertNull(store.state.sessionDetail?.voice)
         assertTrue(haptics.isEmpty())
+    }
+
+    /** Voice is set up here, so only the first Play version's switch can hide the call. */
+    @Test
+    fun theFirstPlayReleaseOffersNoCall() = runTest {
+        voiceSetUp(true)
+        assertTrue(context.read { home(lastViewed = "ses_older") }.let { context.read { it.drawerOffersCall } })
+        asFirstPlayRelease {
+            assertFalse(context.read { home(lastViewed = "ses_older").drawerOffersCall })
+            assertFalse(context.read { home(lastViewed = "ses_older").showing(newer).drawerOffersCall })
+        }
     }
 }

@@ -1,5 +1,6 @@
 package ai.opencode.feature.system.widgets.home
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.system.R
@@ -128,6 +129,7 @@ private fun IconButton(drawable: Int, description: String, onClick: Action, widt
 
 @Composable
 private fun MicButton() {
+    if (!LaunchFeatures.voiceCalls) return
     val call = OpenCodeControls.intent(LocalContext.current, OpenCodeControlKind.START_CALL, null)
     IconButton(CoreR.drawable.ms_mic, localized(R.string.system_start_call), actionStartActivity(call), width = 40.dp)
 }

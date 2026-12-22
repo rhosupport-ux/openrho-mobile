@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
@@ -318,6 +319,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     }
 
     private fun push(state: State, page: SettingsPage): Reduced<State, Action> {
+        if (!LaunchFeatures.voiceCalls && (page == SettingsPage.Voice || page is SettingsPage.VoiceProvider)) return Reduced(state)
         var next = state.copy(path = state.path + page)
         val server = state.server
         when (page) {

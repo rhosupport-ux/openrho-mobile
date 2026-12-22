@@ -1,5 +1,6 @@
 package ai.opencode.app
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
@@ -76,6 +77,7 @@ import androidx.compose.ui.unit.dp
  */
 @Composable
 internal fun onboardingAccountAction(store: StoreOf<AppFeature.State, AppFeature.Action>, onOpen: () -> Unit): ResonanceExtraAction? {
+    if (!LaunchFeatures.rhobearSignIn) return null
     val signedIn by store.observe { it.rhobearAccount.value != null }
     val methods by store.observe { it.account.methods }
     LaunchedEffect(signedIn) { if (!signedIn) store.send(AppFeature.Action.Account(AccountAction.OptionsRequested)) }
@@ -112,6 +114,7 @@ internal fun AccountSheet(store: StoreOf<AppFeature.State, AppFeature.Action>, o
  */
 @Composable
 internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Action>) {
+    if (!LaunchFeatures.rhobearSignIn) return
     val account by store.observe { it.rhobearAccount.value }
     val flow by store.observe { it.account }
     val signedIn = account != null

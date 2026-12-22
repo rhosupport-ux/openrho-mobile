@@ -549,6 +549,7 @@ object SessionTranscriptView {
             sessionLinks = state.sessionLinks,
             isDraft = state.isDraft,
             listenStates = state.listen.rowStates(),
+            offersListen = state.offersListen,
             // Steering messages land at the next step, so they sit in the transcript as dim
             // bubbles; queued ones wait in the pill.
             queuedInputs = if (queuedRows.isEmpty()) emptyList() else queuedRows.filter { !it.waitsInQueuedPill },
