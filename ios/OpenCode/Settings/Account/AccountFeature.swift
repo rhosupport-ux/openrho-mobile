@@ -82,166 +82,169 @@ struct AccountFeature {
 
   var body: some Reducer<State, Action> {
     Scope(state: \.plan, action: \.plan) { PlanFeature() }
-    Reduce { state, action in
-      switch action {
-      case .opened:
-        state.isPresented = true
-        state.error = nil
-        state.notice = nil
-        return refresh(&state)
+    Reduce(core)
+  }
 
-      case .dismissed:
-        state.isPresented = false
-        return .none
+  /// A method and not a closure: Swift then checks it statement by statement and names a mistake where it is.
+  private func core(into state: inout State, action: Action) -> Effect<Action> {
+    switch action {
+    case .opened:
+      state.isPresented = true
+      state.error = nil
+      state.notice = nil
+      return refresh(&state)
 
-      case .refreshed:
-        state.error = nil
-        return refresh(&state)
+    case .dismissed:
+      state.isPresented = false
+      return .none
 
-      case let .optionsLoaded(result):
-        state.isLoadingMethods = false
-        switch result {
-        case let .success(methods): state.methods = methods
-        case let .failure(error): state.error = accountProblem(error)
+    case .refreshed:
+      state.error = nil
+      return refresh(&state)
+
+    case let .optionsLoaded(result):
+      state.isLoadingMethods = false
+      switch result {
+      case let .success(methods): state.methods = methods
+      case let .failure(error): state.error = accountProblem(error)
+      }
+      return .none
+
+    case let .signInTapped(method, email):
+      guard !state.isWorking else { return .none }
+      haptics.play(.tap)
+      state.isWorking = true
+      state.error = nil
+      state.notice = nil
+      state.emailSentTo = nil
+      state.pending = nil
+      let client = client
+      return .run { send in
+        do throws(RhobearAccountError) {
+          await send(.signInStarted(email: email, .success(try await client.start(method, email: email))))
+        } catch {
+          await send(.signInStarted(email: email, .failure(error)))
         }
-        return .none
+      }
+      .cancellable(id: CancelID.signIn, cancelInFlight: true)
 
-      case let .signInTapped(method, email):
-        guard !state.isWorking else { return .none }
-        haptics.play(.tap)
-        state.isWorking = true
-        state.error = nil
-        state.notice = nil
-        state.emailSentTo = nil
-        state.pending = nil
-        let client = client
-        return .run { send in
-          do throws(RhobearAccountError) {
-            await send(.signInStarted(email: email, .success(try await client.start(method, email: email))))
-          } catch {
-            await send(.signInStarted(email: email, .failure(error)))
-          }
-        }
-        .cancellable(id: CancelID.signIn, cancelInFlight: true)
+    case let .signInStarted(_, .failure(error)):
+      state.isWorking = false
+      state.error = accountProblem(error)
+      return .none
 
-      case let .signInStarted(_, .failure(error)):
+    case let .signInStarted(email, .success(started)):
+      state.pending = PendingSignIn(handoff: started.handoff, secret: started.secret)
+      guard let url = started.url else {
         state.isWorking = false
-        state.error = accountProblem(error)
-        return .none
-
-      case let .signInStarted(email, .success(started)):
-        state.pending = PendingSignIn(handoff: started.handoff, secret: started.secret)
-        guard let url = started.url else {
-          state.isWorking = false
-          state.emailSentTo = email
-          return .none
-        }
-        let webSignIn = webSignIn
-        return .run { send in
-          await send(.browserClosed(handoff: started.handoff, await webSignIn.open(url)))
-        }
-        .cancellable(id: CancelID.signIn, cancelInFlight: true)
-
-      case let .browserClosed(handoff, outcome):
-        guard state.pending?.handoff == handoff else { return .none }
-        switch outcome {
-        case let .returned(url):
-          return returned(url, &state)
-        case .cancelled:
-          state.pending = nil
-          state.isWorking = false
-          return .none
-        case .failed:
-          state.pending = nil
-          state.isWorking = false
-          state.error = "Couldn’t open the sign-in page. Try again."
-          return .none
-        }
-
-      case let .linkOpened(url):
-        return returned(url, &state)
-
-      case let .signInFinished(handoff, result):
-        guard state.pending?.handoff == handoff else { return .none }
-        state.pending = nil
-        state.isWorking = false
-        switch result {
-        case let .failure(error):
-          state.error = accountProblem(error)
-          return .none
-        case let .success(account):
-          AppLog.app.info("Signed in to RHOBEAR with=\(account.signedInWith ?? "?", privacy: .public)")
-          haptics.play(.success)
-          state.emailSentTo = nil
-          state.error = nil
-          state.machines = nil
-          state.$account.withLock { $0 = account }
-          return refresh(&state)
-        }
-
-      case let .machinesLoaded(account, result):
-        // Signed out, or in as someone else, since: not this account's list.
-        guard state.account == account else { return .none }
-        state.isLoadingMachines = false
-        switch result {
-        case let .success(machines):
-          state.machines = machines
-          return .none
-        case let .failure(error):
-          state.error = accountProblem(error)
-          // Signed out from another device or expired: the saved signed-in servers can't connect either.
-          return error.isSignedOut ? signedOut(&state) : .none
-        }
-
-      case let .machineTapped(machine):
-        guard let account = state.account else { return .none }
-        haptics.play(.tap)
-        state.isPresented = false
-        return .send(.delegate(.connect(client.server(machine, account))))
-
-      case .signOutTapped:
-        guard let account = state.account else { return .none }
-        haptics.play(.tap)
-        state.error = nil
-        state.notice = nil
-        let client = client
-        // The phone forgets the session whether or not the cloud hears about it.
-        return .merge(signedOut(&state), .run { _ in try? await client.signOut(account) })
-
-      case .deleteConfirmed:
-        guard let account = state.account, !state.isDeleting else { return .none }
-        state.isDeleting = true
-        state.notice = nil
-        state.error = nil
-        let client = client
-        return .run { send in
-          do throws(RhobearAccountError) {
-            await send(.deleted(account, .success(try await client.delete(account))))
-          } catch {
-            await send(.deleted(account, .failure(error)))
-          }
-        }
-
-      case let .deleted(account, result):
-        // Signed out, or in as someone else, since: the answer isn't about the account on this phone now.
-        guard state.account == account else { return .none }
-        state.isDeleting = false
-        switch result {
-        case let .failure(error):
-          state.error = deletionProblem(error)
-          return error.isSignedOut ? signedOut(&state) : .none
-        case .success(false):
-          state.notice = "Your account isn’t deleted yet. We’re stopping your billing or your server first. Try again in a few minutes."
-          return .none
-        case .success(true):
-          AppLog.app.info("RHOBEAR account deleted")
-          state.notice = "Your RHOBEAR account is deleted."
-          return signedOut(&state)
-        }
-
-      case .plan, .delegate:
+        state.emailSentTo = email
         return .none
       }
+      let webSignIn = webSignIn
+      return .run { send in
+        await send(.browserClosed(handoff: started.handoff, await webSignIn.open(url)))
+      }
+      .cancellable(id: CancelID.signIn, cancelInFlight: true)
+
+    case let .browserClosed(handoff, outcome):
+      guard state.pending?.handoff == handoff else { return .none }
+      switch outcome {
+      case let .returned(url):
+        return returned(url, &state)
+      case .cancelled:
+        state.pending = nil
+        state.isWorking = false
+        return .none
+      case .failed:
+        state.pending = nil
+        state.isWorking = false
+        state.error = "Couldn’t open the sign-in page. Try again."
+        return .none
+      }
+
+    case let .linkOpened(url):
+      return returned(url, &state)
+
+    case let .signInFinished(handoff, result):
+      guard state.pending?.handoff == handoff else { return .none }
+      state.pending = nil
+      state.isWorking = false
+      switch result {
+      case let .failure(error):
+        state.error = accountProblem(error)
+        return .none
+      case let .success(account):
+        AppLog.app.info("Signed in to RHOBEAR with=\(account.signedInWith ?? "?", privacy: .public)")
+        haptics.play(.success)
+        state.emailSentTo = nil
+        state.error = nil
+        state.machines = nil
+        state.$account.withLock { $0 = account }
+        return refresh(&state)
+      }
+
+    case let .machinesLoaded(account, result):
+      // Signed out, or in as someone else, since: not this account's list.
+      guard state.account == account else { return .none }
+      state.isLoadingMachines = false
+      switch result {
+      case let .success(machines):
+        state.machines = machines
+        return .none
+      case let .failure(error):
+        state.error = accountProblem(error)
+        // Signed out from another device or expired: the saved signed-in servers can't connect either.
+        return error.isSignedOut ? signedOut(&state) : .none
+      }
+
+    case let .machineTapped(machine):
+      guard let account = state.account else { return .none }
+      haptics.play(.tap)
+      state.isPresented = false
+      return .send(.delegate(.connect(client.server(machine, account))))
+
+    case .signOutTapped:
+      guard let account = state.account else { return .none }
+      haptics.play(.tap)
+      state.error = nil
+      state.notice = nil
+      let client = client
+      // The phone forgets the session whether or not the cloud hears about it.
+      return .merge(signedOut(&state), .run { _ in try? await client.signOut(account) })
+
+    case .deleteConfirmed:
+      guard let account = state.account, !state.isDeleting else { return .none }
+      state.isDeleting = true
+      state.notice = nil
+      state.error = nil
+      let client = client
+      return .run { send in
+        do throws(RhobearAccountError) {
+          await send(.deleted(account, .success(try await client.delete(account))))
+        } catch {
+          await send(.deleted(account, .failure(error)))
+        }
+      }
+
+    case let .deleted(account, result):
+      // Signed out, or in as someone else, since: the answer isn't about the account on this phone now.
+      guard state.account == account else { return .none }
+      state.isDeleting = false
+      switch result {
+      case let .failure(error):
+        state.error = deletionProblem(error)
+        return error.isSignedOut ? signedOut(&state) : .none
+      case .success(false):
+        state.notice = "Your account isn’t deleted yet. We’re stopping your billing or your server first. Try again in a few minutes."
+        return .none
+      case .success(true):
+        AppLog.app.info("RHOBEAR account deleted")
+        state.notice = "Your RHOBEAR account is deleted."
+        return signedOut(&state)
+      }
+
+    case .plan, .delegate:
+      return .none
     }
   }
 
