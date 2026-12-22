@@ -1,99 +1,107 @@
 import XCTest
 
-/// The App Review notes, step by step, against the real review server, with the store pictures on the way.
+/// Temporary: what a stranger meets in the first five minutes on the iPhone, with and without a computer.
 @MainActor
 final class StoreWalkTests: XCTestCase {
   private let app = XCUIApplication()
   private let env = ProcessInfo.processInfo.environment
+  private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
   private func shot(_ name: String) {
     let folder = URL(fileURLWithPath: env["STORE_SHOTS"]!)
     try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(name).png"))
-    print("SHOT \(name)")
+    let words = (app.buttons.allElementsBoundByIndex + app.staticTexts.allElementsBoundByIndex).prefix(80).filter(\.exists).map(\.label).filter { !$0.isEmpty }
+    print("SHOT \(name) | \(words.map { String($0.prefix(60)) }.joined(separator: " · "))")
   }
 
-  private func answerAlerts() {
-    let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-    for label in ["Allow", "OK", "Not Now", "Don’t Allow"] where springboard.alerts.buttons[label].exists {
-      springboard.alerts.buttons[label].tap()
-    }
+  private func alertShot(_ name: String, answer: [String]) {
+    guard springboard.alerts.firstMatch.waitForExistence(timeout: 4) else { return }
+    print("ALERT \(springboard.alerts.firstMatch.label)")
+    shot(name)
+    for label in answer where springboard.alerts.buttons[label].exists { springboard.alerts.buttons[label].tap(); return }
   }
 
-  private func need(_ element: XCUIElement, _ what: String, _ seconds: TimeInterval = 120) throws {
-    let end = Date(timeIntervalSinceNow: seconds)
-    while Date() < end {
-      answerAlerts()
-      if element.waitForExistence(timeout: 2) { return }
-    }
-    shot("missing-\(what)")
-    print("MISSING \(what)\n\(app.debugDescription)")
-    throw NSError(domain: "store-walk", code: 1, userInfo: [NSLocalizedDescriptionKey: "no \(what)"])
+  @discardableResult
+  private func press(_ label: String, wait: TimeInterval = 15) -> Bool {
+    let query = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ AND (elementType == 9 OR elementType == 48 OR elementType == 75)", label)).firstMatch
+    guard query.waitForExistence(timeout: wait) else { print("NOT THERE \(label)"); return false }
+    query.tap()
+    sleep(3)
+    return true
   }
 
-  private func pair() throws {
-    try need(app.buttons["Add Server Manually"], "add-manually")
-    sleep(6)
-    shot("01-pair-with-your-server")
-
-    app.buttons["Add Server Manually"].tap()
-    let link = app.textFields["Pairing link"]
-    try need(link, "link-field")
-    link.tap()
-    link.typeText(env["STORE_SERVER"]!)
-    app.buttons["Connect"].firstMatch.tap()
-
-    let password = app.secureTextFields["Password"]
-    try need(password, "password-field")
-    password.tap()
-    password.typeText(env["STORE_PASSWORD"]! + "\n")
-  }
-
-  func testReviewNotes() throws {
+  func testStranger() throws {
     continueAfterFailure = true
     app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     app.launch()
-
-    // A second try starts paired: the keychain outlives an uninstall.
-    let add = app.buttons["Add Server Manually"], home = app.textViews.firstMatch
-    let end0 = Date(timeIntervalSinceNow: 180)
-    while !add.exists, !home.exists, Date() < end0 { answerAlerts(); sleep(1) }
-    if !home.exists { try pair() }
-
-    let sessions = app.buttons["Open sessions"]
-    // An iPad keeps the list open at the side, so it has no such button: the message box is home on both.
-    try need(app.textViews.firstMatch, "home", 180)
-    sleep(4)
-    answerAlerts()
-    print("WALK connected")
-    shot("02-new-session")
-
-    if sessions.exists, sessions.isHittable { sessions.tap() }
-    let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND label CONTAINS[c] %@", "drawer-session-row", env["STORE_SESSION"]!)).firstMatch
-    try need(row, "session-row")
+    let add = app.buttons["Add Server Manually"]
+    let end = Date(timeIntervalSinceNow: 180)
+    while !add.exists, Date() < end { sleep(1) }
+    sleep(6)
+    shot("01-first-screen")
+    if press("CLI") || press("Terminal", wait: 1) { shot("02-cli") }
+    if press("Scan Code") {
+      alertShot("03-camera-question", answer: ["Don’t Allow", "Don't Allow"])
+      sleep(2)
+      shot("04-scan")
+      for label in ["Cancel", "Close", "Back"] where app.buttons[label].exists { app.buttons[label].firstMatch.tap(); sleep(2); break }
+    }
+    if !add.waitForExistence(timeout: 5) { app.terminate(); app.launch(); _ = add.waitForExistence(timeout: 60); sleep(4) }
+    add.tap()
     sleep(2)
-    shot("03-sessions")
-    row.tap()
-    sleep(12)
-    shot("04-real-reply")
+    shot("05-add-server")
+    let link = app.textFields["Pairing link"]
+    if link.waitForExistence(timeout: 10) {
+      link.tap()
+      link.typeText("http://192.168.1.20:4096")
+      app.buttons["Connect"].firstMatch.tap()
+      alertShot("06-network-question", answer: ["Allow", "OK"])
+      sleep(25)
+      shot("07-no-computer-there")
+    }
+    app.terminate()
+    app.launch()
+    _ = add.waitForExistence(timeout: 90)
+    sleep(4)
+    shot("08-back-again")
 
-    if sessions.exists, sessions.isHittable { sessions.tap(); sleep(3) }
-    let new = app.buttons["New Session"].firstMatch
-    try need(new, "new-session")
-    new.tap()
-    sleep(3)
+    // With a computer: the review server.
+    add.tap()
+    if link.waitForExistence(timeout: 10) {
+      link.tap()
+      link.typeText(env["STORE_SERVER"]!)
+      app.buttons["Connect"].firstMatch.tap()
+      let password = app.secureTextFields["Password"]
+      if password.waitForExistence(timeout: 60) {
+        shot("09-password")
+        password.tap()
+        password.typeText(env["STORE_PASSWORD"]! + "\n")
+      }
+    }
     let composer = app.textViews.firstMatch
-    try need(composer, "composer")
-    composer.tap()
-    composer.typeText(env["STORE_MESSAGE"]!)
-    app.buttons["Send message"].firstMatch.tap()
-    sleep(4)
-    shot("05-working")
-    let stop = app.buttons["Stop"].firstMatch
-    let end = Date(timeIntervalSinceNow: 120)
-    while stop.exists, Date() < end { sleep(2) }
-    sleep(4)
-    XCTAssertFalse(stop.exists, "the reply never finished")
-    print("WALK replied")
-    shot("06-first-message")
+    XCTAssertTrue(composer.waitForExistence(timeout: 180), "never connected")
+    sleep(3)
+    alertShot("10-notification-question", answer: ["Don’t Allow", "Don't Allow"])
+    shot("11-home")
+    if press("Open sessions") { shot("12-sessions") }
+    if press("Settings") {
+      sleep(2)
+      shot("13-settings")
+      app.swipeUp()
+      sleep(1)
+      shot("14-settings-lower")
+      app.swipeDown()
+      sleep(1)
+      for name in ["Models", "Voice", "About"] {
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch
+        guard row.waitForExistence(timeout: 4), row.isHittable else { print("NOT THERE settings \(name)"); continue }
+        row.tap()
+        sleep(3)
+        shot("15-settings-\(name.lowercased())")
+        app.navigationBars.buttons.firstMatch.tap()
+        sleep(2)
+      }
+    }
+    print("WALK done")
   }
 }

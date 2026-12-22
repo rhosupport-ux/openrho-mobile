@@ -36,7 +36,7 @@ jobs:
       - name: Walk
         run: |
           rc=0
-          for want in "iPhone 17 Pro Max" "iPad Pro 13"; do
+          for want in "iPhone 17 Pro"; do
             sim=$(xcrun simctl list devices available -j | WANT="$want" python3 -c '
           import json, os, sys
           ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
@@ -49,11 +49,14 @@ jobs:
             # A first launch on an Intel Mac is slow enough to time the test out: open the app once, let it settle.
             app=$(find dd/Build/Products -maxdepth 2 -name "*.app" | grep -v Runner | head -1); id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist"); echo "$app $id"
             sleep 90; xcrun simctl install "$sim" "$app"; xcrun simctl launch "$sim" "$id" || true; sleep 60; xcrun simctl terminate "$sim" "$id" || true
+            # The opening, as a stranger sees it: a fresh install, filmed.
+            xcrun simctl uninstall "$sim" "$id"; xcrun simctl install "$sim" "$app"
+            xcrun simctl io "$sim" recordVideo --codec h264 --force "$dir/opening.mp4" & rec=$!; sleep 4; xcrun simctl launch "$sim" "$id" || true; sleep 20; kill -INT $rec; wait $rec || true; xcrun simctl terminate "$sim" "$id" || true
             [ "$want" = "iPad Pro 13" ] && export TEST_RUNNER_STORE_MESSAGE="Sort the hikes from shortest to longest" || export TEST_RUNNER_STORE_MESSAGE="Add a search box above the hike list"
-            for try in 1 2 3; do
+            for try in 1 2; do
             TEST_RUNNER_STORE_SHOTS="$dir" xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals \
               -destination "id=$sim" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:OpenCodeUITests/StoreWalkTests > walk.log 2>&1 && ok=1 || ok=0
-            grep -E "SHOT|WALK|error:|\*\* TEST" walk.log | sort -u | head -40
+            grep -E "SHOT|WALK|ALERT|NOT THERE|error:|\*\* TEST" walk.log | sort -u | head -40
             grep -A120 "^MISSING" walk.log | head -160
             [ $ok = 1 ] && break; xcrun simctl uninstall "$sim" "$id"; xcrun simctl install "$sim" "$app"; done; [ $ok = 1 ] || rc=1
             xcrun simctl shutdown "$sim" || true
