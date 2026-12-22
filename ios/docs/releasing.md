@@ -48,6 +48,13 @@ The short rules are in AGENTS.md. This is the detail.
   into the project). Never delete it or broadly upgrade dependencies to fix a resolution error.
 - Report the tag, the workflow run and the TestFlight build number.
 
+## Plans in the app
+
+`STORE_PLANS=1` in the environment when the project is generated builds an app that sells Lite, Pro and Max through the
+App Store (`StorePlansClient.isOn`). No workflow sets it, so releases don't sell. Turn it on only when Apple has confirmed
+the 15% rate, the three products (`ai.rhobear.openrho.lite`, `.pro`, `.max`, one subscription group) are ready in App
+Store Connect, and the cloud sells them (`RHOBEAR_STORE_PLANS=on`, rhobear-builds).
+
 ## App Store build
 
 The App Store variant is the same `dev` with `APP_STORE=1` in the environment when the
