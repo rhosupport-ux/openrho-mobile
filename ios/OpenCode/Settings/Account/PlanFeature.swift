@@ -129,8 +129,6 @@ private nonisolated struct PlanDesk: Sendable {
   private func handIn(_ transaction: String) async -> PlanFeature.Shown? {
     do throws(RhobearAccountError) {
       try await cloud.verifyPlanPurchase(account, transactionID: transaction)
-      await store.finish(transaction)
-      return .init(current: try await cloud.plan(account))
     } catch {
       switch error.code {
       // "purchase_not_found" is not one of these: a payment of a moment ago can look like that, and must not be sold again.
@@ -150,6 +148,12 @@ private nonisolated struct PlanDesk: Sendable {
       default:
         return .init(current: RhobearPlan.none, error: "You’ve paid, but we couldn’t open your plan yet. You won’t pay twice.")
       }
+    }
+    await store.finish(transaction)
+    do throws(RhobearAccountError) {
+      return .init(current: try await cloud.plan(account))
+    } catch {
+      return .init(error: planProblem(error))
     }
   }
 }
