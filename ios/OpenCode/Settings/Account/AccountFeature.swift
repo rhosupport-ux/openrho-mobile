@@ -1,6 +1,5 @@
 import ComposableArchitecture
 import Foundation
-import OSLog
 
 /// Signing in to RHOBEAR and "Your servers": the account's computers from
 /// `GET /v1/machines`, each reached through the cloud's relay with the session
@@ -66,6 +65,7 @@ struct AccountFeature {
     case delegate(Delegate)
   }
 
+  @CasePathable
   nonisolated enum Delegate: Equatable, Sendable {
     /// Connect to one of the account's computers.
     case connect(OpenCodeServer)
@@ -174,7 +174,7 @@ struct AccountFeature {
         state.error = accountProblem(error)
         return .none
       case let .success(account):
-        AppLog.app.info("Signed in to RHOBEAR with=\(account.signedInWith ?? "?", privacy: .public)")
+        AppLog.app.info("Signed in to RHOBEAR with=\(account.signedInWith ?? "?")")
         haptics.play(.success)
         state.emailSentTo = nil
         state.error = nil
