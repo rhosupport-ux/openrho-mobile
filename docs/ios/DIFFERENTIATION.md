@@ -23,7 +23,7 @@ open until they exist.
 
 ## Marks
 
-The wordmark is Berkeley Mono set as "Open" muted + "Rho" ink, rendered by
+The wordmark is OpenMono (open licence) set as "Open" muted + "Rho" ink, rendered by
 `ios/scripts/render-openrho-marks.py` — not a recolor of upstream's. Same-height
 comparisons (upstream asset from `origin/main`, OpenRho asset from the tree):
 

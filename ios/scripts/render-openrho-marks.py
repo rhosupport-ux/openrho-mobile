@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Renders OpenRho's brand marks from the RHOBEAR claw key art
-(`refs/rhobear-design/marks/claw-mask.png`) and the bundled Berkeley Mono:
+(`refs/rhobear-design/marks/claw-mask.png`) and OpenMono, our open mono
+face (the Android app bundles it with its licence text):
 
 - `AppIcon.icon/Assets/claw.png` — the claw tile (`rhobear-claw-key.png`,
   OpenRho's approved app icon) full bleed: the tile's glass fills the icon
@@ -11,8 +12,7 @@
   slot; the claw when no orb frame is given.
 - `OpenRhoAppMark.imageset` — light/dark claw PNGs (the unused OpenCode app
   mark's slot, renamed).
-- `OpenRhoWordmark.imageset` / `OpenRhoWordmarkSimple.imageset` — "OpenRho" in
-  Berkeley Mono, two-tone and single-tone, light and dark (renamed slots).
+- `OpenRhoWordmark.imageset` — "OpenRho" in OpenMono, two-tone, light and dark.
 
 Usage: python3 scripts/render-openrho-marks.py [path/to/rhobear-design/marks [rho1-frame.png]]
 """
@@ -27,7 +27,7 @@ IOS_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_ROOT = os.path.dirname(IOS_ROOT)
 ASSETS = os.path.join(IOS_ROOT, "OpenCode", "Assets.xcassets")
 ICON = os.path.join(IOS_ROOT, "AppIcon.icon", "Assets")
-FONT = os.path.join(IOS_ROOT, "OpenCode", "Fonts", "BerkeleyMonoVariable.ttf")
+FONT = os.path.join(REPO_ROOT, "android", "core", "src", "main", "res", "font", "openmono_regular.ttf")
 
 INK_LIGHT = (29, 29, 31)        # --rb-ink #1d1d1f
 INK_DARK = (245, 245, 247)      # night --rb-ink #f5f5f7
@@ -141,18 +141,10 @@ def render_wordmark(path, parts):
 
 
 def render_wordmarks():
-    render_wordmark(
-        os.path.join(ASSETS, "OpenRhoWordmark.imageset", "openrho-wordmark-light.png"),
-        [("Open", MUTED_LIGHT), ("Rho", INK_LIGHT)])
-    render_wordmark(
-        os.path.join(ASSETS, "OpenRhoWordmark.imageset", "openrho-wordmark-dark.png"),
-        [("Open", MUTED_DARK), ("Rho", INK_DARK)])
-    render_wordmark(
-        os.path.join(ASSETS, "OpenRhoWordmarkSimple.imageset", "openrho-wordmark-simple-light.png"),
-        [("OpenRho", INK_LIGHT)])
-    render_wordmark(
-        os.path.join(ASSETS, "OpenRhoWordmarkSimple.imageset", "openrho-wordmark-simple-dark.png"),
-        [("OpenRho", INK_DARK)])
+    for name, muted, ink in (("light", MUTED_LIGHT, INK_LIGHT), ("dark", MUTED_DARK, INK_DARK)):
+        render_wordmark(
+            os.path.join(ASSETS, "OpenRhoWordmark.imageset", f"openrho-wordmark-{name}.png"),
+            [("Open", muted), ("Rho", ink)])
 
 
 def write_appmark_contents():
@@ -174,13 +166,13 @@ def main():
     marks_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(REPO_ROOT, "..", "refs", "rhobear-design", "marks")
     if not os.path.isdir(marks_dir):
         raise SystemExit(f"marks not found: {marks_dir}")
-    for folder in ("OpenRhoAppMark.imageset", "OpenRhoWordmark.imageset", "OpenRhoWordmarkSimple.imageset"):
+    for folder in ("OpenRhoAppMark.imageset", "OpenRhoWordmark.imageset"):
         os.makedirs(os.path.join(ASSETS, folder), exist_ok=True)
     orb = Image.open(sys.argv[2]).convert("RGBA") if len(sys.argv) > 2 else None
     render_claws(marks_dir, orb)
     render_wordmarks()
     write_appmark_contents()
-    print("Rendered claw.png, LaunchMark x6, OpenRhoAppMark x2, wordmarks x4")
+    print("Rendered claw.png, LaunchMark x6, OpenRhoAppMark x2, wordmarks x2")
 
 
 if __name__ == "__main__":

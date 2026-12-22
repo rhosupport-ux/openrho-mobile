@@ -134,7 +134,7 @@ docs/voice.md; `HapticsAuditTests` pins it.
   (nearer it than to the top edge, give or take 2 pt). Look at every crop; equal numbers
   aren't proof. Nudge with Tunables, keep the 44 pt target. Check: `scripts/inset-audit.sh`
   (OpticalInsetLabTests, a release gate).
-- SF throughout (BerkeleyMono only for onboarding's brand marks). Dynamic Type, readable
+- SF throughout (its monospaced design for code and onboarding's brand marks); no bundled fonts. Dynamic Type, readable
   light/dark contrast, meaningful accessibility labels, selection cues beyond colour.
 - Respect Reduce Motion, Reduce Transparency, and Increase Contrast. Keep message and
   attachment identities stable; keep purely visual animation state in views.
