@@ -201,9 +201,9 @@ struct ThemePaletteTests {
     #expect(snapshot.bubbleCornerRadius == 18)
     #expect(MarkdownStyle(store: tuningStore).paragraphGap == 16)
 
-    $appTheme.withLock { $0 = .system }
+    $appTheme.withLock { $0 = .openrho }
     $colorScheme.withLock { $0 = .system }
-    ThemePalette.applyToWindows(theme: .system, colorScheme: .system)
+    ThemePalette.applyToWindows(theme: .openrho, colorScheme: .system)
   }
 
   @Test func legacyTranscriptRhythmStorageIsCleanedUp() {

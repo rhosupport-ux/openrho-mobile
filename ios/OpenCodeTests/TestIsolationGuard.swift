@@ -763,7 +763,7 @@ nonisolated enum TestIsolationGuard {
   ]
 
   private static func hasTrackedAppStorageKey(in defaults: UserDefaults) -> Bool {
-    if let v = defaults.string(forKey: "appearance-theme"), v != "system" { return true }
+    if let v = defaults.string(forKey: "appearance-theme"), v != "openrho" { return true }
     if let v = defaults.string(forKey: "appearance-color-scheme"), v != "system" { return true }
     if defaults.bool(forKey: "return-key-sends") { return true }
     if let v = defaults.string(forKey: "new-session-start"), v != "default-directory" { return true }

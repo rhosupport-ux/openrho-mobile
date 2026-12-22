@@ -47,7 +47,10 @@ jobs:
           import json, sys
           devices = [d for runtime, ds in json.load(sys.stdin)["devices"].items() if "iOS" in runtime for d in ds]
           print(next(d["udid"] for d in reversed(devices) if d["name"].startswith("iPhone")))')
+          # One test at a time: side by side, hundreds of main-actor tests starve each other on a runner and
+          # the ones with a 60 s limit time out.
           xcodebuild test -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" \
+            -parallel-testing-enabled NO \
             -resultBundlePath "$RUNNER_TEMP/unit.xcresult" CODE_SIGNING_ALLOWED=NO \
             | tee "$RUNNER_TEMP/test.log" | grep -E '^\*\*|error:|failed|Test run with' || true
           grep -q '\*\* TEST SUCCEEDED \*\*' "$RUNNER_TEMP/test.log" && exit 0

@@ -217,8 +217,8 @@ extension TestIsolationGuard {
       "Shared.appTheme",
       key: .appTheme,
       storageKind: .userDefaults,
-      expected: "system",
-      initial: .system,
+      expected: "openrho",
+      initial: .openrho,
       snapshot: \.rawValue
     ),
     sharedProbe(
