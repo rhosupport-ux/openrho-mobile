@@ -125,7 +125,7 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
   }
 
   /// RHOBEAR's own balance is empty (the desktop's `outOfCredit`): money, not a limit that resets.
-  private var isRhobearCreditOut: Bool { message.contains("Your RHOBEAR balance has run out") }
+  private var isRhobearCreditOut: Bool { type == "provider.quota" && message.localizedCaseInsensitiveContains("RHOBEAR balance") }
 
   private static func unwrapErrorMessage(_ raw: String) -> String {
     var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -182,7 +182,9 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
   /// The raw type and the provider's message, for Details and Copy.
   var details: String {
     let code = status.map { "\(type) · \($0)" } ?? type
-    return message.isEmpty ? code : "\(code)\n\(message)"
+    // The server's sentence goes on with the shop's address, which has no place in a store app.
+    let text = isRhobearCreditOut ? String(message.prefix(upTo: message.range(of: " Add credit")?.lowerBound ?? message.endIndex)) : message
+    return text.isEmpty ? code : "\(code)\n\(text)"
   }
 
   /// V2 classifies an overflowing prompt as an invalid request; its message
