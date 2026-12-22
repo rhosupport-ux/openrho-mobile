@@ -151,6 +151,8 @@ nonisolated struct RhobearAccountClient: Sendable {
     return components.url!
   }
 
+  private struct Refusal: Decodable { var error: String? }
+
   private func call<Answer: Decodable>(
     _ method: String, _ segments: [String], account: RhobearAccount? = nil, body: [String: any Sendable]? = nil
   ) async throws(RhobearAccountError) -> Answer {
@@ -170,7 +172,6 @@ nonisolated struct RhobearAccountClient: Sendable {
     }
     let status = (response as? HTTPURLResponse)?.statusCode ?? 0
     guard (200..<300).contains(status) else {
-      struct Refusal: Decodable { var error: String? }
       let refusal = try? JSONDecoder().decode(Refusal.self, from: data)
       throw RhobearAccountError(code: refusal?.error ?? "http_\(status)", status: status)
     }

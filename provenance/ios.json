@@ -377,6 +377,7 @@
         "ios/OpenCode/Settings/SettingsServers.swift",
         "ios/OpenCode/Settings/SettingsView.swift",
         "ios/OpenCode/System/AGENTS.md",
+        "ios/OpenCode/Transcript/RunError.swift",
         "ios/docs/drawer-and-settings.md"
       ],
       "original_files": [
