@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Við sendum innskráningartengil á %1$s. Opnaðu hann á þessum síma.</string>
     <string name="app_account_signed_in_as">Skráð inn sem %1$s</string>
     <string name="app_account_sign_out">Skrá út</string>
+    <string name="app_account_delete">Eyða reikningi</string>
+    <string name="app_account_deleting">Verið er að eyða reikningnum þínum…</string>
+    <string name="app_account_delete_title">Eyða RHOBEAR-reikningnum þínum?</string>
+    <string name="app_account_delete_message">Þetta eyðir öllum RHOBEAR-reikningnum þínum, ekki bara þessu forriti: vistuðum gögnum, API-lyklum og öllum netþjónum sem þú leigir af okkur, með öllu sem á þeim er. Ónotuð inneign tapast. Ekki er hægt að afturkalla þetta.</string>
+    <string name="app_account_delete_details">Hverju er eytt, hvað við verðum að geyma og hvernig þú færð afrit fyrst: %1$s</string>
+    <string name="app_account_delete_no_copy">Ég þarf ekki afrit af gögnunum mínum</string>
+    <string name="app_account_deleted">RHOBEAR-reikningnum þínum hefur verið eytt.</string>
+    <string name="app_account_delete_pending">Reikningnum þínum hefur ekki verið eytt enn. Við stöðvum fyrst greiðslurnar eða netþjóninn þinn. Reyndu aftur eftir nokkrar mínútur.</string>
+    <string name="app_account_delete_sign_in_again">Til að eyða reikningnum skaltu skrá þig út, skrá þig aftur inn og eyða honum innan 5 mínútna. Þannig vitum við að þetta ert þú.</string>
+    <string name="app_account_delete_apple_plan">Þú ert með áskrift í gegnum App Store. Segðu henni upp þar fyrst og eyddu svo reikningnum.</string>
+    <string name="app_account_delete_failed">Ekki tókst að eyða reikningnum þínum. Reyndu aftur eða skrifaðu til support@rhobear.ai.</string>
     <string name="app_account_no_servers">Engir netþjónar á reikningnum þínum ennþá. Opnaðu OpenRho-tölvuforritið á netþjóninum þínum og skráðu þig inn þar með sama reikningi.</string>
     <string name="app_account_server_online">Tengdur</string>
     <string name="app_account_server_offline">Ótengdur</string>

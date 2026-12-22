@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Abbiamo inviato un link di accesso a %1$s. Aprilo su questo telefono.</string>
     <string name="app_account_signed_in_as">Accesso effettuato come %1$s</string>
     <string name="app_account_sign_out">Esci</string>
+    <string name="app_account_delete">Elimina account</string>
+    <string name="app_account_deleting">Eliminazione del tuo account…</string>
+    <string name="app_account_delete_title">Eliminare il tuo account RHOBEAR?</string>
+    <string name="app_account_delete_message">Questa operazione elimina tutto il tuo account RHOBEAR, non solo questa app: i dati salvati, le chiavi API e ogni server che noleggi da noi, con tutto ciò che contiene. Il credito non utilizzato va perso. Non si può annullare.</string>
+    <string name="app_account_delete_details">Che cosa viene eliminato, che cosa dobbiamo conservare e come ottenere prima una copia: %1$s</string>
+    <string name="app_account_delete_no_copy">Non mi serve una copia dei miei dati</string>
+    <string name="app_account_deleted">Il tuo account RHOBEAR è stato eliminato.</string>
+    <string name="app_account_delete_pending">Il tuo account non è ancora stato eliminato. Stiamo prima interrompendo la fatturazione o il tuo server. Riprova tra qualche minuto.</string>
+    <string name="app_account_delete_sign_in_again">Per eliminare l’account, esci, accedi di nuovo ed eliminalo entro 5 minuti. Così ci assicuriamo che sia tu.</string>
+    <string name="app_account_delete_apple_plan">Hai un piano con l’App Store. Annullalo prima lì, poi elimina il tuo account.</string>
+    <string name="app_account_delete_failed">Impossibile eliminare il tuo account. Riprova o scrivi a support@rhobear.ai.</string>
     <string name="app_account_no_servers">Non ci sono ancora server sul tuo account. Apri OpenRho desktop sul tuo server e accedi lì con lo stesso account.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>

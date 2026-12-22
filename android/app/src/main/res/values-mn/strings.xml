@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">%1$s рүү нэвтрэх холбоос илгээлээ. Үүнийг энэ утсан дээр нээ.</string>
     <string name="app_account_signed_in_as">%1$s нэрээр нэвтэрсэн</string>
     <string name="app_account_sign_out">Гарах</string>
+    <string name="app_account_delete">Бүртгэл устгах</string>
+    <string name="app_account_deleting">Таны бүртгэлийг устгаж байна…</string>
+    <string name="app_account_delete_title">RHOBEAR бүртгэлээ устгах уу?</string>
+    <string name="app_account_delete_message">Энэ нь зөвхөн энэ аппыг биш, таны RHOBEAR бүртгэлийг бүхэлд нь устгана: хадгалсан өгөгдөл, API түлхүүрүүд болон биднээс түрээсэлсэн бүх серверийг доторх бүх зүйлтэй нь. Ашиглаагүй кредит алдагдана. Үүнийг буцаах боломжгүй.</string>
+    <string name="app_account_delete_details">Юу устах, бид юуг хадгалах ёстой, эхлээд хуулбарыг хэрхэн авах: %1$s</string>
+    <string name="app_account_delete_no_copy">Надад өгөгдлийнхөө хуулбар хэрэггүй</string>
+    <string name="app_account_deleted">Таны RHOBEAR бүртгэл устсан.</string>
+    <string name="app_account_delete_pending">Таны бүртгэл хараахан устаагүй байна. Бид эхлээд төлбөр эсвэл серверийг тань зогсоож байна. Хэдэн минутын дараа дахин оролдоно уу.</string>
+    <string name="app_account_delete_sign_in_again">Бүртгэлээ устгахын тулд гараад, дахин нэвтэрч, 5 минутын дотор устгана уу. Энэ нь та мөн эсэхийг баталгаажуулна.</string>
+    <string name="app_account_delete_apple_plan">Танд App Store-оор авсан багц байна. Эхлээд тэндээс цуцалж, дараа нь бүртгэлээ устгана уу.</string>
+    <string name="app_account_delete_failed">Таны бүртгэлийг устгаж чадсангүй. Дахин оролдох эсвэл support@rhobear.ai хаягаар бичнэ үү.</string>
     <string name="app_account_no_servers">Таны бүртгэлд одоогоор сервер алга. Сервер дээрээ OpenRho десктопыг нээж, ижил бүртгэлээрээ нэвтэрч орно уу.</string>
     <string name="app_account_server_online">Онлайн</string>
     <string name="app_account_server_offline">Офлайн</string>

@@ -27,6 +27,9 @@ data class AccountFlow(
     /** Null until the first list arrives. */
     val machines: List<RhobearMachine>? = null,
     val isLoadingMachines: Boolean = false,
+    val isDeleting: Boolean = false,
+    /** How a deletion went, when that isn't an error. */
+    val notice: String? = null,
     val error: String? = null,
 ) {
     data class PendingSignIn(val handoff: String, val secret: String, val method: String) {
@@ -49,6 +52,9 @@ sealed interface AccountAction {
     data class MachinesLoaded(val result: Result<List<RhobearMachine>>) : AccountAction
     data class MachineTapped(val machine: RhobearMachine) : AccountAction
     data object SignOutTapped : AccountAction
+    /** The person confirmed deleting the account and wants no copy of their data. */
+    data object DeleteConfirmed : AccountAction
+    data class Deleted(val result: Result<Boolean>) : AccountAction
     data object ErrorDismissed : AccountAction
 }
 
@@ -66,7 +72,7 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             if (flow.isWorking) return Reduced(state)
             val client = dependency(RhobearAccountClient)
             Reduced(
-                with(flow.copy(isWorking = true, error = null, emailSentTo = null)),
+                with(flow.copy(isWorking = true, error = null, notice = null, emailSentTo = null)),
                 Effect.run { send ->
                     val result = runCatching { client.start(action.method, action.email) }
                     send(AppFeature.Action.Account(AccountAction.SignInStarted(action.method, action.email, result)))
@@ -152,6 +158,24 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             // The phone forgets the session whether or not the cloud hears about it.
             Reduced(local.state, Effect.merge(local.effect, Effect.run<AppFeature.Action> { runCatching { client.signOut(account) } }))
         }
+        AccountAction.DeleteConfirmed -> {
+            val account = state.rhobearAccount.value ?: return Reduced(state)
+            if (flow.isDeleting) return Reduced(state)
+            val client = dependency(RhobearAccountClient)
+            Reduced(
+                with(flow.copy(isDeleting = true, notice = null, error = null)),
+                Effect.run { send -> send(AppFeature.Action.Account(AccountAction.Deleted(runCatching { client.delete(account) }))) },
+            )
+        }
+        is AccountAction.Deleted -> {
+            val erased = action.result.getOrElse { error ->
+                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error)))
+                return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(failed) else Reduced(failed)
+            }
+            if (!erased) return Reduced(with(flow.copy(isDeleting = false, notice = localized(R.string.app_account_delete_pending))))
+            AppLog.app.info { "RHOBEAR account deleted" }
+            signedOutHere(with(flow.copy(isDeleting = false, notice = localized(R.string.app_account_deleted))))
+        }
         AccountAction.ErrorDismissed -> Reduced(with(flow.copy(error = null)))
     }
 }
@@ -177,6 +201,14 @@ private fun accountProblem(error: Throwable): String {
         account.code == "sign_in_expired" -> localized(R.string.app_account_expired)
         else -> localized(R.string.app_account_failed, account.code)
     }
+}
+
+/** The refusals of `DELETE /v1/account` a person can act on (rhobear-builds cloud/src/account/delete.mjs). */
+private fun deletionProblem(error: Throwable): String = when ((error as? RhobearAccountError)?.code) {
+    "account_deletion_needs_a_sign_in_within_5_minutes" -> localized(R.string.app_account_delete_sign_in_again)
+    "apple_subscription_still_active" -> localized(R.string.app_account_delete_apple_plan)
+    null, "network", "unauthorized" -> accountProblem(error)
+    else -> localized(R.string.app_account_delete_failed)
 }
 
 /** The reasons the cloud's return link can carry (`land(handoff, {error})` in rhobear-app.mjs). */

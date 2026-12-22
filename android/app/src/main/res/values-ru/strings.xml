@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Мы отправили ссылку для входа на адрес %1$s. Откройте её на этом телефоне.</string>
     <string name="app_account_signed_in_as">Вы вошли как %1$s</string>
     <string name="app_account_sign_out">Выйти</string>
+    <string name="app_account_delete">Удалить аккаунт</string>
+    <string name="app_account_deleting">Удаляем ваш аккаунт…</string>
+    <string name="app_account_delete_title">Удалить ваш аккаунт RHOBEAR?</string>
+    <string name="app_account_delete_message">Будет удалён весь ваш аккаунт RHOBEAR, а не только это приложение: сохранённые данные, ключи API и любой сервер, который вы у нас арендуете, со всем содержимым. Неиспользованный баланс пропадёт. Отменить это нельзя.</string>
+    <string name="app_account_delete_details">Что удаляется, что мы обязаны хранить и как сначала получить копию: %1$s</string>
+    <string name="app_account_delete_no_copy">Мне не нужна копия моих данных</string>
+    <string name="app_account_deleted">Ваш аккаунт RHOBEAR удалён.</string>
+    <string name="app_account_delete_pending">Ваш аккаунт ещё не удалён. Сначала мы останавливаем ваши платежи или сервер. Попробуйте снова через несколько минут.</string>
+    <string name="app_account_delete_sign_in_again">Чтобы удалить аккаунт, выйдите, войдите снова и удалите его в течение 5 минут. Так мы убедимся, что это вы.</string>
+    <string name="app_account_delete_apple_plan">У вас есть подписка в App Store. Сначала отмените её там, затем удалите аккаунт.</string>
+    <string name="app_account_delete_failed">Не удалось удалить аккаунт. Попробуйте снова или напишите на support@rhobear.ai.</string>
     <string name="app_account_no_servers">На вашем аккаунте пока нет серверов. Откройте десктоп-версию OpenRho на сервере и войдите там с тем же аккаунтом.</string>
     <string name="app_account_server_online">В сети</string>
     <string name="app_account_server_offline">Не в сети</string>

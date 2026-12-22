@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">ส่งลิงก์ลงชื่อเข้าใช้ไปยัง %1$s แล้ว เปิดบนมือถือเครื่องนี้</string>
     <string name="app_account_signed_in_as">ลงชื่อเข้าใช้เป็น %1$s</string>
     <string name="app_account_sign_out">ลงชื่อออก</string>
+    <string name="app_account_delete">ลบบัญชี</string>
+    <string name="app_account_deleting">กำลังลบบัญชีของคุณ…</string>
+    <string name="app_account_delete_title">ลบบัญชี RHOBEAR ของคุณไหม</string>
+    <string name="app_account_delete_message">การดำเนินการนี้จะลบบัญชี RHOBEAR ทั้งหมดของคุณ ไม่ใช่แค่แอปนี้ ได้แก่ ข้อมูลที่บันทึกไว้ คีย์ API และเซิร์ฟเวอร์ทุกเครื่องที่คุณเช่าจากเรา พร้อมทุกอย่างที่อยู่ในนั้น เครดิตที่ยังไม่ได้ใช้จะหายไป และไม่สามารถเลิกทำได้</string>
+    <string name="app_account_delete_details">สิ่งที่จะถูกลบ สิ่งที่เราต้องเก็บไว้ และวิธีขอสำเนาก่อน: %1$s</string>
+    <string name="app_account_delete_no_copy">ฉันไม่ต้องการสำเนาข้อมูลของฉัน</string>
+    <string name="app_account_deleted">ลบบัญชี RHOBEAR ของคุณแล้ว</string>
+    <string name="app_account_delete_pending">บัญชีของคุณยังไม่ถูกลบ เรากำลังหยุดการเรียกเก็บเงินหรือเซิร์ฟเวอร์ของคุณก่อน ลองอีกครั้งในอีกไม่กี่นาที</string>
+    <string name="app_account_delete_sign_in_again">หากต้องการลบบัญชี ให้ลงชื่อออก ลงชื่อเข้าใช้อีกครั้ง แล้วลบภายใน 5 นาที เพื่อให้แน่ใจว่าเป็นคุณจริงๆ</string>
+    <string name="app_account_delete_apple_plan">คุณมีแพ็กเกจกับ App Store ยกเลิกที่นั่นก่อน แล้วจึงลบบัญชี</string>
+    <string name="app_account_delete_failed">ลบบัญชีของคุณไม่ได้ ลองอีกครั้ง หรือเขียนถึง support@rhobear.ai</string>
     <string name="app_account_no_servers">ยังไม่มีเซิร์ฟเวอร์ในบัญชีของคุณ เปิด OpenRho เดสก์ท็อปบนเซิร์ฟเวอร์ของคุณแล้วลงชื่อเข้าใช้ด้วยบัญชีเดียวกัน</string>
     <string name="app_account_server_online">ออนไลน์</string>
     <string name="app_account_server_offline">ออฟไลน์</string>

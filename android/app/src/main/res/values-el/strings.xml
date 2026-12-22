@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Στείλαμε σύνδεσμο σύνδεσης στο %1$s. Ανοίξτε τον σε αυτό το κινητό.</string>
     <string name="app_account_signed_in_as">Συνδεδεμένοι ως %1$s</string>
     <string name="app_account_sign_out">Αποσύνδεση</string>
+    <string name="app_account_delete">Διαγραφή λογαριασμού</string>
+    <string name="app_account_deleting">Ο λογαριασμός σας διαγράφεται…</string>
+    <string name="app_account_delete_title">Διαγραφή του λογαριασμού σας RHOBEAR;</string>
+    <string name="app_account_delete_message">Διαγράφεται ολόκληρος ο λογαριασμός σας RHOBEAR, όχι μόνο αυτή η εφαρμογή: τα αποθηκευμένα δεδομένα σας, τα κλειδιά API σας και κάθε διακομιστής που νοικιάζετε από εμάς, με όλα όσα περιέχει. Το αχρησιμοποίητο υπόλοιπο χάνεται. Δεν μπορεί να αναιρεθεί.</string>
+    <string name="app_account_delete_details">Τι διαγράφεται, τι πρέπει να κρατήσουμε και πώς θα πάρετε πρώτα ένα αντίγραφο: %1$s</string>
+    <string name="app_account_delete_no_copy">Δεν χρειάζομαι αντίγραφο των δεδομένων μου</string>
+    <string name="app_account_deleted">Ο λογαριασμός σας RHOBEAR διαγράφηκε.</string>
+    <string name="app_account_delete_pending">Ο λογαριασμός σας δεν έχει διαγραφεί ακόμα. Σταματάμε πρώτα τις χρεώσεις ή τον διακομιστή σας. Δοκιμάστε ξανά σε λίγα λεπτά.</string>
+    <string name="app_account_delete_sign_in_again">Για να διαγράψετε τον λογαριασμό σας, αποσυνδεθείτε, συνδεθείτε ξανά και διαγράψτε τον μέσα σε 5 λεπτά. Έτσι βεβαιωνόμαστε ότι είστε εσείς.</string>
+    <string name="app_account_delete_apple_plan">Έχετε συνδρομή μέσω του App Store. Ακυρώστε τη πρώτα εκεί και μετά διαγράψτε τον λογαριασμό σας.</string>
+    <string name="app_account_delete_failed">Δεν ήταν δυνατή η διαγραφή του λογαριασμού σας. Δοκιμάστε ξανά ή γράψτε στο support@rhobear.ai.</string>
     <string name="app_account_no_servers">Δεν υπάρχουν ακόμη διακομιστές στον λογαριασμό σας. Ανοίξτε το OpenRho για υπολογιστή στον διακομιστή σας και συνδεθείτε εκεί με τον ίδιο λογαριασμό.</string>
     <string name="app_account_server_online">Σε σύνδεση</string>
     <string name="app_account_server_offline">Εκτός σύνδεσης</string>

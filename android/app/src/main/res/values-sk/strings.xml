@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Prihlasovací odkaz sme poslali na adresu %1$s. Otvorte ho na tomto telefóne.</string>
     <string name="app_account_signed_in_as">Prihlásený ako %1$s</string>
     <string name="app_account_sign_out">Odhlásiť sa</string>
+    <string name="app_account_delete">Odstrániť účet</string>
+    <string name="app_account_deleting">Odstraňujeme váš účet…</string>
+    <string name="app_account_delete_title">Odstrániť váš účet RHOBEAR?</string>
+    <string name="app_account_delete_message">Odstráni sa celý váš účet RHOBEAR, nielen táto aplikácia: uložené údaje, kľúče API a každý server, ktorý si od nás prenajímate, so všetkým, čo na ňom je. Nevyužitý kredit prepadne. Nedá sa to vrátiť späť.</string>
+    <string name="app_account_delete_details">Čo sa odstráni, čo si musíme ponechať a ako najprv získať kópiu: %1$s</string>
+    <string name="app_account_delete_no_copy">Kópiu svojich údajov nepotrebujem</string>
+    <string name="app_account_deleted">Váš účet RHOBEAR je odstránený.</string>
+    <string name="app_account_delete_pending">Váš účet ešte nie je odstránený. Najprv zastavujeme platby alebo váš server. Skúste to znova o pár minút.</string>
+    <string name="app_account_delete_sign_in_again">Ak chcete účet odstrániť, odhláste sa, znova sa prihláste a do 5 minút ho odstráňte. Overíme si tak, že ste to vy.</string>
+    <string name="app_account_delete_apple_plan">Máte predplatné cez App Store. Najprv ho zrušte tam a potom odstráňte účet.</string>
+    <string name="app_account_delete_failed">Účet sa nepodarilo odstrániť. Skúste to znova alebo napíšte na support@rhobear.ai.</string>
     <string name="app_account_no_servers">Na svojom účte zatiaľ nemáte žiadne servery. Otvorte OpenRho desktop na svojom serveri a prihláste sa tam s rovnakým účtom.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>

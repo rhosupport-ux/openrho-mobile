@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Nosūtījām pierakstīšanās saiti uz %1$s. Atver to šajā tālrunī.</string>
     <string name="app_account_signed_in_as">Pierakstījies kā %1$s</string>
     <string name="app_account_sign_out">Izrakstīties</string>
+    <string name="app_account_delete">Dzēst kontu</string>
+    <string name="app_account_deleting">Notiek tava konta dzēšana…</string>
+    <string name="app_account_delete_title">Vai dzēst tavu RHOBEAR kontu?</string>
+    <string name="app_account_delete_message">Tiks dzēsts viss tavs RHOBEAR konts, ne tikai šī lietotne: saglabātie dati, API atslēgas un ikviens no mums nomātais serveris ar visu, kas tajā ir. Neizmantotais kredīts tiks zaudēts. To nevar atsaukt.</string>
+    <string name="app_account_delete_details">Kas tiek dzēsts, kas mums jāpatur un kā vispirms iegūt kopiju: %1$s</string>
+    <string name="app_account_delete_no_copy">Man nav vajadzīga manu datu kopija</string>
+    <string name="app_account_deleted">Tavs RHOBEAR konts ir dzēsts.</string>
+    <string name="app_account_delete_pending">Tavs konts vēl nav dzēsts. Vispirms apturam tavus maksājumus vai serveri. Mēģini vēlreiz pēc dažām minūtēm.</string>
+    <string name="app_account_delete_sign_in_again">Lai dzēstu kontu, izraksties, pieraksties vēlreiz un izdzēs to 5 minūšu laikā. Tā mēs pārliecināmies, ka tas esi tu.</string>
+    <string name="app_account_delete_apple_plan">Tev ir abonements App Store. Vispirms atcel to tur un pēc tam dzēs kontu.</string>
+    <string name="app_account_delete_failed">Kontu neizdevās dzēst. Mēģini vēlreiz vai raksti uz support@rhobear.ai.</string>
     <string name="app_account_no_servers">Tavā kontā vēl nav serveru. Atver OpenRho datora lietotni savā serverī un pieraksties tur ar to pašu kontu.</string>
     <string name="app_account_server_online">Tiešsaistē</string>
     <string name="app_account_server_offline">Bezsaistē</string>

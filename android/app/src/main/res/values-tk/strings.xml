@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">%1$s salgysyna giriş baglanyşygyny iberdik. Ony şu telefonda açyň.</string>
     <string name="app_account_signed_in_as">%1$s hödürligi bilen girdiňiz</string>
     <string name="app_account_sign_out">Hasapdan çyk</string>
+    <string name="app_account_delete">Hasaby poz</string>
+    <string name="app_account_deleting">Hasabyňyz pozulýar…</string>
+    <string name="app_account_delete_title">RHOBEAR hasabyňyz pozulsynmy?</string>
+    <string name="app_account_delete_message">Bu diňe şu programmany däl, tutuş RHOBEAR hasabyňyzy pozýar: saklanan maglumatlaryňyzy, API açarlaryňyzy we bizden kireýine alan islendik serweriňizi içindäki ähli zat bilen. Ulanylmadyk kredit ýitýär. Muny yzyna gaýtaryp bolmaýar.</string>
+    <string name="app_account_delete_details">Näme pozulýar, biz nämäni saklamaly we ilki nusgany nädip almaly: %1$s</string>
+    <string name="app_account_delete_no_copy">Maňa maglumatlarymyň nusgasy gerek däl</string>
+    <string name="app_account_deleted">RHOBEAR hasabyňyz pozuldy.</string>
+    <string name="app_account_delete_pending">Hasabyňyz entek pozulmady. Ilki tölegiňizi ýa-da serweriňizi saklaýarys. Birnäçe minutdan täzeden synanyşyň.</string>
+    <string name="app_account_delete_sign_in_again">Hasabyňyzy pozmak üçin ondan çykyň, täzeden giriň we 5 minudyň içinde pozuň. Bu siziňdigiňize göz ýetirmek üçin.</string>
+    <string name="app_account_delete_apple_plan">Siziň App Store-da meýilnamaňyz bar. Ilki ony şol ýerde ýatyryň, soň hasabyňyzy pozuň.</string>
+    <string name="app_account_delete_failed">Hasabyňyzy pozup bolmady. Täzeden synanyşyň ýa-da support@rhobear.ai salgysyna ýazyň.</string>
     <string name="app_account_no_servers">Hasabyňyzda entek serwer ýok. Serweriňizde OpenRho desktop-y açyň we şol ýerde şol bir hasap bilen giriň.</string>
     <string name="app_account_server_online">Onlaýn</string>
     <string name="app_account_server_offline">Oflaýn</string>

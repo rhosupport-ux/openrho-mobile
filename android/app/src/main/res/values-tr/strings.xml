@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Oturum açma bağlantısını %1$s adresine gönderdik. Bu telefonda açın.</string>
     <string name="app_account_signed_in_as">%1$s olarak oturum açıldı</string>
     <string name="app_account_sign_out">Oturumu kapat</string>
+    <string name="app_account_delete">Hesabı sil</string>
+    <string name="app_account_deleting">Hesabınız siliniyor…</string>
+    <string name="app_account_delete_title">RHOBEAR hesabınız silinsin mi?</string>
+    <string name="app_account_delete_message">Bu işlem yalnızca bu uygulamayı değil, RHOBEAR hesabınızın tamamını siler: kayıtlı verileriniz, API anahtarlarınız ve bizden kiraladığınız tüm sunucular, içindeki her şeyle birlikte. Kullanılmayan kredi kaybolur. Bu geri alınamaz.</string>
+    <string name="app_account_delete_details">Nelerin silindiği, neleri saklamamız gerektiği ve önce nasıl kopya alınacağı: %1$s</string>
+    <string name="app_account_delete_no_copy">Verilerimin bir kopyasına ihtiyacım yok</string>
+    <string name="app_account_deleted">RHOBEAR hesabınız silindi.</string>
+    <string name="app_account_delete_pending">Hesabınız henüz silinmedi. Önce faturalandırmanızı veya sunucunuzu durduruyoruz. Birkaç dakika sonra tekrar deneyin.</string>
+    <string name="app_account_delete_sign_in_again">Hesabınızı silmek için oturumu kapatın, yeniden oturum açın ve 5 dakika içinde silin. Bu, siz olduğunuzdan emin olmamızı sağlar.</string>
+    <string name="app_account_delete_apple_plan">App Store üzerinden bir planınız var. Önce oradan iptal edin, sonra hesabınızı silin.</string>
+    <string name="app_account_delete_failed">Hesabınız silinemedi. Tekrar deneyin veya support@rhobear.ai adresine yazın.</string>
     <string name="app_account_no_servers">Hesabınızda henüz sunucu yok. Sunucunuzda OpenRho masaüstünü açın ve orada aynı hesapla oturum açın.</string>
     <string name="app_account_server_online">Çevrimiçi</string>
     <string name="app_account_server_offline">Çevrimdışı</string>

@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">%1$s मा साइन इन लिङ्क पठाइयो। यो फोनमा त्यो खोल्नुहोस्।</string>
     <string name="app_account_signed_in_as">%1$s को रूपमा साइन इन गरिएको</string>
     <string name="app_account_sign_out">साइन आउट</string>
+    <string name="app_account_delete">खाता मेटाउनुहोस्</string>
+    <string name="app_account_deleting">तपाईंको खाता मेटाइँदै छ…</string>
+    <string name="app_account_delete_title">तपाईंको RHOBEAR खाता मेटाउने?</string>
+    <string name="app_account_delete_message">यसले यो एप मात्र होइन, तपाईंको सम्पूर्ण RHOBEAR खाता मेटाउँछ: सुरक्षित गरिएको डेटा, API कुञ्जीहरू र हामीबाट भाडामा लिएको जुनसुकै सर्भर, त्यसमा भएका सबै कुरासहित। प्रयोग नभएको क्रेडिट हराउँछ। यसलाई फिर्ता गर्न सकिँदैन।</string>
+    <string name="app_account_delete_details">के मेटिन्छ, हामीले के राख्नुपर्छ र पहिले प्रतिलिपि कसरी लिने: %1$s</string>
+    <string name="app_account_delete_no_copy">मलाई मेरो डेटाको प्रतिलिपि चाहिँदैन</string>
+    <string name="app_account_deleted">तपाईंको RHOBEAR खाता मेटाइयो।</string>
+    <string name="app_account_delete_pending">तपाईंको खाता अझै मेटिएको छैन। हामी पहिले तपाईंको बिलिङ वा सर्भर रोक्दै छौँ। केही मिनेटपछि फेरि प्रयास गर्नुहोस्।</string>
+    <string name="app_account_delete_sign_in_again">खाता मेटाउन साइन आउट गर्नुहोस्, फेरि साइन इन गर्नुहोस्, अनि 5 मिनेटभित्र मेटाउनुहोस्। यसले यो तपाईं नै हो भनी पक्का गर्छ।</string>
+    <string name="app_account_delete_apple_plan">App Store मा तपाईंको योजना छ। पहिले त्यहाँ रद्द गर्नुहोस्, अनि आफ्नो खाता मेटाउनुहोस्।</string>
+    <string name="app_account_delete_failed">तपाईंको खाता मेटाउन सकिएन। फेरि प्रयास गर्नुहोस् वा support@rhobear.ai मा लेख्नुहोस्।</string>
     <string name="app_account_no_servers">अझै तपाईंको खातामा कुनै सर्भर छैन। तपाईंको सर्भरमा OpenRho डेस्कटप खोलेर त्यहीँ उही खाताले साइन इन गर्नुहोस्।</string>
     <string name="app_account_server_online">अनलाइन</string>
     <string name="app_account_server_offline">अफलाइन</string>

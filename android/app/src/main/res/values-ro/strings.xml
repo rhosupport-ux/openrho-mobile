@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Am trimis un link de autentificare către %1$s. Deschide-l pe acest telefon.</string>
     <string name="app_account_signed_in_as">Autentificat ca %1$s</string>
     <string name="app_account_sign_out">Deconectare</string>
+    <string name="app_account_delete">Șterge contul</string>
+    <string name="app_account_deleting">Contul tău se șterge…</string>
+    <string name="app_account_delete_title">Ștergi contul tău RHOBEAR?</string>
+    <string name="app_account_delete_message">Se șterge întregul tău cont RHOBEAR, nu doar această aplicație: datele salvate, cheile API și orice server pe care îl închiriezi de la noi, cu tot ce se află pe el. Creditul nefolosit se pierde. Acțiunea nu poate fi anulată.</string>
+    <string name="app_account_delete_details">Ce se șterge, ce trebuie să păstrăm și cum obții mai întâi o copie: %1$s</string>
+    <string name="app_account_delete_no_copy">Nu am nevoie de o copie a datelor mele</string>
+    <string name="app_account_deleted">Contul tău RHOBEAR a fost șters.</string>
+    <string name="app_account_delete_pending">Contul tău nu este încă șters. Mai întâi îți oprim facturarea sau serverul. Încearcă din nou peste câteva minute.</string>
+    <string name="app_account_delete_sign_in_again">Ca să îți ștergi contul, deconectează-te, autentifică-te din nou și șterge-l în cel mult 5 minute. Astfel ne asigurăm că ești tu.</string>
+    <string name="app_account_delete_apple_plan">Ai un abonament prin App Store. Anulează-l mai întâi acolo, apoi șterge contul.</string>
+    <string name="app_account_delete_failed">Contul nu a putut fi șters. Încearcă din nou sau scrie la support@rhobear.ai.</string>
     <string name="app_account_no_servers">Încă nu ai servere în cont. Deschide OpenRho desktop pe serverul tău și autentifică-te acolo cu același cont.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>

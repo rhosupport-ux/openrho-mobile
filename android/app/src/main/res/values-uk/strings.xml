@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Ми надіслали посилання для входу на адресу %1$s. Відкрийте його на цьому телефоні.</string>
     <string name="app_account_signed_in_as">Ви ввійшли як %1$s</string>
     <string name="app_account_sign_out">Вийти</string>
+    <string name="app_account_delete">Видалити обліковий запис</string>
+    <string name="app_account_deleting">Видаляємо ваш обліковий запис…</string>
+    <string name="app_account_delete_title">Видалити ваш обліковий запис RHOBEAR?</string>
+    <string name="app_account_delete_message">Буде видалено весь ваш обліковий запис RHOBEAR, а не лише цей застосунок: збережені дані, ключі API і будь-який сервер, який ви в нас орендуєте, з усім, що на ньому є. Невикористаний баланс буде втрачено. Це не можна скасувати.</string>
+    <string name="app_account_delete_details">Що видаляється, що ми маємо зберегти і як спершу отримати копію: %1$s</string>
+    <string name="app_account_delete_no_copy">Мені не потрібна копія моїх даних</string>
+    <string name="app_account_deleted">Ваш обліковий запис RHOBEAR видалено.</string>
+    <string name="app_account_delete_pending">Ваш обліковий запис ще не видалено. Спершу ми зупиняємо ваші платежі або сервер. Спробуйте ще раз за кілька хвилин.</string>
+    <string name="app_account_delete_sign_in_again">Щоб видалити обліковий запис, вийдіть, увійдіть знову й видаліть його протягом 5 хвилин. Так ми переконаємося, що це ви.</string>
+    <string name="app_account_delete_apple_plan">У вас є підписка в App Store. Спершу скасуйте її там, а потім видаліть обліковий запис.</string>
+    <string name="app_account_delete_failed">Не вдалося видалити обліковий запис. Спробуйте ще раз або напишіть на support@rhobear.ai.</string>
     <string name="app_account_no_servers">На вашому обліковому записі поки немає серверів. Відкрийте OpenRho на десктопі свого сервера й увійдіть там з тим самим обліковим записом.</string>
     <string name="app_account_server_online">У мережі</string>
     <string name="app_account_server_offline">Не в мережі</string>

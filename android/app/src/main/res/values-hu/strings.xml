@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">Elküldtük a bejelentkezési linket erre a címre: %1$s. Nyissa meg ezen a telefonon.</string>
     <string name="app_account_signed_in_as">Bejelentkezve mint %1$s</string>
     <string name="app_account_sign_out">Kijelentkezés</string>
+    <string name="app_account_delete">Fiók törlése</string>
+    <string name="app_account_deleting">Fiókja törlése folyamatban…</string>
+    <string name="app_account_delete_title">Törli a RHOBEAR-fiókját?</string>
+    <string name="app_account_delete_message">Ez a teljes RHOBEAR-fiókját törli, nem csak ezt az alkalmazást: a mentett adatait, az API-kulcsait és minden tőlünk bérelt kiszolgálót, mindennel, ami rajta van. A fel nem használt egyenleg elvész. Ez nem vonható vissza.</string>
+    <string name="app_account_delete_details">Mit törlünk, mit kell megőriznünk, és hogyan kérhet előtte másolatot: %1$s</string>
+    <string name="app_account_delete_no_copy">Nincs szükségem másolatra az adataimról</string>
+    <string name="app_account_deleted">RHOBEAR-fiókját töröltük.</string>
+    <string name="app_account_delete_pending">Fiókja még nincs törölve. Előbb leállítjuk a számlázást vagy a kiszolgálóját. Próbálja újra néhány perc múlva.</string>
+    <string name="app_account_delete_sign_in_again">A fiók törléséhez jelentkezzen ki, jelentkezzen be újra, majd 5 percen belül törölje. Így győződünk meg arról, hogy Ön az.</string>
+    <string name="app_account_delete_apple_plan">Előfizetése van az App Store-ban. Először ott mondja le, majd törölje a fiókját.</string>
+    <string name="app_account_delete_failed">A fiókot nem sikerült törölni. Próbálja újra, vagy írjon a support@rhobear.ai címre.</string>
     <string name="app_account_no_servers">A fiókjában még nincsenek kiszolgálók. Nyissa meg az OpenRho asztali verzióját a kiszolgálóján, és jelentkezzen be ott ugyanazzal a fiókkal.</string>
     <string name="app_account_server_online">Elérhető</string>
     <string name="app_account_server_offline">Nincs kapcsolat</string>

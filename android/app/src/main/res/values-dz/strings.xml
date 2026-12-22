@@ -105,6 +105,17 @@
     <string name="app_account_email_sent">ནང་བསྐྱོད་འབྲེལ་མཐུད་འདི་ %1$s ལུ་བཏང་ཡོདཔ། འགྲུལ་འཕྲིན་འདི་གུ་ལས་ཁ་ཕྱེ།</string>
     <string name="app_account_signed_in_as">%1$s སྦེ་ནང་བསྐྱོད་འབད་ཡོདཔ།</string>
     <string name="app_account_sign_out">ཕྱིར་ཐོན།</string>
+    <string name="app_account_delete">རྩིས་ཁྲ་བཏོན་གཏང་།</string>
+    <string name="app_account_deleting">ཁྱོད་ཀྱི་རྩིས་ཁྲ་བཏོན་གཏང་དོ…</string>
+    <string name="app_account_delete_title">ཁྱོད་ཀྱི་ RHOBEAR རྩིས་ཁྲ་བཏོན་གཏང་ནི་ཨིན་ན?</string>
+    <string name="app_account_delete_message">འདི་གིས་ གློག་རིམ་འདི་རྐྱངམ་གཅིག་མེན་པར་ ཁྱོད་ཀྱི་ RHOBEAR རྩིས་ཁྲ་ཆ་མཉམ་བཏོན་གཏངམ་ཨིན། ཁྱོད་ཀྱི་སྲུང་བཞག་གནས་སྡུད་ API ལྡེ་མིག་ དེ་ལས་ ང་བཅས་ལས་ཁར་ལེན་འབད་མི་སར་བར་ག་ར་ ནང་ན་ཡོད་མི་ག་ར་དང་གཅིག་ཁར་ཨིན། ལག་ལེན་མ་འཐབ་པའི་ཁེ་འབབ་བརླག་འགྱོཝ་ཨིན། འདི་ལོག་བཟོ་མི་ཚུགས།</string>
+    <string name="app_account_delete_details">ག་ཅི་བཏོན་གཏངམ་ཨིན་ན་ ང་བཅས་ཀྱིས་ག་ཅི་བཞག་དགོཔ་ཨིན་ན་ དང་ འགོ་ཐོག་འདྲ་བཤུས་ག་དེ་སྦེ་ལེན་ནི: %1$s</string>
+    <string name="app_account_delete_no_copy">ང་ལུ་ ངེའི་གནས་སྡུད་ཀྱི་འདྲ་བཤུས་མི་དགོ།</string>
+    <string name="app_account_deleted">ཁྱོད་ཀྱི་ RHOBEAR རྩིས་ཁྲ་བཏོན་བཏང་ཡོདཔ།</string>
+    <string name="app_account_delete_pending">ཁྱོད་ཀྱི་རྩིས་ཁྲ་ད་ལྟོ་ཡང་བཏོན་མ་བཏང་། ང་བཅས་ཀྱིས་འགོ་ཐོག་ ཁྱོད་ཀྱི་དངུལ་སྤྲོད་ཡང་ན་སར་བར་བཀག་དོ། སྐར་མ་དག་པ་ཅིག་གི་ཤུལ་ལས་ བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+    <string name="app_account_delete_sign_in_again">རྩིས་ཁྲ་བཏོན་གཏང་ནི་ལུ་ ཕྱིར་ཐོན་འབད་ ལོག་ནང་བསྐྱོད་འབད་ དེ་ལས་ སྐར་མ་ ༥ ནང་འཁོད་བཏོན་གཏང་། འདི་གིས་ ཁྱོད་རང་ཨིནམ་ངེས་གཏན་བཟོཝ་ཨིན།</string>
+    <string name="app_account_delete_apple_plan">ཁྱོད་ལུ་ App Store ནང་འཆར་གཞི་ཅིག་ཡོད། འགོ་ཐོག་དེ་ཁར་ཆ་མེད་གཏང་ དེ་ལས་རྩིས་ཁྲ་བཏོན་གཏང་།</string>
+    <string name="app_account_delete_failed">ཁྱོད་ཀྱི་རྩིས་ཁྲ་བཏོན་གཏང་མ་ཚུགས། བསྐྱར་དུ་ཚོད་ལྟ་འབད་ ཡང་ན་ support@rhobear.ai ལུ་བྲིས།</string>
     <string name="app_account_no_servers">ཁྱོད་ཀྱི་རྩིས་ཐོ་ནང་ད་ལྟོ་སར་བར་མེད། ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho ཌེཀསི་ཊོཔ་ཁ་ཕྱེ་སྟེ་ལས་ གཅིག་མཚུངས་ཀྱི་རྩིས་ཐོ་གིས་ནང་བསྐྱོད་འབད།</string>
     <string name="app_account_server_online">མཐུད་ལམ་ཡོད།</string>
     <string name="app_account_server_offline">མཐུད་ལམ་མེད།</string>
