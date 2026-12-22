@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Varsler</string>
-    <string name="settings_notifications_unavailable">Ikke tilgjengelig ennå</string>
     <string name="settings_email_support">Send e-post til kundestøtte</string>
     <string name="settings_notifications_notify_about">Varsle om</string>
     <string name="settings_notifications_level_all">Alt</string>

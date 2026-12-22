@@ -54,7 +54,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Pranešimai</string>
-    <string name="settings_notifications_unavailable">Dar neprieinama</string>
     <string name="settings_email_support">Rašyti pagalbai</string>
     <string name="settings_notifications_notify_about">Pranešti apie</string>
     <string name="settings_notifications_level_all">Viskas</string>

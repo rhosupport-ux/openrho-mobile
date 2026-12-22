@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">ቅንጥብ ሰሌዳዎ ባዶ ነው</string>
     <string name="settings_resonance_link_problem">ከOpenRho ዴስክቶፕ ቅንብሮች → በማጣመር ላይ የተገኘ ሙሉ የማጣመሪያ አገናኝ አስገባ።</string>
     <string name="settings_resonance_title">ከእርስዎ አገልጋይ ጋር ይጣመር</string>
+    <string name="settings_resonance_intro">OpenRho በኮምፒውተርዎ ላይ ይሰራል።\nይህ ስልክ ይመራዋል።</string>
     <string name="settings_resonance_mode_label">OpenRho የሚሰራበት ቦታ</string>
     <string name="settings_resonance_mode_desktop">ዴስክቶፕ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s ኮፒ አድርግ</string>
     <string name="settings_resonance_scan_code">ኮድ ቃኝ</string>
     <string name="settings_resonance_add_manually">አገልጋይ በእጅ አክል</string>
+    <string name="settings_resonance_send_link">እዚያ OpenRho እስካሁን የለም? አገናኙን ይላኩ</string>
     <string name="settings_resonance_scan_hint">ካሜራውን በአገልጋይዎ ላይ ወዳለው ኮድ ያቅኑ</string>
     <string name="settings_resonance_paste_link">አገናኝ ለጥፍ</string>
     <string name="settings_resonance_no_camera_title">ካሜራ አይገኝም</string>

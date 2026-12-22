@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Jūsų mainų sritis tuščia</string>
     <string name="settings_resonance_link_problem">Įveskite visą susiejimo nuorodą iš OpenRho darbalaukio skilties Nustatymai → Susiejama.</string>
     <string name="settings_resonance_title">Susieti su jūsų serveriu</string>
+    <string name="settings_resonance_intro">„OpenRho“ dirba jūsų kompiuteryje.\nŠis telefonas jį valdo.</string>
     <string name="settings_resonance_mode_label">Kur veikia OpenRho</string>
     <string name="settings_resonance_mode_desktop">Darbalaukis</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopijuoti %1$s</string>
     <string name="settings_resonance_scan_code">Nuskaityti kodą</string>
     <string name="settings_resonance_add_manually">Pridėti serverį rankiniu būdu</string>
+    <string name="settings_resonance_send_link">Ten dar nėra „OpenRho“? Siųsti nuorodą</string>
     <string name="settings_resonance_scan_hint">Nukreipkite į kodą jūsų serveryje</string>
     <string name="settings_resonance_paste_link">Įklijuoti nuorodą</string>
     <string name="settings_resonance_no_camera_title">Kamera nepasiekiama</string>

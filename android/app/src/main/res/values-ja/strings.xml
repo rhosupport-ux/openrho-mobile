@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">サーバーを削除</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">コンピュータの電源が入っていて、OpenRhoが開いていて、このスマホが同じWi-Fiにつながっているか確認してください。</string>
+    <string name="app_error_check_computer">コンピュータの電源が入っていて、OpenRhoが開いているか確認してください。</string>
+    <string name="app_error_check_address">アドレスに入力ミスがないか確認してください。.ts.netで終わる場合は、このスマホでTailscaleをオンにしてください。</string>
+    <string name="app_error_check_internet">このスマホのインターネット接続を確認してください。</string>
     <string name="app_error_phase">段階: %1$s</string>
     <string name="app_error_server">サーバー: %1$s</string>
     <string name="app_error_attempt">試行回数: %1$d</string>

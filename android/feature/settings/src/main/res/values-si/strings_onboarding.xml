@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">ඔබේ පසුරු පුවරුව හිස්ය</string>
     <string name="settings_resonance_link_problem">OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් සම්පූර්ණ යුගල කිරීමේ සබැඳියක් ඇතුළත් කරන්න.</string>
     <string name="settings_resonance_title">ඔබේ සේවාදායකය සමඟ යුගල කරන්න</string>
+    <string name="settings_resonance_intro">OpenRho ඔබගේ පරිගණකයේ ක්‍රියා කරයි.\nමෙම දුරකථනය එය මෙහෙයවයි.</string>
     <string name="settings_resonance_mode_label">OpenRho ධාවනය වන තැන</string>
     <string name="settings_resonance_mode_desktop">ඩෙස්ක්ටොප්</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s පිටපත් කරන්න</string>
     <string name="settings_resonance_scan_code">කේතය පරිලෝකනය කරන්න</string>
     <string name="settings_resonance_add_manually">සේවාදායකය අතින් එක් කරන්න</string>
+    <string name="settings_resonance_send_link">එහි තවම OpenRho නැද්ද? සබැඳිය යවන්න</string>
     <string name="settings_resonance_scan_hint">ඔබේ සේවාදායකයේ ඇති කේතය වෙත යොමු කරන්න</string>
     <string name="settings_resonance_paste_link">සබැඳිය අලවන්න</string>
     <string name="settings_resonance_no_camera_title">කැමරාවක් නොමැත</string>

@@ -54,7 +54,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Upozornenia</string>
-    <string name="settings_notifications_unavailable">Zatiaľ nie je k dispozícii</string>
     <string name="settings_email_support">Napísať podpore</string>
     <string name="settings_notifications_notify_about">Upozorňovať na</string>
     <string name="settings_notifications_level_all">Všetko</string>

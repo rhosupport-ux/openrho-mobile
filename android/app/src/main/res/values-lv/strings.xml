@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Noņemt serveri</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Pārbaudiet, vai dators ir ieslēgts, vai tajā ir atvērts OpenRho un vai šis tālrunis ir tajā pašā Wi-Fi tīklā.</string>
+    <string name="app_error_check_computer">Pārbaudiet, vai dators ir ieslēgts un vai tajā ir atvērts OpenRho.</string>
+    <string name="app_error_check_address">Pārbaudiet, vai adresē nav kļūdu. Ja tā beidzas ar .ts.net, ieslēdziet Tailscale šajā tālrunī.</string>
+    <string name="app_error_check_internet">Pārbaudiet šī tālruņa interneta savienojumu.</string>
     <string name="app_error_phase">Posms: %1$s</string>
     <string name="app_error_server">Serveris: %1$s</string>
     <string name="app_error_attempt">Mēģinājums: %1$d</string>

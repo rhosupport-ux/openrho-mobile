@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Alih keluar pelayan</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Pastikan komputer dihidupkan, OpenRho dibuka padanya dan telefon ini menggunakan Wi-Fi yang sama.</string>
+    <string name="app_error_check_computer">Pastikan komputer dihidupkan dan OpenRho dibuka padanya.</string>
+    <string name="app_error_check_address">Semak sama ada alamat tersilap taip. Jika berakhir dengan .ts.net, hidupkan Tailscale pada telefon ini.</string>
+    <string name="app_error_check_internet">Semak sambungan Internet telefon ini.</string>
     <string name="app_error_phase">Fasa: %1$s</string>
     <string name="app_error_server">Pelayan: %1$s</string>
     <string name="app_error_attempt">Cubaan: %1$d</string>

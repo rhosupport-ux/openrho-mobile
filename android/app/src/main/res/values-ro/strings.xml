@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Elimină serverul</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Verifică dacă computerul este pornit, dacă OpenRho este deschis pe el și dacă acest telefon este în aceeași rețea Wi-Fi.</string>
+    <string name="app_error_check_computer">Verifică dacă computerul este pornit și dacă OpenRho este deschis pe el.</string>
+    <string name="app_error_check_address">Verifică dacă adresa are greșeli de scriere. Dacă se termină în .ts.net, activează Tailscale pe acest telefon.</string>
+    <string name="app_error_check_internet">Verifică conexiunea la internet a acestui telefon.</string>
     <string name="app_error_phase">Etapă: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Încercare: %1$d</string>

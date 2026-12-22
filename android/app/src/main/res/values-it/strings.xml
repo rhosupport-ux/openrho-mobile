@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Rimuovi server</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Controlla che il computer sia acceso, che OpenRho sia aperto e che questo telefono sia sulla stessa rete Wi-Fi.</string>
+    <string name="app_error_check_computer">Controlla che il computer sia acceso e che OpenRho sia aperto.</string>
+    <string name="app_error_check_address">Controlla che l’indirizzo non contenga errori. Se termina con .ts.net, attiva Tailscale su questo telefono.</string>
+    <string name="app_error_check_internet">Controlla la connessione a Internet di questo telefono.</string>
     <string name="app_error_phase">Fase: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Tentativo: %1$d</string>

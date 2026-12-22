@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Papan klip Anda kosong</string>
     <string name="settings_resonance_link_problem">Masukkan tautan pemasangan lengkap dari Pengaturan → Memasangkan di OpenRho desktop.</string>
     <string name="settings_resonance_title">Pasangkan dengan server Anda</string>
+    <string name="settings_resonance_intro">OpenRho bekerja di komputer Anda.\nPonsel ini mengarahkannya.</string>
     <string name="settings_resonance_mode_label">Tempat OpenRho berjalan</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Salin %1$s</string>
     <string name="settings_resonance_scan_code">Pindai kode</string>
     <string name="settings_resonance_add_manually">Tambah server manual</string>
+    <string name="settings_resonance_send_link">Belum ada OpenRho di sana? Kirim tautannya</string>
     <string name="settings_resonance_scan_hint">Arahkan kamera ke kode di server Anda</string>
     <string name="settings_resonance_paste_link">Tempel tautan</string>
     <string name="settings_resonance_no_camera_title">Kamera tidak tersedia</string>

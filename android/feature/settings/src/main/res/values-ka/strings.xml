@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">შეტყობინებები</string>
-    <string name="settings_notifications_unavailable">ჯერ არ არის ხელმისაწვდომი</string>
     <string name="settings_email_support">მიწერეთ მხარდაჭერას</string>
     <string name="settings_notifications_notify_about">შემატყობინე</string>
     <string name="settings_notifications_level_all">ყველაფერი</string>

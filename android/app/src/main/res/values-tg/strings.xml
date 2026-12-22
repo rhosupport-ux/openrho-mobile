@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Серверро хориҷ кунед</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Санҷед, ки компютер фаъол аст, OpenRho дар он кушода аст ва ин телефон дар ҳамон Wi-Fi аст.</string>
+    <string name="app_error_check_computer">Санҷед, ки компютер фаъол аст ва OpenRho дар он кушода аст.</string>
+    <string name="app_error_check_address">Санҷед, ки дар суроға хатои чопӣ нест. Агар он бо .ts.net анҷом ёбад, дар ин телефон Tailscale-ро фаъол кунед.</string>
+    <string name="app_error_check_internet">Пайвасти интернети ин телефонро санҷед.</string>
     <string name="app_error_phase">Марҳила: %1$s</string>
     <string name="app_error_server">Сервер: %1$s</string>
     <string name="app_error_attempt">Кӯшиш: %1$d</string>

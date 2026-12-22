@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">ཁྱོད་ཀྱི་འཛིན་པང་སྟོངམ་འདུག</string>
     <string name="settings_resonance_link_problem">OpenRho ཌེཀསི་ཊོཔ་ནང་གི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་ ཆ་སྒྲིག་འབྲེལ་མཐུད་ཆ་ཚང་བཙུགས།</string>
     <string name="settings_resonance_title">ཁྱོད་ཀྱི་སར་བར་དང་ཆ་སྒྲིག་འབད།</string>
+    <string name="settings_resonance_intro">OpenRho འདི་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ལཱ་འབདཝ་ཨིན།\nབརྒྱུད་འཕྲིན་འདི་གིས་ དེ་འགོ་འདྲེན་འབདཝ་ཨིན།</string>
     <string name="settings_resonance_mode_label">OpenRho གཡོག་བཀོལ་ས།</string>
     <string name="settings_resonance_mode_desktop">ཌེཀསི་ཊོཔ།</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s འདྲ་བཤུས།</string>
     <string name="settings_resonance_scan_code">གསང་གྲངས་པར་བཤུས།</string>
     <string name="settings_resonance_add_manually">སར་བར་ལག་ཐོག་ལས་ཁ་སྐོང་འབད།</string>
+    <string name="settings_resonance_send_link">དེ་ཁར་ OpenRho ད་ལྟོ་མེདཔ་ཨིན་ན? འབྲེལ་ལམ་གཏང་།</string>
     <string name="settings_resonance_scan_hint">ཁྱོད་ཀྱི་སར་བར་ནང་གི་ཨང་རྟགས་ལུ་ཁ་ཕྱོགས།</string>
     <string name="settings_resonance_paste_link">འབྲེལ་མཐུད་སྦྱར།</string>
     <string name="settings_resonance_no_camera_title">པར་ཆས་འཐོབ་མི་ཚུགས།</string>

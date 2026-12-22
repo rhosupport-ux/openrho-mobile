@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">सर्वर हटाएँ</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">जाँचें कि कंप्यूटर चालू है, उस पर OpenRho खुला है और यह फ़ोन उसी Wi-Fi पर है।</string>
+    <string name="app_error_check_computer">जाँचें कि कंप्यूटर चालू है और उस पर OpenRho खुला है।</string>
+    <string name="app_error_check_address">पते में टाइपिंग की गलती जाँचें। अगर वह .ts.net पर खत्म होता है, तो इस फ़ोन पर Tailscale चालू करें।</string>
+    <string name="app_error_check_internet">इस फ़ोन का इंटरनेट कनेक्शन जाँचें।</string>
     <string name="app_error_phase">चरण: %1$s</string>
     <string name="app_error_server">सर्वर: %1$s</string>
     <string name="app_error_attempt">प्रयास: %1$d</string>

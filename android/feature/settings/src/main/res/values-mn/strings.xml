@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Мэдэгдэл</string>
-    <string name="settings_notifications_unavailable">Одоогоор боломжгүй</string>
     <string name="settings_email_support">Тусламж руу имэйл илгээх</string>
     <string name="settings_notifications_notify_about">Мэдэгдэх зүйлс</string>
     <string name="settings_notifications_level_all">Бүх зүйл</string>

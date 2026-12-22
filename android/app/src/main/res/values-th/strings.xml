@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">เอาเซิร์ฟเวอร์ออก</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">ตรวจสอบว่าคอมพิวเตอร์เปิดอยู่ OpenRho เปิดอยู่บนเครื่องนั้น และโทรศัพท์นี้ใช้ Wi-Fi เดียวกัน</string>
+    <string name="app_error_check_computer">ตรวจสอบว่าคอมพิวเตอร์เปิดอยู่และ OpenRho เปิดอยู่บนเครื่องนั้น</string>
+    <string name="app_error_check_address">ตรวจสอบว่าพิมพ์ที่อยู่ผิดหรือไม่ หากลงท้ายด้วย .ts.net ให้เปิด Tailscale บนโทรศัพท์นี้</string>
+    <string name="app_error_check_internet">ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของโทรศัพท์นี้</string>
     <string name="app_error_phase">ขั้นตอน: %1$s</string>
     <string name="app_error_server">เซิร์ฟเวอร์: %1$s</string>
     <string name="app_error_attempt">ครั้งที่: %1$d</string>

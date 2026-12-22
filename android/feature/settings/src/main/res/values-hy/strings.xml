@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Ծանուցումներ</string>
-    <string name="settings_notifications_unavailable">Դեռ հասանելի չէ</string>
     <string name="settings_email_support">Գրել աջակցությանը</string>
     <string name="settings_notifications_notify_about">Ինչի մասին ծանուցել</string>
     <string name="settings_notifications_level_all">Ամեն ինչ</string>
