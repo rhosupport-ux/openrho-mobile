@@ -233,6 +233,18 @@ class AccountSignInTests {
     }
 
     @Test
+    fun aLateDeletionAnswerLeavesTheAccountSignedInSinceAlone() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val since = RhobearAccount("rho_session_2", "other@example.com")
+        shared.run { shared(ServerSharedKeys.rhobearAccount).set(since) }
+        val store = shared.appStore(shared.appState(), effects) {}.apply { exhaustive = false }
+        store.send(account(AccountAction.Deleted(RhobearAccount("rho_session_1", "me@example.com"), Result.success(true))))
+        assertEquals("rho_session_2", savedAccount?.token)
+        assertNull(store.state.account.notice)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
     fun aSessionEndedElsewhereSignsThisPhoneOutToo() = runBlocking {
         val ended = WireFixture { Reply.Json(401, """{"error":"unauthorized"}""") }
         try {

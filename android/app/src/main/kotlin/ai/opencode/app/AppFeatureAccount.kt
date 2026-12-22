@@ -54,7 +54,7 @@ sealed interface AccountAction {
     data object SignOutTapped : AccountAction
     /** The person confirmed deleting the account and wants no copy of their data. */
     data object DeleteConfirmed : AccountAction
-    data class Deleted(val result: Result<Boolean>) : AccountAction
+    data class Deleted(val account: RhobearAccount, val result: Result<Boolean>) : AccountAction
     data object ErrorDismissed : AccountAction
 }
 
@@ -164,10 +164,12 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             val client = dependency(RhobearAccountClient)
             Reduced(
                 with(flow.copy(isDeleting = true, notice = null, error = null)),
-                Effect.run { send -> send(AppFeature.Action.Account(AccountAction.Deleted(runCatching { client.delete(account) }))) },
+                Effect.run { send -> send(AppFeature.Action.Account(AccountAction.Deleted(account, runCatching { client.delete(account) }))) },
             )
         }
         is AccountAction.Deleted -> {
+            // Signed out, or in as someone else, since: the answer isn't about the account on this phone now.
+            if (state.rhobearAccount.value != action.account) return Reduced(state)
             val erased = action.result.getOrElse { error ->
                 val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error)))
                 return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(failed) else Reduced(failed)
@@ -183,7 +185,7 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
 /** Forgets the session and every server it signed in, the same way a deleted server is forgotten. */
 private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     state.rhobearAccount.set(null)
-    var next = state.copy(account = state.account.copy(pending = null, machines = null, isLoadingMachines = false))
+    var next = state.copy(account = state.account.copy(pending = null, machines = null, isLoadingMachines = false, isDeleting = false))
     val effects = mutableListOf<Effect<AppFeature.Action>>()
     for (server in next.knownServers.filter(RhobearAccountClient::isSignedInServer)) {
         val removed = serverDeleted(next, server)
