@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Turvafilter blokeeris vastuse</string>
     <string name="server_run_error_rate_limit">Päringusageduse piirang on täis</string>
     <string name="server_run_error_quota">Kasutuslimiit on täis</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Sinu krediit on otsas.</string>
     <string name="server_run_error_auth">Pakkuja lükkas võtme tagasi</string>
     <string name="server_run_error_invalid_request">Pakkuja lükkas päringu tagasi</string>
     <string name="server_run_error_overloaded">Mudel on ülekoormatud</string>

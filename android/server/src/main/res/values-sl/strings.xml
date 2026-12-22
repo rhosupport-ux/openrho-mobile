@@ -51,6 +51,8 @@
     <string name="server_run_error_content_filter">Varnostni filter je blokiral odgovor</string>
     <string name="server_run_error_rate_limit">Dosežena je omejitev pogostosti zahtev</string>
     <string name="server_run_error_quota">Dosežena je omejitev uporabe</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Zmanjkalo vam je dobroimetja.</string>
     <string name="server_run_error_auth">Ponudnik je zavrnil ključ API</string>
     <string name="server_run_error_invalid_request">Ponudnik je zavrnil zahtevo</string>
     <string name="server_run_error_overloaded">Model je preobremenjen</string>

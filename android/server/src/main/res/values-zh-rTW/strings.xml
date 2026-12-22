@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">安全篩選器已封鎖回覆</string>
     <string name="server_run_error_rate_limit">已達請求頻率上限</string>
     <string name="server_run_error_quota">已達使用額度上限</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">你的額度已用完。</string>
     <string name="server_run_error_auth">提供者拒絕了 API 金鑰</string>
     <string name="server_run_error_invalid_request">提供者拒絕了要求</string>
     <string name="server_run_error_overloaded">模型負載過高</string>

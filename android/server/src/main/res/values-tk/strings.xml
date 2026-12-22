@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Howpsuzlyk süzgüji jogaby petikledi</string>
     <string name="server_run_error_rate_limit">Talap ýygylygynyň çägine ýetildi</string>
     <string name="server_run_error_quota">Ulanyş çägine ýetildi</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Kreditiňiz gutardy.</string>
     <string name="server_run_error_auth">Üpjün ediji açaryny ret etdi</string>
     <string name="server_run_error_invalid_request">Üpjün ediji talaby ret etdi</string>
     <string name="server_run_error_overloaded">Modeliň ýüki aşa köp</string>

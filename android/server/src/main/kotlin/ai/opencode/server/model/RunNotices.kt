@@ -149,6 +149,10 @@ data class OpenCodeRunError(
         "provider.model-budget-limit" ->
             if (resetTime == null) localized(R.string.server_run_error_model_budget_limit)
             else localized(R.string.server_run_error_model_budget_limit_reset, resetTime)
+        // The server's sentence ends in the shop's address; the phone says what the desktop's card says.
+        "provider.quota" ->
+            if (isRhobearCreditOut) localized(R.string.server_run_error_no_credit)
+            else unwrapErrorMessage(message).ifBlank { kindLine }
         else -> unwrapErrorMessage(message).ifBlank { kindLine }
     }
 
@@ -208,6 +212,9 @@ data class OpenCodeRunError(
                 "too many tokens", "input is too long", "exceeds the context",
             ).any { text.contains(it) }
         }
+
+    /** RHOBEAR's own balance is empty (the desktop's `outOfCredit`); another provider's message stays its own. */
+    private val isRhobearCreditOut: Boolean get() = message.contains("Your RHOBEAR balance has run out")
 
     private val isOverloaded: Boolean get() = status == 529 || message.lowercase().contains("overloaded")
 }

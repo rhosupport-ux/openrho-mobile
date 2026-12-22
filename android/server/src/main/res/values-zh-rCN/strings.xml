@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">回复被安全过滤器拦截</string>
     <string name="server_run_error_rate_limit">已达到请求频率上限</string>
     <string name="server_run_error_quota">使用额度已用完</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">你的额度已用完。</string>
     <string name="server_run_error_auth">提供商拒绝了 API 密钥</string>
     <string name="server_run_error_invalid_request">提供商拒绝了请求</string>
     <string name="server_run_error_overloaded">模型负载过高</string>

@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">Filter keamanan memblokir balasan</string>
     <string name="server_run_error_rate_limit">Batas laju tercapai</string>
     <string name="server_run_error_quota">Batas penggunaan tercapai</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Kredit Anda sudah habis.</string>
     <string name="server_run_error_auth">Penyedia menolak kuncinya</string>
     <string name="server_run_error_invalid_request">Penyedia menolak permintaan</string>
     <string name="server_run_error_overloaded">Model kelebihan beban</string>

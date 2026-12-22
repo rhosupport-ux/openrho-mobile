@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Безбедносниот филтер го блокираше одговорот</string>
     <string name="server_run_error_rate_limit">Достигнато е ограничувањето на зачестеност</string>
     <string name="server_run_error_quota">Достигнато е ограничувањето за користење</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Остана без кредит.</string>
     <string name="server_run_error_auth">Провајдерот го одби клучот</string>
     <string name="server_run_error_invalid_request">Провајдерот го одби барањето</string>
     <string name="server_run_error_overloaded">Моделот е преоптоварен</string>

@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">ආරක්ෂක පෙරහන පිළිතුර අවහිර කළා</string>
     <string name="server_run_error_rate_limit">ඉල්ලීම් වේග සීමාවට ළඟා වුණා</string>
     <string name="server_run_error_quota">භාවිත සීමාවට ළඟා වුණා</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">ඔබේ ණය ශේෂය අවසන්.</string>
     <string name="server_run_error_auth">සපයන්නා API යතුර ප්‍රතික්ෂේප කළා</string>
     <string name="server_run_error_invalid_request">සපයන්නා ඉල්ලීම ප්‍රතික්ෂේප කළා</string>
     <string name="server_run_error_overloaded">ආකෘතියට වැඩ බර වැඩියි</string>

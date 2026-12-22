@@ -51,6 +51,8 @@
     <string name="server_run_error_content_filter">Фільтр безпеки заблокував відповідь</string>
     <string name="server_run_error_rate_limit">Досягнуто ліміту частоти запитів</string>
     <string name="server_run_error_quota">Досягнуто ліміту використання</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">У вас закінчилися кошти.</string>
     <string name="server_run_error_auth">Провайдер відхилив ключ</string>
     <string name="server_run_error_invalid_request">Провайдер відхилив запит</string>
     <string name="server_run_error_overloaded">Модель перевантажена</string>

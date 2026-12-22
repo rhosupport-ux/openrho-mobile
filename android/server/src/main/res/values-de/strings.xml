@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Sicherheitsfilter hat die Antwort blockiert</string>
     <string name="server_run_error_rate_limit">Anfragelimit erreicht</string>
     <string name="server_run_error_quota">Nutzungslimit erreicht</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Dein Guthaben ist aufgebraucht.</string>
     <string name="server_run_error_auth">Der Anbieter hat den API-Schlüssel abgelehnt</string>
     <string name="server_run_error_invalid_request">Der Anbieter hat die Anfrage abgelehnt</string>
     <string name="server_run_error_overloaded">Das Modell ist überlastet</string>
