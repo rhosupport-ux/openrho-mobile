@@ -57,53 +57,48 @@ def field(label):
     n = min(boxes, key=lambda m: m["y"]) if boxes else n
     sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(1)
 
-sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"]); need("Add Server Manually", 90)
-time.sleep(8); shot("01-pair-with-your-server")
-tap("Add Server Manually"); tap("Enter a Server Address")
-field("Server address"); type_text(os.environ["STORE_SERVER"])
-field("Password"); type_text(SECRET)
-time.sleep(1); shot("form"); print("FORM", seen())
-for _ in range(3):
-    if find("Connect"): break
-    sh("input", "swipe", "600", "1300", "600", "500", "300"); time.sleep(1)
-tap("Connect", last=True)
-need("Open sessions", 60); time.sleep(4); print("WALK connected"); shot("02-new-session")
-tap("Open sessions"); need(os.environ["STORE_SESSION"], exact=False); time.sleep(2); shot("03-sessions")
-tap(os.environ["STORE_SESSION"], exact=False); time.sleep(5); shot("04-real-reply")
-PART = os.environ["PART"]
-# a short clip for Google's foreground service form: dictation, leaving the app, its notification
-def clip():
-    sh("am", "force-stop", "ai.rhobear.openrho"); sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"]); time.sleep(8)
-    rec = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "40", "--bit-rate", "6000000", "/sdcard/dictation.mp4"])
-    time.sleep(2); mic = find("dictat", exact=False)
-    if not mic: print("CLIP no dictation button", seen()); rec.kill(); return
-    sh("input", "tap", str(mic["x"]), str(mic["y"])); time.sleep(3)
-    for allow in ("While using the app", "Allow"):
-        n = find(allow)
-        if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); break
-    print("CLIP after mic", seen()[:25]); sh("input", "keyevent", "3"); time.sleep(3)
-    sh("cmd", "statusbar", "expand-notifications"); time.sleep(4); print("CLIP notifications", seen()[:25])
-    sh("cmd", "statusbar", "collapse"); time.sleep(1); sh("am", "start", "-n", os.environ["STORE_ACTIVITY"]); rec.wait(60)
-    adb("pull", "/sdcard/dictation.mp4", f"{OUT}/dictation.mp4"); print("CLIP saved")
-if PART == "send":
-    tap("Open sessions"); tap("New Session"); time.sleep(3)
-    box = [n for n in nodes() if n["cls"].endswith("EditText")]
-    n = box[-1] if box else need("Message", exact=False); sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(1.5)
-    type_text("Add a search box above the hike list"); time.sleep(1); tap("Send message"); time.sleep(5); shot("05-working")
-    end = time.time() + 150
-    while find("Stop") and time.time() < end: time.sleep(3)
-    time.sleep(4); sh("input", "keyevent", "111"); time.sleep(1); shot("06-first-message")
-    if not seen(): print("WALK the emulator died"); print("ABSENT so far", "ok" if not FOUND else FOUND); sys.exit(1)
-else:
-    tap("Open sessions"); time.sleep(1); absent("drawer")
-    tap("Settings", exact=False); time.sleep(3); shot("settings"); print("SETTINGS", seen())
-    for page in ("Experimental", "Connections", "Sessions", "What\u2019s New", "Developer"):
-        tap(page); time.sleep(3); shot("settings-" + page.split()[0].lower().replace("\u2019", "")); print("PAGE", page, seen())
-        sh("input", "swipe", "600", "1900", "600", "500", "400"); time.sleep(1.5); absent(page + " lower"); print("PAGE lower", seen())
-        if find("Settings"): print("still on settings?", page)
-        tap("Back"); time.sleep(1.5)
-    try: clip()
-    except Exception as e: print("CLIP failed", type(e).__name__, e)
-print("ABSENT", "ok" if not FOUND else FOUND, flush=True)
-print("WALK replied, animations on" if not find("Stop") else "WALK still working after 150 s", "|", seen()[:30])
-sys.exit(1 if FOUND else 0)
+def absent(where): pass
+def say(name): shot(name); print("SEEN", name, "|", seen()[:60], flush=True)
+def back(): sh("input", "keyevent", "4"); time.sleep(2)
+def start(): sh("am", "force-stop", "ai.rhobear.openrho"); sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"]); time.sleep(6)
+def maybe(label, wait=6, exact=True):
+    end = time.time() + wait
+    while time.time() < end:
+        n = find(label, exact)
+        if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); return True
+        time.sleep(1)
+    print("NOT THERE", label, flush=True); return False
+def connect():
+    for _ in range(3):
+        if find("Connect"): break
+        back()
+    tap("Connect", last=True)
+
+# The opening, filmed on a fresh install, as a stranger sees it.
+rec = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "22", "--bit-rate", "8000000", "/sdcard/opening.mp4"])
+time.sleep(3); sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"]); rec.wait(60); adb("pull", "/sdcard/opening.mp4", f"{OUT}/opening.mp4")
+need("Add Server Manually", 90); say("01-first-screen")
+if maybe("CLI"): say("02-cli")
+if maybe("Scan Code"):
+    say("03-camera-question")
+    maybe("Don\u2019t allow", 3); say("04-scan"); start()
+need("Add Server Manually", 60); maybe("Add Server Manually"); say("05-add-server")
+maybe("Enter a Server Address"); say("06-server-address")
+field("Server address"); type_text("http://192.168.1.20:4096"); field("Password"); type_text("hello"); connect()
+time.sleep(25); say("07-no-computer-there"); start()
+need("Add Server Manually", 60); say("08-back-again")
+maybe("Add Server Manually"); maybe("Enter a Server Address")
+field("Server address"); type_text(os.environ["STORE_SERVER"]); field("Password"); type_text(SECRET); connect()
+need("Open sessions", 90); time.sleep(4); say("11-home")
+n = find("GLM", exact=False)
+if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); say("11b-models"); back()
+maybe("Open sessions"); say("12-sessions")
+n = find("Review")
+if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); say("12b-servers"); back()
+if not find("Settings"): maybe("Open sessions", 3)
+maybe("Settings"); say("13-settings")
+if maybe("Connections"):
+    say("14-connections")
+    n = find("Connect", exact=False) or find("Add", exact=False)
+    if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(4); say("15-connect-a-provider")
+print("WALK done", flush=True)

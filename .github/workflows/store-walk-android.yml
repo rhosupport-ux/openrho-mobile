@@ -15,7 +15,7 @@ jobs:
         part: [look]
     env:
       PART: ${{ matrix.part == 'look' && 'look' || 'send' }}
-      MOTION: '0'
+      MOTION: '1'
       STORE_SERVER: https://review.openrho.rhobear.ai
       STORE_PASSWORD: ${{ secrets.OPENRHO_REVIEW_PASSWORD }}
       STORE_SESSION: total miles
