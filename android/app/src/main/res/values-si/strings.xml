@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">සේවාදායකය සමඟ යුගල කිරීමට නොහැකි විය</string>
     <string name="app_pairing_confirm">යුගල කරන්න</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">පසුගිය වතාවේ OpenRho නතර විය</string>
+    <string name="app_crash_message">ඔබේ දුරකථනය සටහන් කළේ මෙයයි. support@rhobear.ai හරහා අප සමඟ බෙදා ගන්න, එවිට අපට එය නිවැරදි කළ හැකිය. ඔබ බෙදා නොගන්නේ නම් කිසිවක් යවන්නේ නැත.</string>
+    <string name="app_crash_share">වාර්තාව බෙදා ගන්න</string>
+    <string name="app_crash_open">OpenRho විවෘත කරන්න</string>
+    <string name="app_crash_subject">OpenRho බිඳ වැටීමේ වාර්තාව</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">සේවාදායකයන්</string>
     <string name="app_servers_back_description">%1$s වෙත ආපසු</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">පුරනය වීමේ සබැඳියක් %1$s වෙත යැව්වා. එය මෙම දුරකථනයෙන් විවෘත කරන්න.</string>
     <string name="app_account_signed_in_as">%1$s ලෙස පුරනය වී ඇත</string>
     <string name="app_account_sign_out">පිටවන්න</string>
+    <string name="app_account_delete">ගිණුම මකන්න</string>
+    <string name="app_account_deleting">ඔබේ ගිණුම මකමින්…</string>
+    <string name="app_account_delete_title">ඔබේ RHOBEAR ගිණුම මකන්නද?</string>
+    <string name="app_account_delete_message">මෙය මෙම යෙදුම පමණක් නොව ඔබේ සම්පූර්ණ RHOBEAR ගිණුමම මකයි: සුරැකි දත්ත, API යතුරු සහ ඔබ අපෙන් කුලියට ගත් ඕනෑම සේවාදායකයක් එහි ඇති සියල්ල සමඟ. භාවිත නොකළ ණය අහිමි වේ. මෙය අහෝසි කළ නොහැක.</string>
+    <string name="app_account_delete_details">මැකෙන දේ, අප තබාගත යුතු දේ සහ පළමුව පිටපතක් ලබාගන්නා ආකාරය: %1$s</string>
+    <string name="app_account_delete_no_copy">මට මගේ දත්තවල පිටපතක් අවශ්‍ය නැත</string>
+    <string name="app_account_deleted">ඔබේ RHOBEAR ගිණුම මකා ඇත.</string>
+    <string name="app_account_delete_pending">ඔබේ ගිණුම තවම මකා නැත. අපි පළමුව ඔබේ ගෙවීම් හෝ සේවාදායකය නවත්වමින් සිටිමු. මිනිත්තු කිහිපයකින් නැවත උත්සාහ කරන්න.</string>
+    <string name="app_account_delete_sign_in_again">ඔබේ ගිණුම මැකීමට, පිටවී, නැවත පුරනය වී, මිනිත්තු 5ක් ඇතුළත මකන්න. මෙයින් ඒ ඔබම බව තහවුරු වේ.</string>
+    <string name="app_account_delete_apple_plan">ඔබට App Store හි සැලසුමක් ඇත. පළමුව එය එහිදී අවලංගු කර, පසුව ගිණුම මකන්න.</string>
+    <string name="app_account_delete_failed">ඔබේ ගිණුම මැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න, නැතහොත් support@rhobear.ai වෙත ලියන්න.</string>
     <string name="app_account_no_servers">ඔබේ ගිණුමේ තවම සේවාදායකයන් නැත. ඔබේ සේවාදායකයේ OpenRho ඩෙස්ක්ටොප් විවෘත කර එහි එම ගිණුමෙන්ම පුරනය වන්න.</string>
     <string name="app_account_server_online">සම්බන්ධිතයි</string>
     <string name="app_account_server_offline">නොබැඳි</string>

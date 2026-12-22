@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Kunne ikke parre med serveren</string>
     <string name="app_pairing_confirm">Par</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho stoppede sidste gang</string>
+    <string name="app_crash_message">Dette registrerede din telefon. Del det med os på support@rhobear.ai, så kan vi rette det. Intet sendes, medmindre du deler det.</string>
+    <string name="app_crash_share">Del rapport</string>
+    <string name="app_crash_open">Åbn OpenRho</string>
+    <string name="app_crash_subject">Nedbrudsrapport fra OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servere</string>
     <string name="app_servers_back_description">Tilbage til %1$s</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">Vi har sendt et loginlink til %1$s. Åbn det på denne telefon.</string>
     <string name="app_account_signed_in_as">Logget ind som %1$s</string>
     <string name="app_account_sign_out">Log ud</string>
+    <string name="app_account_delete">Slet konto</string>
+    <string name="app_account_deleting">Sletter din konto…</string>
+    <string name="app_account_delete_title">Vil du slette din RHOBEAR-konto?</string>
+    <string name="app_account_delete_message">Dette sletter hele din RHOBEAR-konto, ikke kun denne app: dine gemte data, dine API-nøgler og enhver server, du lejer af os, med alt på den. Ubrugt kredit går tabt. Det kan ikke fortrydes.</string>
+    <string name="app_account_delete_details">Hvad der slettes, hvad vi skal beholde, og hvordan du får en kopi først: %1$s</string>
+    <string name="app_account_delete_no_copy">Jeg har ikke brug for en kopi af mine data</string>
+    <string name="app_account_deleted">Din RHOBEAR-konto er slettet.</string>
+    <string name="app_account_delete_pending">Din konto er ikke slettet endnu. Vi stopper først din betaling eller din server. Prøv igen om et par minutter.</string>
+    <string name="app_account_delete_sign_in_again">For at slette din konto skal du logge ud, logge ind igen og slette den inden for 5 minutter. Så ved vi, at det er dig.</string>
+    <string name="app_account_delete_apple_plan">Du har et abonnement via App Store. Opsig det dér først, og slet derefter din konto.</string>
+    <string name="app_account_delete_failed">Din konto kunne ikke slettes. Prøv igen, eller skriv til support@rhobear.ai.</string>
     <string name="app_account_no_servers">Der er endnu ingen servere på din konto. Åbn OpenRho desktop på din server og log ind dér med samme konto.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>

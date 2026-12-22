@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Impossible de coupler le serveur</string>
     <string name="app_pairing_confirm">Coupler</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho s’est arrêté la dernière fois</string>
+    <string name="app_crash_message">Voici ce que votre téléphone a enregistré. Partagez-le avec nous à support@rhobear.ai et nous pourrons corriger le problème. Rien n’est envoyé si vous ne le partagez pas.</string>
+    <string name="app_crash_share">Partager le rapport</string>
+    <string name="app_crash_open">Ouvrir OpenRho</string>
+    <string name="app_crash_subject">Rapport de plantage OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serveurs</string>
     <string name="app_servers_back_description">Retour à %1$s</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">Nous avons envoyé un lien de connexion à %1$s. Ouvrez-le sur ce téléphone.</string>
     <string name="app_account_signed_in_as">Connecté en tant que %1$s</string>
     <string name="app_account_sign_out">Se déconnecter</string>
+    <string name="app_account_delete">Supprimer le compte</string>
+    <string name="app_account_deleting">Suppression de votre compte…</string>
+    <string name="app_account_delete_title">Supprimer votre compte RHOBEAR ?</string>
+    <string name="app_account_delete_message">Cela supprime tout votre compte RHOBEAR, pas seulement cette application : vos données enregistrées, vos clés d’API et tout serveur que vous nous louez, avec tout ce qu’il contient. Le crédit non utilisé est perdu. Cette action est irréversible.</string>
+    <string name="app_account_delete_details">Ce qui est supprimé, ce que nous devons conserver et comment obtenir d’abord une copie : %1$s</string>
+    <string name="app_account_delete_no_copy">Je n’ai pas besoin d’une copie de mes données</string>
+    <string name="app_account_deleted">Votre compte RHOBEAR est supprimé.</string>
+    <string name="app_account_delete_pending">Votre compte n’est pas encore supprimé. Nous arrêtons d’abord votre facturation ou votre serveur. Réessayez dans quelques minutes.</string>
+    <string name="app_account_delete_sign_in_again">Pour supprimer votre compte, déconnectez-vous, reconnectez-vous, puis supprimez-le dans les 5 minutes. Cela nous assure qu’il s’agit bien de vous.</string>
+    <string name="app_account_delete_apple_plan">Vous avez un abonnement via l’App Store. Résiliez-le d’abord là-bas, puis supprimez votre compte.</string>
+    <string name="app_account_delete_failed">Impossible de supprimer votre compte. Réessayez ou écrivez à support@rhobear.ai.</string>
     <string name="app_account_no_servers">Aucun serveur sur votre compte pour l’instant. Ouvrez OpenRho Bureau sur votre serveur et connectez-vous avec le même compte.</string>
     <string name="app_account_server_online">En ligne</string>
     <string name="app_account_server_offline">Hors ligne</string>

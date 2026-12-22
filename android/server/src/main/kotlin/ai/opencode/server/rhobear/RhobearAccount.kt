@@ -107,6 +107,16 @@ class RhobearAccountClient(
         call(signed(account, url("v1/auth/devices", current.id)).delete().build())
     }
 
+    /**
+     * Deletes the whole account (`DELETE /v1/account`), its person having said they want no copy of their data. False
+     * when the cloud took the request but is still stopping billing or a server first, so nothing is erased yet.
+     */
+    suspend fun delete(account: RhobearAccount): Boolean {
+        val body = buildJsonObject { put("exportOptedOut", true) }
+        val answer = call(signed(account, url("v1/account")).delete(body.toString().toRequestBody(JSON_TYPE)).build())
+        return answer.string("erased") == "true"
+    }
+
     /** The paired-server form of [machine]: the relay's address for it, authorized by the session. */
     fun server(machine: RhobearMachine, account: RhobearAccount): OpenCodeServer = OpenCodeServer(
         url = url("v1/machines", machine.id, "c").toString(),

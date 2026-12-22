@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nuk u çiftua dot me serverin</string>
     <string name="app_pairing_confirm">Çifto</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho u ndal herën e kaluar</string>
+    <string name="app_crash_message">Këtë regjistroi telefoni yt. Ndaje me ne te support@rhobear.ai dhe mund ta rregullojmë. Asgjë nuk dërgohet nëse nuk e ndan ti.</string>
+    <string name="app_crash_share">Ndaj raportin</string>
+    <string name="app_crash_open">Hap OpenRho</string>
+    <string name="app_crash_subject">Raport rrëzimi i OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serverët</string>
     <string name="app_servers_back_description">Kthehu te %1$s</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">U dërgua një lidhje hyrjeje te %1$s. Hape në këtë telefon.</string>
     <string name="app_account_signed_in_as">Hyrje si %1$s</string>
     <string name="app_account_sign_out">Dil</string>
+    <string name="app_account_delete">Fshi llogarinë</string>
+    <string name="app_account_deleting">Llogaria jote po fshihet…</string>
+    <string name="app_account_delete_title">Të fshihet llogaria jote RHOBEAR?</string>
+    <string name="app_account_delete_message">Kjo fshin të gjithë llogarinë tënde RHOBEAR, jo vetëm këtë aplikacion: të dhënat e ruajtura, çelësat API dhe çdo server që merr me qira nga ne, me gjithçka në të. Krediti i papërdorur humbet. Kjo nuk mund të zhbëhet.</string>
+    <string name="app_account_delete_details">Çfarë fshihet, çfarë duhet të mbajmë dhe si të marrësh më parë një kopje: %1$s</string>
+    <string name="app_account_delete_no_copy">Nuk më duhet një kopje e të dhënave të mia</string>
+    <string name="app_account_deleted">Llogaria jote RHOBEAR u fshi.</string>
+    <string name="app_account_delete_pending">Llogaria jote nuk është fshirë ende. Po ndalojmë më parë faturimin ose serverin tënd. Provo sërish pas disa minutash.</string>
+    <string name="app_account_delete_sign_in_again">Për të fshirë llogarinë, dil, hyr sërish dhe fshije brenda 5 minutash. Kështu sigurohemi që je ti.</string>
+    <string name="app_account_delete_apple_plan">Ke një plan në App Store. Anuloje më parë atje, pastaj fshi llogarinë.</string>
+    <string name="app_account_delete_failed">Llogaria nuk mund të fshihej. Provo sërish ose shkruaj te support@rhobear.ai.</string>
     <string name="app_account_no_servers">Nuk ka ende serverë në llogarinë tënde. Hap OpenRho desktop në serverin tënd dhe hyr atje me të njëjtën llogari.</string>
     <string name="app_account_server_online">Në linjë</string>
     <string name="app_account_server_offline">Jashtë linje</string>

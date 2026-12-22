@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">სერვერთან დაწყვილება ვერ მოხერხდა</string>
     <string name="app_pairing_confirm">დაწყვილება</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho წინა ჯერზე შეჩერდა</string>
+    <string name="app_crash_message">ეს თქვენმა ტელეფონმა ჩაიწერა. გაგვიზიარეთ მისამართზე support@rhobear.ai და შევძლებთ გამოსწორებას. არაფერი იგზავნება, სანამ თქვენ არ გააზიარებთ.</string>
+    <string name="app_crash_share">ანგარიშის გაზიარება</string>
+    <string name="app_crash_open">OpenRho-ს გახსნა</string>
+    <string name="app_crash_subject">OpenRho-ს ავარიის ანგარიში</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">სერვერები</string>
     <string name="app_servers_back_description">%1$s-ზე დაბრუნება</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">შესვლის ბმული გავგზავნეთ %1$s-ზე. გახსენით ამ ტელეფონზე.</string>
     <string name="app_account_signed_in_as">შესული ხართ როგორც %1$s</string>
     <string name="app_account_sign_out">გამოსვლა</string>
+    <string name="app_account_delete">ანგარიშის წაშლა</string>
+    <string name="app_account_deleting">თქვენი ანგარიში იშლება…</string>
+    <string name="app_account_delete_title">წაიშალოს თქვენი RHOBEAR ანგარიში?</string>
+    <string name="app_account_delete_message">ეს წაშლის მთელ თქვენს RHOBEAR ანგარიშს და არა მხოლოდ ამ აპს: შენახულ მონაცემებს, API გასაღებებს და ჩვენგან ნაქირავებ ნებისმიერ სერვერს მთელი შიგთავსით. გამოუყენებელი კრედიტი დაიკარგება. ამის გაუქმება შეუძლებელია.</string>
+    <string name="app_account_delete_details">რა იშლება, რა უნდა შევინახოთ და როგორ მიიღოთ ჯერ ასლი: %1$s</string>
+    <string name="app_account_delete_no_copy">ჩემი მონაცემების ასლი არ მჭირდება</string>
+    <string name="app_account_deleted">თქვენი RHOBEAR ანგარიში წაშლილია.</string>
+    <string name="app_account_delete_pending">თქვენი ანგარიში ჯერ არ წაშლილა. ჯერ ვაჩერებთ თქვენს გადახდებს ან სერვერს. ხელახლა სცადეთ რამდენიმე წუთში.</string>
+    <string name="app_account_delete_sign_in_again">ანგარიშის წასაშლელად გამოდით, ხელახლა შედით და წაშალეთ 5 წუთის განმავლობაში. ასე ვრწმუნდებით, რომ ეს თქვენ ხართ.</string>
+    <string name="app_account_delete_apple_plan">თქვენ გაქვთ გეგმა App Store-ში. ჯერ იქ გააუქმეთ, შემდეგ კი წაშალეთ ანგარიში.</string>
+    <string name="app_account_delete_failed">თქვენი ანგარიშის წაშლა ვერ მოხერხდა. ხელახლა სცადეთ ან მოგვწერეთ მისამართზე support@rhobear.ai.</string>
     <string name="app_account_no_servers">თქვენს ანგარიშზე ჯერ სერვერები არაა. გახსენით OpenRho დესკტოპი თქვენს სერვერზე და იქ შედით იმავე ანგარიშით.</string>
     <string name="app_account_server_online">ქსელშია</string>
     <string name="app_account_server_offline">ქსელგარეშე</string>

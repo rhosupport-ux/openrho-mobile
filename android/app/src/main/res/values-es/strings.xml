@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">No se pudo emparejar con el servidor</string>
     <string name="app_pairing_confirm">Emparejar</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho se detuvo la última vez</string>
+    <string name="app_crash_message">Esto es lo que registró tu teléfono. Compártelo con nosotros en support@rhobear.ai y podremos arreglarlo. No se envía nada si no lo compartes.</string>
+    <string name="app_crash_share">Compartir informe</string>
+    <string name="app_crash_open">Abrir OpenRho</string>
+    <string name="app_crash_subject">Informe de fallo de OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servidores</string>
     <string name="app_servers_back_description">Volver a %1$s</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">Enviamos un enlace de inicio de sesión a %1$s. Ábrelo en este teléfono.</string>
     <string name="app_account_signed_in_as">Sesión iniciada como %1$s</string>
     <string name="app_account_sign_out">Cerrar sesión</string>
+    <string name="app_account_delete">Eliminar cuenta</string>
+    <string name="app_account_deleting">Eliminando tu cuenta…</string>
+    <string name="app_account_delete_title">¿Eliminar tu cuenta de RHOBEAR?</string>
+    <string name="app_account_delete_message">Esto elimina toda tu cuenta de RHOBEAR, no solo esta aplicación: tus datos guardados, tus claves de API y cualquier servidor que nos alquiles, con todo lo que contiene. El crédito sin usar se pierde. No se puede deshacer.</string>
+    <string name="app_account_delete_details">Qué se elimina, qué debemos conservar y cómo obtener antes una copia: %1$s</string>
+    <string name="app_account_delete_no_copy">No necesito una copia de mis datos</string>
+    <string name="app_account_deleted">Tu cuenta de RHOBEAR se ha eliminado.</string>
+    <string name="app_account_delete_pending">Tu cuenta aún no se ha eliminado. Primero estamos deteniendo tu facturación o tu servidor. Vuelve a intentarlo en unos minutos.</string>
+    <string name="app_account_delete_sign_in_again">Para eliminar tu cuenta, cierra sesión, vuelve a iniciarla y elimínala en un plazo de 5 minutos. Así nos aseguramos de que eres tú.</string>
+    <string name="app_account_delete_apple_plan">Tienes un plan con el App Store. Cancélalo allí primero y luego elimina tu cuenta.</string>
+    <string name="app_account_delete_failed">No se pudo eliminar tu cuenta. Vuelve a intentarlo o escribe a support@rhobear.ai.</string>
     <string name="app_account_no_servers">Aún no hay servidores en tu cuenta. Abre OpenRho Escritorio en tu servidor e inicia sesión allí con la misma cuenta.</string>
     <string name="app_account_server_online">En línea</string>
     <string name="app_account_server_offline">Sin conexión</string>

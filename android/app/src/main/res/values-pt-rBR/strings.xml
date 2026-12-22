@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Não foi possível emparelhar com o servidor</string>
     <string name="app_pairing_confirm">Emparelhar</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">O OpenRho parou da última vez</string>
+    <string name="app_crash_message">Isto é o que seu celular registrou. Compartilhe conosco em support@rhobear.ai para podermos corrigir. Nada é enviado se você não compartilhar.</string>
+    <string name="app_crash_share">Compartilhar relatório</string>
+    <string name="app_crash_open">Abrir o OpenRho</string>
+    <string name="app_crash_subject">Relatório de falha do OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servidores</string>
     <string name="app_servers_back_description">Voltar para %1$s</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">Enviamos um link de login para %1$s. Abra neste celular.</string>
     <string name="app_account_signed_in_as">Conectado como %1$s</string>
     <string name="app_account_sign_out">Sair</string>
+    <string name="app_account_delete">Excluir conta</string>
+    <string name="app_account_deleting">Excluindo sua conta…</string>
+    <string name="app_account_delete_title">Excluir sua conta RHOBEAR?</string>
+    <string name="app_account_delete_message">Isso exclui toda a sua conta RHOBEAR, não só este app: seus dados salvos, suas chaves de API e qualquer servidor que você alugue de nós, com tudo o que há nele. O crédito não usado é perdido. Não é possível desfazer.</string>
+    <string name="app_account_delete_details">O que é excluído, o que precisamos manter e como obter uma cópia antes: %1$s</string>
+    <string name="app_account_delete_no_copy">Não preciso de uma cópia dos meus dados</string>
+    <string name="app_account_deleted">Sua conta RHOBEAR foi excluída.</string>
+    <string name="app_account_delete_pending">Sua conta ainda não foi excluída. Primeiro estamos encerrando sua cobrança ou seu servidor. Tente novamente em alguns minutos.</string>
+    <string name="app_account_delete_sign_in_again">Para excluir sua conta, saia, entre novamente e exclua em até 5 minutos. Assim temos certeza de que é você.</string>
+    <string name="app_account_delete_apple_plan">Você tem um plano pela App Store. Cancele-o lá primeiro e depois exclua sua conta.</string>
+    <string name="app_account_delete_failed">Não foi possível excluir sua conta. Tente novamente ou escreva para support@rhobear.ai.</string>
     <string name="app_account_no_servers">Sua conta ainda não tem servidores. Abra o OpenRho Desktop no seu servidor e entre lá com a mesma conta.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Sem conexão</string>

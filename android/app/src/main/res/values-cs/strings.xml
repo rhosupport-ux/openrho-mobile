@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nepodařilo se spárovat se serverem</string>
     <string name="app_pairing_confirm">Spárovat</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho se minule zastavilo</string>
+    <string name="app_crash_message">Tohle zaznamenal váš telefon. Pošlete nám to na support@rhobear.ai a můžeme to opravit. Nic se neodešle, dokud to sami nesdílíte.</string>
+    <string name="app_crash_share">Sdílet hlášení</string>
+    <string name="app_crash_open">Otevřít OpenRho</string>
+    <string name="app_crash_subject">Hlášení o pádu OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servery</string>
     <string name="app_servers_back_description">Zpět na %1$s</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">Přihlašovací odkaz jsme poslali na %1$s. Otevřete ho na tomto telefonu.</string>
     <string name="app_account_signed_in_as">Přihlášeno jako %1$s</string>
     <string name="app_account_sign_out">Odhlásit se</string>
+    <string name="app_account_delete">Smazat účet</string>
+    <string name="app_account_deleting">Mažeme váš účet…</string>
+    <string name="app_account_delete_title">Smazat váš účet RHOBEAR?</string>
+    <string name="app_account_delete_message">Smaže se celý váš účet RHOBEAR, nejen tato aplikace: uložená data, klíče API a každý server, který si od nás pronajímáte, se vším, co na něm je. Nevyužitý kredit propadne. Nejde to vrátit zpět.</string>
+    <string name="app_account_delete_details">Co se smaže, co si musíme ponechat a jak předtím získat kopii: %1$s</string>
+    <string name="app_account_delete_no_copy">Kopii svých dat nepotřebuji</string>
+    <string name="app_account_deleted">Váš účet RHOBEAR je smazaný.</string>
+    <string name="app_account_delete_pending">Váš účet ještě není smazaný. Nejdřív zastavujeme platby nebo váš server. Zkuste to znovu za pár minut.</string>
+    <string name="app_account_delete_sign_in_again">Chcete-li účet smazat, odhlaste se, znovu se přihlaste a do 5 minut ho smažte. Ověříme si tak, že jste to vy.</string>
+    <string name="app_account_delete_apple_plan">Máte předplatné přes App Store. Nejdřív ho zrušte tam a pak smažte účet.</string>
+    <string name="app_account_delete_failed">Účet se nepodařilo smazat. Zkuste to znovu nebo napište na support@rhobear.ai.</string>
     <string name="app_account_no_servers">Na vašem účtu zatím nejsou žádné servery. Otevřete na svém serveru OpenRho desktop a přihlaste se tam stejným účtem.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Bez připojení</string>

@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">ຈັບຄູ່ກັບເຊີບເວີບໍ່ໄດ້</string>
     <string name="app_pairing_confirm">ຈັບຄູ່</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho ໄດ້ຢຸດໃນຄັ້ງກ່ອນ</string>
+    <string name="app_crash_message">ນີ້ແມ່ນສິ່ງທີ່ໂທລະສັບຂອງທ່ານບັນທຶກໄວ້. ແບ່ງປັນໃຫ້ພວກເຮົາທີ່ support@rhobear.ai ແລ້ວພວກເຮົາຈະແກ້ໄຂໄດ້. ບໍ່ມີຫຍັງຖືກສົ່ງ ນອກຈາກທ່ານຈະແບ່ງປັນ.</string>
+    <string name="app_crash_share">ແບ່ງປັນລາຍງານ</string>
+    <string name="app_crash_open">ເປີດ OpenRho</string>
+    <string name="app_crash_subject">ລາຍງານການຂັດຂ້ອງຂອງ OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">ເຊີບເວີ</string>
     <string name="app_servers_back_description">ກັບໄປທີ່ %1$s</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">ສົ່ງລິ້ງເຂົ້າສູ່ລະບົບໄປຫາ %1$s ແລ້ວ. ເປີດມັນໃນໂທລະສັບນີ້.</string>
     <string name="app_account_signed_in_as">ເຂົ້າສູ່ລະບົບເປັນ %1$s</string>
     <string name="app_account_sign_out">ອອກຈາກລະບົບ</string>
+    <string name="app_account_delete">ລຶບບັນຊີ</string>
+    <string name="app_account_deleting">ກຳລັງລຶບບັນຊີຂອງທ່ານ…</string>
+    <string name="app_account_delete_title">ລຶບບັນຊີ RHOBEAR ຂອງທ່ານບໍ?</string>
+    <string name="app_account_delete_message">ນີ້ຈະລຶບບັນຊີ RHOBEAR ທັງໝົດຂອງທ່ານ ບໍ່ແມ່ນແຕ່ແອັບນີ້: ຂໍ້ມູນທີ່ບັນທຶກໄວ້, ກະແຈ API ແລະ ເຊີບເວີທີ່ທ່ານເຊົ່າຈາກພວກເຮົາ ພ້ອມທຸກຢ່າງທີ່ຢູ່ໃນນັ້ນ. ເຄຣດິດທີ່ບໍ່ໄດ້ໃຊ້ຈະເສຍໄປ. ບໍ່ສາມາດຍົກເລີກໄດ້.</string>
+    <string name="app_account_delete_details">ສິ່ງທີ່ຖືກລຶບ, ສິ່ງທີ່ພວກເຮົາຕ້ອງເກັບໄວ້ ແລະ ວິທີຮັບສຳເນົາກ່ອນ: %1$s</string>
+    <string name="app_account_delete_no_copy">ຂ້ອຍບໍ່ຕ້ອງການສຳເນົາຂໍ້ມູນຂອງຂ້ອຍ</string>
+    <string name="app_account_deleted">ບັນຊີ RHOBEAR ຂອງທ່ານຖືກລຶບແລ້ວ.</string>
+    <string name="app_account_delete_pending">ບັນຊີຂອງທ່ານຍັງບໍ່ທັນຖືກລຶບ. ພວກເຮົາກຳລັງຢຸດການເກັບເງິນ ຫຼື ເຊີບເວີຂອງທ່ານກ່ອນ. ລອງໃໝ່ໃນອີກສອງສາມນາທີ.</string>
+    <string name="app_account_delete_sign_in_again">ເພື່ອລຶບບັນຊີ, ໃຫ້ອອກຈາກລະບົບ, ເຂົ້າສູ່ລະບົບໃໝ່ ແລ້ວລຶບພາຍໃນ 5 ນາທີ. ນີ້ເພື່ອໃຫ້ແນ່ໃຈວ່າແມ່ນທ່ານ.</string>
+    <string name="app_account_delete_apple_plan">ທ່ານມີແພັກເກັດກັບ App Store. ຍົກເລີກຢູ່ທີ່ນັ້ນກ່ອນ ແລ້ວຈຶ່ງລຶບບັນຊີຂອງທ່ານ.</string>
+    <string name="app_account_delete_failed">ບໍ່ສາມາດລຶບບັນຊີຂອງທ່ານໄດ້. ລອງໃໝ່ ຫຼື ຂຽນຫາ support@rhobear.ai.</string>
     <string name="app_account_no_servers">ຍັງບໍ່ມີເຊີບເວີໃນບັນຊີຂອງເຈົ້າ. ເປີດ OpenRho ເດັສທັອບໃນເຊີບເວີຂອງເຈົ້າ ແລ້ວເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີດຽວກັນ.</string>
     <string name="app_account_server_online">ອອນລາຍ</string>
     <string name="app_account_server_offline">ອອບລາຍ</string>

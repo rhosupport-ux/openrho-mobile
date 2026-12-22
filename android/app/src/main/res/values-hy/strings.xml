@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Չհաջողվեց զուգակցել սերվերի հետ</string>
     <string name="app_pairing_confirm">Զուգակցել</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho-ն անցյալ անգամ կանգ առավ</string>
+    <string name="app_crash_message">Սա գրանցել է ձեր հեռախոսը։ Կիսվեք մեզ հետ support@rhobear.ai հասցեով, և մենք կկարողանանք շտկել դա։ Ոչինչ չի ուղարկվում, քանի դեռ դուք չեք կիսվել։</string>
+    <string name="app_crash_share">Կիսվել զեկույցով</string>
+    <string name="app_crash_open">Բացել OpenRho-ն</string>
+    <string name="app_crash_subject">OpenRho-ի խափանման զեկույց</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Սերվերներ</string>
     <string name="app_servers_back_description">Հետ դեպի %1$s</string>
@@ -105,6 +112,17 @@
     <string name="app_account_email_sent">Մուտքի հղումն ուղարկվել է %1$s-ին։ Բացեք այն այս հեռախոսում։</string>
     <string name="app_account_signed_in_as">Մուտք եք գործել որպես %1$s</string>
     <string name="app_account_sign_out">Ելք</string>
+    <string name="app_account_delete">Ջնջել հաշիվը</string>
+    <string name="app_account_deleting">Ձեր հաշիվը ջնջվում է…</string>
+    <string name="app_account_delete_title">Ջնջե՞լ ձեր RHOBEAR հաշիվը</string>
+    <string name="app_account_delete_message">Սա ջնջում է ձեր ամբողջ RHOBEAR հաշիվը, ոչ միայն այս հավելվածը՝ պահված տվյալները, API բանալիները և մեզնից վարձակալած ցանկացած սերվեր՝ իր ամբողջ պարունակությամբ։ Չօգտագործված կրեդիտը կորչում է։ Սա հետարկել հնարավոր չէ։</string>
+    <string name="app_account_delete_details">Ինչ է ջնջվում, ինչ պետք է պահենք և ինչպես նախ պատճեն ստանալ՝ %1$s</string>
+    <string name="app_account_delete_no_copy">Ինձ պետք չէ իմ տվյալների պատճենը</string>
+    <string name="app_account_deleted">Ձեր RHOBEAR հաշիվը ջնջված է։</string>
+    <string name="app_account_delete_pending">Ձեր հաշիվը դեռ ջնջված չէ։ Նախ դադարեցնում ենք ձեր վճարումները կամ սերվերը։ Կրկին փորձեք մի քանի րոպեից։</string>
+    <string name="app_account_delete_sign_in_again">Հաշիվը ջնջելու համար դուրս եկեք, նորից մուտք գործեք և ջնջեք այն 5 րոպեի ընթացքում։ Այդպես համոզվում ենք, որ դա դուք եք։</string>
+    <string name="app_account_delete_apple_plan">Դուք App Store-ի բաժանորդագրություն ունեք։ Նախ չեղարկեք այն այնտեղ, ապա ջնջեք հաշիվը։</string>
+    <string name="app_account_delete_failed">Չհաջողվեց ջնջել ձեր հաշիվը։ Կրկին փորձեք կամ գրեք support@rhobear.ai հասցեին։</string>
     <string name="app_account_no_servers">Ձեր հաշվի վրա դեռ սերվերներ չկան։ Բացեք OpenRho դեսքթոփը ձեր սերվերում և մուտք գործեք այնտեղ նույն հաշվով։</string>
     <string name="app_account_server_online">Առցանց</string>
     <string name="app_account_server_offline">Անցանց</string>
