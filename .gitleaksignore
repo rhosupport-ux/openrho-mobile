@@ -1,0 +1,13 @@
+# Test fixtures that look like keys (fake pairing tokens, server keys and a test seal key); none is a credential.
+android/app/src/test/kotlin/ai/opencode/app/SystemIntegrationTests.kt:generic-api-key:140
+android/feature/system/src/test/kotlin/ai/opencode/feature/system/liveactivity/SessionLiveActivityTests.kt:generic-api-key:124
+android/feature/system/src/test/kotlin/ai/opencode/feature/system/liveactivity/SessionLiveActivityTests.kt:generic-api-key:190
+android/server/src/test/kotlin/ai/opencode/server/AppFeatureTests.kt:generic-api-key:318
+ios/OpenCodeTests/AppIconBadgeChurnTests.swift:generic-api-key:20
+ios/OpenCodeTests/AppFeatureTests+Migrations.swift:generic-api-key:46
+ios/OpenCodeTests/SessionActivityStepThrottleTests.swift:generic-api-key:12
+ios/OpenCodeTests/SessionActivityStepThrottleTests.swift:generic-api-key:103
+ios/OpenCodeTests/AppIconBadgeTests.swift:generic-api-key:399
+ios/OpenCodeTests/AppFeatureTests.swift:generic-api-key:1159
+ios/OpenCodeTests/SystemIntegrationTests.swift:generic-api-key:700
+relay/test/relay.test.ts:generic-api-key:7
