@@ -112,7 +112,7 @@ nonisolated enum ResonanceFieldState: Int, Equatable, Sendable, CaseIterable {
 /// toward it, so a change mid-flight keeps its velocity (`apply()` in the design).
 nonisolated struct ResonanceFieldScene: Equatable, Sendable {
   var state: ResonanceFieldState = .idle
-  /// The OpenCode mark's centre: the field's source.
+  /// The mark's centre: the field's source.
   var mark = CGPoint(x: 195, y: 262)
   /// Where the field may live: its radius around the mark, its top and bottom edges.
   var radius: CGFloat = 262

@@ -145,8 +145,10 @@ nonisolated struct ResonanceGeometry: Equatable, Sendable {
   static let designHeight: CGFloat = 844
   /// The design's top edge of the field (just under its 54 pt status bar).
   static let designTop: CGFloat = 58
-  /// The OpenCode mark's module (`MU`): the mark is 4 × 5 of them.
+  /// The mark's module (`MU`): the lattice pitch is a third of it.
   static let markUnit: CGFloat = 18
+  /// Rho, the field's mark, is a round orb.
+  static let markRadius: CGFloat = 45
 
   var size: CGSize
   var safeTop: CGFloat

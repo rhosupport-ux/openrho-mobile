@@ -3,7 +3,7 @@ import MetalKit
 import SwiftUI
 
 /// The Resonance onboarding's field: a lattice of needles that breathe around
-/// the OpenCode mark and answer a finger (`resonanceCells` and
+/// the Rho orb and answer a finger (`resonanceCells` and
 /// `resonanceFragment` in `ResonanceShaders.metal`). The scene is SwiftUI's
 /// coarse description; the renderer springs its own channels toward it every
 /// frame, so a change mid-flight retargets from where the field is, with its
@@ -307,7 +307,7 @@ nonisolated struct ResonanceCell: Equatable, Sendable {
 final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRenderer {
   private struct Uniforms {
     var res: SIMD4<Float>       // w, h (px), k (px per pt), time (s)
-    var mark: SIMD4<Float>      // mark x, y, mu, dark
+    var mark: SIMD4<Float>      // mark x, y, radius, dark
     var st: SIMD4<Float>        // weights: idle, pairing, connected, error
     var ev: SIMD4<Float>        // seconds since pairing, connected and error began; w = progress
     var ph: SIMD4<Float>        // phases: mark wave, computer wave, breath; w = lock
@@ -350,10 +350,13 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
 
   /// The design's mark module (`MU`) and the lattice pitch it registers, `MU / 3`.
   private static let mu = Double(ResonanceGeometry.markUnit)
+  private static let markRadius = Double(ResonanceGeometry.markRadius)
   private static let pitch = ResonanceFieldRenderer.mu / 3
   private static let tau = 2 * Double.pi
 
   private let kernel: MTLComputePipelineState
+  /// Rho, a still of the orb, premultiplied.
+  private let orb: MTLTexture
 
   /// The scene's state whose weight is 1, and when each state began.
   private var state = ResonanceFieldState.idle
@@ -364,8 +367,8 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
   private var mkX = FieldSpring(195)
   private var mkY = FieldSpring(262)
   private var vis = FieldSpring(0)
-  private var bx = FieldSpring(2 * ResonanceFieldRenderer.mu)
-  private var by = FieldSpring(2.5 * ResonanceFieldRenderer.mu)
+  private var bx = FieldSpring(ResonanceFieldRenderer.markRadius)
+  private var by = FieldSpring(ResonanceFieldRenderer.markRadius)
   private var over = FieldSpring(0)
   /// The field's radius, top edge and bottom edge (pt); the radius opens from 70.
   private var mask = [FieldSpring(70), FieldSpring(58), FieldSpring(492)]
@@ -426,13 +429,34 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
   nonisolated private static let kernel = DotScopeMetalShared.makeCompute(kernel: "resonanceCells")
 
   static func make() -> ResonanceFieldRenderer? {
-    guard let pipeline, let kernel else { return nil }
-    return ResonanceFieldRenderer(pipeline, kernel: kernel.pipeline)
+    guard let pipeline, let kernel, let orb = makeOrb(device: pipeline.device) else { return nil }
+    return ResonanceFieldRenderer(pipeline, kernel: kernel.pipeline, orb: orb)
   }
 
-  private init(_ shared: DotScopeMetalShared, kernel: MTLComputePipelineState) {
+  static func makeOrb(device: MTLDevice) -> MTLTexture? {
+    guard let image = UIImage(named: "ResonanceOrb")?.cgImage else { return nil }
+    let width = image.width, height = image.height
+    let info = CGImageAlphaInfo.premultipliedLast.rawValue
+    guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+          let context = CGContext(
+            data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width * 4,
+            space: space, bitmapInfo: info
+          ) else { return nil }
+    context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+    let descriptor = MTLTextureDescriptor.texture2DDescriptor(
+      pixelFormat: .rgba8Unorm, width: width, height: height, mipmapped: false
+    )
+    guard let bytes = context.data, let texture = device.makeTexture(descriptor: descriptor) else { return nil }
+    texture.replace(
+      region: MTLRegionMake2D(0, 0, width, height), mipmapLevel: 0, withBytes: bytes, bytesPerRow: width * 4
+    )
+    return texture
+  }
+
+  private init(_ shared: DotScopeMetalShared, kernel: MTLComputePipelineState, orb: MTLTexture) {
     self.shared = shared
     self.kernel = kernel
+    self.orb = orb
     super.init()
   }
 
@@ -484,7 +508,7 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
       )
       encoder.endEncoding()
     }
-    shared.encodeTriangle(in: view, commands: commands, uniforms: uniforms, buffer: cells)
+    shared.encodeTriangle(in: view, commands: commands, uniforms: uniforms, buffer: cells, texture: orb)
   }
 
   /// Applies the scene and steps the simulation by the frame's time.
@@ -530,8 +554,8 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
     mkX = FieldSpring(195)
     mkY = FieldSpring(262)
     vis = FieldSpring(0)
-    bx = FieldSpring(2 * Self.mu)
-    by = FieldSpring(2.5 * Self.mu)
+    bx = FieldSpring(Self.markRadius)
+    by = FieldSpring(Self.markRadius)
     over = FieldSpring(0)
     mask = [FieldSpring(70), FieldSpring(58), FieldSpring(492)]
     other = FieldSpring(0)
@@ -564,8 +588,8 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
     let live = scene.isLive
     vis.target = live ? 0 : 1
     over.target = live ? 1 : 0
-    bx.target = live ? 56 : 2 * Self.mu
-    by.target = live ? 56 : 2.5 * Self.mu
+    bx.target = live ? 56 : Self.markRadius
+    by.target = live ? 56 : Self.markRadius
     fin.target = live ? 124 : 0
     dir = live ? -1 : 1
     other.target = scene.showsComputer ? 1 : 0
@@ -691,7 +715,7 @@ final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRend
     var uniforms = Uniforms(
       res: [Float(pixels.width), Float(pixels.height), Float(scale), Float(clock * calm)],
       mark: [
-        Float(mkX.value), Float(mkY.value), Float(Self.mu), Float(min(max(theme.value, 0), 1)),
+        Float(mkX.value), Float(mkY.value), Float(Self.markRadius), Float(min(max(theme.value, 0), 1)),
       ],
       st: [Float(weights[0].value), Float(weights[1].value), Float(weights[2].value), Float(weights[3].value)],
       ev: [

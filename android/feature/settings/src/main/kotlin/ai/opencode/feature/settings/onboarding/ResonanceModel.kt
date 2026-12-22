@@ -128,7 +128,7 @@ enum class ResonanceFieldState { idle, pairing, connected, error }
  */
 data class ResonanceFieldScene(
     val state: ResonanceFieldState = ResonanceFieldState.idle,
-    /** The OpenCode mark's centre: the field's source. */
+    /** The mark's centre: the field's source. */
     val mark: Offset = Offset(195f, 262f),
     /** Where the field may live: its radius around the mark, its top and bottom edges. */
     val radius: Float = 262f,
