@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
 import SwiftUI
@@ -343,7 +345,7 @@ struct SessionLinkTests {
     let failures = LockIsolated(1)
     let store = TestStore(initialState: home()) { HomeFeature() } withDependencies: {
       $0.openCodeClient.getSession = { _, id throws(OpenCodeClientError) in
-        if failures.withValue({ defer { $0 -= 1 }; return $0 > 0 }) {
+        if failures.withValue({ left in defer { left -= 1 }; return left > 0 }) {
           throw OpenCodeClientError(message: "Unavailable", statusCode: 503)
         }
         return OpenCodeSession(id: id, title: "OPENCODE", projectID: "p", directory: "/p", updatedAt: .now)
@@ -364,7 +366,7 @@ struct SessionLinkTests {
     // The row's sends reach the screen, and the screen's links reach the rows.
     func appear() async {
       rows.sessionLinksAppeared([Self.id], row: "a")
-      for action in sent.withValue({ defer { $0 = [] }; return $0 }) {
+      for action in sent.withValue({ waiting in defer { waiting = [] }; return waiting }) {
         await store.send(.sessionDetail(.presented(action)))
       }
       rows.configuration.sessionLinks = store.state.sessionDetail?.sessionLinks ?? [:]
