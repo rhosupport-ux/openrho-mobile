@@ -154,7 +154,7 @@ internal fun mirrorResonance(old: ResonanceFlow?, state: AppFeature.State): Redu
             val failed = state.resonance.copy(
                 manualAttempt = false,
                 manualMethod = ResonanceFeature.ManualMethod.address,
-                manualProblem = state.errorMessage,
+                manualProblem = state.errorExplanation,
             )
             val cancelled = cancelConnection(state.copy(resonance = failed))
             val ended = Effect.send<AppFeature.Action>(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingEnded))
@@ -285,7 +285,7 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
                 screen.copy(
                     page = ResonanceScreen.Page.Failure,
                     failureTitle = title,
-                    failureMessage = connection.message,
+                    failureMessage = connection.explanation,
                     canCopyErrorReport = true,
                 )
             }

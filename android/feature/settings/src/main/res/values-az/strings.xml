@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirişlər</string>
-    <string name="settings_notifications_unavailable">Hələ mövcud deyil</string>
     <string name="settings_email_support">Dəstəyə e-poçt göndərin</string>
     <string name="settings_notifications_notify_about">Nə haqqında bildirilsin</string>
     <string name="settings_notifications_level_all">Hər şey</string>

@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">བརྡ་བསྐུལ་ཚུ།</string>
-    <string name="settings_notifications_unavailable">ད་ལྟོ་མེད།</string>
     <string name="settings_email_support">རྒྱབ་སྐྱོར་ལུ་གློག་འཕྲིན་གཏང་།</string>
     <string name="settings_notifications_notify_about">བརྡ་བསྐུལ་འབད་ནི།</string>
     <string name="settings_notifications_level_all">ག་ར།</string>

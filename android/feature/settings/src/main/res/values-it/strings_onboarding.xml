@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Gli appunti sono vuoti</string>
     <string name="settings_resonance_link_problem">Inserisci un link di abbinamento completo da Impostazioni → Associazione in OpenRho desktop.</string>
     <string name="settings_resonance_title">Associa il tuo server</string>
+    <string name="settings_resonance_intro">OpenRho lavora sul tuo computer.\nQuesto telefono lo guida.</string>
     <string name="settings_resonance_mode_label">Dove viene eseguito OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Copia %1$s</string>
     <string name="settings_resonance_scan_code">Scansiona codice</string>
     <string name="settings_resonance_add_manually">Aggiungi server manualmente</string>
+    <string name="settings_resonance_send_link">Non c’è ancora OpenRho lì? Invia il link</string>
     <string name="settings_resonance_scan_hint">Inquadra il codice sul tuo server</string>
     <string name="settings_resonance_paste_link">Incolla link</string>
     <string name="settings_resonance_no_camera_title">Nessuna fotocamera disponibile</string>

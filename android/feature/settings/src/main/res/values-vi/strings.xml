@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Thông báo</string>
-    <string name="settings_notifications_unavailable">Chưa khả dụng</string>
     <string name="settings_email_support">Gửi email cho bộ phận hỗ trợ</string>
     <string name="settings_notifications_notify_about">Thông báo về</string>
     <string name="settings_notifications_level_all">Mọi thứ</string>

@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Ilmoitukset</string>
-    <string name="settings_notifications_unavailable">Ei vielä saatavilla</string>
     <string name="settings_email_support">Lähetä sähköpostia tukeen</string>
     <string name="settings_notifications_notify_about">Mistä ilmoitetaan</string>
     <string name="settings_notifications_level_all">Kaikki</string>

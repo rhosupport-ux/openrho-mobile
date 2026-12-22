@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Klippiborðið hjá tær er tómt</string>
     <string name="settings_resonance_link_problem">Skriva eina fulla paringarleinkju frá Innstillingar → Parar í OpenRho-skriviborðsforritinum.</string>
     <string name="settings_resonance_title">Para við tínum ambætara</string>
+    <string name="settings_resonance_intro">OpenRho arbeiðir á telduni hjá tær.\nHesin telefonin stýrir tí.</string>
     <string name="settings_resonance_mode_label">Hvar OpenRho koyrir</string>
     <string name="settings_resonance_mode_desktop">Skriviborð</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Avrita %1$s</string>
     <string name="settings_resonance_scan_code">Skanna kotu</string>
     <string name="settings_resonance_add_manually">Legg ambætara til manuelt</string>
+    <string name="settings_resonance_send_link">Einki OpenRho har enn? Send leinkjuna</string>
     <string name="settings_resonance_scan_hint">Rikt myndavélina móti koduni á ambætaranum tínum</string>
     <string name="settings_resonance_paste_link">Set leinkju inn</string>
     <string name="settings_resonance_no_camera_title">Einki myndatól tøkt</string>

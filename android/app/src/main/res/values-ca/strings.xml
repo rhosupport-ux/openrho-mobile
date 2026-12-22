@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Elimina el servidor</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Comprova que l’ordinador estigui encès, que hi tinguis l’OpenRho obert i que aquest telèfon estigui a la mateixa Wi-Fi.</string>
+    <string name="app_error_check_computer">Comprova que l’ordinador estigui encès i que hi tinguis l’OpenRho obert.</string>
+    <string name="app_error_check_address">Comprova que l’adreça no tingui errors. Si acaba en .ts.net, activa el Tailscale en aquest telèfon.</string>
+    <string name="app_error_check_internet">Comprova la connexió a Internet d’aquest telèfon.</string>
     <string name="app_error_phase">Fase: %1$s</string>
     <string name="app_error_server">Servidor: %1$s</string>
     <string name="app_error_attempt">Intent: %1$d</string>

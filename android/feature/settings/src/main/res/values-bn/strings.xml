@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">বিজ্ঞপ্তি</string>
-    <string name="settings_notifications_unavailable">এখনও উপলব্ধ নয়</string>
     <string name="settings_email_support">সহায়তায় ইমেল করুন</string>
     <string name="settings_notifications_notify_about">বিজ্ঞপ্তির বিষয়</string>
     <string name="settings_notifications_level_all">সবকিছু</string>

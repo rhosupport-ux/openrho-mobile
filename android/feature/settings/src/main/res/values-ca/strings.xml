@@ -53,7 +53,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Notificacions</string>
-    <string name="settings_notifications_unavailable">Encara no disponible</string>
     <string name="settings_email_support">Envia un correu al suport</string>
     <string name="settings_notifications_notify_about">Notifica sobre</string>
     <string name="settings_notifications_level_all">Tot</string>

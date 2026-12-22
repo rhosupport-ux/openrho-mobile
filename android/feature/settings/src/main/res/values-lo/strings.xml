@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">ການແຈ້ງເຕືອນ</string>
-    <string name="settings_notifications_unavailable">ຍັງບໍ່ພ້ອມໃຊ້ງານ</string>
     <string name="settings_email_support">ສົ່ງອີເມວຫາຝ່າຍຊ່ວຍເຫຼືອ</string>
     <string name="settings_notifications_notify_about">ແຈ້ງເຕືອນກ່ຽວກັບ</string>
     <string name="settings_notifications_level_all">ທຸກຢ່າງ</string>

@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">移除伺服器</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">請檢查電腦已開機、OpenRho 已在電腦上開啟，而且這支手機連上的是同一個 Wi-Fi。</string>
+    <string name="app_error_check_computer">請檢查電腦已開機，而且 OpenRho 已在電腦上開啟。</string>
+    <string name="app_error_check_address">請檢查地址是否有拼字錯誤。如果以 .ts.net 結尾，請在這支手機上開啟 Tailscale。</string>
+    <string name="app_error_check_internet">請檢查這支手機的網路連線。</string>
     <string name="app_error_phase">階段：%1$s</string>
     <string name="app_error_server">伺服器：%1$s</string>
     <string name="app_error_attempt">嘗試次數：%1$d</string>

@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">ការជូនដំណឹង</string>
-    <string name="settings_notifications_unavailable">មិនទាន់មាននៅឡើយ</string>
     <string name="settings_email_support">ផ្ញើអ៊ីមែលទៅផ្នែកជំនួយ</string>
     <string name="settings_notifications_notify_about">ជូនដំណឹងអំពី</string>
     <string name="settings_notifications_level_all">អ្វីគ្រប់យ៉ាង</string>

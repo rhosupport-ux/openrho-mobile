@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Poista palvelin</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Tarkista, että tietokone on päällä, OpenRho on siinä auki ja tämä puhelin on samassa Wi-Fi-verkossa.</string>
+    <string name="app_error_check_computer">Tarkista, että tietokone on päällä ja OpenRho on siinä auki.</string>
+    <string name="app_error_check_address">Tarkista, ettei osoitteessa ole kirjoitusvirheitä. Jos sen lopussa on .ts.net, ota Tailscale käyttöön tässä puhelimessa.</string>
+    <string name="app_error_check_internet">Tarkista tämän puhelimen internetyhteys.</string>
     <string name="app_error_phase">Vaihe: %1$s</string>
     <string name="app_error_server">Palvelin: %1$s</string>
     <string name="app_error_attempt">Yritys: %1$d</string>

@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">ဆာဗာကို ဖယ်ရှားပါ</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">ကွန်ပျူတာ ဖွင့်ထားကြောင်း၊ ၎င်းပေါ်တွင် OpenRho ဖွင့်ထားကြောင်းနှင့် ဤဖုန်းသည် Wi-Fi တစ်ခုတည်းတွင် ရှိကြောင်း စစ်ဆေးပါ။</string>
+    <string name="app_error_check_computer">ကွန်ပျူတာ ဖွင့်ထားကြောင်းနှင့် ၎င်းပေါ်တွင် OpenRho ဖွင့်ထားကြောင်း စစ်ဆေးပါ။</string>
+    <string name="app_error_check_address">လိပ်စာတွင် စာလုံးပေါင်းအမှား ရှိမရှိ စစ်ဆေးပါ။ .ts.net ဖြင့် ဆုံးပါက ဤဖုန်းတွင် Tailscale ကို ဖွင့်ပါ။</string>
+    <string name="app_error_check_internet">ဤဖုန်း၏ အင်တာနက်ချိတ်ဆက်မှုကို စစ်ဆေးပါ။</string>
     <string name="app_error_phase">အဆင့်: %1$s</string>
     <string name="app_error_server">ဆာဗာ: %1$s</string>
     <string name="app_error_attempt">ကြိုးစားမှု: %1$d</string>

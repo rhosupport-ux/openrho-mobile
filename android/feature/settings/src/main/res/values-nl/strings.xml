@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Meldingen</string>
-    <string name="settings_notifications_unavailable">Nog niet beschikbaar</string>
     <string name="settings_email_support">Support mailen</string>
     <string name="settings_notifications_notify_about">Meldingen voor</string>
     <string name="settings_notifications_level_all">Alles</string>

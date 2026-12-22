@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Ukloni server</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Provjerite da li je računar uključen, da li je OpenRho otvoren na njemu i da li je ovaj telefon na istoj Wi-Fi mreži.</string>
+    <string name="app_error_check_computer">Provjerite da li je računar uključen i da li je OpenRho otvoren na njemu.</string>
+    <string name="app_error_check_address">Provjerite ima li grešaka u adresi. Ako završava sa .ts.net, uključite Tailscale na ovom telefonu.</string>
+    <string name="app_error_check_internet">Provjerite internetsku vezu ovog telefona.</string>
     <string name="app_error_phase">Faza: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Pokušaj: %1$d</string>

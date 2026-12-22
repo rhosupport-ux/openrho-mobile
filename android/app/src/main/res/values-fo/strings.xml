@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Tak ambætara burtur</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Kanna, at teldan er tendrað, at OpenRho er opið á henni, og at hesin telefonin er á sama Wi-Fi.</string>
+    <string name="app_error_check_computer">Kanna, at teldan er tendrað, og at OpenRho er opið á henni.</string>
+    <string name="app_error_check_address">Kanna adressuna fyri stavivillur. Endar hon við .ts.net, so tendra Tailscale á hesum telefoninum.</string>
+    <string name="app_error_check_internet">Kanna internetsambandið hjá hesum telefoninum.</string>
     <string name="app_error_phase">Stig: %1$s</string>
     <string name="app_error_server">Ambætari: %1$s</string>
     <string name="app_error_attempt">Roynd: %1$d</string>
