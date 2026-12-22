@@ -497,14 +497,13 @@ private class SpeechSetup(private val context: Context) {
         val offered = withContext(Dispatchers.Main) { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }
         val available = withContext(Dispatchers.Main) { SpeechRecognizer.isRecognitionAvailable(context) }
         if (!offered && !available) throw DictationError.LocaleUnsupported()
-        val support = withTimeoutOrNull(INSTALL_WAIT) { support(offered) }
-        val onDevice = recognizesOnDevice(offered, listsLanguages = support != null, hasNormalRecognizer = available)
-        if (offered && !onDevice) AppLog.voice.notice("dictation_on_device_skipped reason=languages_unknown")
-        val supported = when {
-            support == null -> null
-            onDevice -> support.installedOnDeviceLanguages + support.pendingOnDeviceLanguages + support.supportedOnDeviceLanguages
-            else -> support.onlineLanguages + support.installedOnDeviceLanguages
-        }
+        val offer = if (offered) withTimeoutOrNull(INSTALL_WAIT) { support(onDevice = true) } else null
+        val offeredLanguages = offer?.let { it.installedOnDeviceLanguages + it.pendingOnDeviceLanguages + it.supportedOnDeviceLanguages }
+        val onDevice = recognizesOnDevice(offered, offeredLanguages, hasNormalRecognizer = available)
+        if (offered && !onDevice) AppLog.voice.notice("dictation_on_device_skipped languages=${offeredLanguages?.size ?: "unknown"}")
+        val support = if (onDevice) offer else withTimeoutOrNull(INSTALL_WAIT) { support(onDevice = false) }
+        // A normal recognizer that names no language hasn't said no to this one.
+        val supported = if (onDevice) offeredLanguages else support?.let { it.onlineLanguages + it.installedOnDeviceLanguages }?.ifEmpty { null }
         val language = bestLocale(supported)
         val needsInstall = onDevice && support != null && language !in support.installedOnDeviceLanguages
         // Warming up never downloads: `triggerModelDownload` shows a system
@@ -584,12 +583,8 @@ private class SpeechSetup(private val context: Context) {
     }
 
     private fun bestLocale(supported: List<String>?): String {
-        val current = Locale.getDefault()
-        val tag = current.toLanguageTag()
-        if (supported == null) return tag
-        if (supported.any { it.equals(tag, ignoreCase = true) }) return tag
-        supported.firstOrNull { Locale.forLanguageTag(it).language == current.language }?.let { return it }
-        return supported.firstOrNull { it.equals("en-US", ignoreCase = true) } ?: throw DictationError.LocaleUnsupported()
+        if (supported == null) return Locale.getDefault().toLanguageTag()
+        return matchingLocale(supported) ?: supported.firstOrNull { it.equals("en-US", ignoreCase = true) } ?: throw DictationError.LocaleUnsupported()
     }
 
     private companion object {
@@ -600,13 +595,24 @@ private class SpeechSetup(private val context: Context) {
     }
 }
 
+/** [current] itself, or another region of its language, among [supported]; null when it isn't there. */
+internal fun matchingLocale(supported: List<String>, current: Locale = Locale.getDefault()): String? {
+    val tag = current.toLanguageTag()
+    if (supported.any { it.equals(tag, ignoreCase = true) }) return tag
+    return supported.firstOrNull { Locale.forLanguageTag(it).language == current.language }
+}
+
 /**
- * Whether to use the recognizer that stays on the phone. Some phones offer one but won't list its
- * languages, then fail every recording for want of a language pack (Unisoc T606, Android 13): their
- * normal recognizer is used, if there is one.
+ * Whether to use the recognizer that stays on the phone: when it has the person's language, or there
+ * is no other. Some phones offer one but won't list its languages ([languages] null; Unisoc T606,
+ * Android 13) or list none, and it then fails every recording: their normal recognizer is used.
  */
-internal fun recognizesOnDevice(offered: Boolean, listsLanguages: Boolean, hasNormalRecognizer: Boolean): Boolean =
-    offered && (listsLanguages || !hasNormalRecognizer)
+internal fun recognizesOnDevice(
+    offered: Boolean,
+    languages: List<String>?,
+    hasNormalRecognizer: Boolean,
+    current: Locale = Locale.getDefault(),
+): Boolean = offered && (!hasNormalRecognizer || languages != null)
 
 /** The service can retain the listener after destroy(). Detach the waiting press even if it never calls back. */
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
