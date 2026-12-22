@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Poslali smo link za prijavu na %1$s. Otvori ga na ovom telefonu.</string>
     <string name="app_account_signed_in_as">Prijavljen si kao %1$s</string>
     <string name="app_account_sign_out">Odjavi se</string>
+    <string name="app_account_delete">Izbriši račun</string>
+    <string name="app_account_deleting">Brisanje računa…</string>
+    <string name="app_account_delete_title">Izbrisati tvoj RHOBEAR račun?</string>
+    <string name="app_account_delete_message">Ovo briše cijeli tvoj RHOBEAR račun, ne samo ovu aplikaciju: tvoje sačuvane podatke, API ključeve i svaki server koji iznajmljuješ od nas, sa svime na njemu. Neiskorišteni kredit propada. Ovo se ne može poništiti.</string>
+    <string name="app_account_delete_details">Šta se briše, šta moramo zadržati i kako prvo dobiti kopiju: %1$s</string>
+    <string name="app_account_delete_no_copy">Ne treba mi kopija mojih podataka</string>
+    <string name="app_account_deleted">Tvoj RHOBEAR račun je izbrisan.</string>
+    <string name="app_account_delete_pending">Tvoj račun još nije izbrisan. Prvo zaustavljamo naplatu ili tvoj server. Pokušaj ponovo za nekoliko minuta.</string>
+    <string name="app_account_delete_sign_in_again">Da izbrišeš račun, odjavi se, ponovo se prijavi i izbriši ga u roku od 5 minuta. Tako znamo da si to ti.</string>
+    <string name="app_account_delete_apple_plan">Imaš plan preko App Storea. Prvo ga otkaži tamo, pa izbriši račun.</string>
+    <string name="app_account_delete_failed">Račun nije izbrisan. Pokušaj ponovo ili piši na support@rhobear.ai.</string>
     <string name="app_account_no_servers">Još nema servera na tvom računu. Otvori OpenRho desktop na svom serveru i prijavi se tamo s istim računom.</string>
     <string name="app_account_server_online">Na mreži</string>
     <string name="app_account_server_offline">Van mreže</string>

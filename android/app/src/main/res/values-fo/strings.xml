@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Vit sendu eina innritanleinkju til %1$s. Opna hana á hesi telefonini.</string>
     <string name="app_account_signed_in_as">Innritaður sum %1$s</string>
     <string name="app_account_sign_out">Rita út</string>
+    <string name="app_account_delete">Strika kontu</string>
+    <string name="app_account_deleting">Konta tín verður strikað…</string>
+    <string name="app_account_delete_title">Strika RHOBEAR-kontu tína?</string>
+    <string name="app_account_delete_message">Hetta strikar alla RHOBEAR-kontu tína, ikki bara hesa appina: goymdu dátur tínar, API-lyklar tínar og allar ambætarar, tú leigar frá okkum, við øllum á teimum. Ónýttur kreditur fer fyri skeyti. Tað kann ikki angrast.</string>
+    <string name="app_account_delete_details">Hvat verður strikað, hvat vit mugu varðveita, og hvussu tú fært eitt avrit fyrst: %1$s</string>
+    <string name="app_account_delete_no_copy">Mær tørvar ikki avrit av mínum dátum</string>
+    <string name="app_account_deleted">RHOBEAR-konta tín er strikað.</string>
+    <string name="app_account_delete_pending">Konta tín er ikki strikað enn. Vit steðga fyrst gjaldinum ella ambætaranum hjá tær. Royn aftur um nakrar minuttir.</string>
+    <string name="app_account_delete_sign_in_again">Fyri at strika kontu tína, rita út, rita inn aftur og strika hana innan 5 minuttir. Soleiðis vita vit, at tað ert tú.</string>
+    <string name="app_account_delete_apple_plan">Tú hevur eitt hald umvegis App Store. Uppsig tað har fyrst, og strika síðani kontuna.</string>
+    <string name="app_account_delete_failed">Konta tín kundi ikki strikast. Royn aftur, ella skriva til support@rhobear.ai.</string>
     <string name="app_account_no_servers">Ongir ambætarar á tíni kontu enn. Opna OpenRho skriviborð á tínum ambætara og rita inn har við somu kontu.</string>
     <string name="app_account_server_online">Við samband</string>
     <string name="app_account_server_offline">Uttan samband</string>

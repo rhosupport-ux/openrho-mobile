@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Vi har skickat en inloggningslänk till %1$s. Öppna den på den här telefonen.</string>
     <string name="app_account_signed_in_as">Inloggad som %1$s</string>
     <string name="app_account_sign_out">Logga ut</string>
+    <string name="app_account_delete">Radera konto</string>
+    <string name="app_account_deleting">Ditt konto raderas…</string>
+    <string name="app_account_delete_title">Vill du radera ditt RHOBEAR-konto?</string>
+    <string name="app_account_delete_message">Det här raderar hela ditt RHOBEAR-konto, inte bara den här appen: dina sparade data, dina API-nycklar och alla servrar du hyr av oss, med allt som finns på dem. Oanvänd kredit går förlorad. Det går inte att ångra.</string>
+    <string name="app_account_delete_details">Vad som raderas, vad vi måste behålla och hur du får en kopia först: %1$s</string>
+    <string name="app_account_delete_no_copy">Jag behöver ingen kopia av mina data</string>
+    <string name="app_account_deleted">Ditt RHOBEAR-konto är raderat.</string>
+    <string name="app_account_delete_pending">Ditt konto är inte raderat än. Vi stoppar först din betalning eller din server. Försök igen om några minuter.</string>
+    <string name="app_account_delete_sign_in_again">För att radera kontot loggar du ut, loggar in igen och raderar det inom 5 minuter. Så vet vi att det är du.</string>
+    <string name="app_account_delete_apple_plan">Du har en prenumeration via App Store. Avsluta den där först och radera sedan kontot.</string>
+    <string name="app_account_delete_failed">Det gick inte att radera kontot. Försök igen eller skriv till support@rhobear.ai.</string>
     <string name="app_account_no_servers">Inga servrar på ditt konto än. Öppna OpenRho-datorappen på din server och logga in där med samma konto.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>

@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">အကောင့်ဝင်လင့်ခ်ကို %1$s သို့ ပို့ပြီးပါပြီ။ ဤဖုန်းတွင် ဖွင့်ပါ။</string>
     <string name="app_account_signed_in_as">%1$s အနေဖြင့် အကောင့်ဝင်ထားသည်</string>
     <string name="app_account_sign_out">အကောင့်ထွက်ပါ</string>
+    <string name="app_account_delete">အကောင့်ကို ဖျက်ပါ</string>
+    <string name="app_account_deleting">သင့်အကောင့်ကို ဖျက်နေသည်…</string>
+    <string name="app_account_delete_title">သင့် RHOBEAR အကောင့်ကို ဖျက်မလား။</string>
+    <string name="app_account_delete_message">ဤအက်ပ်တစ်ခုတည်းမဟုတ်ဘဲ သင့် RHOBEAR အကောင့်တစ်ခုလုံးကို ဖျက်ပါမည်- သိမ်းထားသော ဒေတာ၊ API ကီးများနှင့် ကျွန်ုပ်တို့ထံမှ ငှားထားသော ဆာဗာအားလုံးကို ၎င်းပေါ်ရှိ အရာအားလုံးနှင့်အတူ ဖျက်ပါမည်။ အသုံးမပြုရသေးသော ခရက်ဒစ်များ ဆုံးရှုံးပါမည်။ ပြန်ပြင်၍ မရပါ။</string>
+    <string name="app_account_delete_details">ဘာတွေ ဖျက်မည်၊ ကျွန်ုပ်တို့ ဘာတွေ သိမ်းထားရမည်နှင့် မိတ္တူကို အရင်ရယူနည်း- %1$s</string>
+    <string name="app_account_delete_no_copy">ကျွန်ုပ်၏ ဒေတာမိတ္တူ မလိုအပ်ပါ</string>
+    <string name="app_account_deleted">သင့် RHOBEAR အကောင့်ကို ဖျက်ပြီးပါပြီ။</string>
+    <string name="app_account_delete_pending">သင့်အကောင့်ကို မဖျက်ရသေးပါ။ သင့်ငွေပေးချေမှု သို့မဟုတ် ဆာဗာကို အရင်ရပ်နေပါသည်။ မိနစ်အနည်းငယ်အကြာတွင် ပြန်ကြိုးစားပါ။</string>
+    <string name="app_account_delete_sign_in_again">အကောင့်ဖျက်ရန် အကောင့်ထွက်ပါ၊ ပြန်ဝင်ပါ၊ ထို့နောက် 5 မိနစ်အတွင်း ဖျက်ပါ။ ၎င်းသည် သင်ကိုယ်တိုင်ဖြစ်ကြောင်း သေချာစေပါသည်။</string>
+    <string name="app_account_delete_apple_plan">App Store တွင် သင့်အစီအစဉ်တစ်ခု ရှိပါသည်။ ၎င်းကို ထိုနေရာတွင် အရင်ပယ်ဖျက်ပြီးမှ အကောင့်ကို ဖျက်ပါ။</string>
+    <string name="app_account_delete_failed">သင့်အကောင့်ကို ဖျက်၍မရပါ။ ပြန်ကြိုးစားပါ သို့မဟုတ် support@rhobear.ai သို့ စာရေးပါ။</string>
     <string name="app_account_no_servers">သင့်အကောင့်တွင် ဆာဗာ မရှိသေးပါ။ သင့်ဆာဗာတွင် OpenRho ဒက်စ်တော့ကို ဖွင့်ပြီး အကောင့်တစ်ခုတည်းဖြင့် ထိုနေရာတွင် အကောင့်ဝင်ပါ။</string>
     <string name="app_account_server_online">အွန်လိုင်း</string>
     <string name="app_account_server_offline">အော့ဖ်လိုင်း</string>

@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Lähetimme kirjautumislinkin osoitteeseen %1$s. Avaa se tässä puhelimessa.</string>
     <string name="app_account_signed_in_as">Kirjautunut: %1$s</string>
     <string name="app_account_sign_out">Kirjaudu ulos</string>
+    <string name="app_account_delete">Poista tili</string>
+    <string name="app_account_deleting">Tiliäsi poistetaan…</string>
+    <string name="app_account_delete_title">Poistetaanko RHOBEAR-tilisi?</string>
+    <string name="app_account_delete_message">Tämä poistaa koko RHOBEAR-tilisi, ei vain tätä sovellusta: tallennetut tietosi, API-avaimesi ja jokaisen meiltä vuokraamasi palvelimen kaikkine sisältöineen. Käyttämätön saldo menetetään. Tätä ei voi kumota.</string>
+    <string name="app_account_delete_details">Mitä poistetaan, mitä meidän on säilytettävä ja miten saat ensin kopion: %1$s</string>
+    <string name="app_account_delete_no_copy">En tarvitse kopiota tiedoistani</string>
+    <string name="app_account_deleted">RHOBEAR-tilisi on poistettu.</string>
+    <string name="app_account_delete_pending">Tiliäsi ei ole vielä poistettu. Pysäytämme ensin laskutuksesi tai palvelimesi. Yritä uudelleen muutaman minuutin kuluttua.</string>
+    <string name="app_account_delete_sign_in_again">Jos haluat poistaa tilisi, kirjaudu ulos, kirjaudu uudelleen sisään ja poista tili 5 minuutin kuluessa. Näin varmistamme, että se olet sinä.</string>
+    <string name="app_account_delete_apple_plan">Sinulla on tilaus App Storessa. Peruuta se ensin siellä ja poista sitten tilisi.</string>
+    <string name="app_account_delete_failed">Tiliäsi ei voitu poistaa. Yritä uudelleen tai kirjoita osoitteeseen support@rhobear.ai.</string>
     <string name="app_account_no_servers">Tililläsi ei vielä ole palvelimia. Avaa OpenRho-työpöytäsovellus palvelimellasi ja kirjaudu siellä samalla tilillä.</string>
     <string name="app_account_server_online">Yhteydessä</string>
     <string name="app_account_server_offline">Ei yhteyttä</string>

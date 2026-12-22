@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">已將登入連結傳送至 %1$s。請在這台手機上開啟。</string>
     <string name="app_account_signed_in_as">已以 %1$s 登入</string>
     <string name="app_account_sign_out">登出</string>
+    <string name="app_account_delete">刪除帳戶</string>
+    <string name="app_account_deleting">正在刪除您的帳戶…</string>
+    <string name="app_account_delete_title">要刪除您的 RHOBEAR 帳戶嗎？</string>
+    <string name="app_account_delete_message">這會刪除您的整個 RHOBEAR 帳戶，而不只是這個應用程式：您儲存的資料、API 金鑰，以及您向我們租用的任何伺服器及其全部內容。未使用的點數將會失效。此動作無法復原。</string>
+    <string name="app_account_delete_details">哪些內容會刪除、哪些我們必須保留，以及如何先取得副本：%1$s</string>
+    <string name="app_account_delete_no_copy">我不需要資料副本</string>
+    <string name="app_account_deleted">您的 RHOBEAR 帳戶已刪除。</string>
+    <string name="app_account_delete_pending">您的帳戶尚未刪除。我們正在先停止您的帳單或伺服器。請過幾分鐘再試。</string>
+    <string name="app_account_delete_sign_in_again">若要刪除帳戶，請先登出，再重新登入，然後在 5 分鐘內刪除。這是為了確認是您本人。</string>
+    <string name="app_account_delete_apple_plan">您有透過 App Store 訂閱的方案。請先在那裡取消，再刪除帳戶。</string>
+    <string name="app_account_delete_failed">無法刪除您的帳戶。請再試一次，或寫信至 support@rhobear.ai。</string>
     <string name="app_account_no_servers">你的帳戶還沒有伺服器。請在伺服器上開啟 OpenRho 桌面版，並用同一個帳戶登入。</string>
     <string name="app_account_server_online">線上</string>
     <string name="app_account_server_offline">離線</string>

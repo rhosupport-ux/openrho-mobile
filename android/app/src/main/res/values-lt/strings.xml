@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Išsiuntėme prisijungimo nuorodą į %1$s. Atidarykite ją šiame telefone.</string>
     <string name="app_account_signed_in_as">Prisijungta kaip %1$s</string>
     <string name="app_account_sign_out">Atsijungti</string>
+    <string name="app_account_delete">Ištrinti paskyrą</string>
+    <string name="app_account_deleting">Jūsų paskyra trinama…</string>
+    <string name="app_account_delete_title">Ištrinti jūsų RHOBEAR paskyrą?</string>
+    <string name="app_account_delete_message">Bus ištrinta visa jūsų RHOBEAR paskyra, ne tik ši programėlė: išsaugoti duomenys, API raktai ir visi iš mūsų nuomojami serveriai su viskuo, kas juose yra. Nepanaudotas kreditas prarandamas. To negalima atšaukti.</string>
+    <string name="app_account_delete_details">Kas ištrinama, ką privalome pasilikti ir kaip pirmiau gauti kopiją: %1$s</string>
+    <string name="app_account_delete_no_copy">Man nereikia mano duomenų kopijos</string>
+    <string name="app_account_deleted">Jūsų RHOBEAR paskyra ištrinta.</string>
+    <string name="app_account_delete_pending">Jūsų paskyra dar neištrinta. Pirmiausia stabdome jūsų mokėjimus arba serverį. Bandykite dar kartą po kelių minučių.</string>
+    <string name="app_account_delete_sign_in_again">Norėdami ištrinti paskyrą, atsijunkite, vėl prisijunkite ir ištrinkite ją per 5 minutes. Taip įsitikiname, kad tai jūs.</string>
+    <string name="app_account_delete_apple_plan">Turite „App Store“ prenumeratą. Pirmiausia atšaukite ją ten, tada ištrinkite paskyrą.</string>
+    <string name="app_account_delete_failed">Paskyros ištrinti nepavyko. Bandykite dar kartą arba rašykite adresu support@rhobear.ai.</string>
     <string name="app_account_no_servers">Jūsų paskyroje dar nėra serverių. Atidarykite OpenRho darbalaukyje savo serveryje ir prisijunkite ten ta pačia paskyra.</string>
     <string name="app_account_server_online">Prisijungęs</string>
     <string name="app_account_server_offline">Neprisijungęs</string>

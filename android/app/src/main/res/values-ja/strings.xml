@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">%1$sにサインインリンクを送信しました。このスマホで開いてください。</string>
     <string name="app_account_signed_in_as">%1$sとしてサインイン中</string>
     <string name="app_account_sign_out">サインアウト</string>
+    <string name="app_account_delete">アカウントを削除</string>
+    <string name="app_account_deleting">アカウントを削除しています…</string>
+    <string name="app_account_delete_title">RHOBEARアカウントを削除しますか？</string>
+    <string name="app_account_delete_message">このアプリだけでなく、RHOBEARアカウント全体が削除されます。保存済みのデータ、APIキー、当社から借りているサーバーとその中身がすべて対象です。未使用のクレジットは失われます。この操作は取り消せません。</string>
+    <string name="app_account_delete_details">削除されるもの、当社が保管する必要があるもの、事前にコピーを入手する方法：%1$s</string>
+    <string name="app_account_delete_no_copy">自分のデータのコピーは不要です</string>
+    <string name="app_account_deleted">RHOBEARアカウントを削除しました。</string>
+    <string name="app_account_delete_pending">アカウントはまだ削除されていません。先にお支払いまたはサーバーを停止しています。数分後にもう一度試してください。</string>
+    <string name="app_account_delete_sign_in_again">アカウントを削除するには、サインアウトしてもう一度サインインし、5分以内に削除してください。ご本人であることを確認するためです。</string>
+    <string name="app_account_delete_apple_plan">App Storeのプランがあります。先にApp Storeで解約してから、アカウントを削除してください。</string>
+    <string name="app_account_delete_failed">アカウントを削除できませんでした。もう一度試すか、support@rhobear.ai までご連絡ください。</string>
     <string name="app_account_no_servers">アカウントにはまだサーバーがありません。あなたのサーバーでOpenRhoデスクトップを開き、同じアカウントでサインインしてください。</string>
     <string name="app_account_server_online">オンライン</string>
     <string name="app_account_server_offline">オフライン</string>

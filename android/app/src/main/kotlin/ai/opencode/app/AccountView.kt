@@ -1,7 +1,9 @@
 package ai.opencode.app
 
+import ai.opencode.core.R as CoreR
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
+import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.ui.OpenCodeShape
@@ -29,12 +31,14 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -56,6 +60,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -110,11 +115,19 @@ internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Acti
     val account by store.observe { it.rhobearAccount.value }
     val flow by store.observe { it.account }
     val signedIn = account != null
+    var confirmsDelete by rememberSaveable { mutableStateOf(false) }
+    if (signedIn && confirmsDelete) DeleteAccountDialog(
+        onDismiss = { confirmsDelete = false },
+        onDelete = {
+            confirmsDelete = false
+            store.send(AppFeature.Action.Account(AccountAction.DeleteConfirmed))
+        },
+    )
     LaunchedEffect(signedIn) {
         store.send(AppFeature.Action.Account(if (signedIn) AccountAction.MachinesRequested else AccountAction.OptionsRequested))
     }
     // Until the cloud offers a way in, the section isn't there at all.
-    if (!signedIn && flow.methods.isNullOrEmpty()) return
+    if (!signedIn && flow.methods.isNullOrEmpty() && flow.notice == null) return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -154,6 +167,23 @@ internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Acti
                 }
             }
         }
+        if (signedIn) {
+            TextButton(
+                onClick = { confirmsDelete = true },
+                enabled = !flow.isDeleting,
+                colors = ButtonDefaults.textButtonColors(contentColor = OpenCodeTheme.colors.destructive),
+            ) {
+                Text(stringResource(if (flow.isDeleting) R.string.app_account_deleting else R.string.app_account_delete))
+            }
+        }
+        flow.notice?.let {
+            Text(
+                it,
+                style = OpenCodeTextStyles.footnote,
+                color = OpenCodeTheme.colors.secondaryText,
+                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
         flow.error?.let {
             Text(
                 it,
@@ -164,6 +194,42 @@ internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Acti
         }
     }
 }
+
+/** What deleting the account does, and the choice to go without a copy of the data, before the button works. */
+@Composable
+private fun DeleteAccountDialog(onDismiss: () -> Unit, onDelete: () -> Unit) {
+    var declinesCopy by rememberSaveable { mutableStateOf(false) }
+    OpenCodeAlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.app_account_delete_title)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Text(stringResource(R.string.app_account_delete_message))
+                Text(stringResource(R.string.app_account_delete_details, DELETE_DETAILS))
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                        .toggleable(value = declinesCopy, role = Role.Checkbox, onValueChange = { declinesCopy = it }),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Checkbox(checked = declinesCopy, onCheckedChange = null)
+                    Text(stringResource(R.string.app_account_delete_no_copy))
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(
+                onClick = onDelete,
+                enabled = declinesCopy,
+                colors = ButtonDefaults.textButtonColors(contentColor = OpenCodeTheme.colors.destructive),
+            ) { Text(stringResource(R.string.app_account_delete)) }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(CoreR.string.common_cancel)) } },
+    )
+}
+
+/** The public page that lists what goes, what stays and how to get a copy first. */
+private const val DELETE_DETAILS = "rhobear.ai/delete-account"
 
 @Composable
 private fun SignInOptions(store: StoreOf<AppFeature.State, AppFeature.Action>, flow: AccountFlow) {

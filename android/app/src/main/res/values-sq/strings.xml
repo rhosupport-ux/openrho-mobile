@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">U dërgua një lidhje hyrjeje te %1$s. Hape në këtë telefon.</string>
     <string name="app_account_signed_in_as">Hyrje si %1$s</string>
     <string name="app_account_sign_out">Dil</string>
+    <string name="app_account_delete">Fshi llogarinë</string>
+    <string name="app_account_deleting">Llogaria jote po fshihet…</string>
+    <string name="app_account_delete_title">Të fshihet llogaria jote RHOBEAR?</string>
+    <string name="app_account_delete_message">Kjo fshin të gjithë llogarinë tënde RHOBEAR, jo vetëm këtë aplikacion: të dhënat e ruajtura, çelësat API dhe çdo server që merr me qira nga ne, me gjithçka në të. Krediti i papërdorur humbet. Kjo nuk mund të zhbëhet.</string>
+    <string name="app_account_delete_details">Çfarë fshihet, çfarë duhet të mbajmë dhe si të marrësh më parë një kopje: %1$s</string>
+    <string name="app_account_delete_no_copy">Nuk më duhet një kopje e të dhënave të mia</string>
+    <string name="app_account_deleted">Llogaria jote RHOBEAR u fshi.</string>
+    <string name="app_account_delete_pending">Llogaria jote nuk është fshirë ende. Po ndalojmë më parë faturimin ose serverin tënd. Provo sërish pas disa minutash.</string>
+    <string name="app_account_delete_sign_in_again">Për të fshirë llogarinë, dil, hyr sërish dhe fshije brenda 5 minutash. Kështu sigurohemi që je ti.</string>
+    <string name="app_account_delete_apple_plan">Ke një plan në App Store. Anuloje më parë atje, pastaj fshi llogarinë.</string>
+    <string name="app_account_delete_failed">Llogaria nuk mund të fshihej. Provo sërish ose shkruaj te support@rhobear.ai.</string>
     <string name="app_account_no_servers">Nuk ka ende serverë në llogarinë tënde. Hap OpenRho desktop në serverin tënd dhe hyr atje me të njëjtën llogari.</string>
     <string name="app_account_server_online">Në linjë</string>
     <string name="app_account_server_offline">Jashtë linje</string>

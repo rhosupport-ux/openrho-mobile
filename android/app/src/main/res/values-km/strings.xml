@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">យើងបានផ្ញើតំណចូលគណនីទៅ %1$s។ បើកវាលើទូរសព្ទនេះ។</string>
     <string name="app_account_signed_in_as">បានចូលគណនីជា %1$s</string>
     <string name="app_account_sign_out">ចេញគណនី</string>
+    <string name="app_account_delete">លុបគណនី</string>
+    <string name="app_account_deleting">កំពុងលុបគណនីរបស់អ្នក…</string>
+    <string name="app_account_delete_title">លុបគណនី RHOBEAR របស់អ្នកឬ?</string>
+    <string name="app_account_delete_message">វានឹងលុបគណនី RHOBEAR ទាំងមូលរបស់អ្នក មិនមែនតែកម្មវិធីនេះទេ៖ ទិន្នន័យដែលបានរក្សាទុក សោ API និងម៉ាស៊ីនមេណាមួយដែលអ្នកជួលពីយើង រួមទាំងអ្វីៗទាំងអស់នៅលើវា។ ក្រេឌីតដែលមិនទាន់ប្រើនឹងបាត់បង់។ វាមិនអាចត្រឡប់វិញបានទេ។</string>
+    <string name="app_account_delete_details">អ្វីដែលត្រូវលុប អ្វីដែលយើងត្រូវរក្សាទុក និងរបៀបទទួលច្បាប់ចម្លងជាមុន៖ %1$s</string>
+    <string name="app_account_delete_no_copy">ខ្ញុំមិនត្រូវការច្បាប់ចម្លងទិន្នន័យរបស់ខ្ញុំទេ</string>
+    <string name="app_account_deleted">គណនី RHOBEAR របស់អ្នកត្រូវបានលុបហើយ។</string>
+    <string name="app_account_delete_pending">គណនីរបស់អ្នកមិនទាន់ត្រូវបានលុបនៅឡើយទេ។ យើងកំពុងបញ្ឈប់ការគិតប្រាក់ ឬម៉ាស៊ីនមេរបស់អ្នកជាមុនសិន។ ព្យាយាមម្តងទៀតក្នុងរយៈពេលប៉ុន្មាននាទី។</string>
+    <string name="app_account_delete_sign_in_again">ដើម្បីលុបគណនី សូមចេញគណនី ចូលម្តងទៀត រួចលុបក្នុងរយៈពេល 5 នាទី។ វាធានាថាជាអ្នកពិតមែន។</string>
+    <string name="app_account_delete_apple_plan">អ្នកមានគម្រោងជាមួយ App Store។ បោះបង់វានៅទីនោះជាមុនសិន រួចលុបគណនីរបស់អ្នក។</string>
+    <string name="app_account_delete_failed">មិនអាចលុបគណនីរបស់អ្នកបានទេ។ ព្យាយាមម្តងទៀត ឬសរសេរទៅ support@rhobear.ai។</string>
     <string name="app_account_no_servers">មិនទាន់មានម៉ាស៊ីនមេនៅលើគណនីរបស់អ្នកទេ។ បើក OpenRho ដេស្កតុបនៅលើម៉ាស៊ីនមេរបស់អ្នក រួចចូលគណនីនៅទីនោះដោយប្រើគណនីដូចគ្នា។</string>
     <string name="app_account_server_online">មានអ៊ីនធឺណិត</string>
     <string name="app_account_server_offline">គ្មានអ៊ីនធឺណិត</string>

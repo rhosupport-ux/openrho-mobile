@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">%1$s-এ একটি সাইন-ইন লিঙ্ক পাঠানো হয়েছে। এই ফোনে সেটি খুলুন।</string>
     <string name="app_account_signed_in_as">%1$s হিসেবে সাইন ইন করেছেন</string>
     <string name="app_account_sign_out">সাইন আউট</string>
+    <string name="app_account_delete">অ্যাকাউন্ট মুছুন</string>
+    <string name="app_account_deleting">আপনার অ্যাকাউন্ট মোছা হচ্ছে…</string>
+    <string name="app_account_delete_title">আপনার RHOBEAR অ্যাকাউন্ট মুছবেন?</string>
+    <string name="app_account_delete_message">এটি শুধু এই অ্যাপ নয়, আপনার পুরো RHOBEAR অ্যাকাউন্ট মুছে দেয়: আপনার সংরক্ষিত ডেটা, API কী এবং আমাদের কাছ থেকে ভাড়া নেওয়া যেকোনো সার্ভার, তার সবকিছুসহ। অব্যবহৃত ক্রেডিট হারিয়ে যাবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="app_account_delete_details">কী মুছে যায়, আমাদের কী রাখতে হয় এবং আগে কীভাবে কপি নেবেন: %1$s</string>
+    <string name="app_account_delete_no_copy">আমার ডেটার কপি দরকার নেই</string>
+    <string name="app_account_deleted">আপনার RHOBEAR অ্যাকাউন্ট মুছে ফেলা হয়েছে।</string>
+    <string name="app_account_delete_pending">আপনার অ্যাকাউন্ট এখনও মোছা হয়নি। আমরা আগে আপনার বিলিং বা সার্ভার বন্ধ করছি। কয়েক মিনিট পরে আবার চেষ্টা করুন।</string>
+    <string name="app_account_delete_sign_in_again">অ্যাকাউন্ট মুছতে সাইন আউট করুন, আবার সাইন ইন করুন, তারপর ৫ মিনিটের মধ্যে মুছুন। এতে নিশ্চিত হওয়া যায় যে এটি আপনিই।</string>
+    <string name="app_account_delete_apple_plan">App Store-এ আপনার একটি প্ল্যান আছে। আগে সেখানে সেটি বাতিল করুন, তারপর অ্যাকাউন্ট মুছুন।</string>
+    <string name="app_account_delete_failed">আপনার অ্যাকাউন্ট মোছা যায়নি। আবার চেষ্টা করুন, অথবা support@rhobear.ai-এ লিখুন।</string>
     <string name="app_account_no_servers">আপনার অ্যাকাউন্টে এখনও কোনো সার্ভার নেই। আপনার সার্ভারে OpenRho ডেস্কটপ খুলুন এবং সেখানে একই অ্যাকাউন্ট দিয়ে সাইন ইন করুন।</string>
     <string name="app_account_server_online">অনলাইন</string>
     <string name="app_account_server_offline">অফলাইন</string>

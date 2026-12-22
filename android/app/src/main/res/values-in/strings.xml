@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Kami mengirim tautan masuk ke %1$s. Buka di ponsel ini.</string>
     <string name="app_account_signed_in_as">Masuk sebagai %1$s</string>
     <string name="app_account_sign_out">Keluar</string>
+    <string name="app_account_delete">Hapus akun</string>
+    <string name="app_account_deleting">Menghapus akun Anda…</string>
+    <string name="app_account_delete_title">Hapus akun RHOBEAR Anda?</string>
+    <string name="app_account_delete_message">Ini menghapus seluruh akun RHOBEAR Anda, bukan hanya aplikasi ini: data tersimpan, kunci API, dan server apa pun yang Anda sewa dari kami, beserta semua isinya. Kredit yang belum terpakai akan hilang. Ini tidak dapat dibatalkan.</string>
+    <string name="app_account_delete_details">Apa yang dihapus, apa yang harus kami simpan, dan cara mendapatkan salinan terlebih dahulu: %1$s</string>
+    <string name="app_account_delete_no_copy">Saya tidak memerlukan salinan data saya</string>
+    <string name="app_account_deleted">Akun RHOBEAR Anda telah dihapus.</string>
+    <string name="app_account_delete_pending">Akun Anda belum dihapus. Kami menghentikan penagihan atau server Anda terlebih dahulu. Coba lagi dalam beberapa menit.</string>
+    <string name="app_account_delete_sign_in_again">Untuk menghapus akun, keluar, masuk lagi, lalu hapus dalam 5 menit. Ini memastikan bahwa itu memang Anda.</string>
+    <string name="app_account_delete_apple_plan">Anda memiliki paket melalui App Store. Batalkan di sana dahulu, lalu hapus akun Anda.</string>
+    <string name="app_account_delete_failed">Tidak dapat menghapus akun Anda. Coba lagi, atau tulis ke support@rhobear.ai.</string>
     <string name="app_account_no_servers">Belum ada server di akun Anda. Buka OpenRho desktop di server Anda dan masuk di sana dengan akun yang sama.</string>
     <string name="app_account_server_online">Daring</string>
     <string name="app_account_server_offline">Luring</string>

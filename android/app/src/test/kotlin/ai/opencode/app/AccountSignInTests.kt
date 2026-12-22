@@ -183,6 +183,67 @@ class AccountSignInTests {
         effects.skipInFlightEffects()
     }
 
+    /** Deletes the account against a cloud that answers [status] with [body]; the store after its answer. */
+    private fun deleting(status: Int, body: String, check: (AppFeature.State, WireFixture, (Int) -> String) -> Unit) = runBlocking {
+        val answering = WireFixture { Reply.Json(status, body) }
+        try {
+            val effects = detachedScope(coroutineContext)
+            shared.run { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount("rho_session_1", "me@example.com")) }
+            val store = shared.appStore(shared.appState(), effects) {
+                this[RhobearAccountClient] = RhobearAccountClient(baseURL = answering.url)
+            }.apply { exhaustive = false }
+            store.send(account(AccountAction.DeleteConfirmed))
+            assertTrue(store.state.account.isDeleting)
+            store.receiveCase<AppFeature.Action.Account>()
+            assertFalse(store.state.account.isDeleting)
+            check(store.state, answering) { id -> store.withDependencies { localized(id) } }
+            effects.skipInFlightEffects()
+        } finally {
+            answering.close()
+        }
+    }
+
+    @Test
+    fun deletingTheAccountErasesItAndForgetsItHere() = deleting(200, """{"ok":true,"erased":true}""") { state, cloud, text ->
+        val request = cloud.requests.single()
+        assertEquals("DELETE /v1/account", request.route)
+        assertEquals("the person declined a copy in the dialog", "true", request.json()["exportOptedOut"]?.jsonPrimitive?.content)
+        assertNull(savedAccount)
+        assertEquals(text(R.string.app_account_deleted), state.account.notice)
+        assertNull(state.account.error)
+    }
+
+    @Test
+    fun aDeletionStillWaitingOnBillingIsNotCalledDone() = deleting(202, """{"ok":false,"pending":true,"reason":"billing_stop_pending"}""") { state, _, text ->
+        assertEquals("rho_session_1", savedAccount?.token)
+        assertEquals(text(R.string.app_account_delete_pending), state.account.notice)
+    }
+
+    @Test
+    fun anOlderSignInMustSignInAgainBeforeDeleting() =
+        deleting(403, """{"error":"account_deletion_needs_a_sign_in_within_5_minutes"}""") { state, _, text ->
+            assertEquals("rho_session_1", savedAccount?.token)
+            assertEquals(text(R.string.app_account_delete_sign_in_again), state.account.error)
+        }
+
+    @Test
+    fun anAppStorePlanIsCancelledWithAppleFirst() = deleting(409, """{"error":"apple_subscription_still_active"}""") { state, _, text ->
+        assertEquals("rho_session_1", savedAccount?.token)
+        assertEquals(text(R.string.app_account_delete_apple_plan), state.account.error)
+    }
+
+    @Test
+    fun aLateDeletionAnswerLeavesTheAccountSignedInSinceAlone() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val since = RhobearAccount("rho_session_2", "other@example.com")
+        shared.run { shared(ServerSharedKeys.rhobearAccount).set(since) }
+        val store = shared.appStore(shared.appState(), effects) {}.apply { exhaustive = false }
+        store.send(account(AccountAction.Deleted(RhobearAccount("rho_session_1", "me@example.com"), Result.success(true))))
+        assertEquals("rho_session_2", savedAccount?.token)
+        assertNull(store.state.account.notice)
+        effects.skipInFlightEffects()
+    }
+
     @Test
     fun aSessionEndedElsewhereSignsThisPhoneOutToo() = runBlocking {
         val ended = WireFixture { Reply.Json(401, """{"error":"unauthorized"}""") }

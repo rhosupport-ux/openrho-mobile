@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">हमने %1$s को साइन-इन लिंक भेज दिया है। इसे इस फ़ोन पर खोलें।</string>
     <string name="app_account_signed_in_as">%1$s के रूप में साइन इन हैं</string>
     <string name="app_account_sign_out">साइन आउट</string>
+    <string name="app_account_delete">खाता हटाएँ</string>
+    <string name="app_account_deleting">आपका खाता हटाया जा रहा है…</string>
+    <string name="app_account_delete_title">अपना RHOBEAR खाता हटाएँ?</string>
+    <string name="app_account_delete_message">इससे सिर्फ़ यह ऐप नहीं, आपका पूरा RHOBEAR खाता हट जाता है: आपका सहेजा गया डेटा, आपकी API कुंजियाँ और हमसे किराए पर लिया गया हर सर्वर, उस पर मौजूद सब कुछ समेत। बचा हुआ क्रेडिट खत्म हो जाता है। इसे वापस नहीं किया जा सकता।</string>
+    <string name="app_account_delete_details">क्या हटता है, हमें क्या रखना होता है और पहले कॉपी कैसे पाएँ: %1$s</string>
+    <string name="app_account_delete_no_copy">मुझे अपने डेटा की कॉपी नहीं चाहिए</string>
+    <string name="app_account_deleted">आपका RHOBEAR खाता हटा दिया गया है।</string>
+    <string name="app_account_delete_pending">आपका खाता अभी नहीं हटा है। हम पहले आपकी बिलिंग या आपका सर्वर बंद कर रहे हैं। कुछ मिनट बाद फिर से कोशिश करें।</string>
+    <string name="app_account_delete_sign_in_again">खाता हटाने के लिए साइन आउट करें, फिर से साइन इन करें और 5 मिनट के अंदर हटाएँ। इससे पक्का होता है कि यह आप ही हैं।</string>
+    <string name="app_account_delete_apple_plan">App Store पर आपका एक प्लान है। पहले उसे वहाँ रद्द करें, फिर अपना खाता हटाएँ।</string>
+    <string name="app_account_delete_failed">आपका खाता हटाया नहीं जा सका। फिर से कोशिश करें या support@rhobear.ai पर लिखें।</string>
     <string name="app_account_no_servers">अभी आपके खाते पर कोई सर्वर नहीं है। अपने सर्वर पर OpenRho डेस्कटॉप खोलें और वहीं उसी खाते से साइन इन करें।</string>
     <string name="app_account_server_online">ऑनलाइन</string>
     <string name="app_account_server_offline">ऑफ़लाइन</string>

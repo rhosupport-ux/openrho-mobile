@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Kirish havolasini %1$s manziliga yubordik. Uni shu telefonda oching.</string>
     <string name="app_account_signed_in_as">%1$s sifatida kirdingiz</string>
     <string name="app_account_sign_out">Chiqish</string>
+    <string name="app_account_delete">Hisobni o‘chirish</string>
+    <string name="app_account_deleting">Hisobingiz o‘chirilmoqda…</string>
+    <string name="app_account_delete_title">RHOBEAR hisobingiz o‘chirilsinmi?</string>
+    <string name="app_account_delete_message">Bu faqat ushbu ilovani emas, butun RHOBEAR hisobingizni o‘chiradi: saqlangan ma’lumotlaringiz, API kalitlaringiz va bizdan ijaraga olgan har qanday serveringizni undagi hamma narsa bilan birga. Ishlatilmagan kredit yo‘qoladi. Buni qaytarib bo‘lmaydi.</string>
+    <string name="app_account_delete_details">Nima o‘chiriladi, nimani saqlashimiz shart va avval nusxani qanday olish mumkin: %1$s</string>
+    <string name="app_account_delete_no_copy">Menga ma’lumotlarimning nusxasi kerak emas</string>
+    <string name="app_account_deleted">RHOBEAR hisobingiz o‘chirildi.</string>
+    <string name="app_account_delete_pending">Hisobingiz hali o‘chirilmadi. Avval to‘lovlaringizni yoki serveringizni to‘xtatyapmiz. Bir necha daqiqadan so‘ng qayta urinib ko‘ring.</string>
+    <string name="app_account_delete_sign_in_again">Hisobni o‘chirish uchun undan chiqing, qayta kiring va 5 daqiqa ichida o‘chiring. Bu aynan siz ekaningizga ishonch hosil qilish uchun.</string>
+    <string name="app_account_delete_apple_plan">Sizda App Store orqali olingan tarif bor. Avval uni o‘sha yerda bekor qiling, keyin hisobingizni o‘chiring.</string>
+    <string name="app_account_delete_failed">Hisobingizni o‘chirib bo‘lmadi. Qayta urinib ko‘ring yoki support@rhobear.ai manziliga yozing.</string>
     <string name="app_account_no_servers">Hisobingizda hali serverlar yo‘q. Serveringizda OpenRho desktopni oching va u yerda xuddi shu hisob bilan kiring.</string>
     <string name="app_account_server_online">Onlayn</string>
     <string name="app_account_server_offline">Oflayn</string>

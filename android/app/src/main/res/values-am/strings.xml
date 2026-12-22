@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">የመግባት አገናኝ ወደ %1$s ተልኳል። በዚህ ስልክ ላይ ይክፈቱ።</string>
     <string name="app_account_signed_in_as">እንደ %1$s ገብተዋል</string>
     <string name="app_account_sign_out">መውጣት</string>
+    <string name="app_account_delete">መለያን ሰርዝ</string>
+    <string name="app_account_deleting">መለያዎን በመሰረዝ ላይ…</string>
+    <string name="app_account_delete_title">የ RHOBEAR መለያዎ ይሰረዝ?</string>
+    <string name="app_account_delete_message">ይህ መተግበሪያውን ብቻ ሳይሆን መላውን የ RHOBEAR መለያዎን ይሰርዛል፦ የተቀመጠ ውሂብዎን፣ የ API ቁልፎችዎን እና ከእኛ የተከራዩትን ማንኛውንም አገልጋይ በውስጡ ካለው ሁሉ ጋር። ያልተጠቀሙበት ክሬዲት ይጠፋል። ይህን መቀልበስ አይቻልም።</string>
+    <string name="app_account_delete_details">ምን እንደሚሰረዝ፣ ምን ማቆየት እንዳለብን እና መጀመሪያ ቅጂ እንዴት እንደሚያገኙ፦ %1$s</string>
+    <string name="app_account_delete_no_copy">የውሂቤ ቅጂ አያስፈልገኝም</string>
+    <string name="app_account_deleted">የ RHOBEAR መለያዎ ተሰርዟል።</string>
+    <string name="app_account_delete_pending">መለያዎ ገና አልተሰረዘም። መጀመሪያ ክፍያዎን ወይም አገልጋይዎን እያቆምን ነው። ከጥቂት ደቂቃዎች በኋላ እንደገና ይሞክሩ።</string>
+    <string name="app_account_delete_sign_in_again">መለያዎን ለመሰረዝ ይውጡ፣ እንደገና ይግቡ፣ ከዚያ በ5 ደቂቃ ውስጥ ይሰርዙ። ይህ እርስዎ መሆንዎን ያረጋግጣል።</string>
+    <string name="app_account_delete_apple_plan">በ App Store በኩል ዕቅድ አለዎት። መጀመሪያ እዚያ ይሰርዙት፣ ከዚያ መለያዎን ይሰርዙ።</string>
+    <string name="app_account_delete_failed">መለያዎን መሰረዝ አልተቻለም። እንደገና ይሞክሩ ወይም ወደ support@rhobear.ai ይጻፉ።</string>
     <string name="app_account_no_servers">በመለያዎ ላይ ገና አገልጋዮች የሉም። OpenRho ዴስክቶፕን በአገልጋይዎ ላይ ክፈቱ፣ እዚያ በተመሳሳይ መለያ ይግቡ።</string>
     <string name="app_account_server_online">በመስመር ላይ</string>
     <string name="app_account_server_offline">ከመስመር ውጭ</string>

@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Испративме врска за најава до %1$s. Отвори ја на овој телефон.</string>
     <string name="app_account_signed_in_as">Најавен како %1$s</string>
     <string name="app_account_sign_out">Одјави се</string>
+    <string name="app_account_delete">Избриши сметка</string>
+    <string name="app_account_deleting">Твојата сметка се брише…</string>
+    <string name="app_account_delete_title">Да се избрише твојата RHOBEAR сметка?</string>
+    <string name="app_account_delete_message">Ова ја брише целата твоја RHOBEAR сметка, не само апликацијава: зачуваните податоци, API клучевите и секој сервер што го изнајмуваш од нас, со сè на него. Неискористениот кредит се губи. Ова не може да се врати.</string>
+    <string name="app_account_delete_details">Што се брише, што мораме да задржиме и како прво да добиеш копија: %1$s</string>
+    <string name="app_account_delete_no_copy">Не ми треба копија од моите податоци</string>
+    <string name="app_account_deleted">Твојата RHOBEAR сметка е избришана.</string>
+    <string name="app_account_delete_pending">Твојата сметка сè уште не е избришана. Прво ја запираме наплатата или твојот сервер. Обиди се повторно по неколку минути.</string>
+    <string name="app_account_delete_sign_in_again">За да ја избришеш сметката, одјави се, најави се повторно и избриши ја во рок од 5 минути. Така сме сигурни дека си ти.</string>
+    <string name="app_account_delete_apple_plan">Имаш план преку App Store. Прво откажи го таму, па избриши ја сметката.</string>
+    <string name="app_account_delete_failed">Сметката не можеше да се избрише. Обиди се повторно или пиши на support@rhobear.ai.</string>
     <string name="app_account_no_servers">На сметката сè уште нема сервери. Отвори го OpenRho десктоп на серверот и најави се таму со истата сметка.</string>
     <string name="app_account_server_online">Има врска</string>
     <string name="app_account_server_offline">Нема врска</string>

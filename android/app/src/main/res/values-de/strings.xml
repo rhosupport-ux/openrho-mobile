@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Wir haben einen Anmeldelink an %1$s gesendet. Öffne ihn auf diesem Handy.</string>
     <string name="app_account_signed_in_as">Angemeldet als %1$s</string>
     <string name="app_account_sign_out">Abmelden</string>
+    <string name="app_account_delete">Konto löschen</string>
+    <string name="app_account_deleting">Dein Konto wird gelöscht…</string>
+    <string name="app_account_delete_title">Dein RHOBEAR-Konto löschen?</string>
+    <string name="app_account_delete_message">Damit wird dein ganzes RHOBEAR-Konto gelöscht, nicht nur diese App: deine gespeicherten Daten, deine API-Schlüssel und jeder Server, den du bei uns mietest, mit allem darauf. Nicht genutztes Guthaben verfällt. Das lässt sich nicht rückgängig machen.</string>
+    <string name="app_account_delete_details">Was gelöscht wird, was wir behalten müssen und wie du vorher eine Kopie bekommst: %1$s</string>
+    <string name="app_account_delete_no_copy">Ich brauche keine Kopie meiner Daten</string>
+    <string name="app_account_deleted">Dein RHOBEAR-Konto ist gelöscht.</string>
+    <string name="app_account_delete_pending">Dein Konto ist noch nicht gelöscht. Wir beenden zuerst deine Abrechnung oder deinen Server. Versuch es in ein paar Minuten erneut.</string>
+    <string name="app_account_delete_sign_in_again">Um dein Konto zu löschen, melde dich ab, melde dich wieder an und lösche es dann innerhalb von 5 Minuten. So stellen wir sicher, dass du es bist.</string>
+    <string name="app_account_delete_apple_plan">Du hast ein Abo über den App Store. Kündige es zuerst dort und lösche dann dein Konto.</string>
+    <string name="app_account_delete_failed">Dein Konto konnte nicht gelöscht werden. Versuch es erneut oder schreib an support@rhobear.ai.</string>
     <string name="app_account_no_servers">Auf deinem Konto gibt es noch keine Server. Öffne OpenRho Desktop auf deinem Server und melde dich dort mit demselben Konto an.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>

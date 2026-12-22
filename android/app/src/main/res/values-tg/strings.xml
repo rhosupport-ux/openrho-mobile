@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Истиноди воридшавӣ ба %1$s фиристода шуд. Онро дар ҳамин телефон кушоед.</string>
     <string name="app_account_signed_in_as">Ҳамчун %1$s ворид шудаед</string>
     <string name="app_account_sign_out">Хуруҷ</string>
+    <string name="app_account_delete">Нест кардани ҳисоб</string>
+    <string name="app_account_deleting">Ҳисоби шумо нест карда мешавад…</string>
+    <string name="app_account_delete_title">Ҳисоби RHOBEAR-и шуморо нест кунем?</string>
+    <string name="app_account_delete_message">Ин на танҳо ин барнома, балки тамоми ҳисоби RHOBEAR-и шуморо нест мекунад: маълумоти захирашуда, калидҳои API ва ҳар сервере, ки аз мо иҷора мегиред, бо ҳама чизи дар он буда. Кредити истифоданашуда аз даст меравад. Инро бекор кардан мумкин нест.</string>
+    <string name="app_account_delete_details">Чӣ нест мешавад, мо чиро бояд нигоҳ дорем ва чӣ гуна аввал нусха гирифтан мумкин аст: %1$s</string>
+    <string name="app_account_delete_no_copy">Ба ман нусхаи маълумотам лозим нест</string>
+    <string name="app_account_deleted">Ҳисоби RHOBEAR-и шумо нест карда шуд.</string>
+    <string name="app_account_delete_pending">Ҳисоби шумо ҳанӯз нест нашудааст. Аввал пардохт ё сервери шуморо қатъ мекунем. Пас аз чанд дақиқа аз нав кӯшиш кунед.</string>
+    <string name="app_account_delete_sign_in_again">Барои нест кардани ҳисоб хориҷ шавед, аз нав ворид шавед ва дар давоми 5 дақиқа онро нест кунед. Ин тасдиқ мекунад, ки ин шумоед.</string>
+    <string name="app_account_delete_apple_plan">Шумо дар App Store нақша доред. Аввал онро дар он ҷо бекор кунед, баъд ҳисобро нест кунед.</string>
+    <string name="app_account_delete_failed">Ҳисоби шуморо нест кардан нашуд. Аз нав кӯшиш кунед ё ба support@rhobear.ai нависед.</string>
     <string name="app_account_no_servers">Дар ҳисоби шумо ҳанӯз сервер нест. OpenRho Десктопро дар сервери худ кушоед ва дар он ҷо бо ҳамон ҳисоб ворид шавед.</string>
     <string name="app_account_server_online">Онлайн</string>
     <string name="app_account_server_offline">Офлайн</string>

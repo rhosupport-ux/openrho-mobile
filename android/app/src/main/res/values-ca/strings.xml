@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Hem enviat un enllaç d\'inici de sessió a %1$s. Obre\'l en aquest mòbil.</string>
     <string name="app_account_signed_in_as">Sessió iniciada com a %1$s</string>
     <string name="app_account_sign_out">Tanca la sessió</string>
+    <string name="app_account_delete">Suprimeix el compte</string>
+    <string name="app_account_deleting">S’està suprimint el compte…</string>
+    <string name="app_account_delete_title">Vols suprimir el teu compte de RHOBEAR?</string>
+    <string name="app_account_delete_message">Això suprimeix tot el teu compte de RHOBEAR, no només aquesta aplicació: les dades desades, les claus d’API i qualsevol servidor que ens lloguis, amb tot el que conté. El crèdit no utilitzat es perd. No es pot desfer.</string>
+    <string name="app_account_delete_details">Què s’elimina, què hem de conservar i com obtenir-ne abans una còpia: %1$s</string>
+    <string name="app_account_delete_no_copy">No necessito cap còpia de les meves dades</string>
+    <string name="app_account_deleted">El teu compte de RHOBEAR s’ha suprimit.</string>
+    <string name="app_account_delete_pending">El teu compte encara no s’ha suprimit. Primer estem aturant la facturació o el teu servidor. Torna-ho a provar d’aquí a uns minuts.</string>
+    <string name="app_account_delete_sign_in_again">Per suprimir el compte, tanca la sessió, torna-la a iniciar i suprimeix-lo abans de 5 minuts. Així ens assegurem que ets tu.</string>
+    <string name="app_account_delete_apple_plan">Tens un pla a l’App Store. Cancel·la’l primer allà i després suprimeix el compte.</string>
+    <string name="app_account_delete_failed">No s’ha pogut suprimir el compte. Torna-ho a provar o escriu a support@rhobear.ai.</string>
     <string name="app_account_no_servers">Encara no hi ha servidors al teu compte. Obre OpenRho a l\'escriptori del teu servidor i inicia la sessió allà amb el mateix compte.</string>
     <string name="app_account_server_online">En línia</string>
     <string name="app_account_server_offline">Sense connexió</string>

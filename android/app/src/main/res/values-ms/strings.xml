@@ -112,6 +112,17 @@
     <string name="app_account_email_sent">Kami menghantar pautan log masuk ke %1$s. Buka pada telefon ini.</string>
     <string name="app_account_signed_in_as">Log masuk sebagai %1$s</string>
     <string name="app_account_sign_out">Log keluar</string>
+    <string name="app_account_delete">Padam akaun</string>
+    <string name="app_account_deleting">Memadam akaun anda…</string>
+    <string name="app_account_delete_title">Padam akaun RHOBEAR anda?</string>
+    <string name="app_account_delete_message">Ini memadam keseluruhan akaun RHOBEAR anda, bukan aplikasi ini sahaja: data yang disimpan, kunci API dan mana-mana pelayan yang anda sewa daripada kami, bersama semua yang ada padanya. Kredit yang belum digunakan akan hilang. Ini tidak boleh dibuat asal.</string>
+    <string name="app_account_delete_details">Apa yang dipadam, apa yang mesti kami simpan dan cara mendapatkan salinan dahulu: %1$s</string>
+    <string name="app_account_delete_no_copy">Saya tidak memerlukan salinan data saya</string>
+    <string name="app_account_deleted">Akaun RHOBEAR anda telah dipadam.</string>
+    <string name="app_account_delete_pending">Akaun anda belum dipadam. Kami sedang menghentikan pengebilan atau pelayan anda dahulu. Cuba lagi dalam beberapa minit.</string>
+    <string name="app_account_delete_sign_in_again">Untuk memadam akaun, log keluar, log masuk semula, kemudian padam dalam masa 5 minit. Ini memastikan bahawa itu memang anda.</string>
+    <string name="app_account_delete_apple_plan">Anda mempunyai pelan dengan App Store. Batalkannya di sana dahulu, kemudian padam akaun anda.</string>
+    <string name="app_account_delete_failed">Tidak dapat memadam akaun anda. Cuba lagi, atau tulis kepada support@rhobear.ai.</string>
     <string name="app_account_no_servers">Belum ada pelayan dalam akaun anda. Buka OpenRho desktop pada pelayan anda dan log masuk di sana dengan akaun yang sama.</string>
     <string name="app_account_server_online">Dalam talian</string>
     <string name="app_account_server_offline">Luar talian</string>
