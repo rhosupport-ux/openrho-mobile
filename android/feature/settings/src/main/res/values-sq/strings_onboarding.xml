@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Kujtesa e fragmenteve është bosh</string>
     <string name="settings_resonance_link_problem">Shkruaj lidhjen e plotë të çiftimit nga Cilësimet → Çiftim në OpenRho desktop.</string>
     <string name="settings_resonance_title">Çiftohu me serverin tënd</string>
-    <string name="settings_resonance_intro">OpenRho punon në kompjuterin tënd. Ky telefon e drejton.</string>
+    <string name="settings_resonance_intro">OpenRho punon në kompjuterin tënd.\nKy telefon e drejton.</string>
     <string name="settings_resonance_mode_label">Ku ekzekutohet OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

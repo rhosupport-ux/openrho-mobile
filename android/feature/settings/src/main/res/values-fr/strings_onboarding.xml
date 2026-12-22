@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Votre presse-papiers est vide</string>
     <string name="settings_resonance_link_problem">Saisissez le lien d’appairage complet disponible dans Paramètres → Couplage d’OpenRho pour ordinateur.</string>
     <string name="settings_resonance_title">Coupler avec votre serveur</string>
-    <string name="settings_resonance_intro">OpenRho travaille sur votre ordinateur. Ce téléphone le dirige.</string>
+    <string name="settings_resonance_intro">OpenRho travaille sur votre ordinateur.\nCe téléphone le dirige.</string>
     <string name="settings_resonance_mode_label">Où OpenRho s’exécute</string>
     <string name="settings_resonance_mode_desktop">Bureau</string>
     <string name="settings_resonance_mode_cli">CLI</string>

@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Ditt urklipp är tomt</string>
     <string name="settings_resonance_link_problem">Ange en fullständig parningslänk från Inställningar → Parar ihop i OpenRho-datorappen.</string>
     <string name="settings_resonance_title">Para ihop med din server</string>
-    <string name="settings_resonance_intro">OpenRho arbetar på din dator. Den här telefonen styr det.</string>
+    <string name="settings_resonance_intro">OpenRho arbetar på din dator.\nDen här telefonen styr det.</string>
     <string name="settings_resonance_mode_label">Var OpenRho körs</string>
     <string name="settings_resonance_mode_desktop">Datorapp</string>
     <string name="settings_resonance_mode_cli">CLI</string>

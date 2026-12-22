@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Çalyşyk buferiňiz boş</string>
     <string name="settings_resonance_link_problem">OpenRho desktop-da Sazlamalar → Jübütleşdirme bölüminden doly jübütleme baglanyşygyny giriziň.</string>
     <string name="settings_resonance_title">Serweriňiz bilen jübütleşdir</string>
-    <string name="settings_resonance_intro">OpenRho kompýuteriňizde işleýär. Bu telefon ony dolandyrýar.</string>
+    <string name="settings_resonance_intro">OpenRho kompýuteriňizde işleýär.\nBu telefon ony dolandyrýar.</string>
     <string name="settings_resonance_mode_label">OpenRho-yň işleýän ýeri</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

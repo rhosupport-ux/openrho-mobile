@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">ཁྱོད་ཀྱི་འཛིན་པང་སྟོངམ་འདུག</string>
     <string name="settings_resonance_link_problem">OpenRho ཌེཀསི་ཊོཔ་ནང་གི་ སྒྲིག་སྟངས་ཚུ། → ཆ་སྒྲིག་འབད་དོ། ལས་ ཆ་སྒྲིག་འབྲེལ་མཐུད་ཆ་ཚང་བཙུགས།</string>
     <string name="settings_resonance_title">ཁྱོད་ཀྱི་སར་བར་དང་ཆ་སྒྲིག་འབད།</string>
-    <string name="settings_resonance_intro">OpenRho འདི་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ལཱ་འབདཝ་ཨིན། བརྒྱུད་འཕྲིན་འདི་གིས་ དེ་འགོ་འདྲེན་འབདཝ་ཨིན།</string>
+    <string name="settings_resonance_intro">OpenRho འདི་ ཁྱོད་ཀྱི་གློག་རིག་ནང་ལཱ་འབདཝ་ཨིན།\nབརྒྱུད་འཕྲིན་འདི་གིས་ དེ་འགོ་འདྲེན་འབདཝ་ཨིན།</string>
     <string name="settings_resonance_mode_label">OpenRho གཡོག་བཀོལ་ས།</string>
     <string name="settings_resonance_mode_desktop">ཌེཀསི་ཊོཔ།</string>
     <string name="settings_resonance_mode_cli">CLI</string>

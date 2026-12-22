@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Utklippstavlen er tom</string>
     <string name="settings_resonance_link_problem">Skriv inn en fullstendig paringslenke fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen.</string>
     <string name="settings_resonance_title">Koble sammen med serveren din</string>
-    <string name="settings_resonance_intro">OpenRho jobber på datamaskinen din. Denne telefonen styrer det.</string>
+    <string name="settings_resonance_intro">OpenRho jobber på datamaskinen din.\nDenne telefonen styrer det.</string>
     <string name="settings_resonance_mode_label">Hvor OpenRho kjører</string>
     <string name="settings_resonance_mode_desktop">Skrivebordsapp</string>
     <string name="settings_resonance_mode_cli">CLI</string>

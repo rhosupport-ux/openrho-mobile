@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Je klembord is leeg</string>
     <string name="settings_resonance_link_problem">Voer een volledige koppelingslink in vanuit Instellingen → Koppelen in OpenRho desktop.</string>
     <string name="settings_resonance_title">Koppelen met je server</string>
-    <string name="settings_resonance_intro">OpenRho werkt op je computer. Deze telefoon stuurt het aan.</string>
+    <string name="settings_resonance_intro">OpenRho werkt op je computer.\nDeze telefoon stuurt het aan.</string>
     <string name="settings_resonance_mode_label">Waar OpenRho draait</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

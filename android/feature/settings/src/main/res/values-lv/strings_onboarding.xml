@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Starpliktuve ir tukša</string>
     <string name="settings_resonance_link_problem">Ievadi pilnu saiti savienošanai pārī no Iestatījumi → Savieno pārī OpenRho datora lietotnē.</string>
     <string name="settings_resonance_title">Savienot pārī ar tavu serveri</string>
-    <string name="settings_resonance_intro">OpenRho strādā jūsu datorā. Šis tālrunis to vada.</string>
+    <string name="settings_resonance_intro">OpenRho strādā jūsu datorā.\nŠis tālrunis to vada.</string>
     <string name="settings_resonance_mode_label">Kur darbojas OpenRho</string>
     <string name="settings_resonance_mode_desktop">Datora lietotne</string>
     <string name="settings_resonance_mode_cli">CLI</string>

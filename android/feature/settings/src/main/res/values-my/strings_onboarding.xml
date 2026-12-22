@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">သင့်ကလစ်ဘုတ်တွင် ဘာမှမရှိပါ</string>
     <string name="settings_resonance_link_problem">OpenRho ဒက်စ်တော့ရှိ ဆက်တင်များ → တွဲချိတ်ခြင်းမှ Pairing လင့်ခ် အပြည့်အစုံကို ရိုက်ထည့်ပါ။</string>
     <string name="settings_resonance_title">သင့်ဆာဗာနှင့် တွဲချိတ်ပါ</string>
-    <string name="settings_resonance_intro">OpenRho သည် သင့်ကွန်ပျူတာပေါ်တွင် အလုပ်လုပ်သည်။ ဤဖုန်းက ၎င်းကို ထိန်းကျောင်းသည်။</string>
+    <string name="settings_resonance_intro">OpenRho သည် သင့်ကွန်ပျူတာပေါ်တွင် အလုပ်လုပ်သည်။\nဤဖုန်းက ၎င်းကို ထိန်းကျောင်းသည်။</string>
     <string name="settings_resonance_mode_label">OpenRho လုပ်ဆောင်သည့်နေရာ</string>
     <string name="settings_resonance_mode_desktop">ဒက်စ်တော့</string>
     <string name="settings_resonance_mode_cli">CLI</string>

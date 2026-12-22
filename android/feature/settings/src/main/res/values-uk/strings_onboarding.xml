@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Буфер обміну порожній</string>
     <string name="settings_resonance_link_problem">Введіть повне посилання для сполучення з «Налаштування → Сполучення» в OpenRho desktop.</string>
     <string name="settings_resonance_title">Сполучення з вашим сервером</string>
-    <string name="settings_resonance_intro">OpenRho працює на вашому комп’ютері. Цей телефон ним керує.</string>
+    <string name="settings_resonance_intro">OpenRho працює на вашому комп’ютері.\nЦей телефон ним керує.</string>
     <string name="settings_resonance_mode_label">Де працює OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>

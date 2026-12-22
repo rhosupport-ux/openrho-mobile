@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Schránka je prázdná</string>
     <string name="settings_resonance_link_problem">Zadejte úplný párovací odkaz z Nastavení → Párování v desktopové aplikaci OpenRho.</string>
     <string name="settings_resonance_title">Spárovat s vaším serverem</string>
-    <string name="settings_resonance_intro">OpenRho pracuje na vašem počítači. Tento telefon ho řídí.</string>
+    <string name="settings_resonance_intro">OpenRho pracuje na vašem počítači.\nTento telefon ho řídí.</string>
     <string name="settings_resonance_mode_label">Kde OpenRho běží</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

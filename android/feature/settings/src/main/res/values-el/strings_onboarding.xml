@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Το πρόχειρό σας είναι άδειο</string>
     <string name="settings_resonance_link_problem">Εισαγάγετε τον πλήρη σύνδεσμο ζευγοποίησης από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστή.</string>
     <string name="settings_resonance_title">Ζευγοποίηση με τον διακομιστή σας</string>
-    <string name="settings_resonance_intro">Το OpenRho δουλεύει στον υπολογιστή σας. Αυτό το τηλέφωνο το κατευθύνει.</string>
+    <string name="settings_resonance_intro">Το OpenRho δουλεύει στον υπολογιστή σας.\nΑυτό το τηλέφωνο το κατευθύνει.</string>
     <string name="settings_resonance_mode_label">Πού εκτελείται το OpenRho</string>
     <string name="settings_resonance_mode_desktop">Υπολογιστής</string>
     <string name="settings_resonance_mode_cli">CLI</string>

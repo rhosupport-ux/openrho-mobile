@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Panonuz boş</string>
     <string name="settings_resonance_link_problem">OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden tam eşleştirme bağlantısını girin.</string>
     <string name="settings_resonance_title">Sunucunuzla eşleştir</string>
-    <string name="settings_resonance_intro">OpenRho bilgisayarınızda çalışır. Bu telefon onu yönlendirir.</string>
+    <string name="settings_resonance_intro">OpenRho bilgisayarınızda çalışır.\nBu telefon onu yönlendirir.</string>
     <string name="settings_resonance_mode_label">OpenRho\'un çalıştığı yer</string>
     <string name="settings_resonance_mode_desktop">Masaüstü</string>
     <string name="settings_resonance_mode_cli">CLI</string>

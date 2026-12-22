@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Odložišče je prazno</string>
     <string name="settings_resonance_link_problem">Vnesi celotno povezavo za seznanjanje iz Nastavitve → Seznanjanje v OpenRho desktop.</string>
     <string name="settings_resonance_title">Seznanjanje z vašim strežnikom</string>
-    <string name="settings_resonance_intro">OpenRho dela v vašem računalniku. Ta telefon ga usmerja.</string>
+    <string name="settings_resonance_intro">OpenRho dela v vašem računalniku.\nTa telefon ga usmerja.</string>
     <string name="settings_resonance_mode_label">Kje se izvaja OpenRho</string>
     <string name="settings_resonance_mode_desktop">Namizje</string>
     <string name="settings_resonance_mode_cli">CLI</string>

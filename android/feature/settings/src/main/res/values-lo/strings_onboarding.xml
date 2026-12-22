@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">ຄລິບບອດຂອງເຈົ້າຫວ່າງເປົ່າ</string>
     <string name="settings_resonance_link_problem">ໃສ່ລິ້ງຈັບຄູ່ແບບເຕັມຈາກ ການຕັ້ງຄ່າ → ຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ</string>
     <string name="settings_resonance_title">ຈັບຄູ່ກັບເຊີບເວີຂອງເຈົ້າ</string>
-    <string name="settings_resonance_intro">OpenRho ເຮັດວຽກຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ. ໂທລະສັບນີ້ຄວບຄຸມມັນ.</string>
+    <string name="settings_resonance_intro">OpenRho ເຮັດວຽກຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ.\nໂທລະສັບນີ້ຄວບຄຸມມັນ.</string>
     <string name="settings_resonance_mode_label">ບ່ອນທີ່ OpenRho ແລ່ນ</string>
     <string name="settings_resonance_mode_desktop">ເດັສທັອບ</string>
     <string name="settings_resonance_mode_cli">CLI</string>

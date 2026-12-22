@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Buferingiz bo‘sh</string>
     <string name="settings_resonance_link_problem">OpenRho desktop ilovasida Sozlamalar → Juftlash bo\'limidan to\'liq ulash havolasini kiriting.</string>
     <string name="settings_resonance_title">Serveringiz bilan juftlash</string>
-    <string name="settings_resonance_intro">OpenRho kompyuteringizda ishlaydi. Bu telefon uni boshqaradi.</string>
+    <string name="settings_resonance_intro">OpenRho kompyuteringizda ishlaydi.\nBu telefon uni boshqaradi.</string>
     <string name="settings_resonance_mode_label">OpenRho qayerda ishlaydi</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

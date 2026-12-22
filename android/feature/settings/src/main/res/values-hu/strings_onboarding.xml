@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">A vágólap üres</string>
     <string name="settings_resonance_link_problem">Adja meg az OpenRho asztali alkalmazás Beállítások → Párosítás részén található teljes párosítási linket.</string>
     <string name="settings_resonance_title">Párosítás az Ön kiszolgálójával</string>
-    <string name="settings_resonance_intro">Az OpenRho a számítógépeden dolgozik. Ez a telefon irányítja.</string>
+    <string name="settings_resonance_intro">Az OpenRho a számítógépeden dolgozik.\nEz a telefon irányítja.</string>
     <string name="settings_resonance_mode_label">Hol fut az OpenRho</string>
     <string name="settings_resonance_mode_desktop">Asztali</string>
     <string name="settings_resonance_mode_cli">CLI</string>

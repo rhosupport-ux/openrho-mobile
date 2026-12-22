@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Deine Zwischenablage ist leer</string>
     <string name="settings_resonance_link_problem">Gib den vollständigen Kopplungslink aus OpenRho Desktop unter „Einstellungen → Kopplung“ ein.</string>
     <string name="settings_resonance_title">Mit deinem Server koppeln</string>
-    <string name="settings_resonance_intro">OpenRho arbeitet auf deinem Computer. Dieses Telefon steuert es.</string>
+    <string name="settings_resonance_intro">OpenRho arbeitet auf deinem Computer.\nDieses Telefon steuert es.</string>
     <string name="settings_resonance_mode_label">Wo OpenRho läuft</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

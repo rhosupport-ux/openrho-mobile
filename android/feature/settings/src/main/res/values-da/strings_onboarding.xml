@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Din udklipsholder er tom</string>
     <string name="settings_resonance_link_problem">Indtast hele parringslinket fra Indstillinger → Parrer i OpenRho desktop.</string>
     <string name="settings_resonance_title">Par med din server</string>
-    <string name="settings_resonance_intro">OpenRho arbejder på din computer. Denne telefon styrer det.</string>
+    <string name="settings_resonance_intro">OpenRho arbejder på din computer.\nDenne telefon styrer det.</string>
     <string name="settings_resonance_mode_label">Hvor OpenRho kører</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

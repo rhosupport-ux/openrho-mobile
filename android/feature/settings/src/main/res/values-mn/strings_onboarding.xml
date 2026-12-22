@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Түр санах ой хоосон байна</string>
     <string name="settings_resonance_link_problem">OpenRho десктопын Тохиргоо → Хослуулах хэсгээс бүтэн хослуулах холбоосыг оруулна уу.</string>
     <string name="settings_resonance_title">Таны сервертэй хослуулах</string>
-    <string name="settings_resonance_intro">OpenRho таны компьютер дээр ажилладаг. Энэ утас түүнийг удирдана.</string>
+    <string name="settings_resonance_intro">OpenRho таны компьютер дээр ажилладаг.\nЭнэ утас түүнийг удирдана.</string>
     <string name="settings_resonance_mode_label">OpenRho ажиллаж буй орчин</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>

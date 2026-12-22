@@ -152,13 +152,15 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                 val context: FailureContext? = null,
                 /** Android 17's local network access is off for this server; Settings can turn it on. */
                 val localNetworkDenied: Boolean = false,
+                /** Nothing answered at the address (offline, not found, refused, timed out). */
+                val noAnswer: Boolean = false,
             ) : Connection {
-                /** [message], and under it what to check when the server gave no answer. The report copies [message] alone. */
+                /** [message], and under it what to check when nothing answered. The report copies [message] alone. */
                 val explanation: String get() = listOfNotNull(message, advice).joinToString("\n")
 
                 private val advice: String?
                     get() {
-                        val context = context?.takeIf { message == OpenCodeClientError.UNREACHABLE_MESSAGE } ?: return null
+                        val context = context?.takeIf { noAnswer } ?: return null
                         val codes = context.details.map { it.urlErrorCode }
                         return localized(
                             when {
@@ -1198,7 +1200,9 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     /** A failure while local network access is off says so, instead of the bare timeout. */
     private fun failed(error: OpenCodeClientError, server: OpenCodeServer, context: FailureContext): State.Connection.Failed {
-        if (!dependency(LocalNetworkPermission).blocks(server)) return State.Connection.Failed(message = error.message, context = context)
+        if (!dependency(LocalNetworkPermission).blocks(server)) {
+            return State.Connection.Failed(message = error.message, context = context, noAnswer = error.statusCode == null && error.transport != null)
+        }
         return State.Connection.Failed(message = LocalNetworkPermission.DENIED_MESSAGE, context = context, localNetworkDenied = true)
     }
 

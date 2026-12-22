@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Буфер обмена пуст</string>
     <string name="settings_resonance_link_problem">Введите полную ссылку сопряжения из «Настройки → Сопряжение» в OpenRho desktop.</string>
     <string name="settings_resonance_title">Создать пару с вашим сервером</string>
-    <string name="settings_resonance_intro">OpenRho работает на вашем компьютере. Этот телефон им управляет.</string>
+    <string name="settings_resonance_intro">OpenRho работает на вашем компьютере.\nЭтот телефон им управляет.</string>
     <string name="settings_resonance_mode_label">Где запущен OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>

@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Sua área de transferência está vazia</string>
     <string name="settings_resonance_link_problem">Digite o link de emparelhamento completo disponível em Configurações → Emparelhamento no OpenRho desktop.</string>
     <string name="settings_resonance_title">Emparelhar com seu servidor</string>
-    <string name="settings_resonance_intro">O OpenRho trabalha no seu computador. Este celular o conduz.</string>
+    <string name="settings_resonance_intro">O OpenRho trabalha no seu computador.\nEste celular o conduz.</string>
     <string name="settings_resonance_mode_label">Onde o OpenRho roda</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

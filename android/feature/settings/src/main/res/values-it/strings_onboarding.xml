@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Gli appunti sono vuoti</string>
     <string name="settings_resonance_link_problem">Inserisci un link di abbinamento completo da Impostazioni → Associazione in OpenRho desktop.</string>
     <string name="settings_resonance_title">Associa il tuo server</string>
-    <string name="settings_resonance_intro">OpenRho lavora sul tuo computer. Questo telefono lo guida.</string>
+    <string name="settings_resonance_intro">OpenRho lavora sul tuo computer.\nQuesto telefono lo guida.</string>
     <string name="settings_resonance_mode_label">Dove viene eseguito OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

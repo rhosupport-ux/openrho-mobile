@@ -27,6 +27,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeHomeSnapshot
+import ai.opencode.server.retry.TransportFailure
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
@@ -353,11 +354,11 @@ class AppFeatureResonanceTests {
     @Test
     fun resonanceUnreachableServerSaysWhatToCheck() {
         val unreachable = OpenCodeClientError.UNREACHABLE_MESSAGE
-        fun advice(url: String, vararg errors: Throwable, message: String = unreachable): String {
+        fun advice(url: String, vararg errors: Throwable, message: String = unreachable, noAnswer: Boolean = true): String {
             val server = OpenCodeServer(url = url, username = "opencode", password = "secret")
             val details = errors.map { ConnectionFailureDetail(url.toHttpUrl(), it) }
             val context = AppFeature.FailureContext.of(server, AppFeature.FailureContext.Phase.Connect, 1, details)
-            val state = showing().copy(connection = AppFeature.State.Connection.Failed(message, context = context))
+            val state = showing().copy(connection = AppFeature.State.Connection.Failed(message, context = context, noAnswer = noAnswer))
             assertFalse(state.errorReport(appVersion = "1", build = "2", generatedAt = java.time.Instant.EPOCH)!!.contains("Check"))
             return screen(state).failureMessage!!
         }
@@ -379,7 +380,24 @@ class AppFeatureResonanceTests {
             advice(home, java.net.ConnectException("Network is unreachable")),
         )
         // The server answered, so its own words say more.
-        assertEquals("Server returned HTTP 503.", advice("https://box.example", message = "Server returned HTTP 503."))
+        assertEquals("Server returned HTTP 503.", advice("https://box.example", message = "Server returned HTTP 503.", noAnswer = false))
+    }
+
+    /** Only a server that gave no answer gets the advice: a refused certificate came from a computer that is on. */
+    @Test
+    fun resonanceAdvisesOnlyWhenNothingAnswered() = runTest {
+        val silent = OpenCodeClientError.unreachable(TransportFailure.TimedOut)
+        val untrusted = OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
+        for ((error, advises) in listOf(silent to true, untrusted to false)) {
+            val open = showing().copy(serverURL = "10.0.10.26:4196").let { it.copy(resonance = it.resonance.copy(isManualOpen = true)) }
+            val store = resonanceStore(open, openCode = client(health = { throw error }))
+            store.exhaustive = false
+            store.send(request(Request.Connect))
+            store.receive(resonance(ResonanceFeature.Action.PairingBegan))
+            store.receive(resonance(ResonanceFeature.Action.PairingEnded))
+            assertEquals(advises, store.state.resonance.manualProblem!!.contains("\n"))
+            store.finish()
+        }
     }
 
     /** The sheet's address didn't answer: the sheet stays open with what was typed and says why. */

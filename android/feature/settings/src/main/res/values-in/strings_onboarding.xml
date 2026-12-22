@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Papan klip Anda kosong</string>
     <string name="settings_resonance_link_problem">Masukkan tautan pemasangan lengkap dari Pengaturan → Memasangkan di OpenRho desktop.</string>
     <string name="settings_resonance_title">Pasangkan dengan server Anda</string>
-    <string name="settings_resonance_intro">OpenRho bekerja di komputer Anda. Ponsel ini mengarahkannya.</string>
+    <string name="settings_resonance_intro">OpenRho bekerja di komputer Anda.\nPonsel ini mengarahkannya.</string>
     <string name="settings_resonance_mode_label">Tempat OpenRho berjalan</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

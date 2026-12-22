@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">ቅንጥብ ሰሌዳዎ ባዶ ነው</string>
     <string name="settings_resonance_link_problem">ከOpenRho ዴስክቶፕ ቅንብሮች → በማጣመር ላይ የተገኘ ሙሉ የማጣመሪያ አገናኝ አስገባ።</string>
     <string name="settings_resonance_title">ከእርስዎ አገልጋይ ጋር ይጣመር</string>
-    <string name="settings_resonance_intro">OpenRho በኮምፒውተርዎ ላይ ይሰራል። ይህ ስልክ ይመራዋል።</string>
+    <string name="settings_resonance_intro">OpenRho በኮምፒውተርዎ ላይ ይሰራል።\nይህ ስልክ ይመራዋል።</string>
     <string name="settings_resonance_mode_label">OpenRho የሚሰራበት ቦታ</string>
     <string name="settings_resonance_mode_desktop">ዴስክቶፕ</string>
     <string name="settings_resonance_mode_cli">CLI</string>

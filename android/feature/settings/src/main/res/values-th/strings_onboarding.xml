@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">คลิปบอร์ดของคุณว่างเปล่า</string>
     <string name="settings_resonance_link_problem">ป้อนลิงก์จับคู่แบบเต็มจาก การตั้งค่า → จับคู่ ใน OpenRho เดสก์ท็อป</string>
     <string name="settings_resonance_title">จับคู่กับเซิร์ฟเวอร์ของคุณ</string>
-    <string name="settings_resonance_intro">OpenRho ทำงานบนคอมพิวเตอร์ของคุณ โทรศัพท์เครื่องนี้ใช้สั่งงาน</string>
+    <string name="settings_resonance_intro">OpenRho ทำงานบนคอมพิวเตอร์ของคุณ\nโทรศัพท์เครื่องนี้ใช้สั่งงาน</string>
     <string name="settings_resonance_mode_label">ตำแหน่งที่เรียกใช้ OpenRho</string>
     <string name="settings_resonance_mode_desktop">เดสก์ท็อป</string>
     <string name="settings_resonance_mode_cli">CLI</string>

@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">El porta-retalls és buit</string>
     <string name="settings_resonance_link_problem">Introdueix l\'enllaç d\'aparellament complet que trobaràs a Configuració → Aparellament d\'OpenRho d\'escriptori.</string>
     <string name="settings_resonance_title">Aparella\'t amb el teu servidor</string>
-    <string name="settings_resonance_intro">L’OpenRho treballa al teu ordinador. Aquest telèfon el dirigeix.</string>
+    <string name="settings_resonance_intro">L’OpenRho treballa al teu ordinador.\nAquest telèfon el dirigeix.</string>
     <string name="settings_resonance_mode_label">On s\'executa OpenRho</string>
     <string name="settings_resonance_mode_desktop">Escriptori</string>
     <string name="settings_resonance_mode_cli">CLI</string>

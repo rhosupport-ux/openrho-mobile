@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Tu portapapeles está vacío</string>
     <string name="settings_resonance_link_problem">Introduce el enlace de emparejamiento completo de Ajustes → Emparejamiento en OpenRho para escritorio.</string>
     <string name="settings_resonance_title">Emparejar con tu servidor</string>
-    <string name="settings_resonance_intro">OpenRho trabaja en tu ordenador. Este teléfono lo dirige.</string>
+    <string name="settings_resonance_intro">OpenRho trabaja en tu ordenador.\nEste teléfono lo dirige.</string>
     <string name="settings_resonance_mode_label">Dónde se ejecuta OpenRho</string>
     <string name="settings_resonance_mode_desktop">Escritorio</string>
     <string name="settings_resonance_mode_cli">CLI</string>

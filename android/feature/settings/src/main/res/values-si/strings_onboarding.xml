@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">ඔබේ පසුරු පුවරුව හිස්ය</string>
     <string name="settings_resonance_link_problem">OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් සම්පූර්ණ යුගල කිරීමේ සබැඳියක් ඇතුළත් කරන්න.</string>
     <string name="settings_resonance_title">ඔබේ සේවාදායකය සමඟ යුගල කරන්න</string>
-    <string name="settings_resonance_intro">OpenRho ඔබගේ පරිගණකයේ ක්‍රියා කරයි. මෙම දුරකථනය එය මෙහෙයවයි.</string>
+    <string name="settings_resonance_intro">OpenRho ඔබගේ පරිගණකයේ ක්‍රියා කරයි.\nමෙම දුරකථනය එය මෙහෙයවයි.</string>
     <string name="settings_resonance_mode_label">OpenRho ධාවනය වන තැන</string>
     <string name="settings_resonance_mode_desktop">ඩෙස්ක්ටොප්</string>
     <string name="settings_resonance_mode_cli">CLI</string>

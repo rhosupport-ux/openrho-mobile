@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">आपका क्लिपबोर्ड खाली है</string>
     <string name="settings_resonance_link_problem">OpenRho डेस्कटॉप में सेटिंग्स → पेयरिंग से पूरा पेयरिंग लिंक दर्ज करें।</string>
     <string name="settings_resonance_title">अपने सर्वर से पेयर करें</string>
-    <string name="settings_resonance_intro">OpenRho आपके कंप्यूटर पर काम करता है। यह फ़ोन उसे चलाता है।</string>
+    <string name="settings_resonance_intro">OpenRho आपके कंप्यूटर पर काम करता है।\nयह फ़ोन उसे चलाता है।</string>
     <string name="settings_resonance_mode_label">OpenRho कहाँ चलता है</string>
     <string name="settings_resonance_mode_desktop">डेस्कटॉप</string>
     <string name="settings_resonance_mode_cli">CLI</string>

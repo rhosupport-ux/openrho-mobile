@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Klippiborðið hjá tær er tómt</string>
     <string name="settings_resonance_link_problem">Skriva eina fulla paringarleinkju frá Innstillingar → Parar í OpenRho-skriviborðsforritinum.</string>
     <string name="settings_resonance_title">Para við tínum ambætara</string>
-    <string name="settings_resonance_intro">OpenRho arbeiðir á telduni hjá tær. Hesin telefonin stýrir tí.</string>
+    <string name="settings_resonance_intro">OpenRho arbeiðir á telduni hjá tær.\nHesin telefonin stýrir tí.</string>
     <string name="settings_resonance_mode_label">Hvar OpenRho koyrir</string>
     <string name="settings_resonance_mode_desktop">Skriviborð</string>
     <string name="settings_resonance_mode_cli">CLI</string>

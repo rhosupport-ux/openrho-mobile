@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Međuspremnik je prazan</string>
     <string name="settings_resonance_link_problem">Unesi cijeli link za uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktopu.</string>
     <string name="settings_resonance_title">Upari se sa svojim serverom</string>
-    <string name="settings_resonance_intro">OpenRho radi na vašem računaru. Ovaj telefon njime upravlja.</string>
+    <string name="settings_resonance_intro">OpenRho radi na vašem računaru.\nOvaj telefon njime upravlja.</string>
     <string name="settings_resonance_mode_label">Gdje radi OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

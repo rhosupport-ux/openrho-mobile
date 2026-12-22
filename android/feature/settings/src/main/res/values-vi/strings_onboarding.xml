@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Bảng tạm đang trống</string>
     <string name="settings_resonance_link_problem">Nhập liên kết ghép cặp đầy đủ từ Cài đặt → Ghép cặp trong OpenRho desktop.</string>
     <string name="settings_resonance_title">Ghép cặp với máy chủ của bạn</string>
-    <string name="settings_resonance_intro">OpenRho làm việc trên máy tính của bạn. Điện thoại này điều khiển nó.</string>
+    <string name="settings_resonance_intro">OpenRho làm việc trên máy tính của bạn.\nĐiện thoại này điều khiển nó.</string>
     <string name="settings_resonance_mode_label">Nơi chạy OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

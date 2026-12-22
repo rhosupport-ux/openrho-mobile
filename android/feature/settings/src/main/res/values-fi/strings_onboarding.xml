@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Leikepöytä on tyhjä</string>
     <string name="settings_resonance_link_problem">Anna täydellinen pariliitoslinkki OpenRho-työpöytäsovelluksen kohdasta Asetukset → Laiteparin muodostus.</string>
     <string name="settings_resonance_title">Muodosta laitepari palvelimesi kanssa</string>
-    <string name="settings_resonance_intro">OpenRho työskentelee tietokoneellasi. Tämä puhelin ohjaa sitä.</string>
+    <string name="settings_resonance_intro">OpenRho työskentelee tietokoneellasi.\nTämä puhelin ohjaa sitä.</string>
     <string name="settings_resonance_mode_label">Missä OpenRho on käynnissä</string>
     <string name="settings_resonance_mode_desktop">Työpöytä</string>
     <string name="settings_resonance_mode_cli">CLI</string>

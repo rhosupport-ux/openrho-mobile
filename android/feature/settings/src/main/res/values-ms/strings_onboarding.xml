@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Papan klip anda kosong</string>
     <string name="settings_resonance_link_problem">Masukkan pautan pasangan penuh daripada Tetapan → Memasangkan dalam OpenRho desktop.</string>
     <string name="settings_resonance_title">Berpasangan dengan pelayan anda</string>
-    <string name="settings_resonance_intro">OpenRho bekerja pada komputer anda. Telefon ini mengemudinya.</string>
+    <string name="settings_resonance_intro">OpenRho bekerja pada komputer anda.\nTelefon ini mengemudinya.</string>
     <string name="settings_resonance_mode_label">Tempat OpenRho dijalankan</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

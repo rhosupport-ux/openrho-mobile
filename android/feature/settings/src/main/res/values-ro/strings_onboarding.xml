@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Clipboardul este gol</string>
     <string name="settings_resonance_link_problem">Introdu un link de asociere complet din Setări → Se asociază în OpenRho desktop.</string>
     <string name="settings_resonance_title">Asociază cu serverul tău</string>
-    <string name="settings_resonance_intro">OpenRho lucrează pe computerul tău. Acest telefon îl conduce.</string>
+    <string name="settings_resonance_intro">OpenRho lucrează pe computerul tău.\nAcest telefon îl conduce.</string>
     <string name="settings_resonance_mode_label">Unde rulează OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>

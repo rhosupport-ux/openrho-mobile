@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Lõikelaud on tühi</string>
     <string name="settings_resonance_link_problem">Sisesta täielik sidumislink OpenRho töölauarakenduse jaotisest Seaded → Sidumine.</string>
     <string name="settings_resonance_title">Seo oma serveriga</string>
-    <string name="settings_resonance_intro">OpenRho töötab sinu arvutis. See telefon juhib seda.</string>
+    <string name="settings_resonance_intro">OpenRho töötab sinu arvutis.\nSee telefon juhib seda.</string>
     <string name="settings_resonance_mode_label">Kus OpenRho töötab</string>
     <string name="settings_resonance_mode_desktop">Töölauarakendus</string>
     <string name="settings_resonance_mode_cli">CLI</string>

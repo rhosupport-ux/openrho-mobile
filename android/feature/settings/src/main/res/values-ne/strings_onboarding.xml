@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">तपाईंको क्लिपबोर्ड खाली छ</string>
     <string name="settings_resonance_link_problem">OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट पूरा जोडी लिङ्क लेख्नुहोस्।</string>
     <string name="settings_resonance_title">तपाईंको सर्भर सँग जोड्नुहोस्</string>
-    <string name="settings_resonance_intro">OpenRho तपाईंको कम्प्युटरमा काम गर्छ। यो फोनले त्यसलाई चलाउँछ।</string>
+    <string name="settings_resonance_intro">OpenRho तपाईंको कम्प्युटरमा काम गर्छ।\nयो फोनले त्यसलाई चलाउँछ।</string>
     <string name="settings_resonance_mode_label">OpenRho कहाँ चल्छ</string>
     <string name="settings_resonance_mode_desktop">डेस्कटप</string>
     <string name="settings_resonance_mode_cli">CLI</string>

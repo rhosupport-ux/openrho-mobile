@@ -21,7 +21,7 @@
     <string name="settings_resonance_clipboard_empty">剪贴板为空</string>
     <string name="settings_resonance_link_problem">在 OpenRho 桌面端的“设置 → 正在配对”中输入完整的配对链接。</string>
     <string name="settings_resonance_title">与你的服务器配对</string>
-    <string name="settings_resonance_intro">OpenRho 在你的电脑上工作，用这部手机来指挥它。</string>
+    <string name="settings_resonance_intro">OpenRho 在你的电脑上工作，\n用这部手机来指挥它。</string>
     <string name="settings_resonance_mode_label">OpenRho 运行位置</string>
     <string name="settings_resonance_mode_desktop">桌面端</string>
     <string name="settings_resonance_mode_cli">CLI</string>
