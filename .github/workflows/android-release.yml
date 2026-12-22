@@ -113,11 +113,12 @@ jobs:
           # R8 renames classes in release; Play needs the mapping to show readable crash traces.
           cp app/build/outputs/mapping/release/mapping.txt "$RUNNER_TEMP/out/mapping.txt"
 
-      - name: Check the first Play version has no voice call entries
+      - name: Check the first Play version has no voice call entries and no precise location
         run: |
           "$ANDROID_HOME/build-tools/37.0.0/aapt2" dump xmltree --file AndroidManifest.xml "$RUNNER_TEMP/out/opencode-android.apk" > "$RUNNER_TEMP/manifest.txt"
           grep -q "ai.opencode.app.MainActivity" "$RUNNER_TEMP/manifest.txt"
-          if grep -E "VoiceCallService|StartCallTileService|BackgroundCallActivity" "$RUNNER_TEMP/manifest.txt"; then exit 1; fi
+          grep -q "ACCESS_COARSE_LOCATION" "$RUNNER_TEMP/manifest.txt"
+          if grep -E "VoiceCallService|StartCallTileService|BackgroundCallActivity|ACCESS_FINE_LOCATION" "$RUNNER_TEMP/manifest.txt"; then exit 1; fi
 
       - id: upload
         uses: ./.github/release/android/upload
