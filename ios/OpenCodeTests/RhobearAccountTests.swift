@@ -123,8 +123,8 @@ struct RhobearAccountTests {
   // MARK: The sign-in
 
   private func store(
-    _ state: AccountFeature.State = AccountFeature.State(),
     _ client: RhobearAccountClient,
+    from state: AccountFeature.State = AccountFeature.State(),
     browser: @escaping @Sendable (URL) async -> WebSignInClient.Outcome = { _ in .cancelled }
   ) -> TestStoreOf<AccountFeature> {
     TestStore(initialState: state) { AccountFeature() } withDependencies: {
@@ -176,7 +176,7 @@ struct RhobearAccountTests {
     var waiting = AccountFeature.State()
     waiting.pending = .init(handoff: "h", secret: "s")
     waiting.methods = ["google"]
-    let store = store(waiting, client([:]))
+    let store = store(client([:]), from: waiting)
     await store.send(.linkOpened(URL(string: "openrho://auth/done?handoff=other&error=expired")!))
     await store.send(.linkOpened(URL(string: "openrho://auth/done?handoff=other&code=c")!)) {
       $0.isPresented = true
@@ -189,10 +189,10 @@ struct RhobearAccountTests {
     var signedIn = AccountFeature.State()
     signedIn.methods = ["google"]
     signedIn.$account.withLock { $0 = account }
-    let refused = store(signedIn, client([
+    let refused = store(client([
       "DELETE /v1/account": (403, #"{"error":"account_deletion_needs_a_sign_in_within_5_minutes"}"#),
       "GET /v1/machines": (401, #"{"error":"unauthorized"}"#),
-    ]))
+    ]), from: signedIn)
     await refused.send(.deleteConfirmed) { $0.isDeleting = true }
     await refused.receive(\.deleted) {
       $0.isDeleting = false

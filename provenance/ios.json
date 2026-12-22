@@ -378,7 +378,12 @@
         "ios/OpenCode/Settings/SettingsView.swift",
         "ios/OpenCode/System/AGENTS.md",
         "ios/OpenCode/Transcript/RunError.swift",
+        "ios/OpenCodeTests/HomeFeatureTests+Performance.swift",
+        "ios/OpenCodeTests/ListenSpeechAdapterTests.swift",
+        "ios/OpenCodeTests/NetworkRetryTests.swift",
+        "ios/OpenCodeTests/RealtimeSocketLifecycleTests.swift",
         "ios/OpenCodeTests/SessionLinkTests.swift",
+        "ios/OpenCodeTests/SystemIntegrationTests.swift",
         "ios/docs/drawer-and-settings.md"
       ],
       "original_files": [

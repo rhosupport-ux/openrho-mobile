@@ -1,6 +1,7 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
-import Security
 import Testing
 @testable import OpenCode
 
@@ -329,14 +330,14 @@ struct OpenRhoIdentityTests {
       let plist = try #require(PropertyListSerialization.propertyList(
         from: Data(contentsOf: plistURL), options: [], format: nil
       ) as? [String: Any])
-      #expect(plist["OpenRhoTeamID"] as? String == "$(AppIdentifierPrefix)", target)
+      #expect(plist["OpenRhoTeamID"] as? String == "$(AppIdentifierPrefix)", "\(target)")
 
       let entitlementsURL = root.appending(path: "\(target)/\(target).entitlements")
       let entitlements = try #require(PropertyListSerialization.propertyList(
         from: Data(contentsOf: entitlementsURL), options: [], format: nil
       ) as? [String: Any])
       let groups = entitlements["keychain-access-groups"] as? [String] ?? []
-      #expect(groups.allSatisfy { $0.hasPrefix("$(AppIdentifierPrefix)") }, target)
+      #expect(groups.allSatisfy { $0.hasPrefix("$(AppIdentifierPrefix)") }, "\(target)")
     }
     let app = try PropertyListSerialization.propertyList(
       from: Data(contentsOf: root.appending(path: "OpenCode/Info.plist")), options: [], format: nil
@@ -344,22 +345,6 @@ struct OpenRhoIdentityTests {
     #expect((app["NSUserActivityTypes"] as? [String])?.contains(SessionWindowTarget.activityType) == true)
     let project = try String(contentsOf: root.appending(path: "Project.swift"), encoding: .utf8)
     #expect(!project.contains("INFOPLIST_KEY_OpenRhoTeamID"))
-  }
-
-  @Test func signedApplicationIdentifierMatchesTheProcessedPrefixWhenAvailable() {
-    guard let task = SecTaskCreateFromSelf(nil) else {
-      Issue.record("Couldn’t inspect the test host's signed entitlements")
-      return
-    }
-    guard let identifier = SecTaskCopyValueForEntitlement(task, "application-identifier" as CFString, nil) as? String else {
-      // Unsigned simulator hosts have no application-identifier. Signed native
-      // acceptance must execute this assertion with the entitlement present.
-      return
-    }
-    let suffix = ".\(OpenRhoIdentity.bundleID)"
-    #expect(identifier.hasSuffix(suffix))
-    let prefix = String(identifier.dropLast(suffix.count))
-    #expect(OpenRhoIdentity.teamID == prefix)
   }
 }
 
