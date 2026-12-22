@@ -369,6 +369,21 @@ class WireRequestTests {
         }
     }
 
+    /** Read through the relay, a computer's image is still one of its files: the request says so, an image from the web doesn't. */
+    @Test
+    fun aSignedInComputersImageIsReadAsItsFile() = runTest {
+        withFixture(WireFixture { Reply.Json(200, "image") }) { fixture ->
+            val relay = fixture.server.copy(url = "${fixture.server.url}/v1/machines/m1/c")
+            assertEquals("image", OpenCodeClient.liveValue.markdownImage(relay, "/work", "/work/a.png", null)?.decodeToString())
+            assertEquals("image", OpenCodeClient.liveValue.markdownImage(relay, "/work", "${fixture.server.url}/web.png", null)?.decodeToString())
+            val (file, web) = fixture.requests
+            assertEquals("GET /v1/machines/m1/c/api/fs/read/a.png", file.route)
+            assertTrue(file.header("X-OpenCode-Op") != null)
+            assertEquals("GET /web.png", web.route)
+            assertEquals(null, web.header("X-OpenCode-Op"))
+        }
+    }
+
     @Test
     fun imageRequestReadsProjectFilesThroughTheServer() {
         val server = OpenCodeServer(url = "https://host.example:4096", username = "u", password = "p")

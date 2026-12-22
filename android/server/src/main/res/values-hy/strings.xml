@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Անվտանգության զտիչն արգելափակել է պատասխանը</string>
     <string name="server_run_error_rate_limit">Հարցումների հաճախության սահմանաչափը լրացել է</string>
     <string name="server_run_error_quota">Օգտագործման սահմանաչափը լրացել է</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Ձեր կրեդիտը սպառվել է։</string>
     <string name="server_run_error_auth">Մատակարարը մերժել է իր բանալին</string>
     <string name="server_run_error_invalid_request">Մատակարարը մերժել է հարցումը</string>
     <string name="server_run_error_overloaded">Մոդելը գերբեռնված է</string>

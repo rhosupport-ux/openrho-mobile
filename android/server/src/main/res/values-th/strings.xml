@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">ตัวกรองความปลอดภัยบล็อกคำตอบ</string>
     <string name="server_run_error_rate_limit">ถึงขีดจำกัดอัตราคำขอแล้ว</string>
     <string name="server_run_error_quota">ถึงขีดจำกัดการใช้งานแล้ว</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">เครดิตของคุณหมดแล้ว</string>
     <string name="server_run_error_auth">ผู้ให้บริการปฏิเสธคีย์ API</string>
     <string name="server_run_error_invalid_request">ผู้ให้บริการปฏิเสธคำขอ</string>
     <string name="server_run_error_overloaded">โมเดลมีภาระงานมากเกินไป</string>

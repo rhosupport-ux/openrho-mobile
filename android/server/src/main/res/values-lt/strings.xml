@@ -51,6 +51,8 @@
     <string name="server_run_error_content_filter">Saugos filtras užblokavo atsakymą</string>
     <string name="server_run_error_rate_limit">Pasiektas užklausų dažnio limitas</string>
     <string name="server_run_error_quota">Pasiektas naudojimo limitas</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Jūsų kreditas baigėsi.</string>
     <string name="server_run_error_auth">Teikėjas atmetė API raktą</string>
     <string name="server_run_error_invalid_request">Teikėjas atmetė užklausą</string>
     <string name="server_run_error_overloaded">Modelis perkrautas</string>

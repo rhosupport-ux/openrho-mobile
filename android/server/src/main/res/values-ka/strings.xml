@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">უსაფრთხოების ფილტრმა პასუხი დაბლოკა</string>
     <string name="server_run_error_rate_limit">მოთხოვნების სიხშირის ლიმიტი მიღწეულია</string>
     <string name="server_run_error_quota">გამოყენების ლიმიტი მიღწეულია</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">თქვენი კრედიტი ამოიწურა.</string>
     <string name="server_run_error_auth">პროვაიდერმა გასაღები უარყო</string>
     <string name="server_run_error_invalid_request">პროვაიდერმა მოთხოვნა უარყო</string>
     <string name="server_run_error_overloaded">მოდელი გადატვირთულია</string>

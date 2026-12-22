@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">ဘေးကင်းရေး စစ်ထုတ်မှုက အဖြေကို ပိတ်ဆို့ထားသည်</string>
     <string name="server_run_error_rate_limit">တောင်းဆိုမှုနှုန်း ကန့်သတ်ချက် ပြည့်သွားပြီ</string>
     <string name="server_run_error_quota">အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပြီ</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">သင့်ခရက်ဒစ် ကုန်သွားပါပြီ။</string>
     <string name="server_run_error_auth">ပံ့ပိုးပေးသူက API သော့ကို လက်မခံပါ</string>
     <string name="server_run_error_invalid_request">ပံ့ပိုးပေးသူက တောင်းဆိုမှုကို ငြင်းပယ်လိုက်သည်</string>
     <string name="server_run_error_overloaded">မော်ဒယ်တွင် ဝန်ပိနေသည်</string>

@@ -51,6 +51,8 @@
     <string name="server_run_error_content_filter">Фильтр безопасности заблокировал ответ</string>
     <string name="server_run_error_rate_limit">Достигнут лимит частоты запросов</string>
     <string name="server_run_error_quota">Достигнут лимит использования</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">У вас закончились средства.</string>
     <string name="server_run_error_auth">Провайдер отклонил ключ API</string>
     <string name="server_run_error_invalid_request">Провайдер отклонил запрос</string>
     <string name="server_run_error_overloaded">Модель перегружена</string>

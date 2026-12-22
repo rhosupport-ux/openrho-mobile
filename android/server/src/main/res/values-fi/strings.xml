@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Turvasuodatin esti vastauksen</string>
     <string name="server_run_error_rate_limit">Pyyntöraja saavutettu</string>
     <string name="server_run_error_quota">Käyttöraja saavutettu</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Saldosi on lopussa.</string>
     <string name="server_run_error_auth">Palveluntarjoaja hylkäsi API-avaimen</string>
     <string name="server_run_error_invalid_request">Palveluntarjoaja hylkäsi pyynnön</string>
     <string name="server_run_error_overloaded">Malli on ylikuormittunut</string>
