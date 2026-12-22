@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nepodařilo se spárovat se serverem</string>
     <string name="app_pairing_confirm">Spárovat</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho se minule zastavilo</string>
+    <string name="app_crash_message">Tohle zaznamenal váš telefon. Pošlete nám to na support@rhobear.ai a můžeme to opravit. Nic se neodešle, dokud to sami nesdílíte.</string>
+    <string name="app_crash_share">Sdílet hlášení</string>
+    <string name="app_crash_open">Otevřít OpenRho</string>
+    <string name="app_crash_subject">Hlášení o pádu OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servery</string>
     <string name="app_servers_back_description">Zpět na %1$s</string>

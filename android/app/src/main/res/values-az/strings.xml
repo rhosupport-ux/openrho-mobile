@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Serverlə cütləşdirmək mümkün olmadı</string>
     <string name="app_pairing_confirm">Cütləşdir</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho keçən dəfə dayandı</string>
+    <string name="app_crash_message">Telefonun bunu qeydə aldı. Bizimlə support@rhobear.ai ünvanında paylaş, biz də düzəldək. Sən paylaşmasan, heç nə göndərilmir.</string>
+    <string name="app_crash_share">Hesabatı paylaş</string>
+    <string name="app_crash_open">OpenRho-nu aç</string>
+    <string name="app_crash_subject">OpenRho çökmə hesabatı</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serverlər</string>
     <string name="app_servers_back_description">%1$s bölməsinə qayıt</string>

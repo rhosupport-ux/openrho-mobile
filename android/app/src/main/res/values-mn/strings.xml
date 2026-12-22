@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Сервертэй хослуулж чадсангүй</string>
     <string name="app_pairing_confirm">Хослуулах</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho өнгөрсөн удаа зогссон</string>
+    <string name="app_crash_message">Таны утас үүнийг бүртгэсэн. support@rhobear.ai хаягаар бидэнтэй хуваалцвал бид засаж чадна. Та хуваалцахгүй бол юу ч илгээгдэхгүй.</string>
+    <string name="app_crash_share">Тайланг хуваалцах</string>
+    <string name="app_crash_open">OpenRho-г нээх</string>
+    <string name="app_crash_subject">OpenRho-гийн гэмтлийн тайлан</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Серверүүд</string>
     <string name="app_servers_back_description">%1$s рүү буцах</string>

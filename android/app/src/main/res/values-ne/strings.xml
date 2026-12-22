@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">सर्भरसँग जोड्न सकिएन</string>
     <string name="app_pairing_confirm">जोड्नुहोस्</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">अघिल्लो पटक OpenRho रोकियो</string>
+    <string name="app_crash_message">तपाईंको फोनले यो रेकर्ड गर्‍यो। support@rhobear.ai मा हामीसँग सेयर गर्नुहोस्, हामी यसलाई ठीक गर्न सक्छौँ। तपाईंले सेयर नगरेसम्म केही पनि पठाइँदैन।</string>
+    <string name="app_crash_share">रिपोर्ट सेयर गर्नुहोस्</string>
+    <string name="app_crash_open">OpenRho खोल्नुहोस्</string>
+    <string name="app_crash_subject">OpenRho क्र्यास रिपोर्ट</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">सर्भरहरू</string>
     <string name="app_servers_back_description">%1$s मा फर्कनुहोस्</string>

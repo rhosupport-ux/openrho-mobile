@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">サーバーとペアリングできませんでした</string>
     <string name="app_pairing_confirm">ペアリング</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">前回、OpenRhoが停止しました</string>
+    <string name="app_crash_message">お使いのスマートフォンが記録した内容です。support@rhobear.ai に共有していただければ、修正できます。共有しない限り、何も送信されません。</string>
+    <string name="app_crash_share">レポートを共有</string>
+    <string name="app_crash_open">OpenRhoを開く</string>
+    <string name="app_crash_subject">OpenRhoクラッシュレポート</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">サーバー</string>
     <string name="app_servers_back_description">%1$sに戻る</string>

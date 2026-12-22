@@ -12,6 +12,13 @@
     <string name="app_alert_pairing_failed_title">Couldn’t Pair with Server</string>
     <string name="app_pairing_confirm">Pair</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho Stopped Last Time</string>
+    <string name="app_crash_message">This is what your phone recorded. Share it with us at support@rhobear.ai and we can fix it. Nothing is sent unless you share it.</string>
+    <string name="app_crash_share">Share Report</string>
+    <string name="app_crash_open">Open OpenRho</string>
+    <string name="app_crash_subject">OpenRho crash report</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servers</string>
     <string name="app_servers_back_description">Back to %1$s</string>

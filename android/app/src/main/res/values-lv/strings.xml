@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Neizdevās savienot pārī ar serveri</string>
     <string name="app_pairing_confirm">Savienot pārī</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho pagājušajā reizē apstājās</string>
+    <string name="app_crash_message">Lūk, ko ierakstīja tavs tālrunis. Kopīgo to ar mums, rakstot uz support@rhobear.ai, un varēsim to salabot. Nekas netiek nosūtīts, ja pats to nekopīgo.</string>
+    <string name="app_crash_share">Kopīgot pārskatu</string>
+    <string name="app_crash_open">Atvērt OpenRho</string>
+    <string name="app_crash_subject">OpenRho avārijas pārskats</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serveri</string>
     <string name="app_servers_back_description">Atpakaļ uz %1$s</string>

@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">无法与服务器配对</string>
     <string name="app_pairing_confirm">配对</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho 上次意外停止</string>
+    <string name="app_crash_message">这是您的手机记录的内容。请通过 support@rhobear.ai 分享给我们，以便我们修复。除非您分享，否则不会发送任何内容。</string>
+    <string name="app_crash_share">分享报告</string>
+    <string name="app_crash_open">打开 OpenRho</string>
+    <string name="app_crash_subject">OpenRho 崩溃报告</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">服务器</string>
     <string name="app_servers_back_description">返回%1$s</string>

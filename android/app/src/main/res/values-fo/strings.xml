@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Kundi ikki para við ambætaran</string>
     <string name="app_pairing_confirm">Para</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho steðgaði seinast</string>
+    <string name="app_crash_message">Hetta skrásetti telefonin hjá tær. Deil tað við okkum á support@rhobear.ai, so kunnu vit rætta tað. Einki verður sent, uttan at tú deilir tað.</string>
+    <string name="app_crash_share">Deil frágreiðing</string>
+    <string name="app_crash_open">Lat OpenRho upp</string>
+    <string name="app_crash_subject">Feilfrágreiðing frá OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Ambætarar</string>
     <string name="app_servers_back_description">Aftur til %1$s</string>

@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Не удалось создать пару с сервером</string>
     <string name="app_pairing_confirm">Создать пару</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">В прошлый раз OpenRho остановился</string>
+    <string name="app_crash_message">Вот что записал ваш телефон. Поделитесь этим с нами по адресу support@rhobear.ai, и мы сможем это исправить. Ничего не отправляется, пока вы сами не поделитесь.</string>
+    <string name="app_crash_share">Поделиться отчётом</string>
+    <string name="app_crash_open">Открыть OpenRho</string>
+    <string name="app_crash_subject">Отчёт о сбое OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Серверы</string>
     <string name="app_servers_back_description">Назад к %1$s</string>

@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Não foi possível emparelhar com o servidor</string>
     <string name="app_pairing_confirm">Emparelhar</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">O OpenRho parou da última vez</string>
+    <string name="app_crash_message">Isto é o que seu celular registrou. Compartilhe conosco em support@rhobear.ai para podermos corrigir. Nada é enviado se você não compartilhar.</string>
+    <string name="app_crash_share">Compartilhar relatório</string>
+    <string name="app_crash_open">Abrir o OpenRho</string>
+    <string name="app_crash_subject">Relatório de falha do OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servidores</string>
     <string name="app_servers_back_description">Voltar para %1$s</string>

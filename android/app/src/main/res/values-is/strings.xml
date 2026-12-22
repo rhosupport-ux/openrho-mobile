@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Ekki tókst að para við netþjón</string>
     <string name="app_pairing_confirm">Para</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho stöðvaðist síðast</string>
+    <string name="app_crash_message">Þetta skráði síminn þinn. Deildu því með okkur á support@rhobear.ai svo við getum lagað það. Ekkert er sent nema þú deilir því.</string>
+    <string name="app_crash_share">Deila skýrslu</string>
+    <string name="app_crash_open">Opna OpenRho</string>
+    <string name="app_crash_subject">Hrunskýrsla OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Netþjónar</string>
     <string name="app_servers_back_description">Til baka í %1$s</string>

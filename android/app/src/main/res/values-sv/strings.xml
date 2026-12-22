@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Kunde inte para ihop med servern</string>
     <string name="app_pairing_confirm">Para ihop</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho stoppade förra gången</string>
+    <string name="app_crash_message">Det här registrerade din telefon. Dela det med oss på support@rhobear.ai så kan vi rätta felet. Inget skickas om du inte delar det.</string>
+    <string name="app_crash_share">Dela rapport</string>
+    <string name="app_crash_open">Öppna OpenRho</string>
+    <string name="app_crash_subject">Kraschrapport från OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servrar</string>
     <string name="app_servers_back_description">Tillbaka till %1$s</string>

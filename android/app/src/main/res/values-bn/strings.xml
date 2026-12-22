@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">সার্ভারের সাথে পেয়ার করা যায়নি</string>
     <string name="app_pairing_confirm">পেয়ার করুন</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">গতবার OpenRho বন্ধ হয়ে গিয়েছিল</string>
+    <string name="app_crash_message">আপনার ফোন এটি রেকর্ড করেছে। support@rhobear.ai-এ আমাদের সঙ্গে শেয়ার করলে আমরা এটি ঠিক করতে পারব। আপনি শেয়ার না করলে কিছুই পাঠানো হয় না।</string>
+    <string name="app_crash_share">রিপোর্ট শেয়ার করুন</string>
+    <string name="app_crash_open">OpenRho খুলুন</string>
+    <string name="app_crash_subject">OpenRho ক্র্যাশ রিপোর্ট</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">সার্ভার</string>
     <string name="app_servers_back_description">%1$s-এ ফিরে যান</string>

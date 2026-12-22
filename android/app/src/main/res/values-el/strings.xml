@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Αδυναμία ζευγοποίησης με διακομιστή</string>
     <string name="app_pairing_confirm">Ζευγοποίηση</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">Το OpenRho σταμάτησε την τελευταία φορά</string>
+    <string name="app_crash_message">Αυτό κατέγραψε το τηλέφωνό σας. Μοιραστείτε το μαζί μας στο support@rhobear.ai για να το διορθώσουμε. Δεν αποστέλλεται τίποτα αν δεν το μοιραστείτε.</string>
+    <string name="app_crash_share">Κοινοποίηση αναφοράς</string>
+    <string name="app_crash_open">Άνοιγμα του OpenRho</string>
+    <string name="app_crash_subject">Αναφορά σφάλματος OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Διακομιστές</string>
     <string name="app_servers_back_description">Επιστροφή σε %1$s</string>

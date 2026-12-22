@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Laiteparin muodostus palvelimen kanssa epäonnistui</string>
     <string name="app_pairing_confirm">Muodosta laitepari</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho pysähtyi viime kerralla</string>
+    <string name="app_crash_message">Tämän puhelimesi tallensi. Jaa se kanssamme osoitteeseen support@rhobear.ai, niin voimme korjata vian. Mitään ei lähetetä, ellet jaa sitä.</string>
+    <string name="app_crash_share">Jaa raportti</string>
+    <string name="app_crash_open">Avaa OpenRho</string>
+    <string name="app_crash_subject">OpenRhon kaatumisraportti</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Palvelimet</string>
     <string name="app_servers_back_description">Takaisin: %1$s</string>

@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">ຈັບຄູ່ກັບເຊີບເວີບໍ່ໄດ້</string>
     <string name="app_pairing_confirm">ຈັບຄູ່</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho ໄດ້ຢຸດໃນຄັ້ງກ່ອນ</string>
+    <string name="app_crash_message">ນີ້ແມ່ນສິ່ງທີ່ໂທລະສັບຂອງທ່ານບັນທຶກໄວ້. ແບ່ງປັນໃຫ້ພວກເຮົາທີ່ support@rhobear.ai ແລ້ວພວກເຮົາຈະແກ້ໄຂໄດ້. ບໍ່ມີຫຍັງຖືກສົ່ງ ນອກຈາກທ່ານຈະແບ່ງປັນ.</string>
+    <string name="app_crash_share">ແບ່ງປັນລາຍງານ</string>
+    <string name="app_crash_open">ເປີດ OpenRho</string>
+    <string name="app_crash_subject">ລາຍງານການຂັດຂ້ອງຂອງ OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">ເຊີບເວີ</string>
     <string name="app_servers_back_description">ກັບໄປທີ່ %1$s</string>

@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">無法與伺服器配對</string>
     <string name="app_pairing_confirm">配對</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho 上次意外停止</string>
+    <string name="app_crash_message">這是您的手機記錄的內容。請透過 support@rhobear.ai 分享給我們，以便我們修正。除非您分享，否則不會傳送任何內容。</string>
+    <string name="app_crash_share">分享報告</string>
+    <string name="app_crash_open">開啟 OpenRho</string>
+    <string name="app_crash_subject">OpenRho 當機報告</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">伺服器</string>
     <string name="app_servers_back_description">返回 %1$s</string>

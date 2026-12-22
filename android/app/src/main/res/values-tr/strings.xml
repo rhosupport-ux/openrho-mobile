@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Sunucuyla eşleştirilemedi</string>
     <string name="app_pairing_confirm">Eşleştir</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho geçen sefer durdu</string>
+    <string name="app_crash_message">Telefonunuzun kaydettiği bilgi bu. support@rhobear.ai adresinden bizimle paylaşın, sorunu düzeltebilelim. Siz paylaşmadıkça hiçbir şey gönderilmez.</string>
+    <string name="app_crash_share">Raporu paylaş</string>
+    <string name="app_crash_open">OpenRho’yu aç</string>
+    <string name="app_crash_subject">OpenRho çökme raporu</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Sunucular</string>
     <string name="app_servers_back_description">%1$s ekranına dön</string>

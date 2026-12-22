@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">No s\'ha pogut aparellar amb el servidor</string>
     <string name="app_pairing_confirm">Aparella</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">L’OpenRho es va aturar l’última vegada</string>
+    <string name="app_crash_message">Això és el que va enregistrar el telèfon. Comparteix-ho amb nosaltres a support@rhobear.ai i ho podrem arreglar. No s’envia res si no ho comparteixes.</string>
+    <string name="app_crash_share">Comparteix l’informe</string>
+    <string name="app_crash_open">Obre l’OpenRho</string>
+    <string name="app_crash_subject">Informe de fallada de l’OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Servidors</string>
     <string name="app_servers_back_description">Torna a %1$s</string>

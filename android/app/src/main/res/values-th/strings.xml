@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">จับคู่กับเซิร์ฟเวอร์ไม่ได้</string>
     <string name="app_pairing_confirm">จับคู่</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho หยุดทำงานเมื่อครั้งก่อน</string>
+    <string name="app_crash_message">นี่คือสิ่งที่โทรศัพท์ของคุณบันทึกไว้ แชร์ให้เราที่ support@rhobear.ai แล้วเราจะแก้ไขได้ จะไม่มีการส่งข้อมูลใดๆ เว้นแต่คุณจะแชร์</string>
+    <string name="app_crash_share">แชร์รายงาน</string>
+    <string name="app_crash_open">เปิด OpenRho</string>
+    <string name="app_crash_subject">รายงานข้อขัดข้องของ OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">เซิร์ฟเวอร์</string>
     <string name="app_servers_back_description">กลับไปที่ %1$s</string>

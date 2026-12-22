@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Serwer bilen jübütleşip bolmady</string>
     <string name="app_pairing_confirm">Jübütleşdir</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho geçen gezek togtady</string>
+    <string name="app_crash_message">Telefonyňyz şuny ýazga aldy. Ony support@rhobear.ai arkaly biziň bilen paýlaşyň, biz düzedip bileris. Siz paýlaşmasaňyz, hiç zat iberilmeýär.</string>
+    <string name="app_crash_share">Hasabaty paýlaş</string>
+    <string name="app_crash_open">OpenRho-ny aç</string>
+    <string name="app_crash_subject">OpenRho näsazlyk hasabaty</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serwerler</string>
     <string name="app_servers_back_description">%1$s bölümine dolan</string>

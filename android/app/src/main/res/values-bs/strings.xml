@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nije moguće upariti se sa serverom</string>
     <string name="app_pairing_confirm">Upari</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho se prošli put zaustavio</string>
+    <string name="app_crash_message">Ovo je zabilježio tvoj telefon. Podijeli to s nama na support@rhobear.ai i možemo to popraviti. Ništa se ne šalje dok ti ne podijeliš.</string>
+    <string name="app_crash_share">Podijeli izvještaj</string>
+    <string name="app_crash_open">Otvori OpenRho</string>
+    <string name="app_crash_subject">Izvještaj o padu aplikacije OpenRho</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Serveri</string>
     <string name="app_servers_back_description">Nazad na %1$s</string>

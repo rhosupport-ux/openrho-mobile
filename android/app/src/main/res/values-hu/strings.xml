@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Nem sikerült párosítani a kiszolgálóval</string>
     <string name="app_pairing_confirm">Párosítás</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">Az OpenRho legutóbb leállt</string>
+    <string name="app_crash_message">Ezt rögzítette a telefonja. Ossza meg velünk a support@rhobear.ai címen, hogy kijavíthassuk. Semmit sem küldünk el, hacsak Ön meg nem osztja.</string>
+    <string name="app_crash_share">Jelentés megosztása</string>
+    <string name="app_crash_open">OpenRho megnyitása</string>
+    <string name="app_crash_subject">OpenRho összeomlási jelentés</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Szerverek</string>
     <string name="app_servers_back_description">Vissza ide: %1$s</string>

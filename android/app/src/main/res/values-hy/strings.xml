@@ -11,6 +11,13 @@
     <string name="app_alert_pairing_failed_title">Չհաջողվեց զուգակցել սերվերի հետ</string>
     <string name="app_pairing_confirm">Զուգակցել</string>
 
+    <!-- The last crash's report -->
+    <string name="app_crash_title">OpenRho-ն անցյալ անգամ կանգ առավ</string>
+    <string name="app_crash_message">Սա գրանցել է ձեր հեռախոսը։ Կիսվեք մեզ հետ support@rhobear.ai հասցեով, և մենք կկարողանանք շտկել դա։ Ոչինչ չի ուղարկվում, քանի դեռ դուք չեք կիսվել։</string>
+    <string name="app_crash_share">Կիսվել զեկույցով</string>
+    <string name="app_crash_open">Բացել OpenRho-ն</string>
+    <string name="app_crash_subject">OpenRho-ի խափանման զեկույց</string>
+
     <!-- Connection screen -->
     <string name="app_servers_title">Սերվերներ</string>
     <string name="app_servers_back_description">Հետ դեպի %1$s</string>
