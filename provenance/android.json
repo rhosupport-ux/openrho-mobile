@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "records": [
+    {
+      "id": "android-modified-upstream-identity",
+      "kind": "modification-of-licensed-import",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "license_snapshot": "provenance/opencode-mobile-LICENSE.txt",
+      "scope": "android/app/build.gradle.kts, android/app/src/main/AndroidManifest.xml, android/app/src/main/kotlin/ai/opencode/app/AppView.kt, android/app/src/main/res/values/{colors.xml,strings.xml}, android/app/src/main/res/drawable/{ic_launcher_foreground.xml,ic_launcher_monochrome.xml}, android/core/src/main/kotlin/ai/opencode/core/ui/{AppTheme.kt,BrandPalette.kt,OpenCodeColors.kt,OpenCodeShapes.kt}, android/core/src/main/res/values/strings.xml, android/feature/*/src/main/res/**/strings*.xml",
+      "changes": "OpenRho identity over the licensed import: application ID and display name, launcher mark redrawn as original OpenRho art (vector), house theme tokens (BrandPalette and friends) retuned to the RHOBEAR palette, OpenCode user-facing names reworded to OpenRho in string resources across modules and locales.",
+      "imported_at": "2026-12-14"
+    },
+    {
+      "id": "android-modified-upstream-listen-and-omni-integration",
+      "kind": "modification-of-licensed-import",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "license_snapshot": "provenance/opencode-mobile-LICENSE.txt",
+      "scope": "android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/{VoiceProvider.kt,VoiceRoute.kt,LiveProtocol.kt,RealtimeProtocol.kt,VoiceCallHost.kt,ServerVoiceClient.kt,CallVoice.kt,VoiceFeatureStart.kt,VoiceTranscript.kt,RhoVoiceCatalogClient.kt,VoiceSharedKeys.kt,VoiceProviderViews.kt,FloatingCall.kt,FloatingCallOrbState.kt,FloatingCallStages.kt}, android/feature/voice/src/main/res/values/strings.xml, android/feature/transcript/src/main/kotlin/ai/opencode/feature/transcript/{TranscriptContract.kt,TranscriptEntry.kt,TranscriptRowContext.kt,list/TranscriptList.kt,rows/ReplyActions.kt,rows/TranscriptEntryView.kt}, android/feature/session/src/main/kotlin/ai/opencode/feature/session/{SessionFeature.kt,SessionFeatureBindings.kt,SessionTranscriptView.kt}, android/feature/drawer/src/main/kotlin/ai/opencode/feature/drawer/{HomeViewDrawer.kt,HomeFeatureServerEvents.kt,list/DrawerListModel.kt}, android/feature/settings/src/main/kotlin/ai/opencode/feature/settings/{VoiceSettingsFeature.kt,VoiceSettingsView.kt,VoiceKeyEditor.kt,VoiceServerPicker.kt}",
+      "changes": "RHOBEAR Omni voice engine and universal Listen integrated behind existing seams (VoiceCallClient, DependencyKey clients, TranscriptAction, drawer list inputs). Parity rows for every touched iOS file updated in android/docs/parity/ in the same commits.",
+      "imported_at": "2026-12-14"
+    },
+    {
+      "id": "android-excluded-upstream-wisp-and-opencode-artwork",
+      "kind": "exclusion-of-licensed-import-assets",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "license_snapshot": "provenance/opencode-mobile-LICENSE.txt",
+      "scope": "android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/{WispOrbCells.kt,WispOrbParts.kt,WispOrbPersonality.kt,WispOrbShaders.kt,WispOrbSim.kt,WispOrbTunables.kt,LivingOrbView.kt}, android/feature/voice/src/test/kotlin/ai/opencode/feature/voice/WispOrbTests.kt, android/app/src/main/res/drawable-night-nodpi/opencode_wordmark.png, android/app/src/main/res/drawable-nodpi/opencode_wordmark.png, android/feature/system/src/main/res/drawable/ic_opencode_wordmark.xml",
+      "changes": "Upstream Wisp orb artwork (cells/parts/personality/shaders/sim/tunables, the Living Orb view and its tests) and the OpenCode wordmark art are excluded from OpenRho and not shipped. They are replaced by original OpenRho work recorded in android-original-openrho-artwork-and-code.",
+      "imported_at": "2026-12-14"
+    },
+    {
+      "id": "android-original-openrho-artwork-and-code",
+      "kind": "original-work",
+      "upstream": null,
+      "revision": null,
+      "license": "OpenRho (same repository terms as the importing project; MIT-compatible original work by the OpenRho project)",
+      "scope": "android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/{RhoOrbView.kt,RhoOmniProtocol.kt,RhoOmniClient.kt,RhoOmniCallCoordinator.kt,RhoVoiceCatalogClient.kt,RhoAccountClient.kt,SpeechClient.kt,SpeechCache.kt,ListenController.kt}, android/feature/voice/src/test/kotlin/ai/opencode/feature/voice/{RhoOrbTests.kt,RhoOmniProtocolTests.kt,RhoOmniRouteTests.kt,RhoOmniCoordinatorTests.kt,RhoVoiceCatalogClientTests.kt,SpeechClientTests.kt,SpeechCacheTests.kt,ListenControllerTests.kt}, android/feature/session/src/test/kotlin/ai/opencode/feature/session/{SessionListenTests.kt,SessionDictationBoundaryTests.kt}, android/feature/drawer/src/test/kotlin/ai/opencode/feature/drawer/DrawerPairingVisibilityTests.kt, android/feature/settings/src/test/kotlin/ai/opencode/feature/settings/RhoOmniPickerGateTests.kt, android/app/src/main/res/drawable-night-nodpi/openrho_wordmark.png, android/app/src/main/res/drawable-nodpi/openrho_wordmark.png, android/feature/system/src/main/res/drawable/ic_openrho_wordmark.xml",
+      "changes": "Original OpenRho work: the Rho orb (layered glass membranes, plasma iris, chamber lights; RhoOrbConfig/RhoOrbBloom/RhoOrbView/RhoOrbRenderer/RhoOrbVoiceSignal/RhoOrbTunables/RhoOrbChoreo), the OpenRho wordmark and launcher mark, the RHOBEAR Omni engine (protocol, socket client, call coordinator, voice catalog, account boundary), and universal Listen (speech client, cache, controller) with their tests. Every new file carries a `// OpenRho origin:` header.",
+      "imported_at": "2026-12-14"
+    },
+    {
+      "id": "android-retained-call-sounds-mit",
+      "kind": "third-party-asset-retained",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "license_snapshot": "provenance/opencode-mobile-LICENSE.txt",
+      "scope": "android/feature/voice/src/main/resources/ai/opencode/feature/voice/sounds/*.caf",
+      "changes": "All 40 bundled call-sound CAFs (5 packs x 8 cues, IMA4) kept byte-for-byte from the licensed import; decoded by the ported CAFIMA4 decoder. Ship with attribution via the repository license snapshot.",
+      "imported_at": "2026-12-14"
+    },
+    {
+      "id": "android-retained-fonts-ofl",
+      "kind": "third-party-asset-retained",
+      "upstream": "https://github.com/anomalyco/opencode-mobile (fonts: rsms/inter, Microsoft OpenMono)",
+      "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "SIL Open Font License 1.1",
+      "license_snapshot": "android/core/src/main/assets/licenses/{Inter-OFL.txt,OpenMono-OFL.txt}",
+      "scope": "android/core/src/main/res/font/{inter.ttf,openmono_regular.ttf,openmono_bold.ttf}",
+      "changes": "Inter (UI text) and OpenMono (code/tool output) kept unmodified from the licensed import; their OFL texts ship alongside in assets/licenses/.",
+      "imported_at": "2026-12-14"
+    },
+    {
+      "id": "android-retained-material-symbols-apache",
+      "kind": "third-party-asset-retained",
+      "upstream": "https://fonts.google.com/icons (Google Material Symbols Rounded)",
+      "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "Apache License 2.0",
+      "license_snapshot": "per-file header comment in each drawable (Material Symbols Rounded (Apache 2.0); generated by android/scripts/fetch-material-symbols.py)",
+      "scope": "android/core/src/main/res/drawable/ms_*.xml",
+      "changes": "Material Symbols Rounded vector drawables kept unmodified from the licensed import; each file carries its Apache-2.0 attribution header.",
+      "imported_at": "2026-12-14"
+    }
+  ]
+}

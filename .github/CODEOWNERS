@@ -1,0 +1,3 @@
+# Workflows and the release scripts (.github/release/) hold the release secrets;
+# changing them needs the maintainers. See android/docs/releasing.md and ios/docs/releasing.md.
+/.github/ @rhosupport-ux
