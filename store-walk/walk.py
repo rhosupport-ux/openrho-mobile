@@ -78,15 +78,6 @@ def connect():
 rec = subprocess.Popen(["adb", "shell", "screenrecord", "--time-limit", "22", "--bit-rate", "8000000", "/sdcard/opening.mp4"])
 time.sleep(3); sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"]); rec.wait(60); adb("pull", "/sdcard/opening.mp4", f"{OUT}/opening.mp4")
 need("Add Server Manually", 90); say("01-first-screen")
-if maybe("CLI"): say("02-cli")
-if maybe("Scan Code"):
-    say("03-camera-question")
-    maybe("Don\u2019t allow", 3); say("04-scan"); start()
-need("Add Server Manually", 60); maybe("Add Server Manually"); say("05-add-server")
-maybe("Enter a Server Address"); say("06-server-address")
-field("Server address"); type_text("http://192.168.1.20:4096"); field("Password"); type_text("hello"); connect()
-time.sleep(25); say("07-no-computer-there"); start()
-need("Add Server Manually", 60); say("08-back-again")
 maybe("Add Server Manually"); maybe("Enter a Server Address")
 field("Server address"); type_text(os.environ["STORE_SERVER"]); field("Password"); type_text(SECRET); connect()
 need("Open sessions", 90); time.sleep(4); say("11-home")
@@ -99,6 +90,10 @@ if not find("Settings"): maybe("Open sessions", 3)
 maybe("Settings"); say("13-settings")
 if maybe("Connections"):
     say("14-connections")
-    n = find("Connect", exact=False) or find("Add", exact=False)
-    if n: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(4); say("15-connect-a-provider")
+    if maybe("Add Provider"):
+        say("15-pick-a-provider")
+        for name in ("OpenAI", "Anthropic", "OpenRouter"):
+            if maybe(name, 4): break
+        say("16-one-provider")
+        if maybe("API Key", 5): say("17-paste-a-key")
 print("WALK done", flush=True)
