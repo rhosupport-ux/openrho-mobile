@@ -68,21 +68,7 @@ tap("Connect", last=True)
 need("Open sessions", 60); time.sleep(4); print("WALK connected"); shot("02-new-session")
 tap("Open sessions"); need(os.environ["STORE_SESSION"], exact=False); time.sleep(2); shot("03-sessions")
 tap(os.environ["STORE_SESSION"], exact=False); time.sleep(5); shot("04-real-reply")
-tap("Open sessions"); tap("New Session"); time.sleep(3)
-box = [n for n in nodes() if n["cls"].endswith("EditText")]
-n = box[-1] if box else need("Message", exact=False); sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(1.5)
-type_text("Add a search box above the hike list"); time.sleep(1); tap("Send message"); time.sleep(5); shot("05-working")
-end = time.time() + 150
-while find("Stop") and time.time() < end: time.sleep(3)
-time.sleep(4); sh("input", "keyevent", "111"); time.sleep(1); shot("06-first-message")
-if not seen(): print("WALK the emulator died"); sys.exit(1)
-tap("Open sessions"); time.sleep(1); absent("drawer")
-n = find("Settings") or find("Settings", exact=False)
-if n:
-    sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); shot("settings-1"); print("SETTINGS", seen())
-    sh("input", "swipe", "600", "1900", "600", "500", "400"); time.sleep(2); shot("settings-2"); print("SETTINGS", seen())
-    if any(v == "Voice" for v in seen()): FOUND.append(("settings", "Voice")); print("STILL THERE settings Voice")
-else: print("NO SETTINGS ROW", seen()); FOUND.append(("settings", "not reached"))
+PART = os.environ["PART"]
 # a short clip for Google's foreground service form: dictation, leaving the app, its notification
 def clip():
     sh("am", "force-stop", "ai.rhobear.openrho"); sh("am", "start", "-W", "-n", os.environ["STORE_ACTIVITY"]); time.sleep(8)
@@ -97,8 +83,25 @@ def clip():
     sh("cmd", "statusbar", "expand-notifications"); time.sleep(4); print("CLIP notifications", seen()[:25])
     sh("cmd", "statusbar", "collapse"); time.sleep(1); sh("am", "start", "-n", os.environ["STORE_ACTIVITY"]); rec.wait(60)
     adb("pull", "/sdcard/dictation.mp4", f"{OUT}/dictation.mp4"); print("CLIP saved")
-try: clip()
-except Exception as e: print("CLIP failed", type(e).__name__, e)
+if PART == "send":
+    tap("Open sessions"); tap("New Session"); time.sleep(3)
+    box = [n for n in nodes() if n["cls"].endswith("EditText")]
+    n = box[-1] if box else need("Message", exact=False); sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(1.5)
+    type_text("Add a search box above the hike list"); time.sleep(1); tap("Send message"); time.sleep(5); shot("05-working")
+    end = time.time() + 150
+    while find("Stop") and time.time() < end: time.sleep(3)
+    time.sleep(4); sh("input", "keyevent", "111"); time.sleep(1); shot("06-first-message")
+    if not seen(): print("WALK the emulator died"); print("ABSENT so far", "ok" if not FOUND else FOUND); sys.exit(1)
+else:
+    tap("Open sessions"); time.sleep(1); absent("drawer")
+    n = find("Settings") or find("Settings", exact=False)
+    if n:
+        sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(3); shot("settings-1"); print("SETTINGS", seen())
+        sh("input", "swipe", "600", "1900", "600", "500", "400"); time.sleep(2); shot("settings-2"); print("SETTINGS", seen())
+        if any(v == "Voice" for v in seen()): FOUND.append(("settings", "Voice")); print("STILL THERE settings Voice")
+    else: print("NO SETTINGS ROW", seen()); FOUND.append(("settings", "not reached"))
+    try: clip()
+    except Exception as e: print("CLIP failed", type(e).__name__, e)
 print("ABSENT", "ok" if not FOUND else FOUND, flush=True)
 print("WALK replied, animations on" if not find("Stop") else "WALK still working after 150 s", "|", seen()[:30])
 sys.exit(1 if FOUND else 0)
