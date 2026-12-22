@@ -606,7 +606,7 @@ private class SpeechSetup(private val context: Context) {
  * normal recognizer is used, if there is one.
  */
 internal fun recognizesOnDevice(offered: Boolean, listsLanguages: Boolean, hasNormalRecognizer: Boolean): Boolean =
-    offered
+    offered && (listsLanguages || !hasNormalRecognizer)
 
 /** The service can retain the listener after destroy(). Detach the waiting press even if it never calls back. */
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
