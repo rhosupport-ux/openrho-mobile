@@ -14,8 +14,8 @@ struct StorePlansTests {
     StoreOffer(id: "ai.rhobear.openrho.pro", price: "$31.99", detail: ""),
     StoreOffer(id: "ai.rhobear.openrho.max", price: "$74.99", detail: ""),
   ]
-  private static let none = #"{"active":false,"credits":null}"#
-  private static func pro(_ channel: String) -> String {
+  private nonisolated static let none = #"{"active":false,"credits":null}"#
+  private nonisolated static func pro(_ channel: String) -> String {
     #"{"active":true,"plan":"tokens_pro","label":"Pro","channel":"\#(channel)","credits":{"granted":9000,"spent":1500,"left":7500,"periodEnd":"2027-01-22T10:00:00.000Z","renews":true}}"#
   }
 

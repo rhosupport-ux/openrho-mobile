@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -40,7 +42,7 @@ struct ListenControllerTests {
                 gate.withValue { $0.append(continuation) }
               }
             }
-            return try result.get()
+            return try await result.get()
           } onCancel: {
             Task { await stop(id) }
           }
