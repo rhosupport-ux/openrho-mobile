@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import OSLog
 
 /// Signing in to RHOBEAR and "Your servers": the account's computers from
 /// `GET /v1/machines`, each reached through the cloud's relay with the session
