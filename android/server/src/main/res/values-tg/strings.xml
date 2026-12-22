@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Филтри бехатарӣ посухро манъ кард</string>
     <string name="server_run_error_rate_limit">Ба ҳадди басомади дархостҳо расид</string>
     <string name="server_run_error_quota">Ба ҳадди истифода расид</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Кредити шумо тамом шуд.</string>
     <string name="server_run_error_auth">Таъминкунанда калиди худро рад кард</string>
     <string name="server_run_error_invalid_request">Таъминкунанда дархостро рад кард</string>
     <string name="server_run_error_overloaded">Модел аз ҳад зиёд банд аст</string>

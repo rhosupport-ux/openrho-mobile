@@ -83,6 +83,12 @@ class RunErrorTests {
             "You’ve used today’s free messages. They reset at 12:56 AM.",
             error("provider.free-limit", "Free usage limit reached.").line(resetTime = "12:56 AM"),
         )
+        // RHOBEAR's empty balance reads as it does on the desktop, without the shop's address; another provider keeps its words.
+        val credit = error("provider.quota", "Your RHOBEAR balance has run out. Add credit at https://api.rhobear.ai/buy/api", status = 402)
+        assertEquals("You’re out of credit.", credit.line())
+        assertEquals(Action.SwitchModel, credit.action)
+        assertEquals("Details and Copy leave the shop's address out too", "provider.quota · 402\nYour RHOBEAR balance has run out.", credit.details)
+        assertEquals("Insufficient balance", error("provider.quota", "Insufficient balance", status = 402).line())
         assertTrue(error("permission.rejected").isStop)
     }
 

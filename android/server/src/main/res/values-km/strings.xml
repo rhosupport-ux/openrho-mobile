@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">តម្រងសុវត្ថិភាពបានទប់ស្កាត់ការឆ្លើយតប</string>
     <string name="server_run_error_rate_limit">បានដល់ដែនកំណត់ប្រេកង់សំណើ</string>
     <string name="server_run_error_quota">បានដល់ដែនកំណត់ការប្រើប្រាស់</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">ក្រេឌីតរបស់អ្នកអស់ហើយ។</string>
     <string name="server_run_error_auth">អ្នកផ្តល់សេវាបានបដិសេធសោ API</string>
     <string name="server_run_error_invalid_request">អ្នកផ្តល់សេវាបានបដិសេធសំណើ</string>
     <string name="server_run_error_overloaded">ម៉ូដែលកំពុងផ្ទុកលើសទម្ងន់</string>

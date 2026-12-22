@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Säkerhetsfiltret blockerade svaret</string>
     <string name="server_run_error_rate_limit">Gränsen för antal anrop nådd</string>
     <string name="server_run_error_quota">Användningsgränsen nådd</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Din kredit är slut.</string>
     <string name="server_run_error_auth">Leverantören nekade API-nyckeln</string>
     <string name="server_run_error_invalid_request">Leverantören nekade begäran</string>
     <string name="server_run_error_overloaded">Modellen är överbelastad</string>

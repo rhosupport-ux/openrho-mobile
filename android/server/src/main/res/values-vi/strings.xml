@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">Bộ lọc an toàn đã chặn câu trả lời</string>
     <string name="server_run_error_rate_limit">Đã đạt giới hạn tần suất</string>
     <string name="server_run_error_quota">Đã đạt giới hạn sử dụng</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Bạn đã hết tín dụng.</string>
     <string name="server_run_error_auth">Nhà cung cấp đã từ chối khóa API</string>
     <string name="server_run_error_invalid_request">Nhà cung cấp đã từ chối yêu cầu</string>
     <string name="server_run_error_overloaded">Mô hình đang quá tải</string>

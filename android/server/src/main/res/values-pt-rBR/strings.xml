@@ -45,6 +45,8 @@
     <string name="server_run_error_content_filter">O filtro de segurança bloqueou a resposta</string>
     <string name="server_run_error_rate_limit">Limite de requisições atingido</string>
     <string name="server_run_error_quota">Limite de uso atingido</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Seus créditos acabaram.</string>
     <string name="server_run_error_auth">O provedor rejeitou a chave de API</string>
     <string name="server_run_error_invalid_request">O provedor rejeitou a requisição</string>
     <string name="server_run_error_overloaded">O modelo está sobrecarregado</string>

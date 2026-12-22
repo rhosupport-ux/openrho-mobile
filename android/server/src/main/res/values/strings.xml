@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Safety filter blocked the reply</string>
     <string name="server_run_error_rate_limit">Rate limit reached</string>
     <string name="server_run_error_quota">Usage limit reached</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">You’re out of credit.</string>
     <string name="server_run_error_auth">The provider rejected its key</string>
     <string name="server_run_error_invalid_request">The provider rejected the request</string>
     <string name="server_run_error_overloaded">The model is overloaded</string>

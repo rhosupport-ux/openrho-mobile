@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Veiligheidsfilter heeft het antwoord geblokkeerd</string>
     <string name="server_run_error_rate_limit">Verzoeklimiet bereikt</string>
     <string name="server_run_error_quota">Gebruikslimiet bereikt</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Je tegoed is op.</string>
     <string name="server_run_error_auth">De aanbieder heeft de API-sleutel geweigerd</string>
     <string name="server_run_error_invalid_request">De aanbieder heeft het verzoek geweigerd</string>
     <string name="server_run_error_overloaded">Het model is overbelast</string>
