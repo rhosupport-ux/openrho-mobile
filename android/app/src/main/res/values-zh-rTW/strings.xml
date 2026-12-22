@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">無法新增分享的項目</string>
+    <string name="app_alert_open_session_failed_title">無法開啟工作階段</string>
+    <string name="app_alert_pairing_failed_title">無法與伺服器配對</string>
+    <string name="app_pairing_confirm">配對</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">伺服器</string>
+    <string name="app_servers_back_description">返回 %1$s</string>
+    <string name="app_server_fallback_name">伺服器</string>
+    <string name="app_connection_intro_returning">接續上次的進度，或配對另一台伺服器。</string>
+    <string name="app_connection_enter_manually">手動輸入伺服器</string>
+    <string name="app_connection_scan_pairing_code">掃描配對碼</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">連線中</string>
+    <string name="app_servers_edit_description">編輯 %1$s</string>
+    <string name="app_servers_remove_description">移除 %1$s</string>
+    <string name="app_servers_remove_confirm_title">移除 %1$s？</string>
+    <string name="app_servers_remove_confirm_message">這會清除這台 %1$s 上儲存的位址和密碼，不會影響伺服器上的工作階段。</string>
+    <string name="app_servers_remove_confirm">移除伺服器</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">階段：%1$s</string>
+    <string name="app_error_server">伺服器：%1$s</string>
+    <string name="app_error_attempt">嘗試次數：%1$d</string>
+    <string name="app_error_copy_report">複製錯誤報告</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">新增伺服器</string>
+    <string name="app_server_form_edit_title">編輯伺服器</string>
+    <string name="app_server_form_name">名稱</string>
+    <string name="app_server_form_address">伺服器 URL</string>
+    <string name="app_server_form_password">密碼（選填）</string>
+    <string name="app_server_form_hide_password_description">隱藏密碼</string>
+    <string name="app_server_form_show_password_description">顯示密碼</string>
+    <string name="app_server_form_connect">連線</string>
+    <string name="app_server_form_save_and_connect">儲存並連線</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">標頭</string>
+    <string name="app_server_form_header_name">名稱</string>
+    <string name="app_server_form_header_name_description">標頭 %1$d 的名稱</string>
+    <string name="app_server_form_header_value">值</string>
+    <string name="app_server_form_header_value_description">標頭 %1$d 的值</string>
+    <string name="app_server_form_header_remove_description">移除標頭 %1$d</string>
+    <string name="app_server_form_header_add">新增標頭</string>
+    <string name="app_server_form_headers_detail">隨每個要求傳送，供伺服器前端的代理服務（如 Cloudflare Access）使用。</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">「%1$s」不是有效的標頭名稱</string>
+    <string name="app_server_form_header_invalid_value">%1$s 的值不能包含換行</string>
+    <string name="app_server_form_name_placeholder">選填</string>
+    <string name="app_connection_progress_pairing">配對中</string>
+    <string name="app_connection_progress_connecting">連線中</string>
+    <string name="app_connection_progress_loading_sessions">正在載入工作階段</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">與 %1$s 配對？</string>
+    <string name="app_pairing_confirm_try_one">OpenRho 會嘗試連線至 %1$s，並切換至最先回應的位址。</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho 會與 %1$s 配對並切換至該伺服器。</string>
+    <string name="app_pairing_confirm_try_two">OpenRho 會嘗試連線至 %1$s 和 %2$s，並切換至最先回應的位址。</string>
+    <string name="app_pairing_confirm_try_many">OpenRho 會嘗試連線至 %1$s 及 %2$s，並切換至最先回應的位址。</string>
+    <string name="app_pairing_confirm_replaces">%1$s 已儲存的 %2$s 認證資訊可能會被取代。</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">配對</string>
+    <string name="app_error_phase_connect">連線</string>
+    <string name="app_error_phase_load_sessions">載入工作階段</string>
+    <string name="app_error_candidate_detail">候選項目 %1$d：%2$s</string>
+    <string name="app_error_invalid_address">無法使用（位址無效）</string>
+    <string name="app_error_title_pair">無法配對</string>
+    <string name="app_error_title_load_sessions">無法載入工作階段</string>
+    <string name="app_error_title_connect">無法連線至 %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">無法連線至 %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">伺服器</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">名稱</string>
+    <string name="app_error_announcement">%1$s。%2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">剪貼簿是空的</string>
+    <string name="app_paste_not_a_pairing_link">這不是配對連結</string>
+    <string name="app_server_no_longer_saved">這台 %1$s 已不再儲存此伺服器。請重新連線以開啟工作階段。</string>
+    <string name="app_session_no_longer_available">工作階段可能已刪除，或伺服器目前無法使用。</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">已連線至 %1$s</string>
+    <string name="app_account_your_servers">你的伺服器</string>
+    <string name="app_account_sign_in_rhobear">使用 RHOBEAR 登入</string>
+    <string name="app_account_sign_in_hint">登入 RHOBEAR，即可從任何地方連上你帳戶裡的伺服器，不需要位址或密碼。</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">改以電子郵件傳送登入連結</string>
+    <string name="app_account_email_label">電子郵件</string>
+    <string name="app_account_email_send">傳送連結</string>
+    <string name="app_account_email_sent">已將登入連結傳送至 %1$s。請在這台手機上開啟。</string>
+    <string name="app_account_signed_in_as">已以 %1$s 登入</string>
+    <string name="app_account_sign_out">登出</string>
+    <string name="app_account_no_servers">你的帳戶還沒有伺服器。請在伺服器上開啟 OpenRho 桌面版，並用同一個帳戶登入。</string>
+    <string name="app_account_server_online">線上</string>
+    <string name="app_account_server_offline">離線</string>
+    <string name="app_account_no_browser">這台手機上沒有可用來登入的瀏覽器。請安裝或啟用瀏覽器後再試一次。</string>
+    <string name="app_account_other_sign_in">這個登入連結來自其他手機或稍早的嘗試。請在這裡重新開始。</string>
+    <string name="app_account_offline">無法連上 RHOBEAR。請檢查你的連線後再試一次。</string>
+    <string name="app_account_signed_out">你的 RHOBEAR 登入已結束。請重新登入以查看你的伺服器。</string>
+    <string name="app_account_expired">這次登入耗時過久，已經失效。請再試一次。</string>
+    <string name="app_account_failed">登入未完成（%1$s）。請再試一次。</string>
+    <string name="app_pairing_invalid_code">這不是 OpenRho 配對碼。請在你伺服器上的 OpenRho 桌面版開啟「設定」→「配對」，然後掃描 QR 碼或複製連結。</string>
+    <string name="app_pairing_unusable_address">無法使用此配對碼中的「%1$s」：該位址%2$s。</string>
+    <string name="app_pairing_loopback">該伺服器只監聽 localhost，所以這台 %1$s 無法連上。請改為從 OpenRho 桌面版的「設定」→「配對」進行配對，在任何網路都能運作。</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">此裝置已不再儲存你分享內容的目標伺服器。請重新連線後再分享一次。</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">上次使用</string>
+    <string name="app_server_form_hint_new">貼上 OpenRho 桌面版「設定 → 配對」中的配對連結，或使用你的 OpenRho 伺服器執行時的位址與密碼。</string>
+    <string name="app_server_form_hint_edit_paired">連線至此伺服器後才會儲存變更。此伺服器已配對，密碼是工作階段權杖；請掃描新的配對碼，不要直接修改密碼。</string>
+    <string name="app_server_form_hint_edit">連線至此伺服器後才會儲存變更。</string>
+</resources>

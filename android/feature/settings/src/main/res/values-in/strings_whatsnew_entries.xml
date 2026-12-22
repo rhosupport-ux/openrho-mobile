@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sesi di server Anda, kini di ponsel Anda. Baca perkembangannya selagi sesi berjalan dan kirim langkah berikutnya.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Pasangkan server dengan kode atau alamatnya, lalu beralih antarserver dari daftar sesi.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Kirim teks, foto, dan berkas, atau bicara saja tanpa mengetik.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Bagikan dari aplikasi apa pun langsung ke sesi.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Buka daftar sesi, lalu lanjutkan dari tempat Anda terakhir berhenti</string>
+</resources>

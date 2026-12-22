@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sesionet në serverin tënd, në telefonin tënd. Ndiqi ndërsa punojnë dhe dërgo hapin tjetër.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Çifto një server me kod ose me adresën e tij dhe kalo nga një server te tjetri nga lista e sesioneve.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Dërgo tekst, foto dhe skedarë ose dikto në vend që të shkruash.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Ndaj nga çdo aplikacion direkt në një sesion.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Hap listën e sesioneve dhe vazhdo aty ku kishe mbetur</string>
+</resources>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+    <string name="app_name" translatable="false">OpenRho</string>
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">Couldn’t Add Shared Items</string>
+    <string name="app_alert_open_session_failed_title">Couldn’t Open Session</string>
+    <string name="app_alert_pairing_failed_title">Couldn’t Pair with Server</string>
+    <string name="app_pairing_confirm">Pair</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">Servers</string>
+    <string name="app_servers_back_description">Back to %1$s</string>
+    <string name="app_server_fallback_name">server</string>
+    <string name="app_connection_intro_returning">Pick up where you left off, or pair another server.</string>
+    <string name="app_connection_enter_manually">Enter a Server Manually</string>
+    <string name="app_connection_scan_pairing_code">Scan Pairing Code</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">Connecting</string>
+    <string name="app_servers_edit_description">Edit %1$s</string>
+    <string name="app_servers_remove_description">Remove %1$s</string>
+    <string name="app_servers_remove_confirm_title">Remove %1$s?</string>
+    <string name="app_servers_remove_confirm_message">This forgets the address and password on this %1$s. Sessions on the server are not affected.</string>
+    <string name="app_servers_remove_confirm">Remove Server</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">Phase: %1$s</string>
+    <string name="app_error_server">Server: %1$s</string>
+    <string name="app_error_attempt">Attempt: %1$d</string>
+    <string name="app_error_copy_report">Copy Error Report</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">New Server</string>
+    <string name="app_server_form_edit_title">Edit Server</string>
+    <string name="app_server_form_name">Name</string>
+    <string name="app_server_form_address">Server address</string>
+    <string name="app_server_form_password">Password</string>
+    <string name="app_server_form_hide_password_description">Hide Password</string>
+    <string name="app_server_form_show_password_description">Show Password</string>
+    <string name="app_server_form_connect">Connect</string>
+    <string name="app_server_form_save_and_connect">Save and connect</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">Headers</string>
+    <string name="app_server_form_header_name">Name</string>
+    <string name="app_server_form_header_name_description">Header %1$d name</string>
+    <string name="app_server_form_header_value">Value</string>
+    <string name="app_server_form_header_value_description">Header %1$d value</string>
+    <string name="app_server_form_header_remove_description">Remove Header %1$d</string>
+    <string name="app_server_form_header_add">Add Header</string>
+    <string name="app_server_form_headers_detail">Sent with every request, for a proxy in front of the server such as Cloudflare Access.</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">“%1$s” isn’t a valid header name</string>
+    <string name="app_server_form_header_invalid_value">The value of %1$s can’t contain a line break</string>
+    <string name="app_server_form_name_placeholder">Optional</string>
+    <string name="app_connection_progress_pairing">Pairing</string>
+    <string name="app_connection_progress_connecting">Connecting</string>
+    <string name="app_connection_progress_loading_sessions">Loading sessions</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">Pair with %1$s?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho will try %1$s and switch to the first address that answers.</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho will pair with %1$s and switch to it.</string>
+    <string name="app_pairing_confirm_try_two">OpenRho will try %1$s and %2$s and switch to the first that answers.</string>
+    <string name="app_pairing_confirm_try_many">OpenRho will try %1$s, and %2$s and switch to the first that answers.</string>
+    <string name="app_pairing_confirm_replaces">%1$s Saved credentials for %2$s may be replaced.</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">Pair</string>
+    <string name="app_error_phase_connect">Connect</string>
+    <string name="app_error_phase_load_sessions">Load sessions</string>
+    <string name="app_error_candidate_detail">Candidate %1$d: %2$s</string>
+    <string name="app_error_invalid_address">Unavailable (invalid address)</string>
+    <string name="app_error_title_pair">Couldn’t Pair</string>
+    <string name="app_error_title_load_sessions">Couldn’t Load Sessions</string>
+    <string name="app_error_title_connect">Couldn’t connect to %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">Couldn’t Connect to %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">Server</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Name</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">Your clipboard is empty</string>
+    <string name="app_paste_not_a_pairing_link">That isn’t a pairing link</string>
+    <string name="app_server_no_longer_saved">This server is no longer saved on this %1$s. Connect to it again to open the session.</string>
+    <string name="app_session_no_longer_available">It may have been deleted, or the server may be unavailable.</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">Connected to %1$s</string>
+    <string name="app_account_your_servers">Your servers</string>
+    <string name="app_account_sign_in_rhobear">Sign in with RHOBEAR</string>
+    <string name="app_account_sign_in_hint">Sign in to RHOBEAR to reach the servers on your account from anywhere, no address or password needed.</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_sign_in_apple" translatable="false">Sign in with Apple</string>
+    <string name="app_account_sign_in_google" translatable="false">Sign in with Google</string>
+    <string name="app_account_sign_in_github" translatable="false">Sign in with GitHub</string>
+    <string name="app_account_email_instead">Email me a sign-in link instead</string>
+    <string name="app_account_email_label">Email</string>
+    <string name="app_account_email_send">Send the link</string>
+    <string name="app_account_email_sent">We sent a sign-in link to %1$s. Open it on this phone.</string>
+    <string name="app_account_signed_in_as">Signed in as %1$s</string>
+    <string name="app_account_sign_out">Sign out</string>
+    <string name="app_account_no_servers">No servers on your account yet. Open OpenRho desktop on your server and sign in there with the same account.</string>
+    <string name="app_account_server_online">Online</string>
+    <string name="app_account_server_offline">Offline</string>
+    <string name="app_account_no_browser">There’s no browser on this phone to sign in with. Install or turn on a browser, then try again.</string>
+    <string name="app_account_other_sign_in">That sign-in link was started on another phone or an earlier try. Start again here.</string>
+    <string name="app_account_offline">Can’t reach RHOBEAR. Check your connection and try again.</string>
+    <string name="app_account_signed_out">Your RHOBEAR sign-in ended. Sign in again to see your servers.</string>
+    <string name="app_account_expired">That sign-in took too long and expired. Try again.</string>
+    <string name="app_account_failed">Sign-in didn’t finish (%1$s). Try again.</string>
+    <string name="app_pairing_invalid_code">That isn’t an OpenRho pairing code. In OpenRho desktop on your server, open Settings → Pairing, then scan its QR code or copy its link.</string>
+    <string name="app_pairing_unusable_address">Couldn’t use “%1$s” from this pairing code: it %2$s.</string>
+    <string name="app_pairing_loopback">That server only listens on localhost, so this %1$s can’t reach it. Pair from Settings → Pairing in OpenRho desktop instead, which works from any network.</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">The server you shared to is no longer saved on this device. Connect to it again, then share again.</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">last used</string>
+    <string name="app_server_form_hint_new">Paste the pairing link from Settings → Pairing in OpenRho desktop, or use the address and password your OpenRho server runs with.</string>
+    <string name="app_server_form_hint_edit_paired">Changes are saved once this server connects. This server was paired, so its password is a session token; scan a new pairing code instead of changing it.</string>
+    <string name="app_server_form_hint_edit">Changes are saved once this server connects.</string>
+</resources>

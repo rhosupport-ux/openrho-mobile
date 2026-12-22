@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        OpenRho Mobile — derived from anomalyco/opencode-mobile @ 350bbfe (MIT).
+        Modified: app_name is OpenRho. See provenance/android.json.
+    -->
+
+    <!-- App alerts -->
+    <string name="app_alert_share_failed_title">শেয়ার করা আইটেম যোগ করা যায়নি</string>
+    <string name="app_alert_open_session_failed_title">সেশন খোলা যায়নি</string>
+    <string name="app_alert_pairing_failed_title">সার্ভারের সাথে পেয়ার করা যায়নি</string>
+    <string name="app_pairing_confirm">পেয়ার করুন</string>
+
+    <!-- Connection screen -->
+    <string name="app_servers_title">সার্ভার</string>
+    <string name="app_servers_back_description">%1$s-এ ফিরে যান</string>
+    <string name="app_server_fallback_name">সার্ভার</string>
+    <string name="app_connection_intro_returning">যেখানে ছেড়েছিলেন সেখান থেকে শুরু করুন, অথবা অন্য একটি সার্ভার পেয়ার করুন।</string>
+    <string name="app_connection_enter_manually">সার্ভারের তথ্য নিজে লিখুন</string>
+    <string name="app_connection_scan_pairing_code">পেয়ারিং কোড স্ক্যান করুন</string>
+
+    <!-- Saved servers -->
+    <string name="app_servers_connecting_description">সংযোগ করা হচ্ছে</string>
+    <string name="app_servers_edit_description">%1$s সম্পাদনা করুন</string>
+    <string name="app_servers_remove_description">%1$s সরান</string>
+    <string name="app_servers_remove_confirm_title">%1$s সরাবেন?</string>
+    <string name="app_servers_remove_confirm_message">এই %1$s থেকে ঠিকানা ও পাসওয়ার্ড মুছে যাবে। সার্ভারের সেশনগুলোতে কোনো প্রভাব পড়বে না।</string>
+    <string name="app_servers_remove_confirm">সার্ভার সরান</string>
+
+    <!-- Connection error card -->
+    <string name="app_error_phase">ধাপ: %1$s</string>
+    <string name="app_error_server">সার্ভার: %1$s</string>
+    <string name="app_error_attempt">চেষ্টা: %1$d</string>
+    <string name="app_error_copy_report">ত্রুটির রিপোর্ট কপি করুন</string>
+
+    <!-- New Server / Edit Server sheet -->
+    <string name="app_server_form_new_title">নতুন সার্ভার</string>
+    <string name="app_server_form_edit_title">সার্ভার সম্পাদনা করুন</string>
+    <string name="app_server_form_name">নাম</string>
+    <string name="app_server_form_address">সার্ভার ঠিকানা</string>
+    <string name="app_server_form_password">পাসওয়ার্ড (ঐচ্ছিক)</string>
+    <string name="app_server_form_hide_password_description">পাসওয়ার্ড লুকান</string>
+    <string name="app_server_form_show_password_description">পাসওয়ার্ড দেখান</string>
+    <string name="app_server_form_connect">সংযোগ করুন</string>
+    <string name="app_server_form_save_and_connect">সংরক্ষণ করে সংযোগ করুন</string>
+
+    <!-- Custom headers -->
+    <string name="app_server_form_headers_title">হেডার</string>
+    <string name="app_server_form_header_name">নাম</string>
+    <string name="app_server_form_header_name_description">হেডার %1$d-এর নাম</string>
+    <string name="app_server_form_header_value">মান</string>
+    <string name="app_server_form_header_value_description">হেডার %1$d-এর মান</string>
+    <string name="app_server_form_header_remove_description">হেডার %1$d সরান</string>
+    <string name="app_server_form_header_add">হেডার যোগ করুন</string>
+    <string name="app_server_form_headers_detail">সার্ভারের সামনে থাকা Cloudflare Access-এর মতো প্রক্সির জন্য প্রতিটি অনুরোধের সাথে পাঠানো হয়।</string>
+
+    <!-- Server form state (AppFeature) -->
+    <string name="app_server_form_header_invalid_name">“%1$s” বৈধ হেডারের নাম নয়</string>
+    <string name="app_server_form_header_invalid_value">%1$s-এর মানে লাইন বিরতি থাকতে পারবে না</string>
+    <string name="app_server_form_name_placeholder">ঐচ্ছিক</string>
+    <string name="app_connection_progress_pairing">পেয়ার করা হচ্ছে</string>
+    <string name="app_connection_progress_connecting">সংযোগ করা হচ্ছে</string>
+    <string name="app_connection_progress_loading_sessions">সেশন লোড হচ্ছে</string>
+
+    <!-- Pairing confirmation (AppFeature.PendingPairing) -->
+    <string name="app_pairing_confirm_title">%1$s-এর সাথে পেয়ার করবেন?</string>
+    <string name="app_pairing_confirm_try_one">OpenRho %1$s-এ সংযোগের চেষ্টা করবে এবং প্রথম সাড়া দেওয়া ঠিকানায় স্যুইচ করবে।</string>
+    <string name="app_pairing_confirm_pair_one">OpenRho %1$s-এর সাথে পেয়ার করে সেটিতে স্যুইচ করবে।</string>
+    <string name="app_pairing_confirm_try_two">OpenRho %1$s ও %2$s-এ সংযোগের চেষ্টা করবে এবং যেটি আগে সাড়া দেবে সেটিতে স্যুইচ করবে।</string>
+    <string name="app_pairing_confirm_try_many">OpenRho %1$s ও %2$s-এ সংযোগের চেষ্টা করবে এবং যেটি আগে সাড়া দেবে সেটিতে স্যুইচ করবে।</string>
+    <string name="app_pairing_confirm_replaces">%1$s %2$s-এর সংরক্ষিত লগইন তথ্য বদলে যেতে পারে।</string>
+
+    <!-- Connection error (AppFeature.FailureContext, AppView) -->
+    <string name="app_error_phase_pair">পেয়ার</string>
+    <string name="app_error_phase_connect">সংযোগ করুন</string>
+    <string name="app_error_phase_load_sessions">সেশন লোড করুন</string>
+    <string name="app_error_candidate_detail">বিকল্প %1$d: %2$s</string>
+    <string name="app_error_invalid_address">উপলব্ধ নয় (অবৈধ ঠিকানা)</string>
+    <string name="app_error_title_pair">পেয়ার করা যায়নি</string>
+    <string name="app_error_title_load_sessions">সেশন লোড করা যায়নি</string>
+    <string name="app_error_title_connect">%1$s-এর সাথে সংযোগ করা যায়নি</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s-এর সাথে সংযোগ করা যায়নি</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">সার্ভার</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">নাম</string>
+    <string name="app_error_announcement">%1$s. %2$s</string>
+
+    <!-- App messages (AppFeature) -->
+    <string name="app_paste_clipboard_empty">আপনার ক্লিপবোর্ড খালি</string>
+    <string name="app_paste_not_a_pairing_link">এটি পেয়ারিং লিঙ্ক নয়</string>
+    <string name="app_server_no_longer_saved">এই %1$s-এ সার্ভারটি আর সংরক্ষিত নেই। সেশন খুলতে আবার সংযোগ করুন।</string>
+    <string name="app_session_no_longer_available">এটি মুছে ফেলা হয়ে থাকতে পারে, অথবা সার্ভারটি উপলব্ধ নেই।</string>
+
+    <!-- Pairing (AppFeaturePairing) -->
+    <string name="app_pairing_connected_announcement">%1$s-এর সাথে সংযুক্ত হয়েছে</string>
+    <string name="app_account_your_servers">আপনার সার্ভারগুলো</string>
+    <string name="app_account_sign_in_rhobear">RHOBEAR দিয়ে সাইন-ইন করুন</string>
+    <string name="app_account_sign_in_hint">যেকোনো জায়গা থেকে আপনার অ্যাকাউন্টের সার্ভারে পৌঁছাতে RHOBEAR-এ সাইন ইন করুন — ঠিকানা বা পাসওয়ার্ডের দরকার নেই।</string>
+    <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
+    <string name="app_account_email_instead">এর বদলে সাইন-ইন লিঙ্ক ইমেলে পাঠান</string>
+    <string name="app_account_email_label">ইমেল</string>
+    <string name="app_account_email_send">লিঙ্ক পাঠান</string>
+    <string name="app_account_email_sent">%1$s-এ একটি সাইন-ইন লিঙ্ক পাঠানো হয়েছে। এই ফোনে সেটি খুলুন।</string>
+    <string name="app_account_signed_in_as">%1$s হিসেবে সাইন ইন করেছেন</string>
+    <string name="app_account_sign_out">সাইন আউট</string>
+    <string name="app_account_no_servers">আপনার অ্যাকাউন্টে এখনও কোনো সার্ভার নেই। আপনার সার্ভারে OpenRho ডেস্কটপ খুলুন এবং সেখানে একই অ্যাকাউন্ট দিয়ে সাইন ইন করুন।</string>
+    <string name="app_account_server_online">অনলাইন</string>
+    <string name="app_account_server_offline">অফলাইন</string>
+    <string name="app_account_no_browser">এই ফোনে সাইন ইন করার জন্য কোনো ব্রাউজার নেই। একটি ব্রাউজার ইনস্টল করুন বা চালু করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="app_account_other_sign_in">এই সাইন-ইন লিঙ্কটি অন্য ফোনে বা আগের একটি চেষ্টায় শুরু হয়েছিল। এখানে আবার শুরু করুন।</string>
+    <string name="app_account_offline">RHOBEAR-এ পৌঁছানো যাচ্ছে না। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।</string>
+    <string name="app_account_signed_out">আপনার RHOBEAR সাইন-ইন শেষ হয়েছে। আপনার সার্ভারগুলো দেখতে আবার সাইন ইন করুন।</string>
+    <string name="app_account_expired">সাইন-ইনটি পূর্ণ হতে বেশি সময় লেগেছে এবং তার সময়সীমা শেষ হয়ে গেছে। আবার চেষ্টা করুন।</string>
+    <string name="app_account_failed">সাইন-ইন সম্পূর্ণ হয়নি (%1$s)। আবার চেষ্টা করুন।</string>
+    <string name="app_pairing_invalid_code">এটি OpenRho-এর পেয়ারিং কোড নয়। আপনার সার্ভারে OpenRho ডেস্কটপের সেটিংস → পেয়ারিং খুলুন, তারপর QR কোডটি স্ক্যান করুন বা লিঙ্কটি কপি করুন।</string>
+    <string name="app_pairing_unusable_address">এই পেয়ারিং কোডের “%1$s” ব্যবহার করা যায়নি: %2$s।</string>
+    <string name="app_pairing_loopback">সেই সার্ভারটি শুধু localhost-এ সংযোগ গ্রহণ করে, তাই এই %1$s থেকে সেটিতে পৌঁছানো যায় না। এর বদলে OpenRho ডেস্কটপের সেটিংস → পেয়ারিং থেকে পেয়ার করুন, যা যেকোনো নেটওয়ার্ক থেকে কাজ করে।</string>
+
+    <!-- Shares (AppFeatureShares) -->
+    <string name="app_share_server_no_longer_saved">যে সার্ভারে শেয়ার করেছেন, সেটি এই ডিভাইসে আর সংরক্ষিত নেই। আবার সংযোগ করে শেয়ার করুন।</string>
+
+    <!-- Saved server rows and server form hints (AppView) -->
+    <string name="app_servers_last_used">শেষ ব্যবহার</string>
+    <string name="app_server_form_hint_new">OpenRho ডেস্কটপের সেটিংস → পেয়ারিং থেকে পেয়ারিং লিঙ্কটি পেস্ট করুন, অথবা আপনার OpenRho সার্ভার যে ঠিকানা ও পাসওয়ার্ড নিয়ে চলে সেগুলো ব্যবহার করুন।</string>
+    <string name="app_server_form_hint_edit_paired">এই সার্ভারে সংযোগ হলেই পরিবর্তন সংরক্ষিত হবে। সার্ভারটি পেয়ার করা হয়েছিল, তাই এর পাসওয়ার্ড একটি সেশন টোকেন; এটি না বদলে নতুন পেয়ারিং কোড স্ক্যান করুন।</string>
+    <string name="app_server_form_hint_edit">এই সার্ভারে সংযোগ হলেই পরিবর্তন সংরক্ষিত হবে।</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">เซสชันบนเซิร์ฟเวอร์ของคุณ ใช้งานได้บนมือถือแล้ว ติดตามการทำงานและส่งขั้นตอนถัดไป</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">จับคู่เซิร์ฟเวอร์ด้วยรหัสหรือที่อยู่ และสลับเซิร์ฟเวอร์ได้จากรายการเซสชัน</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">ส่งข้อความ รูปถ่าย และไฟล์ หรือพูดแทนการพิมพ์</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">แชร์จากแอปใดก็ได้เข้าเซสชันโดยตรง</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">เปิดรายการเซสชันแล้วทำต่อจากที่ค้างไว้</string>
+</resources>

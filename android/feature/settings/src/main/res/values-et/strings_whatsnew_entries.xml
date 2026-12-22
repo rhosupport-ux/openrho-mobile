@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What’s New entries, oldest first: one group per file in whatsnew/entries/. OpenRho's own notes start at 1.0. -->
+
+    <!-- 2026-12-20-01-openrho-1-0 -->
+    <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sinu serveri seansid on nüüd sinu telefonis. Jälgi nende tööd ja saada järgmine samm.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Seo server koodi või aadressi abil ja vaheta servereid seansiloendis.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Saada teksti, fotosid ja faile või dikteeri tippimise asemel.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Jaga sisu mis tahes rakendusest otse seanssi.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Ava seansiloend ja jätka sealt, kus pooleli jäid</string>
+</resources>
