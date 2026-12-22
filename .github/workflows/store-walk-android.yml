@@ -45,7 +45,7 @@ jobs:
         run: |
           set +e
           run=$(gh run list --workflow ci.yml --branch android/first-screen-words --status success -L 1 --json databaseId --jq '.[0].databaseId'); echo "CI run $run"
-          gh run download "$run" -D ci; find ci -name '*.apk'; adb install "$(find ci -name '*debug*.apk' | head -1)"
+          gh run download "$run" -D ci; find ci -name '*.apk'; adb install "$(find ci -name '*.apk' | head -1)"
           export STORE_ACTIVITY=$(adb shell cmd package resolve-activity --brief ai.rhobear.openrho.debug | tail -1); echo "$STORE_ACTIVITY"
           for c in "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" "network -e satellite hide" "network -e airplane hide" "network -e mobile hide" "network -e wifi show -e level 4 -e fully true" "notifications -e visible false"; do
             adb shell am broadcast -a com.android.systemui.demo -e command $c > /dev/null; sleep 1; done
