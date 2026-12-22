@@ -281,8 +281,9 @@ class AccountSignInRouteTests {
     }
 
     @Test
-    fun theFirstPlayReleaseIgnoresTheSignInLink() {
+    fun aReleaseWithoutCallsKeepsTheSignInLink() {
         val intent = Intent(Intent.ACTION_VIEW, Uri.parse("openrho://auth/done?handoff=h&code=c"))
-        asFirstPlayRelease { assertNull(MainActivity.route(intent)) }
+        val back = AppFeature.Action.Account(AccountAction.BrowserReturned("openrho://auth/done?handoff=h&code=c"))
+        asFirstPlayRelease { assertEquals(back, MainActivity.route(intent)) }
     }
 }
