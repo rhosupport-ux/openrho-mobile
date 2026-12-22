@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Din udklipsholder er tom</string>
     <string name="settings_resonance_link_problem">Indtast hele parringslinket fra Indstillinger → Parrer i OpenRho desktop.</string>
     <string name="settings_resonance_title">Par med din server</string>
+    <string name="settings_resonance_intro">OpenRho arbejder på din computer. Denne telefon styrer det.</string>
     <string name="settings_resonance_mode_label">Hvor OpenRho kører</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopier %1$s</string>
     <string name="settings_resonance_scan_code">Scan kode</string>
     <string name="settings_resonance_add_manually">Tilføj server manuelt</string>
+    <string name="settings_resonance_send_link">Ikke noget OpenRho der endnu? Send linket</string>
     <string name="settings_resonance_scan_hint">Ret kameraet mod koden på din server</string>
     <string name="settings_resonance_paste_link">Indsæt link</string>
     <string name="settings_resonance_no_camera_title">Intet kamera tilgængeligt</string>

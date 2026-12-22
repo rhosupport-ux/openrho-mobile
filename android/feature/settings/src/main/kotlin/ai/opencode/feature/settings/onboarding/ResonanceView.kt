@@ -337,6 +337,7 @@ private fun ResonanceOnboardingPage(
                 symbol = SFSymbol.QrcodeViewfinder,
             )
             ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
+            ResonanceQuietButton(stringResource(R.string.settings_resonance_send_link), palette, onClick = { send(ResonanceFeature.Action.SendLinkTapped) })
             extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
         }
     }
@@ -367,6 +368,7 @@ private fun ResonanceOnboardingPage(
                     symbol = SFSymbol.QrcodeViewfinder,
                 )
                 ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
+                ResonanceQuietButton(stringResource(R.string.settings_resonance_send_link), palette, onClick = { send(ResonanceFeature.Action.SendLinkTapped) })
                 extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
             },
         ) {
@@ -391,6 +393,13 @@ private fun ResonanceOnboardingWords(
         color = palette.fg,
         textAlign = TextAlign.Center,
         modifier = Modifier.semantics { heading() },
+    )
+    Spacer(Modifier.height(6.dp))
+    Text(
+        stringResource(R.string.settings_resonance_intro),
+        style = ResonanceText.body,
+        color = palette.fg2,
+        textAlign = TextAlign.Center,
     )
     Spacer(Modifier.height(7.dp))
     if (CLI_RELEASED) {

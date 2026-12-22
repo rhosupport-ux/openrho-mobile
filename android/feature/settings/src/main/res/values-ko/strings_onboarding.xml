@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">클립보드가 비어 있어요</string>
     <string name="settings_resonance_link_problem">OpenRho 데스크톱의 설정 → 페어링에서 페어링 링크 전체를 복사해 입력하세요.</string>
     <string name="settings_resonance_title">내 서버와 페어링하세요</string>
+    <string name="settings_resonance_intro">OpenRho는 내 컴퓨터에서 작동합니다. 이 휴대폰으로 조종하세요.</string>
     <string name="settings_resonance_mode_label">OpenRho 실행 위치</string>
     <string name="settings_resonance_mode_desktop">데스크톱</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s 복사</string>
     <string name="settings_resonance_scan_code">코드 스캔</string>
     <string name="settings_resonance_add_manually">서버 직접 추가</string>
+    <string name="settings_resonance_send_link">아직 OpenRho가 없나요? 링크 보내기</string>
     <string name="settings_resonance_scan_hint">서버에 표시된 코드를 카메라로 비춰 주세요</string>
     <string name="settings_resonance_paste_link">링크 붙여넣기</string>
     <string name="settings_resonance_no_camera_title">사용 가능한 카메라 없음</string>

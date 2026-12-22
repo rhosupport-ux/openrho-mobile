@@ -50,6 +50,7 @@ import ai.opencode.feature.voice.VoiceCallServiceClient
 import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.ConnectionFailureDetail
+import ai.opencode.server.ConnectionRoute
 import ai.opencode.server.LocalNetworkPermission
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.ServerLinkClient
@@ -57,6 +58,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -150,7 +152,24 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                 val context: FailureContext? = null,
                 /** Android 17's local network access is off for this server; Settings can turn it on. */
                 val localNetworkDenied: Boolean = false,
-            ) : Connection
+            ) : Connection {
+                /** [message], and under it what to check when the server gave no answer. The report copies [message] alone. */
+                val explanation: String get() = listOfNotNull(message, advice).joinToString("\n")
+
+                private val advice: String?
+                    get() {
+                        val context = context?.takeIf { message == OpenCodeClientError.UNREACHABLE_MESSAGE } ?: return null
+                        val codes = context.details.map { it.urlErrorCode }
+                        return localized(
+                            when {
+                                UrlErrorCode.NOT_CONNECTED_TO_INTERNET in codes -> R.string.app_error_check_internet
+                                codes.isNotEmpty() && codes.all { it == UrlErrorCode.CANNOT_FIND_HOST } -> R.string.app_error_check_address
+                                ConnectionRoute.of("http://${context.target}") == ConnectionRoute.LocalNetwork -> R.string.app_error_check_same_network
+                                else -> R.string.app_error_check_computer
+                            },
+                        )
+                    }
+            }
             /** Left the session list on purpose to pick a server; must not auto-reconnect. */
             data object Picking : Connection
         }
@@ -253,6 +272,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val callIsOutOfSight: Boolean get() = !isInForeground && home?.sessionDetail?.voice != null
 
         val errorMessage: String? get() = (connection as? Connection.Failed)?.message
+        val errorExplanation: String? get() = (connection as? Connection.Failed)?.explanation
         val errorContext: FailureContext? get() = (connection as? Connection.Failed)?.context
         val errorPhase: FailureContext.Phase? get() = (connection as? Connection.Failed)?.let { it.context?.phase ?: it.phase }
         val errorNeedsLocalNetwork: Boolean get() = (connection as? Connection.Failed)?.localNetworkDenied == true

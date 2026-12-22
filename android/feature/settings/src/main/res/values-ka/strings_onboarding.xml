@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">თქვენი ბუფერი ცარიელია</string>
     <string name="settings_resonance_link_problem">შეიყვანეთ სრული დაწყვილების ბმული OpenRho დესკტოპის პარამეტრები → დაწყვილება განყოფილებიდან.</string>
     <string name="settings_resonance_title">დაწყვილება თქვენს სერვერთან</string>
+    <string name="settings_resonance_intro">OpenRho თქვენს კომპიუტერზე მუშაობს. ეს ტელეფონი მას მართავს.</string>
     <string name="settings_resonance_mode_label">სად მუშაობს OpenRho</string>
     <string name="settings_resonance_mode_desktop">დესკტოპი</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s-ის კოპირება</string>
     <string name="settings_resonance_scan_code">კოდის სკანირება</string>
     <string name="settings_resonance_add_manually">სერვერის ხელით დამატება</string>
+    <string name="settings_resonance_send_link">იქ OpenRho ჯერ არ არის? გაგზავნეთ ბმული</string>
     <string name="settings_resonance_scan_hint">მიმართეთ კამერა თქვენს სერვერზე არსებულ კოდს</string>
     <string name="settings_resonance_paste_link">ბმულის ჩასმა</string>
     <string name="settings_resonance_no_camera_title">კამერა მიუწვდომელია</string>

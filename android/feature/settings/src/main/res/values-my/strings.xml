@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">အကြောင်းကြားချက်များ</string>
-    <string name="settings_notifications_unavailable">မရရှိနိုင်သေးပါ</string>
     <string name="settings_email_support">အကူအညီသို့ အီးမေးလ်ပို့ရန်</string>
     <string name="settings_notifications_notify_about">အကြောင်းကြားမည့်အရာ</string>
     <string name="settings_notifications_level_all">အရာအားလုံး</string>

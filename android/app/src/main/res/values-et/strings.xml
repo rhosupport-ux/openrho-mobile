@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Eemalda server</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Kontrolli, et arvuti on sisse lülitatud, OpenRho on selles avatud ja see telefon on samas Wi-Fi-võrgus.</string>
+    <string name="app_error_check_computer">Kontrolli, et arvuti on sisse lülitatud ja OpenRho on selles avatud.</string>
+    <string name="app_error_check_address">Kontrolli, et aadressis poleks kirjavigu. Kui see lõpeb .ts.net-iga, lülita selles telefonis Tailscale sisse.</string>
+    <string name="app_error_check_internet">Kontrolli selle telefoni internetiühendust.</string>
     <string name="app_error_phase">Etapp: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Katse: %1$d</string>

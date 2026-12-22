@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">तपाईंको क्लिपबोर्ड खाली छ</string>
     <string name="settings_resonance_link_problem">OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट पूरा जोडी लिङ्क लेख्नुहोस्।</string>
     <string name="settings_resonance_title">तपाईंको सर्भर सँग जोड्नुहोस्</string>
+    <string name="settings_resonance_intro">OpenRho तपाईंको कम्प्युटरमा काम गर्छ। यो फोनले त्यसलाई चलाउँछ।</string>
     <string name="settings_resonance_mode_label">OpenRho कहाँ चल्छ</string>
     <string name="settings_resonance_mode_desktop">डेस्कटप</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s प्रतिलिपि गर्नुहोस्</string>
     <string name="settings_resonance_scan_code">कोड स्क्यान गर्नुहोस्</string>
     <string name="settings_resonance_add_manually">सर्भर आफैं थप्नुहोस्</string>
+    <string name="settings_resonance_send_link">त्यहाँ अझै OpenRho छैन? लिङ्क पठाउनुहोस्</string>
     <string name="settings_resonance_scan_hint">तपाईंको सर्भरमा देखिएको कोड क्यामेरामा देखाउनुहोस्</string>
     <string name="settings_resonance_paste_link">लिङ्क टाँस्नुहोस्</string>
     <string name="settings_resonance_no_camera_title">कुनै क्यामेरा उपलब्ध छैन</string>

@@ -54,7 +54,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Obvestila</string>
-    <string name="settings_notifications_unavailable">Še ni na voljo</string>
     <string name="settings_email_support">Pišite podpori</string>
     <string name="settings_notifications_notify_about">Obveščaj o</string>
     <string name="settings_notifications_level_all">Vse</string>

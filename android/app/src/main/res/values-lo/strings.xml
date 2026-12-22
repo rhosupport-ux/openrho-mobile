@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">ເອົາເຊີບເວີອອກ</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">ກວດເບິ່ງວ່າຄອມພິວເຕີເປີດຢູ່, OpenRho ເປີດຢູ່ໃນເຄື່ອງນັ້ນ ແລະ ໂທລະສັບນີ້ຢູ່ໃນ Wi-Fi ດຽວກັນ.</string>
+    <string name="app_error_check_computer">ກວດເບິ່ງວ່າຄອມພິວເຕີເປີດຢູ່ ແລະ OpenRho ເປີດຢູ່ໃນເຄື່ອງນັ້ນ.</string>
+    <string name="app_error_check_address">ກວດເບິ່ງທີ່ຢູ່ວ່າພິມຜິດບໍ່. ຖ້າມັນລົງທ້າຍດ້ວຍ .ts.net, ໃຫ້ເປີດ Tailscale ໃນໂທລະສັບນີ້.</string>
+    <string name="app_error_check_internet">ກວດເບິ່ງການເຊື່ອມຕໍ່ອິນເຕີເນັດຂອງໂທລະສັບນີ້.</string>
     <string name="app_error_phase">ຂັ້ນຕອນ: %1$s</string>
     <string name="app_error_server">ເຊີບເວີ: %1$s</string>
     <string name="app_error_attempt">ຄັ້ງທີ່ລອງ: %1$d</string>

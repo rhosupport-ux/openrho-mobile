@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
-    <string name="settings_notifications_unavailable">まだ利用できません</string>
     <string name="settings_email_support">サポートにメール</string>
     <string name="settings_notifications_notify_about">通知する内容</string>
     <string name="settings_notifications_level_all">すべて</string>

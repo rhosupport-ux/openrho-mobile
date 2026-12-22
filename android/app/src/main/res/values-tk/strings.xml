@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Serweri aýyr</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Kompýuteriň açykdygyny, onda OpenRho-nyň açykdygyny we bu telefonyň şol bir Wi-Fi-da bolandygyny barlaň.</string>
+    <string name="app_error_check_computer">Kompýuteriň açykdygyny we onda OpenRho-nyň açykdygyny barlaň.</string>
+    <string name="app_error_check_address">Salgyda ýazuw ýalňyşlygynyň ýokdugyny barlaň. Ol .ts.net bilen gutarýan bolsa, bu telefonda Tailscale-i açyň.</string>
+    <string name="app_error_check_internet">Bu telefonyň internet birikmesini barlaň.</string>
     <string name="app_error_phase">Tapgyr: %1$s</string>
     <string name="app_error_server">Serwer: %1$s</string>
     <string name="app_error_attempt">Synanyşyk: %1$d</string>

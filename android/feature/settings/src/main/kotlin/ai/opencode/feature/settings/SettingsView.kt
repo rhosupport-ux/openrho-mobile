@@ -4,7 +4,6 @@ package ai.opencode.feature.settings
 
 import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.R as CoreR
-import ai.opencode.feature.system.notifications.SessionNotifications
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -306,10 +305,6 @@ private fun SettingsRootPage(store: SettingsStore) {
                     SettingsRow(stringResource(R.string.settings_notifications_title), "bell.badge.fill", SettingsTint.Red, modifier = returnFocus.on(SettingsPage.Notifications)) {
                         push(SettingsPage.Notifications)
                     }
-                } else if (!SessionNotifications.isAvailable) {
-                    // This build has no notification relay (SessionNotifications.RELAY_URL): say so, not hide it.
-                    SettingsDivider(inset = true)
-                    SettingsRow(stringResource(R.string.settings_notifications_title), "bell.badge.fill", value = stringResource(R.string.settings_notifications_unavailable), showsChevron = false)
                 }
             }
             settingsSection(key = "whats-new") {

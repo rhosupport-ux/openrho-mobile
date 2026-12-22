@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">A vágólap üres</string>
     <string name="settings_resonance_link_problem">Adja meg az OpenRho asztali alkalmazás Beállítások → Párosítás részén található teljes párosítási linket.</string>
     <string name="settings_resonance_title">Párosítás az Ön kiszolgálójával</string>
+    <string name="settings_resonance_intro">Az OpenRho a számítógépeden dolgozik. Ez a telefon irányítja.</string>
     <string name="settings_resonance_mode_label">Hol fut az OpenRho</string>
     <string name="settings_resonance_mode_desktop">Asztali</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Másolás: %1$s</string>
     <string name="settings_resonance_scan_code">Kód beolvasása</string>
     <string name="settings_resonance_add_manually">Szerver kézi hozzáadása</string>
+    <string name="settings_resonance_send_link">Még nincs ott OpenRho? Küldd el a linket</string>
     <string name="settings_resonance_scan_hint">Irányítsa a kamerát a kiszolgálóján megjelenített kódra</string>
     <string name="settings_resonance_paste_link">Link beillesztése</string>
     <string name="settings_resonance_no_camera_title">Nincs elérhető kamera</string>

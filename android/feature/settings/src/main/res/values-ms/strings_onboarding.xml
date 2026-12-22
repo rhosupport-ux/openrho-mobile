@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Papan klip anda kosong</string>
     <string name="settings_resonance_link_problem">Masukkan pautan pasangan penuh daripada Tetapan → Memasangkan dalam OpenRho desktop.</string>
     <string name="settings_resonance_title">Berpasangan dengan pelayan anda</string>
+    <string name="settings_resonance_intro">OpenRho bekerja pada komputer anda. Telefon ini mengemudinya.</string>
     <string name="settings_resonance_mode_label">Tempat OpenRho dijalankan</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Salin %1$s</string>
     <string name="settings_resonance_scan_code">Imbas kod</string>
     <string name="settings_resonance_add_manually">Tambah pelayan secara manual</string>
+    <string name="settings_resonance_send_link">Belum ada OpenRho di sana? Hantar pautan</string>
     <string name="settings_resonance_scan_hint">Arahkan ke kod pada pelayan anda</string>
     <string name="settings_resonance_paste_link">Tampal pautan</string>
     <string name="settings_resonance_no_camera_title">Tiada kamera tersedia</string>

@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Serveri sil</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Kompüterin yandırıldığını, orada OpenRho-nun açıq olduğunu və bu telefonun eyni Wi-Fi şəbəkəsində olduğunu yoxlayın.</string>
+    <string name="app_error_check_computer">Kompüterin yandırıldığını və orada OpenRho-nun açıq olduğunu yoxlayın.</string>
+    <string name="app_error_check_address">Ünvanda yazı səhvi olub-olmadığını yoxlayın. Ünvan .ts.net ilə bitirsə, bu telefonda Tailscale-i yandırın.</string>
+    <string name="app_error_check_internet">Bu telefonun internet bağlantısını yoxlayın.</string>
     <string name="app_error_phase">Mərhələ: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Cəhd: %1$d</string>

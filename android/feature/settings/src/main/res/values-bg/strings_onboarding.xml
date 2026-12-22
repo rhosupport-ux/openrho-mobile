@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Клипбордът ви е празен</string>
     <string name="settings_resonance_link_problem">Въведете пълната връзка за сдвояване от Настройки → Сдвояване в OpenRho desktop.</string>
     <string name="settings_resonance_title">Сдвояване с вашия сървър</string>
+    <string name="settings_resonance_intro">OpenRho работи на компютъра ви. Този телефон го управлява.</string>
     <string name="settings_resonance_mode_label">Къде работи OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Копиране на %1$s</string>
     <string name="settings_resonance_scan_code">Сканиране на код</string>
     <string name="settings_resonance_add_manually">Добавете сървър ръчно</string>
+    <string name="settings_resonance_send_link">Още няма OpenRho там? Изпратете връзката</string>
     <string name="settings_resonance_scan_hint">Насочете камерата към кода на вашия сървър</string>
     <string name="settings_resonance_paste_link">Поставяне на връзка</string>
     <string name="settings_resonance_no_camera_title">Няма налична камера</string>

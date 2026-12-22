@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">আপনার ক্লিপবোর্ড খালি</string>
     <string name="settings_resonance_link_problem">OpenRho ডেস্কটপের সেটিংস → পেয়ারিং থেকে সম্পূর্ণ পেয়ারিং লিঙ্কটি লিখুন।</string>
     <string name="settings_resonance_title">আপনার সার্ভারের সাথে পেয়ার করুন</string>
+    <string name="settings_resonance_intro">OpenRho আপনার কম্পিউটারে কাজ করে। এই ফোন সেটি চালনা করে।</string>
     <string name="settings_resonance_mode_label">যেখানে OpenRho চলে</string>
     <string name="settings_resonance_mode_desktop">ডেস্কটপ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s কপি করুন</string>
     <string name="settings_resonance_scan_code">কোড স্ক্যান করুন</string>
     <string name="settings_resonance_add_manually">ম্যানুয়ালি সার্ভার যোগ করুন</string>
+    <string name="settings_resonance_send_link">সেখানে এখনও OpenRho নেই? লিঙ্কটি পাঠান</string>
     <string name="settings_resonance_scan_hint">আপনার সার্ভারের কোডটির দিকে ক্যামেরা ধরুন</string>
     <string name="settings_resonance_paste_link">লিঙ্ক পেস্ট করুন</string>
     <string name="settings_resonance_no_camera_title">কোনো ক্যামেরা নেই</string>

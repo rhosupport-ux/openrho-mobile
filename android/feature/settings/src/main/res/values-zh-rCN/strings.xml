@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
-    <string name="settings_notifications_unavailable">暂不可用</string>
     <string name="settings_email_support">发邮件给支持团队</string>
     <string name="settings_notifications_notify_about">通知内容</string>
     <string name="settings_notifications_level_all">全部</string>

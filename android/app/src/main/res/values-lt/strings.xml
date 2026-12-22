@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Pašalinti serverį</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Patikrinkite, ar kompiuteris įjungtas, ar jame atidaryta „OpenRho“ ir ar šis telefonas prijungtas prie to paties „Wi-Fi“.</string>
+    <string name="app_error_check_computer">Patikrinkite, ar kompiuteris įjungtas ir ar jame atidaryta „OpenRho“.</string>
+    <string name="app_error_check_address">Patikrinkite, ar adrese nėra klaidų. Jei jis baigiasi .ts.net, šiame telefone įjunkite „Tailscale“.</string>
+    <string name="app_error_check_internet">Patikrinkite šio telefono interneto ryšį.</string>
     <string name="app_error_phase">Etapas: %1$s</string>
     <string name="app_error_server">Serveris: %1$s</string>
     <string name="app_error_attempt">Bandymas: %1$d</string>
