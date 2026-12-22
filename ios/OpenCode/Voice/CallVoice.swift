@@ -154,6 +154,9 @@ nonisolated enum VoicePreviewRequest {
     case .xAI:
       url = xaiTTSURL
       body = try JSONEncoder().encode(XAIPayload(text: voice.previewPrompt, voice_id: voice.rawValue))
+    case .rhobear:
+      // RHOBEAR's voices speak through the account's gateway, not a key on this phone: no preview clip here.
+      throw VoicePreviewError.failed
     }
     var request = URLRequest(url: url)
     request.httpMethod = "POST"
@@ -429,8 +432,10 @@ private final class VoicePreviewAudioPlayer: NSObject, AVAudioPlayerDelegate {
   }
 
   nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+    // Only the player's identity crosses to the main actor: AVAudioPlayer isn't Sendable.
+    let finished = ObjectIdentifier(player)
     Task { @MainActor in
-      guard self.player === player else { return }
+      guard self.player.map(ObjectIdentifier.init) == finished else { return }
       self.player = nil
       if let continuation = self.continuation {
         self.continuation = nil

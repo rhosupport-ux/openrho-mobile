@@ -9,7 +9,7 @@ import Sharing
 // store) keeps every call site as a plain `@Shared` property.
 
 extension SharedKey {
-  static func keychain<Value: Codable & Sendable>(_ key: String) -> Self
+  nonisolated static func keychain<Value: Codable & Sendable>(_ key: String) -> Self
   where Self == KeychainKey<Value> {
     KeychainKey(key)
   }

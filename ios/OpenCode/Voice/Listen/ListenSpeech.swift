@@ -2,6 +2,7 @@ import AVFoundation
 import CryptoKit
 import Dependencies
 import Foundation
+import os
 import Synchronization
 
 /// Listen: turning a finished reply's text into sound. The synthesizer is a
@@ -125,7 +126,7 @@ private actor SystemSpeechSynthesizer {
     stopSpeaking()
     let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
     guard !trimmed.isEmpty else { throw CancellationError() }
-    let collected = Samples(([], 22_050))
+    let collected = Samples(initialState: ([], 22_050))
     let utterance = AVSpeechUtterance(string: trimmed)
     adapter.register(utterance, id: id)
     return try await withTaskCancellationHandler {

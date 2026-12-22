@@ -163,8 +163,10 @@ nonisolated struct ComposerAutocompleteState: Equatable, Sendable {
   }
 }
 
+// Main-actor like the other @CasePathable actions: the macro's conformance is main-actor isolated, so a
+// nonisolated enum can't use it in its own case paths (Xcode 26.6).
 @CasePathable
-nonisolated enum ComposerAutocompleteAction: Equatable, Sendable {
+enum ComposerAutocompleteAction: Equatable, Sendable {
   case catalogLoaded(
     directoryKey: String,
     skills: [OpenCodeAutocompleteSkill],
