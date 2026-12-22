@@ -171,7 +171,7 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             // Signed out, or in as someone else, since: the answer isn't about the account on this phone now.
             if (state.rhobearAccount.value != action.account) return Reduced(state)
             val erased = action.result.getOrElse { error ->
-                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error)))
+                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error, flow = state.plans)))
                 return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(failed) else Reduced(failed)
             }
             if (!erased) return Reduced(with(flow.copy(isDeleting = false, notice = localized(R.string.app_account_delete_pending))))
@@ -209,10 +209,11 @@ private fun accountProblem(error: Throwable): String {
 }
 
 /** The refusals of `DELETE /v1/account` a person can act on (rhobear-builds cloud/src/account/delete.mjs). */
-private fun deletionProblem(error: Throwable): String = when ((error as? RhobearAccountError)?.code) {
+private fun deletionProblem(error: Throwable, flow: PlansFlow): String = when ((error as? RhobearAccountError)?.code) {
     "account_deletion_needs_a_sign_in_within_5_minutes" -> localized(R.string.app_account_delete_sign_in_again)
     "apple_subscription_still_active" -> localized(R.string.app_account_delete_apple_plan)
-    "store_plan_still_renewing" -> localized(R.string.app_plans_delete_first)
+    "store_plan_still_renewing" ->
+        localized(if (flow.current?.channel == "apple") R.string.app_account_delete_apple_plan else R.string.app_plans_delete_first)
     null, "network", "unauthorized" -> accountProblem(error)
     else -> localized(R.string.app_account_delete_failed)
 }
