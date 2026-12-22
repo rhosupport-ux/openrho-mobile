@@ -193,8 +193,8 @@ data class OpenCodeServer(
     val usesPairingToken: Boolean get() = PAIRING_TOKEN.matches(password)
 
     /**
-     * [path] on this server, replacing any query or fragment in the saved address.
-     * Null unless the trimmed address is HTTP(S) with a host.
+     * [path] on this server, replacing any path, query or fragment in the saved address, except a signed-in
+     * computer's [relayPath]: that path is its address. Null unless the trimmed address is HTTP(S) with a host.
      */
     fun endpoint(path: String, query: List<Pair<String, String>> = emptyList()): HttpUrl? {
         val trimmed = url.trimmedWhitespace()
@@ -204,13 +204,17 @@ data class OpenCodeServer(
         if (parts.host.isNullOrEmpty()) return null
         val base = trimmed.toHttpUrlOrNull() ?: return null
         val builder = base.newBuilder()
-            .encodedPath(percentEncodePath(path).let { if (it.startsWith("/")) it else "/$it" })
+            .encodedPath(relayPath + percentEncodePath(path).let { if (it.startsWith("/")) it else "/$it" })
             .query(null)
             .fragment(null)
         // Encoded as `URLComponents.queryItems` does: `/`, `:`, `?` stay literal, `[` `]` don't.
         for ((name, value) in query) builder.addEncodedQueryParameter(percentEncodeQueryComponent(name), percentEncodeQueryComponent(value))
         return builder.build()
     }
+
+    /** `/v1/machines/<id>/c` for one of the account's computers (`RhobearAccountClient.server`), or empty for any other address. */
+    val relayPath: String
+        get() = url.trimmedWhitespace().toHttpUrlOrNull()?.encodedPath?.removeSuffix("/")?.takeIf(RELAY_PATH::matches).orEmpty()
 
     /** The `Authorization` header value, or null when no password is set. */
     val basicAuthorization: String?
@@ -280,6 +284,7 @@ data class OpenCodeServer(
         .build()
 
     companion object {
+        private val RELAY_PATH = Regex("^/v1/machines/[^/]+/c$")
         private val PAIRING_TOKEN = Regex("^[0-9]{10,}\\.[A-Za-z0-9_-]{20,}$")
 
         /**
