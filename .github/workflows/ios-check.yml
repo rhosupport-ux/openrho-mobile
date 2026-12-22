@@ -1,0 +1,75 @@
+# Temporary: compiles the iPhone update, runs its tests and photographs its screens. Never merged.
+name: iPhone update check (temporary)
+on:
+  push:
+    branches: [chore/ios-update-check]
+permissions:
+  contents: read
+concurrency:
+  group: ios-update-check
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: macos-26-intel
+    timeout-minutes: 240
+    env:
+      APP_STORE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          ios/scripts/ensure-project.sh
+          xcodebuild -list -project ios/OpenCode.xcodeproj | tail -20
+          for scheme in OpenCode OpenCodeApprovals; do
+            xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme $scheme \
+              -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-$scheme.log 2>&1 \
+              || { grep -E 'error:' build-$scheme.log | sort -u | head -60; tail -30 build-$scheme.log; exit 1; }
+          done
+          grep -hE "warning:" build-*.log | grep -E "Account|WebSignIn|Resonance|ConnectionDoctor" | sort -u | head -20
+      - name: Unit tests
+        run: |
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
+          print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
+          xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
+          only=""; for s in RhobearAccountTests ResonanceOnboardingTests HapticsAuditTests ServerSwitchingTests ServerFlowTests ConnectionDoctorTests WireRequestTests WhatsNewTests PrivacyManifestTests ServerDetailsTests AppFeatureTests ClientToolsTests; do only="$only -only-testing:OpenCodeTests/$s"; done
+          rc=0
+          xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd \
+            -parallel-testing-enabled NO $only > unit.log 2>&1 || rc=1
+          grep -E "✘|error:|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -80
+          exit $rc
+      - name: Screens
+        if: always()
+        run: |
+          rc=0
+          for want in "iPhone 17 Pro" "iPhone SE" "iPad Pro 13"; do
+            sim=$(xcrun simctl list devices available -j | WANT="$want" python3 -c '
+          import json, os, sys
+          ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
+          print(next((d["udid"] for d in reversed(ds) if d["name"].startswith(os.environ["WANT"])), ""))')
+            [ -n "$sim" ] || sim=$(xcrun simctl create "$want (3rd generation)" "com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation") || { echo "no $want"; continue; }
+            dir="$PWD/shots/${want// /-}"; mkdir -p "$dir"
+            xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
+            app=$(find dd/Build/Products -maxdepth 2 -name "*.app" | grep -v Runner | head -1); id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")
+            xcrun simctl uninstall "$sim" "$id" || true; xcrun simctl install "$sim" "$app"; xcrun simctl launch "$sim" "$id" || true; sleep 45
+            [ "$want" = "iPhone 17 Pro" ] && { xcrun simctl ui "$sim" appearance dark; sleep 4; xcrun simctl io "$sim" screenshot "$dir/dark.png"; xcrun simctl ui "$sim" appearance light
+              xcrun simctl ui "$sim" content_size extra-extra-large; sleep 4; xcrun simctl io "$sim" screenshot "$dir/larger-text.png"; xcrun simctl ui "$sim" content_size large; }
+            xcrun simctl terminate "$sim" "$id" || true
+            TEST_RUNNER_STORE_SHOTS="$dir" xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals \
+              -destination "id=$sim" -derivedDataPath dd -parallel-testing-enabled NO -only-testing:OpenCodeUITests/SignInWalkTests > walk.log 2>&1 || rc=1
+            echo "== $want"; grep -E "SHOT|error:|\*\* TEST" walk.log | sort -u | head -20
+            xcrun simctl shutdown "$sim" || true
+          done
+          exit $rc
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: shots
+          path: shots
+          retention-days: 7
