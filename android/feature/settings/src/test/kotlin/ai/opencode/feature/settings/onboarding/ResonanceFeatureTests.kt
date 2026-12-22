@@ -61,6 +61,20 @@ class ResonanceFeatureTests {
         assertEquals(listOf("selection", "selection"), haptics.value)
     }
 
+    /** For someone with no OpenRho yet: the phone's share sheet, with the page that has the computer's download. */
+    @Test
+    fun resonanceSendsTheDownloadLinkToTheComputer() = runTest {
+        val haptics = HapticsRecorder()
+        val shared = mutableListOf<String>()
+        val store = TestStore(State(), ResonanceFeature(), this) {
+            this[HapticsClient] = haptics.client
+            this[ShareLinkClient] = ShareLinkClient { shared += it }
+        }
+        store.send(Action.SendLinkTapped)
+        store.finish()
+        assertEquals(listOf("https://rhobear.ai/openrho"), shared)
+    }
+
     @Test
     fun resonanceFoundCodeLocksWithOneConfirm() = runTest {
         val haptics = HapticsRecorder()

@@ -19,6 +19,7 @@ import ai.opencode.feature.settings.onboarding.ResonanceFeature.Request
 import ai.opencode.feature.settings.onboarding.ResonanceScreen
 import ai.opencode.feature.settings.onboarding.ResonanceTunables
 import ai.opencode.server.LocalNetworkPermission
+import ai.opencode.server.ConnectionFailureDetail
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodePairingLink
@@ -31,6 +32,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -345,6 +347,39 @@ class AppFeatureResonanceTests {
         val address = link.copy(resonance = link.resonance.copy(manualMethod = ResonanceFeature.ManualMethod.address))
         assertEquals(false, screen(address).isConnectEnabled)
         assertEquals(true, screen(address.copy(headers = listOf(OpenCodeServer.Header("CF-Access-Client-Id", "1")))).isConnectEnabled)
+    }
+
+    /** A connection that got no answer says what to check, from what the phone knows; the report keeps the plain message. */
+    @Test
+    fun resonanceUnreachableServerSaysWhatToCheck() {
+        val unreachable = OpenCodeClientError.UNREACHABLE_MESSAGE
+        fun advice(url: String, vararg errors: Throwable, message: String = unreachable): String {
+            val server = OpenCodeServer(url = url, username = "opencode", password = "secret")
+            val details = errors.map { ConnectionFailureDetail(url.toHttpUrl(), it) }
+            val context = AppFeature.FailureContext.of(server, AppFeature.FailureContext.Phase.Connect, 1, details)
+            val state = showing().copy(connection = AppFeature.State.Connection.Failed(message, context = context))
+            assertFalse(state.errorReport(appVersion = "1", build = "2", generatedAt = java.time.Instant.EPOCH)!!.contains("Check"))
+            return screen(state).failureMessage!!
+        }
+        val home = "http://192.168.1.20:4096"
+        assertEquals(
+            "$unreachable\nCheck that the computer is on, OpenRho is open on it, and this phone is on the same Wi-Fi.",
+            advice(home, java.net.SocketTimeoutException("timeout")),
+        )
+        assertEquals(
+            "$unreachable\nCheck that the computer is on and OpenRho is open on it.",
+            advice("https://box.example", java.net.ConnectException("refused")),
+        )
+        assertEquals(
+            "$unreachable\nCheck the address for typos. If it ends in .ts.net, turn on Tailscale on this phone.",
+            advice("https://studio.test.ts.net", java.net.UnknownHostException("studio")),
+        )
+        assertEquals(
+            "$unreachable\nCheck this phone’s internet connection.",
+            advice(home, java.net.ConnectException("Network is unreachable")),
+        )
+        // The server answered, so its own words say more.
+        assertEquals("Server returned HTTP 503.", advice("https://box.example", message = "Server returned HTTP 503."))
     }
 
     /** The sheet's address didn't answer: the sheet stays open with what was typed and says why. */
