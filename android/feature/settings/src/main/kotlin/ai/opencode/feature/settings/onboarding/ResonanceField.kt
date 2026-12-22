@@ -5,6 +5,7 @@ import ai.opencode.core.haptics.FieldHapticEvent
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.feature.settings.R
 import android.graphics.RuntimeShader
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -22,10 +23,13 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.currentStateAsState
@@ -284,7 +288,7 @@ internal class ResonanceFieldProbe(
 }
 
 /**
- * The Resonance onboarding's field: a lattice of needles that breathe around the OpenCode mark
+ * The Resonance onboarding's field: a lattice of needles that breathe around the Rho orb
  * and answer a finger. The scene is a coarse target; the renderer springs its own channels
  * toward it every frame, so a change mid-flight retargets with the velocity it has. Paused while
  * the screen isn't resumed; under Reduce Motion time stops and drawing stops once settled, while
@@ -295,6 +299,7 @@ fun ResonanceFieldView(scene: ResonanceFieldScene, input: ResonanceFieldInput, m
     val reduceMotion = rememberReduceMotion()
     val isDark = OpenCodeTheme.colors.isDark
     val renderer = remember { ResonanceFieldRenderer() }
+    val mark = ImageBitmap.imageResource(R.drawable.resonance_orb).asAndroidBitmap()
     val currentScene by rememberUpdatedState(scene)
     val currentDark by rememberUpdatedState(isDark)
     // The latest frame's time (ns), written by the loop and read only while drawing.
@@ -330,7 +335,6 @@ fun ResonanceFieldView(scene: ResonanceFieldScene, input: ResonanceFieldInput, m
             .clearAndSetSemantics { }
             .drawWithCache {
                 val ground = RuntimeShader(ResonanceGroundShaderSource)
-                val mark = RuntimeShader(ResonanceMarkShaderSource)
                 onDrawBehind {
                     val nanos = frameNanos.longValue
                     renderer.isDark = currentDark

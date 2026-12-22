@@ -183,8 +183,11 @@ data class ResonanceGeometry(val width: Float, val height: Float, val safeTop: F
         /** The design's top edge of the field. */
         const val DESIGN_TOP = 58f
 
-        /** The OpenCode mark's module: the mark is 4 × 5 of them. */
+        /** The mark's module: the lattice pitch is a third of it. */
         const val MARK_UNIT = 18f
+
+        /** Rho, the field's mark, is a round orb. */
+        const val MARK_RADIUS = 45f
 
         /** Under large font scales the mark keeps this band at the top to itself. */
         const val ACCESSIBLE_BAND = 132f
