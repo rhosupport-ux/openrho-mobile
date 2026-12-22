@@ -87,6 +87,7 @@ class RunErrorTests {
         val credit = error("provider.quota", "Your RHOBEAR balance has run out. Add credit at https://api.rhobear.ai/buy/api", status = 402)
         assertEquals("You’re out of credit.", credit.line())
         assertEquals(Action.SwitchModel, credit.action)
+        assertEquals("Details and Copy leave the shop's address out too", "provider.quota · 402\nYour RHOBEAR balance has run out.", credit.details)
         assertEquals("Insufficient balance", error("provider.quota", "Insufficient balance", status = 402).line())
         assertTrue(error("permission.rejected").isStop)
     }

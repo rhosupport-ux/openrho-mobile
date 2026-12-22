@@ -200,7 +200,8 @@ data class OpenCodeRunError(
     val details: String
         get() {
             val code = status?.let { "$type · $it" } ?: type
-            return if (message.isEmpty()) code else "$code\n$message"
+            val text = if (isRhobearCreditOut) message.substringBefore(" Add credit") else message
+            return if (text.isEmpty()) code else "$code\n$text"
         }
 
     /** V2 classifies an overflowing prompt as an invalid request; its message carries the provider's wording. */
@@ -214,7 +215,7 @@ data class OpenCodeRunError(
         }
 
     /** RHOBEAR's own balance is empty (the desktop's `outOfCredit`); another provider's message stays its own. */
-    private val isRhobearCreditOut: Boolean get() = message.contains("Your RHOBEAR balance has run out")
+    private val isRhobearCreditOut: Boolean get() = type == "provider.quota" && message.contains("RHOBEAR balance", ignoreCase = true)
 
     private val isOverloaded: Boolean get() = status == 529 || message.lowercase().contains("overloaded")
 }
