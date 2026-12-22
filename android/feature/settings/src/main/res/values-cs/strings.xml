@@ -54,7 +54,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Oznámení</string>
-    <string name="settings_notifications_unavailable">Zatím není k dispozici</string>
     <string name="settings_email_support">Napsat podpoře</string>
     <string name="settings_notifications_notify_about">Oznamovat</string>
     <string name="settings_notifications_level_all">Všechno</string>

@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Teavitused</string>
-    <string name="settings_notifications_unavailable">Pole veel saadaval</string>
     <string name="settings_email_support">Kirjuta toele</string>
     <string name="settings_notifications_notify_about">Millest teavitada</string>
     <string name="settings_notifications_level_all">Kõik</string>

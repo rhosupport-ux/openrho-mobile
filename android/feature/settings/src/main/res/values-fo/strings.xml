@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Fráboðanir</string>
-    <string name="settings_notifications_unavailable">Ikki tøkt enn</string>
     <string name="settings_email_support">Send teldupost til hjálp</string>
     <string name="settings_notifications_notify_about">Boða frá um</string>
     <string name="settings_notifications_level_all">Alt</string>

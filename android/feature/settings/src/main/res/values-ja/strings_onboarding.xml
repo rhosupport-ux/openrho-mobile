@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">クリップボードは空です</string>
     <string name="settings_resonance_link_problem">OpenRhoデスクトップの「設定 → ペアリング」に表示されるペアリングリンクを、すべて入力してください。</string>
     <string name="settings_resonance_title">あなたのサーバーとペアリング</string>
+    <string name="settings_resonance_intro">OpenRhoはあなたのコンピュータで動きます。\nこのスマホで操作します。</string>
     <string name="settings_resonance_mode_label">OpenRhoの実行環境</string>
     <string name="settings_resonance_mode_desktop">デスクトップ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$sをコピー</string>
     <string name="settings_resonance_scan_code">コードをスキャン</string>
     <string name="settings_resonance_add_manually">サーバーを手動で追加</string>
+    <string name="settings_resonance_send_link">まだOpenRhoがありませんか？リンクを送信</string>
     <string name="settings_resonance_scan_hint">サーバーに表示されたコードにカメラを向けてください</string>
     <string name="settings_resonance_paste_link">リンクを貼り付け</string>
     <string name="settings_resonance_no_camera_title">カメラが利用できません</string>

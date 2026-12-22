@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">දැනුම්දීම්</string>
-    <string name="settings_notifications_unavailable">තවම ලබා ගත නොහැක</string>
     <string name="settings_email_support">සහාය වෙත ඊමේල් කරන්න</string>
     <string name="settings_notifications_notify_about">දැනුම් දිය යුතු දේ</string>
     <string name="settings_notifications_level_all">සියල්ල</string>

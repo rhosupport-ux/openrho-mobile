@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">El porta-retalls és buit</string>
     <string name="settings_resonance_link_problem">Introdueix l\'enllaç d\'aparellament complet que trobaràs a Configuració → Aparellament d\'OpenRho d\'escriptori.</string>
     <string name="settings_resonance_title">Aparella\'t amb el teu servidor</string>
+    <string name="settings_resonance_intro">L’OpenRho treballa al teu ordinador.\nAquest telèfon el dirigeix.</string>
     <string name="settings_resonance_mode_label">On s\'executa OpenRho</string>
     <string name="settings_resonance_mode_desktop">Escriptori</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Copia %1$s</string>
     <string name="settings_resonance_scan_code">Escaneja el codi</string>
     <string name="settings_resonance_add_manually">Afegeix un servidor manualment</string>
+    <string name="settings_resonance_send_link">Encara no hi tens l’OpenRho? Envia l’enllaç</string>
     <string name="settings_resonance_scan_hint">Apunta al codi del teu servidor</string>
     <string name="settings_resonance_paste_link">Enganxa l\'enllaç</string>
     <string name="settings_resonance_no_camera_title">Cap càmera disponible</string>

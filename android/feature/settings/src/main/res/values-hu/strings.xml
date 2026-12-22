@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Értesítések</string>
-    <string name="settings_notifications_unavailable">Még nem érhető el</string>
     <string name="settings_email_support">E-mail a támogatásnak</string>
     <string name="settings_notifications_notify_about">Értesítés ezekről</string>
     <string name="settings_notifications_level_all">Mindenről</string>

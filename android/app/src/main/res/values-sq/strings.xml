@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Hiq serverin</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Kontrollo që kompjuteri është i ndezur, që OpenRho është i hapur në të dhe që ky telefon është në të njëjtin Wi-Fi.</string>
+    <string name="app_error_check_computer">Kontrollo që kompjuteri është i ndezur dhe që OpenRho është i hapur në të.</string>
+    <string name="app_error_check_address">Kontrollo adresën për gabime shtypi. Nëse mbaron me .ts.net, aktivizo Tailscale në këtë telefon.</string>
+    <string name="app_error_check_internet">Kontrollo lidhjen e internetit të këtij telefoni.</string>
     <string name="app_error_phase">Faza: %1$s</string>
     <string name="app_error_server">Serveri: %1$s</string>
     <string name="app_error_attempt">Përpjekja: %1$d</string>

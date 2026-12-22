@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Sunucuyu kaldır</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Bilgisayarın açık olduğunu, OpenRho’nun orada açık olduğunu ve bu telefonun aynı Wi-Fi ağında olduğunu kontrol edin.</string>
+    <string name="app_error_check_computer">Bilgisayarın açık olduğunu ve OpenRho’nun orada açık olduğunu kontrol edin.</string>
+    <string name="app_error_check_address">Adreste yazım hatası olup olmadığını kontrol edin. .ts.net ile bitiyorsa bu telefonda Tailscale’i açın.</string>
+    <string name="app_error_check_internet">Bu telefonun internet bağlantısını kontrol edin.</string>
     <string name="app_error_phase">Aşama: %1$s</string>
     <string name="app_error_server">Sunucu: %1$s</string>
     <string name="app_error_attempt">Deneme: %1$d</string>

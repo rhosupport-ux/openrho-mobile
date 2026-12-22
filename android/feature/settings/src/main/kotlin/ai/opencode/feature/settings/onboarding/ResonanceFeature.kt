@@ -121,6 +121,8 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         data class CodeFound(val text: String) : Action
         data object LockHeld : Action
         data object AddManuallyTapped : Action
+        /** No OpenRho on the computer yet: share the page it downloads from. */
+        data object SendLinkTapped : Action
         data object ManualCancelTapped : Action
         data object ManualLinkEdited : Action
         data class ManualMethodTapped(val method: ManualMethod) : Action
@@ -149,6 +151,11 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
     }
 
     enum class CancelID { Lock, Pasted, Landing, Camera }
+
+    private companion object {
+        /** Where OpenRho for a computer downloads from. */
+        const val DOWNLOAD_URL = "https://rhobear.ai/openrho"
+    }
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
         Action.Appeared -> Reduced(state.copy(isShowing = true))
@@ -226,6 +233,11 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
             val code = state.lockedCode
             if (code == null) Reduced(state)
             else Reduced(state.copy(lockedCode = null), Effect.send(Action.Delegate(Request.Scanned(code))))
+        }
+
+        Action.SendLinkTapped -> {
+            val sheet = dependency(ShareLinkClient)
+            Reduced(state, Effect.run { sheet.share(DOWNLOAD_URL) })
         }
 
         Action.AddManuallyTapped -> Reduced(

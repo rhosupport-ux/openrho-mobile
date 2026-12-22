@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Hapus server</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Pastikan komputer menyala, OpenRho terbuka di sana, dan ponsel ini berada di Wi-Fi yang sama.</string>
+    <string name="app_error_check_computer">Pastikan komputer menyala dan OpenRho terbuka di sana.</string>
+    <string name="app_error_check_address">Periksa apakah ada salah ketik pada alamat. Jika berakhiran .ts.net, aktifkan Tailscale di ponsel ini.</string>
+    <string name="app_error_check_internet">Periksa koneksi internet ponsel ini.</string>
     <string name="app_error_phase">Tahap: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Percobaan: %1$d</string>

@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Leikepöytä on tyhjä</string>
     <string name="settings_resonance_link_problem">Anna täydellinen pariliitoslinkki OpenRho-työpöytäsovelluksen kohdasta Asetukset → Laiteparin muodostus.</string>
     <string name="settings_resonance_title">Muodosta laitepari palvelimesi kanssa</string>
+    <string name="settings_resonance_intro">OpenRho työskentelee tietokoneellasi.\nTämä puhelin ohjaa sitä.</string>
     <string name="settings_resonance_mode_label">Missä OpenRho on käynnissä</string>
     <string name="settings_resonance_mode_desktop">Työpöytä</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopioi %1$s</string>
     <string name="settings_resonance_scan_code">Skannaa koodi</string>
     <string name="settings_resonance_add_manually">Lisää palvelin käsin</string>
+    <string name="settings_resonance_send_link">Eikö siellä ole vielä OpenRhoa? Lähetä linkki</string>
     <string name="settings_resonance_scan_hint">Suuntaa kamera palvelimellasi näkyvään koodiin</string>
     <string name="settings_resonance_paste_link">Liitä linkki</string>
     <string name="settings_resonance_no_camera_title">Kameraa ei ole käytettävissä</string>

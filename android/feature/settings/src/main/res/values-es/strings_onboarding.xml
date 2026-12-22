@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Tu portapapeles está vacío</string>
     <string name="settings_resonance_link_problem">Introduce el enlace de emparejamiento completo de Ajustes → Emparejamiento en OpenRho para escritorio.</string>
     <string name="settings_resonance_title">Emparejar con tu servidor</string>
+    <string name="settings_resonance_intro">OpenRho trabaja en tu ordenador.\nEste teléfono lo dirige.</string>
     <string name="settings_resonance_mode_label">Dónde se ejecuta OpenRho</string>
     <string name="settings_resonance_mode_desktop">Escritorio</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Copiar %1$s</string>
     <string name="settings_resonance_scan_code">Escanear código</string>
     <string name="settings_resonance_add_manually">Añadir servidor manualmente</string>
+    <string name="settings_resonance_send_link">¿Aún no tienes OpenRho allí? Envía el enlace</string>
     <string name="settings_resonance_scan_hint">Apunta al código que aparece en tu servidor</string>
     <string name="settings_resonance_paste_link">Pegar enlace</string>
     <string name="settings_resonance_no_camera_title">Cámara no disponible</string>

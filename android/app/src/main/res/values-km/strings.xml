@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">ដកម៉ាស៊ីនមេចេញ</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">ពិនិត្យថាកុំព្យូទ័របើក OpenRho បើកនៅលើវា ហើយទូរសព្ទនេះនៅលើ Wi-Fi តែមួយ។</string>
+    <string name="app_error_check_computer">ពិនិត្យថាកុំព្យូទ័របើក ហើយ OpenRho បើកនៅលើវា។</string>
+    <string name="app_error_check_address">ពិនិត្យអាសយដ្ឋានក្រែងមានកំហុសអក្ខរាវិរុទ្ធ។ ប្រសិនបើវាបញ្ចប់ដោយ .ts.net សូមបើក Tailscale នៅលើទូរសព្ទនេះ។</string>
+    <string name="app_error_check_internet">ពិនិត្យការតភ្ជាប់អ៊ីនធឺណិតរបស់ទូរសព្ទនេះ។</string>
     <string name="app_error_phase">ដំណាក់កាល៖ %1$s</string>
     <string name="app_error_server">ម៉ាស៊ីនមេ៖ %1$s</string>
     <string name="app_error_attempt">ការព្យាយាម៖ %1$d</string>

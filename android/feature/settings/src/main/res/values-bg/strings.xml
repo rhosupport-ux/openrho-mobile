@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Известия</string>
-    <string name="settings_notifications_unavailable">Все още не е налично</string>
     <string name="settings_email_support">Имейл до поддръжката</string>
     <string name="settings_notifications_notify_about">Известяване за</string>
     <string name="settings_notifications_level_all">Всичко</string>

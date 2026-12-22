@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Таблата со исечоци е празна</string>
     <string name="settings_resonance_link_problem">Внесете ја целата врска за спарување од Поставки → Се спарува во OpenRho десктоп.</string>
     <string name="settings_resonance_title">Спари се со твојот сервер</string>
+    <string name="settings_resonance_intro">OpenRho работи на вашиот компјутер.\nОвој телефон управува со него.</string>
     <string name="settings_resonance_mode_label">Каде работи OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Копирај %1$s</string>
     <string name="settings_resonance_scan_code">Скенирај код</string>
     <string name="settings_resonance_add_manually">Додај сервер рачно</string>
+    <string name="settings_resonance_send_link">Сè уште нема OpenRho таму? Испратете ја врската</string>
     <string name="settings_resonance_scan_hint">Насочи кон кодот на твојот сервер</string>
     <string name="settings_resonance_paste_link">Залепи врска</string>
     <string name="settings_resonance_no_camera_title">Нема достапна камера</string>

@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Kiszolgáló eltávolítása</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Ellenőrizd, hogy a számítógép be van-e kapcsolva, meg van-e nyitva rajta az OpenRho, és ez a telefon ugyanazon a Wi-Fi-n van-e.</string>
+    <string name="app_error_check_computer">Ellenőrizd, hogy a számítógép be van-e kapcsolva, és meg van-e nyitva rajta az OpenRho.</string>
+    <string name="app_error_check_address">Ellenőrizd, nincs-e elírás a címben. Ha .ts.net a vége, kapcsold be a Tailscale-t ezen a telefonon.</string>
+    <string name="app_error_check_internet">Ellenőrizd ennek a telefonnak az internetkapcsolatát.</string>
     <string name="app_error_phase">Szakasz: %1$s</string>
     <string name="app_error_server">Kiszolgáló: %1$s</string>
     <string name="app_error_attempt">Próbálkozás: %1$d</string>

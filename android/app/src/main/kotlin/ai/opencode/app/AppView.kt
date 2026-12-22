@@ -314,7 +314,7 @@ private fun isAccessibilitySize(): Boolean = LocalDensity.current.fontScale > 1.
 @Composable
 private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val savedServers by store.observe { it.savedServers.value }
-    val errorMessage by store.observe { it.errorMessage }
+    val errorMessage by store.observe { it.errorExplanation }
     val errorAttempt by store.observe { it.errorContext?.attempt }
     val returnServer by store.observe { it.returnServer }
     val progress by store.observe { it.connectionProgressLabel }
@@ -693,7 +693,7 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
                 scroll.animateScrollTo(0, MotionRole.Layout.animation(reduceMotion = reduceMotion))
             }
             val failed = store.state
-            failed.errorMessage?.let { announcer.announce(localized(R.string.app_error_announcement, errorTitle(failed.errorPhase, failed.errorContext), it.replace("`", "")), false) }
+            failed.errorExplanation?.let { announcer.announce(localized(R.string.app_error_announcement, errorTitle(failed.errorPhase, failed.errorContext), it.replace("`", "")), false) }
         }
         Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) {
             Text(
@@ -711,7 +711,7 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
             Modifier.fillMaxWidth().verticalScroll(scroll).imePadding().navigationBarsPadding().padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            state.errorMessage?.let { ConnectionErrorCard(store, it, announces = false) }
+            state.errorExplanation?.let { ConnectionErrorCard(store, it, announces = false) }
             OpenCodeTextField(
                 value = state.serverName,
                 onValueChange = { store.send(AppFeature.Action.ServerNameChanged(it)) },

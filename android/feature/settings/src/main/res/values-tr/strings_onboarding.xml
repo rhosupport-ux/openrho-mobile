@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Panonuz boş</string>
     <string name="settings_resonance_link_problem">OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden tam eşleştirme bağlantısını girin.</string>
     <string name="settings_resonance_title">Sunucunuzla eşleştir</string>
+    <string name="settings_resonance_intro">OpenRho bilgisayarınızda çalışır.\nBu telefon onu yönlendirir.</string>
     <string name="settings_resonance_mode_label">OpenRho\'un çalıştığı yer</string>
     <string name="settings_resonance_mode_desktop">Masaüstü</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s komutunu kopyala</string>
     <string name="settings_resonance_scan_code">Kodu tara</string>
     <string name="settings_resonance_add_manually">Sunucuyu elle ekle</string>
+    <string name="settings_resonance_send_link">Orada henüz OpenRho yok mu? Bağlantıyı gönderin</string>
     <string name="settings_resonance_scan_hint">Kamerayı sunucunuzdaki koda doğrultun</string>
     <string name="settings_resonance_paste_link">Bağlantıyı yapıştır</string>
     <string name="settings_resonance_no_camera_title">Kullanılabilir kamera yok</string>

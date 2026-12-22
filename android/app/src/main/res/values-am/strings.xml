@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">አገልጋይ አስወግድ</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">ኮምፒውተሩ መብራቱን፣ OpenRho በእሱ ላይ መከፈቱን እና ይህ ስልክ በተመሳሳይ Wi-Fi ላይ መሆኑን ያረጋግጡ።</string>
+    <string name="app_error_check_computer">ኮምፒውተሩ መብራቱን እና OpenRho በእሱ ላይ መከፈቱን ያረጋግጡ።</string>
+    <string name="app_error_check_address">አድራሻው የፊደል ስህተት እንደሌለው ያረጋግጡ። በ .ts.net የሚያልቅ ከሆነ በዚህ ስልክ ላይ Tailscale ያብሩ።</string>
+    <string name="app_error_check_internet">የዚህን ስልክ የበይነመረብ ግንኙነት ያረጋግጡ።</string>
     <string name="app_error_phase">ደረጃ፦ %1$s</string>
     <string name="app_error_server">አገልጋይ፦ %1$s</string>
     <string name="app_error_attempt">ሙከራ፦ %1$d</string>

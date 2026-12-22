@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Tilkynningar</string>
-    <string name="settings_notifications_unavailable">Ekki tiltækt enn</string>
     <string name="settings_email_support">Senda þjónustu tölvupóst</string>
     <string name="settings_notifications_notify_about">Tilkynna um</string>
     <string name="settings_notifications_level_all">Allt</string>

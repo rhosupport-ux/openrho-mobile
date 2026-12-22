@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Odstrániť server</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Skontrolujte, či je počítač zapnutý, či je na ňom otvorené OpenRho a či je tento telefón na rovnakej Wi-Fi.</string>
+    <string name="app_error_check_computer">Skontrolujte, či je počítač zapnutý a či je na ňom otvorené OpenRho.</string>
+    <string name="app_error_check_address">Skontrolujte, či v adrese nie je preklep. Ak sa končí na .ts.net, zapnite na tomto telefóne Tailscale.</string>
+    <string name="app_error_check_internet">Skontrolujte pripojenie tohto telefónu na internet.</string>
     <string name="app_error_phase">Fáza: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Pokus: %1$d</string>

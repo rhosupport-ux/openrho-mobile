@@ -196,7 +196,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
     companion object {
         /** Well-known providers, listed first in Add Provider when the server has them, in the desktop app's order. */
         val popularProviderIDs = listOf(
-            "opencode-go", "opencode", "google-ai-plan", "openai", "anthropic", "claude-agent", "github-copilot", "google", "openrouter", "vercel",
+            "rhobear", "openai", "anthropic", "claude-agent", "github-copilot", "google", "openrouter", "vercel",
         )
 
         private val signInPollInterval: Duration = 2.seconds
