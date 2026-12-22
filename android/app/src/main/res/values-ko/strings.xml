@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">서버 제거</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">컴퓨터가 켜져 있고, OpenRho가 열려 있고, 이 휴대폰이 같은 Wi-Fi에 있는지 확인하세요.</string>
+    <string name="app_error_check_computer">컴퓨터가 켜져 있고 OpenRho가 열려 있는지 확인하세요.</string>
+    <string name="app_error_check_address">주소에 오타가 없는지 확인하세요. .ts.net으로 끝나면 이 휴대폰에서 Tailscale을 켜세요.</string>
+    <string name="app_error_check_internet">이 휴대폰의 인터넷 연결을 확인하세요.</string>
     <string name="app_error_phase">단계: %1$s</string>
     <string name="app_error_server">서버: %1$s</string>
     <string name="app_error_attempt">시도: %1$d</string>

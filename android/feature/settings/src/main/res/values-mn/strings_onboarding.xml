@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Түр санах ой хоосон байна</string>
     <string name="settings_resonance_link_problem">OpenRho десктопын Тохиргоо → Хослуулах хэсгээс бүтэн хослуулах холбоосыг оруулна уу.</string>
     <string name="settings_resonance_title">Таны сервертэй хослуулах</string>
+    <string name="settings_resonance_intro">OpenRho таны компьютер дээр ажилладаг. Энэ утас түүнийг удирдана.</string>
     <string name="settings_resonance_mode_label">OpenRho ажиллаж буй орчин</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s хуулах</string>
     <string name="settings_resonance_scan_code">Код сканнердах</string>
     <string name="settings_resonance_add_manually">Сервер гараар нэмэх</string>
+    <string name="settings_resonance_send_link">Тэнд OpenRho хараахан алга уу? Холбоосыг илгээх</string>
     <string name="settings_resonance_scan_hint">Сервер дээрх код руу чиглүүлэх</string>
     <string name="settings_resonance_paste_link">Холбоос буулгах</string>
     <string name="settings_resonance_no_camera_title">Камер байхгүй байна</string>

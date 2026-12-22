@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">ຄລິບບອດຂອງເຈົ້າຫວ່າງເປົ່າ</string>
     <string name="settings_resonance_link_problem">ໃສ່ລິ້ງຈັບຄູ່ແບບເຕັມຈາກ ການຕັ້ງຄ່າ → ຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ</string>
     <string name="settings_resonance_title">ຈັບຄູ່ກັບເຊີບເວີຂອງເຈົ້າ</string>
+    <string name="settings_resonance_intro">OpenRho ເຮັດວຽກຢູ່ໃນຄອມພິວເຕີຂອງທ່ານ. ໂທລະສັບນີ້ຄວບຄຸມມັນ.</string>
     <string name="settings_resonance_mode_label">ບ່ອນທີ່ OpenRho ແລ່ນ</string>
     <string name="settings_resonance_mode_desktop">ເດັສທັອບ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">ສຳເນົາ %1$s</string>
     <string name="settings_resonance_scan_code">ສະແກນລະຫັດ</string>
     <string name="settings_resonance_add_manually">ເພີ່ມເຊີບເວີດ້ວຍຕົນເອງ</string>
+    <string name="settings_resonance_send_link">ຍັງບໍ່ມີ OpenRho ຢູ່ບ່ອນນັ້ນບໍ? ສົ່ງລິ້ງ</string>
     <string name="settings_resonance_scan_hint">ສ່ອງກ້ອງໄປທີ່ລະຫັດໃນເຊີບເວີຂອງເຈົ້າ</string>
     <string name="settings_resonance_paste_link">ວາງລິ້ງ</string>
     <string name="settings_resonance_no_camera_title">ບໍ່ມີກ້ອງໃຫ້ໃຊ້</string>

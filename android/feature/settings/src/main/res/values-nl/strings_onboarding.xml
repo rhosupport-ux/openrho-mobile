@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Je klembord is leeg</string>
     <string name="settings_resonance_link_problem">Voer een volledige koppelingslink in vanuit Instellingen → Koppelen in OpenRho desktop.</string>
     <string name="settings_resonance_title">Koppelen met je server</string>
+    <string name="settings_resonance_intro">OpenRho werkt op je computer. Deze telefoon stuurt het aan.</string>
     <string name="settings_resonance_mode_label">Waar OpenRho draait</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s kopiëren</string>
     <string name="settings_resonance_scan_code">Code scannen</string>
     <string name="settings_resonance_add_manually">Server handmatig toevoegen</string>
+    <string name="settings_resonance_send_link">Daar nog geen OpenRho? Stuur de link</string>
     <string name="settings_resonance_scan_hint">Richt de camera op de code op je server</string>
     <string name="settings_resonance_paste_link">Link plakken</string>
     <string name="settings_resonance_no_camera_title">Geen camera beschikbaar</string>

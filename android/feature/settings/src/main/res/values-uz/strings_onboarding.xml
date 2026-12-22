@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Buferingiz bo‘sh</string>
     <string name="settings_resonance_link_problem">OpenRho desktop ilovasida Sozlamalar → Juftlash bo\'limidan to\'liq ulash havolasini kiriting.</string>
     <string name="settings_resonance_title">Serveringiz bilan juftlash</string>
+    <string name="settings_resonance_intro">OpenRho kompyuteringizda ishlaydi. Bu telefon uni boshqaradi.</string>
     <string name="settings_resonance_mode_label">OpenRho qayerda ishlaydi</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s ni nusxalash</string>
     <string name="settings_resonance_scan_code">Kodni skanerlash</string>
     <string name="settings_resonance_add_manually">Serverni qo‘lda qo‘shish</string>
+    <string name="settings_resonance_send_link">U yerda hali OpenRho yo‘qmi? Havolani yuboring</string>
     <string name="settings_resonance_scan_hint">Serveringizdagi kodga qarating</string>
     <string name="settings_resonance_paste_link">Havolani joylashtirish</string>
     <string name="settings_resonance_no_camera_title">Kamera mavjud emas</string>

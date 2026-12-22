@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Aviseringar</string>
-    <string name="settings_notifications_unavailable">Inte tillgängligt än</string>
     <string name="settings_email_support">Mejla supporten</string>
     <string name="settings_notifications_notify_about">Avisera om</string>
     <string name="settings_notifications_level_all">Allt</string>

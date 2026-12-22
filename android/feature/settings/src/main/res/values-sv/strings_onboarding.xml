@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Ditt urklipp är tomt</string>
     <string name="settings_resonance_link_problem">Ange en fullständig parningslänk från Inställningar → Parar ihop i OpenRho-datorappen.</string>
     <string name="settings_resonance_title">Para ihop med din server</string>
+    <string name="settings_resonance_intro">OpenRho arbetar på din dator. Den här telefonen styr det.</string>
     <string name="settings_resonance_mode_label">Var OpenRho körs</string>
     <string name="settings_resonance_mode_desktop">Datorapp</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopiera %1$s</string>
     <string name="settings_resonance_scan_code">Skanna kod</string>
     <string name="settings_resonance_add_manually">Lägg till server manuellt</string>
+    <string name="settings_resonance_send_link">Inget OpenRho där än? Skicka länken</string>
     <string name="settings_resonance_scan_hint">Rikta mot koden på din server</string>
     <string name="settings_resonance_paste_link">Klistra in länk</string>
     <string name="settings_resonance_no_camera_title">Ingen kamera tillgänglig</string>

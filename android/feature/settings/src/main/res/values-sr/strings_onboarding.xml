@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Међуспремник је празан</string>
     <string name="settings_resonance_link_problem">Унесите пуну везу за упаривање из Подешавања → Упаривање у OpenRho десктопу.</string>
     <string name="settings_resonance_title">Упари са својим сервером</string>
+    <string name="settings_resonance_intro">OpenRho ради на вашем рачунару. Овај телефон њиме управља.</string>
     <string name="settings_resonance_mode_label">Где ради OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Копирај %1$s</string>
     <string name="settings_resonance_scan_code">Скенирај код</string>
     <string name="settings_resonance_add_manually">Додај сервер ручно</string>
+    <string name="settings_resonance_send_link">Још нема OpenRho тамо? Пошаљите везу</string>
     <string name="settings_resonance_scan_hint">Уперите камеру у код на вашем серверу</string>
     <string name="settings_resonance_paste_link">Налепи везу</string>
     <string name="settings_resonance_no_camera_title">Камера није доступна</string>

@@ -53,7 +53,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Obavještenja</string>
-    <string name="settings_notifications_unavailable">Još nije dostupno</string>
     <string name="settings_email_support">Pošaljite e-poštu podršci</string>
     <string name="settings_notifications_notify_about">Obavještavaj o</string>
     <string name="settings_notifications_level_all">Sve</string>

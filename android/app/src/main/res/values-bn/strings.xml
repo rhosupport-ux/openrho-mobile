@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">সার্ভার সরান</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">কম্পিউটারটি চালু আছে, তাতে OpenRho খোলা আছে এবং এই ফোনটি একই Wi-Fi-এ আছে কি না দেখুন।</string>
+    <string name="app_error_check_computer">কম্পিউটারটি চালু আছে এবং তাতে OpenRho খোলা আছে কি না দেখুন।</string>
+    <string name="app_error_check_address">ঠিকানায় বানান ভুল আছে কি না দেখুন। এটি .ts.net দিয়ে শেষ হলে এই ফোনে Tailscale চালু করুন।</string>
+    <string name="app_error_check_internet">এই ফোনের ইন্টারনেট সংযোগ দেখুন।</string>
     <string name="app_error_phase">ধাপ: %1$s</string>
     <string name="app_error_server">সার্ভার: %1$s</string>
     <string name="app_error_attempt">চেষ্টা: %1$d</string>

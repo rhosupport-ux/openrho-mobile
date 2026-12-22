@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Klemmuspjaldið þitt er tómt</string>
     <string name="settings_resonance_link_problem">Sláðu inn fullan pörunartengil úr Stillingar → Parar í OpenRho-tölvuforritinu.</string>
     <string name="settings_resonance_title">Paraðu við netþjóninn þinn</string>
+    <string name="settings_resonance_intro">OpenRho vinnur á tölvunni þinni. Þessi sími stýrir því.</string>
     <string name="settings_resonance_mode_label">Hvar OpenRho keyrir</string>
     <string name="settings_resonance_mode_desktop">Tölvuforrit</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Afrita %1$s</string>
     <string name="settings_resonance_scan_code">Skanna kóða</string>
     <string name="settings_resonance_add_manually">Bæta við netþjóni handvirkt</string>
+    <string name="settings_resonance_send_link">Ekkert OpenRho þar enn? Sendu tengilinn</string>
     <string name="settings_resonance_scan_hint">Beindu myndavélinni að kóðanum á netþjóni þínum</string>
     <string name="settings_resonance_paste_link">Líma tengil</string>
     <string name="settings_resonance_no_camera_title">Engin myndavél tiltæk</string>

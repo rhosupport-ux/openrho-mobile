@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Notifikasi</string>
-    <string name="settings_notifications_unavailable">Belum tersedia</string>
     <string name="settings_email_support">Email dukungan</string>
     <string name="settings_notifications_notify_about">Beri tahu tentang</string>
     <string name="settings_notifications_level_all">Semuanya</string>

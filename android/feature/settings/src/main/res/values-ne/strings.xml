@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">सूचनाहरू</string>
-    <string name="settings_notifications_unavailable">अझै उपलब्ध छैन</string>
     <string name="settings_email_support">सहायतालाई इमेल गर्नुहोस्</string>
     <string name="settings_notifications_notify_about">के बारे सूचना दिने</string>
     <string name="settings_notifications_level_all">सबै कुरा</string>

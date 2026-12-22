@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">剪貼簿是空的</string>
     <string name="settings_resonance_link_problem">請輸入完整的配對連結，可從 OpenRho 桌面版的「設定 → 配對中」取得。</string>
     <string name="settings_resonance_title">與你的伺服器配對</string>
+    <string name="settings_resonance_intro">OpenRho 在你的電腦上工作，用這支手機來指揮它。</string>
     <string name="settings_resonance_mode_label">OpenRho 執行位置</string>
     <string name="settings_resonance_mode_desktop">桌面版</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">複製 %1$s</string>
     <string name="settings_resonance_scan_code">掃描配對碼</string>
     <string name="settings_resonance_add_manually">手動新增伺服器</string>
+    <string name="settings_resonance_send_link">那邊還沒有 OpenRho？傳送連結</string>
     <string name="settings_resonance_scan_hint">將鏡頭對準伺服器上的配對碼</string>
     <string name="settings_resonance_paste_link">貼上連結</string>
     <string name="settings_resonance_no_camera_title">沒有可用的相機</string>

@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Огоҳиҳо</string>
-    <string name="settings_notifications_unavailable">Ҳоло дастрас нест</string>
     <string name="settings_email_support">Ба дастгирӣ почта фиристед</string>
     <string name="settings_notifications_notify_about">Огоҳ кардан дар бораи</string>
     <string name="settings_notifications_level_all">Ҳама чиз</string>

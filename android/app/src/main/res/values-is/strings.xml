@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Fjarlægja netþjón</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Athugaðu hvort kveikt sé á tölvunni, OpenRho sé opið á henni og þessi sími sé á sama Wi-Fi.</string>
+    <string name="app_error_check_computer">Athugaðu hvort kveikt sé á tölvunni og OpenRho sé opið á henni.</string>
+    <string name="app_error_check_address">Athugaðu hvort innsláttarvilla sé í vistfanginu. Ef það endar á .ts.net skaltu kveikja á Tailscale í þessum síma.</string>
+    <string name="app_error_check_internet">Athugaðu nettengingu þessa síma.</string>
     <string name="app_error_phase">Skref: %1$s</string>
     <string name="app_error_server">Netþjónn: %1$s</string>
     <string name="app_error_attempt">Tilraun: %1$d</string>

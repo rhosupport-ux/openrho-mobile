@@ -67,6 +67,15 @@ class ConnectionsTests {
         credentialID = credentialID,
     )
 
+    /** The desktop app's order (`packages/app/src/providers/catalog/order.ts`): RHOBEAR leads, OpenCode's own shops don't. */
+    @Test fun rhobearLeadsThePopularProviders() {
+        val rhobear = OpenCodeIntegration(id = "rhobear", name = "RHOBEAR", methods = listOf(key), accounts = emptyList())
+        val zen = OpenCodeIntegration(id = "opencode", name = "OpenCode Zen", methods = listOf(key), accounts = emptyList())
+        val state = State(server = server, integrations = listOf(zen, openAI, rhobear))
+        assertEquals(listOf(rhobear, openAI), state.popularIntegrations)
+        assertEquals(listOf(zen), state.otherIntegrations)
+    }
+
     @Test fun savingAPIKeyRefreshesListAndNotifiesModelRefresh() = runTest {
         val submitted = Locked(listOf<Pair<String, String>>())
         val haptics = HapticsRecorder()

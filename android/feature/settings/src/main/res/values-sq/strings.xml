@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Njoftimet</string>
-    <string name="settings_notifications_unavailable">Ende jo i disponueshëm</string>
     <string name="settings_email_support">Shkruaj mbështetjes</string>
     <string name="settings_notifications_notify_about">Njofto për</string>
     <string name="settings_notifications_level_all">Gjithçka</string>

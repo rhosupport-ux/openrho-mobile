@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Schránka je prázdná</string>
     <string name="settings_resonance_link_problem">Zadejte úplný párovací odkaz z Nastavení → Párování v desktopové aplikaci OpenRho.</string>
     <string name="settings_resonance_title">Spárovat s vaším serverem</string>
+    <string name="settings_resonance_intro">OpenRho pracuje na vašem počítači. Tento telefon ho řídí.</string>
     <string name="settings_resonance_mode_label">Kde OpenRho běží</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopírovat %1$s</string>
     <string name="settings_resonance_scan_code">Naskenovat kód</string>
     <string name="settings_resonance_add_manually">Přidat server ručně</string>
+    <string name="settings_resonance_send_link">Ještě tam OpenRho nemáte? Pošlete odkaz</string>
     <string name="settings_resonance_scan_hint">Namiřte fotoaparát na kód na svém serveru</string>
     <string name="settings_resonance_paste_link">Vložit odkaz</string>
     <string name="settings_resonance_no_camera_title">Fotoaparát není k dispozici</string>

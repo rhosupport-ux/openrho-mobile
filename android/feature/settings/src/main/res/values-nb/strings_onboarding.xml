@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Utklippstavlen er tom</string>
     <string name="settings_resonance_link_problem">Skriv inn en fullstendig paringslenke fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen.</string>
     <string name="settings_resonance_title">Koble sammen med serveren din</string>
+    <string name="settings_resonance_intro">OpenRho jobber på datamaskinen din. Denne telefonen styrer det.</string>
     <string name="settings_resonance_mode_label">Hvor OpenRho kjører</string>
     <string name="settings_resonance_mode_desktop">Skrivebordsapp</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopier %1$s</string>
     <string name="settings_resonance_scan_code">Skann kode</string>
     <string name="settings_resonance_add_manually">Legg til server manuelt</string>
+    <string name="settings_resonance_send_link">Ikke noe OpenRho der ennå? Send lenken</string>
     <string name="settings_resonance_scan_hint">Pek mot koden på serveren din</string>
     <string name="settings_resonance_paste_link">Lim inn lenke</string>
     <string name="settings_resonance_no_camera_title">Kamera ikke tilgjengelig</string>

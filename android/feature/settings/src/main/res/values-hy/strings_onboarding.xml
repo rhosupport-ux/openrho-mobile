@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Ձեր սեղմատախտակը դատարկ է</string>
     <string name="settings_resonance_link_problem">Մուտքագրեք OpenRho-ի դեսքթոփ տարբերակի «Կարգավորումներ → Զուգակցում» բաժնում տրված զուգակցման ամբողջական հղումը։</string>
     <string name="settings_resonance_title">Զուգակցել ձեր սերվերի հետ</string>
+    <string name="settings_resonance_intro">OpenRho-ն աշխատում է ձեր համակարգչում։ Այս հեռախոսը ղեկավարում է այն։</string>
     <string name="settings_resonance_mode_label">Որտեղ է աշխատում OpenRho-ը</string>
     <string name="settings_resonance_mode_desktop">Դեսքթոփ</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Պատճենել %1$s</string>
     <string name="settings_resonance_scan_code">Սկանավորել կոդը</string>
     <string name="settings_resonance_add_manually">Ավելացնել սերվեր ձեռքով</string>
+    <string name="settings_resonance_send_link">Այնտեղ դեռ չկա՞ OpenRho։ Ուղարկեք հղումը</string>
     <string name="settings_resonance_scan_hint">Տեսախցիկը ուղղեք ձեր սերվերի էկրանին երևացող կոդին</string>
     <string name="settings_resonance_paste_link">Տեղադրել հղումը</string>
     <string name="settings_resonance_no_camera_title">Տեսախցիկը հասանելի չէ</string>

@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirishnomalar</string>
-    <string name="settings_notifications_unavailable">Hali mavjud emas</string>
     <string name="settings_email_support">Yordamga email yuborish</string>
     <string name="settings_notifications_notify_about">Nima haqida xabar berish</string>
     <string name="settings_notifications_level_all">Hammasi</string>

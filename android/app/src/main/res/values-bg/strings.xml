@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Премахване на сървър</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Проверете дали компютърът е включен, OpenRho е отворен на него и този телефон е в същата Wi-Fi мрежа.</string>
+    <string name="app_error_check_computer">Проверете дали компютърът е включен и OpenRho е отворен на него.</string>
+    <string name="app_error_check_address">Проверете адреса за грешки. Ако завършва на .ts.net, включете Tailscale на този телефон.</string>
+    <string name="app_error_check_internet">Проверете интернет връзката на този телефон.</string>
     <string name="app_error_phase">Етап: %1$s</string>
     <string name="app_error_server">Сървър: %1$s</string>
     <string name="app_error_attempt">Опит: %1$d</string>

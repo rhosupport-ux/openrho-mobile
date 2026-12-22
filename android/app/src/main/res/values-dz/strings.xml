@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">སར་བར་རྩ་བསྐྲད་གཏང་།</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">གློག་རིག་ཧོངས་ཏེ་ཡོདཔ་དང་ དེའི་ནང་ OpenRho ཁ་ཕྱེ་སྟེ་ཡོདཔ་ དེ་ལས་ བརྒྱུད་འཕྲིན་འདི་ Wi-Fi གཅིག་པའི་ནང་ཡོདཔ་ བརྟག་དཔྱད་འབད།</string>
+    <string name="app_error_check_computer">གློག་རིག་ཧོངས་ཏེ་ཡོདཔ་དང་ དེའི་ནང་ OpenRho ཁ་ཕྱེ་སྟེ་ཡོདཔ་ བརྟག་དཔྱད་འབད།</string>
+    <string name="app_error_check_address">ཁ་བྱང་ནང་ འཛོལ་བ་ཡོད་མེད་ བརྟག་དཔྱད་འབད། དེ་ .ts.net གིས་མཇུག་བསྡུཝ་ཨིན་པ་ཅིན་ བརྒྱུད་འཕྲིན་འདི་ནང་ Tailscale སྒོ་ཕྱེ།</string>
+    <string name="app_error_check_internet">བརྒྱུད་འཕྲིན་འདི་གི་ ཡོངས་འབྲེལ་མཐུད་ལམ་ བརྟག་དཔྱད་འབད།</string>
     <string name="app_error_phase">གོ་རིམ། %1$s</string>
     <string name="app_error_server">སར་བར། %1$s</string>
     <string name="app_error_attempt">འབད་རྩོལ། %1$d</string>
