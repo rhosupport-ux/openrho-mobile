@@ -43,7 +43,7 @@ jobs:
           ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
           print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
           xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
-          only=""; for s in RhobearAccountTests ResonanceOnboardingTests HapticsAuditTests ServerSwitchingTests ServerFlowTests ConnectionDoctorTests WireRequestTests WhatsNewTests PrivacyManifestTests ServerDetailsTests AppFeatureTests ClientToolsTests RequestAndRunErrorRegressionTests; do only="$only -only-testing:OpenCodeTests/$s"; done
+          only=""; for s in RhobearAccountTests StorePlansTests ResonanceOnboardingTests HapticsAuditTests ServerSwitchingTests ServerFlowTests ConnectionDoctorTests WireRequestTests WhatsNewTests PrivacyManifestTests ServerDetailsTests AppFeatureTests ClientToolsTests RequestAndRunErrorRegressionTests; do only="$only -only-testing:OpenCodeTests/$s"; done
           rc=0
           xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd \
             -parallel-testing-enabled NO $only > unit.log 2>&1 || rc=1
