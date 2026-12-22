@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Dependencies
 import Foundation
@@ -602,6 +604,13 @@ extension SharedKey where Self == KeychainKey<OpenCodeServer?>.Default {
   /// The last successfully connected server, restored on launch.
   static var savedServer: Self {
     Self[.keychain("saved-server"), default: nil]
+  }
+}
+
+extension SharedKey where Self == KeychainKey<RhobearAccount?>.Default {
+  /// The RHOBEAR account this phone is signed in with (Your servers).
+  static var rhobearAccount: Self {
+    Self[.keychain("rhobear-account"), default: nil]
   }
 }
 

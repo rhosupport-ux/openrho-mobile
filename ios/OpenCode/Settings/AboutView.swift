@@ -52,6 +52,8 @@ struct AboutView: View {
 /// Where Settings' policy and help links go.
 nonisolated enum AppLinks {
   static let privacyPolicy = URL(string: "https://rhobear.ai/privacy.html#p-openrho")!
+  /// OpenRho desktop's page, sent to the computer it should run on.
+  static let download = URL(string: "https://rhobear.ai/openrho")!
   static let supportAddress = "support@rhobear.ai"
   static let support = URL(string: "mailto:\(supportAddress)")!
 }

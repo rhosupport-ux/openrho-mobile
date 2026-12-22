@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 /// A saved server: where it is, and how to authorize. Foundation only, so the
@@ -307,7 +309,8 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
     password.range(of: #"^[0-9]{10,}\.[A-Za-z0-9_-]{20,}$"#, options: .regularExpression) != nil
   }
 
-  /// `path` on this server, replacing any query or fragment in the saved
+  /// `path` on this server, replacing any path, query or fragment in the saved
+  /// address, except a signed-in computer's `relayPath`: that path is its
   /// address. Nil unless the trimmed address is HTTP(S) with a host.
   func endpoint(path: String, query: [URLQueryItem] = []) -> URL? {
     guard var components = URLComponents(string: url.trimmingCharacters(in: .whitespacesAndNewlines)),
@@ -315,9 +318,18 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
           components.host?.isEmpty == false
     else { return nil }
     components.path = path
+    components.percentEncodedPath = relayPath + components.percentEncodedPath
     components.queryItems = query.isEmpty ? nil : query
     components.fragment = nil
     return components.url
+  }
+
+  /// `/v1/machines/<id>/c` for one of the account's computers
+  /// (`RhobearAccountClient.server`), or empty for any other address.
+  var relayPath: String {
+    guard var path = URLComponents(string: url.trimmingCharacters(in: .whitespacesAndNewlines))?.percentEncodedPath else { return "" }
+    if path.hasSuffix("/") { path.removeLast() }
+    return path.range(of: "^/v1/machines/[^/]+/c$", options: .regularExpression) == nil ? "" : path
   }
 
   /// The `Authorization` header value, or nil when no password is set.

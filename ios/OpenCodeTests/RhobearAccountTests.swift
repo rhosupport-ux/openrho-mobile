@@ -1,0 +1,273 @@
+import ComposableArchitecture
+import Foundation
+import Synchronization
+import Testing
+@testable import OpenCode
+
+/// The RHOBEAR account: the cloud's contract, a signed-in computer's address,
+/// the sign-in's way out and back, and what a sign-out forgets.
+@MainActor
+struct RhobearAccountTests {
+  private let account = RhobearAccount(token: "session", email: "ada@example.com", signedInWith: "google")
+  private let studio = RhobearMachine(id: "m1", name: "Studio", os: "darwin", online: true)
+  private let laptop = OpenCodeServer(url: "http://192.168.1.20:4096", username: "opencode", password: "a", name: "Laptop")
+
+  private nonisolated final class Requests: Sendable {
+    let all = Mutex<[URLRequest]>([])
+  }
+
+  private func client(
+    _ answers: [String: (Int, String)], recording requests: Requests = Requests()
+  ) -> RhobearAccountClient {
+    RhobearAccountClient { request in
+      requests.all.withLock { $0.append(request) }
+      let route = "\(request.httpMethod ?? "GET") \(request.url!.path(percentEncoded: true))"
+      guard let (status, body) = answers[route] else { throw URLError(.notConnectedToInternet) }
+      return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil, headerFields: nil)!)
+    }
+  }
+
+  // MARK: A signed-in computer's address
+
+  @Test
+  func everyRouteStaysUnderTheComputersRelayAddress() throws {
+    let server = client([:]).server(studio, account)
+    #expect(server.url == "https://api.rhobear.ai/v1/machines/m1/c")
+    #expect(server.endpoint(path: "/api/info")?.absoluteString == "https://api.rhobear.ai/v1/machines/m1/c/api/info")
+    #expect(
+      server.endpoint(path: "/api/fs/read/a b.png", query: [URLQueryItem(name: "location[directory]", value: "/w")])?.path(percentEncoded: true)
+        == "/v1/machines/m1/c/api/fs/read/a%20b.png"
+    )
+    var request = URLRequest(url: try #require(server.endpoint(path: "/api/info")))
+    server.authorize(&request)
+    #expect(request.value(forHTTPHeaderField: "Authorization") == "Bearer session")
+    #expect(ClientMcpProtocol.request(for: .init(server: server, directory: "/w", tools: []))?.url?.absoluteString.hasPrefix("wss://api.rhobear.ai/v1/machines/m1/c/api/") == true)
+  }
+
+  @Test
+  func anyOtherSavedPathIsStillReplaced() {
+    #expect(OpenCodeServer(url: "https://box.example/some/page", username: "", password: "").endpoint(path: "/api/info")?.absoluteString == "https://box.example/api/info")
+    #expect(OpenCodeServer(url: "https://box.example/v1/machines/m1/c/more", username: "", password: "").relayPath == "")
+    #expect(OpenCodeServer(url: "https://box.example/v1/machines/m1/c/", username: "", password: "").relayPath == "/v1/machines/m1/c")
+  }
+
+  @Test
+  func anIdNeverClimbsOutOfItsPlace() {
+    var odd = studio
+    odd.id = "../a/b?c"
+    #expect(client([:]).server(odd, account).url == "https://api.rhobear.ai/v1/machines/..%2Fa%2Fb%3Fc/c")
+  }
+
+  @Test
+  func onlyASessionsServersCountAsSignedIn() {
+    let signedIn = client([:]).server(studio, account)
+    #expect(RhobearAccountClient.isSignedIn(signedIn))
+    #expect(!RhobearAccountClient.isSignedIn(laptop))
+    var typed = signedIn
+    typed.headers = []
+    #expect(!RhobearAccountClient.isSignedIn(typed))
+  }
+
+  // MARK: The cloud's contract
+
+  @Test
+  func theCallsCarryWhatTheCloudAsks() async throws {
+    let requests = Requests()
+    let client = client([
+      "GET /v1/auth/rhobear/options": (200, #"{"enabled":true,"methods":["apple","google"]}"#),
+      "POST /v1/auth/rhobear/start": (200, #"{"handoff":"h","secret":"s","url":"https://rhobear.ai/go"}"#),
+      "POST /v1/auth/rhobear/finish": (200, #"{"accessToken":"session","email":"ada@example.com","signedInWith":"google"}"#),
+      "GET /v1/machines": (200, #"{"machines":[{"id":"m1","name":"Studio","os":"darwin","online":true,"extra":1}]}"#),
+      "GET /v1/auth/devices": (200, #"{"devices":[{"id":"d1"},{"id":"d2","current":true}]}"#),
+      "DELETE /v1/auth/devices/d2": (200, ""),
+      "DELETE /v1/account": (202, #"{"erased":false}"#),
+    ], recording: requests)
+    #expect(try await client.options() == ["apple", "google"])
+    #expect(try await client.start("google", email: nil) == .init(handoff: "h", secret: "s", url: URL(string: "https://rhobear.ai/go")))
+    #expect(try await client.finish(handoff: "h", code: "c", secret: "s") == account)
+    #expect(try await client.machines(account) == [studio])
+    try await client.signOut(account)
+    #expect(try await client.delete(account) == false)
+
+    let sent = requests.all.withLock { $0 }
+    func body(_ index: Int) -> NSDictionary? {
+      sent[index].httpBody.flatMap { try? JSONSerialization.jsonObject(with: $0) as? NSDictionary }
+    }
+    #expect(body(1) == ["method": "google", "returnTo": "openrho"])
+    #expect(body(2) == ["handoff": "h", "code": "c", "secret": "s"])
+    #expect(body(6) == ["exportOptedOut": true])
+    // The session goes only where it is needed, and never in an address.
+    #expect(sent.map { $0.value(forHTTPHeaderField: "Authorization") } == [nil, nil, nil] + Array(repeating: "Bearer session", count: 4))
+    #expect(sent.allSatisfy { $0.url?.absoluteString.contains("session") == false })
+  }
+
+  @Test
+  func refusalsKeepTheCloudsReason() async {
+    let refusing = client(["GET /v1/machines": (401, #"{"error":"unauthorized"}"#)])
+    await #expect(throws: RhobearAccountError(code: "unauthorized", status: 401)) { try await refusing.machines(account) }
+    await #expect(throws: RhobearAccountError(code: "network", status: 0)) { try await client([:]).machines(account) }
+  }
+
+  @Test
+  func onlyTheSignInLinkIsACallback() throws {
+    func callback(_ text: String) throws -> RhobearAccountClient.Callback? {
+      RhobearAccountClient.callback(try #require(URL(string: text)))
+    }
+    #expect(try callback("openrho://auth/done?handoff=h&code=c") == .done(handoff: "h", code: "c"))
+    #expect(try callback("openrho://auth/done?handoff=h&error=expired") == .failed(reason: "expired", handoff: "h"))
+    #expect(try callback("openrho://auth/done") == .failed(reason: "not_finished", handoff: nil))
+    #expect(try callback("openrho://pair?code=c") == nil)
+    #expect(try callback("https://auth/done?handoff=h&code=c") == nil)
+  }
+
+  // MARK: The sign-in
+
+  private func store(
+    _ state: AccountFeature.State = AccountFeature.State(),
+    _ client: RhobearAccountClient,
+    browser: @escaping @Sendable (URL) async -> WebSignInClient.Outcome = { _ in .cancelled }
+  ) -> TestStoreOf<AccountFeature> {
+    TestStore(initialState: state) { AccountFeature() } withDependencies: {
+      $0.rhobearAccount = client
+      $0.webSignIn.open = browser
+    }
+  }
+
+  private let start = (200, #"{"handoff":"h","secret":"s","url":"https://rhobear.ai/go"}"#)
+  private let finished = (200, #"{"accessToken":"session","email":"ada@example.com","signedInWith":"google"}"#)
+  private let list = (200, #"{"machines":[{"id":"m1","name":"Studio","os":"darwin","online":true}]}"#)
+
+  @Test
+  func aSignInComesBackWithTheAccountsServers() async {
+    let back = URL(string: "openrho://auth/done?handoff=h&code=c")!
+    let store = store(client([
+      "POST /v1/auth/rhobear/start": start, "POST /v1/auth/rhobear/finish": finished, "GET /v1/machines": list,
+    ])) { url in
+      url.absoluteString == "https://rhobear.ai/go" ? .returned(back) : .failed
+    }
+    await store.send(.signInTapped(method: "google", email: nil)) { $0.isWorking = true }
+    await store.receive(\.signInStarted) { $0.pending = .init(handoff: "h", secret: "s") }
+    await store.receive(\.browserClosed) { $0.isPresented = true }
+    await store.receive(\.signInFinished) {
+      $0.pending = nil
+      $0.isWorking = false
+      $0.isLoadingMachines = true
+      $0.$account.withLock { $0 = self.account }
+    }
+    await store.receive(\.machinesLoaded) {
+      $0.isLoadingMachines = false
+      $0.machines = [self.studio]
+    }
+  }
+
+  @Test
+  func closingTheSignInPageIsNotAnError() async {
+    let store = store(client(["POST /v1/auth/rhobear/start": start]))
+    await store.send(.signInTapped(method: "apple", email: nil)) { $0.isWorking = true }
+    await store.receive(\.signInStarted) { $0.pending = .init(handoff: "h", secret: "s") }
+    await store.receive(\.browserClosed) {
+      $0.pending = nil
+      $0.isWorking = false
+    }
+  }
+
+  @Test
+  func aStrayFailureLinkChangesNothingAndAnotherPhonesLinkCannotFinish() async {
+    var waiting = AccountFeature.State()
+    waiting.pending = .init(handoff: "h", secret: "s")
+    waiting.methods = ["google"]
+    let store = store(waiting, client([:]))
+    await store.send(.linkOpened(URL(string: "openrho://auth/done?handoff=other&error=expired")!))
+    await store.send(.linkOpened(URL(string: "openrho://auth/done?handoff=other&code=c")!)) {
+      $0.isPresented = true
+      $0.error = "That sign-in link was started on another phone or an earlier try. Start again here."
+    }
+  }
+
+  @Test
+  func aRefusedDeletionKeepsTheAccountAndAnEndedSessionForgetsIt() async {
+    var signedIn = AccountFeature.State()
+    signedIn.methods = ["google"]
+    signedIn.$account.withLock { $0 = account }
+    let refused = store(signedIn, client([
+      "DELETE /v1/account": (403, #"{"error":"account_deletion_needs_a_sign_in_within_5_minutes"}"#),
+      "GET /v1/machines": (401, #"{"error":"unauthorized"}"#),
+    ]))
+    await refused.send(.deleteConfirmed) { $0.isDeleting = true }
+    await refused.receive(\.deleted) {
+      $0.isDeleting = false
+      $0.error = "To delete your account, sign out, sign in again, then delete within 5 minutes. This makes sure it’s you."
+    }
+    await refused.send(.refreshed) {
+      $0.error = nil
+      $0.isLoadingMachines = true
+    }
+    await refused.receive(\.machinesLoaded) {
+      $0.isLoadingMachines = false
+      $0.error = "Your RHOBEAR sign-in ended. Sign in again to see your servers."
+      $0.$account.withLock { $0 = nil }
+    }
+    await refused.receive(\.delegate.signedOut)
+  }
+
+  // MARK: The app's servers
+
+  @Test
+  func signingOutForgetsTheSessionsServersAndLeavesTheirHome() async {
+    let signedIn = client([:]).server(studio, account)
+    var state = AppFeature.State()
+    state.account.methods = ["google"]
+    state.account.$account.withLock { $0 = account }
+    state.connection = .connected
+    state.home = HomeFeature.State(server: signedIn, snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
+    state.$savedServer.withLock { $0 = signedIn }
+    state.$savedServers.withLock { $0 = [signedIn, laptop] }
+    let store = TestStore(initialState: state) { AppFeature() }
+    store.exhaustivity = .off
+    await store.send(.account(.signOutTapped))
+    await store.receive(\.serverDeleted)
+    #expect(store.state.account.account == nil)
+    #expect(store.state.home == nil)
+    #expect(store.state.savedServer == nil)
+    #expect(store.state.savedServers == [laptop])
+    await store.skipInFlightEffects()
+  }
+
+  @Test
+  func aComputerPickedOnTheFirstScreenConnectsThroughTheRelay() async {
+    var state = AppFeature.State()
+    state.account.isPresented = true
+    state.account.$account.withLock { $0 = account }
+    let asked = Mutex<[String]>([])
+    let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+      $0.openCodeClient.health = { server in asked.withLock { $0.append(server.endpoint(path: "/api/info")?.absoluteString ?? "") } }
+      $0.openCodeClient.homeSnapshot = { _ in .init(projects: [], sessions: [], activeSessionIDs: []) }
+    }
+    store.exhaustivity = .off
+    await store.send(.account(.machineTapped(studio)))
+    await store.receive(\.account.delegate.connect)
+    #expect(!store.state.account.isPresented)
+    await store.receive(\.homeResponse)
+    #expect(asked.withLock { $0 }.allSatisfy { $0 == "https://api.rhobear.ai/v1/machines/m1/c/api/info" })
+    #expect(store.state.home?.server.friendlyName == "Studio")
+    await store.skipInFlightEffects()
+  }
+
+  // MARK: What to try when nothing answers
+
+  @Test
+  func theFailurePageSaysWhatToTryOnlyWhenNothingAnswered() {
+    func message(_ error: OpenCodeClientError) -> String? {
+      var state = AppFeature.State()
+      let detail = ConnectionFailureDetail(url: URL(string: "http://192.168.1.20:4096")!, error: error)
+      state.connection = .failed(message: "Down.", context: .init(server: laptop, phase: .connect, attempt: 1, details: [detail]))
+      state.diagnosis = ConnectionDoctorClient.testValue.instantDiagnose(
+        .init(phase: "Connect", candidateURLs: [laptop.url], errorMessage: "Down.", priorDetails: [detail])
+      )
+      return state.resonanceScreen.failureMessage
+    }
+    #expect(message(.init(message: "Down.", urlErrorCode: URLError.timedOut.rawValue))
+      == "Down.\nCheck that your server is on with OpenRho open, and that this device is on the same network.")
+    #expect(message(.init(message: "Down.", statusCode: 500)) == "Down.")
+  }
+}

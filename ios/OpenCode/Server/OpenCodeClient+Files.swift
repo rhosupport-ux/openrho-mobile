@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import UIKit
@@ -45,8 +47,10 @@ nonisolated extension OpenCodeClient {
           let requestURL = request.url
     else { return nil }
     let isExternalURL = URL(string: source).map { ["http", "https"].contains($0.scheme?.lowercased() ?? "") } ?? false
-    let isMachineRead = requestURL.path == OpenCodeServer.machineFileReadPath
-    let isServerRead = !isExternalURL && (requestURL.path.hasPrefix("/api/fs/read/") || isMachineRead) && server.matchesOrigin(of: requestURL)
+    // Under a signed-in computer's address, the route follows its relay path.
+    let route = requestURL.path(percentEncoded: true).dropFirst(isExternalURL ? 0 : server.relayPath.count)
+    let isMachineRead = route == OpenCodeServer.machineFileReadPath
+    let isServerRead = !isExternalURL && (route.hasPrefix("/api/fs/read/") || isMachineRead) && server.matchesOrigin(of: requestURL)
     let contact = server.persistenceID
     @Dependency(\.openCodeTransport) var transport
     // Spelled out piece by piece: Xcode 26.6's Debug build crashed type-checking this as one call.

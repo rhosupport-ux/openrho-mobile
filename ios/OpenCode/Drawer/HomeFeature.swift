@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -749,6 +751,8 @@ struct HomeFeature {
     case pairServerRequested
     /// Opens the form for a server entered by address.
     case addServerRequested
+    /// Opens the RHOBEAR account: sign in, or the account's servers.
+    case accountRequested
     /// Opens this app's iOS Settings page (e.g. for Local Network permission).
     case openIOSSettingsRequested
     case notificationSettingsRequested

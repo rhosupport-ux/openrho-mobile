@@ -17,8 +17,7 @@ struct ResonanceView: View {
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   /// The field's touch channel, one for the view's life.
   @State private var fieldInput = ResonanceFieldInput()
-  /// Where the onboarding title lands over larger Dynamic Type; the field
-  /// clears it instead of the design's 491.
+  /// Where the onboarding title lands; the field clears it instead of the design's 491.
   @State private var titleTop: CGFloat?
 
   var body: some View {
@@ -37,7 +36,10 @@ struct ResonanceView: View {
       let pagePalette = screen.isOverCamera
         ? palette.overCamera(increasedContrast: colorSchemeContrast == .increased)
         : palette
-      let measuredTextTop = screen.page == .onboarding ? titleTop : nil
+      // The first page scrolls under the mark where its words and ways in don't fit.
+      let flowsOnboarding = ResonanceOnboardingPage.flows(height: geometry.size.height, dynamicTypeSize: dynamicTypeSize)
+      let measuredTextTop = screen.fieldPage == .onboarding
+        ? titleTop ?? geometry.bottomAnchored(ResonanceOnboardingPage.titleTop) : nil
       let pageID = pageKind(screen.page)
 
       ZStack {
@@ -59,7 +61,7 @@ struct ResonanceView: View {
             screen,
             geometry: geometry,
             measuredTextTop: measuredTextTop,
-            isAccessibilitySize: dynamicTypeSize.isAccessibilitySize,
+            isAccessibilitySize: dynamicTypeSize.isAccessibilitySize || (screen.fieldPage == .onboarding && flowsOnboarding),
             highContrast: colorSchemeContrast == .increased
           ),
           input: fieldInput
@@ -166,9 +168,12 @@ struct ResonanceView: View {
         mode: screen.mode,
         geometry: geometry,
         palette: palette,
+        flows: ResonanceOnboardingPage.flows(height: geometry.size.height, dynamicTypeSize: dynamicTypeSize),
+        isSignedIn: store.account.account != nil,
         measuredTitleTop: $titleTop,
         onMode: { store.send(.resonance(.modeTapped($0))) },
         onScan: { store.send(.resonance(.scanTapped)) },
+        onAccount: { store.send(.account(.opened)) },
         onAddManually: { store.send(.resonance(.addManuallyTapped)) },
         onCopyCommand: { store.send(.copyTextTapped("rho pair")) }
       )
@@ -207,6 +212,7 @@ struct ResonanceView: View {
           store.send(.copyTextTapped(report))
         }
       )
+      .task(id: store.errorContext?.attempt) { store.send(.loadInstantDiagnosis) }
     }
   }
 
@@ -265,28 +271,42 @@ struct ResonanceView: View {
   }
 }
 
-/// “Pair with your computer” (`.ob`): the Desktop or CLI steps, Scan Code and
-/// Add Server Manually, over the field. Its column hangs from the actions, so
-/// larger Dynamic Type raises the title, which the field then clears.
+/// “Pair with your computer” (`.ob`): what OpenRho is, the Desktop or CLI
+/// steps, then the ways in, typing an address last, over the field. Its column
+/// hangs from the actions, so larger Dynamic Type raises the title, which the
+/// field then clears.
 private struct ResonanceOnboardingPage: View {
   let mode: ResonanceFeature.Mode
   let geometry: ResonanceGeometry
   let palette: ResonancePalette
+  /// `flows(height:dynamicTypeSize:)` for this screen.
+  let flows: Bool
+  let isSignedIn: Bool
   @Binding var measuredTitleTop: CGFloat?
   let onMode: (ResonanceFeature.Mode) -> Void
   let onScan: () -> Void
+  let onAccount: () -> Void
   let onAddManually: () -> Void
   let onCopyCommand: () -> Void
 
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-  /// The design's steps end 150 pt above the screen's bottom: the actions'
-  /// 28 pt inset, their 100 pt, and the 22 pt between them.
-  private static let stepsBottom: CGFloat = 150
+  /// The steps end 250 pt above the screen's bottom: the actions' 28 pt
+  /// inset, their 200 pt (Scan Code and three quiet buttons), and the design's
+  /// 22 pt between them.
+  private static let stepsBottom: CGFloat = 250
+  /// Where that puts the title on the design's 844 pt screen, until it is measured.
+  static let titleTop: CGFloat = 343
+
+  /// Too short a screen (iPhone SE), or text too large, for the words and the
+  /// ways in to clear the mark: the words scroll under it instead.
+  static func flows(height: CGFloat, dynamicTypeSize: DynamicTypeSize) -> Bool {
+    height < 780 || dynamicTypeSize > .xLarge
+  }
 
   var body: some View {
-    if dynamicTypeSize.isAccessibilitySize {
+    if flows {
       ResonanceAccessibleFlow(geometry: geometry) {
         EmptyView()
       } content: {
@@ -308,6 +328,11 @@ private struct ResonanceOnboardingPage: View {
 
   @ViewBuilder private var actions: some View {
     ResonancePrimaryButton("Scan Code", glyph: .scan, palette: palette, action: onScan)
+    ResonanceQuietButton(isSignedIn ? "Your Servers" : "Sign in with RHOBEAR", palette: palette, action: onAccount)
+    ShareLink(item: AppLinks.download) {
+      ResonanceQuietLabel("No OpenRho there yet? Send the link", palette: palette)
+    }
+    .openCodePressStyle()
     ResonanceQuietButton("Add Server Manually", palette: palette, action: onAddManually)
   }
 
@@ -318,7 +343,14 @@ private struct ResonanceOnboardingPage: View {
   private var column: some View {
     VStack(spacing: 0) {
       title
-        .padding(.bottom, 9.6)
+        .padding(.bottom, 6)
+      Text("OpenRho works on your computer.\nThis \(ThisDevice.name) steers it.")
+        .resonanceText(.sub)
+        .foregroundStyle(palette.fg2)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+        .allowsHitTesting(false)
+        .padding(.bottom, 7)
       if resonanceCLIReleased {
         ResonanceSegmentedControl(selection: mode, palette: palette, onSelect: onMode)
           .padding(.bottom, 17.4)
@@ -341,8 +373,8 @@ private struct ResonanceOnboardingPage: View {
       .onGeometryChange(for: CGFloat.self) {
         $0.frame(in: .named(ResonanceFieldView.coordinateSpace)).minY
       } action: { top in
-        // Accessibility sizes scroll the title; the field keeps the design's place.
-        measuredTitleTop = dynamicTypeSize > .large && !dynamicTypeSize.isAccessibilitySize ? top : nil
+        // A flowing page scrolls the title; the field keeps its band.
+        measuredTitleTop = flows ? nil : top
       }
   }
 

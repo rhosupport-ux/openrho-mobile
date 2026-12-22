@@ -124,10 +124,6 @@ struct SessionSettingsView: View {
                         value: notifications.notificationPermission == .enabled ? "On" : "Off")
           }
           .accessibilityIdentifier("settings-notifications")
-        } else if !SessionNotifications.isAvailable {
-          // This build has no notification relay (Project.swift NOTIFY_RELAY_URL): say so, not hide it.
-          SettingsRow("Notifications", symbol: "bell.badge.fill", color: .gray, value: "Not available yet")
-            .accessibilityIdentifier("settings-notifications-unavailable")
         }
       }
 #if APP_STORE

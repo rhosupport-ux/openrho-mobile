@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Darwin
 import Dependencies
 import Foundation
@@ -136,6 +138,17 @@ nonisolated struct ConnectionDiagnosis: Equatable, Codable, Sendable {
   var checks: [Check]
   var isActiveTestResult: Bool
   var device: DeviceNetworkStatus
+
+  /// What to try, for a page with no room (or button) for the whole card.
+  /// The active test isn't there, so its place is taken by what it would check.
+  var advice: String? {
+    switch cause {
+    case .unreachableNeedsTest:
+      "Check that your server is on with OpenRho open, and that this device is on the same network."
+    case .serverReachableNow, .unknown: nil
+    default: steps.first
+    }
+  }
 
   var reportText: String {
     var lines = [
@@ -472,7 +485,7 @@ nonisolated enum ConnectionDoctorEngine {
 
   static func httpProbeRequest(for endpoint: String, server: OpenCodeServer? = nil) -> URLRequest? {
     guard var comps = URLComponents(string: endpoint) else { return nil }
-    comps.path = "/api/info"
+    comps.percentEncodedPath = (server?.relayPath ?? "") + "/api/info"
     guard let url = comps.url else { return nil }
     var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 3.5)
     req.setValue("application/json", forHTTPHeaderField: "Accept")

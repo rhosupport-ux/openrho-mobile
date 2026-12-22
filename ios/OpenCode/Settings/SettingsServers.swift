@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Sharing
 import SwiftUI
 
@@ -47,6 +49,8 @@ struct SettingsServersSection: View {
         Text("Add Server")
       }
       .accessibilityIdentifier("settings-add-server")
+      Button("RHOBEAR Account") { send(.accountRequested) }
+        .accessibilityIdentifier("settings-rhobear-account")
     } header: {
       Text("Servers")
     }

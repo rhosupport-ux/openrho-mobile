@@ -108,6 +108,13 @@ struct AppView: View {
       )
       .hidesFromScreenshots()
     }
+    .sheet(isPresented: Binding(
+      get: { store.account.isPresented },
+      set: { if !$0 { store.send(.account(.dismissed)) } }
+    )) {
+      AccountSheet(store: store.scope(state: \.account, action: \.account))
+        .hidesFromScreenshots()
+    }
     .errorAlert("Couldn’t Add Shared Items", message: $store.shareError)
     .errorAlert("Couldn’t Open Session", message: $store.notificationError)
     .errorAlert("Couldn’t Open Session", message: $store.systemActionError)
@@ -159,6 +166,10 @@ struct AppView: View {
 #if !APP_STORE
       if tuningOverlay.open(url) { return }
 #endif
+      if RhobearAccountClient.callback(url) != nil {
+        store.send(.account(.linkOpened(url)))
+        return
+      }
       if let action = SystemAction(url: url) {
         store.send(.systemActionReceived(action))
         return
@@ -330,6 +341,15 @@ struct AppView: View {
 
   private var pairingActionsButtons: some View {
     VStack(spacing: 12) {
+      Button {
+        store.send(.account(.opened))
+      } label: {
+        Text(store.account.account == nil ? "Sign in with RHOBEAR" : "Your RHOBEAR Servers")
+          .pairingActionLabel(prominent: false)
+      }
+      .buttonStyle(.plain)
+      .disabled(store.connectionProgressLabel != nil)
+
       Button {
         store.send(.addServerTapped)
       } label: {
