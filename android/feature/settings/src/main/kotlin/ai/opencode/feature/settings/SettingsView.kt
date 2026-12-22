@@ -2,6 +2,7 @@
 // The change record lives in provenance/ledger.json.
 package ai.opencode.feature.settings
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.R as CoreR
 import ai.opencode.feature.system.notifications.SessionNotifications
 import android.content.ActivityNotFoundException
@@ -294,9 +295,11 @@ private fun SettingsRootPage(store: SettingsStore) {
                     SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }
                 }
-                SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
-                    push(SettingsPage.Voice)
+                if (LaunchFeatures.voiceCalls) {
+                    SettingsDivider(inset = true)
+                    SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
+                        push(SettingsPage.Voice)
+                    }
                 }
                 if (notificationPermission != null) {
                     SettingsDivider(inset = true)

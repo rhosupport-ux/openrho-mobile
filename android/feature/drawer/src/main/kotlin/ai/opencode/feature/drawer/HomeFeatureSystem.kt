@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.log.CallTrigger
 import ai.opencode.feature.session.*
 import ai.opencode.core.dependencies.dependency
@@ -243,6 +244,8 @@ internal fun HomeFeature.openSystemDestination(
     inBackground: Boolean = false,
     trigger: CallTrigger,
 ): HomeReduced {
+    // Without voice calls, a call shortcut kept from another version opens the session.
+    val startsCall = startsCall && LaunchFeatures.voiceCalls
     var s = state.copy(settings = null)
     val session: OpenCodeSession? = when (destination) {
         is SystemAction.Destination.Session -> s.sessions.firstOrNull { it.id == destination.id } ?: return Reduced(s)

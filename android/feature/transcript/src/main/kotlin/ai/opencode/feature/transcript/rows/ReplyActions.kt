@@ -114,7 +114,8 @@ fun ReplyActions(
     texts: List<String>,
     listenState: ReplyListenState = ReplyListenState.Idle,
     modifier: Modifier = Modifier,
-    onListen: () -> Unit = {},
+    /** Null while the server can't read a reply aloud: no Listen button. */
+    onListen: (() -> Unit)? = null,
     onCopy: (String) -> Unit,
 ) {
     var copied by remember { mutableStateOf(false) }
@@ -152,7 +153,7 @@ fun ReplyActions(
                         },
                 ),
         )
-        ReplyListenGlyph(listenState, onListen)
+        if (onListen != null) ReplyListenGlyph(listenState, onListen)
     }
 }
 

@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.composer.RequestDockFeature
 import ai.opencode.feature.composer.UndoSnapshot
@@ -353,7 +354,8 @@ val State.voiceRoute: VoiceRoute
         )
     }
 
-val State.isVoiceAvailable: Boolean get() = voiceLabOverride || (voiceModeEnabled.value && voiceRoute.isAvailable)
+val State.isVoiceAvailable: Boolean
+    get() = LaunchFeatures.voiceCalls && (voiceLabOverride || (voiceModeEnabled.value && voiceRoute.isAvailable))
 
 /**
  * A scripted call, a stand-in server, or the lab's key make the call button available.

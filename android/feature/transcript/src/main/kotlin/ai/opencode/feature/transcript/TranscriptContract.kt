@@ -141,6 +141,8 @@ data class TranscriptConfiguration(
     val snapshotRevision: Int? = null,
     /** Each reply's Listen glyph state (OpenRho, spec §13); absent IDs read as [ReplyListenState.Idle]. */
     val listenStates: Map<String, ReplyListenState> = emptyMap(),
+    /** The server can read replies aloud; without it a reply has no Listen button. */
+    val offersListen: Boolean = false,
 ) {
     /**
      * iOS `Configuration.differsOnlyInTailAssistantMarkdown(from:)`: while a run is active, only
@@ -172,6 +174,7 @@ data class TranscriptConfiguration(
             sendGeneration != other.sendGeneration ||
             newMessages != other.newMessages ||
             listenStates != other.listenStates ||
+            offersListen != other.offersListen ||
             server != other.server ||
             directory != other.directory
         ) {

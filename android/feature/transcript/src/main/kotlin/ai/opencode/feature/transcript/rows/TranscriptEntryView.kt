@@ -79,7 +79,11 @@ fun TranscriptEntryView(
                     ReplyActions(
                         entry.texts,
                         listenState = context.listenStates[entry.replyID] ?: ReplyListenState.Idle,
-                        onListen = { context.send(TranscriptAction.ListenTapped(entry.replyID, entry.texts)) },
+                        onListen = if (context.offersListen) {
+                            { context.send(TranscriptAction.ListenTapped(entry.replyID, entry.texts)) }
+                        } else {
+                            null
+                        },
                     ) { context.send(TranscriptAction.CopyTextTapped(it)) }
                 }
                 // The reply's links sit above its Copy row (iOS `LinkPreviewReplyEnd`).

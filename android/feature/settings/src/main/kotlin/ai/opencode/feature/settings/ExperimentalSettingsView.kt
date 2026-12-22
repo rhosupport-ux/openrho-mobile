@@ -58,7 +58,7 @@ fun ExperimentalSettingsView(store: SettingsStore, focus: ExperimentalFeature?) 
     LaunchedEffect(focus) {
         val target = focus ?: return@LaunchedEffect
         val group = target.group ?: return@LaunchedEffect
-        val index = 1 + ExperimentalGroup.entries.indexOf(group)
+        val index = 1 + ExperimentalGroup.entries.filter { it.features.isNotEmpty() }.indexOf(group)
         // A frame for the list to lay out its rows first.
         withFrameNanos {}
         listState.scrollToItem(index)
@@ -108,8 +108,10 @@ fun ExperimentalSettingsView(store: SettingsStore, focus: ExperimentalFeature?) 
         settingsSection(key = ExperimentalGroup.composer, header = header(ExperimentalGroup.composer)) {
             toggles(ExperimentalGroup.composer, leadingDivider = false)
         }
-        settingsSection(key = ExperimentalGroup.calls, header = header(ExperimentalGroup.calls)) {
-            toggles(ExperimentalGroup.calls, leadingDivider = false)
+        if (ExperimentalGroup.calls.features.isNotEmpty()) {
+            settingsSection(key = ExperimentalGroup.calls, header = header(ExperimentalGroup.calls)) {
+                toggles(ExperimentalGroup.calls, leadingDivider = false)
+            }
         }
         settingsSection(key = ExperimentalGroup.drawer, header = header(ExperimentalGroup.drawer)) {
             toggles(ExperimentalGroup.drawer, leadingDivider = false)

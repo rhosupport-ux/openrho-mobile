@@ -1,5 +1,6 @@
 package ai.opencode.feature.voice
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.sharing.Shared
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
@@ -54,6 +55,7 @@ data class VoiceRoutePreferences(
     }
 
     fun isAvailable(server: OpenCodeServer): Boolean {
+        if (!LaunchFeatures.voiceCalls) return false
         // The lab's scripted call, stand-in servers and lab key (debug builds only).
         if (VoiceLabFlags.isEnabled || VoiceLabFlags.hasStandInServer || VoiceLabFlags.labAPIKey != null) return true
         return enabled.value && route(server).isAvailable

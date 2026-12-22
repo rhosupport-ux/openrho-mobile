@@ -1,5 +1,6 @@
 package ai.opencode.core.sharing
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.R
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.experiments.ExperimentalGroup
@@ -94,17 +95,15 @@ enum class ExperimentalFeature(
     /** All Experiments switches it: it didn't opt out and sits in the pane. */
     val joinsAll: Boolean = joinsAll && group != null && !isRetired
 
-    /** Retired: always off. */
-    private val isOff: Boolean get() = isRetired
+    /** Retired, or a call experiment in a build without voice calls: always off. */
+    private val isOff: Boolean get() = isRetired || (group == ExperimentalGroup.calls && !LaunchFeatures.voiceCalls)
 
     /** Whether this experiment is on in a view, from its stored switch (`shared(experimental(this))`). */
     fun isActive(stored: Boolean): Boolean = if (isOff) false else stored
 
     companion object {
-        /** Every experiment, in Settings order (declaration order). Retired ones aside. */
-        val allCases: List<ExperimentalFeature> by lazy {
-            entries.filter { !it.isRetired }
-        }
+        /** Every experiment this build offers, in Settings order (declaration order). */
+        val allCases: List<ExperimentalFeature> get() = entries.filter { !it.isOff }
 
         /** The registered experiment with this key, or null. */
         fun fromRawValue(rawValue: String): ExperimentalFeature? = allCases.firstOrNull { it.rawValue == rawValue }
