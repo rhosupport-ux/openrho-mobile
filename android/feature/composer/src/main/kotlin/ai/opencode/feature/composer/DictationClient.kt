@@ -494,10 +494,12 @@ private class SpeechSetup(private val context: Context) {
      */
     private suspend fun setup(install: Boolean): Language = mutex.withLock {
         resolved?.let { return it }
-        val onDevice = withContext(Dispatchers.Main) { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }
+        val offered = withContext(Dispatchers.Main) { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }
         val available = withContext(Dispatchers.Main) { SpeechRecognizer.isRecognitionAvailable(context) }
-        if (!onDevice && !available) throw DictationError.LocaleUnsupported()
-        val support = withTimeoutOrNull(INSTALL_WAIT) { support(onDevice) }
+        if (!offered && !available) throw DictationError.LocaleUnsupported()
+        val support = withTimeoutOrNull(INSTALL_WAIT) { support(offered) }
+        val onDevice = recognizesOnDevice(offered, listsLanguages = support != null, hasNormalRecognizer = available)
+        if (offered && !onDevice) AppLog.voice.notice("dictation_on_device_skipped reason=languages_unknown")
         val supported = when {
             support == null -> null
             onDevice -> support.installedOnDeviceLanguages + support.pendingOnDeviceLanguages + support.supportedOnDeviceLanguages
@@ -598,6 +600,14 @@ private class SpeechSetup(private val context: Context) {
     }
 }
 
+/**
+ * Whether to use the recognizer that stays on the phone. Some phones offer one but won't list its
+ * languages, then fail every recording for want of a language pack (Unisoc T606, Android 13): their
+ * normal recognizer is used, if there is one.
+ */
+internal fun recognizesOnDevice(offered: Boolean, listsLanguages: Boolean, hasNormalRecognizer: Boolean): Boolean =
+    offered
+
 /** The service can retain the listener after destroy(). Detach the waiting press even if it never calls back. */
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
 internal suspend fun awaitModelDownload(trigger: (ModelDownloadListener) -> Unit): Boolean? {
@@ -654,7 +664,8 @@ private class LoadedSpeech(
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+            // True means only offline: the phone's normal recognizer would fail without a language pack too.
+            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, onDevice)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, read)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
