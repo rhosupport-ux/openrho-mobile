@@ -384,6 +384,7 @@
         "ios/OpenCodeTests/RealtimeSocketLifecycleTests.swift",
         "ios/OpenCodeTests/SessionLinkTests.swift",
         "ios/OpenCodeTests/SystemIntegrationTests.swift",
+        "ios/OpenCodeTests/TestIsolationGuardTests.swift",
         "ios/docs/drawer-and-settings.md"
       ],
       "original_files": [

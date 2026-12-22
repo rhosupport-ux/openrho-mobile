@@ -63,7 +63,7 @@ struct AccountFeature {
   }
 
   @CasePathable
-  nonisolated enum Delegate: Equatable, Sendable {
+  enum Delegate: Equatable {
     /// Connect to one of the account's computers.
     case connect(OpenCodeServer)
     /// The session is gone from this phone: so are the servers it signed in.
