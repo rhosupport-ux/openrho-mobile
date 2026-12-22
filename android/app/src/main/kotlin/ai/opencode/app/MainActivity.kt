@@ -313,7 +313,8 @@ class MainActivity : ComponentActivity() {
 
 /**
  * The microphone, then on the first grant notifications too: the notice shown while a call or a
- * dictation runs, with the way back to it. Only the microphone decides.
+ * dictation runs, with the way back to it. Only the microphone decides. A dictation comes here only
+ * while the microphone isn't allowed yet (LiveDictation.record), so an allowed press meets no question.
  */
 internal suspend fun askForMicrophone(notifications: NotificationPermissionClient, microphone: suspend () -> Boolean): Boolean {
     val granted = microphone()
