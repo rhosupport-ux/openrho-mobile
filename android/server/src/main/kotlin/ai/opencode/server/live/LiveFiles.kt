@@ -98,7 +98,7 @@ internal suspend fun requestMarkdownImage(
     val requestURL = request.url
     val scheme = UrlParts.parse(source)?.scheme?.lowercase()
     val isExternalURL = scheme == "http" || scheme == "https"
-    val isServerRead = !isExternalURL && requestURL.encodedPath.startsWith("/api/fs/read/") && target.matchesOrigin(requestURL)
+    val isServerRead = !isExternalURL && requestURL.encodedPath.removePrefix(target.relayPath).startsWith("/api/fs/read/") && target.matchesOrigin(requestURL)
     val contact = server.persistenceID
     val transport = dependency(OpenCodeTransport)
     val data = try {

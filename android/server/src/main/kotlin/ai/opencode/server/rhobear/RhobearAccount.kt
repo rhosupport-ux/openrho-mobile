@@ -188,9 +188,7 @@ class RhobearAccountClient(
         /** Whether [server] came from "Your servers" (a session, not a password), so signing out removes it. */
         fun isSignedInServer(server: OpenCodeServer): Boolean =
             server.password.isEmpty() && server.headers.any { it.name.equals("Authorization", ignoreCase = true) && it.value.startsWith("Bearer ") } &&
-                server.url.toHttpUrlOrNull()?.encodedPath?.let { MACHINE_PATH.matches(it) } == true
-
-        private val MACHINE_PATH = Regex("^/v1/machines/[^/]+/c/?$")
+                server.relayPath.isNotEmpty()
     }
 }
 
