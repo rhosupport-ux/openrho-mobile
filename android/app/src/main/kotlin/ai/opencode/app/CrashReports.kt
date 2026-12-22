@@ -19,8 +19,6 @@ object CrashReports {
     private const val START_UP = "start-up"
     private const val MAX_CHARS = 60_000
 
-    @Volatile private var startedUp = false
-
     /** Out of backup and device transfer: a report leaves this phone only when its person shares it. */
     private fun folder(context: Context) = File(context.noBackupFilesDir, "crash")
     private fun report(context: Context) = File(folder(context), "last.txt")
@@ -29,12 +27,10 @@ object CrashReports {
 
     /** Keeps an uncaught exception's report, then lets Android end the process as usual. */
     fun install(context: Context) {
-        startedUp = false
         val next = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             runCatching {
                 folder(context).mkdirs()
-                if (!startedUp) startUpMark(context).createNewFile()
                 report(context).writeText(
                     "${header(context, Instant.now())}\nThread: ${thread.name}\n\n${error.stackTraceToString()}".take(MAX_CHARS),
                 )
@@ -43,12 +39,23 @@ object CrashReports {
         }
     }
 
-    fun startUpFinished() {
-        startedUp = true
+    /** Marks start-up as under way before any of it runs: native code that ends the process there runs no handler. */
+    fun startUpBegan(context: Context) {
+        runCatching {
+            folder(context).mkdirs()
+            startUpMark(context).createNewFile()
+        }
     }
 
-    /** The last crash came before the app finished starting, so starting again would only repeat it. */
-    fun crashedInStartUp(context: Context): Boolean = startUpMark(context).exists()
+    fun startUpFinished(context: Context) {
+        runCatching { startUpMark(context).delete() }
+    }
+
+    /**
+     * The last start-up never finished and left a crash its owner hasn't seen, so starting again would only repeat
+     * it. One Android merely stopped part-way left no crash and holds nothing back.
+     */
+    fun crashedInStartUp(context: Context): Boolean = startUpMark(context).exists() && pending(context) != null
 
     /** The crash its owner hasn't seen, or null. */
     fun pending(context: Context): String? = runCatching {

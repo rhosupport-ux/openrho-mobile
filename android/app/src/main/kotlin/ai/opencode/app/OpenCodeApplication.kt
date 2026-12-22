@@ -102,6 +102,7 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         // Start-up crashed last time: MainActivity shows that report, then starts up once it's been seen.
         if (CrashReports.crashedInStartUp(this)) return
         started = true
+        CrashReports.startUpBegan(this)
         // Compose Foundation 1.12.1 crashes on mouse presses after the last of multiple selectable texts.
         ComposeFoundationFlags.isMouseSelectionBetweenTextEnabled = false
         DependencyValues.installRoot { this[AppContext] = applicationContext }
@@ -153,6 +154,6 @@ class OpenCodeApplication : Application(), Configuration.Provider {
                 if (phase == AppPhase.Background) launch(Dispatchers.IO) { voiceCallLog.persistOpenCalls() }
             }
         }
-        CrashReports.startUpFinished()
+        CrashReports.startUpFinished(this)
     }
 }

@@ -58,14 +58,32 @@ class CrashReportsTests {
     fun onlyACrashBeforeStartUpFinishedHoldsStartUpBack() {
         Thread.setDefaultUncaughtExceptionHandler { _, _ -> }
         CrashReports.install(context)
+        CrashReports.startUpBegan(context)
         Thread.getDefaultUncaughtExceptionHandler()!!.uncaughtException(Thread.currentThread(), Error("in start-up"))
         assertTrue(CrashReports.crashedInStartUp(context))
         CrashReports.dismiss(context)
 
-        CrashReports.startUpFinished()
+        CrashReports.startUpBegan(context)
+        CrashReports.startUpFinished(context)
         Thread.getDefaultUncaughtExceptionHandler()!!.uncaughtException(Thread.currentThread(), Error("on a screen"))
         assertFalse(CrashReports.crashedInStartUp(context))
         assertTrue("on a screen" in CrashReports.pending(context)!!)
+    }
+
+    @Test
+    fun aNativeCrashInStartUpHoldsTheNextStartUpBackUntilItIsSeen() {
+        CrashReports.startUpBegan(context)
+        exit(ApplicationExitInfo.REASON_CRASH_NATIVE, at = 1_000, trace = tombstone())
+        assertTrue(CrashReports.crashedInStartUp(context))
+        CrashReports.dismiss(context)
+        assertFalse(CrashReports.crashedInStartUp(context))
+    }
+
+    @Test
+    fun aStartUpAndroidStoppedPartWayDoesNotHoldTheNextOneBack() {
+        CrashReports.startUpBegan(context)
+        exit(ApplicationExitInfo.REASON_LOW_MEMORY, at = 1_000)
+        assertFalse(CrashReports.crashedInStartUp(context))
     }
 
     @Test
