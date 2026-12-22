@@ -21,7 +21,8 @@ object CrashReports {
 
     @Volatile private var startedUp = false
 
-    private fun folder(context: Context) = File(context.filesDir, "crash")
+    /** Out of backup and device transfer: a report leaves this phone only when its person shares it. */
+    private fun folder(context: Context) = File(context.noBackupFilesDir, "crash")
     private fun report(context: Context) = File(folder(context), "last.txt")
     private fun startUpMark(context: Context) = File(folder(context), START_UP)
     private fun seen(context: Context) = File(folder(context), "seen")

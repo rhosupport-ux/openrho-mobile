@@ -47,6 +47,8 @@ class CrashReportsTests {
         assertTrue(report, "Caused by: java.lang.IllegalArgumentException: inner" in report)
         assertTrue(report, "(API 35)" in report)
         assertEquals(error, reached)
+        assertFalse("a backup would carry the report off the phone", context.filesDir.resolve("crash").exists())
+        assertTrue(context.noBackupFilesDir.resolve("crash/last.txt").exists())
 
         CrashReports.dismiss(context)
         assertNull(CrashReports.pending(context))
