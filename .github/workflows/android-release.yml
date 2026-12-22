@@ -75,7 +75,7 @@ jobs:
     env:
       OC_VERSION_NAME: ${{ needs.plan.outputs.version }}
       OC_VERSION_CODE: ${{ needs.plan.outputs.code }}
-      # The first Google Play version has no voice calls and no RHOBEAR sign-in (LaunchFeatures.kt).
+      # The Google Play version has no voice calls yet (LaunchFeatures.kt).
       # Delete this line, and the check below, in the update that brings them back.
       OC_FIRST_PLAY_RELEASE: "true"
     steps:
