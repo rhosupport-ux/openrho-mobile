@@ -238,7 +238,7 @@ extension VoiceFeatureTests {
         reply: nil,
         failure: OpenCodeClientError(message: "Couldn’t reach the OpenRho server"),
         expectsFailedSpan: true,
-        expectedNoticeSubstring: "Couldn’t reach the OpenCode server while waiting for “Blog game”"
+        expectedNoticeSubstring: "Couldn’t reach the OpenRho server while waiting for “Blog game”"
       ),
     ]
   }

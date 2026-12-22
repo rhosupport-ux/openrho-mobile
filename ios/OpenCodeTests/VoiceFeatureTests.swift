@@ -395,7 +395,7 @@ struct VoiceFeatureTests {
     let request = requests.value.first ?? ""
     #expect(request.contains("The user's request: Research multimodal models for the app"))
     // The delegator hears where the screen just came from.
-    #expect(request.contains("The screen moved here from session \"OpenCode iOS\" (id ses_switch_ios) 5 s ago"))
+    #expect(request.contains("The screen moved here from session \"OpenRho iOS\" (id ses_switch_ios) 5 s ago"))
     #expect(completed.value == ["[COMPLETE] Started it."])
     await store.finish()
   }

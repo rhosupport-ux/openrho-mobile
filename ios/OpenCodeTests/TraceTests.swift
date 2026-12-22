@@ -545,7 +545,7 @@ struct TraceUploadsTests {
     let lines = text.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
     #expect(lines[0].hasPrefix("[problem report 00000000 · "))
     #expect(Array(lines.dropFirst()) == [
-      "Sent from Report a Problem in the OpenCode iOS app (Developer Mode). Report ID: 00000000-0000-0000-0000-000000000000",
+      "Sent from Report a Problem in the OpenRho iOS app (Developer Mode). Report ID: 00000000-0000-0000-0000-000000000000",
       "Trace (timeline, app log): https://logs.example/c/owner/t/00000000-0000-0000-0000-000000000000",
       "",
       "> Composer jumped",
@@ -557,7 +557,7 @@ struct TraceUploadsTests {
     #expect(uploads.value.count == 1)
     #expect(directory == "/work/app")
     #expect(name == "report-00000000.md")
-    #expect(attachment.hasPrefix("## OpenCode iOS: Problem report"))
+    #expect(attachment.hasPrefix("## OpenRho iOS: Problem report"))
     #expect(attachment.contains("> Composer jumped"))
     #expect(attachment.contains("- Screen: Session `ses_1` in opencode-ios"))
     #expect(attachment.contains("Recent timeline:"))
@@ -625,7 +625,7 @@ struct TraceUploadsTests {
     #expect(prompts.value.count == 1)
     #expect(prompts.value[0].contains("The trace upload failed, so only this summary arrived."))
     #expect(!prompts.value[0].contains("https://logs.example"))
-    #expect(prompts.value[0].contains("## OpenCode iOS: Problem report"))
+    #expect(prompts.value[0].contains("## OpenRho iOS: Problem report"))
 
     await store.send(.tryAgainTapped) {
       $0.report?.phase = .sending
@@ -675,7 +675,7 @@ struct TraceUploadsTests {
     }
     #expect(attachmentUploads.value == 1)
     #expect(prompts.value.count == 3)
-    #expect(prompts.value[2].contains("## OpenCode iOS: Problem report"))
+    #expect(prompts.value[2].contains("## OpenRho iOS: Problem report"))
   }
 
   @Test func aFailedAttachmentUploadSendsTheReportInline() async throws {
@@ -717,7 +717,7 @@ struct TraceUploadsTests {
     }
     #expect(prompts.value.count == 1)
     #expect(prompts.value[0].contains("Trace (timeline, app log): https://logs.example/t"))
-    #expect(prompts.value[0].contains("## OpenCode iOS: Problem report"))
+    #expect(prompts.value[0].contains("## OpenRho iOS: Problem report"))
   }
 
   @Test func closingWhileTheSummaryIsStillSendingCancelsItAndTryAgainWaits() async {
@@ -1120,7 +1120,7 @@ struct TeamFeedbackTests {
         "trigger": "scrawl",
         "crashedLastRun": false,
         "sessionID": "ses_team_1",
-        "reportMarkdown": "## OpenCode iOS: Problem report\\n\\n- Reported: 2026-10-19T12:00:00Z\\n- App: 0.1.0 (37), TestFlight\\n- Device: iPhone18,2, iOS 26.0\\n- Session: `ses_team_1`\\n- Screen: Session `ses_team_1`\\n- Connection: Connected\\n- Screenshot: none",
+        "reportMarkdown": "## OpenRho iOS: Problem report\\n\\n- Reported: 2026-10-19T12:00:00Z\\n- App: 0.1.0 (37), TestFlight\\n- Device: iPhone18,2, iOS 26.0\\n- Session: `ses_team_1`\\n- Screen: Session `ses_team_1`\\n- Connection: Connected\\n- Screenshot: none",
         "bundle": {
           "device": {
             "model": "iPhone18,2",

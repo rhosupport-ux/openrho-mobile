@@ -152,7 +152,7 @@ struct ConnectionErrorReportTests {
     )
 
     #expect(state.errorReport(appVersion: "1.2.3", build: "45", generatedAt: Date(timeIntervalSince1970: 0)) == """
-      OpenCode connection error
+      OpenRho connection error
       App: OpenCode 1.2.3 (45)
       Report generated at: 1970-01-01T00:00:00Z
       Phase: Load sessions
@@ -258,7 +258,7 @@ struct ConnectionErrorReportTests {
     await store.send(.pairingCodeScanned("invalid QR containing a private password"))
     #expect(store.state.errorContext == nil)
     let report = store.state.errorReport(appVersion: "1", build: "2", generatedAt: Date(timeIntervalSince1970: 0))
-    #expect(report?.contains("That isn’t an OpenCode pairing code.") == true)
+    #expect(report?.contains("That isn’t an OpenRho pairing code.") == true)
     #expect(report?.contains("private password") == false)
     #expect(report?.contains("Server:") == false)
     #expect(report?.contains("Attempt:") == false)

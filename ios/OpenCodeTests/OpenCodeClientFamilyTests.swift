@@ -183,7 +183,7 @@ struct OpenCodeClientFamilyTests {
       overrides: ["a": .init(body: Data(#"{"data":[{"id":"broken"}]}"#.utf8))]
     )
     defer { fixture.close() }
-    await expectFailure("The server response does not match the current OpenCode V2 contract.") {
+    await expectFailure("The server response does not match the current OpenRho V2 contract.") {
       try await OpenCodeClient.liveValue.sessionFamily(fixture.server, fixture.root)
     }
   }

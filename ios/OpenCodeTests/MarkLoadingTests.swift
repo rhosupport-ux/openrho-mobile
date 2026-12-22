@@ -180,7 +180,8 @@ struct MarkLoadingTests {
     let timing = MarkLoadingTiming(start: 10)
     let arrival = 10.31
     #expect(timing.opacity(at: arrival) > 0)
-    #expect(abs((timing.handoffDelay(at: arrival) ?? 0) - 0.39) < 0.0001)
+    // The content is ready: the mark never holds it back.
+    #expect(timing.handoffDelay(at: arrival) == 0)
     #expect(timing.handoffDelay(at: 12) == 0)
   }
 

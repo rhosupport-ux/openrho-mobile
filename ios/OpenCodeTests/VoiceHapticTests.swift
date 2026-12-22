@@ -43,9 +43,9 @@ struct VoiceHapticTests {
   @Test func connectAndHangUpRingAsLongAsTheirSounds() {
     let connect = VoiceHapticDesign.envelope(for: .connect)
     let hangUp = VoiceHapticDesign.envelope(for: .hangUp)
-    // −30 dB of each: Wisp's 0.96 s connect bell and 0.38 s hang-up.
+    // −30 dB of each: the 0.96 s connect bell and our packs' 0.6 s hang-up.
     #expect(connect.end > 0.6 && connect.end <= 0.96)
-    #expect(hangUp.end > 0.3 && hangUp.end <= 0.38)
+    #expect(hangUp.end > 0.3 && hangUp.end <= 0.6)
   }
 
   // MARK: Connecting

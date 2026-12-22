@@ -126,10 +126,11 @@ struct LaunchBloomTests {
     #expect(launch["UIColorName"] as? String == "LaunchBackground")
     #expect(launch["UIImageName"] == nil)
     let color = try #require(UIColor(named: "LaunchBackground"))
-    for (style, expected): (UIUserInterfaceStyle, CGFloat) in [(.dark, 0), (.light, 1)] {
+    // White, and OpenRho's own dark ground (#10192E).
+    for (style, expected): (UIUserInterfaceStyle, [CGFloat]) in [(.dark, [16, 25, 46]), (.light, [255, 255, 255])] {
       var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
       #expect(color.resolvedColor(with: UITraitCollection(userInterfaceStyle: style)).getRed(&r, green: &g, blue: &b, alpha: &a))
-      #expect(r == expected && g == expected && b == expected && a == 1)
+      #expect([r, g, b].map { ($0 * 255).rounded() } == expected && a == 1)
     }
   }
 
