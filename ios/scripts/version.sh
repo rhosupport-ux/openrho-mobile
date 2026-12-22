@@ -11,9 +11,9 @@
 # Commits before the baseline keep BASE_VERSION.
 set -eu
 
-# The first public OpenRho Mobile commit (rhosupport-ux/openrho-mobile); versions count from it.
-BASE_COMMIT=e088dd1282645d48aa8b2e74df95d33c05e4eba6
-BASE_VERSION=0.1.0
+# The one commit this repository was republished as (provenance/republished.json); versions count on from it.
+BASE_COMMIT=bbff299276272f08a4d35951b3596d53d9dc3667
+BASE_VERSION=0.2.5
 MINOR_LINES=400
 
 target=${1:-HEAD}
