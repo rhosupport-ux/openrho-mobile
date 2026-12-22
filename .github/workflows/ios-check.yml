@@ -31,7 +31,7 @@ jobs:
           ios/scripts/ensure-project.sh
           xcodebuild -list -project ios/OpenCode.xcodeproj | tail -20
           for scheme in OpenCode OpenCodeApprovals; do
-            xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme $scheme \
+            xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme $scheme \
               -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-$scheme.log 2>&1 \
               || { grep -E 'error:' build-$scheme.log | sort -u | head -60; tail -30 build-$scheme.log; exit 1; }
           done
@@ -76,5 +76,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: shots-${{ matrix.mac }}
-          path: shots
+          path: |
+            shots
+            build-*.log
+            unit.log
+            walk.log
           retention-days: 7
