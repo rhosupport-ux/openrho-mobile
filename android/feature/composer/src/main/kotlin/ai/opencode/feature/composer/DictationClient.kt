@@ -612,7 +612,7 @@ internal fun recognizesOnDevice(
     languages: List<String>?,
     hasNormalRecognizer: Boolean,
     current: Locale = Locale.getDefault(),
-): Boolean = offered && (!hasNormalRecognizer || languages != null)
+): Boolean = offered && (!hasNormalRecognizer || (languages != null && matchingLocale(languages, current) != null))
 
 /** The service can retain the listener after destroy(). Detach the waiting press even if it never calls back. */
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
