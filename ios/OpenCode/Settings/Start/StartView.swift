@@ -184,10 +184,11 @@ private struct StartScenes: View {
     } content: {
       StartTitle(words.title)
       if let lead = words.lead { StartLead(lead) }
+      Spacer(minLength: 0)
       if let catalog {
         VStack(spacing: 12) { scene(catalog) }
-          .padding(.top, 12)
       }
+      Spacer(minLength: 0)
     } footer: {
       StartButton("Next") { store.send(.next) }
     }
@@ -354,7 +355,7 @@ private struct StartKeep: View {
           .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
           .padding(4)
       }
-      .frame(height: 230)
+      .frame(height: 270)
       .openCodeTapTarget()
     }
     .openCodePressStyle()
@@ -383,35 +384,54 @@ private struct StartKeep: View {
 
   private var laptop: some View {
     VStack(spacing: 0) {
-      VStack(alignment: .leading, spacing: 8) {
-        line(0.62, isMine: false)
-        line(0.4, isMine: true)
-        line(0.7, isMine: false)
-        line(0.46, isMine: true)
-        HStack(spacing: 14) {
-          ForEach(0..<3, id: \.self) { _ in
-            Image(systemName: "folder")
-              .font(.title3)
-              .foregroundStyle(ThemePalette.accent)
+      HStack(spacing: 0) {
+        sidebar
+        VStack(alignment: .leading, spacing: 8) {
+          line(0.62, isMine: false)
+          line(0.4, isMine: true)
+          line(0.7, isMine: false)
+          line(0.46, isMine: true)
+          HStack(spacing: 14) {
+            ForEach(0..<3, id: \.self) { _ in
+              Image(systemName: "folder")
+                .font(.title3)
+                .foregroundStyle(ThemePalette.accent)
+            }
           }
+          Spacer(minLength: 0)
         }
-        Spacer(minLength: 0)
+        .padding(10)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
       }
-      .padding(10)
-      .frame(width: 216, height: 130, alignment: .topLeading)
-      .background(ThemePalette.canvas, in: .rect(cornerRadius: 6))
+      .frame(width: 250, height: 162)
+      .background(ThemePalette.canvas)
+      .clipShape(.rect(cornerRadius: 6))
       .padding(7)
       .background(ThemePalette.text, in: .rect(topLeadingRadius: 12, topTrailingRadius: 12))
       UnevenRoundedRectangle(bottomLeadingRadius: 9, bottomTrailingRadius: 9)
         .fill(ThemePalette.secondaryText)
-        .frame(width: 262, height: 9)
+        .frame(width: 292, height: 9)
     }
+  }
+
+  private var sidebar: some View {
+    VStack(spacing: 9) {
+      ForEach(0..<4, id: \.self) { line in
+        Capsule()
+          .fill(line == 0 ? ThemePalette.accent.opacity(0.6) : ThemePalette.tertiaryText.opacity(0.3))
+          .frame(height: 6)
+      }
+      Spacer(minLength: 0)
+    }
+    .padding(8)
+    .frame(width: 62)
+    .background(ThemePalette.userBubble)
   }
 
   private func line(_ width: CGFloat, isMine: Bool) -> some View {
     Capsule()
       .fill(isMine ? ThemePalette.accent.opacity(0.18) : ThemePalette.userBubble)
-      .frame(width: 196 * width, height: 12)
+      .frame(width: 166 * width, height: 12)
       .frame(maxWidth: .infinity, alignment: isMine ? .trailing : .leading)
   }
 }
@@ -505,6 +525,7 @@ private struct StartServer: View {
         .accessibilityHidden(true)
         StartNote("Yours is shut")
       }
+      wire
       VStack(alignment: .leading, spacing: 8) {
         StartPicture(file: catalog.icons["servers"])
           .frame(width: 44, height: 44)
@@ -530,5 +551,40 @@ private struct StartServer: View {
     .padding(.vertical, 16)
     .onAppear { hasArrived = true }
     StartLead("A server you have shows up here, and you steer it from this \(ThisDevice.casualName).")
+  }
+
+  /// The work goes on over there: a dot runs along the wire as each thing gets done.
+  private var wire: some View {
+    HStack(spacing: 4) {
+      ForEach(0..<5, id: \.self) { _ in
+        Circle()
+          .fill(ThemePalette.accent)
+          .frame(width: 2, height: 2)
+      }
+    }
+    .frame(width: 36)
+    .overlay {
+      if reduceMotion {
+        ball
+          .offset(x: 14)
+      } else {
+        ball
+          .keyframeAnimator(initialValue: -14.0, trigger: hasArrived) { $0.offset(x: $1) } keyframes: { _ in
+            LinearKeyframe(-14, duration: 0.4)
+            LinearKeyframe(14, duration: 0.8, timingCurve: .easeInOut)
+            MoveKeyframe(-14)
+            LinearKeyframe(14, duration: 0.8, timingCurve: .easeInOut)
+            MoveKeyframe(-14)
+            LinearKeyframe(14, duration: 0.8, timingCurve: .easeInOut)
+          }
+      }
+    }
+    .accessibilityHidden(true)
+  }
+
+  private var ball: some View {
+    Circle()
+      .fill(ThemePalette.accent)
+      .frame(width: 8, height: 8)
   }
 }

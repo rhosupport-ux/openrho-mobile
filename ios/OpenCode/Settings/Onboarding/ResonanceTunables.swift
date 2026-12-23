@@ -83,15 +83,15 @@ nonisolated struct ResonancePalette: Equatable, Sendable {
     let lift = increasedContrast
     if dark {
       return Self(
-        canvas: .black,
+        canvas: Color(red: 0x10 / 255, green: 0x19 / 255, blue: 0x2e / 255),
         fg: Color(red: 0xf7 / 255, green: 0xf7 / 255, blue: 0xf8 / 255),
         fg2: Color(red: 235 / 255, green: 235 / 255, blue: 245 / 255, opacity: lift ? 0.8 : 0.62),
         fg3: Color(red: 235 / 255, green: 235 / 255, blue: 245 / 255, opacity: lift ? 0.6 : 0.34),
         hair: Color(white: 1, opacity: lift ? 0.3 : 0.14),
         sep: Color(white: 1, opacity: lift ? 0.2 : 0.08),
         track: Color(red: 118 / 255, green: 118 / 255, blue: 128 / 255, opacity: 0.22),
-        ctaBackground: .white,
-        ctaForeground: Color(red: 0x0a / 255, green: 0x0a / 255, blue: 0x0c / 255),
+        ctaBackground: Color(red: 0xb9 / 255, green: 0xad / 255, blue: 0xff / 255),
+        ctaForeground: Color(red: 0x10 / 255, green: 0x19 / 255, blue: 0x2e / 255),
         sheet: Color(red: 0x1c / 255, green: 0x1c / 255, blue: 0x1e / 255),
         group: Color(red: 118 / 255, green: 118 / 255, blue: 128 / 255, opacity: 0.18),
         scrim: Color(white: 0, opacity: 0.5),
@@ -101,14 +101,14 @@ nonisolated struct ResonancePalette: Equatable, Sendable {
       )
     }
     return Self(
-      canvas: Color(red: 0xf6 / 255, green: 0xf6 / 255, blue: 0xf4 / 255),
+      canvas: .white,
       fg: Color(red: 0x11 / 255, green: 0x11 / 255, blue: 0x13 / 255),
       fg2: Color(red: 17 / 255, green: 17 / 255, blue: 19 / 255, opacity: lift ? 0.8 : 0.62),
       fg3: Color(red: 17 / 255, green: 17 / 255, blue: 19 / 255, opacity: lift ? 0.6 : 0.38),
       hair: Color(white: 0, opacity: lift ? 0.32 : 0.16),
       sep: Color(white: 0, opacity: lift ? 0.2 : 0.08),
       track: Color(red: 118 / 255, green: 118 / 255, blue: 128 / 255, opacity: 0.14),
-      ctaBackground: Color(red: 0x11 / 255, green: 0x11 / 255, blue: 0x13 / 255),
+      ctaBackground: Color(red: 0x5a / 255, green: 0x46 / 255, blue: 0xc8 / 255),
       ctaForeground: .white,
       sheet: Color(red: 0xf2 / 255, green: 0xf2 / 255, blue: 0xf4 / 255),
       group: .white,
@@ -141,7 +141,8 @@ nonisolated struct ResonanceGeometry: Equatable, Sendable {
   static let designTop: CGFloat = 58
   /// The mark's module (`MU`): the lattice pitch is a third of it.
   static let markUnit: CGFloat = 18
-  /// Rho, the field's mark, is a round orb.
+  /// Our orb at the field's source, as drawn, and where there is less room for it.
+  static let orbRadius: CGFloat = 76
   static let markRadius: CGFloat = 45
 
   var size: CGSize
@@ -163,6 +164,7 @@ nonisolated struct ResonanceGeometry: Equatable, Sendable {
     var maskTop: CGFloat
     var maskBottom: CGFloat
     var textTop: CGFloat
+    var orb: CGFloat = ResonanceGeometry.orbRadius
   }
 
   /// The field's design placement for each page (`VIEWS` in the design).
@@ -174,7 +176,7 @@ nonisolated struct ResonanceGeometry: Equatable, Sendable {
     case .pairing: Placement(markY: 300, radius: 320, maskTop: 58, maskBottom: 566, textTop: 578)
     case .connected: Placement(markY: 312, radius: 330, maskTop: 58, maskBottom: 578, textTop: 590)
     case .failure: Placement(markY: 276, radius: 270, maskTop: 58, maskBottom: 516, textTop: 524)
-    case .manual: Placement(markY: 206, radius: 188, maskTop: 58, maskBottom: 360, textTop: 372)
+    case .manual: Placement(markY: 206, radius: 188, maskTop: 58, maskBottom: 360, textTop: 372, orb: markRadius)
     }
   }
 
@@ -187,7 +189,8 @@ nonisolated struct ResonanceGeometry: Equatable, Sendable {
   var accessiblePlacement: Placement {
     Placement(
       markY: top + 64, radius: 160,
-      maskTop: top, maskBottom: top + Self.accessibleBand, textTop: top + Self.accessibleBand
+      maskTop: top, maskBottom: top + Self.accessibleBand, textTop: top + Self.accessibleBand,
+      orb: Self.markRadius
     )
   }
 
@@ -204,7 +207,8 @@ nonisolated struct ResonanceGeometry: Equatable, Sendable {
       radius: d.radius * min(1.15, scale),
       maskTop: top + (d.maskTop - Self.designTop),
       maskBottom: d.maskBottom + (textTop - d.textTop),
-      textTop: textTop
+      textTop: textTop,
+      orb: d.orb * min(1, scale)
     )
   }
 

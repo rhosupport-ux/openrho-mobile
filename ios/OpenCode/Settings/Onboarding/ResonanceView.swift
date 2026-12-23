@@ -43,6 +43,13 @@ struct ResonanceView: View {
       let measuredTextTop = screen.fieldPage == .onboarding
         ? titleTop ?? geometry.bottomAnchored(ResonanceOpeningPage.titleTop) : nil
       let pageID = pageKind(screen.page)
+      let scene = ResonanceFieldScene.make(
+        screen,
+        geometry: geometry,
+        measuredTextTop: measuredTextTop,
+        isAccessibilitySize: dynamicTypeSize.isAccessibilitySize || (screen.fieldPage == .onboarding && flowsOnboarding),
+        highContrast: colorSchemeContrast == .increased
+      )
 
       ZStack {
         palette.canvas
@@ -58,17 +65,10 @@ struct ResonanceView: View {
           )
         }
 
-        ResonanceFieldView(
-          scene: ResonanceFieldScene.make(
-            screen,
-            geometry: geometry,
-            measuredTextTop: measuredTextTop,
-            isAccessibilitySize: dynamicTypeSize.isAccessibilitySize || (screen.fieldPage == .onboarding && flowsOnboarding),
-            highContrast: colorSchemeContrast == .increased
-          ),
-          input: fieldInput,
-          isCovered: isCovered
-        )
+        ZStack {
+          ResonanceFieldView(scene: scene, input: fieldInput, isCovered: isCovered)
+          ResonanceOrb(page: screen.page, scene: scene, palette: palette, isCovered: isCovered)
+        }
         // The deep link alert puts the field out of focus with the page (the design's `.fx` blur).
         .blur(radius: pageBlur(for: screen))
         .animation(ResonanceTunables.glide.animation(reduceMotion: reduceMotion), value: pageBlur(for: screen))
@@ -266,6 +266,43 @@ struct ResonanceView: View {
       screen.deepLink == nil ? 0 : CGFloat(ResonanceTunables.deepLinkBlur.value),
       reduceMotion: reduceMotion
     )
+  }
+}
+
+/// Our orb at the field's source: at rest it thinks, pairing it searches, and
+/// it ends in a check or a no.
+private struct ResonanceOrb: View {
+  let page: ResonanceScreen.Page
+  let scene: ResonanceFieldScene
+  let palette: ResonancePalette
+  let isCovered: Bool
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  /// The orb's radius takes this much of its square; the rest is room for its balls.
+  private static let side = ResonanceGeometry.orbRadius / 0.315
+
+  var body: some View {
+    RhoOrbAtWork(
+      state, size: Self.side, word: "", showsWord: false, ink: palette.fg, ball: palette.ctaBackground,
+      isHidden: isCovered || scene.isLive
+    )
+    // With Reduce Motion the component sets its word beside it; there is none here.
+    .frame(width: Self.side, height: Self.side, alignment: .leading)
+    .scaleEffect(scene.orb / ResonanceGeometry.orbRadius)
+    .opacity(scene.isLive ? 0 : 1)
+    .position(scene.mark)
+    .animation(ResonanceTunables.glide.animation(reduceMotion: reduceMotion), value: scene)
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+
+  private var state: RhoOrbState {
+    switch page {
+    case .onboarding, .scan: .thinking
+    case .pairing: .searching
+    case .connected: .done
+    case .failure: .failed
+    }
   }
 }
 

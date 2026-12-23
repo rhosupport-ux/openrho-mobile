@@ -115,8 +115,9 @@ nonisolated enum ResonanceFieldState: Int, Equatable, Sendable, CaseIterable {
 /// toward it, so a change mid-flight keeps its velocity (`apply()` in the design).
 nonisolated struct ResonanceFieldScene: Equatable, Sendable {
   var state: ResonanceFieldState = .idle
-  /// The mark's centre: the field's source.
+  /// The orb's centre, the field's source, and its radius.
   var mark = CGPoint(x: 195, y: 262)
+  var orb: CGFloat = ResonanceGeometry.markRadius
   /// Where the field may live: its radius around the mark, its top and bottom edges.
   var radius: CGFloat = 262
   var maskTop: CGFloat = 58
@@ -148,6 +149,7 @@ nonisolated struct ResonanceFieldScene: Equatable, Sendable {
     return Self(
       state: screen.fieldState,
       mark: CGPoint(x: geometry.midX, y: placement.markY),
+      orb: placement.orb,
       radius: placement.radius,
       maskTop: placement.maskTop,
       maskBottom: placement.maskBottom,
