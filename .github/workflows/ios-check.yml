@@ -14,10 +14,11 @@ jobs:
       fail-fast: false
       matrix:
         mac: [macos-26-intel]
+        flavour: [plain, store]
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 200
     env:
-      APP_STORE: "1"
+      FLAVOUR: ${{ matrix.flavour }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -28,6 +29,7 @@ jobs:
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          if [ "$FLAVOUR" = store ]; then echo APP_STORE=1 >> "$GITHUB_ENV"; export APP_STORE=1; fi
           ios/scripts/ensure-project.sh
           xcodebuild -list -project ios/OpenCode.xcodeproj | tail -20
           for scheme in OpenCode; do
@@ -43,19 +45,21 @@ jobs:
           ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
           print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
           xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
-          only=""; for s in WorkingNowTests TmpLineShots TranscriptStreamWorkTests AgentRevealAndOrbModelTests NewMessagesTests SessionFeatureTests WhatsNewTests OpenCodeClientDecodingTests LinkPreviewTests TranscriptListTests EventStreamPressureTests; do only="$only -only-testing:OpenCodeTests/$s"; done
+          only=""
+          [ "$FLAVOUR" = store ] && for s in WorkingNowTests TmpLineShots TranscriptStreamWorkTests AppStoreBuildTests PrivacyManifestTests RhobearAccountTests VoiceProviderTests VoiceColdStartTests TalkTests VoicePageTests VoiceServerPickerTests ListenControllerTests WhatsNewTests AppFeatureTests ReplyReportTests MainThreadStackBudgetTests; do only="$only -only-testing:OpenCodeTests/$s"; done
+          [ "$FLAVOUR" = plain ] && only="-only-testing:OpenCodeTests"
           rc=0
           # From the built tests, not the project: the project leaves Intel simulators out, and the test then never starts.
           ls dd/Build/Products/*.xctestrun; run=$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)
           TEST_RUNNER_STORE_SHOTS="$PWD/shots/voice" xcodebuild test-without-building -xctestrun "$run" -destination "id=$sim" \
             -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 $only > unit.log 2>&1 || rc=1
-          grep -E "✘|error:|LISTEN-|StackBudget|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -120
+          grep -E "✘|error:|LISTEN-|StackBudget|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -300
           grep -qE "Test run with [1-9]" unit.log || { echo "NO TEST RAN"; rc=1; }
           exit $rc
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: unit-${{ matrix.mac }}
+          name: unit-${{ matrix.flavour }}
           path: |
             unit.log
             shots/voice
