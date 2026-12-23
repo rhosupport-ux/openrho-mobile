@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Testing
 @testable import OpenCode
 
@@ -325,7 +327,7 @@ struct VoiceSteeringInstructionsTests {
   /// Waymo answer and got defensive when teased.
   @Test func theVoiceIsARelaxedPeerWithoutLectures() {
     let live = VoiceInstructions.build(context, engine: .gptLive)
-    #expect(live.contains("You are OpenCode, a relaxed, friendly voice coding assistant."))
+    #expect(live.contains("You are Rho, the voice of OpenRho: a relaxed, friendly voice coding assistant."))
     #expect(live.contains("Talk like a sharp friend on the phone: relaxed, direct, a little dry, at a natural pace. Keep your own replies to one or two short sentences, then stop; relayed session results keep their full facts."))
     #expect(live.contains("Relay the session's replies faithfully, in order: keep every fact, drop only code, IDs, paths and URLs, add nothing. Anything beyond what a result says (the next item, a detail, a number) and any decision on it goes to `delegate`; if you were interrupted, answer what the user just said, and give the rest only if asked."))
     #expect(live.contains("goes to `delegate` unless a completed result on this call directly answers it"))
@@ -366,19 +368,19 @@ struct VoiceSteeringInstructionsTests {
   @Test func modelIdentityNamesTheActiveVoiceEngineAndAvoidsGuessing() {
     let live = VoiceInstructions.build(context, engine: .gptLive)
     #expect(live.contains("You are GPT-Live (gpt-live-1.1)"))
-    #expect(live.contains("that is your voice layer, inside OpenCode, whose sessions do the coding"))
+    #expect(live.contains("that is your voice layer, inside OpenRho, whose sessions do the coding"))
     #expect(live.contains("Questions about GPT-Live, Realtime, or which voice model or provider you are refer to this voice engine: answer directly that you are GPT-Live (gpt-live-1.1)"))
     #expect(live.contains("say unknown rather than guessing"))
 
     let realtime = VoiceInstructions.build(context, engine: .realtime)
     #expect(realtime.contains("the Realtime model (gpt-realtime-2.1)"))
-    #expect(realtime.contains("(gpt-realtime-2.1), inside OpenCode, whose sessions do the coding"))
+    #expect(realtime.contains("(gpt-realtime-2.1), inside OpenRho, whose sessions do the coding"))
     #expect(realtime.contains("Questions about GPT-Live, Realtime, Grok, or which voice model or provider you are refer to this voice engine: answer directly that you are the Realtime model (gpt-realtime-2.1)"))
     #expect(realtime.contains("say unknown rather than guessing"))
 
     // Grok Voice shares Realtime's instructions but names itself.
     let grok = VoiceInstructions.build(context, engine: .grok)
-    #expect(grok.contains("Your voice layer is Grok Voice (grok-voice-3.0) from xAI, inside OpenCode, whose sessions do the coding."))
+    #expect(grok.contains("Your voice layer is Grok Voice (grok-voice-3.0) from xAI, inside OpenRho, whose sessions do the coding."))
     #expect(grok.contains("answer directly that you are Grok Voice (grok-voice-3.0) from xAI."))
     #expect(!grok.contains("gpt-realtime"))
     #expect(VoiceInstructions.buildRetarget(context, engine: .grok) == grok, "A move replaces the whole instructions, as on Realtime")
