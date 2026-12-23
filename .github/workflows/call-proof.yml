@@ -10,7 +10,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   call:
-    runs-on: macos-26-intel
+    runs-on: ${{ matrix.mac }}
+    # Whichever Mac comes first takes the call; the others find it taken and stop.
+    strategy:
+      fail-fast: false
+      matrix: { mac: [macos-26-intel, macos-15-intel, macos-26] }
     timeout-minutes: 300
     env:
       APP_STORE: "1"
@@ -31,6 +35,8 @@ jobs:
             || { grep -E 'error:' build.log | sort -u | head -60; tail -30 build.log; exit 1; }
       - name: Hands
         run: |
+          curl -s -o /dev/null -w '%{http_code}' -A hands/1 -H "Authorization: Bearer $HANDS_TOKEN" "$HANDS_URL/file/claim" | grep -q 404 || { echo "another Mac has it"; exit 0; }
+          curl -sS -A hands/1 -H "Authorization: Bearer $HANDS_TOKEN" -X PUT --data "${{ matrix.mac }}" "$HANDS_URL/file/claim"; echo
           sim=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
