@@ -18,6 +18,24 @@ public struct PhoneChatUsage: Sendable, Equatable {
   public init() {}
 }
 
+/// One earlier message, for a chat that goes on after the app was closed.
+public struct PhoneMessage: Sendable, Equatable {
+  public enum Role: Sendable { case person, model }
+  public var role: Role
+  public var text: String
+  public init(_ role: Role, _ text: String) {
+    self.role = role
+    self.text = text
+  }
+
+  var entry: Transcript.Entry {
+    switch role {
+    case .person: .prompt(.init(segments: [.text(.init(content: text))]))
+    case .model: .response(.init(assetIDs: [], segments: [.text(.init(content: text))]))
+    }
+  }
+}
+
 /// A model file loaded into memory. One at a time: load the next one only after the last reference to this one is gone.
 public final class LoadedPhoneModel: Sendable {
   public enum Engine: Sendable {
@@ -46,6 +64,8 @@ public final class LoadedPhoneModel: Sendable {
   func options(temperature: Double, prefill: String?) -> GenerationOptions {
     // The library stops an answer after 100 tokens unless told otherwise. The window is the only end we accept.
     var options = GenerationOptions(temperature: temperature, maximumResponseTokens: Int(window))
+    // It also stops after 8 rounds of tools. The person has a stop button; we set no limit.
+    options.maximumToolRounds = .max
     options[custom: LlamaLanguageModel.self] = .init(contextSize: window, batchSize: 512, threads: threads, assistantPrefill: prefill)
     return options
   }
@@ -61,11 +81,14 @@ public actor PhoneChat {
   private let prefill: String?
 
   /// - Parameter prefill: text the answer starts from; for models that think unless told not to, an empty thought.
-  public init(model: LoadedPhoneModel, instructions: String, tools: [PhoneTool] = [], always: Set<String> = [], prefill: String? = nil, ask: @escaping Ask) throws {
+  /// - Parameter history: what was said before, oldest first. What tools brought back then is not replayed.
+  public init(model: LoadedPhoneModel, instructions: String, history: [PhoneMessage] = [], tools: [PhoneTool] = [], always: Set<String> = [], prefill: String? = nil, ask: @escaping Ask) throws {
     loaded = model
     self.prefill = prefill
     gatekeeper = Gatekeeper(tools: tools, gate: ToolGate(always: always), ask: ask)
-    session = LanguageModelSession(model: model.model, tools: try tools.map(ToolBridge.init), instructions: instructions)
+    let bridges = try tools.map(ToolBridge.init)
+    let opening = Transcript.Instructions(segments: [.text(.init(content: instructions))], toolDefinitions: bridges.map { .init(tool: $0) })
+    session = LanguageModelSession(model: model.model, tools: bridges, transcript: Transcript(entries: [.instructions(opening)] + history.map(\.entry)))
     session.toolExecutionDelegate = gatekeeper
   }
 
