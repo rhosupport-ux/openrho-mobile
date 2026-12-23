@@ -564,6 +564,7 @@ struct SessionTranscriptView: View {
         .of(visibleItems, thought: store.liveThought), textLength: growing, sawRunStart: run.startID != nil, now: Date()
       ),
       showsThought: store.liveThought == nil || store.thinkingView == .hidden ? nil : store.showsLiveThought,
+      offer: store.openThinkingOffer,
       isChecking: store.refresh != nil
     ) : nil
     // The flash plays on through events that trail the run's end.
@@ -894,6 +895,7 @@ struct WorkingIndicator: View {
 struct WorkingLineRow: View {
   var activity: WorkingActivity
   var toggleThought: (() -> Void)?
+  var askThinking: (String, OpenCodeThinkingAsk?) -> Void = { _, _ in }
   @Environment(\.accessibilityReduceMotion) var reduceMotion
   @Environment(\.scenePhase) var scenePhase
   @Environment(\.transcriptTimelineGate) private var timelineGate
@@ -910,8 +912,13 @@ struct WorkingLineRow: View {
 #if DEBUG
       let _ = WorkingHandoffTrace.shared.observe(pose, finale: activity.finaleStartedAt)
 #endif
-      line(pose)
-        .frame(maxWidth: .infinity, alignment: .leading)
+      VStack(alignment: .leading, spacing: 0) {
+        line(pose)
+          .frame(maxWidth: .infinity, alignment: .leading)
+        if let offer = activity.offer, activity.phase == .running, !activity.needsInput, !activity.isHeld {
+          ThinkingOfferRow(offer: offer) { askThinking(offer.thoughtID, $0) }
+        }
+      }
     }
     .padding(.top, TranscriptMetrics.flowHalf)
     .padding(.bottom, TranscriptMetrics.turnHalf)

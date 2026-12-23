@@ -205,6 +205,7 @@ extension SessionFeature {
          .sendTapped, .sharedSendRequested, .queueTapped, .returnKeyTapped, .commandReturnTapped, .nonSendNewlineInserted, .dictation, .sceneActiveChanged,
          .sceneEnteredBackground, .pollingPauseChanged, .browser, .linkMenu, .linkTapped,
          .universalLinkResponse, .sessionLinksAppeared, .visibleScreenChanged, .deferredSendReady, .interruptTapped, .interruptAcknowledged,
+         .thinkingRanLong, .thinkingAskTapped, .thinkingAskFailed,
          .interruptFailed, .interruptResumed, .runStateRead, .strandedSteerSendFailed, .sessionCreated,
          .promptFailed, .promptAdmitted, .promptEchoResponse, .remotePromptMissing, .replyCompleted,
          .transcriptResponse, .modelButtonTapped, .modelListOpened, .modelListClosed, .modelsResponse, .catalogChanged,

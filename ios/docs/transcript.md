@@ -566,6 +566,11 @@ change must keep, and the tests that pin them.
   for every device. A tap counts for the running turn; the next one follows Settings again.
   The words live apart from the line's state (`ThoughtWords`), so a closed thought redraws
   nothing. Listen, calls, Copy of a reply and the New divider never use a thought.
+- **A long thought** (`ThinkingOffer`): after 3 minutes of one thought the line adds “Still
+  thinking.” with Answer Now, Think Less (when the model has a lower level) and Keep Going.
+  Each goes to `POST /api/session/:id/interrupt?think=answer|less`; Keep Going only puts the
+  offer away. Offered once per thought, and only by OpenRho 2.6 or later: an older server
+  would stop the turn.
 - It then hands off to the reply's copy button in the same row (D-25,
   `WorkingHandoffPose`); `WorkingLineRow` lays out like the reply end, so nothing
   moves. A turn without text only fades it out; Reduce Motion cross-fades.
