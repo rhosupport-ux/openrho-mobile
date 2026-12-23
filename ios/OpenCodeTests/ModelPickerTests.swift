@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import SwiftUI
@@ -143,8 +145,26 @@ struct ModelPickerTests {
     #expect(scale.stepped(from: "high", by: 1) == "max")
     #expect(scale.stepped(from: "max", by: 1) == "max")
     #expect(scale.stepped(from: nil, by: -1) == nil)
-    #expect(ModelLevelScale.label(nil) == "Default")
-    #expect(ModelLevelScale.label("xhigh") == "Extra High")
+    #expect(scale.label(nil) == "Default")
+    #expect(scale.label("xhigh") == "Extra High")
+  }
+
+  @Test func aKnownDefaultIsNamedInsteadOfAskingWhatDefaultMeans() {
+    let scale = ModelLevelScale(variants: ["low", "medium", "high"], defaultVariant: "medium")
+    #expect(scale.levels == ["low", "medium", "high"])
+    #expect(scale.label(nil) == "Medium")
+    #expect(scale.index(of: nil) == 1)
+    #expect(scale.index(of: "ultra") == 1, "A level the model no longer offers reads as its default")
+    #expect(scale.stepped(from: nil, by: 1) == "high")
+    #expect(ModelLevelScale(variants: ["low"], defaultVariant: "max").levels == [nil, "low"], "A default it doesn't offer is no default")
+    #expect(!ModelLevelScale(variants: ["low"], defaultVariant: "low").isAdjustable)
+  }
+
+  @Test func aModelThatOnlySwitchesThinkingSaysOnAndOff() {
+    let scale = ModelLevelScale(variants: ["high", "none"], defaultVariant: "high")
+    #expect(scale.levels.map { scale.label($0) } == ["Off", "On"])
+    #expect(scale.label(nil) == "On")
+    #expect(ModelLevelScale(variants: ["none", "low", "high"]).label("high") == "High", "With other levels beside it, high is a level")
   }
 
   @Test func scrubbingStepsOneLevelPerThirtyPointsFromWhereTheHoldBegan() {

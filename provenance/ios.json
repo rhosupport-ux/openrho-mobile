@@ -527,11 +527,16 @@
       ]
     },
     {
+<<<<<<< HEAD
       "id": "ios-working-line",
+=======
+      "id": "ios-computer-away",
+>>>>>>> ios/computer-away
       "kind": "licensed-derivative-change",
       "upstream": "https://github.com/anomalyco/opencode-mobile",
       "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
       "license": "MIT",
+<<<<<<< HEAD
       "summary": "The Working line says what happens right now (thinking and its seconds, the file, site or command, waiting, silence, a lost connection) instead of a still “Working”.",
       "modified_upstream_files": [
         "ios/OpenCode/Session/AgentActivity/AgentActivitySource.swift",
@@ -570,6 +575,42 @@
       ],
       "original_files": [
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-05-google-calls.swift"
+=======
+      "summary": "Reconnecting always ends: after 5 s, or at once when the phone has no network or the relay says a signed-in computer is away, the pill says why and when the computer was last seen, and the app connects as soon as it is back. Model rows show the context size and which models see pictures, and name the model's default thinking level when the server does.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Composer/ModelPicker/ModelLevelScale.swift",
+        "ios/OpenCode/Composer/ModelPicker/ModelPickerSections.swift",
+        "ios/OpenCode/Composer/ModelPicker/OnePickerChip.swift",
+        "ios/OpenCode/Composer/ModelPicker/OnePickerListView.swift",
+        "ios/OpenCode/Composer/ModelPicker/OnePickerSimulation.swift",
+        "ios/OpenCode/Composer/ModelPicker/OnePickerSurface.swift",
+        "ios/OpenCode/Drawer/HomeConnectionFeature.swift",
+        "ios/OpenCode/Drawer/HomeFeature+Connection.swift",
+        "ios/OpenCode/Drawer/HomeFeature+Core.swift",
+        "ios/OpenCode/Drawer/HomeFeature.swift",
+        "ios/OpenCode/Drawer/HomeView.swift",
+        "ios/OpenCode/Drawer/ServerFlow.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Models.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Payloads.swift",
+        "ios/OpenCode/Session/ServerConnectionPill.swift",
+        "ios/OpenCode/Session/SessionFeature+Models.swift",
+        "ios/OpenCode/Session/SessionSheetView.swift",
+        "ios/OpenCode/Session/SessionView+Header.swift",
+        "ios/OpenCodeTests/EventStreamPressureTests.swift",
+        "ios/OpenCodeTests/HomeChildFeatureTests.swift",
+        "ios/OpenCodeTests/ModelPickerTests.swift",
+        "ios/OpenCodeTests/OnePickerTests.swift",
+        "ios/OpenCodeTests/ServerFlowTests.swift",
+        "ios/OpenCodeTests/ServerLinkConnectionTests.swift",
+        "ios/OpenCodeTests/SessionSheetTests.swift",
+        "ios/docs/composer.md",
+        "ios/docs/drawer-and-settings.md",
+        "ios/docs/network-resilience.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-04-computer-away.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-05-model-facts.swift"
+>>>>>>> ios/computer-away
       ]
     }
   ],

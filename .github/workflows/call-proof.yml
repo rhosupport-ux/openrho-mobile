@@ -1,0 +1,58 @@
+# Temporary: one real voice call on a simulator, driven from outside. Never merged.
+name: Call proof (temporary)
+on:
+  push:
+    branches: [chore/ios-call-proof]
+permissions:
+  contents: read
+concurrency:
+  group: call-proof
+  cancel-in-progress: true
+jobs:
+  call:
+    runs-on: macos-26-intel
+    timeout-minutes: 300
+    env:
+      APP_STORE: "1"
+      HANDS_URL: ${{ secrets.CALL_HANDS_URL }}
+      HANDS_TOKEN: ${{ secrets.CALL_HANDS_TOKEN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          ios/scripts/ensure-project.sh
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build.log 2>&1 \
+            || { grep -E 'error:' build.log | sort -u | head -60; tail -30 build.log; exit 1; }
+      - name: Hands
+        run: |
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
+          print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
+          echo "$sim" > /tmp/sim; xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
+          xcrun simctl status_bar "$sim" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
+          app=$(find dd/Build/Products -maxdepth 2 -name "*.app" | grep -v Runner | head -1); plutil -extract CFBundleIdentifier raw "$app/Info.plist" > /tmp/bundle; xcrun simctl install "$sim" "$app"
+          python3 - <<'PY' &
+          import json, os, subprocess, time, urllib.request
+          base, head = os.environ["HANDS_URL"], {"Authorization": "Bearer " + os.environ["HANDS_TOKEN"], "User-Agent": "hands/1"}
+          while True:
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(base + "/next?who=sh", headers=head), timeout=60) as r:
+                      job = json.loads(r.read()) if r.status == 200 else None
+              except Exception:
+                  time.sleep(2); continue
+              if not job: continue
+              try: out = subprocess.run(["bash", "-c", job["cmd"]], capture_output=True, text=True, timeout=95); out = (out.stdout + out.stderr)[-60000:]
+              except Exception as e: out = type(e).__name__
+              try: urllib.request.urlopen(urllib.request.Request(base + "/done/" + job["job"], data=out.encode(), headers=head), timeout=60).read()
+              except Exception: pass
+          PY
+          run=$(ls dd/Build/Products/*.xctestrun | head -1); ls dd/Build/Products
+          TEST_RUNNER_HANDS_URL="$HANDS_URL" TEST_RUNNER_HANDS_TOKEN="$HANDS_TOKEN" xcodebuild test-without-building -xctestrun "$run" -destination "id=$sim" -parallel-testing-enabled NO \
+            -only-testing:OpenCodeUITests/RemoteHandsTests > hands.log 2>&1; echo "xcodebuild $?"; grep -E "error:|Executed|\*\* TEST" hands.log | head -20; kill %1 || true

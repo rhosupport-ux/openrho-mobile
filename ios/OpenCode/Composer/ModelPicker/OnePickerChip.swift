@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 
@@ -86,7 +88,7 @@ struct OnePickerChip: View {
     .openCodeAccessibilityTarget(lowered: ComposerLayout.pickerTargetDrop)
     .accessibilityLabel("Choose model")
     .accessibilityValue(
-      [key.shortName, scale.map { _ in ModelLevelScale.label(store.currentLevel) }]
+      [key.shortName, scale?.label(store.currentLevel)]
         .compactMap(\.self).joined(separator: ", ")
     )
     .accessibilityAddTraits(.isButton)
@@ -151,7 +153,7 @@ struct OnePickerChip: View {
                 .transition(chipRollTransition)
             }
             ForEach(scale.variants, id: \.self) { level in
-              Text(ModelLevelScale.label(level))
+              Text(scale.label(level))
                 .font(.subheadline.weight(.medium))
                 .lineLimit(1)
                 .fixedSize(horizontal: true, vertical: false)

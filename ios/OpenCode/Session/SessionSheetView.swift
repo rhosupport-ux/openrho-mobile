@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 import UIKit
@@ -345,8 +347,8 @@ private struct SessionSheetContent: View {
 
   /// The current reasoning level, when the model has levels and one is chosen.
   private var currentLevel: (variants: [String], level: String)? {
-    guard let level = store.currentModel?.variant, level != "default",
-          let model = store.currentModelInfo, !model.variants.isEmpty else { return nil }
+    guard let model = store.currentModelInfo, !model.variants.isEmpty,
+          let level = store.currentLevel ?? model.defaultVariant else { return nil }
     return (ModelVariant.sorted(model.variants), level)
   }
 
@@ -368,7 +370,7 @@ private struct SessionSheetContent: View {
             ModelLevelBars(variants: currentLevel.variants, level: currentLevel.level)
               .foregroundStyle(.primary)
               .padding(.leading, 3)
-            Text(ModelVariant.label(currentLevel.level))
+            Text(ModelVariant.label(currentLevel.level, offered: currentLevel.variants))
               .foregroundStyle(.secondary)
               .lineLimit(1)
           }
