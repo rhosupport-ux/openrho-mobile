@@ -52,12 +52,14 @@ class ReplyReportTests {
     }
 
     @Test
-    fun aPictureInsideTheReplyDoesNotGetTheReportRefused() {
+    fun aFileInsideTheReplyNeverGoesAlong() {
         // The server refuses any text that carries a file inline (its FILE_PATTERN).
         val refused = Regex("""data:[^,\s]*;base64,|data:image/""", RegexOption.IGNORE_CASE)
         val picture = report.copy(reply = "See ![](DATA:image/png;base64,AAAA) and data:text/plain;base64,QQ==", note = "data:image/png", model = null)
         assertFalse(refused.containsMatchIn(picture.description))
         assertFalse(picture.description.contains("Model:"))
-        assertTrue(picture.description.contains("See ![]("))
+        assertEquals("See ![]([file left out]) and [file left out]", picture.sentReply)
+        assertFalse("nor its contents", picture.description.contains("AAAA") || picture.description.contains("QQ=="))
+        assertEquals("The data: it is fine", report.copy(reply = "The data: it is fine").sentReply)
     }
 }

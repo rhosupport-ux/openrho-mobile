@@ -171,6 +171,8 @@ fun SessionTranscriptView(
     modifier: Modifier = Modifier,
     /** Server Flow: the server dropped; Working holds still. */
     holdsWorking: Boolean = false,
+    /** False in Catch Up's preview, whose store answers no tap. */
+    offersReport: Boolean = true,
 ) {
     val context = LocalContext.current
     val host = LocalSessionComposerHost.current
@@ -187,10 +189,11 @@ fun SessionTranscriptView(
         scrollEdgeBridge = scrollEdgeBridge,
         hour24 = hour24,
         holdsWorking = holdsWorking,
+        offersReport = offersReport,
     )
-    val projection by remember(store, hour24, holdsWorking) {
+    val projection by remember(store, hour24, holdsWorking, offersReport) {
         store.states.map(::project).distinctUntilChanged()
-    }.collectAsState(remember(store, hour24, holdsWorking) { project(store.state) })
+    }.collectAsState(remember(store, hour24, holdsWorking, offersReport) { project(store.state) })
     val latestProjection by rememberUpdatedState(projection)
     val showsMoveToBackground by store.observe { it.showsMoveToBackground }
 
@@ -500,6 +503,7 @@ object SessionTranscriptView {
         now: Double = AgentActivityClock.now(),
         hour24: Boolean? = null,
         holdsWorking: Boolean = false,
+        offersReport: Boolean = true,
     ): Projection {
         val visibleItems = cache.resolveVisibleItems(
             items = state.items,
@@ -550,7 +554,7 @@ object SessionTranscriptView {
             isDraft = state.isDraft,
             listenStates = state.listen.rowStates(),
             offersListen = state.offersListen,
-            offersReport = true,
+            offersReport = offersReport,
             // Steering messages land at the next step, so they sit in the transcript as dim
             // bubbles; queued ones wait in the pill.
             queuedInputs = if (queuedRows.isEmpty()) emptyList() else queuedRows.filter { !it.waitsInQueuedPill },

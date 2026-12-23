@@ -58,6 +58,14 @@ class ReplyReportTests {
         assertEquals(3, setOf(name(old), name(new), name(next)).size)
     }
 
+    @Test fun aPreviewThatAnswersNoTapHasNoReportButton() = sessionTest { h ->
+        val state = h.makeState()
+        fun offers(live: Boolean) = SessionTranscriptView.projection(state, SessionTranscriptView.ProjectionCache(), SessionScrollEdgeBridge(), offersReport = live)
+            .configuration.offersReport
+        assertTrue(offers(live = true))
+        assertFalse(offers(live = false))
+    }
+
     @Test fun aReportNeedsAReasonThenSendsWhatIsShown() = sessionTest { h ->
         val sent = LockIsolated(listOf<ReplyReport>())
         val store = h.store(open, { ReplyReportFeature() }) { this[ReplyReportClient] = ReplyReportClient { sent.append(it); "RB-1" } }

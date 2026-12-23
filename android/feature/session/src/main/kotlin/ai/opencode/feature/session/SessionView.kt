@@ -398,7 +398,7 @@ fun SessionView(
                         // A draft's transcript carries on into the session it became, so the first
                         // send's bubble and Working never remount mid-flight.
                         key(identity) {
-                            SessionTranscriptView(store, scrollEdgeBridge, transcriptTop, holdsWorking = listContext.connection != null)
+                            SessionTranscriptView(store, scrollEdgeBridge, transcriptTop, holdsWorking = listContext.connection != null, offersReport = !isInertPreview)
                         }
                     }
                 }

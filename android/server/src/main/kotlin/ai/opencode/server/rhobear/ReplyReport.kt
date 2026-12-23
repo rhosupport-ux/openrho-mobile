@@ -36,9 +36,9 @@ data class ReplyReport(val reason: Reason, val reply: String, val model: String?
         private const val REPLY_LIMIT = 4000
         private const val CUT = "\n[…]"
 
-        /** The server refuses text with a file inside it, such as a picture written into the Markdown. */
-        private val file = Regex("""data:(?=[^,\s]*;base64,|image/)""", RegexOption.IGNORE_CASE)
-        private fun withoutFiles(text: String) = file.replace(text, "data ")
+        /** No file goes along: the server refuses text with one inside, such as a picture written into the Markdown. */
+        private val file = Regex("""data:(?:[^,\s]*;base64,|image/)[^\s)"'<>]*""", RegexOption.IGNORE_CASE)
+        private fun withoutFiles(text: String) = file.replace(text, "[file left out]")
 
         fun sentReply(reply: String): String {
             val text = withoutFiles(reply)
