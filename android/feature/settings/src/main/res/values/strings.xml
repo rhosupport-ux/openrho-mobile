@@ -360,12 +360,12 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Paste</string>
     <string name="settings_pairing_no_camera_title">No Camera Available</string>
-    <string name="settings_pairing_no_camera_message">Copy the pairing link from Settings → Pairing in OpenRho desktop on your server, then paste it here.</string>
+    <string name="settings_pairing_no_camera_message">Copy the pairing link from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing), then paste it here.</string>
     <string name="settings_pairing_camera_off_title">Camera Access Is Off</string>
     <string name="settings_pairing_camera_off_message">Allow camera access in Settings to scan the QR code, or paste the pairing link from OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Nothing to Paste</string>
-    <string name="settings_pairing_nothing_to_paste_message">Your clipboard doesn’t have a pairing link. Copy it from Settings → Pairing in OpenRho desktop, then try again.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Your clipboard doesn’t have a pairing link. Copy it from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing), then try again.</string>
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
-    <string name="settings_pairing_computer_hint">On your server, open Settings → Pairing in OpenRho desktop, or run rho pair in a terminal.</string>
+    <string name="settings_pairing_computer_hint">In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), or run rho pair in a terminal.</string>
 </resources>

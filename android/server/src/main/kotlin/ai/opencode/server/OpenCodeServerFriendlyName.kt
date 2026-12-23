@@ -30,13 +30,19 @@ fun OpenCodeServer.friendlyName(among: List<OpenCodeServer>): String {
 
 private val OpenCodeServer.baseFriendlyName: String
     get() {
+        return ownName ?: friendlyServerName(url)
+    }
+
+/** The person's name for it, or the machine's own; null when only an address is known. */
+val OpenCodeServer.ownName: String?
+    get() {
         val chosen = name?.trim().orEmpty()
         if (chosen.isNotEmpty()) return chosen
         reportedHostname?.let { return it }
-        val named = candidateURLs.asSequence()
+        return candidateURLs.asSequence()
             .mapNotNull { UrlParts.parse(it)?.host?.lowercase() }
             .firstOrNull { it.endsWith(".ts.net") || it.endsWith(".local") }
-        return friendlyServerName(named ?: url)
+            ?.let(::friendlyServerName)
     }
 
 /** `GET /api/info`'s hostname as the computer's Machines page shows it, or null when it names nothing. */

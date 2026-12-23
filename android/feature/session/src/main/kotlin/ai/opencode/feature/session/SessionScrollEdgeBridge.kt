@@ -66,6 +66,9 @@ class SessionScrollEdgeBridge {
         return WorkingArrival(what, now, sawStart = sawRunStart || last != null).also { arrival = it }
     }
 
+    /** The next run counts its own seconds: it often starts with the words this one ended with. */
+    fun runEnded() { arrival = null }
+
     /** Whether the transcript has reported where it sits yet; until then the header's bar doesn't animate. */
     var hasPlacedTranscript by mutableStateOf(false)
         private set

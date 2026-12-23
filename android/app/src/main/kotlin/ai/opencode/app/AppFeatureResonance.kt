@@ -12,6 +12,7 @@ import ai.opencode.feature.settings.onboarding.ResonanceFeature
 import ai.opencode.feature.settings.onboarding.ResonanceScreen
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.friendlyName
+import ai.opencode.server.ownName
 import java.net.URI
 import ai.opencode.feature.settings.R as SettingsR
 
@@ -250,7 +251,7 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
         if (landing == ResonanceFeature.Landing.Connected) {
             return screen.copy(
                 page = ResonanceScreen.Page.Connected,
-                computerName = home?.server?.friendlyName,
+                computerName = home?.server?.ownName,
                 host = home?.server?.host,
             )
         }

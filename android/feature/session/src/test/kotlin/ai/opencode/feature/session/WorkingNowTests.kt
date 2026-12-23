@@ -117,6 +117,8 @@ class WorkingNowTests {
         assertEquals(150.0, bridge.arrival(running.copy(id = "2"), 150.0).at, 0.0)
         val waiting = bridge.arrival(WorkingNow.Waiting, 200.0)
         assertEquals(waiting, bridge.arrival(WorkingNow.Waiting, 208.0))
+        bridge.runEnded()
+        assertEquals(270.0, bridge.arrival(WorkingNow.Waiting, 270.0, sawRunStart = true).at, 0.0)
         assertEquals("Waiting for the model, 8 s", WorkingNow.Waiting.line(Instant.ofEpochSecond(208), waiting.instant, waiting.sawStart))
     }
 }

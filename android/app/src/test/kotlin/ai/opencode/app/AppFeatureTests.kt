@@ -845,7 +845,7 @@ class AppFeatureTests {
 
         // Transcript and in-app browser taps on malformed pairing links also preserve Home and active call/dictation.
         val brokenTap = "https://opencode.abc123.opentunnel.xyz/auth/connect/bad!code"
-        val expectedInvalidMessage = "That isn’t an OpenRho pairing code. In OpenRho desktop on your server, open Settings → Pairing, then scan its QR code or copy its link."
+        val expectedInvalidMessage = "That isn’t an OpenRho pairing code. In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), then scan its QR code or copy its link."
         store.send(AppFeature.Action.Home(HomeFeature.Action.detail(SessionFeature.Action.LinkTapped(brokenTap)))) {
             it.copy(pairingError = expectedInvalidMessage)
         }

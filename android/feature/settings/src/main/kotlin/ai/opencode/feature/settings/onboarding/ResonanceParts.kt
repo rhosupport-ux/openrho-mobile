@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
@@ -77,10 +78,10 @@ internal object ResonanceText {
         letterSpacing = if (tracking == 0f) TextUnit.Unspecified else tracking.sp,
     )
 
-    val title = style(25f, 31f, FontWeight.SemiBold, -0.72f).copy(lineBreak = LineBreak.Heading)
+    val title = style(30f, 35f, FontWeight.SemiBold, -0.6f).copy(lineBreak = LineBreak.Heading)
     val navTitle = style(16f, 22f, FontWeight.SemiBold)
     val body = style(15f, 22f)
-    val sub = style(15f, 21f).copy(lineBreak = LineBreak.Heading)
+    val sub = style(17f, 24f).copy(lineBreak = LineBreak.Heading)
     val host = style(12.5f, 18f, FontWeight.Medium, mono = true)
     val stepNumber = style(11.5f, 22f, FontWeight.Medium, mono = true)
     val command = style(12.5f, 18f, FontWeight.Medium, mono = true)
@@ -135,6 +136,7 @@ internal fun ResonanceMessage(
     subtitle: String? = null,
     subtitleIsProblem: Boolean = false,
     host: String? = null,
+    computer: String? = null,
 ) {
     Column(modifier.fillMaxWidth().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
@@ -156,6 +158,9 @@ internal fun ResonanceMessage(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 8.dp),
             )
+        }
+        if (computer != null) {
+            Text(computer, style = ResonanceText.sub, color = palette.fg2, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 8.dp).testTag("connected-computer"))
         }
         if (host != null) {
             Text(
