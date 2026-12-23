@@ -131,182 +131,8 @@ internal fun rememberVoiceState(voice: VoiceStore): VoiceSettingsFeature.State {
     return remember(local, revision) { local.copy() }
 }
 
-/**
- * Settings › Voice. 1. Enable Voice; 2. the Voice Provider row and Model; for Grok, Model (provider
- * plus model) and its xAI Key row. Then Voice; 3. Raise to Talk and Call History.
- */
 @Composable
-fun VoiceSettingsView(store: SettingsStore) {
-    val voice = rememberVoiceStore(store)
-    val state = rememberVoiceState(voice)
-    val reduceMotion = rememberReduceMotion()
-    val settings = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
-    LaunchedEffect(voice) { voice.send(VoiceSettingsFeature.Action.Task) }
-    // The server that brokers calls, asked again when it changes.
-    val brokerID = state.broker.server?.persistenceID
-    LaunchedEffect(brokerID) {
-        if (brokerID != null) settings(HomeSettingsFeature.Action.CheckServerVoiceSupport)
-    }
-    val keySource = state.keySource
-    LaunchedEffect(keySource) { voice.send(VoiceSettingsFeature.Action.RouteChanged) }
-    val showsRaiseToTalk = remember { ai.opencode.core.dependencies.dependency(ai.opencode.feature.voice.RaiseToEarClient).isSupported() }
-    val callSetupHeader = stringResource(R.string.settings_voice_call_setup_header)
-    val callsHeader = stringResource(R.string.settings_voice_calls_header)
-    val readAloudHeader = stringResource(R.string.settings_voice_read_aloud_header)
-    val listenVoice by remember { shared(VoiceSharedKeys.listenVoice).flow }.collectAsState()
-    LaunchedEffect(voice) { voice.send(VoiceSettingsFeature.Action.ListenPickerAppeared) }
-    val raiseToTalkHint = stringResource(R.string.settings_voice_raise_to_talk_hint)
-
-    SettingsPageScaffold(title = stringResource(R.string.settings_voice_title), store = store) {
-        item(key = "scope") {
-            ai.opencode.feature.voice.DotScopeView(
-                mode = ai.opencode.feature.voice.DotScopeMode.Preview(active = state.voiceModeEnabled),
-                modifier = Modifier
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
-                    .fillMaxWidth()
-                    .height(96.dp)
-                    .clip(RoundedCornerShape(OpenCodeRadius.tile))
-                    .clearAndSetSemantics {},
-            )
-        }
-        settingsSection(
-            key = "enable",
-            footer = if (!state.voiceModeEnabled) footerText(keySource.footer) else null,
-        ) {
-            SettingsToggleRow(
-                stringResource(R.string.settings_voice_enable),
-                checked = state.voiceModeEnabled,
-                onCheckedChange = {
-                    voice.send(VoiceSettingsFeature.Action.VoiceModeEnabledChanged(it))
-                    settings(HomeSettingsFeature.Action.VoiceModeEnabledChanged(it))
-                },
-            )
-        }
-        if (state.voiceModeEnabled) {
-            settingsSection(
-                key = "configuration",
-                header = callSetupHeader,
-                description = keySource.footer.removeSuffix("."),
-            ) {
-                var first = true
-                fun divider() = if (first) { first = false; false } else true
-                if (state.showsProviderRow) {
-                    divider()
-                    VoiceProviderSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceProvider())) }
-                }
-                val route = state.route
-                if (route != VoiceRoute.Server(VoiceRoute.ServerRoute.GeminiLive)) {
-                    if (divider()) SettingsDivider()
-                    SettingsMenuRow(
-                        title = stringResource(R.string.settings_voice_model),
-                        value = state.modelRowValue,
-                        selection = state.voiceEngine,
-                        // RHOBEAR's section appears only while the connected
-                        // server's catalog offers rhobear-omni (state.rhoOmniAvailable).
-                        sections = (VoiceProvider.allCases + if (state.rhoOmniAvailable) listOf(VoiceProvider.rhobear) else emptyList())
-                            .map { provider ->
-                                provider.displayName to provider.engines.map { SettingsMenuOption(it, it.title) }
-                            },
-                        onSelect = {
-                            voice.send(VoiceSettingsFeature.Action.VoiceEngineChanged(it))
-                            settings(HomeSettingsFeature.Action.VoiceEngineChanged(it))
-                        },
-                        accessibilityLabel = stringResource(R.string.settings_voice_model_description),
-                    )
-                }
-                if (!state.showsProviderRow) {
-                    if (divider()) SettingsDivider()
-                    KeyRow(state, reduceMotion) { voice.send(VoiceSettingsFeature.Action.KeyRowTapped) }
-                    // Under Reduce Motion it fades in place.
-                    AnimatedVisibility(
-                        visible = state.isEditingKey && keySource.isPhoneKey,
-                        enter = keyEditorEnter(reduceMotion),
-                        exit = keyEditorExit(reduceMotion),
-                    ) {
-                        Column {
-                            SettingsDivider()
-                            VoiceKeyEditor(state, voice, settings)
-                        }
-                    }
-                }
-                val omniServerID = state.connectedServer?.persistenceID
-                if (state.voiceEngine == VoiceEngine.rhobearOmni && omniServerID != null) {
-                    val serverDefault = stringResource(R.string.settings_sessions_server_default)
-                    if (divider()) SettingsDivider()
-                    SettingsMenuRow<String?>(
-                        title = stringResource(R.string.settings_voice_model),
-                        // A saved choice the catalog hasn't answered for yet still goes with every request: show it.
-                        value = state.selectedRhoModel?.let { it.name ?: it.id } ?: state.rhoVoiceSelection.modelID ?: serverDefault,
-                        selection = state.selectedRhoModel?.id,
-                        options = listOf(SettingsMenuOption<String?>(null, serverDefault)) +
-                            state.availableRhoModels.map { SettingsMenuOption<String?>(it.id, it.name ?: it.id) },
-                        onSelect = { voice.send(VoiceSettingsFeature.Action.RhoVoiceModelSelected(omniServerID, it)) },
-                    )
-                    SettingsDivider()
-                    SettingsMenuRow<String?>(
-                        title = stringResource(R.string.settings_voice_call_voice),
-                        value = state.selectedRhoVoice?.let { it.name ?: it.id } ?: state.rhoVoiceSelection.voiceID ?: serverDefault,
-                        selection = state.selectedRhoVoice?.id,
-                        options = listOf(SettingsMenuOption<String?>(null, serverDefault)) +
-                            state.availableRhoVoices.map { SettingsMenuOption<String?>(it.id, it.name ?: it.id) },
-                        onSelect = { voice.send(VoiceSettingsFeature.Action.RhoVoiceSelected(omniServerID, it)) },
-                    )
-                } else {
-                    if (divider()) SettingsDivider()
-                    SettingsChoiceRow(
-                        stringResource(R.string.settings_voice_call_voice),
-                        value = CallVoicePicker.rowValue(state.callVoice, state.voiceEngine),
-                    ) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.CallVoicePicker)) }
-                }
-                if (state.showsDelegatorRow) {
-                    SettingsDivider()
-                    VoiceDelegatorSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceDelegator)) }
-                }
-            }
-        }
-        settingsSection(key = "read-aloud", header = readAloudHeader) {
-            SettingsChoiceRow(stringResource(R.string.settings_voice_call_voice), value = listenVoiceName(listenVoice, state.listenVoices)) {
-                store.send(SettingsFeature.Action.PagePushed(SettingsPage.ListenVoicePicker))
-            }
-        }
-        settingsSection(key = "options", header = callsHeader) {
-            if (state.voiceModeEnabled && showsRaiseToTalk) {
-                SettingsToggleRow(
-                    stringResource(R.string.settings_voice_raise_to_talk),
-                    checked = state.raiseToTalk,
-                    onCheckedChange = {
-                        voice.send(VoiceSettingsFeature.Action.RaiseToTalkChanged(it))
-                        settings(HomeSettingsFeature.Action.RaiseToTalkChanged(it))
-                    },
-                    // TalkBack's click label (“Double tap to …”).
-                    modifier = Modifier.semantics {
-                        onClick(label = raiseToTalkHint) {
-                            val on = !state.raiseToTalk
-                            voice.send(VoiceSettingsFeature.Action.RaiseToTalkChanged(on))
-                            settings(HomeSettingsFeature.Action.RaiseToTalkChanged(on))
-                            true
-                        }
-                    },
-                )
-                SettingsDivider()
-            }
-            if (state.voiceModeEnabled) {
-                SettingsMenuRow(
-                    title = stringResource(R.string.settings_voice_call_sounds),
-                    value = state.callSoundPack.title,
-                    selection = state.callSoundPack,
-                    sections = listOf(null to VoiceCallSoundPack.entries.map { SettingsMenuOption(it, it.title) }),
-                    onSelect = { voice.send(VoiceSettingsFeature.Action.CallSoundPackSelected(it)) },
-                )
-                SettingsDivider()
-            }
-            SettingsRow(stringResource(R.string.settings_voice_call_history), symbol = null) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.CallHistory)) }
-        }
-    }
-}
-
-@Composable
-private fun KeyRow(state: VoiceSettingsFeature.State, reduceMotion: Boolean, onTap: () -> Unit) {
+internal fun KeyRow(state: VoiceSettingsFeature.State, reduceMotion: Boolean, onTap: () -> Unit) {
     if (!state.keySource.isPhoneKey) {
         SettingsValueRow(state.keyRowTitle, state.keyBadgeTitle)
         return
@@ -372,12 +198,12 @@ private fun KeyStatusAccessory(state: VoiceSettingsFeature.State, rotation: Floa
 }
 
 /** The key editor opens on the layout role; under Reduce Motion, the reduced fade. */
-private fun keyEditorEnter(reduceMotion: Boolean): EnterTransition {
+internal fun keyEditorEnter(reduceMotion: Boolean): EnterTransition {
     if (reduceMotion) return fadeIn(MotionRole.Layout.animation(reduceMotion = true))
     return expandVertically(MotionRole.Layout.animation()) + fadeIn(MotionRole.Layout.animation())
 }
 
-private fun keyEditorExit(reduceMotion: Boolean): ExitTransition {
+internal fun keyEditorExit(reduceMotion: Boolean): ExitTransition {
     if (reduceMotion) return fadeOut(MotionRole.Layout.animation(reduceMotion = true))
     return shrinkVertically(MotionRole.Layout.animation()) + fadeOut(MotionRole.Layout.animation())
 }
@@ -503,7 +329,7 @@ private fun VoiceRow(
 
 /** Android's voices have no names: each one is its place in the list. A voice that is gone reads as Automatic does. */
 @Composable
-private fun listenVoiceName(id: String?, voices: List<ListenVoice>): String {
+internal fun listenVoiceName(id: String?, voices: List<ListenVoice>): String {
     val at = voices.indexOfFirst { it.id == id }
     return if (at < 0) stringResource(R.string.settings_voice_read_aloud_automatic) else stringResource(R.string.settings_voice_read_aloud_numbered, at + 1)
 }

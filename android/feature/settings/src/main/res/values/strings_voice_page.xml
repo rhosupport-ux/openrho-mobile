@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › Voice: hears you, thinks, speaks, takes turns. -->
+<resources>
+    <string name="settings_voice_page_hears">Hears you</string>
+    <string name="settings_voice_page_thinks">Thinks</string>
+    <string name="settings_voice_page_speaks">Speaks</string>
+    <string name="settings_voice_page_turns">Takes turns</string>
+    <string name="settings_voice_page_own_phone">This phone</string>
+    <string name="settings_voice_page_own_tablet">This tablet</string>
+    <string name="settings_voice_page_hears_note">Free. In your phone’s language, nothing to download</string>
+    <string name="settings_voice_page_hears_footer">That is the microphone in the message box. In a live talk the AI listens itself: %1$s.</string>
+    <string name="settings_voice_page_own_key_note">With your own %1$s key</string>
+    <string name="settings_voice_page_speaks_talk">In a live talk</string>
+    <string name="settings_voice_page_speaks_aloud">Reading answers aloud</string>
+    <string name="settings_voice_page_speaks_note">Free, your phone already has it</string>
+    <string name="settings_voice_page_speed">Speed</string>
+    <string name="settings_voice_page_simple">Simple</string>
+    <string name="settings_voice_page_simple_note">A pause ends your turn</string>
+    <string name="settings_voice_page_smart">Smart</string>
+    <string name="settings_voice_page_smart_note">It hears if your sentence is finished</string>
+    <string name="settings_voice_page_smart_how">It listens to how you say it. A thinking pause does not end your turn, a finished sentence does.</string>
+    <string name="settings_voice_page_pause">How long a pause ends your turn</string>
+    <string name="settings_voice_page_pause_value">%1$s s</string>
+    <string name="settings_voice_page_pause_low">Quick</string>
+    <string name="settings_voice_page_pause_high">Patient</string>
+    <string name="settings_voice_page_loudness">What counts as speech</string>
+    <string name="settings_voice_page_loudness_note">How sure it must be that you are talking.</string>
+    <string name="settings_voice_page_loudness_low">A whisper</string>
+    <string name="settings_voice_page_loudness_high">Noisy room</string>
+    <string name="settings_voice_page_normal">Back to normal</string>
+    <string name="settings_voice_page_turns_footer">You can cut in at any time. Your next talk starts with this.</string>
+    <string name="settings_voice_page_turns_itself">By itself</string>
+    <string name="settings_voice_page_turns_itself_note">%1$s hears by itself when you have finished. There is nothing to set.</string>
+    <string name="settings_voice_page_turns_realtime">Set it myself, with Realtime</string>
+    <string name="settings_voice_page_key_header">Paste a key</string>
+    <string name="settings_voice_page_key_footer">We see whose it is and test it. The key stays on this device. A Google key goes on your computer.</string>
+    <string name="settings_voice_page_key_google">That is a Google key. Google talks run through your computer: add the key there.</string>
+</resources>

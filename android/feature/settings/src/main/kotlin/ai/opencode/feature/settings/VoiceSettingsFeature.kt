@@ -40,6 +40,7 @@ import ai.opencode.feature.voice.VoiceProvider
 import ai.opencode.feature.voice.VoiceRoute
 import ai.opencode.feature.voice.VoiceServerChoice
 import ai.opencode.feature.voice.VoiceSharedKeys
+import ai.opencode.feature.voice.VoiceTurns
 import ai.opencode.feature.voice.voiceFailureDisplayText
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeClient
@@ -190,6 +191,10 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         /** Picks the voice Listen reads with, and plays it. */
         data class ListenVoiceTapped(val id: String?, val sample: String) : Action
         data object ListenPickerDisappeared : Action
+        /** Takes turns, for the next call. */
+        data class TurnsChanged(val turns: VoiceTurns) : Action
+        /** How fast Listen reads. */
+        data class ListenSpeedPicked(val speed: Float) : Action
         data class CallSoundPackSelected(val pack: VoiceCallSoundPack) : Action
         data object ProviderPageAppeared : Action
         data class VoiceModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
@@ -214,6 +219,8 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
     companion object {
         /** Listen's owner and reply while the Read Aloud page plays a voice. */
         internal const val LISTEN_SAMPLE = "listen-voice-sample"
+        private const val GOOGLE_KEY = "AIza"
+        private val KEY_STARTS = mapOf("sk-" to VoiceProvider.openAI, "xai-" to VoiceProvider.xAI)
     }
 
     private val clock by Dependency(Clock)
@@ -336,6 +343,16 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
             val listen = listen
             Reduced(state, Effect.run { listen.stop(LISTEN_SAMPLE) })
         }
+        is Action.TurnsChanged -> {
+            val turns = shared(VoiceSharedKeys.voiceTurns)
+            if (turns.value != action.turns) turns.set(action.turns)
+            Reduced(state)
+        }
+        is Action.ListenSpeedPicked -> {
+            val speed = shared(VoiceSharedKeys.listenSpeed)
+            if (speed.value != action.speed) speed.set(action.speed)
+            Reduced(state)
+        }
         is Action.CallSoundPackSelected -> {
             if (state.callSoundPack != action.pack) shared(VoiceSharedKeys.callSoundPack).set(action.pack)
             Reduced(state)
@@ -403,6 +420,20 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         // The selected model's provider: Your OpenAI Account edits it while a server takes calls too.
         val trimmed = rawValue.trim()
         val saved = trimmed.ifEmpty { null }
+        if (trimmed.startsWith(GOOGLE_KEY)) {
+            val refusal = localized(R.string.settings_voice_page_key_google)
+            return Reduced(state.copy(isCheckingKey = false, keyVerificationError = refusal), Effect.cancel(CancelID.VerifyKey))
+        }
+        // One field for every key: it says whose it is, and calls move to that maker's model.
+        val owner = KEY_STARTS.entries.firstOrNull { trimmed.startsWith(it.key) }?.value
+        if (owner != null && owner != state.activeProvider) {
+            // Typed rather than pasted, its first letters went to the other maker's key.
+            if (state.activeProvider == VoiceProvider.openAI && state.openAIAPIKey?.let(trimmed::startsWith) == true) shared(SharedKeys.openAIAPIKey).set(null)
+            if (state.activeProvider == VoiceProvider.xAI && state.xaiAPIKey?.let(trimmed::startsWith) == true) shared(SharedKeys.xaiAPIKey).set(null)
+            val moved = reduce(state, Action.VoiceEngineChanged(owner.engines.first()))
+            val edited = apiKeyEdited(moved.state, rawValue)
+            return Reduced(edited.state, Effect.merge(moved.effect, edited.effect))
+        }
         when (state.activeProvider) {
             VoiceProvider.openAI -> if (state.openAIAPIKey != saved) shared(SharedKeys.openAIAPIKey).set(saved)
             VoiceProvider.xAI -> if (state.xaiAPIKey != saved) shared(SharedKeys.xaiAPIKey).set(saved)

@@ -36,12 +36,14 @@ internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeSe
     // Which address the phone can reach depends on its network, so every listed one is
     // tried at once. The code is single-use: at most one redemption succeeds.
     val candidates = link.redeemOrigins
+    // What the computer's list of paired devices calls this phone.
+    val deviceName = OpenCodeServer.Header("X-OpenCode-Device-Name", encodedDeviceModel)
     val outcome: Result<OpenCodeServer> = coroutineScope {
         val results = Channel<Result<OpenCodeServer>>(Channel.UNLIMITED)
         for (origin in candidates) {
             launch {
                 // The connect route is unauthenticated; the single-use code is the credential.
-                val anonymous = OpenCodeServer(url = origin, username = "opencode", password = "")
+                val anonymous = OpenCodeServer(url = origin, username = "opencode", password = "", headers = listOf(deviceName))
                 val result = try {
                     // The server spends the code as the request arrives, so giving up early leaves
                     // only a used code. A GET, but it spends the code: never sent twice, never redirected.

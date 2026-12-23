@@ -80,6 +80,9 @@ object VoiceSharedKeys {
     /** How fast Listen reads: one of [ListenPlace.speeds]. */
     val listenSpeed = SharedKey.appStorage("listen-speed", 1f)
 
+    /** Settings › Voice › Takes turns, for the next call. */
+    val voiceTurns = SharedKey.appStorage("voice-turns", VoiceTurns())
+
     /** Phone-local voice transcripts keyed by `serverID:sessionID`. */
     val voiceTranscripts = SharedKey.fileStorage<Map<String, VoiceTranscriptRecord>>(
         FileDirectory.Documents,

@@ -224,7 +224,7 @@ internal fun VoiceProviderAccountPage(store: SettingsStore) {
             key = "key",
             footer = footerText(keyFooter),
         ) {
-            VoiceKeyEditor(state, voice, settings)
+            VoiceKeyEditor(state, voice)
         }
         if (state.hasOpenAIKey && !isPicked) {
             settingsSection(key = "use") {
