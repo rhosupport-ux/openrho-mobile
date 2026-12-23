@@ -145,10 +145,10 @@ struct RhobearAccountTests {
       url.absoluteString == "https://rhobear.ai/go" ? .returned(back) : .failed
     }
     await store.send(.signInTapped(method: "google", email: nil)) { $0.isWorking = true }
-    await store.receive(\.signInStarted) { $0.pending = .init(handoff: "h", secret: "s") }
+    await store.receive(\.signInStarted) { $0.$pending.withLock { $0 = .init(handoff: "h", secret: "s") } }
     await store.receive(\.browserClosed) { $0.isPresented = true }
     await store.receive(\.signInFinished) {
-      $0.pending = nil
+      $0.$pending.withLock { $0 = nil }
       $0.isWorking = false
       $0.isLoadingMachines = true
       $0.$account.withLock { $0 = self.account }
@@ -159,13 +159,42 @@ struct RhobearAccountTests {
     }
   }
 
+  /// iOS may close the app while the person looks for the emailed link: the link still signs this phone in.
+  @Test
+  func anEmailedLinkSignsInAfterTheAppWasClosed() async {
+    let answers = [
+      "POST /v1/auth/rhobear/start": (200, #"{"handoff":"h","secret":"s"}"#),
+      "POST /v1/auth/rhobear/finish": finished, "GET /v1/machines": list,
+    ]
+    let before = store(client(answers))
+    await before.send(.signInTapped(method: "email", email: "ada@example.com")) { $0.isWorking = true }
+    await before.receive(\.signInStarted) {
+      $0.$pending.withLock { $0 = .init(handoff: "h", secret: "s") }
+      $0.isWorking = false
+      $0.emailSentTo = "ada@example.com"
+    }
+
+    @Dependency(\.keychainStorage) var keychain
+    #expect(keychain.data(for: "rhobear-pending-sign-in") != nil)
+
+    // Started again: nothing but what was saved is left.
+    let after = store(client(answers), from: AccountFeature.State())
+    #expect(after.state.emailSentTo == nil)
+    after.exhaustivity = .off(showSkippedAssertions: false)
+    await after.send(.linkOpened(URL(string: "openrho://auth/done?handoff=h&code=c")!))
+    await after.receive(\.signInFinished)
+    await after.receive(\.machinesLoaded)
+    #expect(after.state.account == account)
+    #expect(after.state.pending == nil)
+  }
+
   @Test
   func closingTheSignInPageIsNotAnError() async {
     let store = store(client(["POST /v1/auth/rhobear/start": start]))
     await store.send(.signInTapped(method: "apple", email: nil)) { $0.isWorking = true }
-    await store.receive(\.signInStarted) { $0.pending = .init(handoff: "h", secret: "s") }
+    await store.receive(\.signInStarted) { $0.$pending.withLock { $0 = .init(handoff: "h", secret: "s") } }
     await store.receive(\.browserClosed) {
-      $0.pending = nil
+      $0.$pending.withLock { $0 = nil }
       $0.isWorking = false
     }
   }
@@ -173,7 +202,7 @@ struct RhobearAccountTests {
   @Test
   func aStrayFailureLinkChangesNothingAndAnotherPhonesLinkCannotFinish() async {
     var waiting = AccountFeature.State()
-    waiting.pending = .init(handoff: "h", secret: "s")
+    waiting.$pending.withLock { $0 = .init(handoff: "h", secret: "s") }
     waiting.methods = ["google"]
     let store = store(client([:]), from: waiting)
     await store.send(.linkOpened(URL(string: "openrho://auth/done?handoff=other&error=expired")!))
@@ -258,7 +287,7 @@ struct RhobearAccountTests {
   func anAnswerAboutAnEarlierAccountLeavesTheNewOneAlone() async {
     let earlier = RhobearAccount(token: "earlier", email: nil, signedInWith: nil)
     var state = AccountFeature.State()
-    state.pending = .init(handoff: "h", secret: "s")
+    state.$pending.withLock { $0 = .init(handoff: "h", secret: "s") }
     state.isSigningOut = true
     state.isDeleting = true
     state.$account.withLock { $0 = earlier }

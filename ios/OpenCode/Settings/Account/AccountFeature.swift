@@ -13,7 +13,8 @@ struct AccountFeature {
     /// The account sheet, over the onboarding, Servers or Settings.
     var isPresented = false
     /// The sign-in waiting to come back on `openrho://auth/done`; only this phone holds its secret.
-    var pending: PendingSignIn?
+    /// Kept in the keychain: iOS may close the app while the person is in Mail, looking for the link.
+    @Shared(.rhobearPendingSignIn) var pending: PendingSignIn?
     /// The ways in the cloud offers; nil until it answers, empty while switched off.
     var methods: [String]?
     var isLoadingMethods = false
@@ -33,7 +34,7 @@ struct AccountFeature {
     @Shared(.rhobearAccount) var account: RhobearAccount?
   }
 
-  nonisolated struct PendingSignIn: Equatable, Sendable, CustomStringConvertible {
+  nonisolated struct PendingSignIn: Equatable, Codable, Sendable, CustomStringConvertible {
     var handoff: String
     var secret: String
 
@@ -116,7 +117,7 @@ struct AccountFeature {
       state.error = nil
       state.notice = nil
       state.emailSentTo = nil
-      state.pending = nil
+      state.$pending.withLock { $0 = nil }
       let client = client
       return .run { send in
         do throws(RhobearAccountError) {
@@ -133,7 +134,7 @@ struct AccountFeature {
       return .none
 
     case let .signInStarted(email, .success(started)):
-      state.pending = PendingSignIn(handoff: started.handoff, secret: started.secret)
+      state.$pending.withLock { $0 = PendingSignIn(handoff: started.handoff, secret: started.secret) }
       guard let url = started.url else {
         state.isWorking = false
         state.emailSentTo = email
@@ -151,11 +152,11 @@ struct AccountFeature {
       case let .returned(url):
         return returned(url, &state)
       case .cancelled:
-        state.pending = nil
+        state.$pending.withLock { $0 = nil }
         state.isWorking = false
         return .none
       case .failed:
-        state.pending = nil
+        state.$pending.withLock { $0 = nil }
         state.isWorking = false
         state.error = "Couldn’t open the sign-in page. Try again."
         return .none
@@ -166,7 +167,7 @@ struct AccountFeature {
 
     case let .signInFinished(handoff, result):
       guard state.pending?.handoff == handoff else { return .none }
-      state.pending = nil
+      state.$pending.withLock { $0 = nil }
       state.isWorking = false
       switch result {
       case let .failure(error):
@@ -301,7 +302,7 @@ struct AccountFeature {
       // Only the sign-in this phone waits on can fail: a stray link (any app can open one) changes nothing.
       guard let pending, pending.handoff == handoff else { return .none }
       state.isPresented = true
-      state.pending = nil
+      state.$pending.withLock { $0 = nil }
       state.isWorking = false
       state.error = returnProblem(reason)
       return .none
@@ -330,7 +331,7 @@ struct AccountFeature {
   /// Forgets the session; `AppFeature` forgets every server it signed in.
   private func signedOut(_ state: inout State) -> Effect<Action> {
     state.$account.withLock { $0 = nil }
-    state.pending = nil
+    state.$pending.withLock { $0 = nil }
     state.machines = nil
     state.isLoadingMachines = false
     state.isDeleting = false
