@@ -62,6 +62,8 @@ extension SessionFeature {
       if !catalog.models.isEmpty || state.models.isEmpty, state.models != catalog.models {
         state.models = catalog.models
       }
+      let lacksModels = !state.starterPrompts.isEmpty && state.models.isEmpty
+      if state.lacksModels != lacksModels { state.lacksModels = lacksModels }
       // A pick whose provider or model went away (often one saved before a
       // relaunch) falls back to the session's model rather than fail the send.
       if let pending = state.pendingModel, !state.models.isEmpty, !Self.catalog(state.models, offers: pending) {

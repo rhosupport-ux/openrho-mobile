@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import UIKit
 import XCTest
@@ -367,22 +369,28 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
     // 1. The first run's onboarding and its Add Server sheet at ax5 (dark)
     app.terminate()
     launch(arguments: Config.all[3].arguments, environment: ["OPENCODE_PASSWORD": "", "OPENCODE_LAB_FRESH_INSTALL": "1"])
-    let heading = app.staticTexts["Pair with your server"]
+    let heading = app.staticTexts["This is OpenRho."]
     XCTAssertTrue(heading.waitForExistence(timeout: 10))
     try await Task.sleep(for: .milliseconds(600))
     saveScreenshot("after-onboarding-ax5-dark")
     try runAccessibilityAudit()
 
-    // The steps scroll above the actions; both actions stay in reach.
-    let scanButton = app.buttons["Scan Code"]
-    XCTAssertTrue(scanButton.isHittable)
-    _ = assertTarget(scanButton, "Scan Code")
-    let manualButton = app.buttons["Add Server Manually"]
+    // The words scroll above the actions; both actions stay in reach.
+    let showButton = app.buttons["Show me"]
+    XCTAssertTrue(showButton.isHittable)
+    _ = assertTarget(showButton, "Show me")
+    let skipButton = app.buttons["Skip"]
+    XCTAssertTrue(skipButton.isHittable)
+    _ = assertTarget(skipButton, "Skip")
+    tap(skipButton)
+    let connect = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Connect my computer'")).firstMatch
+    XCTAssertTrue(connect.waitForExistence(timeout: 5))
+    _ = assertTarget(connect, "Connect my computer")
+    saveScreenshot("after-start-choose-ax5-dark")
+    tap(connect)
+    let manualButton = app.buttons["Type its address"]
     XCTAssertTrue(manualButton.waitForExistence(timeout: 5))
-    XCTAssertTrue(manualButton.isHittable)
-    _ = assertTarget(manualButton, "Add Server Manually")
-    XCTAssertFalse(app.staticTexts["1, Run in your terminal"].exists, "The CLI steps stay hidden from VoiceOver while Desktop shows")
-    saveScreenshot("after-onboarding-bottom-ax5-dark")
+    _ = assertTarget(manualButton, "Type its address")
     tap(manualButton)
     let paste = app.buttons["Paste"]
     XCTAssertTrue(paste.waitForExistence(timeout: 5))

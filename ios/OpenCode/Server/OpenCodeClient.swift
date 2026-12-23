@@ -71,6 +71,8 @@ nonisolated struct OpenCodeClient: Sendable {
   var interrupt: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Bool
   /// Asks the running thought to end or to go lower; the turn goes on. False when nothing was running.
   var askThinking: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ ask: OpenCodeThinkingAsk) async throws(OpenCodeClientError) -> Bool = { _, _, _ in false }
+  /// The first start's answers, into the computer's About you.
+  var tellAboutYou: @Sendable (_ server: OpenCodeServer, _ answers: StartAnswers) async throws(OpenCodeClientError) -> Void = { _, _ in }
   /// Whether this server knows `askThinking`: an older one would only stop the turn.
   var takesThinkingAsks: @Sendable (_ server: OpenCodeServer) async -> Bool = { _ in false }
   /// `id`, when given, names the session: creating it again returns the
@@ -223,6 +225,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     runMessages: requestRunMessages,
     interrupt: requestInterrupt,
     askThinking: requestAskThinking,
+    tellAboutYou: requestTellAboutYou,
     takesThinkingAsks: { server in
       await OpenCodeThinkingAsk.isTaken(by: OpenCodeReadCache.shared.serverVersion(server.persistenceID))
     },

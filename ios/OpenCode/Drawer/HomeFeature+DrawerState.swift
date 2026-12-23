@@ -16,10 +16,11 @@ extension HomeFeature.State {
     }
   }
 
-  /// Where the first computer's ready session starts: its most recently
-  /// used project, never the home folder or root sessions fall back to.
+  /// Where the first computer's ready session starts: its home folder, where
+  /// Downloads is; else its most recently used project.
   var firstSessionProject: OpenCodeProject? {
-    projectsByRecency.first { !$0.isHomeFolder }
+    let projects = projectsByRecency
+    return projects.first(where: \.isHomeFolder) ?? projects.first
   }
 
   /// Root sessions only: subagents' sessions are kept for their family's

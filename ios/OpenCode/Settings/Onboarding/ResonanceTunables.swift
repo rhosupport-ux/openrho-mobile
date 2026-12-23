@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 
 /// The Resonance onboarding's values to judge on a phone (live from the Mac's
@@ -32,14 +34,12 @@ nonisolated extension ResonanceTunables {
   static let lock = TunableSpring("resonance.field.lock", "Pairing lock", duration: 0.81, bounce: 0)
   /// A finger pressing the glass (k 80, c 17).
   static let press = TunableSpring("resonance.field.press", "Finger press", duration: 0.70, bounce: 0.05)
-  /// The segmented control's thumb (`--spring`, .55 s with overshoot).
-  static let thumb = TunableSpring("resonance.segment.thumb", "Segment thumb", duration: 0.55, bounce: 0.22)
+  /// The viewfinder tightening on a code (`--spring`, .55 s with overshoot).
+  static let thumb = TunableSpring("resonance.segment.thumb", "Finder lock", duration: 0.55, bounce: 0.22)
   /// A page arriving (`--ease`, .7 s transform, .45 s fade after .12 s).
   static let enter = TunableSpring("resonance.page.enter", "Page enter", duration: 0.7, bounce: 0)
   /// A page leaving (.5 s transform, .25 s fade).
   static let exit = TunableSpring("resonance.page.exit", "Page exit", duration: 0.4, bounce: 0)
-  /// The steps swapping between Desktop and CLI (.55 s transform, .28 s fade and blur).
-  static let steps = TunableSpring("resonance.steps.swap", "Steps swap", duration: 0.55, bounce: 0)
   /// The Add Server sheet rising (.62 s) and falling (.5 s).
   static let sheet = TunableSpring("resonance.sheet.open", "Sheet", duration: 0.62, bounce: 0)
   /// The deep link alert arriving (`--spring`, .5 s with overshoot).
@@ -49,7 +49,7 @@ nonisolated extension ResonanceTunables {
   static func register() {
     let store = TuningStore.shared
     store.register(lockHold, pairingMinimum, connectedHold, copiedHold, pastedHold, progressCreep, deepLinkBlur, crossGap, textureSpeed)
-    for spring in [glide, blend, lock, press, thumb, enter, exit, steps, sheet, alert] {
+    for spring in [glide, blend, lock, press, thumb, enter, exit, sheet, alert] {
       store.register(spring)
     }
   }
@@ -68,8 +68,6 @@ nonisolated struct ResonancePalette: Equatable, Sendable {
   var hair: Color
   var sep: Color
   var track: Color
-  var thumb: Color
-  var well: Color
   var ctaBackground: Color
   var ctaForeground: Color
   var sheet: Color
@@ -92,8 +90,6 @@ nonisolated struct ResonancePalette: Equatable, Sendable {
         hair: Color(white: 1, opacity: lift ? 0.3 : 0.14),
         sep: Color(white: 1, opacity: lift ? 0.2 : 0.08),
         track: Color(red: 118 / 255, green: 118 / 255, blue: 128 / 255, opacity: 0.22),
-        thumb: Color(white: 1, opacity: 0.15),
-        well: Color(white: 1, opacity: 0.045),
         ctaBackground: .white,
         ctaForeground: Color(red: 0x0a / 255, green: 0x0a / 255, blue: 0x0c / 255),
         sheet: Color(red: 0x1c / 255, green: 0x1c / 255, blue: 0x1e / 255),
@@ -112,8 +108,6 @@ nonisolated struct ResonancePalette: Equatable, Sendable {
       hair: Color(white: 0, opacity: lift ? 0.32 : 0.16),
       sep: Color(white: 0, opacity: lift ? 0.2 : 0.08),
       track: Color(red: 118 / 255, green: 118 / 255, blue: 128 / 255, opacity: 0.14),
-      thumb: .white,
-      well: Color(white: 0, opacity: 0.035),
       ctaBackground: Color(red: 0x11 / 255, green: 0x11 / 255, blue: 0x13 / 255),
       ctaForeground: .white,
       sheet: Color(red: 0xf2 / 255, green: 0xf2 / 255, blue: 0xf4 / 255),

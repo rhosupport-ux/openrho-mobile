@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import MetalKit
 import SwiftUI
@@ -15,6 +17,8 @@ struct ResonanceFieldView: View {
 
   var scene: ResonanceFieldScene
   var input: ResonanceFieldInput
+  /// Something lies over it: it rests.
+  var isCovered = false
 
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.colorScheme) private var colorScheme
@@ -24,7 +28,7 @@ struct ResonanceFieldView: View {
       state: scene,
       fps: 120,
       isStill: false,
-      isPaused: scenePhase != .active,
+      isPaused: isCovered || scenePhase != .active,
       isDark: colorScheme == .dark,
       makeRenderer: ResonanceFieldRenderer.make
     ) { renderer in

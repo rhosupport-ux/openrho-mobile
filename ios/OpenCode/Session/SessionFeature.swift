@@ -72,6 +72,8 @@ struct SessionFeature {
     var projects: [OpenCodeProject] = []
     /// Prompts offered above an empty draft (the first computer's session).
     var starterPrompts: [String] = []
+    /// The first session's computer has nothing to think with yet: OpenRho there still asks.
+    var lacksModels = false
     var items: [OpenCodeTranscriptItem] {
       didSet { itemsRevision = TranscriptItemsRevision() }
     }
