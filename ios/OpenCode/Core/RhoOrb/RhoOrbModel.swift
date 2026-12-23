@@ -182,7 +182,7 @@ nonisolated struct RhoOrbModel {
       if state == .failed && b.i == 0 { return }
       var r = ball * (1 + 0.14 * b.depth) * (1 - gone) * (1 - 0.5 * now.scan) * (1 + 0.3 * in1)
       if b.i == glows {
-        let beat = state == .waiting ? (still ? 1 : 0.5 - 0.5 * cos(time * circle * 0.6)) : max(0.35, lit)
+        let beat = state == .waiting ? (still ? 1 : 0.5 - 0.5 * cos(time * circle * 0.3)) : max(0.35, lit)
         dot(b.x, b.y, r * (1.2 + 0.75 * beat), .ball, 0.3)
         r *= 1 + 0.22 * beat
       } else if b.front {
