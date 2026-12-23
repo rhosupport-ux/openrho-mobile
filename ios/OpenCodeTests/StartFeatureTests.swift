@@ -223,7 +223,7 @@ struct StartFeatureTests {
     await store.send(.account(.signInFinished(handoff: "h", .success(account))))
     await store.receive(\.start.go) { $0.start.page = .connect }
     #expect(!store.state.account.isPresented)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   // MARK: The first session

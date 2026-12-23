@@ -68,9 +68,9 @@ struct StartView<SignIn: View, Computers: View>: View {
       } footer: {
         StartButton("Scan the code on my computer") { store.send(.asked(.scan)) }
         StartButton("I don’t have it yet: send me the link", isPrimary: false) { store.send(.go(.link)) }
-        HStack(spacing: 4) {
-          StartPlain("Type its address") { store.send(.asked(.enterAddress)) }
-          StartPlain("Later") { store.send(.lookAroundTapped) }
+        ViewThatFits(in: .horizontal) {
+          HStack(spacing: 4) { connectLater }.fixedSize()
+          VStack(spacing: 0) { connectLater }
         }
       }
     case .link:
@@ -93,6 +93,11 @@ struct StartView<SignIn: View, Computers: View>: View {
         StartPlain("Later") { store.send(.lookAroundTapped) }
       }
     }
+  }
+
+  @ViewBuilder private var connectLater: some View {
+    StartPlain("Type its address") { store.send(.asked(.enterAddress)) }
+    StartPlain("Later") { store.send(.lookAroundTapped) }
   }
 
   private func back() { store.send(.back) }
