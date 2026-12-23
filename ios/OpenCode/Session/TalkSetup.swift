@@ -3,8 +3,10 @@ import SwiftUI
 
 /// What a call from here still needs. The sheet says what to do now.
 nonisolated enum TalkNeed: String, Equatable, Identifiable, Sendable {
-  /// No voice key anywhere the call could run.
+  /// No voice key anywhere the call could run; an OpenAI key on this phone would start it.
   case key
+  /// The voice or the computer that was picked can't call yet, and a key on this phone wouldn't change that.
+  case voice
   /// The computer's OpenRho is older than voice calls.
   case update
 
@@ -28,6 +30,15 @@ extension SessionFeature.State {
       return readiness.state(of: server, provider: broker.provider)
     }
   }
+
+  /// What the sheet asks for when there is no key for the call: this phone's OpenAI key only when the
+  /// call would really run on it.
+  var missingTalkKey: TalkNeed {
+    switch voiceRoute(hasOpenAIKey: true) {
+    case .phoneKey(.gptLive), .phoneKey(.realtime): .key
+    default: .voice
+    }
+  }
 }
 
 extension SessionFeature {
@@ -42,7 +53,7 @@ extension SessionFeature {
       state.talkTrigger = trigger
       switch state.talkState {
       case .ready: return startTalk(&state)
-      case .noKey: return needTalk(.key, &state)
+      case .noKey: return needTalk(state.missingTalkKey, &state)
       case .needsUpdate: return needTalk(.update, &state)
       case .unknown, .offline: return checkTalk(&state)
       }
@@ -54,7 +65,7 @@ extension SessionFeature {
       // Written something meanwhile, or a call came up: the tap has passed.
       guard state.voice == nil, state.talkTrigger != .composer || !state.hasPromptContent else { return .none }
       switch state.talkState {
-      case .noKey: return needTalk(.key, &state)
+      case .noKey: return needTalk(state.missingTalkKey, &state)
       case .needsUpdate: return needTalk(.update, &state)
       // It can't say, or can't be reached: the call finds out, and its own
       // card explains a connection.
@@ -71,7 +82,8 @@ extension SessionFeature {
       guard state.continuesTalkSetup else { return .none }
       state.continuesTalkSetup = false
       // Settings is a sheet too: it waits until this one has gone.
-      return .send(.delegate(.openVoiceSettings(state.talkState == .needsUpdate ? .provider : .account)))
+      let addsKeyHere = state.talkState != .needsUpdate && state.missingTalkKey == .key
+      return .send(.delegate(.openVoiceSettings(addsKeyHere ? .account : .provider)))
 
     default:
       return .none
@@ -91,7 +103,7 @@ extension SessionFeature {
   }
 
   private func checkTalk(_ state: inout State) -> Effect<Action> {
-    guard let server = state.voiceBroker.broker.server else { return needTalk(.key, &state) }
+    guard let server = state.voiceBroker.broker.server else { return needTalk(state.missingTalkKey, &state) }
     @Dependency(\.serverVoice) var serverVoice
     state.isCheckingTalk = true
     let epoch = VoiceModelsCache.epoch(of: server.persistenceID)
@@ -123,6 +135,7 @@ struct TalkSetupView: View {
   private var whatToDo: String {
     switch need {
     case .update: "Update OpenRho on your computer, then come back and tap the wave again."
+    case .voice: "The voice you picked has no key yet. See what it needs, or pick another one, in Voice Settings."
     case .key:
       "A call needs your own key: OpenAI on this \(ThisDevice.name), or OpenAI or Google in OpenRho on your computer. You add it once."
     }
@@ -144,7 +157,7 @@ struct TalkSetupView: View {
         Text("Talk with Rho")
           .font(.title2.weight(.bold))
           .accessibilityAddTraits(.isHeader)
-        Text("Speak with this chat’s agent and hear it answer.")
+        Text(VoiceAIConsentSheet.liveAudio)
         Text(whatToDo)
           .foregroundStyle(.secondary)
       }
@@ -170,7 +183,7 @@ struct TalkSetupView: View {
       .padding(.horizontal, 24)
       .padding(.bottom, 8)
     }
-    .presentationDetents([.fraction(0.55), .large])
+    .presentationDetents([.fraction(0.62), .large])
     .screenName("Talk Setup")
   }
 }

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import UIKit
@@ -67,6 +69,12 @@ nonisolated struct OpenCodeClient: Sendable {
   /// pending steering messages in the next one (`resume=true`); queued ones
   /// stay parked. True when a run was going; false for the idle no-op.
   var interrupt: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Bool
+  /// Asks the running thought to end or to go lower; the turn goes on. False when nothing was running.
+  var askThinking: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ ask: OpenCodeThinkingAsk) async throws(OpenCodeClientError) -> Bool = { _, _, _ in false }
+  /// The first start's answers, into the computer's About you.
+  var tellAboutYou: @Sendable (_ server: OpenCodeServer, _ answers: StartAnswers) async throws(OpenCodeClientError) -> Void = { _, _ in }
+  /// Whether this server knows `askThinking`: an older one would only stop the turn.
+  var takesThinkingAsks: @Sendable (_ server: OpenCodeServer) async -> Bool = { _ in false }
   /// `id`, when given, names the session: creating it again returns the
   /// same one, so a retry after a lost response can't make a second.
   var createSession: @Sendable (_ server: OpenCodeServer, _ directory: String, _ id: String?) async throws(OpenCodeClientError) -> OpenCodeSession
@@ -216,6 +224,11 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     isSessionActive: requestIsSessionActive,
     runMessages: requestRunMessages,
     interrupt: requestInterrupt,
+    askThinking: requestAskThinking,
+    tellAboutYou: requestTellAboutYou,
+    takesThinkingAsks: { server in
+      await OpenCodeThinkingAsk.isTaken(by: OpenCodeReadCache.shared.serverVersion(server.persistenceID))
+    },
     createSession: requestCreateSession,
     deleteSession: requestDeleteSession,
     sessionFamily: requestSessionFamily,
@@ -288,6 +301,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     client.activeSessionParents = { _, _, _ in [:] }
     client.contextUsage = { _, _ in .inconclusive }
     client.moveToBackground = { _, _ in }
+    client.takesThinkingAsks = { _ in false }
     client.runningJobs = { _, _ in [] }
     client.cancelJob = { _, _ in }
     client.defaultDirectory = { _ in nil }

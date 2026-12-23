@@ -124,7 +124,7 @@ nonisolated struct VoiceReadiness: Equatable, Sendable {
     switch provider {
     case .geminiLive: .geminiLive
     case .rhobear: .rhobearOmni
-    case .openAI: .openAI(engine == .gptLive ? .gptLive : .realtime)
+    case .openAI: .openAI(engine.offered == .gptLive ? .gptLive : .realtime)
     }
   }
 
@@ -263,13 +263,14 @@ nonisolated struct VoicePick: Equatable, Sendable {
     return nil
   }
 
-  /// Automatic takes the first that can place the call: the connected
-  /// server, this iPhone's key, then the other saved servers. The connected
+  /// Automatic takes the first that can place the call: OpenAI on the
+  /// connected server, this iPhone's key, Google on the connected server,
+  /// then the other saved servers. The connected
   /// server counts until it's known it can't (its support check still
   /// decides); another server only once it's known ready. With none ready,
   /// the connected server, whose failure says why. A pick is never swapped;
   /// one no longer saved chooses automatically, and so does Automatic only
-  /// for OpenAI.
+  /// when Google wasn't the pick.
   static func resolve(
     choice: VoiceServerChoice, provider: ServerVoiceProvider,
     connected: OpenCodeServer?, saved: [OpenCodeServer], readiness: VoiceReadiness
@@ -299,9 +300,15 @@ nonisolated struct VoicePick: Equatable, Sendable {
     if readiness.hasPhoneKey {
       return VoicePick(place: .phone, provider: .openAI, isAutomatic: true)
     }
+    // Only a Google key there: its calls work as well.
+    if let connected, readiness.state(of: connected, provider: .geminiLive) == .ready {
+      return VoicePick(place: .server(connected), provider: .geminiLive, isAutomatic: true)
+    }
     let others = saved.filter { $0.persistenceID != connected?.persistenceID }
-    if let ready = others.first(where: { readiness.state(of: $0) == .ready }) {
-      return VoicePick(place: .server(ready), provider: .openAI, isAutomatic: true)
+    for provider in [ServerVoiceProvider.openAI, .geminiLive] {
+      if let ready = others.first(where: { readiness.state(of: $0, provider: provider) == .ready }) {
+        return VoicePick(place: .server(ready), provider: provider, isAutomatic: true)
+      }
     }
     if let connected {
       return VoicePick(place: .server(connected), provider: .openAI, isAutomatic: true)
@@ -328,6 +335,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
   case chooseProvider
   case updateOpenCode
   case openSettings
+  case tryAgain
 
   /// Where Update OpenCode sends the person.
   static let downloadURL = URL(string: "https://rhobear.ai/openrho")!
@@ -344,6 +352,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
     case .chooseProvider: "Choose Provider"
     case .updateOpenCode: "Update OpenRho"
     case .openSettings: "Open Settings"
+    case .tryAgain: "Try Again"
     }
   }
 }
@@ -360,6 +369,10 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
   static func diagnose(message: String, route: VoiceRoute, place: String?) -> Self {
     if VoiceCallUserMessage.isMicrophoneDenied(message: message) {
       return VoiceCallDiagnosis(sentence: message, fix: .openSettings, place: nil)
+    }
+    // The phone's own sound: the server had no part in it.
+    if [VoiceAudioError.formatUnavailable.errorDescription, VoiceCallUserMessage.audioStartFallback].contains(message) {
+      return VoiceCallDiagnosis(sentence: message, fix: .tryAgain, place: nil)
     }
     let server = place ?? "Your server"
     if message == ServerVoiceError.unsupportedServerNotice || route == .unavailable(.serverUnsupported) {

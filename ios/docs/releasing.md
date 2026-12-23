@@ -69,7 +69,7 @@ What the App Store build leaves out or changes:
 - **Tuning**: no Tuning Panel, gestures, `opencode://tune` pairing or tune socket
   (`TuningAccess.isAvailable` is false); every `Tunable` reads its baked value. Playgrounds
   are unreachable.
-- **Experiments**: Settings › Experimental is gone and every experiment reads off
+- **Experiments**: Settings › Experimental is gone and every experiment still on it reads off
   (`ExperimentalFeature.isActive`, `ExperimentalFeatures.liveValue`). The Background Call
   intent and its App Shortcut, the screen-request client tool (Share Screen with Agents),
   the in-app browser's routing and Call Memory's `recall_calls` delegator tool are compiled
@@ -80,7 +80,8 @@ What the App Store build leaves out or changes:
 - **No Grok in voice calls**: the consent sheet doesn't name xAI yet, so its model and key
   aren't offered. The person's own OpenAI key on the phone works as in every other build.
 - **Consent**: before a provider (OpenAI or Google) first hears a call, a sheet says so,
-  with Continue and Not Now (`VoiceAIConsentSheet`, stored per provider).
+  with Continue and Not Now (`VoiceAIConsentSheet`, stored per provider), also when Automatic
+  moves a starting call to the other one.
 - **Settings**: Developer becomes **About** (version, build, Privacy Policy, Support, the
   on-device recorder and Troubleshooting export); Server Details sits under the server card;
   a Privacy Policy row; no What's New.

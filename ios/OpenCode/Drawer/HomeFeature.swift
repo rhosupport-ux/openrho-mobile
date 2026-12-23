@@ -350,6 +350,8 @@ struct HomeFeature {
     /// Settings, pushed full screen over the drawer and the session; Back
     /// returns to whichever was showing.
     var isSettingsShown = false
+    /// Counts the asks for Settings at its servers.
+    var serversRequest = 0
     /// The Voice page Settings opens at, from a failed call's card.
     var settingsVoicePage: VoiceSettingsPage?
     @Presents var sessionDetail: SessionFeature.State?
@@ -732,7 +734,7 @@ struct HomeFeature {
     case lastKnownActivityExpired
     case retryConnectionTapped
     /// Grace timers and scene activation: see `HomeConnectionFeature.Action`.
-    case sceneBecameActive, reconnectingGraceElapsed, offlineGraceElapsed(pathDown: Bool)
+    case sceneBecameActive, reconnectingGraceElapsed, offlineGraceElapsed(pathDown: Bool), absenceLearned(ServerAbsence?)
     /// Server Flow: the note's Try Again or Pair Again.
     case serverSwitchNoteActionTapped
     /// The network path came back or moved to another interface.
@@ -768,6 +770,10 @@ struct HomeFeature {
     /// The drawer visually reached the other edge: its haptic.
     case sessionDrawerArrived(isOpen: Bool)
     case newSessionTapped
+    /// Look Around: a new session with this in its message box, for the person to send.
+    case newSessionAsked(String)
+    /// You, My computers: Settings at its servers.
+    case serversRequested
     /// The drawer's call button: a call on the session behind the drawer.
     case drawerCallTapped
     /// A computer paired for the first time: open the drawer on its sessions.
@@ -876,7 +882,7 @@ struct HomeFeature {
   nonisolated enum CancelID: Hashable {
     case events, refresh, activeAncestry, attention, prefetch, selectedTranscript, deletionError, voiceCallCommands, dictationCommands
     case snapshotRetry, lastKnownActivity
-    case networkPath, connectionGrace
+    case networkPath, connectionGrace, absence
     case inAppNotice
     case liveUpdatesAfterLeaving
     case sessionActivityWait

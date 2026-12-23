@@ -138,6 +138,7 @@ struct SessionView: View {
   @Shared(.raiseToTalk) private var raiseToTalk = false
   @Shared(.voiceEngine) private var voiceEngine = .gptLive
   @Shared(.developerMode) var developerMode = false
+  @Shared(.readsAnswersAloud) var readsAnswersAloud
   @State var autocompleteController = AutocompleteMotionController()
   @State var autocompleteBridge = ComposerAutocompleteTextBridge()
   @State var showsAttachmentCamera = false
@@ -502,6 +503,13 @@ struct SessionView: View {
       .onChange(of: callRows, initial: true) { _, rows in
         callRowsPanel.update(rows, reduceMotion: reducedMotion)
       }
+      }
+    }
+    .overlay {
+      if store.lacksModels {
+        OneThingLeft(isAsking: store.isLoadingModels) { store.send(.catalogChanged(.models)) }
+          .padding(.top, headerHeight)
+          .transition(.opacity)
       }
     }
     .onGeometryChange(for: CGFloat.self) { $0.size.height.rounded() } action: { room in

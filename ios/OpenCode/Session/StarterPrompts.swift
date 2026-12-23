@@ -1,3 +1,6 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
+import AppIntents
 import SwiftUI
 
 nonisolated enum StarterPromptTunables {
@@ -6,22 +9,12 @@ nonisolated enum StarterPromptTunables {
 }
 
 extension SessionFeature.State {
-  /// The first computer's ready session (t485): questions any project can
-  /// answer from its files alone, so the first send shows the agent reading
-  /// and replying.
-  static let firstSessionStarters = [
-    "What does this project do?",
-    "Give me a quick tour of the code",
-    "What changed here recently?",
-  ]
-
-  /// The first computer's ready session when no project folder exists yet
-  /// (a brand-new home-folder or 0-project server with no sessions).
-  static let firstHomeSessionStarters = [
-    "Help me get set up with OpenRho",
-    "What can you help me with?",
-    "Help me organize a list or plan",
-  ]
+  /// The first computer's ready session: one safe first job that shows the
+  /// agent reading and answering, then what was ticked under "Give it hands".
+  static func firstSessionStarters(hands: [String] = []) -> [String] {
+    ["Look through my Downloads and tell me what can go. Change nothing yet."]
+      + hands.prefix(3).map { "Help me set up \($0) in OpenRho." }
+  }
 
   /// Once there's something to send, the starter prompts retire for good:
   /// erasing it doesn't bring them back.
@@ -37,10 +30,11 @@ struct StarterPromptList: View {
   var onPick: (String) -> Void
   @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 22
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+  @State private var showsSiriTip = true
 
   var body: some View {
     VStack(alignment: .leading, spacing: StarterPromptTunables.headerGap.value) {
-      Text("Try Asking")
+      Text("What shall we do first?")
         .font(.footnote.weight(.semibold))
         .foregroundStyle(.secondary)
         .padding(.leading, 17)
@@ -58,7 +52,7 @@ struct StarterPromptList: View {
               .font(.body)
               .foregroundStyle(.primary)
               .multilineTextAlignment(.leading)
-              .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
+              .lineLimit(dynamicTypeSize.isAccessibilitySize ? 5 : 3)
               .fixedSize(horizontal: false, vertical: true)
               .modifier(StarterTextReveal(line: index + 1))
             Spacer(minLength: 0)
@@ -74,9 +68,43 @@ struct StarterPromptList: View {
         .accessibilityHint("Types it into the message")
         .accessibilityIdentifier("starter-prompt")
       }
+      // Apple's own tip: “Call OpenRho”, with Siri at your side. It shows the intent's first phrase.
+      SiriTipView(intent: StartVoiceCallIntent(), isVisible: $showsSiriTip)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .accessibilityIdentifier("starter-siri-tip")
     }
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("starter-prompts")
+  }
+}
+
+/// Instead of the first session, until the computer has something to think with. It leaves by itself once it does.
+struct OneThingLeft: View {
+  let isAsking: Bool
+  let onStart: () -> Void
+
+  var body: some View {
+    VStack(spacing: 0) {
+      GeometryReader { room in
+        ScrollView {
+          VStack(spacing: 8) {
+            StartTitle("One thing left, on your computer")
+            StartLead("OpenRho there asks what it should think with. Pick one, and you can talk to it from here.")
+              .frame(maxWidth: 290)
+          }
+          .frame(maxWidth: .infinity, minHeight: room.size.height)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+      }
+      StartButton("Done, start", action: onStart)
+        .disabled(isAsking)
+        .frame(maxWidth: 480)
+        .padding(.vertical, 20)
+    }
+    .padding(.horizontal, 20)
+    .background(ThemePalette.canvas)
+    .accessibilityIdentifier("one-thing-left")
   }
 }
 

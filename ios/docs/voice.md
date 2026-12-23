@@ -41,24 +41,31 @@ WebRTC warm-ups within `rtcWarmGap` (5 s) of the last are skipped.
 The App Store build (`APP_STORE`, docs/releasing.md#app-store-build) keeps the person's own
 OpenAI key on the phone like every other build, and calls OpenAI straight with it. It doesn't
 offer Grok, whose saved pick runs as GPT-Live. Before a provider first hears a call it asks once (`VoiceAIConsent`, `VoiceAIConsentSheet` over the
-session: Continue starts the call, Not Now or a swipe ends it with `.cancel`).
+session: Continue starts the call, Not Now or a swipe ends it with `.cancel`). Automatic can move a
+starting call to another provider, so the check runs again right before the call connects.
 `AppStoreBuildTests` covers it.
 
-- Settings › Voice (`VoiceSettingsView`, `VoiceSettingsFeature`) orders sections below the
-  dot-scope preview and **Voice** toggle as: for GPT-Live and Realtime, the **Voice
-  Provider** row ([below](#voice-provider-server-voice-and-gemini-live-oc-440)), then
-  **Model** (`VoiceEngine`: **GPT-Live** by default via `LiveCallCoordinator`,
-  **Realtime**, or **Grok Voice** via `VoiceCallCoordinator`, grouped by
-  `VoiceProvider`); for Grok, **Model** and its **xAI Key** row (showing `Verified`,
-  `Saved`, or `Missing` and expanding inline to edit). Then **Voice**
-  (`CallVoicePicker`). These stand under **Talk** (a wave) whether or not Voice is on.
-  Then (`VoicePageSections.swift`) **Read Aloud** (a speaker): the device voice Listen reads
-  replies with (`ListenVoice`, `@Shared(.listenVoice)`; a tap picks it and plays a sample);
-  **Dictate** (a microphone): Apple's on-device model, the only one; **API Keys** (a key):
-  OpenAI's, kept on the phone, and Google's, which says whether the computer has it. Then
-  **Raise to Talk**, **Call Sounds** and **Call History**. The phone's OpenAI key is edited on
-  **Your OpenAI Account**, opened from API Keys and from Voice Provider; there the key is
-  always OpenAI's (`keyEngine`), whatever model calls use.
+- Settings › Voice (`VoicePage.swift`, `VoicePageSections.swift`, `VoiceSettingsFeature`) starts with
+  four signs in the order a talk goes, each with what it uses now; a tap shows its choices:
+  **Hears you** (the message box's microphone, Apple's on-device model; in a live talk the model
+  listens itself), **Thinks** (the **Voice Provider** row,
+  [below](#voice-provider-server-voice-and-gemini-live-oc-440), and the engines: **GPT-Live** by
+  default via `LiveCallCoordinator`, **Realtime**, or **Grok Voice** via `VoiceCallCoordinator`),
+  **Speaks** (the live talk's voice, `CallVoicePicker`; the device voice Listen reads replies with,
+  `ListenVoice`, `@Shared(.listenVoice)`; the reading speed; and **Read Answers Aloud**, `@Shared(.readsAnswersAloud)`, off, also in the session's menu: the
+  answer of a run seen in front is read once it is whole, never in a call, and ends with the next question) and **Takes turns**
+  (`VoiceTurns`, `@Shared(.voiceTurns)`). Turn taking is a Realtime setting: **Smart** is
+  `semantic_vad`, **Simple** is `server_vad` with the pause and the loudness from the sliders. The
+  other models decide it themselves, and the page says so.
+  While a reply is read its row is a play bar (`ReplyPlayBar.swift`): back 15 s, pause, on 15 s,
+  the speed (`@Shared(.listenSpeed)`: 1, 1.25, 1.5 or 2) and how far it is. A device's voice has
+  no clock, so `ListenPlace` counts letters at the pace heard so far; a jump lands on the start
+  of a word, and a new speed reads on from the word it stopped at.
+  Below them, **Paste a key**: one field; `VoiceKeyOwner` tells whose key it is by how it starts
+  and calls move to that maker's model. A Google key is refused, since Google's lives on the
+  computer; the Google row says whether it is there. While a server takes calls the row opens
+  **Your OpenAI Account** instead; there the key is always OpenAI's (`keyEngine`), whatever model
+  calls use. Then **Calls**: Enable Voice, Raise to Talk, Call Sounds and Call History.
 - Each engine's provider has its own key in the keychain: OpenAI for GPT-Live and
   Realtime, xAI for Grok Voice (`VoiceEngine.provider`). The key row, the preflight,
   and whether the call button shows follow the selected engine.
@@ -137,10 +144,18 @@ session: Continue starts the call, Not Now or a swipe ends it with `.cancel`).
   is idempotent, checks the end route's HTTP status, and makes one bounded retry in
   cancellation-independent cleanup. A 404 means the grant or route is already absent;
   transport and other HTTP failures are logged without tokens or gateway addresses.
-- Listen uses batch synthesis: it renders the complete reply to PCM, writes one WAV,
-  caches it, then plays that file. It does not stream synthesized audio. Each start
-  owns a UUID and a retained task; cancellation of synthesis and playback is scoped
-  to that UUID so a delayed stop cannot interrupt a newer reply.
+- Listen speaks a reply sentence by sentence straight to the speaker (`SystemReading`),
+  so the first sound waits for one sentence, whatever the length. It holds the audio
+  session through `AudioSessionOwner` in the playback category: it sounds with the ring
+  switch on silent, and a call or dictation that starts ends it. A phone call or Siri pauses
+  it, and it goes on afterwards. Each reading has its own synthesizer.
+- Silence is never left without a word: after 1.5 s the reply's row says the voice is
+  getting ready, after 10 s the reading stops, says there was no sound, and the next tap
+  uses another voice (`ListenController`). The same watch runs between sentences. A volume
+  at zero is said too. Every reading leaves its sentence count, length, time to the first
+  sound and end in the log, never its words.
+- `ListenText` says a web address as its site, a path as its file name and a table row as
+  its cells.
 
 ## Living Orb (OC-489)
 
@@ -256,36 +271,25 @@ carried up above the card's top still grows smoothly instead of jumping.
   The sheet's foot runs 48 pt past the screen's bottom edge (`foot`), so no glass rim or
   shadow lines the screen's foot; its content lays out in the part on screen
   (`visible`). The sheet's backing stops at 0.55 so it stays glass, not an opaque
-  sheet. The resting orb's face is placed with a bloom the size of the glass, so its
-  dots run to the glass's edge and the glass clips them.
+  sheet. The resting orb's face is placed with a bloom the size of the glass, so it
+  fills the glass.
 
-**The orb is OpenRho's own (Rho).** The call's orb is a glass sphere on the midnight
-ground with a waveform ring both voices draw — the agent's arc over the top in the house
-violet, yours below in ice — and a signal layer for the call's phase: a winding arc while
-connecting, a sweep (a scan band reading, sparks on shells and edits) while thinking, a
-slow double beat while a request waits, dim when the call ends. It's the only style, and a
-saved `living-orb-style` or `living-orb-presets.json` from the retired styles is still
-removed once at launch (`removeRetiredOrbStyles`). The resting orb, the card's and
-sheet's bigger field and the full call all draw it.
+**The orb is our own (Rho).** The call's orb is `RhoOrbAtWork` (`Core/RhoOrb/`), the
+dotted ball with three small balls around it that the desktop, the web and the Working line
+show too. It is copied unchanged from rhobear-design `parts/orb-at-work` (tag
+orb-at-work-v1); change it there, never here. The resting orb, the card, the sheet and the
+full call all draw it. A saved `living-orb-style` or `living-orb-presets.json` from the
+retired styles is still removed once at launch (`removeRetiredOrbStyles`).
 
-- Sim: `RhoOrbSim` (`RhoOrbSim.swift`) is a plain Swift object the renderer steps at
-  display rate (`AnimationTimeScale` seconds): voice followers with fast rise and slow
-  settle, a 64-step trace per voice, per-phase weights and the body-tint easing. It hands
-  the GPU one `RhoOrbUniforms` per frame (every field a `float4`, mirrored in
-  `RhoOrb.metal`) plus the newest 64 trace steps.
-- GPU: `rhoOrbFragment` shades the sphere (tint, key light, fresnel rim), the ring and
-  the phase's signal in one pass, through `DotScopeMetalShared`. No compute pass, no
-  per-pixel CPU work and no per-frame actions.
-- States (`RhoOrbConfig.rhoPhase`): connecting → Connecting, an open call →
-  Listening, the agent speaking → Speaking (with you talking, Both Speaking unless
-  muted), working → Thinking, a pending request → Confirming, ended → Sleeping. The tool
-  the agent runs (`sessionDelegator.runningTools.last`) picks Thinking's accent: reading
-  and searching scan, editing and shells spark, the rest reason.
-- Size: `call.rhoOrb.size` (87 pt). Everything else defaults to the house look:
-  `call.rhoOrb.*` (disc size, rest scale, ring width, waveform reach, glow, brightness,
-  voice response), under Tuning only.
-- Reduce Motion holds a still pose per phase; the levels still read on the ring. The
-  glass looks the same in light and dark.
+- States (`RhoOrbConfig.rhoPhase`, then `work`): connecting → Thinking, an open call →
+  Listening, the agent speaking → Speaking, you speaking over it → Interrupted for 0.9 s and
+  then Listening, working → Thinking, Searching or Using a Tool by the tool the agent runs
+  (`sessionDelegator.runningTools.last`), a pending request → Waiting. Muted strikes it
+  through. It rests when the call ends, is hidden or the app is away.
+- It asks for the loudness of the voice that speaks once per picture (`VoiceAudioLevels`), so
+  no per-frame action or view update.
+- Size: `call.rhoOrb.size` (87 pt), under Tuning only.
+- Reduce Motion holds one still picture per state.
 
 **Lift and Spin Up (D-144).** The drawer's Call button is where the orb starts, a
 composer-control-sized circle on its glyph (`breakoutFrom`), however the call was started
@@ -875,7 +879,7 @@ and Automatic falls back to the phone's key.
 - **Settings › Voice › Voice Provider** (t381, `VoiceProviderPage.swift`) is one row, **Voice Provider · <provider> on <place> · <state>** (“OpenAI on My Mac · Ready”), above Model and hidden for Grok, which keeps its xAI key row. It opens the provider's page: its tile, name, place and state; **Choose Automatically**; **Other Providers** (each ready one with **Use**, then **Your OpenAI Account** with **Set Up** until this iPhone has a key, then “N Not Available” with each server's state). The phone's key appears only on **Your OpenAI Account** (`VoiceKeyEditor`), which adds **Use for Calls**; while the phone takes calls, the provider page links to it as **API Key**. The Model row drops the vendor name the provider already shows.
 - The choice is `VoiceServerChoice`, stored in `voice-server`: **Automatic** (`""`, the default, so older stored values read as Automatic), a server picked by its address-free `server_id` (`VoiceDelegatorWorkspace.serverID`), or This iPhone (`phone`). Picking the connected server stores that server's own ID, so the pick stays with it after switching servers; a `connected` pin from an earlier build becomes the connected server's ID the first time it's read (`pinningConnected`). Picking the connected server's OpenAI or Gemini Live provider is a pick too.
 - **States** (`VoiceProviderState`), read only from what servers already report: **Ready** (the models list has an `available` model for the call), **No key** (listed, none available), **Update OpenCode** (no `POST /api/experimental/voice/session`, or no models list: a 404), **Offline** (the models request got no answer). A server that brokers calls but returns an empty list can't say: no state shows, and it isn't listed under Not Available. This iPhone is Ready with a key, else No key. Settings asks the connected server each time Voice opens, and the other saved servers each time the Voice Provider page opens (`checkVoiceServers`, `providerPageAppeared`), so a sleeping server isn't asked unless the page that lists it is open; Home asks the connected server whenever it checks support while Automatic (`HomeSettingsFeature.checkServerVoiceSupport`). Answers live in memory (`voiceModelsByServer`, `VoiceModelsCache`). A reconnect forgets the connected server's answer, whatever it was (it may have been set up or updated since), and an answer asked before the reconnect is dropped when it lands (`voiceModelsEpochs`).
-- **Automatic** (`VoicePick.resolve`) takes the first that can place the call: the connected server while it's ready or not known otherwise, then this iPhone's key, then another saved server that's ready (known once the Voice Provider page has asked it), else the connected server (whose failure says why). A call that finds its automatic server too old as it starts moves on (`moveOn`): the next ready server, else the phone's key. A pick never moves; a pick no longer saved reads as Automatic. `VoiceProviderTests`, `VoiceServerPickerTests`.
+- **Automatic** (`VoicePick.resolve`) takes the first that can place the call: the connected server while it's ready or not known otherwise, then this iPhone's key, then Google on the connected server when that's the only key there, then another saved server that's ready (known once the Voice Provider page has asked it), else the connected server (whose failure says why). A call that finds its automatic server too old as it starts moves on (`moveOn`): the next ready server, else the phone's key. A pick never moves; a pick no longer saved reads as Automatic. `VoiceProviderTests`, `VoiceServerPickerTests`.
 - **Asking before a call** (`VoiceFeature.startCall`, `callModelsLoaded`): a call whose broker hasn't said what it holds yet (no models answer since launch or its last reconnect, or the last ask got no answer) asks `GET /api/experimental/voice/models` once first, alongside the support probe, with a 5 s request timeout (`ServerVoiceModels.timeout`, one try, no retries), and records the answer like Settings does. It never reads “not known yet” as “no key”: listed with the call's model available, the call starts (its tile now says who runs it, OpenAI or OpenCode); listed without it, Automatic moves on as above and a pick fails with “<server> doesn’t have a key for voice calls.” (`ServerVoiceError.missingKeyNotice`) without a session. Only that counts as no key. A 404 or an empty list (a server that predates the list) and no answer (past the timeout, another status, a body it can't read) can't say, so the call tries the session as it did before calls asked, and the session's own failure, if any, says why (Dan, v0.523.1: calls stopped where the models list didn't answer). A call whose broker's answer is already known asks nothing. Jay, v0.520.0: a call right after launch said AirMini had no key, then worked after a reopen. `VoiceColdStartTests`.
 - Since Server Voice shipped for everyone, someone with an OpenAI key on the phone and a server with its own key calls through the server by default (Automatic tries the connected server first) unless they pick **Your OpenAI Account** › **Use for Calls** (This iPhone). Before, with the experiment off, that phone always used its own key. Automatic's order was kept on purpose (Adam, 2026-11-07).
 - **Calls:** nothing sits above the call bar while a call connects (Kit, 2026-11-12 and 2026-11-26: the “Connecting via <place>…” capsule is gone for good); the orb's motion shows it, and the bar's accessibility value reads “Connecting…”. `callPlace` still names the server for the failure card. A failed call shows **Couldn’t Start Call**, the provider's tile, one sentence and one fix (`VoiceCallDiagnosis`): **Set Up on iPhone** (Your OpenAI Account), **Choose Provider** (the provider page) or **Update OpenCode** (opencode.ai/download). A server's failure never offers the phone's key. Grok calls, which only run on the phone's xAI key, keep the plain card: **Couldn’t Connect Voice** with the error as it came, **Check API Key** (Settings › Voice, where the xAI key row is) and **Try Again**.

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 
 /// Server Flow (OC-582): what the drawer and a
@@ -10,8 +12,9 @@ import SwiftUI
 /// composer that retries (D-139).
 nonisolated enum ServerFlowTunables {
   static let timeout = Tunable<Double>("serverFlow.timeout", "Switch back after (s)", default: 8, in: 3...20, step: 0.5)
-  /// Offline after this long with two failed attempts.
-  static let offlineGrace = Tunable<Double>("serverFlow.offlineGrace", "Offline after (s)", default: 12, in: 3...60, step: 1)
+  /// Reconnecting never lasts longer than this: then the pill says the server
+  /// is away. The app keeps trying behind it.
+  static let offlineGrace = Tunable<Double>("serverFlow.offlineGrace", "Offline after (s)", default: 5, in: 3...60, step: 1)
   /// Offline sooner when the phone has no network at all.
   static let unsatisfiedOfflineGrace = Tunable<Double>("serverFlow.unsatisfiedOfflineGrace", "Offline without network after (s)", default: 4, in: 1...20, step: 0.5)
   /// How far each ghost row trails the one above (`ServerSwapMotion`); the
@@ -31,6 +34,46 @@ nonisolated enum ServerFlowTunables {
     store.register(chainLag)
     store.register(titleTravel, listTravel, blur)
     store.register(grace)
+  }
+}
+
+/// Why the server in use can't be reached, once that's known: the phone has no
+/// network, or the relay says what became of a signed-in computer.
+nonisolated struct ServerAbsence: Equatable, Sendable {
+  nonisolated enum Reason: Equatable, Sendable {
+    /// OpenRho was quit there.
+    case closed
+    /// Phone access was turned off there.
+    case switchedOff
+    /// It left without a word: off, asleep, or without internet.
+    case lost
+    /// Not connected to the relay, and nobody knows why (an older OpenRho).
+    case notConnected
+    case noInternet
+  }
+
+  var reason: Reason
+  var lastSeen: Date?
+
+  func title(_ serverName: String) -> String {
+    switch reason {
+    case .closed: "OpenRho is closed on \(serverName)"
+    case .switchedOff: "Phone access is off on \(serverName)"
+    case .lost: "\(serverName) is off or has no internet"
+    case .notConnected: "\(serverName) isn’t connected"
+    case .noInternet: "You have no internet"
+    }
+  }
+
+  func detail(now: Date) -> String {
+    if reason == .noInternet { return "Your chats are still here to read" }
+    guard let lastSeen else { return reason == .notConnected ? "OpenRho may be closed there" : "Your chats are still here to read" }
+    // A clock ahead of the cloud's must not read "in 3 seconds".
+    if now.timeIntervalSince(lastSeen) < 60 { return "Last seen just now" }
+    let formatter = RelativeDateTimeFormatter()
+    formatter.locale = Locale(identifier: "en_US")
+    formatter.dateTimeStyle = .named
+    return "Last seen \(formatter.localizedString(for: lastSeen, relativeTo: now))"
   }
 }
 
@@ -75,8 +118,11 @@ nonisolated struct ServerSwitchNote: Equatable, Sendable {
     }
   }
 
-  /// A rejected sign-in can't be fixed by trying again: pair it again.
-  var action: String { reason == .signInFailed ? "Pair Again" : "Try Again" }
+  /// A rejected sign-in can't be fixed by trying again: sign in or pair again.
+  var action: String {
+    guard reason == .signInFailed else { return "Try Again" }
+    return RhobearAccountClient.isSignedIn(server) ? "Sign In" : "Pair Again"
+  }
 
   var reachability: ServerReachability { reason == .signInFailed ? .signInFailed : .unreachable }
 }
@@ -133,12 +179,17 @@ nonisolated enum ServerMenuStatus: Equatable, Sendable {
 nonisolated struct ServerConnectionNotice: Equatable, Sendable {
   nonisolated enum Kind: Equatable, Sendable {
     case reconnecting, failed, signInFailed
+    /// Known to be out of reach; the app reconnects by itself when it's back.
+    case away(ServerAbsence)
   }
 
   var kind: Kind
   var serverName: String
   /// Why it failed, when the error says more than the title.
   var detail: String?
+  /// Reached with the RHOBEAR account, not a password: a refused sign-in is
+  /// signed in again, never paired.
+  var isAccountServer = false
 
   init(kind: Kind, serverName: String, detail: String? = nil) {
     self.kind = kind
@@ -154,15 +205,23 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
     credentialsRejected: Bool,
     errorMessage: String?,
     server: OpenCodeServer,
-    isSwitching: Bool
+    isSwitching: Bool,
+    absence: ServerAbsence? = nil,
+    now: Date = .now
   ) {
     guard !isSwitching else { return nil }
     serverName = server.friendlyName
+    isAccountServer = RhobearAccountClient.isSignedIn(server)
     switch status {
     case .connected: return nil
     case .reconnecting:
       kind = .reconnecting
     case .disconnected:
+      if !credentialsRejected, let absence {
+        kind = .away(absence)
+        detail = absence.detail(now: now)
+        return
+      }
       kind = credentialsRejected ? .signInFailed : .failed
       if !credentialsRejected, let detailMessage = Self.sanitizedDetail(errorMessage) {
         detail = detailMessage
@@ -187,24 +246,27 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
     case .reconnecting: "Reconnecting to \(serverName)…"
     case .failed: "Couldn’t connect to \(serverName)"
     case .signInFailed: "Couldn’t sign in to \(serverName)"
+    case let .away(absence): absence.title(serverName)
     }
   }
 
   nonisolated enum Action: Equatable, Sendable {
-    case retry, pairAgain, editServer
+    case retry, pairAgain, signIn, editServer
   }
 
-  /// The pill's tap: retry, or pair again for a sign-in the server refused.
+  /// The pill's tap: retry, or for a sign-in the server refused, sign in or
+  /// pair again.
   var primary: Action {
-    kind == .signInFailed ? .pairAgain : .retry
+    guard kind == .signInFailed else { return .retry }
+    return isAccountServer ? .signIn : .pairAgain
   }
 
   /// The word at the pill's end, naming its tap.
   var action: String? {
     switch kind {
     case .reconnecting: nil
-    case .failed: "Try Again"
-    case .signInFailed: "Pair Again"
+    case .failed, .away: "Try Again"
+    case .signInFailed: isAccountServer ? "Sign In" : "Pair Again"
     }
   }
 
@@ -212,6 +274,7 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
     switch kind {
     case .reconnecting: "arrow.triangle.2.circlepath"
     case .failed: "exclamationmark.circle.fill"
+    case let .away(absence): absence.reason == .noInternet ? "wifi.slash" : "desktopcomputer"
     case .signInFailed: "key.fill"
     }
   }

@@ -622,6 +622,8 @@ struct VoiceFeature {
     case callBrokerMoved(OpenCodeServer?, VoiceCallPlace?)
     /// A failed call's card: its fix button.
     case failureFixTapped(VoiceCallFix)
+    /// Automatic moved a starting call to a provider that still needs the sheet.
+    case aiConsentNeeded(ServerVoiceProvider)
     case aiConsentAnswered(Bool)
     case delegate(Delegate)
 
@@ -705,6 +707,10 @@ struct VoiceFeature {
       case .start:
         return startCall(&state)
 
+      case let .aiConsentNeeded(provider):
+        state.pendingAIConsent = provider
+        return .none
+
       case let .aiConsentAnswered(agreed):
         return answerAIConsent(agreed, &state)
 
@@ -725,6 +731,8 @@ struct VoiceFeature {
           return .send(.delegate(.openVoiceSettings(.provider)))
         case .updateOpenCode:
           return .run { _ in await openURL(VoiceCallFix.downloadURL) }
+        case .tryAgain:
+          return .send(.tryAgainTapped)
         case .openSettings:
           return .run { _ in
             guard let url = await MainActor.run(body: { URL(string: UIApplication.openSettingsURLString) }) else { return }

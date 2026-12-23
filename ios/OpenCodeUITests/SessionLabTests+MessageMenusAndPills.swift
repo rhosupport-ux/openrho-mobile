@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 import UIKit
@@ -590,7 +592,7 @@ extension SessionLabTests {
   }
 
   var workingLine: XCUIElement {
-    app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch
+    app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch
   }
 
   private func assertWorkingClearsPills(_ context: String, file: StaticString = #filePath, line: UInt = #line) {

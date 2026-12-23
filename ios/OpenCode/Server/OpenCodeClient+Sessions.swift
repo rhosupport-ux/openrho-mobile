@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Dependencies
 import Foundation
 
@@ -78,6 +80,22 @@ nonisolated extension OpenCodeClient {
     let payload: Payload = try await request(
       path: "/api/session/\(sessionID)/interrupt",
       query: [URLQueryItem(name: "resume", value: "true")],
+      method: "POST",
+      server: server
+    )
+    return payload.interrupted
+  }
+
+  @concurrent
+  static func requestAskThinking(
+    _ server: OpenCodeServer,
+    sessionID: String,
+    ask: OpenCodeThinkingAsk
+  ) async throws(OpenCodeClientError) -> Bool {
+    struct Payload: Decodable, Sendable { var interrupted: Bool }
+    let payload: Payload = try await request(
+      path: "/api/session/\(sessionID)/interrupt",
+      query: [URLQueryItem(name: "think", value: ask.rawValue)],
       method: "POST",
       server: server
     )

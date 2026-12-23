@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -69,7 +71,7 @@ extension HomeFeature {
       state.unsettleNotices()
       return .merge(returned, refreshSnapshot(&state))
 
-    case .reconnectingGraceElapsed, .offlineGraceElapsed:
+    case .reconnectingGraceElapsed, .offlineGraceElapsed, .absenceLearned:
       return .none
 
     case let .defaultDirectoryLoaded(directory):
@@ -114,7 +116,9 @@ extension HomeFeature {
     eventStreamFocus.publish(sceneWindow.id, state.streamFocusSessionIDs)
     let voiceLiveActivity = voiceLiveActivity
     let dictationLiveActivity = dictationLiveActivity
+    @Shared(.rhobearAccount) var account
     return .merge(
+      account == nil ? .none : .send(.settings(.thinkingSyncRequested)),
       state.isConnected
         ? .merge(refreshAttention(state), resolveActiveAncestry(state))
         : refreshSnapshot(&state),
@@ -345,6 +349,7 @@ extension HomeFeature {
         .cancel(id: CancelID.snapshotRetry),
         .cancel(id: CancelID.lastKnownActivity),
         .cancel(id: CancelID.connectionGrace),
+        .cancel(id: CancelID.absence),
         unattributed ? refreshSnapshot(&state) : .none
       )
       // The open screen hears the server is back, a draft too: a draft that

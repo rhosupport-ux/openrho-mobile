@@ -10,6 +10,8 @@ import SwiftUI
 /// `AppFeature.State.resonanceScreen` and sends `ResonanceFeature` actions.
 struct ResonanceView: View {
   @Bindable var store: StoreOf<AppFeature>
+  /// The first start's pages or the tabs lie over it: the field rests.
+  var isCovered = false
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.colorScheme) private var colorScheme
   @Environment(\.colorSchemeContrast) private var colorSchemeContrast
@@ -37,10 +39,17 @@ struct ResonanceView: View {
         ? palette.overCamera(increasedContrast: colorSchemeContrast == .increased)
         : palette
       // The first page scrolls under the mark where its words and ways in don't fit.
-      let flowsOnboarding = ResonanceOnboardingPage.flows(height: geometry.size.height, dynamicTypeSize: dynamicTypeSize)
+      let flowsOnboarding = ResonanceOpeningPage.flows(height: geometry.size.height, dynamicTypeSize: dynamicTypeSize)
       let measuredTextTop = screen.fieldPage == .onboarding
-        ? titleTop ?? geometry.bottomAnchored(ResonanceOnboardingPage.titleTop) : nil
+        ? titleTop ?? geometry.bottomAnchored(ResonanceOpeningPage.titleTop) : nil
       let pageID = pageKind(screen.page)
+      let scene = ResonanceFieldScene.make(
+        screen,
+        geometry: geometry,
+        measuredTextTop: measuredTextTop,
+        isAccessibilitySize: dynamicTypeSize.isAccessibilitySize || (screen.fieldPage == .onboarding && flowsOnboarding),
+        highContrast: colorSchemeContrast == .increased
+      )
 
       ZStack {
         palette.canvas
@@ -56,16 +65,10 @@ struct ResonanceView: View {
           )
         }
 
-        ResonanceFieldView(
-          scene: ResonanceFieldScene.make(
-            screen,
-            geometry: geometry,
-            measuredTextTop: measuredTextTop,
-            isAccessibilitySize: dynamicTypeSize.isAccessibilitySize || (screen.fieldPage == .onboarding && flowsOnboarding),
-            highContrast: colorSchemeContrast == .increased
-          ),
-          input: fieldInput
-        )
+        ZStack {
+          ResonanceFieldView(scene: scene, input: fieldInput, isCovered: isCovered)
+          ResonanceOrb(page: screen.page, scene: scene, palette: palette, isCovered: isCovered)
+        }
         // The deep link alert puts the field out of focus with the page (the design's `.fx` blur).
         .blur(radius: pageBlur(for: screen))
         .animation(ResonanceTunables.glide.animation(reduceMotion: reduceMotion), value: pageBlur(for: screen))
@@ -164,19 +167,16 @@ struct ResonanceView: View {
   ) -> some View {
     switch screen.page {
     case .onboarding:
-      ResonanceOnboardingPage(
-        mode: screen.mode,
+      ResonanceOpeningPage(
         geometry: geometry,
         palette: palette,
-        flows: ResonanceOnboardingPage.flows(height: geometry.size.height, dynamicTypeSize: dynamicTypeSize),
-        isSignedIn: store.account.account != nil,
+        flows: ResonanceOpeningPage.flows(height: geometry.size.height, dynamicTypeSize: dynamicTypeSize),
         measuredTitleTop: $titleTop,
-        onMode: { store.send(.resonance(.modeTapped($0))) },
-        onScan: { store.send(.resonance(.scanTapped)) },
-        onAccount: { store.send(.account(.opened)) },
-        onAddManually: { store.send(.resonance(.addManuallyTapped)) },
-        onCopyCommand: { store.send(.copyTextTapped("rho pair")) }
+        onShow: { store.send(.start(.go(.show))) },
+        onSkip: { store.send(.start(.go(.choose))) }
       )
+      // Straight from the pages over it to the scanner: its words don’t flash by.
+      .opacity(isCovered ? 0 : 1)
     case .scan:
       ResonanceScanPage(
         screen: screen,
@@ -271,54 +271,73 @@ struct ResonanceView: View {
   }
 }
 
-/// “Pair with your computer” (`.ob`): what OpenRho is, the Desktop or CLI
-/// steps, then the ways in, typing an address last, over the field. Its column
-/// hangs from the actions, so larger Dynamic Type raises the title, which the
-/// field then clears.
-private struct ResonanceOnboardingPage: View {
-  let mode: ResonanceFeature.Mode
+/// Our orb at the field's source: at rest it thinks, pairing it searches, and
+/// it ends in a check or a no.
+private struct ResonanceOrb: View {
+  let page: ResonanceScreen.Page
+  let scene: ResonanceFieldScene
+  let palette: ResonancePalette
+  let isCovered: Bool
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  /// The orb's radius takes this much of its square; the rest is room for its balls.
+  private static let side = ResonanceGeometry.orbRadius / 0.315
+
+  var body: some View {
+    RhoOrbAtWork(
+      state, size: Self.side, word: "", showsWord: false, ink: palette.fg, ball: palette.ctaBackground,
+      isHidden: isCovered || scene.isLive
+    )
+    // With Reduce Motion the component sets its word beside it; there is none here.
+    .frame(width: Self.side, height: Self.side, alignment: .leading)
+    .scaleEffect(scene.orb / ResonanceGeometry.orbRadius)
+    .opacity(scene.isLive ? 0 : 1)
+    .position(scene.mark)
+    .animation(ResonanceTunables.glide.animation(reduceMotion: reduceMotion), value: scene)
+    .allowsHitTesting(false)
+    .accessibilityHidden(true)
+  }
+
+  private var state: RhoOrbState {
+    switch page {
+    case .onboarding, .scan: .thinking
+    case .pairing: .searching
+    case .connected: .done
+    case .failure: .failed
+    }
+  }
+}
+
+/// The opening: what OpenRho is, and the way on, over the field. Nobody lands
+/// in pairing; `StartView` leads from here. Its words hang from the actions, so
+/// larger Dynamic Type raises the title, which the field then clears.
+private struct ResonanceOpeningPage: View {
   let geometry: ResonanceGeometry
   let palette: ResonancePalette
   /// `flows(height:dynamicTypeSize:)` for this screen.
   let flows: Bool
-  let isSignedIn: Bool
   @Binding var measuredTitleTop: CGFloat?
-  let onMode: (ResonanceFeature.Mode) -> Void
-  let onScan: () -> Void
-  let onAccount: () -> Void
-  let onAddManually: () -> Void
-  let onCopyCommand: () -> Void
+  let onShow: () -> Void
+  let onSkip: () -> Void
 
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
-
-  /// The steps end 250 pt above the screen's bottom: the actions' 28 pt
-  /// inset, their 200 pt (Scan Code and three quiet buttons), and the design's
-  /// 22 pt between them.
-  private static let stepsBottom: CGFloat = 250
+  /// The actions' 28 pt inset, their 100 pt (Show me and Skip) and the design's 23 pt over them.
+  private static let wordsBottom: CGFloat = 151
   /// Where that puts the title on the design's 844 pt screen, until it is measured.
-  static let titleTop: CGFloat = 343
+  static let titleTop: CGFloat = 612
 
-  /// Too short a screen (iPhone SE), or text too large, for the words and the
-  /// ways in to clear the mark: the words scroll under it instead.
+  /// Text too large, or a screen too short, for the words to clear the mark: they scroll under it instead.
   static func flows(height: CGFloat, dynamicTypeSize: DynamicTypeSize) -> Bool {
-    height < 780 || dynamicTypeSize > .xLarge
+    height < 600 || dynamicTypeSize.isAccessibilitySize
   }
 
   var body: some View {
     if flows {
-      ResonanceAccessibleFlow(geometry: geometry) {
-        EmptyView()
-      } content: {
-        column
-      } actions: {
-        actions
-      }
+      ResonanceAccessibleFlow(geometry: geometry) { EmptyView() } content: { words } actions: { actions }
     } else {
       ZStack(alignment: .bottom) {
-        column
+        words
           .frame(maxHeight: .infinity, alignment: .bottom)
-          .padding(.bottom, Self.stepsBottom)
+          .padding(.bottom, Self.wordsBottom)
         ResonanceActions(bottom: 28) { actions }
       }
       .frame(maxWidth: 390)
@@ -327,173 +346,21 @@ private struct ResonanceOnboardingPage: View {
   }
 
   @ViewBuilder private var actions: some View {
-    ResonancePrimaryButton("Scan Code", glyph: .scan, palette: palette, action: onScan)
-    ResonanceQuietButton(isSignedIn ? "Your Servers" : "Sign in with RHOBEAR", palette: palette, action: onAccount)
-    ShareLink(item: AppLinks.download) {
-      ResonanceQuietLabel("No OpenRho there yet? Send the link", palette: palette)
-    }
-    .openCodePressStyle()
-    ResonanceQuietButton("Add Server Manually", palette: palette, action: onAddManually)
+    ResonancePrimaryButton("Show me", palette: palette, action: onShow)
+    ResonanceQuietButton("Skip", palette: palette, action: onSkip)
   }
 
-  /// Title, the Desktop/CLI choice and its steps: the title's 31 pt line box,
-  /// 10 to the control's 44 pt frame (6 of it above its 32 pt track), 18 to
-  /// the steps' 100 pt, each less the fraction of a point SF sets its glyphs
-  /// higher than the browser does in the same line box (measured at 844).
-  private var column: some View {
-    VStack(spacing: 0) {
-      title
-        .padding(.bottom, 6)
-      Text("OpenRho works on your computer.\nThis \(ThisDevice.name) steers it.")
-        .resonanceText(.sub)
-        .foregroundStyle(palette.fg2)
-        .multilineTextAlignment(.center)
-        .fixedSize(horizontal: false, vertical: true)
-        .allowsHitTesting(false)
-        .padding(.bottom, 7)
-      if resonanceCLIReleased {
-        ResonanceSegmentedControl(selection: mode, palette: palette, onSelect: onMode)
-          .padding(.bottom, 17.4)
-      } else {
-        Spacer().frame(height: 8)
-      }
-      steps
+  private var words: some View {
+    ResonanceMessage(
+      title: "This is OpenRho.", subtitle: AttributedString("Tell it what you want.\nIt does the work, on your own computer."),
+      palette: palette
+    )
+    .allowsHitTesting(false)
+    .onGeometryChange(for: CGFloat.self) {
+      $0.frame(in: .named(ResonanceFieldView.coordinateSpace)).minY
+    } action: { top in
+      // Flowing words scroll; the field keeps its band.
+      measuredTitleTop = flows ? nil : top
     }
-    .padding(.horizontal, 24)
-  }
-
-  private var title: some View {
-    Text("Pair with your server")
-      .resonanceText(.title)
-      .foregroundStyle(palette.fg)
-      .multilineTextAlignment(.center)
-      .fixedSize(horizontal: false, vertical: true)
-      .allowsHitTesting(false)
-      .accessibilityAddTraits(.isHeader)
-      .onGeometryChange(for: CGFloat.self) {
-        $0.frame(in: .named(ResonanceFieldView.coordinateSpace)).minY
-      } action: { top in
-        // A flowing page scrolls the title; the field keeps its band.
-        measuredTitleTop = flows ? nil : top
-      }
-  }
-
-  /// Both lists share the wider one's width and left edge (the command well
-  /// stretches to it, as the design's grid column does); the 100 pt block
-  /// shows one, centred and free to overflow as the CLI list does by a point
-  /// or two, the other waiting clear and soft 18 pt to its side.
-  private var steps: some View {
-    ZStack(alignment: .leading) {
-      desktopSteps(shown: shownMode == .desktop)
-      cliSteps(shown: shownMode == .cli)
-    }
-    .modifier(StepsBlock(isAccessibilitySize: dynamicTypeSize.isAccessibilitySize))
-    .animation(ResonanceTunables.steps.animation(reduceMotion: reduceMotion), value: mode)
-  }
-
-  /// Only OpenRho desktop's steps until the CLI has a release (`resonanceCLIReleased`).
-  private var shownMode: ResonanceFeature.Mode { resonanceCLIReleased ? mode : .desktop }
-
-  /// The design's rows are 12 pt apart, and each grows by the step number's
-  /// baseline offset (`align-items: baseline`), which the browser's SF Mono
-  /// metrics make 0.65 pt larger than SwiftUI's.
-  private static let rowGap: CGFloat = 12.65
-
-  private func desktopSteps(shown: Bool) -> some View {
-    VStack(alignment: .leading, spacing: Self.rowGap) {
-      step(1, "Open **OpenRho** on your server")
-      step(2, "Go to **Settings → Pairing**")
-      step(3, "Click **Pair device**")
-    }
-    .modifier(StepsPose(hidden: !shown, x: -18, reduceMotion: reduceMotion))
-  }
-
-  private func cliSteps(shown: Bool) -> some View {
-    VStack(alignment: .leading, spacing: Self.rowGap - 4) {
-      step(1, "Run in your terminal", command: "rho pair")
-      step(2, "Scan the QR code it prints")
-    }
-    .modifier(StepsPose(hidden: !shown, x: 18, reduceMotion: reduceMotion))
-  }
-
-  /// One numbered step: a 25 pt number column and its words (with the command
-  /// well under the first CLI step, 4 pt above its 44 pt frame). The row reads
-  /// as one element, “1, Open OpenRho on your server”.
-  private func step(_ number: Int, _ markdown: String, command: String? = nil) -> some View {
-    let text = stepText(markdown)
-    return HStack(alignment: .firstTextBaseline, spacing: 0) {
-      Text("\(number)")
-        .resonanceText(.stepNumber)
-        .foregroundStyle(palette.fg3)
-        .frame(width: 25, alignment: .leading)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-      VStack(alignment: .leading, spacing: 0) {
-        Text(text)
-          .resonanceText(.body)
-          .foregroundStyle(palette.fg2)
-          .fixedSize(horizontal: false, vertical: true)
-          .allowsHitTesting(false)
-          .accessibilityLabel("\(number), \(String(text.characters))")
-        if let command {
-          // The design's 8 pt margin under the row's baseline-grown line (1.33 pt), less the 4 pt of target above the well.
-          ResonanceCommandButton(command: command, palette: palette, onCopy: onCopyCommand)
-            .padding(.top, 5.33)
-        }
-      }
-    }
-  }
-
-  /// The row's words with its `strong` runs in the design's weight and the
-  /// field's foreground (`.steps strong`).
-  private func stepText(_ markdown: String) -> AttributedString {
-    var text = (try? AttributedString(
-      markdown: markdown,
-      options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-    )) ?? AttributedString(markdown)
-    let strong = text.runs.compactMap { run in
-      run.inlinePresentationIntent?.contains(.stronglyEmphasized) == true ? run.range : nil
-    }
-    let font = ResonanceTextStyle.strong.font(dynamicTypeSize)
-    for range in strong {
-      text[range].foregroundColor = palette.fg
-      text[range].font = font
-    }
-    return text
-  }
-}
-
-/// The 100 pt steps block, centred at the lists' own width; under accessibility
-/// text sizes the lists wrap to the column instead and the block grows.
-private struct StepsBlock: ViewModifier {
-  let isAccessibilitySize: Bool
-
-  func body(content: Content) -> some View {
-    if isAccessibilitySize {
-      content
-        .frame(maxWidth: .infinity, minHeight: 100, alignment: .leading)
-    } else {
-      content
-        .fixedSize(horizontal: true, vertical: false)
-        .frame(maxWidth: .infinity)
-        .frame(height: 100)
-    }
-  }
-}
-
-/// The steps list that isn't showing: clear and pushed 18 pt to its side
-/// (CLI right, Desktop left), soft with 4 pt of blur, out of touch and VoiceOver.
-private struct StepsPose: ViewModifier {
-  let hidden: Bool
-  let x: CGFloat
-  let reduceMotion: Bool
-
-  func body(content: Content) -> some View {
-    content
-      .opacity(hidden ? 0 : 1)
-      .offset(x: MotionReduce.offset(hidden ? x : 0, reduceMotion: reduceMotion))
-      .blur(radius: MotionReduce.blur(hidden ? 4 : 0, reduceMotion: reduceMotion))
-      .allowsHitTesting(!hidden)
-      .accessibilityHidden(hidden)
   }
 }

@@ -13,6 +13,20 @@ nonisolated enum VoiceAIConsent {
     return given
   }
 
+  /// Automatic moved a starting call to a provider the person hasn't agreed to.
+  nonisolated struct Needed: Error {
+    let provider: ServerVoiceProvider
+  }
+
+  /// Right before a call connects: its provider can differ from the one the
+  /// sheet asked about when the call began.
+  static func require(for route: VoiceRoute) throws {
+#if APP_STORE
+    if case .unavailable = route { return }
+    guard isGiven(route.provider) else { throw Needed(provider: route.provider) }
+#endif
+  }
+
   /// Only from a reducer (`VoiceFeature`'s `aiConsentAnswered`).
   static func record(_ provider: ServerVoiceProvider) {
     @Shared(.voiceAIConsent(provider)) var given
@@ -70,6 +84,12 @@ struct VoiceAIConsentSheet: View {
       : "It goes through OpenRho on your computer."
   }
 
+  /// What a call is, for someone who has never made one. The Talk sheet says it too.
+  static let liveAudio = """
+  This is live audio: you talk, it answers, and you can cut in. Your agents keep working while you talk. \
+  It uses more than typing: listening, speaking and the AI.
+  """
+
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
@@ -82,6 +102,7 @@ struct VoiceAIConsentSheet: View {
         Text("Voice Calls Use \(company)")
           .font(.title2.weight(.bold))
           .accessibilityAddTraits(.isHeader)
+        Text(Self.liveAudio)
         // Rho Omni reaches RHOBEAR's own voice gateway directly.
         if provider == .rhobear {
           Text("Voice calls send your microphone audio to your configured RHOBEAR voice gateway, so it can hear you and answer. RHOBEAR handles it under its own privacy policy.")
@@ -115,7 +136,7 @@ struct VoiceAIConsentSheet: View {
       .padding(.horizontal, 24)
       .padding(.bottom, 8)
     }
-    .presentationDetents([.fraction(0.62), .large])
+    .presentationDetents([.fraction(0.75), .large])
     .screenName("Voice Consent")
   }
 }

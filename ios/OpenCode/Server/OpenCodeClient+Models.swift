@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 nonisolated struct OpenCodeProject: Equatable, Codable, Identifiable, Sendable {
@@ -97,10 +99,15 @@ nonisolated struct OpenCodeModel: Equatable, Identifiable, Sendable {
   var catalogID: String? = nil
   /// Reasoning variants (`low`, `high`, `max`, …), in the server's order.
   var variants: [String] = []
+  /// The variant a request without one behaves as, when the server knows: what
+  /// shows until the person picks a level.
+  var defaultVariant: String?
   /// `canonical`: the provider this one stands for (a Console connection's
   /// `console-…` names its upstream), for its icon.
   var canonicalProviderID: String? = nil
   var providerName: String? = nil
+  /// `thoughts: "summary"`: its maker sends a summary, not the thoughts themselves.
+  var summarizesThoughts = false
 
   var providerTitle: String { providerName ?? ModelProviderGroup.title(for: providerID) }
 
@@ -228,9 +235,12 @@ extension [OpenCodeModel] {
 nonisolated enum ModelVariant {
   private static let order = ["none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra"]
 
-  static func label(_ id: String) -> String {
+  /// `offered`: the model's variants. One that only switches thinking off or on
+  /// has no levels to name.
+  static func label(_ id: String, offered: [String] = []) -> String {
     switch id {
     case "none": "Off"
+    case "high" where offered.count == 2 && offered.contains("none"): "On"
     case "xhigh": "Extra High"
     case "max": "Max"
     default: id.prefix(1).uppercased() + id.dropFirst()

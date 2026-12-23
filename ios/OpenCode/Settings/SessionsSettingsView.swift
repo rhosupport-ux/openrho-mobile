@@ -1,8 +1,10 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Sharing
 import SwiftUI
 
-/// Settings › Sessions: Open at Launch, New Sessions (where they start) and
-/// Composer (Return Key Sends and the default agent).
+/// Settings › Sessions: Open at Launch, New Sessions (where they start), Thinking and
+/// Composer (Return Key Sends and the default agent), and Sound Effects.
 struct SessionsSettingsView: View {
   /// The folder the connected server was started in, once it has said.
   var defaultDirectory: String?
@@ -12,6 +14,7 @@ struct SessionsSettingsView: View {
   var send: (HomeFeature.SettingsAction) -> Void = { _ in }
   @Shared(.returnKeySends) private var returnKeySends = false
   @Shared(.sendVoiceAsAudio) private var sendVoiceAsAudio = false
+  @Shared(.thinkingView) private var thinkingView = .folded
   @Shared(.newSessionStart) private var newSessionStart = .defaultDirectory
 
   var body: some View {
@@ -39,6 +42,14 @@ struct SessionsSettingsView: View {
         Text(startFooter)
       }
       Section {
+        Picker("Thinking", selection: Binding(get: { thinkingView }, set: { send(.thinkingViewChanged($0)) })) {
+          ForEach(ThinkingView.allCases, id: \.self) { Text($0.title).tag($0) }
+        }
+        .accessibilityIdentifier("settings-thinking")
+      } footer: {
+        Text("What a model thinks before it answers. Folded shows how long it took; tap to read it.")
+      }
+      Section {
         Toggle("Return Key Sends", isOn: Binding(get: { returnKeySends }, set: { send(.returnKeySendsChanged($0)) }))
           .accessibilityIdentifier("settings-return-key-sends")
       } header: {
@@ -53,6 +64,7 @@ struct SessionsSettingsView: View {
         Text("Compatible models hear your recording. Stop before sending to edit the text instead.")
       }
       DefaultAgentSection { send(.defaultAgentChanged($0)) }
+      SoundEffectsSection(send: send)
     }
     .listSectionSpacing(.compact)
     .navigationTitle("Sessions")

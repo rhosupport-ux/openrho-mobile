@@ -107,35 +107,10 @@ private struct AccountMessages: View {
 
 private struct SignInSection: View {
   let store: StoreOf<AccountFeature>
-  @State private var email = ""
-  @State private var showsEmail = false
-  @Environment(\.colorScheme) private var colorScheme
 
   var body: some View {
     Section {
-      if let methods = store.methods, !methods.isEmpty {
-        VStack(spacing: 12) {
-          ForEach(SignInProvider.allCases.filter { methods.contains($0.rawValue) }, id: \.self) { provider in
-            SignInButton(provider: provider, dark: colorScheme == .dark) {
-              store.send(.signInTapped(method: provider.rawValue, email: nil))
-            }
-          }
-        }
-        .disabled(store.isWorking)
-        .listRowInsets(EdgeInsets())
-        .listRowBackground(Color.clear)
-        if methods.contains("email") { emailRows }
-      } else if store.isLoadingMethods {
-        ProgressView()
-          .frame(maxWidth: .infinity)
-          .accessibilityLabel("Loading")
-      } else {
-        if store.methods != nil {
-          Text("Sign-in isn’t available right now.")
-            .foregroundStyle(.secondary)
-        }
-        Button("Try Again") { store.send(.refreshed) }
-      }
+      SignInWays(store: store)
     } header: {
       Text("Reach the servers on your account from anywhere, no address or password needed.")
         .font(.subheadline)
@@ -143,6 +118,40 @@ private struct SignInSection: View {
         .padding(.bottom, 8)
     } footer: {
       AccountMessages(store: store)
+    }
+  }
+}
+
+/// The providers' buttons and the emailed link: rows of a list, or a column of a page.
+private struct SignInWays: View {
+  let store: StoreOf<AccountFeature>
+  @State private var email = ""
+  @State private var showsEmail = false
+  @Environment(\.colorScheme) private var colorScheme
+
+  var body: some View {
+    if let methods = store.methods, !methods.isEmpty {
+      VStack(spacing: 12) {
+        ForEach(SignInProvider.allCases.filter { methods.contains($0.rawValue) }, id: \.self) { provider in
+          SignInButton(provider: provider, dark: colorScheme == .dark) {
+            store.send(.signInTapped(method: provider.rawValue, email: nil))
+          }
+        }
+      }
+      .disabled(store.isWorking)
+      .listRowInsets(EdgeInsets())
+      .listRowBackground(Color.clear)
+      if methods.contains("email") { emailRows }
+    } else if store.isLoadingMethods {
+      ProgressView()
+        .frame(maxWidth: .infinity)
+        .accessibilityLabel("Loading")
+    } else {
+      if store.methods != nil {
+        Text("Sign-in isn’t available right now.")
+          .foregroundStyle(.secondary)
+      }
+      Button("Try Again") { store.send(.refreshed) }
     }
   }
 
@@ -172,6 +181,41 @@ private struct SignInSection: View {
   private func send() {
     guard isValid, !store.isWorking else { return }
     store.send(.signInTapped(method: "email", email: typed))
+  }
+}
+
+/// The same ways in on the first start's own page.
+struct SignInOptions: View {
+  let store: StoreOf<AccountFeature>
+
+  var body: some View {
+    VStack(spacing: 12) {
+      SignInWays(store: store)
+      AccountMessages(store: store)
+    }
+    .task { store.send(.refreshed) }
+  }
+}
+
+/// Connect your computer, signed in: the account's computers, as they appear.
+struct AccountComputers: View {
+  let store: StoreOf<AccountFeature>
+
+  var body: some View {
+    VStack(spacing: 8) {
+      ForEach(store.machines ?? []) { machine in
+        StartRow(title: machine.name, note: machine.isOnline ? "Online" : "Offline", action: { store.send(.machineTapped(machine)) }) {
+          Image(systemName: "desktopcomputer")
+            .font(.title3)
+            .foregroundStyle(ThemePalette.accent)
+            .frame(width: 40, height: 40)
+            .accessibilityHidden(true)
+        }
+        .accessibilityIdentifier("account-server-\(machine.id)")
+      }
+      AccountMessages(store: store)
+    }
+    .task { await store.send(.computersWatched).finish() }
   }
 }
 

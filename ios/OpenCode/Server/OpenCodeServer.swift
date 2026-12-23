@@ -173,7 +173,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   }
 
   /// A cleaned display label derived from `GET /api/info`'s `hostname`
-  /// (e.g. `"olive-box"` → `"Olive Box"`, `"my-mac.local"` → `"My Mac"`).
+  /// (e.g. `"olive-box"`, `"my-mac.local"` → `"my-mac"`).
   /// Returns nil for blank values, IP addresses, cloud default `ip-a-b-c-d`
   /// names, `localhost`, and OpenTunnel hosts.
   static func displayName(fromHostname raw: String) -> String? {
@@ -183,8 +183,8 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
     if HostAddress(host: trimmed)?.isIP == true || trimmed.contains(":") { return nil }
     guard let first = trimmed.split(separator: ".").first, !first.isEmpty else { return nil }
     if first.lowercased() == "localhost" || isCloudDefaultIPHostname(first) { return nil }
-    let label = formattedHostLabel(first)
-    return label.isEmpty ? nil : label
+    // As the computer's own Machines page shows it.
+    return trimmed.lowercased().hasSuffix(".local") ? String(trimmed.dropLast(6)) : trimmed
   }
 
   /// Matches AWS/cloud auto-generated IP hostnames such as `ip-10-0-0-5` or `ip-172-31-42-9`.
@@ -206,7 +206,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   /// else the first label of a tailnet (`basebook.tail1234.ts.net`), Bonjour
   /// (`basebook.local`), `.exe.xyz`, or other readable domain listed among
   /// `candidateURLs`. Otherwise the address in use, shortened the same way
-  /// (ephemeral OpenTunnel hosts fall back to `"OpenCode Server"`).
+  /// (ephemeral OpenTunnel hosts fall back to `"OpenRho Server"`).
   var defaultName: String {
     if let reported = reportedHostname?.trimmingCharacters(in: .whitespacesAndNewlines), !reported.isEmpty {
       return reported
@@ -215,7 +215,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   }
 
   /// A host name's first label ("basebook" of basebook.tail1234.ts.net:4443),
-  /// `"OpenCode Server"` for ephemeral OpenTunnel hosts, or the whole address for an IP.
+  /// `"OpenRho Server"` for ephemeral OpenTunnel hosts, or the whole address for an IP.
   static func machineName(_ host: String) -> String {
     let address = host.hasPrefix("[")
       ? host

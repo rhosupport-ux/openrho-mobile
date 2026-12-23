@@ -1,69 +1,61 @@
 import AVFoundation
-import CryptoKit
 import Dependencies
 import Foundation
-import os
-import Sharing
 import Synchronization
 
-/// Listen: turning a finished reply's text into sound. The synthesizer is a
-/// replaceable seam (`SpeechClient`); the built-in engine is the system's
-/// speech synthesizer rendered to PCM. RHOBEAR voices for Listen ride the
-/// voice gateway's TTS route — NEEDS BACKEND, noted in the adoption doc.
-nonisolated struct SpeechAudio: Equatable, Sendable {
-  /// Mono float samples at `sampleRate`.
-  var samples: [Float]
-  var sampleRate: Double
-
-  /// PCM16 WAV for playback and the disk cache.
-  func wavData() -> Data {
-    let rate = UInt32(max(8_000, sampleRate))
-    let dataSize = samples.count * 2
-    var data = Data(capacity: 44 + dataSize)
-    func appendASCII(_ s: String) { data.append(contentsOf: s.utf8) }
-    func appendU32(_ v: UInt32) { var le = v.littleEndian; withUnsafeBytes(of: &le) { data.append(contentsOf: $0) } }
-    func appendU16(_ v: UInt16) { var le = v.littleEndian; withUnsafeBytes(of: &le) { data.append(contentsOf: $0) } }
-    appendASCII("RIFF")
-    appendU32(UInt32(36 + dataSize))
-    appendASCII("WAVE")
-    appendASCII("fmt ")
-    appendU32(16)
-    appendU16(1)
-    appendU16(1)
-    appendU32(rate)
-    appendU32(rate * 2)
-    appendU16(2)
-    appendU16(16)
-    appendASCII("data")
-    appendU32(UInt32(dataSize))
-    for sample in samples {
-      var pcm = Int16(max(-1, min(1, sample)) * Float(Int16.max)).littleEndian
-      withUnsafeBytes(of: &pcm) { data.append(contentsOf: $0) }
-    }
-    return data
-  }
-}
-
-/// A text-to-speech engine. The system engine runs on-device; a gateway-backed
-/// RHOBEAR engine conforms here when its TTS route exists.
+/// Turns a reply's sentences into sound. The live one is this device's own
+/// voices; another engine takes its place by making `Reading`s.
 nonisolated struct SpeechClient: Sendable {
-  /// Synthesizes the whole text to PCM under the controller's operation ID.
-  /// Throws `CancellationError` when that exact operation is stopped.
-  var synthesize: @Sendable (_ id: UUID, _ text: String) async throws -> SpeechAudio
-  /// Stops only the matching in-flight synthesis; delayed stops cannot cancel
-  /// a newer Listen operation.
-  var stop: @Sendable (_ id: UUID) async -> Void
+  enum Event: Equatable, Sendable {
+    /// Sound started, or went on after a pause.
+    case sounding
+    /// Between two sentences.
+    case waiting
+    /// Held, by the person or by iOS (a phone call).
+    case paused
+    /// How much of the reply was read, 0 to 1.
+    case reached(Double)
+  }
+
+  /// One reply being read.
+  struct Reading: Sendable {
+    /// Ends after the last sentence, or throws why there was no sound. Ending
+    /// the iteration stops the voice.
+    var events: AsyncThrowingStream<Event, any Error>
+    var pause: @MainActor @Sendable () -> Void
+    var resume: @MainActor @Sendable () -> Void
+    /// About so many seconds on, or back.
+    var move: @MainActor @Sendable (_ seconds: Double) -> Void = { _ in }
+    var setSpeed: @MainActor @Sendable (Double) -> Void = { _ in }
+  }
+
+  /// Reads `pieces` in order with `voice`, a system identifier (empty: the voice
+  /// iOS picks), at `speed`.
+  var read: @MainActor @Sendable (_ pieces: [String], _ voice: String, _ speed: Double) -> Reading
+  /// A voice to try when `voice` made no sound.
+  var another: @Sendable (_ voice: String) async -> String? = { _ in nil }
+  /// The volume is all the way down.
+  var isSilenced: @MainActor @Sendable () -> Bool = { false }
+
+  /// iOS's rate has no unit: `ListenSpeechAdapterTests` measures what each one gives.
+  static func rate(at speed: Double) -> Float {
+    AVSpeechUtteranceDefaultSpeechRate + Float((speed - 1) / 6)
+  }
 }
 
 nonisolated extension SpeechClient: DependencyKey {
   static let liveValue = Self(
-    synthesize: { id, text in try await SystemSpeechSynthesizer.shared.synthesize(id: id, text: text) },
-    stop: { id in await SystemSpeechSynthesizer.shared.stop(id: id) }
+    read: { SystemReading(pieces: $0, voice: $1, speed: $2).start() },
+    another: { voice in
+      if !voice.isEmpty { return "" }
+      let automatic = AVSpeechSynthesisVoice(language: nil)?.identifier
+      return await ListenVoice.installed().first { $0.id != automatic }?.id
+    },
+    isSilenced: { AVAudioSession.sharedInstance().outputVolume == 0 }
   )
 
   static let testValue = Self(
-    synthesize: { _, _ in throw CancellationError() },
-    stop: { _ in }
+    read: { _, _, _ in Reading(events: AsyncThrowingStream { $0.finish() }, pause: {}, resume: {}) }
   )
 }
 
@@ -74,155 +66,219 @@ nonisolated extension DependencyValues {
   }
 }
 
-/// NSObject-only delegate adapter. Every callback carries the identity assigned
-/// to that exact utterance; the actor, not this callback object, owns synthesis.
-nonisolated final class SpeechSynthesizerDelegateAdapter: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
-  private let identities = Mutex<[ObjectIdentifier: UUID]>([:])
-  private let callback: @Sendable (UUID, Bool) -> Void
-
-  init(callback: @escaping @Sendable (UUID, Bool) -> Void) {
-    self.callback = callback
-    super.init()
-  }
-
-  func register(_ utterance: AVSpeechUtterance, id: UUID) {
-    identities.withLock { $0[ObjectIdentifier(utterance)] = id }
-  }
-
-  nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-    finish(utterance, finished: true)
-  }
-
-  nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-    finish(utterance, finished: false)
-  }
-
-  private func finish(_ utterance: AVSpeechUtterance, finished: Bool) {
-    guard let id = identities.withLock({ $0.removeValue(forKey: ObjectIdentifier(utterance)) }) else { return }
-    callback(id, finished)
-  }
+nonisolated enum ListenError: Error, Equatable, Sendable {
+  /// iOS gave no audio session, such as during a phone call.
+  case audioBusy
+  /// The voice never made a sound.
+  case noSound
 }
 
-/// The system speech synthesizer as a PCM source. One synthesis at a time;
-/// a new one (or `stop`) cancels the last. Each operation owns its continuation
-/// and sample buffer, so late callbacks cannot complete a newer utterance.
-private actor SystemSpeechSynthesizer {
-  fileprivate static let shared = SystemSpeechSynthesizer()
-
-  private typealias Samples = OSAllocatedUnfairLock<(samples: [Float], rate: Double)>
-  private var continuation: (id: UUID, value: CheckedContinuation<SpeechAudio, any Error>, collected: Samples)?
-  private lazy var adapter = SpeechSynthesizerDelegateAdapter { [weak self] id, finished in
-    Task { await self?.finish(id: id, cancelled: !finished) }
+/// One reply on the system's synthesizer. Its own synthesizer, so one that
+/// stopped answering takes nothing with it. It speaks straight to the speaker:
+/// rendering the reply to a file first kept a long one silent until the end.
+@MainActor
+private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
+  private let synthesizer = AVSpeechSynthesizer()
+  private let voice: AVSpeechSynthesisVoice?
+  private var speed: Double
+  /// What the synthesizer was given last, and where: any other utterance is an old one.
+  private nonisolated struct Said {
+    var place: ListenPlace
+    var utterances: [ObjectIdentifier: (piece: Int, from: Int)] = [:]
+    var began = ContinuousClock.now
+    var speed = 1.0
   }
-  private lazy var synthesizer: AVSpeechSynthesizer = {
-    let synthesizer = AVSpeechSynthesizer()
-    synthesizer.delegate = adapter
-    return synthesizer
-  }()
+  private nonisolated let said: Mutex<Said>
+  private var utterances: [AVSpeechUtterance] = []
+  private nonisolated let continuation: AsyncThrowingStream<SpeechClient.Event, any Error>.Continuation
+  private let events: AsyncThrowingStream<SpeechClient.Event, any Error>
+  private let audio: MediaPlaybackAudio
+  private let owner: AudioSessionOwner
+  private let holder: AudioSessionOwner.Holder
+  private var interruptions: (any NSObjectProtocol)?
+  private var isHeld = false
+  /// It moved while held, so going on starts anew.
+  private var hasMoved = false
+  private var wasInterrupted = false
+  private var isOver = false
 
-  func synthesize(id: UUID, text: String) async throws -> SpeechAudio {
-    // A task cancelled before it reached the synthesizer must not displace the
-    // operation that replaced it.
-    try Task.checkCancellation()
-    stopSpeaking()
-    let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !trimmed.isEmpty else { throw CancellationError() }
-    let collected = Samples(initialState: ([], 22_050))
-    let utterance = AVSpeechUtterance(string: trimmed)
+  init(pieces: [String], voice identifier: String, speed: Double) {
     // Nil (none picked, or since removed from this device) is the system's own voice.
-    @Shared(.listenVoice) var picked
-    if !picked.isEmpty { utterance.voice = AVSpeechSynthesisVoice(identifier: picked) }
-    adapter.register(utterance, id: id)
-    return try await withTaskCancellationHandler {
-      try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<SpeechAudio, any Error>) in
-        guard !Task.isCancelled else {
-          continuation.resume(throwing: CancellationError())
-          return
-        }
-        self.continuation = (id, continuation, collected)
-        // This lock belongs only to this utterance, even if an old callback or
-        // buffer arrives after a stop/restart.
-        synthesizer.write(utterance) { buffer in
-          guard let pcm = buffer as? AVAudioPCMBuffer, pcm.frameLength > 0,
-                let channel = pcm.floatChannelData?[0]
-          else { return }
-          collected.withLock {
-            $0.rate = pcm.format.sampleRate
-            $0.samples.append(contentsOf: UnsafeBufferPointer(start: channel, count: Int(pcm.frameLength)))
-          }
-        }
-      }
-    } onCancel: {
-      Task { await self.stop(id: id) }
+    voice = identifier.isEmpty ? nil : AVSpeechSynthesisVoice(identifier: identifier)
+    self.speed = speed
+    said = Mutex(Said(place: ListenPlace(pieces: pieces)))
+    let (events, continuation) = AsyncThrowingStream<SpeechClient.Event, any Error>.makeStream()
+    self.events = events
+    self.continuation = continuation
+    @Dependency(\.mediaPlaybackAudio) var audio
+    @Dependency(\.audioSessionOwner) var owner
+    self.audio = audio
+    self.owner = owner
+    // A call, dictation or an audio file that starts takes the sound over.
+    holder = owner.holder(deactivate: audio.deactivate) { continuation.finish(throwing: CancellationError()) }
+    super.init()
+    synthesizer.delegate = self
+  }
+
+  func start() -> SpeechClient.Reading {
+    continuation.onTermination = { _ in
+      Task { @MainActor in self.end() }
+    }
+    interruptions = NotificationCenter.default.addObserver(
+      forName: AVAudioSession.interruptionNotification, object: nil, queue: nil
+    ) { [weak self] note in
+      let type = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init)
+      let options = AVAudioSession.InterruptionOptions(rawValue: note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
+      Task { @MainActor in self?.interrupted(ended: type == .ended, resumes: options.contains(.shouldResume)) }
+    }
+    withSession { $0.speak() }
+    return SpeechClient.Reading(
+      events: events,
+      pause: { self.pause() },
+      resume: { self.resume() },
+      move: { seconds in self.anew { $0.move(seconds, speed: self.speed) } },
+      setSpeed: { speed in self.anew { _ in self.speed = speed } }
+    )
+  }
+
+  /// A phone call or Siri takes the sound: the reading shows as paused, and goes on by
+  /// itself when iOS says so, else with the next tap. One the person paused stays paused.
+  private func interrupted(ended: Bool, resumes: Bool) {
+    guard !isOver else { return }
+    if !ended {
+      wasInterrupted = wasInterrupted || !isHeld
+      isHeld = true
+      synthesizer.pauseSpeaking(at: .immediate)
+      continuation.yield(.paused)
+    } else if wasInterrupted {
+      wasInterrupted = false
+      if resumes { resume() }
     }
   }
 
-  func stop(id: UUID) {
-    guard continuation?.id == id else { return }
-    stopSpeaking()
+  private func pause() {
+    isHeld = true
+    synthesizer.pauseSpeaking(at: .immediate)
   }
 
-  private func stopSpeaking() {
-    guard let current = continuation else { return }
-    continuation = nil
+  private func resume() {
+    isHeld = false
+    wasInterrupted = false
+    withSession { reading in
+      if reading.hasMoved { reading.speak() } else { reading.synthesizer.continueSpeaking() }
+    }
+  }
+
+  /// The synthesizer reads what it was given: a change stops it and reads on from the new place.
+  private func anew(_ change: (inout ListenPlace) -> Void) {
+    guard !isOver else { return }
+    let place = said.withLock { said in
+      said.utterances = [:]
+      return said.place
+    }
     synthesizer.stopSpeaking(at: .immediate)
-    current.value.resume(throwing: CancellationError())
+    var moved = place
+    change(&moved)
+    said.withLock { [moved] in $0.place = moved }
+    continuation.yield(.reached(moved.progress))
+    if moved.isOver { continuation.finish() } else if isHeld { hasMoved = true } else { speak() }
   }
 
-  private func finish(id: UUID, cancelled: Bool) {
-    guard let current = continuation, current.id == id else { return }
-    continuation = nil
-    if cancelled {
-      current.value.resume(throwing: CancellationError())
-    } else {
-      let audio = current.collected.withLock { SpeechAudio(samples: $0.samples, sampleRate: $0.rate) }
-      current.value.resume(returning: audio)
-    }
-  }
-}
-
-/// On-disk cache for synthesized replies, keyed by message, content revision,
-/// voice and rate so a changed reply or voice re-synthesizes while replaying
-/// an unchanged one costs nothing.
-nonisolated struct ListenCache: Sendable {
-  let directory: URL
-
-  static let defaultDirectory = URL.cachesDirectory
-    .appending(component: "OpenCode", directoryHint: .isDirectory)
-    .appending(component: "listen", directoryHint: .isDirectory)
-
-  init(directory: URL = Self.defaultDirectory) {
-    self.directory = directory
-  }
-
-  /// The cache key: the message and its exact text (its revision), the voice
-  /// and the speech rate. Any change is a different clip.
-  static func key(messageID: String, text: String, voice: String, rate: Float) -> String {
-    var hasher = SHA256()
-    for part in [messageID, text, voice, String(rate)] {
-      hasher.update(data: Data(part.utf8))
-      hasher.update(data: Data([0]))
-    }
-    return hasher.finalize().map { String(format: "%02x", $0) }.joined()
-  }
-
-  func load(key: String) -> Data? {
-    let url = fileURL(for: key)
-    guard let data = try? Data(contentsOf: url), !data.isEmpty else { return nil }
-    return data
-  }
-
-  func save(_ data: Data, key: String) {
-    guard !data.isEmpty else { return }
-    do {
-      try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-      try data.write(to: fileURL(for: key), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-    } catch {
-      AppLog.voice.error("Couldn’t write listen clip: \((error as NSError).code)")
+  /// Holds the audio session, then goes on. Its playback category also sounds with the
+  /// ring switch on silent. A resume asks again: a phone call or Siri switched it off.
+  private func withSession(_ body: @escaping @MainActor @Sendable (SystemReading) -> Void) {
+    audio.perform { [holder, owner, audio, continuation] in
+      do {
+        try holder.activate { try audio.activate(owner.activeCount > 1) }
+        Task { @MainActor in
+          if !self.isOver { body(self) }
+        }
+      } catch is CancellationError {
+        continuation.finish(throwing: CancellationError())
+      } catch {
+        AppLog.voice.error("Listen got no audio session: \((error as NSError).code)")
+        continuation.finish(throwing: ListenError.audioBusy)
+      }
     }
   }
 
-  private func fileURL(for key: String) -> URL {
-    directory.appending(component: "\(key).wav")
+  private func speak() {
+    hasMoved = false
+    let place = said.withLock { $0.place }
+    guard !place.isOver else { return continuation.finish() }
+    var given: [ObjectIdentifier: (piece: Int, from: Int)] = [:]
+    utterances = (place.piece ..< place.pieces.count).map { piece in
+      let utterance = AVSpeechUtterance(string: place.rest(of: piece))
+      utterance.voice = voice
+      utterance.rate = SpeechClient.rate(at: speed)
+      given[ObjectIdentifier(utterance)] = (piece, piece == place.piece ? place.letter : 0)
+      return utterance
+    }
+    said.withLock { [given, speed] in
+      $0.utterances = given
+      $0.speed = speed
+    }
+    for utterance in utterances { synthesizer.speak(utterance) }
+  }
+
+  /// Where a current utterance stands, after `change`; nil for one that was replaced.
+  private nonisolated func now(
+    _ utterance: AVSpeechUtterance, _ change: (inout Said, (piece: Int, from: Int)) -> Void = { _, _ in }
+  ) -> ListenPlace? {
+    let id = ObjectIdentifier(utterance)
+    return said.withLock { said in
+      guard let at = said.utterances[id] else { return nil }
+      change(&said, at)
+      return said.place
+    }
+  }
+
+  private func end() {
+    guard !isOver else { return }
+    isOver = true
+    if let interruptions { NotificationCenter.default.removeObserver(interruptions) }
+    synthesizer.delegate = nil
+    synthesizer.stopSpeaking(at: .immediate)
+    audio.perform { [holder] in holder.release() }
+  }
+
+  nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+    let place = now(utterance) { said, at in
+      said.began = .now
+      said.place.reach(at.piece, at.from)
+    }
+    guard let place else { return }
+    continuation.yield(.sounding)
+    continuation.yield(.reached(place.progress))
+  }
+
+  nonisolated func speechSynthesizer(
+    _: AVSpeechSynthesizer, willSpeakRangeOfSpeechString range: NSRange, utterance: AVSpeechUtterance
+  ) {
+    let place = now(utterance) { said, at in said.place.reach(at.piece, at.from + range.location) }
+    if let place { continuation.yield(.reached(place.progress)) }
+  }
+
+  nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didContinue utterance: AVSpeechUtterance) {
+    if now(utterance) != nil { continuation.yield(.sounding) }
+  }
+
+  nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didPause utterance: AVSpeechUtterance) {
+    if now(utterance) != nil { continuation.yield(.paused) }
+  }
+
+  nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+    let place = now(utterance) { said, at in
+      let took = said.began.duration(to: .now) / .seconds(1)
+      said.place.measure(at.piece, from: at.from, took: took, speed: said.speed)
+      said.place.reach(at.piece + 1, 0)
+    }
+    guard let place else { return }
+    continuation.yield(.reached(place.progress))
+    if place.isOver { continuation.finish() } else { continuation.yield(.waiting) }
+  }
+
+  nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+    if now(utterance) != nil { continuation.finish(throwing: CancellationError()) }
   }
 }

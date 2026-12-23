@@ -72,6 +72,8 @@ struct SessionFeature {
     var projects: [OpenCodeProject] = []
     /// Prompts offered above an empty draft (the first computer's session).
     var starterPrompts: [String] = []
+    /// The first session's computer has nothing to think with yet: OpenRho there still asks.
+    var lacksModels = false
     var items: [OpenCodeTranscriptItem] {
       didSet { itemsRevision = TranscriptItemsRevision() }
     }
@@ -164,6 +166,13 @@ struct SessionFeature {
     var isBackgrounded = false
     /// The Working line's run, for its orb and finale; purely visual.
     var workingRun = WorkingRun()
+    /// The thought arriving on the stream, for the Working line.
+    var liveThought: LiveThought?
+    /// Its words, for whoever opened it.
+    var thoughtWords: ThoughtWords?
+    var thoughtChoice: ThoughtChoice?
+    /// What a long thought was offered, and whether it was answered.
+    var thinkingOffer: ThinkingOffer?
     var dictation = DictationFeature.State()
     /// The scene is active. A held mic's touch that ends while it isn't (the
     /// app leaving, Control Center) was taken by the system, not let go.
@@ -330,7 +339,6 @@ struct SessionFeature {
     var sessionLinks: [String: SessionLinkTarget] = [:]
     @Shared(.favoriteModelIDs) var favoriteModelIDs: Set<String>
     @Shared(.modelVisibilityByServer) var modelVisibilityByServer: [String: ModelVisibility]
-    @Shared(.experimental(.hideModels)) var hideModelsExperiment = false
     @Shared(.recentModelIDs) var recentModelIDs: [String] = []
     @Shared(.modelVariants) var modelVariants: [String: String] = [:]
     @Shared(.modelDisplayNamesByServer) var modelDisplayNamesByServer: [String: ModelDisplayNames] = [:]
@@ -349,6 +357,7 @@ struct SessionFeature {
     @Shared(.voiceModelsByServer) var voiceModelsByServer: [String: ServerVoiceModelsAnswer]
     @Shared(.uploadUnsupportedServerIDs) var uploadUnsupportedServerIDs: Set<String>
     @Shared(.returnKeySends) var returnKeySends = false
+    @Shared(.thinkingView) var thinkingView = .folded
     @Shared(.sendVoiceAsAudio) var sendVoiceAsAudio = false
 
     /// Plain optional, not `@Presents`: the Session sheet's state outlives the sheet
@@ -651,6 +660,13 @@ struct SessionFeature {
     /// Raise to Talk: the phone is at the ear, or left it.
     case atEarChanged(Bool)
     case copyTextTapped(String)
+    /// The Working line, while the model thinks: opens or closes its thoughts.
+    case thoughtTapped
+    /// One thought has gone on for `ThinkingOffer.after`.
+    case thinkingRanLong(thoughtID: String)
+    /// Nil is Keep Going.
+    case thinkingAskTapped(thoughtID: String, OpenCodeThinkingAsk?)
+    case thinkingAskFailed(sessionID: String, thoughtID: String)
     /// Selected text in an assistant reply quoted into the composer draft.
     case quoteTextTapped(String)
     case voiceExitFinished

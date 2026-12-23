@@ -1,6 +1,7 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 // The change record lives in provenance/ios.json.
 import Observation
+import Sharing
 import SwiftUI
 import UIKit
 
@@ -148,6 +149,45 @@ extension TranscriptListViewController {
     for cell in collectionView.visibleCells {
       guard let row = (cell as? TranscriptHostingCell)?.emptyRow else { continue }
       configureEmptyCell(cell, row: row, pulsePaused: paused)
+    }
+  }
+
+  /// Read Aloud by itself (`readsAnswersAloud`): the answer of a run this
+  /// screen saw, once it is whole and the reader has it in front. Never in a
+  /// call, whose sound it would take.
+  func readFinishedAnswer(wasRunning: Bool, sessionChanged: Bool) {
+    if configuration.isRunning {
+      if !wasRunning || sessionChanged { listenController.stopReadingItself() }
+      visit.awaitsAnswer = true
+      return
+    }
+    guard visit.awaitsAnswer, case let .replyEnd(id, blocks)? = configuration.entries.last else { return }
+    visit.awaitsAnswer = false
+    @Shared(.readsAnswersAloud) var reads
+    guard reads, !timelineGate.isPaused, !configuration.callOwnsAudio else { return }
+    let text = ListenText.spoken(from: OpenCodeMarkdownBlock.markdown(from: blocks))
+    // Next turn: this runs inside SwiftUI's update, and the rows observe Listen.
+    Task { @MainActor [weak self] in self?.listenController.readFinished(entryID: id, text: text) }
+  }
+
+  /// The Working line must never stand still in front of the reader: a run
+  /// that finds the timelines paused reads again what paused them, on the
+  /// next turn (this runs inside SwiftUI's update).
+  func watchWorkingLine(isNew: Bool) {
+    guard isNew || timelineGate.isPaused else { return }
+    Task { @MainActor [weak self] in
+      guard let self, isViewLoaded else { return }
+      let wasPaused = timelineGate.isPaused
+      if wasPaused {
+        isSceneInBackground = readSceneInBackground()
+        // UIKit draws it, so a disappearance that never got its return is over.
+        if ViewVisibilityObserver.isShown(collectionView) { isListHidden = false }
+        observeListVisibility()
+      }
+      guard isNew || wasPaused != timelineGate.isPaused else { return }
+      AppLog.app.notice(
+        "working_line paused=\(timelineGate.isPaused) was_paused=\(wasPaused) reduce_motion=\(UIAccessibility.isReduceMotionEnabled) low_power=\(ProcessInfo.processInfo.isLowPowerModeEnabled)"
+      )
     }
   }
 
@@ -337,7 +377,11 @@ extension TranscriptListViewController {
         // Pinned to the top like message rows, so it grows in clipped.
         TopAnchoredRow {
           let activity = configuration.working ?? WorkingActivity(needsInput: configuration.hasPendingRequests)
-          WorkingLineRow(activity: activity)
+          WorkingLineRow(
+            activity: activity,
+            toggleThought: { [weak self] in self?.send(.thoughtTapped) },
+            askThinking: { [weak self] thoughtID, ask in self?.send(.thinkingAskTapped(thoughtID: thoughtID, ask)) }
+          )
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         // Cells don't inherit the session's environment. The run's key

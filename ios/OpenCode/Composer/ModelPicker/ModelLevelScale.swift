@@ -1,14 +1,23 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import CoreGraphics
 import Foundation
 
 /// The thinking levels a model offers, as the level panel and the meter's
-/// slide step through them: the model's default first, then its variants lowest to
-/// highest. A nil level is the default.
+/// slide step through them: its variants lowest to highest. A nil level is the
+/// model's default: the variant it stands for when the server says which, else
+/// a stop of its own, first.
 nonisolated struct ModelLevelScale: Equatable, Sendable {
   let levels: [String?]
+  private let defaultLevel: String?
 
-  init(variants: [String]) {
-    levels = [nil] + ModelVariant.sorted(variants.filter { $0 != "default" })
+  init(variants: [String], defaultVariant: String? = nil) {
+    defaultLevel = defaultVariant.flatMap { $0 != "default" && variants.contains($0) ? $0 : nil }
+    levels = (defaultLevel == nil ? [nil] : []) + ModelVariant.sorted(variants.filter { $0 != "default" })
+  }
+
+  init(_ model: OpenCodeModel) {
+    self.init(variants: model.variants, defaultVariant: model.defaultVariant)
   }
 
   var count: Int { levels.count }
@@ -17,12 +26,13 @@ nonisolated struct ModelLevelScale: Equatable, Sendable {
   /// The variants alone, for the level bars.
   var variants: [String] { levels.compactMap(\.self) }
 
-  /// A level's stop; the default, `"default"`, or a level the model no longer
-  /// offers is the first.
+  /// A level's stop; nil, `"default"`, or a level the model no longer offers is
+  /// the default's.
   func index(of level: String?) -> Int {
-    guard let level, level != "default" else { return 0 }
-    return levels.firstIndex(of: level) ?? 0
+    levels.firstIndex(of: chosen(level) ?? defaultLevel) ?? levels.firstIndex(of: defaultLevel) ?? 0
   }
+
+  private func chosen(_ level: String?) -> String? { level == "default" ? nil : level }
 
   func level(at index: Int) -> String? {
     levels[min(max(index, 0), levels.count - 1)]
@@ -33,9 +43,10 @@ nonisolated struct ModelLevelScale: Equatable, Sendable {
     self.level(at: index(of: level) + delta)
   }
 
-  static func label(_ level: String?) -> String {
-    guard let level, level != "default" else { return "Default" }
-    return ModelVariant.label(level)
+  /// The word for `level`: the default says which level it is, when that's known.
+  func label(_ level: String?) -> String {
+    guard let shown = chosen(level) ?? defaultLevel else { return "Default" }
+    return ModelVariant.label(shown, offered: variants)
   }
 
   // MARK: Scrub
@@ -54,7 +65,7 @@ nonisolated extension OpenCodeModel {
   /// The level last picked for this model (`modelVariants`, by `id`), while
   /// the model still offers it; nil is its default.
   func savedLevel(in saved: [String: String]) -> String? {
-    guard ModelLevelScale(variants: variants).isAdjustable,
+    guard ModelLevelScale(self).isAdjustable,
           let level = saved[id], level != "default", variants.contains(level) else { return nil }
     return level
   }

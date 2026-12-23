@@ -385,6 +385,11 @@ struct TranscriptEntryView: View {
   /// are counted (“2 subagents finished”), and any other notices are Updates.
   static func toolGroupLabel(_ tools: [OpenCodeTranscriptItem]) -> (text: String, cue: String?) {
     let toolCount = tools.count { if case .tool = $0 { true } else { false } }
+    let thoughts = tools.compactMap { if case let .thought(_, thought) = $0 { thought } else { nil } }
+    if thoughts.count == tools.count, let last = thoughts.last {
+      let seconds = thoughts.compactMap(\.seconds).reduce(0, +)
+      return (seconds > 0 ? "Thought for \(WorkingNow.time(seconds))" : last.title, nil)
+    }
     if toolCount == 0 {
       let notices = tools.compactMap { item -> (heading: String, kind: TranscriptNoticeKind?)? in
         guard case let .notice(_, text, _, kind) = item else { return nil }
@@ -473,6 +478,11 @@ struct TranscriptEntryView: View {
 
     case .runRetry:
       EmptyView()
+
+    case let .thought(_, thought):
+      TranscriptBand(verticalPadding: InlineRowMetrics.bandPadding) {
+        ThoughtView(thought: thought) { send(.copyTextTapped($0)) }
+      }
     }
   }
 
@@ -546,7 +556,8 @@ struct TranscriptEntryView: View {
   /// and tables use. Grouping, notices and counting are unchanged.
   private func inlineToolGroupView(tools: [OpenCodeTranscriptItem]) -> some View {
     let key = rowID ?? entry.id
-    var isExpanded = disclosure.toolGroups.contains(key)
+    let startsOpen = disclosure.opensThoughts && tools.contains { if case .thought = $0 { true } else { false } }
+    var isExpanded = disclosure.toolGroups.contains(key) != startsOpen
 #if DEBUG
     if TranscriptDisclosureState.labExpandsTools { isExpanded = !isExpanded }
 #endif
@@ -556,7 +567,7 @@ struct TranscriptEntryView: View {
     // Rows read every script's calls: built only for a band that shows, never
     // for a collapsed group, which is drawn again on every scroll and update.
     let rows = isExpanded ? InlineToolRow.rows(tools) : []
-    let toggle = { disclosure.toggle(\.toolGroups, key, in: entry.id, crossFades: true) }
+    let toggle = { disclosure.toggle(\.toolGroups, key, in: entry.id, crossFades: true, startsOpen: startsOpen) }
     return VStack(alignment: .leading, spacing: TranscriptMetrics.clustered) {
       Button(action: toggle) {
         InlineToolGroupHeaderLabel(header: header)
@@ -596,7 +607,12 @@ struct TranscriptEntryView: View {
   private func toolBand(_ rows: [InlineToolRow]) -> some View {
     TranscriptBand(verticalPadding: InlineRowMetrics.bandPadding) {
       VStack(alignment: .leading, spacing: 0) {
-        ForEach(rows) { row in inlineToolRow(row) }
+        if rows.allSatisfy({ if case .thought = $0.kind { true } else { false } }) {
+          // The header already said it is a thought: its words follow.
+          ForEach(rows) { row in thoughtBody(row) }
+        } else {
+          ForEach(rows) { row in inlineToolRow(row) }
+        }
       }
     }
   }
@@ -610,6 +626,21 @@ struct TranscriptEntryView: View {
     case .notice:
       inlineRowLabel(row, expanded: false)
         .accessibilityElement(children: .combine)
+    case .thought:
+      let expanded = disclosure.tools.contains(row.id) != disclosure.opensThoughts
+      VStack(alignment: .leading, spacing: 0) {
+        Button {
+          disclosure.toggle(\.tools, row.id, in: entry.id, crossFades: true, startsOpen: disclosure.opensThoughts)
+        } label: {
+          inlineRowLabel(row, expanded: false)
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+        .accessibilityHint(expanded ? "Hides the thoughts" : "Shows the thoughts")
+        if expanded {
+          thoughtBody(row).padding(.top, TranscriptMetrics.compact).disclosedTransition()
+        }
+      }
     case let .tool(call):
       inlineRowDisclosure(row, bodies: [(row.id, call)])
     case let .reads(calls):
@@ -617,6 +648,14 @@ struct TranscriptEntryView: View {
     case let .script(_, scripts):
       // Any of a script's rows opens the script: its code and what it printed.
       inlineRowDisclosure(row, bodies: Array(zip(row.memberIDs, scripts)))
+    }
+  }
+
+  @ViewBuilder
+  private func thoughtBody(_ row: InlineToolRow) -> some View {
+    if case let .thought(thought) = row.kind {
+      ThoughtView(thought: thought) { send(.copyTextTapped($0)) }
+        .padding(.vertical, InlineRowMetrics.rowPadding)
     }
   }
 
@@ -953,7 +992,7 @@ struct ReplyCopyGlyph: View {
 }
 
 /// The reply's Listen glyph beside Copy, in the same 44 pt slot language: a
-/// speaker at rest, a spinner while the clip renders, pause/play while it
+/// speaker at rest, a spinner until the first sound, pause/play while it
 /// sounds, and a mark when it failed (a tap retries).
 private struct ReplyListenGlyph: View {
   let phase: ListenController.Phase?
@@ -996,6 +1035,11 @@ private struct ReplyActions: View {
   @State private var copied = false
   @State private var copyGeneration = 0
 
+  private var isReading: Bool {
+    let phase = listenController?.phase(for: entryID)
+    return phase == .playing || phase == .paused
+  }
+
   var body: some View {
     HStack(spacing: 0) {
       Button(action: copy) {
@@ -1015,6 +1059,7 @@ private struct ReplyActions: View {
       }
       .accessibilityIdentifier("reply-copy")
       if let listenController {
+        if isReading { ReplyJumpButton(controller: listenController, isForward: false) }
         Button {
           listenController.toggle(
             entryID: entryID,
@@ -1030,26 +1075,34 @@ private struct ReplyActions: View {
           Label(listenLabel(for: listenController.phase(for: entryID)), systemImage: "speaker.wave.2")
         }
         .accessibilityIdentifier("reply-listen")
+        if isReading {
+          ReplyJumpButton(controller: listenController, isForward: true)
+          ReplySpeedButton(controller: listenController)
+          if listenController.note(for: entryID) == nil { ReplyListenProgress(controller: listenController) }
+        }
       }
-      Button {
-        onReport(OpenCodeMarkdownBlock.markdown(from: blocks))
-      } label: {
-        Image(systemName: "exclamationmark.bubble")
-          .font(.subheadline)
-          .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-          .foregroundStyle(.secondary)
-          .frame(width: 44)
-          .rowHitTarget(top: TranscriptMetrics.flowHalf, bottom: ReplyCopyGlyph.targetBottom, leading: 0)
+      // The bar takes the row while it reads.
+      if !isReading {
+        Button {
+          onReport(OpenCodeMarkdownBlock.markdown(from: blocks))
+        } label: {
+          Image(systemName: "exclamationmark.bubble")
+            .font(.subheadline)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .foregroundStyle(.secondary)
+            .frame(width: 44)
+            .rowHitTarget(top: TranscriptMetrics.flowHalf, bottom: ReplyCopyGlyph.targetBottom, leading: 0)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Report This Reply")
+        .accessibilityShowsLargeContentViewer {
+          Label("Report This Reply", systemImage: "exclamationmark.bubble")
+        }
+        .accessibilityIdentifier("reply-report")
       }
-      .buttonStyle(.plain)
-      .accessibilityLabel("Report This Reply")
-      .accessibilityShowsLargeContentViewer {
-        Label("Report This Reply", systemImage: "exclamationmark.bubble")
-      }
-      .accessibilityIdentifier("reply-report")
-      // One line in the row's own height, so a failure never moves the transcript.
-      if listenController?.phase(for: entryID) == .failed {
-        Text("Couldn’t read this aloud. Tap ! to retry.")
+      // One line in the row's own height, so it never moves the transcript.
+      if let note = listenController?.note(for: entryID) {
+        Text(note)
           .font(.footnote)
           .foregroundStyle(.secondary)
           .lineLimit(1)

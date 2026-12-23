@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import Synchronization
 
@@ -24,6 +26,11 @@ nonisolated struct OpenCodeClientError: Error, Equatable, Sendable {
   /// The request this answered was already settled, or is gone, on the
   /// server: trying again can't help.
   var requestSettled = false
+  /// The computer's or the relay's own name for why it refused
+  /// (`refusal(in:)`), when it is one the app acts on.
+  var refusal: String? = nil
+  /// From away the computer answers this only to a phone that was let in through the key door.
+  var isPhoneNotLetIn: Bool { refusal == "phone_not_let_in" }
   /// The server answered `LocationNotFoundError`: the folder the request is
   /// scoped to (a session's, say) no longer exists on the computer.
   var isLocationMissing: Bool { message == Self.folderGoneMessage }
@@ -38,6 +45,17 @@ nonisolated struct OpenCodeClientError: Error, Equatable, Sendable {
     struct Tagged: Decodable { var _tag: String }
     guard status == 404, let tagged = try? JSONDecoder().decode(Tagged.self, from: body) else { return false }
     return tagged._tag == "LocationNotFoundError"
+  }
+
+  private static let refusals: Set = [
+    "phone_not_let_in", "machine_scope", "ForbiddenError", "key_gone", "key_format", "key_refused", "provider_unknown",
+  ]
+
+  /// Why a request was refused, for the few reasons the app has an answer to.
+  static func refusal(in body: Data) -> String? {
+    struct Answer: Decodable { var kind: String?; var error: String?; var _tag: String? }
+    guard let answer = try? JSONDecoder().decode(Answer.self, from: body) else { return nil }
+    return [answer.kind, answer.error, answer._tag].compactMap(\.self).first(where: refusals.contains)
   }
 
   /// A request that got no answer from the server.

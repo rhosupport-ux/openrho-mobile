@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -298,11 +300,49 @@ struct ServerFlowTests {
     #expect(failedApp.failureTitle(defaultPhase: .connect) == "Couldn’t Pair")
     #expect(AppFeature.State().failureTitle(defaultPhase: .pair) == "Couldn’t Pair")
 
+    let now = Date(timeIntervalSince1970: 1_000_000)
+    func away(_ reason: ServerAbsence.Reason, seen: TimeInterval? = 7_200, rejected: Bool = false) -> ServerConnectionNotice? {
+      ServerConnectionNotice(
+        status: .disconnected, credentialsRejected: rejected, errorMessage: nil, server: studio, isSwitching: false,
+        absence: ServerAbsence(reason: reason, lastSeen: seen.map { now.addingTimeInterval(-$0) }), now: now
+      )
+    }
+    #expect(away(.closed)?.title == "OpenRho is closed on Studio")
+    #expect(away(.closed)?.detail == "Last seen 2 hours ago")
+    #expect(away(.closed, seen: -3)?.detail == "Last seen just now")
+    #expect(away(.switchedOff)?.title == "Phone access is off on Studio")
+    #expect(away(.lost)?.title == "Studio is off or has no internet")
+    #expect(away(.notConnected, seen: nil)?.title == "Studio isn’t connected")
+    #expect(away(.notConnected, seen: nil)?.detail == "OpenRho may be closed there")
+    #expect(away(.noInternet)?.title == "You have no internet")
+    #expect(away(.noInternet)?.detail == "Your chats are still here to read")
+    #expect(away(.closed)?.action == "Try Again")
+    #expect(away(.closed)?.primary == .retry)
+    #expect(away(.closed, rejected: true)?.kind == .signInFailed, "a refused sign-in comes first")
+
     let signIn = notice(.disconnected, rejected: true, error: "Unauthorized")
     #expect(signIn?.title == "Couldn’t sign in to Studio")
     #expect(signIn?.detail == nil)
     #expect(signIn?.action == "Pair Again")
     #expect(signIn?.primary == .pairAgain)
+
+    let account = OpenCodeServer(
+      url: "https://cloud.test/v1/machines/m1/c",
+      username: "",
+      password: "",
+      headers: [.init(name: "Authorization", value: "Bearer rho_session_1")]
+    )
+    let refused = ServerConnectionNotice(
+      status: .disconnected,
+      credentialsRejected: true,
+      errorMessage: "Unauthorized",
+      server: account,
+      isSwitching: false
+    )
+    #expect(refused?.action == "Sign In", "a computer from the account has nothing to pair")
+    #expect(refused?.primary == .signIn)
+    #expect(ServerSwitchNote(server: account, returnedTo: "Laptop", reason: .signInFailed).action == "Sign In")
+    #expect(ServerSwitchNote(server: account, returnedTo: "Laptop", reason: .unreachable).action == "Try Again")
   }
 
   // MARK: Drawer list

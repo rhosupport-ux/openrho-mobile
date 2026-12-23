@@ -49,7 +49,9 @@ struct AppView: View {
       // The first run's onboarding, over the app while its first pairing
       // lands: one view from Scan to Connected, so the field never restarts.
       if showsResonance {
-        ResonanceView(store: store)
+        ResonanceView(store: store, isCovered: store.showsStart || store.looksAround)
+          .transition(.opacity)
+        StartOverlay(store: store)
           .transition(.opacity)
       }
     }
@@ -213,10 +215,12 @@ struct AppView: View {
     if store.resonance.landing == .none, let homeStore = store.scope(\.home, action: \.home) {
       // While the onboarding's Connected beat holds, Home waits: parts of it
       // live in windows of their own, which would show over the onboarding.
-      HomeView(
-        store: homeStore,
-        isBlockedByAppOverlay: store.presentsOverApp || showsResonance
-      )
+      StartTabs(store: store, hasComputer: true) {
+        HomeView(
+          store: homeStore,
+          isBlockedByAppOverlay: store.presentsOverApp || showsResonance || store.start.tab != .chat
+        )
+      }
     } else if !showsResonance {
       connectionView
     }

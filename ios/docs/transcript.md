@@ -544,11 +544,33 @@ change must keep, and the tests that pin them.
 ## Working line
 
 - Working (inline, at the Used N rows' size) always means the main session's own run.
-  The text stays still, centred with the orb, and VoiceOver reads only the text. It leads with the activity orb
-  (`WorkingIndicator`): Starting Up for 1.4 s from a run this screen saw start,
-  Thinking, Waiting for Input on a pending request, then a 0.55 s Done or Failed
+  The line says what happens now (`WorkingNow`): “Thinking, 4 min 12 s”, “Reading notes.md”,
+  “Running npm test, 8 s”, “Writing the answer”, “Waiting for the model, 3 s”. Words that
+  were flowing and stop for 30 s read “No word for 30 s”; a dropped server “Connection
+  lost. Trying again”. The seconds come from `SessionScrollEdgeBridge.workingArrival`, so
+  they outlive scrolling; a light crosses the words every 1.2 s while the run works, and a
+  run that starts with the row's motion paused reads again what paused it
+  (`watchWorkingLine`, logged as `working_line`). What was already going on when the screen opened shows none.
+  It is centred with the orb, and VoiceOver reads it without the seconds. It leads with our dotted orb
+  (`RhoOrbAtWork`, `WorkingActivity.orb`): Thinking, Searching, Using a Tool, Writing, Waiting
+  for You on a pending request, then a 1 s Done or Failed
   flash when a run the server answered ends. A run that answers after an earlier
   run's error in the same turn ends Done, and that error row stays put.
+- **Thoughts.** While the model thinks, a tap on the line opens its thoughts under the reply
+  (`ThoughtView`): quieter type, a frame of at most 320 pt that follows the newest words,
+  Copy. When the thought ends it folds to “Thought for 43 s” among the tools around it
+  (it isn't counted as one), and opens again there, also in old sessions. A model whose maker
+  sends no words reads “This model does not share its thoughts.”; one that sends a summary
+  (`OpenCodeModel.summarizesThoughts`) says so. **Settings › Sessions › Thinking** is Always
+  Open, Folded (the default) or Hidden (`@Shared(.thinkingView)`), kept in the RHOBEAR account
+  for every device. A tap counts for the running turn; the next one follows Settings again.
+  The words live apart from the line's state (`ThoughtWords`), so a closed thought redraws
+  nothing. Listen, calls, Copy of a reply and the New divider never use a thought.
+- **A long thought** (`ThinkingOffer`): after 3 minutes of one thought the line adds “Still
+  thinking.” with Answer Now, Think Less (when the model has a lower level) and Keep Going.
+  Each goes to `POST /api/session/:id/interrupt?think=answer|less`; Keep Going only puts the
+  offer away. Offered once per thought, and only by OpenRho 2.6 or later: an older server
+  would stop the turn.
 - It then hands off to the reply's copy button in the same row (D-25,
   `WorkingHandoffPose`); `WorkingLineRow` lays out like the reply end, so nothing
   moves. A turn without text only fades it out; Reduce Motion cross-fades.

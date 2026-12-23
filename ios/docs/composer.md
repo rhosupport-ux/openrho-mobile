@@ -802,6 +802,14 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## Model picker
 
+- Under a model's name stand its provider (where a section mixes them), its context
+  (`limit.context`, “131K”) and an eye when it reads pictures (`capabilities.input`).
+  What the server doesn't say isn't shown.
+- A model whose default level the server names (`defaultVariant`) says that level until the
+  person picks one, and has no stop called Default (`ModelLevelScale`). One that only switches
+  thinking off or on (`none`, `high`) reads Off and On. The level menu says that thinking is
+  billed as output.
+
 - Provider labels in the picker and Settings, including search, come from
   `/api/provider` for the same directory as `/api/model`. Preserve workspace
   names such as “Anomaly / OpenCode”. If the read fails or a name is missing,
@@ -847,7 +855,7 @@ extra attempts; the identity is observational only (network-resilience.md).
   point (composer chip, Session Info sheet's Model row, What's New, and send-without-model).
   - **Composer chip** (`OnePickerChip`): one 44 pt tap area reading `[ProviderMark] <Short name> <Level>`
     (plain level word dimmed in the same font and weight with no arc or dot separator by
-    default; no word at the model's default level, and the word drops (`ViewThatFits`) rather
+    default; no word at a default level the server doesn't name, and the word drops (`ViewThatFits`) rather
     than truncate the model name, judged on the model's longest level word
     (`LevelWordFit`) so it stays shown or dropped across all its levels, so the name keeps the room, while VoiceOver still
     reads the level; VoiceOver adjustable action steps levels). When only the level changes, the
@@ -944,8 +952,8 @@ extra attempts; the identity is observational only (network-resilience.md).
     (`openAndCloseRedrawOnlyLeavesNotSessionComposerOrCatalogPerFrame`, which also holds
     an open and a close to zero catalog builds). The perf harness measures the open and the
     close as `picker_open` and `picker_close` (`PerfTransitionWindow`).
-- **Hide Unused Models** experiment (`hideModels`, OC-510; testers asked to hide models
-  and providers they never use). See [below](#hide-unused-models-experimental-hidemodels-oc-510).
+- **Hide Unused Models** (OC-510; testers asked to hide models
+  and providers they never use). See [below](#hide-unused-models-oc-510).
 - **Applying picks**: each send and compaction applies the waiting pick
   (`pendingModel`) with `POST …/model` just before its request, until an admitted send
   carries it (`modelApplied`). A queued mid-run send applies nothing; its pick
@@ -955,12 +963,11 @@ extra attempts; the identity is observational only (network-resilience.md).
   (“Couldn’t switch model: …”). A call applies it inside its `RetryBudget`; a session
   it creates with a refused model gets nothing sent (`pickWaiting`).
 
-## Agent Selection (experimental `agentSelection`, OC-511)
+## Agent Selection (OC-511)
 
-- Only its own switch turns it on: All Experiments leaves it out
-  ([experiments.md](experiments.md#all-experiments-p217)), so the row shows only the model
-  chip unless someone asks for agents.
-- Off, the composer is unchanged. On, an agent chip (the agent's name and a chevron,
+- On for everyone. With one agent the chip still stands there and names it. The
+  `agentSelection` case stays for tests (`ExperimentalFeature.isShipped`).
+- An agent chip (the agent's name and a chevron,
   `ComposerAgentChip`, `Composer/AgentPicker.swift`) sits before the model chip in the
   accessory row. It's a stock `Menu`: one Agent section of checkmark toggles, the server's
   primary agents (`GET /api/agent` for the session's directory, `mode` primary or all, not
@@ -1434,9 +1441,9 @@ extra attempts; the identity is observational only (network-resilience.md).
   silent and not retried. Voice steers do the same via
   `OpenCodeClient.moveToBackgroundBeforeSteer`.
 
-## Hide Unused Models (experimental `hideModels`, OC-510)
+## Hide Unused Models (OC-510)
 
-- **Settings › Models** (shown only with the experiment on, after Composer) lists the
+- **Settings › Models** (after Sessions) lists the
   server's providers (`GET /api/model` with no directory) with a summary (“All”, “4 of
   12”, “Hidden”). A provider's page has **Show <Provider>** and a searchable switch per
   model. A segmented choice at the top picks **Hide** (switch off what you never use) or
@@ -1453,4 +1460,4 @@ extra attempts; the identity is observational only (network-resilience.md).
   (`OnePickerShowAllCell`), which lists everything until the picker closes
   (`showsAllModels`, then **Show Fewer Models**). While any model is hidden it shows that
   row instead of **No Models** or the search empty state, even with nothing left to list.
-  Voice still lists the whole catalog. Off, it reads `models` exactly as before.
+  Voice still lists the whole catalog. With nothing chosen it reads `models` as they are.

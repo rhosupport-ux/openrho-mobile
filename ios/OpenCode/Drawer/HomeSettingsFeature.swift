@@ -59,6 +59,12 @@ struct HomeSettingsFeature {
     case appearanceColorSchemeChanged(AppearanceColorScheme)
     case returnKeySendsChanged(Bool)
     case sendVoiceAsAudioChanged(Bool)
+    /// Settings › Sessions › Thinking.
+    case thinkingViewChanged(ThinkingView)
+    /// Brings the choice and the signed-in account's together.
+    case thinkingSyncRequested
+    /// `sent` is what this phone had to send, `view` what the account has now.
+    case thinkingSynced(RhobearAccount, sent: ThinkingView?, view: ThinkingView?)
     /// Settings › Sessions › Start In.
     case newSessionStartChanged(NewSessionStart)
     /// Settings › Sessions › Open at Launch, for this server.
@@ -72,6 +78,7 @@ struct HomeSettingsFeature {
   @Dependency(\.haptics) var haptics
   @Dependency(\.soundEffects) var soundEffects
   @Dependency(\.shareInbox) var shareInbox
+  @Dependency(\.rhobearAccount) var accountClient
 
   @discardableResult
   private func setShared<Key: SharedKey>(_ key: Key.Default, to next: Key.Value) -> Bool
@@ -80,6 +87,22 @@ struct HomeSettingsFeature {
     guard current != next else { return false }
     $current.withLock { $0 = next }
     return true
+  }
+
+  /// Nothing while signed out. One that fails is tried again the next time Home opens.
+  private func syncThinking() -> Effect<Action> {
+    @Shared(.rhobearAccount) var account
+    @Shared(.thinkingView) var here
+    @Shared(.thinkingViewUnsent) var unsent
+    guard let account else { return .none }
+    let sent = unsent ? here : nil
+    return .run { [accountClient] send in
+      do throws(RhobearAccountError) {
+        await send(.thinkingSynced(account, sent: sent, view: try await accountClient.syncThinking(account, unsent: sent)))
+      } catch {
+        AppLog.app.info("Thinking setting not synced: \(error.code)")
+      }
+    }
   }
 
   /// What switching one experiment does beyond its saved switch. Home ends
@@ -265,6 +288,33 @@ struct HomeSettingsFeature {
 
       case let .sendVoiceAsAudioChanged(on):
         setShared(.sendVoiceAsAudio, to: on)
+        return .none
+
+      case let .thinkingViewChanged(next):
+        guard setShared(.thinkingView, to: next) else { return .none }
+        // Signed out, the choice is this phone's alone.
+        @Shared(.rhobearAccount) var account
+        setShared(.thinkingViewUnsent, to: account != nil)
+        return syncThinking()
+
+      case .thinkingSyncRequested:
+        return syncThinking()
+
+      case let .thinkingSynced(asked, sent, view):
+        @Shared(.rhobearAccount) var account
+        @Shared(.thinkingView) var here
+        @Shared(.thinkingViewUnsent) var unsent
+        guard account == asked else { return .none }
+        // Changed again while the answer was on its way: that choice has its own sync.
+        if unsent, here != sent { return .none }
+        setShared(.thinkingViewUnsent, to: false)
+        if let view {
+          setShared(.thinkingView, to: view)
+        } else if here != .folded {
+          // Chosen here while signed out, and never on the account: this phone's choice becomes the account's.
+          setShared(.thinkingViewUnsent, to: true)
+          return syncThinking()
+        }
         return .none
 
       case let .newSessionStartChanged(start):

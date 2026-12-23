@@ -1,0 +1,1259 @@
+{
+ "jobs": [
+  {
+   "id": "student",
+   "name": "Student",
+   "icon": "ic-student.webp"
+  },
+  {
+   "id": "developer",
+   "name": "Developer",
+   "icon": "ic-shell.webp"
+  },
+  {
+   "id": "business",
+   "name": "Business owner",
+   "icon": "ic-business.webp"
+  },
+  {
+   "id": "creator",
+   "name": "Creator",
+   "icon": "ic-creator.webp"
+  },
+  {
+   "id": "teacher",
+   "name": "Teacher",
+   "icon": "ic-teacher.webp"
+  },
+  {
+   "id": "maker",
+   "name": "Maker",
+   "icon": "ic-shaperho.webp"
+  },
+  {
+   "id": "designer",
+   "name": "Designer",
+   "icon": "ic-designs.webp"
+  },
+  {
+   "id": "games",
+   "name": "Game maker",
+   "icon": "ic-gorho.webp"
+  }
+ ],
+ "icons": {
+  "imagine": "ic-imagine.webp",
+  "search": "ic-search.webp",
+  "speech": "ic-speech.webp",
+  "sight": "ic-sight.webp",
+  "shaperho": "ic-shaperho.webp",
+  "servers": "ic-servers.webp",
+  "cub": "ic-cub.webp",
+  "key": "ic-key.webp",
+  "machines": "ic-machines.webp",
+  "driverho": "ic-driverho.webp",
+  "deskrho": "ic-deskrho.webp",
+  "core": "ic-core.webp",
+  "settings": "ic-settings.webp"
+ },
+ "cards": [
+  {
+   "id": "imagine",
+   "kind": "ours",
+   "name": "Imagine",
+   "line": "Say it, and it is a picture. Three to choose from.",
+   "note": "Try it",
+   "front": true,
+   "photo": "made-pip-a1-1.webp",
+   "badge": "ic-imagine.webp",
+   "page": "imagine"
+  },
+  {
+   "id": "voice",
+   "kind": "ours",
+   "name": "Voice",
+   "line": "Reads your words aloud, and writes down what you say.",
+   "note": "Try it",
+   "front": true,
+   "icon": "ic-speech.webp",
+   "page": "voice"
+  },
+  {
+   "id": "search",
+   "kind": "ours",
+   "name": "Search",
+   "line": "Your agent reads the web and says where it read it.",
+   "note": "Try it",
+   "front": true,
+   "icon": "ic-search.webp",
+   "page": "search"
+  },
+  {
+   "id": "3d",
+   "kind": "ours",
+   "name": "ShapeRho 3D",
+   "line": "Words or a photo become a part you can print.",
+   "note": "Watch it",
+   "front": true,
+   "photo": "made-dragon.webp",
+   "badge": "ic-shaperho.webp",
+   "page": "3d"
+  },
+  {
+   "id": "vision",
+   "kind": "ours",
+   "name": "Vision",
+   "line": "Looks at a picture or a page and tells you what is there.",
+   "note": "See what it does",
+   "front": true,
+   "icon": "ic-sight.webp",
+   "page": "vision"
+  },
+  {
+   "id": "servers",
+   "kind": "ours",
+   "name": "Servers",
+   "line": "Your own computer in the cloud, always on.",
+   "note": "See the sizes",
+   "front": true,
+   "icon": "ic-servers.webp",
+   "page": "servers"
+  },
+  {
+   "id": "driverho",
+   "kind": "ours",
+   "name": "DriveRho",
+   "line": "Your agent uses your computer while you watch.",
+   "note": "Use on My Computer",
+   "front": true,
+   "icon": "ic-driverho.webp"
+  },
+  {
+   "id": "deskrho",
+   "kind": "ours",
+   "name": "DeskRho",
+   "line": "Answers your phone when you cannot.",
+   "note": "A number for your AI",
+   "front": true,
+   "icon": "ic-deskrho.webp"
+  },
+  {
+   "id": "reviews",
+   "kind": "ours",
+   "name": "Reviews",
+   "line": "Reads every change before it goes in.",
+   "note": "Works with GitHub",
+   "front": true,
+   "icon": "ic-reviews.webp"
+  },
+  {
+   "id": "mod0",
+   "kind": "models",
+   "name": "GLM 5.3 Flash",
+   "line": "Z.ai. Remembers 1 million tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "Z"
+  },
+  {
+   "id": "mod1",
+   "kind": "models",
+   "name": "Gemma 3 4B",
+   "line": "Google. Remembers 131 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "G"
+  },
+  {
+   "id": "mod2",
+   "kind": "models",
+   "name": "Mistral Small 3.2 24B",
+   "line": "Mistral AI. Remembers 128 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "M"
+  },
+  {
+   "id": "mod3",
+   "kind": "models",
+   "name": "DeepSeek V4 Flash 0731",
+   "line": "DeepSeek. Remembers 1 million tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "m"
+  },
+  {
+   "id": "mod4",
+   "kind": "models",
+   "name": "DeepSeek V4.1 Flash",
+   "line": "DeepSeek. Remembers 1 million tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "m"
+  },
+  {
+   "id": "mod5",
+   "kind": "models",
+   "name": "Qwen3 VL 30B",
+   "line": "Alibaba Qwen. Remembers 262 thousand tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "A"
+  },
+  {
+   "id": "mod6",
+   "kind": "models",
+   "name": "Nemotron 3.5 Lightning",
+   "line": "NVIDIA. Remembers 262 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "N"
+  },
+  {
+   "id": "mod8",
+   "kind": "models",
+   "name": "GLM 5.3",
+   "line": "Z.ai. Remembers 1 million tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "Z"
+  },
+  {
+   "id": "mod9",
+   "kind": "models",
+   "name": "Kimi K3.1 Pro",
+   "line": "Moonshot AI. Remembers 1 million tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "M"
+  },
+  {
+   "id": "mod14",
+   "kind": "models",
+   "name": "gemma-3-12b-it",
+   "line": "Google. Remembers 131 thousand tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "G"
+  },
+  {
+   "id": "mod19",
+   "kind": "models",
+   "name": "Ling-3.0-flash",
+   "line": "inclusionAI. Remembers 131 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "i"
+  },
+  {
+   "id": "mod20",
+   "kind": "models",
+   "name": "Ling-3.0-flash-VL",
+   "line": "inclusionAI. Remembers 131 thousand tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "i"
+  },
+  {
+   "id": "mod23",
+   "kind": "models",
+   "name": "Llama-3.3-70B-Instruct-Turbo",
+   "line": "Meta. Remembers 131 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "M"
+  },
+  {
+   "id": "mod24",
+   "kind": "models",
+   "name": "Llama-4-Scout-17B-16E-Instruct",
+   "line": "Meta. Remembers 328 thousand tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "M"
+  },
+  {
+   "id": "mod28",
+   "kind": "models",
+   "name": "phi-4",
+   "line": "Microsoft. Remembers 16 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "M"
+  },
+  {
+   "id": "mod29",
+   "kind": "models",
+   "name": "Mistral-Nemo-Instruct-2407",
+   "line": "Mistral AI. Remembers 131 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "M"
+  },
+  {
+   "id": "mod31",
+   "kind": "models",
+   "name": "Kimi-K2.6",
+   "line": "Moonshot AI. Remembers 262 thousand tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "M"
+  },
+  {
+   "id": "mod32",
+   "kind": "models",
+   "name": "gpt-oss-20b",
+   "line": "OpenAI. Remembers 131 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "O"
+  },
+  {
+   "id": "mod33",
+   "kind": "models",
+   "name": "Qwen2.5-72B-Instruct",
+   "line": "Alibaba Qwen. Remembers 33 thousand tokens",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "A"
+  },
+  {
+   "id": "mod49",
+   "kind": "models",
+   "name": "DaisyRose-27B",
+   "line": "RadixArk. Remembers 262 thousand tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "R"
+  },
+  {
+   "id": "mod50",
+   "kind": "models",
+   "name": "Inkling-2-Mini",
+   "line": "Thinking Machines. Remembers 1 million tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "T"
+  },
+  {
+   "id": "mod51",
+   "kind": "models",
+   "name": "Inkling-2-Small",
+   "line": "Thinking Machines. Remembers 1 million tokens, reads pictures",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "T"
+  },
+  {
+   "id": "mod63",
+   "kind": "models",
+   "name": "FLUX.2 Klein 4B",
+   "line": "Black Forest Labs",
+   "note": "Pick it in any chat",
+   "front": false,
+   "letter": "m"
+  },
+  {
+   "id": "con-gmail",
+   "kind": "works",
+   "name": "Gmail",
+   "line": "Finds a mail, writes the answer",
+   "note": "Works with OpenRho",
+   "front": true,
+   "letter": "G"
+  },
+  {
+   "id": "con-google-calendar",
+   "kind": "works",
+   "name": "Google Calendar",
+   "line": "Knows your day",
+   "note": "Works with OpenRho",
+   "front": false,
+   "letter": "C"
+  },
+  {
+   "id": "con-google-drive",
+   "kind": "works",
+   "name": "Google Drive",
+   "line": "Opens your files",
+   "note": "Works with OpenRho",
+   "front": false,
+   "letter": "D"
+  },
+  {
+   "id": "con-github",
+   "kind": "works",
+   "name": "GitHub",
+   "line": "Your code and its pull requests",
+   "note": "Works with OpenRho",
+   "front": true,
+   "letter": "g"
+  },
+  {
+   "id": "con-slack",
+   "kind": "works",
+   "name": "Slack",
+   "line": "Reads and writes in your team",
+   "note": "Works with OpenRho",
+   "front": false,
+   "letter": "S"
+  },
+  {
+   "id": "con-canva",
+   "kind": "works",
+   "name": "Canva",
+   "line": "Your designs",
+   "note": "Works with OpenRho",
+   "front": false,
+   "letter": "c"
+  },
+  {
+   "id": "con-linear",
+   "kind": "works",
+   "name": "Linear",
+   "line": "Your team’s work list",
+   "note": "Works with OpenRho",
+   "front": true,
+   "letter": "l"
+  },
+  {
+   "id": "con-figma",
+   "kind": "works",
+   "name": "Figma",
+   "line": "Reads your designs",
+   "note": "Works with OpenRho",
+   "front": false,
+   "letter": "f"
+  },
+  {
+   "id": "con-stripe",
+   "kind": "works",
+   "name": "Stripe",
+   "line": "Payments and docs",
+   "note": "Works with OpenRho",
+   "front": false,
+   "letter": "s"
+  },
+  {
+   "id": "con-sentry",
+   "kind": "works",
+   "name": "Sentry",
+   "line": "Your app’s errors",
+   "note": "Works with OpenRho",
+   "front": true,
+   "letter": "S"
+  },
+  {
+   "id": "con-telegram",
+   "kind": "works",
+   "name": "Telegram",
+   "line": "Reads and sends messages",
+   "note": "Works with OpenRho",
+   "front": false,
+   "letter": "t"
+  },
+  {
+   "id": "con-notion",
+   "kind": "works",
+   "name": "Notion",
+   "line": "Your notes and pages",
+   "note": "Works with OpenRho",
+   "front": false,
+   "letter": "N"
+  },
+  {
+   "id": "sk-background-grass-texture",
+   "kind": "skills",
+   "name": "Meadow",
+   "line": "Grass that bends in the wind",
+   "note": "Use on My Computer",
+   "front": true,
+   "photo": "skill-grass-texture-1.webp"
+  },
+  {
+   "id": "sk-background-water-ripples",
+   "kind": "skills",
+   "name": "Pool water",
+   "line": "Sunlight in water; a tap makes a ring",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-water-ripples-1.webp"
+  },
+  {
+   "id": "sk-background-iridescent-shapes",
+   "kind": "skills",
+   "name": "Pearl shine",
+   "line": "A glossy shape that changes colour",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-iridescent-shapes-1.webp"
+  },
+  {
+   "id": "sk-background-halftone",
+   "kind": "skills",
+   "name": "Printed dots",
+   "line": "Dots like an old comic or newspaper",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-halftone-1.webp"
+  },
+  {
+   "id": "sk-background-felt",
+   "kind": "skills",
+   "name": "Pool table",
+   "line": "A game of pool that plays itself",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-felt-1.webp"
+  },
+  {
+   "id": "sk-background-cloud-sky",
+   "kind": "skills",
+   "name": "Blue sky",
+   "line": "Clouds drift by behind your words",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-cloud-sky-1.webp"
+  },
+  {
+   "id": "sk-background-ascii-pixels",
+   "kind": "skills",
+   "name": "Night city in text",
+   "line": "A skyline made of letters that flicker",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-ascii-pixels-1.webp"
+  },
+  {
+   "id": "sk-background-drafting-grid",
+   "kind": "skills",
+   "name": "Drafting paper",
+   "line": "A pen draws your thing, line by line",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-drafting-grid-1.webp"
+  },
+  {
+   "id": "sk-background-blurred-photo",
+   "kind": "skills",
+   "name": "Soft photo",
+   "line": "A photo out of focus, slowly breathing",
+   "note": "Use on My Computer",
+   "front": true,
+   "photo": "skill-blurred-photo-1.webp"
+  },
+  {
+   "id": "sk-background-contour-lines",
+   "kind": "skills",
+   "name": "Map lines",
+   "line": "Hills on a map that move under a finger",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-contour-lines-1.webp"
+  },
+  {
+   "id": "sk-background-dithered-image",
+   "kind": "skills",
+   "name": "Two-ink moon",
+   "line": "A moon made of dots, turning slowly",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-dithered-image-1.webp"
+  },
+  {
+   "id": "sk-background-fluted-glass",
+   "kind": "skills",
+   "name": "Ribbed glass",
+   "line": "Warm light behind ribbed glass",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-fluted-glass-1.webp"
+  },
+  {
+   "id": "sk-background-grainy-gradient",
+   "kind": "skills",
+   "name": "Colour and film grain",
+   "line": "Slow colour with a film look",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-grainy-gradient-1.webp"
+  },
+  {
+   "id": "sk-background-impressionist-painting",
+   "kind": "skills",
+   "name": "Oil painting",
+   "line": "A Monet, with the light moving on it",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-impressionist-painting-1.webp"
+  },
+  {
+   "id": "sk-background-lens-distortion",
+   "kind": "skills",
+   "name": "Fisheye",
+   "line": "A glass lens gliding over a grid",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-lens-distortion-1.webp"
+  },
+  {
+   "id": "sk-background-paper-texture",
+   "kind": "skills",
+   "name": "Paper and leaf shade",
+   "line": "Warm paper with leaves moving in the sun",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-paper-texture-1.webp"
+  },
+  {
+   "id": "sk-background-pixel-mosaic",
+   "kind": "skills",
+   "name": "Chunky pixels",
+   "line": "Big colour tiles that flow like water",
+   "note": "Use on My Computer",
+   "front": true,
+   "photo": "skill-pixel-mosaic-1.webp"
+  },
+  {
+   "id": "sk-background-single-hue-landscape",
+   "kind": "skills",
+   "name": "Misty hills",
+   "line": "Blue ridges that slide past each other",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-single-hue-landscape-1.webp"
+  },
+  {
+   "id": "sk-background-speckled-graphite",
+   "kind": "skills",
+   "name": "Dark stone",
+   "line": "Black rock with silver that glints",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-speckled-graphite-1.webp"
+  },
+  {
+   "id": "sk-background-square-dot-grid",
+   "kind": "skills",
+   "name": "LED board",
+   "line": "Little lights with a wave running through",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-square-dot-grid-1.webp"
+  },
+  {
+   "id": "sk-background-stippled-gradient",
+   "kind": "skills",
+   "name": "Ink dots",
+   "line": "Ink that spreads on paper",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-stippled-gradient-1.webp"
+  },
+  {
+   "id": "sk-background-thermal-gradient",
+   "kind": "skills",
+   "name": "Heat camera",
+   "line": "Glowing heat that follows a finger",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-thermal-gradient-1.webp"
+  },
+  {
+   "id": "sk-style-raw",
+   "kind": "skills",
+   "name": "Raw and printed",
+   "line": "Giant type, thin lines, one colour",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-style-raw-1.webp"
+  },
+  {
+   "id": "sk-style-quiet",
+   "kind": "skills",
+   "name": "Quiet and editorial",
+   "line": "Room to breathe, like a good magazine",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-style-quiet-1.webp"
+  },
+  {
+   "id": "sk-style-rich",
+   "kind": "skills",
+   "name": "Rich and polished",
+   "line": "Deep, warm and a little expensive",
+   "note": "Use on My Computer",
+   "front": true,
+   "photo": "skill-style-rich-1.webp"
+  },
+  {
+   "id": "sk-redesign",
+   "kind": "skills",
+   "name": "Fix my site",
+   "line": "Keeps your words, fixes the look",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-redesign-1.webp"
+  },
+  {
+   "id": "sk-typography",
+   "kind": "skills",
+   "name": "Better type",
+   "line": "Headlines with character, text that reads well",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-typography-1.webp"
+  },
+  {
+   "id": "sk-oklch-colour",
+   "kind": "skills",
+   "name": "Better colour",
+   "line": "Few colours that belong together",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-oklch-colour-1.webp"
+  },
+  {
+   "id": "sk-corners-spacing",
+   "kind": "skills",
+   "name": "Neat spacing",
+   "line": "Even gaps, corners that match",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-corners-spacing-1.webp"
+  },
+  {
+   "id": "sk-depth-light",
+   "kind": "skills",
+   "name": "Light and depth",
+   "line": "Buttons you want to press, soft real shadows",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-depth-light-1.webp"
+  },
+  {
+   "id": "sk-ui-motion",
+   "kind": "skills",
+   "name": "Smooth motion",
+   "line": "Things move from where they live",
+   "note": "Use on My Computer",
+   "front": false,
+   "icon": "ic-designs.webp"
+  },
+  {
+   "id": "sk-ui-states",
+   "kind": "skills",
+   "name": "Nothing left blank",
+   "line": "Empty, loading and error screens that help",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-ui-states-1.webp"
+  },
+  {
+   "id": "sk-ux-laws",
+   "kind": "skills",
+   "name": "Easy to use",
+   "line": "One clear thing to do on every screen",
+   "note": "Use on My Computer",
+   "front": true,
+   "photo": "skill-ux-laws-1.webp"
+  },
+  {
+   "id": "sk-design-rules",
+   "kind": "skills",
+   "name": "Final check",
+   "line": "Looks at phone and desktop before it says done",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-design-rules-1.webp"
+  },
+  {
+   "id": "sk-show-the-thing",
+   "kind": "skills",
+   "name": "Show the thing",
+   "line": "A real picture of what you sell, up front",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-show-the-thing-1.webp"
+  },
+  {
+   "id": "sk-honest-commerce",
+   "kind": "skills",
+   "name": "Honest prices",
+   "line": "Clear totals, no tricks, easy to cancel",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-honest-commerce-1.webp"
+  },
+  {
+   "id": "sk-saas-flows",
+   "kind": "skills",
+   "name": "Sign up and pay",
+   "line": "Sign-in, settings and checkout that just work",
+   "note": "Use on My Computer",
+   "front": false,
+   "photo": "skill-saas-flows-1.webp"
+  }
+ ],
+ "samples": {
+  "imagine": [
+   {
+    "id": "imagine-maker",
+    "who": "maker",
+    "name": "Maker",
+    "title": "A little fox for the balcony",
+    "ask": "A small 3D printed fox planter in matte orange on a balcony table, a little succulent growing out of its back, morning light, city roofs blurred behind. Product photo.",
+    "short": "a fox planter on a sunny balcony",
+    "files": [
+     "s-imagine-maker-0.webp",
+     "s-imagine-maker-1.webp",
+     "s-imagine-maker-2.webp"
+    ],
+    "cover": 1
+   },
+   {
+    "id": "imagine-painter",
+    "who": "painter",
+    "name": "Painter",
+    "title": "Yellow kitchen, green kitchen",
+    "ask": "A sunny kitchen, half painted: old yellowed cabinets on the left, fresh sage green cabinets on the right, a paint roller and an open tin on a drop cloth. Nobody in the picture. Photo, soft daylight.",
+    "short": "a kitchen, half yellow and half green",
+    "files": [
+     "s-imagine-painter-0.webp",
+     "s-imagine-painter-1.webp",
+     "s-imagine-painter-2.webp"
+    ],
+    "cover": 1
+   },
+   {
+    "id": "imagine-bakery",
+    "who": "bakery",
+    "name": "Bakery",
+    "title": "Bread at sunrise",
+    "ask": "A bakery window at sunrise: sourdough loaves and cinnamon rolls on wooden shelves, a little steam on the glass, warm golden light. Nobody in the picture, no writing. Photo.",
+    "short": "a bakery window at sunrise",
+    "files": [
+     "s-imagine-bakery-0.webp",
+     "s-imagine-bakery-1.webp",
+     "s-imagine-bakery-2.webp"
+    ],
+    "cover": 1
+   },
+   {
+    "id": "imagine-student",
+    "who": "student",
+    "name": "Student",
+    "title": "A boat at the canal gates",
+    "ask": "An old wooden boat waiting between the big gates of a stone canal, side view, like a picture in an old school book, ink and soft watercolour. No writing.",
+    "short": "an old boat at a canal gate, like in a school book",
+    "files": [
+     "s-imagine-student-0.webp",
+     "s-imagine-student-1.webp",
+     "s-imagine-student-2.webp"
+    ],
+    "cover": 1
+   },
+   {
+    "id": "imagine-kite",
+    "who": "storyteller",
+    "name": "Story",
+    "title": "Pip and the red kite",
+    "ask": "Flat 2D cartoon, thick clean dark outlines, soft pastel colors, children's picture book style, simple background, no text, no letters. A small round orange fox cub named Pip with a cream belly, big dark eyes, two small paws, and a blue scarf stands on the left side of a grassy hill at sunrise, full body, looking up at a red kite in the sky.",
+    "short": "a little fox with a red kite, like in a picture book",
+    "files": [
+     "s-imagine-kite-0.webp",
+     "s-imagine-kite-1.webp",
+     "s-imagine-kite-2.webp"
+    ],
+    "cover": 1
+   }
+  ],
+  "search": [
+   {
+    "id": "search-maker",
+    "who": "maker",
+    "name": "Maker",
+    "title": "A planter that survives summer",
+    "ask": "PETG or ASA for a 3D printed planter that stays outside",
+    "results": [
+     {
+      "says": "PETG is the best filament for plant pots, planters and indoor hydroponics; ASA is the best for anything outdoors in sun",
+      "site": "qidi3d.com",
+      "url": "https://qidi3d.com/blogs/print-lab/best-filaments-hydroponics"
+     },
+     {
+      "says": "It was developed for car exterior parts, softens at around 95 to 100 °C, and absorbs very little water.",
+      "site": "3dbite.com",
+      "url": "https://3dbite.com/best-filament-for-outdoor-use"
+     },
+     {
+      "says": "Standard PETG is only moderately UV resistant: after long sun exposure its colour fades and its mechanical properties degrade.",
+      "site": "eolasprints.com",
+      "url": "https://eolasprints.com/en-us/blogs/3d-printing-guides/best-filament-outdoor-3d-prints-asa-vs-petg-uv-vs-tpu"
+     }
+    ],
+    "files": []
+   },
+   {
+    "id": "search-painter",
+    "who": "painter",
+    "name": "Painter",
+    "title": "White that stays white",
+    "ask": "white paint for kitchen cabinets that does not turn yellow",
+    "results": [
+     {
+      "says": "The biggest culprit is oil-based, or alkyd, paint. As the resins react with oxygen, they amber.",
+      "site": "acppaintingllc.com",
+      "url": "https://acppaintingllc.com/cabinet-painting/why-white-cabinets-and-trim-yellow-in-arizona-homes"
+     },
+     {
+      "says": "Although oil-based paint is more durable, white oil paint does turn yellow over time, changing the color.",
+      "site": "dengarden.com",
+      "url": "https://dengarden.com/home-improvement/Tips-for-Painting-Kitchen-Cabinets-White"
+     },
+     {
+      "says": "Rule #1: Avoid Traditional Oil-Based Paint.",
+      "site": "greathomedepot.com",
+      "url": "https://greathomedepot.com/best-white-paint-for-kitchen-cabinets-that-wont-yellow"
+     }
+    ],
+    "files": []
+   },
+   {
+    "id": "search-shop",
+    "who": "bakery",
+    "name": "Bakery",
+    "title": "What is my candle worth?",
+    "ask": "how to price handmade candles for a craft fair",
+    "results": [
+     {
+      "says": "Price = (materials + labor + overhead) × a profit markup. That is the whole thing. The work is in being honest about each part.",
+      "site": "snapcart.app",
+      "url": "https://snapcart.app/guides/how-to-price-craft-fair-items"
+     },
+     {
+      "says": "At a show, buyers decide in 8 seconds and pay in cash.",
+      "site": "candlemath.com",
+      "url": "https://candlemath.com/blog/how-to-price-candles-for-craft-shows"
+     },
+     {
+      "says": "For an 8 oz candle, this typically lands between $4.80 and $6.50, depending on your container choice.",
+      "site": "warmfable.com",
+      "url": "https://warmfable.com/how-much-do-homemade-candles-sell-for"
+     }
+    ],
+    "files": []
+   },
+   {
+    "id": "search-student",
+    "who": "student",
+    "name": "Student",
+    "title": "The canal that made New York",
+    "ask": "how did the Erie Canal change New York City",
+    "results": [
+     {
+      "says": "Built between 1817 and 1825 to link Lake Erie to the Hudson River and New York City, the canal brought together goods and people from across New York State and from the far reaches of the Great Lakes.",
+      "site": "americanhistory.si.edu",
+      "url": "https://americanhistory.si.edu/explore/exhibitions/on-the-water/online/inland-waterways/river-towns-networks/artificial-river-erie-canal"
+     },
+     {
+      "says": "It was the longest artificial waterway and the greatest public works project in North America.",
+      "site": "nps.gov",
+      "url": "https://nps.gov/wori/learn/historyculture/the-erie-canal.htm"
+     },
+     {
+      "says": "The completion of Erie Canal in 1825 cemented New York’s position as the preeminent commercial city in the United States.",
+      "site": "archaeology.cityofnewyork.us",
+      "url": "https://archaeology.cityofnewyork.us/collection/nyc-timeline/completion-of-the-erie-canal"
+     }
+    ],
+    "files": []
+   }
+  ],
+  "voice": [
+   {
+    "id": "voice-bakery",
+    "who": "bakery",
+    "name": "Bakery",
+    "title": "Out of the oven",
+    "ask": "The sourdough just came out of the oven. We're open until four today, and the first ten people through the door get a warm cinnamon roll. Come hungry, and bring a friend!",
+    "text": "The sourdough just came out of the oven. We're open until four today, and the first ten people through the door get a warm cinnamon roll. Come hungry, and bring a friend!",
+    "voice": "Alba",
+    "kind": "Standard",
+    "seconds": 8.8,
+    "loud": [
+     100,
+     100,
+     100,
+     98,
+     97,
+     84,
+     81,
+     38,
+     99,
+     97,
+     89,
+     88,
+     85,
+     53,
+     71,
+     94,
+     99,
+     84,
+     87,
+     78,
+     69,
+     77,
+     87,
+     74,
+     38,
+     3,
+     100,
+     98,
+     56,
+     85,
+     96,
+     83,
+     74,
+     0
+    ],
+    "files": [
+     "s-voice-bakery.mp3"
+    ]
+   },
+   {
+    "id": "voice-painter",
+    "who": "painter",
+    "name": "Painter",
+    "title": "On our way",
+    "ask": "Morning! It's your paint crew. We'll be at your door by nine. Please move the plants off the porch. The furniture can stay, we cover everything.",
+    "text": "Morning! It's your paint crew. We'll be at your door by nine. Please move the plants off the porch. The furniture can stay, we cover everything.",
+    "voice": "Michael",
+    "kind": "Standard",
+    "seconds": 8.4,
+    "loud": [
+     100,
+     100,
+     28,
+     8,
+     8,
+     95,
+     94,
+     68,
+     46,
+     65,
+     99,
+     96,
+     97,
+     85,
+     77,
+     38,
+     96,
+     93,
+     99,
+     85,
+     69,
+     52,
+     61,
+     26,
+     7,
+     84,
+     100,
+     75,
+     76,
+     65,
+     87,
+     80,
+     39,
+     10
+    ],
+    "files": [
+     "s-voice-painter.mp3"
+    ]
+   },
+   {
+    "id": "voice-maker",
+    "who": "maker",
+    "name": "Maker",
+    "title": "Your print is done",
+    "ask": "Your print is done! Six hours and not one mistake. Let it cool, bend the plate, and the little fox pops right off.",
+    "text": "Your print is done! Six hours and not one mistake. Let it cool, bend the plate, and the little fox pops right off.",
+    "voice": "Rowan",
+    "kind": "Premium",
+    "seconds": 8.4,
+    "loud": [
+     57,
+     77,
+     89,
+     100,
+     95,
+     36,
+     36,
+     41,
+     92,
+     87,
+     45,
+     91,
+     94,
+     71,
+     87,
+     79,
+     7,
+     100,
+     38,
+     72,
+     11,
+     93,
+     64,
+     76,
+     42,
+     60,
+     73,
+     70,
+     94,
+     76,
+     100,
+     99,
+     100,
+     18
+    ],
+    "files": [
+     "s-voice-maker.mp3"
+    ]
+   },
+   {
+    "id": "voice-student",
+    "who": "student",
+    "name": "Student",
+    "title": "Chapter four in ten seconds",
+    "ask": "Chapter four in ten seconds. The canal opened in eighteen twenty-five. Shipping got ten times cheaper, and New York became the busiest port in the country. You've got this.",
+    "text": "Chapter four in ten seconds. The canal opened in eighteen twenty-five. Shipping got ten times cheaper, and New York became the busiest port in the country. You've got this.",
+    "voice": "June",
+    "kind": "Premium",
+    "seconds": 14.8,
+    "loud": [
+     100,
+     97,
+     100,
+     1,
+     93,
+     77,
+     55,
+     0,
+     100,
+     100,
+     77,
+     79,
+     84,
+     83,
+     60,
+     66,
+     86,
+     93,
+     70,
+     80,
+     71,
+     25,
+     88,
+     100,
+     80,
+     85,
+     83,
+     100,
+     79,
+     66,
+     56,
+     100,
+     92,
+     54
+    ],
+    "files": [
+     "s-voice-student.mp3"
+    ]
+   }
+  ],
+  "vision": [
+   {
+    "id": "vision-painter",
+    "who": "painter",
+    "name": "Painter",
+    "title": "What does this kitchen need?",
+    "ask": "I paint kitchens. What should I plan for before I give a price for the yellow side? Short, as a list.",
+    "text": "This is a photograph of a kitchen corner showing cabinets in two different colors, with painting supplies on the floor.\n\nHere is a short list of things to plan for before giving a price for the yellow side:\n\n*   **Surface Preparation:** The yellow cabinets show significant wear and chipping paint. You will need to assess if sanding, filling holes, or priming is required before painting.\n*   **Scope of Work:** Determine if the price includes removing hardware (knobs/hinges), cleaning the cabinets, and applying multiple coats of paint.\n*   **Material Costs:** Calculate the cost of paint, primer, sandpaper, and drop cloths (like the white cloth on the floor).\n*   **Labor Time:** Estimate the time needed for prep work, painting, and drying/curing time.\n*   **Protection:** Plan for protecting the countertops, backsplash, and floor (as seen with the drop cloth) from paint splatters.",
+    "files": [
+     "s-vision-painter.webp"
+    ]
+   },
+   {
+    "id": "vision-bakery",
+    "who": "bakery",
+    "name": "Bakery",
+    "title": "Say it for someone who cannot see it",
+    "ask": "Write the picture description for our website, for people who cannot see it. One or two sentences.",
+    "text": "A bakery window display photographed in warm golden light, showing wooden shelves of crusty round sourdough loaves dusted with flour, with swirl pastries and rolls on the bottom shelf and street reflections visible in the glass.",
+    "files": [
+     "s-vision-bakery.webp"
+    ]
+   },
+   {
+    "id": "vision-receipt",
+    "who": "bakery",
+    "name": "Receipt",
+    "title": "Read this receipt",
+    "ask": "Read the text in this picture.",
+    "text": "CORNER BAKERY\nSaturday, 8:42\n2 × Croissant ..... 5.80\n1 × Rye bread ..... 4.20\n3.90\n1 × Flat white...\n13.90\nTOTAL\nSee you tomorrow!",
+    "files": [
+     "s-vision-receipt.webp"
+    ]
+   }
+  ],
+  "3d": [
+   {
+    "id": "3d-helmet",
+    "who": "maker",
+    "name": "Maker",
+    "title": "A helmet to wear",
+    "ask": "A sleek sci-fi motorcycle-style helmet shell with a visor opening, smooth panels and subtle vents, wearable",
+    "files": [
+     "s-3d-helmet.webp"
+    ]
+   },
+   {
+    "id": "3d-dragon",
+    "who": "games",
+    "name": "Dragon",
+    "title": "A baby dragon on a rock",
+    "ask": "a baby dragon sitting on a rock, wings folded, friendly face",
+    "files": [
+     "made-dragon.webp"
+    ]
+   }
+  ]
+ },
+ "sizes": [
+  {
+   "memory": 4,
+   "cores": 2,
+   "disk": 40,
+   "cities": 11
+  },
+  {
+   "memory": 8,
+   "cores": 4,
+   "disk": 80,
+   "cities": 11
+  },
+  {
+   "memory": 16,
+   "cores": 8,
+   "disk": 160,
+   "cities": 11
+  },
+  {
+   "memory": 32,
+   "cores": 16,
+   "disk": 320,
+   "cities": 11
+  }
+ ]
+}

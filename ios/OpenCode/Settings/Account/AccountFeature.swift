@@ -48,6 +48,8 @@ struct AccountFeature {
     case dismissed
     /// Asks again for what the sheet shows: the ways in, or the computers.
     case refreshed
+    /// While Connect your computer shows: asks every few seconds, so a computer signed in shows up by itself.
+    case computersWatched
     case optionsLoaded(Result<[String], RhobearAccountError>)
     /// `method` is apple, google, github or email (then `email` gets the link).
     case signInTapped(method: String, email: String?)
@@ -80,6 +82,7 @@ struct AccountFeature {
   @Dependency(\.rhobearAccount) var client
   @Dependency(\.webSignIn) var webSignIn
   @Dependency(\.haptics) var haptics
+  @Dependency(\.continuousClock) var clock
 
   var body: some Reducer<State, Action> {
     Reduce(core)
@@ -101,6 +104,15 @@ struct AccountFeature {
     case .refreshed:
       state.error = nil
       return refresh(&state)
+
+    case .computersWatched:
+      let clock = clock
+      return .run { send in
+        while !Task.isCancelled {
+          await send(.refreshed)
+          try await clock.sleep(for: .seconds(5))
+        }
+      }
 
     case let .optionsLoaded(result):
       state.isLoadingMethods = false

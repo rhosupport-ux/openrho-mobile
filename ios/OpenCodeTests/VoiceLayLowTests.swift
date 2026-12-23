@@ -63,6 +63,7 @@ struct VoiceLayLowTests {
     #expect(live.contains("if the user starts talking while you give one, stop at once"))
     #expect(live.contains("- The speech isn't meant for you or makes no sense: say nothing (What You Hear)."))
     #expect(live.contains("such as greetings meant for you, small talk"))
+    #expect(live.contains("tell the story they ask for"))
   }
 
   /// Realtime answers every turn its VAD ends, so a goodbye to a child
@@ -71,6 +72,7 @@ struct VoiceLayLowTests {
     let realtime = VoiceInstructions.build(context, engine: .realtime)
     #expect(realtime.contains("Delegate only actual requests made to you. Commentary to you gets a conversational reply; speech not meant for you gets none (What You Hear)."))
     #expect(realtime.contains("Answer greetings meant for you, small talk"))
+    #expect(realtime.contains("tell the story they ask for"))
     #expect(realtime.contains("A goodbye to someone else (\"Bye, Keanu\") isn't one."))
   }
 }

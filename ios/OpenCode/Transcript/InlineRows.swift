@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 /// What a Used N group shows: one row per tool in a band, with consecutive
@@ -13,6 +15,7 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
     /// calls behind the row, which it opens to.
     case script(InlineScriptLine, scripts: [OpenCodeToolCall])
     case notice(text: String, isError: Bool)
+    case thought(OpenCodeThought)
   }
 
   /// The first member's transcript item ID, or that ID and the line's place
@@ -27,6 +30,7 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
     case .reads: "Read"
     case let .script(line, _): line.name
     case let .notice(text, _): TranscriptNoticeKind.heading(ofNotice: text)
+    case let .thought(thought): thought.title
     }
   }
 
@@ -37,6 +41,7 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
     case let .script(line, _): line.detail
     case let .notice(text, _):
       text.components(separatedBy: " · ").dropFirst().joined(separator: " · ").nonEmpty
+    case let .thought(thought): thought.headline
     }
   }
 
@@ -45,7 +50,7 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
     switch kind {
     case let .tool(call): call.isShell
     case let .script(line, _): line.detailIsCommand
-    case .reads, .notice: false
+    case .reads, .notice, .thought: false
     }
   }
 
@@ -57,7 +62,7 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
   var isFailed: Bool {
     switch kind {
     case let .tool(call): (call.status == .error || call.scriptFailed) && call.decline == nil
-    case .reads: false
+    case .reads, .thought: false
     case let .script(line, _): line.isFailed
     case let .notice(_, isError): isError
     }
@@ -67,7 +72,7 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
     switch kind {
     case let .tool(call): call.status == .running || call.status == .streaming
     case let .script(line, _): line.isRunning
-    case .reads, .notice: false
+    case .reads, .notice, .thought: false
     }
   }
 
@@ -120,6 +125,9 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
       case let .notice(id, text, isError, _):
         plain = nil
         rows.append(.init(id: id, memberIDs: [id], kind: .notice(text: text, isError: isError)))
+      case let .thought(id, thought):
+        plain = nil
+        rows.append(.init(id: id, memberIDs: [id], kind: .thought(thought)))
       default:
         continue
       }
@@ -157,7 +165,7 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
     case let .tool(previous):
       guard let plain else { return false }
       (above, scripts) = (plain, [previous])
-    case .reads, .notice:
+    case .reads, .notice, .thought:
       return false
     }
     guard let merged = above.merging(line) else { return false }

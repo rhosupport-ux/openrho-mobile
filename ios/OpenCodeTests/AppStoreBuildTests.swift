@@ -25,10 +25,15 @@ struct AppStoreBuildTests {
   }
 
   @Test func everyExperimentIsOff() {
-    for feature in ExperimentalFeature.allCases {
+    for feature in ExperimentalGroup.allCases.flatMap(\.features) {
       #expect(!feature.isActive(true), "\(feature.rawValue)")
       #expect(!ExperimentalFeatures.liveValue(feature), "\(feature.rawValue)")
     }
+  }
+
+  @Test func whatLeftThePageIsInTheStoreToo() {
+    #expect(ExperimentalFeature.agentSelection.isActive(false) && ExperimentalFeatures.liveValue(.agentSelection))
+    #expect(ExperimentalFeature.soundEffects.isActive(true) && !ExperimentalFeature.soundEffects.isActive(false))
   }
 
   @Test func linksOpenOutsideTheApp() throws {
@@ -67,6 +72,17 @@ struct AppStoreBuildTests {
     #expect(!VoiceProvider.callable.contains(.xAI))
   }
 
+  /// With that pick, a computer that offers GPT-Live is ready to call, not short of a key.
+  @Test func aLeftoverGrokPickFindsAComputersGPTLive() {
+    let server = OpenCodeServer(url: "http://127.0.0.1:4096", username: "opencode", password: "secret", name: "My Mac")
+    let readiness = VoiceReadiness(
+      answers: [server.persistenceID: .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: true)])],
+      support: [server.persistenceID: .supported],
+      engine: .grok
+    )
+    #expect(readiness.state(of: server) == .ready)
+  }
+
   /// A Grok pick an earlier build left calls OpenAI with OpenAI's key, never xAI's.
   @Test func aLeftoverGrokPickCallsWithTheOpenAIKey() async {
     @Shared(.voiceEngine) var voiceEngine = .gptLive
@@ -75,14 +91,14 @@ struct AppStoreBuildTests {
     let before = (voiceEngine, voiceServer, consent)
     let server = OpenCodeServer(url: "http://127.0.0.1:4096", username: "opencode", password: "secret", name: "My Mac")
     let session = OpenCodeSession(id: "ses_grok", title: "Voice", projectID: "proj_1", directory: "/tmp/app", updatedAt: .distantPast)
-    let started = LockIsolated<[(key: String, engine: VoiceEngine)]>([])
+    let started = LockIsolated<[(key: String, engine: VoiceEngine?)]>([])
     let store = TestStore(initialState: VoiceFeature.State(server: server, session: session)) {
       VoiceFeature()
     } withDependencies: {
       $0.date.now = Date(timeIntervalSince1970: 0)
       $0.realtimePreflight.verify = { key, _ in #expect(key == "sk-openai") }
       $0.voiceCall.start = { key, config in
-        started.withValue { $0.append((key, config.engine)) }
+        started.withValue { $0.append((key: key, engine: config.engine)) }
         return .finished()
       }
     }
@@ -195,6 +211,57 @@ struct AppStoreBuildTests {
     #expect(configs.value.map(\.serverVoice) == [server])
     stream.continuation.finish()
     await store.receive(\.delegate.ended)
+  }
+
+  /// Agreed to OpenAI, but the computer turns out to hold only Google's key:
+  /// nothing is heard by Google before the sheet asked for Google.
+  @Test func aCallThatMovesToGoogleAsksForGoogle() async {
+    @Shared(.voiceAIConsent(.openAI)) var openAI
+    @Shared(.voiceAIConsent(.geminiLive)) var google
+    @Shared(.serverVoiceSupportByServer) var supportByServer: [String: ServerVoiceSupport] = [:]
+    @Shared(.voiceModelsByServer) var models: [String: ServerVoiceModelsAnswer] = [:]
+    @Shared(.voiceTranscripts) var transcripts: [String: VoiceTranscriptRecord] = [:]
+    func reset() {
+      $openAI.withLock { $0 = false }
+      $google.withLock { $0 = false }
+      $supportByServer.withLock { $0 = [:] }
+      $models.withLock { $0 = [:] }
+      $transcripts.withLock { $0 = [:] }
+    }
+    reset()
+    defer { reset() }
+    $openAI.withLock { $0 = true }
+    let server = OpenCodeServer(url: "http://127.0.0.1:4096", username: "opencode", password: "secret", name: "My Mac")
+    let session = OpenCodeSession(id: "ses_voice", title: "Voice", projectID: "proj_1", directory: "/tmp/app", updatedAt: Date(timeIntervalSince1970: 1_700_000_000))
+    let started = LockIsolated(0)
+    let store = TestStore(initialState: VoiceFeature.State(server: server, session: session)) {
+      VoiceFeature()
+    } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 1_000)
+      $0.serverVoice.checkSupport = { _ in .supported }
+      $0.serverVoice.models = { _ in
+        [
+          ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false),
+          ServerVoiceModel(model: "gemini-3.8-live", provider: "google", available: true),
+        ]
+      }
+      $0.voiceWork.recentMessages = { _, _, _ in [] }
+      $0.voiceCall.start = { _, _ in
+        started.withValue { $0 += 1 }
+        return .finished()
+      }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.start)
+    await store.receive(\.aiConsentNeeded) { $0.pendingAIConsent = .geminiLive }
+    #expect(started.value == 0)
+    #expect(!google)
+
+    await store.send(.aiConsentAnswered(true)) { $0.pendingAIConsent = nil }
+    await store.receive(\.callEnded)
+    #expect(google)
+    #expect(started.value == 1)
+    #expect(store.state.activeRoute == .server(.geminiLive))
   }
 
   @Test func aTestFlightInstallsServersCarryOver() {

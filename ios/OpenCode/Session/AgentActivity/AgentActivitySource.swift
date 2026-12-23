@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import Synchronization
 import SwiftUI
@@ -93,6 +95,14 @@ nonisolated struct WorkingActivity: Equatable, Sendable {
   /// Server Flow: the server dropped, so the run's state is only last known;
   /// the orb holds still until it answers.
   var isHeld = false
+  /// What the running turn is doing; nil where nobody knows (a browser's run).
+  var arrival: WorkingArrival?
+  /// Whether the running thought is open; nil when there is none to open.
+  var showsThought: Bool?
+  /// Answer Now, Think Less, Keep Going: the running thought has gone on for long.
+  var offer: ThinkingOffer?
+  /// The session is being read again right now.
+  var isChecking = false
 
   /// Subagents' Starting Up lasts as long.
   static let startup: TimeInterval = 1.4
@@ -113,7 +123,16 @@ nonisolated struct WorkingActivity: Equatable, Sendable {
     if needsInput { return "Needs your input" }
     // Past its time the attempt is under way, and the run reads as Working.
     if phase == .running, let retry, retry.at > now.addingTimeInterval(-1) { return retry.title(at: now) }
+    if phase == .running, isHeld { return "Connection lost. Trying again" }
+    if phase == .running, let arrival { return arrival.what.title }
     return "Working"
+  }
+
+  /// The title with what moves in it: its seconds, or how long no word came.
+  func line(at now: Date) -> String {
+    let title = title(at: now)
+    guard let arrival, title == arrival.what.title else { return title }
+    return arrival.what.line(at: now, arrival: arrival, isChecking: isChecking)
   }
 
   /// The pending retry of the last turn's failed step, if the server set one.
@@ -126,6 +145,21 @@ nonisolated struct WorkingActivity: Equatable, Sendable {
       }
     }
     return nil
+  }
+
+  /// What our orb does beside the line.
+  var orb: RhoOrbState {
+    switch phase {
+    case .done: return .done
+    case .failed: return .failed
+    case .running where needsInput: return .waiting
+    case .running, .stopping: break
+    }
+    return switch arrival?.what {
+    case let .using(_, _, looks): looks ? .searching : .tool
+    case .answering: .writing
+    case .thinking, .waiting, nil: .thinking
+    }
   }
 
   func activity(at now: TimeInterval) -> AgentActivity {

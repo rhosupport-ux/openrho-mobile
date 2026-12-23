@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -42,13 +44,13 @@ struct AllExperimentsTests {
       await store.send(.allExperimentsChanged(true))
       await settle(store)
       for feature in ExperimentalGroup.allCases.flatMap(\.features) {
-        let expected = ![ExperimentalFeature.agentSelection, .backgroundCallIntent, .shareScreenWithAgents, .inboxSidebar].contains(feature)
+        let expected = ![ExperimentalFeature.backgroundCallIntent, .shareScreenWithAgents, .inboxSidebar].contains(feature)
         #expect(on(feature) == expected, "\(feature)")
       }
-      #expect(!ExperimentalFeature.agentSelection.joinsAll, "the agent chip is only for those who ask for it")
+      #expect(!ExperimentalFeature.agentSelection.joinsAll && !ExperimentalFeature.soundEffects.joinsAll, "off the page")
       #expect(!ExperimentalFeature.backgroundCallIntent.joinsAll)
       #expect(!ExperimentalFeature.shareScreenWithAgents.joinsAll)
-      #expect(log.value == ["sound.prepare"], "Sound Effects preloads as All turns it on")
+      #expect(log.value.isEmpty, "Sound Effects isn’t All’s to turn on")
       #expect(Shared(.allExperiments).wrappedValue)
     }
   }
@@ -78,23 +80,22 @@ struct AllExperimentsTests {
   /// switches that change do.
   @Test func offRestoresEachEarlierSwitch() async {
     await withDefaults("off") { defaults in
-      defaults.set(true, forKey: "experimental-hide-models")
-      defaults.set(true, forKey: "experimental-sound-effects")
+      defaults.set(true, forKey: "experimental-share-sheet-dictation")
+      defaults.set(true, forKey: "experimental-inbox-sidebar")
       defaults.set(true, forKey: "experimental-background-call-intent")
       let log = LockIsolated<[String]>([])
       let store = store(log)
       await store.send(.allExperimentsChanged(true))
       await settle(store)
-      await store.send(.experimentalFeatureChanged(.soundEffects, false))
+      await store.send(.experimentalFeatureChanged(.inboxSidebar, false))
       await store.send(.allExperimentsChanged(false))
       await settle(store)
       for feature in ExperimentalGroup.allCases.flatMap(\.features) {
-        let expected = [ExperimentalFeature.hideModels, .soundEffects, .backgroundCallIntent].contains(feature)
+        let expected = [ExperimentalFeature.shareSheetDictation, .inboxSidebar, .backgroundCallIntent].contains(feature)
         #expect(on(feature) == expected, "\(feature)")
       }
-      #expect(log.value == ["sound.prepare"], "back on as before, preloaded again")
-      #expect(defaults.object(forKey: "experimental-all-saved-hide-models") == nil, "nothing saved while it's off")
-      #expect(defaults.bool(forKey: "experimental-all-skip-sound-effects"), "the skip is kept for next time")
+      #expect(defaults.object(forKey: "experimental-all-saved-share-sheet-dictation") == nil, "nothing saved while it's off")
+      #expect(defaults.bool(forKey: "experimental-all-skip-inbox-sidebar"), "the skip is kept for next time")
     }
   }
 
@@ -122,25 +123,25 @@ struct AllExperimentsTests {
     }
   }
 
-  /// Agent Selection isn't part of All: switching All on or off, and
-  /// launch while it's on, leave the agent chip as the person set it.
+  /// Sound Effects, on its own page, isn't part of All: switching All on or off, and
+  /// launch while it's on, leave it as the person set it.
   @Test(arguments: [false, true])
-  func allLeavesAgentSelectionAlone(agentOn: Bool) async {
-    await withDefaults("agent-\(agentOn)") { defaults in
-      defaults.set(agentOn, forKey: "experimental-agent-selection")
+  func allLeavesSoundEffectsAlone(soundOn: Bool) async {
+    await withDefaults("sound-\(soundOn)") { defaults in
+      defaults.set(soundOn, forKey: "experimental-sound-effects")
       let store = store(LockIsolated([]))
       await store.send(.allExperimentsChanged(true))
       await settle(store)
-      #expect(on(.agentSelection) == agentOn)
-      #expect(on(.hideModels), "the rest of the Composer group still joins")
+      #expect(on(.soundEffects) == soundOn)
+      #expect(on(.shareSheetDictation), "what is on the page still joins")
       ExperimentalFeature.adoptNewExperimentsIntoAll()
-      #expect(on(.agentSelection) == agentOn)
-      #expect(defaults.object(forKey: "experimental-all-saved-agent-selection") == nil, "nothing saved for it")
-      await store.send(.experimentalFeatureChanged(.agentSelection, !agentOn))
-      #expect(defaults.object(forKey: "experimental-all-skip-agent-selection") == nil, "flipping it isn't a skip")
+      #expect(on(.soundEffects) == soundOn)
+      #expect(defaults.object(forKey: "experimental-all-saved-sound-effects") == nil, "nothing saved for it")
+      await store.send(.experimentalFeatureChanged(.soundEffects, !soundOn))
+      #expect(defaults.object(forKey: "experimental-all-skip-sound-effects") == nil, "flipping it isn't a skip")
       await store.send(.allExperimentsChanged(false))
       await settle(store)
-      #expect(on(.agentSelection) == !agentOn, "All turning off keeps the person's choice")
+      #expect(on(.soundEffects) == !soundOn, "All turning off keeps the person's choice")
     }
   }
 

@@ -62,6 +62,8 @@ extension SessionFeature {
       if !catalog.models.isEmpty || state.models.isEmpty, state.models != catalog.models {
         state.models = catalog.models
       }
+      let lacksModels = !state.starterPrompts.isEmpty && state.models.isEmpty
+      if state.lacksModels != lacksModels { state.lacksModels = lacksModels }
       // A pick whose provider or model went away (often one saved before a
       // relaunch) falls back to the session's model rather than fail the send.
       if let pending = state.pendingModel, !state.models.isEmpty, !Self.catalog(state.models, offers: pending) {
@@ -105,7 +107,7 @@ extension SessionFeature {
       return .none
 
     case let .modelPickedWithLevel(model, explicitLevel, ticked):
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       let normalized = explicitLevel.flatMap { $0 != "default" && scale.levels.contains($0) ? $0 : nil }
       let ref = model.ref(variant: normalized)
       let changes = state.currentModel.map(model.matches) != true || state.currentLevel != normalized
@@ -128,7 +130,7 @@ extension SessionFeature {
       return effect
 
     case let .modelRowLevelChanged(model, level):
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       guard scale.isAdjustable else { return .none }
       let normalized = level.flatMap { $0 != "default" && scale.levels.contains($0) ? $0 : nil }
       let storedVariant = normalized ?? "default"

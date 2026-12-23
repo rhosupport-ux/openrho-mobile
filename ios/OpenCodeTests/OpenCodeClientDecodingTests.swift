@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -661,7 +663,7 @@ struct OpenCodeClientDecodingTests {
   @Test(arguments: [
     ("GET /api/form", WireFixture.Reply.status(401), "The server rejected these credentials."),
     ("GET /api/form", .status(500), "The server returned HTTP 500."),
-    ("GET /api/form", .json(status: 200, body: #"{"data":[{"id":"frm_bad"}]}"#), "The server response does not match the current OpenCode V2 contract."),
+    ("GET /api/form", .json(status: 200, body: #"{"data":[{"id":"frm_bad"}]}"#), "The server response does not match the current OpenRho V2 contract."),
     ("GET /api/permission/request", .status(404), "The server returned HTTP 404."),
   ])
   func pendingSnapshotDoesNotTreatRealFailuresAsEmpty(route: String, reply: WireFixture.Reply, message: String) async {
@@ -782,7 +784,8 @@ struct OpenCodeClientDecodingTests {
     ]}
     """#.utf8))
 
-    #expect(items.count == 4)
+    #expect(items.count == 5)
+    #expect(items.filter(\.isThought).map(\.id) == ["msg_assistant-reasoning-0"])
     let calls = items.compactMap { item -> OpenCodeToolCall? in
       guard case let .tool(_, call) = item else { return nil }
       return call

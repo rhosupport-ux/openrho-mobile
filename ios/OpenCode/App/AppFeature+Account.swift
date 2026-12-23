@@ -13,8 +13,11 @@ extension AppFeature {
 
       case let .account(.delegate(.connect(server))):
         let server = server.keepingLocalSettings(of: state.knownServers)
-        guard state.home != nil else { return selectServer(server, &state) }
+        guard state.home != nil else { return selectServer(server, &state, pairing: .first(server, among: state.knownServers)) }
         return switchServer(to: server, &state)
+
+      case .account(.signInFinished(_, .success)):
+        return state.home == nil ? .none : .send(.home(.settings(.thinkingSyncRequested)))
 
       case .account(.delegate(.signedOut)):
         var seen: Set<String> = []

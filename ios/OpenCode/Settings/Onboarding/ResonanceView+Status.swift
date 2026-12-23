@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 
 /// Pairing: the words over the field while the computer answers. The title is
@@ -11,19 +13,23 @@ struct ResonancePairingPage: View {
 
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+  private var note: AttributedString {
+    AttributedString("Your \(ThisDevice.casualName) and your computer\nare finding each other.")
+  }
+
   var body: some View {
     if dynamicTypeSize.isAccessibilitySize {
       ResonanceAccessibleFlow(geometry: geometry) {
         EmptyView()
       } content: {
-        ResonanceMessage(title: "Pairing…", host: screen.host, palette: palette)
+        ResonanceMessage(title: "Connecting…", subtitle: note, host: screen.host, palette: palette)
           .allowsHitTesting(false)
       } actions: {
         ResonanceQuietButton("Cancel", palette: palette, action: onCancel)
       }
     } else {
       ZStack(alignment: .top) {
-        ResonanceMessage(title: "Pairing…", host: screen.host, palette: palette)
+        ResonanceMessage(title: "Connecting…", subtitle: note, host: screen.host, palette: palette)
           .offset(y: geometry.bottomAnchored(578))
           .allowsHitTesting(false)
         ResonanceActions(bottom: 28) {
@@ -36,7 +42,7 @@ struct ResonancePairingPage: View {
   }
 }
 
-/// Connected: the computer's name over the field, held for a beat before the
+/// Connected: what was picked and the computer's name over the field, held for a beat before the
 /// app shows. No controls; a finger on the words reaches the field.
 struct ResonanceConnectedPage: View {
   let screen: ResonanceScreen
@@ -47,8 +53,9 @@ struct ResonanceConnectedPage: View {
 
   var body: some View {
     let message = ResonanceMessage(
-      title: "Connected to\n" + (screen.computerName ?? ""),
-      host: screen.host,
+      title: "Your computer is connected.",
+      subtitle: screen.picked.isEmpty ? nil : AttributedString("Picked for it: \(screen.picked.formatted(.list(type: .and)))."),
+      host: screen.computerName ?? screen.host,
       palette: palette
     )
     .allowsHitTesting(false)
