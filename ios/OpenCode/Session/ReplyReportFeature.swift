@@ -157,7 +157,7 @@ struct ReplyReportView: View {
       }
       Section {
         Text(ReplyReport.target).font(.footnote).foregroundStyle(.secondary)
-        if let model = store.model { LabeledContent("Model", value: model) }
+        if let model = store.model { LabeledContent("Model", value: ReplyReport.sentModel(model)) }
         Text(ReplyReport.sentReply(store.reply))
           .font(.footnote)
           .accessibilityIdentifier("reply-report-preview")
