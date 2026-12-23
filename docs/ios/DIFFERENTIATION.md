@@ -94,10 +94,9 @@ no frame of it is claimed here.
   `VoiceCallClient` seam (`OpenCode/Voice/Rho/`): server-driven engine/model/voice
   discovery and authenticated session negotiation, no hard-coded model, URL or key name,
   entitlement-gated with honest unavailable states until the server is configured.
-- Listen rides every assistant row (including history): batch synthesis through a
-  replaceable speech client, cached by message id + revision + voice + settings, replays
-  never regenerate, and it never invokes the coding agent (`Voice/Listen/`,
-  `ListenControllerTests`). First-clause streaming playback remains deferred.
+- Listen rides every assistant row (including history): sentence by sentence
+  through a replaceable speech client, with a reason and another voice when there is no
+  sound, and it never invokes the coding agent (`Voice/Listen/`, `ListenControllerTests`).
 - The RHOBEAR entitlement boundary reads the one ledger; no iOS-side balance or store
   state exists.
 

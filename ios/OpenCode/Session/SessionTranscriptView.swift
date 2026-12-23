@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -546,13 +548,19 @@ struct SessionTranscriptView: View {
   private func workingActivity(at now: TimeInterval, visibleItems: [OpenCodeTranscriptItem]) -> WorkingActivity? {
     let run = store.workingRun
     let key = store.workingOrbKey
+    // The growing reply's last row: its length says whether words still come.
+    let growing = visibleItems.last.flatMap { store.liveText[$0.id]?.utf8.count } ?? 0
     let running = store.isRunning ? WorkingActivity(
       phase: store.isInterrupting ? .stopping : .running,
       startedAt: run.startID.map { scrollEdgeBridge.workingRunTime(token($0), now: now) },
       needsInput: store.hasPendingRequests,
       key: key,
       retry: WorkingActivity.retry(in: visibleItems),
-      isHeld: holdsWorking
+      isHeld: holdsWorking,
+      arrival: scrollEdgeBridge.workingArrival(
+        .of(visibleItems, thought: store.liveThought), textLength: growing, sawRunStart: run.startID != nil, now: Date()
+      ),
+      isChecking: store.refresh != nil
     ) : nil
     // The flash plays on through events that trail the run's end.
     let started = run.finale.map { scrollEdgeBridge.workingRunTime(token($0.id), now: now) }
@@ -768,7 +776,6 @@ struct WorkingIndicator: View {
     activity.retry != nil && activity.phase == .running && !activity.needsInput
   }
 
-  // iOS exposes reasoning as the existing Working label rather than a separate Thought row.
   private var shimmers: Bool {
     !reduceMotion && timelineGate?.isPaused != true && !activity.isHeld &&
       activity.phase == .running && !activity.needsInput && !isRetrying
@@ -786,8 +793,14 @@ struct WorkingIndicator: View {
           let strength = max(0, 1 - abs(x - center) / 0.24)
           return Gradient.Stop(color: ThemePalette.text.opacity(0.55 + 0.45 * strength), location: CGFloat(x))
         }
-        Text(activity.title)
+        Text(activity.line(at: context.date))
+          .monospacedDigit()
           .foregroundStyle(LinearGradient(stops: stops, startPoint: .leading, endPoint: .trailing))
+      }
+    } else if activity.arrival != nil {
+      TimelineView(.periodic(from: .now, by: 1)) { context in
+        Text(activity.line(at: context.date))
+          .monospacedDigit()
       }
     } else {
       Text(activity.title)
@@ -826,6 +839,9 @@ struct WorkingIndicator: View {
           .transition(statusTransition)
         } else {
           statusText
+            // The seconds are for the eye.
+            .accessibilityLabel(activity.title)
+            .accessibilityIdentifier("working-line")
             .id(activity.title)
             .transition(statusTransition)
         }
@@ -878,11 +894,12 @@ struct WorkingLineRow: View {
       .scaleEffect(pose.copyScale)
       .accessibilityHidden(true)
       .padding(.leading, ReplyCopyGlyph.leading)
+      .frame(maxWidth: .infinity, alignment: .leading)
       .overlay(alignment: .leading) {
         // Shrinks about the copy glyph's centre, 9 pt in, where the orb sits.
         let scale = pose.indicatorScale
         WorkingIndicator(activity: activity)
-          .fixedSize()
+          .fixedSize(horizontal: false, vertical: true)
           .blur(radius: pose.indicatorBlur)
           .scaleEffect(scale, anchor: .leading)
           .offset(x: Self.copyCentre * (1 - scale))
