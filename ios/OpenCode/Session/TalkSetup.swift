@@ -214,10 +214,7 @@ struct TalkSetupView: View {
       .padding(.horizontal, 24)
       .padding(.bottom, 8)
     }
-    .task {
-      @Dependency(\.freeCallEars) var ears
-      staysHere = await ears.staysHere()
-    }
+    .task { staysHere = await FreeCallEars.speechStaysHere() }
     .presentationDetents([.fraction(0.62), .large])
     .presentationDragIndicator(.visible)
     .screenName("Talk Setup")

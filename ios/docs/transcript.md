@@ -421,7 +421,9 @@ change must keep, and the tests that pin them.
   loads it again on its next repaint. Standalone `MarkdownImage` blocks read cached
   images synchronously on first layout and mark `imageContentRevised` before async load,
   failure, or retry height changes.
-- **Tool groups** (`InlineToolGroupHeader`, `InlineToolRow`): “Used 12 tools”, a red
+- **Tool groups** (`InlineToolGroupHeader`, `InlineToolRow`): what they did in words
+  (`ToolSummary`: “Searched the web, read 6 pages”, past two kinds “, and more”; a script by
+  the calls it made), a red
   “· 1 failed” when a call failed, flush with the prose edge, no caret. Opened, rows
   sit on the code band (`TranscriptBand`, 28 pt pitch): regular names, muted details,
   mono only for commands, failed rows red, running names pulse calmly, Denied in
@@ -564,8 +566,9 @@ change must keep, and the tests that pin them.
   (`OpenCodeModel.summarizesThoughts`) says so. **Settings › Sessions › Thinking** is Always
   Open, Folded (the default) or Hidden (`@Shared(.thinkingView)`), kept in the RHOBEAR account
   for every device. A tap counts for the running turn; the next one follows Settings again.
-  The words live apart from the line's state (`ThoughtWords`), so a closed thought redraws
-  nothing. Listen, calls, Copy of a reply and the New divider never use a thought.
+  While a folded thought runs, its three newest lines stand under the line
+  (`ThoughtPeek`) and go when it ends; a model that sends no words shows none. The same
+  pick is in the session's … menu. Listen, calls, Copy of a reply and the New divider never use a thought.
 - **A long thought** (`ThinkingOffer`): after 3 minutes of one thought the line adds “Still
   thinking.” with Answer Now, Think Less (when the model has a lower level) and Keep Going.
   Each goes to `POST /api/session/:id/interrupt?think=answer|less`; Keep Going only puts the

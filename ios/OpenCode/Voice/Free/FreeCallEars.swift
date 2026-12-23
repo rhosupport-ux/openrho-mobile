@@ -23,6 +23,11 @@ nonisolated struct FreeCallEars: Sendable {
   var open: @Sendable () async throws -> Hearing
   /// Whether speech never leaves this device while it is turned into words.
   var staysHere: @Sendable () async -> Bool
+
+  static func speechStaysHere() async -> Bool {
+    @Dependency(\.freeCallEars) var ears
+    return await ears.staysHere()
+  }
 }
 
 nonisolated extension FreeCallEars: DependencyKey {
