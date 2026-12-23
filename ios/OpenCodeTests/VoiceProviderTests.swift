@@ -539,6 +539,10 @@ struct VoiceProviderTests {
     #expect(diagnose(rejected, .phoneKey(.gptLive), nil).fix == .setUpOnIPhone)
     let microphone = VoiceAudioError.microphoneDenied.errorDescription ?? ""
     #expect(diagnose(microphone, server).fix == .openSettings)
+    for audio in [VoiceAudioError.formatUnavailable, .engineRejected(operation: "Starting call audio", reason: "")] {
+      let sentence = VoiceCallUserMessage.message(for: audio)
+      #expect(diagnose(sentence, server) == VoiceCallDiagnosis(sentence: sentence, fix: .tryAgain, place: nil), "The phone’s own sound, not My Mac")
+    }
     #expect([VoiceCallFix.setUpOnIPhone, .chooseProvider, .updateOpenCode].map(\.title) == ["Set Up on iPhone", "Choose Provider", "Update OpenRho"])
   }
 
