@@ -17,6 +17,7 @@ struct ListenControllerTests {
     struct Read {
       var pieces: [String]
       var voice: String
+      var speed: Double
       var events: AsyncThrowingStream<SpeechClient.Event, any Error>.Continuation
     }
 
@@ -25,20 +26,23 @@ struct ListenControllerTests {
     var resumes = 0
     var ended = 0
     var isSilenced = false
+    var bar: [String] = []
 
     var client: SpeechClient {
       SpeechClient(
-        read: { pieces, voice in
+        read: { pieces, voice, speed in
           let (events, continuation) = AsyncThrowingStream<SpeechClient.Event, any Error>.makeStream()
           continuation.onTermination = { _ in Task { @MainActor in self.ended += 1 } }
-          self.reads.append(Read(pieces: pieces, voice: voice, events: continuation))
+          self.reads.append(Read(pieces: pieces, voice: voice, speed: speed, events: continuation))
           return SpeechClient.Reading(
             events: events,
             pause: { self.pauses += 1 },
             resume: {
               self.resumes += 1
               continuation.yield(.sounding)
-            }
+            },
+            move: { self.bar.append("move \($0)") },
+            setSpeed: { self.bar.append("speed \($0)") }
           )
         },
         another: { $0.isEmpty ? "spare" : "" },
@@ -194,6 +198,59 @@ struct ListenControllerTests {
     voice.reads[1].events.finish(throwing: ListenError.audioBusy)
     await waitUntil { controller.phase(for: "m1") == .failed }
     #expect(controller.note(for: "m1") == "A call has the sound. Tap ! to retry.")
+  }
+
+  // MARK: The play bar
+
+  @Test func theBarFollowsTheReadingAndReachesTheVoice() async {
+    @Shared(.listenSpeed) var speed
+    defer { $speed.withLock { $0 = 1 } }
+    let voice = Voice()
+    let clock = TestClock()
+    let controller = ListenController(speech: voice.client, clock: clock)
+    controller.toggle(entryID: "m1", text: "Hello there.")
+    voice.sound()
+    voice.reads[0].events.yield(.reached(0.4))
+    await waitUntil { controller.progress == 0.4 }
+    controller.move(15)
+    controller.faster()
+    #expect(voice.bar == ["move 15.0", "speed 1.25"])
+    await clock.advance(by: .milliseconds(1500))
+    #expect(controller.note(for: "m1") == "Getting the voice ready…", "a voice that doesn’t come back is noticed")
+    voice.sound()
+    await waitUntil { controller.note(for: "m1") == nil }
+
+    controller.toggle(entryID: "m2", text: "The next reply.")
+    #expect(controller.progress == 0)
+    #expect(voice.reads.map(\.speed) == [1, 1.25], "the speed is kept")
+    controller.stop()
+  }
+
+  @Test func aJumpLandsOnAWordAndPastTheEndItIsOver() {
+    // Ten sentences of 60 letters: 600 letters, 40 s at the usual 15 a second.
+    let sentence = String(String(repeating: "a word ", count: 9).prefix(60))
+    var place = ListenPlace(pieces: Array(repeating: sentence, count: 10))
+    place.move(15, speed: 1)
+    #expect(place.piece == 3)
+    #expect(place.rest(of: 3).hasPrefix("a") || place.rest(of: 3).hasPrefix("word"))
+    #expect(abs(place.progress - 0.37) < 0.02)
+    place.move(-15, speed: 1)
+    #expect(place.progress < 0.02)
+    place.move(-15, speed: 1)
+    #expect(place.progress == 0)
+    place.move(15, speed: 2)
+    #expect(abs(place.progress - 0.75) < 0.02, "twice as fast, 15 seconds are twice as many letters")
+    place.move(15, speed: 1)
+    #expect(place.isOver)
+    #expect(place.progress == 1)
+    #expect(ListenPlace.speeds.map(ListenPlace.faster) == [1.25, 1.5, 2, 1])
+  }
+
+  @Test func aSlowVoiceJumpsFewerLetters() {
+    var place = ListenPlace(pieces: Array(repeating: String(repeating: "x", count: 60), count: 10))
+    place.measure(0, from: 0, took: 12, speed: 1)
+    place.move(15, speed: 1)
+    #expect(place.piece == 1, "five letters a second")
   }
 
   // MARK: Never silence without a word

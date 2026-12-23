@@ -605,10 +605,16 @@
       "license": "MIT",
       "summary": "Automatic calls also use a computer that has only a Google key, and the sheet no longer asks such a person for a key. The sheet names the three things a call uses.",
       "modified_upstream_files": [
+        "ios/OpenCode/Voice/VoiceAIConsent.swift",
+        "ios/OpenCode/Voice/VoiceFeature+Start.swift",
+        "ios/OpenCode/Voice/VoiceFeature.swift",
         "ios/OpenCode/Voice/VoiceProvider.swift",
         "ios/OpenCode/Voice/VoiceRoute.swift",
+        "ios/OpenCode/Voice/VoiceTimeline.swift",
+        "ios/OpenCodeTests/AppStoreBuildTests.swift",
         "ios/OpenCodeTests/VoiceProviderTests.swift",
-        "ios/OpenCode/Voice/VoiceAIConsent.swift"
+        "ios/docs/releasing.md",
+        "ios/docs/voice.md"
       ],
       "original_files": [
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-05-google-calls.swift"
@@ -653,7 +659,8 @@
       ],
       "original_files": [
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-04-computer-away.swift",
-        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-05-model-facts.swift"
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-05-model-facts.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-09-sign-in-again.swift"
       ]
     },
     {
@@ -737,6 +744,23 @@
         "ios/OpenCode/Transcript/ThoughtView.swift",
         "ios/OpenCodeTests/ThinkingOfferTests.swift",
         "ios/OpenCodeTests/ThoughtTests.swift"
+      ]
+    },
+    {
+      "id": "ios-play-bar",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "While a reply is read aloud its row is a play bar: 15 seconds back or on, the speed (kept) and how far it is.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Transcript/TranscriptEntryView.swift",
+        "ios/docs/voice.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-08-play-bar.swift",
+        "ios/OpenCode/Transcript/ReplyPlayBar.swift",
+        "ios/OpenCode/Voice/Listen/ListenPlace.swift"
       ]
     }
   ],

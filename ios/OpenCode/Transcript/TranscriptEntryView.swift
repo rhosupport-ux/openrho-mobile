@@ -1035,6 +1035,11 @@ private struct ReplyActions: View {
   @State private var copied = false
   @State private var copyGeneration = 0
 
+  private var isReading: Bool {
+    let phase = listenController?.phase(for: entryID)
+    return phase == .playing || phase == .paused
+  }
+
   var body: some View {
     HStack(spacing: 0) {
       Button(action: copy) {
@@ -1054,6 +1059,7 @@ private struct ReplyActions: View {
       }
       .accessibilityIdentifier("reply-copy")
       if let listenController {
+        if isReading { ReplyJumpButton(controller: listenController, isForward: false) }
         Button {
           listenController.toggle(
             entryID: entryID,
@@ -1069,23 +1075,31 @@ private struct ReplyActions: View {
           Label(listenLabel(for: listenController.phase(for: entryID)), systemImage: "speaker.wave.2")
         }
         .accessibilityIdentifier("reply-listen")
+        if isReading {
+          ReplyJumpButton(controller: listenController, isForward: true)
+          ReplySpeedButton(controller: listenController)
+          if listenController.note(for: entryID) == nil { ReplyListenProgress(controller: listenController) }
+        }
       }
-      Button {
-        onReport(OpenCodeMarkdownBlock.markdown(from: blocks))
-      } label: {
-        Image(systemName: "exclamationmark.bubble")
-          .font(.subheadline)
-          .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-          .foregroundStyle(.secondary)
-          .frame(width: 44)
-          .rowHitTarget(top: TranscriptMetrics.flowHalf, bottom: ReplyCopyGlyph.targetBottom, leading: 0)
+      // The bar takes the row while it reads.
+      if !isReading {
+        Button {
+          onReport(OpenCodeMarkdownBlock.markdown(from: blocks))
+        } label: {
+          Image(systemName: "exclamationmark.bubble")
+            .font(.subheadline)
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+            .foregroundStyle(.secondary)
+            .frame(width: 44)
+            .rowHitTarget(top: TranscriptMetrics.flowHalf, bottom: ReplyCopyGlyph.targetBottom, leading: 0)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Report This Reply")
+        .accessibilityShowsLargeContentViewer {
+          Label("Report This Reply", systemImage: "exclamationmark.bubble")
+        }
+        .accessibilityIdentifier("reply-report")
       }
-      .buttonStyle(.plain)
-      .accessibilityLabel("Report This Reply")
-      .accessibilityShowsLargeContentViewer {
-        Label("Report This Reply", systemImage: "exclamationmark.bubble")
-      }
-      .accessibilityIdentifier("reply-report")
       // One line in the row's own height, so it never moves the transcript.
       if let note = listenController?.note(for: entryID) {
         Text(note)

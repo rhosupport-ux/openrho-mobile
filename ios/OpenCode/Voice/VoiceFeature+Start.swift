@@ -237,8 +237,9 @@ extension VoiceFeature {
         case .noKey:
           // Only a list that names the call's model without a key says so.
           // Automatic moves on as it would have, had it known.
+          // The same computer may still hold another provider's key.
           guard let next = repicked(readiness),
-            next.server?.persistenceID != modelsServer.persistenceID
+            next.server?.persistenceID != modelsServer.persistenceID || next.provider != broker.provider
           else {
             AppLog.voice.notice("Server voice models: no key; call not started")
             await fail(ServerVoiceError.missingKeyNotice)
@@ -355,6 +356,7 @@ extension VoiceFeature {
       let events: AsyncThrowingStream<VoiceCallEvent, any Error>
       do {
         try Task.checkCancellation()
+        try VoiceAIConsent.require(for: route)
         switch route {
         case .server:
           do {
@@ -369,6 +371,7 @@ extension VoiceFeature {
             let useSession = usesSessionDelegatorForRoute(route)
             await send(.callRouteResolved(route, usesDelegator: useBuiltIn, usesSessionDelegator: useSession))
             context.managesSessions = useBuiltIn || useSession
+            try VoiceAIConsent.require(for: route)
             switch route {
             case .server:
               events = try await startOnServer(route: route, brokerServer: brokerServer, readiness: readiness, context: &context)
@@ -393,6 +396,10 @@ extension VoiceFeature {
         await voiceAudio.discardPrepared(preparedAudio)
         // Cancelled by a hang-up, which ends it, or by a newer start whose tap must stay.
         if !Task.isCancelled { await haptics.cancelPendingVoiceStart() }
+        if let needed = error as? VoiceAIConsent.Needed {
+          await send(.aiConsentNeeded(needed.provider))
+          return
+        }
         if !(error is CancellationError) {
           AppLog.voice.error("Voice call start failed: \(VoiceCallUserMessage.diagnosticSummary(for: error))")
         }

@@ -28,6 +28,8 @@ final class ListenController {
   /// The reply being read and how far it is; nil when idle.
   private(set) var active: (entryID: String, phase: Phase)?
   private var words: String?
+  /// How much of it was read, 0 to 1. Its own property: it moves with every word.
+  private(set) var progress = 0.0
 
   private let speech: SpeechClient
   private let clock: any Clock<Duration>
@@ -73,6 +75,21 @@ final class ListenController {
     }
   }
 
+  /// The play bar's jumps: about so many seconds on, or back.
+  func move(_ seconds: Double) {
+    reading?.move(seconds)
+    if active?.phase == .playing { watchSilence() }
+  }
+
+  /// The play bar's speed: the next one, kept for the next reply.
+  func faster() {
+    @Shared(.listenSpeed) var speed
+    let next = ListenPlace.faster(speed)
+    $speed.withLock { $0 = next }
+    reading?.setSpeed(next)
+    if active?.phase == .playing { watchSilence() }
+  }
+
   func stop() {
     end()
     active = nil
@@ -106,14 +123,16 @@ final class ListenController {
       return
     }
     @Shared(.listenVoice) var picked
+    @Shared(.listenSpeed) var speed
     let voice = standIn?.pick == picked ? standIn?.voice ?? picked : picked
     AppLog.voice.notice(
       "Listen: \(pieces.count) sentences, \(text.count) characters, \(voice.isEmpty ? "automatic" : "chosen") voice"
     )
     active = (entryID, .loading)
+    progress = 0
     let mine = generation
     let began = ContinuousClock.now
-    let reading = speech.read(pieces, voice)
+    let reading = speech.read(pieces, voice, speed)
     self.reading = reading
     watchSilence()
     hearing = Task {
@@ -131,6 +150,8 @@ final class ListenController {
             watchSilence()
           case .paused:
             hold()
+          case let .reached(part):
+            progress = part
           }
         }
         guard generation == mine, !Task.isCancelled else { return }
