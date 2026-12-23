@@ -11,6 +11,7 @@ struct TmpStartShots {
     guard let folder = ProcessInfo.processInfo.environment["STORE_SHOTS"] else { return }
     let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
     let window = UIWindow(windowScene: scene)
+    window.traitOverrides.appTheme = .openrho
     window.rootViewController = UIHostingController(rootView: view.dynamicTypeSize(large ? .accessibility1 : .large))
     window.overrideUserInterfaceStyle = dark ? .dark : .light
     window.makeKeyAndVisible()
