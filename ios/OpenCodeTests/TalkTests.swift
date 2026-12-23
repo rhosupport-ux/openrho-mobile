@@ -46,6 +46,26 @@ struct TalkTests {
     #expect(store.state.voice == nil)
   }
 
+  @Test(arguments: [
+    ServerVoiceModelsAnswer.listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: true)]),
+    // No answer is not a missing key: the call finds out, and its own card explains.
+    .noAnswer,
+  ])
+  func aComputerThatWasAskedThenGetsTheCall(_ answer: ServerVoiceModelsAnswer) async {
+    let state = state(nil)
+    defer { state.$voiceModeEnabled.withLock { $0 = false } }
+    let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
+      $0.serverVoice.models = { _ in answer == .noAnswer ? nil : answer.models }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.talkTapped(.composer)) { $0.isCheckingTalk = true }
+    await store.receive(\.talkChecked) { $0.isCheckingTalk = false }
+    await store.receive(\.voiceTapped)
+    #expect(store.state.talkNeed == nil)
+    #expect(store.state.voice?.target.sessionID == session.id)
+    await store.skipInFlightEffects()
+  }
+
   @Test func wordsWrittenWhileItAsksKeepTheCallAway() async {
     var state = state(nil)
     state.isCheckingTalk = true
