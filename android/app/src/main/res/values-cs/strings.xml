@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Odhlásit se</string>
     <string name="app_account_delete">Smazat účet</string>
     <string name="app_account_deleting">Mažeme váš účet…</string>
+    <string name="app_account_signing_out">Odhlašování…</string>
+    <string name="app_account_still_signed_in">Stále jste přihlášeni: RHOBEAR odhlášení nepotvrdil. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="app_account_delete_title">Smazat váš účet RHOBEAR?</string>
     <string name="app_account_delete_message">Smaže se celý váš účet RHOBEAR, nejen tato aplikace: uložená data, klíče API a každý server, který si od nás pronajímáte, se vším, co na něm je. Nevyužitý kredit propadne. Nejde to vrátit zpět.</string>
     <string name="app_account_delete_details">Co se smaže, co si musíme ponechat a jak předtím získat kopii: %1$s</string>

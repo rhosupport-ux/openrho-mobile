@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">გამოსვლა</string>
     <string name="app_account_delete">ანგარიშის წაშლა</string>
     <string name="app_account_deleting">თქვენი ანგარიში იშლება…</string>
+    <string name="app_account_signing_out">მიმდინარეობს გამოსვლა…</string>
+    <string name="app_account_still_signed_in">თქვენ კვლავ შესული ხართ: RHOBEAR-ს გამოსვლა არ დაუდასტურებია. შეამოწმეთ კავშირი და ხელახლა სცადეთ.</string>
     <string name="app_account_delete_title">წაიშალოს თქვენი RHOBEAR ანგარიში?</string>
     <string name="app_account_delete_message">ეს წაშლის მთელ თქვენს RHOBEAR ანგარიშს და არა მხოლოდ ამ აპს: შენახულ მონაცემებს, API გასაღებებს და ჩვენგან ნაქირავებ ნებისმიერ სერვერს მთელი შიგთავსით. გამოუყენებელი კრედიტი დაიკარგება. ამის გაუქმება შეუძლებელია.</string>
     <string name="app_account_delete_details">რა იშლება, რა უნდა შევინახოთ და როგორ მიიღოთ ჯერ ასლი: %1$s</string>

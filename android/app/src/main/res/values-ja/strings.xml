@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">サインアウト</string>
     <string name="app_account_delete">アカウントを削除</string>
     <string name="app_account_deleting">アカウントを削除しています…</string>
+    <string name="app_account_signing_out">サインアウトしています…</string>
+    <string name="app_account_still_signed_in">まだサインインしたままです。RHOBEARがサインアウトを確認していません。接続を確認して、もう一度試してください。</string>
     <string name="app_account_delete_title">RHOBEARアカウントを削除しますか？</string>
     <string name="app_account_delete_message">このアプリだけでなく、RHOBEARアカウント全体が削除されます。保存済みのデータ、APIキー、当社から借りているサーバーとその中身がすべて対象です。未使用のクレジットは失われます。この操作は取り消せません。</string>
     <string name="app_account_delete_details">削除されるもの、当社が保管する必要があるもの、事前にコピーを入手する方法：%1$s</string>

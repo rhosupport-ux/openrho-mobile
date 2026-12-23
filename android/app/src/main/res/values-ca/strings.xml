@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Tanca la sessió</string>
     <string name="app_account_delete">Suprimeix el compte</string>
     <string name="app_account_deleting">S’està suprimint el compte…</string>
+    <string name="app_account_signing_out">S’està tancant la sessió…</string>
+    <string name="app_account_still_signed_in">La sessió encara és oberta: RHOBEAR no ha confirmat que s’hagi tancat. Comprova la connexió i torna-ho a provar.</string>
     <string name="app_account_delete_title">Vols suprimir el teu compte de RHOBEAR?</string>
     <string name="app_account_delete_message">Això suprimeix tot el teu compte de RHOBEAR, no només aquesta aplicació: les dades desades, les claus d’API i qualsevol servidor que ens lloguis, amb tot el que conté. El crèdit no utilitzat es perd. No es pot desfer.</string>
     <string name="app_account_delete_details">Què s’elimina, què hem de conservar i com obtenir-ne abans una còpia: %1$s</string>

@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Sair</string>
     <string name="app_account_delete">Excluir conta</string>
     <string name="app_account_deleting">Excluindo sua conta…</string>
+    <string name="app_account_signing_out">Saindo…</string>
+    <string name="app_account_still_signed_in">Sua conta continua conectada: o RHOBEAR não confirmou a saída. Verifique sua conexão e tente novamente.</string>
     <string name="app_account_delete_title">Excluir sua conta RHOBEAR?</string>
     <string name="app_account_delete_message">Isso exclui toda a sua conta RHOBEAR, não só este app: seus dados salvos, suas chaves de API e qualquer servidor que você alugue de nós, com tudo o que há nele. O crédito não usado é perdido. Não é possível desfazer.</string>
     <string name="app_account_delete_details">O que é excluído, o que precisamos manter e como obter uma cópia antes: %1$s</string>

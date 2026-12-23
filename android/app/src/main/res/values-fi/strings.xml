@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Kirjaudu ulos</string>
     <string name="app_account_delete">Poista tili</string>
     <string name="app_account_deleting">Tiliäsi poistetaan…</string>
+    <string name="app_account_signing_out">Kirjaudutaan ulos…</string>
+    <string name="app_account_still_signed_in">Olet yhä kirjautuneena: RHOBEAR ei ole vahvistanut uloskirjautumista. Tarkista yhteys ja yritä uudelleen.</string>
     <string name="app_account_delete_title">Poistetaanko RHOBEAR-tilisi?</string>
     <string name="app_account_delete_message">Tämä poistaa koko RHOBEAR-tilisi, ei vain tätä sovellusta: tallennetut tietosi, API-avaimesi ja jokaisen meiltä vuokraamasi palvelimen kaikkine sisältöineen. Käyttämätön saldo menetetään. Tätä ei voi kumota.</string>
     <string name="app_account_delete_details">Mitä poistetaan, mitä meidän on säilytettävä ja miten saat ensin kopion: %1$s</string>

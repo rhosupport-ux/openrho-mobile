@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Log keluar</string>
     <string name="app_account_delete">Padam akaun</string>
     <string name="app_account_deleting">Memadam akaun anda…</string>
+    <string name="app_account_signing_out">Sedang log keluar…</string>
+    <string name="app_account_still_signed_in">Anda masih log masuk: RHOBEAR belum mengesahkan log keluar. Semak sambungan anda dan cuba lagi.</string>
     <string name="app_account_delete_title">Padam akaun RHOBEAR anda?</string>
     <string name="app_account_delete_message">Ini memadam keseluruhan akaun RHOBEAR anda, bukan aplikasi ini sahaja: data yang disimpan, kunci API dan mana-mana pelayan yang anda sewa daripada kami, bersama semua yang ada padanya. Kredit yang belum digunakan akan hilang. Ini tidak boleh dibuat asal.</string>
     <string name="app_account_delete_details">Apa yang dipadam, apa yang mesti kami simpan dan cara mendapatkan salinan dahulu: %1$s</string>

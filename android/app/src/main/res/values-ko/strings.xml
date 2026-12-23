@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">로그아웃</string>
     <string name="app_account_delete">계정 삭제</string>
     <string name="app_account_deleting">계정을 삭제하는 중…</string>
+    <string name="app_account_signing_out">로그아웃하는 중…</string>
+    <string name="app_account_still_signed_in">아직 로그인되어 있어요. RHOBEAR에서 로그아웃을 확인하지 않았어요. 연결을 확인하고 다시 시도해 주세요.</string>
     <string name="app_account_delete_title">RHOBEAR 계정을 삭제할까요?</string>
     <string name="app_account_delete_message">이 앱뿐 아니라 RHOBEAR 계정 전체가 삭제돼요. 저장된 데이터, API 키, 저희에게서 빌린 서버와 그 안의 모든 내용이 포함돼요. 사용하지 않은 크레딧은 사라져요. 되돌릴 수 없어요.</string>
     <string name="app_account_delete_details">삭제되는 항목, 저희가 보관해야 하는 항목, 먼저 사본을 받는 방법: %1$s</string>

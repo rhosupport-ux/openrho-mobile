@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Rita út</string>
     <string name="app_account_delete">Strika kontu</string>
     <string name="app_account_deleting">Konta tín verður strikað…</string>
+    <string name="app_account_signing_out">Ritar út…</string>
+    <string name="app_account_still_signed_in">Tú ert enn ritað/ur inn: RHOBEAR hevur ikki váttað útritanina. Kanna sambandið og royn aftur.</string>
     <string name="app_account_delete_title">Strika RHOBEAR-kontu tína?</string>
     <string name="app_account_delete_message">Hetta strikar alla RHOBEAR-kontu tína, ikki bara hesa appina: goymdu dátur tínar, API-lyklar tínar og allar ambætarar, tú leigar frá okkum, við øllum á teimum. Ónýttur kreditur fer fyri skeyti. Tað kann ikki angrast.</string>
     <string name="app_account_delete_details">Hvat verður strikað, hvat vit mugu varðveita, og hvussu tú fært eitt avrit fyrst: %1$s</string>

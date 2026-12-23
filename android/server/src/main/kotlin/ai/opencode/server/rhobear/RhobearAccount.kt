@@ -100,11 +100,13 @@ class RhobearAccountClient(
         return decode { json.decodeFromJsonElement(MachineList.serializer(), answer).machines }
     }
 
-    /** Ends this phone's session only (`DELETE /v1/auth/devices/<current>`); the account's other sign-ins stay. */
+    /**
+     * Ends this phone's session only (`POST /v1/auth/devices/sign-out`), whether or not the phone is on the account's
+     * device list; the other sign-ins stay. Returns only when the cloud said so.
+     */
     suspend fun signOut(account: RhobearAccount) {
-        val devices = call(signed(account, url("v1/auth/devices")).get().build())
-        val current = decode { json.decodeFromJsonElement(DeviceList.serializer(), devices) }.devices.firstOrNull { it.current } ?: return
-        call(signed(account, url("v1/auth/devices", current.id)).delete().build())
+        val answer = call(signed(account, url("v1/auth/devices/sign-out")).post("".toRequestBody()).build())
+        if (answer.string("ok") != "true") throw malformed()
     }
 
     /**
@@ -168,10 +170,6 @@ class RhobearAccountClient(
     @Serializable private data class Options(val enabled: Boolean = false, val methods: List<String> = emptyList())
 
     @Serializable private data class MachineList(val machines: List<RhobearMachine>)
-
-    @Serializable private data class Device(val id: String, val current: Boolean = false)
-
-    @Serializable private data class DeviceList(val devices: List<Device> = emptyList())
 
     companion object Key : DependencyKey<RhobearAccountClient> {
         override val liveValue: RhobearAccountClient by lazy { RhobearAccountClient() }

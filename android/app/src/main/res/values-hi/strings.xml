@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">साइन आउट</string>
     <string name="app_account_delete">खाता हटाएँ</string>
     <string name="app_account_deleting">आपका खाता हटाया जा रहा है…</string>
+    <string name="app_account_signing_out">साइन आउट हो रहा है…</string>
+    <string name="app_account_still_signed_in">आप अभी भी साइन इन हैं: RHOBEAR ने साइन आउट की पुष्टि नहीं की है। अपना कनेक्शन जाँचें और फिर से कोशिश करें।</string>
     <string name="app_account_delete_title">अपना RHOBEAR खाता हटाएँ?</string>
     <string name="app_account_delete_message">इससे सिर्फ़ यह ऐप नहीं, आपका पूरा RHOBEAR खाता हट जाता है: आपका सहेजा गया डेटा, आपकी API कुंजियाँ और हमसे किराए पर लिया गया हर सर्वर, उस पर मौजूद सब कुछ समेत। बचा हुआ क्रेडिट खत्म हो जाता है। इसे वापस नहीं किया जा सकता।</string>
     <string name="app_account_delete_details">क्या हटता है, हमें क्या रखना होता है और पहले कॉपी कैसे पाएँ: %1$s</string>
