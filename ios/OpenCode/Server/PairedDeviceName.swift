@@ -3,7 +3,10 @@ import Foundation
 /// What a computer's list of paired devices calls this one. iOS keeps the name
 /// a person gave their phone to itself, so it is the model: "iPhone 17 Pro".
 nonisolated enum PairedDeviceName {
-  static let header = "X-OpenCode-Device-Name"
+  /// Named once, when a pairing code is redeemed.
+  static let nameHeader = "X-OpenCode-Device-Name"
+  /// On every request: a phone paired before this shows its model too.
+  static let modelHeader = "X-OpenRho-Device-Model"
 
   /// The model behind an identifier such as `iPhone18,1`; an unknown one, a newer phone's, by its kind alone.
   static func title(model identifier: String) -> String {
@@ -20,11 +23,12 @@ nonisolated enum PairedDeviceName {
     "17,4": "16 Plus", "17,5": "16e", "18,1": "17 Pro", "18,2": "17 Pro Max", "18,3": "17", "18,4": "Air",
   ]
 
-  static var current: OpenCodeServer.Header {
+  /// This device's model, percent-encoded for a header.
+  static let encoded: String = {
     var system = utsname()
     uname(&system)
     let machine = withUnsafeBytes(of: system.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
     let name = title(model: ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? machine)
-    return OpenCodeServer.Header(name: header, value: name.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? name)
-  }
+    return name.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? name
+  }()
 }
