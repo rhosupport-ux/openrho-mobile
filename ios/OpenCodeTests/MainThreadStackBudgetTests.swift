@@ -175,7 +175,7 @@ struct MainThreadStackBudgetTests {
       "sceneWillEnterForeground (returnedToApp) used \(returnedBytes / 1024) KB of stack (budget \(Self.debugStoreSendBudget / 1024) KB)"
     )
 
-    // Send in the new session (Neo's film, 12-22: 1.0 died here, before anything was drawn or sent).
+    // Send in the new session: 1.0 crashed here on iPhones, before anything was drawn or sent.
     _ = sessionStore.send(.binding(.set(\.draft, "Hey")))
     let sendBytes = StackHighWater.measure {
       withAnimation { _ = sessionStore.send(.sendTapped) }
