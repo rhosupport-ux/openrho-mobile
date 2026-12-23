@@ -1,0 +1,87 @@
+diff --git a/ios/OpenCode/Drawer/HomeFeature+DrawerState.swift b/ios/OpenCode/Drawer/HomeFeature+DrawerState.swift
+index b246ab8..dacbd1b 100644
+--- a/ios/OpenCode/Drawer/HomeFeature+DrawerState.swift
++++ b/ios/OpenCode/Drawer/HomeFeature+DrawerState.swift
+@@ -1,3 +1,5 @@
++// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
++// The change record lives in provenance/ios.json.
+ import ComposableArchitecture
+ import Foundation
+ 
+@@ -667,7 +669,7 @@ extension HomeFeature.State {
+     at date: @autoclosure () -> Date
+   ) -> String? {
+     guard let detail, detail.isAwaitingReply,
+-          action == .browser(.askSent)
++          action.isBrowserAskSent
+             ? detail.browser.askDraft.isEmpty
+             : action.sendsComposer && !detail.hasPromptContent && !detail.isAnsweringRequest,
+           let rootID = sessionDetail?.familyRootID ?? sessionDetail?.session?.id ?? detail.familyRootID ?? detail.session?.id
+@@ -700,6 +702,13 @@ extension HomeFeature.State {
+ }
+ 
+ extension SessionFeature.Action {
++  /// Matched, never compared: `==` on the whole action needs a stack frame
++  /// the 1 MB main thread of an iPhone doesn't have left this deep in the
++  /// reducers, so Send crashed the app (anomalyco/opencode-mobile#342).
++  var isBrowserAskSent: Bool {
++    if case .browser(.askSent) = self { true } else { false }
++  }
++
+   /// Every way the composer's draft goes out: Send and Queue, dictation's
+   /// Send and release-to-send, a send that waited on uploads, and a share.
+   var sendsComposer: Bool {
+diff --git a/ios/OpenCode/Drawer/HomeFeature+Sessions.swift b/ios/OpenCode/Drawer/HomeFeature+Sessions.swift
+index fd24785..c260ad6 100644
+--- a/ios/OpenCode/Drawer/HomeFeature+Sessions.swift
++++ b/ios/OpenCode/Drawer/HomeFeature+Sessions.swift
+@@ -1,3 +1,5 @@
++// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
++// The change record lives in provenance/ios.json.
+ import ComposableArchitecture
+ import Foundation
+ 
+@@ -82,7 +84,7 @@ extension HomeFeature {
+       // The session reducer has already run: an accepted send cleared the
+       // draft and is awaiting its reply. Recents lists roots.
+       guard let sessionID = state.noteScreenSendIfAccepted(detail: state.sessionDetail, action: action, at: now) else { return .none }
+-      if action != .browser(.askSent), let session = state.sessions.first(where: { $0.id == sessionID }) {
++      if !action.isBrowserAskSent, let session = state.sessions.first(where: { $0.id == sessionID }) {
+         shareInbox.donateSuggestion(state.server.persistenceID, sessionID, session.title)
+       }
+       return startSessionActivity(&state, sessionID: sessionID)
+diff --git a/ios/OpenCode/Drawer/HomeFeature.swift b/ios/OpenCode/Drawer/HomeFeature.swift
+index 2650d6f..6677851 100644
+--- a/ios/OpenCode/Drawer/HomeFeature.swift
++++ b/ios/OpenCode/Drawer/HomeFeature.swift
+@@ -1,3 +1,5 @@
++// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
++// The change record lives in provenance/ios.json.
+ import ComposableArchitecture
+ import Foundation
+ 
+@@ -852,8 +854,8 @@ struct HomeFeature {
+     /// beside an iPad's sidebar).
+     case drawerLabelAvailabilityChanged(Bool)
+     /// Used by the in-app tuning playgrounds to swap fixture states in place.
+-    case playgroundSetSessionDetail(SessionFeature.State)
+-    case playgroundReplaceState(State)
++    indirect case playgroundSetSessionDetail(SessionFeature.State)
++    indirect case playgroundReplaceState(State)
+ 
+     static var catchUpTapped: Self { .catchUp(.tapped) }
+     static func catchUpCardDismissed(sessionID: String, _ disposition: CatchUpDisposition) -> Self {
+diff --git a/ios/OpenCode/Session/SessionFeature.swift b/ios/OpenCode/Session/SessionFeature.swift
+index b101ebc..14b017a 100644
+--- a/ios/OpenCode/Session/SessionFeature.swift
++++ b/ios/OpenCode/Session/SessionFeature.swift
+@@ -585,7 +585,8 @@ struct SessionFeature {
+     case binding(BindingAction<State>)
+     case task
+     case firstContentFrameRendered
+-    case previewStateReplaced(State)
++    /// Indirect: a whole state inside would make every action, and every reducer frame that holds one, as large.
++    indirect case previewStateReplaced(State)
+     /// The Working line drew a run's Starting Up or finale for as long as it lasts.
+     case workingRunElapsed(Int)
+     case visibilityChanged(Bool)

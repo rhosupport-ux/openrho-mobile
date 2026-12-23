@@ -14,11 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { mac: macos-26-intel, config: Release }
-          - { mac: xcode-27, config: Release }
-          - { mac: macos-26, config: Release }
-          - { mac: macos-15-intel, config: Debug }
-    name: ${{ matrix.config }} (${{ matrix.mac }})
+          - { mac: macos-26-intel, code: live }
+          - { mac: macos-26-intel, code: fixed }
+          - { mac: xcode-27, code: live }
+          - { mac: xcode-27, code: fixed }
+          - { mac: macos-15-intel, code: tests }
+    name: ${{ matrix.code }} (${{ matrix.mac }})
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 200
     env:
@@ -32,13 +33,14 @@ jobs:
           persist-credentials: false
       - name: Build
         run: |
+          [ ${{ matrix.code }} = live ] && git apply -R tools-crash/fix.patch; git status --short | head
           x=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$x" ] && sudo xcode-select -s "$x"
           xcodebuild -version; uname -m; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|Pro"
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
-          find ios/OpenCodeUITests -name '*.swift' ! -name SendCrashTests.swift -delete
+          [ ${{ matrix.code }} = tests ] || find ios/OpenCodeUITests -name '*.swift' ! -name SendCrashTests.swift -delete
           ios/scripts/ensure-project.sh
-          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration ${{ matrix.config }} \
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme ${{ matrix.code == 'tests' && 'OpenCode' || 'OpenCodeApprovals' }} -configuration ${{ matrix.code == 'tests' && 'Debug' || 'Release' }} \
             -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO \
             STRIP_INSTALLED_PRODUCT=NO DEPLOYMENT_POSTPROCESSING=NO DEBUG_INFORMATION_FORMAT=dwarf-with-dsym > build.log 2>&1 \
             || { grep -E 'error:' build.log | sort -u | head -40; tail -40 build.log; exit 1; }
@@ -53,10 +55,26 @@ jobs:
           print("chose", ds[-1][0], ds[-1][1]["name"], file=sys.stderr); print(ds[-1][1]["udid"])')
           xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
           app=$(find dd/Build/Products -maxdepth 2 -name "*.app" | grep -v Runner | head -1); id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist"); echo "$app $id"
-          sleep 60; xcrun simctl install "$sim" "$app"; xcrun simctl launch "$sim" "$id" || true; sleep 45; xcrun simctl terminate "$sim" "$id" || true
+          if [ ${{ matrix.code }} = tests ]; then
+            for code in fixed live; do
+              if [ $code = live ]; then
+                git apply -R tools-crash/fix.patch
+                xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Debug -destination "generic/platform=iOS Simulator" \
+                  -derivedDataPath dd ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-live.log 2>&1 || { grep -E 'error:' build-live.log | sort -u | head; exit 1; }
+              fi
+              echo "== $code"
+              xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd -parallel-testing-enabled NO \
+                -only-testing:OpenCodeTests/MainThreadStackBudgetTests -only-testing:OpenCodeTests/SessionFeatureStackBudgetTests -only-testing:OpenCodeTests/SendOutboxTests -only-testing:OpenCodeTests/SessionLiveActivityTests -only-testing:OpenCodeTests/HomeFeatureTests > shots/tests-$code.log 2>&1 || true
+              grep -aE "StackBudget|recorded an issue|Test run with|error:|crash" shots/tests-$code.log | cut -c1-400 | sort -u | head -40
+            done
+            exit 0
+          fi
+          sleep 60; xcrun simctl install "$sim" "$app"; xcrun simctl launch "$sim" "$id" || true; sleep 45
+          vmmap "$(pgrep -f "$(basename "$app")/" | head -1)" 2>/dev/null | grep -iE "^stack|guard" | head -4
+          xcrun simctl terminate "$sim" "$id" || true
           xcrun simctl spawn "$sim" log stream --level debug --predicate 'process == "OpenCode" OR process == "OpenRho"' > shots/system.log 2>&1 & 
           for try in 1 2; do
-            xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration ${{ matrix.config }} -destination "id=$sim" \
+            xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration ${{ matrix.code == 'tests' && 'Debug' || 'Release' }} -destination "id=$sim" \
               -derivedDataPath dd -parallel-testing-enabled NO -only-testing:OpenCodeUITests/SendCrashTests > shots/walk-$try.log 2>&1 || true
             grep -E "SHOT|WALK|ALERT|RESULT|error:|\*\* TEST|crash" shots/walk-$try.log | sort -u | head -40
             grep -q "RESULT" shots/walk-$try.log && break
@@ -74,7 +92,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: send-${{ matrix.mac }}
+          name: send-${{ matrix.code }}-${{ matrix.mac }}
           path: |
             shots
             build.log

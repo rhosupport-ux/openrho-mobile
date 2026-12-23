@@ -205,6 +205,7 @@ var openCode = AppTarget(
         <> .appIcon("AppIcon")
         <> .bridgingHeader("OpenCode/OpenCode-Bridging-Header.h")
         <> appStoreConditions
+        <> .set("OTHER_LDFLAGS", "$(inherited) -Wl,-stack_size,0xFC000", in: .release)
         <> .set("ENABLE_DEBUG_DYLIB", false)
         <> .set("ENABLE_USER_SCRIPT_SANDBOXING", false)
         // OpenRho runs no notification relay yet, and the upstream project's relay is not ours to send
