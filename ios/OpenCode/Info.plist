@@ -108,13 +108,13 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Share where you are with a session when you choose Location from the + menu.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Dictate messages, and talk with Rho in voice calls. On the free way your voice is turned into words by this device; with a provider you set up, such as OpenAI, call audio goes to that provider.</string>
+	<string>Dictate messages, and talk with Rho in voice calls. Call audio goes to the voice provider you set up, such as OpenAI.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Connect to the OpenRho server running on a computer on your network.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Turn what you say into words, in dictation and in calls. This happens on this device where it can; otherwise Apple does it.</string>
+	<string>Turn what you say into words when you dictate. This happens on this device where it can; otherwise Apple does it.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

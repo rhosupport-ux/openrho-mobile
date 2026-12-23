@@ -127,6 +127,9 @@ starting call to another provider, so the check runs again right before the call
 
 ## Free Talk
 
+Not shipped yet: `FreeTalkClient.ships` turns it on, `OPENCODE_LAB_FREE_TALK=1` in a debug build. Without it
+the wave and the drawer’s Call stay away while no voice could answer (`offersTalk`).
+
 What the wave does before anybody sets anything up (`Voice/Free/`, `TalkWay`): this device
 hears and speaks, the session's own model answers. No key, no server of ours, no voice model.
 
