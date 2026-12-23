@@ -104,7 +104,12 @@ everyone since p217.
 - **The pill.** A session whose server drops shows a glass pill above the composer
   (`ServerConnectionPill`, `ServerConnectionNotice`): “Reconnecting to <name>…”, then
   “Couldn’t connect to <name>” with Try Again, or “Couldn’t sign in to <name>” with
-  Pair Again. Tapping it does its action; Edit Server… is in its context menu.
+  Pair Again. When it's known why, it says that instead (`ServerAbsence`): “You have no
+  internet”, or, for a signed-in computer, what the relay answers at `GET /v1/machines/:id`:
+  “OpenRho is closed on <name>”, “Phone access is off on <name>”, “<name> is off or has no
+  internet”, or “<name> isn’t connected” from an OpenRho that never says; with when it was
+  last seen. Asked once the quiet grace ends and every 10 s while the app is in front, so
+  a computer that comes back is connected at once, not after the stream's backoff. Tapping it does its action; Edit Server… is in its context menu.
 - **Grace before it shows.** Most drops recover in a moment (a Wi-Fi handoff, a VPN
   waking after unlock, a cold launch racing the server's addresses), so the pill and
   the drawer title read `HomeConnectionFeature.State.displayedStatus`, which stays
@@ -114,10 +119,10 @@ everyone since p217.
   on a return from the background. A retry from a pill already on screen shows at once.
   The reducer owns the timer (`CancelID.connectionGrace`), so it's one clock for the
   quiet grace and for Offline. Then
-  Reconnecting; Offline (`.disconnected`) once `serverFlow.offlineGrace` (12 s) has
-  passed with two failed attempts, or after `serverFlow.unsatisfiedOfflineGrace` (4 s)
+  Reconnecting; Offline (`.disconnected`) once `serverFlow.offlineGrace` (5 s) has
+  passed, however few attempts failed (one that hangs kept it Reconnecting for good), or after `serverFlow.unsatisfiedOfflineGrace` (4 s)
   with no network path at all. A 401 shows at once. Try Again skips the quiet grace
-  (the person asked) and restarts the 12 s. Hearing from the server (`serverConnected`
+  (the person asked) and restarts the 5 s. Hearing from the server (`serverConnected`
   or a snapshot) ends the reconnect and its timer (`CancelID.connectionGrace`); a live
   stream also lifts Offline back to a (quiet) reconnect until the snapshot lands.
   Settings' connection card keeps the raw status, with its own short delay.

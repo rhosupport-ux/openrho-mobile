@@ -802,6 +802,14 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## Model picker
 
+- Under a model's name stand its provider (where a section mixes them), its context
+  (`limit.context`, “131K”) and an eye when it reads pictures (`capabilities.input`).
+  What the server doesn't say isn't shown.
+- A model whose default level the server names (`defaultVariant`) says that level until the
+  person picks one, and has no stop called Default (`ModelLevelScale`). One that only switches
+  thinking off or on (`none`, `high`) reads Off and On. The level menu says that thinking is
+  billed as output.
+
 - Provider labels in the picker and Settings, including search, come from
   `/api/provider` for the same directory as `/api/model`. Preserve workspace
   names such as “Anomaly / OpenCode”. If the read fails or a name is missing,
@@ -847,7 +855,7 @@ extra attempts; the identity is observational only (network-resilience.md).
   point (composer chip, Session Info sheet's Model row, What's New, and send-without-model).
   - **Composer chip** (`OnePickerChip`): one 44 pt tap area reading `[ProviderMark] <Short name> <Level>`
     (plain level word dimmed in the same font and weight with no arc or dot separator by
-    default; no word at the model's default level, and the word drops (`ViewThatFits`) rather
+    default; no word at a default level the server doesn't name, and the word drops (`ViewThatFits`) rather
     than truncate the model name, judged on the model's longest level word
     (`LevelWordFit`) so it stays shown or dropped across all its levels, so the name keeps the room, while VoiceOver still
     reads the level; VoiceOver adjustable action steps levels). When only the level changes, the
