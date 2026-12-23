@@ -4,8 +4,7 @@ import AppIntents
 import SwiftUI
 
 nonisolated enum StarterPromptTunables {
-  static let headerGap = Tunable<CGFloat>("starterPrompts.headerGap", "Header to prompts", default: 2, in: 0...12, step: 1)
-  static let listGap = Tunable<CGFloat>("starterPrompts.listGap", "Prompts to projects", default: 12, in: 0...32, step: 1)
+  static let headerGap = Tunable<CGFloat>("starterPrompts.headerGap", "Header to prompts", default: 20, in: 0...40, step: 1)
 }
 
 extension SessionFeature.State {
@@ -23,57 +22,54 @@ extension SessionFeature.State {
   }
 }
 
-/// Starter prompts above a draft's recent projects. A tap types the prompt
-/// into the composer for the person to send; composing, they fade away.
+/// The start's own moment: the question, and the first jobs as cards, in the
+/// place of a draft's recent projects. A tap types the prompt into the
+/// composer for the person to send; composing, they fade away.
 struct StarterPromptList: View {
   var prompts: [String]
   var onPick: (String) -> Void
-  @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 22
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @State private var showsSiriTip = true
 
   var body: some View {
-    VStack(alignment: .leading, spacing: StarterPromptTunables.headerGap.value) {
-      Text("What shall we do first?")
-        .font(.footnote.weight(.semibold))
-        .foregroundStyle(.secondary)
-        .padding(.leading, 17)
+    VStack(spacing: 0) {
+      StartTitle("What shall we do first?")
         .modifier(StarterTextReveal(line: 0))
-        .accessibilityAddTraits(.isHeader)
-      ForEach(Array(prompts.enumerated()), id: \.element) { index, prompt in
-        Button { onPick(prompt) } label: {
-          HStack(spacing: 12) {
-            Image(systemName: "text.bubble")
-              .font(.body)
-              .foregroundStyle(.secondary)
-              .frame(width: iconWidth)
-              .accessibilityHidden(true)
-            Text(prompt)
-              .font(.body)
-              .foregroundStyle(.primary)
-              .multilineTextAlignment(.leading)
-              .lineLimit(dynamicTypeSize.isAccessibilitySize ? 5 : 3)
-              .fixedSize(horizontal: false, vertical: true)
-              .modifier(StarterTextReveal(line: index + 1))
-            Spacer(minLength: 0)
+        .padding(.bottom, StarterPromptTunables.headerGap.value)
+      VStack(spacing: 8) {
+        ForEach(Array(prompts.enumerated()), id: \.element) { index, prompt in
+          StartCard(padding: 0, action: { onPick(prompt) }) {
+            HStack(spacing: 12) {
+              Text(prompt)
+                .font(.callout.weight(index == 0 ? .semibold : .medium))
+                .foregroundStyle(ThemePalette.text)
+                .multilineTextAlignment(.leading)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 6 : 4)
+                .fixedSize(horizontal: false, vertical: true)
+                .modifier(StarterTextReveal(line: index + 1))
+              Spacer(minLength: 0)
+              Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(ThemePalette.secondaryText)
+                .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(minHeight: index == 0 ? 72 : 52)
           }
-          // The bubble lines up with the project folders and the composer's +.
-          .padding(.leading, 17)
-          .padding(.trailing, 16)
-          .padding(.vertical, 6)
-          .frame(minHeight: 44)
-          .openCodeTapTarget()
+          .fixedSize(horizontal: false, vertical: true)
+          .accessibilityHint("Types it into the message")
+          .accessibilityIdentifier("starter-prompt")
         }
-        .buttonStyle(.plain)
-        .accessibilityHint("Types it into the message")
-        .accessibilityIdentifier("starter-prompt")
       }
+      .frame(maxWidth: 480)
       // Apple's own tip: “Call OpenRho”, with Siri at your side. It shows the intent's first phrase.
       SiriTipView(intent: StartVoiceCallIntent(), isVisible: $showsSiriTip)
-        .padding(.horizontal, 16)
-        .padding(.top, 8)
+        .frame(maxWidth: 480)
+        .padding(.top, 12)
         .accessibilityIdentifier("starter-siri-tip")
     }
+    .padding(.horizontal, 16)
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("starter-prompts")
   }

@@ -20,12 +20,12 @@ nonisolated struct ResonanceTextStyle: Equatable, Sendable {
   /// The Dynamic Type size the design's own size scales from.
   var textStyle: Font.TextStyle
 
-  /// `.title`, `.t2`: 25 / 31 / 650 / -0.75 (-0.72 here: SF's advances run 0.03 pt narrower than the browser's at this weight).
-  static let title = ResonanceTextStyle(size: 25, lineHeight: 31, weight: 650, tracking: -0.72, mono: false, textStyle: .title2)
+  /// The first start's headings, as drawn: 30 / 34 / 600 / -0.66.
+  static let title = ResonanceTextStyle(size: 30, lineHeight: 34, weight: 600, tracking: -0.66, mono: false, textStyle: .title2)
   /// `.screen` text, `.steps li`, `.hint`: 15 / 22 / 400 / -0.15.
   static let body = ResonanceTextStyle(size: 15, lineHeight: 22, weight: 400, tracking: -0.15, mono: false, textStyle: .body)
-  /// `.sub`: 15 / 21 / 400 / -0.15.
-  static let sub = ResonanceTextStyle(size: 15, lineHeight: 21, weight: 400, tracking: -0.15, mono: false, textStyle: .body)
+  /// The lines under them: 17 / 24 / 400.
+  static let sub = ResonanceTextStyle(size: 17, lineHeight: 24, weight: 400, tracking: -0.2, mono: false, textStyle: .body)
   /// `.host`: SF Mono 12.5 / 18 / 500 / 0.
   static let host = ResonanceTextStyle(size: 12.5, lineHeight: 18, weight: 500, tracking: 0, mono: true, textStyle: .footnote)
   /// `.cta`: 16 / normal / 600 / -0.224.
@@ -438,14 +438,16 @@ struct ResonanceGlassButton: View {
 struct ResonanceMessage: View {
   private let title: String
   private let subtitle: AttributedString?
+  private let computer: String?
   private let host: String?
   private let palette: ResonancePalette
 
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-  init(title: String, subtitle: AttributedString? = nil, host: String? = nil, palette: ResonancePalette) {
+  init(title: String, subtitle: AttributedString? = nil, computer: String? = nil, host: String? = nil, palette: ResonancePalette) {
     self.title = title
     self.subtitle = subtitle
+    self.computer = computer
     self.host = host
     self.palette = palette
   }
@@ -469,6 +471,14 @@ struct ResonanceMessage: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
+      }
+      if let computer {
+        Text(computer)
+          .resonanceText(.sub)
+          .foregroundStyle(palette.fg2)
+          .multilineTextAlignment(.center)
+          .frame(maxWidth: .infinity)
+          .padding(.top, 8)
       }
       if let host {
         Text(host)

@@ -30,12 +30,18 @@ struct StartPicture: View {
 
 struct StartTitle: View {
   let text: String
+  @ScaledMetric private var size: CGFloat
 
-  init(_ text: String) { self.text = text }
+  /// 30 as drawn; a page with a picture above it 27.
+  init(_ text: String, size: CGFloat = 30) {
+    self.text = text
+    _size = ScaledMetric(wrappedValue: size, relativeTo: .title)
+  }
 
   var body: some View {
     Text(text)
-      .font(.title.weight(.bold))
+      .font(.system(size: size, weight: .semibold))
+      .tracking(-0.02 * size)
       .foregroundStyle(ThemePalette.strongText)
       .multilineTextAlignment(.center)
       .fixedSize(horizontal: false, vertical: true)
@@ -51,7 +57,7 @@ struct StartLead: View {
 
   var body: some View {
     Text(text)
-      .font(.callout)
+      .font(.body)
       .foregroundStyle(ThemePalette.secondaryText)
       .multilineTextAlignment(.center)
       .fixedSize(horizontal: false, vertical: true)
@@ -66,7 +72,7 @@ struct StartNote: View {
 
   var body: some View {
     Text(text)
-      .font(.footnote)
+      .font(.subheadline)
       .foregroundStyle(ThemePalette.secondaryText)
       .multilineTextAlignment(.center)
       .fixedSize(horizontal: false, vertical: true)
@@ -81,7 +87,7 @@ struct StartHeading: View {
 
   var body: some View {
     Text(text)
-      .font(.footnote)
+      .font(.subheadline.weight(.semibold))
       .foregroundStyle(ThemePalette.secondaryText)
       .padding(.leading, 4)
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -133,8 +139,10 @@ struct StartPlain: View {
     Button(action: action) {
       HStack(spacing: 4) {
         Text(title)
-          .font(.subheadline.weight(.semibold))
-          .fixedSize()
+          .font(.callout.weight(.semibold))
+          .multilineTextAlignment(.center)
+          .fixedSize(horizontal: false, vertical: true)
+          .layoutPriority(1)
         if leads {
           Image(systemName: "chevron.right")
             .font(.caption2.weight(.semibold))
@@ -173,10 +181,10 @@ extension View {
   /// The house card: solid, no shadow, no border.
   func startCard(isChosen: Bool = false) -> some View {
     background {
-      RoundedRectangle(cornerRadius: 18, style: .continuous)
+      RoundedRectangle(cornerRadius: 20, style: .continuous)
         .fill(isChosen ? AnyShapeStyle(ThemePalette.accent.opacity(0.18)) : AnyShapeStyle(ThemePalette.userBubble))
     }
-    .clipShape(.rect(cornerRadius: 18, style: .continuous))
+    .clipShape(.rect(cornerRadius: 20, style: .continuous))
   }
 }
 
@@ -206,7 +214,7 @@ struct StartRow<Icon: View>: View {
             .foregroundStyle(ThemePalette.text)
           if let note {
             Text(note)
-              .font(.footnote)
+              .font(.subheadline)
               .foregroundStyle(ThemePalette.secondaryText)
           }
         }
