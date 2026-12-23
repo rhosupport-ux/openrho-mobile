@@ -549,9 +549,9 @@ change must keep, and the tests that pin them.
   were flowing and stop for 30 s read “No word for 30 s”; a dropped server “Connection
   lost. Trying again”. The seconds come from `SessionScrollEdgeBridge.workingArrival`, so
   they outlive scrolling; what was already going on when the screen opened shows none.
-  It is centred with the orb, and VoiceOver reads it without the seconds. It leads with the activity orb
-  (`WorkingIndicator`): Starting Up for 1.4 s from a run this screen saw start,
-  Thinking, Waiting for Input on a pending request, then a 0.55 s Done or Failed
+  It is centred with the orb, and VoiceOver reads it without the seconds. It leads with our dotted orb
+  (`RhoOrbAtWork`, `WorkingActivity.orb`): Thinking, Searching, Using a Tool, Writing, Waiting
+  for You on a pending request, then a 1 s Done or Failed
   flash when a run the server answered ends. A run that answers after an earlier
   run's error in the same turn ends Done, and that error row stays put.
 - **Thoughts.** While the model thinks, a tap on the line opens its thoughts under the reply

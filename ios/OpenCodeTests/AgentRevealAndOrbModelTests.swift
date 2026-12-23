@@ -329,17 +329,17 @@ struct AgentRevealAndOrbModelTests {
     #expect(subagent.activity(at: now + 15) == .longWork)
   }
 
-  /// D-25 A: a 0.55 s Done or Failed flash, then 0.34 s into the copy button.
+  /// D-25 A: a 1 s Done or Failed flash (our orb draws its check mark after 0.55 s), then 0.34 s into the copy button.
   @Test func workingFinaleIsShortThenHandsOffToTheCopyButton() {
-    #expect(abs(WorkingRun.Finale(id: 1, kind: .done).duration - 0.89) < 1e-9)
+    #expect(abs(WorkingRun.Finale(id: 1, kind: .done).duration - 1.34) < 1e-9)
     #expect(WorkingRun.Finale(id: 1, kind: .pending).duration == WorkingRun.settle)
-    #expect(abs(WorkingActivity.finaleRate - 1.2 / 0.55) < 1e-9)
+    #expect(abs(WorkingActivity.finaleRate - 1.2) < 1e-9)
 
     let start = 1000.0
     let done = WorkingActivity(phase: .done, finaleStartedAt: start, handsOffToCopy: true)
-    #expect(done.handoff(at: start + 0.3) == 0, "The flash plays out whole")
-    #expect(done.handoff(at: start + 0.55) == 0)
-    #expect(abs(done.handoff(at: start + 0.55 + 0.17) - 0.5) < 1e-9)
+    #expect(done.handoff(at: start + 0.6) == 0, "The flash plays out whole")
+    #expect(done.handoff(at: start + 1) == 0)
+    #expect(abs(done.handoff(at: start + 1 + 0.17) - 0.5) < 1e-9)
     #expect(done.handoff(at: start + 2) == 1)
     #expect(WorkingActivity(phase: .running).handoff(at: start) == 0)
   }
