@@ -37,13 +37,18 @@ nonisolated struct ReplyReport: Equatable, Sendable {
     return cut.count == text.count ? text : cut + "\n[…]"
   }
 
+  /// The person's own line as it is sent; nil when there is none.
+  static func sentNote(_ note: String) -> String? {
+    let note = note.trimmingCharacters(in: .whitespacesAndNewlines)
+    return note.isEmpty ? nil : shortened(withoutFiles(note), to: noteLimit)
+  }
+
   static func sentModel(_ model: String) -> String { shortened(withoutFiles(model), to: modelLimit) }
 
   var description: String {
     var lines = ["Reason: \(reason.rawValue.lowercased())"]
     if let model, !model.isEmpty { lines.append("Model: \(Self.sentModel(model))") }
-    let note = note.trimmingCharacters(in: .whitespacesAndNewlines)
-    if !note.isEmpty { lines.append("Added by the person: \(Self.shortened(Self.withoutFiles(note), to: Self.noteLimit))") }
+    if let note = Self.sentNote(note) { lines.append("Added by the person: \(note)") }
     return lines.joined(separator: "\n") + "\n\nThe reply:\n" + sentReply
   }
 
