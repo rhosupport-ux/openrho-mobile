@@ -10,6 +10,8 @@ let package = Package(
     .library(name: "PhoneModels", targets: ["PhoneModels"]),
     // MCP servers by address, for apps that want them.
     .library(name: "PhoneConnectors", targets: ["PhoneConnectors"]),
+    // Who has the floor in a call: Silero's voice detector and the rules around it.
+    .library(name: "PhoneTurns", targets: ["PhoneTurns"]),
     // Measuring only: the spike app and the Mac command use it, no app ships it.
     .library(name: "PhoneModelsBench", targets: ["PhoneModelsBench"]),
   ],
@@ -20,8 +22,9 @@ let package = Package(
   targets: [
     .target(name: "PhoneModels", dependencies: [.product(name: "AnyLanguageModel", package: "AnyLanguageModel")]),
     .target(name: "PhoneConnectors", dependencies: ["PhoneModels", .product(name: "MCP", package: "swift-sdk")]),
+    .target(name: "PhoneTurns", resources: [.copy("silero-vad.mlmodelc")]),
     .target(name: "PhoneModelsBench", dependencies: ["PhoneModels"], resources: [.copy("Fixtures/asks.json")]),
     .executableTarget(name: "phone-bench", dependencies: ["PhoneModelsBench", "PhoneConnectors"]),
-    .testTarget(name: "PhoneModelsTests", dependencies: ["PhoneModels", "PhoneConnectors"]),
+    .testTarget(name: "PhoneModelsTests", dependencies: ["PhoneModels", "PhoneConnectors", "PhoneTurns"], resources: [.copy("Fixtures/voice.wav")]),
   ]
 )
