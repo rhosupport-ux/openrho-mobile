@@ -6,17 +6,17 @@ import Testing
 
 /// What the phone sends to the key door, and which requests carry its proof.
 struct KeyDoorWireTests {
-  private static let computer = KeyDoor.encode(Curve25519.KeyAgreement.PrivateKey().publicKey.rawRepresentation)
-  private static let nonce = KeyDoor.random32()
-  private static let refused = WireFixture.Reply.json(status: 403, body: #"{"_tag":"ForbiddenError","message":"Not let in"}"#)
-  private static let notLetIn = WireFixture.Reply.json(status: 403, body: #"{"error":"phone_not_let_in"}"#)
-  private static func lock(_ computer: String = Self.computer) -> WireFixture.Reply {
+  nonisolated private static let computer = KeyDoor.encode(Curve25519.KeyAgreement.PrivateKey().publicKey.rawRepresentation)
+  nonisolated private static let nonce = KeyDoor.random32()
+  nonisolated private static let refused = WireFixture.Reply.json(status: 403, body: #"{"_tag":"ForbiddenError","message":"Not let in"}"#)
+  nonisolated private static let notLetIn = WireFixture.Reply.json(status: 403, body: #"{"error":"phone_not_let_in"}"#)
+  nonisolated private static func lock(_ computer: String = Self.computer) -> WireFixture.Reply {
     .json(status: 200, body: #"{"computerKey":"\#(computer)","door":"\#(nonce)","at":1800000000000}"#)
   }
-  private static func reveal(_ computer: String = Self.computer, proof: String? = nil) -> WireFixture.Reply {
+  nonisolated private static func reveal(_ computer: String = Self.computer, proof: String? = nil) -> WireFixture.Reply {
     .json(status: 200, body: #"{"computerKey":"\#(computer)","computerNonce":"\#(nonce)"\#(proof.map { #","proof":"\#($0)""# } ?? "")}"#)
   }
-  private static var commitment: WireFixture.Reply {
+  nonisolated private static var commitment: WireFixture.Reply {
     .json(status: 200, body: #"{"commitment":"\#(KeyDoor.commit(computer, nonce) ?? "")"}"#)
   }
 
