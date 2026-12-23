@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import XCTest
 
 /// Responsiveness gauntlet: the real app against a fixture that moves on a
@@ -1074,7 +1076,7 @@ final class GauntletTests: GauntletUITestCase {
       case 9: return app.buttons["background-activity"].exists && app.buttons["background-activity"].label == "1 subagent · 1 shell"
       // Session 8's context seeding is asserted through the lab marks below.
       case 8: return app.buttons["queued-messages"].exists
-      case 7: return app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch.exists
+      case 7: return app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch.exists
       default: return requestDock.exists
       }
     }

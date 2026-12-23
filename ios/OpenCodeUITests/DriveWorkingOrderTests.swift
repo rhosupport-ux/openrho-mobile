@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 
@@ -24,7 +26,7 @@ final class DriveWorkingOrderTests: FixtureUITestCase {
     let token = String(UUID().uuidString.prefix(6))
     let text = "Voice delegation. Instruction is the user's own spoken words since the previous delegation.\n{\n  \"instruction\" : \"improve the desk lockbox \(token) slow 5000\"\n}"
     let message = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'voice-message' AND value CONTAINS %@", token)).firstMatch
-    let working = app.descendants(matching: .any).matching(NSPredicate(format: "label == 'Working'")).firstMatch
+    let working = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == 'working-line'")).firstMatch
     let sent = Date()
     _ = try await fixture(path: "/api/session/\(id)/prompt", body: ["text": text, "delivery": "steer"])
 

@@ -2,11 +2,11 @@
 name: iPhone voice check (temporary)
 on:
   push:
-    branches: [chore/ios-listen-check]
+    branches: [chore/ios-line-check]
 permissions:
   contents: read
 concurrency:
-  group: ios-listen-check
+  group: ios-line-check
   cancel-in-progress: true
 jobs:
   check:
@@ -43,7 +43,7 @@ jobs:
           ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
           print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
           xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
-          only=""; for s in TmpAwayShots ServerFlowTests ServerLinkConnectionTests HomeChildFeatureTests HomeFeatureTests ServerSwitchingTests AppIconBadgeTests EventStreamPressureTests RhobearAccountTests OnePickerTests ModelPickerTests SessionLinkTests ListenControllerTests ListenSpeechAdapterTests TmpListenProof TmpVoiceShots VoicePageTests TalkTests WhatsNewTests TranscriptEntryTests SessionFeatureTests AppFeatureTests ReplyReportTests VoiceSessionDelegatorTests; do only="$only -only-testing:OpenCodeTests/$s"; done
+          only=""; for s in WorkingNowTests TmpLineShots TranscriptStreamWorkTests AgentRevealAndOrbModelTests NewMessagesTests SessionFeatureTests WhatsNewTests OpenCodeClientDecodingTests LinkPreviewTests TranscriptListTests EventStreamPressureTests; do only="$only -only-testing:OpenCodeTests/$s"; done
           rc=0
           # From the built tests, not the project: the project leaves Intel simulators out, and the test then never starts.
           ls dd/Build/Products/*.xctestrun; run=$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)

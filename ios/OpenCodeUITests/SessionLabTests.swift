@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 import UIKit
@@ -698,7 +700,7 @@ final class SessionLabTests: SessionLabUITestCase {
     let quote = app.staticTexts["The fixture controls the conversation. You are looking at the actual native renderer."]
     XCTAssertTrue(quote.waitForExistence(timeout: 10))
     XCTAssertFalse(app.staticTexts["> The fixture controls the conversation. You are looking at the actual native renderer."].exists)
-    XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch.waitForExistence(timeout: 5))
+    XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch.waitForExistence(timeout: 5))
     XCTAssertEqual(app.activityIndicators.count, 0)
     capture("inline-working-rendered-quote")
   }
@@ -1097,7 +1099,7 @@ final class SessionLabTests: SessionLabUITestCase {
     // The server takes 4 s to admit it, so a row within 3 s is the local one.
     _ = try await fixture(path: "/lab/queue-tail", body: ["count": 0, "promotionDelayMs": 0, "admissionDelayMs": 4000])
     let working = app.descendants(matching: .any)
-      .matching(NSPredicate(format: "label == %@", "Working")).firstMatch
+      .matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch
     XCTAssertTrue(working.waitForExistence(timeout: 5))
     let message = answerField(named: "Message")
     XCTAssertTrue(message.waitForExistence(timeout: 5))

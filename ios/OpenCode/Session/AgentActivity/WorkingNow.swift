@@ -1,0 +1,139 @@
+import Foundation
+
+/// What a running turn is doing right now, for the Working line.
+nonisolated enum WorkingNow: Equatable, Sendable {
+  /// The latest tool still running.
+  case using(String)
+  case thinking(LiveThought)
+  case answering
+  /// A step is under way and nothing of it has come.
+  case waiting
+
+  /// The session reads itself again after 20 quiet seconds
+  /// (`State.watchdogSeconds`), so by now it has checked the connection.
+  static let silence = 30
+
+  /// Without the time: the line's identity, and what VoiceOver reads.
+  var title: String {
+    switch self {
+    case let .using(title): title
+    case .thinking: "Thinking"
+    case .answering: "Writing the answer"
+    case .waiting: "Waiting for the model"
+    }
+  }
+
+  func line(at now: Date, arrival: WorkingArrival, isChecking: Bool = false) -> String {
+    // Only words that were flowing can stop: a long command is no silence.
+    let quiet: Int? = switch self {
+    case let .thinking(thought): thought.heard.map { Self.seconds($0, now) }
+    case .answering: Self.seconds(arrival.at, now)
+    case .using, .waiting: nil
+    }
+    if let quiet, quiet >= Self.silence {
+      return "No word for \(Self.time(quiet))" + (isChecking ? ". Checking the connection" : "")
+    }
+    switch self {
+    case let .thinking(thought):
+      return thought.since.map { "\(title), \(Self.time(Self.seconds($0, now)))" } ?? title
+    case .answering: return title
+    case .using, .waiting:
+      let seconds = Self.seconds(arrival.at, now)
+      return seconds < 1 || !arrival.sawStart ? title : "\(title), \(Self.time(seconds))"
+    }
+  }
+
+  static func time(_ seconds: Int) -> String {
+    seconds < 60 ? "\(seconds) s" : "\(seconds / 60) min \(seconds % 60) s"
+  }
+
+  private static func seconds(_ since: Date, _ now: Date) -> Int { max(0, Int(now.timeIntervalSince(since))) }
+
+  static func of(_ items: [OpenCodeTranscriptItem], thought: LiveThought?) -> Self {
+    var last: Self?
+    search: for item in items.reversed() {
+      switch item {
+      case .userText, .userImages, .userFiles: break search
+      case let .tool(_, call) where call.status == .running || call.status == .streaming:
+        return .using(title(of: call))
+      case let .assistantMarkdown(_, _, inProgress) where inProgress == true && last == nil:
+        last = .answering
+      default: continue
+      }
+    }
+    // The stream's own word on a thought beats a reply it came after.
+    if let thought { return .thinking(thought) }
+    return last ?? .waiting
+  }
+
+  static func title(of call: OpenCodeToolCall) -> String {
+    /// Short enough that the seconds after it stay on the line.
+    func cut(_ text: String) -> String { text.count > 28 ? text.prefix(27).trimmingCharacters(in: .whitespaces) + "…" : text }
+    func string(_ key: String) -> String? {
+      call.input.object?[key]?.string?.trimmingCharacters(in: .whitespacesAndNewlines)
+        .split(whereSeparator: \.isNewline).first.map(String.init)
+    }
+    let path = ["path", "filePath", "file_path"].lazy.compactMap(string).first ?? writtenPath(call.input.string)
+    let file = path.map { ($0.replacing("\\\\", with: "/") as NSString).lastPathComponent }
+    let said: String? = switch call.name {
+    case "read", "list": file.map { "Reading \(cut($0))" }
+    case "webfetch": string("url").map { "Reading \(cut(site($0)))" }
+    case "write": file.map { "Writing \(cut($0))" }
+    case "edit", "patch", "apply_patch": file.map { "Editing \(cut($0))" }
+    case "grep", "glob": string("pattern").map { "Searching for “\(cut($0))”" }
+    case "websearch": string("query").map { "Searching for “\(cut($0))”" }
+    case "shell", "bash": string("command").map { "Running \(cut($0))" }
+    case "subagent", "task": (string("agent") ?? string("subagent_type")).map { "Asking \(cut($0))" }
+    default: nil
+    }
+    return said ?? [call.displayName, call.subtitle.map(cut)].compactMap(\.self).joined(separator: " ")
+  }
+
+  /// The file a call still being written names: its input is a piece of JSON until it ends.
+  private static func writtenPath(_ json: String?) -> String? {
+    guard let json, let match = json.prefix(2_000).firstMatch(of: /"(?:path|filePath|file_path)"\s*:\s*"([^"]+)"/) else { return nil }
+    return String(match.1)
+  }
+
+  private static func site(_ url: String) -> String {
+    guard let host = URL(string: url)?.host() else { return url }
+    return host.hasPrefix("www.") ? String(host.dropFirst(4)) : host
+  }
+}
+
+/// When a `WorkingNow` came, or its latest words did. `sawStart` is false for what was already going on
+/// when the screen opened: its seconds would be too few.
+nonisolated struct WorkingArrival: Equatable, Sendable {
+  var what: WorkingNow
+  var at: Date
+  var sawStart: Bool
+}
+
+/// A thought on the stream. Its words aren't kept here, only that they come.
+nonisolated struct LiveThought: Equatable, Sendable {
+  /// Nil when it was under way before this screen listened.
+  var since: Date?
+  /// When its latest words came: nil when its maker sends none.
+  var heard: Date?
+
+  /// As fine as the line's seconds, without a new state for every word.
+  static let step: TimeInterval = 1
+
+  static func after(_ events: [OpenCodeLiveContentEvent], _ thought: LiveThought?, now: @autoclosure () -> Date) -> LiveThought? {
+    var thought = thought
+    for event in events {
+      switch event {
+      case .reasoningStarted:
+        thought = LiveThought(since: now())
+      case .reasoningDelta:
+        var next = thought ?? LiveThought()
+        let now = now()
+        if next.heard.map({ now.timeIntervalSince($0) >= step }) ?? true { next.heard = now }
+        thought = next
+      default:
+        thought = nil
+      }
+    }
+    return thought
+  }
+}
