@@ -276,5 +276,5 @@ extension AppFeature.State {
   }
 }
 
-let invalidPairingCodeMessage = "That isn’t an OpenRho pairing code. Open Settings › Pairing in OpenRho desktop on your server, then scan the QR code or paste the link."
-let loopbackPairingMessage = "That server only listens on localhost, so this \(ThisDevice.casualName) can’t reach it. Open Settings › Pairing in OpenRho desktop to connect from any network."
+let invalidPairingCodeMessage = "That isn’t an OpenRho pairing code. Open Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), then scan the QR code or paste the link."
+let loopbackPairingMessage = "That server only listens on localhost, so this \(ThisDevice.casualName) can’t reach it. Open Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing) to connect from any network."

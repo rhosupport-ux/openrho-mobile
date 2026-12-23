@@ -103,7 +103,7 @@ nonisolated extension OpenCodeClient {
     let details = failures.flatMap(\.connectionFailures)
     if failures.contains(where: { $0.statusCode == 401 }) {
       return OpenCodeClientError(
-        message: "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Settings › Pairing in OpenRho desktop to make a fresh code.",
+        message: "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing) to make a fresh code.",
         statusCode: 401, connectionFailures: details
       )
     }
