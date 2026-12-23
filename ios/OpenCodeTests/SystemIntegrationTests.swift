@@ -331,6 +331,7 @@ struct OpenRhoIdentityTests {
         from: Data(contentsOf: plistURL), options: [], format: nil
       ) as? [String: Any])
       #expect(plist["OpenRhoTeamID"] as? String == "$(AppIdentifierPrefix)", "\(target)")
+      #expect(plist["CFBundleName"] as? String == "OpenRho", "\(target): Apple's own screens print it")
 
       let entitlementsURL = root.appending(path: "\(target)/\(target).entitlements")
       let entitlements = try #require(PropertyListSerialization.propertyList(
