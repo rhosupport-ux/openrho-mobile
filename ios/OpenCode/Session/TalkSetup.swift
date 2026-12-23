@@ -157,7 +157,7 @@ struct TalkSetupView: View {
         Text("Talk with Rho")
           .font(.title2.weight(.bold))
           .accessibilityAddTraits(.isHeader)
-        Text("Speak with this chat’s agent and hear it answer.")
+        Text(VoiceAIConsentSheet.liveAudio)
         Text(whatToDo)
           .foregroundStyle(.secondary)
       }
@@ -183,7 +183,7 @@ struct TalkSetupView: View {
       .padding(.horizontal, 24)
       .padding(.bottom, 8)
     }
-    .presentationDetents([.fraction(0.55), .large])
+    .presentationDetents([.fraction(0.62), .large])
     .screenName("Talk Setup")
   }
 }
