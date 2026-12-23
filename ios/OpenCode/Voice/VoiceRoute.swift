@@ -149,7 +149,7 @@ nonisolated struct VoiceBroker: Equatable, Sendable {
   /// Chosen automatically: a server without the voice routes falls back to
   /// the phone's key. A pick never does.
   let isAutomatic: Bool
-  /// The provider the broker runs: the picked one, OpenAI automatically.
+  /// The provider the broker runs: the picked one, or the one Automatic found.
   let provider: ServerVoiceProvider
 
   init(

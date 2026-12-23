@@ -21,6 +21,7 @@ struct VoiceProviderTests {
   )
   private let gptLive = ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: true)
   private let keyless = ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)
+  private let geminiReady = ServerVoiceModel(model: "gemini-3.8-live", provider: "google", available: true)
 
   private func reset() {
     @Shared(.voiceEngine) var voiceEngine = .gptLive
@@ -116,6 +117,13 @@ struct VoiceProviderTests {
     #expect(pick(VoiceReadiness(answers: [server.persistenceID: .listed([keyless]), studio.persistenceID: .listed([gptLive])])).server == studio)
     #expect(pick(VoiceReadiness(answers: [server.persistenceID: .noAnswer, studio.persistenceID: .noAnswer])).server == server)
     #expect(pick(VoiceReadiness(answers: [server.persistenceID: .noAnswer, studio.persistenceID: .noAnswer])).isAutomatic)
+
+    // Only a Google key on a computer is a voice too.
+    let google = VoiceReadiness(answers: [server.persistenceID: .listed([keyless, geminiReady]), studio.persistenceID: .listed([geminiReady])])
+    #expect(pick(google) == VoicePick(place: .server(server), provider: .geminiLive, isAutomatic: true))
+    #expect(pick(VoiceReadiness(answers: google.answers, hasPhoneKey: true)).place == .phone)
+    #expect(pick(VoiceReadiness(answers: [server.persistenceID: .listed([keyless]), studio.persistenceID: .listed([geminiReady])]))
+      == VoicePick(place: .server(studio), provider: .geminiLive, isAutomatic: true))
 
     let picked = VoicePick.resolve(
       choice: VoiceServerChoice(studio), provider: .openAI, connected: server, saved: [server, studio],
