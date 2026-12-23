@@ -15,7 +15,6 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -148,13 +147,17 @@ class KeyDoorWireTests {
             perform("/api/skill", listOf("location[directory]" to "/home/me"), server = away)
             perform("/api/mcp", server = away)
             perform("/api/experimental/mcp/search/connect", method = "POST", server = away)
+            perform("/api/experimental/skill/review/turn", method = "POST", body = """{"on":false}""".encodeToByteArray(), server = away)
+            perform("/api/vcs/pull-request", listOf("state" to "all"), server = away)
             perform("/api/session", server = away)
-            val (skill, mcp, connect, sessions) = fixture.requests.filterNot { it.path.endsWith("/lock") }
-            for (request in listOf(skill, mcp, connect)) {
-                assertEquals("ask", request.proof()?.get("action")?.jsonPrimitive?.content)
+            perform("/api/vcs/status", server = away)
+            val asked = fixture.requests.filterNot { it.path.endsWith("/lock") }
+            val proofs = asked.take(5).map { it.header(KeyDoor.ASK_HEADER) }
+            for (request in asked.take(5)) {
+                assertEquals(request.path, "ask", request.proof()?.get("action")?.jsonPrimitive?.content)
             }
-            assertNotEquals("each its own", skill.header(KeyDoor.ASK_HEADER), mcp.header(KeyDoor.ASK_HEADER))
-            assertNull("other requests need none", sessions.header(KeyDoor.ASK_HEADER))
+            assertEquals("each its own", 5, proofs.toSet().size)
+            for (request in asked.drop(5)) assertNull("other requests need none", request.header(KeyDoor.ASK_HEADER))
             assertEquals("one lock for all of them", 1, fixture.requests.count { it.path.endsWith("/lock") })
             // At home the computer knows the phone by its own password.
             perform("/api/mcp", server = fixture.server)

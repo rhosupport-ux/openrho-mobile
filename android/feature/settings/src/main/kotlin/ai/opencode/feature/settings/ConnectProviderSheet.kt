@@ -265,7 +265,7 @@ private fun AccountsStep(state: ConnectionsFeature.State, integration: OpenCodeI
             Card {
                 accounts.forEachIndexed { index, account ->
                     if (index > 0) SettingsDivider(inset = true)
-                    AccountRow(integration, account, step, send)
+                    AccountRow(integration, account, step, canEdit = !state.isAway, send)
                 }
             }
             ErrorLine(step.error)
@@ -282,7 +282,7 @@ private fun AccountsStep(state: ConnectionsFeature.State, integration: OpenCodeI
 }
 
 @Composable
-private fun AccountRow(integration: OpenCodeIntegration, account: OpenCodeAccount, step: Step.Accounts, send: (Action) -> Unit) {
+private fun AccountRow(integration: OpenCodeIntegration, account: OpenCodeAccount, step: Step.Accounts, canEdit: Boolean, send: (Action) -> Unit) {
     val credentialID = account.credentialID
     val name = accountName(account)
     val detail = if (account.problem != null) stringResource(R.string.settings_connections_needs_sign_in) else account.methodTitle
@@ -296,6 +296,7 @@ private fun AccountRow(integration: OpenCodeIntegration, account: OpenCodeAccoun
         if (step.busyCredentialID == credentialID) {
             CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
         }
+        if (!canEdit) return@PickRow
         var menuShown by remember { mutableStateOf(false) }
         Box {
             IconButton(onClick = { menuShown = true }, modifier = Modifier.size(40.dp)) {
@@ -501,7 +502,10 @@ private fun KeyStep(state: ConnectionsFeature.State, integration: OpenCodeIntegr
     )
     ErrorLine(step.error)
     BusyButton(stringResource(R.string.settings_connections_continue), step.isSubmitting, key.isNotBlank(), submit)
-    SettingsFooterText(stringResource(R.string.settings_connections_key_footer, state.server.friendlyName, ThisDevice.name))
+    val name = state.server.friendlyName
+    SettingsFooterText(
+        if (state.isAway) stringResource(R.string.settings_keydoor_key_footer, name) else stringResource(R.string.settings_connections_key_footer, name, ThisDevice.name),
+    )
 }
 
 @Composable

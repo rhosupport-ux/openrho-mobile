@@ -90,19 +90,74 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
  * @param onScanned the code's or clipboard's text.
  * @param onCancel Cancel in the bar.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PairingScannerView(
     onScanned: (String) -> Unit,
     onCancel: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val pasteboard = remember { dependency(PasteboardClient) }
+    var pasteFailed by rememberSaveable { mutableStateOf(false) }
+    CodeScannerView(
+        words = ScannerWords(
+            title = stringResource(R.string.settings_servers_scan_pairing_code),
+            hint = stringResource(R.string.settings_pairing_computer_hint),
+            noCamera = stringResource(R.string.settings_pairing_no_camera_message),
+            cameraOff = stringResource(R.string.settings_pairing_camera_off_message),
+        ),
+        otherWay = ScannerOtherWay(
+            label = stringResource(R.string.settings_pairing_paste_link),
+            barLabel = stringResource(R.string.settings_pairing_paste),
+            symbol = "doc.on.clipboard",
+        ) {
+            val text = pasteboard.string()
+            if (text.isNullOrBlank()) pasteFailed = true else onScanned(text)
+        },
+        onScanned = onScanned,
+        onCancel = onCancel,
+        modifier = modifier,
+    ) {
+        if (pasteFailed) {
+            OpenCodeAlertDialog(
+                onDismissRequest = { pasteFailed = false },
+                confirmButton = { TextButton(onClick = { pasteFailed = false }) { Text(stringResource(CoreR.string.common_ok)) } },
+                title = { Text(stringResource(R.string.settings_pairing_nothing_to_paste_title)) },
+                text = { Text(stringResource(R.string.settings_pairing_nothing_to_paste_message)) },
+            )
+        }
+    }
+}
+
+/** What a scanner says: its title, where the code is, and what to do without a camera or without access to it. */
+internal class ScannerWords(val title: String, val hint: String, val noCamera: String, val cameraOff: String)
+
+/**
+ * The way in without the camera. [label] is its button when the camera can't be used; over a running camera it is
+ * [barLabel] in the bar, or [hintLabel] under the hint.
+ */
+internal class ScannerOtherWay(
+    val label: String,
+    val barLabel: String? = null,
+    val hintLabel: String? = null,
+    val symbol: String? = null,
+    val onTap: () -> Unit,
+)
+
+/** The camera under a viewfinder, always with another way in. One code per presentation. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun CodeScannerView(
+    words: ScannerWords,
+    otherWay: ScannerOtherWay,
+    onScanned: (String) -> Unit,
+    onCancel: () -> Unit,
+    modifier: Modifier = Modifier,
+    dialogs: @Composable () -> Unit = {},
+) {
     CameraPermissionHost()
     val camera = remember { dependency(ServerCameraClient) }
-    val pasteboard = remember { dependency(PasteboardClient) }
     val isCameraAvailable = remember { camera.isAvailable() }
     var cameraAccess by remember { mutableStateOf(camera.authorization()) }
-    var pasteFailed by rememberSaveable { mutableStateOf(false) }
     val isAccessDenied = cameraAccess == CameraAuthorization.denied
     // Coming back from system Settings with access turned on shows the camera.
     LifecycleResumeEffect(Unit) {
@@ -110,15 +165,6 @@ fun PairingScannerView(
             cameraAccess = CameraAuthorization.authorized
         }
         onPauseOrDispose {}
-    }
-
-    fun paste() {
-        val text = pasteboard.string()
-        if (text == null || text.isBlank()) {
-            pasteFailed = true
-            return
-        }
-        onScanned(text)
     }
 
     // The capture session starts only once access is granted: asked while the prompt is up, it
@@ -146,15 +192,15 @@ fun PairingScannerView(
                     contentColor = OpenCodeTheme.colors.text,
                     title = {
                         Text(
-                            stringResource(R.string.settings_servers_scan_pairing_code),
+                            words.title,
                             style = OpenCodeTextStyles.headline,
                             modifier = Modifier.accessibilityFocusRequest(titleFocus).semantics { heading() },
                         )
                     },
                     navigation = { ScannerBarButton(stringResource(CoreR.string.common_cancel), onClick = onCancel) },
                     actions = {
-                        if (isCameraAvailable && !isAccessDenied) {
-                            ScannerBarButton(stringResource(R.string.settings_pairing_paste), onClick = ::paste)
+                        if (isCameraAvailable && !isAccessDenied && otherWay.barLabel != null) {
+                            ScannerBarButton(otherWay.barLabel, onClick = otherWay.onTap)
                         }
                     },
                 )
@@ -162,43 +208,34 @@ fun PairingScannerView(
         ) { padding ->
             Box(Modifier.fillMaxSize().background(OpenCodeTheme.colors.canvas)) {
                 when {
-                    !isCameraAvailable -> PairingScannerFallback(
+                    !isCameraAvailable -> ScannerFallback(
                         symbol = "camera.metering.unknown",
                         title = stringResource(R.string.settings_pairing_no_camera_title),
-                        message = stringResource(R.string.settings_pairing_no_camera_message),
+                        message = words.noCamera,
                         settings = false,
                         onOpenSettings = camera.openSettings,
-                        onPaste = ::paste,
+                        otherWay = otherWay,
                         modifier = Modifier.padding(padding),
                     )
-                    isAccessDenied -> PairingScannerFallback(
+                    isAccessDenied -> ScannerFallback(
                         symbol = "camera.fill",
                         title = stringResource(R.string.settings_pairing_camera_off_title),
-                        message = stringResource(R.string.settings_pairing_camera_off_message),
+                        message = words.cameraOff,
                         settings = true,
                         onOpenSettings = camera.openSettings,
-                        onPaste = ::paste,
+                        otherWay = otherWay,
                         modifier = Modifier.padding(padding),
                     )
                     else -> {
                         if (cameraAccess == CameraAuthorization.authorized) {
                             QRCameraPreview(isRunning = true, once = true, onScanned = onScanned, modifier = Modifier.fillMaxSize())
                         }
-                        PairingViewfinder(Modifier.padding(padding))
+                        CodeViewfinder(words.hint, otherWay, Modifier.padding(padding))
                     }
                 }
             }
         }
-        if (pasteFailed) {
-            OpenCodeAlertDialog(
-                onDismissRequest = { pasteFailed = false },
-                confirmButton = { TextButton(onClick = { pasteFailed = false }) { Text(stringResource(CoreR.string.common_ok)) } },
-                title = { Text(stringResource(R.string.settings_pairing_nothing_to_paste_title)) },
-                text = {
-                    Text(stringResource(R.string.settings_pairing_nothing_to_paste_message))
-                },
-            )
-        }
+        dialogs()
     }
 }
 
@@ -215,7 +252,7 @@ private fun ScannerBarButton(label: String, onClick: () -> Unit) {
 }
 
 @Composable
-private fun PairingViewfinder(modifier: Modifier = Modifier) {
+private fun CodeViewfinder(hint: String, otherWay: ScannerOtherWay, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
         Spacer(Modifier.weight(1f))
         Box(
@@ -236,11 +273,12 @@ private fun PairingViewfinder(modifier: Modifier = Modifier) {
         ) {
             Text(stringResource(R.string.settings_pairing_point_camera), style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text, textAlign = TextAlign.Center)
             Text(
-                stringResource(R.string.settings_pairing_computer_hint),
+                hint,
                 style = OpenCodeTextStyles.subheadline,
                 color = OpenCodeTheme.colors.secondaryText,
                 textAlign = TextAlign.Center,
             )
+            otherWay.hintLabel?.let { ScannerBarButton(it, onClick = otherWay.onTap) }
         }
     }
 }
@@ -288,13 +326,13 @@ private fun DrawScope.drawViewfinder(color: Color) {
 }
 
 @Composable
-private fun PairingScannerFallback(
+private fun ScannerFallback(
     symbol: String,
     title: String,
     message: String,
     settings: Boolean,
     onOpenSettings: () -> Unit,
-    onPaste: () -> Unit,
+    otherWay: ScannerOtherWay,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -312,12 +350,14 @@ private fun PairingScannerFallback(
         )
         Column(Modifier.padding(top = 8.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (settings) {
-                PasteButton(prominent = true, onClick = onOpenSettings) { Text(stringResource(CoreR.string.common_open_settings)) }
+                ScannerFallbackButton(prominent = true, onClick = onOpenSettings) { Text(stringResource(CoreR.string.common_open_settings)) }
             }
-            PasteButton(prominent = !settings, onClick = onPaste) {
-                OpenCodeIcon("doc.on.clipboard", contentDescription = null, size = 20.dp)
-                Spacer(Modifier.width(8.dp))
-                Text(stringResource(R.string.settings_pairing_paste_link))
+            ScannerFallbackButton(prominent = !settings, onClick = otherWay.onTap) {
+                if (otherWay.symbol != null) {
+                    OpenCodeIcon(otherWay.symbol, contentDescription = null, size = 20.dp)
+                    Spacer(Modifier.width(8.dp))
+                }
+                Text(otherWay.label)
             }
         }
     }
@@ -325,7 +365,7 @@ private fun PairingScannerFallback(
 
 /** Prominent is a white primary button with black text; otherwise secondary. */
 @Composable
-private fun PasteButton(prominent: Boolean, onClick: () -> Unit, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
+private fun ScannerFallbackButton(prominent: Boolean, onClick: () -> Unit, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
     if (prominent) {
         Button(
             onClick = onClick,

@@ -8,6 +8,7 @@ import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
+import ai.opencode.feature.settings.keydoor.KeyDoorFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
@@ -105,6 +106,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val serverDetails: ServerDetailsFeature.State? = null,
         val connections: ConnectionsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
+        /** Let This Phone Add Keys, over the page that needed it. */
+        val keyDoor: KeyDoorFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
     ) {
         enum class Root { settings, whatsNew }
@@ -159,6 +162,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
         data class Connections(val action: ConnectionsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
+        data class KeyDoor(val action: KeyDoorFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
@@ -215,7 +219,15 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         ifLet(
             parent = ifLet(
                 parent = ifLet(
-                    parent = core,
+                    parent = ifLet(
+                        parent = core,
+                        state = { it.keyDoor },
+                        setState = { s, c -> s.copy(keyDoor = c) },
+                        action = { (it as? Action.KeyDoor)?.action },
+                        embed = { Action.KeyDoor(it) },
+                        child = KeyDoorFeature(),
+                        childID = { it.server.persistenceID },
+                    ),
                     state = { it.serverDetails },
                     setState = { s, c -> s.copy(serverDetails = c) },
                     action = { (it as? Action.ServerDetails)?.action },
@@ -258,6 +270,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 credentialsRejected = action.credentialsRejected,
                 voice = state.voice.copy(server = action.server),
             )
+            // Another computer than the one it was opened for.
+            if (serverChanged) next = next.copy(keyDoor = null)
             // Server Details is keyed by the server: a switch opens a fresh page.
             if (serverChanged && next.serverDetails != null) {
                 next = next.copy(serverDetails = action.server?.let { ServerDetailsFeature.State(it) })
@@ -290,12 +304,15 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         )
         is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
-        is Action.ServerDetails, is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.ServerDetails -> if (action.action == ServerDetailsFeature.Action.DoorTapped) openDoor(state) else Reduced(state)
+        is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.KeyDoor -> keyDoor(state, action.action)
         is Action.Connections -> {
             val child = action.action
             val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
             val accountChanged = child is ConnectionsFeature.Action.AccountChanged && child.error == null
             when {
+                child == ConnectionsFeature.Action.DoorTapped -> openDoor(state)
                 child is ConnectionsFeature.Action.ModelPicked -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ModelChosen(child.model))))
                 connected || accountChanged -> Reduced(state, Effect.send(Action.Delegate(SettingsDelegate.ConnectionsChanged)))
                 else -> Reduced(state)
@@ -304,6 +321,24 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         is Action.Delegate -> when (action.action) {
             else -> Reduced(state)
         }
+    }
+
+    private fun openDoor(state: State): Reduced<State, Action> {
+        val server = state.server ?: return Reduced(state)
+        return Reduced(state.copy(keyDoor = KeyDoorFeature.State(server)))
+    }
+
+    private fun keyDoor(state: State, action: KeyDoorFeature.Action): Reduced<State, Action> {
+        if (action != KeyDoorFeature.Action.Finished && action != KeyDoorFeature.Action.Closed) return Reduced(state)
+        // Closed while its last answer was still on the way, this phone may be in all the same.
+        if (state.keyDoor?.isIn != true) return Reduced(state.copy(keyDoor = null))
+        return Reduced(
+            state.copy(keyDoor = null),
+            Effect.merge(
+                if (state.connections != null) Effect.send(Action.Connections(ConnectionsFeature.Action.Task)) else Effect.none(),
+                if (state.serverDetails != null) Effect.send(Action.ServerDetails(ServerDetailsFeature.Action.CapabilitiesChanged)) else Effect.none(),
+            ),
+        )
     }
 
     private fun close(state: State): Reduced<State, Action> =

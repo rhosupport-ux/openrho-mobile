@@ -36,3 +36,8 @@ dependencies {
 dependencies {
     testImplementation(libs.robolectric)
 }
+
+// The key door's tests answer over real HTTP, as a computer behind the relay does.
+dependencies {
+    testImplementation(testFixtures(project(":server")))
+}

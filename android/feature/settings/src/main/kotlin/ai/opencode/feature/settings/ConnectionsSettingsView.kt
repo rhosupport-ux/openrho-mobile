@@ -83,7 +83,8 @@ fun ConnectionsSettingsView(store: SettingsStore) {
     val isRefreshing = pulled && isLoading
 
     val connectedHeader = stringResource(R.string.settings_connections_connected_header)
-    val savedFooter = stringResource(R.string.settings_connections_saved_footer, stateOrNull?.server?.friendlyName.orEmpty())
+    val name = stateOrNull?.server?.friendlyName.orEmpty()
+    val savedFooter = if (stateOrNull?.isAway == true) stringResource(R.string.settings_keydoor_away_footer, name) else stringResource(R.string.settings_connections_saved_footer, name)
 
     Box(
         Modifier.pullToRefresh(
@@ -99,6 +100,7 @@ fun ConnectionsSettingsView(store: SettingsStore) {
         SettingsPageScaffold(title = stringResource(R.string.settings_connections_title), store = store) {
             val state = stateOrNull ?: return@SettingsPageScaffold
             when {
+                state.needsDoor -> item(key = "door") { LetThisPhoneAddKeys(name) { send(ConnectionsFeature.Action.DoorTapped) } }
                 state.integrations != null -> {
                     settingsSection(key = "connected", header = connectedHeader) {
                         val connected = state.connectedIntegrations
@@ -206,6 +208,19 @@ fun AddProviderSettingsView(store: SettingsStore) {
         }
     }
     stateOrNull?.let { ConnectProviderSheet(it, send) }
+}
+
+/** From away, before the computer knows this phone: what is missing, and the way to it. */
+@Composable
+internal fun LetThisPhoneAddKeys(name: String, onTap: () -> Unit) {
+    OpenCodeContentUnavailable(
+        symbol = SFSymbol.KeyFill,
+        title = stringResource(R.string.settings_keydoor_title),
+        modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
+        description = stringResource(R.string.settings_keydoor_unknown_phone_description, name),
+        action = stringResource(R.string.settings_keydoor_start),
+        onAction = onTap,
+    )
 }
 
 @Composable

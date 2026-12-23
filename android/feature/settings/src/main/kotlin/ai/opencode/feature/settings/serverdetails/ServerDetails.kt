@@ -78,6 +78,8 @@ class ServerDetailsFeature : Reducer<ServerDetailsFeature.State, ServerDetailsFe
         val signIn: SignIn? = null,
         /** The sign-in page shows a code to paste back (`code` mode). */
         val awaitingCode: Boolean = false,
+        /** From away the computer answers only a phone it knows (`KeyDoorFeature`), and it doesn't know this one yet. */
+        val needsDoor: Boolean = false,
     ) {
         /** The server as the person sees it, connecting while an action is in flight. */
         fun displayed(mcp: OpenCodeMCPServer): OpenCodeMCPServer =
@@ -105,7 +107,9 @@ class ServerDetailsFeature : Reducer<ServerDetailsFeature.State, ServerDetailsFe
         data object RefreshPulled : Action
         data object CapabilitiesChanged : Action
         data class Loaded(val capabilities: OpenCodeServerCapabilities) : Action
-        data class LoadFailed(val message: String) : Action
+        data class LoadFailed(val message: String, val needsDoor: Boolean = false) : Action
+        /** Let This Phone Add Keys: SettingsFeature opens it. */
+        data object DoorTapped : Action
         data class TrayChanged(val tray: Tray?) : Action
         /** Connect an Off server, or Retry a failed one. */
         data class ConnectTapped(val name: String) : Action
@@ -178,11 +182,14 @@ class ServerDetailsFeature : Reducer<ServerDetailsFeature.State, ServerDetailsFe
             state.copy(
                 isLoading = false,
                 error = null,
+                needsDoor = false,
                 capabilities = if (state.capabilities != action.capabilities) action.capabilities else state.capabilities,
             ),
         )
 
-        is Action.LoadFailed -> Reduced(state.copy(isLoading = false, error = action.message))
+        is Action.LoadFailed -> Reduced(state.copy(isLoading = false, error = action.message, needsDoor = action.needsDoor))
+
+        Action.DoorTapped -> Reduced(state)
 
         is Action.TrayChanged ->
             Reduced(if (state.tray != action.tray) state.copy(tray = action.tray) else state)
@@ -357,7 +364,7 @@ class ServerDetailsFeature : Reducer<ServerDetailsFeature.State, ServerDetailsFe
                 try {
                     send(Action.Loaded(dependency(OpenCodeClient).serverCapabilities(server)))
                 } catch (error: OpenCodeClientError) {
-                    send(Action.LoadFailed(error.message))
+                    send(Action.LoadFailed(error.message, needsDoor = error.isPhoneNotLetIn))
                 }
             }.cancellable(loadID(state), cancelInFlight = true),
         )

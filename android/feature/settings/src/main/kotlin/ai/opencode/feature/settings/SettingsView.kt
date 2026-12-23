@@ -33,6 +33,7 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
+import ai.opencode.feature.settings.keydoor.KeyDoorPresenter
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
@@ -102,9 +103,11 @@ fun SettingsView(store: SettingsStore, modifier: Modifier = Modifier) {
     LaunchedEffect(store) { store.send(SettingsFeature.Action.Task) }
     val path by store.observe { it.path }
     val root by store.observe { it.root }
+    val keyDoor by store.observe { it.keyDoor }
     val backStack: List<SettingsRoute> = remember(path) {
         listOf<SettingsRoute>(SettingsRoute.Root) + path.mapIndexed { index, page -> SettingsRoute.Page(index, page) }
     }
+    keyDoor?.let { door -> KeyDoorPresenter(door) { store.send(SettingsFeature.Action.KeyDoor(it)) } }
     Box(modifier.fillMaxSize()) {
         // Pages move on Material's shared axis (and the back gesture previews the pop) instead of
         // Navigation 3's default 0.7 s cross-fade.

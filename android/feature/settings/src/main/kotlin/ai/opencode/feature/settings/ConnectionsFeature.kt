@@ -15,6 +15,10 @@ import ai.opencode.feature.settings.serverdetails.OpenURLClient
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.friendlyName
+import ai.opencode.server.keydoor.KeyDoor
+import ai.opencode.server.keydoor.KeyDoorClient
+import ai.opencode.server.keydoor.KeyDoorError
 import ai.opencode.server.model.OpenCodeFormAnswer
 import ai.opencode.server.model.OpenCodeFormFieldType
 import ai.opencode.server.model.OpenCodeFormValue
@@ -103,15 +107,22 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         val isLoading: Boolean = false,
         val error: String? = null,
         val sheet: Sheet? = null,
+        /** From away the computer answers only a phone it knows (`KeyDoorFeature`), and it doesn't know this one yet. */
+        val needsDoor: Boolean = false,
     ) {
+        /** Through the relay: keys go sealed, only for [doorProvider]s, and nothing can be renamed or removed. */
+        val isAway: Boolean get() = server.relayPath.isNotEmpty()
+
         val connectedIntegrations: List<OpenCodeIntegration>
             get() = integrations.orEmpty().filter { it.isConnected }
 
         val popularIntegrations: List<OpenCodeIntegration>
-            get() = popularProviderIDs.mapNotNull { integration(it) }.filter { !it.isConnected }
+            get() = popularProviderIDs.mapNotNull { integration(it) }.filter(::canConnect)
 
         val otherIntegrations: List<OpenCodeIntegration>
-            get() = integrations.orEmpty().filter { it.id !in popularProviderIDs && !it.isConnected }
+            get() = integrations.orEmpty().filter { it.id !in popularProviderIDs && canConnect(it) }
+
+        private fun canConnect(integration: OpenCodeIntegration) = !integration.isConnected && (!isAway || integration.methods.isNotEmpty())
 
         fun integration(id: String): OpenCodeIntegration? = integrations?.firstOrNull { it.id == id }
 
@@ -121,7 +132,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
             if (trimmed.isEmpty()) return emptyList()
             val prefixMatches = mutableListOf<OpenCodeIntegration>()
             val otherMatches = mutableListOf<OpenCodeIntegration>()
-            for (integration in integrations.orEmpty()) {
+            for (integration in integrations.orEmpty().filter { it.isConnected || canConnect(it) }) {
                 if (integration.name.startsWith(trimmed, ignoreCase = true) || integration.id.startsWith(trimmed, ignoreCase = true)) {
                     prefixMatches += integration
                 } else if (integration.name.contains(trimmed, ignoreCase = true) || integration.id.contains(trimmed, ignoreCase = true)) {
@@ -152,7 +163,9 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         data object Task : Action
         data object RefreshPulled : Action
         data class Loaded(val integrations: List<OpenCodeIntegration>) : Action
-        data class LoadFailed(val message: String) : Action
+        data class LoadFailed(val message: String, val needsDoor: Boolean = false) : Action
+        /** Let This Phone Add Keys: SettingsFeature opens it. */
+        data object DoorTapped : Action
 
         /** A provider's row: its accounts when it has any, else the ways to connect it. */
         data class ProviderTapped(val id: String) : Action
@@ -225,7 +238,9 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
         is Action.Loaded -> loaded(state, action.integrations)
 
-        is Action.LoadFailed -> Reduced(state.copy(isLoading = false, error = action.message))
+        is Action.LoadFailed -> Reduced(state.copy(isLoading = false, error = action.message, needsDoor = action.needsDoor))
+
+        Action.DoorTapped -> Reduced(state.copy(sheet = null))
 
         is Action.ProviderTapped -> providerTapped(state, action.id)
 
@@ -408,7 +423,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
     private fun editing(state: State, editing: Editing): Reduced<State, Action> {
         val step = accountsStep(state) ?: return Reduced(state)
-        if (step.busyCredentialID != null) return Reduced(state)
+        if (step.busyCredentialID != null || state.isAway) return Reduced(state)
         return Reduced(state.withStep(step.copy(editing = editing, error = null)))
     }
 
@@ -416,6 +431,10 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         val step = accountsStep(state) ?: return Reduced(state)
         val active = state.sheet?.let { state.integration(it.integrationID) }?.activeCredentialID
         if (step.busyCredentialID != null || credentialID == active) return Reduced(state)
+        if (state.isAway) {
+            val provider = state.sheet?.integrationID?.let(::doorProvider) ?: return Reduced(state)
+            return changeAccount(state, step, credentialID) { _, server -> sendSealed(server, KeyDoor.Request.Pick(provider, credentialID)) }
+        }
         return changeAccount(state, step, credentialID) { client, server -> client.activateCredential(server, credentialID) }
     }
 
@@ -520,7 +539,13 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
                 play(Haptic.tap),
                 Effect.run<Action> { send ->
                     try {
-                        dependency(OpenCodeClient).connectIntegrationKey(server, integrationID, key, step.answer)
+                        val sealedFor = if (state.isAway) doorProvider(integrationID) else null
+                        when {
+                            sealedFor != null -> sendSealed(server, KeyDoor.Request.Add(sealedFor, key))
+                            // Never in the clear through the relay.
+                            state.isAway -> throw OpenCodeClientError(localized(R.string.settings_keydoor_other))
+                            else -> dependency(OpenCodeClient).connectIntegrationKey(server, integrationID, key, step.answer)
+                        }
                         send(Action.ConnectFinished(integrationID, OpenCodeOAuthStatus.Complete))
                     } catch (error: OpenCodeClientError) {
                         send(Action.ConnectFinished(integrationID, OpenCodeOAuthStatus.Failed(error.message)))
@@ -748,10 +773,33 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         return OpenCodeOAuthStatus.Expired
     }
 
+    // From away
+
+    private fun doorProvider(integrationID: String): KeyDoor.Provider? = KeyDoor.Provider.entries.firstOrNull { it.id == integrationID }
+
+    private fun withSealedKey(integration: OpenCodeIntegration): OpenCodeIntegration =
+        integration.copy(methods = if (doorProvider(integration.id) != null) listOf(Method.Key(label = null)) else emptyList())
+
+    /** [KeyDoorClient.send] with the words this page shows for a refusal. */
+    private suspend fun sendSealed(server: OpenCodeServer, request: KeyDoor.Request) {
+        try {
+            dependency(KeyDoorClient).send(server, request)
+        } catch (error: KeyDoorError) {
+            val words = when (error.reason) {
+                KeyDoorError.Reason.Unsupported -> R.string.settings_keydoor_unsupported
+                KeyDoorError.Reason.Closed, KeyDoorError.Reason.NotThatComputer, KeyDoorError.Reason.NotLetIn -> R.string.settings_keydoor_unknown_phone
+                KeyDoorError.Reason.KeyGone -> R.string.settings_keydoor_key_gone
+                KeyDoorError.Reason.KeyFormat -> R.string.settings_keydoor_key_format
+                KeyDoorError.Reason.KeyRefused -> R.string.settings_keydoor_key_refused
+            }
+            throw OpenCodeClientError(localized(words, server.friendlyName))
+        }
+    }
+
     // Reading
 
     private fun loaded(state: State, integrations: List<OpenCodeIntegration>): Reduced<State, Action> {
-        var next = state.copy(isLoading = false, error = null, integrations = integrations)
+        var next = state.copy(isLoading = false, error = null, needsDoor = false, integrations = integrations)
         val sheet = next.sheet
         // The last account went: there is nothing left to manage.
         if (sheet != null && sheet.step is Step.Accounts && next.integration(sheet.integrationID)?.isConnected != true) next = next.copy(sheet = null)
@@ -764,9 +812,11 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
             state.copy(isLoading = true),
             Effect.run<Action> { send ->
                 try {
-                    send(Action.Loaded(dependency(OpenCodeClient).integrations(server)))
+                    val integrations = dependency(OpenCodeClient).integrations(server)
+                    // From away the computer names no ways to connect; a sealed key is the one there is.
+                    send(Action.Loaded(if (state.isAway) integrations.map(::withSealedKey) else integrations))
                 } catch (error: OpenCodeClientError) {
-                    send(Action.LoadFailed(error.message))
+                    send(Action.LoadFailed(error.message, needsDoor = error.isPhoneNotLetIn))
                 }
             }.cancellable(CancelID.Load, cancelInFlight = true),
         )

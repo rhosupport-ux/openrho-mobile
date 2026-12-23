@@ -120,7 +120,8 @@ private object KeyDoorLocks {
 
 /** What a signed-in computer answers from away only to a phone that was let in (OpenRho core/rho/remote-routes.ts). */
 private val LET_IN_ONLY = listOf(
-    Regex("GET /api/(integration|skill|mcp)"),
+    Regex("GET /api/(integration|skill|mcp|vcs/pull-request)"),
+    Regex("POST /api/experimental/skill/[^/]+/turn"),
     Regex("POST /api/experimental/mcp/[^/]+/(connect|disconnect)"),
 )
 

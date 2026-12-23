@@ -17,10 +17,12 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
+import ai.opencode.feature.settings.LetThisPhoneAddKeys
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPageScaffold
 import ai.opencode.feature.settings.SettingsStore
 import ai.opencode.feature.settings.SettingsTint
+import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeAccount
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeMCPServer
@@ -133,6 +135,7 @@ fun ServerDetailsPage(store: SettingsStore) {
             val state = stateOrNull ?: return@SettingsPageScaffold
             val capabilities = state.capabilities
             when {
+                state.needsDoor -> item(key = "door") { LetThisPhoneAddKeys(state.server.friendlyName) { send(ServerDetailsFeature.Action.DoorTapped) } }
                 capabilities != null -> {
                     state.mcpError?.let { error ->
                         item(key = "mcp-error") {

@@ -10,10 +10,13 @@ import ai.opencode.feature.settings.ConnectionsFeature.Editing
 import ai.opencode.feature.settings.ConnectionsFeature.Sheet
 import ai.opencode.feature.settings.ConnectionsFeature.State
 import ai.opencode.feature.settings.ConnectionsFeature.Step
+import ai.opencode.feature.settings.keydoor.KeyDoorFeature
 import ai.opencode.feature.settings.serverdetails.OpenURLClient
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.keydoor.KeyDoor
+import ai.opencode.server.keydoor.KeyDoorClient
 import ai.opencode.server.model.OpenCodeAccount
 import ai.opencode.server.model.OpenCodeCommandStatus
 import ai.opencode.server.model.OpenCodeFormAnswer
@@ -455,5 +458,106 @@ class ConnectionsTests {
         }
         store.finish()
         assertEquals(listOf("activate cred_home", "rename cred_work Office", "remove cred_work", "remove cred_home"), calls.value)
+    }
+
+    // From away
+
+    private val away = OpenCodeServer(url = "https://relay.test/v1/machines/m1/c", username = "", password = "", name = "Studio")
+    private fun fromAway(vararg names: String) = names.map { OpenCodeIntegration(id = it, name = it, methods = emptyList(), accounts = emptyList()) }
+    private fun door(send: suspend (KeyDoor.Request) -> Unit) = KeyDoorClient(
+        meet = { _, _ -> throw AssertionError() }, scan = { _, _, _ -> throw AssertionError() }, send = { _, request -> send(request) }, arrive = { throw AssertionError() },
+    )
+
+    @Test fun fromAwayOnlyTheProvidersThatTakeASealedKeyCanBeAdded() = runTest {
+        val store = TestStore(State(away), ConnectionsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(integrations = { fromAway("openai", "google", "groq") + anthropic })
+        }
+        store.send(Action.Task) { it.copy(isLoading = true) }
+        val listed = fromAway("openai", "google").map { it.copy(methods = listOf(key)) } + fromAway("groq") + anthropic.copy(methods = emptyList())
+        store.receive(Action.Loaded(listed)) { it.copy(isLoading = false, integrations = listed) }
+        assertEquals(listOf("openai", "google"), store.state.popularIntegrations.map { it.id })
+        assertTrue(store.state.otherIntegrations.isEmpty())
+        assertTrue(store.state.searchResults("groq").isEmpty())
+        // What is there can be looked at, and neither renamed nor removed.
+        store.send(Action.ProviderTapped("anthropic")) { it.copy(sheet = Sheet("anthropic", Step.Accounts())) }
+        store.send(Action.RenameTapped("cred_default"))
+        store.send(Action.RemoveTapped("cred_default"))
+        store.finish()
+    }
+
+    @Test fun fromAwayAKeyGoesSealedAndNeverInTheClear() = runTest {
+        val sent = Locked(listOf<Pair<String, String>>())
+        val listed = fromAway("openai").map { it.copy(methods = listOf(key)) }
+        val store = TestStore(State(away, integrations = listed, sheet = Sheet("openai", Step.Key(key, noAnswer))), ConnectionsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                connectIntegrationKey = { _, _, _, _ -> throw AssertionError("in the clear") },
+                integrations = { fromAway("openai") },
+                modelCatalog = { _, _ -> OpenCodeModelCatalog(listOf(gpt), null) },
+            )
+            this[KeyDoorClient] = door { request -> (request as KeyDoor.Request.Add).let { add -> sent.update { it + (add.provider.id to add.key) } } }
+        }
+        store.exhaustive = false
+        store.send(Action.KeySubmitted("sk-test-SYNTHETIC"))
+        store.receive(Action.ConnectFinished("openai", OpenCodeOAuthStatus.Complete))
+        store.finish()
+        assertEquals(listOf("openai" to "sk-test-SYNTHETIC"), sent.value)
+    }
+
+    @Test fun fromAwayAProviderWithoutTheDoorSendsNoKeyAtAll() = runTest {
+        val listed = fromAway("groq").map { it.copy(methods = listOf(key)) }
+        val store = TestStore(State(away, integrations = listed, sheet = Sheet("groq", Step.Key(key, noAnswer))), ConnectionsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(connectIntegrationKey = { _, _, _, _ -> throw AssertionError("in the clear") })
+            this[KeyDoorClient] = door { throw AssertionError("sent") }
+        }
+        store.exhaustive = false
+        store.send(Action.KeySubmitted("sk-test-SYNTHETIC"))
+        store.finish()
+        assertTrue((store.state.sheet?.step as Step.Key).error != null)
+    }
+
+    @Test fun fromAwayAnotherAccountIsPickedThroughTheDoor() = runTest {
+        val picked = Locked(listOf<Pair<String, String>>())
+        val two = openAI.copy(methods = listOf(key), accounts = listOf(account("openai", "OpenAI", "Work", "cred_1"), account("openai", "OpenAI", "Home", "cred_2")))
+        val store = TestStore(State(away, integrations = listOf(two), sheet = Sheet("openai", Step.Accounts())), ConnectionsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                activateCredential = { _, _ -> throw AssertionError("in the clear") }, integrations = { listOf(two) },
+            )
+            this[KeyDoorClient] = door { request -> (request as KeyDoor.Request.Pick).let { pick -> picked.update { it + (pick.provider.id to pick.credentialID) } } }
+        }
+        store.exhaustive = false
+        store.send(Action.AccountTapped("cred_2"))
+        store.receive(Action.AccountChanged(null))
+        store.finish()
+        assertEquals(listOf("openai" to "cred_2"), picked.value)
+    }
+
+    @Test fun aPhoneTheComputerDoesNotKnowIsShownTheWayInAndReadsAgainAfterwards() = runTest {
+        var known = false
+        val settings = SettingsFeature.State(server = away, path = listOf(SettingsPage.Connections), connections = State(away))
+        val store = TestStore(settings, SettingsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                integrations = { if (known) fromAway("groq") else throw OpenCodeClientError("no", statusCode = 403, refusal = "phone_not_let_in") },
+            )
+        }
+        store.exhaustive = false
+        store.send(SettingsFeature.Action.Connections(Action.Task))
+        store.receive(SettingsFeature.Action.Connections(Action.LoadFailed("no", needsDoor = true)))
+        store.send(SettingsFeature.Action.Connections(Action.DoorTapped))
+        assertEquals(KeyDoorFeature.State(away), store.state.keyDoor)
+        // Closed without having come in: nothing to read again.
+        store.send(SettingsFeature.Action.KeyDoor(KeyDoorFeature.Action.Closed))
+        assertEquals(null, store.state.keyDoor)
+        assertEquals(true, store.state.connections?.needsDoor)
+
+        known = true
+        val came = TestStore(settings.copy(connections = State(away, needsDoor = true), keyDoor = KeyDoorFeature.State(away, KeyDoorFeature.Step.Connected, isIn = true)), SettingsFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(integrations = { fromAway("groq") })
+        }
+        came.exhaustive = false
+        came.send(SettingsFeature.Action.KeyDoor(KeyDoorFeature.Action.Finished))
+        came.receive(SettingsFeature.Action.Connections(Action.Loaded(fromAway("groq"))))
+        came.finish()
+        assertEquals(null, came.state.keyDoor)
+        assertEquals(false, came.state.connections?.needsDoor)
     }
 }
