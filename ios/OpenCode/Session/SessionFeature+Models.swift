@@ -105,7 +105,7 @@ extension SessionFeature {
       return .none
 
     case let .modelPickedWithLevel(model, explicitLevel, ticked):
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       let normalized = explicitLevel.flatMap { $0 != "default" && scale.levels.contains($0) ? $0 : nil }
       let ref = model.ref(variant: normalized)
       let changes = state.currentModel.map(model.matches) != true || state.currentLevel != normalized
@@ -128,7 +128,7 @@ extension SessionFeature {
       return effect
 
     case let .modelRowLevelChanged(model, level):
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       guard scale.isAdjustable else { return .none }
       let normalized = level.flatMap { $0 != "default" && scale.levels.contains($0) ? $0 : nil }
       let storedVariant = normalized ?? "default"
