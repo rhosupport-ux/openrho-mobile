@@ -13,6 +13,7 @@ import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearMachine
+import ai.opencode.server.rhobear.RhobearPendingSignIn
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.runBlocking
@@ -52,6 +53,7 @@ class AccountSignInTests {
     }.apply { exhaustive = false }
 
     private fun account(action: AccountAction) = AppFeature.Action.Account(action)
+    private fun waitingOn(pending: RhobearPendingSignIn) = shared.appState().apply { pendingSignIn.set(pending) }
     private val savedAccount get() = shared.run { shared(ServerSharedKeys.rhobearAccount).value }
 
     @Test
@@ -62,8 +64,8 @@ class AccountSignInTests {
         store.receiveCase<AppFeature.Action.Account>()
         store.receiveCase<AppFeature.Action.Account>()
         assertEquals(listOf("https://auth.example/apple"), opened.value)
-        assertEquals("apple", store.state.account.pending?.method)
-        assertFalse("the secret never shows in a log line", store.state.account.pending.toString().contains("rho_app_secret"))
+        assertEquals("apple", store.state.pendingSignIn.value?.method)
+        assertFalse("the secret never shows in a log line", store.state.pendingSignIn.value.toString().contains("rho_app_secret"))
 
         store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=rho_app_code_c1")))
         store.receiveCase<AppFeature.Action.Account>() // finished
@@ -73,7 +75,7 @@ class AccountSignInTests {
         val finish = cloud.requests.single { it.route == "POST /v1/auth/rhobear/finish" }.json()
         assertEquals("the start's secret proves this phone started it", "rho_app_secret_s1", finish["secret"]?.jsonPrimitive?.content)
         assertEquals(listOf("Studio" to true, "Laptop" to false), store.state.account.machines?.map { it.name to it.online })
-        assertNull(store.state.account.pending)
+        assertNull(store.state.pendingSignIn.value)
         assertNull(store.state.account.error)
         effects.skipInFlightEffects()
     }
@@ -97,6 +99,25 @@ class AccountSignInTests {
         }
     }
 
+    /** Android may end the app while the person looks for the emailed link: the link still signs this phone in. */
+    @Test
+    fun anEmailedLinkSignsInAfterTheAppWasClosed() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val before = store(shared.appState(), effects)
+        before.send(account(AccountAction.SignInTapped("email", "me@example.com")))
+        before.receiveCase<AppFeature.Action.Account>()
+
+        // Started again: a new state with nothing but what was saved.
+        val after = store(shared.appState(), effects)
+        assertNull(after.state.account.emailSentTo)
+        after.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=c")))
+        after.receiveCase<AppFeature.Action.Account>()
+        assertEquals(RhobearAccount("rho_session_1", "me@example.com", "apple"), savedAccount)
+        assertNull(after.state.pendingSignIn.value)
+        assertNull(after.state.account.error)
+        effects.skipInFlightEffects()
+    }
+
     @Test
     fun aLinkThisPhoneDidntStartCantFinish() = runBlocking {
         val effects = detachedScope(coroutineContext)
@@ -111,22 +132,22 @@ class AccountSignInTests {
     @Test
     fun aSignInThatExpiredInTheBrowserSaysSo() = runBlocking {
         val effects = detachedScope(coroutineContext)
-        val pending = AccountFlow.PendingSignIn("h1", "s1", "google")
-        val store = store(shared.appState().copy(account = AccountFlow(pending = pending)), effects)
+        val pending = RhobearPendingSignIn("h1", "s1", "google")
+        val store = store(waitingOn(pending), effects)
         store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=h1&error=expired")))
         assertEquals(store.withDependencies { localized(R.string.app_account_expired) }, store.state.account.error)
-        assertNull(store.state.account.pending)
+        assertNull(store.state.pendingSignIn.value)
         effects.skipInFlightEffects()
     }
 
     @Test
     fun aStrayFailureLinkLeavesTheSignInThisPhoneIsWaitingOn() = runBlocking {
         val effects = detachedScope(coroutineContext)
-        val pending = AccountFlow.PendingSignIn("h1", "s1", "apple")
-        val store = store(shared.appState().copy(account = AccountFlow(pending = pending)), effects)
+        val pending = RhobearPendingSignIn("h1", "s1", "apple")
+        val store = store(waitingOn(pending), effects)
         for (link in listOf("openrho://auth/done?handoff=someone_else&error=expired", "openrho://auth/done?error=not_signed_in")) {
             store.send(account(AccountAction.BrowserReturned(link)))
-            assertEquals(link, pending, store.state.account.pending)
+            assertEquals(link, pending, store.state.pendingSignIn.value)
             assertNull(link, store.state.account.error)
         }
         effects.skipInFlightEffects()
@@ -144,7 +165,7 @@ class AccountSignInTests {
             store.send(account(AccountAction.SignInTapped("email", "me@example.com")))
             store.receiveCase<AppFeature.Action.Account>()
             assertEquals("me@example.com", store.state.account.emailSentTo)
-            assertEquals("h2", store.state.account.pending?.handoff)
+            assertEquals("h2", store.state.pendingSignIn.value?.handoff)
             assertFalse(store.state.account.isWorking)
             effects.skipInFlightEffects()
         } finally {

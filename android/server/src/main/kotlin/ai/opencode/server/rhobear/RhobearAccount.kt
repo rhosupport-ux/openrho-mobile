@@ -29,6 +29,12 @@ import java.io.IOException
 @Serializable
 data class RhobearAccount(val token: String, val email: String? = null, val signedInWith: String? = null)
 
+/** A sign-in on its way back. [secret] proves this phone started it: never in a log or a crash report. */
+@Serializable
+data class RhobearPendingSignIn(val handoff: String, val secret: String, val method: String) {
+    override fun toString() = "RhobearPendingSignIn(method=$method)"
+}
+
 /** One of the account's computers, as `GET /v1/machines` lists it. */
 @Serializable
 data class RhobearMachine(

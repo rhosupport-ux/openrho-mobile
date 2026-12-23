@@ -468,6 +468,10 @@ object ServerSharedKeys {
     /** The RHOBEAR account "Your servers" signs in with; its session is a credential, kept like a password. */
     val rhobearAccount = SharedKey.keychain<ai.opencode.server.rhobear.RhobearAccount?>("rhobear-account", null)
 
+    /** A RHOBEAR sign-in that hasn't come back yet, with the secret that finishes it. */
+    val rhobearPendingSignIn =
+        SharedKey.keychain<ai.opencode.server.rhobear.RhobearPendingSignIn?>("rhobear-pending-sign-in", null)
+
     /** Agent Selection: the primary agents last listed, for Settings › Composer › Default Agent. */
     val knownPrimaryAgents = SharedKey.fileStorage<List<ai.opencode.server.model.OpenCodeAutocompleteAgent>>(
         FileDirectory.Documents,
