@@ -255,6 +255,23 @@ struct RhobearAccountTests {
   }
 
   @Test
+  func anAnswerAboutAnEarlierAccountLeavesTheNewOneAlone() async {
+    let earlier = RhobearAccount(token: "earlier", email: nil, signedInWith: nil)
+    var state = AccountFeature.State()
+    state.pending = .init(handoff: "h", secret: "s")
+    state.isSigningOut = true
+    state.isDeleting = true
+    state.$account.withLock { $0 = earlier }
+    let store = TestStore(initialState: state) { AccountFeature() } withDependencies: { $0.rhobearAccount = client([:]) }
+    store.exhaustivity = .off
+    await store.send(.signInFinished(handoff: "h", .success(account)))
+    #expect(!store.state.isSigningOut && !store.state.isDeleting)
+    await store.send(.signOutAnswered(earlier, nil))
+    #expect(store.state.account == account)
+    await store.skipInFlightEffects()
+  }
+
+  @Test
   func aComputerPickedOnTheFirstScreenConnectsThroughTheRelay() async {
     var state = AppFeature.State()
     state.account.isPresented = true

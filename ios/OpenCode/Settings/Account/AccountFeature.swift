@@ -178,6 +178,9 @@ struct AccountFeature {
         state.emailSentTo = nil
         state.error = nil
         state.machines = nil
+        // A sign-out or deletion still out is the earlier account's: its answer changes nothing here.
+        state.isSigningOut = false
+        state.isDeleting = false
         state.$account.withLock { $0 = account }
         return refresh(&state)
       }
