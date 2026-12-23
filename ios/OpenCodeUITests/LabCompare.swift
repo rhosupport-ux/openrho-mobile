@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import CoreFoundation
 import Foundation
 import notify
@@ -453,7 +455,7 @@ final class LabCompareTests: SessionLabUITestCase {
   /// seconds in.
   func testLongRunningShellWorkingLine() async throws {
     try await openLabSession("move-background")
-    let working = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch
+    let working = app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch
     XCTAssertTrue(working.waitForExistence(timeout: 10))
     try await markSyncPoint(.now)
     try await Task.sleep(for: .seconds(6))
@@ -639,7 +641,7 @@ final class LabCompareTests: SessionLabUITestCase {
     try await markSyncPoint()
     tap(button("Send message"))
     XCTAssertTrue(app.staticTexts["Final streamed message"].waitForExistence(timeout: 15))
-    try await waitUntil(timeout: 8) { !self.app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Working")).firstMatch.exists }
+    try await waitUntil(timeout: 8) { !self.app.descendants(matching: .any).matching(NSPredicate(format: "identifier == %@", "working-line")).firstMatch.exists }
     try await Task.sleep(for: .seconds(1.5))
     try await markSyncEnd()
   }
@@ -889,7 +891,7 @@ final class LabCompareTests: SessionLabUITestCase {
     try await Task.sleep(for: .seconds(0.8))
     try await markSyncPoint()
     tap(send)
-    XCTAssertTrue(app.staticTexts["Working"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.staticTexts["working-line"].waitForExistence(timeout: 5))
     try await Task.sleep(for: .seconds(1.5))
     message.typeText("Use the staging bucket instead")
     try await waitUntil(timeout: 4) { send.label == "Steer message" && send.isEnabled }

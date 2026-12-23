@@ -164,6 +164,8 @@ struct SessionFeature {
     var isBackgrounded = false
     /// The Working line's run, for its orb and finale; purely visual.
     var workingRun = WorkingRun()
+    /// The thought arriving on the stream, for the Working line.
+    var liveThought: LiveThought?
     var dictation = DictationFeature.State()
     /// The scene is active. A held mic's touch that ends while it isn't (the
     /// app leaving, Control Center) was taken by the system, not let go.

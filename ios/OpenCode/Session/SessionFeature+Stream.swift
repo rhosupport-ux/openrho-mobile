@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -234,6 +236,7 @@ extension SessionFeature {
       // leaves a row it has no accumulator for until `.textEnded`.
       state.liveText.removeAll(keepingCapacity: true)
       state.lastProjectedMessageID = nil
+      state.liveThought = nil
       // Shell events are ephemeral: an exit may have been missed. The
       // reconnect's re-list replaces every listed shell.
       for index in state.shells.indices { state.shells[index].isListed = true }
@@ -255,6 +258,8 @@ extension SessionFeature {
       var run = state.workingRun
       run.batchArriving(events, sessionID: sessionID, isRunning: state.isRunning, items: state.items)
       if run != state.workingRun { state.workingRun = run }
+      let thought = LiveThought.after(events, state.liveThought, now: date.now)
+      if thought != state.liveThought { state.liveThought = thought }
       state.isExternallyActive = true
       state.streamIsHealthy = true
       state.streamSupportsProjection = true
