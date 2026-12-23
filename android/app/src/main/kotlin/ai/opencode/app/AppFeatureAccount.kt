@@ -164,7 +164,7 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             val account = state.rhobearAccount.value ?: return Reduced(state)
             val server = dependency(RhobearAccountClient).server(action.machine, account)
             val next = with(flow.copy(isPresented = false))
-            if (state.home == null) selectServer(server, next) else switchServer(server, next)
+            if (state.home == null) selectServer(server, next, pairing = PairingArrival.ofFirst(server, state.knownServers)) else switchServer(server, next)
         }
         AccountAction.SignOutTapped -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)
