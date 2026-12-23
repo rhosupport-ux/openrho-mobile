@@ -4,6 +4,7 @@
 //   {"locked": "<the words on the screen>"}
 //   {"later": "YYYY-MM-DD", "who": "...", "missing": "..."}
 // usage: node tools/house-app.mjs [root]   exits 1 and names each part that is missing, lost its proof file or is overdue.
+// It checks that the proof file is there, not what is in it: whether the file proves the part is for the review.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -47,6 +48,6 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const root = resolve(process.argv[2] ?? '.');
   const found = faults(JSON.parse(readFileSync(join(root, 'house-app.json'), 'utf8')), root);
   for (const fault of found) console.error(fault);
-  console.log(found.length === 0 ? 'house-app.json: every part has its line' : `house-app.json: ${found.length} to fix`);
+  console.log(found.length === 0 ? 'house-app.json: every part has its line, and every proof file is there (what it proves is for the review)' : `house-app.json: ${found.length} to fix`);
   process.exit(found.length === 0 ? 0 : 1);
 }

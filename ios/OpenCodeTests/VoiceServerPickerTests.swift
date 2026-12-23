@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -351,6 +353,33 @@ struct VoiceServerPickerTests {
     #expect(settings.keySource == .server(providerName: "OpenAI"))
     #expect(SessionFeature.State(server: server, session: session).voiceRoute == .server(.openAI(.gptLive)))
     #expect(preferences.route(server: server) == .server(.openAI(.gptLive)))
+  }
+
+  /// The wave on a picked computer whose OpenRho is older than voice calls:
+  /// the sheet says to update it, and its button opens that computer's page.
+  @Test func theWaveOnAComputerTooOldForCallsAsksForTheUpdate() async {
+    resetSharedState()
+    defer { resetSharedState() }
+    save([server, studio], choice: VoiceServerChoice(studio))
+    savePhoneKey()
+    setSupport([server.persistenceID: .supported, studio.persistenceID: .unsupported])
+    let store = TestStore(initialState: SessionFeature.State(server: server, session: session)) { SessionFeature() }
+
+    await store.send(.talkTapped(.composer)) { $0.talkNeed = .update }
+    #expect(store.state.voice == nil)
+    await store.send(\.binding.talkNeed, nil) { $0.talkNeed = nil }
+    await store.send(.talkSetupClosed)
+
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.talkTapped(.composer)) { $0.talkNeed = .update }
+    await store.send(.talkSetupTapped) {
+      $0.talkNeed = nil
+      $0.continuesTalkSetup = true
+    }
+    await store.send(.talkSetupClosed) { $0.continuesTalkSetup = false }
+    await store.receive(.delegate(.openVoiceSettings(.provider)))
+    #expect(store.state.voice == nil)
+    await store.skipInFlightEffects()
   }
 
   // MARK: Calls
