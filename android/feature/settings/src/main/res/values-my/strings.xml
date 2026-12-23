@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">အသံ</string>
     <string name="settings_voice_call_setup_header">ခေါ်ဆိုမှု ဆက်တင်</string>
+    <string name="settings_voice_read_aloud_header">အသံထွက်ဖတ်ခြင်း</string>
+    <string name="settings_voice_read_aloud_automatic">အလိုအလျောက်</string>
+    <string name="settings_voice_read_aloud_automatic_detail">သင့်ဘာသာစကားအတွက် Android အသုံးပြုသော အသံ</string>
+    <string name="settings_voice_read_aloud_numbered">အသံ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android ၏ စာမှစကားပြော ဆက်တင်များတွင် အသံများ ထပ်မံဒေါင်းလုဒ်လုပ်ပါ။</string>
+    <string name="settings_voice_read_aloud_sample">မင်္ဂလာပါ၊ ကျွန်တော် Rho ပါ။ သင့်အဖြေများကို ဒီလိုဖတ်ပြပါတယ်။</string>
+    <string name="settings_voice_read_aloud_failed">ဤအသံကို ဖွင့်၍မရပါ။</string>
     <string name="settings_voice_calls_header">ခေါ်ဆိုမှုများ</string>
     <string name="settings_voice_raise_to_talk_hint">စက်ရှင်တွင် ဖုန်းကို နားနားကပ်လိုက်လျှင် နားကြပ်စပီကာမှ ခေါ်ဆိုမှု စတင်ခြင်းကို ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန်</string>
     <string name="settings_voice_enable">အသံကို ဖွင့်ပါ။</string>

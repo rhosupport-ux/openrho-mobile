@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">ສຽງ</string>
     <string name="settings_voice_call_setup_header">ຕັ້ງຄ່າການໂທ</string>
+    <string name="settings_voice_read_aloud_header">ອ່ານອອກສຽງ</string>
+    <string name="settings_voice_read_aloud_automatic">ອັດຕະໂນມັດ</string>
+    <string name="settings_voice_read_aloud_automatic_detail">ສຽງທີ່ Android ໃຊ້ສຳລັບພາສາຂອງທ່ານ</string>
+    <string name="settings_voice_read_aloud_numbered">ສຽງ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">ດາວໂຫຼດສຽງເພີ່ມເຕີມໃນການຕັ້ງຄ່າຂໍ້ຄວາມເປັນສຽງເວົ້າຂອງ Android.</string>
+    <string name="settings_voice_read_aloud_sample">ສະບາຍດີ, ຂ້ອຍແມ່ນ Rho. ຂ້ອຍອ່ານຄຳຕອບຂອງທ່ານແບບນີ້.</string>
+    <string name="settings_voice_read_aloud_failed">ບໍ່ສາມາດຫຼິ້ນສຽງນີ້ໄດ້.</string>
     <string name="settings_voice_calls_header">ການໂທ</string>
     <string name="settings_voice_raise_to_talk_hint">ເປີດ ຫຼືປິດການເລີ່ມໂທຜ່ານລຳໂພງແນບຫູ ເມື່ອຍົກໂທລະສັບແນບຫູຂະນະຢູ່ໃນເຊດຊັນ</string>
     <string name="settings_voice_enable">ເປີດໃຊ້ສຽງ</string>

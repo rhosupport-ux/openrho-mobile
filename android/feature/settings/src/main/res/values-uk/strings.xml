@@ -239,6 +239,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Голос</string>
     <string name="settings_voice_call_setup_header">Налаштування дзвінків</string>
+    <string name="settings_voice_read_aloud_header">Читання вголос</string>
+    <string name="settings_voice_read_aloud_automatic">Автоматично</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Голос, який Android використовує для вашої мови</string>
+    <string name="settings_voice_read_aloud_numbered">Голос %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Інші голоси можна завантажити в налаштуваннях синтезу мовлення Android.</string>
+    <string name="settings_voice_read_aloud_sample">Привіт, я Rho. Ось так я читаю ваші відповіді.</string>
+    <string name="settings_voice_read_aloud_failed">Не вдалося відтворити цей голос.</string>
     <string name="settings_voice_calls_header">Дзвінки</string>
     <string name="settings_voice_raise_to_talk_hint">Починати дзвінок через розмовний динамік, коли ви підносите телефон до вуха у відкритій сесії</string>
     <string name="settings_voice_enable">Увімкнути голос</string>

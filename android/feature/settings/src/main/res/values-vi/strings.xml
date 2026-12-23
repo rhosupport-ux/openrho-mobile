@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Giọng nói</string>
     <string name="settings_voice_call_setup_header">Thiết lập cuộc gọi</string>
+    <string name="settings_voice_read_aloud_header">Đọc to</string>
+    <string name="settings_voice_read_aloud_automatic">Tự động</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Giọng mà Android dùng cho ngôn ngữ của bạn</string>
+    <string name="settings_voice_read_aloud_numbered">Giọng %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Tải thêm giọng trong phần cài đặt chuyển văn bản thành lời nói của Android.</string>
+    <string name="settings_voice_read_aloud_sample">Xin chào, tôi là Rho. Tôi đọc câu trả lời của bạn như thế này.</string>
+    <string name="settings_voice_read_aloud_failed">Không phát được giọng này.</string>
     <string name="settings_voice_calls_header">Cuộc gọi</string>
     <string name="settings_voice_raise_to_talk_hint">Bật/tắt việc bắt đầu cuộc gọi qua loa thoại khi đưa điện thoại lên tai trong một phiên</string>
     <string name="settings_voice_enable">Cho phép dùng giọng nói</string>

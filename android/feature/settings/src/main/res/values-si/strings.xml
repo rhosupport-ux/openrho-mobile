@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">හඬ</string>
     <string name="settings_voice_call_setup_header">ඇමතුම් සැකසුම</string>
+    <string name="settings_voice_read_aloud_header">හඬ නඟා කියවීම</string>
+    <string name="settings_voice_read_aloud_automatic">ස්වයංක්‍රීය</string>
+    <string name="settings_voice_read_aloud_automatic_detail">ඔබේ භාෂාව සඳහා Android භාවිත කරන හඬ</string>
+    <string name="settings_voice_read_aloud_numbered">හඬ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android හි පෙළ-කථන සැකසීම් තුළින් තවත් හඬවල් බාගන්න.</string>
+    <string name="settings_voice_read_aloud_sample">හායි, මම Rho. මම ඔබේ පිළිතුරු කියවන්නේ මෙහෙමයි.</string>
+    <string name="settings_voice_read_aloud_failed">මෙම හඬ වාදනය කළ නොහැකි විය.</string>
     <string name="settings_voice_calls_header">ඇමතුම්</string>
     <string name="settings_voice_raise_to_talk_hint">සැසියක සිටියදී දුරකථනය කනට ළං කළ විට කන් ස්පීකරයෙන් ඇමතුමක් ඇරඹීම සක්‍රිය හෝ අක්‍රිය කරන්න</string>
     <string name="settings_voice_enable">හඬ සක්‍රිය කරන්න</string>

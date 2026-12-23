@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">សំឡេង</string>
     <string name="settings_voice_call_setup_header">ការរៀបចំការហៅ</string>
+    <string name="settings_voice_read_aloud_header">អានឮៗ</string>
+    <string name="settings_voice_read_aloud_automatic">ស្វ័យប្រវត្តិ</string>
+    <string name="settings_voice_read_aloud_automatic_detail">សំឡេងដែល Android ប្រើសម្រាប់ភាសារបស់អ្នក</string>
+    <string name="settings_voice_read_aloud_numbered">សំឡេង %1$d</string>
+    <string name="settings_voice_read_aloud_footer">ទាញយកសំឡេងបន្ថែមក្នុងការកំណត់អត្ថបទទៅជាសំឡេងរបស់ Android។</string>
+    <string name="settings_voice_read_aloud_sample">សួស្ដី ខ្ញុំឈ្មោះ Rho។ ខ្ញុំអានចម្លើយរបស់អ្នកបែបនេះ។</string>
+    <string name="settings_voice_read_aloud_failed">មិនអាចចាក់សំឡេងនេះបានទេ។</string>
     <string name="settings_voice_calls_header">ការហៅ</string>
     <string name="settings_voice_raise_to_talk_hint">បិទ/បើកការចាប់ផ្តើមហៅតាមកាសស្តាប់ទូរសព្ទ ពេលអ្នកលើកទូរសព្ទដាក់ត្រចៀកនៅក្នុងសម័យ</string>
     <string name="settings_voice_enable">បើកសំឡេង</string>

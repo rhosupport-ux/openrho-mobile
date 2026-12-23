@@ -235,6 +235,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Voz</string>
     <string name="settings_voice_call_setup_header">Configuración de llamadas</string>
+    <string name="settings_voice_read_aloud_header">Leer en voz alta</string>
+    <string name="settings_voice_read_aloud_automatic">Automática</string>
+    <string name="settings_voice_read_aloud_automatic_detail">La voz que Android usa para tu idioma</string>
+    <string name="settings_voice_read_aloud_numbered">Voz %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Descarga más voces en los ajustes de síntesis de voz de Android.</string>
+    <string name="settings_voice_read_aloud_sample">Hola, soy Rho. Así leo tus respuestas.</string>
+    <string name="settings_voice_read_aloud_failed">No se pudo reproducir esta voz.</string>
     <string name="settings_voice_calls_header">Llamadas</string>
     <string name="settings_voice_raise_to_talk_hint">Activa o desactiva el inicio de llamadas por el auricular al acercar el teléfono al oído en una sesión</string>
     <string name="settings_voice_enable">Activar voz</string>

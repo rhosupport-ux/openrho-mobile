@@ -235,6 +235,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Veu</string>
     <string name="settings_voice_call_setup_header">Configuració de trucades</string>
+    <string name="settings_voice_read_aloud_header">Lectura en veu alta</string>
+    <string name="settings_voice_read_aloud_automatic">Automàtic</string>
+    <string name="settings_voice_read_aloud_automatic_detail">La veu que Android fa servir per a la teva llengua</string>
+    <string name="settings_voice_read_aloud_numbered">Veu %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Baixa més veus a la configuració de síntesi de veu d’Android.</string>
+    <string name="settings_voice_read_aloud_sample">Hola, soc en Rho. Així llegeixo les teves respostes.</string>
+    <string name="settings_voice_read_aloud_failed">No s’ha pogut reproduir aquesta veu.</string>
     <string name="settings_voice_calls_header">Trucades</string>
     <string name="settings_voice_raise_to_talk_hint">Activa o desactiva l\'inici d\'una trucada per l\'auricular quan acostes el mòbil a l\'orella dins d\'una sessió</string>
     <string name="settings_voice_enable">Habilita la veu</string>

@@ -38,7 +38,12 @@ sealed interface ListenPlayback {
  * The one place a reply is read aloud. One reply at a time: a new tap stops the old. Listen never
  * touches the coding session: no delegation, no message, no agent. Used on the main thread.
  */
-class ListenController(private val speech: SpeechClient, private val scope: CoroutineScope, private val speed: () -> Float = { 1f }) {
+class ListenController(
+    private val speech: SpeechClient,
+    private val scope: CoroutineScope,
+    private val picked: () -> String? = { null },
+    private val speed: () -> Float = { 1f },
+) {
     private val playback = MutableStateFlow<ListenPlayback>(ListenPlayback.Idle)
     val state: StateFlow<ListenPlayback> = playback.asStateFlow()
     private val read = MutableStateFlow(0f)
@@ -47,8 +52,9 @@ class ListenController(private val speech: SpeechClient, private val scope: Coro
     val progress: StateFlow<Float> = read.asStateFlow()
 
     private var owner: String? = null
-    /** Null is the phone's own; another one reads after that made no sound. */
-    private var voice: String? = null
+    /** Reads in place of the person's [pick] after that one made no sound. */
+    private class StandIn(val pick: String?, val voice: String?)
+    private var standIn: StandIn? = null
     private var reading: SpeechClient.Reading? = null
     private var hearing: Job? = null
     private var silence: Job? = null
@@ -121,7 +127,10 @@ class ListenController(private val speech: SpeechClient, private val scope: Coro
             playback.value = ListenPlayback.Idle
             return
         }
-        AppLog.voice.notice("Listen: ${pieces.size} sentences, ${pieces.sumOf(String::length)} characters, ${if (voice == null) "own" else "spare"} voice")
+        val pick = picked()
+        val spare = standIn?.takeIf { it.pick == pick }
+        val voice = if (spare == null) pick else spare.voice
+        AppLog.voice.notice("Listen: ${pieces.size} sentences, ${pieces.sumOf(String::length)} characters, ${if (spare != null) "spare" else if (pick == null) "own" else "picked"} voice")
         playback.value = ListenPlayback.Loading(replyID)
         val began = TimeSource.Monotonic.markNow()
         read.value = 0f
@@ -171,7 +180,9 @@ class ListenController(private val speech: SpeechClient, private val scope: Coro
         AppLog.voice.error("Listen failed: $note, ${if (hasSounded) "midway" else "before any sound"}")
         playback.value = ListenPlayback.Failed(replyID, note)
         end()
-        if (note == ListenNote.NoSound) scope.launch { voice = speech.another(voice) }
+        if (note != ListenNote.NoSound) return
+        val pick = picked()
+        if (standIn?.pick == pick && standIn != null) standIn = null else scope.launch { standIn = StandIn(pick, speech.another(pick)) }
     }
 
     companion object {
@@ -193,9 +204,12 @@ class ListenClient(
     companion object Key : DependencyKey<ListenClient> {
         override val liveValue: ListenClient by lazy {
             val main = Dispatchers.Main.immediate
-            val controller = ListenController(dependency(SpeechClient), CoroutineScope(SupervisorJob() + main)) {
-                shared(VoiceSharedKeys.listenSpeed).value
-            }
+            val controller = ListenController(
+                dependency(SpeechClient),
+                CoroutineScope(SupervisorJob() + main),
+                picked = { shared(VoiceSharedKeys.listenVoice).value },
+                speed = { shared(VoiceSharedKeys.listenSpeed).value },
+            )
             ListenClient(
                 state = controller.state,
                 toggle = { owner, replyID, texts -> withContext(main) { controller.toggle(owner, replyID, texts) } },

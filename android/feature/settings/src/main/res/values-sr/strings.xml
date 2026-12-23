@@ -235,6 +235,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Глас</string>
     <string name="settings_voice_call_setup_header">Подешавање позива</string>
+    <string name="settings_voice_read_aloud_header">Читање наглас</string>
+    <string name="settings_voice_read_aloud_automatic">Аутоматски</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Глас који Android користи за ваш језик</string>
+    <string name="settings_voice_read_aloud_numbered">Глас %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Преузмите још гласова у Android подешавањима за претварање текста у говор.</string>
+    <string name="settings_voice_read_aloud_sample">Здраво, ја сам Rho. Овако читам ваше одговоре.</string>
+    <string name="settings_voice_read_aloud_failed">Овај глас није могао да се пусти.</string>
     <string name="settings_voice_calls_header">Позиви</string>
     <string name="settings_voice_raise_to_talk_hint">Укључи или искључи покретање позива преко слушалице када у сесији принесете телефон уху</string>
     <string name="settings_voice_enable">Омогући глас</string>

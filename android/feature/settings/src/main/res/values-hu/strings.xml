@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Hang</string>
     <string name="settings_voice_call_setup_header">Hívásbeállítások</string>
+    <string name="settings_voice_read_aloud_header">Felolvasás</string>
+    <string name="settings_voice_read_aloud_automatic">Automatikus</string>
+    <string name="settings_voice_read_aloud_automatic_detail">A hang, amelyet az Android a nyelvedhez használ</string>
+    <string name="settings_voice_read_aloud_numbered">%1$d. hang</string>
+    <string name="settings_voice_read_aloud_footer">További hangokat az Android szövegfelolvasó beállításaiban tölthetsz le.</string>
+    <string name="settings_voice_read_aloud_sample">Szia, Rho vagyok. Így olvasom fel a válaszaidat.</string>
+    <string name="settings_voice_read_aloud_failed">Ezt a hangot nem sikerült lejátszani.</string>
     <string name="settings_voice_calls_header">Hívások</string>
     <string name="settings_voice_raise_to_talk_hint">Hívásindítás be- és kikapcsolása a beszédhangszórón, ha egy munkamenetben a füléhez emeli a telefont</string>
     <string name="settings_voice_enable">Hang engedélyezése</string>

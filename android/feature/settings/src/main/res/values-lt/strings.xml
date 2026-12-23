@@ -239,6 +239,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Balsas</string>
     <string name="settings_voice_call_setup_header">Skambučių nustatymai</string>
+    <string name="settings_voice_read_aloud_header">Skaitymas balsu</string>
+    <string name="settings_voice_read_aloud_automatic">Automatinis</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Balsas, kurį „Android“ naudoja jūsų kalbai</string>
+    <string name="settings_voice_read_aloud_numbered">Balsas %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Daugiau balsų atsisiųskite „Android“ teksto į kalbą nustatymuose.</string>
+    <string name="settings_voice_read_aloud_sample">Sveiki, aš Rho. Štai kaip skaitau jūsų atsakymus.</string>
+    <string name="settings_voice_read_aloud_failed">Šio balso paleisti nepavyko.</string>
     <string name="settings_voice_calls_header">Skambučiai</string>
     <string name="settings_voice_raise_to_talk_hint">Įjungti arba išjungti skambučio pradžią per ausinę, kai peržiūrėdami seansą pakeliate telefoną prie ausies</string>
     <string name="settings_voice_enable">Įgalinti balso funkciją</string>

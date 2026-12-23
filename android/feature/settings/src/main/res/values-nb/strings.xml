@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Tale</string>
     <string name="settings_voice_call_setup_header">Samtaleoppsett</string>
+    <string name="settings_voice_read_aloud_header">Les høyt</string>
+    <string name="settings_voice_read_aloud_automatic">Automatisk</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Stemmen Android bruker for språket ditt</string>
+    <string name="settings_voice_read_aloud_numbered">Stemme %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Last ned flere stemmer i Androids innstillinger for tekst til tale.</string>
+    <string name="settings_voice_read_aloud_sample">Hei, jeg er Rho. Slik leser jeg svarene dine.</string>
+    <string name="settings_voice_read_aloud_failed">Kunne ikke spille av denne stemmen.</string>
     <string name="settings_voice_calls_header">Samtaler</string>
     <string name="settings_voice_raise_to_talk_hint">Slå av eller på samtalestart via ørehøyttaleren når du løfter telefonen til øret i en sesjon</string>
     <string name="settings_voice_enable">Aktiver tale</string>

@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Səs</string>
     <string name="settings_voice_call_setup_header">Zəng tənzimləmələri</string>
+    <string name="settings_voice_read_aloud_header">Səsli oxu</string>
+    <string name="settings_voice_read_aloud_automatic">Avtomatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android-in diliniz üçün istifadə etdiyi səs</string>
+    <string name="settings_voice_read_aloud_numbered">Səs %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Daha çox səsi Android-in mətnin səsləndirilməsi ayarlarından endirin.</string>
+    <string name="settings_voice_read_aloud_sample">Salam, mən Rho. Cavablarınızı belə oxuyuram.</string>
+    <string name="settings_voice_read_aloud_failed">Bu səsi oxutmaq mümkün olmadı.</string>
     <string name="settings_voice_calls_header">Zənglər</string>
     <string name="settings_voice_raise_to_talk_hint">Sessiyada telefonu qulağınıza qaldıranda qulaq dinamiki ilə zəng başlatmağı açın və ya bağlayın</string>
     <string name="settings_voice_enable">Səsi aktivləşdir</string>

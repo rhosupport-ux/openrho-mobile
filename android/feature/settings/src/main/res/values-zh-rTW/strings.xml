@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">語音</string>
     <string name="settings_voice_call_setup_header">通話設定</string>
+    <string name="settings_voice_read_aloud_header">朗讀</string>
+    <string name="settings_voice_read_aloud_automatic">自動</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android 為您的語言使用的聲音</string>
+    <string name="settings_voice_read_aloud_numbered">聲音 %1$d</string>
+    <string name="settings_voice_read_aloud_footer">可在 Android 的文字轉語音設定中下載更多聲音。</string>
+    <string name="settings_voice_read_aloud_sample">你好，我是 Rho。我就是這樣朗讀回答的。</string>
+    <string name="settings_voice_read_aloud_failed">無法播放這個聲音。</string>
     <string name="settings_voice_calls_header">通話</string>
     <string name="settings_voice_raise_to_talk_hint">開啟或關閉在工作階段中將手機舉到耳邊時，透過聽筒開始通話的功能</string>
     <string name="settings_voice_enable">啓用語音</string>

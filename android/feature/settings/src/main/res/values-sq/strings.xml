@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Zëri</string>
     <string name="settings_voice_call_setup_header">Konfigurimi i thirrjeve</string>
+    <string name="settings_voice_read_aloud_header">Leximi me zë</string>
+    <string name="settings_voice_read_aloud_automatic">Automatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Zëri që përdor Android për gjuhën tënde</string>
+    <string name="settings_voice_read_aloud_numbered">Zëri %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Shkarko më shumë zëra te cilësimet e Android për kthimin e tekstit në të folur.</string>
+    <string name="settings_voice_read_aloud_sample">Përshëndetje, unë jam Rho. Kështu i lexoj përgjigjet e tua.</string>
+    <string name="settings_voice_read_aloud_failed">Ky zë nuk mund të luhej.</string>
     <string name="settings_voice_calls_header">Thirrjet</string>
     <string name="settings_voice_raise_to_talk_hint">Aktivizo ose çaktivizo nisjen e një thirrjeje përmes dëgjueses kur e ngre telefonin te veshi brenda një sesioni</string>
     <string name="settings_voice_enable">Aktivizo zërin</string>

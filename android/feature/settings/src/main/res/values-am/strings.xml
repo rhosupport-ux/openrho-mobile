@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">ድምፅ</string>
     <string name="settings_voice_call_setup_header">የጥሪ ማዋቀር</string>
+    <string name="settings_voice_read_aloud_header">ጮክ ብሎ ማንበብ</string>
+    <string name="settings_voice_read_aloud_automatic">ራስ-ሰር</string>
+    <string name="settings_voice_read_aloud_automatic_detail">አንድሮይድ ለቋንቋዎ የሚጠቀመው ድምፅ</string>
+    <string name="settings_voice_read_aloud_numbered">ድምፅ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">ተጨማሪ ድምፆችን በአንድሮይድ የጽሑፍ-ወደ-ንግግር ቅንብሮች ውስጥ ያውርዱ።</string>
+    <string name="settings_voice_read_aloud_sample">ሰላም፣ እኔ Rho ነኝ። መልሶችዎን የማነበው እንዲህ ነው።</string>
+    <string name="settings_voice_read_aloud_failed">ይህን ድምፅ ማጫወት አልተቻለም።</string>
     <string name="settings_voice_calls_header">ጥሪዎች</string>
     <string name="settings_voice_raise_to_talk_hint">በክፍለ ጊዜ ውስጥ ስልክዎን ወደ ጆሮዎ ሲያነሱ በጆሮ ማዳመጫው ጥሪ መጀመርን ያብሩ ወይም ያጥፉ</string>
     <string name="settings_voice_enable">ድምፅ አንቃ</string>

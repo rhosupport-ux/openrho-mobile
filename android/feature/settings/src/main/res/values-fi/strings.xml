@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ääni</string>
     <string name="settings_voice_call_setup_header">Puheluasetukset</string>
+    <string name="settings_voice_read_aloud_header">Ääneen lukeminen</string>
+    <string name="settings_voice_read_aloud_automatic">Automaattinen</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Ääni, jota Android käyttää kielellesi</string>
+    <string name="settings_voice_read_aloud_numbered">Ääni %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Lataa lisää ääniä Androidin tekstistä puheeksi ‑asetuksista.</string>
+    <string name="settings_voice_read_aloud_sample">Hei, olen Rho. Näin luen vastauksesi.</string>
+    <string name="settings_voice_read_aloud_failed">Ääntä ei voitu toistaa.</string>
     <string name="settings_voice_calls_header">Puhelut</string>
     <string name="settings_voice_raise_to_talk_hint">Aloita puhelu kuulokkeen kautta nostamalla puhelin korvalle istunnossa. Ota toiminto käyttöön tai poista se käytöstä.</string>
     <string name="settings_voice_enable">Ota ääni käyttöön</string>

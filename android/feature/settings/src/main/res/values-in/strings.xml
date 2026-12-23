@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Suara</string>
     <string name="settings_voice_call_setup_header">Pengaturan panggilan</string>
+    <string name="settings_voice_read_aloud_header">Baca Nyaring</string>
+    <string name="settings_voice_read_aloud_automatic">Otomatis</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Suara yang dipakai Android untuk bahasa Anda</string>
+    <string name="settings_voice_read_aloud_numbered">Suara %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Unduh suara lain di setelan text-to-speech Android.</string>
+    <string name="settings_voice_read_aloud_sample">Hai, saya Rho. Beginilah cara saya membacakan jawaban Anda.</string>
+    <string name="settings_voice_read_aloud_failed">Suara ini tidak dapat diputar.</string>
     <string name="settings_voice_calls_header">Panggilan</string>
     <string name="settings_voice_raise_to_talk_hint">Atur apakah panggilan dimulai melalui speaker telinga saat Anda mendekatkan ponsel ke telinga dalam sesi</string>
     <string name="settings_voice_enable">Memungkinkan suara</string>

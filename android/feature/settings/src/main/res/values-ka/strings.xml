@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">ხმა</string>
     <string name="settings_voice_call_setup_header">ზარის გამართვა</string>
+    <string name="settings_voice_read_aloud_header">ხმამაღლა კითხვა</string>
+    <string name="settings_voice_read_aloud_automatic">ავტომატური</string>
+    <string name="settings_voice_read_aloud_automatic_detail">ხმა, რომელსაც Android თქვენი ენისთვის იყენებს</string>
+    <string name="settings_voice_read_aloud_numbered">ხმა %1$d</string>
+    <string name="settings_voice_read_aloud_footer">სხვა ხმები ჩამოტვირთეთ Android-ის ტექსტის გახმოვანების პარამეტრებში.</string>
+    <string name="settings_voice_read_aloud_sample">გამარჯობა, მე Rho ვარ. ასე ვკითხულობ თქვენს პასუხებს.</string>
+    <string name="settings_voice_read_aloud_failed">ამ ხმის დაკვრა ვერ მოხერხდა.</string>
     <string name="settings_voice_calls_header">ზარები</string>
     <string name="settings_voice_raise_to_talk_hint">ჩართეთ ან გამორთეთ სესიის დროს ტელეფონის ყურთან მიტანით ზარის დაწყება ყურის დინამიკით</string>
     <string name="settings_voice_enable">ხმის ჩართვა</string>

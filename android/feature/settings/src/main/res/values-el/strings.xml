@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Φωνή</string>
     <string name="settings_voice_call_setup_header">Ρύθμιση κλήσεων</string>
+    <string name="settings_voice_read_aloud_header">Ανάγνωση</string>
+    <string name="settings_voice_read_aloud_automatic">Αυτόματα</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Η φωνή που χρησιμοποιεί το Android για τη γλώσσα σας</string>
+    <string name="settings_voice_read_aloud_numbered">Φωνή %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Κατεβάστε περισσότερες φωνές από τις ρυθμίσεις μετατροπής κειμένου σε ομιλία του Android.</string>
+    <string name="settings_voice_read_aloud_sample">Γεια, είμαι ο Rho. Έτσι διαβάζω τις απαντήσεις σας.</string>
+    <string name="settings_voice_read_aloud_failed">Δεν ήταν δυνατή η αναπαραγωγή αυτής της φωνής.</string>
     <string name="settings_voice_calls_header">Κλήσεις</string>
     <string name="settings_voice_raise_to_talk_hint">Ενεργοποίηση ή απενεργοποίηση έναρξης κλήσης μέσω του ακουστικού όταν σηκώνετε το κινητό στο αυτί μέσα σε μια συνεδρία</string>
     <string name="settings_voice_enable">Ενεργοποίηση φωνής</string>

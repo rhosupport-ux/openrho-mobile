@@ -39,6 +39,8 @@ class SpeechClient(
     val read: (pieces: List<String>, voice: String?, speed: Float) -> Reading,
     /** A voice to try when that one made no sound; null for the phone's own. */
     val another: suspend (voice: String?) -> String? = { null },
+    /** What this phone has for the person's language besides its own pick, the best first. */
+    val voices: suspend () -> List<ListenVoice> = { emptyList() },
     /** The volume is all the way down. */
     val isSilenced: () -> Boolean = { false },
 ) {
@@ -72,22 +74,27 @@ class SpeechClient(
             val context = dependency(AppContext)
             SpeechClient(
                 read = { pieces, voice, speed -> SystemReading(context, pieces, voice, speed).start() },
-                another = { if (it == null) spareVoice(context) else null },
+                another = { if (it == null) installed(context).firstOrNull()?.id else null },
+                voices = { installed(context) },
                 isSilenced = { context.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_MUSIC) == 0 },
             )
         }
 
         override val testValue: SpeechClient = SpeechClient(read = { _, _, _ -> Reading(emptyFlow(), {}, {}) })
 
-        /** The best other voice of the person's language that is on the phone. */
-        private suspend fun spareVoice(context: Context): String? = suspendCancellableCoroutine { done ->
+        /** On the phone only: a voice that needs the network would send the reply away. */
+        private suspend fun installed(context: Context): List<ListenVoice> = suspendCancellableCoroutine { done ->
             var speech: TextToSpeech? = null
             speech = TextToSpeech(context) { status ->
                 Handler(Looper.getMainLooper()).post {
                     val voices = if (status == TextToSpeech.SUCCESS) runCatching { speech?.voices }.getOrNull().orEmpty() else emptySet()
                     val own = runCatching { speech?.defaultVoice }.getOrNull()
                     speech?.shutdown()
-                    if (done.isActive) done.resume(voices.filter { it != own && it.speaksHere }.maxByOrNull(Voice::getQuality)?.name)
+                    val here = Locale.getDefault().country
+                    val order = compareByDescending<Voice> { it.locale.country == here }.thenByDescending(Voice::getQuality).thenBy(Voice::getName)
+                    if (done.isActive) {
+                        done.resume(voices.filter { it != own && it.speaksHere }.sortedWith(order).map { ListenVoice(it.name, it.locale.displayCountry) })
+                    }
                 }
             }
         }
@@ -97,6 +104,9 @@ class SpeechClient(
                 locale.language == Locale.getDefault().language
     }
 }
+
+/** A voice on this phone that Listen can read with. Android gives them no name to show, only where the accent is from. */
+data class ListenVoice(val id: String, val region: String)
 
 /**
  * One reply on Android's speech engine. Its own connection, so one that stopped answering takes nothing

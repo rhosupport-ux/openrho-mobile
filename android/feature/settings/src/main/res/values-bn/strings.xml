@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">ভয়েস</string>
     <string name="settings_voice_call_setup_header">কল সেটআপ</string>
+    <string name="settings_voice_read_aloud_header">জোরে পড়া</string>
+    <string name="settings_voice_read_aloud_automatic">স্বয়ংক্রিয়</string>
+    <string name="settings_voice_read_aloud_automatic_detail">আপনার ভাষার জন্য Android যে কণ্ঠ ব্যবহার করে</string>
+    <string name="settings_voice_read_aloud_numbered">কণ্ঠ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android-এর টেক্সট-টু-স্পিচ সেটিংসে আরও কণ্ঠ ডাউনলোড করুন।</string>
+    <string name="settings_voice_read_aloud_sample">হাই, আমি Rho। আমি এভাবেই আপনার উত্তর পড়ি।</string>
+    <string name="settings_voice_read_aloud_failed">এই কণ্ঠ চালানো যায়নি।</string>
     <string name="settings_voice_calls_header">কল</string>
     <string name="settings_voice_raise_to_talk_hint">সেশনে থাকাকালীন ফোন কানে তুললে ইয়ারপিসে কল শুরু করা চালু বা বন্ধ করুন</string>
     <string name="settings_voice_enable">ভয়েস সক্রিয় করুন</string>

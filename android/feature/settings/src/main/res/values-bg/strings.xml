@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Глас</string>
     <string name="settings_voice_call_setup_header">Настройка на обажданията</string>
+    <string name="settings_voice_read_aloud_header">Четене на глас</string>
+    <string name="settings_voice_read_aloud_automatic">Автоматично</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Гласът, който Android използва за вашия език</string>
+    <string name="settings_voice_read_aloud_numbered">Глас %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Изтеглете още гласове от настройките на Android за синтез на реч.</string>
+    <string name="settings_voice_read_aloud_sample">Здравейте, аз съм Rho. Така чета отговорите ви.</string>
+    <string name="settings_voice_read_aloud_failed">Този глас не можа да се пусне.</string>
     <string name="settings_voice_calls_header">Обаждания</string>
     <string name="settings_voice_raise_to_talk_hint">Включване или изключване на обаждания през слушалката при вдигане на телефона до ухото в отворена сесия</string>
     <string name="settings_voice_enable">Активиране на гласа</string>

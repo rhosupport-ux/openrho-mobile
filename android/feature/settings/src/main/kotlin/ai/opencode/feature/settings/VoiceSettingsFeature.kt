@@ -12,6 +12,8 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.voice.CallVoice
+import ai.opencode.feature.voice.ListenClient
+import ai.opencode.feature.voice.ListenVoice
 import ai.opencode.feature.voice.RealtimePreflightClient
 import ai.opencode.feature.voice.RealtimePreflightError
 import ai.opencode.feature.voice.RhoVoiceCatalog
@@ -25,6 +27,7 @@ import ai.opencode.feature.voice.ServerVoiceClient
 import ai.opencode.feature.voice.ServerVoiceModelsAnswer
 import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.voice.ServerVoiceSupport
+import ai.opencode.feature.voice.SpeechClient
 import ai.opencode.feature.voice.VoiceCallSoundPack
 import ai.opencode.feature.voice.VoiceDelegatorChoice
 import ai.opencode.feature.voice.VoiceEngine
@@ -61,6 +64,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         val keyVerificationError: String? = null,
         val previewingVoice: CallVoice? = null,
         val previewError: String? = null,
+        val listenVoices: List<ListenVoice> = emptyList(),
     ) {
         val serverVoiceSupportByServer: Map<String, ServerVoiceSupport> get() = shared(VoiceSharedKeys.serverVoiceSupportByServer).value
         val savedServer: OpenCodeServer? get() = shared(ServerSharedKeys.savedServer).value
@@ -181,6 +185,11 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         data class VoicePreviewFailed(val voice: CallVoice) : Action
         data object VoicePickerDisappeared : Action
         data class RaiseToTalkChanged(val on: Boolean) : Action
+        data object ListenPickerAppeared : Action
+        data class ListenVoicesLoaded(val voices: List<ListenVoice>) : Action
+        /** Picks the voice Listen reads with, and plays it. */
+        data class ListenVoiceTapped(val id: String?, val sample: String) : Action
+        data object ListenPickerDisappeared : Action
         data class CallSoundPackSelected(val pack: VoiceCallSoundPack) : Action
         data object ProviderPageAppeared : Action
         data class VoiceModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
@@ -202,9 +211,16 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         data object DelegatorSessions : CancelID
     }
 
+    companion object {
+        /** Listen's owner and reply while the Read Aloud page plays a voice. */
+        internal const val LISTEN_SAMPLE = "listen-voice-sample"
+    }
+
     private val clock by Dependency(Clock)
     private val realtimePreflight by Dependency(RealtimePreflightClient)
     private val voicePreview by Dependency(VoicePreviewClient)
+    private val speech by Dependency(SpeechClient)
+    private val listen by Dependency(ListenClient)
     internal val serverVoice by Dependency(ServerVoiceClient)
     internal val rhoVoiceCatalog by Dependency(RhoVoiceCatalogClient)
     private val openCodeClient by Dependency(OpenCodeClient)
@@ -301,6 +317,24 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         is Action.RaiseToTalkChanged -> {
             if (state.raiseToTalk != action.on) shared(SharedKeys.raiseToTalk).set(action.on)
             Reduced(state)
+        }
+        Action.ListenPickerAppeared -> {
+            val speech = speech
+            Reduced(state, Effect.run { send -> send(Action.ListenVoicesLoaded(speech.voices())) })
+        }
+        is Action.ListenVoicesLoaded -> Reduced(state.copy(listenVoices = action.voices))
+        is Action.ListenVoiceTapped -> {
+            val picked = shared(VoiceSharedKeys.listenVoice)
+            if (picked.value != action.id) picked.set(action.id)
+            val listen = listen
+            Reduced(state, Effect.run {
+                listen.stop(LISTEN_SAMPLE)
+                listen.toggle(LISTEN_SAMPLE, LISTEN_SAMPLE, listOf(action.sample))
+            })
+        }
+        Action.ListenPickerDisappeared -> {
+            val listen = listen
+            Reduced(state, Effect.run { listen.stop(LISTEN_SAMPLE) })
         }
         is Action.CallSoundPackSelected -> {
             if (state.callSoundPack != action.pack) shared(VoiceSharedKeys.callSoundPack).set(action.pack)

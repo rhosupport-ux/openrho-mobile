@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Rødd</string>
     <string name="settings_voice_call_setup_header">Samrøðuuppseting</string>
+    <string name="settings_voice_read_aloud_header">Les upp</string>
+    <string name="settings_voice_read_aloud_automatic">Sjálvvirkandi</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Røddin, sum Android brúkar til títt mál</string>
+    <string name="settings_voice_read_aloud_numbered">Rødd %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Heinta fleiri røddir í talustillingunum hjá Android.</string>
+    <string name="settings_voice_read_aloud_sample">Hey, eg eri Rho. Soleiðis lesi eg svarini hjá tær.</string>
+    <string name="settings_voice_read_aloud_failed">Hendan røddin kundi ikki spælast.</string>
     <string name="settings_voice_calls_header">Samrøður</string>
     <string name="settings_voice_raise_to_talk_hint">Vel, um ein samrøða skal byrja gjøgnum hoyrilurtin, tá ið tú lyftir telefonina upp at oyranum í einari setu</string>
     <string name="settings_voice_enable">Virkja rødd</string>

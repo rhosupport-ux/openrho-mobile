@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Röst</string>
     <string name="settings_voice_call_setup_header">Samtalsinställningar</string>
+    <string name="settings_voice_read_aloud_header">Läs upp</string>
+    <string name="settings_voice_read_aloud_automatic">Automatisk</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Rösten som Android använder för ditt språk</string>
+    <string name="settings_voice_read_aloud_numbered">Röst %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Hämta fler röster i Androids inställningar för text till tal.</string>
+    <string name="settings_voice_read_aloud_sample">Hej, jag heter Rho. Så här läser jag dina svar.</string>
+    <string name="settings_voice_read_aloud_failed">Det gick inte att spela upp rösten.</string>
     <string name="settings_voice_calls_header">Samtal</string>
     <string name="settings_voice_raise_to_talk_hint">Slå på eller av att starta ett samtal via telefonens hörlur när du för telefonen till örat i en session</string>
     <string name="settings_voice_enable">Aktivera röst</string>

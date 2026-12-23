@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">音声</string>
     <string name="settings_voice_call_setup_header">通話設定</string>
+    <string name="settings_voice_read_aloud_header">読み上げ</string>
+    <string name="settings_voice_read_aloud_automatic">自動</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android がお使いの言語に使う音声</string>
+    <string name="settings_voice_read_aloud_numbered">音声 %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android のテキスト読み上げの設定で、ほかの音声をダウンロードできます。</string>
+    <string name="settings_voice_read_aloud_sample">こんにちは、Rho です。回答はこのように読み上げます。</string>
+    <string name="settings_voice_read_aloud_failed">この音声を再生できませんでした。</string>
     <string name="settings_voice_calls_header">通話</string>
     <string name="settings_voice_raise_to_talk_hint">セッション画面でスマホを耳に近づけたとき、受話口での通話を開始するかを切り替えます</string>
     <string name="settings_voice_enable">音声を有効にする</string>

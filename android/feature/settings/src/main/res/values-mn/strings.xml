@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Дуу хоолой</string>
     <string name="settings_voice_call_setup_header">Дуудлагын тохиргоо</string>
+    <string name="settings_voice_read_aloud_header">Чанга унших</string>
+    <string name="settings_voice_read_aloud_automatic">Автомат</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android таны хэлэнд ашигладаг хоолой</string>
+    <string name="settings_voice_read_aloud_numbered">Хоолой %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android-ийн текстийг яриа болгох тохиргооноос өөр хоолой татаж аваарай.</string>
+    <string name="settings_voice_read_aloud_sample">Сайн уу, намайг Rho гэдэг. Би таны хариултыг ингэж уншдаг.</string>
+    <string name="settings_voice_read_aloud_failed">Энэ хоолойг тоглуулж чадсангүй.</string>
     <string name="settings_voice_calls_header">Дуудлага</string>
     <string name="settings_voice_raise_to_talk_hint">Сесс нээлттэй үед утсаа чихэндээ ойртуулахад чихний чанга яригчаар дуудлага эхлүүлэхийг асаах, унтраах</string>
     <string name="settings_voice_enable">Дуу хоолойг идэвхжүүлэх</string>

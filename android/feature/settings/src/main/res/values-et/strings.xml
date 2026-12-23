@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Hääl</string>
     <string name="settings_voice_call_setup_header">Kõne seadistus</string>
+    <string name="settings_voice_read_aloud_header">Ettelugemine</string>
+    <string name="settings_voice_read_aloud_automatic">Automaatne</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Hääl, mida Android sinu keele jaoks kasutab</string>
+    <string name="settings_voice_read_aloud_numbered">Hääl %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Laadi rohkem hääli alla Androidi kõnesünteesi seadetest.</string>
+    <string name="settings_voice_read_aloud_sample">Tere, mina olen Rho. Nii loen ma sinu vastuseid.</string>
+    <string name="settings_voice_read_aloud_failed">Seda häält ei saanud esitada.</string>
     <string name="settings_voice_calls_header">Kõned</string>
     <string name="settings_voice_raise_to_talk_hint">Lülita sisse või välja kõne alustamine kuulari kaudu, kui tõstad seansis telefoni kõrva äärde</string>
     <string name="settings_voice_enable">Luba hääl</string>

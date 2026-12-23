@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">वॉइस</string>
     <string name="settings_voice_call_setup_header">कॉल सेटअप</string>
+    <string name="settings_voice_read_aloud_header">ज़ोर से पढ़ना</string>
+    <string name="settings_voice_read_aloud_automatic">अपने आप</string>
+    <string name="settings_voice_read_aloud_automatic_detail">वह आवाज़ जो Android आपकी भाषा के लिए इस्तेमाल करता है</string>
+    <string name="settings_voice_read_aloud_numbered">आवाज़ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android की टेक्स्ट-टू-स्पीच सेटिंग में और आवाज़ें डाउनलोड करें।</string>
+    <string name="settings_voice_read_aloud_sample">नमस्ते, मैं Rho हूँ। मैं आपके जवाब ऐसे पढ़ता हूँ।</string>
+    <string name="settings_voice_read_aloud_failed">यह आवाज़ नहीं चलाई जा सकी।</string>
     <string name="settings_voice_calls_header">कॉल</string>
     <string name="settings_voice_raise_to_talk_hint">सेशन में फ़ोन कान के पास लाने पर ईयरपीस से कॉल शुरू करना चालू या बंद करें</string>
     <string name="settings_voice_enable">वॉइस सक्षम करें</string>

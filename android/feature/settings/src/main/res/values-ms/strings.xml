@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Suara</string>
     <string name="settings_voice_call_setup_header">Persediaan panggilan</string>
+    <string name="settings_voice_read_aloud_header">Baca Kuat</string>
+    <string name="settings_voice_read_aloud_automatic">Automatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Suara yang digunakan Android untuk bahasa anda</string>
+    <string name="settings_voice_read_aloud_numbered">Suara %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Muat turun lebih banyak suara dalam tetapan teks kepada pertuturan Android.</string>
+    <string name="settings_voice_read_aloud_sample">Hai, saya Rho. Beginilah saya membaca jawapan anda.</string>
+    <string name="settings_voice_read_aloud_failed">Suara ini tidak dapat dimainkan.</string>
     <string name="settings_voice_calls_header">Panggilan</string>
     <string name="settings_voice_raise_to_talk_hint">Togol untuk memulakan panggilan melalui pembesar suara telinga apabila anda mengangkat telefon ke telinga semasa dalam sesi</string>
     <string name="settings_voice_enable">Dayakan suara</string>

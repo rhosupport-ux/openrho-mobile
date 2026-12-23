@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Raddsamtöl</string>
     <string name="settings_voice_call_setup_header">Uppsetning símtala</string>
+    <string name="settings_voice_read_aloud_header">Upplestur</string>
+    <string name="settings_voice_read_aloud_automatic">Sjálfvirkt</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Röddin sem Android notar fyrir tungumálið þitt</string>
+    <string name="settings_voice_read_aloud_numbered">Rödd %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Sæktu fleiri raddir í talgervilsstillingum Android.</string>
+    <string name="settings_voice_read_aloud_sample">Hæ, ég er Rho. Svona les ég svörin þín.</string>
+    <string name="settings_voice_read_aloud_failed">Ekki tókst að spila þessa rödd.</string>
     <string name="settings_voice_calls_header">Símtöl</string>
     <string name="settings_voice_raise_to_talk_hint">Veldu hvort símtal hefjist í hlustinni þegar þú lyftir símanum að eyranu í setu</string>
     <string name="settings_voice_enable">Virkja raddsamtöl</string>

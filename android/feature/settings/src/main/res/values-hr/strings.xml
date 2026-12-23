@@ -235,6 +235,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Glas</string>
     <string name="settings_voice_call_setup_header">Postavke poziva</string>
+    <string name="settings_voice_read_aloud_header">Čitanje naglas</string>
+    <string name="settings_voice_read_aloud_automatic">Automatski</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Glas koji Android koristi za vaš jezik</string>
+    <string name="settings_voice_read_aloud_numbered">Glas %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Preuzmite još glasova u Androidovim postavkama pretvaranja teksta u govor.</string>
+    <string name="settings_voice_read_aloud_sample">Bok, ja sam Rho. Ovako čitam vaše odgovore.</string>
+    <string name="settings_voice_read_aloud_failed">Ovaj glas nije bilo moguće reproducirati.</string>
     <string name="settings_voice_calls_header">Pozivi</string>
     <string name="settings_voice_raise_to_talk_hint">Uključi ili isključi pokretanje poziva putem slušalice kad tijekom sesije prislonite telefon na uho</string>
     <string name="settings_voice_enable">Omogući glas</string>

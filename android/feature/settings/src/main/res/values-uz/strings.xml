@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ovoz</string>
     <string name="settings_voice_call_setup_header">Qo‘ng‘iroqni sozlash</string>
+    <string name="settings_voice_read_aloud_header">Ovoz chiqarib o‘qish</string>
+    <string name="settings_voice_read_aloud_automatic">Avtomatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android tilingiz uchun ishlatadigan ovoz</string>
+    <string name="settings_voice_read_aloud_numbered">Ovoz %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Boshqa ovozlarni Android’ning matnni nutqqa aylantirish sozlamalaridan yuklab oling.</string>
+    <string name="settings_voice_read_aloud_sample">Salom, men Rho. Javoblaringizni shunday o‘qiyman.</string>
+    <string name="settings_voice_read_aloud_failed">Bu ovozni ijro etib bo‘lmadi.</string>
     <string name="settings_voice_calls_header">Qo‘ng‘iroqlar</string>
     <string name="settings_voice_raise_to_talk_hint">Sessiyada telefonni quloqqa tutganda quloq dinamigi orqali qo‘ng‘iroq boshlashni yoqish yoki o‘chirish</string>
     <string name="settings_voice_enable">Ovozni yoqish</string>

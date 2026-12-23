@@ -16,7 +16,11 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.feature.voice.CallVoice
+import ai.opencode.feature.voice.ListenClient
+import ai.opencode.feature.voice.ListenPlayback
+import ai.opencode.feature.voice.ListenVoice
 import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.feature.voice.VoiceCallLogList
@@ -148,6 +152,9 @@ fun VoiceSettingsView(store: SettingsStore) {
     val showsRaiseToTalk = remember { ai.opencode.core.dependencies.dependency(ai.opencode.feature.voice.RaiseToEarClient).isSupported() }
     val callSetupHeader = stringResource(R.string.settings_voice_call_setup_header)
     val callsHeader = stringResource(R.string.settings_voice_calls_header)
+    val readAloudHeader = stringResource(R.string.settings_voice_read_aloud_header)
+    val listenVoice by remember { shared(VoiceSharedKeys.listenVoice).flow }.collectAsState()
+    LaunchedEffect(voice) { voice.send(VoiceSettingsFeature.Action.ListenPickerAppeared) }
     val raiseToTalkHint = stringResource(R.string.settings_voice_raise_to_talk_hint)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_voice_title), store = store) {
@@ -255,6 +262,11 @@ fun VoiceSettingsView(store: SettingsStore) {
                     SettingsDivider()
                     VoiceDelegatorSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceDelegator)) }
                 }
+            }
+        }
+        settingsSection(key = "read-aloud", header = readAloudHeader) {
+            SettingsChoiceRow(stringResource(R.string.settings_voice_call_voice), value = listenVoiceName(listenVoice, state.listenVoices)) {
+                store.send(SettingsFeature.Action.PagePushed(SettingsPage.ListenVoicePicker))
             }
         }
         settingsSection(key = "options", header = callsHeader) {
@@ -484,6 +496,52 @@ private fun VoiceRow(
                         else -> OpenCodeTheme.colors.secondaryText.copy(alpha = 0.38f)
                     },
                 )
+            }
+        }
+    }
+}
+
+/** Android's voices have no names: each one is its place in the list. A voice that is gone reads as Automatic does. */
+@Composable
+private fun listenVoiceName(id: String?, voices: List<ListenVoice>): String {
+    val at = voices.indexOfFirst { it.id == id }
+    return if (at < 0) stringResource(R.string.settings_voice_read_aloud_automatic) else stringResource(R.string.settings_voice_read_aloud_numbered, at + 1)
+}
+
+/** Settings › Voice › Read Aloud: a tap picks the voice Listen reads with, and plays it. */
+@Composable
+fun ListenVoicePickerView(store: SettingsStore) {
+    val voice = rememberVoiceStore(store)
+    val voices by voice.observe { it.listenVoices }
+    val saved by remember { shared(VoiceSharedKeys.listenVoice).flow }.collectAsState()
+    val playback by remember { dependency(ListenClient).state }.collectAsState()
+    val sample = stringResource(R.string.settings_voice_read_aloud_sample)
+    val footer = stringResource(R.string.settings_voice_read_aloud_footer)
+    val couldNotPlay = stringResource(R.string.settings_voice_read_aloud_failed)
+    LaunchedEffect(voice) { voice.send(VoiceSettingsFeature.Action.ListenPickerAppeared) }
+    val selectedID = saved.takeIf { id -> voices.any { it.id == id } }
+    SettingsPageScaffold(title = stringResource(R.string.settings_voice_read_aloud_header), store = store) {
+        settingsSection(key = "listen-voices", footer = footerText(footer)) {
+            (listOf(null) + voices).forEachIndexed { index, option ->
+                if (index > 0) SettingsDivider()
+                val isSelected = option?.id == selectedID
+                val detail = option?.region ?: stringResource(R.string.settings_voice_read_aloud_automatic_detail)
+                val failed = isSelected && (playback as? ListenPlayback.Failed)?.replyID == VoiceSettingsFeature.LISTEN_SAMPLE
+                SettingsRowFrame(
+                    Modifier.semantics(mergeDescendants = true) { selected = isSelected },
+                    onClick = { voice.send(VoiceSettingsFeature.Action.ListenVoiceTapped(option?.id, sample)) },
+                    role = Role.RadioButton,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(listenVoiceName(option?.id, voices), style = SettingsText.title, color = OpenCodeTheme.colors.text)
+                        Text(if (failed) couldNotPlay else detail, style = SettingsText.summary, color = OpenCodeTheme.colors.secondaryText)
+                    }
+                    Box(Modifier.size(20.dp)) {
+                        MotionPresence(isOpen = isSelected) {
+                            OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 20.dp, tint = OpenCodeTheme.colors.selection)
+                        }
+                    }
+                }
             }
         }
     }

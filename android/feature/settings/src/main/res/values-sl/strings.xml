@@ -239,6 +239,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Glasovni pogovori</string>
     <string name="settings_voice_call_setup_header">Nastavitev klicev</string>
+    <string name="settings_voice_read_aloud_header">Branje naglas</string>
+    <string name="settings_voice_read_aloud_automatic">Samodejno</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Glas, ki ga Android uporablja za vaš jezik</string>
+    <string name="settings_voice_read_aloud_numbered">Glas %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Več glasov prenesite v nastavitvah Androida za pretvorbo besedila v govor.</string>
+    <string name="settings_voice_read_aloud_sample">Živjo, jaz sem Rho. Tako berem vaše odgovore.</string>
+    <string name="settings_voice_read_aloud_failed">Tega glasu ni bilo mogoče predvajati.</string>
     <string name="settings_voice_calls_header">Klici</string>
     <string name="settings_voice_raise_to_talk_hint">Vklopi ali izklopi začetek klica prek slušalke, ko med ogledom seje telefon približate ušesu</string>
     <string name="settings_voice_enable">Omogoči glasovne pogovore</string>

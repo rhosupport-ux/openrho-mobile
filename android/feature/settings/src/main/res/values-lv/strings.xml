@@ -235,6 +235,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Balss</string>
     <string name="settings_voice_call_setup_header">Zvanu iestatīšana</string>
+    <string name="settings_voice_read_aloud_header">Lasīšana balsī</string>
+    <string name="settings_voice_read_aloud_automatic">Automātiski</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Balss, ko Android izmanto jūsu valodai</string>
+    <string name="settings_voice_read_aloud_numbered">Balss %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Lejupielādējiet citas balsis Android teksta pārveides runā iestatījumos.</string>
+    <string name="settings_voice_read_aloud_sample">Sveiki, es esmu Rho. Šādi es lasu jūsu atbildes.</string>
+    <string name="settings_voice_read_aloud_failed">Šo balsi neizdevās atskaņot.</string>
     <string name="settings_voice_calls_header">Zvani</string>
     <string name="settings_voice_raise_to_talk_hint">Ieslēdz vai izslēdz zvana sākšanu tālruņa klausulē, kad atvērtā sesijā pieliec tālruni pie auss</string>
     <string name="settings_voice_enable">Iespējot balsi</string>

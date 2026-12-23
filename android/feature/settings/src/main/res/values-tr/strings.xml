@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ses</string>
     <string name="settings_voice_call_setup_header">Arama ayarları</string>
+    <string name="settings_voice_read_aloud_header">Sesli Okuma</string>
+    <string name="settings_voice_read_aloud_automatic">Otomatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android’in diliniz için kullandığı ses</string>
+    <string name="settings_voice_read_aloud_numbered">Ses %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android’in metin okuma ayarlarından daha fazla ses indirin.</string>
+    <string name="settings_voice_read_aloud_sample">Merhaba, ben Rho. Yanıtlarınızı böyle okuyorum.</string>
+    <string name="settings_voice_read_aloud_failed">Bu ses çalınamadı.</string>
     <string name="settings_voice_calls_header">Aramalar</string>
     <string name="settings_voice_raise_to_talk_hint">Bir oturumdayken telefonu kulağınıza götürdüğünüzde ahizeden arama başlatmayı açın veya kapatın</string>
     <string name="settings_voice_enable">Sesi etkinleştir</string>

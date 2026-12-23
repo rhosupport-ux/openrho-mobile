@@ -176,6 +176,22 @@ class ListenControllerTests {
 
     // endregion
 
+    @Test fun thePickedVoiceReadsAndASilentOneIsReplacedOnce() = runTest {
+        val voice = Voice()
+        var picked: String? = "mine"
+        val listen = ListenController(voice.client, backgroundScope, picked = { picked })
+        listen.tap("r1")
+        advanceTimeBy(10_001)
+        listen.tap("r1")
+        picked = null
+        listen.tap("r2")
+        picked = "mine"
+        listen.tap("r3")
+        advanceTimeBy(10_001)
+        listen.tap("r3")
+        assertEquals(listOf("mine", null, null, null, "mine"), voice.reads.map { it.voice })
+    }
+
     // region The play bar
 
     @Test fun theBarFollowsTheReadingAndReachesTheVoice() = listen { voice, listen ->
@@ -199,7 +215,7 @@ class ListenControllerTests {
     @Test fun aSpeedIsKeptForTheNextReply() = runTest {
         val voice = Voice()
         var speed = 1f
-        val listen = ListenController(voice.client, backgroundScope) { speed }
+        val listen = ListenController(voice.client, backgroundScope, speed = { speed })
         listen.tap("r1")
         speed = ListenPlace.faster(speed)
         listen.tap("r2")

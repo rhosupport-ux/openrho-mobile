@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ses</string>
     <string name="settings_voice_call_setup_header">Jaň sazlamalary</string>
+    <string name="settings_voice_read_aloud_header">Sesli okamak</string>
+    <string name="settings_voice_read_aloud_automatic">Awtomatiki</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android-iň diliňiz üçin ulanýan sesi</string>
+    <string name="settings_voice_read_aloud_numbered">Ses %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Has köp sesi Android-iň tekstden sese sazlamalaryndan ýükläň.</string>
+    <string name="settings_voice_read_aloud_sample">Salam, men Rho. Jogaplaryňyzy şeýle okaýaryn.</string>
+    <string name="settings_voice_read_aloud_failed">Bu sesi oýnadyp bolmady.</string>
     <string name="settings_voice_calls_header">Jaňlar</string>
     <string name="settings_voice_raise_to_talk_hint">Sessiýada telefony gulagyňyza tutanyňyzda gulak dinamigi arkaly jaň başlamagy açyň ýa-da öçüriň</string>
     <string name="settings_voice_enable">Sesi işlet</string>

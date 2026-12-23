@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">भ्वाइस</string>
     <string name="settings_voice_call_setup_header">कल सेटअप</string>
+    <string name="settings_voice_read_aloud_header">ठूलो स्वरमा पढ्ने</string>
+    <string name="settings_voice_read_aloud_automatic">स्वचालित</string>
+    <string name="settings_voice_read_aloud_automatic_detail">तपाईंको भाषाका लागि Android ले प्रयोग गर्ने आवाज</string>
+    <string name="settings_voice_read_aloud_numbered">आवाज %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android को टेक्स्ट-टु-स्पिच सेटिङमा थप आवाज डाउनलोड गर्नुहोस्।</string>
+    <string name="settings_voice_read_aloud_sample">नमस्ते, म Rho हुँ। म तपाईंका जवाफ यसरी पढ्छु।</string>
+    <string name="settings_voice_read_aloud_failed">यो आवाज बजाउन सकिएन।</string>
     <string name="settings_voice_calls_header">कलहरू</string>
     <string name="settings_voice_raise_to_talk_hint">सत्रमा हुँदा फोन कानमा लगेर इयरपिसबाट कल सुरु गर्ने सुविधा चालु वा बन्द गर्नुहोस्</string>
     <string name="settings_voice_enable">भ्वाइस सक्षम गर्नुहोस्</string>

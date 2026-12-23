@@ -235,6 +235,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Voce</string>
     <string name="settings_voice_call_setup_header">Configurarea apelurilor</string>
+    <string name="settings_voice_read_aloud_header">Citire cu voce tare</string>
+    <string name="settings_voice_read_aloud_automatic">Automată</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Vocea pe care Android o folosește pentru limba ta</string>
+    <string name="settings_voice_read_aloud_numbered">Vocea %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Descarcă mai multe voci din setările Android pentru transformarea textului în vorbire.</string>
+    <string name="settings_voice_read_aloud_sample">Bună, sunt Rho. Așa îți citesc răspunsurile.</string>
+    <string name="settings_voice_read_aloud_failed">Această voce nu a putut fi redată.</string>
     <string name="settings_voice_calls_header">Apeluri</string>
     <string name="settings_voice_raise_to_talk_hint">Activează sau dezactivează pornirea unui apel prin casca telefonului când îl ridici la ureche într-o sesiune</string>
     <string name="settings_voice_enable">Activați vocea</string>

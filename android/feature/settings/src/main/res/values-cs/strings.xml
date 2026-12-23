@@ -239,6 +239,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Hlas</string>
     <string name="settings_voice_call_setup_header">Nastavení hovorů</string>
+    <string name="settings_voice_read_aloud_header">Čtení nahlas</string>
+    <string name="settings_voice_read_aloud_automatic">Automaticky</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Hlas, který Android používá pro váš jazyk</string>
+    <string name="settings_voice_read_aloud_numbered">Hlas %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Další hlasy stáhnete v nastavení převodu textu na řeč v Androidu.</string>
+    <string name="settings_voice_read_aloud_sample">Ahoj, já jsem Rho. Takhle čtu vaše odpovědi.</string>
+    <string name="settings_voice_read_aloud_failed">Tento hlas se nepodařilo přehrát.</string>
     <string name="settings_voice_calls_header">Hovory</string>
     <string name="settings_voice_raise_to_talk_hint">Zapnout nebo vypnout zahájení hovoru přes sluchátko při přiložení telefonu k uchu v otevřené relaci</string>
     <string name="settings_voice_enable">Povolit hlasové hovory</string>

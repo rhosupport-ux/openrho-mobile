@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ձայն</string>
     <string name="settings_voice_call_setup_header">Զանգի կարգավորում</string>
+    <string name="settings_voice_read_aloud_header">Բարձրաձայն ընթերցում</string>
+    <string name="settings_voice_read_aloud_automatic">Ավտոմատ</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Ձայնը, որը Android-ն օգտագործում է ձեր լեզվի համար</string>
+    <string name="settings_voice_read_aloud_numbered">Ձայն %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Ներբեռնեք այլ ձայներ Android-ի տեքստի հնչեցման կարգավորումներից։</string>
+    <string name="settings_voice_read_aloud_sample">Ողջույն, ես Rho-ն եմ։ Այսպես եմ կարդում ձեր պատասխանները։</string>
+    <string name="settings_voice_read_aloud_failed">Չհաջողվեց նվագարկել այս ձայնը։</string>
     <string name="settings_voice_calls_header">Զանգեր</string>
     <string name="settings_voice_raise_to_talk_hint">Միացնել կամ անջատել զանգի մեկնարկը ականջի բարձրախոսով, երբ նիստում հեռախոսը մոտեցնում եք ականջին</string>
     <string name="settings_voice_enable">Միացնել ձայնը</string>

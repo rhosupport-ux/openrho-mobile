@@ -227,6 +227,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">སྐད།</string>
     <string name="settings_voice_call_setup_header">བོད་བརྡའི་གཞི་སྒྲིག</string>
+    <string name="settings_voice_read_aloud_header">སྐད་ཤུགས་སྦེ་ལྷག་ནི།</string>
+    <string name="settings_voice_read_aloud_automatic">རང་བཞིན།</string>
+    <string name="settings_voice_read_aloud_automatic_detail">ཨེན་ཌོའིཌ་གིས་ཁྱོད་ཀྱི་སྐད་ཡིག་གི་དོན་ལུ་ལག་ལེན་འཐབ་མི་སྐད།</string>
+    <string name="settings_voice_read_aloud_numbered">སྐད་ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">ཨེན་ཌོའིཌ་གི་ཚིག་ཡིག་ལས་སྐད་ཀྱི་སྒྲིག་སྟངས་ནང་ལས་སྐད་ཐེབས་ཕབ་ལེན་འབད།</string>
+    <string name="settings_voice_read_aloud_sample">ཀུ་ཟུ་བཟང་པོ། ང་ Rho ཨིན། ང་གིས་ཁྱོད་ཀྱི་ལན་འདི་བཟུམ་སྦེ་ལྷགཔ་ཨིན།</string>
+    <string name="settings_voice_read_aloud_failed">སྐད་འདི་གཏང་མ་ཚུགས།</string>
     <string name="settings_voice_calls_header">བོད་བརྡ་ཚུ།</string>
     <string name="settings_voice_raise_to_talk_hint">ལཱ་ཡུན་ནང་འགྲུལ་འཕྲིན་རྣམ་ཅོ་གུ་བཏེགསཔ་ད་ རྣ་ཉན་ལས་བོད་བརྡ་འགོ་བཙུགས་ནི་ཨོན་ཨོཕ་འབད།</string>
     <string name="settings_voice_enable">སྐད་ལྕོགས་ཅན་བཟོ།</string>

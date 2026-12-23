@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Овоз</string>
     <string name="settings_voice_call_setup_header">Танзими занг</string>
+    <string name="settings_voice_read_aloud_header">Хониши баланд</string>
+    <string name="settings_voice_read_aloud_automatic">Худкор</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Овозе, ки Android барои забони шумо истифода мебарад</string>
+    <string name="settings_voice_read_aloud_numbered">Овози %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Овозҳои бештарро дар танзимоти матн ба нутқи Android боргирӣ кунед.</string>
+    <string name="settings_voice_read_aloud_sample">Салом, ман Rho ҳастам. Ман ҷавобҳои шуморо ҳамин тавр мехонам.</string>
+    <string name="settings_voice_read_aloud_failed">Ин овозро пахш кардан нашуд.</string>
     <string name="settings_voice_calls_header">Зангҳо</string>
     <string name="settings_voice_raise_to_talk_hint">Оғози зангро аз гӯшак ҳангоми дар сессия ба гӯш бурдани телефон фаъол ё хомӯш кунед</string>
     <string name="settings_voice_enable">Овозро фаъол кунед</string>

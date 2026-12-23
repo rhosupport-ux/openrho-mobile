@@ -57,6 +57,8 @@ sealed interface SettingsPage {
     data object VoiceDelegator : SettingsPage
     /** Settings › Voice › Voice (`CallVoicePicker`). */
     data object CallVoicePicker : SettingsPage
+    /** Settings › Voice › Read Aloud: the voice Listen reads with. */
+    data object ListenVoicePicker : SettingsPage
     /** Settings › Voice › Call History (`VoiceCallLogList`, `:feature:voice`). */
     data object CallHistory : SettingsPage
     /** Settings › Voice › Call History › one call (`VoiceCallReplayView`, `:feature:voice`). */
@@ -382,6 +384,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         if (SettingsPage.Connections !in path) next = next.copy(connections = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
         var effect: Effect<Action> = Effect.none()
+        if (SettingsPage.ListenVoicePicker in state.path && SettingsPage.ListenVoicePicker !in path) {
+            effect = Effect.merge(effect, Effect.send(Action.Voice(VoiceSettingsFeature.Action.ListenPickerDisappeared)))
+        }
         if (SettingsPage.CallVoicePicker in state.path && SettingsPage.CallVoicePicker !in path) {
             effect = Effect.send(Action.Voice(VoiceSettingsFeature.Action.VoicePickerDisappeared))
         }

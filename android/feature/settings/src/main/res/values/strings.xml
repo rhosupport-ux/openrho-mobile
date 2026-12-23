@@ -268,6 +268,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Voice</string>
     <string name="settings_voice_call_setup_header">Call Setup</string>
+    <string name="settings_voice_read_aloud_header">Read Aloud</string>
+    <string name="settings_voice_read_aloud_automatic">Automatic</string>
+    <string name="settings_voice_read_aloud_automatic_detail">The voice Android uses for your language</string>
+    <string name="settings_voice_read_aloud_numbered">Voice %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Download more voices in Android’s text-to-speech settings.</string>
+    <string name="settings_voice_read_aloud_sample">Hi, I’m Rho. This is how I read your answers.</string>
+    <string name="settings_voice_read_aloud_failed">Couldn’t play this voice.</string>
     <string name="settings_voice_calls_header">Calls</string>
     <string name="settings_voice_raise_to_talk_hint">Toggle starting a call through the earpiece when you raise your phone to your ear on a session</string>
     <string name="settings_voice_enable">Enable Voice</string>

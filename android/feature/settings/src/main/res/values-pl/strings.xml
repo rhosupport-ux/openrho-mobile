@@ -239,6 +239,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Głos</string>
     <string name="settings_voice_call_setup_header">Konfiguracja rozmów</string>
+    <string name="settings_voice_read_aloud_header">Czytanie na głos</string>
+    <string name="settings_voice_read_aloud_automatic">Automatyczny</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Głos, którego Android używa dla Twojego języka</string>
+    <string name="settings_voice_read_aloud_numbered">Głos %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Więcej głosów pobierzesz w ustawieniach syntezy mowy Androida.</string>
+    <string name="settings_voice_read_aloud_sample">Cześć, jestem Rho. Tak czytam Twoje odpowiedzi.</string>
+    <string name="settings_voice_read_aloud_failed">Nie udało się odtworzyć tego głosu.</string>
     <string name="settings_voice_calls_header">Rozmowy</string>
     <string name="settings_voice_raise_to_talk_hint">Włącz lub wyłącz rozpoczynanie rozmowy przez słuchawkę po zbliżeniu telefonu do ucha w widoku sesji</string>
     <string name="settings_voice_enable">Włącz głos</string>

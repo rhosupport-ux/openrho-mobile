@@ -74,6 +74,9 @@ object VoiceSharedKeys {
     /** Reconnect epochs for [rhoVoiceModelsByServer], like [voiceModelsEpochs]. */
     val rhoVoiceModelsEpochs = SharedKey.inMemory<Map<String, Int>>("rho-voice-models-epochs", emptyMap())
 
+    /** The phone's voice Listen reads with, by its engine's name for it. Null: the one Android uses for the language. */
+    val listenVoice = SharedKey.appStorage<String?>("listen-voice", null)
+
     /** How fast Listen reads: one of [ListenPlace.speeds]. */
     val listenSpeed = SharedKey.appStorage("listen-speed", 1f)
 

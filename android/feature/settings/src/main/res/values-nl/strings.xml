@@ -231,6 +231,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Spraak</string>
     <string name="settings_voice_call_setup_header">Oproepinstellingen</string>
+    <string name="settings_voice_read_aloud_header">Voorlezen</string>
+    <string name="settings_voice_read_aloud_automatic">Automatisch</string>
+    <string name="settings_voice_read_aloud_automatic_detail">De stem die Android voor je taal gebruikt</string>
+    <string name="settings_voice_read_aloud_numbered">Stem %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Download meer stemmen in de tekst-naar-spraakinstellingen van Android.</string>
+    <string name="settings_voice_read_aloud_sample">Hoi, ik ben Rho. Zo lees ik je antwoorden voor.</string>
+    <string name="settings_voice_read_aloud_failed">Deze stem kon niet worden afgespeeld.</string>
     <string name="settings_voice_calls_header">Oproepen</string>
     <string name="settings_voice_raise_to_talk_hint">Schakel in of uit dat een oproep via de oorspeaker start wanneer je in een sessie je telefoon naar je oor brengt</string>
     <string name="settings_voice_enable">Spraak inschakelen</string>

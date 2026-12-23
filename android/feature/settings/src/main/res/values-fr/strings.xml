@@ -235,6 +235,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Voix</string>
     <string name="settings_voice_call_setup_header">Configuration des appels</string>
+    <string name="settings_voice_read_aloud_header">Lecture à voix haute</string>
+    <string name="settings_voice_read_aloud_automatic">Automatique</string>
+    <string name="settings_voice_read_aloud_automatic_detail">La voix qu’Android utilise pour votre langue</string>
+    <string name="settings_voice_read_aloud_numbered">Voix %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Téléchargez d’autres voix dans les réglages de synthèse vocale d’Android.</string>
+    <string name="settings_voice_read_aloud_sample">Bonjour, je suis Rho. Voici comment je lis vos réponses.</string>
+    <string name="settings_voice_read_aloud_failed">Impossible de lire cette voix.</string>
     <string name="settings_voice_calls_header">Appels</string>
     <string name="settings_voice_raise_to_talk_hint">Activer ou désactiver le lancement d’un appel via l’écouteur en portant le téléphone à l’oreille dans une session</string>
     <string name="settings_voice_enable">Activer la voix</string>
