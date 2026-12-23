@@ -53,5 +53,33 @@ struct TmpThoughtShots {
     try await shot("done", done)
     try await shot("done-dark", dark: true, done)
     try await shot("settings", NavigationStack { SessionsSettingsView(defaultDirectory: "~/work") })
+    func line(_ what: WorkingNow?, _ phase: WorkingActivity.Phase = .running, ask: Bool = false, held: Bool = false) -> WorkingIndicator {
+      WorkingIndicator(activity: WorkingActivity(
+        phase: phase, needsInput: ask, isHeld: held, arrival: what.map { WorkingArrival(what: $0, at: now, sawStart: true) }
+      ))
+    }
+    func orb(_ mood: FloatingCallMood, muted: Bool = false, speaking: Bool = false, tool: String? = nil) -> some View {
+      RhoOrbView(config: RhoOrbConfig(mood: mood, isMuted: muted, isSpeaking: speaking, tool: tool), bloom: nil).frame(width: 87, height: 87)
+    }
+    let orbs = VStack(alignment: .leading, spacing: 14) {
+      line(nil)
+      line(.using("Reading login.css", looks: true))
+      line(.using("Running npm test"))
+      line(.answering)
+      line(nil, ask: true)
+      line(nil, held: true)
+      line(nil, .done)
+      line(nil, .failed)
+      HStack(spacing: 20) { orb(.connecting); orb(.live); orb(.live, speaking: true) }
+      HStack(spacing: 20) { orb(.thinking, tool: "bash"); orb(.needsInput); orb(.live, muted: true) }
+      RhoOrbView(
+        config: RhoOrbConfig(mood: .live, isMuted: false, isSpeaking: true),
+        bloom: RhoOrbBloom(center: CGPoint(x: 180, y: 110), radius: 96, bottom: 200, fade: 40)
+      ).frame(height: 220)
+      Spacer()
+    }.padding(.horizontal, 16).padding(.top, 70)
+    try await shot("orbs", orbs)
+    try await shot("orbs-dark", dark: true, orbs)
+    try await shot("orbs-large", large: true, orbs)
   }
 }
