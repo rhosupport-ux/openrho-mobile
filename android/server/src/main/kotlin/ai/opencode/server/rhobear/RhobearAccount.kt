@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
+import android.os.Build
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -68,6 +69,8 @@ class RhobearAccountClient(
     private val baseURL: String = DEFAULT_BASE_URL,
     private val http: () -> OkHttpClient = { dependency(OpenCodeTransport).request },
     private val io: CoroutineDispatcher = Dispatchers.IO,
+    /** What the account's device list calls this phone, so two of them can be told apart. */
+    private val phoneName: String? = Build.MODEL,
 ) {
     data class Started(val handoff: String, val secret: String, val url: String?)
 
@@ -89,6 +92,7 @@ class RhobearAccountClient(
         val body = buildJsonObject {
             put("method", method)
             put("returnTo", RETURN_TO)
+            phoneName?.ifBlank { null }?.let { put("label", it) }
             if (email != null) put("email", email)
         }
         val answer = call(post("v1/auth/rhobear/start", body))

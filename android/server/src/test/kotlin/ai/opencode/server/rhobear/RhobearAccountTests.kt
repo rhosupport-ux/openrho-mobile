@@ -21,7 +21,7 @@ class RhobearAccountTests {
     @get:Rule val isolation = TestIsolationRule()
 
     private suspend fun <T> withFixture(fixture: WireFixture, block: suspend (RhobearAccountClient) -> T): T =
-        try { block(RhobearAccountClient(baseURL = fixture.url)) } finally { fixture.close() }
+        try { block(RhobearAccountClient(baseURL = fixture.url, phoneName = "Pixel 7")) } finally { fixture.close() }
 
     private suspend fun expectError(block: suspend () -> Unit): RhobearAccountError {
         try {
@@ -55,6 +55,7 @@ class RhobearAccountTests {
             assertEquals("POST /v1/auth/rhobear/start", request.route)
             assertEquals("apple", request.json()["method"]?.jsonPrimitive?.content)
             assertEquals("openrho", request.json()["returnTo"]?.jsonPrimitive?.content)
+            assertEquals("Pixel 7", request.json()["label"]?.jsonPrimitive?.content)
             assertNull("no account token before sign-in", request.header("Authorization"))
         }
     }
