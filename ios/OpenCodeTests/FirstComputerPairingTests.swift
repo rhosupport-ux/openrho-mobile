@@ -128,6 +128,23 @@ struct FirstComputerPairingTests {
   }
 
   @Test
+  func aFirstComputerByItsAddressLandsAsAPairedOneDoes() async {
+    let snapshot = snapshot
+    let gates = Gates()
+    var state = AppFeature.State()
+    state.serverURL = paired.url
+    state.password = paired.password
+    let store = pairingStore(state, snapshot: snapshot, gates: gates)
+    store.exhaustivity = .off
+    await store.send(.connectButtonTapped)
+    gates.health.continuation.yield()
+    gates.list.continuation.yield()
+    await store.receive(\.home.firstComputerPaired)
+    #expect(store.state.home?.sessionDetail?.starterPrompts == SessionFeature.State.firstSessionStarters())
+    await store.skipInFlightEffects()
+  }
+
+  @Test
   func pairingAgainAfterRemovingEveryComputerOpensTheDrawer() async {
     @Shared(.installHistory) var history
     $history.withLock { $0 = .paired }

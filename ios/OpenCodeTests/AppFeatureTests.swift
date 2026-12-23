@@ -7,6 +7,11 @@ import Testing
 
 @MainActor
 struct AppFeatureTests {
+  /// An install that has paired before: its first computer is `FirstComputerPairingTests`.
+  init() {
+    @Shared(.installHistory) var history
+    $history.withLock { $0 = .paired }
+  }
 
   @Test
   func notificationForRemovedServerDoesNotConnect() async {
