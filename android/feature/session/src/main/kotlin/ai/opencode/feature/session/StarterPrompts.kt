@@ -13,6 +13,17 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.style.TextAlign
+import ai.opencode.core.ui.OpenCodeShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -94,6 +105,30 @@ fun StarterPromptList(prompts: List<String>, onPick: (String) -> Unit, modifier:
                 Text(prompt, modifier = Modifier.starterTextReveal(index + 1), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
+    }
+}
+
+/** Instead of the first session, until the computer has something to think with. It leaves by itself once it does. */
+@Composable
+internal fun OneThingLeft(isAsking: Boolean, onStart: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = OpenCodeTheme.colors
+    Column(
+        modifier.background(colors.canvas).pointerInput(Unit) {}.windowInsetsPadding(WindowInsets.bottomSafeArea).padding(horizontal = 20.dp).testTag("one-thing-left"),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Column(
+            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(stringResource(R.string.session_no_models_title), style = OpenCodeTextStyles.title1.copy(lineBreak = LineBreak.Heading), color = colors.strongText, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
+            Text(stringResource(R.string.session_no_models_note), style = OpenCodeTextStyles.callout.copy(lineBreak = LineBreak.Heading), color = colors.secondaryText, textAlign = TextAlign.Center, modifier = Modifier.widthIn(max = 290.dp))
+        }
+        Box(
+            Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(vertical = 20.dp).heightIn(min = 50.dp).clip(OpenCodeShape.capsule).background(colors.accent)
+                .clickable(enabled = !isAsking, role = Role.Button, onClick = onStart).padding(horizontal = 16.dp, vertical = 12.dp),
+            contentAlignment = Alignment.Center,
+        ) { Text(stringResource(R.string.session_no_models_done), style = OpenCodeTextStyles.headline, color = colors.canvas.copy(alpha = if (isAsking) 0.6f else 1f)) }
     }
 }
 

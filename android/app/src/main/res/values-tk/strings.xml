@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s bilen birikdirildi</string>
     <string name="app_account_your_servers">Serwerleriňiz</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR bilen giriň</string>
     <string name="app_account_sign_in_hint">RHOBEAR-a giriň we islendik ýerden hasabyňyzdaky serwerlere baglanyň: salgy ýa-da parol gerek däl.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Giriş baglanyşygyny e-poçta bilen iberiň</string>

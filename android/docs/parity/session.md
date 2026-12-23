@@ -189,3 +189,5 @@ their synchronous parts run immediately), caller context, dropped sends from can
 action's synchronous `Effect.send`s before other effect output (TCA's order). It still reduces
 received actions when asked rather than as they arrive (TCA reduces them on arrival); a few tests
 call `skipReceivedActions()`/`settle()` before moving a clock or opening a gate for that reason.
+
+Android first (iPhone follows with 1.1): the first session on a new computer offers one safe first ask and up to three set-ups for what was ticked in the first start (`StarterPrompts.kt`). While that computer has no model at all, "One thing left, on your computer" stands there instead and leaves by itself once there is one (`OneThingLeft`, `State.lacksModels`).

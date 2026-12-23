@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ເຊື່ອມຕໍ່ກັບ %1$s ແລ້ວ</string>
     <string name="app_account_your_servers">ເຊີບເວີຂອງເຈົ້າ</string>
-    <string name="app_account_sign_in_rhobear">ເຂົ້າສູ່ລະບົບດ້ວຍ RHOBEAR</string>
     <string name="app_account_sign_in_hint">ເຂົ້າສູ່ລະບົບ RHOBEAR ເພື່ອເຂົ້າເຖິງເຊີບເວີໃນບັນຊີຂອງເຈົ້າຈາກບ່ອນໃດກໍໄດ້, ບໍ່ຕ້ອງໃສ່ທີ່ຢູ່ ຫຼື ລະຫັດຜ່ານ</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">ສົ່ງລິ້ງເຂົ້າສູ່ລະບົບທາງອີເມວແທນ</string>

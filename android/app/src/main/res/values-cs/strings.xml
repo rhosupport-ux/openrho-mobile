@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Připojeno k %1$s</string>
     <string name="app_account_your_servers">Vaše servery</string>
-    <string name="app_account_sign_in_rhobear">Přihlásit se přes RHOBEAR</string>
     <string name="app_account_sign_in_hint">Přihlaste se do RHOBEAR a ke serverům na svém účtu se dostanete odkudkoli, bez adresy a hesla.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Pošlete mi přihlašovací odkaz e-mailem</string>

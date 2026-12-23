@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectat la %1$s</string>
     <string name="app_account_your_servers">Serverele tale</string>
-    <string name="app_account_sign_in_rhobear">Autentificare cu RHOBEAR</string>
     <string name="app_account_sign_in_hint">Autentifică-te în RHOBEAR pentru a ajunge la serverele din contul tău de oriunde, fără adresă sau parolă.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Trimite-mi în schimb un link de autentificare</string>

@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">U lidh me %1$s</string>
     <string name="app_account_your_servers">Serverët e tu</string>
-    <string name="app_account_sign_in_rhobear">Hyr me RHOBEAR</string>
     <string name="app_account_sign_in_hint">Hyr në RHOBEAR për t\'u qasur te serverët e llogarisë tënde nga kudo, pa adresë e pa fjalëkalim.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Më dërgo lidhjen e hyrjes me email</string>

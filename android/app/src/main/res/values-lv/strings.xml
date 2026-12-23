@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Savienojums ar %1$s izveidots</string>
     <string name="app_account_your_servers">Tavi serveri</string>
-    <string name="app_account_sign_in_rhobear">Pierakstīties ar RHOBEAR</string>
     <string name="app_account_sign_in_hint">Pieraksties RHOBEAR, lai no jebkuras vietas piekļūtu sava konta serveriem — nav vajadzīga ne adrese, ne parole.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Tā vietā sūtīt pierakstīšanās saiti</string>

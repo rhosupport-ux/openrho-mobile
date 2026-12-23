@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ile bağlantı kuruldu</string>
     <string name="app_account_your_servers">Sunucularınız</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR ile oturum aç</string>
     <string name="app_account_sign_in_hint">Hesabınızdaki sunuculara her yerden erişmek için RHOBEAR\'da oturum açın; adres ya da parola gerekmez.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Bunun yerine oturum açma bağlantısını e-postayla gönder</string>

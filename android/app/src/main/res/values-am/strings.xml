@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">ከ%1$s ጋር ተገናኝቷል</string>
     <string name="app_account_your_servers">የእርስዎ አገልጋዮች</string>
-    <string name="app_account_sign_in_rhobear">በRHOBEAR ይግቡ</string>
     <string name="app_account_sign_in_hint">በRHOBEAR ይግቡ፤ የመለያዎን አገልጋዮች ከማንኛውም ቦታ ማግኘት ይችላሉ፤ አድራሻ ወይም የይለፍ ቃል አያስፈልግም።</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">የመግባት አገናኝ በኢሜይል ይላኩልኝ</string>

@@ -12,7 +12,6 @@ import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.Action
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.Landing
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.ManualMethod
-import ai.opencode.feature.settings.onboarding.ResonanceFeature.Mode
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.Request
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.State
 import ai.opencode.feature.settings.servers.CameraAuthorization
@@ -49,17 +48,6 @@ class ResonanceFeatureTests {
     }
 
     private fun emptyClipboardMessage() = localized(R.string.settings_resonance_clipboard_empty)
-
-    @Test
-    fun resonanceModeChangeIsOneSelection() = runTest {
-        val haptics = HapticsRecorder()
-        val store = resonanceStore(haptics)
-        store.send(Action.ModeTapped(Mode.cli)) { it.copy(mode = Mode.cli) }
-        store.send(Action.ModeTapped(Mode.cli))
-        store.send(Action.ModeTapped(Mode.desktop)) { it.copy(mode = Mode.desktop) }
-        store.finish()
-        assertEquals(listOf("selection", "selection"), haptics.value)
-    }
 
     /** For someone with no OpenRho yet: the phone's share sheet, with the page that has the computer's download. */
     @Test

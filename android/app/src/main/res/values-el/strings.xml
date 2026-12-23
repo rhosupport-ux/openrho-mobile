@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Έγινε σύνδεση με %1$s</string>
     <string name="app_account_your_servers">Οι διακομιστές σας</string>
-    <string name="app_account_sign_in_rhobear">Σύνδεση με RHOBEAR</string>
     <string name="app_account_sign_in_hint">Συνδεθείτε στο RHOBEAR για πρόσβαση στους διακομιστές του λογαριασμού σας από οπουδήποτε, χωρίς διεύθυνση ή κωδικό πρόσβασης.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Στείλτε μου σύνδεσμο σύνδεσης με email</string>

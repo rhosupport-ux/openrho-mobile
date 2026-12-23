@@ -1,14 +1,9 @@
 package ai.opencode.feature.settings.onboarding
 
-import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.tuning.TuningContext
 import ai.opencode.core.tuning.TuningContextEffect
-import ai.opencode.core.ui.OpenCodeIcon
-import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTheme
-import ai.opencode.core.ui.SFSymbol
-import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.core.ui.rememberHighContrast
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.servers.CameraPermissionHost
@@ -19,83 +14,52 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.VisibilityThreshold
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.max
-import kotlin.math.roundToInt
 
 /** The opening page's two ways on: the scenes, or straight to how to start. */
 data class ResonanceOpening(val onShow: () -> Unit, val onSkip: () -> Unit)
@@ -344,232 +308,5 @@ private fun ResonanceOpeningPage(
         ) { words() }
     } else {
         ResonanceFlowPage(geometry = layout.geometry, bottomPadding = layout.bottomPadding, reservesMark = true, actions = { buttons() }) { words() }
-    }
-}
-/** Desktop or CLI: a two-segment control whose thumb slides. */
-@Composable
-private fun ResonanceModePicker(
-    mode: ResonanceFeature.Mode,
-    palette: ResonancePalette,
-    reduceMotion: Boolean,
-    onSelect: (ResonanceFeature.Mode) -> Unit,
-) {
-    val target = if (mode == ResonanceFeature.Mode.cli) 1f else 0f
-    val position = remember { Animatable(target) }
-    LaunchedEffect(target, reduceMotion) {
-        if (reduceMotion) position.snapTo(target) else position.animateTo(target, ResonanceTunables.thumb.spec())
-    }
-    val label = stringResource(R.string.settings_resonance_mode_label)
-    val edge = if (palette.canvas.luminanceIsDark()) Color.White.copy(alpha = 0.1f) else Color.Black.copy(alpha = 0.08f)
-    val options = listOf(
-        ResonanceFeature.Mode.desktop to stringResource(R.string.settings_resonance_mode_desktop),
-        ResonanceFeature.Mode.cli to stringResource(R.string.settings_resonance_mode_cli),
-    )
-    Layout(
-        modifier = Modifier.semantics { contentDescription = label }.selectableGroup(),
-        content = {
-            Box(Modifier.background(palette.track, OpenCodeShape.control))
-            Box(Modifier.background(palette.thumb, OpenCodeShape.control).border(1.dp, edge, OpenCodeShape.control))
-            for ((option, text) in options) {
-                val selected = option == mode
-                Box(
-                    Modifier
-                        .selectable(
-                            selected = selected,
-                            onClick = { if (!selected) onSelect(option) },
-                            role = Role.RadioButton,
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text,
-                        style = ResonanceText.segment,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                        color = if (selected) palette.fg else palette.fg2,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 14.dp),
-                    )
-                }
-            }
-        },
-    ) { measurables, constraints ->
-        val inset = 2.dp.roundToPx()
-        val maxHalf = ((constraints.maxWidth - 2 * inset) / 2).coerceAtLeast(0)
-        var textWidth = 0
-        for (i in 2..3) textWidth = max(textWidth, measurables[i].maxIntrinsicWidth(Constraints.Infinity))
-        val half = max(84.dp.roundToPx(), textWidth + 4.dp.roundToPx()).coerceAtMost(maxHalf)
-        var textHeight = 0
-        for (i in 2..3) textHeight = max(textHeight, measurables[i].minIntrinsicHeight(half))
-        val thumbHeight = max(28.dp.roundToPx(), textHeight + 8.dp.roundToPx())
-        val trackWidth = 2 * half + 2 * inset
-        val trackHeight = thumbHeight + 2 * inset
-        val height = max(48.dp.roundToPx(), trackHeight)
-        val track = measurables[0].measure(Constraints.fixed(trackWidth, trackHeight))
-        val thumb = measurables[1].measure(Constraints.fixed(half, thumbHeight))
-        val first = measurables[2].measure(Constraints.fixed(half, height))
-        val second = measurables[3].measure(Constraints.fixed(half, height))
-        layout(trackWidth, height) {
-            val trackY = (height - trackHeight) / 2
-            track.place(0, trackY)
-            thumb.place(inset + (position.value * half).roundToInt(), trackY + inset)
-            first.place(inset, 0)
-            second.place(inset + half, 0)
-        }
-    }
-}
-
-private fun Color.luminanceIsDark(): Boolean = (red * 0.2126f + green * 0.7152f + blue * 0.0722f) < 0.5f
-
-/** Both lists stay laid out, so the block keeps the taller one's height while they cross. */
-@Composable
-private fun ResonanceSteps(
-    mode: ResonanceFeature.Mode,
-    palette: ResonancePalette,
-    layout: ResonancePageLayout,
-    onCopy: (String) -> Unit,
-) {
-    val target = if (mode == ResonanceFeature.Mode.cli) 1f else 0f
-    val progress = remember { Animatable(target) }
-    val reduceMotion = layout.reduceMotion
-    LaunchedEffect(target, reduceMotion) {
-        progress.animateTo(target, ResonanceTunables.steps.animation(reduceMotion))
-    }
-    val travel = with(LocalDensity.current) { 18.dp.toPx() }
-    val desktopShown = mode == ResonanceFeature.Mode.desktop
-    Box(
-        Modifier.then(if (layout.flowing) Modifier.fillMaxWidth() else Modifier).heightIn(min = 100.dp),
-        contentAlignment = if (layout.flowing) Alignment.TopStart else Alignment.Center,
-    ) {
-        Column(
-            Modifier
-                .graphicsLayer {
-                    alpha = 1f - progress.value
-                    translationX = if (reduceMotion) 0f else -travel * progress.value
-                }
-                .then(if (desktopShown) Modifier else Modifier.clearAndSetSemantics {}),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            ResonanceStep(1, stringResource(R.string.settings_resonance_desktop_step_open), palette)
-            ResonanceStep(2, stringResource(R.string.settings_resonance_desktop_step_settings), palette)
-            ResonanceStep(3, stringResource(R.string.settings_resonance_desktop_step_pair), palette)
-        }
-        Column(
-            Modifier
-                .graphicsLayer {
-                    alpha = progress.value
-                    translationX = if (reduceMotion) 0f else travel * (1f - progress.value)
-                }
-                .then(if (!desktopShown) Modifier else Modifier.clearAndSetSemantics {}),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            ResonanceStep(1, stringResource(R.string.settings_resonance_cli_step_run), palette) {
-                ResonanceCommandButton(
-                    command = PAIR_COMMAND,
-                    palette = palette,
-                    enabled = !desktopShown,
-                    reduceMotion = reduceMotion,
-                    onCopy = onCopy,
-                    modifier = Modifier.padding(top = 5.dp),
-                )
-            }
-            ResonanceStep(2, stringResource(R.string.settings_resonance_cli_step_scan), palette)
-        }
-    }
-}
-
-@Composable
-private fun ResonanceStep(number: Int, text: String, palette: ResonancePalette, extra: @Composable () -> Unit = {}) {
-    val rich = remember(text, palette) {
-        resonanceRichText(text, SpanStyle(fontWeight = FontWeight.SemiBold, color = palette.fg), codeSpan(palette.fg))
-    }
-    val spoken = stringResource(R.string.settings_resonance_step, number, rich.text)
-    Row {
-        Text(
-            number.toString(),
-            style = ResonanceText.stepNumber,
-            color = palette.fg3,
-            modifier = Modifier.widthIn(min = 25.dp).clearAndSetSemantics {},
-        )
-        Column {
-            Text(rich, style = ResonanceText.body, color = palette.fg2, modifier = Modifier.semantics { contentDescription = spoken })
-            extra()
-        }
-    }
-}
-
-/** The terminal command in a well; tapping copies it, and a check shows for a moment. */
-@Composable
-private fun ResonanceCommandButton(
-    command: String,
-    palette: ResonancePalette,
-    enabled: Boolean,
-    reduceMotion: Boolean,
-    onCopy: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var copies by remember { mutableIntStateOf(0) }
-    var copied by remember { mutableStateOf(false) }
-    LaunchedEffect(copies) {
-        if (copies == 0) return@LaunchedEffect
-        copied = true
-        delay((ResonanceTunables.copiedHold.value * 1000).toLong())
-        copied = false
-    }
-    val check = animateFloatAsState(if (copied) 1f else 0f, ResonanceTunables.thumb.animation(reduceMotion), label = "resonance.copied")
-    val label = stringResource(R.string.settings_resonance_copy_command, command)
-    val copiedText = stringResource(CoreR.string.common_copied)
-    Box(
-        modifier
-            .clip(OpenCodeShape.control)
-            .clickable(enabled = enabled, role = Role.Button) {
-                onCopy(command)
-                copies += 1
-            }
-            .openCodeTapTarget()
-            .clearAndSetSemantics {
-                contentDescription = label
-                if (copied) stateDescription = copiedText
-            },
-    ) {
-        Row(
-            Modifier
-                .heightIn(min = 36.dp)
-                .background(palette.well, OpenCodeShape.control)
-                .border(1.dp, palette.hair, OpenCodeShape.control)
-                .padding(start = 12.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text("$", style = ResonanceText.command, color = palette.fg3)
-            Text(command, style = ResonanceText.command, color = palette.fg, modifier = Modifier.weight(1f, fill = false))
-            Box(contentAlignment = Alignment.Center) {
-                OpenCodeIcon(
-                    SFSymbol.DocOnDoc,
-                    contentDescription = null,
-                    size = 15.dp,
-                    tint = palette.fg3,
-                    modifier = Modifier.graphicsLayer {
-                        alpha = 1f - check.value
-                        val s = 1f - 0.5f * check.value
-                        scaleX = s
-                        scaleY = s
-                    },
-                )
-                OpenCodeIcon(
-                    SFSymbol.Checkmark,
-                    contentDescription = null,
-                    size = 15.dp,
-                    tint = palette.fg,
-                    modifier = Modifier.graphicsLayer {
-                        alpha = check.value
-                        val s = 0.5f + 0.5f * check.value
-                        scaleX = s
-                        scaleY = s
-                    },
-                )
-            }
-        }
     }
 }

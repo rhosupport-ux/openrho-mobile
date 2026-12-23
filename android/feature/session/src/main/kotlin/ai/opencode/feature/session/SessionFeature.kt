@@ -161,6 +161,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val projects: List<OpenCodeProject> = emptyList(),
         /** A new computer's first session offers these until composing retires them. */
         val starterPrompts: List<String> = emptyList(),
+        /** The first session's computer has nothing to think with yet: OpenRho there still asks. */
+        val lacksModels: Boolean = false,
         val items: List<OpenCodeTranscriptItem> = emptyList(),
         val isLoading: Boolean = false,
         val initialTranscriptRequestIsExternal: Boolean = false,

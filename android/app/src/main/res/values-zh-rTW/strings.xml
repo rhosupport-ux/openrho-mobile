@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">已連線至 %1$s</string>
     <string name="app_account_your_servers">你的伺服器</string>
-    <string name="app_account_sign_in_rhobear">使用 RHOBEAR 登入</string>
     <string name="app_account_sign_in_hint">登入 RHOBEAR，即可從任何地方連上你帳戶裡的伺服器，不需要位址或密碼。</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">改以電子郵件傳送登入連結</string>

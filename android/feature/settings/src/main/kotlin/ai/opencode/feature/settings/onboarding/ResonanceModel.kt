@@ -28,7 +28,6 @@ data class ResonanceScreen(
     val deepLink: DeepLink? = null,
     /** What was ticked under "Give it hands", said on the Connected page. */
     val picked: List<String> = emptyList(),
-    val mode: ResonanceFeature.Mode = ResonanceFeature.Mode.desktop,
     /** The camera, once the scanner asked; null before. */
     val camera: CameraAccess? = null,
     /** A code was found: the viewfinder tightens before pairing starts. */
