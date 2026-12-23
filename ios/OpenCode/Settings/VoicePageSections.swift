@@ -45,7 +45,7 @@ struct VoicePartTabs: View {
           .resizable()
           .scaledToFit()
           .frame(width: min(signSize, 56), height: min(signSize, 56))
-          .foregroundStyle(isPicked ? Color.accentColor : Color.primary)
+          .foregroundStyle(isPicked ? ThemePalette.accent : Color.primary)
         Text(item.rawValue)
           .font(.footnote.weight(.semibold))
           .foregroundStyle(Color.primary)
@@ -60,7 +60,7 @@ struct VoicePartTabs: View {
       .frame(maxWidth: .infinity)
       .padding(.horizontal, 4)
       .padding(.vertical, 12)
-      .background(isPicked ? Color.accentColor.opacity(0.12) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22, style: .continuous))
+      .background(isPicked ? ThemePalette.accent.opacity(0.12) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22, style: .continuous))
       .contentShape(.rect(cornerRadius: 22, style: .continuous))
     }
     .openCodePressStyle()
@@ -90,7 +90,7 @@ struct VoiceChoiceRow: View {
       Spacer(minLength: 4)
       Image(systemName: "checkmark")
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(Color.accentColor)
+        .foregroundStyle(ThemePalette.accent)
         .opacity(isPicked ? 1 : 0)
         .accessibilityHidden(true)
     }
@@ -322,7 +322,7 @@ struct ListenVoicePicker: View {
         Spacer(minLength: 4)
         Image(systemName: "checkmark")
           .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Color.accentColor)
+          .foregroundStyle(ThemePalette.accent)
           .opacity(saved == id ? 1 : 0)
           .accessibilityHidden(true)
       }

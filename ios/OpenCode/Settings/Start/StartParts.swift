@@ -134,7 +134,7 @@ struct StartPlain: View {
       HStack(spacing: 4) {
         Text(title)
           .font(.subheadline.weight(.semibold))
-          .multilineTextAlignment(.center)
+          .fixedSize()
         if leads {
           Image(systemName: "chevron.right")
             .font(.caption2.weight(.semibold))
