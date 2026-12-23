@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ilə bağlantı quruldu</string>
     <string name="app_account_your_servers">Serverləriniz</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR ilə daxil ol</string>
     <string name="app_account_sign_in_hint">Hesabınızdakı serverlərə istənilən yerdən çatmaq üçün RHOBEAR-a daxil olun — ünvan və şifrə lazım deyil.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Bunun əvəzinə giriş linkini e-poçtla göndərin</string>

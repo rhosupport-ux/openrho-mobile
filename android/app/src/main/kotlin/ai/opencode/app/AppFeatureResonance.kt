@@ -231,7 +231,6 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
         val pending = pendingPairing
         val screen = ResonanceScreen(
             picked = start.hands,
-            mode = resonance.mode,
             camera = resonance.camera,
             isLocked = resonance.lockedCode != null,
             isManualOpen = resonance.isManualOpen,

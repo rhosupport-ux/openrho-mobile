@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Forbundet til %1$s</string>
     <string name="app_account_your_servers">Dine servere</string>
-    <string name="app_account_sign_in_rhobear">Log ind med RHOBEAR</string>
     <string name="app_account_sign_in_hint">Log ind på RHOBEAR for at nå serverne på din konto fra hvor som helst – helt uden adresse eller adgangskode.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Send mig et loginlink i stedet</string>

@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s에 연결됐어요</string>
     <string name="app_account_your_servers">내 서버 목록</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR로 로그인</string>
     <string name="app_account_sign_in_hint">RHOBEAR에 로그인하면 주소나 비밀번호 없이도 어디서든 계정의 서버에 접속할 수 있어요.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">대신 이메일로 로그인 링크 받기</string>

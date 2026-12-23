@@ -55,6 +55,7 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
             if ((catalog.models.isNotEmpty() || next.models.isEmpty()) && next.models != catalog.models) {
                 next = next.copy(models = catalog.models)
             }
+            next = next.copy(lacksModels = next.starterPrompts.isNotEmpty() && next.models.isEmpty())
             // A pick whose provider or model went away (often one saved before a relaunch) falls
             // back to the session's model rather than fail the send.
             val pending = next.pendingModel

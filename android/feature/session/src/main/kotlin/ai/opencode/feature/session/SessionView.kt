@@ -495,6 +495,9 @@ fun SessionView(
         if (!isInertPreview) {
             SessionAttachmentMenu(store, composerHost, importer, attachmentMenu)
             SessionMediaPage(store, Modifier.matchParentSize())
+            val lacksModels by store.observe { it.lacksModels }
+            val asksModels by store.observe { it.isLoadingModels }
+            if (lacksModels) OneThingLeft(asksModels, onStart = { store.send(Action.ModelsChanged) }, Modifier.matchParentSize())
         }
         }
         if (!isInertPreview) {

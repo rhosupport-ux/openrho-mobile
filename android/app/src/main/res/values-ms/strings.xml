@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Disambungkan ke %1$s</string>
     <string name="app_account_your_servers">Pelayan anda</string>
-    <string name="app_account_sign_in_rhobear">Log masuk dengan RHOBEAR</string>
     <string name="app_account_sign_in_hint">Log masuk ke RHOBEAR untuk mencapai pelayan dalam akaun anda dari mana-mana sahaja, tanpa alamat atau kata laluan.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">E-melkan pautan log masuk kepada saya</string>

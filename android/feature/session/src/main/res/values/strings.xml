@@ -335,6 +335,9 @@
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
     <string name="session_starter_downloads">Look through my Downloads and tell me what can go. Change nothing yet.</string>
+    <string name="session_no_models_title">One thing left, on your computer</string>
+    <string name="session_no_models_note">OpenRho there asks what it should think with. Pick one, and you can talk to it from here.</string>
+    <string name="session_no_models_done">Done, start</string>
     <string name="session_starter_set_up">Help me set up %1$s in OpenRho.</string>
 
     <!-- Shell output -->

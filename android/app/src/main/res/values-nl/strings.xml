@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Verbonden met %1$s</string>
     <string name="app_account_your_servers">Je servers</string>
-    <string name="app_account_sign_in_rhobear">Aanmelden met RHOBEAR</string>
     <string name="app_account_sign_in_hint">Meld je aan bij RHOBEAR om overal bij de servers op je account te komen, zonder adres of wachtwoord.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Mail me liever een aanmeldlink</string>

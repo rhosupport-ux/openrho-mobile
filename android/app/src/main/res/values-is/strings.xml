@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Tengt við %1$s</string>
     <string name="app_account_your_servers">Netþjónarnir þínir</string>
-    <string name="app_account_sign_in_rhobear">Skrá inn með RHOBEAR</string>
     <string name="app_account_sign_in_hint">Skráðu þig inn í RHOBEAR til að fá aðgang að netþjónum reikningsins þíns hvar sem þú ert, án heimilisfangs eða lykilorðs.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Sendu mér innskráningartengil í staðinn</string>

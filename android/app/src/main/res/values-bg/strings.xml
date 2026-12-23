@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Свързано с %1$s</string>
     <string name="app_account_your_servers">Вашите сървъри</string>
-    <string name="app_account_sign_in_rhobear">Вход с RHOBEAR</string>
     <string name="app_account_sign_in_hint">Влезте в RHOBEAR, за да отваряте сървърите от акаунта си отвсякъде, без адрес или парола.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Вместо това ми изпратете връзка за вход по имейл</string>

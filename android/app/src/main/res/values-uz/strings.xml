@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sga ulandi</string>
     <string name="app_account_your_servers">Serverlaringiz</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR orqali kirish</string>
     <string name="app_account_sign_in_hint">RHOBEAR’ga kiring va hisobingizdagi serverlarga istalgan joydan ulaning — manzil yoki parol kerak emas.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Kirish havolasini emailga yuborish</string>

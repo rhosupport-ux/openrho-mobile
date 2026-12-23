@@ -96,3 +96,5 @@ routes for a given roster, and `AppWideWork` follows the store, not the window, 
 has its own store, so live behaviour is unchanged). No behaviour bugs found.
 
 Total: 181 `:app` tests (`./gradlew :app:testDebugUnitTest`), all passing.
+
+Android first (iPhone follows with 1.1): three tabs, Chat, Look Around and You, under Home and under the app before a computer is connected (`StartTabsView.kt`, `AppFeatureStart.kt`). The bar gives way to the keyboard. You holds the account and its computers; the old account button on the first page is gone.

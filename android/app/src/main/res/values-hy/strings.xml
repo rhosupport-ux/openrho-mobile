@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Կապվել է %1$s-ի հետ</string>
     <string name="app_account_your_servers">Ձեր սերվերները</string>
-    <string name="app_account_sign_in_rhobear">Մուտք RHOBEAR-ով</string>
     <string name="app_account_sign_in_hint">Մուտք գործեք RHOBEAR՝ ձեր հաշվի սերվերներին ցանկացած վայրից միանալու համար, առանց հասցեի և գաղտնաբառի։</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Փոխարենը մուտքի հղումն ուղարկել էլ. փոստով</string>
