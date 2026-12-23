@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Davam et</string>
     <string name="transcript_reply_listen_stop">Dinləməni dayandır</string>
     <string name="transcript_reply_listen_retry">Yenidən dinlə</string>
+    <string name="transcript_listen_back">15 saniyə geri</string>
+    <string name="transcript_listen_forward">15 saniyə irəli</string>
+    <string name="transcript_listen_speed">Sürət</string>
     <string name="transcript_listen_ready">Səs hazırlanır…</string>
     <string name="transcript_listen_volume">Səs səviyyəsi tam aşağıdır.</string>
     <string name="transcript_listen_busy">Səsi zəng istifadə edir. Yenidən cəhd üçün ! işarəsinə toxunun.</string>

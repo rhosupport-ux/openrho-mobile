@@ -84,6 +84,8 @@ fun TranscriptEntryView(
                         } else {
                             null
                         },
+                        onListenMove = { context.send(TranscriptAction.ListenMoved(it)) },
+                        onListenSpeed = { context.send(TranscriptAction.ListenSpeedTapped) },
                         onReport = if (context.offersReport) {
                             { context.send(TranscriptAction.ReportTapped(entry.replyID, entry.texts)) }
                         } else {

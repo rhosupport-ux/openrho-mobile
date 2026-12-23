@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Halt fram</string>
     <string name="transcript_reply_listen_stop">Gevst at lurta</string>
     <string name="transcript_reply_listen_retry">Lurta aftur</string>
+    <string name="transcript_listen_back">15 sekund aftur</string>
+    <string name="transcript_listen_forward">15 sekund fram</string>
+    <string name="transcript_listen_speed">Ferð</string>
     <string name="transcript_listen_ready">Røddin verður gjørd klár…</string>
     <string name="transcript_listen_volume">Ljóðstyrkin er heilt niðri.</string>
     <string name="transcript_listen_busy">Eitt samtal brúkar ljóðið. Trýst á ! fyri at royna aftur.</string>

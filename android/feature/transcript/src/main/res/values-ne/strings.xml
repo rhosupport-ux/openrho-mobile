@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">जारी राख्नुहोस्</string>
     <string name="transcript_reply_listen_stop">सुन्न रोक्नुहोस्</string>
     <string name="transcript_reply_listen_retry">फेरि सुन्नुहोस्</string>
+    <string name="transcript_listen_back">१५ सेकेन्ड पछाडि</string>
+    <string name="transcript_listen_forward">१५ सेकेन्ड अगाडि</string>
+    <string name="transcript_listen_speed">गति</string>
     <string name="transcript_listen_ready">आवाज तयार हुँदैछ…</string>
     <string name="transcript_listen_volume">भोल्युम पूरै घटाइएको छ।</string>
     <string name="transcript_listen_busy">कलले ध्वनि प्रयोग गरिरहेको छ। फेरि प्रयास गर्न ! मा ट्याप गर्नुहोस्।</string>

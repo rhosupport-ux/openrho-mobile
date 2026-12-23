@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">Lanjutkan</string>
     <string name="transcript_reply_listen_stop">Berhenti mendengarkan</string>
     <string name="transcript_reply_listen_retry">Dengarkan lagi</string>
+    <string name="transcript_listen_back">Mundur 15 detik</string>
+    <string name="transcript_listen_forward">Maju 15 detik</string>
+    <string name="transcript_listen_speed">Kecepatan</string>
     <string name="transcript_listen_ready">Menyiapkan suara…</string>
     <string name="transcript_listen_volume">Volume Anda di posisi terendah.</string>
     <string name="transcript_listen_busy">Panggilan sedang memakai suara. Ketuk ! untuk mencoba lagi.</string>

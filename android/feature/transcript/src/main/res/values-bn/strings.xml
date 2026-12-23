@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">চালিয়ে যান</string>
     <string name="transcript_reply_listen_stop">শোনা বন্ধ করুন</string>
     <string name="transcript_reply_listen_retry">আবার শুনুন</string>
+    <string name="transcript_listen_back">১৫ সেকেন্ড পিছনে</string>
+    <string name="transcript_listen_forward">১৫ সেকেন্ড সামনে</string>
+    <string name="transcript_listen_speed">গতি</string>
     <string name="transcript_listen_ready">কণ্ঠ প্রস্তুত হচ্ছে…</string>
     <string name="transcript_listen_volume">ভলিউম একদম কমানো আছে।</string>
     <string name="transcript_listen_busy">একটি কল শব্দ ব্যবহার করছে। আবার চেষ্টা করতে ! ট্যাপ করুন।</string>

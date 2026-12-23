@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">再開</string>
     <string name="transcript_reply_listen_stop">読み上げを停止</string>
     <string name="transcript_reply_listen_retry">もう一度聞く</string>
+    <string name="transcript_listen_back">15秒戻る</string>
+    <string name="transcript_listen_forward">15秒進む</string>
+    <string name="transcript_listen_speed">速度</string>
     <string name="transcript_listen_ready">音声を準備しています…</string>
     <string name="transcript_listen_volume">音量が最小になっています。</string>
     <string name="transcript_listen_busy">通話が音声を使用中です。! をタップして再試行してください。</string>

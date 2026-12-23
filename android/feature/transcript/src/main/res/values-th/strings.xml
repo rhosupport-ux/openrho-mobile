@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">เล่นต่อ</string>
     <string name="transcript_reply_listen_stop">หยุดฟัง</string>
     <string name="transcript_reply_listen_retry">ฟังอีกครั้ง</string>
+    <string name="transcript_listen_back">ย้อนกลับ 15 วินาที</string>
+    <string name="transcript_listen_forward">ไปข้างหน้า 15 วินาที</string>
+    <string name="transcript_listen_speed">ความเร็ว</string>
     <string name="transcript_listen_ready">กำลังเตรียมเสียง…</string>
     <string name="transcript_listen_volume">ระดับเสียงถูกลดจนสุด</string>
     <string name="transcript_listen_busy">สายโทรกำลังใช้เสียงอยู่ แตะ ! เพื่อลองอีกครั้ง</string>

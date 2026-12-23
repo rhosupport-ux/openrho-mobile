@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Fortsätt</string>
     <string name="transcript_reply_listen_stop">Sluta lyssna</string>
     <string name="transcript_reply_listen_retry">Lyssna igen</string>
+    <string name="transcript_listen_back">15 sekunder bakåt</string>
+    <string name="transcript_listen_forward">15 sekunder framåt</string>
+    <string name="transcript_listen_speed">Hastighet</string>
     <string name="transcript_listen_ready">Rösten förbereds…</string>
     <string name="transcript_listen_volume">Volymen är helt nere.</string>
     <string name="transcript_listen_busy">Ett samtal använder ljudet. Tryck på ! för att försöka igen.</string>

@@ -58,6 +58,9 @@
     <string name="transcript_reply_listen_resume">Turpināt</string>
     <string name="transcript_reply_listen_stop">Pārtraukt klausīšanos</string>
     <string name="transcript_reply_listen_retry">Klausīties vēlreiz</string>
+    <string name="transcript_listen_back">15 sekundes atpakaļ</string>
+    <string name="transcript_listen_forward">15 sekundes uz priekšu</string>
+    <string name="transcript_listen_speed">Ātrums</string>
     <string name="transcript_listen_ready">Balss tiek sagatavota…</string>
     <string name="transcript_listen_volume">Skaļums ir pilnībā nogriezts.</string>
     <string name="transcript_listen_busy">Skaņu izmanto zvans. Pieskarieties !, lai mēģinātu vēlreiz.</string>

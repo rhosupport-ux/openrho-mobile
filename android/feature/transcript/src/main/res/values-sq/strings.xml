@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Vazhdo</string>
     <string name="transcript_reply_listen_stop">Ndalo dëgjimin</string>
     <string name="transcript_reply_listen_retry">Dëgjo përsëri</string>
+    <string name="transcript_listen_back">15 sekonda prapa</string>
+    <string name="transcript_listen_forward">15 sekonda përpara</string>
+    <string name="transcript_listen_speed">Shpejtësia</string>
     <string name="transcript_listen_ready">Zëri po përgatitet…</string>
     <string name="transcript_listen_volume">Volumi është ulur plotësisht.</string>
     <string name="transcript_listen_busy">Një telefonatë po përdor zërin. Prek ! për të provuar përsëri.</string>

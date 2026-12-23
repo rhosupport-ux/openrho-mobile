@@ -59,6 +59,9 @@
     <string name="transcript_reply_listen_resume">Відновити</string>
     <string name="transcript_reply_listen_stop">Зупинити прослуховування</string>
     <string name="transcript_reply_listen_retry">Прослухати знову</string>
+    <string name="transcript_listen_back">Назад на 15 секунд</string>
+    <string name="transcript_listen_forward">Вперед на 15 секунд</string>
+    <string name="transcript_listen_speed">Швидкість</string>
     <string name="transcript_listen_ready">Голос готується…</string>
     <string name="transcript_listen_volume">Гучність зменшено до нуля.</string>
     <string name="transcript_listen_busy">Звук зайнятий дзвінком. Торкніться !, щоб повторити.</string>

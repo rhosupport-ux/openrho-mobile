@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Fortsetzen</string>
     <string name="transcript_reply_listen_stop">Vorlesen stoppen</string>
     <string name="transcript_reply_listen_retry">Erneut vorlesen</string>
+    <string name="transcript_listen_back">15 Sekunden zurück</string>
+    <string name="transcript_listen_forward">15 Sekunden vor</string>
+    <string name="transcript_listen_speed">Geschwindigkeit</string>
     <string name="transcript_listen_ready">Stimme wird vorbereitet…</string>
     <string name="transcript_listen_volume">Die Lautstärke ist ganz heruntergedreht.</string>
     <string name="transcript_listen_busy">Ein Anruf belegt den Ton. Tippe auf !, um es erneut zu versuchen.</string>

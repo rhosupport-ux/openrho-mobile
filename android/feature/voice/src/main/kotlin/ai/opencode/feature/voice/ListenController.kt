@@ -4,6 +4,7 @@ package ai.opencode.feature.voice
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.sharing.shared
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -37,9 +38,13 @@ sealed interface ListenPlayback {
  * The one place a reply is read aloud. One reply at a time: a new tap stops the old. Listen never
  * touches the coding session: no delegation, no message, no agent. Used on the main thread.
  */
-class ListenController(private val speech: SpeechClient, private val scope: CoroutineScope) {
+class ListenController(private val speech: SpeechClient, private val scope: CoroutineScope, private val speed: () -> Float = { 1f }) {
     private val playback = MutableStateFlow<ListenPlayback>(ListenPlayback.Idle)
     val state: StateFlow<ListenPlayback> = playback.asStateFlow()
+    private val read = MutableStateFlow(0f)
+
+    /** How much of the reply has been read, 0 to 1. Apart from [state]: it moves with every word. */
+    val progress: StateFlow<Float> = read.asStateFlow()
 
     private var owner: String? = null
     /** Null is the phone's own; another one reads after that made no sound. */
@@ -68,6 +73,23 @@ class ListenController(private val speech: SpeechClient, private val scope: Coro
             is ListenPlayback.Loading -> stop()
             is ListenPlayback.Failed, ListenPlayback.Idle -> start(replyID, texts)
         }
+    }
+
+    /** The play bar's jumps: about so many seconds on, or back. */
+    fun move(seconds: Int) {
+        reading?.move?.invoke(seconds)
+        soundsAgain()
+    }
+
+    /** The play bar's speed, as the person just chose it. */
+    fun setSpeed(speed: Float) {
+        reading?.setSpeed?.invoke(speed)
+        soundsAgain()
+    }
+
+    /** The voice starts anew from its new place: watched like any other silence. */
+    private fun soundsAgain() {
+        (playback.value as? ListenPlayback.Playing)?.let { watchSilence(it.replyID) }
     }
 
     /** [owner]'s screen is gone; a reading another screen started since goes on. */
@@ -102,7 +124,8 @@ class ListenController(private val speech: SpeechClient, private val scope: Coro
         AppLog.voice.notice("Listen: ${pieces.size} sentences, ${pieces.sumOf(String::length)} characters, ${if (voice == null) "own" else "spare"} voice")
         playback.value = ListenPlayback.Loading(replyID)
         val began = TimeSource.Monotonic.markNow()
-        val reading = speech.read(pieces, voice)
+        read.value = 0f
+        val reading = speech.read(pieces, voice, speed())
         this.reading = reading
         watchSilence(replyID)
         // Undispatched: the voice stops with the collection, so the collection must have begun.
@@ -118,6 +141,7 @@ class ListenController(private val speech: SpeechClient, private val scope: Coro
                         }
                         SpeechClient.Event.Waiting -> watchSilence(replyID)
                         SpeechClient.Event.Paused -> hold(replyID)
+                        is SpeechClient.Event.Reached -> read.value = event.progress
                     }
                 }
             } catch (error: ListenError) {
@@ -162,15 +186,23 @@ class ListenClient(
     val state: StateFlow<ListenPlayback>,
     val toggle: suspend (owner: String, replyID: String, texts: List<String>) -> Unit,
     val stop: suspend (owner: String) -> Unit,
+    val progress: StateFlow<Float> = MutableStateFlow(0f),
+    val move: suspend (seconds: Int) -> Unit = {},
+    val setSpeed: suspend (Float) -> Unit = {},
 ) {
     companion object Key : DependencyKey<ListenClient> {
         override val liveValue: ListenClient by lazy {
             val main = Dispatchers.Main.immediate
-            val controller = ListenController(dependency(SpeechClient), CoroutineScope(SupervisorJob() + main))
+            val controller = ListenController(dependency(SpeechClient), CoroutineScope(SupervisorJob() + main)) {
+                shared(VoiceSharedKeys.listenSpeed).value
+            }
             ListenClient(
                 state = controller.state,
                 toggle = { owner, replyID, texts -> withContext(main) { controller.toggle(owner, replyID, texts) } },
                 stop = { owner -> withContext(main) { controller.stop(owner) } },
+                progress = controller.progress,
+                move = { seconds -> withContext(main) { controller.move(seconds) } },
+                setSpeed = { speed -> withContext(main) { controller.setSpeed(speed) } },
             )
         }
 

@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">जारी रखें</string>
     <string name="transcript_reply_listen_stop">सुनना बंद करें</string>
     <string name="transcript_reply_listen_retry">फिर से सुनें</string>
+    <string name="transcript_listen_back">15 सेकंड पीछे</string>
+    <string name="transcript_listen_forward">15 सेकंड आगे</string>
+    <string name="transcript_listen_speed">गति</string>
     <string name="transcript_listen_ready">आवाज़ तैयार हो रही है…</string>
     <string name="transcript_listen_volume">वॉल्यूम पूरी तरह कम है।</string>
     <string name="transcript_listen_busy">कॉल ध्वनि का उपयोग कर रही है। फिर से कोशिश के लिए ! पर टैप करें।</string>

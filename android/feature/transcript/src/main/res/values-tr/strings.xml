@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Sürdür</string>
     <string name="transcript_reply_listen_stop">Dinlemeyi durdur</string>
     <string name="transcript_reply_listen_retry">Yeniden dinle</string>
+    <string name="transcript_listen_back">15 saniye geri</string>
+    <string name="transcript_listen_forward">15 saniye ileri</string>
+    <string name="transcript_listen_speed">Hız</string>
     <string name="transcript_listen_ready">Ses hazırlanıyor…</string>
     <string name="transcript_listen_volume">Ses tamamen kısık.</string>
     <string name="transcript_listen_busy">Sesi bir arama kullanıyor. Yeniden denemek için ! simgesine dokunun.</string>

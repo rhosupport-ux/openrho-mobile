@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Halda áfram</string>
     <string name="transcript_reply_listen_stop">Hætta að hlusta</string>
     <string name="transcript_reply_listen_retry">Hlusta aftur</string>
+    <string name="transcript_listen_back">15 sekúndur til baka</string>
+    <string name="transcript_listen_forward">15 sekúndur áfram</string>
+    <string name="transcript_listen_speed">Hraði</string>
     <string name="transcript_listen_ready">Röddin er undirbúin…</string>
     <string name="transcript_listen_volume">Hljóðstyrkurinn er alveg niðri.</string>
     <string name="transcript_listen_busy">Símtal notar hljóðið. Ýttu á ! til að reyna aftur.</string>

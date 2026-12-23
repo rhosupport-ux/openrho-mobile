@@ -35,20 +35,25 @@ class ListenError(val note: ListenNote) : Exception(note.name)
  * its place by making [Reading]s. Called on the main thread.
  */
 class SpeechClient(
-    /** Reads the pieces in order with that voice of the phone (null: the one the person picked in Android). */
-    val read: (pieces: List<String>, voice: String?) -> Reading,
+    /** Reads the pieces in order at that speed, with that voice of the phone (null: the one the person picked in Android). */
+    val read: (pieces: List<String>, voice: String?, speed: Float) -> Reading,
     /** A voice to try when that one made no sound; null for the phone's own. */
     val another: suspend (voice: String?) -> String? = { null },
     /** The volume is all the way down. */
     val isSilenced: () -> Boolean = { false },
 ) {
-    enum class Event {
+    sealed interface Event {
         /** Sound started, or went on after a pause. */
-        Sounding,
+        data object Sounding : Event
+
         /** Between two sentences. */
-        Waiting,
+        data object Waiting : Event
+
         /** Held by Android: another app or a phone call has the sound. */
-        Paused,
+        data object Paused : Event
+
+        /** How much of the reply has been read, 0 to 1. */
+        data class Reached(val progress: Float) : Event
     }
 
     /** One reply being read. */
@@ -57,19 +62,22 @@ class SpeechClient(
         val events: Flow<Event>,
         val pause: () -> Unit,
         val resume: () -> Unit,
+        /** About so many seconds on, or back. */
+        val move: (seconds: Int) -> Unit = {},
+        val setSpeed: (Float) -> Unit = {},
     )
 
     companion object Key : DependencyKey<SpeechClient> {
         override val liveValue: SpeechClient by lazy {
             val context = dependency(AppContext)
             SpeechClient(
-                read = { pieces, voice -> SystemReading(context, pieces, voice).start() },
+                read = { pieces, voice, speed -> SystemReading(context, pieces, voice, speed).start() },
                 another = { if (it == null) spareVoice(context) else null },
                 isSilenced = { context.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_MUSIC) == 0 },
             )
         }
 
-        override val testValue: SpeechClient = SpeechClient(read = { _, _ -> Reading(emptyFlow(), {}, {}) })
+        override val testValue: SpeechClient = SpeechClient(read = { _, _, _ -> Reading(emptyFlow(), {}, {}) })
 
         /** The best other voice of the person's language that is on the phone. */
         private suspend fun spareVoice(context: Context): String? = suspendCancellableCoroutine { done ->
@@ -94,7 +102,7 @@ class SpeechClient(
  * One reply on Android's speech engine. Its own connection, so one that stopped answering takes nothing
  * with it. The engine can't hold a voice, only stop it: a resume reads on from the word it stopped at.
  */
-private class SystemReading(context: Context, private val pieces: List<String>, private val voice: String?) {
+private class SystemReading(context: Context, private val pieces: List<String>, private val voice: String?, private var speed: Float) {
     private val main = Handler(Looper.getMainLooper())
     private val audio = context.getSystemService(AudioManager::class.java)
     private val events = Channel<SpeechClient.Event>(Channel.UNLIMITED)
@@ -108,9 +116,9 @@ private class SystemReading(context: Context, private val pieces: List<String>, 
     private var isOver = false
     /** When another app took the sound; null while we have it. */
     private var lostAt: Long? = null
-    /** The piece being read, and the word in it. */
-    private var piece = 0
-    private var word = 0
+    private val place = ListenPlace(pieces)
+    /** When the sentence being read began. */
+    private var began = 0L
     /** Fences the calls of a stopped round from the one after it. */
     private var round = 0
 
@@ -125,24 +133,36 @@ private class SystemReading(context: Context, private val pieces: List<String>, 
             lostAt = null
             if (isReady) speak()
         },
+        move = { seconds -> anew { place.move(seconds, speed) } },
+        setSpeed = { faster -> anew { speed = faster } },
     )
+
+    /** The engine reads what it was given: a change stops it and reads on from the new place. */
+    private fun anew(change: () -> Unit) {
+        val isSounding = isReady && !isPaused && lostAt == null
+        if (isSounding) hush()
+        change()
+        events.trySend(SpeechClient.Event.Reached(place.progress))
+        if (place.isOver) events.close() else if (isSounding) speak()
+    }
 
     private fun begin(status: Int) {
         if (status != TextToSpeech.SUCCESS || speech.engines.isEmpty()) return fail(ListenNote.NoVoice)
         speech.setAudioAttributes(attributes)
         voice?.let { name -> runCatching { speech.voices }.getOrNull()?.firstOrNull { it.name == name }?.let(speech::setVoice) }
         speech.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(id: String) = said(id) { at, _ ->
-                if (at != piece) { piece = at; word = 0 }
+            override fun onStart(id: String) = said(id) { at, from ->
+                began = SystemClock.elapsedRealtime()
+                reached(at, from)
                 events.trySend(SpeechClient.Event.Sounding)
             }
 
-            override fun onRangeStart(id: String, start: Int, end: Int, frame: Int) = said(id) { _, from -> word = from + start }
+            override fun onRangeStart(id: String, start: Int, end: Int, frame: Int) = said(id) { at, from -> reached(at, from + start) }
 
-            override fun onDone(id: String) = said(id) { at, _ ->
-                piece = at + 1
-                word = 0
-                if (piece == pieces.size) events.close() else events.trySend(SpeechClient.Event.Waiting)
+            override fun onDone(id: String) = said(id) { at, from ->
+                place.measure(at, from, SystemClock.elapsedRealtime() - began, speed)
+                reached(at + 1, 0)
+                if (place.isOver) events.close() else events.trySend(SpeechClient.Event.Waiting)
             }
 
             @Deprecated("Android calls the one with the reason")
@@ -163,13 +183,19 @@ private class SystemReading(context: Context, private val pieces: List<String>, 
         main.post { if (!isOver && of == round) then(at, from) }
     }
 
+    private fun reached(piece: Int, letter: Int) {
+        place.reach(piece, letter)
+        events.trySend(SpeechClient.Event.Reached(place.progress))
+    }
+
     private fun speak() {
         val inCall = audio.mode == AudioManager.MODE_IN_CALL || audio.mode == AudioManager.MODE_IN_COMMUNICATION
         if (inCall || audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return fail(ListenNote.AudioBusy)
         round += 1
-        for (at in piece until pieces.size) {
-            val from = if (at == piece) word else 0
-            val queue = if (at == piece) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
+        speech.setSpeechRate(speed)
+        for (at in place.piece until pieces.size) {
+            val from = if (at == place.piece) place.letter else 0
+            val queue = if (at == place.piece) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD
             if (speech.speak(pieces[at].substring(from), queue, null, "$round:$at:$from") != TextToSpeech.SUCCESS) return fail(ListenNote.NoSound)
         }
     }

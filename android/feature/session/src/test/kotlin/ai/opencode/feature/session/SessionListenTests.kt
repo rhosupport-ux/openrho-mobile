@@ -14,6 +14,9 @@ import ai.opencode.feature.transcript.ReplyListenState
 import ai.opencode.feature.voice.ListenClient
 import ai.opencode.feature.voice.ListenNote
 import ai.opencode.feature.voice.ListenPlayback
+import ai.opencode.feature.voice.VoiceSharedKeys
+import ai.opencode.core.sharing.shared
+import ai.opencode.feature.session.SessionTestSupport.settle
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -25,6 +28,7 @@ class SessionListenTests {
     private class FakeListen {
         val toggles = LockIsolated(listOf<Toggle>())
         val stops = LockIsolated(0)
+        val bar = LockIsolated(listOf<String>())
         val playback = MutableStateFlow<ListenPlayback>(ListenPlayback.Idle)
         private var owner: String? = null
         val client = ListenClient(
@@ -40,6 +44,8 @@ class SessionListenTests {
                     stops.update { it + 1 }
                 }
             },
+            move = { bar.append("move $it") },
+            setSpeed = { bar.append("$it") },
         )
     }
 
@@ -72,6 +78,22 @@ class SessionListenTests {
             it.copy(listen = ListenPlayback.Idle)
         }
         assertEquals(ListenPlayback.Idle, store.state.listen)
+        store.finish()
+    }
+
+    @Test fun thePlayBarJumpsAndItsSpeedIsKept() = sessionTest { h ->
+        val listen = FakeListen()
+        val store = h.store(h.makeState()) {
+            this[ListenClient] = listen.client
+            this[HapticsClient] = HapticsRecorder().client
+        }
+        store.exhaustive = false
+        store.send(Action.ListenMoved(-15))
+        for (tap in 1..4) store.send(Action.ListenSpeedTapped)
+        settle()
+        assertEquals(setOf("move -15", "1.25", "1.5", "2.0", "1.0"), listen.bar.value.toSet())
+        store.send(Action.ListenSpeedTapped)
+        assertEquals("kept for the next reply", 1.25f, store.withDependencies { shared(VoiceSharedKeys.listenSpeed).value })
         store.finish()
     }
 

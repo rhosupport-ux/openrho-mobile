@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Идома додан</string>
     <string name="transcript_reply_listen_stop">Қатъ кардани гӯшкунӣ</string>
     <string name="transcript_reply_listen_retry">Аз нав гӯш кардан</string>
+    <string name="transcript_listen_back">15 сония ба қафо</string>
+    <string name="transcript_listen_forward">15 сония ба пеш</string>
+    <string name="transcript_listen_speed">Суръат</string>
     <string name="transcript_listen_ready">Овоз омода мешавад…</string>
     <string name="transcript_listen_volume">Баландии садо пурра паст аст.</string>
     <string name="transcript_listen_busy">Занг садоро истифода мебарад. Барои такрор ! -ро ламс кунед.</string>

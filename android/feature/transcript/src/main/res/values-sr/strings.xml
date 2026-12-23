@@ -58,6 +58,9 @@
     <string name="transcript_reply_listen_resume">Настави</string>
     <string name="transcript_reply_listen_stop">Заустави слушање</string>
     <string name="transcript_reply_listen_retry">Слушај поново</string>
+    <string name="transcript_listen_back">15 секунди уназад</string>
+    <string name="transcript_listen_forward">15 секунди унапред</string>
+    <string name="transcript_listen_speed">Брзина</string>
     <string name="transcript_listen_ready">Глас се припрема…</string>
     <string name="transcript_listen_volume">Јачина звука је потпуно смањена.</string>
     <string name="transcript_listen_busy">Позив користи звук. Додирните ! да покушате поново.</string>

@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">다시 재생</string>
     <string name="transcript_reply_listen_stop">듣기 중지</string>
     <string name="transcript_reply_listen_retry">다시 듣기</string>
+    <string name="transcript_listen_back">15초 뒤로</string>
+    <string name="transcript_listen_forward">15초 앞으로</string>
+    <string name="transcript_listen_speed">속도</string>
     <string name="transcript_listen_ready">음성을 준비하고 있어요…</string>
     <string name="transcript_listen_volume">음량이 완전히 내려가 있어요.</string>
     <string name="transcript_listen_busy">통화에서 소리를 사용 중이에요. !를 탭하여 다시 시도하세요.</string>

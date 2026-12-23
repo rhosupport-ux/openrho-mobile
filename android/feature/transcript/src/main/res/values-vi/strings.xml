@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">Tiếp tục</string>
     <string name="transcript_reply_listen_stop">Dừng nghe</string>
     <string name="transcript_reply_listen_retry">Nghe lại</string>
+    <string name="transcript_listen_back">Lùi 15 giây</string>
+    <string name="transcript_listen_forward">Tiến 15 giây</string>
+    <string name="transcript_listen_speed">Tốc độ</string>
     <string name="transcript_listen_ready">Đang chuẩn bị giọng đọc…</string>
     <string name="transcript_listen_volume">Âm lượng đang ở mức thấp nhất.</string>
     <string name="transcript_listen_busy">Một cuộc gọi đang dùng âm thanh. Nhấn ! để thử lại.</string>

@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">继续</string>
     <string name="transcript_reply_listen_stop">停止收听</string>
     <string name="transcript_reply_listen_retry">重新收听</string>
+    <string name="transcript_listen_back">后退 15 秒</string>
+    <string name="transcript_listen_forward">前进 15 秒</string>
+    <string name="transcript_listen_speed">速度</string>
     <string name="transcript_listen_ready">正在准备语音…</string>
     <string name="transcript_listen_volume">音量已调到最低。</string>
     <string name="transcript_listen_busy">通话正在占用声音。点按 ! 重试。</string>

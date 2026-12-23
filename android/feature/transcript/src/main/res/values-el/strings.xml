@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Συνέχεια</string>
     <string name="transcript_reply_listen_stop">Διακοπή ακρόασης</string>
     <string name="transcript_reply_listen_retry">Ακρόαση ξανά</string>
+    <string name="transcript_listen_back">15 δευτερόλεπτα πίσω</string>
+    <string name="transcript_listen_forward">15 δευτερόλεπτα μπροστά</string>
+    <string name="transcript_listen_speed">Ταχύτητα</string>
     <string name="transcript_listen_ready">Η φωνή ετοιμάζεται…</string>
     <string name="transcript_listen_volume">Η ένταση είναι τελείως χαμηλωμένη.</string>
     <string name="transcript_listen_busy">Μια κλήση χρησιμοποιεί τον ήχο. Πατήστε ! για νέα προσπάθεια.</string>

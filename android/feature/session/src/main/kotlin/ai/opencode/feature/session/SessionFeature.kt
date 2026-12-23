@@ -299,6 +299,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val voice: VoiceFeature.State? = null,
         /** What Listen is playing for this screen's replies (OpenRho, spec §13). */
         val listen: ListenPlayback = ListenPlayback.Idle,
+        val listenSpeed: Shared<Float> = shared(VoiceSharedKeys.listenSpeed),
         /** A subagent pushed over its parent: its calls start on the root's session. */
         val callsFromRoot: Boolean = false,
         /** A pushed subagent covers this screen. */
@@ -612,6 +613,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class CopyTextTapped(val text: String) : Action
         /** The reply's Listen glyph (OpenRho, spec §13): play, pause/resume, or switch replies. */
         data class ListenTapped(val replyID: String, val texts: List<String>) : Action
+        /** The play bar: some seconds on, or back. */
+        data class ListenMoved(val seconds: Int) : Action
+        /** The play bar's speed: the next one. */
+        data object ListenSpeedTapped : Action
         /** The Listen controller's playback moved. */
         data class ListenPlaybackChanged(val playback: ListenPlayback) : Action
         /** Selected text in an assistant reply quoted into the composer draft. */

@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Dowam et</string>
     <string name="transcript_reply_listen_stop">Diňlemegi bes et</string>
     <string name="transcript_reply_listen_retry">Gaýtadan diňle</string>
+    <string name="transcript_listen_back">15 sekunt yza</string>
+    <string name="transcript_listen_forward">15 sekunt öňe</string>
+    <string name="transcript_listen_speed">Tizlik</string>
     <string name="transcript_listen_ready">Ses taýýarlanýar…</string>
     <string name="transcript_listen_volume">Ses derejesi doly peseldilen.</string>
     <string name="transcript_listen_busy">Sesi jaň ulanýar. Gaýtalamak üçin ! belgisine basyň.</string>

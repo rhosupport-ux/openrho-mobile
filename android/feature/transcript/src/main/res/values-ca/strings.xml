@@ -58,6 +58,9 @@
     <string name="transcript_reply_listen_resume">Reprèn</string>
     <string name="transcript_reply_listen_stop">Atura l’escolta</string>
     <string name="transcript_reply_listen_retry">Torna a escoltar</string>
+    <string name="transcript_listen_back">15 segons enrere</string>
+    <string name="transcript_listen_forward">15 segons endavant</string>
+    <string name="transcript_listen_speed">Velocitat</string>
     <string name="transcript_listen_ready">S’està preparant la veu…</string>
     <string name="transcript_listen_volume">El volum és al mínim.</string>
     <string name="transcript_listen_busy">Una trucada fa servir el so. Toca ! per tornar-ho a provar.</string>

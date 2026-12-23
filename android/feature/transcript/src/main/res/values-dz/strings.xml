@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">སླར་འགོ་འཛུགས</string>
     <string name="transcript_reply_listen_stop">ཉན་ནི་བཀག།</string>
     <string name="transcript_reply_listen_retry">ལོག་ཉན།</string>
+    <string name="transcript_listen_back">སྐར་ཆ་༡༥་རྒྱབ་ཁར།</string>
+    <string name="transcript_listen_forward">སྐར་ཆ་༡༥་གདོང་ཁར།</string>
+    <string name="transcript_listen_speed">མགྱོགས་ཚད།</string>
     <string name="transcript_listen_ready">སྐད་གྲ་སྒྲིག་འབད་དོ…</string>
     <string name="transcript_listen_volume">སྐད་ཤུགས་ཆ་མཉམ་མར་བཏང་སྟེ་འདུག</string>
     <string name="transcript_listen_busy">ཁ་པར་གྱིས་སྒྲ་ལག་ལེན་འཐབ་དོ། ལོག་འབད་ནིའི་དོན་ལུ་ ! ཨེབ།</string>

@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Resume</string>
     <string name="transcript_reply_listen_stop">Stop listening</string>
     <string name="transcript_reply_listen_retry">Retry listening</string>
+    <string name="transcript_listen_back">Back 15 seconds</string>
+    <string name="transcript_listen_forward">Forward 15 seconds</string>
+    <string name="transcript_listen_speed">Speed</string>
     <string name="transcript_listen_ready">Getting the voice ready…</string>
     <string name="transcript_listen_volume">Your volume is all the way down.</string>
     <string name="transcript_listen_busy">A call has the sound. Tap ! to retry.</string>

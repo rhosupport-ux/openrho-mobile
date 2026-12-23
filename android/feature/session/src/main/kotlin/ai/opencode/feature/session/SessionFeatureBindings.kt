@@ -19,6 +19,7 @@ import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerAutocompleteReducer
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.voice.DotScopeSimulation
+import ai.opencode.feature.voice.ListenPlace
 import ai.opencode.feature.voice.ListenPlayback
 import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.core.sharing.shared
@@ -121,6 +122,20 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
                 }.cancellable(SessionFeature.CancelID.Listen, cancelInFlight = true),
             )
         }
+    }
+
+    is Action.ListenMoved -> {
+        haptics.play(Haptic.tap)
+        val listen = listen
+        Reduced(state, Effect.run { listen.move(action.seconds) })
+    }
+
+    Action.ListenSpeedTapped -> {
+        haptics.play(Haptic.tap)
+        val listen = listen
+        val speed = ListenPlace.faster(state.listenSpeed.value)
+        state.listenSpeed.set(speed)
+        Reduced(state, Effect.run { listen.setSpeed(speed) })
     }
 
     is Action.ListenPlaybackChanged -> Reduced(state.copy(listen = action.playback))

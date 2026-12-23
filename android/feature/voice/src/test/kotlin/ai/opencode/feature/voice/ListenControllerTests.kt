@@ -18,18 +18,19 @@ import org.junit.Test
 class ListenControllerTests {
     /** A voice that says what the test tells it to. */
     private class Voice {
-        class Read(val pieces: List<String>, val voice: String?, val events: Channel<Event>)
+        class Read(val pieces: List<String>, val voice: String?, val speed: Float, val events: Channel<Event>)
 
         val reads = mutableListOf<Read>()
         var pauses = 0
         var resumes = 0
         var ended = 0
         var isSilenced = false
+        val bar = mutableListOf<String>()
 
         val client = SpeechClient(
-            read = { pieces, voice ->
+            read = { pieces, voice, speed ->
                 val events = Channel<Event>(Channel.UNLIMITED)
-                reads += Read(pieces, voice, events)
+                reads += Read(pieces, voice, speed, events)
                 SpeechClient.Reading(
                     events = events.consumeAsFlow().onCompletion { ended += 1 },
                     pause = { pauses += 1 },
@@ -37,6 +38,8 @@ class ListenControllerTests {
                         resumes += 1
                         events.trySend(Event.Sounding)
                     },
+                    move = { bar += "move $it" },
+                    setSpeed = { bar += "speed $it" },
                 )
             },
             another = { if (it == null) "spare" else null },
@@ -169,6 +172,65 @@ class ListenControllerTests {
         runCurrent()
         assertEquals(ListenPlayback.Idle, listen.state.value)
         assertEquals(2, voice.ended)
+    }
+
+    // endregion
+
+    // region The play bar
+
+    @Test fun theBarFollowsTheReadingAndReachesTheVoice() = listen { voice, listen ->
+        listen.tap("r1")
+        voice.say(Event.Sounding)
+        voice.say(Event.Reached(0.4f))
+        runCurrent()
+        assertEquals(0.4f, listen.progress.value)
+        listen.move(15)
+        listen.setSpeed(1.5f)
+        assertEquals(listOf("move 15", "speed 1.5"), voice.bar)
+        advanceTimeBy(1_501)
+        assertEquals("a voice that doesn't come back is noticed", ListenPlayback.Playing("r1", ListenNote.GettingReady), listen.state.value)
+        voice.say(Event.Sounding)
+        runCurrent()
+        assertEquals(ListenPlayback.Playing("r1"), listen.state.value)
+        listen.tap("r2")
+        assertEquals("the next reply starts at its beginning", 0f, listen.progress.value)
+    }
+
+    @Test fun aSpeedIsKeptForTheNextReply() = runTest {
+        val voice = Voice()
+        var speed = 1f
+        val listen = ListenController(voice.client, backgroundScope) { speed }
+        listen.tap("r1")
+        speed = ListenPlace.faster(speed)
+        listen.tap("r2")
+        assertEquals(listOf(1f, 1.25f), voice.reads.map { it.speed })
+        assertEquals(listOf(1.25f, 1.5f, 2f, 1f), ListenPlace.speeds.map(ListenPlace::faster))
+    }
+
+    @Test fun aJumpLandsOnAWordAndPastTheEndItIsOver() {
+        // Ten sentences of 60 letters: 600 letters, 40 s at the usual 15 a second.
+        val sentence = "a word ".repeat(9).take(60)
+        val place = ListenPlace(List(10) { sentence })
+        place.move(15, speed = 1f)
+        assertEquals(3, place.piece)
+        assertTrue("on the start of a word", place.letter == 0 || sentence[place.letter - 1] == ' ')
+        assertEquals(0.37f, place.progress, 0.02f)
+        place.move(-15, speed = 1f)
+        assertEquals("back never goes before the start", 0f, place.progress, 0.02f)
+        place.move(-15, speed = 1f)
+        assertEquals(0f, place.progress)
+        place.move(15, speed = 2f)
+        assertEquals("twice as fast, 15 seconds are twice as many letters", 0.75f, place.progress, 0.02f)
+        place.move(15, speed = 1f)
+        assertTrue(place.isOver)
+        assertEquals(1f, place.progress)
+    }
+
+    @Test fun aSlowVoiceJumpsFewerLetters() {
+        val place = ListenPlace(List(10) { "x".repeat(60) })
+        place.measure(0, from = 0, took = 12_000, speed = 1f)
+        place.move(15, speed = 1f)
+        assertEquals("five letters a second", 1, place.piece)
     }
 
     // endregion

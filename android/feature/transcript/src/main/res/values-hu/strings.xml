@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Folytatás</string>
     <string name="transcript_reply_listen_stop">Hallgatás leállítása</string>
     <string name="transcript_reply_listen_retry">Meghallgatás újra</string>
+    <string name="transcript_listen_back">15 másodperc vissza</string>
+    <string name="transcript_listen_forward">15 másodperc előre</string>
+    <string name="transcript_listen_speed">Sebesség</string>
     <string name="transcript_listen_ready">A hang előkészítése…</string>
     <string name="transcript_listen_volume">A hangerő teljesen le van véve.</string>
     <string name="transcript_listen_busy">Egy hívás használja a hangot. Koppints a ! jelre az újrapróbáláshoz.</string>

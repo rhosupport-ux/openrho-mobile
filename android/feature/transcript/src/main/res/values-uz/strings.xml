@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Davom ettirish</string>
     <string name="transcript_reply_listen_stop">Tinglashni to‘xtatish</string>
     <string name="transcript_reply_listen_retry">Qayta tinglash</string>
+    <string name="transcript_listen_back">15 soniya orqaga</string>
+    <string name="transcript_listen_forward">15 soniya oldinga</string>
+    <string name="transcript_listen_speed">Tezlik</string>
     <string name="transcript_listen_ready">Ovoz tayyorlanmoqda…</string>
     <string name="transcript_listen_volume">Ovoz balandligi butunlay past.</string>
     <string name="transcript_listen_busy">Ovozdan qo‘ng‘iroq foydalanmoqda. Qayta urinish uchun ! belgisiga bosing.</string>

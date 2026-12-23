@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Շարունակել</string>
     <string name="transcript_reply_listen_stop">Դադարեցնել լսելը</string>
     <string name="transcript_reply_listen_retry">Նորից լսել</string>
+    <string name="transcript_listen_back">15 վայրկյան հետ</string>
+    <string name="transcript_listen_forward">15 վայրկյան առաջ</string>
+    <string name="transcript_listen_speed">Արագություն</string>
     <string name="transcript_listen_ready">Ձայնը պատրաստվում է…</string>
     <string name="transcript_listen_volume">Ձայնի ուժգնությունը լրիվ իջեցված է։</string>
     <string name="transcript_listen_busy">Զանգն օգտագործում է ձայնը։ Կրկին փորձելու համար հպեք ! նշանին։</string>

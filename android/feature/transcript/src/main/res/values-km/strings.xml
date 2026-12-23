@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">បន្ត</string>
     <string name="transcript_reply_listen_stop">ឈប់ស្តាប់</string>
     <string name="transcript_reply_listen_retry">ស្តាប់ម្តងទៀត</string>
+    <string name="transcript_listen_back">ថយក្រោយ 15 វិនាទី</string>
+    <string name="transcript_listen_forward">ទៅមុខ 15 វិនាទី</string>
+    <string name="transcript_listen_speed">ល្បឿន</string>
     <string name="transcript_listen_ready">កំពុងរៀបចំសំឡេង…</string>
     <string name="transcript_listen_volume">កម្រិតសំឡេងបានបន្ថយអស់ហើយ។</string>
     <string name="transcript_listen_busy">ការហៅកំពុងប្រើសំឡេង។ ចុច ! ដើម្បីព្យាយាមម្តងទៀត។</string>

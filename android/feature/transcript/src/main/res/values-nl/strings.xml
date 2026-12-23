@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Hervatten</string>
     <string name="transcript_reply_listen_stop">Stoppen met luisteren</string>
     <string name="transcript_reply_listen_retry">Opnieuw luisteren</string>
+    <string name="transcript_listen_back">15 seconden terug</string>
+    <string name="transcript_listen_forward">15 seconden vooruit</string>
+    <string name="transcript_listen_speed">Snelheid</string>
     <string name="transcript_listen_ready">Stem wordt voorbereid…</string>
     <string name="transcript_listen_volume">Het volume staat helemaal uit.</string>
     <string name="transcript_listen_busy">Een gesprek gebruikt het geluid. Tik op ! om het opnieuw te proberen.</string>

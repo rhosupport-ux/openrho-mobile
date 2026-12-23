@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">繼續</string>
     <string name="transcript_reply_listen_stop">停止收聽</string>
     <string name="transcript_reply_listen_retry">重新收聽</string>
+    <string name="transcript_listen_back">倒轉 15 秒</string>
+    <string name="transcript_listen_forward">快轉 15 秒</string>
+    <string name="transcript_listen_speed">速度</string>
     <string name="transcript_listen_ready">正在準備語音…</string>
     <string name="transcript_listen_volume">音量已調到最低。</string>
     <string name="transcript_listen_busy">通話正在使用聲音。輕觸 ! 重試。</string>

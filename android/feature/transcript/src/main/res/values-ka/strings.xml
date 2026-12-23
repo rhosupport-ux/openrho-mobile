@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">გაგრძელება</string>
     <string name="transcript_reply_listen_stop">მოსმენის შეჩერება</string>
     <string name="transcript_reply_listen_retry">ხელახლა მოსმენა</string>
+    <string name="transcript_listen_back">15 წამით უკან</string>
+    <string name="transcript_listen_forward">15 წამით წინ</string>
+    <string name="transcript_listen_speed">სიჩქარე</string>
     <string name="transcript_listen_ready">ხმა მზადდება…</string>
     <string name="transcript_listen_volume">ხმა ბოლომდე ჩაწეულია.</string>
     <string name="transcript_listen_busy">ხმას ზარი იყენებს. ხელახლა საცდელად შეეხეთ !-ს.</string>

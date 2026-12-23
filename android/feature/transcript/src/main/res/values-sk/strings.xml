@@ -59,6 +59,9 @@
     <string name="transcript_reply_listen_resume">Pokračovať</string>
     <string name="transcript_reply_listen_stop">Zastaviť počúvanie</string>
     <string name="transcript_reply_listen_retry">Počúvať znova</string>
+    <string name="transcript_listen_back">O 15 sekúnd späť</string>
+    <string name="transcript_listen_forward">O 15 sekúnd dopredu</string>
+    <string name="transcript_listen_speed">Rýchlosť</string>
     <string name="transcript_listen_ready">Hlas sa pripravuje…</string>
     <string name="transcript_listen_volume">Hlasitosť je úplne stiahnutá.</string>
     <string name="transcript_listen_busy">Zvuk používa hovor. Klepnutím na ! to skúste znova.</string>

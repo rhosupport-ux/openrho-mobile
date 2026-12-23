@@ -58,6 +58,9 @@
     <string name="transcript_reply_listen_resume">Reprendre</string>
     <string name="transcript_reply_listen_stop">Arrêter l’écoute</string>
     <string name="transcript_reply_listen_retry">Réécouter</string>
+    <string name="transcript_listen_back">Reculer de 15 secondes</string>
+    <string name="transcript_listen_forward">Avancer de 15 secondes</string>
+    <string name="transcript_listen_speed">Vitesse</string>
     <string name="transcript_listen_ready">Préparation de la voix…</string>
     <string name="transcript_listen_volume">Le volume est au minimum.</string>
     <string name="transcript_listen_busy">Un appel utilise le son. Touchez ! pour réessayer.</string>

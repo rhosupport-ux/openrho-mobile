@@ -38,7 +38,7 @@ class SessionDictationBoundaryTests {
     private class VoiceBoundary {
         val calls = LockIsolated(listOf<String>())
         val speech = SpeechClient(
-            read = { _, _ -> calls.append("speech.read"); SpeechClient.Reading(emptyFlow(), {}, {}) },
+            read = { _, _, _ -> calls.append("speech.read"); SpeechClient.Reading(emptyFlow(), {}, {}) },
         )
         val listen = ListenClient(
             state = MutableStateFlow(ListenPlayback.Idle),

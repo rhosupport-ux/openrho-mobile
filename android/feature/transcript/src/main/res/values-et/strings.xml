@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Jätka</string>
     <string name="transcript_reply_listen_stop">Peata kuulamine</string>
     <string name="transcript_reply_listen_retry">Kuula uuesti</string>
+    <string name="transcript_listen_back">15 sekundit tagasi</string>
+    <string name="transcript_listen_forward">15 sekundit edasi</string>
+    <string name="transcript_listen_speed">Kiirus</string>
     <string name="transcript_listen_ready">Häält valmistatakse ette…</string>
     <string name="transcript_listen_volume">Helitugevus on täiesti maas.</string>
     <string name="transcript_listen_busy">Heli kasutab kõne. Uuesti proovimiseks puuduta !.</string>

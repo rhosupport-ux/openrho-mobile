@@ -34,6 +34,7 @@ import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionHeaderStyle
 import ai.opencode.feature.session.header.titleBreathing
+import ai.opencode.feature.transcript.LocalListenProgress
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.NewMessagesPlacement
 import ai.opencode.feature.transcript.R as TranscriptR
@@ -53,6 +54,7 @@ import ai.opencode.feature.transcript.rows.InlineToolRow
 import ai.opencode.feature.transcript.rows.LiveThoughtView
 import ai.opencode.feature.transcript.rows.LocalTranscriptRowSlots
 import ai.opencode.feature.transcript.rows.ReplyCopyGlyph
+import ai.opencode.feature.voice.ListenClient
 import ai.opencode.feature.voice.ListenNote
 import ai.opencode.feature.voice.ListenPlayback
 import ai.opencode.feature.transcript.rows.TranscriptFonts
@@ -282,7 +284,8 @@ fun SessionTranscriptView(
     val safeTop = WindowInsets.statusBarsIgnoringVisibility.inContainer().asPaddingValues().calculateTopPadding()
     val bottomObstruction = WindowInsets.ime.union(WindowInsets.bottomSafeArea).inContainer().asPaddingValues().calculateBottomPadding()
     // Separate from the projection, so geometry and jumps never rebuild the configuration.
-    CompositionLocalProvider(LocalTranscriptRowSlots provides rowSlots) {
+    val listenProgress = remember { dependency(ListenClient).progress }
+    CompositionLocalProvider(LocalTranscriptRowSlots provides rowSlots, LocalListenProgress provides listenProgress) {
         TranscriptList(
             configuration = projection.configuration,
             send = send,
@@ -572,7 +575,7 @@ object SessionTranscriptView {
             subagents = state.transcriptSubagents,
             sessionLinks = state.sessionLinks,
             isDraft = state.isDraft,
-            listenStates = state.listen.rowStates(),
+            listenStates = state.listen.rowStates(state.listenSpeed.value),
             offersListen = true,
             offersReport = offersReport,
             // Steering messages land at the next step, so they sit in the transcript as dim
@@ -691,6 +694,8 @@ object SessionTranscriptView {
         TranscriptAction.ShowEarlierTapped -> Action.ShowEarlierTapped
         is TranscriptAction.CopyTextTapped -> Action.CopyTextTapped(action.text)
         is TranscriptAction.ListenTapped -> Action.ListenTapped(action.replyID, action.texts)
+        is TranscriptAction.ListenMoved -> Action.ListenMoved(action.seconds)
+        TranscriptAction.ListenSpeedTapped -> Action.ListenSpeedTapped
         is TranscriptAction.ReportTapped -> Action.ReportTapped(action.replyID, action.texts)
         is TranscriptAction.QuoteTextTapped -> Action.QuoteTextTapped(action.text)
         is TranscriptAction.LinkMenu -> Action.LinkMenu(action.action, action.url)
@@ -713,7 +718,7 @@ object SessionTranscriptView {
     }
 
     /** The Listen controller's playback as the rows' buttons. */
-    internal fun ListenPlayback.rowStates(): Map<String, ReplyListen> {
+    internal fun ListenPlayback.rowStates(speed: Float = 1f): Map<String, ReplyListen> {
         val state = when (this) {
             ListenPlayback.Idle -> return emptyMap()
             is ListenPlayback.Loading -> ReplyListenState.Loading
@@ -729,7 +734,7 @@ object SessionTranscriptView {
             ListenNote.NoSound -> TranscriptR.string.transcript_listen_no_sound
             ListenNote.NoVoice -> TranscriptR.string.transcript_listen_no_voice
         }
-        return mapOf(replyID.orEmpty() to ReplyListen(state, words))
+        return mapOf(replyID.orEmpty() to ReplyListen(state, words, speed))
     }
 
     /** A transcript row's subagent glyph as the activity orb reads it. */

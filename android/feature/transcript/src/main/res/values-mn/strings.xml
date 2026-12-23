@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Үргэлжлүүлэх</string>
     <string name="transcript_reply_listen_stop">Сонсохоо зогсоох</string>
     <string name="transcript_reply_listen_retry">Дахин сонсох</string>
+    <string name="transcript_listen_back">15 секунд ухраах</string>
+    <string name="transcript_listen_forward">15 секунд урагшлуулах</string>
+    <string name="transcript_listen_speed">Хурд</string>
     <string name="transcript_listen_ready">Хоолойг бэлтгэж байна…</string>
     <string name="transcript_listen_volume">Дууны түвшин бүрэн буурсан байна.</string>
     <string name="transcript_listen_busy">Дуудлага дууг ашиглаж байна. Дахин оролдохын тулд ! дээр товшино уу.</string>

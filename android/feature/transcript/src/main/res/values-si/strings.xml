@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">නැවත ආරම්භ කරන්න</string>
     <string name="transcript_reply_listen_stop">සවන් දීම නවත්වන්න</string>
     <string name="transcript_reply_listen_retry">නැවත සවන් දෙන්න</string>
+    <string name="transcript_listen_back">තත්පර 15ක් ආපසු</string>
+    <string name="transcript_listen_forward">තත්පර 15ක් ඉදිරියට</string>
+    <string name="transcript_listen_speed">වේගය</string>
     <string name="transcript_listen_ready">හඬ සූදානම් කරමින්…</string>
     <string name="transcript_listen_volume">හඬ පරිමාව සම්පූර්ණයෙන්ම අඩු කර ඇත.</string>
     <string name="transcript_listen_busy">ඇමතුමක් හඬ භාවිත කරයි. නැවත උත්සාහ කිරීමට ! තට්ටු කරන්න.</string>

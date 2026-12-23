@@ -74,6 +74,9 @@ object VoiceSharedKeys {
     /** Reconnect epochs for [rhoVoiceModelsByServer], like [voiceModelsEpochs]. */
     val rhoVoiceModelsEpochs = SharedKey.inMemory<Map<String, Int>>("rho-voice-models-epochs", emptyMap())
 
+    /** How fast Listen reads: one of [ListenPlace.speeds]. */
+    val listenSpeed = SharedKey.appStorage("listen-speed", 1f)
+
     /** Phone-local voice transcripts keyed by `serverID:sessionID`. */
     val voiceTranscripts = SharedKey.fileStorage<Map<String, VoiceTranscriptRecord>>(
         FileDirectory.Documents,

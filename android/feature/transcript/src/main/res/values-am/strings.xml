@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">መቀጠል</string>
     <string name="transcript_reply_listen_stop">ማዳመጥ አቁም</string>
     <string name="transcript_reply_listen_retry">እንደገና አዳምጥ</string>
+    <string name="transcript_listen_back">15 ሰከንድ ወደኋላ</string>
+    <string name="transcript_listen_forward">15 ሰከንድ ወደፊት</string>
+    <string name="transcript_listen_speed">ፍጥነት</string>
     <string name="transcript_listen_ready">ድምፁ በመዘጋጀት ላይ…</string>
     <string name="transcript_listen_volume">የድምፅ መጠኑ ሙሉ በሙሉ ዝቅ ብሏል።</string>
     <string name="transcript_listen_busy">ጥሪ ድምፁን እየተጠቀመ ነው። እንደገና ለመሞከር ! ን መታ ያድርጉ።</string>

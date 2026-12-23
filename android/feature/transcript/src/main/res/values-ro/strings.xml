@@ -58,6 +58,9 @@
     <string name="transcript_reply_listen_resume">Reia</string>
     <string name="transcript_reply_listen_stop">Oprește ascultarea</string>
     <string name="transcript_reply_listen_retry">Ascultă din nou</string>
+    <string name="transcript_listen_back">Înapoi 15 secunde</string>
+    <string name="transcript_listen_forward">Înainte 15 secunde</string>
+    <string name="transcript_listen_speed">Viteză</string>
     <string name="transcript_listen_ready">Se pregătește vocea…</string>
     <string name="transcript_listen_volume">Volumul este dat la minimum.</string>
     <string name="transcript_listen_busy">Un apel folosește sunetul. Atinge ! pentru a încerca din nou.</string>

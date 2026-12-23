@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Jatka</string>
     <string name="transcript_reply_listen_stop">Lopeta kuuntelu</string>
     <string name="transcript_reply_listen_retry">Kuuntele uudelleen</string>
+    <string name="transcript_listen_back">15 sekuntia taaksepäin</string>
+    <string name="transcript_listen_forward">15 sekuntia eteenpäin</string>
+    <string name="transcript_listen_speed">Nopeus</string>
     <string name="transcript_listen_ready">Ääntä valmistellaan…</string>
     <string name="transcript_listen_volume">Äänenvoimakkuus on nollassa.</string>
     <string name="transcript_listen_busy">Puhelu käyttää ääntä. Yritä uudelleen napauttamalla !.</string>

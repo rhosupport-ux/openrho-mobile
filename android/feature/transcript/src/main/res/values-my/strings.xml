@@ -56,6 +56,9 @@
     <string name="transcript_reply_listen_resume">ပြန်ဆက်လုပ်</string>
     <string name="transcript_reply_listen_stop">နားထောင်ခြင်းကို ရပ်ရန်</string>
     <string name="transcript_reply_listen_retry">ထပ်နားထောင်ရန်</string>
+    <string name="transcript_listen_back">၁၅ စက္ကန့် နောက်သို့</string>
+    <string name="transcript_listen_forward">၁၅ စက္ကန့် ရှေ့သို့</string>
+    <string name="transcript_listen_speed">အမြန်နှုန်း</string>
     <string name="transcript_listen_ready">အသံကို ပြင်ဆင်နေသည်…</string>
     <string name="transcript_listen_volume">အသံအတိုးအကျယ်ကို အကုန်လျှော့ထားသည်။</string>
     <string name="transcript_listen_busy">ဖုန်းခေါ်ဆိုမှုက အသံကို သုံးနေသည်။ ထပ်စမ်းရန် ! ကို တို့ပါ။</string>

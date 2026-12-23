@@ -11,6 +11,9 @@ import ai.opencode.server.model.OpenCodeRunError
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * What a transcript row or the list asks the session to do. iOS rows call
@@ -29,6 +32,9 @@ sealed interface TranscriptAction {
      * previous one.
      */
     data class ListenTapped(val replyID: String, val texts: List<String>) : TranscriptAction
+    /** The play bar while a reply is read: some seconds on (or back), and the next speed. */
+    data class ListenMoved(val seconds: Int) : TranscriptAction
+    data object ListenSpeedTapped : TranscriptAction
     /** The reply's Report glyph (OpenRho; no iOS counterpart yet): the session opens the report sheet. */
     data class ReportTapped(val replyID: String, val texts: List<String>) : TranscriptAction
     data class QuoteTextTapped(val text: String) : TranscriptAction
@@ -93,8 +99,11 @@ data class NewMessagesPlacement(val entryID: String, val generation: Int) {
 /** One reply's Listen button. */
 enum class ReplyListenState { Idle, Loading, Playing, Paused, Failed }
 
-/** The button, and why there is no sound or not yet: the words beside it. */
-data class ReplyListen(val state: ReplyListenState = ReplyListenState.Idle, @param:StringRes val note: Int? = null)
+/** The button, why there is no sound or not yet (the words beside it), and how fast it reads. */
+data class ReplyListen(val state: ReplyListenState = ReplyListenState.Idle, @param:StringRes val note: Int? = null, val speed: Float = 1f)
+
+/** How much of the reply being read aloud was read, 0 to 1. It moves with every word, so only the play bar collects it. */
+val LocalListenProgress = staticCompositionLocalOf<StateFlow<Float>> { MutableStateFlow(0f) }
 
 /**
  * Everything the list draws (iOS `TranscriptListViewController.Configuration`). The session

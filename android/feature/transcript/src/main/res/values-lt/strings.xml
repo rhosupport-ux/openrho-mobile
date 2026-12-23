@@ -59,6 +59,9 @@
     <string name="transcript_reply_listen_resume">Tęsti</string>
     <string name="transcript_reply_listen_stop">Nebeklausyti</string>
     <string name="transcript_reply_listen_retry">Klausyti dar kartą</string>
+    <string name="transcript_listen_back">15 sekundžių atgal</string>
+    <string name="transcript_listen_forward">15 sekundžių pirmyn</string>
+    <string name="transcript_listen_speed">Greitis</string>
     <string name="transcript_listen_ready">Balsas ruošiamas…</string>
     <string name="transcript_listen_volume">Garsas visiškai nutildytas.</string>
     <string name="transcript_listen_busy">Garsą naudoja skambutis. Bakstelėkite !, kad bandytumėte dar kartą.</string>

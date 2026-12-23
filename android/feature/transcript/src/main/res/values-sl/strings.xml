@@ -59,6 +59,9 @@
     <string name="transcript_reply_listen_resume">Nadaljuj</string>
     <string name="transcript_reply_listen_stop">Ustavi poslušanje</string>
     <string name="transcript_reply_listen_retry">Poslušaj znova</string>
+    <string name="transcript_listen_back">15 sekund nazaj</string>
+    <string name="transcript_listen_forward">15 sekund naprej</string>
+    <string name="transcript_listen_speed">Hitrost</string>
     <string name="transcript_listen_ready">Glas se pripravlja…</string>
     <string name="transcript_listen_volume">Glasnost je povsem znižana.</string>
     <string name="transcript_listen_busy">Zvok uporablja klic. Tapnite ! za nov poskus.</string>

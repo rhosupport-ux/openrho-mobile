@@ -57,6 +57,9 @@
     <string name="transcript_reply_listen_resume">Fortsett</string>
     <string name="transcript_reply_listen_stop">Stopp opplesing</string>
     <string name="transcript_reply_listen_retry">Lytt på nytt</string>
+    <string name="transcript_listen_back">15 sekunder tilbake</string>
+    <string name="transcript_listen_forward">15 sekunder frem</string>
+    <string name="transcript_listen_speed">Hastighet</string>
     <string name="transcript_listen_ready">Gjør stemmen klar…</string>
     <string name="transcript_listen_volume">Volumet er skrudd helt ned.</string>
     <string name="transcript_listen_busy">En samtale bruker lyden. Trykk på ! for å prøve igjen.</string>
