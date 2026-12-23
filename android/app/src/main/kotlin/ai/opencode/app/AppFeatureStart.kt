@@ -61,6 +61,10 @@ internal fun tellAboutYou(news: StartNews?, state: AppFeature.State): Reduced<Ap
     })
 }
 
+/** The computer and session Chat shows: whatever opens another one brings Chat to the front. */
+internal val AppFeature.State.shownChat: Pair<String, String?>?
+    get() = home?.let { it.server.persistenceID to it.sessionDetail?.session?.id }
+
 /** The first start's own pages, over the opening; the scanner and what follows stay the onboarding's. */
 internal val AppFeature.State.showsStart: Boolean
     get() = showsResonance && resonanceScreen.page == ResonanceScreen.Page.Onboarding && resonanceScreen.deepLink == null &&
