@@ -525,13 +525,13 @@
    "photo": "skill-ascii-pixels-1.webp"
   },
   {
-   "id": "sk-background-blueprint-grid",
+   "id": "sk-background-drafting-grid",
    "kind": "skills",
    "name": "Drafting paper",
    "line": "A pen draws your thing, line by line",
    "note": "Use on My Computer",
    "front": false,
-   "photo": "skill-blueprint-grid-1.webp"
+   "photo": "skill-drafting-grid-1.webp"
   },
   {
    "id": "sk-background-blurred-photo",
