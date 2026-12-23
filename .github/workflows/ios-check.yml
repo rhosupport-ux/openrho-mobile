@@ -2,11 +2,11 @@
 name: iPhone 1.1 check (temporary)
 on:
   push:
-    branches: [chore/ios-11-check]
+    branches: [chore/ios-11-check2]
 permissions:
   contents: read
 concurrency:
-  group: ios-11-check
+  group: ios-11-check2
   cancel-in-progress: true
 jobs:
   check:
