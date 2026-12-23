@@ -821,14 +821,17 @@
       "license": "MIT",
       "summary": "Settings › Voice as four parts, hears you, thinks, speaks and takes turns, with turn taking for Realtime calls and one key field that knows whose key it is.",
       "modified_upstream_files": [
+        "ios/OpenCode/Session/StarterPrompts.swift",
         "ios/OpenCode/Settings/AGENTS.md",
         "ios/OpenCode/Settings/VoiceKeyEditor.swift",
         "ios/OpenCode/Settings/VoiceProviderPage.swift",
         "ios/OpenCode/Settings/VoiceSettingsView.swift",
+        "ios/OpenCode/System/Intents/AppShortcuts.swift",
         "ios/OpenCode/Voice/RealtimeProtocol.swift",
         "ios/OpenCode/Voice/VoiceRoute.swift",
         "ios/OpenCodeUITests/SettingsCompareTests.swift",
         "ios/OpenCodeUITests/VoicePickerTests.swift",
+        "ios/docs/system-integrations.md",
         "ios/docs/voice.md"
       ],
       "original_files": [

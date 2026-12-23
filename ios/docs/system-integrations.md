@@ -123,6 +123,8 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   (`ActivityAuthorizationInfo`, read again each time the app comes back) the button is
   disabled and the footer says so. One line each says when the real ones show (dictation,
   calls).
+- **The first start ends with Siri's tip** ("Call OpenRho", `SiriTipView` under the first jobs,
+  `StarterPrompts.swift`): it shows the first phrase of `StartVoiceCallIntent`.
 - **Siri & Shortcuts:** one phrase per App Shortcut every build has, `ShortcutsLink()`, the
   Home Screen quick action and Spotlight. Keep the phrases in step with `AppShortcuts.swift`.
 - **Share:** one line. **Notifications:** opens iOS's notification settings through
