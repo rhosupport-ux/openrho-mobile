@@ -106,6 +106,16 @@ nonisolated struct RhobearAccountClient: Sendable {
     return answer.erased == true
   }
 
+  /// `POST /v1/safety/reports`, the public report channel: its reference. No account goes with it.
+  func report(_ report: ReplyReport) async throws(RhobearAccountError) -> String {
+    struct Answer: Decodable { var reference: String }
+    let answer: Answer = try await call("POST", ["v1", "safety", "reports"], body: [
+      "category": report.reason.category, "target": "OpenRho for iPhone: an AI reply",
+      "description": report.description, "good_faith": true, "accurate": true,
+    ])
+    return answer.reference
+  }
+
   /// The paired-server form of `machine`: the relay's address for it, authorized by the session.
   func server(_ machine: RhobearMachine, _ account: RhobearAccount) -> OpenCodeServer {
     OpenCodeServer(

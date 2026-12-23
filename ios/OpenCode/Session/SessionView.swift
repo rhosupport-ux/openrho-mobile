@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -395,6 +397,7 @@ struct SessionView: View {
     }
     .onChange(of: headerEnvironment, initial: true) { diagnostics.recordHeader(headerEnvironment, resolvedHeader) }
     .onChange(of: resolvedHeader) { diagnostics.recordHeader(headerEnvironment, resolvedHeader) }
+    .modifier(ReplyReportSheet(store: store))
     .sheet(item: activeSheetPicker, onDismiss: {
       store.send(.projectPickerDismissed)
       sessionSheetDismissing = false

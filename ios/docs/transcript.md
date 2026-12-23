@@ -514,6 +514,11 @@ change must keep, and the tests that pin them.
 - **Copy button**: a finished reply ends with one (`TranscriptEntry.replyEnd`) that
   copies the turn's text as Markdown (playing `.tap`); a running reply gets it when the
   session stops.
+- **Report This Reply** (OpenRho): the last button of that row opens `ReplyReportFeature`'s
+  sheet. It shows exactly what leaves the phone, the reply (cut as it is sent) and the model
+  that wrote it (`modelName(ofReply:)`: after a switch, the one before it), takes a reason and an
+  optional line, and posts it to RHOBEAR's public safety channel with no sign-in
+  (`RhobearAccountClient.report`). A failure keeps the words. `ReplyReportTests`.
 - **Agent-sent messages** glow on arrival (`AgentMessageReveal`, K4 Inner glow): Voice
   messages, prompts forwarded from another session (`OpenCodePromptSource`), and a
   subagent's first prompt. `TranscriptUserMessage.isFromAgent` is the one test; typed

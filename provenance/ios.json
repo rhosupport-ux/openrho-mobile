@@ -400,6 +400,35 @@
         "ios/OpenCode/System/WebSignIn.swift",
         "ios/OpenCodeTests/RhobearAccountTests.swift"
       ]
+    },
+    {
+      "id": "ios-report-a-reply",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "Report This Reply: a button under a finished reply opens a sheet that shows what is sent (the reply and the model that wrote it) and posts it to RHOBEAR's public safety channel without a sign-in.",
+      "modified_upstream_files": [
+        "ios/OpenCode/App/AppFeature+ClientTools.swift",
+        "ios/OpenCode/Composer/ModelPicker/ModelPickerSections.swift",
+        "ios/OpenCode/Drawer/HomeFeature+VoiceNavigation.swift",
+        "ios/OpenCode/Drawer/SessionKeyboardShortcuts.swift",
+        "ios/OpenCode/Session/SessionFeature+Bindings.swift",
+        "ios/OpenCode/Session/SessionFeature+Browser.swift",
+        "ios/OpenCode/Session/SessionFeature+Composition.swift",
+        "ios/OpenCode/Session/SessionFeature+Models.swift",
+        "ios/OpenCode/Session/SessionFeature.swift",
+        "ios/OpenCode/Session/SessionView.swift",
+        "ios/OpenCode/Transcript/TranscriptEntryView.swift",
+        "ios/OpenCodeUITests/SessionSheetTests.swift",
+        "ios/docs/transcript.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/Server/ReplyReport.swift",
+        "ios/OpenCode/Session/ReplyReportFeature.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-01-report-a-reply.swift",
+        "ios/OpenCodeTests/ReplyReportTests.swift"
+      ]
     }
   ],
   "excluded_upstream_assets": [

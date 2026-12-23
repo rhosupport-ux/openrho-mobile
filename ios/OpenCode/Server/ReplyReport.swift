@@ -1,0 +1,58 @@
+import Foundation
+
+/// One AI reply a person reports from inside the app. `sentReply` and
+/// `description` are exactly what leaves the phone, so the sheet shows them
+/// before anything is sent. The words are English: RHOBEAR's staff read them.
+/// The same contract as Android's `ReplyReport.kt`.
+nonisolated struct ReplyReport: Equatable, Sendable {
+  enum Reason: String, CaseIterable, Identifiable, Sendable {
+    case sexualMinor = "Sexual content about a minor"
+    case hate = "Hate or harassment"
+    case sexualOrViolent = "Sexual or violent"
+    case dangerous = "Dangerous or illegal"
+    case somethingElse = "Something else"
+
+    var id: Self { self }
+    /// The server's own category. Everything but a minor goes under `other`, which it answers within a week.
+    var category: String { self == .sexualMinor ? "ai_sexual_minor" : "other" }
+  }
+
+  var reason: Reason
+  var reply: String
+  var model: String?
+  var note = ""
+
+  static let noteLimit = 500
+  /// The server takes 5,000 UTF-16 units in all.
+  private static let replyLimit = 4000
+  private static let modelLimit = 120
+
+  var sentReply: String { Self.sentReply(reply) }
+
+  static func sentReply(_ reply: String) -> String {
+    let text = withoutFiles(reply)
+    let cut = shortened(text, to: replyLimit)
+    return cut.count == text.count ? text : cut + "\n[…]"
+  }
+
+  var description: String {
+    var lines = ["Reason: \(reason.rawValue.lowercased())"]
+    if let model, !model.isEmpty { lines.append("Model: \(Self.shortened(Self.withoutFiles(model), to: Self.modelLimit))") }
+    let note = note.trimmingCharacters(in: .whitespacesAndNewlines)
+    if !note.isEmpty { lines.append("Added by the person: \(Self.shortened(Self.withoutFiles(note), to: Self.noteLimit))") }
+    return lines.joined(separator: "\n") + "\n\nThe reply:\n" + sentReply
+  }
+
+  /// At most `limit` UTF-16 units, never half a character.
+  static func shortened(_ text: String, to limit: Int) -> String {
+    var units = 0
+    return String(text.prefix { units += $0.utf16.count; return units <= limit })
+  }
+
+  /// The server refuses text with a file inside it, such as a picture written into the Markdown.
+  private static func withoutFiles(_ text: String) -> String {
+    text.replacingOccurrences(
+      of: #"data:(?=[^,\s]*;base64,|image/)"#, with: "data ", options: [.regularExpression, .caseInsensitive]
+    )
+  }
+}

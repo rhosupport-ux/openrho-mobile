@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 extension HomeFeature.State {
@@ -33,5 +35,6 @@ private extension SessionFeature.State {
     activePicker = nil
     folderBrowser = nil
     shellOutput = nil
+    replyReport = nil
   }
 }
