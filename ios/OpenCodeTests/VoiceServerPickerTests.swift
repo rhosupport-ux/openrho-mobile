@@ -382,6 +382,49 @@ struct VoiceServerPickerTests {
     await store.skipInFlightEffects()
   }
 
+  /// A key on this phone can't start a call that was picked to run elsewhere: the sheet
+  /// says so, and its button opens the page where the pick is made.
+  @Test func theWaveOnAPickWithoutItsKeyOpensThePickNotThePhoneKey() async {
+    resetSharedState()
+    defer { resetSharedState() }
+    @Shared(.voiceModelsByServer) var voiceModels: [String: ServerVoiceModelsAnswer]
+    @Shared(.serverVoiceProvider) var serverVoiceProvider = .openAI
+    @Shared(.voiceEngine) var voiceEngine = .gptLive
+
+    // The picked computer has no key for its voice.
+    save([server, studio], choice: VoiceServerChoice(studio))
+    $voiceModels.withLock { $0[studio.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)]) }
+    await expectTheWaveOpensThePick()
+
+    // Google's voice is picked, and the computer has no Google key.
+    save([server])
+    $serverVoiceProvider.withLock { $0 = .geminiLive }
+    $voiceModels.withLock { $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gemini-3.8-live", provider: "google", available: false)]) }
+    await expectTheWaveOpensThePick()
+
+    // The RHOBEAR voice is picked and isn't ready.
+    $serverVoiceProvider.withLock { $0 = .openAI }
+    $voiceEngine.withLock { $0 = .rhobearOmni }
+    await expectTheWaveOpensThePick()
+
+    // Nothing is picked: then an OpenAI key on this phone is what's missing.
+    $voiceEngine.withLock { $0 = .gptLive }
+    $voiceModels.withLock { $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)]) }
+    #expect(SessionFeature.State(server: server, session: session).missingTalkKey == .key)
+  }
+
+  private func expectTheWaveOpensThePick(sourceLocation: SourceLocation = #_sourceLocation) async {
+    let store = TestStore(initialState: SessionFeature.State(server: server, session: session)) { SessionFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.talkTapped(.composer))
+    #expect(store.state.talkNeed == .voice, sourceLocation: sourceLocation)
+    #expect(store.state.voice == nil, sourceLocation: sourceLocation)
+    await store.send(.talkSetupTapped)
+    await store.send(.talkSetupClosed)
+    await store.receive(.delegate(.openVoiceSettings(.provider)))
+    await store.skipInFlightEffects()
+  }
+
   // MARK: Calls
 
   /// A chosen saved server is asked, keeps its support and brokers the
