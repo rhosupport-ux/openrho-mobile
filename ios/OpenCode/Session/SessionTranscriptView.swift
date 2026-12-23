@@ -795,8 +795,8 @@ struct WorkingIndicator: View {
         let center = -0.25 + 1.5 * min(phase / 0.85, 1)
         let stops = (0...16).map { index in
           let x = Double(index) / 16
-          let strength = max(0, 1 - abs(x - center) / 0.24)
-          return Gradient.Stop(color: ThemePalette.text.opacity(0.55 + 0.45 * strength), location: CGFloat(x))
+          let strength = max(0, 1 - abs(x - center) / 0.3)
+          return Gradient.Stop(color: ThemePalette.text.opacity(0.4 + 0.6 * strength), location: CGFloat(x))
         }
         Text(activity.line(at: context.date))
           .monospacedDigit()

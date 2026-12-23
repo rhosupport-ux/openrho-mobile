@@ -105,6 +105,7 @@ struct VoiceSpeaksSections: View {
   let store: StoreOf<VoiceSettingsFeature>
   var send: (HomeFeature.SettingsAction) -> Void
   @Shared(.listenVoice) private var saved
+  @Shared(.readsAnswersAloud) private var reads
   @State private var name: String?
 
   var body: some View {
@@ -119,6 +120,8 @@ struct VoiceSpeaksSections: View {
       }
     }
     Section {
+      Toggle("Read Answers Aloud", isOn: Binding($reads))
+        .accessibilityIdentifier("listen-reads-answers")
       NavigationLink {
         ListenVoicePicker()
       } label: {
@@ -137,7 +140,7 @@ struct VoiceSpeaksSections: View {
     } header: {
       Text("Reading answers aloud")
     } footer: {
-      Text("Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices.")
+      Text(reads ? "Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it. Free, your \(ThisDevice.name) already has the voices." : "Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices.")
     }
     .task(id: saved) {
       name = saved.isEmpty ? nil : await ListenVoice.installed().first { $0.id == saved }?.name

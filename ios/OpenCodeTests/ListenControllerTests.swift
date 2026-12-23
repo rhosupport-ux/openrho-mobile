@@ -310,4 +310,17 @@ struct ListenControllerTests {
     voice.sound()
     await waitUntil { controller.note(for: "m1") == "Your volume is all the way down." }
   }
+
+  @Test func anAnswerThatReadsItselfEndsWithTheNextQuestionButATappedOneGoesOn() async {
+    let voice = Voice()
+    let controller = ListenController(speech: voice.client)
+    controller.readFinished(entryID: "m1", text: "Done.")
+    voice.sound()
+    await waitUntil { controller.phase(for: "m1") == .playing }
+    controller.stopReadingItself()
+    #expect(controller.active == nil)
+    controller.toggle(entryID: "m1", text: "Done.")
+    controller.stopReadingItself()
+    #expect(controller.phase(for: "m1") == .loading)
+  }
 }

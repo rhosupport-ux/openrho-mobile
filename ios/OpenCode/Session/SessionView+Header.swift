@@ -398,6 +398,8 @@ extension SessionView {
         ))
         .accessibilityIdentifier("session-menu-open-at-launch")
       }
+      Toggle("Read Answers Aloud", systemImage: "speaker.wave.2", isOn: Binding($readsAnswersAloud))
+        .accessibilityIdentifier("session-menu-read-answers")
     }
     Section {
       Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }

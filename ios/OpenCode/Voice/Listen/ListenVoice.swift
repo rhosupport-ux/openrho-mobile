@@ -17,6 +17,14 @@ extension SharedKey where Self == AppStorageKey<Double>.Default {
   }
 }
 
+extension SharedKey where Self == AppStorageKey<Bool>.Default {
+  /// Read Answers Aloud: each finished answer of the session in front is read
+  /// by itself. One truth for Settings › Voice and the session's menu.
+  nonisolated static var readsAnswersAloud: Self {
+    Self[.appStorage("listen-reads-answers"), default: false]
+  }
+}
+
 /// A voice on this device that Listen can read with.
 nonisolated struct ListenVoice: Equatable, Identifiable, Sendable {
   enum Quality: Int, Comparable, Sendable {

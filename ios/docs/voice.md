@@ -52,7 +52,8 @@ starting call to another provider, so the check runs again right before the call
   [below](#voice-provider-server-voice-and-gemini-live-oc-440), and the engines: **GPT-Live** by
   default via `LiveCallCoordinator`, **Realtime**, or **Grok Voice** via `VoiceCallCoordinator`),
   **Speaks** (the live talk's voice, `CallVoicePicker`; the device voice Listen reads replies with,
-  `ListenVoice`, `@Shared(.listenVoice)`; and the reading speed) and **Takes turns**
+  `ListenVoice`, `@Shared(.listenVoice)`; the reading speed; and **Read Answers Aloud**, `@Shared(.readsAnswersAloud)`, off, also in the session's menu: the
+  answer of a run seen in front is read once it is whole, never in a call, and ends with the next question) and **Takes turns**
   (`VoiceTurns`, `@Shared(.voiceTurns)`). Turn taking is a Realtime setting: **Smart** is
   `semantic_vad`, **Simple** is `server_vad` with the pause and the loudness from the sliders. The
   other models decide it themselves, and the page says so.

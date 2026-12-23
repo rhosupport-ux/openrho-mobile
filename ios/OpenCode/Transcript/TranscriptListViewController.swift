@@ -35,6 +35,8 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
     var runResizedItems: Set<ItemID> = []
     /// A layout-tuning redraw requested while a disclosure or promotion was running.
     var pendingRowRedraw = false
+    /// A run was seen here: its answer may be read aloud once it's whole.
+    var awaitsAnswer = false
     /// Rows held at a height while an update lands during a promotion (their
     /// settled one, a pixel for a new row), so their new height moves on the
     /// promotion's spring rather than landing at once.
@@ -775,6 +777,8 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
     disclosure.setOpensThoughts(newConfiguration.opensThoughts)
     // A run that ends settles every reply's line hold, rows off screen too.
     if oldConfiguration.isRunning, !newConfiguration.isRunning { textReveal.settleAll() }
+    readFinishedAnswer(wasRunning: oldConfiguration.isRunning, sessionChanged: sessionChanged)
+    if newConfiguration.working != nil { watchWorkingLine(isNew: oldConfiguration.working == nil || sessionChanged) }
     if !sessionChanged {
       if layoutTuningChanged {
         redrawMessageRows()
