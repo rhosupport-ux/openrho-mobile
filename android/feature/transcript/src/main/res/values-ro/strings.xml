@@ -51,6 +51,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Copiază răspunsul</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Raportează acest răspuns</string>
     <string name="transcript_reply_listen_description">Ascultă răspunsul</string>
     <string name="transcript_reply_listen_loading">Se încarcă audio-ul răspunsului</string>
     <string name="transcript_reply_listen_pause">Pauză</string>

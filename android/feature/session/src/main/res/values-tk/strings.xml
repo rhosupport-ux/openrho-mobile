@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Ýüklenýär…</string>
     <string name="session_media_earlier_failed">Öňki habarlary ýükläp bolmady. Baglanyşygyňyzy barlap, täzeden synanyşyň.</string>
     <string name="session_media_earlier_nothing_new">Täze ýüklenen habarlarda bu ýerde täzelik ýok. Has öňkülerde has köp zat bolmagy mümkin.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Kämillik ýaşyna ýetmedik hakda jynsy mazmun</string>
+    <string name="session_report_reason_hate">Ýigrenç ýa-da azar bermek</string>
+    <string name="session_report_reason_violent">Jynsy ýa-da zorlukly</string>
+    <string name="session_report_reason_dangerous">Howply ýa-da bikanun</string>
+    <string name="session_report_reason_other">Başga zat</string>
+    <string name="session_report_note">Näme nädogry? (hökman däl)</string>
+    <string name="session_report_sends">Bu sebäbi we goşan setiriňiz bilen RHOBEAR-a gidýär. Jogapda parol ýa-da açar bar bolsa, ibermäň.</string>
+    <string name="session_report_honest">Ibermek bilen habaryň dogruçyl we takykdygyny aýdýarsyňyz.</string>
+    <string name="session_report_sending">Iberilýär…</string>
+    <string name="session_report_failed">Habaryň barandygyny tassyklap bolmady. Baglanyşygyňyzy barlaň we täzeden synanyşyň.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Sag boluň. RHOBEAR habaryňyzy aldy. Onuň belgisi %1$s.</string>
 </resources>

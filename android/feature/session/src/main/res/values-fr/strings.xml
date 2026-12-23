@@ -344,4 +344,18 @@
     <string name="session_media_loading_earlier">Chargement…</string>
     <string name="session_media_earlier_failed">Impossible de charger les messages précédents. Vérifiez votre connexion et réessayez.</string>
     <string name="session_media_earlier_nothing_new">Rien de nouveau dans les messages qui viennent d’être chargés. Les messages précédents en contiennent peut-être davantage.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Contenu sexuel concernant un mineur</string>
+    <string name="session_report_reason_hate">Haine ou harcèlement</string>
+    <string name="session_report_reason_violent">Sexuel ou violent</string>
+    <string name="session_report_reason_dangerous">Dangereux ou illégal</string>
+    <string name="session_report_reason_other">Autre chose</string>
+    <string name="session_report_note">Quel est le problème ? (facultatif)</string>
+    <string name="session_report_sends">Ceci est envoyé à RHOBEAR, avec le motif et la ligne que vous ajoutez. Si la réponse contient un mot de passe ou une clé, ne l’envoyez pas.</string>
+    <string name="session_report_honest">En l’envoyant, vous déclarez que le signalement est honnête et exact.</string>
+    <string name="session_report_sending">Envoi en cours…</string>
+    <string name="session_report_failed">Impossible de confirmer que le signalement est bien arrivé. Vérifiez votre connexion et réessayez.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Merci. RHOBEAR a reçu votre signalement. Sa référence est %1$s.</string>
 </resources>

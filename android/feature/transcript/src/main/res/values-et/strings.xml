@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Kopeeri vastus</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Teata sellest vastusest</string>
     <string name="transcript_reply_listen_description">Kuula vastust</string>
     <string name="transcript_reply_listen_loading">Vastuse heli laaditakse</string>
     <string name="transcript_reply_listen_pause">Paus</string>

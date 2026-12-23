@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Kopioi vastaus</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Ilmoita tästä vastauksesta</string>
     <string name="transcript_reply_listen_description">Kuuntele vastausta</string>
     <string name="transcript_reply_listen_loading">Ladataan vastauksen ääntä</string>
     <string name="transcript_reply_listen_pause">Pysäytä</string>

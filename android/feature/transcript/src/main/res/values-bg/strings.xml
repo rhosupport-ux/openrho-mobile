@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Копиране на отговора</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Докладване на този отговор</string>
     <string name="transcript_reply_listen_description">Слушане на отговора</string>
     <string name="transcript_reply_listen_loading">Зарежда аудиото на отговора</string>
     <string name="transcript_reply_listen_pause">Пауза</string>

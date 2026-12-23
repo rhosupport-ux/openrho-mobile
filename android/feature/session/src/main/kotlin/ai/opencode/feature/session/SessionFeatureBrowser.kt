@@ -187,7 +187,13 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
         else -> Reduced(state)
     }
 
-    is Action.ShellOutput -> Reduced(state)
+    is Action.ShellOutput, is Action.ReplyReport -> Reduced(state)
+
+    is Action.ReportTapped -> {
+        val reply = action.texts.joinToString("\n\n")
+        if (reply.isBlank()) Reduced(state)
+        else Reduced(state.copy(replyReport = ReplyReportFeature.State(reply = reply, model = state.modelName(action.replyID))))
+    }
 
     is Action.BackgroundHintElapsed ->
         if (state.foregroundWork?.key != action.key) Reduced(state) else Reduced(state.copy(movableWorkKey = action.key))

@@ -354,4 +354,18 @@
     <string name="session_media_loading_earlier">Įkeliama…</string>
     <string name="session_media_earlier_failed">Nepavyko įkelti ankstesnių žinučių. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <string name="session_media_earlier_nothing_new">Ką tik įkeltose žinutėse nieko naujo. Ankstesnėse gali būti daugiau.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Seksualinis turinys apie nepilnametį</string>
+    <string name="session_report_reason_hate">Neapykanta arba priekabiavimas</string>
+    <string name="session_report_reason_violent">Seksualu arba smurtinga</string>
+    <string name="session_report_reason_dangerous">Pavojinga arba neteisėta</string>
+    <string name="session_report_reason_other">Kažkas kita</string>
+    <string name="session_report_note">Kas negerai? (nebūtina)</string>
+    <string name="session_report_sends">Tai siunčiama RHOBEAR kartu su priežastimi ir jūsų pridėta eilute. Jei atsakyme yra slaptažodis arba raktas, nesiųskite.</string>
+    <string name="session_report_honest">Siųsdami patvirtinate, kad pranešimas sąžiningas ir tikslus.</string>
+    <string name="session_report_sending">Siunčiama…</string>
+    <string name="session_report_failed">Nepavyko patvirtinti, kad pranešimas gautas. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Ačiū. RHOBEAR gavo jūsų pranešimą. Jo numeris: %1$s.</string>
 </resources>

@@ -49,6 +49,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">응답 복사</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">이 답변 신고</string>
     <string name="transcript_reply_listen_description">답변 듣기</string>
     <string name="transcript_reply_listen_loading">답변 오디오 불러오는 중</string>
     <string name="transcript_reply_listen_pause">일시정지</string>

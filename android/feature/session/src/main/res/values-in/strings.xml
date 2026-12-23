@@ -324,4 +324,18 @@
     <string name="session_media_loading_earlier">Memuat…</string>
     <string name="session_media_earlier_failed">Gagal memuat pesan sebelumnya. Periksa koneksi Anda lalu coba lagi.</string>
     <string name="session_media_earlier_nothing_new">Tidak ada yang baru di pesan yang baru dimuat. Pesan sebelumnya mungkin masih ada isinya.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Konten seksual tentang anak di bawah umur</string>
+    <string name="session_report_reason_hate">Kebencian atau pelecehan</string>
+    <string name="session_report_reason_violent">Seksual atau kekerasan</string>
+    <string name="session_report_reason_dangerous">Berbahaya atau ilegal</string>
+    <string name="session_report_reason_other">Hal lain</string>
+    <string name="session_report_note">Apa yang salah? (opsional)</string>
+    <string name="session_report_sends">Ini dikirim ke RHOBEAR bersama alasan dan baris yang Anda tambahkan. Jika balasan memuat kata sandi atau kunci, jangan kirim.</string>
+    <string name="session_report_honest">Dengan mengirimnya, Anda menyatakan laporan ini jujur dan akurat.</string>
+    <string name="session_report_sending">Mengirim…</string>
+    <string name="session_report_failed">Tidak dapat memastikan bahwa laporan telah sampai. Periksa koneksi Anda dan coba lagi.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Terima kasih. RHOBEAR telah menerima laporan Anda. Referensinya %1$s.</string>
 </resources>

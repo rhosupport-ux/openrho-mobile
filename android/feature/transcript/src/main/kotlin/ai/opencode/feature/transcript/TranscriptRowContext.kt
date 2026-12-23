@@ -117,6 +117,8 @@ class TranscriptRowContext(
     val listenStates: Map<String, ReplyListenState> = emptyMap(),
     /** The server can read replies aloud. */
     val offersListen: Boolean = false,
+    /** Replies can be reported. */
+    val offersReport: Boolean = false,
 )
 
 val LocalTranscriptRowContext = staticCompositionLocalOf {

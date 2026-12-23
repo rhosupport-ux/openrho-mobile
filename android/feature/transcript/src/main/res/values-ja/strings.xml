@@ -49,6 +49,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">返信をコピー</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">この返信を報告</string>
     <string name="transcript_reply_listen_description">返信を聴く</string>
     <string name="transcript_reply_listen_loading">返信の音声を読み込んでいます</string>
     <string name="transcript_reply_listen_pause">一時停止</string>
