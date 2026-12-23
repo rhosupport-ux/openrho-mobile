@@ -33,6 +33,6 @@
     <string name="settings_voice_page_turns_itself_note">%1$s hears by itself when you have finished. There is nothing to set.</string>
     <string name="settings_voice_page_turns_realtime">Set it myself, with Realtime</string>
     <string name="settings_voice_page_key_header">Paste a key</string>
-    <string name="settings_voice_page_key_footer">We see whose it is and test it. The key stays on this device.</string>
+    <string name="settings_voice_page_key_footer">We see whose it is and test it. The key stays on this device. A Google key goes on your computer.</string>
     <string name="settings_voice_page_key_google">That is a Google key. Google talks run through your computer: add the key there.</string>
 </resources>
