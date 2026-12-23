@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 import UIKit
@@ -71,6 +73,8 @@ final class SessionScrollEdgeBridge {
   @ObservationIgnored var onBorrowedDrag: ((TranscriptListViewController.BorrowedDragEvent) -> Void)?
   @ObservationIgnored private var workingRunStamps: [String: TimeInterval] = [:]
   @ObservationIgnored private var workingRunOrder: [String] = []
+  @ObservationIgnored private var arrival: WorkingArrival?
+  @ObservationIgnored private var arrivedText = 0
   /// How far content has scrolled under the header, capped where the
   /// backdrop is fully revealed, so it doesn't change while reading.
   private(set) var scrolledUnderHeader: CGFloat = 0
@@ -125,6 +129,20 @@ final class SessionScrollEdgeBridge {
     workingRunOrder.append(token)
     while workingRunOrder.count > 64 { workingRunStamps[workingRunOrder.removeFirst()] = nil }
     return now
+  }
+
+  /// When `what` came to this screen, or its latest words did (`textLength`
+  /// grew). Kept here, not in the row, so scrolling away and back doesn't
+  /// start its seconds over.
+  func workingArrival(_ what: WorkingNow, textLength: Int = 0, sawRunStart: Bool = false, now: Date) -> WorkingArrival {
+    var next = WorkingArrival(what: what, at: now, sawStart: sawRunStart || arrival != nil)
+    if let arrival, arrival.what == what {
+      next = arrival
+      if textLength != arrivedText, now.timeIntervalSince(arrival.at) >= LiveThought.step { next.at = now }
+    }
+    arrivedText = textLength
+    arrival = next
+    return next
   }
 
   /// Tracked even when nothing reveals with the scroll (the system edge), so

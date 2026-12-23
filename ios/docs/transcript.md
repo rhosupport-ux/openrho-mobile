@@ -544,7 +544,12 @@ change must keep, and the tests that pin them.
 ## Working line
 
 - Working (inline, at the Used N rows' size) always means the main session's own run.
-  The text stays still, centred with the orb, and VoiceOver reads only the text. It leads with the activity orb
+  The line says what happens now (`WorkingNow`): “Thinking, 4 min 12 s”, “Reading notes.md”,
+  “Running npm test, 8 s”, “Writing the answer”, “Waiting for the model, 3 s”. Words that
+  were flowing and stop for 30 s read “No word for 30 s”; a dropped server “Connection
+  lost. Trying again”. The seconds come from `SessionScrollEdgeBridge.workingArrival`, so
+  they outlive scrolling; what was already going on when the screen opened shows none.
+  It is centred with the orb, and VoiceOver reads it without the seconds. It leads with the activity orb
   (`WorkingIndicator`): Starting Up for 1.4 s from a run this screen saw start,
   Thinking, Waiting for Input on a pending request, then a 0.55 s Done or Failed
   flash when a run the server answered ends. A run that answers after an earlier
