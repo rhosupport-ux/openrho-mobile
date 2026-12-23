@@ -67,6 +67,64 @@ struct AppStoreBuildTests {
     #expect(!VoiceProvider.callable.contains(.xAI))
   }
 
+  /// A Grok pick an earlier build left calls OpenAI with OpenAI's key, never xAI's.
+  @Test func aLeftoverGrokPickCallsWithTheOpenAIKey() async {
+    @Shared(.voiceEngine) var voiceEngine = .gptLive
+    @Shared(.voiceServerChoice) var voiceServer
+    @Shared(.voiceAIConsent(.openAI)) var consent
+    let before = (voiceEngine, voiceServer, consent)
+    let server = OpenCodeServer(url: "http://127.0.0.1:4096", username: "opencode", password: "secret", name: "My Mac")
+    let session = OpenCodeSession(id: "ses_grok", title: "Voice", projectID: "proj_1", directory: "/tmp/app", updatedAt: .distantPast)
+    let started = LockIsolated<[(key: String, engine: VoiceEngine)]>([])
+    let store = TestStore(initialState: VoiceFeature.State(server: server, session: session)) {
+      VoiceFeature()
+    } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 0)
+      $0.realtimePreflight.verify = { key, _ in #expect(key == "sk-openai") }
+      $0.voiceCall.start = { key, config in
+        started.withValue { $0.append((key, config.engine)) }
+        return .finished()
+      }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    defer {
+      $voiceEngine.withLock { $0 = before.0 }
+      $voiceServer.withLock { $0 = before.1 }
+      $consent.withLock { $0 = before.2 }
+      store.state.$apiKey.withLock { $0 = nil }
+      store.state.$xaiAPIKey.withLock { $0 = nil }
+    }
+    $voiceEngine.withLock { $0 = .grok }
+    $voiceServer.withLock { $0 = .phone }
+    $consent.withLock { $0 = true }
+    store.state.$apiKey.withLock { $0 = "sk-openai" }
+    store.state.$xaiAPIKey.withLock { $0 = "xai-old" }
+    await store.send(.start)
+    await store.receive(\.callEnded)
+    #expect(started.value.map { $0.key } == ["sk-openai"])
+    #expect(started.value.map { $0.engine } == [.gptLive])
+  }
+
+  /// Starting the app corrects a leftover Grok pick, and keeps This iPhone picked.
+  @Test func startingTheAppKeepsThisIPhonePicked() async {
+    @Shared(.voiceEngine) var voiceEngine = .gptLive
+    @Shared(.voiceServerChoice) var voiceServer
+    let before = (voiceEngine, voiceServer)
+    defer {
+      $voiceEngine.withLock { $0 = before.0 }
+      $voiceServer.withLock { $0 = before.1 }
+    }
+    $voiceEngine.withLock { $0 = .grok }
+    $voiceServer.withLock { $0 = .phone }
+    let store = TestStore(initialState: AppFeature.State()) { AppFeature() } withDependencies: {
+      $0.keychainStorage = .inMemory()
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.task)
+    #expect(voiceEngine == .gptLive)
+    #expect(voiceServer == .phone)
+  }
+
   @Test func thisIPhonesKeyTakesCallsWhenPicked() {
     let server = OpenCodeServer(url: "http://127.0.0.1:4096", username: "opencode", password: "secret", name: "My Mac")
     let pick = VoicePick.resolve(
