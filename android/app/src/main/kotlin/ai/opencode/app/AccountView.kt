@@ -136,8 +136,11 @@ internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Acti
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
             if (signedIn) {
-                TextButton(onClick = { store.send(AppFeature.Action.Account(AccountAction.SignOutTapped)) }) {
-                    Text(stringResource(R.string.app_account_sign_out))
+                TextButton(
+                    onClick = { store.send(AppFeature.Action.Account(AccountAction.SignOutTapped)) },
+                    enabled = !flow.isSigningOut && !flow.isDeleting,
+                ) {
+                    Text(stringResource(if (flow.isSigningOut) R.string.app_account_signing_out else R.string.app_account_sign_out))
                 }
             }
         }
@@ -170,7 +173,7 @@ internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Acti
         if (signedIn) {
             TextButton(
                 onClick = { confirmsDelete = true },
-                enabled = !flow.isDeleting,
+                enabled = !flow.isDeleting && !flow.isSigningOut,
                 colors = ButtonDefaults.textButtonColors(contentColor = OpenCodeTheme.colors.destructive),
             ) {
                 Text(stringResource(if (flow.isDeleting) R.string.app_account_deleting else R.string.app_account_delete))

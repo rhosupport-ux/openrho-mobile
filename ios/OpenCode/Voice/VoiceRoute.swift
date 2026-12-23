@@ -53,10 +53,7 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     if selectedEngine == .rhobearOmni {
       return rhoVoiceReady ? .server(.rhobearOmni) : .unavailable(.rhoVoiceNotReady)
     }
-#if APP_STORE
-    // Grok isn't offered in the App Store build: a pick an earlier build left runs as GPT-Live.
-    let selectedEngine = selectedEngine == .grok ? VoiceEngine.gptLive : selectedEngine
-#endif
+    let selectedEngine = selectedEngine.offered
     // Server Voice never owns Grok, including when Gemini is selected on the server.
     if selectedEngine == .grok {
       return hasXAIKey ? .phoneKey(.grok) : .unavailable(.missingPhoneKey(.grok))

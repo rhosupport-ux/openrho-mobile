@@ -328,7 +328,7 @@ struct VoiceFeature {
 #if DEBUG
       if let override = VoiceLabDemo.overrideEngine { return override }
 #endif
-      return voiceEngine
+      return voiceEngine.offered
     }
     var appContextSummary: String {
       if isOnDraft {

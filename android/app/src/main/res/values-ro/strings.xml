@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Deconectare</string>
     <string name="app_account_delete">Șterge contul</string>
     <string name="app_account_deleting">Contul tău se șterge…</string>
+    <string name="app_account_signing_out">Se deconectează…</string>
+    <string name="app_account_still_signed_in">Contul tău este încă conectat: RHOBEAR nu a confirmat deconectarea. Verifică conexiunea și încearcă din nou.</string>
     <string name="app_account_delete_title">Ștergi contul tău RHOBEAR?</string>
     <string name="app_account_delete_message">Se șterge întregul tău cont RHOBEAR, nu doar această aplicație: datele salvate, cheile API și orice server pe care îl închiriezi de la noi, cu tot ce se află pe el. Creditul nefolosit se pierde. Acțiunea nu poate fi anulată.</string>
     <string name="app_account_delete_details">Ce se șterge, ce trebuie să păstrăm și cum obții mai întâi o copie: %1$s</string>

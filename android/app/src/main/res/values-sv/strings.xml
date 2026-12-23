@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Logga ut</string>
     <string name="app_account_delete">Radera konto</string>
     <string name="app_account_deleting">Ditt konto raderas…</string>
+    <string name="app_account_signing_out">Loggar ut…</string>
+    <string name="app_account_still_signed_in">Du är fortfarande inloggad: RHOBEAR har inte bekräftat utloggningen. Kontrollera anslutningen och försök igen.</string>
     <string name="app_account_delete_title">Vill du radera ditt RHOBEAR-konto?</string>
     <string name="app_account_delete_message">Det här raderar hela ditt RHOBEAR-konto, inte bara den här appen: dina sparade data, dina API-nycklar och alla servrar du hyr av oss, med allt som finns på dem. Oanvänd kredit går förlorad. Det går inte att ångra.</string>
     <string name="app_account_delete_details">Vad som raderas, vad vi måste behålla och hur du får en kopia först: %1$s</string>

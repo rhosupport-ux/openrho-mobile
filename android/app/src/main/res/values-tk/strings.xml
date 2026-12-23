@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Hasapdan çyk</string>
     <string name="app_account_delete">Hasaby poz</string>
     <string name="app_account_deleting">Hasabyňyz pozulýar…</string>
+    <string name="app_account_signing_out">Hasapdan çykylýar…</string>
+    <string name="app_account_still_signed_in">Siz entek hasabyňyzda: RHOBEAR çykyşy tassyklamady. Baglanyşygyňyzy barlaň we täzeden synanyşyň.</string>
     <string name="app_account_delete_title">RHOBEAR hasabyňyz pozulsynmy?</string>
     <string name="app_account_delete_message">Bu diňe şu programmany däl, tutuş RHOBEAR hasabyňyzy pozýar: saklanan maglumatlaryňyzy, API açarlaryňyzy we bizden kireýine alan islendik serweriňizi içindäki ähli zat bilen. Ulanylmadyk kredit ýitýär. Muny yzyna gaýtaryp bolmaýar.</string>
     <string name="app_account_delete_details">Näme pozulýar, biz nämäni saklamaly we ilki nusgany nädip almaly: %1$s</string>

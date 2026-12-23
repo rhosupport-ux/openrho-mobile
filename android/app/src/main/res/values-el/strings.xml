@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Αποσύνδεση</string>
     <string name="app_account_delete">Διαγραφή λογαριασμού</string>
     <string name="app_account_deleting">Ο λογαριασμός σας διαγράφεται…</string>
+    <string name="app_account_signing_out">Αποσύνδεση…</string>
+    <string name="app_account_still_signed_in">Είστε ακόμη συνδεδεμένοι: το RHOBEAR δεν επιβεβαίωσε την αποσύνδεση. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <string name="app_account_delete_title">Διαγραφή του λογαριασμού σας RHOBEAR;</string>
     <string name="app_account_delete_message">Διαγράφεται ολόκληρος ο λογαριασμός σας RHOBEAR, όχι μόνο αυτή η εφαρμογή: τα αποθηκευμένα δεδομένα σας, τα κλειδιά API σας και κάθε διακομιστής που νοικιάζετε από εμάς, με όλα όσα περιέχει. Το αχρησιμοποίητο υπόλοιπο χάνεται. Δεν μπορεί να αναιρεθεί.</string>
     <string name="app_account_delete_details">Τι διαγράφεται, τι πρέπει να κρατήσουμε και πώς θα πάρετε πρώτα ένα αντίγραφο: %1$s</string>

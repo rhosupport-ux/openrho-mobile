@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Çıxış</string>
     <string name="app_account_delete">Hesabı sil</string>
     <string name="app_account_deleting">Hesabın silinir…</string>
+    <string name="app_account_signing_out">Çıxış edilir…</string>
+    <string name="app_account_still_signed_in">Hələ də hesabdasan: RHOBEAR çıxışı təsdiqləməyib. Əlaqəni yoxla və yenidən cəhd et.</string>
     <string name="app_account_delete_title">RHOBEAR hesabın silinsin?</string>
     <string name="app_account_delete_message">Bu, təkcə bu tətbiqi deyil, bütün RHOBEAR hesabını silir: saxlanmış məlumatların, API açarların və bizdən icarəyə götürdüyün hər bir server, içindəki hər şeylə birlikdə. İstifadə olunmamış kredit itir. Bunu geri qaytarmaq olmur.</string>
     <string name="app_account_delete_details">Nələr silinir, nələri saxlamalıyıq və əvvəlcə surəti necə almaq olar: %1$s</string>
