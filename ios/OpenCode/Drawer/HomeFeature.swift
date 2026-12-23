@@ -732,7 +732,7 @@ struct HomeFeature {
     case lastKnownActivityExpired
     case retryConnectionTapped
     /// Grace timers and scene activation: see `HomeConnectionFeature.Action`.
-    case sceneBecameActive, reconnectingGraceElapsed, offlineGraceElapsed(pathDown: Bool)
+    case sceneBecameActive, reconnectingGraceElapsed, offlineGraceElapsed(pathDown: Bool), absenceLearned(ServerAbsence?)
     /// Server Flow: the note's Try Again or Pair Again.
     case serverSwitchNoteActionTapped
     /// The network path came back or moved to another interface.
@@ -876,7 +876,7 @@ struct HomeFeature {
   nonisolated enum CancelID: Hashable {
     case events, refresh, activeAncestry, attention, prefetch, selectedTranscript, deletionError, voiceCallCommands, dictationCommands
     case snapshotRetry, lastKnownActivity
-    case networkPath, connectionGrace
+    case networkPath, connectionGrace, absence
     case inAppNotice
     case liveUpdatesAfterLeaving
     case sessionActivityWait
