@@ -215,7 +215,9 @@ struct StartFeatureTests {
     state.start.page = .signIn
     state.account.$pending.withLock { $0 = .init(handoff: "h", secret: "s") }
     let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
-      $0.rhobearAccount.machines = { _ throws(RhobearAccountError) in [] }
+      $0.rhobearAccount = RhobearAccountClient { request in
+        (Data(#"{"machines":[]}"#.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+      }
     }
     store.exhaustivity = .off
     await store.send(.account(.signInFinished(handoff: "h", .success(account))))
@@ -228,7 +230,7 @@ struct StartFeatureTests {
 
   @Test
   func aComputerWithNothingToThinkWithSaysTheOneThingLeft() async {
-    var state = SessionFeature.State(server: server, projects: [])
+    var state = SessionFeature.State(server: server, draftProject: nil, projects: [])
     state.starterPrompts = SessionFeature.State.firstSessionStarters()
     let store = TestStore(initialState: state) { SessionFeature() }
     store.exhaustivity = .off
