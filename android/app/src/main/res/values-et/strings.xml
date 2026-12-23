@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Logi välja</string>
     <string name="app_account_delete">Kustuta konto</string>
     <string name="app_account_deleting">Sinu kontot kustutatakse…</string>
+    <string name="app_account_signing_out">Väljalogimine…</string>
+    <string name="app_account_still_signed_in">Oled endiselt sisse logitud: RHOBEAR ei ole väljalogimist kinnitanud. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="app_account_delete_title">Kas kustutada sinu RHOBEARi konto?</string>
     <string name="app_account_delete_message">See kustutab kogu sinu RHOBEARi konto, mitte ainult selle rakenduse: salvestatud andmed, API-võtmed ja iga meilt renditud serveri koos kõigega, mis seal on. Kasutamata krediit läheb kaotsi. Seda ei saa tagasi võtta.</string>
     <string name="app_account_delete_details">Mis kustutatakse, mida peame alles hoidma ja kuidas enne koopia saada: %1$s</string>

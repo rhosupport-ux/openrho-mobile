@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">ཕྱིར་ཐོན།</string>
     <string name="app_account_delete">རྩིས་ཁྲ་བཏོན་གཏང་།</string>
     <string name="app_account_deleting">ཁྱོད་ཀྱི་རྩིས་ཁྲ་བཏོན་གཏང་དོ…</string>
+    <string name="app_account_signing_out">ཕྱིར་ཐོན་དོ…</string>
+    <string name="app_account_still_signed_in">ཁྱོད་ད་ལྟོ་ཡང་ནང་ན་ཡོད། RHOBEAR གིས་ཕྱིར་ཐོན་ངེས་བརྟན་མ་འབད། ཁྱོད་ཀྱི་མཐུད་ལམ་ཞིབ་དཔྱད་འབད་སྟེ་ བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
     <string name="app_account_delete_title">ཁྱོད་ཀྱི་ RHOBEAR རྩིས་ཁྲ་བཏོན་གཏང་ནི་ཨིན་ན?</string>
     <string name="app_account_delete_message">འདི་གིས་ གློག་རིམ་འདི་རྐྱངམ་གཅིག་མེན་པར་ ཁྱོད་ཀྱི་ RHOBEAR རྩིས་ཁྲ་ཆ་མཉམ་བཏོན་གཏངམ་ཨིན། ཁྱོད་ཀྱི་སྲུང་བཞག་གནས་སྡུད་ API ལྡེ་མིག་ དེ་ལས་ ང་བཅས་ལས་ཁར་ལེན་འབད་མི་སར་བར་ག་ར་ ནང་ན་ཡོད་མི་ག་ར་དང་གཅིག་ཁར་ཨིན། ལག་ལེན་མ་འཐབ་པའི་ཁེ་འབབ་བརླག་འགྱོཝ་ཨིན། འདི་ལོག་བཟོ་མི་ཚུགས།</string>
     <string name="app_account_delete_details">ག་ཅི་བཏོན་གཏངམ་ཨིན་ན་ ང་བཅས་ཀྱིས་ག་ཅི་བཞག་དགོཔ་ཨིན་ན་ དང་ འགོ་ཐོག་འདྲ་བཤུས་ག་དེ་སྦེ་ལེན་ནི: %1$s</string>

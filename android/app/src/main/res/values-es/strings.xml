@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Cerrar sesión</string>
     <string name="app_account_delete">Eliminar cuenta</string>
     <string name="app_account_deleting">Eliminando tu cuenta…</string>
+    <string name="app_account_signing_out">Cerrando sesión…</string>
+    <string name="app_account_still_signed_in">Tu sesión sigue abierta: RHOBEAR no ha confirmado el cierre. Comprueba tu conexión y vuelve a intentarlo.</string>
     <string name="app_account_delete_title">¿Eliminar tu cuenta de RHOBEAR?</string>
     <string name="app_account_delete_message">Esto elimina toda tu cuenta de RHOBEAR, no solo esta aplicación: tus datos guardados, tus claves de API y cualquier servidor que nos alquiles, con todo lo que contiene. El crédito sin usar se pierde. No se puede deshacer.</string>
     <string name="app_account_delete_details">Qué se elimina, qué debemos conservar y cómo obtener antes una copia: %1$s</string>

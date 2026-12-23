@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">အကောင့်ထွက်ပါ</string>
     <string name="app_account_delete">အကောင့်ကို ဖျက်ပါ</string>
     <string name="app_account_deleting">သင့်အကောင့်ကို ဖျက်နေသည်…</string>
+    <string name="app_account_signing_out">ထွက်နေသည်…</string>
+    <string name="app_account_still_signed_in">သင် အကောင့်ဝင်ထားဆဲဖြစ်သည်။ RHOBEAR က အကောင့်ထွက်ခြင်းကို အတည်မပြုရသေးပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="app_account_delete_title">သင့် RHOBEAR အကောင့်ကို ဖျက်မလား။</string>
     <string name="app_account_delete_message">ဤအက်ပ်တစ်ခုတည်းမဟုတ်ဘဲ သင့် RHOBEAR အကောင့်တစ်ခုလုံးကို ဖျက်ပါမည်- သိမ်းထားသော ဒေတာ၊ API ကီးများနှင့် ကျွန်ုပ်တို့ထံမှ ငှားထားသော ဆာဗာအားလုံးကို ၎င်းပေါ်ရှိ အရာအားလုံးနှင့်အတူ ဖျက်ပါမည်။ အသုံးမပြုရသေးသော ခရက်ဒစ်များ ဆုံးရှုံးပါမည်။ ပြန်ပြင်၍ မရပါ။</string>
     <string name="app_account_delete_details">ဘာတွေ ဖျက်မည်၊ ကျွန်ုပ်တို့ ဘာတွေ သိမ်းထားရမည်နှင့် မိတ္တူကို အရင်ရယူနည်း- %1$s</string>
