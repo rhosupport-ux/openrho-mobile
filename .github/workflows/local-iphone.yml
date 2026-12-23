@@ -1,17 +1,17 @@
-# Temporary, never merged: does a model run on the phone through AnyLanguageModel? Builds the test app for a real iPhone too.
-name: Local spike (temporary)
+# Temporary, never merged: only the test app for a real iPhone and the package's unit tests, on an Intel Mac (they come sooner).
+name: Local iPhone build (temporary)
 on:
   push:
-    branches: [chore/local-spike]
+    branches: [chore/local-iphone-build]
 permissions:
   contents: read
 concurrency:
-  group: local-spike
+  group: local-iphone
   cancel-in-progress: true
 jobs:
-  spike:
-    runs-on: macos-26
-    timeout-minutes: 120
+  build:
+    runs-on: macos-26-intel
+    timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.4.1.app/Contents/Developer
     steps:
@@ -20,6 +20,7 @@ jobs:
           persist-credentials: false
       - name: Test app for a real iPhone
         run: |
+          ls -d /Applications/Xcode*; xcodebuild -version
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           brew install -q xcodegen
           cd ios/LocalSpike && xcodegen generate -q
@@ -34,14 +35,8 @@ jobs:
           name: spike-iphone
           path: ${{ runner.temp }}/spike-iphone.zip
           retention-days: 7
-      - name: The rule for asking (unit tests)
+      - name: Unit tests
         run: |
           cd ios/Vendor/PhoneModels
           swift test > "$RUNNER_TEMP/unit.log" 2>&1 || { grep -E 'error:|✘' "$RUNNER_TEMP/unit.log" | sort -u | head -40; tail -20 "$RUNNER_TEMP/unit.log"; exit 1; }
           grep -E "Test run with [1-9]" "$RUNNER_TEMP/unit.log"
-      - name: The 20 asks through the library
-        run: |
-          cd ios/Vendor/PhoneModels
-          swift build -c release --product phone-bench 2>&1 | tail -3
-          .build/release/phone-bench small asks 2>&1 | grep -E "SPIKE|rror" 
-          .build/release/phone-bench small speed 2>&1 | grep -E "SPIKE|rror"
