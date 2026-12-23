@@ -1,0 +1,41 @@
+# Temporary: only the stack tests, on the fix. Never merged.
+name: Big taps (temporary)
+on:
+  push:
+    branches: [chore/ios-big-taps]
+permissions:
+  contents: read
+concurrency:
+  group: big-taps
+  cancel-in-progress: true
+jobs:
+  tests:
+    runs-on: macos-26-intel
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          x=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); sudo xcode-select -s "$x"
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          ios/scripts/ensure-project.sh
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Debug \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build.log 2>&1 \
+            || { grep -E 'error:' build.log | sort -u | head -40; tail -40 build.log; exit 1; }
+      - name: Test
+        run: |
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          ds = [(r, d) for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l if re.match(r"iPhone 1[678] Pro$", d["name"])]
+          ds.sort(key=lambda x: [int(n) for n in re.findall(r"\d+", x[0])]); print(ds[-1][1]["udid"])')
+          xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
+          set -o pipefail
+          xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd -parallel-testing-enabled NO \
+            -only-testing:OpenCodeTests/MainThreadStackBudgetTests -only-testing:OpenCodeTests/SessionFeatureStackBudgetTests > tests.log 2>&1 && code=0 || code=$?
+          grep -aE "StackBudget|recorded an issue|Test run with|error:|crash" tests.log | cut -c1-500 | sort -u | head -60; exit $code
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: big-taps, path: "*.log", retention-days: 7 }
