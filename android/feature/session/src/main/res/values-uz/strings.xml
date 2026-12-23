@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Yuklanmoqda…</string>
     <string name="session_media_earlier_failed">Oldingi xabarlarni yuklab bo‘lmadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
     <string name="session_media_earlier_nothing_new">Hozir yuklangan xabarlarda yangilik yo‘q. Oldingilarida bo‘lishi mumkin.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Voyaga yetmagan shaxs haqida jinsiy kontent</string>
+    <string name="session_report_reason_hate">Nafrat yoki ta’qib</string>
+    <string name="session_report_reason_violent">Jinsiy yoki zo‘ravon</string>
+    <string name="session_report_reason_dangerous">Xavfli yoki noqonuniy</string>
+    <string name="session_report_reason_other">Boshqa narsa</string>
+    <string name="session_report_note">Nimasi noto‘g‘ri? (ixtiyoriy)</string>
+    <string name="session_report_sends">Bu sabab va siz qo‘shgan qator bilan birga RHOBEARga boradi. Javobda parol yoki kalit bo‘lsa, yubormang.</string>
+    <string name="session_report_honest">Yuborish bilan xabar halol va aniq ekanini bildirasiz.</string>
+    <string name="session_report_sending">Yuborilmoqda…</string>
+    <string name="session_report_failed">Xabar yuborilmadi. Ulanishni tekshiring va qayta urinib ko‘ring.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Rahmat. RHOBEAR xabaringizni oldi. Uning raqami: %1$s.</string>
 </resources>

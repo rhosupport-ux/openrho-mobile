@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Се вчитува…</string>
     <string name="session_media_earlier_failed">Претходните пораки не се вчитаа. Провери ја врската и обиди се повторно.</string>
     <string name="session_media_earlier_nothing_new">Нема ништо ново во штотуку вчитаните пораки. Претходните може да имаат повеќе.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Сексуална содржина за малолетно лице</string>
+    <string name="session_report_reason_hate">Омраза или вознемирување</string>
+    <string name="session_report_reason_violent">Сексуално или насилно</string>
+    <string name="session_report_reason_dangerous">Опасно или незаконско</string>
+    <string name="session_report_reason_other">Нешто друго</string>
+    <string name="session_report_note">Што не е во ред? (незадолжително)</string>
+    <string name="session_report_sends">Ова оди до RHOBEAR, со причината и редот што ќе го додадете. Ако одговорот содржи лозинка или клуч, не го испраќајте.</string>
+    <string name="session_report_honest">Со испраќањето потврдувате дека пријавата е искрена и точна.</string>
+    <string name="session_report_sending">Се испраќа…</string>
+    <string name="session_report_failed">Пријавата не можеше да се испрати. Проверете ја врската и обидете се повторно.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Благодариме. RHOBEAR ја доби вашата пријава. Нејзината ознака е %1$s.</string>
 </resources>

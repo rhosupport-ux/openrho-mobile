@@ -354,4 +354,18 @@
     <string name="session_media_loading_earlier">Ładowanie…</string>
     <string name="session_media_earlier_failed">Nie udało się wczytać wcześniejszych wiadomości. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="session_media_earlier_nothing_new">W właśnie wczytanych wiadomościach nie ma nic nowego. Wcześniejsze mogą zawierać więcej.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Treści seksualne dotyczące osoby nieletniej</string>
+    <string name="session_report_reason_hate">Nienawiść lub nękanie</string>
+    <string name="session_report_reason_violent">Seksualne lub brutalne</string>
+    <string name="session_report_reason_dangerous">Niebezpieczne lub nielegalne</string>
+    <string name="session_report_reason_other">Coś innego</string>
+    <string name="session_report_note">Co jest nie tak? (opcjonalnie)</string>
+    <string name="session_report_sends">To trafi do RHOBEAR wraz z powodem i dodanym przez Ciebie wierszem. Jeśli odpowiedź zawiera hasło lub klucz, nie wysyłaj jej.</string>
+    <string name="session_report_honest">Wysyłając, oświadczasz, że zgłoszenie jest uczciwe i zgodne z prawdą.</string>
+    <string name="session_report_sending">Wysyłanie…</string>
+    <string name="session_report_failed">Nie udało się wysłać zgłoszenia. Sprawdź połączenie i spróbuj ponownie.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Dziękujemy. RHOBEAR ma Twoje zgłoszenie. Jego numer to %1$s.</string>
 </resources>

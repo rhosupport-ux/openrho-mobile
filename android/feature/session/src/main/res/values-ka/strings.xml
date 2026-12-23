@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">იტვირთება…</string>
     <string name="session_media_earlier_failed">წინა შეტყობინებების ჩატვირთვა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
     <string name="session_media_earlier_nothing_new">ახლახან ჩატვირთულ შეტყობინებებში ახალი არაფერია. შესაძლოა, უფრო ძველებში მეტი იყოს.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">სექსუალური შინაარსი არასრულწლოვანზე</string>
+    <string name="session_report_reason_hate">სიძულვილი ან შევიწროება</string>
+    <string name="session_report_reason_violent">სექსუალური ან ძალადობრივი</string>
+    <string name="session_report_reason_dangerous">საშიში ან უკანონო</string>
+    <string name="session_report_reason_other">სხვა რამ</string>
+    <string name="session_report_note">რა არის არასწორი? (არასავალდებულო)</string>
+    <string name="session_report_sends">ეს იგზავნება RHOBEAR-ში მიზეზთან და თქვენს დამატებულ ხაზთან ერთად. თუ პასუხი შეიცავს პაროლს ან გასაღებს, ნუ გააგზავნით.</string>
+    <string name="session_report_honest">გაგზავნით ადასტურებთ, რომ შეტყობინება გულწრფელი და ზუსტია.</string>
+    <string name="session_report_sending">იგზავნება…</string>
+    <string name="session_report_failed">შეტყობინების გაგზავნა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">გმადლობთ. RHOBEAR-მა მიიღო თქვენი შეტყობინება. მისი ნომერია %1$s.</string>
 </resources>

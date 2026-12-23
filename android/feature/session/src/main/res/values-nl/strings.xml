@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Laden…</string>
     <string name="session_media_earlier_failed">Eerdere uitvoer laden mislukt. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="session_media_earlier_nothing_new">Niets nieuws in de zojuist geladen uitvoer. Eerdere uitvoer bevat mogelijk meer.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Seksuele inhoud over een minderjarige</string>
+    <string name="session_report_reason_hate">Haat of intimidatie</string>
+    <string name="session_report_reason_violent">Seksueel of gewelddadig</string>
+    <string name="session_report_reason_dangerous">Gevaarlijk of illegaal</string>
+    <string name="session_report_reason_other">Iets anders</string>
+    <string name="session_report_note">Wat is er mis mee? (optioneel)</string>
+    <string name="session_report_sends">Dit gaat naar RHOBEAR, met de reden en de regel die je toevoegt. Staat er een wachtwoord of sleutel in het antwoord, verstuur het dan niet.</string>
+    <string name="session_report_honest">Door te versturen verklaar je dat de melding eerlijk en juist is.</string>
+    <string name="session_report_sending">Verzenden…</string>
+    <string name="session_report_failed">Kon de melding niet versturen. Controleer je verbinding en probeer het opnieuw.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Bedankt. RHOBEAR heeft je melding. Het kenmerk is %1$s.</string>
 </resources>

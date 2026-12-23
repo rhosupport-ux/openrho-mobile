@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Laadimine…</string>
     <string name="session_media_earlier_failed">Varasemate sõnumite laadimine ebaõnnestus. Kontrolli ühendust ja proovi uuesti.</string>
     <string name="session_media_earlier_nothing_new">Äsja laaditud sõnumites pole siin midagi uut. Varasemates võib veel olla.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Alaealist puudutav seksuaalne sisu</string>
+    <string name="session_report_reason_hate">Vihkamine või ahistamine</string>
+    <string name="session_report_reason_violent">Seksuaalne või vägivaldne</string>
+    <string name="session_report_reason_dangerous">Ohtlik või ebaseaduslik</string>
+    <string name="session_report_reason_other">Midagi muud</string>
+    <string name="session_report_note">Mis on valesti? (valikuline)</string>
+    <string name="session_report_sends">See läheb RHOBEARile koos põhjuse ja sinu lisatud reaga. Kui vastuses on parool või võti, ära seda saada.</string>
+    <string name="session_report_honest">Saates kinnitad, et teade on aus ja täpne.</string>
+    <string name="session_report_sending">Saatmine…</string>
+    <string name="session_report_failed">Teadet ei saanud saata. Kontrolli ühendust ja proovi uuesti.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Aitäh. RHOBEAR sai sinu teate. Selle viide on %1$s.</string>
 </resources>

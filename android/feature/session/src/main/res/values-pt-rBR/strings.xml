@@ -344,4 +344,18 @@
     <string name="session_media_loading_earlier">Carregando…</string>
     <string name="session_media_earlier_failed">Não foi possível carregar as mensagens anteriores. Verifique sua conexão e tente novamente.</string>
     <string name="session_media_earlier_nothing_new">Nada novo nas mensagens que acabaram de ser carregadas. As anteriores podem ter mais.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Conteúdo sexual sobre um menor</string>
+    <string name="session_report_reason_hate">Ódio ou assédio</string>
+    <string name="session_report_reason_violent">Sexual ou violento</string>
+    <string name="session_report_reason_dangerous">Perigoso ou ilegal</string>
+    <string name="session_report_reason_other">Outra coisa</string>
+    <string name="session_report_note">O que há de errado? (opcional)</string>
+    <string name="session_report_sends">Isto vai para a RHOBEAR, com o motivo e a linha que você adicionar. Se a resposta tiver uma senha ou uma chave, não envie.</string>
+    <string name="session_report_honest">Ao enviar, você declara que a denúncia é honesta e correta.</string>
+    <string name="session_report_sending">Enviando…</string>
+    <string name="session_report_failed">Não foi possível enviar a denúncia. Verifique sua conexão e tente novamente.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Obrigado. A RHOBEAR recebeu sua denúncia. A referência é %1$s.</string>
 </resources>

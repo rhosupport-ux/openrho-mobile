@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Ачааж байна…</string>
     <string name="session_media_earlier_failed">Өмнөх мессежүүдийг ачаалж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="session_media_earlier_nothing_new">Дөнгөж ачаалсан мессежүүдэд шинэ зүйл алга. Үүнээс өмнөх мессежүүдэд байж магадгүй.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Насанд хүрээгүй хүний тухай бэлгийн агуулга</string>
+    <string name="session_report_reason_hate">Үзэн ядалт эсвэл дарамт</string>
+    <string name="session_report_reason_violent">Бэлгийн эсвэл хүчирхийлэлтэй</string>
+    <string name="session_report_reason_dangerous">Аюултай эсвэл хууль бус</string>
+    <string name="session_report_reason_other">Өөр зүйл</string>
+    <string name="session_report_note">Юу нь буруу вэ? (заавал биш)</string>
+    <string name="session_report_sends">Энэ нь шалтгаан болон таны нэмсэн мөрийн хамт RHOBEAR руу очно. Хариултад нууц үг эсвэл түлхүүр байвал бүү илгээгээрэй.</string>
+    <string name="session_report_honest">Илгээснээр та мэдээллийг үнэнч, үнэн зөв гэж баталж байна.</string>
+    <string name="session_report_sending">Илгээж байна…</string>
+    <string name="session_report_failed">Мэдээллийг илгээж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Баярлалаа. RHOBEAR таны мэдээллийг хүлээн авлаа. Лавлах дугаар нь %1$s.</string>
 </resources>

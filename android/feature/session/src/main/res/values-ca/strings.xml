@@ -344,4 +344,18 @@
     <string name="session_media_loading_earlier">Carregant…</string>
     <string name="session_media_earlier_failed">No s\'han pogut carregar els missatges anteriors. Comprova la connexió i torna-ho a provar.</string>
     <string name="session_media_earlier_nothing_new">Als missatges que s\'acaben de carregar no hi ha res de nou. Els anteriors potser en tenen més.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Contingut sexual sobre un menor</string>
+    <string name="session_report_reason_hate">Odi o assetjament</string>
+    <string name="session_report_reason_violent">Sexual o violent</string>
+    <string name="session_report_reason_dangerous">Perillós o il·legal</string>
+    <string name="session_report_reason_other">Una altra cosa</string>
+    <string name="session_report_note">Què hi ha malament? (opcional)</string>
+    <string name="session_report_sends">Això s’envia a RHOBEAR, amb el motiu i la línia que hi afegeixis. Si la resposta conté una contrasenya o una clau, no l’enviïs.</string>
+    <string name="session_report_honest">En enviar-lo, declares que l’informe és honest i exacte.</string>
+    <string name="session_report_sending">S\'està enviant…</string>
+    <string name="session_report_failed">No s’ha pogut enviar l’informe. Comprova la connexió i torna-ho a provar.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Gràcies. RHOBEAR ha rebut el teu informe. La referència és %1$s.</string>
 </resources>

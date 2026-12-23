@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Ladataan…</string>
     <string name="session_media_earlier_failed">Aiempien viestien lataus epäonnistui. Tarkista yhteytesi ja yritä uudelleen.</string>
     <string name="session_media_earlier_nothing_new">Juuri ladatuissa viesteissä ei ole mitään uutta. Aiemmissa voi olla lisää.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Alaikäistä koskeva seksuaalinen sisältö</string>
+    <string name="session_report_reason_hate">Viha tai häirintä</string>
+    <string name="session_report_reason_violent">Seksuaalinen tai väkivaltainen</string>
+    <string name="session_report_reason_dangerous">Vaarallinen tai laiton</string>
+    <string name="session_report_reason_other">Jokin muu</string>
+    <string name="session_report_note">Mikä siinä on vialla? (valinnainen)</string>
+    <string name="session_report_sends">Tämä menee RHOBEARille yhdessä syyn ja lisäämäsi rivin kanssa. Jos vastauksessa on salasana tai avain, älä lähetä sitä.</string>
+    <string name="session_report_honest">Lähettämällä vakuutat, että ilmoitus on vilpitön ja paikkansapitävä.</string>
+    <string name="session_report_sending">Lähetetään…</string>
+    <string name="session_report_failed">Ilmoitusta ei voitu lähettää. Tarkista yhteytesi ja yritä uudelleen.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Kiitos. RHOBEAR on saanut ilmoituksesi. Sen viite on %1$s.</string>
 </resources>

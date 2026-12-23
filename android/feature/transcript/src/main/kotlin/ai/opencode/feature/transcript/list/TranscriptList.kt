@@ -575,7 +575,7 @@ private fun TranscriptListContent(
         }
     }
 
-    val rowContext = remember(disclosure, configuration.server, configuration.sessionID, configuration.directory, configuration.listenStates, configuration.offersListen) {
+    val rowContext = remember(disclosure, configuration.server, configuration.sessionID, configuration.directory, configuration.listenStates, configuration.offersListen, configuration.offersReport) {
         TranscriptRowContext(
             server = configuration.server,
             sessionID = configuration.sessionID,
@@ -584,6 +584,7 @@ private fun TranscriptListContent(
             send = { currentSend(it) },
             listenStates = configuration.listenStates,
             offersListen = configuration.offersListen,
+            offersReport = configuration.offersReport,
         )
     }
     val textReveal = remember { TranscriptTextReveal() }

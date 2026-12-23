@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">පූරණය වෙමින්…</string>
     <string name="session_media_earlier_failed">පෙර පණිවිඩ පූරණය කිරීමට නොහැකි විය. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
     <string name="session_media_earlier_nothing_new">දැන් පූරණය වූ පණිවිඩවල අලුත් දෙයක් නැත. පෙර පණිවිඩවල තවත් තිබිය හැක.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">බාලවයස්කරුවෙකු ගැන ලිංගික අන්තර්ගතය</string>
+    <string name="session_report_reason_hate">වෛරය හෝ හිරිහැරය</string>
+    <string name="session_report_reason_violent">ලිංගික හෝ ප්‍රචණ්ඩ</string>
+    <string name="session_report_reason_dangerous">භයානක හෝ නීති විරෝධී</string>
+    <string name="session_report_reason_other">වෙනත් දෙයක්</string>
+    <string name="session_report_note">මෙහි වැරැද්ද කුමක්ද? (විකල්ප)</string>
+    <string name="session_report_sends">මෙය හේතුව සහ ඔබ එකතු කරන පේළිය සමඟ RHOBEAR වෙත යයි. පිළිතුරේ මුරපදයක් හෝ යතුරක් තිබේ නම්, එය නොයවන්න.</string>
+    <string name="session_report_honest">යැවීමෙන් ඔබ පවසන්නේ වාර්තාව අවංක හා නිවැරදි බවයි.</string>
+    <string name="session_report_sending">යවමින්…</string>
+    <string name="session_report_failed">වාර්තාව යැවිය නොහැකි විය. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">ස්තූතියි. RHOBEAR වෙත ඔබේ වාර්තාව ලැබුණා. එහි යොමු අංකය %1$s වේ.</string>
 </resources>

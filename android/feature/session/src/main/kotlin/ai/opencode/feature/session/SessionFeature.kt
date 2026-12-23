@@ -376,6 +376,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val subagentToolSessionIDs: Set<String> = emptySet(),
         /** The live output sheet for one shell (`@Presents`). */
         val shellOutput: ShellOutputFeature.State? = null,
+        /** The report sheet for one reply (OpenRho; `@Presents`). */
+        val replyReport: ReplyReportFeature.State? = null,
         /** Whether the Working line offers Move to Background at all. */
         val offersManualMoveToBackground: Boolean = MoveToBackground.showsManualAction,
         /** The foreground work that has blocked the run long enough to offer moving it. */
@@ -743,6 +745,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** A row's Stop settled; [id] is the script's job or the subagent's session. */
         data class BackgroundStopFinished(val id: String, val isSubagent: Boolean, val failed: Boolean) : Action
         data class ShellOutput(val action: PresentationAction<ShellOutputFeature.Action>) : Action
+        /** The reply's Report glyph (OpenRho). */
+        data class ReportTapped(val replyID: String, val texts: List<String>) : Action
+        data class ReplyReport(val action: PresentationAction<ReplyReportFeature.Action>) : Action
         data class BackgroundHintElapsed(val key: String) : Action
         data object MoveToBackgroundTapped : Action
         data class MoveToBackgroundFinished(

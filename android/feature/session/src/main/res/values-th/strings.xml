@@ -324,4 +324,18 @@
     <string name="session_media_loading_earlier">กำลังโหลด…</string>
     <string name="session_media_earlier_failed">โหลดข้อความก่อนหน้าไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="session_media_earlier_nothing_new">ข้อความที่เพิ่งโหลดไม่มีอะไรใหม่ ข้อความก่อนหน้าอาจมีเพิ่มเติม</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">เนื้อหาทางเพศเกี่ยวกับผู้เยาว์</string>
+    <string name="session_report_reason_hate">ความเกลียดชังหรือการคุกคาม</string>
+    <string name="session_report_reason_violent">ทางเพศหรือรุนแรง</string>
+    <string name="session_report_reason_dangerous">อันตรายหรือผิดกฎหมาย</string>
+    <string name="session_report_reason_other">อย่างอื่น</string>
+    <string name="session_report_note">มีอะไรผิดปกติ (ไม่บังคับ)</string>
+    <string name="session_report_sends">ข้อมูลนี้จะส่งถึง RHOBEAR พร้อมเหตุผลและข้อความที่คุณเพิ่ม หากคำตอบมีรหัสผ่านหรือคีย์ โปรดอย่าส่ง</string>
+    <string name="session_report_honest">เมื่อส่ง แสดงว่าคุณยืนยันว่ารายงานนี้สุจริตและถูกต้อง</string>
+    <string name="session_report_sending">กำลังส่ง…</string>
+    <string name="session_report_failed">ส่งรายงานไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">ขอบคุณ RHOBEAR ได้รับรายงานของคุณแล้ว หมายเลขอ้างอิงคือ %1$s</string>
 </resources>

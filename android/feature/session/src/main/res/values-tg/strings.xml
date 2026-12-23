@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Бор карда мешавад…</string>
     <string name="session_media_earlier_failed">Паёмҳои қаблӣ бор нашуданд. Пайвастшавиро санҷед ва аз нав кӯшиш кунед.</string>
     <string name="session_media_earlier_nothing_new">Дар паёмҳои навбор чизи нав нест. Дар паёмҳои қаблӣ шояд бештар бошад.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Мундариҷаи ҷинсӣ дар бораи ноболиғ</string>
+    <string name="session_report_reason_hate">Нафрат ё таъқиб</string>
+    <string name="session_report_reason_violent">Ҷинсӣ ё зӯроварона</string>
+    <string name="session_report_reason_dangerous">Хатарнок ё ғайриқонунӣ</string>
+    <string name="session_report_reason_other">Чизи дигар</string>
+    <string name="session_report_note">Чӣ нодуруст аст? (ихтиёрӣ)</string>
+    <string name="session_report_sends">Ин ба RHOBEAR бо сабаб ва сатри иловакардаи шумо меравад. Агар дар ҷавоб парол ё калид бошад, онро нафиристед.</string>
+    <string name="session_report_honest">Бо фиристодан шумо тасдиқ мекунед, ки гузориш ростқавлона ва дақиқ аст.</string>
+    <string name="session_report_sending">Фиристода мешавад…</string>
+    <string name="session_report_failed">Гузориш фиристода нашуд. Пайвастро санҷед ва аз нав кӯшиш кунед.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Ташаккур. RHOBEAR гузориши шуморо гирифт. Рақами он %1$s аст.</string>
 </resources>

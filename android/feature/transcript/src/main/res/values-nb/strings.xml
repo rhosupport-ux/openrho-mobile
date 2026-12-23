@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Kopier svar</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Rapporter dette svaret</string>
     <string name="transcript_reply_listen_description">Lytt til svar</string>
     <string name="transcript_reply_listen_loading">Laster inn lyd for svar</string>
     <string name="transcript_reply_listen_pause">Pause</string>

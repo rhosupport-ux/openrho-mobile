@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Yüklənir…</string>
     <string name="session_media_earlier_failed">Əvvəlki mesajları yükləmək mümkün olmadı. Əlaqənizi yoxlayın və yenidən cəhd edin.</string>
     <string name="session_media_earlier_nothing_new">İndicə yüklənən mesajlarda yeni heç nə yoxdur. Əvvəlkilərdə daha çox ola bilər.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Azyaşlı haqqında cinsi məzmun</string>
+    <string name="session_report_reason_hate">Nifrət və ya təqib</string>
+    <string name="session_report_reason_violent">Cinsi və ya zorakı</string>
+    <string name="session_report_reason_dangerous">Təhlükəli və ya qanunsuz</string>
+    <string name="session_report_reason_other">Başqa bir şey</string>
+    <string name="session_report_note">Nə düzgün deyil? (istəyə bağlı)</string>
+    <string name="session_report_sends">Bu, səbəb və əlavə etdiyiniz sətirlə birlikdə RHOBEAR-a gedir. Cavabda parol və ya açar varsa, göndərməyin.</string>
+    <string name="session_report_honest">Göndərməklə hesabatın dürüst və dəqiq olduğunu bildirirsiniz.</string>
+    <string name="session_report_sending">Göndərilir…</string>
+    <string name="session_report_failed">Hesabat göndərilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Təşəkkür edirik. Hesabatınız RHOBEAR-dadır. İstinad nömrəsi: %1$s.</string>
 </resources>

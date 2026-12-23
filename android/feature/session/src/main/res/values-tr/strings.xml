@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Yükleniyor…</string>
     <string name="session_media_earlier_failed">Önceki mesajlar yüklenemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
     <string name="session_media_earlier_nothing_new">Yeni yüklenen mesajlarda yeni bir şey yok. Daha eskilerde olabilir.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Reşit olmayan biri hakkında cinsel içerik</string>
+    <string name="session_report_reason_hate">Nefret veya taciz</string>
+    <string name="session_report_reason_violent">Cinsel veya şiddet içeren</string>
+    <string name="session_report_reason_dangerous">Tehlikeli veya yasa dışı</string>
+    <string name="session_report_reason_other">Başka bir şey</string>
+    <string name="session_report_note">Sorun nedir? (isteğe bağlı)</string>
+    <string name="session_report_sends">Bu, neden ve eklediğiniz satırla birlikte RHOBEAR’a gider. Yanıtta parola veya anahtar varsa göndermeyin.</string>
+    <string name="session_report_honest">Göndererek bildirimin dürüst ve doğru olduğunu beyan edersiniz.</string>
+    <string name="session_report_sending">Gönderiliyor…</string>
+    <string name="session_report_failed">Bildirim gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Teşekkürler. Bildiriminiz RHOBEAR’a ulaştı. Referansı: %1$s.</string>
 </resources>

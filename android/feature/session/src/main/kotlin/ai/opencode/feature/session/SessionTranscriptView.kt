@@ -550,6 +550,7 @@ object SessionTranscriptView {
             isDraft = state.isDraft,
             listenStates = state.listen.rowStates(),
             offersListen = state.offersListen,
+            offersReport = true,
             // Steering messages land at the next step, so they sit in the transcript as dim
             // bubbles; queued ones wait in the pill.
             queuedInputs = if (queuedRows.isEmpty()) emptyList() else queuedRows.filter { !it.waitsInQueuedPill },
@@ -666,6 +667,7 @@ object SessionTranscriptView {
         TranscriptAction.ShowEarlierTapped -> Action.ShowEarlierTapped
         is TranscriptAction.CopyTextTapped -> Action.CopyTextTapped(action.text)
         is TranscriptAction.ListenTapped -> Action.ListenTapped(action.replyID, action.texts)
+        is TranscriptAction.ReportTapped -> Action.ReportTapped(action.replyID, action.texts)
         is TranscriptAction.QuoteTextTapped -> Action.QuoteTextTapped(action.text)
         is TranscriptAction.LinkMenu -> Action.LinkMenu(action.action, action.url)
         is TranscriptAction.LinkTapped -> Action.LinkTapped(action.url)

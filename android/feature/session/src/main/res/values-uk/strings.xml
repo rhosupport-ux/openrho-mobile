@@ -354,4 +354,18 @@
     <string name="session_media_loading_earlier">Завантаження…</string>
     <string name="session_media_earlier_failed">Не вдалося завантажити попередні повідомлення. Перевірте підключення й спробуйте ще раз.</string>
     <string name="session_media_earlier_nothing_new">У щойно завантажених повідомленнях нічого нового. Можливо, у попередніх є більше.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Сексуальний вміст про неповнолітню особу</string>
+    <string name="session_report_reason_hate">Ненависть або цькування</string>
+    <string name="session_report_reason_violent">Сексуальне або жорстоке</string>
+    <string name="session_report_reason_dangerous">Небезпечне або незаконне</string>
+    <string name="session_report_reason_other">Щось інше</string>
+    <string name="session_report_note">Що тут не так? (необов’язково)</string>
+    <string name="session_report_sends">Це надійде до RHOBEAR разом із причиною та вашим рядком. Якщо у відповіді є пароль або ключ, не надсилайте її.</string>
+    <string name="session_report_honest">Надсилаючи, ви підтверджуєте, що скарга чесна й точна.</string>
+    <string name="session_report_sending">Надсилання…</string>
+    <string name="session_report_failed">Не вдалося надіслати скаргу. Перевірте з’єднання та спробуйте ще раз.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Дякуємо. RHOBEAR отримав вашу скаргу. Її номер: %1$s.</string>
 </resources>

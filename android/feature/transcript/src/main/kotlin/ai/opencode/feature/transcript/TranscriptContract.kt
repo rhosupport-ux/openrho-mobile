@@ -28,6 +28,8 @@ sealed interface TranscriptAction {
      * reply's stored text as audio, switching replies stops the previous one.
      */
     data class ListenTapped(val replyID: String, val texts: List<String>) : TranscriptAction
+    /** The reply's Report glyph (OpenRho; no iOS counterpart yet): the session opens the report sheet. */
+    data class ReportTapped(val replyID: String, val texts: List<String>) : TranscriptAction
     data class QuoteTextTapped(val text: String) : TranscriptAction
     data class LinkMenu(val action: LinkMenuAction, val url: String) : TranscriptAction
     data class LinkTapped(val url: String) : TranscriptAction
@@ -143,6 +145,8 @@ data class TranscriptConfiguration(
     val listenStates: Map<String, ReplyListenState> = emptyMap(),
     /** The server can read replies aloud; without it a reply has no Listen button. */
     val offersListen: Boolean = false,
+    /** Replies can be reported: every session, not the previews and labs that only draw a transcript. */
+    val offersReport: Boolean = false,
 ) {
     /**
      * iOS `Configuration.differsOnlyInTailAssistantMarkdown(from:)`: while a run is active, only
@@ -175,6 +179,7 @@ data class TranscriptConfiguration(
             newMessages != other.newMessages ||
             listenStates != other.listenStates ||
             offersListen != other.offersListen ||
+            offersReport != other.offersReport ||
             server != other.server ||
             directory != other.directory
         ) {

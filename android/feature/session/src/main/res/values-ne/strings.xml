@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">लोड गर्दै…</string>
     <string name="session_media_earlier_failed">अघिल्ला सन्देशहरू लोड गर्न सकिएन। आफ्नो जडान जाँच गरेर फेरि प्रयास गर्नुहोस्।</string>
     <string name="session_media_earlier_nothing_new">भर्खरै लोड भएका सन्देशहरूमा यहाँ केही नयाँ छैन। अघिल्ला सन्देशहरूमा थप हुन सक्छ।</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">नाबालिगबारे यौन सामग्री</string>
+    <string name="session_report_reason_hate">घृणा वा दुर्व्यवहार</string>
+    <string name="session_report_reason_violent">यौन वा हिंसात्मक</string>
+    <string name="session_report_reason_dangerous">खतरनाक वा गैरकानुनी</string>
+    <string name="session_report_reason_other">अरू केही</string>
+    <string name="session_report_note">यसमा के गलत छ? (ऐच्छिक)</string>
+    <string name="session_report_sends">यो, कारण र तपाईंले थप्नुभएको हरफसहित, RHOBEAR मा जान्छ। जवाफमा पासवर्ड वा कुञ्जी छ भने नपठाउनुहोस्।</string>
+    <string name="session_report_honest">पठाएर तपाईं रिपोर्ट इमानदार र सही भएको बताउनुहुन्छ।</string>
+    <string name="session_report_sending">पठाउँदै…</string>
+    <string name="session_report_failed">रिपोर्ट पठाउन सकिएन। आफ्नो जडान जाँचेर फेरि प्रयास गर्नुहोस्।</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">धन्यवाद। RHOBEAR ले तपाईंको रिपोर्ट पायो। यसको सन्दर्भ %1$s हो।</string>
 </resources>

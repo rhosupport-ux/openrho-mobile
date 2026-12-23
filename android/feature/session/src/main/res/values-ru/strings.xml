@@ -354,4 +354,18 @@
     <string name="session_media_loading_earlier">Загрузка…</string>
     <string name="session_media_earlier_failed">Не удалось загрузить предыдущий вывод. Проверьте подключение и попробуйте снова.</string>
     <string name="session_media_earlier_nothing_new">В только что загруженном выводе ничего нового. Возможно, что-то есть в более раннем.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Сексуальный контент о несовершеннолетнем</string>
+    <string name="session_report_reason_hate">Ненависть или травля</string>
+    <string name="session_report_reason_violent">Сексуальное или жестокое</string>
+    <string name="session_report_reason_dangerous">Опасное или незаконное</string>
+    <string name="session_report_reason_other">Другое</string>
+    <string name="session_report_note">Что здесь не так? (необязательно)</string>
+    <string name="session_report_sends">Это отправится в RHOBEAR вместе с причиной и вашей строкой. Если в ответе есть пароль или ключ, не отправляйте его.</string>
+    <string name="session_report_honest">Отправляя жалобу, вы подтверждаете, что она честная и точная.</string>
+    <string name="session_report_sending">Отправка…</string>
+    <string name="session_report_failed">Не удалось отправить жалобу. Проверьте подключение и попробуйте снова.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Спасибо. RHOBEAR получил вашу жалобу. Её номер: %1$s.</string>
 </resources>
