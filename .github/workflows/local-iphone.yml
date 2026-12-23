@@ -34,7 +34,7 @@ jobs:
         with:
           name: spike-iphone
           path: ${{ runner.temp }}/spike-iphone.zip
-          retention-days: 7
+          retention-days: 2
       - name: Unit tests
         run: |
           cd ios/Vendor/PhoneModels
