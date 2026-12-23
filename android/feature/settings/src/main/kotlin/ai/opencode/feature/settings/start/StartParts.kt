@@ -8,6 +8,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.settings.R
+import ai.opencode.server.model.StartAnswers
 import android.graphics.BitmapFactory
 import android.media.MediaPlayer
 import androidx.compose.foundation.Image
@@ -36,6 +37,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -65,6 +67,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 internal const val START_FOLDER = "first-start"
+
+/** The kept answers as they are now: a tap changes them, not the state, so a card that shows one follows them itself. */
+@Composable
+internal fun StartFeature.State.said(): StartAnswers = remember(answers) { answers.flow }.collectAsState().value
 
 /** The samples and cards, read once; null for the moment that takes. */
 @Composable

@@ -41,6 +41,7 @@ data class StartPerson(val name: String, val signedInWith: String?, val isLeavin
 @Composable
 fun YouView(state: StartFeature.State, catalog: StartCatalog?, person: StartPerson?, computers: Int, send: (Action) -> Unit, modifier: Modifier = Modifier) {
     val colors = OpenCodeTheme.colors
+    val said = state.said()
     BackHandler(enabled = state.isAboutOpen) { send(Action.AboutTapped(false)) }
     Box(modifier.fillMaxSize().background(colors.canvas).statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
         Column(
@@ -68,7 +69,7 @@ fun YouView(state: StartFeature.State, catalog: StartCatalog?, person: StartPers
                 ) { send(Action.Asked(if (person == null) Request.SignIn else Request.SignOut)) }
             }
             StartRow(
-                { StartPicture(catalog?.jobs?.firstOrNull { it.id == state.job }?.icon ?: catalog?.icons?.get("settings"), null, Modifier.size(40.dp)) },
+                { StartPicture(catalog?.jobs?.firstOrNull { it.id == said.job }?.icon ?: catalog?.icons?.get("settings"), null, Modifier.size(40.dp)) },
                 stringResource(R.string.settings_start_you_about), stringResource(R.string.settings_start_you_about_note), { send(Action.AboutTapped(true)) },
             )
             StartRow(
@@ -99,11 +100,12 @@ private fun About(state: StartFeature.State, catalog: StartCatalog, send: (Actio
     StartBack({ send(Action.AboutTapped(false)) })
     StartTitle(stringResource(R.string.settings_start_job_title), Modifier.semantics { heading() })
     StartJobs(state, catalog, send)
+    val view = state.said().view
     StartTitle(stringResource(R.string.settings_start_view_title), Modifier.padding(top = 16.dp).semantics { heading() })
     for ((id, name, note) in listOf(
         Triple("builder", R.string.settings_start_view_builder, R.string.settings_start_view_builder_note),
         Triple("results", R.string.settings_start_view_results, R.string.settings_start_view_results_note),
-    )) StartRow({}, stringResource(name), stringResource(note), { send(Action.ViewPicked(id)) }, chosen = state.view == id, trailing = if (state.view == id) SFSymbol.Checkmark else null)
+    )) StartRow({}, stringResource(name), stringResource(note), { send(Action.ViewPicked(id)) }, chosen = view == id, trailing = if (view == id) SFSymbol.Checkmark else null)
     StartTitle(stringResource(R.string.settings_start_hands_title), Modifier.padding(top = 16.dp).semantics { heading() })
     StartHands(state, catalog, send)
 }
