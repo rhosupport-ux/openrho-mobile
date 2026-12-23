@@ -14,6 +14,7 @@ struct ReplyReportFeature {
     var reason: ReplyReport.Reason?
     var note = ""
     var isSending = false
+    /// No confirmation came, so it may have arrived. Sending again is right: a second copy costs RHOBEAR less than a missed report.
     var failed = false
     /// RHOBEAR's reference, once it has the report.
     var reference: String?
@@ -137,7 +138,7 @@ struct ReplyReportView: View {
     Form {
       if store.failed {
         Section {
-          Label("Couldn’t send the report. Check your connection and try again.", systemImage: "exclamationmark.triangle")
+          Label("Couldn’t confirm that the report arrived. Check your connection and try again.", systemImage: "exclamationmark.triangle")
             .foregroundStyle(.red)
         }
       }
