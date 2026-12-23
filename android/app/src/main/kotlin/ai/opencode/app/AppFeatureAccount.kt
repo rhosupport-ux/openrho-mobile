@@ -127,7 +127,8 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             AppLog.app.info { "Signed in to RHOBEAR with=${account.signedInWith}" }
             state.rhobearAccount.set(account)
             Reduced(
-                with(flow.copy(pending = null, isWorking = false, emailSentTo = null, error = null)),
+                // A sign-out or deletion still out is the earlier account's: its answer changes nothing here.
+                with(flow.copy(pending = null, isWorking = false, emailSentTo = null, isSigningOut = false, isDeleting = false, error = null)),
                 Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)),
             )
         }

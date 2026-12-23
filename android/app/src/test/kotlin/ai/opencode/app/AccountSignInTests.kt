@@ -195,6 +195,21 @@ class AccountSignInTests {
     }
 
     @Test
+    fun anAnswerAboutAnEarlierAccountLeavesTheNewOneAloneAndItsButtonsWorking() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val earlier = RhobearAccount("rho_session_0")
+        val now = RhobearAccount("rho_session_1")
+        shared.run { shared(ServerSharedKeys.rhobearAccount).set(earlier) }
+        val state = shared.appState().let { it.copy(account = it.account.copy(isSigningOut = true, isDeleting = true)) }
+        val store = store(state, effects)
+        store.send(account(AccountAction.SignInFinished(Result.success(now))))
+        assertFalse(store.state.account.isSigningOut || store.state.account.isDeleting)
+        store.send(account(AccountAction.SignOutAnswered(earlier, Result.success(Unit))))
+        assertEquals(now, savedAccount)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
     fun aSessionThatHadAlreadyEndedIsSignedOut() = signingOut(401, """{"error":"unauthorized"}""") { state, _, _ ->
         assertNull(savedAccount)
         assertNull(state.account.error)
