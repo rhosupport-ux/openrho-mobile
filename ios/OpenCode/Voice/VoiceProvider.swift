@@ -335,6 +335,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
   case chooseProvider
   case updateOpenCode
   case openSettings
+  case tryAgain
 
   /// Where Update OpenCode sends the person.
   static let downloadURL = URL(string: "https://rhobear.ai/openrho")!
@@ -351,6 +352,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
     case .chooseProvider: "Choose Provider"
     case .updateOpenCode: "Update OpenRho"
     case .openSettings: "Open Settings"
+    case .tryAgain: "Try Again"
     }
   }
 }
@@ -367,6 +369,10 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
   static func diagnose(message: String, route: VoiceRoute, place: String?) -> Self {
     if VoiceCallUserMessage.isMicrophoneDenied(message: message) {
       return VoiceCallDiagnosis(sentence: message, fix: .openSettings, place: nil)
+    }
+    // The phone's own sound: the server had no part in it.
+    if [VoiceAudioError.formatUnavailable.errorDescription, VoiceCallUserMessage.audioStartFallback].contains(message) {
+      return VoiceCallDiagnosis(sentence: message, fix: .tryAgain, place: nil)
     }
     let server = place ?? "Your server"
     if message == ServerVoiceError.unsupportedServerNotice || route == .unavailable(.serverUnsupported) {

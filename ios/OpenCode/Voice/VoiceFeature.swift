@@ -731,6 +731,8 @@ struct VoiceFeature {
           return .send(.delegate(.openVoiceSettings(.provider)))
         case .updateOpenCode:
           return .run { _ in await openURL(VoiceCallFix.downloadURL) }
+        case .tryAgain:
+          return .send(.tryAgainTapped)
         case .openSettings:
           return .run { _ in
             guard let url = await MainActor.run(body: { URL(string: UIApplication.openSettingsURLString) }) else { return }
