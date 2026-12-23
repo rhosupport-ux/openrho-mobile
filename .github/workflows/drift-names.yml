@@ -18,4 +18,4 @@ jobs:
           node-version: 22
       - run: node tools/no-drift-names.mjs
       - run: node --test $(git ls-files '*no-drift-names.test.mjs')
-      - run: node --test tools/house-app.test.mjs
+      - run: python3 tools/house_app_check.py
