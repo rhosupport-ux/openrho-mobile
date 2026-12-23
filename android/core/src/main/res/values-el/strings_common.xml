@@ -23,4 +23,5 @@
     <string name="common_settings">Ρυθμίσεις</string>
     <string name="common_share">Κοινοποίηση</string>
     <string name="common_try_again">Δοκιμάστε ξανά</string>
+    <string name="common_sign_in">Σύνδεση</string>
 </resources>

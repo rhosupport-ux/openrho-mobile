@@ -23,4 +23,5 @@
     <string name="common_settings">Iestatījumi</string>
     <string name="common_share">Kopīgot</string>
     <string name="common_try_again">Mēģināt vēlreiz</string>
+    <string name="common_sign_in">Pierakstīties</string>
 </resources>

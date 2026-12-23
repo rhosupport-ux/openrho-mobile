@@ -821,6 +821,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is HomeFeature.DelegateAction.EditServerRequested -> Reduced(editServer(action.server, state))
         is HomeFeature.DelegateAction.ServerRemovalConfirmed -> serverDeleted(state, action.server)
         HomeFeature.DelegateAction.PairServerRequested -> Reduced(beginScanningPairingCode(state))
+        HomeFeature.DelegateAction.SignInRequested -> Reduced(state, Effect.send(Action.Account(AccountAction.Opened)))
         HomeFeature.DelegateAction.AddServerRequested -> Reduced(beginNewServer(state))
     }
 

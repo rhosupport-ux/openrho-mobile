@@ -12,6 +12,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.rhobear.RhobearAccountError
 import ai.opencode.server.rhobear.RhobearMachine
 import ai.opencode.server.rhobear.RhobearPendingSignIn
 import ai.opencode.server.testing.WireFixture
@@ -226,6 +227,28 @@ class AccountSignInTests {
         assertFalse(store.state.account.isSigningOut)
         assertEquals(listOf(paired), shared.run { shared(ServerSharedKeys.savedServers).value })
         assertEquals(1, cloud.requests.count { it.route == "POST /v1/auth/devices/sign-out" })
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun signInOnARefusedServerOpensYourServersAndStaysOpenWhenThePhoneWasSignedOutElsewhere() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val session = RhobearAccount("rho_session_1")
+        val relayed = RhobearAccountClient(baseURL = cloud.url).server(RhobearMachine(id = "m1", name = "Studio"), session)
+        shared.run {
+            shared(ServerSharedKeys.rhobearAccount).set(session)
+            shared(ServerSharedKeys.savedServers).set(listOf(relayed))
+        }
+        val store = store(shared.appState(), effects)
+        store.send(account(AccountAction.Opened))
+        assertTrue(store.state.account.isPresented)
+        store.receiveCase<AppFeature.Action.Account>()
+        store.send(account(AccountAction.MachinesLoaded(Result.failure(RhobearAccountError("unauthorized", 401)))))
+        assertNull(savedAccount)
+        assertTrue("the way back in stays on the screen", store.state.account.isPresented)
+        assertTrue("it says why", store.state.account.error != null)
+        store.send(account(AccountAction.Closed))
+        assertFalse(store.state.account.isPresented)
         effects.skipInFlightEffects()
     }
 

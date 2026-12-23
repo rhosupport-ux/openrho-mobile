@@ -181,6 +181,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val isEditingServer by store.observe { it.isEditingServer }
     val isScanning by store.observe { it.isScanningPairingCode }
     val showsResonance by store.observe { it.showsResonance }
+    val showsAccount by store.observe { it.account.isPresented }
     val reduceMotion = rememberReduceMotion()
     val shareScreenWithAgents by remember { shared(ExperimentalFeature.shareScreenWithAgents.key).flow }.collectAsState()
     val clientTools = clientTools(shareScreenWithAgents)
@@ -220,6 +221,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
             if (isEditingServer) ServerFormSheet(store)
             // The onboarding draws its own scanner, pairing prompt and pairing errors.
             if (isScanning && !showsResonance) PairingScannerPresenter(store)
+            if (showsAccount) AccountSheet(store) { store.send(AppFeature.Action.Account(AccountAction.Closed)) }
             AppAlerts(store, showsResonance)
         }
         }

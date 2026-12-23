@@ -23,4 +23,5 @@
     <string name="common_settings">Tənzimləmələr</string>
     <string name="common_share">Paylaş</string>
     <string name="common_try_again">Yenidən cəhd et</string>
+    <string name="common_sign_in">Daxil ol</string>
 </resources>

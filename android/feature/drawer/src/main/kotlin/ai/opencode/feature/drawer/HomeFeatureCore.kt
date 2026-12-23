@@ -20,6 +20,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccountClient
 import java.time.Duration as JavaDuration
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -139,10 +140,10 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
         if (note == null) {
             Reduced(state)
         } else {
-            val delegate = if (note.reason == ServerSwitchNote.Reason.SignInFailed) {
-                HomeFeature.DelegateAction.PairServerRequested
-            } else {
-                HomeFeature.DelegateAction.ServerSwitchTapped(note.server)
+            val delegate = when {
+                note.reason != ServerSwitchNote.Reason.SignInFailed -> HomeFeature.DelegateAction.ServerSwitchTapped(note.server)
+                RhobearAccountClient.isSignedInServer(note.server) -> HomeFeature.DelegateAction.SignInRequested
+                else -> HomeFeature.DelegateAction.PairServerRequested
             }
             Reduced(state.copy(serverSwitchNote = null), Effect.send(Action.Delegate(delegate)))
         }

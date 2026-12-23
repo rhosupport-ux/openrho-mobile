@@ -23,4 +23,5 @@
     <string name="common_settings">Impostazioni</string>
     <string name="common_share">Condividi</string>
     <string name="common_try_again">Riprova</string>
+    <string name="common_sign_in">Accedi</string>
 </resources>

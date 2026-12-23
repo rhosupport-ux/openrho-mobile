@@ -23,4 +23,5 @@
     <string name="common_settings">Pengaturan</string>
     <string name="common_share">Bagikan</string>
     <string name="common_try_again">Coba lagi</string>
+    <string name="common_sign_in">Masuk</string>
 </resources>

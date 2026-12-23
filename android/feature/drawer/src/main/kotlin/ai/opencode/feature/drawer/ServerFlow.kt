@@ -5,6 +5,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.feature.session.ServerConnectionNotice
+import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.ServerAbsence
 import java.time.Instant
 import ai.opencode.feature.session.ServerFlowTunables
@@ -66,8 +67,13 @@ data class ServerSwitchNote(
             Reason.SignInFailed -> SFSymbol.KeyFill
         }
 
-    /** The note's button: pair again for a sign-in the server refused, otherwise try again. */
-    val action: String get() = if (reason == Reason.SignInFailed) localized(R.string.drawer_server_pair_again) else localized(CoreR.string.common_try_again)
+    /** The note's button: for a sign-in the server refused, sign in or pair again, otherwise try again. */
+    val action: String
+        get() = when {
+            reason != Reason.SignInFailed -> localized(CoreR.string.common_try_again)
+            RhobearAccountClient.isSignedInServer(server) -> localized(CoreR.string.common_sign_in)
+            else -> localized(R.string.drawer_server_pair_again)
+        }
 
     /** What the server menu shows for the server afterwards. */
     val reachability: ServerReachability
@@ -133,6 +139,7 @@ operator fun ServerConnectionNotice.Companion.invoke(
     isSwitching = isSwitching,
     absence = absence,
     now = now,
+    isAccountServer = RhobearAccountClient.isSignedInServer(server),
 )
 
 /** The server the drawer shows. */

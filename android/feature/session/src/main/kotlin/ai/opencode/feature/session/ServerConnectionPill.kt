@@ -57,11 +57,13 @@ data class ServerConnectionNotice(
     val detail: String? = null,
     /** Set for [Kind.away]: why it's out of reach. */
     val absence: ServerAbsence.Reason? = null,
+    /** Reached with the RHOBEAR account, not a password: a refused sign-in is signed in again, never paired. */
+    val isAccountServer: Boolean = false,
 ) {
     /** [away]: known to be out of reach; the app reconnects by itself when it's back. */
     enum class Kind { reconnecting, failed, signInFailed, away }
 
-    enum class Action { retry, pairAgain, editServer }
+    enum class Action { retry, pairAgain, signIn, editServer }
 
     val title: String
         get() = when (kind) {
@@ -77,15 +79,20 @@ data class ServerConnectionNotice(
             }
         }
 
-    /** The pill's tap: retry, or pair again for a sign-in the server refused. */
-    val primary: Action get() = if (kind == Kind.signInFailed) Action.pairAgain else Action.retry
+    /** The pill's tap: retry, or for a sign-in the server refused, sign in or pair again. */
+    val primary: Action
+        get() = when {
+            kind != Kind.signInFailed -> Action.retry
+            isAccountServer -> Action.signIn
+            else -> Action.pairAgain
+        }
 
     /** The word at the pill's end, naming its tap. */
     val action: String?
         get() = when (kind) {
             Kind.reconnecting -> null
             Kind.failed, Kind.away -> localized(CoreR.string.common_try_again)
-            Kind.signInFailed -> localized(R.string.session_server_pair_again)
+            Kind.signInFailed -> localized(if (isAccountServer) CoreR.string.common_sign_in else R.string.session_server_pair_again)
         }
 
     /** What TalkBack says the pill's tap does (“Double-tap to try again”). */
@@ -93,7 +100,7 @@ data class ServerConnectionNotice(
         get() = when (kind) {
             Kind.reconnecting -> null
             Kind.failed, Kind.away -> localized(R.string.session_server_try_again_click_label)
-            Kind.signInFailed -> localized(R.string.session_server_pair_again_click_label)
+            Kind.signInFailed -> localized(if (isAccountServer) CoreR.string.common_sign_in else R.string.session_server_pair_again_click_label)
         }
 
     val systemImage: SFSymbol
@@ -119,10 +126,11 @@ data class ServerConnectionNotice(
             isSwitching: Boolean,
             absence: ServerAbsence? = null,
             now: Instant = Instant.now(),
+            isAccountServer: Boolean = false,
         ): ServerConnectionNotice? {
             if (isSwitching || isConnected) return null
             if (isReconnecting) return ServerConnectionNotice(Kind.reconnecting, serverName)
-            if (credentialsRejected) return ServerConnectionNotice(Kind.signInFailed, serverName)
+            if (credentialsRejected) return ServerConnectionNotice(Kind.signInFailed, serverName, isAccountServer = isAccountServer)
             if (absence != null) return ServerConnectionNotice(Kind.away, serverName, absence.detail(now), absence.reason)
             // The pill already says the server couldn't be reached, so that message adds nothing as a detail.
             // The English check covers the other “Couldn’t …” messages; in other languages those show as the detail.
@@ -160,7 +168,7 @@ fun ServerConnectionPill(
     onAction: (ServerConnectionNotice.Action) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val offersEdit = notice.kind == ServerConnectionNotice.Kind.signInFailed
+    val offersEdit = notice.primary == ServerConnectionNotice.Action.pairAgain
     var menuShown by remember { mutableStateOf(false) }
     val editServerLabel = stringResource(R.string.session_server_edit)
     Box(modifier) {

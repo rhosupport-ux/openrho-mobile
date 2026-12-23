@@ -23,4 +23,5 @@
     <string name="common_settings">Beállítások</string>
     <string name="common_share">Megosztás</string>
     <string name="common_try_again">Próbálja újra</string>
+    <string name="common_sign_in">Bejelentkezés</string>
 </resources>

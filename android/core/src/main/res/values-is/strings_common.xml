@@ -23,4 +23,5 @@
     <string name="common_settings">Stillingar</string>
     <string name="common_share">Deila</string>
     <string name="common_try_again">Reyndu aftur</string>
+    <string name="common_sign_in">Skrá inn</string>
 </resources>

@@ -634,6 +634,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class ServerRemovalConfirmed(val server: OpenCodeServer) : DelegateAction
         /** Opens the scanner for another server's pairing code. */
         data object PairServerRequested : DelegateAction
+        /** The RHOBEAR session behind an account's server was refused: "Your servers", to sign in again. */
+        data object SignInRequested : DelegateAction
         /** Opens the form for a server entered by address. */
         data object AddServerRequested : DelegateAction
     }

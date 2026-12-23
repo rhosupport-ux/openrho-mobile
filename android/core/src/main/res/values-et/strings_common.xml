@@ -23,4 +23,5 @@
     <string name="common_settings">Seaded</string>
     <string name="common_share">Jaga</string>
     <string name="common_try_again">Proovi uuesti</string>
+    <string name="common_sign_in">Logi sisse</string>
 </resources>

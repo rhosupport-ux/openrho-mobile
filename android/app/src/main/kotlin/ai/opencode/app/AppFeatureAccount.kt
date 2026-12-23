@@ -19,6 +19,8 @@ import ai.opencode.server.rhobear.RhobearPendingSignIn
  * the cloud relay with the session instead of a password. Address and password (and pairing) stay the other way in.
  */
 data class AccountFlow(
+    /** "Your servers" is open in a sheet, over Home or whatever a sign-out leaves there. */
+    val isPresented: Boolean = false,
     /** The ways in the cloud offers (`GET /v1/auth/rhobear/options`); null until it answers, empty while switched off. */
     val methods: List<String>? = null,
     /** A start or finish call is out. */
@@ -37,6 +39,8 @@ data class AccountFlow(
 )
 
 sealed interface AccountAction {
+    data object Opened : AccountAction
+    data object Closed : AccountAction
     data object OptionsRequested : AccountAction
     data class OptionsLoaded(val result: Result<List<String>>) : AccountAction
     /** [method] is apple, google, github or email (then [email] gets the link). */
@@ -61,6 +65,10 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
     val flow = state.account
     fun with(next: AccountFlow) = state.copy(account = next)
     return when (action) {
+        AccountAction.Opened ->
+            if (state.rhobearAccount.value == null) Reduced(with(flow.copy(isPresented = true, notice = null, error = localized(R.string.app_account_signed_out))))
+            else Reduced(with(flow.copy(isPresented = true, notice = null, error = null)), Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)))
+        AccountAction.Closed -> Reduced(with(flow.copy(isPresented = false)))
         AccountAction.OptionsRequested -> {
             val client = dependency(RhobearAccountClient)
             Reduced(state, Effect.run { send -> send(AppFeature.Action.Account(AccountAction.OptionsLoaded(runCatching { client.options() }))) })
@@ -154,7 +162,9 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
         }
         is AccountAction.MachineTapped -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)
-            selectServer(dependency(RhobearAccountClient).server(action.machine, account), state)
+            val server = dependency(RhobearAccountClient).server(action.machine, account)
+            val next = with(flow.copy(isPresented = false))
+            if (state.home == null) selectServer(server, next) else switchServer(server, next)
         }
         AccountAction.SignOutTapped -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)

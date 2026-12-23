@@ -23,4 +23,5 @@
     <string name="common_settings">Asetukset</string>
     <string name="common_share">Jaa</string>
     <string name="common_try_again">Yritä uudelleen</string>
+    <string name="common_sign_in">Kirjaudu</string>
 </resources>

@@ -23,4 +23,5 @@
     <string name="common_settings">Ajustes</string>
     <string name="common_share">Compartir</string>
     <string name="common_try_again">Volver a intentar</string>
+    <string name="common_sign_in">Iniciar sesión</string>
 </resources>

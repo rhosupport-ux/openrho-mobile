@@ -127,7 +127,7 @@ internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Acti
         store.send(AppFeature.Action.Account(if (signedIn) AccountAction.MachinesRequested else AccountAction.OptionsRequested))
     }
     // Until the cloud offers a way in, the section isn't there at all.
-    if (!signedIn && flow.methods.isNullOrEmpty() && flow.notice == null) return
+    if (!signedIn && flow.methods.isNullOrEmpty() && flow.notice == null && flow.error == null) return
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(

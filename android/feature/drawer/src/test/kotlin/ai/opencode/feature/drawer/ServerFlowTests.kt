@@ -103,6 +103,18 @@ class ServerFlowTests {
         assertNull(signIn?.detail)
         assertEquals("Pair Again", signIn?.action)
         assertEquals(ServerConnectionNotice.Action.pairAgain, signIn?.primary)
+
+        val account = OpenCodeServer(
+            url = "https://cloud.test/v1/machines/m1/c", username = "", password = "", name = "Studio",
+            headers = listOf(OpenCodeServer.Header(name = "Authorization", value = "Bearer rho_session_1")),
+        )
+        val refused = ServerConnectionNotice(
+            status = ConnectionStatus.disconnected, credentialsRejected = true, errorMessage = "Unauthorized", server = account, isSwitching = false,
+        )
+        assertEquals("a computer from the account has nothing to pair", "Sign In", refused?.action)
+        assertEquals(ServerConnectionNotice.Action.signIn, refused?.primary)
+        assertEquals("Sign In", ServerSwitchNote(account, "Laptop", ServerSwitchNote.Reason.SignInFailed).action)
+        assertEquals("Try Again", ServerSwitchNote(account, "Laptop", ServerSwitchNote.Reason.Unreachable).action)
     }
 
     // Drawer list

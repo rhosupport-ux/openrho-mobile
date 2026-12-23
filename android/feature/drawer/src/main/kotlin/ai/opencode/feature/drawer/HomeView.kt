@@ -477,6 +477,7 @@ internal fun serverConnectionAction(action: ServerConnectionNotice.Action, serve
     when (action) {
         ServerConnectionNotice.Action.retry -> HomeFeature.Action.RetryConnectionTapped
         ServerConnectionNotice.Action.pairAgain -> HomeFeature.Action.Delegate(HomeFeature.DelegateAction.PairServerRequested)
+        ServerConnectionNotice.Action.signIn -> HomeFeature.Action.Delegate(HomeFeature.DelegateAction.SignInRequested)
         ServerConnectionNotice.Action.editServer -> HomeFeature.Action.Delegate(HomeFeature.DelegateAction.EditServerRequested(server))
     }
 

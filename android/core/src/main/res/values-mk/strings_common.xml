@@ -23,4 +23,5 @@
     <string name="common_settings">Поставки</string>
     <string name="common_share">Сподели</string>
     <string name="common_try_again">Обиди се повторно</string>
+    <string name="common_sign_in">Најави се</string>
 </resources>
