@@ -2,20 +2,20 @@
 name: iPhone voice check (temporary)
 on:
   push:
-    branches: [chore/ios-voice-final]
+    branches: [chore/ios-voice-final2]
 permissions:
   contents: read
 concurrency:
-  group: ios-voice-final
+  group: ios-voice-final2
   cancel-in-progress: true
 jobs:
   check:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26-intel, macos-26]
+        mac: [macos-26-intel]
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 240
+    timeout-minutes: 200
     env:
       APP_STORE: "1"
     steps:
@@ -48,7 +48,7 @@ jobs:
           # From the built tests, not the project: the project leaves Intel simulators out, and the test then never starts.
           ls dd/Build/Products/*.xctestrun; run=$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)
           TEST_RUNNER_STORE_SHOTS="$PWD/shots/voice" xcodebuild test-without-building -xctestrun "$run" -destination "id=$sim" \
-            -parallel-testing-enabled NO $only > unit.log 2>&1 || rc=1
+            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 $only > unit.log 2>&1 || rc=1
           grep -E "✘|error:|StackBudget|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -120
           grep -qE "Test run with [1-9]" unit.log || { echo "NO TEST RAN"; rc=1; }
           exit $rc
