@@ -41,7 +41,8 @@ WebRTC warm-ups within `rtcWarmGap` (5 s) of the last are skipped.
 The App Store build (`APP_STORE`, docs/releasing.md#app-store-build) keeps the person's own
 OpenAI key on the phone like every other build, and calls OpenAI straight with it. It doesn't
 offer Grok, whose saved pick runs as GPT-Live. Before a provider first hears a call it asks once (`VoiceAIConsent`, `VoiceAIConsentSheet` over the
-session: Continue starts the call, Not Now or a swipe ends it with `.cancel`).
+session: Continue starts the call, Not Now or a swipe ends it with `.cancel`). Automatic can move a
+starting call to another provider, so the check runs again right before the call connects.
 `AppStoreBuildTests` covers it.
 
 - Settings › Voice (`VoiceSettingsView`, `VoiceSettingsFeature`) orders sections below the

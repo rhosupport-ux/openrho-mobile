@@ -13,6 +13,20 @@ nonisolated enum VoiceAIConsent {
     return given
   }
 
+  /// Automatic moved a starting call to a provider the person hasn't agreed to.
+  nonisolated struct Needed: Error {
+    let provider: ServerVoiceProvider
+  }
+
+  /// Right before a call connects: its provider can differ from the one the
+  /// sheet asked about when the call began.
+  static func require(for route: VoiceRoute) throws {
+#if APP_STORE
+    if case .unavailable = route { return }
+    guard isGiven(route.provider) else { throw Needed(provider: route.provider) }
+#endif
+  }
+
   /// Only from a reducer (`VoiceFeature`'s `aiConsentAnswered`).
   static func record(_ provider: ServerVoiceProvider) {
     @Shared(.voiceAIConsent(provider)) var given
