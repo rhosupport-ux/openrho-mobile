@@ -83,7 +83,7 @@
       "upstream": "None",
       "revision": "None",
       "license": "RHOBEAR (Sun Sponge, LLC) brand assets; used here as OpenRho's own marks",
-      "scope": "android/app/src/main/res/drawable-xxxhdpi/{ic_launcher_claw.png,ic_launcher_claw_monochrome.png,splash_rho.png}, android/feature/settings/src/main/res/drawable-nodpi/resonance_orb.png, android/scripts/render-openrho-marks.py",
+      "scope": "android/app/src/main/res/drawable-xxxhdpi/{ic_launcher_claw.png,ic_launcher_claw_monochrome.png,splash_rho.png}, android/scripts/render-openrho-marks.py",
       "changes": "Launcher icon rendered from rhobear-design marks/rhobear-claw-key.png (the claw tile, OpenRho's approved app icon) and marks/claw-mask.png (themed-icon claw); splash shows a still of the Rho orb (rho1, the orb the PC Rho app loads, rhobear-north-star tools/sprintboard/web/rho1) rendered headless with three.js 0.160.0; the first screen's mark is cut from the same still. Replaces the earlier hand-drawn vector orb (drawable/ic_launcher_foreground.xml, ic_launcher_monochrome.xml), now removed.",
       "imported_at": "2026-12-20"
     }

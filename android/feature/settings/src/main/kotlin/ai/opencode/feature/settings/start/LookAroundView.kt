@@ -1,8 +1,6 @@
 package ai.opencode.feature.settings.start
 
 import ai.opencode.core.ui.OpenCodeIcon
-import ai.opencode.core.ui.OpenCodeIconButton
-import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -16,17 +14,20 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
@@ -59,6 +60,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import kotlin.math.absoluteValue
@@ -102,14 +104,12 @@ private val shelves = listOf(
 fun LookAroundView(state: StartFeature.State, catalog: StartCatalog?, hasComputer: Boolean, send: (Action) -> Unit, modifier: Modifier = Modifier) {
     val open = catalog?.cards?.firstOrNull { it.id == state.openCard }
     BackHandler(enabled = open != null || state.shelf != null) { send(if (open != null) Action.CardTapped(null) else Action.ShelfPicked(null)) }
-    Box(modifier.fillMaxSize().background(OpenCodeTheme.colors.canvas).statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
+    BoxWithConstraints(modifier.fillMaxSize().background(OpenCodeTheme.colors.canvas).statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
+        val edgeToEdge = maxWidth
         Column(Modifier.widthIn(max = 900.dp).fillMaxSize()) {
             if (catalog == null) return@Column
             if (open != null) {
-                OpenCodeIconButton(
-                    symbol = SFSymbol.ChevronBackward, contentDescription = stringResource(ai.opencode.core.R.string.common_back),
-                    onClick = { send(Action.CardTapped(null)) }, style = OpenCodeIconButtonStyle.Standard, modifier = Modifier.padding(4.dp),
-                )
+                StartBack({ send(Action.CardTapped(null)) }, Modifier.padding(4.dp))
                 Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     if (open.page != null) Shelf(open.page, state, catalog, hasComputer, send) else CardPage(open, hasComputer, send)
                 }
@@ -131,7 +131,7 @@ fun LookAroundView(state: StartFeature.State, catalog: StartCatalog?, hasCompute
                     Shelf(state.shelf, state, catalog, hasComputer, send)
                 }
             } else {
-                Everything(state, catalog, send)
+                Everything(state, catalog, edgeToEdge, send)
             }
         }
     }
@@ -151,7 +151,7 @@ private fun Chip(name: String, icon: String?, chosen: Boolean, onPick: () -> Uni
 }
 
 @Composable
-private fun Everything(state: StartFeature.State, catalog: StartCatalog, send: (Action) -> Unit) {
+private fun Everything(state: StartFeature.State, catalog: StartCatalog, edgeToEdge: Dp, send: (Action) -> Unit) {
     val colors = OpenCodeTheme.colors
     val hint = stringResource(R.string.settings_start_find)
     BasicTextField(
@@ -186,7 +186,7 @@ private fun Everything(state: StartFeature.State, catalog: StartCatalog, send: (
     val cards = catalog.cards(state.kind, state.query)
     when {
         cards.isEmpty() -> StartNote(stringResource(R.string.settings_start_find_nothing), Modifier.padding(24.dp))
-        state.kind == null && state.query.isBlank() -> Deck(cards) { send(Action.CardTapped(it)) }
+        state.kind == null && state.query.isBlank() -> Deck(cards, edgeToEdge) { send(Action.CardTapped(it)) }
         else -> LazyVerticalGrid(
             GridCells.Adaptive(160.dp), contentPadding = PaddingValues(20.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -196,11 +196,11 @@ private fun Everything(state: StartFeature.State, catalog: StartCatalog, send: (
 
 /** The cards float past each other: the one in front is whole, its neighbours stand behind it. */
 @Composable
-private fun Deck(cards: List<StartCatalog.Card>, onOpen: (String) -> Unit) {
+private fun Deck(cards: List<StartCatalog.Card>, edgeToEdge: Dp, onOpen: (String) -> Unit) {
     // Round and round: the last card stands beside the first.
     val turns = 200
     val pager = rememberPagerState(initialPage = cards.size * turns / 2) { cards.size * turns }
-    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    BoxWithConstraints(Modifier.fillMaxHeight().requiredWidth(edgeToEdge), contentAlignment = Alignment.Center) {
         val wide = minOf(248.dp, maxWidth * 0.66f)
         val tall = minOf(330.dp, maxHeight - 24.dp)
         HorizontalPager(

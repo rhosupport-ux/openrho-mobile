@@ -1,6 +1,8 @@
 package ai.opencode.feature.settings.start
 
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeIconButton
+import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -26,9 +28,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.ReadOnlyComposable
@@ -81,6 +85,17 @@ internal fun StartPicture(name: String?, description: String?, modifier: Modifie
     val picture = if (still) remember(name) { read() } else produceState<ImageBitmap?>(null, name) { value = withContext(Dispatchers.IO) { read() } }.value
     Box(modifier) {
         picture?.let { Image(it, contentDescription = description, modifier = Modifier.matchParentSize(), contentScale = scale) }
+    }
+}
+
+/** Back, in the text's own ink: these pages stand over the app, where nothing sets it for the night. */
+@Composable
+internal fun StartBack(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    CompositionLocalProvider(LocalContentColor provides OpenCodeTheme.colors.text) {
+        OpenCodeIconButton(
+            symbol = SFSymbol.ChevronBackward, contentDescription = stringResource(ai.opencode.core.R.string.common_back),
+            onClick = onBack, style = OpenCodeIconButtonStyle.Standard, modifier = modifier,
+        )
     }
 }
 

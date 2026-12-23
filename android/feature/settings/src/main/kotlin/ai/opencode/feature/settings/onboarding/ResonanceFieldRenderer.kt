@@ -2,17 +2,14 @@ package ai.opencode.feature.settings.onboarding
 
 import ai.opencode.core.tuning.AnimationTimeScale
 import ai.opencode.core.tuning.TunableSpring
-import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
-import android.graphics.RectF
 import android.graphics.RuntimeShader
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.exp
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
@@ -111,8 +108,6 @@ internal class ResonanceFieldRenderer {
     private var worker: ResonanceFieldWorker? = null
     private val needlePaint = Paint()
     private val groundPaint = Paint()
-    private val markPaint = Paint(Paint.FILTER_BITMAP_FLAG)
-    private val markRect = RectF()
 
     /**
      * Reduce Motion stops time; a field whose springs have settled and whose finger is up draws
@@ -163,8 +158,8 @@ internal class ResonanceFieldRenderer {
         val live = scene.isLive
         vis.target = if (live) 0.0 else 1.0
         over.target = if (live) 1.0 else 0.0
-        bx.target = if (live) 56.0 else MARK_RADIUS
-        by.target = if (live) 56.0 else MARK_RADIUS
+        bx.target = if (live) 56.0 else scene.orb.toDouble()
+        by.target = if (live) 56.0 else scene.orb.toDouble()
         fin.target = if (live) 124.0 else 0.0
         dir = if (live) -1.0 else 1.0
         other.target = if (scene.showsComputer) 1.0 else 0.0
@@ -374,7 +369,6 @@ internal class ResonanceFieldRenderer {
     fun draw(
         canvas: Canvas,
         ground: RuntimeShader,
-        mark: Bitmap,
         scene: ResonanceFieldScene,
         now: Double,
         width: Float,
@@ -410,7 +404,7 @@ internal class ResonanceFieldRenderer {
             }
         }
         val frame = shown
-        if (frame.hasContent) drawFrame(canvas, frame, ground, mark, width, height)
+        if (frame.hasContent) drawFrame(canvas, frame, ground, width, height)
     }
 
     /** Stops the worker thread. */
@@ -419,7 +413,7 @@ internal class ResonanceFieldRenderer {
         worker = null
     }
 
-    private fun drawFrame(canvas: Canvas, frame: ResonanceFieldFrame, ground: RuntimeShader, mark: Bitmap, width: Float, height: Float) {
+    private fun drawFrame(canvas: Canvas, frame: ResonanceFieldFrame, ground: RuntimeShader, width: Float, height: Float) {
         val c = frame.cells
         val k = frame.density
         val dark = frame.dark
@@ -454,18 +448,6 @@ internal class ResonanceFieldRenderer {
                 0,
                 needlePaint,
             )
-        }
-
-        val markAlpha = frame.visible * (1f - frame.over)
-        if (markAlpha > 0.002f) {
-            val pulse = 1 + 0.03f * wc * exp(-c.sinceConnected * 6f) * sin(c.sinceConnected * 15f)
-            val shake = 3f * we * exp(-c.sinceError * 7f) * sin(c.sinceError * 36f)
-            val cx = (c.markX + shake) * k
-            val cy = c.markY * k
-            val radius = ResonanceGeometry.MARK_RADIUS * pulse * k
-            markRect.set(cx - radius, cy - radius, cx + radius, cy + radius)
-            markPaint.alpha = (markAlpha * 255).roundToInt().coerceIn(0, 255)
-            canvas.drawBitmap(mark, null, markRect, markPaint)
         }
     }
 

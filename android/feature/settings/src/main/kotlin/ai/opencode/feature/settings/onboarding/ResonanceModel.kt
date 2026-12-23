@@ -129,8 +129,9 @@ enum class ResonanceFieldState { idle, pairing, connected, error }
  */
 data class ResonanceFieldScene(
     val state: ResonanceFieldState = ResonanceFieldState.idle,
-    /** The mark's centre: the field's source. */
+    /** The orb's centre, the field's source, and its radius. */
     val mark: Offset = Offset(195f, 262f),
+    val orb: Float = ResonanceGeometry.MARK_RADIUS,
     /** Where the field may live: its radius around the mark, its top and bottom edges. */
     val radius: Float = 262f,
     val maskTop: Float = 58f,
@@ -165,6 +166,7 @@ data class ResonanceFieldScene(
             return ResonanceFieldScene(
                 state = screen.fieldState,
                 mark = Offset(geometry.midX, placement.markY),
+                orb = placement.orb,
                 radius = placement.radius,
                 maskTop = placement.maskTop,
                 maskBottom = placement.maskBottom,

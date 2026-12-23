@@ -258,6 +258,7 @@ private fun AppAlerts(store: StoreOf<AppFeature.State, AppFeature.Action>, shows
 @Composable
 private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>, isLeaving: Boolean) {
     val current by store.observe { it.resonanceScreen }
+    val isCovered by store.observe { it.showsStart || it.looksAround }
     var shown by remember { mutableStateOf(current) }
     SideEffect { if (!isLeaving) shown = current }
     // Fading out, it keeps the page it left on.
@@ -291,6 +292,7 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
             onCopyErrorReport = { store.send(AppFeature.Action.CopyErrorReportTapped) },
             onPasteLink = { store.send(AppFeature.Action.PastePairingCodeTapped) },
             modifier = Modifier.fillMaxSize(),
+            isCovered = isCovered,
             opening = ResonanceOpening(
                 onShow = { store.send(AppFeature.Action.Start(StartFeature.Action.Go(StartFeature.Page.Show))) },
                 onSkip = { store.send(AppFeature.Action.Start(StartFeature.Action.Go(StartFeature.Page.Choose))) },

@@ -10,6 +10,11 @@ import ai.opencode.feature.settings.servers.CameraPermissionHost
 import ai.opencode.server.OpenCodeServer
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.AnimatedVisibility
+import ai.rhobear.design.orb.RhoOrbWork
+import ai.rhobear.design.orb.RhoOrbAtWork
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
@@ -85,6 +90,8 @@ fun ResonanceView(
     onPasteLink: () -> Unit,
     modifier: Modifier = Modifier,
     opening: ResonanceOpening = ResonanceOpening({}, {}),
+    /** The first start's pages or the tabs lie over it: it rests. */
+    isCovered: Boolean = false,
 ) {
     val reduceMotion = rememberReduceMotion()
     val highContrast = rememberHighContrast()
@@ -174,7 +181,8 @@ fun ResonanceView(
             reduceMotion = reduceMotion,
             onCode = { currentSend(ResonanceFeature.Action.CodeFound(it)) },
         )
-        ResonanceFieldView(scene, input, Modifier.fillMaxSize().clearAndSetSemantics {})
+        ResonanceFieldView(scene, input, Modifier.fillMaxSize().clearAndSetSemantics {}, isCovered)
+        if (!isCovered) ResonanceOrb(screen, scene, palette, reduceMotion)
         Box(Modifier.fillMaxSize().then(if (touchable) Modifier.resonanceFieldTouches(input) else Modifier))
 
         val enterOffset = with(density) { 10.dp.roundToPx() }
@@ -222,12 +230,6 @@ fun ResonanceView(
 }
 
 private const val BASE_BOTTOM = 28f
-private const val PAIR_COMMAND = "rho pair"
-
-/**
- * The Desktop/CLI switch and the CLI's steps show now that OpenRho's CLI (`rho`) has a release (2.5.5, 2026-12-20).
- */
-private const val CLI_RELEASED = true
 
 /** Where pages sit and whether they flow. */
 @Immutable
@@ -279,6 +281,38 @@ private fun ResonanceStatusAnnouncement(screen: ResonanceScreen) {
         },
     )
 }
+
+/** Our orb at the field's source: at rest it thinks, pairing it searches, and it ends in a check or a no. */
+@Composable
+private fun ResonanceOrb(screen: ResonanceScreen, scene: ResonanceFieldScene, palette: ResonancePalette, reduceMotion: Boolean) {
+    val y = animateFloatAsState(scene.mark.y, ResonanceTunables.glide.animation(reduceMotion), label = "resonance.orb.y")
+    val radius = animateFloatAsState(scene.orb, ResonanceTunables.glide.animation(reduceMotion), label = "resonance.orb.radius")
+    AnimatedVisibility(!scene.isLive, enter = fadeIn(), exit = fadeOut()) {
+        val side = (ResonanceGeometry.ORB_RADIUS / ORB_SHARE).dp
+        RhoOrbAtWork(
+            state = when (screen.page) {
+                is ResonanceScreen.Page.Pairing -> RhoOrbWork.Searching
+                ResonanceScreen.Page.Connected -> RhoOrbWork.Done
+                ResonanceScreen.Page.Failure -> RhoOrbWork.Failed
+                else -> RhoOrbWork.Thinking
+            },
+            ink = palette.fg,
+            ball = palette.ctaBackground,
+            still = reduceMotion,
+            size = side,
+            modifier = Modifier.graphicsLayer {
+                val scale = radius.value / ResonanceGeometry.ORB_RADIUS
+                scaleX = scale
+                scaleY = scale
+                translationX = (scene.mark.x.dp - side / 2).toPx()
+                translationY = (y.value.dp - side / 2).toPx()
+            }.clearAndSetSemantics {},
+        )
+    }
+}
+
+/** How much of its square the orb's radius takes; the rest is room for its balls. */
+private const val ORB_SHARE = 0.315f
 
 /** What OpenRho is, over the field: nobody lands in pairing. */
 @Composable
