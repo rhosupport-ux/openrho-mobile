@@ -254,7 +254,8 @@ actor LocalServer {
       chats[open.request.sessionID]?.always.insert(open.request.action)
       try? save(open.request.sessionID)  // The yes counts now even if the disk is full.
     }
-    open.answer.resume(returning: switch reply { case .once: .yes; case .always: .always; case .reject: .no })
+    let answer: ToolAnswer = switch reply { case .once: .yes; case .always: .always; case .reject: .no }
+    open.answer.resume(returning: answer)
     tell(.attentionChanged(askedSessionID: nil))
   }
 
