@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import AVFoundation
 import ComposableArchitecture
 import Foundation
@@ -21,6 +23,7 @@ struct VoiceProviderTests {
   )
   private let gptLive = ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: true)
   private let keyless = ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)
+  private let geminiReady = ServerVoiceModel(model: "gemini-3.8-live", provider: "google", available: true)
 
   private func reset() {
     @Shared(.voiceEngine) var voiceEngine = .gptLive
@@ -116,6 +119,13 @@ struct VoiceProviderTests {
     #expect(pick(VoiceReadiness(answers: [server.persistenceID: .listed([keyless]), studio.persistenceID: .listed([gptLive])])).server == studio)
     #expect(pick(VoiceReadiness(answers: [server.persistenceID: .noAnswer, studio.persistenceID: .noAnswer])).server == server)
     #expect(pick(VoiceReadiness(answers: [server.persistenceID: .noAnswer, studio.persistenceID: .noAnswer])).isAutomatic)
+
+    // Only a Google key on a computer is a voice too.
+    let google = VoiceReadiness(answers: [server.persistenceID: .listed([keyless, geminiReady]), studio.persistenceID: .listed([geminiReady])])
+    #expect(pick(google) == VoicePick(place: .server(server), provider: .geminiLive, isAutomatic: true))
+    #expect(pick(VoiceReadiness(answers: google.answers, hasPhoneKey: true)).place == .phone)
+    #expect(pick(VoiceReadiness(answers: [server.persistenceID: .listed([keyless]), studio.persistenceID: .listed([geminiReady])]))
+      == VoicePick(place: .server(studio), provider: .geminiLive, isAutomatic: true))
 
     let picked = VoicePick.resolve(
       choice: VoiceServerChoice(studio), provider: .openAI, connected: server, saved: [server, studio],
@@ -389,6 +399,45 @@ struct VoiceProviderTests {
     }
     await store.receive(.delegate(.ended))
     #expect(brokers.value == [server])
+  }
+
+  /// The computer says only when asked that its one key is Google's: the
+  /// first call goes there, it doesn't end without a key.
+  @Test func theFirstCallFindsTheComputersGoogleKey() async {
+    reset()
+    @Shared(.voiceAIConsent(.openAI)) var openAI
+    @Shared(.voiceAIConsent(.geminiLive)) var google
+    let before = (openAI, google)
+    defer {
+      reset()
+      $openAI.withLock { $0 = before.0 }
+      $google.withLock { $0 = before.1 }
+    }
+    $openAI.withLock { $0 = true }
+    $google.withLock { $0 = true }
+    save([server])
+    know(support: [server.persistenceID: .supported])
+    let started = LockIsolated<[VoiceEngine?]>([]), servers = LockIsolated<[OpenCodeServer?]>([])
+    let store = TestStore(initialState: VoiceFeature.State(server: server, session: session)) {
+      VoiceFeature()
+    } withDependencies: { [keyless, geminiReady] in
+      $0.date.now = Date(timeIntervalSince1970: 0)
+      $0.serverVoice.models = { _ in [keyless, geminiReady] }
+      $0.serverVoice.checkSupport = { _ in .supported }
+      $0.voiceWork.recentMessages = { _, _, _ in [] }
+      $0.voiceCall.start = { key, config in
+        #expect(key.isEmpty)
+        started.withValue { $0.append(config.engine) }
+        servers.withValue { $0.append(config.serverVoice) }
+        return .finished()
+      }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.start)
+    await store.receive(\.callEnded)
+    #expect(store.state.activeRoute == .server(.geminiLive))
+    #expect(servers.value == [server])
+    #expect(started.value.count == 1)
   }
 
   /// An earlier “connected server” pin becomes the pin of the server
