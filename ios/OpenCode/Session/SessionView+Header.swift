@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -127,7 +129,7 @@ extension SessionView {
       addLibraryPhotos(plusPhotos.picks)
     case let .sheetStepLevel(steps):
       guard store.activePicker == .model, let model = store.currentModelInfo else { return }
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       guard scale.isAdjustable else { return }
       store.send(.modelLevelPicked(model, scale.stepped(from: store.rememberedLevel(for: model), by: steps)))
     case .sheetPickCurrent:
