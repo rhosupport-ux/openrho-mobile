@@ -9,7 +9,11 @@ let package = Package(
   platforms: [.macOS("13.3"), .iOS("16.4")],
   products: [.library(name: "LlamaSwift", targets: ["LlamaSwift"])],
   targets: [
-    .binaryTarget(name: "llama-cpp", path: "Frameworks/llama.xcframework"),
+    .binaryTarget(
+      name: "llama-cpp",
+      url: "https://github.com/rhosupport-ux/openrho-mobile/releases/download/build/llama-b13368-1/llama-b13368-with-simulator.xcframework.zip",
+      checksum: "eaadd3f66e4ee6197b24eaf17441cbca7e1ab9ba70128eec1b551fdfc8684ba8"
+    ),
     .target(name: "LlamaSwift", dependencies: ["llama-cpp"], path: "Sources/LlamaSwift"),
   ]
 )
