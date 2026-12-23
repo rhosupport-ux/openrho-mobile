@@ -1047,6 +1047,14 @@ private struct ReplyActions: View {
         Label("Report This Reply", systemImage: "exclamationmark.bubble")
       }
       .accessibilityIdentifier("reply-report")
+      // One line in the row's own height, so a failure never moves the transcript.
+      if listenController?.phase(for: entryID) == .failed {
+        Text("Couldn’t read this aloud. Tap ! to retry.")
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+          .lineLimit(1)
+          .minimumScaleFactor(0.7)
+      }
     }
     .padding(.leading, ReplyCopyGlyph.leading)
     .task(id: copyGeneration) {

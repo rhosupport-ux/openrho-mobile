@@ -232,6 +232,9 @@ struct ComposerAttachmentsFeature {
     case fileUploadProgress(id: UUID, sent: Int64)
     case fileUploadFinished(id: UUID, Result<String, OpenCodeClientError>)
     case fileRetryTapped(UUID)
+    /// Files again, after the computer's OpenRho was too old for them: it may
+    /// be updated now.
+    case fileSupportRetried
     case fileRemoved(UUID)
     /// The + menu's Location: find the phone and attach it to the composer.
     case locationTapped
@@ -319,6 +322,7 @@ struct ComposerAttachmentsFeature {
            .fileUploadProgress,
            .fileUploadFinished,
            .fileRetryTapped,
+           .fileSupportRetried,
            .fileRemoved:
         return .none
       }

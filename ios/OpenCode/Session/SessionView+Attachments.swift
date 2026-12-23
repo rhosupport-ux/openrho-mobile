@@ -648,13 +648,13 @@ extension SessionView {
     Set(store.pendingAttachments.map(\.id)).union(store.pendingFiles.map(\.id))
   }
 
-  /// Camera, Photos, Files (when the server takes uploads), Location (one at a time), and Paste (when
+  /// Camera, Photos, Files (dimmed when the server can't take uploads), Location (one at a time), and Paste (when
   /// the pasteboard has an image).
   var attachmentMenuItems: [AttachmentMenuItem] {
     var items: [AttachmentMenuItem] = []
     if AttachmentMenuItem.cameraAvailable { items.append(.camera) }
     items.append(.photos)
-    if store.supportsFileUploads { items.append(.files) }
+    items.append(store.supportsFileUploads ? .files : .filesNeedUpdate)
     if !wantsLocationAttachment || keepingLocationRowWhileMenuCloses { items.append(.location) }
     if attachmentMenuPress.pasteboardHasImages { items.append(.paste) }
     return items
@@ -722,6 +722,10 @@ extension SessionView {
       attachmentMenuRestoresFocus = false
       showsFileImporter = true
       closeAttachmentMenu()
+    case .filesNeedUpdate:
+      attachmentMenuRestoresFocus = false
+      showsFilesNeedUpdate = true
+      closeAttachmentMenu()
     case .photos:
       openPhotoSheet()
     case .location:
@@ -734,6 +738,21 @@ extension SessionView {
       closeAttachmentMenu()
     case .paste:
       break
+    }
+  }
+}
+
+/// Files tapped on a computer whose OpenRho can't take them: what to do now.
+struct FilesNeedUpdateAlert: ViewModifier {
+  @Binding var isPresented: Bool
+  let onTryAgain: () -> Void
+
+  func body(content: Content) -> some View {
+    content.alert("Couldn’t Add Files", isPresented: $isPresented) {
+      Button("Try Again", action: onTryAgain)
+      Button("Not Now", role: .cancel) {}
+    } message: {
+      Text("The OpenRho on your computer is too old to take files. Update it there, then try again.")
     }
   }
 }

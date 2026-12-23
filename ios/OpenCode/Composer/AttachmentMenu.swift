@@ -172,7 +172,8 @@ private struct AttachmentMenuRowLabel: View {
         .lineLimit(1)
       Spacer(minLength: 24)
     }
-    .foregroundStyle(.primary)
+    .foregroundStyle(item == .filesNeedUpdate ? .secondary : .primary)
+    .accessibilityHint(item == .filesNeedUpdate ? "Needs a newer OpenRho on your computer" : "")
     .padding(.leading, inset)
     .frame(maxWidth: .infinity, minHeight: height, alignment: .leading)
     .contentShape(.rect(cornerRadius: Self.highlightRadius))

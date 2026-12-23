@@ -31,14 +31,15 @@ extension SessionFeature.State {
 }
 
 extension SessionFeature {
-  /// The composer's wave. With a voice to call, it calls (and turns Voice on:
+  /// The composer's wave, or the drawer's Call button. With a voice to call, it calls (and turns Voice on:
   /// a tap on the wave is the choice). Without one a sheet says what to do
   /// now; never an error. A computer that hasn't said what it has is asked
   /// once first.
   func reduceTalk(_ state: inout State, _ action: Action) -> Effect<Action> {
     switch action {
-    case .talkTapped:
+    case let .talkTapped(trigger):
       guard state.voice == nil, !state.isCheckingTalk else { return .none }
+      state.talkTrigger = trigger
       switch state.talkState {
       case .ready: return startTalk(&state)
       case .noKey: return needTalk(.key, &state)
@@ -51,7 +52,7 @@ extension SessionFeature {
       guard state.isCheckingTalk else { return .none }
       state.isCheckingTalk = false
       // Written something meanwhile, or a call came up: the tap has passed.
-      guard state.voice == nil, !state.hasPromptContent else { return .none }
+      guard state.voice == nil, state.talkTrigger != .composer || !state.hasPromptContent else { return .none }
       switch state.talkState {
       case .noKey: return needTalk(.key, &state)
       case .needsUpdate: return needTalk(.update, &state)
@@ -72,7 +73,7 @@ extension SessionFeature {
 #if APP_STORE
       // The key is on the computer now, or not: ask it again.
       if let server = state.voiceBroker.broker.server { VoiceModelsCache.invalidate(serverID: server.persistenceID) }
-      return .send(.talkTapped)
+      return .send(.talkTapped(state.talkTrigger))
 #else
       // Settings is a sheet too: it waits until this one has gone.
       return .send(.delegate(.openVoiceSettings(.provider)))
@@ -84,7 +85,7 @@ extension SessionFeature {
   }
 
   private func startTalk(_ state: inout State) -> Effect<Action> {
-    CallTrigger.composer.log()
+    state.talkTrigger.log()
     if !state.voiceModeEnabled { state.$voiceModeEnabled.withLock { $0 = true } }
     return .send(.voiceTapped)
   }

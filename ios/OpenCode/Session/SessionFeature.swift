@@ -528,6 +528,8 @@ struct SessionFeature {
     var continuesTalkSetup = false
     /// Talk was tapped and the computer is being asked whether it has a voice.
     var isCheckingTalk = false
+    /// Where Talk was last tapped, kept for the sheet's Try Again.
+    var talkTrigger = CallTrigger.composer
 
     /// Something the person opened over this session: a picker or sheet
     /// (model, project, requests, session), a call, folders, a shell's
@@ -636,7 +638,7 @@ struct SessionFeature {
     case pollingPauseChanged(Bool)
     case voiceTapped
     /// The empty composer's wave: a call, or how to get one (`+Talk`).
-    case talkTapped
+    case talkTapped(CallTrigger)
     /// What the computer that would run the call says it has.
     case talkChecked(serverID: String, epoch: Int, ServerVoiceModelsAnswer)
     /// The sheet's button, and the sheet gone.
@@ -922,6 +924,7 @@ struct SessionFeature {
       .composerAttachments(.fileUploadFinished(id: id, result))
     }
     static func fileRetryTapped(_ id: UUID) -> Self { .composerAttachments(.fileRetryTapped(id)) }
+    static var fileSupportRetried: Self { .composerAttachments(.fileSupportRetried) }
     static func fileRemoved(_ id: UUID) -> Self { .composerAttachments(.fileRemoved(id)) }
     static var locationTapped: Self { .composerAttachments(.locationTapped) }
     static func locationResponse(_ result: Result<SharedLocation, LocationClientError>) -> Self {

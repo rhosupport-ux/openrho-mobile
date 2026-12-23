@@ -306,7 +306,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 - + opens the Plus Menu below (OC-354; the older menu above the composer is gone). The
   + turns 45° into a × labelled Close. Nothing covers the composer, so the × stays
   reachable.
-- Rows: Camera, Photos, Files (when the server takes uploads), Location (one at a time),
+- Rows: Camera, Photos, Files (dimmed on a server too old for uploads, where a tap says to update it and offers Try Again), Location (one at a time),
   Paste (when the pasteboard has an image). Tap opens; touch-and-hold (`composer.plusMenu.holdDuration`,
   or move) opens under the finger, slide highlights, release chooses. Releasing away
   leaves it open; back on the × closes. Paste takes taps only.

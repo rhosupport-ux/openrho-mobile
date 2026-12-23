@@ -158,6 +158,7 @@ extension HomeFeature {
     if detail.voice?.phase.isTerminal == true { state.sessionDetail?.voice = nil }
     guard state.sessionDetail?.voice == nil else { return .none }
     guard detail.isVoiceAvailable else {
+      if trigger == .drawer { return .send(.sessionDetail(.presented(.talkTapped(.drawer)))) }
       state.showSettings()
       return .none
     }

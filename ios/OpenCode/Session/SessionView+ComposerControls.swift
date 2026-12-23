@@ -363,7 +363,7 @@ extension SessionView {
         ComposerTapButton(onTap: { store.send(.interruptTapped) }) { label }
       } else if control == .talk {
         // A thumb resting on the corner never starts a call.
-        ComposerTapButton(onTap: { store.send(.talkTapped) }) { label }
+        ComposerTapButton(onTap: { store.send(.talkTapped(.composer)) }) { label }
       } else if control == .endCall {
         ComposerTapButton(onTap: { callStore?.send(.endTapped) }) { label }
       } else {

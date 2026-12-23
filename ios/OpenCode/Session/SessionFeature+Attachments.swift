@@ -94,6 +94,11 @@ extension SessionFeature {
       haptics.play(.error)
       return .none
 
+    case .composerAttachments(.fileSupportRetried):
+      let serverID = state.server.persistenceID
+      state.$uploadUnsupportedServerIDs.withLock { _ = $0.remove(serverID) }
+      return .none
+
     case let .composerAttachments(.fileRetryTapped(id)):
       guard state.supportsFileUploads,
             let file = (state.pendingFiles + (state.parkedComposer?.files ?? [])).first(where: { $0.id == id }),

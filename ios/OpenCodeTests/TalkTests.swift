@@ -23,7 +23,7 @@ struct TalkTests {
 
   @Test func aComputerWithoutAKeyGetsTheSheetAndNeverACall() async {
     let store = TestStore(initialState: state(withoutKey)) { SessionFeature() }
-    await store.send(.talkTapped) { $0.talkNeed = .key }
+    await store.send(.talkTapped(.composer)) { $0.talkNeed = .key }
     #expect(store.state.voice == nil)
     #expect(!store.state.voiceModeEnabled, "Voice stays off until there is something to call")
     await store.send(.binding(.set(\.talkNeed, nil))) { $0.talkNeed = nil }
@@ -36,8 +36,8 @@ struct TalkTests {
       $0.serverVoice.models = { [withoutKey] _ in asked.withValue { $0 += 1 }; return withoutKey.models }
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
-    await store.send(.talkTapped) { $0.isCheckingTalk = true }
-    await store.send(.talkTapped)
+    await store.send(.talkTapped(.composer)) { $0.isCheckingTalk = true }
+    await store.send(.talkTapped(.composer))
     await store.receive(\.talkChecked) {
       $0.isCheckingTalk = false
       $0.talkNeed = .key
@@ -61,7 +61,7 @@ struct TalkTests {
   @Test func theButtonWaitsUntilTheSheetHasGone() async {
     let store = TestStore(initialState: state(withoutKey)) { SessionFeature() }
     store.exhaustivity = .off(showSkippedAssertions: false)
-    await store.send(.talkTapped)
+    await store.send(.talkTapped(.composer))
     await store.send(.talkSetupTapped) {
       $0.talkNeed = nil
       $0.continuesTalkSetup = true
@@ -82,7 +82,7 @@ struct TalkTests {
     }
     let store = TestStore(initialState: state) { SessionFeature() }
     store.exhaustivity = .off(showSkippedAssertions: false)
-    await store.send(.talkTapped)
+    await store.send(.talkTapped(.composer))
     await store.receive(\.voiceTapped)
     #expect(store.state.voiceModeEnabled)
     #expect(store.state.talkNeed == nil)
@@ -94,6 +94,6 @@ struct TalkTests {
     var state = state(withoutKey)
     state.voice = VoiceFeature.State(server: server, session: session)
     let store = TestStore(initialState: state) { SessionFeature() }
-    await store.send(.talkTapped)
+    await store.send(.talkTapped(.composer))
   }
 }

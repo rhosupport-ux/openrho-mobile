@@ -500,12 +500,13 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   New Session: `[ New Session ]   [ Call | Settings ]`. It replaced the session
   composer's call button (Ryan, Simon and Sebastian, #mooey: calling is a global action,
   not a composer one). A full-width bar above the row (#387) went back into the capsule;
-  its live-call behaviour stayed. It shows only with Voice set up and something to call (`drawerOffersCall`), or while a
+  its live-call behaviour stayed. It shows, with or without a voice set up, while there is something to call (`drawerOffersCall`) or a
   call is live (`drawerCallIsLive`, `drawerShowsCallButton`); without it the capsule is
   Settings' circle alone, the call's half folding into it (`Motion.layout`). The raised
   tap strip (`drawerControlsRaisedTargets`) has a call slot while it shows, acting as the
   button does.
-  Idle, a tap (`drawerCallTapped`) sends the top screen's own `voiceTapped` (a pushed
+  Idle, a tap (`drawerCallTapped`) sends the top screen's own `talkTapped` (which calls, or
+  without a voice opens Talk's sheet; [composer.md](composer.md)) (a pushed
   subagent's, else the session's), so dictation yields first and a subagent asks the
   root, and leaves the drawer open under the orb. With nothing behind the drawer to call
   (no session, or a draft with no project) it takes Start Voice Call's Last Viewed path
