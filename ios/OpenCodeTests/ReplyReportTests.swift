@@ -55,7 +55,7 @@ struct ReplyReportTests {
   }
 
   @Test
-  func aPictureInsideTheReplyDoesNotGetTheReportRefused() {
+  func aFileInsideTheReplyNeverGoesAlong() {
     var picture = report
     picture.reply = "See ![](DATA:image/png;base64,AAAA) and data:text/plain;base64,QQ=="
     picture.note = "data:image/png"
@@ -63,7 +63,8 @@ struct ReplyReportTests {
     // The server's own rule (rhobear-builds cloud/src/safety/reports.mjs, FILE_PATTERN).
     #expect(picture.description.range(of: #"data:[^,\s]*;base64,|data:image/"#, options: [.regularExpression, .caseInsensitive]) == nil)
     #expect(!picture.description.contains("Model:"))
-    #expect(picture.description.contains("See ![]("))
+    #expect(picture.sentReply == "See ![]([file left out]) and [file left out]")
+    #expect(!picture.description.contains("AAAA") && !picture.description.contains("QQ=="), "nor its contents")
   }
 
   @Test

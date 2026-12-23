@@ -49,10 +49,10 @@ nonisolated struct ReplyReport: Equatable, Sendable {
     return String(text.prefix { units += $0.utf16.count; return units <= limit })
   }
 
-  /// The server refuses text with a file inside it, such as a picture written into the Markdown.
+  /// No file goes along: the server refuses text with one inside, such as a picture written into the Markdown.
   private static func withoutFiles(_ text: String) -> String {
     text.replacingOccurrences(
-      of: #"data:(?=[^,\s]*;base64,|image/)"#, with: "data ", options: [.regularExpression, .caseInsensitive]
+      of: #"data:(?:[^,\s]*;base64,|image/)[^\s)"'<>]*"#, with: "[file left out]", options: [.regularExpression, .caseInsensitive]
     )
   }
 }
