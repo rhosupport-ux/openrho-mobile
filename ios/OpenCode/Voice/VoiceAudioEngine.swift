@@ -575,7 +575,8 @@ actor VoiceAudioEngine {
     let delay = VoiceLabInput.delay
     let continuation = captureContinuation
     let quality = quality
-    labInputTask = Task.detached(priority: .userInitiated) {
+    labInputTask = Task.detached(priority: .userInitiated) { [samples] in
+      var samples = samples
       let clock = ContinuousClock()
       let start = clock.now
       let chunkBytes = PCM.chunkFrames * 2
@@ -586,6 +587,13 @@ actor VoiceAudioEngine {
         n += 1
         try? await clock.sleep(until: start + .seconds(chunkSeconds * Double(n)))
         var chunk = Data(count: chunkBytes)
+        // Temporary: the next recording is spoken as soon as it lies there.
+        if offset >= samples.count, let path = VoiceLabInput.path, FileManager.default.fileExists(atPath: path + ".next") {
+          try? FileManager.default.removeItem(atPath: path)
+          try? FileManager.default.moveItem(atPath: path + ".next", toPath: path)
+          samples = VoiceLabInput.samples()
+          offset = 0
+        }
         if Double(n) * chunkSeconds > delay, offset < samples.count {
           let end = min(samples.count, offset + chunkBytes)
           chunk.replaceSubrange(0..<(end - offset), with: samples[(samples.startIndex + offset)..<(samples.startIndex + end)])
