@@ -26,7 +26,7 @@ struct TalkTests {
     await store.send(.talkTapped(.composer)) { $0.talkNeed = .key }
     #expect(store.state.voice == nil)
     #expect(!store.state.voiceModeEnabled, "Voice stays off until there is something to call")
-    await store.send(.binding(.set(\.talkNeed, nil))) { $0.talkNeed = nil }
+    await store.send(\.binding.talkNeed, nil) { $0.talkNeed = nil }
     await store.send(.talkSetupClosed)
   }
 
