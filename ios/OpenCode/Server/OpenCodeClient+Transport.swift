@@ -385,6 +385,7 @@ nonisolated extension OpenCodeClient {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
       }
       server.authorize(&request)
+      request.setValue(PairedDeviceName.encoded, forHTTPHeaderField: PairedDeviceName.modelHeader)
       Self.applyCapabilities(&request)
       if let proof { request.setValue(proof, forHTTPHeaderField: KeyDoor.askHeader) }
 

@@ -701,7 +701,9 @@ struct AppFeatureTests {
     let firstServer = try await OpenCodeClient.liveValue.redeemPairing(link)
     #expect(firstServer.password == "1790000000.synthetic_token_signature")
     #expect(firstServer.headers.isEmpty, "The device's name goes along with the code only")
-    #expect(fixture.requests.first?.headers["X-OpenCode-Device-Name"]?.hasPrefix("iP") == true)
+    for header in ["X-OpenCode-Device-Name", "X-OpenRho-Device-Model"] {
+      #expect(fixture.requests.first?.headers[header]?.hasPrefix("iP") == true)
+    }
     #expect(fixture.requests.filter { $0.path == "/auth/connect/synth_code_1" }.count == 1)
 
     // A second attempt (e.g. after a browser preview consumed the code) fails once with 401 and no retry.

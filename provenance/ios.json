@@ -854,6 +854,7 @@
       "modified_upstream_files": [
         "ios/OpenCode/Info.plist",
         "ios/OpenCode/Server/OpenCodeClient+Connection.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Transport.swift",
         "ios/OpenCode/Server/OpenCodeServer.swift",
         "ios/OpenCode/Voice/VoiceAudioClient.swift",
         "ios/OpenCode/Voice/VoiceFeature.swift",
