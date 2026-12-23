@@ -544,7 +544,7 @@ change must keep, and the tests that pin them.
 ## Working line
 
 - Working (inline, at the Used N rows' size) always means the main session's own run.
-  The line says what happens now (`WorkingNow`): “Thinking, 4 min 12 s”, “Reading knox.md”,
+  The line says what happens now (`WorkingNow`): “Thinking, 4 min 12 s”, “Reading notes.md”,
   “Running npm test, 8 s”, “Writing the answer”, “Waiting for the model, 3 s”. Words that
   were flowing and stop for 30 s read “No word for 30 s”; a dropped server “Connection
   lost. Trying again”. The seconds come from `SessionScrollEdgeBridge.workingArrival`, so
