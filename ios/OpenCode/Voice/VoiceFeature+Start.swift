@@ -432,6 +432,9 @@ extension VoiceFeature {
               events = try await startOnServer(route: route, brokerServer: brokerServer, readiness: readiness, context: &context)
             case .phoneKey:
               events = try await startWithPhoneKey(context)
+            case .onDevice:
+              // `startFreeCall` runs these; one that lands here has no maker to call.
+              throw RealtimePreflightError.service("This call couldn’t start. Tap the wave to try again.")
             case let .unavailable(reason):
               throw RealtimePreflightError.service(reason.message)
             }
@@ -444,6 +447,9 @@ extension VoiceFeature {
             unboundSpeechUsesInstructions: usesSessionDelegatorForRoute(route)
           )
           events = try await voiceCall.start(key, config)
+        case .onDevice:
+          // `startFreeCall` runs these; one that lands here has no maker to call.
+          throw RealtimePreflightError.service("This call couldn’t start. Tap the wave to try again.")
         case let .unavailable(reason):
           throw RealtimePreflightError.service(reason.message)
         }
