@@ -75,6 +75,9 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
   private let audio: MediaPlaybackAudio
   private let owner: AudioSessionOwner
   private let holder: AudioSessionOwner.Holder
+  private var interruptions: (any NSObjectProtocol)?
+  private var isPaused = false
+  private var wasInterrupted = false
   private var isOver = false
 
   init(pieces: [String], voice identifier: String) {
@@ -103,11 +106,55 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
     continuation.onTermination = { _ in
       Task { @MainActor in self.end() }
     }
-    // The session's playback category also sounds with the ring switch on silent.
+    interruptions = NotificationCenter.default.addObserver(
+      forName: AVAudioSession.interruptionNotification, object: nil, queue: nil
+    ) { [weak self] note in
+      let type = (note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt).flatMap(AVAudioSession.InterruptionType.init)
+      let options = AVAudioSession.InterruptionOptions(rawValue: note.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
+      Task { @MainActor in self?.interrupted(ended: type == .ended, resumes: options.contains(.shouldResume)) }
+    }
+    withSession { $0.speak() }
+    return SpeechClient.Reading(
+      events: events,
+      pause: { self.pause() },
+      resume: { self.resume() }
+    )
+  }
+
+  /// A phone call or Siri takes the sound: the reading shows as paused, and goes on by
+  /// itself when iOS says so, else with the next tap. One the person paused stays paused.
+  private func interrupted(ended: Bool, resumes: Bool) {
+    guard !isOver else { return }
+    if !ended {
+      wasInterrupted = !isPaused
+      synthesizer.pauseSpeaking(at: .immediate)
+      continuation.yield(.paused)
+    } else if wasInterrupted {
+      wasInterrupted = false
+      if resumes { resume() }
+    }
+  }
+
+  private func pause() {
+    isPaused = true
+    synthesizer.pauseSpeaking(at: .immediate)
+  }
+
+  private func resume() {
+    isPaused = false
+    wasInterrupted = false
+    withSession { _ = $0.synthesizer.continueSpeaking() }
+  }
+
+  /// Holds the audio session, then goes on. Its playback category also sounds with the
+  /// ring switch on silent. A resume asks again: a phone call or Siri switched it off.
+  private func withSession(_ body: @escaping @MainActor @Sendable (SystemReading) -> Void) {
     audio.perform { [holder, owner, audio, continuation] in
       do {
         try holder.activate { try audio.activate(owner.activeCount > 1) }
-        Task { @MainActor in self.speak() }
+        Task { @MainActor in
+          if !self.isOver { body(self) }
+        }
       } catch is CancellationError {
         continuation.finish(throwing: CancellationError())
       } catch {
@@ -115,15 +162,9 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
         continuation.finish(throwing: ListenError.audioBusy)
       }
     }
-    return SpeechClient.Reading(
-      events: events,
-      pause: { _ = self.synthesizer.pauseSpeaking(at: .immediate) },
-      resume: { _ = self.synthesizer.continueSpeaking() }
-    )
   }
 
   private func speak() {
-    guard !isOver else { return }
     guard !utterances.isEmpty else { return continuation.finish() }
     for utterance in utterances { synthesizer.speak(utterance) }
   }
@@ -131,6 +172,7 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
   private func end() {
     guard !isOver else { return }
     isOver = true
+    if let interruptions { NotificationCenter.default.removeObserver(interruptions) }
     synthesizer.delegate = nil
     synthesizer.stopSpeaking(at: .immediate)
     audio.perform { [holder] in holder.release() }

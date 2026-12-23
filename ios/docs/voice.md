@@ -140,8 +140,8 @@ session: Continue starts the call, Not Now or a swipe ends it with `.cancel`).
 - Listen speaks a reply sentence by sentence straight to the speaker (`SystemReading`),
   so the first sound waits for one sentence, whatever the length. It holds the audio
   session through `AudioSessionOwner` in the playback category: it sounds with the ring
-  switch on silent, and a call or dictation that starts ends it. Each reading has its own
-  synthesizer.
+  switch on silent, and a call or dictation that starts ends it. A phone call or Siri pauses
+  it, and it goes on afterwards. Each reading has its own synthesizer.
 - Silence is never left without a word: after 1.5 s the reply's row says the voice is
   getting ready, after 10 s the reading stops, says there was no sound, and the next tap
   uses another voice (`ListenController`). The same watch runs between sentences. A volume
