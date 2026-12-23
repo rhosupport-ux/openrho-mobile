@@ -1039,7 +1039,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   `Motion.surface`; a swipe's release commits by `MotionRelease.shouldCommit` and settles
   from the finger's speed. Reduce Motion cross-fades, a swipe's release included. Every way
   in sets `HomeFeature.State.isSettingsShown`.
-- Root (D-145 option 2): the connection card; then Appearance, Sessions, Voice, and
+- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Voice, and
   Notifications; What’s New, **Controls & Shortcuts** (`settings-controls-and-shortcuts`) and
   **Send Feedback** (`settings-feedback`); Server Details while
   that experiment is on; then
@@ -1078,7 +1078,9 @@ window and every path below is off there (`SceneWindows.isSupported`,
     `“⌘↩︎ always sends.”`). Return inserts a new line unless enabled. **Send Voice as Audio**
     (`@Shared(.sendVoiceAsAudio)`, off by default per device) sends the recording to
     compatible models on a direct [dictation](composer.md#dictation) send. **Default Agent**
-    follows while Agent Selection is on.
+    follows.
+  - **Sound Effects** (`settings-sound-effects`), off by default
+    ([experiments.md](experiments.md#sound-effects-oc-588-d-142)).
   - Graduated experiments join the section for where they act; a new area gets a section
     here before it gets its own page.
 - **Appearance** page (`AppearanceSettingsView`, `ThemesSettingsView`, `Theme.swift`,

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -73,11 +75,10 @@ struct ModelVisibilityTests {
 
   // MARK: Pickers
 
-  private func sessionState(_ visibility: ModelVisibility?, experiment: Bool = true) -> SessionFeature.State {
+  private func sessionState(_ visibility: ModelVisibility?) -> SessionFeature.State {
     let session = OpenCodeSession(id: "ses_1", title: "Chat", projectID: "p", directory: "/project", updatedAt: .now, model: cirrus.ref)
     var state = SessionFeature.State(server: server, session: session)
     state.models = catalog
-    state.$hideModelsExperiment.withLock { $0 = experiment }
     if let visibility {
       state.$modelVisibilityByServer.withLock { $0 = [self.server.persistenceID: visibility] }
     }
@@ -98,12 +99,11 @@ struct ModelVisibilityTests {
   }
 
   private func reset(_ state: SessionFeature.State) {
-    state.$hideModelsExperiment.withLock { $0 = false }
     state.$modelVisibilityByServer.withLock { $0 = [:] }
   }
 
-  @Test func experimentOffListsTheWholeCatalog() {
-    let state = sessionState(ModelVisibility(hiddenModelIDs: [mini.id, basalt.id]), experiment: false)
+  @Test func withNothingChosenTheWholeCatalogIsListed() {
+    let state = sessionState(nil)
     defer { reset(state) }
     #expect(state.pickerModels == catalog)
     #expect(state.hiddenModelCount == 0)

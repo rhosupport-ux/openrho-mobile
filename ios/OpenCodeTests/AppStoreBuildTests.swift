@@ -25,10 +25,15 @@ struct AppStoreBuildTests {
   }
 
   @Test func everyExperimentIsOff() {
-    for feature in ExperimentalFeature.allCases {
+    for feature in ExperimentalGroup.allCases.flatMap(\.features) {
       #expect(!feature.isActive(true), "\(feature.rawValue)")
       #expect(!ExperimentalFeatures.liveValue(feature), "\(feature.rawValue)")
     }
+  }
+
+  @Test func whatLeftThePageIsInTheStoreToo() {
+    #expect(ExperimentalFeature.agentSelection.isActive(false) && ExperimentalFeatures.liveValue(.agentSelection))
+    #expect(ExperimentalFeature.soundEffects.isActive(true) && !ExperimentalFeature.soundEffects.isActive(false))
   }
 
   @Test func linksOpenOutsideTheApp() throws {

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import XCTest
 
@@ -7,12 +9,6 @@ import XCTest
 /// picker catalog; paced for the prototype video.
 @MainActor
 final class HideModelsLabTests: SessionLabUITestCase {
-  override var launchEnvironment: [String: String] {
-    var environment = super.launchEnvironment
-    environment["OPENCODE_LAB_EXPERIMENTS"] = "hide-models"
-    return environment
-  }
-
   private var title: XCUIElement { app.buttons["session-title"] }
   private var modelChip: XCUIElement { app.buttons["composer-model"] }
   private var pickerBar: XCUIElement { app.descendants(matching: .any)["model-list"] }

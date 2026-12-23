@@ -35,7 +35,6 @@ struct SessionSettingsView: View {
 #if !APP_STORE
   @Shared(.developerMode) private var developerMode = false
 #endif
-  @Shared(.experimental(.hideModels)) private var hideModelsExperiment = false
   @State private var renamingServer: ServerRenamePrompt?
   /// A failed call's card opens Settings at Voice.
   @State private var showsVoice = false
@@ -102,14 +101,12 @@ struct SessionSettingsView: View {
           SettingsRow("Sessions", symbol: "bubble.left.fill", color: .blue)
         }
         .accessibilityIdentifier("settings-sessions")
-        if ExperimentalFeature.hideModels.isActive(hideModelsExperiment) {
-          NavigationLink {
-            ModelVisibilitySettingsView(server: home.server)
-          } label: {
-            SettingsRow("Models", symbol: "cpu", color: .teal)
-          }
-          .accessibilityIdentifier("settings-models")
+        NavigationLink {
+          ModelVisibilitySettingsView(server: home.server)
+        } label: {
+          SettingsRow("Models", symbol: "cpu", color: .teal)
         }
+        .accessibilityIdentifier("settings-models")
         NavigationLink {
           VoiceSettingsView(server: home.server, sessions: home.sessions) { home.send(.settings($0)) }
         } label: {

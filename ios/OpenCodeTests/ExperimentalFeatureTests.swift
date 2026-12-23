@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -28,7 +30,7 @@ struct ExperimentalFeatureTests {
       $0.defaultAppStorage = fresh
     } operation: {
       for feature in ExperimentalFeature.allCases {
-        #expect(ExperimentalFeatures.liveValue(feature) == false, "\(feature) starts off")
+        #expect(ExperimentalFeatures.liveValue(feature) == feature.isShipped, "\(feature) starts off")
       }
     }
   }
@@ -45,11 +47,12 @@ struct ExperimentalFeatureTests {
   }
 
   @Test func everyExperimentSitsInOneGroupInAStableOrder() {
+    #expect(ExperimentalFeature.allCases.filter { $0.group == nil } == [.agentSelection, .soundEffects])
     #expect(ExperimentalGroup.allCases == [.composer, .calls, .drawer, .transcript])
-    #expect(Set(ExperimentalGroup.allCases.flatMap(\.features)) == Set(ExperimentalFeature.allCases))
-    #expect(ExperimentalGroup.composer.features == [.agentSelection, .hideModels, .shareSheetDictation])
+    #expect(Set(ExperimentalGroup.allCases.flatMap(\.features)) == Set(ExperimentalFeature.allCases.filter { $0.group != nil }))
+    #expect(ExperimentalGroup.composer.features == [.shareSheetDictation])
     #expect(ExperimentalGroup.calls.features == [.backgroundCallIntent, .voiceSessionDelegator, .shareScreenWithAgents, .voiceCallMemory])
-    #expect(ExperimentalGroup.drawer.features == [.inboxSidebar, .sessionLiveActivity, .soundEffects])
+    #expect(ExperimentalGroup.drawer.features == [.inboxSidebar, .sessionLiveActivity])
     #expect(ExperimentalGroup.transcript.features == [.inAppBrowser, .nativeMermaid, .mediaCarousel])
     #expect(ExperimentalGroup.allCases.map(\.title) == ["Composer", "Calls", "Drawer", "Transcript"])
   }
@@ -62,7 +65,7 @@ struct ExperimentalFeatureTests {
       "composer-autocomplete", "server-flow", "plus-menu-sheet", "project-icons",
       "floating-call", "call-tray", "image-link-previews", "living-orb", "new-messages-divider",
       "open-links-from-calls", "audio-in-calls", "server-details", "server-voice", "one-picker",
-      "model-picker", "new-model-picker", "custom-model-picker", "welcome-preview",
+      "model-picker", "new-model-picker", "custom-model-picker", "welcome-preview", "hide-models",
     ]
     let defaults = UserDefaults(suiteName: "experimental-retired-\(UUID().uuidString)")!
     for (index, name) in retired.enumerated() {

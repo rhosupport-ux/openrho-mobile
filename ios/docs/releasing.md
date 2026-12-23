@@ -69,7 +69,7 @@ What the App Store build leaves out or changes:
 - **Tuning**: no Tuning Panel, gestures, `opencode://tune` pairing or tune socket
   (`TuningAccess.isAvailable` is false); every `Tunable` reads its baked value. Playgrounds
   are unreachable.
-- **Experiments**: Settings › Experimental is gone and every experiment reads off
+- **Experiments**: Settings › Experimental is gone and every experiment still on it reads off
   (`ExperimentalFeature.isActive`, `ExperimentalFeatures.liveValue`). The Background Call
   intent and its App Shortcut, the screen-request client tool (Share Screen with Agents),
   the in-app browser's routing and Call Memory's `recall_calls` delegator tool are compiled
