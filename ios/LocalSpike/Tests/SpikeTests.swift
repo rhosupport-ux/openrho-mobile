@@ -10,6 +10,7 @@ final class SpikeTests: XCTestCase {
   func test3SmallAsks() async throws { try await twentyAsks(.small, .graphics) }
   func test4SmallKeepsGoing() async throws { try await keepGoing(.small, minutes: 5) }
   func test5BigSpeed() async throws { try await speed(.big, .graphics) }
+  func test5BigSpeedThenSearch() async throws { try await oneSearch(.big, .graphics) }
   func test6BigAsks() async throws { try await twentyAsks(.big, .graphics) }
   func test7BigKeepsGoing() async throws { try await keepGoing(.big, minutes: 4) }
 }

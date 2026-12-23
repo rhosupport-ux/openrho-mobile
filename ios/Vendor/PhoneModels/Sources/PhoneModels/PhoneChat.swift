@@ -18,6 +18,11 @@ public struct PhoneChatUsage: Sendable, Equatable {
   public init() {}
 }
 
+public enum PhoneChatError: Error, Equatable {
+  /// The model ended without a word. Small models sometimes begin a tool call and stop before closing it; the library drops such a call silently.
+  case noAnswer
+}
+
 /// One earlier message, for a chat that goes on after the app was closed.
 public struct PhoneMessage: Sendable, Equatable {
   public enum Role: Sendable { case person, model }
@@ -110,11 +115,14 @@ public actor PhoneChat {
     let clock = ContinuousClock()
     let start = clock.now
     var usage = PhoneChatUsage()
+    var last = ""
     for try await snapshot in session.streamResponse(to: text, options: loaded.options(temperature: temperature, prefill: prefill)) {
       try Task.checkCancellation()
       if usage.secondsToFirstWord == 0, !snapshot.content.isEmpty { usage.secondsToFirstWord = (clock.now - start).inSeconds }
-      out.yield(.text(snapshot.content))
+      last = snapshot.content
+      out.yield(.text(last))
     }
+    guard last.contains(where: { !$0.isWhitespace }) else { throw PhoneChatError.noAnswer }
     usage.seconds = (clock.now - start).inSeconds
     usage.tokensIn = session.usage.input.totalTokenCount - before.input.totalTokenCount
     usage.tokensOut = session.usage.output.totalTokenCount - before.output.totalTokenCount

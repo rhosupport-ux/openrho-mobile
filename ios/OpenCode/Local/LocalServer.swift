@@ -191,6 +191,8 @@ actor LocalServer {
       closeText(&written, into: &parts, answerID, id)
     } catch is CancellationError {
       live[id] = nil
+    } catch PhoneChatError.noAnswer {
+      failure = "The model stopped before it answered. Say it in other words, or pick a bigger model."
     } catch {
       live[id] = nil
       failure = "The model on this iPhone stopped. Send the message again, or pick a smaller model."
