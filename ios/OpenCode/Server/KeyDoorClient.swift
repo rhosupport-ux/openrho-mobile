@@ -116,7 +116,7 @@ nonisolated enum KeyDoorRequests {
   }
 
   private static func body(_ value: some Encodable) throws(OpenCodeClientError) -> Data {
-    do { return try JSONEncoder().encode(value) } catch { throw OpenCodeClientError(message: "The request could not be encoded.") }
+    do { return try JSONEncoder().encode(value) } catch { throw OpenCodeClientError(message: "Couldn’t encode the request.") }
   }
 
   /// What each computer said to seal to, for a short while.
