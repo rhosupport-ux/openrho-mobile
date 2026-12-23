@@ -49,7 +49,8 @@ struct ReplyReportFeature {
         let client = rhobearAccount
         return .run { send in
           do {
-            let reference = try await client.report(report)
+            // Its own task: once sent it finishes, even if the session under the sheet changes.
+            let reference = try await Task { try await client.report(report) }.value
             await send(.sent(reference))
           } catch {
             await send(.sendFailed)
@@ -117,6 +118,7 @@ struct ReplyReportView: View {
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
           Button(store.reference == nil ? "Cancel" : "Done") { dismiss() }
+            .disabled(store.isSending)
             .accessibilityIdentifier("reply-report-close")
         }
         if store.reference == nil {
@@ -132,6 +134,8 @@ struct ReplyReportView: View {
         }
       }
     }
+    // The answer, or that none came, is always seen: 30 seconds at most.
+    .interactiveDismissDisabled(store.isSending)
   }
 
   private var form: some View {

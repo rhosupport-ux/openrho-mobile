@@ -133,6 +133,37 @@ struct ReplyReportTests {
   }
 
   @Test
+  func aSentReportArrivesEvenWhenItsSheetGoesAway() async {
+    let started = AsyncStream<Void>.makeStream()
+    let answer = AsyncStream<Void>.makeStream()
+    let arrived = AsyncStream<Bool>.makeStream()
+    let body = accepted
+    var sheet = open
+    sheet.reason = .hate
+    var initial = SessionFeatureTests().makeState(session: SessionFeatureTests().testSession())
+    initial.replyReport = sheet
+    let store = TestStore(initialState: initial) {
+      SessionFeature()
+    } withDependencies: {
+      $0.rhobearAccount = RhobearAccountClient { request in
+        started.continuation.yield()
+        for await _ in answer.stream { break }
+        arrived.continuation.yield(!Task.isCancelled)
+        return (Data(body.utf8), HTTPURLResponse(url: request.url!, statusCode: 201, httpVersion: nil, headerFields: nil)!)
+      }
+    }
+    await store.send(.replyReport(.presented(.sendTapped))) { $0.replyReport?.isSending = true }
+    for await _ in started.stream { break }
+    await store.send(.replyReport(.dismiss)) { $0.replyReport = nil }
+    answer.continuation.yield()
+    for await finished in arrived.stream {
+      #expect(finished)
+      break
+    }
+    await store.finish()
+  }
+
+  @Test
   func aFailedReportSaysSoKeepsTheWordsAndCanBeSentAgain() async {
     var initial = open
     initial.reason = .dangerous
