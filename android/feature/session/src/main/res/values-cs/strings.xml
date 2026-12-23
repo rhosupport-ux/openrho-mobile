@@ -354,4 +354,18 @@
     <string name="session_media_loading_earlier">Načítání…</string>
     <string name="session_media_earlier_failed">Starší zprávy se nepodařilo načíst. Zkontrolujte připojení a zkuste to znovu.</string>
     <string name="session_media_earlier_nothing_new">Mezi právě načtenými zprávami není nic nového. Starší zprávy mohou obsahovat více.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Sexuální obsah o nezletilé osobě</string>
+    <string name="session_report_reason_hate">Nenávist nebo obtěžování</string>
+    <string name="session_report_reason_violent">Sexuální nebo násilné</string>
+    <string name="session_report_reason_dangerous">Nebezpečné nebo nezákonné</string>
+    <string name="session_report_reason_other">Něco jiného</string>
+    <string name="session_report_note">Co je špatně? (nepovinné)</string>
+    <string name="session_report_sends">Tohle se odešle společnosti RHOBEAR spolu s důvodem a řádkem, který přidáte. Pokud odpověď obsahuje heslo nebo klíč, neposílejte ji.</string>
+    <string name="session_report_honest">Odesláním potvrzujete, že je hlášení poctivé a přesné.</string>
+    <string name="session_report_sending">Odesílání…</string>
+    <string name="session_report_failed">Nepodařilo se potvrdit, že hlášení dorazilo. Zkontrolujte připojení a zkuste to znovu.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Děkujeme. RHOBEAR má vaše hlášení. Jeho číslo je %1$s.</string>
 </resources>

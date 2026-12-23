@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Copy reply</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Report This Reply</string>
     <string name="transcript_reply_listen_description">Listen to reply</string>
     <string name="transcript_reply_listen_loading">Loading reply audio</string>
     <string name="transcript_reply_listen_pause">Pause</string>

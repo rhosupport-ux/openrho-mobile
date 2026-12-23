@@ -49,6 +49,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">ပြန်စာကို ကူးယူပါ</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">ဤအဖြေကို တိုင်ကြားရန်</string>
     <string name="transcript_reply_listen_description">အဖြေကို နားထောင်</string>
     <string name="transcript_reply_listen_loading">အဖြေအသံကို တင်နေသည်</string>
     <string name="transcript_reply_listen_pause">ခဏရပ်</string>

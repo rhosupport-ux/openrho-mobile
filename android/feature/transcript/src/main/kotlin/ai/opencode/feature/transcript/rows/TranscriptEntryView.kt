@@ -84,6 +84,11 @@ fun TranscriptEntryView(
                         } else {
                             null
                         },
+                        onReport = if (context.offersReport) {
+                            { context.send(TranscriptAction.ReportTapped(entry.replyID, entry.texts)) }
+                        } else {
+                            null
+                        },
                     ) { context.send(TranscriptAction.CopyTextTapped(it)) }
                 }
                 // The reply's links sit above its Copy row (iOS `LinkPreviewReplyEnd`).

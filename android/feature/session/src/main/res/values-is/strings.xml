@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Hleður…</string>
     <string name="session_media_earlier_failed">Ekki tókst að hlaða eldri skilaboðum. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="session_media_earlier_nothing_new">Ekkert nýtt hér í skilaboðunum sem voru að hlaðast. Eldri skilaboð gætu haft meira.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Kynferðislegt efni um barn</string>
+    <string name="session_report_reason_hate">Hatur eða áreitni</string>
+    <string name="session_report_reason_violent">Kynferðislegt eða ofbeldisfullt</string>
+    <string name="session_report_reason_dangerous">Hættulegt eða ólöglegt</string>
+    <string name="session_report_reason_other">Eitthvað annað</string>
+    <string name="session_report_note">Hvað er að? (valfrjálst)</string>
+    <string name="session_report_sends">Þetta fer til RHOBEAR ásamt ástæðunni og línunni sem þú bætir við. Ef svarið inniheldur lykilorð eða lykil skaltu ekki senda það.</string>
+    <string name="session_report_honest">Með því að senda staðfestir þú að tilkynningin sé heiðarleg og rétt.</string>
+    <string name="session_report_sending">Sendir…</string>
+    <string name="session_report_failed">Ekki tókst að staðfesta að tilkynningin hefði borist. Athugaðu tenginguna og reyndu aftur.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Takk fyrir. RHOBEAR hefur fengið tilkynninguna. Tilvísunin er %1$s.</string>
 </resources>

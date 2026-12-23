@@ -324,4 +324,18 @@
     <string name="session_media_loading_earlier">མངོན་གསལ་འབད་དོ།</string>
     <string name="session_media_earlier_failed">ཧེ་མའི་འཕྲིན་དོན་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས། ཁྱོད་ཀྱི་མཐུད་ལམ་ཞིབ་དཔྱད་འབད་དེ་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
     <string name="session_media_earlier_nothing_new">ད་ལྟོ་མངོན་གསལ་འབད་ཡོད་པའི་འཕྲིན་དོན་ཚུ་ནང་གསརཔ་ག་ཅི་ཡང་མེད། ཧེ་མའི་ཚུ་ནང་མང་སུ་ཡོད་ཚུགས།</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">ན་གཞོན་གྱི་སྐོར་ལས་ འཁྲིག་སྤྱོད་ཀྱི་ནང་དོན།</string>
+    <string name="session_report_reason_hate">སྡང་སེམས་ ཡང་ན་ སུན་འཚེར།</string>
+    <string name="session_report_reason_violent">འཁྲིག་སྤྱོད་ ཡང་ན་ འཚེ་བ།</string>
+    <string name="session_report_reason_dangerous">ཉེན་ཁ་ཅན་ ཡང་ན་ ཁྲིམས་འགལ།</string>
+    <string name="session_report_reason_other">གཞན་ཅིག།</string>
+    <string name="session_report_note">འདི་ནང་ ག་ཅི་འཛོལ་བ་འདུག? (གདམ་ཁ་)</string>
+    <string name="session_report_sends">འདི་ རྒྱུ་མཚན་དང་ ཁྱོད་ཀྱིས་ཁ་སྐོང་རྐྱབ་མི་ཚིག་ཐིག་དང་བཅས་ RHOBEAR ལུ་འགྱོཝ་ཨིན། ལན་ནང་ ཆོག་ཡིག་ ཡང་ན་ ལྡེ་མིག་ཡོད་པ་ཅིན་ མ་གཏང་།</string>
+    <string name="session_report_honest">བཏང་པའི་སྐབས་ སྙན་ཞུ་འདི་ དྲང་བདེན་དང་ ངེས་བདེན་ཨིན་ཟེར་ ཁྱོད་ཀྱིས་སླབ་ཨིན།</string>
+    <string name="session_report_sending">གཏང་དོ…</string>
+    <string name="session_report_failed">སྙན་ཞུ་ལྷོད་ཡོད་མེད་ ངེས་དཔྱད་འབད་མ་ཚུགས། མཐུད་ལམ་བརྟག་ཞིབ་འབད་དེ་ ལོག་འབད་རྩོལ་བསྐྱེད།</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">བཀའ་དྲིན་ཆེ། RHOBEAR ལུ་ ཁྱོད་ཀྱི་སྙན་ཞུ་འཐོབ་ཡི། འདིའི་གཞི་བསྟུན་ཨང་ %1$s ཨིན།</string>
 </resources>

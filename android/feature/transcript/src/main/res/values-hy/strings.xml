@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Պատճենել պատասխանը</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Բողոքել այս պատասխանից</string>
     <string name="transcript_reply_listen_description">Լսել պատասխանը</string>
     <string name="transcript_reply_listen_loading">Պատասխանի ձայնագրությունը բեռնվում է</string>
     <string name="transcript_reply_listen_pause">Դադարեցնել</string>

@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Αντιγραφή απάντησης</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Αναφορά αυτής της απάντησης</string>
     <string name="transcript_reply_listen_description">Ακρόαση απάντησης</string>
     <string name="transcript_reply_listen_loading">Φόρτωση ήχου απάντησης</string>
     <string name="transcript_reply_listen_pause">Παύση</string>
