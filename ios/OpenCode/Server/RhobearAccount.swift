@@ -88,13 +88,13 @@ nonisolated struct RhobearAccountClient: Sendable {
     return answer.machines
   }
 
-  /// Ends this phone's session only (`DELETE /v1/auth/devices/<current>`); the account's other sign-ins stay.
+  /// Ends this phone's session only (`POST /v1/auth/devices/sign-out`), whether
+  /// or not the phone is on the account's device list; the other sign-ins stay.
+  /// Returns only when the cloud said so.
   func signOut(_ account: RhobearAccount) async throws(RhobearAccountError) {
-    struct Device: Decodable { var id: String; var current: Bool? }
-    struct Answer: Decodable { var devices: [Device]? }
-    let answer: Answer = try await call("GET", ["v1", "auth", "devices"], account: account)
-    guard let current = answer.devices?.first(where: { $0.current == true }) else { return }
-    let _: Ignored = try await call("DELETE", ["v1", "auth", "devices", current.id], account: account)
+    struct Answer: Decodable { var ok: Bool }
+    let answer: Answer = try await call("POST", ["v1", "auth", "devices", "sign-out"], account: account)
+    guard answer.ok else { throw .malformed }
   }
 
   /// Deletes the whole account (`DELETE /v1/account`), its person having said
@@ -148,8 +148,6 @@ nonisolated struct RhobearAccountClient: Sendable {
     guard let handoff, let code = value("code") else { return .failed(reason: "not_finished", handoff: handoff) }
     return .done(handoff: handoff, code: code)
   }
-
-  private struct Ignored: Decodable { init(from _: any Decoder) throws {} }
 
   /// Each segment is encoded whole, so an id can never add or climb a level.
   private func address(_ segments: [String]) -> URL {

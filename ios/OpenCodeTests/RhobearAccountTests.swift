@@ -78,8 +78,7 @@ struct RhobearAccountTests {
       "POST /v1/auth/rhobear/start": (200, #"{"handoff":"h","secret":"s","url":"https://rhobear.ai/go"}"#),
       "POST /v1/auth/rhobear/finish": (200, #"{"accessToken":"session","email":"ada@example.com","signedInWith":"google"}"#),
       "GET /v1/machines": (200, #"{"machines":[{"id":"m1","name":"Studio","os":"darwin","online":true,"extra":1}]}"#),
-      "GET /v1/auth/devices": (200, #"{"devices":[{"id":"d1"},{"id":"d2","current":true}]}"#),
-      "DELETE /v1/auth/devices/d2": (200, ""),
+      "POST /v1/auth/devices/sign-out": (200, #"{"ok":true}"#),
       "DELETE /v1/account": (202, #"{"erased":false}"#),
     ], recording: requests)
     #expect(try await client.options() == ["apple", "google"])
@@ -95,9 +94,9 @@ struct RhobearAccountTests {
     }
     #expect(body(1) == ["method": "google", "returnTo": "openrho"])
     #expect(body(2) == ["handoff": "h", "code": "c", "secret": "s"])
-    #expect(body(6) == ["exportOptedOut": true])
+    #expect(body(5) == ["exportOptedOut": true])
     // The session goes only where it is needed, and never in an address.
-    #expect(sent.map { $0.value(forHTTPHeaderField: "Authorization") } == [nil, nil, nil] + Array(repeating: "Bearer session", count: 4))
+    #expect(sent.map { $0.value(forHTTPHeaderField: "Authorization") } == [nil, nil, nil] + Array(repeating: "Bearer session", count: 3))
     #expect(sent.allSatisfy { $0.url?.absoluteString.contains("session") == false })
   }
 
@@ -222,14 +221,36 @@ struct RhobearAccountTests {
     state.home = HomeFeature.State(server: signedIn, snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
     state.$savedServer.withLock { $0 = signedIn }
     state.$savedServers.withLock { $0 = [signedIn, laptop] }
-    let store = TestStore(initialState: state) { AppFeature() }
+    let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+      $0.rhobearAccount = client(["POST /v1/auth/devices/sign-out": (200, #"{"ok":true}"#)])
+    }
     store.exhaustivity = .off
     await store.send(.account(.signOutTapped))
+    #expect(store.state.account.isSigningOut)
+    #expect(store.state.account.account == account, "not before the cloud says so")
     await store.receive(\.serverDeleted)
+    #expect(!store.state.account.isSigningOut)
     #expect(store.state.account.account == nil)
     #expect(store.state.home == nil)
     #expect(store.state.savedServer == nil)
     #expect(store.state.savedServers == [laptop])
+    await store.skipInFlightEffects()
+  }
+
+  @Test(arguments: [(503, #"{"error":"unavailable"}"#, true), (200, "{}", true), (0, "", true), (401, #"{"error":"unauthorized"}"#, false)])
+  func aSignOutTheCloudDidNotConfirmStaysSignedIn(status: Int, body: String, staysSignedIn: Bool) async {
+    var state = AccountFeature.State()
+    state.methods = ["google"]
+    state.$account.withLock { $0 = account }
+    let store = TestStore(initialState: state) { AccountFeature() } withDependencies: {
+      $0.rhobearAccount = client(status == 0 ? [:] : ["POST /v1/auth/devices/sign-out": (status, body)])
+    }
+    store.exhaustivity = .off
+    await store.send(.signOutTapped)
+    await store.receive(\.signOutAnswered)
+    #expect((store.state.account == account) == staysSignedIn)
+    #expect((store.state.error != nil) == staysSignedIn)
+    #expect(!store.state.isSigningOut)
     await store.skipInFlightEffects()
   }
 

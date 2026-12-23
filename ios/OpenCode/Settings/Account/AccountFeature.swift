@@ -25,6 +25,8 @@ struct AccountFeature {
     var machines: [RhobearMachine]?
     var isLoadingMachines = false
     var isDeleting = false
+    /// Asked the cloud to end the session; until it says so the phone is signed in.
+    var isSigningOut = false
     /// How a deletion went, when that isn't an error.
     var notice: String?
     var error: String?
@@ -56,6 +58,8 @@ struct AccountFeature {
     case machinesLoaded(RhobearAccount, Result<[RhobearMachine], RhobearAccountError>)
     case machineTapped(RhobearMachine)
     case signOutTapped
+    /// Nil: the cloud ended the session.
+    case signOutAnswered(RhobearAccount, RhobearAccountError?)
     /// The person confirmed deleting the account and wants no copy of their data.
     case deleteConfirmed
     case deleted(RhobearAccount, Result<Bool, RhobearAccountError>)
@@ -199,13 +203,31 @@ struct AccountFeature {
       return .send(.delegate(.connect(client.server(machine, account))))
 
     case .signOutTapped:
-      guard let account = state.account else { return .none }
+      guard let account = state.account, !state.isSigningOut else { return .none }
       haptics.play(.tap)
       state.error = nil
       state.notice = nil
+      state.isSigningOut = true
       let client = client
-      // The phone forgets the session whether or not the cloud hears about it.
-      return .merge(signedOut(&state), .run { _ in try? await client.signOut(account) })
+      return .run { send in
+        do throws(RhobearAccountError) {
+          try await client.signOut(account)
+          await send(.signOutAnswered(account, nil))
+        } catch {
+          await send(.signOutAnswered(account, error))
+        }
+      }
+
+    case let .signOutAnswered(account, error):
+      // Signed out, or in as someone else, since: the answer isn't about the account on this phone now.
+      guard state.account == account else { return .none }
+      // Forgotten only once the session has ended, now or earlier: one that lives on is never shown as signed out.
+      if let error, !error.isSignedOut {
+        state.isSigningOut = false
+        state.error = "You’re still signed in: RHOBEAR hasn’t confirmed the sign-out. Check your connection and try again."
+        return .none
+      }
+      return signedOut(&state)
 
     case .deleteConfirmed:
       guard let account = state.account, !state.isDeleting else { return .none }
@@ -309,6 +331,7 @@ struct AccountFeature {
     state.machines = nil
     state.isLoadingMachines = false
     state.isDeleting = false
+    state.isSigningOut = false
     let options: Effect<Action> = state.methods == nil ? refresh(&state) : .none
     return .merge(.cancel(id: CancelID.machines), .send(.delegate(.signedOut)), options)
   }

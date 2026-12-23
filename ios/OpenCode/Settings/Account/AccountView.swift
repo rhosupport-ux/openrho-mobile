@@ -77,12 +77,13 @@ struct AccountSheet: View {
 
   private var signOut: some View {
     Section {
-      Button("Sign Out") { store.send(.signOutTapped) }
+      Button(store.isSigningOut ? "Signing out…" : "Sign Out") { store.send(.signOutTapped) }
+        .disabled(store.isSigningOut || store.isDeleting)
         .accessibilityIdentifier("account-sign-out")
       Button(store.isDeleting ? "Deleting your account…" : "Delete Account…", role: .destructive) {
         confirmsDelete = true
       }
-      .disabled(store.isDeleting)
+      .disabled(store.isDeleting || store.isSigningOut)
       .accessibilityIdentifier("account-delete")
     }
   }
