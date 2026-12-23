@@ -119,6 +119,8 @@ extension HomeFeature {
     case .settingsTapped,
          .sessionDrawerArrived,
          .newSessionTapped,
+         .newSessionAsked,
+         .serversRequested,
          .drawerCallTapped,
          .selectedTranscriptResponse,
          .transcriptPrefetched,

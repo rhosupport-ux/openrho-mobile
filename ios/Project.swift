@@ -175,6 +175,8 @@ var openCode = AppTarget(
         .generated("OpenCode/Settings/WhatsNew/WhatsNewList.generated.swift"),
         .resources("AppIcon.icon"),
         .resources("Vendor/Mermaid"),
+        // The first start's pictures, clips and catalog: one folder for both phones.
+        .resources("../shared/first-start"),
     ],
     packages: [
         tca.product(),

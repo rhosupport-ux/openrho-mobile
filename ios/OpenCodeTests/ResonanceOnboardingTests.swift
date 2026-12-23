@@ -2,7 +2,6 @@
 // The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
-import Metal
 import Testing
 @testable import OpenCode
 
@@ -10,16 +9,11 @@ import Testing
 @MainActor
 struct ResonanceOnboardingTests {
   @Test
-  func theFieldDrawsRhoAsItsMark() throws {
-    let device = try #require(MTLCreateSystemDefaultDevice())
-    let orb = try #require(ResonanceFieldRenderer.makeOrb(device: device))
-    #expect(orb.width == orb.height)
-    var centre = [UInt8](repeating: 0, count: 4)
-    var corner = centre
-    orb.getBytes(&centre, bytesPerRow: 4, from: MTLRegionMake2D(orb.width / 2, orb.height / 2, 1, 1), mipmapLevel: 0)
-    orb.getBytes(&corner, bytesPerRow: 4, from: MTLRegionMake2D(0, 0, 1, 1), mipmapLevel: 0)
-    #expect(centre[3] > 100)
-    #expect(corner[3] == 0)
+  func theFieldOpensAroundTheOrb() {
+    let geometry = ResonanceGeometry(size: CGSize(width: 390, height: 844), safeTop: 54)
+    #expect(ResonanceFieldScene.make(ResonanceScreen(), geometry: geometry).orb == ResonanceGeometry.orbRadius)
+    #expect(geometry.placement(.onboarding, measuredTextTop: 300).orb < ResonanceGeometry.orbRadius)
+    #expect(geometry.accessiblePlacement.orb == ResonanceGeometry.markRadius)
   }
 
   @Test

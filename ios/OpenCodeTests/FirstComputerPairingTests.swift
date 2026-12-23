@@ -1,10 +1,12 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
 @testable import OpenCode
 
 /// The install's first pairing (t485): its Home opens a new session in the
-/// computer's latest project, never the home folder, with starter prompts;
+/// computer's home folder, where Downloads is, with starter prompts;
 /// every pairing that lands plays `.success` and names the computer for
 /// VoiceOver. A fresh install also starts with What’s New read. Both read
 /// `InstallHistory`, which removing computers never resets.
@@ -103,7 +105,7 @@ struct FirstComputerPairingTests {
   }
 
   @Test
-  func theFirstComputerOpensAReadySessionInItsLatestProject() async {
+  func theFirstComputerOpensAReadySessionInItsHomeFolder() async {
     let haptics = LockIsolated<[String]>([])
     let announcements = LockIsolated<[String]>([])
     let snapshot = snapshot
@@ -111,11 +113,11 @@ struct FirstComputerPairingTests {
     let store = pairingStore(snapshot: snapshot, gates: gates, haptics: haptics, announcements: announcements)
     await pairAndLand(store, gates, snapshot: snapshot, arrival: .firstComputer)
     await store.receive(\.home.firstComputerPaired) {
-      let draft = $0.home?.makeDraft(directory: "/Users/kit/code/web", reason: "you paired your first computer")
+      let draft = $0.home?.makeDraft(directory: "/Users/kit", reason: "you paired your first computer")
       $0.home?.sessionDetail = draft
-      $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters
+      $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters()
     }
-    #expect(store.state.home?.sessionDetail?.draftProject?.name == "web", "The home folder is never the project")
+    #expect(store.state.home?.sessionDetail?.draftProject?.directory == "/Users/kit", "The first ask is about Downloads")
     #expect(store.state.home?.sessionDetail?.isDraft == true)
     #expect(store.state.home?.drawerOpenRequest == nil)
     // The scan answers the finger; the pairing landing is the handshake.
@@ -141,7 +143,7 @@ struct FirstComputerPairingTests {
   }
 
   @Test
-  func aFirstComputerWithOnlyItsHomeFolderOpensTheDrawer() async {
+  func aFirstComputerWithOnlyItsHomeFolderOpensItsFirstAskToo() async {
     let snapshot = OpenCodeHomeSnapshot(
       projects: [project("/Users/kit")],
       sessions: [session("home", directory: "/Users/kit", updated: 30)],
@@ -151,10 +153,11 @@ struct FirstComputerPairingTests {
     let store = pairingStore(snapshot: snapshot, gates: gates)
     await pairAndLand(store, gates, snapshot: snapshot, arrival: .firstComputer)
     await store.receive(\.home.firstComputerPaired) {
-      let generation = $0.home!.detailGeneration
-      $0.home?.drawerOpenRequest = generation
+      let draft = $0.home?.makeDraft(directory: "/Users/kit", reason: "you paired your first computer")
+      $0.home?.sessionDetail = draft
+      $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters()
     }
-    #expect(store.state.home?.sessionDetail?.starterPrompts == [])
+    #expect(store.state.home?.drawerOpenRequest == nil)
   }
 
   @Test
@@ -167,7 +170,7 @@ struct FirstComputerPairingTests {
     await store.receive(\.home.firstComputerPaired) {
       let draft = $0.home?.makeDraft(directory: "/home/exedev", reason: "you paired your first computer")
       $0.home?.sessionDetail = draft
-      $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstHomeSessionStarters
+      $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters()
     }
     #expect(store.state.home?.sessionDetail?.draftProject?.name == "Home")
     #expect(store.state.home?.sessionDetail?.draftProject?.directory == "/home/exedev")
@@ -187,7 +190,7 @@ struct FirstComputerPairingTests {
     await store.receive(\.home.firstComputerPaired) {
       let draft = $0.home?.makeDraft(directory: nil, reason: "you paired your first computer")
       $0.home?.sessionDetail = draft
-      $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstHomeSessionStarters
+      $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters()
     }
     #expect(store.state.home?.sessionDetail?.draftProject == nil)
 
@@ -241,8 +244,8 @@ struct FirstComputerPairingTests {
   @Test
   func aStarterPromptIsTypedInForThePersonToSend() async {
     var state = SessionFeature.State(server: paired, draftProject: project("/web"), projects: [project("/web")])
-    state.starterPrompts = SessionFeature.State.firstSessionStarters
-    let prompt = SessionFeature.State.firstSessionStarters[0]
+    state.starterPrompts = SessionFeature.State.firstSessionStarters()
+    let prompt = SessionFeature.State.firstSessionStarters()[0]
     let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
       $0.openCodeClient.sendPrompt = { _, _, _, _, _, _, _ in Issue.record("A starter prompt must not send") }
     }
@@ -252,13 +255,13 @@ struct FirstComputerPairingTests {
       $0.starterPrompts = []
     }
     // Retired: a second tap finds nothing listed.
-    await store.send(.starterPromptTapped(SessionFeature.State.firstSessionStarters[1]))
+    await store.send(.starterPromptTapped(SessionFeature.State.firstSessionStarters()[0]))
   }
 
   @Test
   func typingRetiresTheStarterPromptsForGood() async {
     var state = SessionFeature.State(server: paired, draftProject: project("/web"), projects: [project("/web")])
-    state.starterPrompts = SessionFeature.State.firstSessionStarters
+    state.starterPrompts = SessionFeature.State.firstSessionStarters()
     let store = TestStore(initialState: state) { SessionFeature() }
     await store.send(.binding(BindingAction<SessionFeature.State>.allCasePaths.draft.embed("Hi"))) {
       $0.draft = "Hi"

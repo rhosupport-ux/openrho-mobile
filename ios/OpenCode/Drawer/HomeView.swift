@@ -262,6 +262,7 @@ struct HomeView: View {
       pinDrag.cancelDrag(immediate: true)
       endSearch()
     }
+    .onChange(of: store.serversRequest) { settingsFocusesServers = true }
     .onChange(of: store.isSettingsShown) { _, shown in
       if shown { pinDrag.cancelDrag(immediate: true) }
       if !shown { settingsFocusesServers = false }

@@ -28,16 +28,6 @@ nonisolated struct ResonanceTextStyle: Equatable, Sendable {
   static let sub = ResonanceTextStyle(size: 15, lineHeight: 21, weight: 400, tracking: -0.15, mono: false, textStyle: .body)
   /// `.host`: SF Mono 12.5 / 18 / 500 / 0.
   static let host = ResonanceTextStyle(size: 12.5, lineHeight: 18, weight: 500, tracking: 0, mono: true, textStyle: .footnote)
-  /// `.steps li > b`: SF Mono 11.5 / 22 / 500 / -0.15.
-  static let stepNumber = ResonanceTextStyle(size: 11.5, lineHeight: 22, weight: 500, tracking: -0.15, mono: true, textStyle: .footnote)
-  /// `.steps strong`: 15 / 22 / 600 / -0.15.
-  static let strong = ResonanceTextStyle(size: 15, lineHeight: 22, weight: 600, tracking: -0.15, mono: false, textStyle: .body)
-  /// `.seg button`: 13 / 28 / 500 / -0.078.
-  static let segment = ResonanceTextStyle(size: 13, lineHeight: 28, weight: 500, tracking: -0.078, mono: false, textStyle: .subheadline)
-  /// The selected `.seg button`: 13 / 28 / 600 / -0.078.
-  static let segmentSelected = ResonanceTextStyle(size: 13, lineHeight: 28, weight: 600, tracking: -0.078, mono: false, textStyle: .subheadline)
-  /// `.cmd`: SF Mono 12.5 / 1 / 500 / 0.
-  static let command = ResonanceTextStyle(size: 12.5, lineHeight: nil, weight: 500, tracking: 0, mono: true, textStyle: .footnote)
   /// `.cta`: 16 / normal / 600 / -0.224.
   static let cta = ResonanceTextStyle(size: 16, lineHeight: nil, weight: 600, tracking: -0.224, mono: false, textStyle: .headline)
   /// `.quiet`: 14.5 / normal / 500 / -0.116 (-0.21 here: SF's advances run 0.1 pt wider than the browser's at this size).
@@ -150,7 +140,7 @@ private struct ResonanceTextModifier: ViewModifier {
 
 /// The design's SVG icons (`markup.html`), drawn in the current foreground style.
 nonisolated enum ResonanceGlyph: Sendable {
-  case scan, copy, check, clipboard
+  case scan, check, clipboard
 
   /// The SVG's 20 pt viewBox.
   fileprivate static let box: CGFloat = 20
@@ -159,7 +149,7 @@ nonisolated enum ResonanceGlyph: Sendable {
   fileprivate var strokeWidth: CGFloat {
     switch self {
     case .scan: 1.7
-    case .copy, .clipboard: 1.6
+    case .clipboard: 1.6
     case .check: 2
     }
   }
@@ -167,7 +157,7 @@ nonisolated enum ResonanceGlyph: Sendable {
   fileprivate var hasFill: Bool {
     switch self {
     case .scan: true
-    case .copy, .check, .clipboard: false
+    case .check, .clipboard: false
     }
   }
 
@@ -175,7 +165,6 @@ nonisolated enum ResonanceGlyph: Sendable {
   fileprivate var line: Path {
     switch self {
     case .scan: Self.scanLine
-    case .copy: Self.copyLine
     case .check: Self.checkLine
     case .clipboard: Self.clipboardLine
     }
@@ -185,7 +174,7 @@ nonisolated enum ResonanceGlyph: Sendable {
   fileprivate var fill: Path? {
     switch self {
     case .scan: Self.scanFill
-    case .copy, .check, .clipboard: nil
+    case .check, .clipboard: nil
     }
   }
 
@@ -208,21 +197,6 @@ nonisolated enum ResonanceGlyph: Sendable {
     path.addLine(to: CGPoint(x: 5, y: 17.4))
     arc(&path, center: CGPoint(x: 5, y: 15), radius: 2.4, from: 90, to: 180)
     path.addLine(to: CGPoint(x: 2.6, y: 13.4))
-    return path
-  }()
-
-  /// `rect x7.5 y7.5 w9.5 h9.5 rx2.6` and `M12.5 7.5V5.6A2.6 2.6 0 0 0 9.9 3H5.6A2.6 2.6 0 0 0 3 5.6v4.3a2.6 2.6 0 0 0 2.6 2.6h1.9`.
-  private static let copyLine: Path = {
-    var path = Path()
-    path.addRoundedRect(in: CGRect(x: 7.5, y: 7.5, width: 9.5, height: 9.5), cornerSize: CGSize(width: 2.6, height: 2.6))
-    path.move(to: CGPoint(x: 12.5, y: 7.5))
-    path.addLine(to: CGPoint(x: 12.5, y: 5.6))
-    arc(&path, center: CGPoint(x: 9.9, y: 5.6), radius: 2.6, from: 0, to: -90)
-    path.addLine(to: CGPoint(x: 5.6, y: 3))
-    arc(&path, center: CGPoint(x: 5.6, y: 5.6), radius: 2.6, from: 270, to: 180)
-    path.addLine(to: CGPoint(x: 3, y: 9.9))
-    arc(&path, center: CGPoint(x: 5.6, y: 9.9), radius: 2.6, from: 180, to: 90)
-    path.addLine(to: CGPoint(x: 7.5, y: 12.5))
     return path
   }()
 
@@ -317,152 +291,6 @@ nonisolated private struct ResonanceGlyphShape: Shape {
     )
     let path = filled ? glyph.fill : glyph.line
     return path?.applying(CGAffineTransform(a: unit, b: 0, c: 0, d: unit, tx: origin.x, ty: origin.y)) ?? Path()
-  }
-}
-
-/// `.seg`: the 172 × 32 track and its 84 pt thumb, in a 44 pt tap row.
-struct ResonanceSegmentedControl: View {
-  private let selection: ResonanceFeature.Mode
-  private let palette: ResonancePalette
-  private let onSelect: (ResonanceFeature.Mode) -> Void
-
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-  init(selection: ResonanceFeature.Mode, palette: ResonancePalette, onSelect: @escaping (ResonanceFeature.Mode) -> Void) {
-    self.selection = selection
-    self.palette = palette
-    self.onSelect = onSelect
-  }
-
-  var body: some View {
-    ZStack(alignment: .topLeading) {
-      ZStack(alignment: .topLeading) {
-        Capsule()
-          .fill(palette.track)
-        Capsule()
-          .fill(palette.thumb)
-          .frame(width: 84, height: 28)
-          .overlay { Capsule().strokeBorder(thumbEdge, lineWidth: 0.5) }
-          .shadow(color: thumbShadow, radius: thumbShadowRadius, y: thumbShadowY)
-          .offset(x: 2 + (selection == .cli ? 84 : 0), y: 2)
-      }
-      .frame(width: 172, height: 32)
-      .offset(y: 6)
-
-      HStack(spacing: 0) {
-        half(.desktop, "Desktop")
-        half(.cli, "CLI")
-      }
-      .padding(.leading, 2)
-    }
-    .frame(width: 172, height: 44)
-    .animation(ResonanceTunables.thumb.animation(reduceMotion: reduceMotion), value: selection)
-    // Two choices in one group, the chosen one selected: VoiceOver reads it as
-    // a segmented control would, with each half's frame its own.
-    .accessibilityElement(children: .contain)
-    .accessibilityLabel("Where OpenRho runs")
-  }
-
-  private func half(_ mode: ResonanceFeature.Mode, _ title: String) -> some View {
-    let isSelected = mode == selection
-    return Button {
-      onSelect(mode)
-    } label: {
-      Text(title)
-        .resonanceText(isSelected ? .segmentSelected : .segment)
-        .foregroundStyle(isSelected ? palette.fg : palette.fg2)
-        // The 172 pt track holds its labels up to the largest standard size.
-        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-        .frame(width: 84, height: 44)
-        .contentShape(.rect)
-    }
-    .buttonStyle(.plain)
-    .accessibilityAddTraits(isSelected ? .isSelected : [])
-  }
-
-  /// The palette names no appearance; its canvas does (black in the dark set,
-  /// the page's near-white in the light), so `--thumb-sh`'s two shadows pick
-  /// themselves.
-  private var isDark: Bool {
-    palette.canvas.resolve(in: EnvironmentValues()).linearRed < 0.5
-  }
-
-  private var thumbEdge: Color {
-    isDark ? Color.white.opacity(0.07) : Color.black.opacity(0.04)
-  }
-
-  private var thumbShadow: Color {
-    Color.black.opacity(isDark ? 0.3 : 0.1)
-  }
-
-  private var thumbShadowRadius: CGFloat {
-    isDark ? 4 : 6
-  }
-
-  private var thumbShadowY: CGFloat {
-    isDark ? 1 : 2
-  }
-}
-
-/// `.cmd`: `$ rho pair` in a well, copying on tap.
-struct ResonanceCommandButton: View {
-  private let command: String
-  private let palette: ResonancePalette
-  private let onCopy: () -> Void
-
-  @State private var copied = false
-  @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-  init(command: String, palette: ResonancePalette, onCopy: @escaping () -> Void) {
-    self.command = command
-    self.palette = palette
-    self.onCopy = onCopy
-  }
-
-  var body: some View {
-    Button {
-      onCopy()
-      withAnimation(ResonanceTunables.thumb.animation(reduceMotion: reduceMotion)) { copied = true }
-      Task {
-        try? await Task.sleep(for: .seconds(ResonanceTunables.copiedHold.value)) // motion-allow: sleep-visual-timer -- the Copied check's dwell
-        withAnimation(ResonanceTunables.thumb.animation(reduceMotion: reduceMotion)) { copied = false }
-      }
-    } label: {
-      HStack(spacing: 8) {
-        Text("$")
-          .foregroundStyle(palette.fg3)
-        Text(command)
-          .foregroundStyle(palette.fg)
-          .lineLimit(1)
-          .frame(maxWidth: .infinity, alignment: .leading)
-        ZStack {
-          ResonanceGlyphView(.copy, size: 15)
-            .foregroundStyle(palette.fg3)
-            .opacity(copied ? 0 : 1) // tap-target: ok a glyph inside the copy button's label
-            .scaleEffect(copied ? 0.5 : 1)
-          ResonanceGlyphView(.check, size: 15)
-            .foregroundStyle(palette.fg)
-            .opacity(copied ? 1 : 0) // tap-target: ok a glyph inside the copy button's label
-            .scaleEffect(copied ? 1 : 0.5)
-        }
-        .frame(width: 15, height: 15)
-      }
-      .resonanceText(.command)
-      .padding(.leading, 12)
-      .padding(.trailing, 10)
-      .frame(maxWidth: .infinity, alignment: .leading)
-      .frame(height: 36)
-      .background(palette.well, in: RoundedRectangle(cornerRadius: 10))
-      .overlay {
-        RoundedRectangle(cornerRadius: 10)
-          .strokeBorder(palette.hair, lineWidth: 0.5)
-      }
-      .frame(height: 44)
-      .contentShape(.rect)
-    }
-    .openCodePressStyle()
-    .accessibilityLabel("Copy \(command)")
-    .accessibilityValue(copied ? "Copied" : "")
   }
 }
 

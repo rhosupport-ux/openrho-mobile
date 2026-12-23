@@ -24,6 +24,8 @@ struct AppFeature {
     var pasteError: String?
     /// The first-run Resonance onboarding (`ResonanceFeature`).
     var resonance = ResonanceFeature.State()
+    /// The first start around that pairing, and the three tabs.
+    var start = StartFeature.State()
     /// The RHOBEAR account and its computers (`AppFeature+Account.swift`).
     var account = AccountFeature.State()
     /// Share Screen with Agents' socket (experimental).
@@ -365,6 +367,7 @@ struct AppFeature {
     case runActiveConnectionTestTapped
     case loadInstantDiagnosis
     case copyTextTapped(String)
+    case start(StartFeature.Action)
     case resonance(ResonanceFeature.Action)
     case account(AccountFeature.Action)
     case clientTools(ClientToolsFeature.Action)
@@ -486,9 +489,9 @@ struct AppFeature {
 
   private var builtBody: some Reducer<State, Action> {
     let home = homeChain
-    let full = watchingResonance(
+    let full = watchingStart(watchingResonance(
       CombineReducers { fullBody(home: home) }.boxed()
-    )
+    ))
     return Reduce { state, action in
       switch Self.classifyAppStreamAction(&state, action) {
       case .drop:
@@ -572,6 +575,8 @@ struct AppFeature {
     resonanceRequests
     Scope(state: \.account, action: \.account) { AccountFeature() }
     accountRequests
+    Scope(state: \.start, action: \.start) { StartFeature() }
+    startRequests
     // The pairing's drawer never opens under anything the app presents.
     Reduce { state, _ in
       guard state.home?.drawerOpenRequest != nil, state.isPresentingAnything else { return .none }
@@ -610,7 +615,7 @@ struct AppFeature {
   @inline(never)
   private func reduceAppCore(into state: inout State, action: Action) -> Effect<Action> {
     switch action {
-      case .binding, .resonance, .account, .clientTools, .delegatorClientTools, .voiceDelegatorLocated, .voiceOpenSession:
+      case .binding, .resonance, .start, .account, .clientTools, .delegatorClientTools, .voiceDelegatorLocated, .voiceOpenSession:
         return .none
 
       case let .copyTextTapped(text):

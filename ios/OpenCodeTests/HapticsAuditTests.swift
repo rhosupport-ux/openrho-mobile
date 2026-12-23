@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -707,16 +709,6 @@ extension HapticsAuditTests {
       $0.pasteboard.string = { clipboard }
       $0.accessibilityAnnouncer = AccessibilityAnnouncer { text, _ in announcements.withValue { $0.append(text) } }
     }
-  }
-
-  /// Desktop and CLI are a choice: one selection per change, none for the one already shown.
-  @Test func resonanceModeChangeIsOneSelection() async {
-    let log = LockIsolated<[String]>([])
-    let store = resonanceStore(log, clock: TestClock())
-    await store.send(.modeTapped(.cli)) { $0.mode = .cli }
-    await store.send(.modeTapped(.cli))
-    await store.send(.modeTapped(.desktop)) { $0.mode = .desktop }
-    #expect(log.value == ["selection", "selection"])
   }
 
   /// The camera finding a code is one `.confirm` as the viewfinder locks; the repeats a QR in
