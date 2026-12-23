@@ -6,17 +6,17 @@ import Testing
 
 /// What the phone sends to the key door, and which requests carry its proof.
 struct KeyDoorWireTests {
-  private static let computer = KeyDoor.encode(Curve25519.KeyAgreement.PrivateKey().publicKey.rawRepresentation)
-  private static let nonce = KeyDoor.random32()
-  private static let refused = WireFixture.Reply.json(status: 403, body: #"{"_tag":"ForbiddenError","message":"Not let in"}"#)
-  private static let notLetIn = WireFixture.Reply.json(status: 403, body: #"{"error":"phone_not_let_in"}"#)
-  private static func lock(_ computer: String = Self.computer) -> WireFixture.Reply {
+  nonisolated private static let computer = KeyDoor.encode(Curve25519.KeyAgreement.PrivateKey().publicKey.rawRepresentation)
+  nonisolated private static let nonce = KeyDoor.random32()
+  nonisolated private static let refused = WireFixture.Reply.json(status: 403, body: #"{"_tag":"ForbiddenError","message":"Not let in"}"#)
+  nonisolated private static let notLetIn = WireFixture.Reply.json(status: 403, body: #"{"error":"phone_not_let_in"}"#)
+  nonisolated private static func lock(_ computer: String = Self.computer) -> WireFixture.Reply {
     .json(status: 200, body: #"{"computerKey":"\#(computer)","door":"\#(nonce)","at":1800000000000}"#)
   }
-  private static func reveal(_ computer: String = Self.computer, proof: String? = nil) -> WireFixture.Reply {
+  nonisolated private static func reveal(_ computer: String = Self.computer, proof: String? = nil) -> WireFixture.Reply {
     .json(status: 200, body: #"{"computerKey":"\#(computer)","computerNonce":"\#(nonce)"\#(proof.map { #","proof":"\#($0)""# } ?? "")}"#)
   }
-  private static var commitment: WireFixture.Reply {
+  nonisolated private static var commitment: WireFixture.Reply {
     .json(status: 200, body: #"{"commitment":"\#(KeyDoor.commit(computer, nonce) ?? "")"}"#)
   }
 
@@ -134,14 +134,18 @@ struct KeyDoorWireTests {
     _ = try await OpenCodeClient.perform(path: "/api/skill", query: [URLQueryItem(name: "location[directory]", value: "/home/me")], server: server)
     _ = try await OpenCodeClient.perform(path: "/api/mcp", server: server)
     _ = try await OpenCodeClient.perform(path: "/api/experimental/mcp/search/connect", method: "POST", server: server)
+    _ = try await OpenCodeClient.perform(
+      path: "/api/experimental/skill/review/turn", method: "POST", body: Data(#"{"on":false}"#.utf8), server: server
+    )
+    _ = try await OpenCodeClient.perform(path: "/api/vcs/pull-request", query: [URLQueryItem(name: "state", value: "all")], server: server)
     _ = try await OpenCodeClient.perform(path: "/api/session", server: server)
+    _ = try await OpenCodeClient.perform(path: "/api/vcs/status", server: server)
     // At home the computer knows the phone by its own password.
     _ = try await OpenCodeClient.perform(path: "/api/mcp", server: fixture.server)
     let proofs = fixture.requests.filter { !$0.path.hasSuffix("/lock") }.map { $0.headers[KeyDoor.askHeader] }
-    try #require(proofs.count == 5)
-    #expect(proofs[0] != nil && proofs[1] != nil && proofs[2] != nil)
-    #expect(Set(proofs[0...2]).count == 3, "each its own")
-    #expect(proofs[3] == nil && proofs[4] == nil)
+    try #require(proofs.count == 8)
+    #expect(Set(proofs[..<5].compactMap { $0 }).count == 5, "each its own")
+    #expect(proofs[5...].allSatisfy { $0 == nil })
     #expect(steps(fixture).count { $0 == "lock" } == 1, "one lock for all of them")
   }
 
