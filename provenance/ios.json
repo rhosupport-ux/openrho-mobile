@@ -630,6 +630,7 @@
       "summary": "Tests follow OpenRho's own words and links, and hold in the App Store build, which asks before a call and has no What's New.",
       "modified_upstream_files": [
         "ios/OpenCode/Info.plist",
+        "ios/OpenCode/Server/OpenCodeClient+Connection.swift",
         "ios/OpenCode/Server/OpenCodeServer.swift",
         "ios/OpenCodeNotifications/Info.plist",
         "ios/OpenCodeShare/Info.plist",
@@ -641,6 +642,7 @@
         "ios/scripts/correct-check.py"
       ],
       "original_files": [
+        "ios/OpenCode/Server/PairedDeviceName.swift",
         "ios/scripts/app_name_check.py"
       ]
     }
