@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">ዝማኔዎች</string>
     <string name="transcript_thought">ሐሳብ</string>
     <string name="transcript_thinking">ማሰብ</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">ለ%1$s አሰበ</string>
+    <string name="transcript_seconds">%1$d ሴ</string>
+    <string name="transcript_minutes_seconds">%1$d ደ %2$d ሴ</string>
+    <string name="transcript_thought_not_shared">ይህ ሞዴል ሐሳቦቹን አላጋራም።</string>
+    <string name="transcript_thought_summary">ይህ ማጠቃለያ ነው። የሞዴሉ ሠሪ ሙሉ ሐሳቦችን አይልክም።</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d ሐሳብ</item>
         <item quantity="other">%1$d ሐሳቦች</item>

@@ -5,6 +5,7 @@ import ai.opencode.core.experiments.key
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.observe
@@ -39,7 +40,7 @@ fun SessionsSettingsView(store: SettingsStore) {
     val dictation by remember { shared(SharedKeys.dictation).flow }.collectAsState()
     val sendVoiceAsAudio by remember { shared(SharedKeys.sendVoiceAsAudio).flow }.collectAsState()
     val audioFooter = stringResource(R.string.settings_sessions_audio_footer)
-    val showThinking by remember { shared(SharedKeys.showThinking).flow }.collectAsState()
+    val thinking by remember { shared(SharedKeys.thinkingView).flow }.collectAsState()
     val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
     val defaultAgent by remember { shared(SharedKeys.defaultAgentID).flow }.collectAsState()
     val agents by remember { shared(ServerSharedKeys.knownPrimaryAgents).flow }.collectAsState()
@@ -89,11 +90,7 @@ fun SessionsSettingsView(store: SettingsStore) {
         settingsSection(key = "transcript", header = transcriptHeader) {
             VerbosityRow(verbosity) { send(HomeSettingsFeature.Action.TranscriptVerbosityChanged(it)) }
             SettingsDivider()
-            SettingsToggleRow(
-                stringResource(R.string.settings_sessions_show_thinking),
-                checked = showThinking,
-                onCheckedChange = { send(HomeSettingsFeature.Action.ShowThinkingChanged(it)) },
-            )
+            ThinkingRow(thinking) { send(HomeSettingsFeature.Action.ThinkingViewChanged(it)) }
         }
         if (ExperimentalFeature.sessionList.isActive(sessionList)) {
             settingsSection(key = "session-list", header = sessionListHeader, footer = footerText(openSessionsFooter)) {
@@ -157,6 +154,28 @@ fun SessionsSettingsView(store: SettingsStore) {
 }
 
 private const val FOLDED_SERVER_ROWS = 5
+
+@Composable
+private fun ThinkingRow(view: ThinkingView, onSelect: (ThinkingView) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        SettingsRowText(stringResource(R.string.settings_sessions_thinking), null)
+        val open = stringResource(R.string.settings_sessions_thinking_open)
+        val folded = stringResource(R.string.settings_sessions_thinking_folded)
+        val hidden = stringResource(R.string.settings_sessions_thinking_hidden)
+        SettingsSegmentedControl(
+            options = ThinkingView.entries,
+            selected = view,
+            title = {
+                when (it) {
+                    ThinkingView.Open -> open
+                    ThinkingView.Folded -> folded
+                    ThinkingView.Hidden -> hidden
+                }
+            },
+            onSelect = onSelect,
+        )
+    }
+}
 
 @Composable
 private fun VerbosityRow(verbosity: TranscriptVerbosity, onSelect: (TranscriptVerbosity) -> Unit) {

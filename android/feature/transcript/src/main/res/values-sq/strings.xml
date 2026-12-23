@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Përditësime</string>
     <string name="transcript_thought">Mendim</string>
     <string name="transcript_thinking">Duke menduar</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Mendoi për %1$s</string>
+    <string name="transcript_seconds">%1$d sek</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d sek</string>
+    <string name="transcript_thought_not_shared">Ky model nuk i ndau mendimet e tij.</string>
+    <string name="transcript_thought_summary">Kjo është një përmbledhje. Krijuesi i modelit nuk i dërgon mendimet e plota.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d mendim</item>
         <item quantity="other">%1$d mendime</item>

@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Ажурирања</string>
     <string name="transcript_thought">Мисла</string>
     <string name="transcript_thinking">Размислување</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Размислуваше %1$s</string>
+    <string name="transcript_seconds">%1$d сек</string>
+    <string name="transcript_minutes_seconds">%1$d мин %2$d сек</string>
+    <string name="transcript_thought_not_shared">Овој модел не ги сподели своите мисли.</string>
+    <string name="transcript_thought_summary">Ова е резиме. Создавачот на моделот не ги праќа целосните мисли.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d мисла</item>
         <item quantity="other">%1$d мисли</item>

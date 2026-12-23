@@ -141,6 +141,12 @@
     <string name="transcript_tool_group_updates">更新</string>
     <string name="transcript_thought">思考</string>
     <string name="transcript_thinking">思考中</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">思考了 %1$s</string>
+    <string name="transcript_seconds">%1$d 秒</string>
+    <string name="transcript_minutes_seconds">%1$d 分 %2$d 秒</string>
+    <string name="transcript_thought_not_shared">此模型未分享其思考过程。</string>
+    <string name="transcript_thought_summary">这是摘要。模型提供方不发送完整的思考过程。</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d 次思考</item>
     </plurals>

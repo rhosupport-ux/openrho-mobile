@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">বেশি</string>
     <string name="settings_sessions_verbosity_low_summary">টুল কলগুলো এক লাইনে গুটিয়ে থাকে।</string>
     <string name="settings_sessions_verbosity_medium_summary">প্রতিটি টুল কল আলাদা লাইনে দেখায়।</string>
-    <string name="settings_sessions_verbosity_high_summary">শেল কমান্ড, সম্পাদনা ও চিন্তাভাবনার বিবরণও দেখায়।</string>
-    <string name="settings_sessions_show_thinking">চিন্তা দেখান</string>
+    <string name="settings_sessions_verbosity_high_summary">শেল কমান্ড ও সম্পাদনার বিবরণও দেখায়।</string>
+    <string name="settings_sessions_thinking">চিন্তা</string>
+    <string name="settings_sessions_thinking_open">সবসময় খোলা</string>
+    <string name="settings_sessions_thinking_folded">ভাঁজ করা</string>
+    <string name="settings_sessions_thinking_hidden">লুকানো</string>
     <string name="settings_sessions_new_sessions_header">নতুন সেশন</string>
     <string name="settings_sessions_server_default">সার্ভারের ডিফল্ট</string>
     <string name="settings_sessions_default_agent">ডিফল্ট এজেন্ট</string>
@@ -90,6 +93,8 @@
         <item quantity="one">সব %1$dটি সার্ভার দেখান</item>
         <item quantity="other">সব %1$dটি সার্ভার দেখান</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">সংযোগ</string>

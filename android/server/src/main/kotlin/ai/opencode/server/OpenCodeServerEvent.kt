@@ -6,6 +6,7 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
+import java.time.Instant
 
 /** The event subscriber fell behind: the rest of this connection is incomplete. Reconnect and hydrate from REST. */
 class EventStreamOverflow : Exception("The event stream overflowed.") {
@@ -118,16 +119,22 @@ sealed interface OpenCodeLiveContentEvent {
         val accumulatedText: String? = null,
     ) : OpenCodeLiveContentEvent
     data class TextEnded(override val messageID: String, val ordinal: Int, val text: String) : OpenCodeLiveContentEvent
-    data class ReasoningStarted(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
-    /** [delta] is set only while Show Thinking is on. [accumulatedText] is as [TextDelta.accumulatedText]. */
+    /** [at] is when the server started it, set only while Thinking isn't Hidden: then its row shows at once. */
+    data class ReasoningStarted(override val messageID: String, val ordinal: Int, val at: Instant? = null) : OpenCodeLiveContentEvent
+    /** [delta] is null while Thinking is Hidden. [accumulatedText] is as [TextDelta.accumulatedText]. */
     data class ReasoningDelta(
         override val messageID: String,
         val ordinal: Int,
         val delta: String? = null,
         val accumulatedText: String? = null,
     ) : OpenCodeLiveContentEvent
-    /** [text] is set only while Show Thinking is on. */
-    data class ReasoningEnded(override val messageID: String, val ordinal: Int, val text: String? = null) : OpenCodeLiveContentEvent
+    /** [text] is null while Thinking is Hidden, and empty when the model's maker didn't share the thought. */
+    data class ReasoningEnded(
+        override val messageID: String,
+        val ordinal: Int,
+        val text: String? = null,
+        val at: Instant? = null,
+    ) : OpenCodeLiveContentEvent
     data class ToolInputStarted(override val messageID: String, val toolID: String, val name: String) : OpenCodeLiveContentEvent
     data class ToolInputDelta(override val messageID: String, val toolID: String, val delta: String) : OpenCodeLiveContentEvent
     data class ToolInputEnded(override val messageID: String, val toolID: String, val text: String) : OpenCodeLiveContentEvent
@@ -174,7 +181,8 @@ sealed interface OpenCodeLiveContentEvent {
             is ToolFailed -> "$messageID-tool-$toolID"
             is ReasoningDelta -> if (delta != null) "$messageID-reasoning-$ordinal" else null
             is ReasoningEnded -> if (text != null) "$messageID-reasoning-$ordinal" else null
-            is StepStarted, is StepStreamed, is StepEnded, is ReasoningStarted -> null
+            is ReasoningStarted -> if (at != null) "$messageID-reasoning-$ordinal" else null
+            is StepStarted, is StepStreamed, is StepEnded -> null
         }
 
     val projectsRows: Boolean get() = transcriptItemID != null

@@ -74,8 +74,11 @@
     <string name="settings_sessions_verbosity_high">สูง</string>
     <string name="settings_sessions_verbosity_low_summary">ยุบการเรียกใช้เครื่องมือรวมเป็นบรรทัดเดียว</string>
     <string name="settings_sessions_verbosity_medium_summary">แสดงการเรียกใช้เครื่องมือแต่ละครั้งแยกบรรทัด</string>
-    <string name="settings_sessions_verbosity_high_summary">แสดงรายละเอียดของคำสั่งเชลล์ การแก้ไข และความคิดด้วย</string>
-    <string name="settings_sessions_show_thinking">แสดงการคิด</string>
+    <string name="settings_sessions_verbosity_high_summary">แสดงรายละเอียดของคำสั่งเชลล์และการแก้ไขด้วย</string>
+    <string name="settings_sessions_thinking">การคิด</string>
+    <string name="settings_sessions_thinking_open">เปิดเสมอ</string>
+    <string name="settings_sessions_thinking_folded">พับไว้</string>
+    <string name="settings_sessions_thinking_hidden">ซ่อน</string>
     <string name="settings_sessions_new_sessions_header">เซสชันใหม่</string>
     <string name="settings_sessions_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>
     <string name="settings_sessions_default_agent">เอเจนต์เริ่มต้น</string>
@@ -88,6 +91,8 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">แสดงเซิร์ฟเวอร์ทั้ง %1$d เครื่อง</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">การเชื่อมต่อ</string>

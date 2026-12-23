@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Ενημερώσεις</string>
     <string name="transcript_thought">Σκέψη</string>
     <string name="transcript_thinking">Σκέψη</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Σκέφτηκε για %1$s</string>
+    <string name="transcript_seconds">%1$d δ</string>
+    <string name="transcript_minutes_seconds">%1$d λ %2$d δ</string>
+    <string name="transcript_thought_not_shared">Αυτό το μοντέλο δεν κοινοποίησε τις σκέψεις του.</string>
+    <string name="transcript_thought_summary">Αυτή είναι μια σύνοψη. Ο κατασκευαστής του μοντέλου δεν στέλνει τις πλήρεις σκέψεις.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d σκέψη</item>
         <item quantity="other">%1$d σκέψεις</item>

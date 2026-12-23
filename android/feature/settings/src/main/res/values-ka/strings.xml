@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">მაღალი</string>
     <string name="settings_sessions_verbosity_low_summary">ხელსაწყოს გამოძახებები ერთ სტრიქონში იკეცება.</string>
     <string name="settings_sessions_verbosity_medium_summary">ხელსაწყოს თითოეულ გამოძახებას თავისი სტრიქონი აქვს.</string>
-    <string name="settings_sessions_verbosity_high_summary">გარსის ბრძანებების, რედაქტირებისა და აზრების დეტალებიც ჩანს.</string>
-    <string name="settings_sessions_show_thinking">ფიქრის ჩვენება</string>
+    <string name="settings_sessions_verbosity_high_summary">გარსის ბრძანებებისა და რედაქტირების დეტალებიც ჩანს.</string>
+    <string name="settings_sessions_thinking">ფიქრი</string>
+    <string name="settings_sessions_thinking_open">ყოველთვის ღია</string>
+    <string name="settings_sessions_thinking_folded">დაკეცილი</string>
+    <string name="settings_sessions_thinking_hidden">დამალული</string>
     <string name="settings_sessions_new_sessions_header">ახალი სესიები</string>
     <string name="settings_sessions_server_default">სერვერის ნაგულისხმევი</string>
     <string name="settings_sessions_default_agent">ნაგულისხმევი აგენტი</string>
@@ -90,6 +93,8 @@
         <item quantity="one">ყველა %1$d სერვერის ჩვენება</item>
         <item quantity="other">ყველა %1$d სერვერის ჩვენება</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">კავშირები</string>

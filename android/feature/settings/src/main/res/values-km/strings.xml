@@ -74,8 +74,11 @@
     <string name="settings_sessions_verbosity_high">ខ្ពស់</string>
     <string name="settings_sessions_verbosity_low_summary">ការប្រើឧបករណ៍ត្រូវបានបង្រួមចូលក្នុងមួយបន្ទាត់។</string>
     <string name="settings_sessions_verbosity_medium_summary">ការប្រើឧបករណ៍នីមួយៗមានបន្ទាត់ផ្ទាល់ខ្លួន។</string>
-    <string name="settings_sessions_verbosity_high_summary">ពាក្យបញ្ជាសែល, ការកែសម្រួល និងគំនិត ក៏បង្ហាញព័ត៌មានលម្អិតដែរ។</string>
-    <string name="settings_sessions_show_thinking">បង្ហាញការគិត</string>
+    <string name="settings_sessions_verbosity_high_summary">ពាក្យបញ្ជាសែល និងការកែសម្រួល ក៏បង្ហាញព័ត៌មានលម្អិតដែរ។</string>
+    <string name="settings_sessions_thinking">ការគិត</string>
+    <string name="settings_sessions_thinking_open">បើកជានិច្ច</string>
+    <string name="settings_sessions_thinking_folded">បត់</string>
+    <string name="settings_sessions_thinking_hidden">លាក់</string>
     <string name="settings_sessions_new_sessions_header">សម័យថ្មី។</string>
     <string name="settings_sessions_server_default">លំនាំដើមរបស់ម៉ាស៊ីនមេ</string>
     <string name="settings_sessions_default_agent">ភ្នាក់ងារលំនាំដើម</string>
@@ -88,6 +91,8 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">បង្ហាញម៉ាស៊ីនមេទាំង %1$d</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">ការតភ្ជាប់</string>

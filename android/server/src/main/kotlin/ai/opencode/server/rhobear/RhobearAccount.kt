@@ -2,6 +2,7 @@ package ai.opencode.server.rhobear
 
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
 import kotlinx.coroutines.CoroutineDispatcher
@@ -13,6 +14,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
 import kotlinx.serialization.json.put
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -122,6 +124,30 @@ class RhobearAccountClient(
         server.headers.forEach { request.header(it.name, it.value) }
         val answer = call(request.get().build())
         return decode { json.decodeFromJsonElement(OneMachine.serializer(), answer).machine }
+    }
+
+    /**
+     * The account's Thinking choice (`/v1/account/settings`, key `thinking`), after sending it [unsent] when given. Null
+     * when none was ever chosen. The settings are versioned: a change from another device meanwhile is read again once.
+     */
+    suspend fun syncThinking(account: RhobearAccount, unsent: ThinkingView?): ThinkingView? {
+        val address = url("v1/account/settings")
+        fun JsonObject.version() = runCatching { getValue("version").jsonPrimitive.long }.getOrElse { throw malformed() }
+        fun JsonObject.thinking() = ThinkingView.of((this["settings"] as? JsonObject)?.string("thinking"))
+        repeat(2) { attempt ->
+            val current = call(signed(account, address).get().build())
+            if (unsent == null || current.thinking() == unsent) return current.thinking()
+            val body = buildJsonObject {
+                put("version", current.version())
+                put("settings", buildJsonObject { put("thinking", unsent.id) })
+            }
+            try {
+                return call(signed(account, address).patch(body.toString().toRequestBody(JSON_TYPE)).build()).thinking()
+            } catch (error: RhobearAccountError) {
+                if (error.status != 409 || attempt == 1) throw error
+            }
+        }
+        throw malformed()
     }
 
     /**

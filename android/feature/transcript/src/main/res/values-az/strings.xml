@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Yeniləmələr</string>
     <string name="transcript_thought">Düşüncə</string>
     <string name="transcript_thinking">Düşünür</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s düşündü</string>
+    <string name="transcript_seconds">%1$d san</string>
+    <string name="transcript_minutes_seconds">%1$d dəq %2$d san</string>
+    <string name="transcript_thought_not_shared">Bu model düşüncələrini paylaşmadı.</string>
+    <string name="transcript_thought_summary">Bu, xülasədir. Modelin istehsalçısı tam düşüncələri göndərmir.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d düşüncə</item>
         <item quantity="other">%1$d düşüncə</item>

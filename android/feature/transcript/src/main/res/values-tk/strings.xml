@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Täzelenmeler</string>
     <string name="transcript_thought">Pikir</string>
     <string name="transcript_thinking">Pikir ýöretme</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s pikirlendi</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Bu model öz pikirlerini paýlaşmady.</string>
+    <string name="transcript_thought_summary">Bu gysgaça mazmun. Modeli ýasaýjy doly pikirleri ibermeýär.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d pikir</item>
         <item quantity="other">%1$d pikir</item>

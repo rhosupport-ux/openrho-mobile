@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">उच्च</string>
     <string name="settings_sessions_verbosity_low_summary">टूल कॉल एक पंक्ति में सिमट जाते हैं।</string>
     <string name="settings_sessions_verbosity_medium_summary">हर टूल कॉल को अपनी अलग पंक्ति मिलती है।</string>
-    <string name="settings_sessions_verbosity_high_summary">शेल कमांड, संपादन और विचारों का विवरण भी दिखता है।</string>
-    <string name="settings_sessions_show_thinking">विचार दिखाएँ</string>
+    <string name="settings_sessions_verbosity_high_summary">शेल कमांड और संपादन का विवरण भी दिखता है।</string>
+    <string name="settings_sessions_thinking">सोच</string>
+    <string name="settings_sessions_thinking_open">हमेशा खुला</string>
+    <string name="settings_sessions_thinking_folded">मोड़ा हुआ</string>
+    <string name="settings_sessions_thinking_hidden">छिपा हुआ</string>
     <string name="settings_sessions_new_sessions_header">नए सेशन</string>
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>
     <string name="settings_sessions_default_agent">डिफ़ॉल्ट एजेंट</string>
@@ -90,6 +93,8 @@
         <item quantity="one">सभी %1$d सर्वर दिखाएँ</item>
         <item quantity="other">सभी %1$d सर्वर दिखाएँ</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">कनेक्शन</string>

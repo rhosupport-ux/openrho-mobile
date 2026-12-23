@@ -275,8 +275,14 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
                 "reasoning" -> {
                     val partID = "${message.id}-reasoning-$reasoningOrdinal"
                     reasoningOrdinal += 1
-                    val text = part.text?.trimmedWhitespace()?.nonEmpty ?: return@mapNotNull null
-                    OpenCodeTranscriptItem.Reasoning(partID, text)
+                    val text = part.text?.trimmedWhitespace() ?: return@mapNotNull null
+                    val completedAt = part.time?.completed?.let(::instantFromMillis)
+                    // One without words that never ended says nothing yet.
+                    if (text.isEmpty() && completedAt == null) return@mapNotNull null
+                    OpenCodeTranscriptItem.Reasoning(
+                        partID, text, startedAt = part.time?.created?.let(::instantFromMillis), completedAt = completedAt,
+                        model = message.model?.ref,
+                    )
                 }
                 "tool" -> {
                     val partID = "${message.id}-tool-${part.id ?: "unknown"}"

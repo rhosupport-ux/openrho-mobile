@@ -147,6 +147,12 @@
     <string name="transcript_tool_group_updates">Aktualizace</string>
     <string name="transcript_thought">Myšlenka</string>
     <string name="transcript_thinking">Myšlení</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Přemýšlení: %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Tento model své myšlenky nesdílel.</string>
+    <string name="transcript_thought_summary">Toto je shrnutí. Tvůrce modelu neposílá úplné myšlenky.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d myšlenka</item>
         <item quantity="few">%1$d myšlenky</item>

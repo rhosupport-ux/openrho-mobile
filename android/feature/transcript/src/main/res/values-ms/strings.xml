@@ -141,6 +141,12 @@
     <string name="transcript_tool_group_updates">Kemas kini</string>
     <string name="transcript_thought">Pemikiran</string>
     <string name="transcript_thinking">Berfikir</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Berfikir selama %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Model ini tidak berkongsi pemikirannya.</string>
+    <string name="transcript_thought_summary">Ini ringkasan. Pembuat model tidak menghantar pemikiran penuh.</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d pemikiran</item>
     </plurals>

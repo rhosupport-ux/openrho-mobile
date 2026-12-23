@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.server.EventStreamFocusClient
 import ai.opencode.feature.session.*
 import ai.opencode.core.dependencies.Clock
@@ -27,6 +28,7 @@ import ai.opencode.feature.voice.VoiceSessionBoardClient
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerLinkClient
+import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.TranscriptCachePersistence
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.SessionActivity
@@ -68,6 +70,8 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
             load.state,
             Effect.merge(
                 load.effect,
+                if (shared(ServerSharedKeys.rhobearAccount).value == null) Effect.none()
+                else Effect.send(Action.Settings(HomeSettingsFeature.Action.ThinkingSyncRequested)),
                 Effect.run<Action> { send -> voiceLiveActivity.commands().collect { send(Action.VoiceCallCommandReceived(it)) } }
                     .cancellable(HomeFeature.CancelID.VoiceCallCommands, cancelInFlight = true),
                 Effect.run<Action> { send -> dictationLiveActivity.commands().collect { send(Action.DictationCommandReceived(it)) } }

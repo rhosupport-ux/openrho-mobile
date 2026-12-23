@@ -1,8 +1,12 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.HouseMotion
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.feature.transcript.list.LocalTranscriptTimelinePaused
+import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.withFrameMillis
@@ -99,6 +103,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import java.time.Duration
+import java.time.Instant
+import kotlinx.coroutines.delay
 
 private val Kind = TranscriptDisclosureState.Kind.Tools
 
@@ -249,7 +256,7 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
     val style = TranscriptFonts.metaFont().copy(fontFeatureSettings = "tnum")
     val failedCount = stringResource(R.string.transcript_tool_group_failed_count, header.failed)
     if (thinking) {
-        Text(header.title, modifier, style = thinkingTextStyle(style, header.isRunning))
+        ThinkingLabel(header.title, header.thinkingSince, style, modifier)
     } else if (isAccessibilityTextSize()) {
         val text = buildAnnotatedString {
             withStyle(SpanStyle(color = colors.secondaryText)) { append(header.title) }
@@ -319,14 +326,15 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     val thought = rows.singleOrNull()?.takeIf { it.kind is InlineToolRow.Kind.Thought }
     // A lone thought's header is its row, and its group opens with it so it is still open once tools join it.
     val isExpanded = if (thought != null) {
-        disclosure.isOpen(Kind, thought.id, thought.startsOpen(disclosure.verbosity))
+        disclosure.isOpen(Kind, thought.choiceID(disclosure.thinking), thought.startsOpen(disclosure.verbosity, disclosure.thinking))
     } else {
         disclosure.isOpen(TranscriptDisclosureState.Kind.ToolGroups, key, groupStartsOpen)
     }
     val toggle: () -> Unit = {
         if (thought != null) {
-            disclosure.setOpen(TranscriptDisclosureState.Kind.ToolGroups, key, !isExpanded)
-            disclosure.toggle(Kind, thought.id, entry.id, crossFades = true, startsOpen = thought.startsOpen(disclosure.verbosity))
+            val choice = thought.choiceID(disclosure.thinking)
+            if (choice == thought.id) disclosure.setOpen(TranscriptDisclosureState.Kind.ToolGroups, key, !isExpanded)
+            disclosure.toggle(Kind, choice, entry.id, crossFades = true, startsOpen = thought.startsOpen(disclosure.verbosity, disclosure.thinking))
         } else {
             disclosure.toggle(TranscriptDisclosureState.Kind.ToolGroups, key, entry.id, crossFades = true, startsOpen = groupStartsOpen)
         }
@@ -375,7 +383,8 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
         val videos = entry.toolVideoReferences
         if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
         val kind = thought?.kind as? InlineToolRow.Kind.Thought
-        val hasBody = kind == null || InlineToolRow.thoughtBody(kind.text, kind.inProgress).isNotEmpty()
+        // A finished thought without words opens to say so.
+        val hasBody = kind == null || !kind.inProgress || InlineToolRow.thoughtBody(kind.text, true).isNotEmpty()
         DisclosedBand(isExpanded && hasBody) {
             Column {
                 for (row in rows) InlineToolRowView(entry, row, subagents, isAlone = thought != null)
@@ -400,10 +409,79 @@ private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subage
 @Composable
 private fun ThoughtBody(id: String, thought: InlineToolRow.Kind.Thought, modifier: Modifier = Modifier) {
     val body = InlineToolRow.thoughtBody(thought.text, thought.inProgress)
-    if (body.isEmpty()) return
+    val colors = OpenCodeTheme.colors
+    if (body.isEmpty()) {
+        if (thought.inProgress) return
+        Text(stringResource(R.string.transcript_thought_not_shared), modifier.fillMaxWidth(), style = OpenCodeTextStyles.subheadline, color = colors.secondaryText)
+        return
+    }
     val blocks = rememberMarkdownBlocks(id, body, isStreaming = thought.inProgress)
-    CompositionLocalProvider(LocalContentColor provides OpenCodeTheme.colors.secondaryText, LocalMarkdownSecondary provides true) {
-        MarkdownBlocksView(blocks, modifier.fillMaxWidth(), revealItem = null)
+    val scroll = rememberScrollState()
+    // While it runs its newest words stay in view, until the reader scrolls back.
+    var follows by remember(id) { mutableStateOf(true) }
+    LaunchedEffect(scroll.isScrollInProgress) { if (scroll.isScrollInProgress) follows = !scroll.canScrollForward }
+    LaunchedEffect(scroll.maxValue, thought.inProgress) { if (thought.inProgress && follows) scroll.scrollTo(scroll.maxValue) }
+    val send = LocalTranscriptRowContext.current.send
+    Column(modifier.fillMaxWidth()) {
+        if (thought.isSummary) {
+            Text(
+                stringResource(R.string.transcript_thought_summary),
+                Modifier.padding(bottom = TranscriptMetrics.clustered),
+                style = OpenCodeTextStyles.caption1,
+                color = colors.tertiaryText,
+            )
+        }
+        Box(Modifier.heightIn(max = THOUGHT_MAX_HEIGHT).verticalScroll(scroll)) {
+            CompositionLocalProvider(LocalContentColor provides colors.secondaryText, LocalMarkdownSecondary provides true) {
+                MarkdownBlocksView(blocks, Modifier.fillMaxWidth(), revealItem = null)
+            }
+        }
+        if (!thought.inProgress) {
+            Text(
+                stringResource(CoreR.string.common_copy),
+                Modifier
+                    .align(Alignment.End)
+                    .rowClickable(role = Role.Button) { send(TranscriptAction.CopyTextTapped(body)) }
+                    .heightIn(min = TranscriptMetrics.minimumHitSide)
+                    .wrapContentHeight()
+                    .padding(horizontal = TranscriptMetrics.compact),
+                style = OpenCodeTextStyles.subheadline,
+                color = colors.secondaryText,
+            )
+        }
+    }
+}
+
+/** An open thought scrolls in its own frame past this, so a long one never pushes the answer off the screen. */
+private val THOUGHT_MAX_HEIGHT = 320.dp
+
+/** How long the thought that started at [since] has run, counted once a second while the list is live. */
+@Composable
+private fun thinkingTime(since: Instant): String {
+    val paused = LocalTranscriptTimelinePaused.current
+    var now by remember { mutableStateOf(Instant.now()) }
+    LaunchedEffect(paused) {
+        while (!paused) {
+            now = Instant.now()
+            delay(1_000)
+        }
+    }
+    return InlineToolRow.thoughtTime(Duration.between(since, now).seconds.coerceAtLeast(0))
+}
+
+/** “Thinking”, crossed by the band, with its seconds beside it. */
+@Composable
+private fun ThinkingLabel(title: String, since: Instant?, style: TextStyle, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, style = thinkingTextStyle(style, true))
+        if (since != null) {
+            Text(
+                thinkingTime(since),
+                Modifier.clearAndSetSemantics {},
+                style = style.copy(fontWeight = FontWeight.Normal, fontFeatureSettings = "tnum"),
+                color = OpenCodeTheme.colors.tertiaryText,
+            )
+        }
     }
 }
 
@@ -416,9 +494,10 @@ private fun InlineRowDisclosure(
     isAlone: Boolean = false,
 ) {
     val disclosure = LocalTranscriptRowContext.current.disclosure
-    val startsOpen = row.startsOpen(disclosure.verbosity)
-    val expanded = disclosure.isOpen(Kind, row.id, startsOpen)
-    val toggle = { disclosure.toggle(Kind, row.id, entry.id, crossFades = true, startsOpen = startsOpen) }
+    val startsOpen = row.startsOpen(disclosure.verbosity, disclosure.thinking)
+    val choice = row.choiceID(disclosure.thinking)
+    val expanded = disclosure.isOpen(Kind, choice, startsOpen)
+    val toggle = { disclosure.toggle(Kind, choice, entry.id, crossFades = true, startsOpen = startsOpen) }
     val failedLabel = stringResource(R.string.transcript_tool_failed)
     val runningLabel = stringResource(R.string.transcript_tool_running)
     val expandedLabel = stringResource(R.string.transcript_expanded)
@@ -459,7 +538,8 @@ private fun InlineRowDisclosure(
                 ThoughtBody(
                     row.id,
                     thought,
-                    Modifier
+                    // Alone, the band around it is its frame.
+                    if (isAlone) Modifier.padding(vertical = TranscriptMetrics.compact) else Modifier
                         .padding(top = TranscriptMetrics.compact, end = TranscriptMetrics.compact, bottom = TranscriptMetrics.clustered)
                         .clip(shape)
                         .background(OpenCodeTheme.colors.canvas)
@@ -524,8 +604,9 @@ private fun toolGlyph(row: InlineToolRow): String {
 private fun RowScope.InlineRowText(row: InlineToolRow, style: TextStyle, onDetailFits: (Boolean) -> Unit) {
     val colors = OpenCodeTheme.colors
     run {
-        if (row.kind is InlineToolRow.Kind.Thought && row.isRunning) {
-            Text(row.name, Modifier.alignByBaseline(), style = thinkingTextStyle(style.copy(fontWeight = FontWeight.Medium), true))
+        val thought = row.kind as? InlineToolRow.Kind.Thought
+        if (thought?.inProgress == true) {
+            ThinkingLabel(row.name, thought.startedAt, style.copy(fontWeight = FontWeight.Medium), Modifier.alignByBaseline())
         } else {
             Text(
                 row.name,

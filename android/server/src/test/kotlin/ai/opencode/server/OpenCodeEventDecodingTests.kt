@@ -3,10 +3,12 @@ package ai.opencode.server
 import ai.opencode.core.dependencies.withDependencies
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningDelta
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningEnded
+import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningStarted
 import ai.opencode.server.OpenCodeLiveContentEvent.TextDelta
 import ai.opencode.server.OpenCodeLiveContentEvent.TextEnded
 import ai.opencode.server.OpenCodeLiveContentEvent.ToolInputDelta
@@ -260,26 +262,33 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
-    fun reasoningFramesDecodeWithoutTheirText() {
+    fun hiddenThinkingLeavesAThoughtsWordsAndTimesOut() {
         val thinking = "hmm ".repeat(10_000)
         val cases = listOf(
+            Triple("session.reasoning.started", "text", ReasoningStarted("m", 2)),
             Triple("session.reasoning.delta", "delta", ReasoningDelta("m", 2)),
             Triple("session.reasoning.ended", "text", ReasoningEnded("m", 2)),
         )
         for ((type, key, event) in cases) {
-            val frame = "{\"type\":\"$type\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
-            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
+            val frame = "{\"type\":\"$type\",\"created\":5000,\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
+            withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
+                shared(SharedKeys.thinkingView).set(ThinkingView.Hidden)
+                assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
+            }
         }
     }
 
     @Test
-    fun reasoningFramesCarryTheirTextWhileThinkingIsShown() {
+    fun reasoningFramesCarryTheirTextAndTimes() {
         val delta = "{\"type\":\"session.reasoning.delta\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"delta\":\"hm\"}}"
-        val end = "{\"type\":\"session.reasoning.ended\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
+        val start = "{\"type\":\"session.reasoning.started\",\"created\":5000,\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2}}"
+        val end = "{\"type\":\"session.reasoning.ended\",\"created\":48000,\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
         withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
-            shared(SharedKeys.showThinking).set(true)
+            val started = ReasoningStarted("m", 2, Instant.ofEpochSecond(5))
             val streamed = ReasoningDelta("m", 2, "hm")
-            val ended = ReasoningEnded("m", 2, "hmm")
+            val ended = ReasoningEnded("m", 2, "hmm", Instant.ofEpochSecond(48))
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(started)), decodeStreamFrame(start))
+            assertEquals("m-reasoning-2", started.transcriptItemID)
             assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(streamed)), decodeStreamFrame(delta))
             assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(ended)), decodeStreamFrame(end))
             assertEquals("m-reasoning-2", streamed.transcriptItemID)

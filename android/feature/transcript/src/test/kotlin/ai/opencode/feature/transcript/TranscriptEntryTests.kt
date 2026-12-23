@@ -8,6 +8,7 @@ import ai.opencode.server.model.OpenCodeQueuedInput
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import java.time.Instant
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -61,6 +62,17 @@ class TranscriptEntryTests {
         assertEquals(listOf("group-m-reasoning-0", "answer"), entries.map { it.id })
         assertEquals(listOf("m-reasoning-0", "read", "m-reasoning-1"), entries[0].itemIDs)
         assertEquals(0, TranscriptEntry.entryStart(2, items))
+    }
+
+    @Test
+    fun aWordlessThoughtShowsFromOneSecondUp() {
+        fun thought(id: String, text: String, millis: Long) = OpenCodeTranscriptItem.Reasoning(
+            id, text, startedAt = Instant.EPOCH, completedAt = Instant.EPOCH.plusMillis(millis),
+        )
+        val answer = OpenCodeTranscriptItem.AssistantMarkdown("answer", "Done.")
+        assertEquals(listOf("answer"), TranscriptEntry.build(listOf(thought("a", "", 900), answer), isRunning = true).map { it.id })
+        assertEquals(listOf("group-a", "answer"), TranscriptEntry.build(listOf(thought("a", "", 1000), answer), isRunning = true).map { it.id })
+        assertEquals(listOf("group-a", "answer"), TranscriptEntry.build(listOf(thought("a", "Hm.", 200), answer), isRunning = true).map { it.id })
     }
 
     @Test

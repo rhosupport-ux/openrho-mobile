@@ -78,6 +78,8 @@ data class OpenCodeModel(
     val variants: List<String> = emptyList(),
     /** The variant a request without one behaves as, when the server knows: what shows until the person picks a level. */
     val defaultVariant: String? = null,
+    /** `thoughts: "summary"`: its maker sends a summary, not the thoughts themselves. */
+    val summarizesThoughts: Boolean = false,
     /** `canonical`: the provider this one stands for, for its icon. */
     val canonicalProviderID: String? = null,
     val providerName: String? = null,

@@ -145,6 +145,12 @@
     <string name="transcript_tool_group_updates">Actualitzacions</string>
     <string name="transcript_thought">Pensament</string>
     <string name="transcript_thinking">Pensant</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Ha pensat %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Aquest model no ha compartit els seus pensaments.</string>
+    <string name="transcript_thought_summary">Això és un resum. El creador del model no envia els pensaments complets.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d pensament</item>
         <item quantity="many">%1$d de pensaments</item>

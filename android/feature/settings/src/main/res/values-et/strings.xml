@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">Kõrge</string>
     <string name="settings_sessions_verbosity_low_summary">Tööriistakutsed koonduvad ühele reale.</string>
     <string name="settings_sessions_verbosity_medium_summary">Iga tööriistakutse saab oma rea.</string>
-    <string name="settings_sessions_verbosity_high_summary">Näidatakse ka shellikäskude, muudatuste ja mõtete üksikasju.</string>
-    <string name="settings_sessions_show_thinking">Näita mõtlemist</string>
+    <string name="settings_sessions_verbosity_high_summary">Näidatakse ka shellikäskude ja muudatuste üksikasju.</string>
+    <string name="settings_sessions_thinking">Mõtlemine</string>
+    <string name="settings_sessions_thinking_open">Alati avatud</string>
+    <string name="settings_sessions_thinking_folded">Kokku volditud</string>
+    <string name="settings_sessions_thinking_hidden">Peidetud</string>
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>
     <string name="settings_sessions_default_agent">Vaikeagent</string>
@@ -90,6 +93,8 @@
         <item quantity="one">Näita %1$d serverit</item>
         <item quantity="other">Näita kõiki %1$d serverit</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Ühendused</string>

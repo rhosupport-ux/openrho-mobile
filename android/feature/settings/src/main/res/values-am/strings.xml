@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">ከፍተኛ</string>
     <string name="settings_sessions_verbosity_low_summary">የመሳሪያ ጥሪዎች በአንድ መስመር ይጠቃለላሉ።</string>
     <string name="settings_sessions_verbosity_medium_summary">እያንዳንዱ የመሳሪያ ጥሪ የራሱ መስመር ይኖረዋል።</string>
-    <string name="settings_sessions_verbosity_high_summary">የሼል ትዕዛዞች፣ አርትዖቶች እና ሐሳቦች ዝርዝሮቻቸውንም ያሳያሉ።</string>
-    <string name="settings_sessions_show_thinking">ማሰብን አሳይ</string>
+    <string name="settings_sessions_verbosity_high_summary">የሼል ትዕዛዞች እና አርትዖቶች ዝርዝሮቻቸውንም ያሳያሉ።</string>
+    <string name="settings_sessions_thinking">ማሰብ</string>
+    <string name="settings_sessions_thinking_open">ሁልጊዜ ክፍት</string>
+    <string name="settings_sessions_thinking_folded">የታጠፈ</string>
+    <string name="settings_sessions_thinking_hidden">የተደበቀ</string>
     <string name="settings_sessions_new_sessions_header">አዲስ ክፍለ ጊዜዎች</string>
     <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>
     <string name="settings_sessions_default_agent">ነባሪ ወኪል</string>
@@ -90,6 +93,8 @@
         <item quantity="one">ሁሉንም %1$d አገልጋይ አሳይ</item>
         <item quantity="other">ሁሉንም %1$d አገልጋዮች አሳይ</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">ግንኙነቶች</string>

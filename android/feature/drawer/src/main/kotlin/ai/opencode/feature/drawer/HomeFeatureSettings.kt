@@ -133,7 +133,7 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
         is SettingsFeature.Action.Settings ->
             when {
                 presented.action.switchesOffSessionLiveActivity -> stopSessionActivity(state)
-                presented.action is HomeSettingsFeature.Action.ShowThinkingChanged -> Reduced(state, rereadTranscripts(state))
+                presented.action is HomeSettingsFeature.Action.ThinkingViewChanged -> Reduced(state, rereadTranscripts(state))
                 presented.action is HomeSettingsFeature.Action.SessionListGroupingChanged -> Reduced(state.copy(drawerProject = null, drawerProjectServer = null))
                 else -> Reduced(state)
             }

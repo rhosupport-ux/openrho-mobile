@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">Mikill</string>
     <string name="settings_sessions_verbosity_low_summary">Verkfæraköll dragast saman í eina línu.</string>
     <string name="settings_sessions_verbosity_medium_summary">Hvert verkfærakall fær sína eigin línu.</string>
-    <string name="settings_sessions_verbosity_high_summary">Skeljarskipanir, breytingar og hugleiðingar sýna einnig nánari upplýsingar.</string>
-    <string name="settings_sessions_show_thinking">Sýna hugsun</string>
+    <string name="settings_sessions_verbosity_high_summary">Skeljarskipanir og breytingar sýna einnig nánari upplýsingar.</string>
+    <string name="settings_sessions_thinking">Hugsun</string>
+    <string name="settings_sessions_thinking_open">Alltaf opin</string>
+    <string name="settings_sessions_thinking_folded">Samanbrotin</string>
+    <string name="settings_sessions_thinking_hidden">Falin</string>
     <string name="settings_sessions_new_sessions_header">Nýjar setur</string>
     <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>
     <string name="settings_sessions_default_agent">Sjálfgefinn fulltrúi</string>
@@ -90,6 +93,8 @@
         <item quantity="one">Sýna %1$d netþjón</item>
         <item quantity="other">Sýna alla %1$d netþjónana</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Tengingar</string>

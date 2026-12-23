@@ -145,6 +145,12 @@
     <string name="transcript_tool_group_updates">Ажурирања</string>
     <string name="transcript_thought">Мисао</string>
     <string name="transcript_thinking">Размишљање</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Размишљање: %1$s</string>
+    <string name="transcript_seconds">%1$d с</string>
+    <string name="transcript_minutes_seconds">%1$d мин %2$d с</string>
+    <string name="transcript_thought_not_shared">Овај модел није поделио своје мисли.</string>
+    <string name="transcript_thought_summary">Ово је сажетак. Произвођач модела не шаље потпуне мисли.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d мисао</item>
         <item quantity="few">%1$d мисли</item>

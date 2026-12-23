@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">განახლებები</string>
     <string name="transcript_thought">აზრი</string>
     <string name="transcript_thinking">ფიქრი</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">ფიქრობდა %1$s</string>
+    <string name="transcript_seconds">%1$d წმ</string>
+    <string name="transcript_minutes_seconds">%1$d წთ %2$d წმ</string>
+    <string name="transcript_thought_not_shared">ამ მოდელმა თავისი აზრები არ გაგვიზიარა.</string>
+    <string name="transcript_thought_summary">ეს შეჯამებაა. მოდელის შემქმნელი სრულ აზრებს არ აგზავნის.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d აზრი</item>
         <item quantity="other">%1$d აზრი</item>

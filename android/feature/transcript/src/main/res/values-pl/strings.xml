@@ -147,6 +147,12 @@
     <string name="transcript_tool_group_updates">Aktualizacje</string>
     <string name="transcript_thought">Myśl</string>
     <string name="transcript_thinking">Myślenie</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Czas myślenia: %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Ten model nie udostępnił swoich myśli.</string>
+    <string name="transcript_thought_summary">To jest podsumowanie. Twórca modelu nie wysyła pełnych myśli.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d myśl</item>
         <item quantity="few">%1$d myśli</item>

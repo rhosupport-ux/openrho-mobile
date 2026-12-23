@@ -2,6 +2,7 @@ package ai.opencode.server.live
 
 import ai.opencode.server.model.OpenCodeFormField
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.ConnectionRoute
@@ -240,6 +241,7 @@ internal data class ModelInfoPayload(
     val limit: Limit? = null,
     val variants: List<Variant>? = null,
     val defaultVariant: String? = null,
+    val thoughts: String? = null,
 ) {
     @Serializable data class Capabilities(val input: List<String>? = null)
     @Serializable data class Limit(val context: Int? = null)
@@ -281,6 +283,7 @@ internal data class ModelInfoPayload(
             catalogID = id?.takeIf { it != modelID },
             variants = (variants ?: emptyList()).map { it.id }.filter { it != "default" },
             defaultVariant = defaultVariant?.takeIf { default -> variants.orEmpty().any { it.id == default } && default != "default" },
+            summarizesThoughts = thoughts == "summary",
             canonicalProviderID = canonical,
             providerName = providerNames[providerID],
         )
@@ -605,7 +608,9 @@ internal data class ContentPartPayload(
                 )
                 "reasoning" -> ContentPartPayload(
                     type,
-                    text = if (shared(SharedKeys.showThinking).value) c.opt("text") { it.str() } else null,
+                    // Null hides it; "" is a thought its maker didn't share.
+                    text = if (shared(SharedKeys.thinkingView).value == ThinkingView.Hidden) null else c.opt("text") { it.str() } ?: "",
+                    time = c.opt("time") { WireJson.decodeFromJsonElement(PartTime.serializer(), it) },
                 )
                 else -> ContentPartPayload(type)
             }

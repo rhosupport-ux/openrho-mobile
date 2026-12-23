@@ -259,8 +259,10 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
         Reduced(if (action.isShown) state.showingSettings() else state.copy(settings = null))
 
     is Action.Settings -> {
+        val thinking = shared(SharedKeys.thinkingView).value
         val reduced = reducePreferences(state, action.action)
-        if (action.action is HomeSettingsFeature.Action.ShowThinkingChanged) {
+        // Thoughts are read (or left out) with the transcript, so a new choice reads it again.
+        if (shared(SharedKeys.thinkingView).value != thinking) {
             Reduced(reduced.state, Effect.merge(reduced.effect, rereadTranscripts(reduced.state)))
         } else if (!action.action.switchesOffSessionLiveActivity) {
             reduced

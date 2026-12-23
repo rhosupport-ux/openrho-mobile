@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">Yüksək</string>
     <string name="settings_sessions_verbosity_low_summary">Alət çağırışları bir sətirə yığılır.</string>
     <string name="settings_sessions_verbosity_medium_summary">Hər alət çağırışı ayrıca sətirdə göstərilir.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell əmrləri, redaktələr və düşüncələrin təfərrüatları da göstərilir.</string>
-    <string name="settings_sessions_show_thinking">Düşünməni göstər</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell əmrləri və redaktələrin təfərrüatları da göstərilir.</string>
+    <string name="settings_sessions_thinking">Düşünmə</string>
+    <string name="settings_sessions_thinking_open">Həmişə açıq</string>
+    <string name="settings_sessions_thinking_folded">Yığılmış</string>
+    <string name="settings_sessions_thinking_hidden">Gizli</string>
     <string name="settings_sessions_new_sessions_header">Yeni sessiyalar</string>
     <string name="settings_sessions_server_default">Serverin standartı</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
@@ -90,6 +93,8 @@
         <item quantity="one">Bütün %1$d serveri göstər</item>
         <item quantity="other">Bütün %1$d serveri göstər</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Əlaqələr</string>

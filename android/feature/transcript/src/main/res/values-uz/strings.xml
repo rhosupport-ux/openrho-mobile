@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Yangilanishlar</string>
     <string name="transcript_thought">Fikr</string>
     <string name="transcript_thinking">Fikrlash</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s o‘yladi</string>
+    <string name="transcript_seconds">%1$d son</string>
+    <string name="transcript_minutes_seconds">%1$d daq %2$d son</string>
+    <string name="transcript_thought_not_shared">Bu model o‘z fikrlarini ulashmadi.</string>
+    <string name="transcript_thought_summary">Bu qisqacha mazmun. Model yaratuvchisi to‘liq fikrlarni yubormaydi.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d ta fikr</item>
         <item quantity="other">%1$d ta fikr</item>

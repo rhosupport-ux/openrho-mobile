@@ -645,7 +645,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
-            Reduced(state.copy(isInForeground = action.isInForeground))
+            Reduced(state.copy(isInForeground = action.isInForeground), if (action.isInForeground) syncThinking(state) else Effect.none())
         }
         is Action.ServerURLChanged -> serverEdited(state, state.copy(serverURL = action.value))
         is Action.UsernameChanged -> serverEdited(state, state.copy(username = action.value))

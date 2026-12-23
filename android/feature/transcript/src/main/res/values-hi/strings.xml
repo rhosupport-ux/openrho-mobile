@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">अपडेट</string>
     <string name="transcript_thought">विचार</string>
     <string name="transcript_thinking">सोच रहा है</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s तक सोचा</string>
+    <string name="transcript_seconds">%1$d से॰</string>
+    <string name="transcript_minutes_seconds">%1$d मि॰ %2$d से॰</string>
+    <string name="transcript_thought_not_shared">इस मॉडल ने अपने विचार साझा नहीं किए।</string>
+    <string name="transcript_thought_summary">यह सारांश है। मॉडल का निर्माता पूरे विचार नहीं भेजता।</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d विचार</item>
         <item quantity="other">%1$d विचार</item>

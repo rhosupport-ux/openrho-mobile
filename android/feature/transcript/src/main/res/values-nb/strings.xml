@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Oppdateringer</string>
     <string name="transcript_thought">Tanke</string>
     <string name="transcript_thinking">Tenker</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Tenkte i %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Denne modellen delte ikke tankene sine.</string>
+    <string name="transcript_thought_summary">Dette er et sammendrag. Modellens produsent sender ikke de fullstendige tankene.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d tanke</item>
         <item quantity="other">%1$d tanker</item>

@@ -258,8 +258,12 @@ sealed interface TranscriptEntry {
                         flush()
                         entries += Single(item)
                     }
-                    is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice, is OpenCodeTranscriptItem.Reasoning ->
-                        append(item, Run.Tools)
+                    is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice -> append(item, Run.Tools)
+                    is OpenCodeTranscriptItem.Reasoning -> {
+                        if (item.isBlink) continue
+                        val isSummary = item.model?.let(models::model)?.summarizesThoughts == true
+                        append(if (isSummary) item.copy(isSummary = true) else item, Run.Tools)
+                    }
                     is OpenCodeTranscriptItem.UserText, is OpenCodeTranscriptItem.UserImages, is OpenCodeTranscriptItem.UserFiles -> {
                         endReply()
                         turnHasRunError = false

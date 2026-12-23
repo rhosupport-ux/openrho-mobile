@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Шинэчлэлтүүд</string>
     <string name="transcript_thought">Бодол</string>
     <string name="transcript_thinking">Бодож байна</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s бодсон</string>
+    <string name="transcript_seconds">%1$d сек</string>
+    <string name="transcript_minutes_seconds">%1$d мин %2$d сек</string>
+    <string name="transcript_thought_not_shared">Энэ загвар бодлоо хуваалцаагүй.</string>
+    <string name="transcript_thought_summary">Энэ бол хураангуй. Загварыг бүтээгч бүрэн бодлыг илгээдэггүй.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d бодол</item>
         <item quantity="other">%1$d бодол</item>

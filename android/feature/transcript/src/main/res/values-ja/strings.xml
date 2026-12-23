@@ -141,6 +141,12 @@
     <string name="transcript_tool_group_updates">更新</string>
     <string name="transcript_thought">思考</string>
     <string name="transcript_thinking">思考中</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s考えました</string>
+    <string name="transcript_seconds">%1$d秒</string>
+    <string name="transcript_minutes_seconds">%1$d分%2$d秒</string>
+    <string name="transcript_thought_not_shared">このモデルは思考の内容を公開していません。</string>
+    <string name="transcript_thought_summary">これは要約です。モデルの提供元は思考の全文を送っていません。</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d件の思考</item>
     </plurals>

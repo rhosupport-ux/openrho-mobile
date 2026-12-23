@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Uuendused</string>
     <string name="transcript_thought">Mõte</string>
     <string name="transcript_thinking">Mõtlemine</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Mõtles %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">See mudel ei jaganud oma mõtteid.</string>
+    <string name="transcript_thought_summary">See on kokkuvõte. Mudeli tegija ei saada täielikke mõtteid.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d mõte</item>
         <item quantity="other">%1$d mõtet</item>

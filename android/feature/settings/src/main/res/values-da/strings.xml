@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">Højt</string>
     <string name="settings_sessions_verbosity_low_summary">Værktøjskald samles på én linje.</string>
     <string name="settings_sessions_verbosity_medium_summary">Hvert værktøjskald får sin egen linje.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell-kommandoer, redigeringer og tanker viser også detaljer.</string>
-    <string name="settings_sessions_show_thinking">Vis tænkning</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-kommandoer og redigeringer viser også detaljer.</string>
+    <string name="settings_sessions_thinking">Tænkning</string>
+    <string name="settings_sessions_thinking_open">Altid åben</string>
+    <string name="settings_sessions_thinking_folded">Foldet</string>
+    <string name="settings_sessions_thinking_hidden">Skjult</string>
     <string name="settings_sessions_new_sessions_header">Nye sessioner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
@@ -90,6 +93,8 @@
         <item quantity="one">Vis %1$d server</item>
         <item quantity="other">Vis alle %1$d servere</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Forbindelser</string>

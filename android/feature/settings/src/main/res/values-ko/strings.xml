@@ -74,8 +74,11 @@
     <string name="settings_sessions_verbosity_high">높음</string>
     <string name="settings_sessions_verbosity_low_summary">도구 호출이 한 줄로 접혀요.</string>
     <string name="settings_sessions_verbosity_medium_summary">각 도구 호출이 한 줄씩 표시돼요.</string>
-    <string name="settings_sessions_verbosity_high_summary">셸 명령어, 편집, 생각의 세부 정보도 표시돼요.</string>
-    <string name="settings_sessions_show_thinking">생각 과정 표시</string>
+    <string name="settings_sessions_verbosity_high_summary">셸 명령어와 편집의 세부 정보도 표시돼요.</string>
+    <string name="settings_sessions_thinking">생각 과정</string>
+    <string name="settings_sessions_thinking_open">항상 열기</string>
+    <string name="settings_sessions_thinking_folded">접기</string>
+    <string name="settings_sessions_thinking_hidden">숨기기</string>
     <string name="settings_sessions_new_sessions_header">새 세션</string>
     <string name="settings_sessions_server_default">서버 기본값</string>
     <string name="settings_sessions_default_agent">기본 에이전트</string>
@@ -88,6 +91,8 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">서버 %1$d개 모두 표시</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">연결</string>

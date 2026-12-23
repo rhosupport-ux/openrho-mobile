@@ -77,8 +77,11 @@
     <string name="settings_sessions_verbosity_high">Vysoká</string>
     <string name="settings_sessions_verbosity_low_summary">Volania nástrojov sa zbalia do jedného riadka.</string>
     <string name="settings_sessions_verbosity_medium_summary">Každé volanie nástroja má vlastný riadok.</string>
-    <string name="settings_sessions_verbosity_high_summary">Príkazy shellu, úpravy a myšlienky zobrazujú aj podrobnosti.</string>
-    <string name="settings_sessions_show_thinking">Zobraziť premýšľanie</string>
+    <string name="settings_sessions_verbosity_high_summary">Príkazy shellu a úpravy zobrazujú aj podrobnosti.</string>
+    <string name="settings_sessions_thinking">Premýšľanie</string>
+    <string name="settings_sessions_thinking_open">Vždy otvorené</string>
+    <string name="settings_sessions_thinking_folded">Zbalené</string>
+    <string name="settings_sessions_thinking_hidden">Skryté</string>
     <string name="settings_sessions_new_sessions_header">Nové relácie</string>
     <string name="settings_sessions_server_default">Predvolené zo servera</string>
     <string name="settings_sessions_default_agent">Predvolený agent</string>
@@ -94,6 +97,8 @@
         <item quantity="many">Zobraziť všetkých %1$d serverov</item>
         <item quantity="other">Zobraziť všetkých %1$d serverov</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Pripojenia</string>

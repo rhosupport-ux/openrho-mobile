@@ -141,6 +141,12 @@
     <string name="transcript_tool_group_updates">အပ်ဒိတ်များ</string>
     <string name="transcript_thought">အတွေး</string>
     <string name="transcript_thinking">စဉ်းစားနေသည်။</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s စဉ်းစားခဲ့သည်</string>
+    <string name="transcript_seconds">%1$d စက္ကန့်</string>
+    <string name="transcript_minutes_seconds">%1$d မိနစ် %2$d စက္ကန့်</string>
+    <string name="transcript_thought_not_shared">ဤမော်ဒယ်သည် ၎င်း၏အတွေးများကို မမျှဝေခဲ့ပါ။</string>
+    <string name="transcript_thought_summary">ဤသည်မှာ အကျဉ်းချုပ်ဖြစ်သည်။ မော်ဒယ်ထုတ်လုပ်သူက အတွေးအပြည့်အစုံကို မပို့ပါ။</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">အတွေး %1$d ခု</item>
     </plurals>

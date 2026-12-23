@@ -9,6 +9,7 @@ import ai.opencode.core.sharing.AllExperiments
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.allExperimentsSkips
 import ai.opencode.core.sharing.restoreFromAll
@@ -38,6 +39,9 @@ import ai.opencode.feature.voice.VoiceReadiness
 import ai.opencode.feature.voice.VoiceServerChoice
 import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccount
+import ai.opencode.server.rhobear.RhobearAccountClient
 import java.util.Locale
 
 /**
@@ -87,7 +91,11 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class AppLanguageChanged(val locale: Locale?) : Action
         data class ReturnKeySendsChanged(val on: Boolean) : Action
         data class SendVoiceAsAudioChanged(val on: Boolean) : Action
-        data class ShowThinkingChanged(val on: Boolean) : Action
+        data class ThinkingViewChanged(val view: ThinkingView) : Action
+        /** Brings [SharedKeys.thinkingView] and the signed-in account together. */
+        data object ThinkingSyncRequested : Action
+        /** The account now holds [view] (null: nothing chosen yet); [sent] is the choice this phone sent it, if any. */
+        data class ThinkingSynced(val account: RhobearAccount, val sent: ThinkingView?, val view: ThinkingView?) : Action
         data class TranscriptVerbosityChanged(val verbosity: TranscriptVerbosity) : Action
         data class AgentSelectionChanged(val on: Boolean) : Action
         data class DictationChanged(val on: Boolean) : Action
@@ -99,9 +107,20 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
     }
 
     private val haptics by Dependency(HapticsClient)
+    private val accountClient by Dependency(RhobearAccountClient)
     private val appLanguage by Dependency(AppLanguageClient)
     private val serverVoice by Dependency(ServerVoiceClient)
     private val soundEffects by Dependency(SoundEffectsClient)
+
+    /** A failure changes nothing here; the next launch or return to the app tries again. */
+    private fun syncThinking(): Effect<Action> {
+        val account = shared(ServerSharedKeys.rhobearAccount).value ?: return Effect.none()
+        val sent = shared(SharedKeys.thinkingView).value.takeIf { shared(SharedKeys.thinkingViewUnsent).value }
+        val client = accountClient
+        return Effect.run { send ->
+            runCatching { client.syncThinking(account, sent) }.onSuccess { send(Action.ThinkingSynced(account, sent, it)) }
+        }
+    }
 
     private fun <T> setShared(key: SharedKey<T>, next: T): Boolean {
         val current = shared(key)
@@ -225,7 +244,27 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             }
             is Action.ReturnKeySendsChanged -> setShared(SharedKeys.returnKeySends, action.on)
             is Action.SendVoiceAsAudioChanged -> setShared(SharedKeys.sendVoiceAsAudio, action.on)
-            is Action.ShowThinkingChanged -> setShared(SharedKeys.showThinking, action.on)
+            is Action.ThinkingViewChanged -> {
+                if (!setShared(SharedKeys.thinkingView, action.view)) return Reduced(state)
+                // Signed out, the choice is this phone's alone.
+                setShared(SharedKeys.thinkingViewUnsent, shared(ServerSharedKeys.rhobearAccount).value != null)
+                return Reduced(state, syncThinking())
+            }
+            Action.ThinkingSyncRequested -> return Reduced(state, syncThinking())
+            is Action.ThinkingSynced -> {
+                if (shared(ServerSharedKeys.rhobearAccount).value != action.account) return Reduced(state)
+                val here = shared(SharedKeys.thinkingView).value
+                // Changed again while the answer was on its way: that choice has its own sync.
+                if (shared(SharedKeys.thinkingViewUnsent).value && here != action.sent) return Reduced(state)
+                setShared(SharedKeys.thinkingViewUnsent, false)
+                if (action.view != null) {
+                    setShared(SharedKeys.thinkingView, action.view)
+                } else if (here != ThinkingView.Folded) {
+                    // Chosen here while signed out, and never on the account: this phone's choice becomes the account's.
+                    setShared(SharedKeys.thinkingViewUnsent, true)
+                    return Reduced(state, syncThinking())
+                }
+            }
             is Action.TranscriptVerbosityChanged -> setShared(SharedKeys.transcriptVerbosity, action.verbosity)
             is Action.AgentSelectionChanged -> setShared(SharedKeys.agentSelection, action.on)
             is Action.DictationChanged -> setShared(SharedKeys.dictation, action.on)

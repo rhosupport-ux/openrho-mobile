@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">Өндөр</string>
     <string name="settings_sessions_verbosity_low_summary">Хэрэгслийн дуудлагууд нэг мөрөнд хураагдана.</string>
     <string name="settings_sessions_verbosity_medium_summary">Хэрэгслийн дуудлага бүр тусдаа мөрөнд харагдана.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell тушаал, засвар болон бодлын дэлгэрэнгүй мөн харагдана.</string>
-    <string name="settings_sessions_show_thinking">Бодолтыг харуулах</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell тушаал болон засварын дэлгэрэнгүй мөн харагдана.</string>
+    <string name="settings_sessions_thinking">Бодол</string>
+    <string name="settings_sessions_thinking_open">Үргэлж нээлттэй</string>
+    <string name="settings_sessions_thinking_folded">Эвхсэн</string>
+    <string name="settings_sessions_thinking_hidden">Нуусан</string>
     <string name="settings_sessions_new_sessions_header">Шинэ сессүүд</string>
     <string name="settings_sessions_server_default">Серверийн өгөгдмөл</string>
     <string name="settings_sessions_default_agent">Өгөгдмөл агент</string>
@@ -90,6 +93,8 @@
         <item quantity="one">Бүх %1$d серверийг харуулах</item>
         <item quantity="other">Бүх %1$d серверийг харуулах</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Холболтууд</string>

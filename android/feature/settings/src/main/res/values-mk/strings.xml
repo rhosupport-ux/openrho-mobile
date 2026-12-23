@@ -75,8 +75,11 @@
     <string name="settings_sessions_verbosity_high">Висока</string>
     <string name="settings_sessions_verbosity_low_summary">Повиците до алатки се собираат во еден ред.</string>
     <string name="settings_sessions_verbosity_medium_summary">Секој повик до алатка добива свој ред.</string>
-    <string name="settings_sessions_verbosity_high_summary">Се прикажуваат и деталите за наредбите во школка, уредувањата и мислите.</string>
-    <string name="settings_sessions_show_thinking">Прикажи размислување</string>
+    <string name="settings_sessions_verbosity_high_summary">Се прикажуваат и деталите за наредбите во школка и уредувањата.</string>
+    <string name="settings_sessions_thinking">Размислување</string>
+    <string name="settings_sessions_thinking_open">Секогаш отворено</string>
+    <string name="settings_sessions_thinking_folded">Склопено</string>
+    <string name="settings_sessions_thinking_hidden">Скриено</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">Стандардно за серверот</string>
     <string name="settings_sessions_default_agent">Стандарден агент</string>
@@ -90,6 +93,8 @@
         <item quantity="one">Прикажи ги сите %1$d сервер</item>
         <item quantity="other">Прикажи ги сите %1$d сервери</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Врски</string>

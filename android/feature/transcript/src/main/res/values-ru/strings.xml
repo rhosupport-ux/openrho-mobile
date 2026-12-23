@@ -147,6 +147,12 @@
     <string name="transcript_tool_group_updates">Обновления</string>
     <string name="transcript_thought">Мысль</string>
     <string name="transcript_thinking">Размышление</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Размышление: %1$s</string>
+    <string name="transcript_seconds">%1$d с</string>
+    <string name="transcript_minutes_seconds">%1$d мин %2$d с</string>
+    <string name="transcript_thought_not_shared">Эта модель не поделилась своими мыслями.</string>
+    <string name="transcript_thought_summary">Это краткое изложение. Создатель модели не присылает мысли полностью.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d мысль</item>
         <item quantity="few">%1$d мысли</item>

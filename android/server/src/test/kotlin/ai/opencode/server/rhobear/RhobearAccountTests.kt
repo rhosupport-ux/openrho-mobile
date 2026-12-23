@@ -1,5 +1,6 @@
 package ai.opencode.server.rhobear
 
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.requestHealth
 import ai.opencode.server.testing.WireFixture
@@ -187,6 +188,33 @@ class RhobearAccountTests {
             requestHealth(client.server(RhobearMachine(id = "m1", name = "Studio", online = true), account))
             assertEquals(listOf("GET /v1/machines/m1/c/api/info"), fixture.requests.map { it.route })
             assertEquals("Bearer rho_session_1", fixture.requests.single().header("Authorization"))
+        }
+    }
+
+    @Test
+    fun theThinkingChoiceIsReadFromTheAccountAndSentToIt() = runTest {
+        var stored = """{"settings":{"theme":"dark"},"version":3}"""
+        var conflicts = 0
+        val fixture = WireFixture { request ->
+            if (request.route.startsWith("PATCH")) {
+                if (conflicts-- > 0) return@WireFixture Reply.Json(409, """{"conflict":true,"settings":{},"version":9}""")
+                stored = """{"settings":{"thinking":"open"},"version":4}"""
+            }
+            Reply.Json(200, stored)
+        }
+        withFixture(fixture) { client ->
+            val account = RhobearAccount("rho_session_1")
+            assertNull("never chosen", client.syncThinking(account, unsent = null))
+            assertEquals(ThinkingView.Open, client.syncThinking(account, unsent = ThinkingView.Open))
+            val sent = fixture.requests.last()
+            assertEquals("PATCH /v1/account/settings", sent.route)
+            assertEquals("""{"version":3,"settings":{"thinking":"open"}}""", sent.json().toString())
+            assertEquals("already there: nothing more is sent", ThinkingView.Open, client.syncThinking(account, unsent = ThinkingView.Open))
+            assertEquals(4, fixture.requests.size)
+
+            stored = """{"settings":{},"version":9}"""
+            conflicts = 1
+            assertEquals("another device wrote first: read again, then sent", ThinkingView.Open, client.syncThinking(account, unsent = ThinkingView.Open))
         }
     }
 

@@ -76,8 +76,11 @@
     <string name="settings_sessions_verbosity_high">Alto</string>
     <string name="settings_sessions_verbosity_low_summary">Le chiamate agli strumenti si raggruppano su una sola riga.</string>
     <string name="settings_sessions_verbosity_medium_summary">Ogni chiamata a uno strumento occupa una riga.</string>
-    <string name="settings_sessions_verbosity_high_summary">Comandi shell, modifiche e pensieri mostrano anche i dettagli.</string>
-    <string name="settings_sessions_show_thinking">Mostra ragionamento</string>
+    <string name="settings_sessions_verbosity_high_summary">Comandi shell e modifiche mostrano anche i dettagli.</string>
+    <string name="settings_sessions_thinking">Ragionamento</string>
+    <string name="settings_sessions_thinking_open">Sempre aperto</string>
+    <string name="settings_sessions_thinking_folded">Chiuso</string>
+    <string name="settings_sessions_thinking_hidden">Nascosto</string>
     <string name="settings_sessions_new_sessions_header">Nuove sessioni</string>
     <string name="settings_sessions_server_default">Predefinito del server</string>
     <string name="settings_sessions_default_agent">Agente predefinito</string>
@@ -92,6 +95,8 @@
         <item quantity="many">Mostra tutti i %1$d server</item>
         <item quantity="other">Mostra tutti i %1$d server</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Connessioni</string>

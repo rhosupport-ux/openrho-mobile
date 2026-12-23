@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.transcript.TranscriptDisclosureState
@@ -261,7 +262,7 @@ class InlineRowsTests {
         assertEquals("Shell finished", InlineToolGroupHeader(listOf(shellFinished)).title)
     }
 
-    @Test fun shellEditsAndThoughtsStartOpenAtHighVerbosity() {
+    @Test fun shellAndEditsStartOpenAtHighVerbosityAndThoughtsByTheirOwnSetting() {
         val rows = InlineToolRow.rows(listOf(
             OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Checking the tests"),
             tool("t1", call("shell").copy(output = listOf("ok"))),
@@ -272,9 +273,43 @@ class InlineRowsTests {
             tool("t5", call("edit")),
             tool("t6", call("edit", mapOf("oldString" to str("a"), "newString" to str("b")))),
         ))
-        assertEquals(listOf(true, true, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High) })
-        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium) })
-        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low) })
+        assertEquals(listOf(false, true, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High, ThinkingView.Folded) })
+        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium, ThinkingView.Folded) })
+        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low, ThinkingView.Folded) })
+        assertTrue(rows[0].startsOpen(TranscriptVerbosity.Low, ThinkingView.Open))
+    }
+
+    @Test fun aFinishedThoughtSaysHowLongItTook() {
+        val start = Instant.ofEpochSecond(1_000)
+        fun name(seconds: Double?) = InlineToolGroupHeader(listOf(
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "", startedAt = start, completedAt = seconds?.let { start.plusMillis((it * 1000).toLong()) }),
+        )).title
+        assertEquals("Thought for 43 s", name(43.9))
+        assertEquals("Thought for 2 min 5 s", name(125.0))
+        assertEquals("Thought for 1 s", name(1.2))
+        assertEquals("a thought that was cut off has no time", "Thought", name(null))
+
+        val running = InlineToolGroupHeader(listOf(OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "", inProgress = true, startedAt = start)))
+        assertEquals("Thinking", running.title)
+        assertEquals(start, running.thinkingSince)
+    }
+
+    @Test fun aFoldedThoughtOpenedWhileItRunsFoldsWhenItEnds() {
+        fun row(inProgress: Boolean) = InlineToolRow.rows(listOf(OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Hm", inProgress = inProgress))).single()
+        val state = TranscriptDisclosureState()
+        fun isOpen(inProgress: Boolean) = row(inProgress).let {
+            state.isOpen(TranscriptDisclosureState.Kind.Tools, it.choiceID(state.thinking), it.startsOpen(state.verbosity, state.thinking))
+        }
+        assertFalse(isOpen(inProgress = true))
+        state.setOpen(TranscriptDisclosureState.Kind.Tools, row(inProgress = true).choiceID(state.thinking), true)
+        assertTrue(isOpen(inProgress = true))
+        assertFalse(isOpen(inProgress = false))
+        state.setOpen(TranscriptDisclosureState.Kind.Tools, row(inProgress = false).choiceID(state.thinking), true)
+        assertTrue("opened again, it stays open", isOpen(inProgress = false))
+
+        state.changeThinking(ThinkingView.Open)
+        state.setOpen(TranscriptDisclosureState.Kind.Tools, row(inProgress = true).choiceID(state.thinking), false)
+        assertFalse("always open, one the reader closed stays closed", isOpen(inProgress = false))
     }
 
     @Test fun anEditWithNoPatchIsADiffOfItsTwoStrings() {

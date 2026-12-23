@@ -77,8 +77,11 @@
     <string name="settings_sessions_verbosity_high">Wysoka</string>
     <string name="settings_sessions_verbosity_low_summary">Wywołania narzędzi zwijają się do jednej linii.</string>
     <string name="settings_sessions_verbosity_medium_summary">Każde wywołanie narzędzia ma własną linię.</string>
-    <string name="settings_sessions_verbosity_high_summary">Polecenia powłoki, zmiany i myśli pokazują też szczegóły.</string>
-    <string name="settings_sessions_show_thinking">Pokaż myślenie</string>
+    <string name="settings_sessions_verbosity_high_summary">Polecenia powłoki i zmiany pokazują też szczegóły.</string>
+    <string name="settings_sessions_thinking">Myślenie</string>
+    <string name="settings_sessions_thinking_open">Zawsze otwarte</string>
+    <string name="settings_sessions_thinking_folded">Zwinięte</string>
+    <string name="settings_sessions_thinking_hidden">Ukryte</string>
     <string name="settings_sessions_new_sessions_header">Nowe sesje</string>
     <string name="settings_sessions_server_default">Domyślny serwera</string>
     <string name="settings_sessions_default_agent">Domyślny agent</string>
@@ -94,6 +97,8 @@
         <item quantity="many">Pokaż wszystkie %1$d serwerów</item>
         <item quantity="other">Pokaż wszystkie %1$d serwerów</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Połączenia</string>

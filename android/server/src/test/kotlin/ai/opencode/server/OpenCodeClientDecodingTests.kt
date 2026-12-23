@@ -6,6 +6,7 @@ import ai.opencode.core.diagnostics.DiagnosticsEvent
 import ai.opencode.core.diagnostics.DiagnosticsRecorder
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.ACTIVE_ANCESTRY_CONCURRENCY
@@ -922,26 +923,32 @@ class OpenCodeClientDecodingTests {
     }
 
     @Test
-    fun decodesThoughtsOnlyWhileThinkingIsShown() {
+    fun decodesThoughtsWithTheirTimesUnlessThinkingIsHidden() {
         val page = """
             {"data":[
-              {"id":"msg_a","type":"assistant","content":[
-                {"type":"reasoning","text":"","state":{"reasoningEncryptedContent":"opaque"}},
+              {"id":"msg_a","type":"assistant","model":{"id":"m","providerID":"p"},"content":[
+                {"type":"reasoning","text":"","state":{"reasoningEncryptedContent":"opaque"},"time":{"created":1000}},
                 {"type":"reasoning","text":" Check the tests first. "},
+                {"type":"reasoning","text":"","time":{"created":1000,"completed":44000}},
                 {"type":"text","text":"Done"}
               ]}
             ]}
         """.trimIndent()
-        assertEquals(listOf("msg_a-text-0"), decode(page).map { it.id })
+        val model = OpenCodeModelRef(id = "m", providerID = "p")
         withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
-            shared(SharedKeys.showThinking).set(true)
             assertEquals(
+                "a thought without words that never ended is left out; one that ended says its maker kept it",
                 listOf(
-                    OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-1", "Check the tests first."),
+                    OpenCodeTranscriptItem.Reasoning("msg_a-reasoning-1", "Check the tests first.", model = model),
+                    OpenCodeTranscriptItem.Reasoning(
+                        "msg_a-reasoning-2", "", startedAt = Instant.ofEpochSecond(1), completedAt = Instant.ofEpochSecond(44), model = model,
+                    ),
                     OpenCodeTranscriptItem.AssistantMarkdown("msg_a-text-0", "Done"),
                 ),
                 decode(page),
             )
+            shared(SharedKeys.thinkingView).set(ThinkingView.Hidden)
+            assertEquals(listOf("msg_a-text-0"), decode(page).map { it.id })
         }
     }
 
@@ -961,7 +968,7 @@ class OpenCodeClientDecodingTests {
             """.trimIndent(),
         )
 
-        assertEquals(4, items.size)
+        assertEquals("the thought, then four tools", 5, items.size)
         val calls = toolCalls(items)
         val shell = calls.firstOrNull { it.callID == "sh_1" }
         val failedShell = calls.firstOrNull { it.callID == "sh_2" }

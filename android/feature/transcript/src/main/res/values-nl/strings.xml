@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Updates</string>
     <string name="transcript_thought">Gedachte</string>
     <string name="transcript_thinking">Denken</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s nagedacht</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Dit model heeft zijn gedachten niet gedeeld.</string>
+    <string name="transcript_thought_summary">Dit is een samenvatting. De maker van het model stuurt niet de volledige gedachten.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d gedachte</item>
         <item quantity="other">%1$d gedachten</item>

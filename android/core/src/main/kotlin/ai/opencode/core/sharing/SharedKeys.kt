@@ -38,8 +38,11 @@ object SharedKeys {
     val returnKeySends = SharedKey.appStorage("return-key-sends", false)
     val sendVoiceAsAudio = SharedKey.appStorage("send-voice-as-audio", false)
 
-    /** Settings › Sessions › Show Thinking: the transcript shows the model's thoughts. Off by default. */
-    val showThinking = SharedKey.appStorage("show-thinking", false)
+    /** Settings › Sessions › Thinking. [ThinkingView.Folded] by default; the account keeps it the same on every device. */
+    val thinkingView = SharedKey.appStorage("thinking-view", ThinkingView.Folded)
+
+    /** [thinkingView] was changed here and the account doesn't have it yet. */
+    val thinkingViewUnsent = SharedKey.appStorage("thinking-view-unsent", false)
 
     /** Settings › Sessions › Verbosity. [TranscriptVerbosity.Low] by default. */
     val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Low)

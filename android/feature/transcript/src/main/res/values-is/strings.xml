@@ -143,6 +143,12 @@
     <string name="transcript_tool_group_updates">Uppfærslur</string>
     <string name="transcript_thought">Hugsun</string>
     <string name="transcript_thinking">Að hugsa</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Hugsaði í %1$s</string>
+    <string name="transcript_seconds">%1$d sek.</string>
+    <string name="transcript_minutes_seconds">%1$d mín. %2$d sek.</string>
+    <string name="transcript_thought_not_shared">Þetta líkan deildi ekki hugsunum sínum.</string>
+    <string name="transcript_thought_summary">Þetta er samantekt. Framleiðandi líkansins sendir ekki hugsanirnar í heild.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d hugsun</item>
         <item quantity="other">%1$d hugsanir</item>

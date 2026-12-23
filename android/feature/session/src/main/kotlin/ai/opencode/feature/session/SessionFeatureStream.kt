@@ -22,6 +22,7 @@ import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import java.time.Instant
 import kotlin.time.Duration
 import ai.opencode.feature.transcript.list.NewMessagesFold
 import ai.opencode.feature.transcript.list.TranscriptScan
@@ -342,7 +343,7 @@ private fun SessionFeature.contentBatch(
     val retune = retunePendingWork(s)
     s = retune.state
     // Streaming text and thoughts survive a refresh through `liveText`; replaying their deltas
-    // afterwards would append them a second time. A thought's start projects no transcript item.
+    // afterwards would append them a second time. A started thought's row is kept while it runs.
     s.refresh?.let { refresh ->
         var raced = refresh.racedEvents + events.filter {
             it !is OpenCodeLiveContentEvent.TextDelta &&
@@ -937,13 +938,18 @@ private fun SessionFeature.applyLiveEvent(event: OpenCodeLiveContentEvent, proje
         is OpenCodeLiveContentEvent.ReasoningEnded ->
             event.text?.let { text ->
                 val id = "${event.messageID}-reasoning-${event.ordinal}"
-                val insertedID = projection.upsertText(upsertLiveTextChange(id, text, items = projection.items), id)
+                val insertedID = projection.upsertText(upsertLiveTextChange(id, text, items = projection.items, at = event.at), id)
                 projection.liveText.remove(id)
                 insertedID
             }
-        is OpenCodeLiveContentEvent.StepStarted, is OpenCodeLiveContentEvent.StepStreamed, is OpenCodeLiveContentEvent.StepEnded,
-        is OpenCodeLiveContentEvent.ReasoningStarted,
-        -> null
+        // Its row shows at once and counts, whether or not the model's maker shares a word of it.
+        is OpenCodeLiveContentEvent.ReasoningStarted ->
+            event.at?.let {
+                val id = "${event.messageID}-reasoning-${event.ordinal}"
+                val text = projection.liveText.getOrPut(id) { "" }
+                projection.upsertText(upsertLiveTextChange(id, text, streaming = true, items = projection.items, at = it), id)
+            }
+        is OpenCodeLiveContentEvent.StepStarted, is OpenCodeLiveContentEvent.StepStreamed, is OpenCodeLiveContentEvent.StepEnded -> null
     }
 
 private fun SessionFeature.applyLiveDelta(id: String, delta: String, accumulatedText: String?, projection: LiveProjection): String? {
@@ -975,7 +981,7 @@ internal enum class LiveUpsert { Unchanged, Replaced, Inserted }
 /**
  * [streaming] text is still arriving: a last line holding only a block's marker waits for its first
  * word (`holdingPendingMarker`). The Android item carries its text and the transcript parses it.
- * True when [items] changed.
+ * [at] is when a thought started (streaming) or ended. True when [items] changed.
  */
 internal fun SessionFeature.upsertLiveText(
     id: String,
@@ -990,12 +996,20 @@ internal fun SessionFeature.upsertLiveTextChange(
     text: String,
     streaming: Boolean = false,
     items: MutableList<OpenCodeTranscriptItem>,
+    at: Instant? = null,
 ): LiveUpsert {
     val shown = if (streaming) OpenCodeMarkdownBlock.holdingPendingMarker(text) else text
-    if (shown.isBlank()) return LiveUpsert.Unchanged
+    val isThought = "-reasoning-" in id
+    if (shown.isBlank() && !isThought) return LiveUpsert.Unchanged
     val index = items.indexOfLast { it.id == id }
-    val item = if ("-reasoning-" in id) {
-        OpenCodeTranscriptItem.Reasoning(id, shown.trim(), inProgress = streaming)
+    val item = if (isThought) {
+        val known = items.getOrNull(index) as? OpenCodeTranscriptItem.Reasoning
+        OpenCodeTranscriptItem.Reasoning(
+            id, shown.trim(), inProgress = streaming,
+            startedAt = known?.startedAt ?: at.takeIf { streaming },
+            completedAt = if (streaming) null else at ?: known?.completedAt,
+            model = known?.model,
+        )
     } else {
         OpenCodeTranscriptItem.AssistantMarkdown(id = id, text = shown, inProgress = streaming)
     }

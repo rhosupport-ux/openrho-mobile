@@ -76,8 +76,11 @@
     <string name="settings_sessions_verbosity_high">Visoka</string>
     <string name="settings_sessions_verbosity_low_summary">Pozivi alata sažimaju se u jedan redak.</string>
     <string name="settings_sessions_verbosity_medium_summary">Svaki poziv alata ima svoj redak.</string>
-    <string name="settings_sessions_verbosity_high_summary">Za naredbe ljuske, uređivanja i misli prikazuju se i pojedinosti.</string>
-    <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
+    <string name="settings_sessions_verbosity_high_summary">Za naredbe ljuske i uređivanja prikazuju se i pojedinosti.</string>
+    <string name="settings_sessions_thinking">Razmišljanje</string>
+    <string name="settings_sessions_thinking_open">Uvijek otvoreno</string>
+    <string name="settings_sessions_thinking_folded">Sklopljeno</string>
+    <string name="settings_sessions_thinking_hidden">Skriveno</string>
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Zadano na poslužitelju</string>
     <string name="settings_sessions_default_agent">Zadani agent</string>
@@ -92,6 +95,8 @@
         <item quantity="few">Prikaži sva %1$d poslužitelja</item>
         <item quantity="other">Prikaži svih %1$d poslužitelja</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Veze</string>

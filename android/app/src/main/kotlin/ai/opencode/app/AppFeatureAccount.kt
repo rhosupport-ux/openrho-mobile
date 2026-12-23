@@ -5,7 +5,9 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.strings.localized
+import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.media.OpenURLClient
+import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearAccountError
@@ -128,7 +130,7 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             Reduced(
                 // A sign-out or deletion still out is the earlier account's: its answer changes nothing here.
                 with(flow.copy(isWorking = false, emailSentTo = null, isSigningOut = false, isDeleting = false, error = null)),
-                Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)),
+                Effect.merge(Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)), syncThinking(state)),
             )
         }
         AccountAction.MachinesRequested -> {
@@ -194,6 +196,11 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
         AccountAction.ErrorDismissed -> Reduced(with(flow.copy(error = null)))
     }
 }
+
+/** Asks Home, once there is one, to bring the Thinking choice and the signed-in account together. */
+internal fun syncThinking(state: AppFeature.State): Effect<AppFeature.Action> =
+    if (state.home == null || state.rhobearAccount.value == null) Effect.none()
+    else Effect.send(AppFeature.Action.Home(HomeFeature.Action.Settings(HomeSettingsFeature.Action.ThinkingSyncRequested)))
 
 /** Forgets the session and every server it signed in, the same way a deleted server is forgotten. */
 private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {

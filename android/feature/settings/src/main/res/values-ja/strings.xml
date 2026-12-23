@@ -74,8 +74,11 @@
     <string name="settings_sessions_verbosity_high">高</string>
     <string name="settings_sessions_verbosity_low_summary">ツール呼び出しを1行にまとめます。</string>
     <string name="settings_sessions_verbosity_medium_summary">ツール呼び出しを1行ずつ表示します。</string>
-    <string name="settings_sessions_verbosity_high_summary">シェルコマンド、編集、思考の詳細も表示します。</string>
-    <string name="settings_sessions_show_thinking">思考を表示</string>
+    <string name="settings_sessions_verbosity_high_summary">シェルコマンドと編集の詳細も表示します。</string>
+    <string name="settings_sessions_thinking">思考</string>
+    <string name="settings_sessions_thinking_open">常に開く</string>
+    <string name="settings_sessions_thinking_folded">折りたたむ</string>
+    <string name="settings_sessions_thinking_hidden">非表示</string>
     <string name="settings_sessions_new_sessions_header">新しいセッション</string>
     <string name="settings_sessions_server_default">サーバーのデフォルト</string>
     <string name="settings_sessions_default_agent">デフォルトのエージェント</string>
@@ -88,6 +91,8 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">%1$d台のサーバーをすべて表示</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">接続</string>

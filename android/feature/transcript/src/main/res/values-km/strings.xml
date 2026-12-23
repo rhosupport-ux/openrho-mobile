@@ -141,6 +141,12 @@
     <string name="transcript_tool_group_updates">បច្ចុប្បន្នភាព</string>
     <string name="transcript_thought">គំនិត</string>
     <string name="transcript_thinking">ការគិត</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">បានគិត %1$s</string>
+    <string name="transcript_seconds">%1$d វិ.</string>
+    <string name="transcript_minutes_seconds">%1$d ន. %2$d វិ.</string>
+    <string name="transcript_thought_not_shared">ម៉ូដែលនេះមិនបានចែករំលែកគំនិតរបស់វាទេ។</string>
+    <string name="transcript_thought_summary">នេះជាសេចក្តីសង្ខេប។ អ្នកបង្កើតម៉ូដែលមិនផ្ញើគំនិតពេញលេញទេ។</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">គំនិត %1$d</item>
     </plurals>

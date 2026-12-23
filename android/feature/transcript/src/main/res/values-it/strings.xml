@@ -145,6 +145,12 @@
     <string name="transcript_tool_group_updates">Aggiornamenti</string>
     <string name="transcript_thought">Pensiero</string>
     <string name="transcript_thinking">Ragionamento</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Ha pensato per %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Questo modello non ha condiviso i suoi pensieri.</string>
+    <string name="transcript_thought_summary">Questo è un riepilogo. Il produttore del modello non invia i pensieri completi.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d pensiero</item>
         <item quantity="many">%1$d pensieri</item>
