@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -667,7 +669,7 @@ extension HomeFeature.State {
     at date: @autoclosure () -> Date
   ) -> String? {
     guard let detail, detail.isAwaitingReply,
-          action == .browser(.askSent)
+          action.isBrowserAskSent
             ? detail.browser.askDraft.isEmpty
             : action.sendsComposer && !detail.hasPromptContent && !detail.isAnsweringRequest,
           let rootID = sessionDetail?.familyRootID ?? sessionDetail?.session?.id ?? detail.familyRootID ?? detail.session?.id
@@ -700,6 +702,13 @@ extension HomeFeature.State {
 }
 
 extension SessionFeature.Action {
+  /// Matched, never compared: `==` on the whole action needs a stack frame
+  /// the 1 MB main thread of an iPhone doesn't have left this deep in the
+  /// reducers, so Send crashed the app (anomalyco/opencode-mobile#342).
+  var isBrowserAskSent: Bool {
+    if case .browser(.askSent) = self { true } else { false }
+  }
+
   /// Every way the composer's draft goes out: Send and Queue, dictation's
   /// Send and release-to-send, a send that waited on uploads, and a share.
   var sendsComposer: Bool {
