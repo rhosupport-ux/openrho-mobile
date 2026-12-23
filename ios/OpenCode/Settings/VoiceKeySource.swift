@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 /// Where the selected voice provider's credentials live: in this iPhone's
@@ -20,11 +22,7 @@ nonisolated enum VoiceKeySource: Equatable, Sendable {
   /// Settings › Voice's footer: whose key, or which workspace, pays for calls.
   var footer: String {
     switch self {
-#if APP_STORE
-    case .phone: "Calls go through your OpenRho server and use its OpenAI key."
-#else
-    case .phone: "Calls use your own OpenAI or xAI key."
-#endif
+    case let .phone(provider): "Calls use your own \(provider.name) key, kept on this iPhone."
     case let .server(providerName): "Calls use your server’s \(providerName) key."
     case .openCode: "Calls are billed to your server’s OpenCode Console workspace."
     }

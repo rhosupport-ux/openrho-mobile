@@ -530,15 +530,9 @@ struct VoiceCallFailure: View {
         .openCodeSecondaryButton()
         .frame(minHeight: 44)
     } else {
-#if APP_STORE
-      Button("Voice Settings") { store.send(.failureFixTapped(.chooseProvider)) }
-        .openCodeSecondaryButton()
-        .frame(minHeight: 44)
-#else
       Button("Check API Key") { store.send(.failureFixTapped(.setUpOnIPhone)) }
         .openCodeSecondaryButton()
         .frame(minHeight: 44)
-#endif
     }
     Button("Try Again") { store.send(.tryAgainTapped) }
       .openCodePrimaryButton()

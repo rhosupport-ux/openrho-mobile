@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 
@@ -55,7 +57,6 @@ struct VoiceProviderDetailPage: View {
           title: active.title, subtitle: active.brand == nil ? nil : "On \(active.placeName)", state: active.state
         )
       }
-#if !APP_STORE
       if active.place == .phone {
         Section {
           accountLink {
@@ -63,7 +64,6 @@ struct VoiceProviderDetailPage: View {
           }
         }
       }
-#endif
       Section {
         Toggle("Choose Automatically", isOn: Binding(
           get: { catalog.isAutomatic },
@@ -85,7 +85,6 @@ struct VoiceProviderDetailPage: View {
               .accessibilityIdentifier("voice-provider-use")
           }
         }
-#if !APP_STORE
         if active.place != .phone {
           accountLink {
             VoiceProviderListRow(option: catalog.account, showsStatus: catalog.account.isReady) {
@@ -96,7 +95,6 @@ struct VoiceProviderDetailPage: View {
             }
           }
         }
-#endif
         if !catalog.unavailable.isEmpty {
           DisclosureGroup(isExpanded: $showsUnavailable) {
             ForEach(catalog.unavailable) { other in
@@ -115,9 +113,6 @@ struct VoiceProviderDetailPage: View {
     .navigationTitle("Voice Provider")
     .navigationBarTitleDisplayMode(.inline)
     .screenName("Settings › Voice › Voice Provider")
-#if APP_STORE
-    .onAppear { store.send(.providerPageAppeared) }
-#else
     .navigationDestination(isPresented: $showsAccount) {
       VoiceProviderAccountPage(store: store, send: send)
     }
@@ -127,10 +122,8 @@ struct VoiceProviderDetailPage: View {
       openedAccount = true
       showsAccount = true
     }
-#endif
   }
 
-#if !APP_STORE
   private func accountLink(@ViewBuilder label: () -> some View) -> some View {
     NavigationLink {
       VoiceProviderAccountPage(store: store, send: send)
@@ -139,7 +132,6 @@ struct VoiceProviderDetailPage: View {
     }
     .accessibilityIdentifier("voice-provider-account")
   }
-#endif
 
   /// Stores `option` as the person's pick, or Automatic when nil.
   private func use(_ option: VoiceProviderOption?) {
@@ -155,7 +147,6 @@ struct VoiceProviderDetailPage: View {
   }
 }
 
-#if !APP_STORE
 /// Your OpenAI Account, on this iPhone: the one place its key appears.
 struct VoiceProviderAccountPage: View {
   let store: StoreOf<VoiceSettingsFeature>
@@ -176,8 +167,16 @@ struct VoiceProviderAccountPage: View {
         // The key, revealed or about to be, out of every screenshot.
         VoiceKeyEditor(store: store, send: send)
           .hidesFromScreenshots()
+        if store.isCheckingKey {
+          Text("Checking with OpenAI…")
+            .foregroundStyle(.secondary)
+        } else if store.hasOpenAIKey, store.isActiveKeyVerified {
+          Label("OpenAI accepted this key.", systemImage: "checkmark.circle.fill")
+            .foregroundStyle(.green)
+            .accessibilityIdentifier("voice-key-verified")
+        }
       } footer: {
-        Text("Calls from this iPhone use your OpenAI account instead of a server.")
+        Text("Make a key at platform.openai.com. It stays in this iPhone’s keychain and goes only to OpenAI, which bills you for calls.")
       }
       if store.hasOpenAIKey, !isPicked {
         Section {
@@ -190,9 +189,10 @@ struct VoiceProviderAccountPage: View {
     .navigationTitle("Your Account")
     .navigationBarTitleDisplayMode(.inline)
     .screenName("Settings › Voice › Your OpenAI Account")
+    .onAppear { store.send(.openAIAccountShown(true)) }
+    .onDisappear { store.send(.openAIAccountShown(false)) }
   }
 }
-#endif
 
 /// A provider page's header: its tile, name, where it runs and its state.
 private struct VoiceProviderHeader: View {

@@ -276,12 +276,7 @@ nonisolated struct VoicePick: Equatable, Sendable {
   ) -> Self {
     switch choice {
     case .phone:
-#if APP_STORE
-      // No phone keys in the App Store build: an old This iPhone pick chooses automatically.
-      break
-#else
       return VoicePick(place: .phone, provider: .openAI, isAutomatic: false)
-#endif
     case .connected:
       if let connected { return VoicePick(place: .server(connected), provider: provider, isAutomatic: false) }
     case .saved:
@@ -301,11 +296,9 @@ nonisolated struct VoicePick: Equatable, Sendable {
     if let connected, [.ready, .unknown].contains(readiness.state(of: connected)) {
       return VoicePick(place: .server(connected), provider: .openAI, isAutomatic: true)
     }
-#if !APP_STORE
     if readiness.hasPhoneKey {
       return VoicePick(place: .phone, provider: .openAI, isAutomatic: true)
     }
-#endif
     let others = saved.filter { $0.persistenceID != connected?.persistenceID }
     if let ready = others.first(where: { readiness.state(of: $0) == .ready }) {
       return VoicePick(place: .server(ready), provider: .openAI, isAutomatic: true)
@@ -340,14 +333,9 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
   static let downloadURL = URL(string: "https://rhobear.ai/openrho")!
 
   /// Where Set Up on iPhone opens Settings: Your OpenAI Account under a
-  /// diagnosed failure, else Voice. The App Store build keeps no key on the
-  /// phone, so its provider page says what's missing.
+  /// diagnosed failure, else Voice.
   static func setUpPage(diagnosed: Bool) -> VoiceSettingsPage {
-#if APP_STORE
-    .provider
-#else
     diagnosed ? .account : .voice
-#endif
   }
 
   var title: String {
@@ -412,20 +400,11 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     return VoiceCallDiagnosis(sentence: VoiceCallUserMessage.sanitizeDisplayMessage(message), fix: phoneFix, place: nil)
   }
 
-#if APP_STORE
-  /// The App Store build has no key on the phone to set up: the provider page says what's missing.
-  private static let phoneFix = VoiceCallFix.chooseProvider
-
-  private static func missingKey(_ engine: VoiceEngine) -> String {
-    "Couldn’t find an OpenRho server for voice calls."
-  }
-#else
   private static let phoneFix = VoiceCallFix.setUpOnIPhone
 
   private static func missingKey(_ engine: VoiceEngine) -> String {
     "Add your \(engine.provider.name) API key to call from this iPhone."
   }
-#endif
 }
 
 /// Plain-English copy and content-free log summaries for voice call errors:

@@ -67,9 +67,7 @@ struct TalkTests {
       $0.continuesTalkSetup = true
     }
     await store.send(.talkSetupClosed) { $0.continuesTalkSetup = false }
-#if !APP_STORE
-    await store.receive(.delegate(.openVoiceSettings(.provider)))
-#endif
+    await store.receive(.delegate(.openVoiceSettings(.account)))
     await store.skipInFlightEffects()
   }
 

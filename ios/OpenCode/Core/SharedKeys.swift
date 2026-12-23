@@ -819,18 +819,13 @@ extension SharedKey where Self == KeychainKey<String?>.Default {
   /// Your own OpenAI project key for voice calls; never sent to the OpenCode
   /// server. Empty/nil disables Voice.
   static var openAIAPIKey: Self {
-#if APP_STORE
-    // The App Store build keeps no keys on the phone (calls use Server Voice):
-    // an item nothing writes, so a key a TestFlight install saved is never read.
-    Self[.keychain("app-store-no-openai-key"), default: nil]
-#else
     Self[.keychain("openai-api-key"), default: nil]
-#endif
   }
 
   /// Your own xAI key for Grok Voice calls; never sent to the OpenCode server.
   static var xaiAPIKey: Self {
 #if APP_STORE
+    // Grok isn't offered in the App Store build: an item nothing writes.
     Self[.keychain("app-store-no-xai-key"), default: nil]
 #else
     Self[.keychain("xai-api-key"), default: nil]

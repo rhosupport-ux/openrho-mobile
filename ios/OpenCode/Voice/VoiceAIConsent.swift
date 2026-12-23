@@ -60,6 +60,13 @@ struct VoiceAIConsentSheet: View {
 
   private var company: String { VoiceAIConsent.company(provider) }
 
+  /// How the audio gets there. Google's key is only ever on the computer.
+  private var way: String {
+    provider == .openAI
+      ? "straight from this \(ThisDevice.name) if your key is on it, or else through OpenRho on your computer"
+      : "through OpenRho on your computer"
+  }
+
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
@@ -72,12 +79,12 @@ struct VoiceAIConsentSheet: View {
         Text("Voice Calls Use \(company)")
           .font(.title2.weight(.bold))
           .accessibilityAddTraits(.isHeader)
-        // Rho Omni reaches RHOBEAR's own voice gateway directly; every other
-        // provider is brokered through the connected OpenCode server.
+        // Rho Omni reaches RHOBEAR's own voice gateway directly. OpenAI hears a
+        // call from the phone when the key is here, else through the server.
         if provider == .rhobear {
           Text("Voice calls send your microphone audio to your configured RHOBEAR voice gateway, so it can hear you and answer. RHOBEAR handles it under its own privacy policy.")
         } else {
-          Text("Voice calls send your microphone audio to \(company) through your OpenRho server, so it can hear you and answer. \(company) handles it under its own privacy policy.")
+          Text("Voice calls send your microphone audio to \(company) \(way), so it can hear you and answer. \(company) handles it under its own privacy policy.")
         }
         Text("Dictation stays on this \(ThisDevice.name). You can turn Voice off in Settings at any time.")
           .foregroundStyle(.secondary)

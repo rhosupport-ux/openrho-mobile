@@ -77,11 +77,8 @@ What the App Store build leaves out or changes:
 - **Private APIs**: compiled out (docs/architecture.md §5); the public fallbacks run.
 - **`InternalBuild.isTestFlight`** is false: App Review's install has a sandbox receipt too,
   and must not get TestFlight's default diagnostics.
-- **Voice calls go through a server only** (Server Voice: the server's key or its OpenCode
-  Console connection). No phone OpenAI/xAI keys, no Your OpenAI Account page, no Grok, no
-  voice previews; a This iPhone pick chooses automatically. Without a server that can take
-  the call, the call's card says “Couldn’t find an OpenCode server for voice calls.” with
-  Voice Settings. On-device dictation is unchanged.
+- **No Grok in voice calls**: the consent sheet doesn't name xAI yet, so its model and key
+  aren't offered. The person's own OpenAI key on the phone works as in every other build.
 - **Consent**: before a provider (OpenAI or Google) first hears a call, a sheet says so,
   with Continue and Not Now (`VoiceAIConsentSheet`, stored per provider).
 - **Settings**: Developer becomes **About** (version, build, Privacy Policy, Support, the

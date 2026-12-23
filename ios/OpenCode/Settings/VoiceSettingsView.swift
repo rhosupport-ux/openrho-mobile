@@ -37,6 +37,9 @@ struct VoiceSettingsFeature {
     var revealsKey = false
     var isCheckingKey = false
     var keyVerificationError: String?
+    /// Your OpenAI Account is on screen: the key edited there is OpenAI's,
+    /// whatever model calls use.
+    var showsOpenAIAccount = false
     var previewingVoice: CallVoice?
     var previewError: String?
     init(server: OpenCodeServer? = nil, sessions: [OpenCodeSession] = []) {
@@ -44,8 +47,13 @@ struct VoiceSettingsFeature {
       self.sessions = sessions
     }
 
+    /// The model whose key is edited and verified.
+    var keyEngine: VoiceEngine {
+      showsOpenAIAccount && voiceEngine.provider != .openAI ? .gptLive : voiceEngine
+    }
+
     var activeProvider: VoiceProvider {
-      voiceEngine.provider
+      keyEngine.provider
     }
 
     /// The model alone while Voice Provider names who runs it.
@@ -83,12 +91,12 @@ struct VoiceSettingsFeature {
     }
 
     var activeAPIKey: String {
-      (voiceEngine.apiKey(openAI: openAIAPIKey, xAI: xaiAPIKey) ?? "")
+      (keyEngine.apiKey(openAI: openAIAPIKey, xAI: xaiAPIKey) ?? "")
         .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     var isActiveKeyVerified: Bool {
-      voiceEngine.hasVerifiedAPIKey(
+      keyEngine.hasVerifiedAPIKey(
         openAI: openAIAPIKey,
         xAI: xaiAPIKey,
         verifiedFingerprint: verifiedKeyFingerprint
@@ -139,6 +147,7 @@ struct VoiceSettingsFeature {
     case raiseToTalkChanged(Bool)
     case callSoundPackSelected(VoiceCallSoundPack)
     case providerPageAppeared
+    case openAIAccountShown(Bool)
     case voiceModelsLoaded(serverID: String, asked: Int, ServerVoiceModelsAnswer)
     case voiceDelegatorChoiceChanged(VoiceDelegatorChoice)
     case delegatorPageAppeared
@@ -263,7 +272,7 @@ struct VoiceSettingsFeature {
         return verifyCurrentKey(state: &state, debounce: false)
 
       case let .keyVerificationFinished(key, model, result):
-        guard state.activeAPIKey == key, state.voiceEngine.modelID == model else {
+        guard state.activeAPIKey == key, state.keyEngine.modelID == model else {
           return .none
         }
         state.isCheckingKey = false
@@ -332,6 +341,10 @@ struct VoiceSettingsFeature {
         state.$callSoundPack.withLock { $0 = pack }
         return .none
 
+      case let .openAIAccountShown(shown):
+        state.showsOpenAIAccount = shown
+        return .none
+
       case .providerPageAppeared:
         return checkVoiceServers(state.otherSavedServers)
 
@@ -372,7 +385,7 @@ struct VoiceSettingsFeature {
 
   private func verifyCurrentKey(state: inout State, debounce: Bool) -> Effect<Action> {
     let key = state.activeAPIKey
-    let model = state.voiceEngine.modelID
+    let model = state.keyEngine.modelID
     guard !key.isEmpty else {
       state.isCheckingKey = false
       state.keyVerificationError = nil
@@ -435,11 +448,12 @@ struct VoiceSettingsView: View {
   }
 }
 
-/// The Voice page's content:
+/// The Voice page's content, each part under its symbol:
 /// 1. Enable Voice
-/// 2. The Voice Provider row (`VoiceProviderSettingsRow`) and Model; for
+/// 2. Talk: the Voice Provider row (`VoiceProviderSettingsRow`) and Model; for
 ///    Grok, Model (provider plus model) and its xAI Key row. Then Voice
-/// 3. Options: Raise to Talk and Call History
+/// 3. Read Aloud, Dictate and API Keys (`VoicePageSections.swift`)
+/// 4. Options: Raise to Talk and Call History
 struct AdvancedSettingsView: View {
   var send: (HomeFeature.SettingsAction) -> Void = { _ in }
   /// A failed call's card: the Voice Provider page, or Your OpenAI Account
@@ -490,9 +504,10 @@ struct AdvancedSettingsView: View {
     List {
       scopeSection
       enableSection
-      if store.voiceModeEnabled {
-        configurationSection
-      }
+      configurationSection
+      VoiceReadAloudSection()
+      VoiceDictateSection()
+      VoiceKeysSection(store: store, send: send)
       optionsSection
     }
     .listSectionSpacing(.compact)
@@ -544,10 +559,6 @@ struct AdvancedSettingsView: View {
         )
       )
       .accessibilityIdentifier("voice-enable-toggle")
-    } footer: {
-      if !store.voiceModeEnabled {
-        Text(voiceFooterText)
-      }
     }
   }
 
@@ -563,12 +574,10 @@ struct AdvancedSettingsView: View {
         rhoOmniRow
       } else if !store.showsProviderRow {
         keyRow
-#if !APP_STORE
         if store.isEditingKey, store.keySource.isPhoneKey {
           // The key, revealed or about to be, out of every screenshot.
           VoiceKeyEditor(store: store, send: send).hidesFromScreenshots()
         }
-#endif
       }
       if store.voiceEngine != .rhobearOmni {
         voicePickerRow
@@ -576,6 +585,8 @@ struct AdvancedSettingsView: View {
       if store.showsDelegatorRow {
         VoiceDelegatorSettingsRow(store: store, send: send)
       }
+    } header: {
+      Label("Talk", systemImage: "waveform")
     } footer: {
       Text(voiceFooterText)
     }
@@ -868,8 +879,7 @@ struct CallVoicePicker: View {
       .accessibilityIdentifier("call-voice-\(voice.rawValue)")
       .accessibilityAddTraits(isSelected ? .isSelected : [])
 
-#if !APP_STORE
-      // Previews speak through the phone's own key, which the App Store build doesn't keep.
+      // Previews speak through the phone's own key.
       Button {
         store.send(.previewVoiceTapped(voice))
       } label: {
@@ -897,17 +907,11 @@ struct CallVoicePicker: View {
       .accessibilityValue(isPlaying ? "Playing" : "")
       .accessibilityHint(store.previewDisabledHint ?? "")
       .accessibilityIdentifier("voice-preview-\(voice.rawValue)")
-#endif
     }
   }
 
   private func footerText(selected: CallVoice, engine: VoiceEngine) -> String {
-#if APP_STORE
-    let canPreview = true
-#else
-    let canPreview = store.canPreviewVoices
-#endif
-    if !canPreview {
+    if !store.canPreviewVoices {
       return "Add your \(store.activeProvider.name) key in Voice settings to preview voices."
     }
     if Self.isMissing(store.callVoice, on: engine) {

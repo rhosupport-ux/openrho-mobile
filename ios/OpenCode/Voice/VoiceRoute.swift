@@ -30,11 +30,7 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
 
     var message: String {
       switch self {
-#if APP_STORE
-      case .missingPhoneKey: "Couldn’t find an OpenRho server for voice calls. Set up voice on your server to call."
-#else
       case let .missingPhoneKey(engine): "Add your \(engine.provider.name) API key in Settings to use Voice."
-#endif
       case .serverUnsupported: ServerVoiceError.unsupportedServerNotice
       case .rhoVoiceNotReady: "RHOBEAR Omni isn’t ready. Check its setup in Settings › Voice."
       }
@@ -58,14 +54,9 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
       return rhoVoiceReady ? .server(.rhobearOmni) : .unavailable(.rhoVoiceNotReady)
     }
 #if APP_STORE
-    // The App Store build calls only through a server (Server Voice): there are
-    // no keys on the phone, so no phone-key route and no Grok.
+    // Grok isn't offered in the App Store build: a pick an earlier build left runs as GPT-Live.
     let selectedEngine = selectedEngine == .grok ? VoiceEngine.gptLive : selectedEngine
-    guard serverVoiceEnabled else { return .unavailable(.missingPhoneKey(selectedEngine)) }
-    guard serverVoiceSupport != .unsupported else { return .unavailable(.serverUnsupported) }
-    if serverVoiceProvider == .geminiLive { return .server(.geminiLive) }
-    return .server(.openAI(selectedEngine == .gptLive ? .gptLive : .realtime))
-#else
+#endif
     // Server Voice never owns Grok, including when Gemini is selected on the server.
     if selectedEngine == .grok {
       return hasXAIKey ? .phoneKey(.grok) : .unavailable(.missingPhoneKey(.grok))
@@ -80,7 +71,6 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     if serverVoiceEnabled, !fallsBackToPhoneKey { return .unavailable(.serverUnsupported) }
     // Automatic falls back only after a confirmed unsupported route.
     return hasOpenAIKey ? .phoneKey(selectedEngine) : .unavailable(.missingPhoneKey(selectedEngine))
-#endif
   }
 
   var isAvailable: Bool {

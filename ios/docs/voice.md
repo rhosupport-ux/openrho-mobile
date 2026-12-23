@@ -38,10 +38,9 @@ Outside those windows nothing is sent, so an idle session lets the cellular radi
 WebRTC warm-ups within `rtcWarmGap` (5 s) of the last are skipped.
 `VoiceRouteTests` covers all 192 input combinations and startup cancellation.
 
-The App Store build (`APP_STORE`, docs/releasing.md#app-store-build) has no phone keys:
-`VoiceRoute.resolve` returns a server route or `.unavailable`, Grok runs as GPT-Live, a This
-iPhone pick chooses automatically, and the key shared keys read items nothing writes. Before
-a provider first hears a call it asks once (`VoiceAIConsent`, `VoiceAIConsentSheet` over the
+The App Store build (`APP_STORE`, docs/releasing.md#app-store-build) keeps the person's own
+OpenAI key on the phone like every other build, and calls OpenAI straight with it. It doesn't
+offer Grok, whose saved pick runs as GPT-Live. Before a provider first hears a call it asks once (`VoiceAIConsent`, `VoiceAIConsentSheet` over the
 session: Continue starts the call, Not Now or a swipe ends it with `.cancel`).
 `AppStoreBuildTests` covers it.
 
@@ -52,8 +51,14 @@ session: Continue starts the call, Not Now or a swipe ends it with `.cancel`).
   **Realtime**, or **Grok Voice** via `VoiceCallCoordinator`, grouped by
   `VoiceProvider`); for Grok, **Model** and its **xAI Key** row (showing `Verified`,
   `Saved`, or `Missing` and expanding inline to edit). Then **Voice**
-  (`CallVoicePicker`), **Raise to Talk**, **Call Sounds** and **Call History**. The
-  phone's OpenAI key lives on Voice Provider's **Your OpenAI Account** page.
+  (`CallVoicePicker`). These stand under **Talk** (a wave) whether or not Voice is on.
+  Then (`VoicePageSections.swift`) **Read Aloud** (a speaker): the device voice Listen reads
+  replies with (`ListenVoice`, `@Shared(.listenVoice)`; a tap picks it and plays a sample);
+  **Dictate** (a microphone): Apple's on-device model, the only one; **API Keys** (a key):
+  OpenAI's, kept on the phone, and Google's, which says whether the computer has it. Then
+  **Raise to Talk**, **Call Sounds** and **Call History**. The phone's OpenAI key is edited on
+  **Your OpenAI Account**, opened from API Keys and from Voice Provider; there the key is
+  always OpenAI's (`keyEngine`), whatever model calls use.
 - Each engine's provider has its own key in the keychain: OpenAI for GPT-Live and
   Realtime, xAI for Grok Voice (`VoiceEngine.provider`). The key row, the preflight,
   and whether the call button shows follow the selected engine.

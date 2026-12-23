@@ -86,10 +86,9 @@ nonisolated extension CallVoice {
 nonisolated extension VoiceProvider: CaseIterable, Codable, Hashable, Identifiable {
   static var allCases: [Self] { [.openAI, .xAI, .rhobear] }
 
-  /// The providers Settings offers models from. The App Store build calls only
-  /// through a server, which runs OpenAI (and Gemini, as a provider of its own),
-  /// so Grok, which needs this iPhone's xAI key, isn't offered. RHOBEAR needs no
-  /// phone key — its account lives on the configured gateway — so it is.
+  /// The providers Settings offers models from. The App Store build asks before
+  /// a provider first hears a call (`VoiceAIConsent`), and doesn't name xAI yet,
+  /// so Grok isn't offered there.
 #if APP_STORE
   static var callable: [Self] { [.openAI, .rhobear] }
 #else

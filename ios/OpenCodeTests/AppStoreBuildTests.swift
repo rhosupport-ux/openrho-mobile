@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 // The App Store build's gates (docs/releasing.md#app-store-build). Runs only in a
 // build made with APP_STORE=1; the binary's strings are scripts/app-store-check.sh's.
 #if APP_STORE
@@ -43,9 +45,9 @@ struct AppStoreBuildTests {
     #expect(!ClientTool.allCases.map(\.rawValue).contains("voice_request_screen"))
   }
 
-  /// No phone keys: whatever keys or picks earlier builds left, calls go
-  /// through a server or don't start, and Grok runs as GPT-Live.
-  @Test func callsGoOnlyThroughAServer() {
+  /// Grok isn't offered here: whatever pick an earlier build left, it runs as
+  /// GPT-Live, on a server or on this iPhone's OpenAI key.
+  @Test func grokNeverRuns() {
     for engine in VoiceEngine.allCases {
       for support in [ServerVoiceSupport.unknown, .checking, .supported, .unsupported] {
         for provider in ServerVoiceProvider.allCases {
@@ -54,9 +56,10 @@ struct AppStoreBuildTests {
               selectedEngine: engine, serverVoiceEnabled: serverVoiceEnabled, serverVoiceProvider: provider,
               serverVoiceSupport: support, hasOpenAIKey: true, hasXAIKey: true
             )
-            if case .phoneKey = route { Issue.record("phone key route for \(engine) \(support) \(provider)") }
             #expect(route.engine != .grok)
-            if !serverVoiceEnabled { #expect(!route.isAvailable) }
+            if !serverVoiceEnabled, engine != .rhobearOmni {
+              #expect(route == .phoneKey(engine == .realtime ? .realtime : .gptLive))
+            }
           }
         }
       }
@@ -64,22 +67,23 @@ struct AppStoreBuildTests {
     #expect(!VoiceProvider.callable.contains(.xAI))
   }
 
-  @Test func aThisIPhonePickChoosesAServer() {
+  @Test func thisIPhonesKeyTakesCallsWhenPicked() {
     let server = OpenCodeServer(url: "http://127.0.0.1:4096", username: "opencode", password: "secret", name: "My Mac")
     let pick = VoicePick.resolve(
       choice: .phone, provider: .openAI, connected: server, saved: [server],
       readiness: VoiceReadiness(hasPhoneKey: true)
     )
-    #expect(pick.server == server)
+    #expect(pick.place == .phone)
   }
 
-  @Test func aCallWithoutAServerSaysWhatToSetUp() {
+  @Test func aCallWithoutAKeyOpensTheKeyPage() {
     let diagnosis = VoiceCallDiagnosis.diagnose(
       message: VoiceRoute.Reason.missingPhoneKey(.gptLive).message,
       route: .unavailable(.missingPhoneKey(.gptLive)), place: nil
     )
-    #expect(diagnosis.fix == .chooseProvider)
-    #expect(diagnosis.sentence.hasPrefix("Couldn’t"))
+    #expect(diagnosis.fix == .setUpOnIPhone)
+    #expect(diagnosis.sentence == "Add your OpenAI API key to call from this iPhone.")
+    #expect(VoiceCallFix.setUpPage(diagnosed: true) == .account)
   }
 
   /// The first call waits on the sheet; Continue records it and the call
@@ -135,7 +139,7 @@ struct AppStoreBuildTests {
     #expect(appStore.data(for: "saved-servers") == Data("servers".utf8))
     #expect(appStore.data(for: "session-notification-callbacks") == Data("callbacks".utf8))
     #expect(appStore.data(for: "saved-server") == nil)
-    // Phone keys stay behind: the App Store build calls through a server.
+    // Phone keys stay behind: a key is added here by the person, never carried over.
     #expect(appStore.data(for: "openai-api-key") == nil)
 
     // A server paired in the App Store build is never replaced by the older one.

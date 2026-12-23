@@ -70,14 +70,8 @@ extension SessionFeature {
     case .talkSetupClosed:
       guard state.continuesTalkSetup else { return .none }
       state.continuesTalkSetup = false
-#if APP_STORE
-      // The key is on the computer now, or not: ask it again.
-      if let server = state.voiceBroker.broker.server { VoiceModelsCache.invalidate(serverID: server.persistenceID) }
-      return .send(.talkTapped(state.talkTrigger))
-#else
       // Settings is a sheet too: it waits until this one has gone.
-      return .send(.delegate(.openVoiceSettings(.provider)))
-#endif
+      return .send(.delegate(.openVoiceSettings(state.talkState == .needsUpdate ? .provider : .account)))
 
     default:
       return .none
@@ -126,25 +120,16 @@ struct TalkSetupView: View {
   let onContinue: () -> Void
   let onNotNow: () -> Void
 
-  /// The App Store build keeps no key on the phone.
   private var whatToDo: String {
     switch need {
     case .update: "Update OpenRho on your computer, then come back and tap the wave again."
     case .key:
-#if APP_STORE
-      "A call needs your own OpenAI or Google key. Add it in OpenRho on your computer, then come back and tap Try Again."
-#else
-      "A call needs your own key: OpenAI or Google on your computer, or OpenAI on this \(ThisDevice.name). You add it once."
-#endif
+      "A call needs your own key: OpenAI on this \(ThisDevice.name), or OpenAI or Google in OpenRho on your computer. You add it once."
     }
   }
 
   private var button: String {
-#if APP_STORE
-    "Try Again"
-#else
-    need == .key ? "Use Your Own Key" : "Open Voice Settings"
-#endif
+    need == .key ? "Add Your Key" : "Open Voice Settings"
   }
 
   var body: some View {
