@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Аюулгүй байдлын шүүлтүүр хариуг хориглолоо</string>
     <string name="server_run_error_rate_limit">Хүсэлтийн давтамжийн хязгаарт хүрлээ</string>
     <string name="server_run_error_quota">Хэрэглээний хязгаарт хүрлээ</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Таны кредит дууслаа.</string>
     <string name="server_run_error_auth">Үйлчилгээ үзүүлэгч түлхүүрийг зөвшөөрсөнгүй</string>
     <string name="server_run_error_invalid_request">Үйлчилгээ үзүүлэгч хүсэлтийг зөвшөөрсөнгүй</string>
     <string name="server_run_error_overloaded">Загвар хэт ачаалалтай байна</string>

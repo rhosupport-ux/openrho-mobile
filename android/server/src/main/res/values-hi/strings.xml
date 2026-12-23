@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">सुरक्षा फ़िल्टर ने जवाब रोक दिया</string>
     <string name="server_run_error_rate_limit">अनुरोधों की दर की सीमा पूरी हो गई</string>
     <string name="server_run_error_quota">उपयोग की सीमा पूरी हो गई</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">आपका क्रेडिट ख़त्म हो गया है।</string>
     <string name="server_run_error_auth">प्रोवाइडर ने अपनी कुंजी अस्वीकार कर दी</string>
     <string name="server_run_error_invalid_request">प्रोवाइडर ने अनुरोध अस्वीकार कर दिया</string>
     <string name="server_run_error_overloaded">मॉडल पर बहुत ज़्यादा लोड है</string>

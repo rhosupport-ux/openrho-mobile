@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">安全フィルターが応答をブロックしました</string>
     <string name="server_run_error_rate_limit">レート制限に達しました</string>
     <string name="server_run_error_quota">使用制限に達しました</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">クレジットがなくなりました。</string>
     <string name="server_run_error_auth">プロバイダーがAPIキーを拒否しました</string>
     <string name="server_run_error_invalid_request">プロバイダーがリクエストを拒否しました</string>
     <string name="server_run_error_overloaded">モデルが混み合っています</string>

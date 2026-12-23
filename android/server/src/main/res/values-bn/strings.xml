@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">নিরাপত্তা ফিল্টার উত্তরটি আটকে দিয়েছে</string>
     <string name="server_run_error_rate_limit">অনুরোধের হারের সীমায় পৌঁছেছে</string>
     <string name="server_run_error_quota">ব্যবহারের সীমায় পৌঁছেছে</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">আপনার ক্রেডিট শেষ হয়ে গেছে।</string>
     <string name="server_run_error_auth">প্রদানকারী তার কী প্রত্যাখ্যান করেছে</string>
     <string name="server_run_error_invalid_request">প্রদানকারী অনুরোধটি প্রত্যাখ্যান করেছে</string>
     <string name="server_run_error_overloaded">মডেলে অতিরিক্ত চাপ রয়েছে</string>

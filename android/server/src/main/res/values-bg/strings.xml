@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Филтърът за безопасност блокира отговора</string>
     <string name="server_run_error_rate_limit">Достигнат е лимитът за заявки</string>
     <string name="server_run_error_quota">Достигнат е лимитът за използване</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Кредитът ви свърши.</string>
     <string name="server_run_error_auth">Доставчикът отхвърли API ключа</string>
     <string name="server_run_error_invalid_request">Доставчикът отхвърли заявката</string>
     <string name="server_run_error_overloaded">Моделът е претоварен</string>

@@ -51,6 +51,8 @@
     <string name="server_run_error_content_filter">Bezpečnostní filtr zablokoval odpověď</string>
     <string name="server_run_error_rate_limit">Dosažen limit požadavků</string>
     <string name="server_run_error_quota">Dosažen limit využití</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Došel vám kredit.</string>
     <string name="server_run_error_auth">Poskytovatel odmítl API klíč</string>
     <string name="server_run_error_invalid_request">Poskytovatel odmítl požadavek</string>
     <string name="server_run_error_overloaded">Model je přetížený</string>

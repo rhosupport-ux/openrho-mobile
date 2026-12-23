@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Trygdarfiltur forðaði svarinum</string>
     <string name="server_run_error_rate_limit">Mark fyri umbønum er nátt</string>
     <string name="server_run_error_quota">Nýtslumark er nátt</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Tú hevur einki kreditt eftir.</string>
     <string name="server_run_error_auth">Veitarin góðtók ikki lykilin</string>
     <string name="server_run_error_invalid_request">Veitarin noktaði umbønini</string>
     <string name="server_run_error_overloaded">Modellið er ovbyrjað</string>

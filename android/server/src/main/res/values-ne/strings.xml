@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">सुरक्षा फिल्टरले जवाफ रोक्यो</string>
     <string name="server_run_error_rate_limit">अनुरोध दरको सीमा पुग्यो</string>
     <string name="server_run_error_quota">प्रयोग सीमा पुग्यो</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">तपाईंको क्रेडिट सकियो।</string>
     <string name="server_run_error_auth">प्रदायकले आफ्नो कुञ्जी अस्वीकार गर्‍यो</string>
     <string name="server_run_error_invalid_request">प्रदायकले अनुरोध अस्वीकार गर्‍यो</string>
     <string name="server_run_error_overloaded">मोडेलमा अत्यधिक भार छ</string>
