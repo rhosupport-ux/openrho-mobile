@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Ta bort server</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Kontrollera att datorn är på, att OpenRho är öppet på den och att den här telefonen är på samma Wi-Fi.</string>
+    <string name="app_error_check_computer">Kontrollera att datorn är på och att OpenRho är öppet på den.</string>
+    <string name="app_error_check_address">Kontrollera om adressen är felskriven. Om den slutar på .ts.net slår du på Tailscale på den här telefonen.</string>
+    <string name="app_error_check_internet">Kontrollera den här telefonens internetanslutning.</string>
     <string name="app_error_phase">Fas: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Försök: %1$d</string>

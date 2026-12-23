@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">คลิปบอร์ดของคุณว่างเปล่า</string>
     <string name="settings_resonance_link_problem">ป้อนลิงก์จับคู่แบบเต็มจาก การตั้งค่า → จับคู่ ใน OpenRho เดสก์ท็อป</string>
     <string name="settings_resonance_title">จับคู่กับเซิร์ฟเวอร์ของคุณ</string>
+    <string name="settings_resonance_intro">OpenRho ทำงานบนคอมพิวเตอร์ของคุณ\nโทรศัพท์เครื่องนี้ใช้สั่งงาน</string>
     <string name="settings_resonance_mode_label">ตำแหน่งที่เรียกใช้ OpenRho</string>
     <string name="settings_resonance_mode_desktop">เดสก์ท็อป</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">คัดลอก %1$s</string>
     <string name="settings_resonance_scan_code">สแกนรหัส</string>
     <string name="settings_resonance_add_manually">เพิ่มเซิร์ฟเวอร์ด้วยตนเอง</string>
+    <string name="settings_resonance_send_link">ยังไม่มี OpenRho ที่นั่นใช่ไหม ส่งลิงก์</string>
     <string name="settings_resonance_scan_hint">ชี้กล้องไปที่รหัสบนเซิร์ฟเวอร์ของคุณ</string>
     <string name="settings_resonance_paste_link">วางลิงก์</string>
     <string name="settings_resonance_no_camera_title">ไม่มีกล้องที่พร้อมใช้งาน</string>

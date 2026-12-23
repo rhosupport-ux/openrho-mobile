@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Буфери шумо холист</string>
     <string name="settings_resonance_link_problem">Пайванди ҷуфткунии пурраро аз Танзимотҳо → Ҷуфткунӣ дар OpenRho Десктоп ворид кунед</string>
     <string name="settings_resonance_title">Бо сервери шумо ҷуфт кунед</string>
+    <string name="settings_resonance_intro">OpenRho дар компютери шумо кор мекунад.\nИн телефон онро идора мекунад.</string>
     <string name="settings_resonance_mode_label">OpenRho дар куҷо иҷро мешавад</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">%1$s-ро нусхабардорӣ кунед</string>
     <string name="settings_resonance_scan_code">Рамзро скан кунед</string>
     <string name="settings_resonance_add_manually">Серверро дастӣ илова кунед</string>
+    <string name="settings_resonance_send_link">Дар он ҷо ҳоло OpenRho нест? Пайвандро фиристед</string>
     <string name="settings_resonance_scan_hint">Камераро ба рамзи сервери шумо равона кунед</string>
     <string name="settings_resonance_paste_link">Пайвандро часбонед</string>
     <string name="settings_resonance_no_camera_title">Камера дастрас нест</string>

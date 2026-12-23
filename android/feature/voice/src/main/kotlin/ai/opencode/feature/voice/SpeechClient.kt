@@ -3,6 +3,8 @@
 // reports exactly what the server answers and synthesis is never faked.
 package ai.opencode.feature.voice
 
+import kotlinx.serialization.Serializable
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
@@ -42,6 +44,25 @@ class SpeechAudio(val bytes: ByteArray, val mimeType: String) {
 
 /** What a server last said of its speech route. */
 enum class SpeechSupport { unknown, supported, unsupported }
+
+/** A server's answer, and the [VoiceModelsCache.epoch] it was asked in: one from before a reconnect is asked again. */
+@Serializable
+data class SpeechSupportAnswer(val support: SpeechSupport, val epoch: Int)
+
+/** Whether Listen shows on a server's replies: only once the server says it can speak. */
+object SpeechSupportCache {
+    /** Asks the server once per connection. Without an answer the last one stands, and the next session asks again. */
+    suspend fun offersListen(server: OpenCodeServer, speech: SpeechClient): Boolean {
+        val id = server.persistenceID
+        val epoch = VoiceModelsCache.epoch(id)
+        val answers = shared(VoiceSharedKeys.speechSupportByServer)
+        if (answers.value[id]?.epoch != epoch) {
+            val support = speech.support(server)
+            if (support != SpeechSupport.unknown) answers.update { it + (id to SpeechSupportAnswer(support, epoch)) }
+        }
+        return answers.value[id]?.support == SpeechSupport.supported
+    }
+}
 
 /** Why a Listen synthesis failed. Mirrors [RhoVoiceError]'s shape. */
 sealed class SpeechError(message: String) : Exception(message) {

@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">სერვერის წაშლა</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">შეამოწმეთ, რომ კომპიუტერი ჩართულია, მასზე OpenRho გახსნილია და ეს ტელეფონი იმავე Wi-Fi-ზეა.</string>
+    <string name="app_error_check_computer">შეამოწმეთ, რომ კომპიუტერი ჩართულია და მასზე OpenRho გახსნილია.</string>
+    <string name="app_error_check_address">შეამოწმეთ, რომ მისამართში შეცდომა არ არის. თუ ის .ts.net-ით მთავრდება, ჩართეთ Tailscale ამ ტელეფონზე.</string>
+    <string name="app_error_check_internet">შეამოწმეთ ამ ტელეფონის ინტერნეტკავშირი.</string>
     <string name="app_error_phase">ეტაპი: %1$s</string>
     <string name="app_error_server">სერვერი: %1$s</string>
     <string name="app_error_attempt">მცდელობა: %1$d</string>

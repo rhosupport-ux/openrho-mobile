@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Votre presse-papiers est vide</string>
     <string name="settings_resonance_link_problem">Saisissez le lien d’appairage complet disponible dans Paramètres → Couplage d’OpenRho pour ordinateur.</string>
     <string name="settings_resonance_title">Coupler avec votre serveur</string>
+    <string name="settings_resonance_intro">OpenRho travaille sur votre ordinateur.\nCe téléphone le dirige.</string>
     <string name="settings_resonance_mode_label">Où OpenRho s’exécute</string>
     <string name="settings_resonance_mode_desktop">Bureau</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Copier %1$s</string>
     <string name="settings_resonance_scan_code">Scanner le code</string>
     <string name="settings_resonance_add_manually">Ajouter un serveur manuellement</string>
+    <string name="settings_resonance_send_link">Pas encore d’OpenRho là-bas ? Envoyer le lien</string>
     <string name="settings_resonance_scan_hint">Visez le code affiché sur votre serveur</string>
     <string name="settings_resonance_paste_link">Coller le lien</string>
     <string name="settings_resonance_no_camera_title">Aucune caméra disponible</string>

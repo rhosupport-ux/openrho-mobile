@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Հեռացնել սերվերը</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Ստուգեք, որ համակարգիչը միացված է, OpenRho-ն բացված է դրա վրա, և այս հեռախոսը նույն Wi-Fi ցանցում է։</string>
+    <string name="app_error_check_computer">Ստուգեք, որ համակարգիչը միացված է, և OpenRho-ն բացված է դրա վրա։</string>
+    <string name="app_error_check_address">Ստուգեք, որ հասցեում վրիպակ չկա։ Եթե այն ավարտվում է .ts.net-ով, միացրեք Tailscale-ը այս հեռախոսում։</string>
+    <string name="app_error_check_internet">Ստուգեք այս հեռախոսի ինտերնետ կապը։</string>
     <string name="app_error_phase">Փուլ՝ %1$s</string>
     <string name="app_error_server">Սերվեր՝ %1$s</string>
     <string name="app_error_attempt">Փորձ՝ %1$d</string>

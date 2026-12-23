@@ -344,4 +344,18 @@
     <string name="session_media_loading_earlier">Se încarcă…</string>
     <string name="session_media_earlier_failed">Mesajele anterioare nu s-au putut încărca. Verifică conexiunea și încearcă din nou.</string>
     <string name="session_media_earlier_nothing_new">Nimic nou în mesajele tocmai încărcate. Cele anterioare ar putea avea mai mult.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Conținut sexual despre un minor</string>
+    <string name="session_report_reason_hate">Ură sau hărțuire</string>
+    <string name="session_report_reason_violent">Sexual sau violent</string>
+    <string name="session_report_reason_dangerous">Periculos sau ilegal</string>
+    <string name="session_report_reason_other">Altceva</string>
+    <string name="session_report_note">Ce este în neregulă? (opțional)</string>
+    <string name="session_report_sends">Aceasta ajunge la RHOBEAR, împreună cu motivul și rândul pe care îl adaugi. Dacă răspunsul conține o parolă sau o cheie, nu îl trimite.</string>
+    <string name="session_report_honest">Prin trimitere declari că raportul este onest și corect.</string>
+    <string name="session_report_sending">Se trimite…</string>
+    <string name="session_report_failed">Nu s-a putut confirma că raportul a ajuns. Verifică conexiunea și încearcă din nou.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Mulțumim. RHOBEAR a primit raportul tău. Referința este %1$s.</string>
 </resources>

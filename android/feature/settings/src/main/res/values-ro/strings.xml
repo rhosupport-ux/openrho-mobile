@@ -53,7 +53,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Notificări</string>
-    <string name="settings_notifications_unavailable">Încă indisponibil</string>
     <string name="settings_email_support">Scrie echipei de asistență</string>
     <string name="settings_notifications_notify_about">Notificări pentru</string>
     <string name="settings_notifications_level_all">Totul</string>

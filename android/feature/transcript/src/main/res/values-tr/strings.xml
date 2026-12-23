@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Yanıtı kopyala</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Bu Yanıtı Bildir</string>
     <string name="transcript_reply_listen_description">Yanıtı dinle</string>
     <string name="transcript_reply_listen_loading">Yanıt sesi yükleniyor</string>
     <string name="transcript_reply_listen_pause">Duraklat</string>

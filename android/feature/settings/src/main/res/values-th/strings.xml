@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">การแจ้งเตือน</string>
-    <string name="settings_notifications_unavailable">ยังไม่พร้อมใช้งาน</string>
     <string name="settings_email_support">ส่งอีเมลถึงฝ่ายสนับสนุน</string>
     <string name="settings_notifications_notify_about">แจ้งเตือนเกี่ยวกับ</string>
     <string name="settings_notifications_level_all">ทุกอย่าง</string>

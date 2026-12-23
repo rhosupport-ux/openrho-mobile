@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Το φίλτρο ασφαλείας μπλόκαρε την απάντηση</string>
     <string name="server_run_error_rate_limit">Συμπληρώθηκε το όριο αιτημάτων</string>
     <string name="server_run_error_quota">Συμπληρώθηκε το όριο χρήσης</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Το υπόλοιπό σας εξαντλήθηκε.</string>
     <string name="server_run_error_auth">Ο πάροχος απέρριψε το κλειδί του</string>
     <string name="server_run_error_invalid_request">Ο πάροχος απέρριψε το αίτημα</string>
     <string name="server_run_error_overloaded">Το μοντέλο είναι υπερφορτωμένο</string>

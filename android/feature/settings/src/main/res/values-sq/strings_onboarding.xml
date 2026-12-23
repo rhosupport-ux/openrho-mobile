@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Kujtesa e fragmenteve është bosh</string>
     <string name="settings_resonance_link_problem">Shkruaj lidhjen e plotë të çiftimit nga Cilësimet → Çiftim në OpenRho desktop.</string>
     <string name="settings_resonance_title">Çiftohu me serverin tënd</string>
+    <string name="settings_resonance_intro">OpenRho punon në kompjuterin tënd.\nKy telefon e drejton.</string>
     <string name="settings_resonance_mode_label">Ku ekzekutohet OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopjo %1$s</string>
     <string name="settings_resonance_scan_code">Skano kodin</string>
     <string name="settings_resonance_add_manually">Shto server manualisht</string>
+    <string name="settings_resonance_send_link">Ende s’ka OpenRho atje? Dërgo lidhjen</string>
     <string name="settings_resonance_scan_hint">Drejto kamerën te kodi në serverin tënd</string>
     <string name="settings_resonance_paste_link">Ngjit lidhjen</string>
     <string name="settings_resonance_no_camera_title">Asnjë kamerë e disponueshme</string>

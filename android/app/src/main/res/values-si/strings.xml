@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">සේවාදායකය ඉවත් කරන්න</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">පරිගණකය ක්‍රියාත්මක බවත්, එහි OpenRho විවෘත බවත්, මෙම දුරකථනය එකම Wi-Fi එකේ ඇති බවත් පරීක්ෂා කරන්න.</string>
+    <string name="app_error_check_computer">පරිගණකය ක්‍රියාත්මක බවත්, එහි OpenRho විවෘත බවත් පරීක්ෂා කරන්න.</string>
+    <string name="app_error_check_address">ලිපිනයේ අක්ෂර වැරදි තිබේදැයි පරීක්ෂා කරන්න. එය .ts.net වලින් අවසන් වන්නේ නම්, මෙම දුරකථනයේ Tailscale සක්‍රිය කරන්න.</string>
+    <string name="app_error_check_internet">මෙම දුරකථනයේ අන්තර්ජාල සම්බන්ධතාවය පරීක්ෂා කරන්න.</string>
     <string name="app_error_phase">අදියර: %1$s</string>
     <string name="app_error_server">සේවාදායකය: %1$s</string>
     <string name="app_error_attempt">උත්සාහය: %1$d</string>

@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Xóa máy chủ</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Kiểm tra xem máy tính đã bật, OpenRho đang mở trên đó và điện thoại này dùng cùng mạng Wi-Fi chưa.</string>
+    <string name="app_error_check_computer">Kiểm tra xem máy tính đã bật và OpenRho đang mở trên đó chưa.</string>
+    <string name="app_error_check_address">Kiểm tra xem địa chỉ có lỗi gõ không. Nếu địa chỉ kết thúc bằng .ts.net, hãy bật Tailscale trên điện thoại này.</string>
+    <string name="app_error_check_internet">Kiểm tra kết nối internet của điện thoại này.</string>
     <string name="app_error_phase">Giai đoạn: %1$s</string>
     <string name="app_error_server">Máy chủ: %1$s</string>
     <string name="app_error_attempt">Lần thử: %1$d</string>

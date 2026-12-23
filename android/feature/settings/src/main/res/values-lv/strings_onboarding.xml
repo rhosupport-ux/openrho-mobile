@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Starpliktuve ir tukša</string>
     <string name="settings_resonance_link_problem">Ievadi pilnu saiti savienošanai pārī no Iestatījumi → Savieno pārī OpenRho datora lietotnē.</string>
     <string name="settings_resonance_title">Savienot pārī ar tavu serveri</string>
+    <string name="settings_resonance_intro">OpenRho strādā jūsu datorā.\nŠis tālrunis to vada.</string>
     <string name="settings_resonance_mode_label">Kur darbojas OpenRho</string>
     <string name="settings_resonance_mode_desktop">Datora lietotne</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopēt %1$s</string>
     <string name="settings_resonance_scan_code">Skenēt kodu</string>
     <string name="settings_resonance_add_manually">Pievienot serveri manuāli</string>
+    <string name="settings_resonance_send_link">Tur vēl nav OpenRho? Nosūtiet saiti</string>
     <string name="settings_resonance_scan_hint">Norādi uz kodu tavā serverī</string>
     <string name="settings_resonance_paste_link">Ielīmēt saiti</string>
     <string name="settings_resonance_no_camera_title">Kamera nav pieejama</string>

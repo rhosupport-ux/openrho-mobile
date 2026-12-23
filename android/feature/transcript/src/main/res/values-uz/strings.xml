@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Javobni nusxalash</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Bu javob haqida xabar berish</string>
     <string name="transcript_reply_listen_description">Javobni tinglash</string>
     <string name="transcript_reply_listen_loading">Javobning audiosi yuklanmoqda</string>
     <string name="transcript_reply_listen_pause">To‘xtatish</string>

@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Բեռնվում է…</string>
     <string name="session_media_earlier_failed">Չհաջողվեց բեռնել նախորդ հաղորդագրությունները։ Ստուգեք կապը և կրկին փորձեք։</string>
     <string name="session_media_earlier_nothing_new">Հենց բեռնված հաղորդագրություններում նոր ոչինչ չկա։ Նախորդներում կարող է ավելին լինել։</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Սեռական բովանդակություն անչափահասի մասին</string>
+    <string name="session_report_reason_hate">Ատելություն կամ հետապնդում</string>
+    <string name="session_report_reason_violent">Սեռական կամ բռնի</string>
+    <string name="session_report_reason_dangerous">Վտանգավոր կամ անօրինական</string>
+    <string name="session_report_reason_other">Այլ բան</string>
+    <string name="session_report_note">Ի՞նչն է սխալ։ (ըստ ցանկության)</string>
+    <string name="session_report_sends">Սա ուղարկվում է RHOBEAR-ին՝ պատճառի և ձեր ավելացրած տողի հետ։ Եթե պատասխանում գաղտնաբառ կամ բանալի կա, մի՛ ուղարկեք։</string>
+    <string name="session_report_honest">Ուղարկելով՝ դուք հաստատում եք, որ հաղորդումն ազնիվ է և ճշգրիտ։</string>
+    <string name="session_report_sending">Ուղարկվում է…</string>
+    <string name="session_report_failed">Չհաջողվեց հաստատել, որ հաղորդումը տեղ է հասել։ Ստուգեք կապը և նորից փորձեք։</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Շնորհակալություն։ RHOBEAR-ը ստացել է ձեր հաղորդումը։ Դրա համարն է՝ %1$s։</string>
 </resources>

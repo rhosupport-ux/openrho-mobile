@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged over the release build while OC_FIRST_PLAY_RELEASE is true (LaunchFeatures): no voice calls.
+     Dictation keeps its own microphone service. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- Attaching a location is a one-time share. For apps targeting Android 17, Google Play wants precise
+         one-time fixes through the system's location button, which we don't have yet: approximate only until then. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
+    <application>
+        <service android:name="ai.opencode.feature.voice.VoiceCallService" tools:node="remove" />
+        <service android:name="ai.opencode.feature.system.widgets.StartCallTileService" tools:node="remove" />
+        <activity android:name="ai.opencode.feature.system.intents.BackgroundCallActivity" tools:node="remove" />
+    </application>
+</manifest>

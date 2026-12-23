@@ -45,6 +45,8 @@
     <string name="server_run_error_content_filter">Drošības filtrs bloķēja atbildi</string>
     <string name="server_run_error_rate_limit">Sasniegts pieprasījumu biežuma limits</string>
     <string name="server_run_error_quota">Sasniegts lietošanas limits</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Jūsu kredīts ir beidzies.</string>
     <string name="server_run_error_auth">Nodrošinātājs noraidīja API atslēgu</string>
     <string name="server_run_error_invalid_request">Nodrošinātājs noraidīja pieprasījumu</string>
     <string name="server_run_error_overloaded">Modelis ir pārslogots</string>

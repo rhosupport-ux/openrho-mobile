@@ -354,4 +354,18 @@
     <string name="session_media_loading_earlier">Nalaganje…</string>
     <string name="session_media_earlier_failed">Prejšnjih sporočil ni bilo mogoče naložiti. Preverite povezavo in poskusite znova.</string>
     <string name="session_media_earlier_nothing_new">V pravkar naloženih sporočilih ni nič novega. Morda je več v prejšnjih.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Spolna vsebina o mladoletni osebi</string>
+    <string name="session_report_reason_hate">Sovraštvo ali nadlegovanje</string>
+    <string name="session_report_reason_violent">Spolno ali nasilno</string>
+    <string name="session_report_reason_dangerous">Nevarno ali nezakonito</string>
+    <string name="session_report_reason_other">Nekaj drugega</string>
+    <string name="session_report_note">Kaj je narobe? (neobvezno)</string>
+    <string name="session_report_sends">To gre k RHOBEAR-u skupaj z razlogom in vrstico, ki jo dodate. Če odgovor vsebuje geslo ali ključ, ga ne pošiljajte.</string>
+    <string name="session_report_honest">S pošiljanjem potrjujete, da je prijava poštena in točna.</string>
+    <string name="session_report_sending">Pošiljanje …</string>
+    <string name="session_report_failed">Ni bilo mogoče potrditi, da je prijava prispela. Preverite povezavo in poskusite znova.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Hvala. RHOBEAR je prejel vašo prijavo. Njena oznaka je %1$s.</string>
 </resources>

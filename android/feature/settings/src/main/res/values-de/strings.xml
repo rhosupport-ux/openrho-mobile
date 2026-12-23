@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Benachrichtigungen</string>
-    <string name="settings_notifications_unavailable">Noch nicht verfügbar</string>
     <string name="settings_email_support">Support per E-Mail</string>
     <string name="settings_notifications_notify_about">Benachrichtigen über</string>
     <string name="settings_notifications_level_all">Alles</string>

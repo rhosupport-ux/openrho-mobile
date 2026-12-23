@@ -33,6 +33,8 @@
     <string name="server_run_error_content_filter">ຕົວກັ່ນຕອງຄວາມປອດໄພປິດກັ້ນຄຳຕອບ</string>
     <string name="server_run_error_rate_limit">ຮອດຂີດຈຳກັດຄວາມຖີ່ການຮ້ອງຂໍແລ້ວ</string>
     <string name="server_run_error_quota">ຮອດຂີດຈຳກັດການໃຊ້ງານແລ້ວ</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">ເຄຣດິດຂອງເຈົ້າໝົດແລ້ວ.</string>
     <string name="server_run_error_auth">ຜູ້ໃຫ້ບໍລິການປະຕິເສດລະຫັດ API</string>
     <string name="server_run_error_invalid_request">ຜູ້ໃຫ້ບໍລິການປະຕິເສດຄຳຮ້ອງຂໍ</string>
     <string name="server_run_error_overloaded">ຕົວແບບມີພາລະເກີນກຳລັງ</string>

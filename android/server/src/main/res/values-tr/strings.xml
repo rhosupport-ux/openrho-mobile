@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Güvenlik filtresi yanıtı engelledi</string>
     <string name="server_run_error_rate_limit">İstek sınırına ulaşıldı</string>
     <string name="server_run_error_quota">Kullanım sınırına ulaşıldı</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Krediniz bitti.</string>
     <string name="server_run_error_auth">Sağlayıcı API anahtarını reddetti</string>
     <string name="server_run_error_invalid_request">Sağlayıcı isteği reddetti</string>
     <string name="server_run_error_overloaded">Model aşırı yoğun</string>

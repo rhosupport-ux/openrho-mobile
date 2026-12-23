@@ -51,6 +51,8 @@
     <string name="server_run_error_content_filter">Filtr bezpieczeństwa zablokował odpowiedź</string>
     <string name="server_run_error_rate_limit">Osiągnięto limit żądań</string>
     <string name="server_run_error_quota">Osiągnięto limit użycia</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Twoje środki się skończyły.</string>
     <string name="server_run_error_auth">Dostawca odrzucił klucz API</string>
     <string name="server_run_error_invalid_request">Dostawca odrzucił żądanie</string>
     <string name="server_run_error_overloaded">Model jest przeciążony</string>

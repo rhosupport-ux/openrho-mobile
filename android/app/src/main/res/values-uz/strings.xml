@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Serverni olib tashlash</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Kompyuter yoqilganini, unda OpenRho ochiqligini va bu telefon o‘sha Wi-Fi tarmog‘ida ekanini tekshiring.</string>
+    <string name="app_error_check_computer">Kompyuter yoqilganini va unda OpenRho ochiqligini tekshiring.</string>
+    <string name="app_error_check_address">Manzilda xato yo‘qligini tekshiring. U .ts.net bilan tugasa, bu telefonda Tailscale’ni yoqing.</string>
+    <string name="app_error_check_internet">Bu telefonning internet aloqasini tekshiring.</string>
     <string name="app_error_phase">Bosqich: %1$s</string>
     <string name="app_error_server">Server: %1$s</string>
     <string name="app_error_attempt">Urinish: %1$d</string>

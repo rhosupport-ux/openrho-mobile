@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Сервер арилгах</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Компьютер асаалттай, дээр нь OpenRho нээлттэй, энэ утас нэг Wi-Fi-д байгаа эсэхийг шалгана уу.</string>
+    <string name="app_error_check_computer">Компьютер асаалттай, дээр нь OpenRho нээлттэй эсэхийг шалгана уу.</string>
+    <string name="app_error_check_address">Хаягт алдаа байгаа эсэхийг шалгана уу. .ts.net-ээр төгссөн бол энэ утсан дээр Tailscale-ийг асаана уу.</string>
+    <string name="app_error_check_internet">Энэ утасны интернэт холболтыг шалгана уу.</string>
     <string name="app_error_phase">Үе шат: %1$s</string>
     <string name="app_error_server">Сервер: %1$s</string>
     <string name="app_error_attempt">Оролдлого: %1$d</string>

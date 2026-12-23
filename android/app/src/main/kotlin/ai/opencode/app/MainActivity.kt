@@ -305,7 +305,9 @@ class MainActivity : ComponentActivity() {
             val url = intent.dataString ?: return null
             val host = intent.data?.host?.lowercase()
             if (host == "scrawl" || host == "tether") return null
-            if (RhobearAccountClient.callback(url) != null) return AppFeature.Action.Account(AccountAction.BrowserReturned(url))
+            if (RhobearAccountClient.callback(url) != null) {
+                return AppFeature.Action.Account(AccountAction.BrowserReturned(url))
+            }
             // Continue in OpenCode: the share waiting in Shares/ says where to go.
             if (ShareConversation.isContinueURL(url)) return AppFeature.Action.PendingSharesRequested
             SystemAction.fromUrl(url)?.let { return AppFeature.Action.SystemActionReceived(it) }

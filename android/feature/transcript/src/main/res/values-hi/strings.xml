@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">जवाब कॉपी करें</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">इस जवाब की रिपोर्ट करें</string>
     <string name="transcript_reply_listen_description">जवाब सुनें</string>
     <string name="transcript_reply_listen_loading">जवाब का ऑडियो लोड हो रहा है</string>
     <string name="transcript_reply_listen_pause">रोकें</string>

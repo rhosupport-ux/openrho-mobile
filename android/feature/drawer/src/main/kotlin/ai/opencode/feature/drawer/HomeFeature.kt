@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.log.SystemActionOrigin
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.DependencyKey
@@ -487,7 +488,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
          * over it) when the provider row stands in for the key row (not Grok).
          */
         private fun voiceSettingsPath(voicePage: VoiceSettingsPage?): List<SettingsPage> {
-            voicePage ?: return emptyList()
+            if (voicePage == null || !LaunchFeatures.voiceCalls) return emptyList()
             val showsProviderRow = shared(VoiceSharedKeys.voiceEngine).value != VoiceEngine.grok
             if (!showsProviderRow || voicePage == VoiceSettingsPage.voice) return listOf(SettingsPage.Voice)
             return listOf(SettingsPage.Voice, SettingsPage.VoiceProvider(opensAccount = voicePage == VoiceSettingsPage.account))

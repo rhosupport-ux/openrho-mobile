@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Schowek jest pusty</string>
     <string name="settings_resonance_link_problem">Wpisz pełny link parowania z Ustawienia → Parowanie w OpenRho desktop.</string>
     <string name="settings_resonance_title">Sparuj z twoim serwerem</string>
+    <string name="settings_resonance_intro">OpenRho pracuje na twoim komputerze.\nTen telefon nim steruje.</string>
     <string name="settings_resonance_mode_label">Gdzie działa OpenRho</string>
     <string name="settings_resonance_mode_desktop">Desktop</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Kopiuj %1$s</string>
     <string name="settings_resonance_scan_code">Zeskanuj kod</string>
     <string name="settings_resonance_add_manually">Dodaj serwer ręcznie</string>
+    <string name="settings_resonance_send_link">Nie ma tam jeszcze OpenRho? Wyślij link</string>
     <string name="settings_resonance_scan_hint">Skieruj aparat na kod na swoim serwerze</string>
     <string name="settings_resonance_paste_link">Wklej link</string>
     <string name="settings_resonance_no_camera_title">Brak dostępnego aparatu</string>

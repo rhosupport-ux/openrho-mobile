@@ -1,5 +1,6 @@
 package ai.opencode.feature.system.intents
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.log.SystemActionOrigin
 import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.SystemActionInbox
@@ -43,8 +44,8 @@ class SystemActionActivity : Activity() {
             val fromAssistant = intent.getBooleanExtra(EXTRA_FROM_ASSISTANT, false)
             when (val feature = OpenCodeShortcuts.feature(spoken, directory)) {
                 OpenCodeShortcuts.Feature.BackgroundCall, OpenCodeShortcuts.Feature.StartVoiceCall -> when {
-                    !fromAssistant -> {
-                        AppLog.app.notice("App Action call from an unverified caller; opening the session")
+                    !fromAssistant || !LaunchFeatures.voiceCalls -> {
+                        AppLog.app.notice("App Action call from an unverified caller, or without voice calls; opening the session")
                         OpenSessionIntent.perform(SessionEntity.lastViewed(null))
                     }
                     feature == OpenCodeShortcuts.Feature.BackgroundCall -> {

@@ -114,7 +114,10 @@ fun ReplyActions(
     texts: List<String>,
     listenState: ReplyListenState = ReplyListenState.Idle,
     modifier: Modifier = Modifier,
-    onListen: () -> Unit = {},
+    /** Null while the server can't read a reply aloud: no Listen button. */
+    onListen: (() -> Unit)? = null,
+    /** Null where nothing can take a report: no Report button. */
+    onReport: (() -> Unit)? = null,
     onCopy: (String) -> Unit,
 ) {
     var copied by remember { mutableStateOf(false) }
@@ -152,7 +155,8 @@ fun ReplyActions(
                         },
                 ),
         )
-        ReplyListenGlyph(listenState, onListen)
+        if (onListen != null) ReplyListenGlyph(listenState, onListen)
+        if (onReport != null) ReplyReportGlyph(onReport)
     }
 }
 
@@ -213,6 +217,32 @@ private fun ReplyListenGlyph(state: ReplyListenState, onListen: () -> Unit) {
                 )
             }
         }
+    }
+}
+
+/** The reply's Report button (OpenRho), one [ReplyCopyGlyph.slot] after the others: opens the report sheet. */
+@Composable
+private fun ReplyReportGlyph(onReport: () -> Unit) {
+    val scale = min(LocalDensity.current.fontScale, 1.35f)
+    val label = stringResource(R.string.transcript_reply_report)
+    Box(
+        Modifier
+            .width(ReplyCopyGlyph.slot)
+            .rowHitTarget(
+                top = TranscriptMetrics.flowHalf,
+                bottom = ReplyCopyGlyph.targetBottom,
+                leading = 0.dp,
+                target = Modifier
+                    .rowClickable(onClick = onReport)
+                    .clearAndSetSemantics {
+                        contentDescription = label
+                        role = Role.Button
+                        onClick { onReport(); true }
+                    },
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        OpenCodeIcon("exclamationmark.bubble", contentDescription = null, size = (17f * scale).dp, tint = OpenCodeTheme.colors.secondaryText)
     }
 }
 

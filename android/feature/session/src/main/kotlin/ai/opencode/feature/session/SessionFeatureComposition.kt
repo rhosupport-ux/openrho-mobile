@@ -33,6 +33,7 @@ internal fun SessionFeature.reduceCore(state: State, action: Action): Reduced<St
 }
 
 private object ShellOutputSlot
+private object ReplyReportSlot
 private object FolderBrowserSlot
 private object VoiceSlot
 
@@ -104,6 +105,15 @@ internal fun SessionFeature.composedBody(): Reducer<State, Action> {
             embed = Action::ShellOutput,
             child = ShellOutputFeature(),
         )
+        reducer = ifLet(
+            id = ReplyReportSlot,
+            parent = reducer,
+            state = { it.replyReport },
+            setState = { s, c -> s.copy(replyReport = c) },
+            action = { (it as? Action.ReplyReport)?.action },
+            embed = Action::ReplyReport,
+            child = ReplyReportFeature(),
+        )
         // Plain optional: `sessionSheet` runs header `…` menu actions and confirmations while the
         // sheet is closed and keeps in-flight fork/export work alive across sheet dismissal.
         reducer = ifLet(
@@ -169,6 +179,7 @@ internal fun SessionFeature.composedBody(): Reducer<State, Action> {
             Reducer { state, action ->
                 when {
                     action is Action.ShellOutput && state.shellOutput == null -> Reduced(state)
+                    action is Action.ReplyReport && state.replyReport == null -> Reduced(state)
                     action is Action.SessionSheet && state.sessionSheet == null -> Reduced(state)
                     action is Action.FolderBrowser && state.folderBrowser == null -> Reduced(state)
                     action is Action.Voice && state.voice == null -> Reduced(state)

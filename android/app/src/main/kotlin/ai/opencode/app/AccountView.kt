@@ -72,7 +72,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * The pairing page's way into RHOBEAR, once the cloud offers one: "Sign in with RHOBEAR" (or "Your
- * servers" when signed in) under Add Server Manually, so a first launch can skip pairing.
+ * servers" when signed in) under Scan Code, so a first launch can skip pairing.
  */
 @Composable
 internal fun onboardingAccountAction(store: StoreOf<AppFeature.State, AppFeature.Action>, onOpen: () -> Unit): ResonanceExtraAction? {

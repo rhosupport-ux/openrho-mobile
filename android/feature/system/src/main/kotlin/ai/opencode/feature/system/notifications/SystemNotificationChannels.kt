@@ -1,5 +1,6 @@
 package ai.opencode.feature.system.notifications
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.feature.system.R
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -30,12 +31,12 @@ object SystemNotificationChannels {
     fun ensure(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannels(
-            listOf(
+            listOfNotNull(
                 NotificationChannel(VOICE_CALL, context.getString(R.string.system_channel_voice_calls), NotificationManager.IMPORTANCE_DEFAULT).apply {
                     setSound(null, null)
                     enableVibration(false)
                     setShowBadge(false)
-                },
+                }.takeIf { LaunchFeatures.voiceCalls },
                 NotificationChannel(DICTATION, context.getString(R.string.system_channel_recording), NotificationManager.IMPORTANCE_DEFAULT).apply {
                     setSound(null, null)
                     enableVibration(false)

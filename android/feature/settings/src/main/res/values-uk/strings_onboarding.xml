@@ -21,6 +21,7 @@
     <string name="settings_resonance_clipboard_empty">Буфер обміну порожній</string>
     <string name="settings_resonance_link_problem">Введіть повне посилання для сполучення з «Налаштування → Сполучення» в OpenRho desktop.</string>
     <string name="settings_resonance_title">Сполучення з вашим сервером</string>
+    <string name="settings_resonance_intro">OpenRho працює на вашому комп’ютері.\nЦей телефон ним керує.</string>
     <string name="settings_resonance_mode_label">Де працює OpenRho</string>
     <string name="settings_resonance_mode_desktop">Десктоп</string>
     <string name="settings_resonance_mode_cli">CLI</string>
@@ -33,6 +34,7 @@
     <string name="settings_resonance_copy_command">Копіювати %1$s</string>
     <string name="settings_resonance_scan_code">Сканувати код</string>
     <string name="settings_resonance_add_manually">Додати сервер вручну</string>
+    <string name="settings_resonance_send_link">Там ще немає OpenRho? Надішліть посилання</string>
     <string name="settings_resonance_scan_hint">Наведіть на код на вашому сервері</string>
     <string name="settings_resonance_paste_link">Вставити посилання</string>
     <string name="settings_resonance_no_camera_title">Камера недоступна</string>

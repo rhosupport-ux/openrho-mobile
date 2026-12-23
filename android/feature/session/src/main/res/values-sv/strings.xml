@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Laddar…</string>
     <string name="session_media_earlier_failed">Kunde inte ladda tidigare meddelanden. Kontrollera anslutningen och försök igen.</string>
     <string name="session_media_earlier_nothing_new">Inget nytt bland de meddelanden som just laddades. Tidigare meddelanden kan innehålla mer.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Sexuellt innehåll om en minderårig</string>
+    <string name="session_report_reason_hate">Hat eller trakasserier</string>
+    <string name="session_report_reason_violent">Sexuellt eller våldsamt</string>
+    <string name="session_report_reason_dangerous">Farligt eller olagligt</string>
+    <string name="session_report_reason_other">Något annat</string>
+    <string name="session_report_note">Vad är fel med det? (valfritt)</string>
+    <string name="session_report_sends">Det här går till RHOBEAR, tillsammans med anledningen och raden du lägger till. Om svaret innehåller ett lösenord eller en nyckel ska du inte skicka det.</string>
+    <string name="session_report_honest">Genom att skicka intygar du att rapporten är ärlig och korrekt.</string>
+    <string name="session_report_sending">Skickar…</string>
+    <string name="session_report_failed">Det gick inte att bekräfta att rapporten kom fram. Kontrollera anslutningen och försök igen.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Tack. RHOBEAR har fått din rapport. Referensen är %1$s.</string>
 </resources>

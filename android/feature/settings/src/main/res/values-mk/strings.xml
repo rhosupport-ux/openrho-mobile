@@ -52,7 +52,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Известувања</string>
-    <string name="settings_notifications_unavailable">Сè уште не е достапно</string>
     <string name="settings_email_support">Е-пошта до поддршката</string>
     <string name="settings_notifications_notify_about">Известувај за</string>
     <string name="settings_notifications_level_all">Сè</string>

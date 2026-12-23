@@ -35,6 +35,10 @@
     <string name="app_servers_remove_confirm">Αφαίρεση διακομιστή</string>
 
     <!-- Connection error card -->
+    <string name="app_error_check_same_network">Ελέγξτε ότι ο υπολογιστής είναι ανοιχτός, ότι το OpenRho είναι ανοιχτό σε αυτόν και ότι αυτό το τηλέφωνο είναι στο ίδιο Wi-Fi.</string>
+    <string name="app_error_check_computer">Ελέγξτε ότι ο υπολογιστής είναι ανοιχτός και ότι το OpenRho είναι ανοιχτό σε αυτόν.</string>
+    <string name="app_error_check_address">Ελέγξτε τη διεύθυνση για λάθη. Αν τελειώνει σε .ts.net, ενεργοποιήστε το Tailscale σε αυτό το τηλέφωνο.</string>
+    <string name="app_error_check_internet">Ελέγξτε τη σύνδεση αυτού του τηλεφώνου στο διαδίκτυο.</string>
     <string name="app_error_phase">Στάδιο: %1$s</string>
     <string name="app_error_server">Διακομιστής: %1$s</string>
     <string name="app_error_attempt">Προσπάθεια: %1$d</string>

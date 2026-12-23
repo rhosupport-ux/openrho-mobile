@@ -117,6 +117,18 @@ class RhobearAccountClient(
         return answer.string("erased") == "true"
     }
 
+    /** `POST /v1/safety/reports`, the public report channel: its reference. No account goes with it. */
+    suspend fun report(report: ReplyReport): String {
+        val body = buildJsonObject {
+            put("category", report.reason.category)
+            put("target", ReplyReport.TARGET)
+            put("description", report.description)
+            put("good_faith", true)
+            put("accurate", true)
+        }
+        return call(post("v1/safety/reports", body)).string("reference") ?: throw malformed()
+    }
+
     /** The paired-server form of [machine]: the relay's address for it, authorized by the session. */
     fun server(machine: RhobearMachine, account: RhobearAccount): OpenCodeServer = OpenCodeServer(
         url = url("v1/machines", machine.id, "c").toString(),
@@ -188,9 +200,7 @@ class RhobearAccountClient(
         /** Whether [server] came from "Your servers" (a session, not a password), so signing out removes it. */
         fun isSignedInServer(server: OpenCodeServer): Boolean =
             server.password.isEmpty() && server.headers.any { it.name.equals("Authorization", ignoreCase = true) && it.value.startsWith("Bearer ") } &&
-                server.url.toHttpUrlOrNull()?.encodedPath?.let { MACHINE_PATH.matches(it) } == true
-
-        private val MACHINE_PATH = Regex("^/v1/machines/[^/]+/c/?$")
+                server.relayPath.isNotEmpty()
     }
 }
 

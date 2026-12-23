@@ -51,7 +51,6 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
-    <string name="settings_notifications_unavailable">尚未提供</string>
     <string name="settings_email_support">寄電子郵件給支援團隊</string>
     <string name="settings_notifications_notify_about">通知內容</string>
     <string name="settings_notifications_level_all">一切</string>

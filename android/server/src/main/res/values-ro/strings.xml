@@ -45,6 +45,8 @@
     <string name="server_run_error_content_filter">Filtrul de siguranță a blocat răspunsul</string>
     <string name="server_run_error_rate_limit">Limită de solicitări atinsă</string>
     <string name="server_run_error_quota">Limită de utilizare atinsă</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Ai rămas fără credit.</string>
     <string name="server_run_error_auth">Furnizorul a respins cheia API</string>
     <string name="server_run_error_invalid_request">Furnizorul a respins solicitarea</string>
     <string name="server_run_error_overloaded">Modelul este suprasolicitat</string>

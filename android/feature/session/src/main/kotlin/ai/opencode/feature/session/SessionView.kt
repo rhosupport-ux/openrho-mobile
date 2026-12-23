@@ -398,7 +398,7 @@ fun SessionView(
                         // A draft's transcript carries on into the session it became, so the first
                         // send's bubble and Working never remount mid-flight.
                         key(identity) {
-                            SessionTranscriptView(store, scrollEdgeBridge, transcriptTop, holdsWorking = listContext.connection != null)
+                            SessionTranscriptView(store, scrollEdgeBridge, transcriptTop, holdsWorking = listContext.connection != null, offersReport = !isInertPreview)
                         }
                     }
                 }
@@ -1158,6 +1158,12 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
         { Action.ShellOutput(PresentationAction.Presented(it)) },
     )?.let { shell ->
         ShellOutputView(shell, onClose = { store.send(Action.ShellOutput(PresentationAction.Dismiss)) })
+    }
+    store.rememberOptionalScope<ReplyReportFeature.State, ReplyReportFeature.Action>(
+        { it.replyReport },
+        { Action.ReplyReport(PresentationAction.Presented(it)) },
+    )?.let { report ->
+        ReplyReportView(report, onClose = { store.send(Action.ReplyReport(PresentationAction.Dismiss)) })
     }
 }
 

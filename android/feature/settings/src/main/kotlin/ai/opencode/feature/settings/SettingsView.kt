@@ -2,8 +2,8 @@
 // The change record lives in provenance/ledger.json.
 package ai.opencode.feature.settings
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.R as CoreR
-import ai.opencode.feature.system.notifications.SessionNotifications
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -294,19 +294,17 @@ private fun SettingsRootPage(store: SettingsStore) {
                     SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }
                 }
-                SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
-                    push(SettingsPage.Voice)
+                if (LaunchFeatures.voiceCalls) {
+                    SettingsDivider(inset = true)
+                    SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
+                        push(SettingsPage.Voice)
+                    }
                 }
                 if (notificationPermission != null) {
                     SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_notifications_title), "bell.badge.fill", SettingsTint.Red, modifier = returnFocus.on(SettingsPage.Notifications)) {
                         push(SettingsPage.Notifications)
                     }
-                } else if (!SessionNotifications.isAvailable) {
-                    // This build has no notification relay (SessionNotifications.RELAY_URL): say so, not hide it.
-                    SettingsDivider(inset = true)
-                    SettingsRow(stringResource(R.string.settings_notifications_title), "bell.badge.fill", value = stringResource(R.string.settings_notifications_unavailable), showsChevron = false)
                 }
             }
             settingsSection(key = "whats-new") {

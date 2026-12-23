@@ -49,6 +49,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">ចម្លងការឆ្លើយតប</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">រាយការណ៍ចម្លើយនេះ</string>
     <string name="transcript_reply_listen_description">ស្ដាប់ការឆ្លើយ</string>
     <string name="transcript_reply_listen_loading">កំពុងផ្ទុកសំឡេងការឆ្លើយ</string>
     <string name="transcript_reply_listen_pause">ផ្អាក</string>

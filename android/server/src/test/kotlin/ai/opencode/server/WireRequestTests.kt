@@ -353,6 +353,37 @@ class WireRequestTests {
         }
     }
 
+    /** A signed-in computer is reached through the relay: its address is a path, and every request goes under it. */
+    @Test
+    fun aSignedInComputersRequestsStayUnderItsRelayAddress() {
+        val relay = "https://api.example/v1/machines/m%2F1/c"
+        for (url in listOf(relay, "$relay/", "$relay?token=x#part")) {
+            val server = OpenCodeServer(url = url, username = "", password = "")
+            assertEquals("$relay/api/info", server.endpoint("/api/info")?.toString())
+            assertEquals("$relay/api/model?directory=/a%20b", server.endpoint("/api/model", listOf("directory" to "/a b"))?.toString())
+            assertEquals("$relay/api/fs/read/a.png", server.imageRequest("/work/a.png", "/work")?.url?.newBuilder()?.query(null)?.build()?.toString())
+        }
+        // Only the relay's own shape is an address; any other typed path is dropped, as before.
+        for (path in listOf("/v1/machines/m1", "/v1/machines/c", "/v1/machines/m1/c/api", "/x/v1/machines/m1/c")) {
+            assertEquals(path, "https://api.example/api/info", OpenCodeServer(url = "https://api.example$path", username = "", password = "").endpoint("/api/info")?.toString())
+        }
+    }
+
+    /** Read through the relay, a computer's image is still one of its files: the request says so, an image from the web doesn't. */
+    @Test
+    fun aSignedInComputersImageIsReadAsItsFile() = runTest {
+        withFixture(WireFixture { Reply.Json(200, "image") }) { fixture ->
+            val relay = fixture.server.copy(url = "${fixture.server.url}/v1/machines/m1/c")
+            assertEquals("image", OpenCodeClient.liveValue.markdownImage(relay, "/work", "/work/a.png", null)?.decodeToString())
+            assertEquals("image", OpenCodeClient.liveValue.markdownImage(relay, "/work", "${fixture.server.url}/web.png", null)?.decodeToString())
+            val (file, web) = fixture.requests
+            assertEquals("GET /v1/machines/m1/c/api/fs/read/a.png", file.route)
+            assertTrue(file.header("X-OpenCode-Op") != null)
+            assertEquals("GET /web.png", web.route)
+            assertEquals(null, web.header("X-OpenCode-Op"))
+        }
+    }
+
     @Test
     fun imageRequestReadsProjectFilesThroughTheServer() {
         val server = OpenCodeServer(url = "https://host.example:4096", username = "u", password = "p")
