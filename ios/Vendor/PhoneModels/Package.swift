@@ -16,7 +16,7 @@ let package = Package(
     .library(name: "PhoneModelsBench", targets: ["PhoneModelsBench"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/huggingface/AnyLanguageModel", exact: "1.5.2", traits: ["Llama"]),
+    .package(path: "../AnyLanguageModel", traits: ["Llama"]),
     .package(url: "https://github.com/modelcontextprotocol/swift-sdk", exact: "1.0.0"),
   ],
   targets: [
