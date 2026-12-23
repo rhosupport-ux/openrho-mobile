@@ -166,13 +166,13 @@ struct TalkSetupView: View {
   private var whatsMissing: String? {
     guard isFree else {
       return switch need {
-      case .first: String?.none
+      case .first: nil
       case .update: "The voice you picked needs a newer OpenRho. Update it on your computer, then tap the wave again."
       case .voice: "The voice you picked has no key yet. Add it in OpenRho on your computer, or pick another voice."
       case .key: "A live voice model needs a key. Paste your own OpenAI key once and talk."
       }
     }
-    switch need {
+    return switch need {
     case .first: nil
     case .update: "The voice you picked needs a newer OpenRho on your computer. Until then you can talk for free."
     case .voice: "The voice you picked has no key yet. Until then you can talk for free."
