@@ -1,5 +1,6 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 // The change record lives in provenance/ios.json.
+import AppIntents
 import SwiftUI
 
 nonisolated enum StarterPromptTunables {
@@ -29,6 +30,7 @@ struct StarterPromptList: View {
   var onPick: (String) -> Void
   @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 22
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+  @State private var showsSiriTip = true
 
   var body: some View {
     VStack(alignment: .leading, spacing: StarterPromptTunables.headerGap.value) {
@@ -66,6 +68,11 @@ struct StarterPromptList: View {
         .accessibilityHint("Types it into the message")
         .accessibilityIdentifier("starter-prompt")
       }
+      // Apple's own tip: “Call OpenRho”, with Siri at your side. It shows the intent's first phrase.
+      SiriTipView(intent: StartVoiceCallIntent(), isVisible: $showsSiriTip)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .accessibilityIdentifier("starter-siri-tip")
     }
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("starter-prompts")
