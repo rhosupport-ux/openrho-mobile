@@ -345,7 +345,7 @@
     <string name="session_report_sends">Das geht an RHOBEAR, zusammen mit dem Grund und der Zeile, die du hinzufügst. Wenn die Antwort ein Passwort oder einen Schlüssel enthält, sende sie nicht.</string>
     <string name="session_report_honest">Mit dem Senden erklärst du, dass die Meldung ehrlich und richtig ist.</string>
     <string name="session_report_sending">Wird gesendet…</string>
-    <string name="session_report_failed">Die Meldung konnte nicht gesendet werden. Prüfe deine Verbindung und versuche es erneut.</string>
+    <string name="session_report_failed">Es konnte nicht bestätigt werden, dass die Meldung angekommen ist. Prüfe deine Verbindung und versuche es erneut.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Danke. RHOBEAR hat deine Meldung. Ihr Aktenzeichen ist %1$s.</string>
 </resources>

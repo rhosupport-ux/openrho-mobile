@@ -345,7 +345,7 @@
     <string name="session_report_sends">Hetta fer til RHOBEAR saman við orsøkini og linjuni, tú leggur afturat. Er eitt loyniorð ella ein lykil í svarinum, so send tað ikki.</string>
     <string name="session_report_honest">Tá tú sendir, váttar tú, at fráboðanin er erlig og røtt.</string>
     <string name="session_report_sending">Sendir…</string>
-    <string name="session_report_failed">Fráboðanin kundi ikki sendast. Kanna sambandið og royn aftur.</string>
+    <string name="session_report_failed">Tað kundi ikki váttast, at fráboðanin kom fram. Kanna sambandið og royn aftur.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Takk fyri. RHOBEAR hevur fingið fráboðan tína. Tilvísingin er %1$s.</string>
 </resources>

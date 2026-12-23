@@ -335,7 +335,7 @@
     <string name="session_report_sends">이 내용은 선택한 이유와 추가한 글과 함께 RHOBEAR로 전송됩니다. 답변에 비밀번호나 키가 있으면 보내지 마세요.</string>
     <string name="session_report_honest">보내면 이 신고가 정직하고 정확하다고 밝히는 것입니다.</string>
     <string name="session_report_sending">보내는 중…</string>
-    <string name="session_report_failed">신고를 보내지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
+    <string name="session_report_failed">신고가 접수되었는지 확인하지 못했습니다. 연결을 확인하고 다시 시도하세요.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">감사합니다. RHOBEAR가 신고를 받았습니다. 참조 번호는 %1$s입니다.</string>
 </resources>

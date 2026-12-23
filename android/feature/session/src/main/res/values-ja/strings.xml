@@ -335,7 +335,7 @@
     <string name="session_report_sends">この内容は、理由と追加した一文とともに RHOBEAR に送られます。返信にパスワードやキーが含まれている場合は送信しないでください。</string>
     <string name="session_report_honest">送信すると、この報告が誠実かつ正確であると表明したことになります。</string>
     <string name="session_report_sending">送信中…</string>
-    <string name="session_report_failed">報告を送信できませんでした。接続を確認して、もう一度お試しください。</string>
+    <string name="session_report_failed">報告が届いたことを確認できませんでした。接続を確認して、もう一度お試しください。</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">ありがとうございます。RHOBEAR が報告を受け取りました。参照番号は %1$s です。</string>
 </resources>

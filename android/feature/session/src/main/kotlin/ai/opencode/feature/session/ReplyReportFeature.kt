@@ -19,6 +19,7 @@ class ReplyReportFeature : Reducer<ReplyReportFeature.State, ReplyReportFeature.
         val reason: ReplyReport.Reason? = null,
         val note: String = "",
         val isSending: Boolean = false,
+        /** No confirmation came, so it may have arrived. Sending again is right: a second copy costs RHOBEAR less than a missed report. */
         val failed: Boolean = false,
         /** RHOBEAR's reference, once it has the report. */
         val reference: String? = null,

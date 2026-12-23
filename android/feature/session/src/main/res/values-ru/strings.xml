@@ -365,7 +365,7 @@
     <string name="session_report_sends">Это отправится в RHOBEAR вместе с причиной и вашей строкой. Если в ответе есть пароль или ключ, не отправляйте его.</string>
     <string name="session_report_honest">Отправляя жалобу, вы подтверждаете, что она честная и точная.</string>
     <string name="session_report_sending">Отправка…</string>
-    <string name="session_report_failed">Не удалось отправить жалобу. Проверьте подключение и попробуйте снова.</string>
+    <string name="session_report_failed">Не удалось подтвердить, что жалоба получена. Проверьте подключение и попробуйте снова.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Спасибо. RHOBEAR получил вашу жалобу. Её номер: %1$s.</string>
 </resources>

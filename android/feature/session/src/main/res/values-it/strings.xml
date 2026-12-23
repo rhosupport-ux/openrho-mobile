@@ -355,7 +355,7 @@
     <string name="session_report_sends">Questo va a RHOBEAR, con il motivo e la riga che aggiungi. Se la risposta contiene una password o una chiave, non inviarla.</string>
     <string name="session_report_honest">Inviandola dichiari che la segnalazione è onesta e accurata.</string>
     <string name="session_report_sending">Invio…</string>
-    <string name="session_report_failed">Impossibile inviare la segnalazione. Controlla la connessione e riprova.</string>
+    <string name="session_report_failed">Impossibile confermare che la segnalazione sia arrivata. Controlla la connessione e riprova.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Grazie. RHOBEAR ha ricevuto la tua segnalazione. Il riferimento è %1$s.</string>
 </resources>

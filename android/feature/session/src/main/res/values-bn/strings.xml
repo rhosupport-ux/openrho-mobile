@@ -345,7 +345,7 @@
     <string name="session_report_sends">কারণ ও আপনার যোগ করা লাইনসহ এটি RHOBEAR-এর কাছে যায়। উত্তরে পাসওয়ার্ড বা কী থাকলে পাঠাবেন না।</string>
     <string name="session_report_honest">পাঠানোর মাধ্যমে আপনি জানাচ্ছেন যে রিপোর্টটি সৎ ও সঠিক।</string>
     <string name="session_report_sending">পাঠানো হচ্ছে…</string>
-    <string name="session_report_failed">রিপোর্ট পাঠানো যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
+    <string name="session_report_failed">রিপোর্ট পৌঁছেছে কি না নিশ্চিত করা যায়নি। আপনার সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">ধন্যবাদ। RHOBEAR আপনার রিপোর্ট পেয়েছে। এর রেফারেন্স %1$s।</string>
 </resources>

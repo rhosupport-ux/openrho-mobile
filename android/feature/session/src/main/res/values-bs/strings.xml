@@ -355,7 +355,7 @@
     <string name="session_report_sends">Ovo ide RHOBEAR-u, s razlogom i redom koji dodate. Ako odgovor sadrži lozinku ili ključ, nemojte ga slati.</string>
     <string name="session_report_honest">Slanjem potvrđujete da je prijava iskrena i tačna.</string>
     <string name="session_report_sending">Slanje…</string>
-    <string name="session_report_failed">Prijava nije poslana. Provjerite vezu i pokušajte ponovo.</string>
+    <string name="session_report_failed">Nije potvrđeno da je prijava stigla. Provjerite vezu i pokušajte ponovo.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Hvala. RHOBEAR je primio vašu prijavu. Njena oznaka je %1$s.</string>
 </resources>

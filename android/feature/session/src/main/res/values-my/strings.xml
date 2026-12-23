@@ -335,7 +335,7 @@
     <string name="session_report_sends">ဤအရာကို အကြောင်းရင်း၊ သင်ထည့်သော စာကြောင်းတို့နှင့်အတူ RHOBEAR သို့ ပို့ပါမည်။ အဖြေတွင် စကားဝှက် သို့မဟုတ် ကီး ပါနေလျှင် မပို့ပါနှင့်။</string>
     <string name="session_report_honest">ပို့ခြင်းဖြင့် ဤတိုင်ကြားချက်သည် ရိုးသားပြီး မှန်ကန်ကြောင်း သင်ဖော်ပြသည်။</string>
     <string name="session_report_sending">ပို့နေသည်…</string>
-    <string name="session_report_failed">တိုင်ကြားချက်ကို မပို့နိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်စမ်းပါ။</string>
+    <string name="session_report_failed">တိုင်ကြားချက် ရောက်ရှိကြောင်း အတည်မပြုနိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်စမ်းပါ။</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">ကျေးဇူးတင်ပါသည်။ RHOBEAR က သင့်တိုင်ကြားချက်ကို လက်ခံရရှိပါပြီ။ ရည်ညွှန်းနံပါတ်မှာ %1$s ဖြစ်သည်။</string>
 </resources>

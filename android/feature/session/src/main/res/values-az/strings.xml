@@ -345,7 +345,7 @@
     <string name="session_report_sends">Bu, səbəb və əlavə etdiyiniz sətirlə birlikdə RHOBEAR-a gedir. Cavabda parol və ya açar varsa, göndərməyin.</string>
     <string name="session_report_honest">Göndərməklə hesabatın dürüst və dəqiq olduğunu bildirirsiniz.</string>
     <string name="session_report_sending">Göndərilir…</string>
-    <string name="session_report_failed">Hesabat göndərilmədi. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
+    <string name="session_report_failed">Hesabatın çatdığını təsdiqləmək mümkün olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Təşəkkür edirik. Hesabatınız RHOBEAR-dadır. İstinad nömrəsi: %1$s.</string>
 </resources>

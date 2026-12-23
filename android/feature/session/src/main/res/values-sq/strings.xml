@@ -345,7 +345,7 @@
     <string name="session_report_sends">Kjo i shkon RHOBEAR-it, me arsyen dhe rreshtin që shton. Nëse përgjigjja përmban një fjalëkalim ose një çelës, mos e dërgo.</string>
     <string name="session_report_honest">Duke e dërguar, deklaron se raporti është i ndershëm dhe i saktë.</string>
     <string name="session_report_sending">Po dërgohet…</string>
-    <string name="session_report_failed">Raporti nuk u dërgua dot. Kontrollo lidhjen dhe provo përsëri.</string>
+    <string name="session_report_failed">Nuk u konfirmua dot që raporti mbërriti. Kontrollo lidhjen dhe provo përsëri.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Faleminderit. RHOBEAR e ka marrë raportin tënd. Referenca e tij është %1$s.</string>
 </resources>

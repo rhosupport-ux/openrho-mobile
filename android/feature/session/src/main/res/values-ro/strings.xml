@@ -355,7 +355,7 @@
     <string name="session_report_sends">Aceasta ajunge la RHOBEAR, împreună cu motivul și rândul pe care îl adaugi. Dacă răspunsul conține o parolă sau o cheie, nu îl trimite.</string>
     <string name="session_report_honest">Prin trimitere declari că raportul este onest și corect.</string>
     <string name="session_report_sending">Se trimite…</string>
-    <string name="session_report_failed">Raportul nu a putut fi trimis. Verifică conexiunea și încearcă din nou.</string>
+    <string name="session_report_failed">Nu s-a putut confirma că raportul a ajuns. Verifică conexiunea și încearcă din nou.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Mulțumim. RHOBEAR a primit raportul tău. Referința este %1$s.</string>
 </resources>

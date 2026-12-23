@@ -355,7 +355,7 @@
     <string name="session_report_sends">Tas tiek nosūtīts RHOBEAR kopā ar iemeslu un jūsu pievienoto rindu. Ja atbildē ir parole vai atslēga, nesūtiet to.</string>
     <string name="session_report_honest">Nosūtot jūs apliecināt, ka ziņojums ir godīgs un precīzs.</string>
     <string name="session_report_sending">Sūta…</string>
-    <string name="session_report_failed">Ziņojumu neizdevās nosūtīt. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
+    <string name="session_report_failed">Neizdevās apstiprināt, ka ziņojums ir saņemts. Pārbaudiet savienojumu un mēģiniet vēlreiz.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Paldies. RHOBEAR ir saņēmis jūsu ziņojumu. Tā numurs ir %1$s.</string>
 </resources>

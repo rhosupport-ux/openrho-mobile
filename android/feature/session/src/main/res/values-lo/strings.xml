@@ -335,7 +335,7 @@
     <string name="session_report_sends">ສິ່ງນີ້ຈະສົ່ງໄປທີ່ RHOBEAR ພ້ອມກັບເຫດຜົນ ແລະ ແຖວທີ່ທ່ານເພີ່ມ. ຖ້າຄຳຕອບມີລະຫັດຜ່ານ ຫຼື ກະແຈ, ຢ່າສົ່ງ.</string>
     <string name="session_report_honest">ເມື່ອສົ່ງ ທ່ານຢືນຢັນວ່າລາຍງານນີ້ຊື່ສັດ ແລະ ຖືກຕ້ອງ.</string>
     <string name="session_report_sending">ກຳລັງສົ່ງ…</string>
-    <string name="session_report_failed">ສົ່ງລາຍງານບໍ່ໄດ້. ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່.</string>
+    <string name="session_report_failed">ບໍ່ສາມາດຢືນຢັນໄດ້ວ່າລາຍງານໄປຮອດແລ້ວ. ກວດເບິ່ງການເຊື່ອມຕໍ່ຂອງທ່ານແລ້ວລອງໃໝ່.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">ຂອບໃຈ. RHOBEAR ໄດ້ຮັບລາຍງານຂອງທ່ານແລ້ວ. ເລກອ້າງອີງແມ່ນ %1$s.</string>
 </resources>

@@ -345,7 +345,7 @@
     <string name="session_report_sends">Dette går til RHOBEAR, sammen med årsaken og linjen du legger til. Hvis svaret inneholder et passord eller en nøkkel, må du ikke sende det.</string>
     <string name="session_report_honest">Ved å sende bekrefter du at rapporten er ærlig og riktig.</string>
     <string name="session_report_sending">Sender…</string>
-    <string name="session_report_failed">Kunne ikke sende rapporten. Sjekk tilkoblingen og prøv igjen.</string>
+    <string name="session_report_failed">Kunne ikke bekrefte at rapporten kom frem. Sjekk tilkoblingen og prøv igjen.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Takk. RHOBEAR har fått rapporten din. Referansen er %1$s.</string>
 </resources>

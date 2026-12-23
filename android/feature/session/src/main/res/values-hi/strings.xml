@@ -345,7 +345,7 @@
     <string name="session_report_sends">यह, कारण और आपकी जोड़ी गई पंक्ति के साथ, RHOBEAR को जाता है। अगर जवाब में पासवर्ड या कुंजी है, तो इसे न भेजें।</string>
     <string name="session_report_honest">इसे भेजकर आप बताते हैं कि रिपोर्ट ईमानदार और सही है।</string>
     <string name="session_report_sending">भेजा जा रहा है…</string>
-    <string name="session_report_failed">रिपोर्ट नहीं भेजी जा सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
+    <string name="session_report_failed">रिपोर्ट पहुँची या नहीं, इसकी पुष्टि नहीं हो सकी। अपना कनेक्शन जाँचें और फिर कोशिश करें।</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">धन्यवाद। RHOBEAR को आपकी रिपोर्ट मिल गई है। इसका संदर्भ %1$s है।</string>
 </resources>

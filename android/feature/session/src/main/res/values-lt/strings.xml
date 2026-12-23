@@ -365,7 +365,7 @@
     <string name="session_report_sends">Tai siunčiama RHOBEAR kartu su priežastimi ir jūsų pridėta eilute. Jei atsakyme yra slaptažodis arba raktas, nesiųskite.</string>
     <string name="session_report_honest">Siųsdami patvirtinate, kad pranešimas sąžiningas ir tikslus.</string>
     <string name="session_report_sending">Siunčiama…</string>
-    <string name="session_report_failed">Nepavyko išsiųsti pranešimo. Patikrinkite ryšį ir bandykite dar kartą.</string>
+    <string name="session_report_failed">Nepavyko patvirtinti, kad pranešimas gautas. Patikrinkite ryšį ir bandykite dar kartą.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Ačiū. RHOBEAR gavo jūsų pranešimą. Jo numeris: %1$s.</string>
 </resources>

@@ -345,7 +345,7 @@
     <string name="session_report_sends">Ова оди до RHOBEAR, со причината и редот што ќе го додадете. Ако одговорот содржи лозинка или клуч, не го испраќајте.</string>
     <string name="session_report_honest">Со испраќањето потврдувате дека пријавата е искрена и точна.</string>
     <string name="session_report_sending">Се испраќа…</string>
-    <string name="session_report_failed">Пријавата не можеше да се испрати. Проверете ја врската и обидете се повторно.</string>
+    <string name="session_report_failed">Не можеше да се потврди дека пријавата пристигна. Проверете ја врската и обидете се повторно.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Благодариме. RHOBEAR ја доби вашата пријава. Нејзината ознака е %1$s.</string>
 </resources>

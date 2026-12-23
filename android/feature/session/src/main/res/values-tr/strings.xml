@@ -345,7 +345,7 @@
     <string name="session_report_sends">Bu, neden ve eklediğiniz satırla birlikte RHOBEAR’a gider. Yanıtta parola veya anahtar varsa göndermeyin.</string>
     <string name="session_report_honest">Göndererek bildirimin dürüst ve doğru olduğunu beyan edersiniz.</string>
     <string name="session_report_sending">Gönderiliyor…</string>
-    <string name="session_report_failed">Bildirim gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin.</string>
+    <string name="session_report_failed">Bildirimin ulaştığı doğrulanamadı. Bağlantınızı kontrol edip yeniden deneyin.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Teşekkürler. Bildiriminiz RHOBEAR’a ulaştı. Referansı: %1$s.</string>
 </resources>

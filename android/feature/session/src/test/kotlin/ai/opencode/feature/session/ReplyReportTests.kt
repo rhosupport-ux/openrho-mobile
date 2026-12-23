@@ -99,6 +99,22 @@ class ReplyReportTests {
         store.finish()
     }
 
+    @Test fun anEmptyReplyOpensNothingAndWhatIsBeingSentCannotChange() = sessionTest { h ->
+        val session = h.store(h.makeState())
+        session.send(TranscriptBridge.report("msg_1", emptyList()))
+        session.send(TranscriptBridge.report("msg_1", listOf(" ", "")))
+        assertNull(session.state.replyReport)
+        session.finish()
+
+        val long = h.store(open, { ReplyReportFeature() })
+        long.send(Report.NoteChanged("n".repeat(600))) { it.copy(note = "n".repeat(ReplyReport.NOTE_LIMIT)) }
+        long.finish()
+        val sending = h.store(open.copy(reason = ReplyReport.Reason.Hate, isSending = true), { ReplyReportFeature() })
+        sending.send(Report.NoteChanged("Other."))
+        sending.send(Report.ReasonPicked(ReplyReport.Reason.SomethingElse))
+        sending.finish()
+    }
+
     /** The transcript's action as the session takes it. */
     private object TranscriptBridge {
         fun report(replyID: String, texts: List<String>): Action = SessionTranscriptView.sessionAction(TranscriptAction.ReportTapped(replyID, texts))!!

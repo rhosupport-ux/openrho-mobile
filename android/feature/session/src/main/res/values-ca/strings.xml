@@ -355,7 +355,7 @@
     <string name="session_report_sends">Això s’envia a RHOBEAR, amb el motiu i la línia que hi afegeixis. Si la resposta conté una contrasenya o una clau, no l’enviïs.</string>
     <string name="session_report_honest">En enviar-lo, declares que l’informe és honest i exacte.</string>
     <string name="session_report_sending">S\'està enviant…</string>
-    <string name="session_report_failed">No s’ha pogut enviar l’informe. Comprova la connexió i torna-ho a provar.</string>
+    <string name="session_report_failed">No s’ha pogut confirmar que l’informe hagi arribat. Comprova la connexió i torna-ho a provar.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Gràcies. RHOBEAR ha rebut el teu informe. La referència és %1$s.</string>
 </resources>

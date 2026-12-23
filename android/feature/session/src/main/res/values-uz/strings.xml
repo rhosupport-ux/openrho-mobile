@@ -345,7 +345,7 @@
     <string name="session_report_sends">Bu sabab va siz qo‘shgan qator bilan birga RHOBEARga boradi. Javobda parol yoki kalit bo‘lsa, yubormang.</string>
     <string name="session_report_honest">Yuborish bilan xabar halol va aniq ekanini bildirasiz.</string>
     <string name="session_report_sending">Yuborilmoqda…</string>
-    <string name="session_report_failed">Xabar yuborilmadi. Ulanishni tekshiring va qayta urinib ko‘ring.</string>
+    <string name="session_report_failed">Xabar yetib borgani tasdiqlanmadi. Ulanishni tekshiring va qayta urinib ko‘ring.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Rahmat. RHOBEAR xabaringizni oldi. Uning raqami: %1$s.</string>
 </resources>

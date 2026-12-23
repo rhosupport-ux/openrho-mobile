@@ -345,7 +345,7 @@
     <string name="session_report_sends">Bu sebäbi we goşan setiriňiz bilen RHOBEAR-a gidýär. Jogapda parol ýa-da açar bar bolsa, ibermäň.</string>
     <string name="session_report_honest">Ibermek bilen habaryň dogruçyl we takykdygyny aýdýarsyňyz.</string>
     <string name="session_report_sending">Iberilýär…</string>
-    <string name="session_report_failed">Habary iberip bolmady. Baglanyşygyňyzy barlaň we täzeden synanyşyň.</string>
+    <string name="session_report_failed">Habaryň barandygyny tassyklap bolmady. Baglanyşygyňyzy barlaň we täzeden synanyşyň.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Sag boluň. RHOBEAR habaryňyzy aldy. Onuň belgisi %1$s.</string>
 </resources>

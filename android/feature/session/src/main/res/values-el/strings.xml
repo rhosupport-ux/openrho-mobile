@@ -345,7 +345,7 @@
     <string name="session_report_sends">Αυτό πηγαίνει στη RHOBEAR, μαζί με τον λόγο και τη γραμμή που προσθέτετε. Αν η απάντηση περιέχει κωδικό ή κλειδί, μην τη στείλετε.</string>
     <string name="session_report_honest">Στέλνοντάς την, δηλώνετε ότι η αναφορά είναι ειλικρινής και ακριβής.</string>
     <string name="session_report_sending">Αποστολή…</string>
-    <string name="session_report_failed">Δεν ήταν δυνατή η αποστολή της αναφοράς. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
+    <string name="session_report_failed">Δεν ήταν δυνατό να επιβεβαιωθεί ότι η αναφορά έφτασε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Ευχαριστούμε. Η RHOBEAR έλαβε την αναφορά σας. Ο αριθμός της είναι %1$s.</string>
 </resources>

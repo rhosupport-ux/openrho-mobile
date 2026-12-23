@@ -345,7 +345,7 @@
     <string name="session_report_sends">මෙය හේතුව සහ ඔබ එකතු කරන පේළිය සමඟ RHOBEAR වෙත යයි. පිළිතුරේ මුරපදයක් හෝ යතුරක් තිබේ නම්, එය නොයවන්න.</string>
     <string name="session_report_honest">යැවීමෙන් ඔබ පවසන්නේ වාර්තාව අවංක හා නිවැරදි බවයි.</string>
     <string name="session_report_sending">යවමින්…</string>
-    <string name="session_report_failed">වාර්තාව යැවිය නොහැකි විය. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
+    <string name="session_report_failed">වාර්තාව ලැබුණු බව තහවුරු කළ නොහැකි විය. ඔබේ සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">ස්තූතියි. RHOBEAR වෙත ඔබේ වාර්තාව ලැබුණා. එහි යොමු අංකය %1$s වේ.</string>
 </resources>

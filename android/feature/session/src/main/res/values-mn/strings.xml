@@ -345,7 +345,7 @@
     <string name="session_report_sends">Энэ нь шалтгаан болон таны нэмсэн мөрийн хамт RHOBEAR руу очно. Хариултад нууц үг эсвэл түлхүүр байвал бүү илгээгээрэй.</string>
     <string name="session_report_honest">Илгээснээр та мэдээллийг үнэнч, үнэн зөв гэж баталж байна.</string>
     <string name="session_report_sending">Илгээж байна…</string>
-    <string name="session_report_failed">Мэдээллийг илгээж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
+    <string name="session_report_failed">Мэдээлэл хүрснийг баталгаажуулж чадсангүй. Холболтоо шалгаад дахин оролдоно уу.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Баярлалаа. RHOBEAR таны мэдээллийг хүлээн авлаа. Лавлах дугаар нь %1$s.</string>
 </resources>

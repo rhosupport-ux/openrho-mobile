@@ -335,7 +335,7 @@
     <string name="session_report_sends">這些內容會連同原因和你加上的文字一起傳送給 RHOBEAR。如果回覆中含有密碼或金鑰，請不要傳送。</string>
     <string name="session_report_honest">傳送即表示你聲明此檢舉誠實且正確。</string>
     <string name="session_report_sending">傳送中…</string>
-    <string name="session_report_failed">無法傳送檢舉。請檢查連線後再試一次。</string>
+    <string name="session_report_failed">無法確認檢舉已送達。請檢查連線後再試一次。</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">謝謝。RHOBEAR 已收到你的檢舉，編號為 %1$s。</string>
 </resources>

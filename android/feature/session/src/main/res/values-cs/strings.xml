@@ -365,7 +365,7 @@
     <string name="session_report_sends">Tohle se odešle společnosti RHOBEAR spolu s důvodem a řádkem, který přidáte. Pokud odpověď obsahuje heslo nebo klíč, neposílejte ji.</string>
     <string name="session_report_honest">Odesláním potvrzujete, že je hlášení poctivé a přesné.</string>
     <string name="session_report_sending">Odesílání…</string>
-    <string name="session_report_failed">Hlášení se nepodařilo odeslat. Zkontrolujte připojení a zkuste to znovu.</string>
+    <string name="session_report_failed">Nepodařilo se potvrdit, že hlášení dorazilo. Zkontrolujte připojení a zkuste to znovu.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Děkujeme. RHOBEAR má vaše hlášení. Jeho číslo je %1$s.</string>
 </resources>

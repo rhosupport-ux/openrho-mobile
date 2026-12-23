@@ -345,7 +345,7 @@
     <string name="session_report_sends">Това отива при RHOBEAR заедно с причината и реда, който добавите. Ако отговорът съдържа парола или ключ, не го изпращайте.</string>
     <string name="session_report_honest">С изпращането потвърждавате, че сигналът е честен и точен.</string>
     <string name="session_report_sending">Изпращане…</string>
-    <string name="session_report_failed">Сигналът не можа да се изпрати. Проверете връзката си и опитайте отново.</string>
+    <string name="session_report_failed">Не можа да се потвърди, че сигналът е пристигнал. Проверете връзката си и опитайте отново.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Благодарим. RHOBEAR получи сигнала ви. Номерът му е %1$s.</string>
 </resources>

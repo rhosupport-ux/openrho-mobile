@@ -335,7 +335,7 @@
     <string name="session_report_sends">Ini dikirim ke RHOBEAR bersama alasan dan baris yang Anda tambahkan. Jika balasan memuat kata sandi atau kunci, jangan kirim.</string>
     <string name="session_report_honest">Dengan mengirimnya, Anda menyatakan laporan ini jujur dan akurat.</string>
     <string name="session_report_sending">Mengirim…</string>
-    <string name="session_report_failed">Laporan tidak dapat dikirim. Periksa koneksi Anda dan coba lagi.</string>
+    <string name="session_report_failed">Tidak dapat memastikan bahwa laporan telah sampai. Periksa koneksi Anda dan coba lagi.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Terima kasih. RHOBEAR telah menerima laporan Anda. Referensinya %1$s.</string>
 </resources>

@@ -335,7 +335,7 @@
     <string name="session_report_sends">这些内容会连同原因和你添加的文字一起发送给 RHOBEAR。如果回复中包含密码或密钥，请不要发送。</string>
     <string name="session_report_honest">发送即表示你声明此举报真实、准确。</string>
     <string name="session_report_sending">正在发送…</string>
-    <string name="session_report_failed">无法发送举报。请检查网络连接后重试。</string>
+    <string name="session_report_failed">无法确认举报已送达。请检查网络连接后重试。</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">谢谢。RHOBEAR 已收到你的举报，编号为 %1$s。</string>
 </resources>

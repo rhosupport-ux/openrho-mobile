@@ -345,7 +345,7 @@
     <string name="session_report_sends">ይህ ከምክንያቱና ከሚያክሉት መስመር ጋር ወደ RHOBEAR ይሄዳል። መልሱ የይለፍ ቃል ወይም ቁልፍ ከያዘ አይላኩት።</string>
     <string name="session_report_honest">ሲልኩት ሪፖርቱ ሐቀኛና ትክክለኛ መሆኑን ይገልጻሉ።</string>
     <string name="session_report_sending">በመላክ ላይ…</string>
-    <string name="session_report_failed">ሪፖርቱን መላክ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።</string>
+    <string name="session_report_failed">ሪፖርቱ መድረሱን ማረጋገጥ አልተቻለም። ግንኙነትዎን ያረጋግጡና እንደገና ይሞክሩ።</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">እናመሰግናለን። RHOBEAR ሪፖርትዎን ተቀብሏል። ማጣቀሻው %1$s ነው።</string>
 </resources>

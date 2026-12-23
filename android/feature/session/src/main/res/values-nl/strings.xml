@@ -345,7 +345,7 @@
     <string name="session_report_sends">Dit gaat naar RHOBEAR, met de reden en de regel die je toevoegt. Staat er een wachtwoord of sleutel in het antwoord, verstuur het dan niet.</string>
     <string name="session_report_honest">Door te versturen verklaar je dat de melding eerlijk en juist is.</string>
     <string name="session_report_sending">Verzenden…</string>
-    <string name="session_report_failed">Kon de melding niet versturen. Controleer je verbinding en probeer het opnieuw.</string>
+    <string name="session_report_failed">Kon niet bevestigen dat de melding is aangekomen. Controleer je verbinding en probeer het opnieuw.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Bedankt. RHOBEAR heeft je melding. Het kenmerk is %1$s.</string>
 </resources>

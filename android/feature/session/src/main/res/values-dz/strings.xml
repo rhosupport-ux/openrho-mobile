@@ -335,7 +335,7 @@
     <string name="session_report_sends">འདི་ རྒྱུ་མཚན་དང་ ཁྱོད་ཀྱིས་ཁ་སྐོང་རྐྱབ་མི་ཚིག་ཐིག་དང་བཅས་ RHOBEAR ལུ་འགྱོཝ་ཨིན། ལན་ནང་ ཆོག་ཡིག་ ཡང་ན་ ལྡེ་མིག་ཡོད་པ་ཅིན་ མ་གཏང་།</string>
     <string name="session_report_honest">བཏང་པའི་སྐབས་ སྙན་ཞུ་འདི་ དྲང་བདེན་དང་ ངེས་བདེན་ཨིན་ཟེར་ ཁྱོད་ཀྱིས་སླབ་ཨིན།</string>
     <string name="session_report_sending">གཏང་དོ…</string>
-    <string name="session_report_failed">སྙན་ཞུ་གཏང་མ་ཚུགས། མཐུད་ལམ་བརྟག་ཞིབ་འབད་དེ་ ལོག་འབད་རྩོལ་བསྐྱེད།</string>
+    <string name="session_report_failed">སྙན་ཞུ་ལྷོད་ཡོད་མེད་ ངེས་དཔྱད་འབད་མ་ཚུགས། མཐུད་ལམ་བརྟག་ཞིབ་འབད་དེ་ ལོག་འབད་རྩོལ་བསྐྱེད།</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">བཀའ་དྲིན་ཆེ། RHOBEAR ལུ་ ཁྱོད་ཀྱི་སྙན་ཞུ་འཐོབ་ཡི། འདིའི་གཞི་བསྟུན་ཨང་ %1$s ཨིན།</string>
 </resources>

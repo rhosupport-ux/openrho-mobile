@@ -345,7 +345,7 @@
     <string name="session_report_sends">Tämä menee RHOBEARille yhdessä syyn ja lisäämäsi rivin kanssa. Jos vastauksessa on salasana tai avain, älä lähetä sitä.</string>
     <string name="session_report_honest">Lähettämällä vakuutat, että ilmoitus on vilpitön ja paikkansapitävä.</string>
     <string name="session_report_sending">Lähetetään…</string>
-    <string name="session_report_failed">Ilmoitusta ei voitu lähettää. Tarkista yhteytesi ja yritä uudelleen.</string>
+    <string name="session_report_failed">Ilmoituksen perillemenoa ei voitu vahvistaa. Tarkista yhteytesi ja yritä uudelleen.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Kiitos. RHOBEAR on saanut ilmoituksesi. Sen viite on %1$s.</string>
 </resources>

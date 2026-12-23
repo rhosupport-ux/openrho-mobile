@@ -345,7 +345,7 @@
     <string name="session_report_sends">Ez a RHOBEAR-hoz kerül az indokkal és a hozzáadott sorral együtt. Ha a válaszban jelszó vagy kulcs van, ne küldd el.</string>
     <string name="session_report_honest">A küldéssel kijelented, hogy a bejelentés őszinte és pontos.</string>
     <string name="session_report_sending">Küldés…</string>
-    <string name="session_report_failed">A bejelentést nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
+    <string name="session_report_failed">Nem sikerült megerősíteni, hogy a bejelentés megérkezett. Ellenőrizd a kapcsolatot, és próbáld újra.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Köszönjük. A RHOBEAR megkapta a bejelentésedet. A hivatkozási száma: %1$s.</string>
 </resources>

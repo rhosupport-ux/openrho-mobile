@@ -355,7 +355,7 @@
     <string name="session_report_sends">Isto vai para a RHOBEAR, com o motivo e a linha que você adicionar. Se a resposta tiver uma senha ou uma chave, não envie.</string>
     <string name="session_report_honest">Ao enviar, você declara que a denúncia é honesta e correta.</string>
     <string name="session_report_sending">Enviando…</string>
-    <string name="session_report_failed">Não foi possível enviar a denúncia. Verifique sua conexão e tente novamente.</string>
+    <string name="session_report_failed">Não foi possível confirmar que a denúncia chegou. Verifique sua conexão e tente novamente.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Obrigado. A RHOBEAR recebeu sua denúncia. A referência é %1$s.</string>
 </resources>

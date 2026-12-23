@@ -345,7 +345,7 @@
     <string name="session_report_sends">This goes to RHOBEAR, with the reason and the line you add. If the reply holds a password or a key, don’t send it.</string>
     <string name="session_report_honest">By sending it you say the report is honest and accurate.</string>
     <string name="session_report_sending">Sending…</string>
-    <string name="session_report_failed">Couldn’t send the report. Check your connection and try again.</string>
+    <string name="session_report_failed">Couldn’t confirm that the report arrived. Check your connection and try again.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Thank you. RHOBEAR has your report. Its reference is %1$s.</string>
 </resources>

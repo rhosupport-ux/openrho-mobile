@@ -345,7 +345,7 @@
     <string name="session_report_sends">ეს იგზავნება RHOBEAR-ში მიზეზთან და თქვენს დამატებულ ხაზთან ერთად. თუ პასუხი შეიცავს პაროლს ან გასაღებს, ნუ გააგზავნით.</string>
     <string name="session_report_honest">გაგზავნით ადასტურებთ, რომ შეტყობინება გულწრფელი და ზუსტია.</string>
     <string name="session_report_sending">იგზავნება…</string>
-    <string name="session_report_failed">შეტყობინების გაგზავნა ვერ მოხერხდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
+    <string name="session_report_failed">ვერ დადასტურდა, რომ შეტყობინება მივიდა. შეამოწმეთ კავშირი და სცადეთ ხელახლა.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">გმადლობთ. RHOBEAR-მა მიიღო თქვენი შეტყობინება. მისი ნომერია %1$s.</string>
 </resources>
