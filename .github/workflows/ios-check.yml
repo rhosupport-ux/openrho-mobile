@@ -1,0 +1,66 @@
+# Temporary: compiles the iPhone update, runs its tests and photographs its screens. Never merged.
+name: iPhone 1.1 check (temporary)
+on:
+  push:
+    branches: [chore/ios-11-check]
+permissions:
+  contents: read
+concurrency:
+  group: ios-11-check
+  cancel-in-progress: true
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26-intel]
+        flavour: [plain]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 200
+    env:
+      FLAVOUR: ${{ matrix.flavour }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build
+        id: build
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          if [ "$FLAVOUR" = store ]; then echo APP_STORE=1 >> "$GITHUB_ENV"; export APP_STORE=1; fi
+          ios/scripts/ensure-project.sh
+          xcodebuild -list -project ios/OpenCode.xcodeproj | tail -20
+          for scheme in OpenCode; do
+            xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme $scheme \
+              -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-$scheme.log 2>&1 \
+              || { grep -E 'error:' build-$scheme.log | sort -u | head -60; tail -30 build-$scheme.log; exit 1; }
+          done
+          grep -hE "warning:" build-*.log | grep -E "Account|WebSignIn|Resonance|ConnectionDoctor" | sort -u | head -20
+      - name: Unit tests
+        run: |
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
+          print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
+          xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
+          only=""
+          [ "$FLAVOUR" = store ] && for s in WorkingNowTests TmpLineShots TranscriptStreamWorkTests AppStoreBuildTests PrivacyManifestTests RhobearAccountTests VoiceProviderTests VoiceColdStartTests TalkTests VoicePageTests VoiceServerPickerTests ListenControllerTests WhatsNewTests AppFeatureTests ReplyReportTests MainThreadStackBudgetTests; do only="$only -only-testing:OpenCodeTests/$s"; done
+          [ "$FLAVOUR" = plain ] && only="-only-testing:OpenCodeTests"
+          rc=0
+          # From the built tests, not the project: the project leaves Intel simulators out, and the test then never starts.
+          ls dd/Build/Products/*.xctestrun; run=$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)
+          TEST_RUNNER_STORE_SHOTS="$PWD/shots/voice" xcodebuild test-without-building -xctestrun "$run" -destination "id=$sim" \
+            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 $only > unit.log 2>&1 || rc=1
+          grep -E "✘|error:|LISTEN-|StackBudget|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -300
+          grep -qE "Test run with [1-9]" unit.log || { echo "NO TEST RAN"; rc=1; }
+          exit $rc
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unit-${{ matrix.flavour }}
+          path: |
+            unit.log
+            shots/voice
+          retention-days: 7
