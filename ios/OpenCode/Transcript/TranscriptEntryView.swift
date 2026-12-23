@@ -985,7 +985,7 @@ private struct ReplyListenGlyph: View {
 }
 
 /// Under a finished reply: copy the whole reply as Markdown, listen to it, or report it.
-private struct ReplyActions: View {
+struct ReplyActions: View {
   let blocks: [OpenCodeMarkdownBlock]
   let entryID: String
   var onReport: (String) -> Void = { _ in }
