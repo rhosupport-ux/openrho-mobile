@@ -1,4 +1,4 @@
-# Temporary: compiles build 129, runs its tests, and has one free call on a simulator, driven from outside. Never merged.
+# Temporary: one free Mac, driven from outside: compiles build 129, tests it, has one free call. Never merged.
 name: iPhone 129 check (temporary)
 on:
   push:
@@ -9,96 +9,30 @@ concurrency:
   group: ios-129-check
   cancel-in-progress: true
 jobs:
-  tests:
+  mac:
+    runs-on: ${{ matrix.mac }}
+    # Whichever Mac comes first takes the work; the others find it taken and stop.
     strategy:
       fail-fast: false
-      matrix: { mac: [macos-26-intel, macos-26] }
-    runs-on: ${{ matrix.mac }}
-    timeout-minutes: 200
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-      - name: Build
-        id: build
-        run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
-          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
-          ios/scripts/ensure-project.sh
-          xcodebuild -list -project ios/OpenCode.xcodeproj | tail -20
-          for scheme in OpenCode; do
-            xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme $scheme \
-              -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-$scheme.log 2>&1 \
-              || { grep -E 'error:' build-$scheme.log | sort -u | head -60; tail -30 build-$scheme.log; exit 1; }
-          done
-          grep -hE "warning:" build-*.log | grep -E "Account|WebSignIn|Resonance|ConnectionDoctor" | sort -u | head -20
-      - name: Unit tests
-        run: |
-          sim=$(xcrun simctl list devices available -j | python3 -c '
-          import json, sys
-          ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
-          print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
-          xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
-          only=""
-          only="-only-testing:OpenCodeTests"
-          rc=0
-          # From the built tests, not the project: the project leaves Intel simulators out, and the test then never starts.
-          ls dd/Build/Products/*.xctestrun; run=$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)
-          TEST_RUNNER_STORE_SHOTS="$PWD/shots/voice" xcodebuild test-without-building -xctestrun "$run" -destination "id=$sim" \
-            -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 300 $only > unit.log 2>&1 || rc=1
-          grep -E "✘|error:|LISTEN|CRASH|StackBudget|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -300
-          grep -qE "Test run with [1-9]" unit.log || { echo "NO TEST RAN"; rc=1; }
-          exit $rc
-      - if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: unit-${{ matrix.mac }}
-          path: |
-            unit.log
-            shots/voice
-          retention-days: 2
-  call:
-    runs-on: ${{ matrix.mac }}
-    # Whichever Mac comes first takes the call; the others find it taken and stop.
-    strategy:
-      fail-fast: false
-      matrix: { mac: [macos-26-intel, macos-26] }
+      matrix: { mac: [macos-26, macos-15, macos-26-intel, macos-15-intel] }
     timeout-minutes: 300
     env:
-      APP_STORE: "1"
       HANDS_URL: ${{ secrets.CALL_HANDS_URL }}
       HANDS_TOKEN: ${{ secrets.CALL_HANDS_TOKEN }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          persist-credentials: false
-      - name: Build
-        run: |
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
-          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
-          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
-          ios/scripts/ensure-project.sh
-          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals \
-            -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build.log 2>&1 \
-            || { grep -E 'error:' build.log | sort -u | head -60; tail -30 build.log; exit 1; }
       - name: Hands
         run: |
           set +e
           curl -s -o /dev/null -w '%{http_code}' -A hands/1 -H "Authorization: Bearer $HANDS_TOKEN" "$HANDS_URL/file/claim" | grep -q 404 || { echo "another Mac has it"; exit 0; }
           curl -sS -A hands/1 -H "Authorization: Bearer $HANDS_TOKEN" -X PUT --data "${{ matrix.mac }}" "$HANDS_URL/file/claim"; echo
-          sim=$(xcrun simctl list devices available -j | python3 -c '
-          import json, sys
-          ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
-          print(next(d["udid"] for d in reversed(ds) if d["name"] == "iPhone 17 Pro"))')
-          echo "$sim" > /tmp/sim; xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
-          xcrun simctl status_bar "$sim" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 || true
-          app=$(find dd/Build/Products -maxdepth 2 -name "*.app" | grep -v Runner | head -1); plutil -extract CFBundleIdentifier raw "$app/Info.plist" > /tmp/bundle; xcrun simctl install "$sim" "$app"
-          xcrun simctl privacy "$sim" grant microphone "$(cat /tmp/bundle)" || true
-          python3 - <<'PY' &
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          (umask 077; printf 'export HANDS_URL=%q HANDS_TOKEN=%q\n' "$HANDS_URL" "$HANDS_TOKEN" > /tmp/env.sh)
+          echo "$(date +%H:%M:%S) ${{ matrix.mac }} $(xcodebuild -version | tr '\n' ' ')" > /tmp/state
+          python3 - <<'PY'
           import json, os, subprocess, time, urllib.request
           base, head = os.environ["HANDS_URL"], {"Authorization": "Bearer " + os.environ["HANDS_TOKEN"], "User-Agent": "hands/1"}
-          while True:
+          end = time.time() + 60 * 290
+          while time.time() < end and not os.path.exists("/tmp/stop"):
               try:
                   with urllib.request.urlopen(urllib.request.Request(base + "/next?who=sh", headers=head), timeout=60) as r:
                       job = json.loads(r.read()) if r.status == 200 else None
@@ -110,20 +44,3 @@ jobs:
               try: urllib.request.urlopen(urllib.request.Request(base + "/done/" + job["job"], data=out.encode(), headers=head), timeout=60).read()
               except Exception: pass
           PY
-          run=$(ls dd/Build/Products/*.xctestrun | head -1)
-          python3 - "$run" <<'PY'
-          import plistlib, sys
-          with open(sys.argv[1], "rb") as f: d = plistlib.load(f)
-          targets = [t for c in d.get("TestConfigurations", []) for t in c["TestTargets"]] or [t for k, t in d.items() if not k.startswith("__")]
-          for t in targets: t.update(PreferredScreenCaptureFormat="screenshots", SystemAttachmentLifetime="deleteImmediately", UserAttachmentLifetime="deleteImmediately", DiagnosticCollectionPolicy=0)
-          with open(sys.argv[1], "wb") as f: plistlib.dump(d, f)
-          PY
-          for i in $(seq 40); do [ "$(sysctl -n vm.loadavg | awk '{print ($2 < 25)}')" = 1 ] && break; sleep 10; done; uptime
-          # The hands come back by themselves until they are told to end.
-          for n in $(seq 40); do
-            TEST_RUNNER_HANDS_URL="$HANDS_URL" TEST_RUNNER_HANDS_TOKEN="$HANDS_TOKEN" xcodebuild test-without-building -xctestrun "$run" -destination "id=$sim" -parallel-testing-enabled NO \
-              -collect-test-diagnostics never -only-testing:OpenCodeUITests/RemoteHandsTests > hands.log 2>&1
-            code=$?; echo "hands $n ended $code"; grep -E "error:|Executed|crash" hands.log | head -6; cp hands.log /tmp/hands-$n.log
-            [ $code = 0 ] && break; [ -e /tmp/stop ] && break; sleep 3
-          done
-          kill %1; true
