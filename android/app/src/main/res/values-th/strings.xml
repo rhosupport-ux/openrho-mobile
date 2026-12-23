@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">ลงชื่อออก</string>
     <string name="app_account_delete">ลบบัญชี</string>
     <string name="app_account_deleting">กำลังลบบัญชีของคุณ…</string>
+    <string name="app_account_signing_out">กำลังลงชื่อออก…</string>
+    <string name="app_account_still_signed_in">คุณยังลงชื่อเข้าใช้อยู่: RHOBEAR ยังไม่ยืนยันการลงชื่อออก ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง</string>
     <string name="app_account_delete_title">ลบบัญชี RHOBEAR ของคุณไหม</string>
     <string name="app_account_delete_message">การดำเนินการนี้จะลบบัญชี RHOBEAR ทั้งหมดของคุณ ไม่ใช่แค่แอปนี้ ได้แก่ ข้อมูลที่บันทึกไว้ คีย์ API และเซิร์ฟเวอร์ทุกเครื่องที่คุณเช่าจากเรา พร้อมทุกอย่างที่อยู่ในนั้น เครดิตที่ยังไม่ได้ใช้จะหายไป และไม่สามารถเลิกทำได้</string>
     <string name="app_account_delete_details">สิ่งที่จะถูกลบ สิ่งที่เราต้องเก็บไว้ และวิธีขอสำเนาก่อน: %1$s</string>

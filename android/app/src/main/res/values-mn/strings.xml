@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Гарах</string>
     <string name="app_account_delete">Бүртгэл устгах</string>
     <string name="app_account_deleting">Таны бүртгэлийг устгаж байна…</string>
+    <string name="app_account_signing_out">Гарч байна…</string>
+    <string name="app_account_still_signed_in">Та нэвтэрсэн хэвээр байна: RHOBEAR гарсныг баталгаажуулаагүй. Холболтоо шалгаад дахин оролдоно уу.</string>
     <string name="app_account_delete_title">RHOBEAR бүртгэлээ устгах уу?</string>
     <string name="app_account_delete_message">Энэ нь зөвхөн энэ аппыг биш, таны RHOBEAR бүртгэлийг бүхэлд нь устгана: хадгалсан өгөгдөл, API түлхүүрүүд болон биднээс түрээсэлсэн бүх серверийг доторх бүх зүйлтэй нь. Ашиглаагүй кредит алдагдана. Үүнийг буцаах боломжгүй.</string>
     <string name="app_account_delete_details">Юу устах, бид юуг хадгалах ёстой, эхлээд хуулбарыг хэрхэн авах: %1$s</string>

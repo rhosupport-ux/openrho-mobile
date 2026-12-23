@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">退出登录</string>
     <string name="app_account_delete">删除账户</string>
     <string name="app_account_deleting">正在删除您的账户…</string>
+    <string name="app_account_signing_out">正在退出登录…</string>
+    <string name="app_account_still_signed_in">您仍处于登录状态：RHOBEAR 尚未确认退出。请检查网络连接后再试一次。</string>
     <string name="app_account_delete_title">要删除您的 RHOBEAR 账户吗？</string>
     <string name="app_account_delete_message">这会删除您的整个 RHOBEAR 账户，而不只是此应用：您保存的数据、API 密钥，以及您向我们租用的任何服务器及其全部内容。未使用的额度将作废。此操作无法撤销。</string>
     <string name="app_account_delete_details">哪些内容会删除、哪些我们必须保留，以及如何先获取副本：%1$s</string>

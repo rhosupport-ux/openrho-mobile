@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Se déconnecter</string>
     <string name="app_account_delete">Supprimer le compte</string>
     <string name="app_account_deleting">Suppression de votre compte…</string>
+    <string name="app_account_signing_out">Déconnexion…</string>
+    <string name="app_account_still_signed_in">Vous êtes toujours connecté : RHOBEAR n’a pas confirmé la déconnexion. Vérifiez votre connexion et réessayez.</string>
     <string name="app_account_delete_title">Supprimer votre compte RHOBEAR ?</string>
     <string name="app_account_delete_message">Cela supprime tout votre compte RHOBEAR, pas seulement cette application : vos données enregistrées, vos clés d’API et tout serveur que vous nous louez, avec tout ce qu’il contient. Le crédit non utilisé est perdu. Cette action est irréversible.</string>
     <string name="app_account_delete_details">Ce qui est supprimé, ce que nous devons conserver et comment obtenir d’abord une copie : %1$s</string>

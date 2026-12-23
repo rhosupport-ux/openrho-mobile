@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Одјави се</string>
     <string name="app_account_delete">Избриши сметка</string>
     <string name="app_account_deleting">Твојата сметка се брише…</string>
+    <string name="app_account_signing_out">Одјавување…</string>
+    <string name="app_account_still_signed_in">Сè уште си најавен/а: RHOBEAR не ја потврди одјавата. Провери ја врската и обиди се повторно.</string>
     <string name="app_account_delete_title">Да се избрише твојата RHOBEAR сметка?</string>
     <string name="app_account_delete_message">Ова ја брише целата твоја RHOBEAR сметка, не само апликацијава: зачуваните податоци, API клучевите и секој сервер што го изнајмуваш од нас, со сè на него. Неискористениот кредит се губи. Ова не може да се врати.</string>
     <string name="app_account_delete_details">Што се брише, што мораме да задржиме и како прво да добиеш копија: %1$s</string>

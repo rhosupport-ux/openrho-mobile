@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Хуруҷ</string>
     <string name="app_account_delete">Нест кардани ҳисоб</string>
     <string name="app_account_deleting">Ҳисоби шумо нест карда мешавад…</string>
+    <string name="app_account_signing_out">Баромада истодааст…</string>
+    <string name="app_account_still_signed_in">Шумо ҳоло ҳам дар ҳисоб ҳастед: RHOBEAR баромаданро тасдиқ накардааст. Пайвастшавии худро санҷед ва аз нав кӯшиш кунед.</string>
     <string name="app_account_delete_title">Ҳисоби RHOBEAR-и шуморо нест кунем?</string>
     <string name="app_account_delete_message">Ин на танҳо ин барнома, балки тамоми ҳисоби RHOBEAR-и шуморо нест мекунад: маълумоти захирашуда, калидҳои API ва ҳар сервере, ки аз мо иҷора мегиред, бо ҳама чизи дар он буда. Кредити истифоданашуда аз даст меравад. Инро бекор кардан мумкин нест.</string>
     <string name="app_account_delete_details">Чӣ нест мешавад, мо чиро бояд нигоҳ дорем ва чӣ гуна аввал нусха гирифтан мумкин аст: %1$s</string>

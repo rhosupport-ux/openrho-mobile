@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Afmelden</string>
     <string name="app_account_delete">Account verwijderen</string>
     <string name="app_account_deleting">Je account wordt verwijderd…</string>
+    <string name="app_account_signing_out">Afmelden…</string>
+    <string name="app_account_still_signed_in">Je bent nog aangemeld: RHOBEAR heeft het afmelden niet bevestigd. Controleer je verbinding en probeer het opnieuw.</string>
     <string name="app_account_delete_title">Je RHOBEAR-account verwijderen?</string>
     <string name="app_account_delete_message">Hiermee verwijder je je hele RHOBEAR-account, niet alleen deze app: je opgeslagen gegevens, je API-sleutels en elke server die je bij ons huurt, met alles wat erop staat. Ongebruikt tegoed vervalt. Dit kan niet ongedaan worden gemaakt.</string>
     <string name="app_account_delete_details">Wat er wordt verwijderd, wat we moeten bewaren en hoe je eerst een kopie krijgt: %1$s</string>

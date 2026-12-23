@@ -167,17 +167,19 @@ class RhobearAccountTests {
     }
 
     @Test
-    fun signingOutEndsThisSessionOnly() = runTest {
-        val fixture = WireFixture { request ->
-            when (request.route) {
-                "GET /v1/auth/devices" -> Reply.Json(200, """{"devices":[{"id":"dev_other","current":false},{"id":"dev_mine","current":true}]}""")
-                else -> Reply.Json(200, """{"ok":true}""")
-            }
-        }
+    fun signingOutEndsTheSessionItIsAskedWithOnTheListOrNot() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"ok":true}""") }
         withFixture(fixture) { client ->
             client.signOut(account)
-            assertEquals(listOf("GET /v1/auth/devices", "DELETE /v1/auth/devices/dev_mine"), fixture.requests.map { it.route })
-            assertTrue(fixture.requests.all { it.header("Authorization") == "Bearer rho_session_1" })
+            assertEquals(listOf("POST /v1/auth/devices/sign-out"), fixture.requests.map { it.route })
+            assertEquals("Bearer rho_session_1", fixture.requests.single().header("Authorization"))
+        }
+    }
+
+    @Test
+    fun aSignOutTheCloudDidNotConfirmFails() = runTest {
+        for (reply in listOf(Reply.Json(503, """{"error":"unavailable"}"""), Reply.Json(200, "{}"), Reply.Json(200, "<html>"))) {
+            withFixture(WireFixture { reply }) { client -> assertTrue(runCatching { client.signOut(account) }.exceptionOrNull() is RhobearAccountError) }
         }
     }
 }

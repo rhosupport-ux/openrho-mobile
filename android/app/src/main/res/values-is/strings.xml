@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Skrá út</string>
     <string name="app_account_delete">Eyða reikningi</string>
     <string name="app_account_deleting">Verið er að eyða reikningnum þínum…</string>
+    <string name="app_account_signing_out">Skrái út…</string>
+    <string name="app_account_still_signed_in">Þú ert enn skráð(ur) inn: RHOBEAR hefur ekki staðfest útskráninguna. Athugaðu tenginguna og reyndu aftur.</string>
     <string name="app_account_delete_title">Eyða RHOBEAR-reikningnum þínum?</string>
     <string name="app_account_delete_message">Þetta eyðir öllum RHOBEAR-reikningnum þínum, ekki bara þessu forriti: vistuðum gögnum, API-lyklum og öllum netþjónum sem þú leigir af okkur, með öllu sem á þeim er. Ónotuð inneign tapast. Ekki er hægt að afturkalla þetta.</string>
     <string name="app_account_delete_details">Hverju er eytt, hvað við verðum að geyma og hvernig þú færð afrit fyrst: %1$s</string>

@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Ելք</string>
     <string name="app_account_delete">Ջնջել հաշիվը</string>
     <string name="app_account_deleting">Ձեր հաշիվը ջնջվում է…</string>
+    <string name="app_account_signing_out">Դուրս գալիս…</string>
+    <string name="app_account_still_signed_in">Դուք դեռ մուտք գործած եք․ RHOBEAR-ը չի հաստատել ելքը։ Ստուգեք միացումը և կրկին փորձեք։</string>
     <string name="app_account_delete_title">Ջնջե՞լ ձեր RHOBEAR հաշիվը</string>
     <string name="app_account_delete_message">Սա ջնջում է ձեր ամբողջ RHOBEAR հաշիվը, ոչ միայն այս հավելվածը՝ պահված տվյալները, API բանալիները և մեզնից վարձակալած ցանկացած սերվեր՝ իր ամբողջ պարունակությամբ։ Չօգտագործված կրեդիտը կորչում է։ Սա հետարկել հնարավոր չէ։</string>
     <string name="app_account_delete_details">Ինչ է ջնջվում, ինչ պետք է պահենք և ինչպես նախ պատճեն ստանալ՝ %1$s</string>

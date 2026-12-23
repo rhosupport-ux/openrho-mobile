@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Abmelden</string>
     <string name="app_account_delete">Konto löschen</string>
     <string name="app_account_deleting">Dein Konto wird gelöscht…</string>
+    <string name="app_account_signing_out">Du wirst abgemeldet…</string>
+    <string name="app_account_still_signed_in">Du bist noch angemeldet: RHOBEAR hat die Abmeldung nicht bestätigt. Prüfe deine Verbindung und versuch es erneut.</string>
     <string name="app_account_delete_title">Dein RHOBEAR-Konto löschen?</string>
     <string name="app_account_delete_message">Damit wird dein ganzes RHOBEAR-Konto gelöscht, nicht nur diese App: deine gespeicherten Daten, deine API-Schlüssel und jeder Server, den du bei uns mietest, mit allem darauf. Nicht genutztes Guthaben verfällt. Das lässt sich nicht rückgängig machen.</string>
     <string name="app_account_delete_details">Was gelöscht wird, was wir behalten müssen und wie du vorher eine Kopie bekommst: %1$s</string>

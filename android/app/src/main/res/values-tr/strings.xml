@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Oturumu kapat</string>
     <string name="app_account_delete">Hesabı sil</string>
     <string name="app_account_deleting">Hesabınız siliniyor…</string>
+    <string name="app_account_signing_out">Oturum kapatılıyor…</string>
+    <string name="app_account_still_signed_in">Oturumunuz hâlâ açık: RHOBEAR oturumun kapatıldığını doğrulamadı. Bağlantınızı kontrol edin ve tekrar deneyin.</string>
     <string name="app_account_delete_title">RHOBEAR hesabınız silinsin mi?</string>
     <string name="app_account_delete_message">Bu işlem yalnızca bu uygulamayı değil, RHOBEAR hesabınızın tamamını siler: kayıtlı verileriniz, API anahtarlarınız ve bizden kiraladığınız tüm sunucular, içindeki her şeyle birlikte. Kullanılmayan kredi kaybolur. Bu geri alınamaz.</string>
     <string name="app_account_delete_details">Nelerin silindiği, neleri saklamamız gerektiği ve önce nasıl kopya alınacağı: %1$s</string>

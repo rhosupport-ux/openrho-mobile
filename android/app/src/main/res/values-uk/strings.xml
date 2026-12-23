@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Вийти</string>
     <string name="app_account_delete">Видалити обліковий запис</string>
     <string name="app_account_deleting">Видаляємо ваш обліковий запис…</string>
+    <string name="app_account_signing_out">Виходимо…</string>
+    <string name="app_account_still_signed_in">Ви досі в обліковому записі: RHOBEAR не підтвердив вихід. Перевірте підключення і спробуйте ще раз.</string>
     <string name="app_account_delete_title">Видалити ваш обліковий запис RHOBEAR?</string>
     <string name="app_account_delete_message">Буде видалено весь ваш обліковий запис RHOBEAR, а не лише цей застосунок: збережені дані, ключі API і будь-який сервер, який ви в нас орендуєте, з усім, що на ньому є. Невикористаний баланс буде втрачено. Це не можна скасувати.</string>
     <string name="app_account_delete_details">Що видаляється, що ми маємо зберегти і як спершу отримати копію: %1$s</string>

@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">පිටවන්න</string>
     <string name="app_account_delete">ගිණුම මකන්න</string>
     <string name="app_account_deleting">ඔබේ ගිණුම මකමින්…</string>
+    <string name="app_account_signing_out">පිටවෙමින්…</string>
+    <string name="app_account_still_signed_in">ඔබ තවමත් පිවිසී සිටී: RHOBEAR පිටවීම තහවුරු කර නැත. ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.</string>
     <string name="app_account_delete_title">ඔබේ RHOBEAR ගිණුම මකන්නද?</string>
     <string name="app_account_delete_message">මෙය මෙම යෙදුම පමණක් නොව ඔබේ සම්පූර්ණ RHOBEAR ගිණුමම මකයි: සුරැකි දත්ත, API යතුරු සහ ඔබ අපෙන් කුලියට ගත් ඕනෑම සේවාදායකයක් එහි ඇති සියල්ල සමඟ. භාවිත නොකළ ණය අහිමි වේ. මෙය අහෝසි කළ නොහැක.</string>
     <string name="app_account_delete_details">මැකෙන දේ, අප තබාගත යුතු දේ සහ පළමුව පිටපතක් ලබාගන්නා ආකාරය: %1$s</string>

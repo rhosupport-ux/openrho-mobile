@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Keluar</string>
     <string name="app_account_delete">Hapus akun</string>
     <string name="app_account_deleting">Menghapus akun Anda…</string>
+    <string name="app_account_signing_out">Sedang keluar…</string>
+    <string name="app_account_still_signed_in">Anda masih masuk: RHOBEAR belum mengonfirmasi bahwa Anda telah keluar. Periksa koneksi Anda dan coba lagi.</string>
     <string name="app_account_delete_title">Hapus akun RHOBEAR Anda?</string>
     <string name="app_account_delete_message">Ini menghapus seluruh akun RHOBEAR Anda, bukan hanya aplikasi ini: data tersimpan, kunci API, dan server apa pun yang Anda sewa dari kami, beserta semua isinya. Kredit yang belum terpakai akan hilang. Ini tidak dapat dibatalkan.</string>
     <string name="app_account_delete_details">Apa yang dihapus, apa yang harus kami simpan, dan cara mendapatkan salinan terlebih dahulu: %1$s</string>

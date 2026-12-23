@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Wyloguj się</string>
     <string name="app_account_delete">Usuń konto</string>
     <string name="app_account_deleting">Usuwanie Twojego konta…</string>
+    <string name="app_account_signing_out">Wylogowywanie…</string>
+    <string name="app_account_still_signed_in">Nadal jesteś w swoim koncie: RHOBEAR nie potwierdził wylogowania. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="app_account_delete_title">Usunąć Twoje konto RHOBEAR?</string>
     <string name="app_account_delete_message">Spowoduje to usunięcie całego konta RHOBEAR, nie tylko tej aplikacji: zapisanych danych, kluczy API i każdego serwera, który u nas wynajmujesz, ze wszystkim, co na nim jest. Niewykorzystane środki przepadną. Tego nie można cofnąć.</string>
     <string name="app_account_delete_details">Co usuwamy, co musimy zachować i jak najpierw uzyskać kopię: %1$s</string>
