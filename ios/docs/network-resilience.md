@@ -503,8 +503,8 @@ addresses. A voice call's log notes the network from the same monitor
 ### What screens show
 
 `HomeConnectionFeature` owns the grace windows (docs/drawer-and-settings.md,
-Server Flow): quiet for 2 s (`serverFlow.pill.grace`), then Reconnecting, then Offline after 12 s with two
-failed attempts or 4 s without a network path; a 401 at once. Settings ›
+Server Flow): quiet for 2 s (`serverFlow.pill.grace`), then Reconnecting, then Offline after 5 s,
+or 4 s without a network path, or as soon as the relay says a computer is away; a 401 at once. Settings ›
 Developer › Troubleshooting summarises the last address race (route, time,
 addresses tried), the last path change and how often the stream watchdog fired.
 
