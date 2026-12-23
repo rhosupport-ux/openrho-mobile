@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s käivitab sisselogimiseks selle käsu.</string>
     <string name="settings_connections_run_command">Käivita käsk</string>
     <string name="settings_connections_command_waiting">Oodatakse käsu lõppemist</string>
-    <string name="settings_connections_claude_description">Kasuta oma Claude\'i paketti või muud Claude Code\'i sisselogimist. Paigalda esmalt Claude Code (%1$s) ja logi seal sisse.</string>
     <string name="settings_connections_connected_title">%1$s ühendatud</string>
     <string name="settings_connections_loading_models">Mudelite laadimine…</string>
     <string name="settings_connections_choose_model">Vali mudel</string>

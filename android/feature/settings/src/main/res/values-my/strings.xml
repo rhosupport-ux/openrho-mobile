@@ -151,7 +151,6 @@
     <string name="settings_connections_command_note">အကောင့်ဝင်ရန် %1$s သည် ဤအမိန့်ကို လုပ်ဆောင်ပါမည်။</string>
     <string name="settings_connections_run_command">အမိန့် လုပ်ဆောင်ပါ</string>
     <string name="settings_connections_command_waiting">အမိန့် ပြီးဆုံးရန် စောင့်ဆိုင်းနေသည်</string>
-    <string name="settings_connections_claude_description">သင့် Claude အစီအစဉ် သို့မဟုတ် အခြား Claude Code အကောင့်ကို အသုံးပြုပါ။ %1$s တွင် Claude Code ကို ထည့်သွင်းပြီး ၎င်းတွင် အရင် အကောင့်ဝင်ပါ။</string>
     <string name="settings_connections_connected_title">%1$s ချိတ်ဆက်ပြီးပါပြီ</string>
     <string name="settings_connections_loading_models">မော်ဒယ်များကို တင်နေသည်…</string>
     <string name="settings_connections_choose_model">မော်ဒယ်တစ်ခု ရွေးပါ</string>

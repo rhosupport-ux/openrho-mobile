@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s führt diesen Befehl zum Anmelden aus.</string>
     <string name="settings_connections_run_command">Befehl ausführen</string>
     <string name="settings_connections_command_waiting">Warten, bis der Befehl abgeschlossen ist</string>
-    <string name="settings_connections_claude_description">Nutze deinen Claude-Tarif oder eine andere Anmeldung für Claude Code. Installiere zuerst Claude Code auf %1$s und melde dich dort an.</string>
     <string name="settings_connections_connected_title">%1$s verbunden</string>
     <string name="settings_connections_loading_models">Modelle werden geladen…</string>
     <string name="settings_connections_choose_model">Modell auswählen</string>

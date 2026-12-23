@@ -151,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s གིས་ནང་བསྐྱོད་འབད་ནིའི་དོན་ལུ་བརྡ་བཀོད་འདི་གཡོག་བཀོལཝ་ཨིན།</string>
     <string name="settings_connections_run_command">བརྡ་བཀོད་གཡོག་བཀོལ།</string>
     <string name="settings_connections_command_waiting">བརྡ་བཀོད་མཇུག་བསྡུ་ནི་ལུ་བསྒུག་དོ།</string>
-    <string name="settings_connections_claude_description">ཁྱོད་ཀྱི་ Claude འཆར་གཞི་ ཡང་ན་ Claude Code ནང་བསྐྱོད་གཞན་ཅིག་ལག་ལེན་འཐབ། དང་པ་ %1$s གུ་ Claude Code གཞི་བཙུགས་འབད་དེ་ དེ་ནང་ནང་བསྐྱོད་འབད།</string>
     <string name="settings_connections_connected_title">%1$s མཐུད་ཡོདཔ།</string>
     <string name="settings_connections_loading_models">དཔེ་ཚད་ཚུ་མངོན་གསལ་འབད་དོ…</string>
     <string name="settings_connections_choose_model">དཔེ་ཚད་ཅིག་གདམ་ཁ་རྐྱབས།</string>

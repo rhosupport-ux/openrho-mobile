@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s барои ворид шудан ин фармонро иҷро мекунад.</string>
     <string name="settings_connections_run_command">Фармонро иҷро кунед</string>
     <string name="settings_connections_command_waiting">Интизори анҷоми фармон</string>
-    <string name="settings_connections_claude_description">Тарофаи Claude ё дигар воридшавии Claude Code-ро истифода баред. Аввал Claude Code-ро дар %1$s насб кунед ва дар он ҷо ворид шавед.</string>
     <string name="settings_connections_connected_title">%1$s пайваст шуд</string>
     <string name="settings_connections_loading_models">Моделҳо бор карда мешаванд…</string>
     <string name="settings_connections_choose_model">Модел интихоб кунед</string>

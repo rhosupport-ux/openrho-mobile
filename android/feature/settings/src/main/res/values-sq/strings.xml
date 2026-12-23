@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s ekzekuton këtë komandë për të hyrë.</string>
     <string name="settings_connections_run_command">Ekzekuto komandën</string>
     <string name="settings_connections_command_waiting">Në pritje që komanda të përfundojë</string>
-    <string name="settings_connections_claude_description">Përdor planin tënd Claude ose një hyrje tjetër të Claude Code. Instalo Claude Code në %1$s dhe hyr atje fillimisht.</string>
     <string name="settings_connections_connected_title">%1$s u lidh</string>
     <string name="settings_connections_loading_models">Po ngarkohen modelet…</string>
     <string name="settings_connections_choose_model">Zgjidh një model</string>

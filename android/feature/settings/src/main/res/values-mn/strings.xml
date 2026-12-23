@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">Нэвтрэхийн тулд %1$s энэ тушаалыг ажиллуулна.</string>
     <string name="settings_connections_run_command">Тушаал ажиллуулах</string>
     <string name="settings_connections_command_waiting">Тушаал дуусахыг хүлээж байна</string>
-    <string name="settings_connections_claude_description">Өөрийн Claude багц эсвэл өөр Claude Code бүртгэлийг ашиглана уу. Эхлээд %1$s дээр Claude Code суулгаад тэнд нэвтэрнэ үү.</string>
     <string name="settings_connections_connected_title">%1$s холбогдлоо</string>
     <string name="settings_connections_loading_models">Загваруудыг ачаалж байна…</string>
     <string name="settings_connections_choose_model">Загвар сонгох</string>

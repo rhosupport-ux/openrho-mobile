@@ -157,7 +157,6 @@
     <string name="settings_connections_command_note">%1$s pokreće ovu naredbu za prijavu.</string>
     <string name="settings_connections_run_command">Pokreni naredbu</string>
     <string name="settings_connections_command_waiting">Čekanje da naredba završi</string>
-    <string name="settings_connections_claude_description">Koristite svoj Claude plan ili drugu prijavu za Claude Code. Najprije instalirajte Claude Code na %1$s i tamo se prijavite.</string>
     <string name="settings_connections_connected_title">Povezano: %1$s</string>
     <string name="settings_connections_loading_models">Učitavanje modela…</string>
     <string name="settings_connections_choose_model">Odaberite model</string>

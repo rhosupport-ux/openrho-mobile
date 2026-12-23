@@ -160,7 +160,6 @@
     <string name="settings_connections_command_note">%1$s za prijavo zažene ta ukaz.</string>
     <string name="settings_connections_run_command">Zaženi ukaz</string>
     <string name="settings_connections_command_waiting">Čakanje na dokončanje ukaza</string>
-    <string name="settings_connections_claude_description">Uporabite svoj paket Claude ali drugo prijavo Claude Code. Najprej namestite Claude Code na %1$s in se tam prijavite.</string>
     <string name="settings_connections_connected_title">%1$s je povezan</string>
     <string name="settings_connections_loading_models">Nalaganje modelov…</string>
     <string name="settings_connections_choose_model">Izberite model</string>

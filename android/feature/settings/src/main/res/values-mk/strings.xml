@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s ја извршува оваа наредба за најава.</string>
     <string name="settings_connections_run_command">Изврши наредба</string>
     <string name="settings_connections_command_waiting">Се чека наредбата да заврши</string>
-    <string name="settings_connections_claude_description">Користи го твојот план за Claude или друга најава за Claude Code. Прво инсталирај Claude Code на %1$s и најави се таму.</string>
     <string name="settings_connections_connected_title">Поврзано со %1$s</string>
     <string name="settings_connections_loading_models">Се вчитуваат модели…</string>
     <string name="settings_connections_choose_model">Изберете модел</string>

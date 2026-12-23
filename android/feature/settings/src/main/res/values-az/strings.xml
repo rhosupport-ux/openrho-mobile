@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s daxil olmaq üçün bu əmri işə salır.</string>
     <string name="settings_connections_run_command">Əmri işə sal</string>
     <string name="settings_connections_command_waiting">Əmrin bitməsi gözlənilir</string>
-    <string name="settings_connections_claude_description">Claude planınızdan və ya başqa bir Claude Code girişindən istifadə edin. Əvvəlcə %1$s üzərində Claude Code quraşdırın və orada daxil olun.</string>
     <string name="settings_connections_connected_title">%1$s qoşuldu</string>
     <string name="settings_connections_loading_models">Modellər yüklənir…</string>
     <string name="settings_connections_choose_model">Model seçin</string>

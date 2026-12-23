@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">A bejelentkezéshez ezt a parancsot futtatja: %1$s.</string>
     <string name="settings_connections_run_command">Parancs futtatása</string>
     <string name="settings_connections_command_waiting">Várakozás a parancs befejezésére</string>
-    <string name="settings_connections_claude_description">Használja Claude-előfizetését vagy egy másik Claude Code-bejelentkezést. Először telepítse a Claude Code-ot (%1$s), és jelentkezzen be ott.</string>
     <string name="settings_connections_connected_title">%1$s csatlakoztatva</string>
     <string name="settings_connections_loading_models">Modellek betöltése…</string>
     <string name="settings_connections_choose_model">Válasszon modellt</string>

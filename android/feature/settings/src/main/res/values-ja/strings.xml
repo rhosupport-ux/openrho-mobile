@@ -151,7 +151,6 @@
     <string name="settings_connections_command_note">%1$sでこのコマンドを実行してサインインします。</string>
     <string name="settings_connections_run_command">コマンドを実行</string>
     <string name="settings_connections_command_waiting">コマンドの完了を待っています</string>
-    <string name="settings_connections_claude_description">Claudeのプランまたは別のClaude Codeログインを使用します。先に%1$sにClaude Codeをインストールしてサインインしてください。</string>
     <string name="settings_connections_connected_title">%1$sを接続しました</string>
     <string name="settings_connections_loading_models">モデルを読み込み中…</string>
     <string name="settings_connections_choose_model">モデルを選択</string>

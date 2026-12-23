@@ -160,7 +160,6 @@
     <string name="settings_connections_command_note">%1$s įvykdo šią komandą, kad prisijungtumėte.</string>
     <string name="settings_connections_run_command">Vykdyti komandą</string>
     <string name="settings_connections_command_waiting">Laukiama, kol komanda bus baigta</string>
-    <string name="settings_connections_claude_description">Naudokite savo Claude planą arba kitą Claude Code prisijungimą. Pirmiausia įdiekite Claude Code (%1$s) ir ten prisijunkite.</string>
     <string name="settings_connections_connected_title">%1$s prijungta</string>
     <string name="settings_connections_loading_models">Įkeliami modeliai…</string>
     <string name="settings_connections_choose_model">Pasirinkite modelį</string>

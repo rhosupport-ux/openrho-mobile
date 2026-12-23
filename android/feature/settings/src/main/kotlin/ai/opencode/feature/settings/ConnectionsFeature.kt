@@ -122,7 +122,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
         val otherIntegrations: List<OpenCodeIntegration>
             get() = integrations.orEmpty().filter { it.id !in popularProviderIDs && canConnect(it) }
 
-        private fun canConnect(integration: OpenCodeIntegration) = !integration.isConnected && (!isAway || integration.methods.isNotEmpty())
+        private fun canConnect(integration: OpenCodeIntegration) = !integration.isConnected && integration.id != CLAUDE_PLAN && (!isAway || integration.methods.isNotEmpty())
 
         fun integration(id: String): OpenCodeIntegration? = integrations?.firstOrNull { it.id == id }
 
@@ -207,9 +207,15 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
     private enum class CancelID { Load, Connect, Submit, Key, Models, Account }
 
     companion object {
+        /**
+         * A Claude plan used through its own app on the computer. A phone never offers it (OpenRho 2.6 locks it too);
+         * Claude by API key stays. One that is connected still shows its account.
+         */
+        internal const val CLAUDE_PLAN = "claude-agent"
+
         /** Well-known providers, listed first in Add Provider when the server has them, in the desktop app's order. */
         val popularProviderIDs = listOf(
-            "rhobear", "openai", "anthropic", "claude-agent", "github-copilot", "google", "openrouter", "vercel",
+            "rhobear", "openai", "anthropic", "github-copilot", "google", "openrouter", "vercel",
         )
 
         private val signInPollInterval: Duration = 2.seconds
@@ -250,7 +256,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
 
         Action.AddAccountTapped -> {
             val integration = state.sheet?.let { state.integration(it.integrationID) }
-            if (integration == null || state.sheet.step !is Step.Accounts) Reduced(state) else startConnect(state, integration, returnsToAccounts = true)
+            if (integration == null || integration.id == CLAUDE_PLAN || state.sheet.step !is Step.Accounts) Reduced(state) else startConnect(state, integration, returnsToAccounts = true)
         }
 
         is Action.AccountTapped -> accountTapped(state, action.credentialID)
@@ -344,7 +350,7 @@ class ConnectionsFeature : Reducer<ConnectionsFeature.State, ConnectionsFeature.
     // Opening, closing and Back
 
     private fun providerTapped(state: State, id: String): Reduced<State, Action> {
-        val integration = state.integration(id) ?: return Reduced(state)
+        val integration = state.integration(id)?.takeIf { it.isConnected || it.id != CLAUDE_PLAN } ?: return Reduced(state)
         val stopped = stop(state)
         if (integration.isConnected) return Reduced(state.copy(sheet = Sheet(id, Step.Accounts())), stopped)
         val started = startConnect(state, integration, returnsToAccounts = false)

@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s kirish uchun ushbu buyruqni ishga tushiradi.</string>
     <string name="settings_connections_run_command">Buyruqni ishga tushirish</string>
     <string name="settings_connections_command_waiting">Buyruq tugashi kutilmoqda</string>
-    <string name="settings_connections_claude_description">Claude tarifingiz yoki boshqa Claude Code hisobidan foydalaning. Avval %1$s ga Claude Code’ni o‘rnating va u yerda tizimga kiring.</string>
     <string name="settings_connections_connected_title">%1$s ulandi</string>
     <string name="settings_connections_loading_models">Modellar yuklanmoqda…</string>
     <string name="settings_connections_choose_model">Modelni tanlang</string>

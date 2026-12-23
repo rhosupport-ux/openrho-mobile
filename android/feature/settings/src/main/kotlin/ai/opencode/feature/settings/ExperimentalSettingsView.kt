@@ -115,10 +115,6 @@ fun ExperimentalSettingsView(store: SettingsStore, focus: ExperimentalFeature?) 
         }
         settingsSection(key = ExperimentalGroup.drawer, header = header(ExperimentalGroup.drawer)) {
             toggles(ExperimentalGroup.drawer, leadingDivider = false)
-            if (ExperimentalFeature.soundEffects.isActive(enabled.getValue(ExperimentalFeature.soundEffects))) {
-                SettingsDivider(inset = true)
-                SoundEffectsSettingsRows(send)
-            }
         }
         settingsSection(key = ExperimentalGroup.transcript, header = header(ExperimentalGroup.transcript)) {
             toggles(ExperimentalGroup.transcript, leadingDivider = false)

@@ -157,7 +157,6 @@
     <string name="settings_connections_command_note">%1$s rulează această comandă pentru autentificare.</string>
     <string name="settings_connections_run_command">Rulează comanda</string>
     <string name="settings_connections_command_waiting">Se așteaptă finalizarea comenzii</string>
-    <string name="settings_connections_claude_description">Folosește planul tău Claude sau o altă autentificare Claude Code. Instalează Claude Code pe %1$s și autentifică-te mai întâi acolo.</string>
     <string name="settings_connections_connected_title">%1$s conectat</string>
     <string name="settings_connections_loading_models">Se încarcă modelele…</string>
     <string name="settings_connections_choose_model">Alege un model</string>

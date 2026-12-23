@@ -336,42 +336,56 @@ class ConnectionsTests {
     }
 
     @Test fun loginOnTheServerIsConfirmedFirstAndCanBeTriedAgain() = runTest {
-        val profile = Method.External(id = "claude-code", label = "Claude Code login")
-        val claudeAgent = OpenCodeIntegration(id = "claude-agent", name = "Claude Agent", methods = listOf(profile), accounts = emptyList())
+        val profile = Method.External(id = "acme-login", label = "Acme login")
+        val acme = OpenCodeIntegration(id = "acme", name = "Acme", methods = listOf(profile), accounts = emptyList())
         var signedIn = false
-        val saved = OpenCodeAccount("claude-agent", "Claude Agent", "", OpenCodeAccount.Method.External, credentialID = "cred_1")
+        val saved = OpenCodeAccount("acme", "Acme", "", OpenCodeAccount.Method.External, credentialID = "cred_1")
         val removed = Locked(emptyList<String>())
-        val store = TestStore(State(server, integrations = listOf(claudeAgent)), ConnectionsFeature(), this) {
+        val store = TestStore(State(server, integrations = listOf(acme)), ConnectionsFeature(), this) {
             this[HapticsClient] = HapticsRecorder().client
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                 connectIntegrationExternal = { _, _, _, _ -> },
                 integrations = {
-                    val account = if (signedIn) saved else saved.copy(problem = "Claude Code is not signed in")
-                    listOf(claudeAgent.copy(accounts = listOf(account)))
+                    val account = if (signedIn) saved else saved.copy(problem = "Acme is not signed in")
+                    listOf(acme.copy(accounts = listOf(account)))
                 },
                 removeCredential = { _, id -> removed.update { it + id } },
                 modelCatalog = { _, _ -> OpenCodeModelCatalog(emptyList(), null) },
             )
         }
 
-        store.send(Action.ProviderTapped("claude-agent")) { it.copy(sheet = Sheet("claude-agent", Step.Confirm(profile, noAnswer))) }
+        store.send(Action.ProviderTapped("acme")) { it.copy(sheet = Sheet("acme", Step.Confirm(profile, noAnswer))) }
         store.send(Action.ConfirmTapped) { it.withStep(Step.Starting(profile, noAnswer)) }
-        store.receive(Action.ConnectFinished("claude-agent", OpenCodeOAuthStatus.Failed("Claude Code is not signed in"))) {
-            it.withStep(Step.Failed(profile, noAnswer, "Claude Code is not signed in"))
+        store.receive(Action.ConnectFinished("acme", OpenCodeOAuthStatus.Failed("Acme is not signed in"))) {
+            it.withStep(Step.Failed(profile, noAnswer, "Acme is not signed in"))
         }
 
         assertEquals(listOf("cred_1"), removed.value)
 
         signedIn = true
         store.send(Action.RetryTapped) { it.withStep(Step.Starting(profile, noAnswer)) }
-        store.receive(Action.ConnectFinished("claude-agent", OpenCodeOAuthStatus.Complete)) {
+        store.receive(Action.ConnectFinished("acme", OpenCodeOAuthStatus.Complete)) {
             it.withStep(Step.Connected()).copy(isLoading = true)
         }
-        val connected = listOf(claudeAgent.copy(accounts = listOf(saved)))
+        val connected = listOf(acme.copy(accounts = listOf(saved)))
         store.receive(Action.Loaded(connected)) { it.copy(isLoading = false, integrations = connected) }
         assertEquals(listOf("cred_1"), removed.value)
-        store.receive(Action.ModelsLoaded("claude-agent", emptyList())) { it.withStep(Step.Connected(emptyList())) }
+        store.receive(Action.ModelsLoaded("acme", emptyList())) { it.withStep(Step.Connected(emptyList())) }
         store.finish()
+    }
+
+    /** The plan belongs to Claude's own app: no phone offers it, whatever an older computer lists. A connected one can still be seen. */
+    @Test fun aClaudePlanIsNeverOffered() = runTest {
+        val plan = OpenCodeIntegration(id = "claude-agent", name = "Claude Agent", methods = listOf(Method.External(id = "claude-code", label = "Claude Code login")), accounts = emptyList())
+        val state = State(server, integrations = listOf(plan, openAI))
+        assertEquals(listOf(openAI), state.popularIntegrations + state.otherIntegrations)
+        assertTrue(state.searchResults("claude").isEmpty())
+        val store = TestStore(state, ConnectionsFeature(), this) {}
+        store.send(Action.ProviderTapped("claude-agent"))
+        store.finish()
+
+        val connected = plan.copy(accounts = listOf(OpenCodeAccount("claude-agent", "Claude Agent", "", OpenCodeAccount.Method.External, credentialID = "cred_1")))
+        assertEquals(listOf(connected), state.copy(integrations = listOf(connected)).connectedIntegrations)
     }
 
     @Test fun loginCommandShowsWhatItPrintsUntilItFinishes() = runTest {

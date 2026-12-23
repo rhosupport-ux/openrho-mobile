@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s girmek üçin bu buýrugy işledýär.</string>
     <string name="settings_connections_run_command">Buýrugy işlediň</string>
     <string name="settings_connections_command_waiting">Buýrugyň tamamlanmagyna garaşylýar</string>
-    <string name="settings_connections_claude_description">Claude meýilnamaňyzy ýa-da başga bir Claude Code girişini ulanyň. Ilki %1$s-de Claude Code gurnaň we şol ýerde giriň.</string>
     <string name="settings_connections_connected_title">%1$s birikdirildi</string>
     <string name="settings_connections_loading_models">Modeller ýüklenýär…</string>
     <string name="settings_connections_choose_model">Model saýlaň</string>

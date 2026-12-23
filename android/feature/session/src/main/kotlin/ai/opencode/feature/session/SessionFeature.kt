@@ -317,7 +317,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionLinks: Map<String, SessionLinkTarget> = emptyMap(),
         val favoriteModelIDs: Shared<Set<String>> = shared(SharedKeys.favoriteModelIDs),
         val modelVisibilityByServer: Shared<Map<String, ModelVisibility>> = shared(ModelVisibility.modelVisibilityByServer),
-        val hideModelsExperiment: Shared<Boolean> = shared(ExperimentalFeature.hideModels.key),
         val recentModelIDs: Shared<List<String>> = shared(SharedKeys.recentModelIDs),
         val modelVariants: Shared<Map<String, String>> = shared(SharedKeys.modelVariants),
         val modelDisplayNamesByServer: Shared<Map<String, ModelDisplayNames>> = shared(ModelDisplayNames.modelDisplayNamesByServer),

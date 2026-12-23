@@ -29,7 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 /**
- * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking) and
+ * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking), Sound Effects and
  * the default agent, and Session List (Group By, Open Sessions) and Show Sessions From (a switch per saved
  * server, the first five until Show All) while Session List Options is on. Replaces Settings › Composer.
  */
@@ -38,6 +38,7 @@ fun SessionsSettingsView(store: SettingsStore) {
     val returnKeySends by remember { shared(SharedKeys.returnKeySends).flow }.collectAsState()
     val agentSelection by remember { shared(SharedKeys.agentSelection).flow }.collectAsState()
     val dictation by remember { shared(SharedKeys.dictation).flow }.collectAsState()
+    val soundEffects by remember { shared(ExperimentalFeature.soundEffects.key).flow }.collectAsState()
     val sendVoiceAsAudio by remember { shared(SharedKeys.sendVoiceAsAudio).flow }.collectAsState()
     val audioFooter = stringResource(R.string.settings_sessions_audio_footer)
     val thinking by remember { shared(SharedKeys.thinkingView).flow }.collectAsState()
@@ -91,6 +92,17 @@ fun SessionsSettingsView(store: SettingsStore) {
             VerbosityRow(verbosity) { send(HomeSettingsFeature.Action.TranscriptVerbosityChanged(it)) }
             SettingsDivider()
             ThinkingRow(thinking) { send(HomeSettingsFeature.Action.ThinkingViewChanged(it)) }
+        }
+        settingsSection(key = "sound-effects") {
+            SettingsToggleRow(
+                stringResource(CoreR.string.core_experiment_sound_effects_title),
+                checked = soundEffects,
+                onCheckedChange = { send(HomeSettingsFeature.Action.ExperimentalFeatureChanged(ExperimentalFeature.soundEffects, it)) },
+            )
+            if (soundEffects) {
+                SettingsDivider()
+                SoundEffectsSettingsRows(send)
+            }
         }
         if (ExperimentalFeature.sessionList.isActive(sessionList)) {
             settingsSection(key = "session-list", header = sessionListHeader, footer = footerText(openSessionsFooter)) {

@@ -188,7 +188,6 @@
     <string name="settings_connections_command_note">%1$s runs this command to sign in.</string>
     <string name="settings_connections_run_command">Run Command</string>
     <string name="settings_connections_command_waiting">Waiting for the command to finish</string>
-    <string name="settings_connections_claude_description">Use your Claude plan or another Claude Code login. Install Claude Code on %1$s and sign in there first.</string>
     <string name="settings_connections_connected_title">%1$s connected</string>
     <string name="settings_connections_loading_models">Loading models…</string>
     <string name="settings_connections_choose_model">Choose a model</string>

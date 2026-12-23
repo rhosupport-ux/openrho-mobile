@@ -160,7 +160,6 @@
     <string name="settings_connections_command_note">%1$s виконує цю команду для входу.</string>
     <string name="settings_connections_run_command">Запустити команду</string>
     <string name="settings_connections_command_waiting">Очікування завершення команди</string>
-    <string name="settings_connections_claude_description">Використовуйте свій тариф Claude або інший вхід Claude Code. Спочатку встановіть Claude Code на %1$s і увійдіть там.</string>
     <string name="settings_connections_connected_title">%1$s підключено</string>
     <string name="settings_connections_loading_models">Завантаження моделей…</string>
     <string name="settings_connections_choose_model">Виберіть модель</string>

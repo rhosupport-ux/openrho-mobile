@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">साइन इन करने के लिए %1$s यह कमांड चलाता है।</string>
     <string name="settings_connections_run_command">कमांड चलाएँ</string>
     <string name="settings_connections_command_waiting">कमांड के पूरा होने की प्रतीक्षा है</string>
-    <string name="settings_connections_claude_description">अपने Claude प्लान या किसी अन्य Claude Code लॉगिन का उपयोग करें। पहले %1$s पर Claude Code इंस्टॉल करें और वहाँ साइन इन करें।</string>
     <string name="settings_connections_connected_title">%1$s कनेक्ट हो गया</string>
     <string name="settings_connections_loading_models">मॉडल लोड हो रहे हैं…</string>
     <string name="settings_connections_choose_model">मॉडल चुनें</string>

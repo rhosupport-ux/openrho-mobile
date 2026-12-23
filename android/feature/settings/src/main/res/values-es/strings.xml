@@ -157,7 +157,6 @@
     <string name="settings_connections_command_note">%1$s ejecuta este comando para iniciar sesión.</string>
     <string name="settings_connections_run_command">Ejecutar comando</string>
     <string name="settings_connections_command_waiting">Esperando a que termine el comando</string>
-    <string name="settings_connections_claude_description">Usa tu plan de Claude u otro inicio de sesión de Claude Code. Instala Claude Code en %1$s e inicia sesión allí primero.</string>
     <string name="settings_connections_connected_title">%1$s conectado</string>
     <string name="settings_connections_loading_models">Cargando modelos…</string>
     <string name="settings_connections_choose_model">Elige un modelo</string>

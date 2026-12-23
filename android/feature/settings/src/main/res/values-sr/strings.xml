@@ -157,7 +157,6 @@
     <string name="settings_connections_command_note">%1$s покреће ову команду за пријаву.</string>
     <string name="settings_connections_run_command">Покрени команду</string>
     <string name="settings_connections_command_waiting">Чека се да се команда заврши</string>
-    <string name="settings_connections_claude_description">Користите свој Claude план или другу Claude Code пријаву. Прво инсталирајте Claude Code на %1$s и пријавите се тамо.</string>
     <string name="settings_connections_connected_title">Повезано: %1$s</string>
     <string name="settings_connections_loading_models">Учитавање модела…</string>
     <string name="settings_connections_choose_model">Изаберите модел</string>

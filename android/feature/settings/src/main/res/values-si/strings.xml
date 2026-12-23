@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">පුරනය වීමට %1$s මෙම විධානය ධාවනය කරයි.</string>
     <string name="settings_connections_run_command">විධානය ධාවනය කරන්න</string>
     <string name="settings_connections_command_waiting">විධානය අවසන් වන තෙක් රැඳී සිටිමින්</string>
-    <string name="settings_connections_claude_description">ඔබේ Claude සැලසුම හෝ වෙනත් Claude Code පුරනයක් භාවිත කරන්න. පළමුව %1$s මත Claude Code ස්ථාපනය කර එහි පුරනය වන්න.</string>
     <string name="settings_connections_connected_title">%1$s සම්බන්ධයි</string>
     <string name="settings_connections_loading_models">ආකෘති පූරණය වෙමින්…</string>
     <string name="settings_connections_choose_model">ආකෘතියක් තෝරන්න</string>

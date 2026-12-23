@@ -151,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s จะเรียกใช้คำสั่งนี้เพื่อลงชื่อเข้าใช้</string>
     <string name="settings_connections_run_command">เรียกใช้คำสั่ง</string>
     <string name="settings_connections_command_waiting">กำลังรอคำสั่งทำงานเสร็จ</string>
-    <string name="settings_connections_claude_description">ใช้แผน Claude ของคุณหรือการลงชื่อเข้าใช้ Claude Code อื่น ติดตั้ง Claude Code บน %1$s แล้วลงชื่อเข้าใช้ที่นั่นก่อน</string>
     <string name="settings_connections_connected_title">เชื่อมต่อ %1$s แล้ว</string>
     <string name="settings_connections_loading_models">กำลังโหลดโมเดล…</string>
     <string name="settings_connections_choose_model">เลือกโมเดล</string>

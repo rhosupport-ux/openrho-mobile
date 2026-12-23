@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s изпълнява тази команда за вход.</string>
     <string name="settings_connections_run_command">Изпълнение на команда</string>
     <string name="settings_connections_command_waiting">Изчакване командата да завърши</string>
-    <string name="settings_connections_claude_description">Използвайте своя план за Claude или друг вход за Claude Code. Първо инсталирайте Claude Code на %1$s и влезте там.</string>
     <string name="settings_connections_connected_title">%1$s е свързан</string>
     <string name="settings_connections_loading_models">Зареждане на модели…</string>
     <string name="settings_connections_choose_model">Изберете модел</string>

@@ -151,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s 會執行此命令以登入。</string>
     <string name="settings_connections_run_command">執行命令</string>
     <string name="settings_connections_command_waiting">正在等待命令完成</string>
-    <string name="settings_connections_claude_description">使用你的 Claude 方案或其他 Claude Code 登入帳戶。請先在 %1$s 上安裝 Claude Code 並登入。</string>
     <string name="settings_connections_connected_title">%1$s 已連線</string>
     <string name="settings_connections_loading_models">正在載入模型…</string>
     <string name="settings_connections_choose_model">選擇模型</string>

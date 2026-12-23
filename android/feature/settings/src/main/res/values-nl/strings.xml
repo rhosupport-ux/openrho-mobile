@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s voert deze opdracht uit om aan te melden.</string>
     <string name="settings_connections_run_command">Opdracht uitvoeren</string>
     <string name="settings_connections_command_waiting">Wachten tot de opdracht is voltooid</string>
-    <string name="settings_connections_claude_description">Gebruik je Claude-abonnement of een andere Claude Code-aanmelding. Installeer Claude Code op %1$s en meld je daar eerst aan.</string>
     <string name="settings_connections_connected_title">%1$s verbonden</string>
     <string name="settings_connections_loading_models">Modellen laden…</string>
     <string name="settings_connections_choose_model">Kies een model</string>

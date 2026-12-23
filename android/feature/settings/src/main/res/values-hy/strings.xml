@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s-ը գործարկում է այս հրամանը՝ մուտք գործելու համար։</string>
     <string name="settings_connections_run_command">Գործարկել հրամանը</string>
     <string name="settings_connections_command_waiting">Սպասում է հրամանի ավարտին</string>
-    <string name="settings_connections_claude_description">Օգտագործեք ձեր Claude պլանը կամ Claude Code-ի այլ հաշիվ։ Նախ տեղադրեք Claude Code-ը %1$s-ում և մուտք գործեք այնտեղ։</string>
     <string name="settings_connections_connected_title">%1$s-ը միացված է</string>
     <string name="settings_connections_loading_models">Մոդելները բեռնվում են…</string>
     <string name="settings_connections_choose_model">Ընտրեք մոդել</string>

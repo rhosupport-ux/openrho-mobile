@@ -151,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s ដំណើរការពាក្យបញ្ជានេះដើម្បីចូលគណនី។</string>
     <string name="settings_connections_run_command">ដំណើរការពាក្យបញ្ជា</string>
     <string name="settings_connections_command_waiting">កំពុងរង់ចាំពាក្យបញ្ជាបញ្ចប់</string>
-    <string name="settings_connections_claude_description">ប្រើកញ្ចប់ Claude របស់អ្នក ឬការចូលគណនី Claude Code ផ្សេងទៀត។ ដំឡើង Claude Code នៅលើ %1$s ហើយចូលគណនីនៅទីនោះជាមុនសិន។</string>
     <string name="settings_connections_connected_title">បានភ្ជាប់ %1$s</string>
     <string name="settings_connections_loading_models">កំពុងផ្ទុកម៉ូដែល…</string>
     <string name="settings_connections_choose_model">ជ្រើសរើសម៉ូដែល</string>

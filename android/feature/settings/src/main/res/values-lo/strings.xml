@@ -151,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s ຈະແລ່ນຄຳສັ່ງນີ້ເພື່ອເຂົ້າສູ່ລະບົບ</string>
     <string name="settings_connections_run_command">ແລ່ນຄຳສັ່ງ</string>
     <string name="settings_connections_command_waiting">ກຳລັງລໍຖ້າໃຫ້ຄຳສັ່ງສຳເລັດ</string>
-    <string name="settings_connections_claude_description">ໃຊ້ແຜນ Claude ຂອງເຈົ້າ ຫຼື ການເຂົ້າສູ່ລະບົບ Claude Code ອື່ນ ຕິດຕັ້ງ Claude Code ໃນ %1$s ແລ້ວເຂົ້າສູ່ລະບົບຢູ່ທີ່ນັ້ນກ່ອນ</string>
     <string name="settings_connections_connected_title">ເຊື່ອມຕໍ່ %1$s ແລ້ວ</string>
     <string name="settings_connections_loading_models">ກຳລັງໂຫຼດຕົວແບບ…</string>
     <string name="settings_connections_choose_model">ເລືອກຕົວແບບ</string>

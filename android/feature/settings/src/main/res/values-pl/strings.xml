@@ -160,7 +160,6 @@
     <string name="settings_connections_command_note">%1$s uruchomi to polecenie, aby się zalogować.</string>
     <string name="settings_connections_run_command">Uruchom polecenie</string>
     <string name="settings_connections_command_waiting">Oczekiwanie na zakończenie polecenia</string>
-    <string name="settings_connections_claude_description">Użyj swojego planu Claude lub innego konta Claude Code. Najpierw zainstaluj Claude Code na %1$s i zaloguj się tam.</string>
     <string name="settings_connections_connected_title">Połączono z %1$s</string>
     <string name="settings_connections_loading_models">Ładowanie modeli…</string>
     <string name="settings_connections_choose_model">Wybierz model</string>

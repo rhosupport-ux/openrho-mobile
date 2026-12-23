@@ -151,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s menjalankan arahan ini untuk log masuk.</string>
     <string name="settings_connections_run_command">Jalankan arahan</string>
     <string name="settings_connections_command_waiting">Menunggu arahan selesai</string>
-    <string name="settings_connections_claude_description">Gunakan pelan Claude anda atau log masuk Claude Code yang lain. Pasang Claude Code pada %1$s dan log masuk di sana dahulu.</string>
     <string name="settings_connections_connected_title">%1$s disambungkan</string>
     <string name="settings_connections_loading_models">Memuatkan model…</string>
     <string name="settings_connections_choose_model">Pilih model</string>

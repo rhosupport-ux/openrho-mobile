@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">Αυτή η εντολή εκτελείται στο %1$s για τη σύνδεση.</string>
     <string name="settings_connections_run_command">Εκτέλεση εντολής</string>
     <string name="settings_connections_command_waiting">Αναμονή για ολοκλήρωση της εντολής</string>
-    <string name="settings_connections_claude_description">Χρησιμοποιήστε το πρόγραμμά σας στο Claude ή άλλη σύνδεση του Claude Code. Εγκαταστήστε πρώτα το Claude Code στο %1$s και συνδεθείτε εκεί.</string>
     <string name="settings_connections_connected_title">Το %1$s συνδέθηκε</string>
     <string name="settings_connections_loading_models">Φόρτωση μοντέλων…</string>
     <string name="settings_connections_choose_model">Επιλέξτε μοντέλο</string>

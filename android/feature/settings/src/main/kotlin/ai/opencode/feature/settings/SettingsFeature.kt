@@ -44,7 +44,7 @@ sealed interface SettingsPage {
     data object Connections : SettingsPage
     /** Settings › Connections › Add Provider. */
     data object AddProvider : SettingsPage
-    /** Settings › Models (experimental `hideModels`). */
+    /** Settings › Models. */
     data object Models : SettingsPage
     /** Settings › Models › one provider (`ModelVisibilityProviderView`). */
     data class ModelProvider(val providerID: String) : SettingsPage

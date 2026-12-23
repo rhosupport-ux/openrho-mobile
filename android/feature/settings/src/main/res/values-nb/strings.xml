@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s kjører denne kommandoen for å logge på.</string>
     <string name="settings_connections_run_command">Kjør kommando</string>
     <string name="settings_connections_command_waiting">Venter på at kommandoen skal bli ferdig</string>
-    <string name="settings_connections_claude_description">Bruk Claude-abonnementet ditt eller en annen Claude Code-pålogging. Installer Claude Code på %1$s og logg på der først.</string>
     <string name="settings_connections_connected_title">%1$s er tilkoblet</string>
     <string name="settings_connections_loading_models">Laster modeller…</string>
     <string name="settings_connections_choose_model">Velg en modell</string>

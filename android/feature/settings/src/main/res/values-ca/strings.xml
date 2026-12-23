@@ -157,7 +157,6 @@
     <string name="settings_connections_command_note">%1$s executa aquesta ordre per iniciar la sessió.</string>
     <string name="settings_connections_run_command">Executa l\'ordre</string>
     <string name="settings_connections_command_waiting">Esperant que acabi l\'ordre</string>
-    <string name="settings_connections_claude_description">Fes servir el teu pla de Claude o un altre inici de sessió de Claude Code. Instal·la Claude Code a %1$s i inicia-hi la sessió primer.</string>
     <string name="settings_connections_connected_title">%1$s connectat</string>
     <string name="settings_connections_loading_models">Carregant models…</string>
     <string name="settings_connections_choose_model">Tria un model</string>

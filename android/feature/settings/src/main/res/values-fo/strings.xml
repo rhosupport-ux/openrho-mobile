@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s koyrir hesa skipanina fyri at rita inn.</string>
     <string name="settings_connections_run_command">Koyr skipan</string>
     <string name="settings_connections_command_waiting">Bíðar eftir, at skipanin verður liðug</string>
-    <string name="settings_connections_claude_description">Brúka títt Claude-hald ella eina aðra Claude Code-innritan. Set Claude Code upp á %1$s og rita inn har fyrst.</string>
     <string name="settings_connections_connected_title">Samband fingið við %1$s</string>
     <string name="settings_connections_loading_models">Heintar modell…</string>
     <string name="settings_connections_choose_model">Vel eitt modell</string>

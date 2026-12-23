@@ -160,7 +160,6 @@
     <string name="settings_connections_command_note">%1$s spustí tento příkaz pro přihlášení.</string>
     <string name="settings_connections_run_command">Spustit příkaz</string>
     <string name="settings_connections_command_waiting">Čekání na dokončení příkazu</string>
-    <string name="settings_connections_claude_description">Použijte svůj tarif Claude nebo jiné přihlášení Claude Code. Nejdříve nainstalujte Claude Code na %1$s a přihlaste se tam.</string>
     <string name="settings_connections_connected_title">%1$s připojeno</string>
     <string name="settings_connections_loading_models">Načítání modelů…</string>
     <string name="settings_connections_choose_model">Vyberte model</string>

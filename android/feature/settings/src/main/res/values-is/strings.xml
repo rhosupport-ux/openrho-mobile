@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s keyrir þessa skipun til að skrá inn.</string>
     <string name="settings_connections_run_command">Keyra skipun</string>
     <string name="settings_connections_command_waiting">Bíður eftir að skipunin klárist</string>
-    <string name="settings_connections_claude_description">Notaðu Claude áskriftina þína eða aðra Claude Code innskráningu. Settu upp Claude Code á %1$s og skráðu þig inn þar fyrst.</string>
     <string name="settings_connections_connected_title">%1$s tengt</string>
     <string name="settings_connections_loading_models">Hleður líkönum…</string>
     <string name="settings_connections_choose_model">Veldu líkan</string>

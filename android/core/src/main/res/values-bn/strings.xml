@@ -15,7 +15,6 @@
     <string name="core_session_list_grouping_project_title">প্রকল্প</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">এজেন্ট নির্বাচন</string>
-    <string name="core_experiment_hide_models_title">অব্যবহৃত মডেল লুকান</string>
     <string name="core_experiment_auto_accept_permissions_title">স্বয়ংক্রিয়ভাবে অনুমতি গ্রহণ করুন</string>
     <string name="core_experiment_background_call_intent_title">ব্যাকগ্রাউন্ড কল শর্টকাট</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho সেশন ডেলিগেটর</string>

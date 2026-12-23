@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s შესასვლელად ამ ბრძანებას გაუშვებს.</string>
     <string name="settings_connections_run_command">ბრძანების გაშვება</string>
     <string name="settings_connections_command_waiting">ბრძანების დასრულების მოლოდინში</string>
-    <string name="settings_connections_claude_description">გამოიყენეთ თქვენი Claude-ის გეგმა ან Claude Code-ის სხვა ანგარიში. ჯერ დააყენეთ Claude Code %1$s-ზე და იქ შედით.</string>
     <string name="settings_connections_connected_title">%1$s დაკავშირებულია</string>
     <string name="settings_connections_loading_models">მოდელები იტვირთება…</string>
     <string name="settings_connections_choose_model">აირჩიეთ მოდელი</string>

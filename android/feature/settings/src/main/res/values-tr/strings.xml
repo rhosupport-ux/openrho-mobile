@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s oturum açmak için bu komutu çalıştırır.</string>
     <string name="settings_connections_run_command">Komutu çalıştır</string>
     <string name="settings_connections_command_waiting">Komutun tamamlanması bekleniyor</string>
-    <string name="settings_connections_claude_description">Claude planınızı veya başka bir Claude Code oturumunu kullanın. Önce %1$s üzerine Claude Code yükleyin ve orada oturum açın.</string>
     <string name="settings_connections_connected_title">%1$s bağlandı</string>
     <string name="settings_connections_loading_models">Modeller yükleniyor…</string>
     <string name="settings_connections_choose_model">Bir model seçin</string>

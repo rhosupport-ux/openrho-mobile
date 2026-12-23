@@ -15,7 +15,6 @@
     <string name="core_session_list_grouping_project_title">Prosjekt</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agentvalg</string>
-    <string name="core_experiment_hide_models_title">Skjul ubrukte modeller</string>
     <string name="core_experiment_auto_accept_permissions_title">Aksepter tillatelser automatisk</string>
     <string name="core_experiment_background_call_intent_title">Snarvei til bakgrunnssamtale</string>
     <string name="core_experiment_voice_session_delegator_title">Sesjonsdelegering i OpenRho</string>

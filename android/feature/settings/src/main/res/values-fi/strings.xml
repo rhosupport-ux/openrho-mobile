@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s suorittaa tämän komennon kirjautuakseen.</string>
     <string name="settings_connections_run_command">Suorita komento</string>
     <string name="settings_connections_command_waiting">Odotetaan komennon valmistumista</string>
-    <string name="settings_connections_claude_description">Käytä Claude-tilaustasi tai muuta Claude Code -kirjautumista. Asenna ensin Claude Code kohteeseen %1$s ja kirjaudu sisään siellä.</string>
     <string name="settings_connections_connected_title">%1$s yhdistetty</string>
     <string name="settings_connections_loading_models">Ladataan malleja…</string>
     <string name="settings_connections_choose_model">Valitse malli</string>

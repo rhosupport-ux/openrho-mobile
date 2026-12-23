@@ -154,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s ለመግባት ይህን ትዕዛዝ ያሂዳል።</string>
     <string name="settings_connections_run_command">ትዕዛዝ አሂድ</string>
     <string name="settings_connections_command_waiting">ትዕዛዙ እስኪጠናቀቅ በመጠበቅ ላይ</string>
-    <string name="settings_connections_claude_description">የClaude ዕቅድዎን ወይም ሌላ የClaude Code መግቢያ ይጠቀሙ። መጀመሪያ በ%1$s ላይ Claude Code ይጫኑና እዚያ ይግቡ።</string>
     <string name="settings_connections_connected_title">%1$s ተገናኝቷል</string>
     <string name="settings_connections_loading_models">ሞዴሎችን በመጫን ላይ…</string>
     <string name="settings_connections_choose_model">ሞዴል ምረጥ</string>

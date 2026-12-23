@@ -269,7 +269,7 @@ private fun AccountsStep(state: ConnectionsFeature.State, integration: OpenCodeI
                 }
             }
             ErrorLine(step.error)
-            if (integration.methods.isNotEmpty() && accounts.none { it.identity != null }) {
+            if (integration.id != ConnectionsFeature.CLAUDE_PLAN && integration.methods.isNotEmpty() && accounts.none { it.identity != null }) {
                 OpenCodeSecondaryButton(
                     stringResource(R.string.settings_connections_add_account),
                     onClick = { send(Action.AddAccountTapped) },
@@ -512,17 +512,13 @@ private fun KeyStep(state: ConnectionsFeature.State, integration: OpenCodeIntegr
 private fun ConfirmStep(state: ConnectionsFeature.State, integration: OpenCodeIntegration, step: Step.Confirm, send: (Action) -> Unit) {
     val server = state.server.friendlyName
     val method = step.method
-    if (integration.id != "claude-agent") Text(methodTitle(method), style = SettingsText.title, color = OpenCodeTheme.colors.text)
+    Text(methodTitle(method), style = SettingsText.title, color = OpenCodeTheme.colors.text)
     if (method is Method.Command) {
         Body(stringResource(R.string.settings_connections_command_note, server))
         val command = method.command.joinToString(" ") { if (it.any(Char::isWhitespace)) "'$it'" else it }
         CodeBox(command, stringResource(R.string.settings_connections_run_on, server), send)
         OpenCodePrimaryButton(stringResource(R.string.settings_connections_run_command), onClick = { send(Action.ConfirmTapped) }, modifier = Modifier.fillMaxWidth())
         return
-    }
-    if (integration.id == "claude-agent") {
-        Body(stringResource(R.string.settings_connections_claude_description, server))
-        CodeBox("claude auth login", stringResource(R.string.settings_connections_run_on, server), send)
     }
     OpenCodePrimaryButton(stringResource(R.string.settings_connections_connect), onClick = { send(Action.ConfirmTapped) }, modifier = Modifier.fillMaxWidth())
     SettingsFooterText(stringResource(R.string.settings_connections_external_note, server))
