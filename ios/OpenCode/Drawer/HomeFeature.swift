@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -852,8 +854,8 @@ struct HomeFeature {
     /// beside an iPad's sidebar).
     case drawerLabelAvailabilityChanged(Bool)
     /// Used by the in-app tuning playgrounds to swap fixture states in place.
-    case playgroundSetSessionDetail(SessionFeature.State)
-    case playgroundReplaceState(State)
+    indirect case playgroundSetSessionDetail(SessionFeature.State)
+    indirect case playgroundReplaceState(State)
 
     static var catchUpTapped: Self { .catchUp(.tapped) }
     static func catchUpCardDismissed(sessionID: String, _ disposition: CatchUpDisposition) -> Self {
