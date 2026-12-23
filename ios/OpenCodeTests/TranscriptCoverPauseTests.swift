@@ -107,6 +107,33 @@ struct TranscriptCoverPauseTests {
     #expect(!list.timelineGate.isPaused, "Settings moving off Home resumes them at once")
   }
 
+  /// A run that starts while something left the list paused moves again by
+  /// itself: the reader looks at it. Behind Settings it stays paused.
+  @Test func aRunInFrontOfTheReaderNeverStandsStill() async throws {
+    let list = try Self.makeList()
+    let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene))
+    window.rootViewController = list
+    window.isHidden = false
+    defer {
+      window.isHidden = true
+      window.rootViewController = nil
+    }
+    list.view.layoutIfNeeded()
+    #expect(await eventually { !list.timelineGate.isPaused })
+    list.isListHidden = true
+    list.updateEmptyPulse()
+    #expect(list.timelineGate.isPaused)
+    list.watchWorkingLine(isNew: false)
+    #expect(await eventually { !list.timelineGate.isPaused })
+
+    list.traitOverrides.isScreenCovered = true
+    list.updateTraitsIfNeeded()
+    #expect(await eventually { list.timelineGate.isPaused })
+    list.watchWorkingLine(isNew: true)
+    try await Task.sleep(for: .milliseconds(50))
+    #expect(list.timelineGate.isPaused)
+  }
+
   /// The phone's open drawer leaves the card in view beside it: the list
   /// isn't covered, so its motion and timelines carry on.
   @Test func theOpenDrawerLeavesTheListMoving() async throws {
