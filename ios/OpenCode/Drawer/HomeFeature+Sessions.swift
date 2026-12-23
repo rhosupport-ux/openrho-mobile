@@ -244,6 +244,9 @@ extension HomeFeature {
         return openSessionLink(id, into: &state)
       case .callRequested:
         return startCallOnTop(&state)
+      case let .openVoiceSettings(page):
+        state.showSettings(at: page)
+        return .none
       case let .togglePin(sessionID):
         return .send(.togglePin(sessionID))
       case let .setPinned(session, pinned):

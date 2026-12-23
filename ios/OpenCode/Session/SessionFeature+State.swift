@@ -240,6 +240,9 @@ extension SessionFeature.State {
       return voiceModeEnabled && voiceRoute.isAvailable
     }
 
+    /// Whether a call can start once Voice is on: Talk turns it on itself.
+    var canTalk: Bool { isVoiceAvailable || voiceRoute.isAvailable }
+
     enum ActivePicker: String, Identifiable, Equatable {
       case model, project, requests, session, media
       var id: String { rawValue }

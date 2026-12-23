@@ -1,6 +1,8 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 
-/// How long a press on the run's Stop may last. A thumb or palm resting on
+/// How long a press on Stop, Talk or End may last. A thumb or palm resting on
 /// the bottom corner while the phone is held stays down far longer than a
 /// tap; its release must do nothing.
 nonisolated enum ComposerCallPress {
@@ -45,22 +47,22 @@ private struct PressTiming: ViewModifier {
   }
 }
 
-/// The run's Stop. Only a tap stops the run: a press held past
-/// `ComposerCallPress.tapWindow` (a resting thumb, drifting or not) does
+/// The run's Stop, and a call's Talk and End. Only a tap counts: a press held
+/// past `ComposerCallPress.tapWindow` (a resting thumb, drifting or not) does
 /// nothing on release. Its state lives and dies with the view, which leaves
-/// whenever the control changes. Assistive activation always stops.
-struct ComposerStopButton<Label: View>: View {
-  let onStop: () -> Void
+/// whenever the control changes. Assistive activation always counts.
+struct ComposerTapButton<Label: View>: View {
+  let onTap: () -> Void
   @ViewBuilder let label: Label
   @State private var start = PressStart()
 
   var body: some View {
     Button {
-      if start.releasedAsTap() { onStop() }
+      if start.releasedAsTap() { onTap() }
     } label: {
       label
     }
     .modifier(PressTiming(start: start))
-    .accessibilityAction { onStop() }
+    .accessibilityAction { onTap() }
   }
 }

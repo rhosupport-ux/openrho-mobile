@@ -522,12 +522,16 @@ struct SessionFeature {
     @Presents var shellOutput: ShellOutputFeature.State?
     /// The report sheet for one reply (OpenRho).
     @Presents var replyReport: ReplyReportFeature.State?
+    /// Talk with no voice set up: the sheet that says what a call needs.
+    var showsTalkSetup = false
+    /// Its button was tapped: Settings opens once the sheet has gone.
+    var opensVoiceSettings = false
 
     /// Something the person opened over this session: a picker or sheet
     /// (model, project, requests, session), a call, folders, a shell's
     /// output, the in-app browser, or an answer to a request.
     var presentsOverSession: Bool {
-      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil || replyReport != nil
+      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil || replyReport != nil || showsTalkSetup
         || browser.isOpen || requestDock.isAnswering
     }
 
@@ -629,6 +633,10 @@ struct SessionFeature {
     /// Home paused or resumed this screen's timed reads (`isPollingPaused`).
     case pollingPauseChanged(Bool)
     case voiceTapped
+    /// The empty composer's wave: a call, or how to get one (`+Talk`).
+    case talkTapped
+    case talkKeyTapped
+    case talkSetupClosed
     /// Dictation let go of the audio session: the call it waited for starts.
     case callAudioYielded(atEar: Bool)
     /// Raise to Talk: the phone came up to the user's ear.
@@ -826,6 +834,8 @@ struct SessionFeature {
       case openSessionLink(String)
       /// A pushed subagent's call button: the root starts the call here.
       case callRequested
+      /// Talk needs a key first: Settings, on that page.
+      case openVoiceSettings(VoiceSettingsPage)
       case togglePin(String)
       /// From the voice agent: pin or unpin, not toggle.
       case setPinned(OpenCodeSession, Bool)

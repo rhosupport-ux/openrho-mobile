@@ -327,10 +327,10 @@ Working, Speaking, Both Speaking and Needs Your Input, silently.
   Viewed; [drawer-and-settings.md](drawer-and-settings.md)), from Raise to Talk, or from
   Siri, controls and quick actions ([system-integrations.md](system-integrations.md)).
   All go through the same `voiceTapped` path, so the Delegator setting applies to each.
-  The session screen offers no call: not in the composer (dictation is its voice
-  action; composer.md, Trailing control), not on Stop, not in the header.
-- A grip never starts a call: nothing at the composer's corner is a call button. Stop
-  (`ComposerStopButton`) stops only on a tap released within
+  The empty composer's wave, Talk, is the other way in, on the chat in front
+  (composer.md, Trailing control); nothing on Stop or in the header starts one.
+- A grip never starts a call: Talk, at the composer's corner, takes only a tap. Stop
+  (`ComposerTapButton`) stops only on a tap released within
   `ComposerCallPress.tapWindow` (0.35 s); a longer press, or one slid off the button,
   does nothing on release. Raise to Talk needs the sensor covered for
   `RaiseToEarDetector.dwell` (0.6 s) with the screen within about 30° of vertical

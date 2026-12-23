@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -497,6 +499,10 @@ enum ComposerTrailingControl: Equatable {
   case send(enabled: Bool)
   case stop
   case mic
+  /// Nothing written: two-way voice with this chat's agent.
+  case talk
+  /// On a call: the same place ends it.
+  case endCall
 }
 
 extension ComposerTrailingControl {
@@ -505,6 +511,8 @@ extension ComposerTrailingControl {
     case .send: "arrow.up"
     case .stop: "stop.fill"
     case .mic: "mic"
+    case .talk: "waveform"
+    case .endCall: "phone.down.fill"
     }
   }
 
@@ -512,14 +520,16 @@ extension ComposerTrailingControl {
     switch self {
     case .mic: .secondary
     case .send(enabled: false): Color(.secondaryLabel)
-    case .send(enabled: true): ThemePalette.sendButtonForeground
+    case .send(enabled: true), .talk: ThemePalette.sendButtonForeground
+    case .endCall: .white
     case .stop: Color(.systemBackground)
     }
   }
 
   var background: AnyShapeStyle {
     switch self {
-    case .send(enabled: true): AnyShapeStyle(ThemePalette.sendButtonBackground)
+    case .send(enabled: true), .talk: AnyShapeStyle(ThemePalette.sendButtonBackground)
+    case .endCall: AnyShapeStyle(Color.red)
     case .stop: AnyShapeStyle(Color(.label))
     case .send, .mic: AnyShapeStyle(Color.clear)
     }
@@ -530,36 +540,44 @@ extension ComposerTrailingControl {
     case .send: "Send message"
     case .stop: "Stop"
     case .mic: "Dictate message"
+    case .talk: "Talk"
+    case .endCall: "End call"
     }
   }
 }
 
 struct ComposerControls: Equatable {
   enum MicPlacement: Equatable { case none, leading, trailing }
+  /// What the empty composer's trailing place does with voice.
+  enum Talk: Equatable { case none, offered, onCall }
   struct DictationControls: Equatable { var isFinishing: Bool }
 
   var trailing: ComposerTrailingControl
   var secondaryMic: MicPlacement
   var dictation: DictationControls?
 
-  /// The composer offers no call: calls start from the drawer's Call button.
-  /// Empty and idle, a dimmed Send holds its place with dictation beside it
-  /// and lights up as you type; during a run Stop takes the place.
+  /// Empty and idle, Talk (the wave) stands in Send's place with dictation
+  /// beside it, and turns into Send as you type; during a run Stop takes the
+  /// place, and on a call End does. Where no talk is offered (an attachment
+  /// that failed, a call still landing) a dimmed Send holds the place.
   static func make(
     isDictating: Bool,
     isFinishing: Bool,
     isRunning: Bool,
     canSend: Bool,
     expanded: Bool,
-    keepsSendVisible: Bool = false
+    keepsSendVisible: Bool = false,
+    talk: Talk = .none
   ) -> Self {
     let dictation = isDictating || isFinishing ? DictationControls(isFinishing: isFinishing) : nil
     let trailing: ComposerTrailingControl = if canSend {
       .send(enabled: true)
+    } else if talk == .onCall && dictation == nil {
+      .endCall
     } else if isRunning {
       .stop
     } else if keepsSendVisible && dictation == nil {
-      .send(enabled: false)
+      talk == .offered ? .talk : .send(enabled: false)
     } else {
       .mic
     }
@@ -725,8 +743,10 @@ struct ComposerControlLabel: View {
 }
 
 /// One fixed control: composite the enabled disc and arrow before dimming it,
-/// so the black arrow stays black as the empty button fades to 30%.
+/// so the black arrow stays black as the empty button fades to 30%. Talk wears
+/// the same disc, so its wave turns into the arrow in place.
 struct ComposerSendLabel: View {
+  var systemImage = "arrow.up"
   let enabled: Bool
   let showsProgress: Bool
   let reducedMotion: Bool
@@ -734,7 +754,7 @@ struct ComposerSendLabel: View {
 
   var body: some View {
     ComposerControlLabel(
-      systemImage: "arrow.up", showsProgress: showsProgress,
+      systemImage: systemImage, showsProgress: showsProgress,
       font: .body.weight(.medium), foreground: ThemePalette.sendButtonForeground,
       background: AnyShapeStyle(ThemePalette.sendButtonBackground), reducedMotion: reducedMotion,
       visualOffsetX: visualOffsetX
