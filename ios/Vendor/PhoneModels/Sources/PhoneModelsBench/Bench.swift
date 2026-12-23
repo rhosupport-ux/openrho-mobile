@@ -7,6 +7,12 @@ public struct BenchModel: Sendable {
   /// For models that think unless told not to.
   public let prefill: String?
 
+  public static let tiny = BenchModel(
+    name: "Qwen3.5-0.8B", repo: "unsloth/Qwen3.5-0.8B-GGUF", file: "Qwen3.5-0.8B-Q8_0.gguf",
+    sha256: "49738991d8d1441056f9048043a518bf61ff8c83bb51eed9b621358f7797da30", prefill: "<think>\n\n</think>\n\n")
+  public static let other = BenchModel(
+    name: "Ministral-3-3B", repo: "mistralai/Ministral-3-3B-Instruct-2512-GGUF", file: "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
+    sha256: "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8", prefill: nil)
   public static let small = BenchModel(
     name: "Qwen3.5-2B", repo: "unsloth/Qwen3.5-2B-GGUF", file: "Qwen3.5-2B-Q4_K_M.gguf",
     sha256: "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223", prefill: "<think>\n\n</think>\n\n")

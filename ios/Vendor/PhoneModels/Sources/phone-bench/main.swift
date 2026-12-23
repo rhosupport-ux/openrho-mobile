@@ -3,11 +3,12 @@ import PhoneConnectors
 import PhoneModels
 import PhoneModelsBench
 
-// phone-bench small|big asks|speed|search|connect <address> <question> : on a Mac, on its processor (a rented Mac's graphics chip is shared and proves nothing).
-let model: BenchModel = CommandLine.arguments.contains("big") ? .big : .small
+// phone-bench small|big asks|speed|search|call|connect <address> <question> : on a Mac, on its processor (a rented Mac's graphics chip is shared and proves nothing).
+let model: BenchModel = CommandLine.arguments.contains("big") ? .big : CommandLine.arguments.contains("tiny") ? .tiny : CommandLine.arguments.contains("other") ? .other : .small
 if CommandLine.arguments.contains("asks") { try await twentyAsks(model, .processor) }
 if CommandLine.arguments.contains("speed") { try await speed(model, .processor) }
 if CommandLine.arguments.contains("search") { try await oneSearch(model, .processor) }
+if CommandLine.arguments.contains("call") { for style in CallStyle.allCases { try await call(model, .processor, style) } }
 if let at = CommandLine.arguments.firstIndex(of: "connect"), let address = URL(string: CommandLine.arguments[at + 1]) {
   let connector = PhoneConnector(address: address, appName: "phone-bench", appVersion: "1")
   let tools = try await connector.tools()
