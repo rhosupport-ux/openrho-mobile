@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import CoreGraphics
 import Foundation
@@ -141,6 +143,26 @@ struct OnePickerTests {
   }
 
   // MARK: - Provider Marks & Filled Fallback
+
+  @Test func aRowSaysHowMuchTheModelReadsAndWhetherItSeesPictures() {
+    func row(_ model: OpenCodeModel, provider: String?) -> OnePickerRowItem {
+      OnePickerRowItem(
+        sectionID: "s", idPrefix: "model-row", model: model, shortName: model.shortName, providerTitle: "Halcyon",
+        providerSubtitle: provider, isCurrent: false, isFavorite: false, inFavoritesSection: false, isAdjustable: true,
+        shownLevel: "low", levelLabel: "Low", hasParsedSearchLevel: false, rowHeight: 50, levelAlpha: 1
+      )
+    }
+    var seeing = halcyonLumen
+    seeing.contextLimit = 131_072
+    seeing.inputs = ["text", "image"]
+    #expect(row(seeing, provider: "Halcyon").subtitle == "Halcyon · 131K")
+    #expect(row(seeing, provider: nil).subtitle == "131K")
+    #expect(row(seeing, provider: nil).seesPictures)
+    #expect(row(seeing, provider: nil).accessibilityValue == "Halcyon, 131K context, Sees pictures, Low")
+    // Nothing is claimed for a model the server says nothing about.
+    #expect(row(halcyonLumen, provider: nil).subtitle == "")
+    #expect(!row(halcyonLumen, provider: nil).seesPictures)
+  }
 
   @Test func providerMarksUseRealAssetsAndFilledFallbackForUnknownProviders() {
     #expect(OnePickerProviderMark.resolvedAssetName(providerID: "anthropic", canonical: nil) == "provider-anthropic")

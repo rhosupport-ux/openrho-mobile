@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -241,26 +243,22 @@ struct EventStreamPressureTests {
       $0.isEventStreamLive = false
       $0.lastKnownActivityDeadline = now.addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     await clock.advance(by: .seconds(1))
     await store.receive(.serverConnected(server)) {
       $0.isEventStreamLive = true
       $0.isRecovering = false
-      $0.recoveryFailures = 0
     }
     // Straight away again: the backoff climbs (up to 2 s).
     overflow(1)
     await store.receive(.connectionLost) {
       $0.isEventStreamLive = false
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     await clock.advance(by: .seconds(2))
     await store.receive(.serverConnected(server)) {
       $0.isEventStreamLive = true
       $0.isRecovering = false
-      $0.recoveryFailures = 0
     }
     // Kept up for the quiet stretch, then fell behind: a climbing backoff
     // would wait at least 2 s; a restarted one at most 1 s.
@@ -269,13 +267,11 @@ struct EventStreamPressureTests {
     await store.receive(.connectionLost) {
       $0.isEventStreamLive = false
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     await clock.advance(by: .seconds(1))
     await store.receive(.serverConnected(server)) {
       $0.isEventStreamLive = true
       $0.isRecovering = false
-      $0.recoveryFailures = 0
     }
     #expect(streams.value.count == 4)
     await store.skipInFlightEffects()

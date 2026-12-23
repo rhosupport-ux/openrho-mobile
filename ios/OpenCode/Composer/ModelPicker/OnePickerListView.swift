@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 import UIKit
 
@@ -23,8 +25,16 @@ nonisolated struct OnePickerRowItem: Equatable, Sendable {
 
   var diffID: String { "\(sectionID)::\(model.id)" }
 
+  /// "131K": how much the model reads at once. Nil while the server doesn't know it.
+  var contextText: String? { model.contextLimit?.formatted(.number.notation(.compactName)) }
+  var seesPictures: Bool { model.inputs.contains("image") }
+  /// The words under the name; the pictures mark follows them.
+  var subtitle: String { [providerSubtitle, contextText].compactMap(\.self).filter { !$0.isEmpty }.joined(separator: " · ") }
+
   var accessibilityValue: String {
     var parts = [providerTitle]
+    if let contextText { parts.append("\(contextText) context") }
+    if seesPictures { parts.append("Sees pictures") }
     if isAdjustable { parts.append(levelLabel) }
     if isFavorite { parts.append("Favorite") }
     return parts.joined(separator: ", ")
@@ -641,13 +651,14 @@ private final class OnePickerRowCell: UICollectionViewCell, UIGestureRecognizerD
       .withWeight(item.isCurrent ? .semibold : .regular)
     nameLabel.textColor = .label
 
-    if let sub = item.providerSubtitle, !sub.isEmpty {
-      providerLabel.text = sub
-      providerLabel.isHidden = false
-    } else {
-      providerLabel.text = nil
-      providerLabel.isHidden = true
+    let subtitle = NSMutableAttributedString(string: item.subtitle)
+    if item.seesPictures,
+       let eye = UIImage(systemName: "eye", withConfiguration: UIImage.SymbolConfiguration(textStyle: .footnote, scale: .small)) {
+      if subtitle.length > 0 { subtitle.append(NSAttributedString(string: "  ")) }
+      subtitle.append(NSAttributedString(attachment: NSTextAttachment(image: eye.withRenderingMode(.alwaysTemplate))))
     }
+    providerLabel.attributedText = subtitle
+    providerLabel.isHidden = subtitle.length == 0
 
     let showsStar = item.isFavorite && !item.inFavoritesSection
     favoriteBadge.isHidden = !showsStar
