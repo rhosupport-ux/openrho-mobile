@@ -466,7 +466,9 @@ struct WhatsNewTests {
     let dates = entries.compactMap { Calendar.current.date(from: $0.day) }
     #expect(dates.count == entries.count)
     #expect(dates == dates.sorted(by: >), "Newest first")
+#if !APP_STORE
     #expect(entries.contains { $0.id == "openrho-1-0" && $0.kind == .feature }, "OpenRho's own notes start at 1.0")
+#endif
     #expect(WhatsNewEntry.features.count + WhatsNewEntry.developerFeatures.count + WhatsNewEntry.smallerChanges.count == entries.count)
     #expect(!entries.contains { $0.id == "problem-reports" }, "Report a Problem is gone from the app")
     for entry in entries {

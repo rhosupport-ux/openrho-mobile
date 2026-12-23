@@ -334,13 +334,18 @@ struct RhobearAccountTests {
     state.home = HomeFeature.State(server: signedIn, snapshot: .init(projects: [], sessions: [], activeSessionIDs: []))
     state.$savedServer.withLock { $0 = signedIn }
     state.$savedServers.withLock { $0 = [signedIn, laptop] }
+    let answer = AsyncStream<Void>.makeStream()
     let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
-      $0.rhobearAccount = client(["POST /v1/auth/devices/sign-out": (200, #"{"ok":true}"#)])
+      $0.rhobearAccount = RhobearAccountClient { request in
+        for await _ in answer.stream { break }
+        return (Data(#"{"ok":true}"#.utf8), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+      }
     }
     store.exhaustivity = .off
     await store.send(.account(.signOutTapped))
     #expect(store.state.account.isSigningOut)
     #expect(store.state.account.account == account, "not before the cloud says so")
+    answer.continuation.yield()
     await store.receive(\.serverDeleted)
     #expect(!store.state.account.isSigningOut)
     #expect(store.state.account.account == nil)
