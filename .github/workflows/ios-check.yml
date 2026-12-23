@@ -30,7 +30,7 @@ jobs:
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
           ios/scripts/ensure-project.sh
           xcodebuild -list -project ios/OpenCode.xcodeproj | tail -20
-          for scheme in OpenCode OpenCodeApprovals; do
+          for scheme in OpenCode; do
             xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme $scheme \
               -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-$scheme.log 2>&1 \
               || { grep -E 'error:' build-$scheme.log | sort -u | head -60; tail -30 build-$scheme.log; exit 1; }
@@ -43,11 +43,14 @@ jobs:
           ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
           print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
           xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
-          only=""; for s in TmpVoiceShots VoicePageTests AppStoreBuildTests TalkTests VoiceProviderTests VoiceRouteTests VoiceServerPickerTests VoiceColdStartTests ListenControllerTests ListenSpeechAdapterTests DrawerCallTests FileAttachmentTests ComposerItemProviderLoaderTests SessionFeatureTests TranscriptEntryTests WhatsNewTests ReplyReportTests RhobearAccountTests SessionLinkTests VoiceHandoffParseTests RhoVoiceSettingsTests RhoVoiceTests; do only="$only -only-testing:OpenCodeTests/$s"; done
+          only=""; for s in MainThreadStackBudgetTests SessionFeatureStackBudgetTests SendOutboxTests HomeFeatureTests AppFeatureTests TmpVoiceShots VoicePageTests AppStoreBuildTests TalkTests VoiceProviderTests VoiceRouteTests VoiceServerPickerTests VoiceColdStartTests ListenControllerTests ListenSpeechAdapterTests DrawerCallTests FileAttachmentTests ComposerItemProviderLoaderTests SessionFeatureTests TranscriptEntryTests WhatsNewTests ReplyReportTests RhobearAccountTests SessionLinkTests VoiceHandoffParseTests RhoVoiceSettingsTests RhoVoiceTests; do only="$only -only-testing:OpenCodeTests/$s"; done
           rc=0
-          TEST_RUNNER_STORE_SHOTS="$PWD/shots/voice" xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd \
+          # From the built tests, not the project: the project leaves Intel simulators out, and the test then never starts.
+          ls dd/Build/Products/*.xctestrun; run=$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)
+          TEST_RUNNER_STORE_SHOTS="$PWD/shots/voice" xcodebuild test-without-building -xctestrun "$run" -destination "id=$sim" \
             -parallel-testing-enabled NO $only > unit.log 2>&1 || rc=1
-          grep -E "✘|error:|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -80
+          grep -E "✘|error:|StackBudget|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -120
+          grep -qE "Test run with [1-9]" unit.log || { echo "NO TEST RAN"; rc=1; }
           exit $rc
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
