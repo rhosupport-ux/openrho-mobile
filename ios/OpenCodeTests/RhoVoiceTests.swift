@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -34,7 +36,7 @@ struct RhoVoiceTests {
     $credential.withLock { $0 = RhoVoiceCredential(gateway: gateway, token: token) }
   }
 
-  private func http(_ status: Int, url: URL) -> HTTPURLResponse {
+  private nonisolated func http(_ status: Int, url: URL) -> HTTPURLResponse {
     HTTPURLResponse(url: url, statusCode: status, httpVersion: nil, headerFields: nil)!
   }
 

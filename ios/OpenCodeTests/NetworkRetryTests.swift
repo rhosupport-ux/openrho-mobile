@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ledger.json.
 import ComposableArchitecture
 import Foundation
 import Synchronization
@@ -357,20 +359,20 @@ enum RetryScopeProbe: Equatable {
 
   @Test func serverContactWakesOnlyThatServersWaiters() async {
     let contact = ServerContact()
-    let woke = Mutex<[String]>([])
+    let woke = LockIsolated<[String]>([])
     let mine = contact.answers(from: "a")
     let other = contact.answers(from: "b")
     let waiters = Task {
       await withTaskGroup(of: Void.self) { group in
-        group.addTask { for await _ in mine { woke.withLock { $0.append("a") }; return } }
-        group.addTask { for await _ in other { woke.withLock { $0.append("b") }; return } }
+        group.addTask { for await _ in mine { woke.withValue { $0.append("a") }; return } }
+        group.addTask { for await _ in other { woke.withValue { $0.append("b") }; return } }
         await group.next()
         group.cancelAll()
       }
     }
     contact.heard(from: "a")
     await waiters.value
-    #expect(woke.withLock { $0 } == ["a"])
+    #expect(woke.withValue { $0 } == ["a"])
   }
 
   @Test func stopsAtTheRetryWindowEvenWithAttemptsLeft() async {
