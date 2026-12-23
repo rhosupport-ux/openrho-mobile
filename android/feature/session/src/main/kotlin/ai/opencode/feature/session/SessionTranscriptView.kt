@@ -807,6 +807,7 @@ object SessionTranscriptView {
                 arrival = scrollEdgeBridge.arrival(WorkingNow.of(visibleItems), now, sawRunStart = run.startID != null),
             )
         } else {
+            scrollEdgeBridge.runEnded()
             null
         }
         // The flash plays on through events that trail the run's end.
