@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Xavfsizlik filtri javobni blokladi</string>
     <string name="server_run_error_rate_limit">So‘rovlar chegarasiga yetildi</string>
     <string name="server_run_error_quota">Foydalanish chegarasiga yetildi</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Kreditingiz tugadi.</string>
     <string name="server_run_error_auth">Provayder API kalitini rad etdi</string>
     <string name="server_run_error_invalid_request">Provayder so‘rovni rad etdi</string>
     <string name="server_run_error_overloaded">Model haddan tashqari band</string>

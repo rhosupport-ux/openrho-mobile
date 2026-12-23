@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 extension SessionFeature {
@@ -261,6 +263,7 @@ extension SessionFeature {
       state.jobChangesDuringRefresh = [:]
       state.stoppingIDs = []
       state.shellOutput = nil
+      state.replyReport = nil
       // The parent's page never stays over a subagent (or back).
       let closesPage = closeBrowser(&state)
       state.movedWorkKeys = []

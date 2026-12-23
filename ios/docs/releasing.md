@@ -9,7 +9,7 @@ The short rules are in AGENTS.md. This is the detail.
   (`+` when dirty) into the built Info.plist. Never put it in `MARKETING_VERSION`.
 - `MARKETING_VERSION` is set in `Project.swift`, the same on every target. TestFlight builds
   are **9.0.0** and stay there, so TestFlight sits above any App Store version and keeps
-  uploading. The App Store build (`APP_STORE=1`) takes `appStoreVersion` (1.0 for the first
+  uploading. The App Store build (`APP_STORE=1`) takes `appStoreVersion` (1.0 was the first
   release), raised by hand for each App Store release.
 - The build number is the iOS release workflow's run number plus 100, passed as
   `CURRENT_PROJECT_VERSION` at archive time; it only goes up. Never commit a build number or

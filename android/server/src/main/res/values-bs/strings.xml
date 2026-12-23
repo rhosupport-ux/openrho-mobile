@@ -45,6 +45,8 @@
     <string name="server_run_error_content_filter">Sigurnosni filter je blokirao odgovor</string>
     <string name="server_run_error_rate_limit">Dostignuto ograničenje učestalosti zahtjeva</string>
     <string name="server_run_error_quota">Dostignut limit korištenja</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Ostali ste bez kredita.</string>
     <string name="server_run_error_auth">Provajder je odbio API ključ</string>
     <string name="server_run_error_invalid_request">Provajder je odbio zahtjev</string>
     <string name="server_run_error_overloaded">Model je preopterećen</string>

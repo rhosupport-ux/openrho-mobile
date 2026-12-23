@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Öryggissía lokaði á svarið</string>
     <string name="server_run_error_rate_limit">Tíðnimörkum náð</string>
     <string name="server_run_error_quota">Notkunarhámarki náð</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Inneignin þín er búin.</string>
     <string name="server_run_error_auth">Þjónustuveitan hafnaði lyklinum</string>
     <string name="server_run_error_invalid_request">Þjónustuveitan hafnaði beiðninni</string>
     <string name="server_run_error_overloaded">Of mikið álag er á líkaninu</string>

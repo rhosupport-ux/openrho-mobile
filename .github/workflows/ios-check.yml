@@ -43,12 +43,20 @@ jobs:
           ds = [d for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l]
           print(next(d["udid"] for d in reversed(ds) if d["name"].startswith("iPhone 17 Pro")))')
           xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
-          only=""; for s in RhobearAccountTests StorePlansTests ResonanceOnboardingTests HapticsAuditTests ServerSwitchingTests ServerFlowTests ConnectionDoctorTests WireRequestTests WhatsNewTests PrivacyManifestTests ServerDetailsTests AppFeatureTests ClientToolsTests RequestAndRunErrorRegressionTests; do only="$only -only-testing:OpenCodeTests/$s"; done
+          only=""; for s in ReplyReportTests TmpReportShots SessionFeatureTests TranscriptEntryTests SessionKeyboardShortcutTests RhobearAccountTests StorePlansTests ResonanceOnboardingTests HapticsAuditTests ServerSwitchingTests ServerFlowTests ConnectionDoctorTests WireRequestTests WhatsNewTests PrivacyManifestTests ServerDetailsTests AppFeatureTests ClientToolsTests RequestAndRunErrorRegressionTests; do only="$only -only-testing:OpenCodeTests/$s"; done
           rc=0
-          xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd \
+          TEST_RUNNER_STORE_SHOTS="$PWD/shots/report" xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd \
             -parallel-testing-enabled NO $only > unit.log 2>&1 || rc=1
           grep -E "✘|error:|\*\* TEST|Test run with|Executed" unit.log | sort -u | head -80
           exit $rc
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unit-${{ matrix.mac }}
+          path: |
+            unit.log
+            shots/report
+          retention-days: 7
       - name: Screens
         if: always() && steps.build.outcome == 'success'
         run: |

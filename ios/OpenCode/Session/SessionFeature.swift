@@ -520,12 +520,14 @@ struct SessionFeature {
 
     /// The live output sheet for one shell.
     @Presents var shellOutput: ShellOutputFeature.State?
+    /// The report sheet for one reply (OpenRho).
+    @Presents var replyReport: ReplyReportFeature.State?
 
     /// Something the person opened over this session: a picker or sheet
     /// (model, project, requests, session), a call, folders, a shell's
     /// output, the in-app browser, or an answer to a request.
     var presentsOverSession: Bool {
-      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil
+      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil || replyReport != nil
         || browser.isOpen || requestDock.isAnswering
     }
 
@@ -744,6 +746,9 @@ struct SessionFeature {
     case stopFinished(id: String, failure: String?)
     case shellOutputTapped(String)
     case shellOutput(PresentationAction<ShellOutputFeature.Action>)
+    /// The Report button under a finished reply (`TranscriptEntry.replyEnd`).
+    case reportReplyTapped(entryID: String, text: String)
+    case replyReport(PresentationAction<ReplyReportFeature.Action>)
     case moveToBackgroundFinished(sessionID: String, key: String, OpenCodeClientError?)
     /// A send's delivery ended: its claim, if it never moved the work, lapses.
     case autoBackgroundClaimLapsed(messageID: String, requestEpoch: Int)

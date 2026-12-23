@@ -296,7 +296,10 @@ struct TranscriptEntryView: View {
         inlineToolGroupView(tools: tools)
       case let .replyEnd(id, blocks):
         LinkPreviewReplyEnd(blocks: blocks, key: rowID ?? entry.id, entryID: entry.id, disclosure: disclosure) {
-          ReplyActions(blocks: blocks, entryID: id) { send(.copyTextTapped($0)) }
+          ReplyActions(
+            blocks: blocks, entryID: id,
+            onReport: { send(.reportReplyTapped(entryID: id, text: $0)) }
+          ) { send(.copyTextTapped($0)) }
         }
       }
     }
@@ -981,10 +984,11 @@ private struct ReplyListenGlyph: View {
   }
 }
 
-/// Under a finished reply: copy the whole reply as Markdown, or listen to it.
+/// Under a finished reply: copy the whole reply as Markdown, listen to it, or report it.
 private struct ReplyActions: View {
   let blocks: [OpenCodeMarkdownBlock]
   let entryID: String
+  var onReport: (String) -> Void = { _ in }
   var onCopy: (String) -> Void = { _ in }
   /// Injected by the transcript list; nil in previews and settings rows,
   /// where the Listen button stays hidden.
@@ -1027,6 +1031,22 @@ private struct ReplyActions: View {
         }
         .accessibilityIdentifier("reply-listen")
       }
+      Button {
+        onReport(OpenCodeMarkdownBlock.markdown(from: blocks))
+      } label: {
+        Image(systemName: "exclamationmark.bubble")
+          .font(.subheadline)
+          .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+          .foregroundStyle(.secondary)
+          .frame(width: 44)
+          .rowHitTarget(top: TranscriptMetrics.flowHalf, bottom: ReplyCopyGlyph.targetBottom, leading: 0)
+      }
+      .buttonStyle(.plain)
+      .accessibilityLabel("Report This Reply")
+      .accessibilityShowsLargeContentViewer {
+        Label("Report This Reply", systemImage: "exclamationmark.bubble")
+      }
+      .accessibilityIdentifier("reply-report")
     }
     .padding(.leading, ReplyCopyGlyph.leading)
     .task(id: copyGeneration) {

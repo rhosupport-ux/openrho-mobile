@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Sikkerhedsfilteret blokerede svaret</string>
     <string name="server_run_error_rate_limit">Grænsen for forespørgsler er nået</string>
     <string name="server_run_error_quota">Forbrugsgrænsen er nået</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Du har ikke mere kredit.</string>
     <string name="server_run_error_auth">Udbyderen afviste sin nøgle</string>
     <string name="server_run_error_invalid_request">Udbyderen afviste forespørgslen</string>
     <string name="server_run_error_overloaded">Modellen er overbelastet</string>

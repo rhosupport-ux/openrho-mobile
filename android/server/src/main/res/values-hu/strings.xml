@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">A biztonsági szűrő blokkolta a választ</string>
     <string name="server_run_error_rate_limit">Elérte a kérésgyakorisági korlátot</string>
     <string name="server_run_error_quota">Elérte a használati korlátot</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Elfogyott a kreditje.</string>
     <string name="server_run_error_auth">A szolgáltató elutasította az API kulcsot</string>
     <string name="server_run_error_invalid_request">A szolgáltató elutasította a kérést</string>
     <string name="server_run_error_overloaded">A modell túlterhelt</string>

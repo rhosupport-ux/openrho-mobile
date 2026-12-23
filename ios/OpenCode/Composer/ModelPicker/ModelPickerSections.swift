@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -259,14 +261,17 @@ nonisolated enum ModelSearch {
 extension SessionFeature.State {
   /// Resolve a label without borrowing another provider's capabilities.
   var currentModelName: String {
-    guard let currentModel else { return "Model" }
-    if let model = currentModelInfo,
+    currentModel.map { modelName(of: $0) } ?? "Model"
+  }
+
+  func modelName(of ref: OpenCodeModelRef) -> String {
+    if let model = models.model(for: ref),
        ModelDisplayNames.usable(model.name, key: model.key, modelID: model.modelID) { return model.name }
     let remembered = modelDisplayNamesByServer[server.persistenceID] ?? ModelDisplayNames()
-    return remembered.name(for: currentModel)
-      ?? ModelDisplayNames(models: models).unambiguousName(for: currentModel)
-      ?? remembered.unambiguousName(for: currentModel)
-      ?? ModelDisplayNames.prettify(currentModel.id)
+    return remembered.name(for: ref)
+      ?? ModelDisplayNames(models: models).unambiguousName(for: ref)
+      ?? remembered.unambiguousName(for: ref)
+      ?? ModelDisplayNames.prettify(ref.id)
   }
 
   /// Only the live catalogue can supply availability and capabilities.

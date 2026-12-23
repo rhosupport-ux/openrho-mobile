@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">የደህንነት ማጣሪያው ምላሹን አግዶታል</string>
     <string name="server_run_error_rate_limit">የጥያቄዎች ፍጥነት ገደብ ላይ ደርሷል</string>
     <string name="server_run_error_quota">የአጠቃቀም ገደብ ላይ ደርሷል</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">ክሬዲትዎ አልቋል።</string>
     <string name="server_run_error_auth">አቅራቢው ቁልፉን አልተቀበለም</string>
     <string name="server_run_error_invalid_request">አቅራቢው ጥያቄውን አልተቀበለም</string>
     <string name="server_run_error_overloaded">በሞዴሉ ላይ ከፍተኛ ጫና አለ</string>

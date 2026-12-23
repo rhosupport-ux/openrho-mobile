@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -101,13 +103,14 @@ extension SessionFeature {
   private static func routeSessionCore(_ state: inout State, _ action: Action) -> SessionCoreRoute {
     switch action {
     case .shellOutput where state.shellOutput == nil,
+         .replyReport where state.replyReport == nil,
          .sessionSheet where state.sessionSheet == nil,
          .folderBrowser where state.folderBrowser == nil,
          .sessionMedia where state.sessionMedia == nil,
          .voice where state.voice == nil:
       .drop
     // Composer keystrokes and caret updates never present or dismiss child
-    // sheets/calls, so they skip `coreChain`'s five nested `.ifLet` frames.
+    // sheets/calls, so they skip `coreChain`'s six nested `.ifLet` frames.
     case .autocomplete, .binding(\.draft):
       .stream
     default:
@@ -343,6 +346,7 @@ extension SessionFeature {
 
   private func coreChain(stream: Reduce<State, Action>) -> some Reducer<State, Action> {
     let shellOutput = ShellOutputFeature()
+    let replyReport = ReplyReportFeature()
     let sessionSheet = SessionSheetFeature()
     let folderBrowser = FolderBrowserFeature()
     let sessionMedia = SessionMediaFeature()
@@ -350,6 +354,10 @@ extension SessionFeature {
     return stream
     .ifLet(\.$shellOutput, action: \.shellOutput) {
       shellOutput.boxed()
+    }
+    .boxed()
+    .ifLet(\.$replyReport, action: \.replyReport) {
+      replyReport.boxed()
     }
     .boxed()
     // Plain optional `.ifLet` (not `\.$sessionSheet`): `sessionSheet` runs

@@ -39,6 +39,8 @@
     <string name="server_run_error_content_filter">Təhlükəsizlik filtri cavabı blokladı</string>
     <string name="server_run_error_rate_limit">Sorğu tezliyi limitinə çatdınız</string>
     <string name="server_run_error_quota">İstifadə limitinə çatdınız</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">Kreditiniz bitdi.</string>
     <string name="server_run_error_auth">Provayder açarı qəbul etmədi</string>
     <string name="server_run_error_invalid_request">Provayder sorğunu rədd etdi</string>
     <string name="server_run_error_overloaded">Model həddindən artıq yüklənib</string>

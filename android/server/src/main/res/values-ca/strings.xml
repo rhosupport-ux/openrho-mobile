@@ -45,6 +45,8 @@
     <string name="server_run_error_content_filter">El filtre de seguretat ha bloquejat la resposta</string>
     <string name="server_run_error_rate_limit">S\'ha arribat al límit de sol·licituds</string>
     <string name="server_run_error_quota">S\'ha arribat al límit d\'ús</string>
+    <!-- RHOBEAR’s own balance ran out; the desktop says the same words. -->
+    <string name="server_run_error_no_credit">T’has quedat sense crèdit.</string>
     <string name="server_run_error_auth">El proveïdor ha rebutjat la seva clau</string>
     <string name="server_run_error_invalid_request">El proveïdor ha rebutjat la sol·licitud</string>
     <string name="server_run_error_overloaded">El model està sobrecarregat</string>
