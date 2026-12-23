@@ -548,7 +548,9 @@ change must keep, and the tests that pin them.
   “Running npm test, 8 s”, “Writing the answer”, “Waiting for the model, 3 s”. Words that
   were flowing and stop for 30 s read “No word for 30 s”; a dropped server “Connection
   lost. Trying again”. The seconds come from `SessionScrollEdgeBridge.workingArrival`, so
-  they outlive scrolling; what was already going on when the screen opened shows none.
+  they outlive scrolling; a light crosses the words every 1.2 s while the run works, and a
+  run that starts with the row's motion paused reads again what paused it
+  (`watchWorkingLine`, logged as `working_line`). What was already going on when the screen opened shows none.
   It is centred with the orb, and VoiceOver reads it without the seconds. It leads with the activity orb
   (`WorkingIndicator`): Starting Up for 1.4 s from a run this screen saw start,
   Thinking, Waiting for Input on a pending request, then a 0.55 s Done or Failed

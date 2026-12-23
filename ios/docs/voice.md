@@ -54,7 +54,10 @@ starting call to another provider, so the check runs again right before the call
   `Saved`, or `Missing` and expanding inline to edit). Then **Voice**
   (`CallVoicePicker`). These stand under **Talk** (a wave) whether or not Voice is on.
   Then (`VoicePageSections.swift`) **Read Aloud** (a speaker): the device voice Listen reads
-  replies with (`ListenVoice`, `@Shared(.listenVoice)`; a tap picks it and plays a sample);
+  replies with (`ListenVoice`, `@Shared(.listenVoice)`; a tap picks it and plays a sample)
+  and **Read Answers Aloud** (`@Shared(.readsAnswersAloud)`, off; also in the session's menu):
+  the answer of a run seen in front is read once it is whole, never in a call, and ends
+  with the next question;
   **Dictate** (a microphone): Apple's on-device model, the only one; **API Keys** (a key):
   OpenAI's, kept on the phone, and Google's, which says whether the computer has it. Then
   **Raise to Talk**, **Call Sounds** and **Call History**. The phone's OpenAI key is edited on

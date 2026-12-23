@@ -138,6 +138,7 @@ struct SessionView: View {
   @Shared(.raiseToTalk) private var raiseToTalk = false
   @Shared(.voiceEngine) private var voiceEngine = .gptLive
   @Shared(.developerMode) var developerMode = false
+  @Shared(.readsAnswersAloud) var readsAnswersAloud
   @State var autocompleteController = AutocompleteMotionController()
   @State var autocompleteBridge = ComposerAutocompleteTextBridge()
   @State var showsAttachmentCamera = false

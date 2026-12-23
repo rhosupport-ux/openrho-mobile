@@ -22,10 +22,13 @@ extension VoiceSettingsFeature.State {
 /// Settings › Voice, Read Aloud: the voice Listen reads replies with.
 struct VoiceReadAloudSection: View {
   @Shared(.listenVoice) private var saved
+  @Shared(.readsAnswersAloud) private var reads
   @State private var name: String?
 
   var body: some View {
     Section {
+      Toggle("Read Answers Aloud", isOn: Binding($reads))
+        .accessibilityIdentifier("listen-reads-answers")
       NavigationLink {
         ListenVoicePicker()
       } label: {
@@ -35,7 +38,7 @@ struct VoiceReadAloudSection: View {
     } header: {
       Label("Read Aloud", systemImage: "speaker.wave.2.fill")
     } footer: {
-      Text("Tap Listen under an answer to hear it. These are \(ThisDevice.name) voices: free, no key.")
+      Text(reads ? "Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it. These are \(ThisDevice.name) voices: free, no key." : "Tap Listen under an answer to hear it. These are \(ThisDevice.name) voices: free, no key.")
     }
     .task(id: saved) {
       name = saved.isEmpty ? nil : await ListenVoice.installed().first { $0.id == saved }?.name
