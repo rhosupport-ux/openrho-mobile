@@ -802,6 +802,10 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## Model picker
 
+- Under a model's name stand its provider (where a section mixes them), its context
+  (`limit.context`, “131K”) and an eye when it reads pictures (`capabilities.input`).
+  What the server doesn't say isn't shown.
+
 - Provider labels in the picker and Settings, including search, come from
   `/api/provider` for the same directory as `/api/model`. Preserve workspace
   names such as “Anomaly / OpenCode”. If the read fails or a name is missing,
