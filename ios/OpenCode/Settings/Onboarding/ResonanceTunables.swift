@@ -12,7 +12,7 @@ nonisolated enum ResonanceTunables {
   static let lockHold = Tunable<Double>("resonance.scan.lockHold", "Lock before pairing (s)", default: 0.42, in: 0...1.5, step: 0.02)
   /// Pairing shows at least this long, however fast the computer answers, so the lock reads.
   static let pairingMinimum = Tunable<Double>("resonance.pairing.minimum", "Pairing at least (s)", default: 2.4, in: 0...6, step: 0.1)
-  static let connectedHold = Tunable<Double>("resonance.connected.hold", "Connected before the app (s)", default: 1.5, in: 0.4...5, step: 0.1)
+  static let connectedHold = Tunable<Double>("resonance.connected.hold", "Connected before the app (s)", default: 2.5, in: 0.4...5, step: 0.1)
   static let copiedHold = Tunable<Double>("resonance.copy.hold", "Copied check (s)", default: 1.6, in: 0.4...4, step: 0.1)
   static let pastedHold = Tunable<Double>("resonance.paste.hold", "Pasted label (s)", default: 1.4, in: 0.4...4, step: 0.1)
   /// How far the pairing field creeps toward the next step while it waits (0 … 1 of a step).

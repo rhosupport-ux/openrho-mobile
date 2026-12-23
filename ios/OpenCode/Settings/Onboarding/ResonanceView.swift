@@ -175,6 +175,8 @@ struct ResonanceView: View {
         onShow: { store.send(.start(.go(.show))) },
         onSkip: { store.send(.start(.go(.choose))) }
       )
+      // Straight from the pages over it to the scanner: its words don’t flash by.
+      .opacity(isCovered ? 0 : 1)
     case .scan:
       ResonanceScanPage(
         screen: screen,
