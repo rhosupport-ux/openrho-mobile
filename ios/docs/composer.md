@@ -262,16 +262,22 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## Trailing control
 
-- The composer never offers a call, Voice set up or not: calling isn't a composer
-  action, dictation is (Ryan, Simon and Sebastian, #mooey). Calls start from the
-  drawer's Call button ([drawer-and-settings.md](drawer-and-settings.md)), Siri,
-  controls and the quick action (voice.md). `ComposerControls.make` has no call
-  control:
-  - Empty and idle: a dimmed Send in its slot with dictation beside it (the layout
-    people without Voice always had); typing lights the same Send in place.
+- OpenRho differs from upstream here: the same box in every one of our apps. The
+  empty composer's trailing control is Talk (a wave on Send's disc), two-way voice
+  with this chat's agent (`TalkSetup.swift`, `ComposerControls.Talk`):
+  - Empty and idle: dictation · Talk. Any words, picture or file turn the wave into
+    Send's arrow in place; emptied again, it turns back. An attachment that failed or
+    a call still landing holds a dimmed Send there instead.
+  - No voice to call (`talkState`, from what the computer said of its voices; one that
+    hasn't said is asked once): Talk opens one short sheet, Talk with Rho, which says
+    what to do now; never an error. Add Your Key opens the phone's own
+    OpenAI key page (docs/voice.md#engines-and-settings). With a voice, the tap turns
+    Voice on and calls.
+  - On a call: End in the same place (Stop too gives way to it). The call holds the
+    microphone, so dictation leaves until it ends.
   - During a run: mic · Stop, Stop in Send's place. Typing swaps Send in.
   - Dictating: the recording's controls.
-- Stop only ever stops, on a tap (`ComposerStopButton`; a press held past
+- Stop only ever stops, on a tap (`ComposerTapButton`, as Talk and End; a press held past
   `ComposerCallPress.tapWindow` does nothing on release, so a resting thumb can't
   stop a run). It has no hold and no second VoiceOver action.
 - The Send/Stop circle scales with Dynamic Type and the tuned diameter, but the
@@ -300,7 +306,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 - + opens the Plus Menu below (OC-354; the older menu above the composer is gone). The
   + turns 45° into a × labelled Close. Nothing covers the composer, so the × stays
   reachable.
-- Rows: Camera, Photos, Files (when the server takes uploads), Location (one at a time),
+- Rows: Camera, Photos, Files (dimmed on a server too old for uploads, where a tap says to update it and offers Try Again), Location (one at a time),
   Paste (when the pasteboard has an image). Tap opens; touch-and-hold (`composer.plusMenu.holdDuration`,
   or move) opens under the finger, slide highlights, release chooses. Releasing away
   leaves it open; back on the × closes. Paste takes taps only.

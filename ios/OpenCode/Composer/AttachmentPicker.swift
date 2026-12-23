@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import SwiftUI
 import Synchronization
@@ -228,13 +230,17 @@ struct AttachmentPickerButton: View {
 /// What the menu offers. Paste is a system paste control, so it can only be
 /// tapped, never chosen by releasing a drag over it.
 enum AttachmentMenuItem: Hashable, CaseIterable {
-  case camera, photos, files, location, paste
+  case camera, photos, files
+  /// Files on a computer whose OpenRho is too old to take them: in its
+  /// place, dimmed, and a tap says what to do now.
+  case filesNeedUpdate
+  case location, paste
 
   var title: String {
     switch self {
     case .camera: "Camera"
     case .photos: "Photos"
-    case .files: "Files"
+    case .files, .filesNeedUpdate: "Files"
     case .location: "Location"
     case .paste: "Paste"
     }
@@ -244,7 +250,7 @@ enum AttachmentMenuItem: Hashable, CaseIterable {
     switch self {
     case .camera: "camera"
     case .photos: "photo.on.rectangle"
-    case .files: "folder"
+    case .files, .filesNeedUpdate: "folder"
     case .location: "location"
     case .paste: "doc.on.clipboard"
     }

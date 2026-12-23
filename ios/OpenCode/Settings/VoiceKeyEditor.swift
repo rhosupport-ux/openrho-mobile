@@ -1,6 +1,5 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 // The change record lives in provenance/ios.json.
-#if !APP_STORE
 import ComposableArchitecture
 import SwiftUI
 
@@ -77,7 +76,7 @@ struct VoiceKeyEditor: View {
   private var apiKeyBinding: Binding<String> {
     let provider = store.activeProvider
     return Binding(
-      get: { store.voiceEngine.apiKey(openAI: store.openAIAPIKey, xAI: store.xaiAPIKey) ?? "" },
+      get: { store.keyEngine.apiKey(openAI: store.openAIAPIKey, xAI: store.xaiAPIKey) ?? "" },
       set: { value in
         store.send(.apiKeyEdited(value))
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -92,4 +91,3 @@ struct VoiceKeyEditor: View {
     )
   }
 }
-#endif

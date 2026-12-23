@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -323,14 +325,15 @@ extension SessionView {
 
   func trailingButton(_ control: ComposerTrailingControl) -> some View {
     let steers = store.isRunning && control == .send(enabled: true)
-    let persistentSend = control == .send(enabled: true) || control == .send(enabled: false)
+    let persistentSend = control == .send(enabled: true) || control == .send(enabled: false) || control == .talk
     let visualOffset = (ComposerTunables.innerHorizontal.value + (44 - ComposerTunables.buttonDiameter.value) / 2)
       - ComposerTunables.trailingGap.value
     let label = Group {
       if persistentSend {
         ComposerSendLabel(
-          enabled: control == .send(enabled: true),
-          showsProgress: store.isWaitingForUploads,
+          systemImage: control.symbolName,
+          enabled: control != .send(enabled: false),
+          showsProgress: store.isWaitingForUploads || (control == .talk && store.isCheckingTalk),
           reducedMotion: reducedMotion, visualOffsetX: visualOffset
         )
       } else {
@@ -357,7 +360,12 @@ extension SessionView {
       } else if control == .stop {
         // Each control is its own view, so a press can't change meaning
         // when a run starts or ends under the finger.
-        ComposerStopButton(onStop: { store.send(.interruptTapped) }) { label }
+        ComposerTapButton(onTap: { store.send(.interruptTapped) }) { label }
+      } else if control == .talk {
+        // A thumb resting on the corner never starts a call.
+        ComposerTapButton(onTap: { store.send(.talkTapped(.composer)) }) { label }
+      } else if control == .endCall {
+        ComposerTapButton(onTap: { callStore?.send(.endTapped) }) { label }
       } else {
         Button { sendMessage() } label: { label }
           // Faded White owns its disabled paint; avoid a second dimming pass.
@@ -374,11 +382,12 @@ extension SessionView {
     .accessibilityIdentifier(control.accessibilityLabel)
     .accessibilityLabel(
       store.isWaitingForUploads ? "Sending after uploads finish"
-         : steers ? "Steer message" : persistentSend ? "Send" : control.accessibilityLabel
+         : steers ? "Steer message" : control == .talk ? "Talk" : persistentSend ? "Send" : control.accessibilityLabel
     )
     .accessibilityHint(
       steers ? "Steers at the next step. Touch and hold to queue after this response."
-        : control == .mic ? "Touch and hold to record, then let go to send" : ""
+        : control == .mic ? "Touch and hold to record, then let go to send"
+        : control == .talk ? "Starts a voice call with this chat\u{2019}s agent" : ""
     )
     .accessibilityValue(control == .stop && store.isInterrupting ? "Stopping" : "")
     .disabled((imageImporter.isLoading && control == .send(enabled: true)) || disablesTrailingButton(control))
@@ -388,7 +397,7 @@ extension SessionView {
 
   private func disablesTrailingButton(_ control: ComposerTrailingControl) -> Bool {
     switch control {
-    case .stop, .mic: false
+    case .stop, .mic, .talk, .endCall: false
     case let .send(enabled): !enabled
     }
   }

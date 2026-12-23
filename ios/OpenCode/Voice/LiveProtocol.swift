@@ -36,6 +36,16 @@ nonisolated enum VoiceEngine: String, CaseIterable, Codable, Equatable, Sendable
     }
   }
 
+  /// The engine a call with this pick runs on. The App Store build doesn't
+  /// offer Grok: a pick an earlier build left runs as GPT-Live, on its key.
+  var offered: Self {
+#if APP_STORE
+    self == .grok ? .gptLive : self
+#else
+    self
+#endif
+  }
+
   var provider: VoiceProvider {
     switch self {
     case .gptLive, .realtime: .openAI

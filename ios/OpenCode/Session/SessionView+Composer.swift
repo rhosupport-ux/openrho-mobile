@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -367,7 +369,8 @@ extension SessionView {
       isRunning: store.isRunning,
       canSend: canSendWithReserved,
       expanded: expanded,
-      keepsSendVisible: true
+      keepsSendVisible: true,
+      talk: composerTalk
     )
     // A floating call holds the mic: the composer offers only typing.
     if callOwnsAudio || callLanding, controls.trailing == .mic || controls.secondaryMic != .none {
@@ -375,6 +378,14 @@ extension SessionView {
       controls.secondaryMic = .none
     }
     return (expanded, controls)
+  }
+
+  /// Talk only stands in a box with nothing in it: words, a picture or a file
+  /// (one still uploading or failed too) keep Send there.
+  private var composerTalk: ComposerControls.Talk {
+    if callOwnsAudio { return .onCall }
+    let isEmpty = !store.hasPromptContent && !hasComposerAttachments
+    return isEmpty && !callLanding && callStore == nil ? .offered : .none
   }
 
   private var composerPinnedExpanded: Bool {

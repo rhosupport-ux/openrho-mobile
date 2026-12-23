@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -13,18 +15,16 @@ extension AppFeature {
     removeRetiredOrbStyles()
     removeConsoleSignInIfNeeded()
 #if APP_STORE
-    leavePhoneKeyCalls()
+    leaveGrok()
 #endif
   }
 
 #if APP_STORE
-  /// The App Store build calls only through a server: Grok (the phone's xAI
-  /// key) becomes GPT-Live, and a This iPhone pick chooses automatically.
-  private func leavePhoneKeyCalls() {
+  /// Grok isn't offered in the App Store build: a pick an earlier build left
+  /// becomes GPT-Live, so Settings shows what a call runs on.
+  private func leaveGrok() {
     @Shared(.voiceEngine) var voiceEngine = .gptLive
-    if voiceEngine == .grok { $voiceEngine.withLock { $0 = .gptLive } }
-    @Shared(.voiceServerChoice) var voiceServer
-    if voiceServer == .phone { $voiceServer.withLock { $0 = .automatic } }
+    if voiceEngine != voiceEngine.offered { $voiceEngine.withLock { $0 = $0.offered } }
   }
 #endif
 

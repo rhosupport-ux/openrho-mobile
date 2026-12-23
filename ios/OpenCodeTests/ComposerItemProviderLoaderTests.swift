@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import Testing
 import UIKit
@@ -209,10 +211,42 @@ struct ComposerItemProviderLoaderTests {
     #expect(imported == (supersede ? [1, 9] : [1]))
   }
 
-  /// What the session passes (`keepsSendVisible`): the composer never
-  /// offers a call, Voice set up or not; calls start from the drawer's Call
-  /// button. Empty and idle, a dimmed Send keeps its place with dictation
-  /// beside it; typing lights the same Send; a run puts Stop there.
+  /// The one box in every app: empty and idle it offers Talk with dictation
+  /// beside it, words turn Talk into Send, a run puts Stop there and a call
+  /// End; dictation never leaves for any of them.
+  @Test(arguments: [
+    (false, false, false, false, ComposerControls.Talk.offered, ComposerControls(trailing: .talk, secondaryMic: .trailing, dictation: nil)),
+    (false, false, false, true, .offered, ComposerControls(trailing: .talk, secondaryMic: .leading, dictation: nil)),
+    (false, false, true, true, .offered, ComposerControls(trailing: .send(enabled: true), secondaryMic: .leading, dictation: nil)),
+    (false, true, false, true, .offered, ComposerControls(trailing: .stop, secondaryMic: .leading, dictation: nil)),
+    (false, false, false, true, .onCall, ComposerControls(trailing: .endCall, secondaryMic: .leading, dictation: nil)),
+    (false, true, false, true, .onCall, ComposerControls(trailing: .endCall, secondaryMic: .leading, dictation: nil)),
+    (false, false, true, true, .onCall, ComposerControls(trailing: .send(enabled: true), secondaryMic: .leading, dictation: nil)),
+    (true, false, false, true, .offered, ComposerControls(trailing: .mic, secondaryMic: .none, dictation: .init(isFinishing: false))),
+  ])
+  func theEmptyBoxTalksAndWordsTurnItIntoSend(
+    isDictating: Bool,
+    isRunning: Bool,
+    canSend: Bool,
+    expanded: Bool,
+    talk: ComposerControls.Talk,
+    expected: ComposerControls
+  ) {
+    #expect(ComposerControls.make(
+      isDictating: isDictating, isFinishing: false, isRunning: isRunning, canSend: canSend,
+      expanded: expanded, keepsSendVisible: true, talk: talk
+    ) == expected)
+  }
+
+  @Test func theThreeNamesPeopleHear() {
+    #expect(ComposerTrailingControl.talk.accessibilityLabel == "Talk")
+    #expect(ComposerTrailingControl.talk.symbolName == "waveform")
+    #expect(ComposerTrailingControl.endCall.accessibilityLabel == "End call")
+  }
+
+  /// Where no talk is offered (an attachment that failed, a call landing), a
+  /// dimmed Send keeps its place with dictation beside it; typing lights the
+  /// same Send; a run puts Stop there.
   @Test(arguments: [
     (false, false, false, false, false, ComposerControls(trailing: .send(enabled: false), secondaryMic: .trailing, dictation: nil)),
     (false, false, false, false, true, ComposerControls(trailing: .send(enabled: false), secondaryMic: .leading, dictation: nil)),
@@ -228,7 +262,7 @@ struct ComposerItemProviderLoaderTests {
     (true, false, true, false, true, ComposerControls(trailing: .stop, secondaryMic: .none, dictation: .init(isFinishing: false))),
     (false, true, true, false, true, ComposerControls(trailing: .stop, secondaryMic: .none, dictation: .init(isFinishing: true))),
   ])
-  func composerKeepsDictationAndNeverACall(
+  func composerWithoutTalkKeepsSendAndDictation(
     isDictating: Bool,
     isFinishing: Bool,
     isRunning: Bool,

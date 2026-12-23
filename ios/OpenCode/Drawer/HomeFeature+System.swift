@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -158,6 +160,7 @@ extension HomeFeature {
     if detail.voice?.phase.isTerminal == true { state.sessionDetail?.voice = nil }
     guard state.sessionDetail?.voice == nil else { return .none }
     guard detail.isVoiceAvailable else {
+      if trigger == .drawer { return .send(.sessionDetail(.presented(.talkTapped(.drawer)))) }
       state.showSettings()
       return .none
     }

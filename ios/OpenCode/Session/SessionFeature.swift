@@ -522,12 +522,20 @@ struct SessionFeature {
     @Presents var shellOutput: ShellOutputFeature.State?
     /// The report sheet for one reply (OpenRho).
     @Presents var replyReport: ReplyReportFeature.State?
+    /// Talk with no voice to call: the sheet that says what to do now.
+    var talkNeed: TalkNeed?
+    /// Its button was tapped: what it does waits until the sheet has gone.
+    var continuesTalkSetup = false
+    /// Talk was tapped and the computer is being asked whether it has a voice.
+    var isCheckingTalk = false
+    /// Where Talk was last tapped, kept for the sheet's Try Again.
+    var talkTrigger = CallTrigger.composer
 
     /// Something the person opened over this session: a picker or sheet
     /// (model, project, requests, session), a call, folders, a shell's
     /// output, the in-app browser, or an answer to a request.
     var presentsOverSession: Bool {
-      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil || replyReport != nil
+      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil || replyReport != nil || talkNeed != nil
         || browser.isOpen || requestDock.isAnswering
     }
 
@@ -629,6 +637,13 @@ struct SessionFeature {
     /// Home paused or resumed this screen's timed reads (`isPollingPaused`).
     case pollingPauseChanged(Bool)
     case voiceTapped
+    /// The empty composer's wave: a call, or how to get one (`+Talk`).
+    case talkTapped(CallTrigger)
+    /// What the computer that would run the call says it has.
+    case talkChecked(serverID: String, epoch: Int, ServerVoiceModelsAnswer)
+    /// The sheet's button, and the sheet gone.
+    case talkSetupTapped
+    case talkSetupClosed
     /// Dictation let go of the audio session: the call it waited for starts.
     case callAudioYielded(atEar: Bool)
     /// Raise to Talk: the phone came up to the user's ear.
@@ -826,6 +841,8 @@ struct SessionFeature {
       case openSessionLink(String)
       /// A pushed subagent's call button: the root starts the call here.
       case callRequested
+      /// Talk needs a key first: Settings, on that page.
+      case openVoiceSettings(VoiceSettingsPage)
       case togglePin(String)
       /// From the voice agent: pin or unpin, not toggle.
       case setPinned(OpenCodeSession, Bool)
@@ -907,6 +924,7 @@ struct SessionFeature {
       .composerAttachments(.fileUploadFinished(id: id, result))
     }
     static func fileRetryTapped(_ id: UUID) -> Self { .composerAttachments(.fileRetryTapped(id)) }
+    static var fileSupportRetried: Self { .composerAttachments(.fileSupportRetried) }
     static func fileRemoved(_ id: UUID) -> Self { .composerAttachments(.fileRemoved(id)) }
     static var locationTapped: Self { .composerAttachments(.locationTapped) }
     static func locationResponse(_ result: Result<SharedLocation, LocationClientError>) -> Self {

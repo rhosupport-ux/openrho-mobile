@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -79,13 +81,13 @@ extension HomeFeature {
       guard state.connectionStatus != .disconnected else { return .none }
       // The screen on top's own call: dictation yields first, and a pushed
       // subagent asks the root, which owns the call. No haptic here: the
-      // call's start plays it. The drawer stays open under the orb.
+      // call's start plays it. The drawer stays open under the orb. Without
+      // a voice, Talk's sheet says what to do now.
       if let detail = state.sessionDetail, detail.session != nil || detail.draftProject != nil {
-        CallTrigger.drawer.log()
         if let top = state.subagentStack.ids.last {
-          return .send(.subagentStack(.element(id: top, action: .voiceTapped)))
+          return .send(.subagentStack(.element(id: top, action: .talkTapped(.drawer))))
         }
-        return .send(.sessionDetail(.presented(.voiceTapped)))
+        return .send(.sessionDetail(.presented(.talkTapped(.drawer))))
       }
       // Nothing behind it to call: Start Voice Call's Last Viewed path.
       return openSystemDestination(.lastViewed, startsCall: true, trigger: .drawer, &state)
@@ -605,15 +607,14 @@ extension HomeFeature {
 
 /// The drawer's Call button: whether it's offered, and on what.
 extension HomeFeature.State {
-  /// The drawer offers a call (its orb floats above the open drawer): with
-  /// Voice set up, and with
+  /// The drawer offers a call (its orb floats above the open drawer), with
+  /// or without a voice set up, while there is
   /// something to call: the session or project draft behind the drawer, or
   /// the session Start Voice Call's Last Viewed path would open. A draft
   /// with no project and no session to fall back on offers none, rather
   /// than opening a project picker behind the drawer.
   var drawerOffersCall: Bool {
     guard let detail = sessionDetail else { return lastViewedOrNewestSession != nil }
-    guard detail.isVoiceAvailable else { return false }
     return detail.session != nil || detail.draftProject != nil || lastViewedOrNewestSession != nil
   }
 

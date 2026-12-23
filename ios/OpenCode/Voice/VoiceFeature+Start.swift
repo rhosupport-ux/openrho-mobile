@@ -267,10 +267,6 @@ extension VoiceFeature {
       }
 
       @Sendable func startWithPhoneKey(_ context: VoiceInstructions.Context) async throws -> AsyncThrowingStream<VoiceCallEvent, any Error> {
-#if APP_STORE
-        // No phone-key calls in the App Store build: only Server Voice places them.
-        throw RealtimePreflightError.service(VoiceRoute.Reason.missingPhoneKey(selectedEngine).message)
-#else
         guard !key.isEmpty else {
           throw RealtimePreflightError.service(VoiceRoute.Reason.missingPhoneKey(selectedEngine).message)
         }
@@ -284,7 +280,6 @@ extension VoiceFeature {
           unboundSpeechUsesInstructions: usesSessionDelegatorForRoute(phoneRoute)
         )
         return try await voiceCall.start(key, config)
-#endif
       }
 
       @Sendable func startOnServer(

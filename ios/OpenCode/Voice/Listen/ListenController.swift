@@ -1,6 +1,7 @@
 import AVFoundation
 import Dependencies
 import Foundation
+import Sharing
 import SwiftUI
 
 /// What a reply's Listen button does to the words: code fences collapse to a
@@ -121,8 +122,12 @@ final class ListenController {
 
   /// The reply being read and how far it is; nil when idle.
   private(set) var active: (entryID: String, phase: Phase)?
-  /// The system voice and rate the cache key records.
-  private let voiceID = "system"
+  /// The voice and rate the cache key records: the one picked in Settings ›
+  /// Voice, or the system's own.
+  private var voiceID: String {
+    @Shared(.listenVoice) var picked
+    return picked.isEmpty ? "system" : picked
+  }
   private let rate: Float = 0.5
 
   private let speech: SpeechClient
