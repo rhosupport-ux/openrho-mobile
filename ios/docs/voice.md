@@ -137,10 +137,18 @@ session: Continue starts the call, Not Now or a swipe ends it with `.cancel`).
   is idempotent, checks the end route's HTTP status, and makes one bounded retry in
   cancellation-independent cleanup. A 404 means the grant or route is already absent;
   transport and other HTTP failures are logged without tokens or gateway addresses.
-- Listen uses batch synthesis: it renders the complete reply to PCM, writes one WAV,
-  caches it, then plays that file. It does not stream synthesized audio. Each start
-  owns a UUID and a retained task; cancellation of synthesis and playback is scoped
-  to that UUID so a delayed stop cannot interrupt a newer reply.
+- Listen speaks a reply sentence by sentence straight to the speaker (`SystemReading`),
+  so the first sound waits for one sentence, whatever the length. It holds the audio
+  session through `AudioSessionOwner` in the playback category: it sounds with the ring
+  switch on silent, and a call or dictation that starts ends it. A phone call or Siri pauses
+  it, and it goes on afterwards. Each reading has its own synthesizer.
+- Silence is never left without a word: after 1.5 s the reply's row says the voice is
+  getting ready, after 10 s the reading stops, says there was no sound, and the next tap
+  uses another voice (`ListenController`). The same watch runs between sentences. A volume
+  at zero is said too. Every reading leaves its sentence count, length, time to the first
+  sound and end in the log, never its words.
+- `ListenText` says a web address as its site, a path as its file name and a table row as
+  its cells.
 
 ## Living Orb (OC-489)
 

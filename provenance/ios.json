@@ -520,6 +520,7 @@
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-03-talk.swift",
         "ios/OpenCode/Voice/Listen/ListenController.swift",
         "ios/OpenCode/Voice/Listen/ListenSpeech.swift",
+        "ios/OpenCode/Voice/Listen/ListenText.swift",
         "ios/OpenCode/Voice/Listen/ListenVoice.swift",
         "ios/OpenCodeTests/TalkTests.swift",
         "ios/OpenCodeTests/VoicePageTests.swift"

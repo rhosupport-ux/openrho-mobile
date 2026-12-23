@@ -67,7 +67,7 @@ References: `docs/OPENRHO-NATIVE-VOICE-OMNI-ENGINEERING.md` (voice contract), ro
 
 | Item | Verdict | Evidence |
 | --- | --- | --- |
-| Listen on every assistant response | CHANGE (new) | `ListenClient` (replaceable speech client: native `AVSpeechSynthesizer` PCM engine now; RHOBEAR TTS route NEEDS BACKEND), disk cache keyed by message id + content revision + voice + speech settings (`ListenCache`), `ListenFeature` reducer (loading/playing/paused/failed), affordance on `ReplyActions` for every reply row incl. history. Listen never invokes the coding agent. |
+| Listen on every assistant response | CHANGE (new) | `ListenClient` (replaceable speech client: native `AVSpeechSynthesizer` now, spoken sentence by sentence; RHOBEAR TTS route NEEDS BACKEND), `ListenController` (loading/playing/paused/failed), affordance on `ReplyActions` for every reply row incl. history. Listen never invokes the coding agent. |
 | Dictation | KEEP | See §1. Explicit start/stop, visible state, no background streaming, replaceable recognizer; lifecycle tests added. |
 
 ## 6. Provenance and tests
@@ -78,7 +78,7 @@ References: `docs/OPENRHO-NATIVE-VOICE-OMNI-ENGINEERING.md` (voice contract), ro
 - Excluded assets (icon, wordmarks, Wisp CAFs, Wisp orb artwork) are listed in `provenance/ios.json`
   with reasons.
 - New tests: `OpenCodeTests` — RhoVoice catalog/client/routing/event-mapping, entitlement boundary,
-  Listen cache/replay/states, dictation lifecycle pins.
+  Listen states and spoken text, dictation lifecycle pins.
 - Verification here: **Windows PC, no Xcode/Swift toolchain** (`swift` absent; `xcodebuild` n/a) —
   static/unit checks that need a Mac could not run. This PR is `CODE-READY, LIVE CHECK PENDING`:
   exact blocker recorded in the PR body.
