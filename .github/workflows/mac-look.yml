@@ -1,0 +1,58 @@
+# Temporary: does the iPad app that is in the App Store (build 121) open on a Mac with Apple's chip? Never merged. No secrets.
+name: Mac look (temporary)
+on:
+  push:
+    branches: [chore/mac-look]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: macos-26
+    timeout-minutes: 150
+    env:
+      APP_STORE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build the real iPad program, unsigned
+        run: |
+          sw_vers; uname -m; sysctl -n machdep.cpu.brand_string
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          ios/scripts/ensure-project.sh
+          xcodebuild build -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Release -destination "generic/platform=iOS" \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO > build.log 2>&1 || { grep -E 'error:' build.log | sort -u | head -40; tail -30 build.log; exit 1; }
+          find dd/Build/Products -maxdepth 2 -name "*.app"
+      # A Mac runs a program marked "iOS" only from a signed store or developer install, which these machines can't have (no
+      # device id). The same program marked "Mac Catalyst" starts like any Mac program, on the same iPad frameworks.
+      - name: Mark it for the Mac and start it
+        run: |
+          set -x
+          app=$(find dd/Build/Products -maxdepth 2 -name "*.app" | grep -v Runner | head -1); cp -R "$app" "$RUNNER_TEMP/OpenRho.app"; app="$RUNNER_TEMP/OpenRho.app"
+          rm -rf "$app/PlugIns" "$app/Extensions" "$app/Watch"
+          plutil -p "$app/Info.plist" | grep -E "Identifier|MinimumOS|Family|Version" || true
+          set +x
+          find "$app" -type f | while read -r f; do
+            if file -b "$f" | grep -q "Mach-O"; then
+              xcrun vtool -arch arm64 -set-build-version maccatalyst 26.0 26.0 -replace -output "$f.new" "$f" && mv "$f.new" "$f" && chmod +x "$f"
+              codesign -f -s - "$f" 2>&1 | tail -1; echo "marked ${f#$app/}"
+            fi
+          done
+          codesign -f -s - "$app" 2>&1 | tail -1
+          set -x
+          mkdir -p shots; exe="$app/$(plutil -extract CFBundleExecutable raw "$app/Info.plist")"
+          "$exe" > run.log 2>&1 & pid=$!
+          for s in 10 30 75; do sleep $([ $s = 10 ] && echo 10 || { [ $s = 30 ] && echo 20 || echo 45; }); screencapture -x "shots/after-$s.png" || true; kill -0 $pid && echo "alive after $s s" || echo "GONE after $s s"; done
+          osascript -e 'tell application "System Events" to get {name, position, size} of every window of (first process whose unix id is '$pid')' || true
+          tail -60 run.log; ls ~/Library/Logs/DiagnosticReports | head; cp ~/Library/Logs/DiagnosticReports/*.ips shots/ 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mac-look
+          path: |
+            shots
+            run.log
+            build.log
+          retention-days: 7
