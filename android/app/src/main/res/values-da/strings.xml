@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Log ud</string>
     <string name="app_account_delete">Slet konto</string>
     <string name="app_account_deleting">Sletter din konto…</string>
+    <string name="app_account_signing_out">Logger ud…</string>
+    <string name="app_account_still_signed_in">Du er stadig logget ind: RHOBEAR har ikke bekræftet, at du er logget ud. Tjek din forbindelse, og prøv igen.</string>
     <string name="app_account_delete_title">Vil du slette din RHOBEAR-konto?</string>
     <string name="app_account_delete_message">Dette sletter hele din RHOBEAR-konto, ikke kun denne app: dine gemte data, dine API-nøgler og enhver server, du lejer af os, med alt på den. Ubrugt kredit går tabt. Det kan ikke fortrydes.</string>
     <string name="app_account_delete_details">Hvad der slettes, hvad vi skal beholde, og hvordan du får en kopi først: %1$s</string>

@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Изход</string>
     <string name="app_account_delete">Изтриване на акаунта</string>
     <string name="app_account_deleting">Акаунтът ви се изтрива…</string>
+    <string name="app_account_signing_out">Излизане…</string>
+    <string name="app_account_still_signed_in">Все още сте в акаунта си: RHOBEAR не потвърди излизането. Проверете връзката си и опитайте отново.</string>
     <string name="app_account_delete_title">Да се изтрие ли акаунтът ви в RHOBEAR?</string>
     <string name="app_account_delete_message">Това изтрива целия ви акаунт в RHOBEAR, не само това приложение: запазените ви данни, API ключовете ви и всеки сървър, който наемате от нас, с всичко на него. Неизползваният кредит се губи. Това не може да се отмени.</string>
     <string name="app_account_delete_details">Какво се изтрива, какво трябва да запазим и как първо да получите копие: %1$s</string>

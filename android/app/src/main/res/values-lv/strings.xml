@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Izrakstīties</string>
     <string name="app_account_delete">Dzēst kontu</string>
     <string name="app_account_deleting">Notiek tava konta dzēšana…</string>
+    <string name="app_account_signing_out">Notiek izrakstīšanās…</string>
+    <string name="app_account_still_signed_in">Tu joprojām esi pierakstījies: RHOBEAR nav apstiprinājis izrakstīšanos. Pārbaudi savienojumu un mēģini vēlreiz.</string>
     <string name="app_account_delete_title">Vai dzēst tavu RHOBEAR kontu?</string>
     <string name="app_account_delete_message">Tiks dzēsts viss tavs RHOBEAR konts, ne tikai šī lietotne: saglabātie dati, API atslēgas un ikviens no mums nomātais serveris ar visu, kas tajā ir. Neizmantotais kredīts tiks zaudēts. To nevar atsaukt.</string>
     <string name="app_account_delete_details">Kas tiek dzēsts, kas mums jāpatur un kā vispirms iegūt kopiju: %1$s</string>

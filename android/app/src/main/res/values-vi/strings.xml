@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Đăng xuất</string>
     <string name="app_account_delete">Xóa tài khoản</string>
     <string name="app_account_deleting">Đang xóa tài khoản của bạn…</string>
+    <string name="app_account_signing_out">Đang đăng xuất…</string>
+    <string name="app_account_still_signed_in">Bạn vẫn đang đăng nhập: RHOBEAR chưa xác nhận việc đăng xuất. Kiểm tra kết nối và thử lại.</string>
     <string name="app_account_delete_title">Xóa tài khoản RHOBEAR của bạn?</string>
     <string name="app_account_delete_message">Thao tác này xóa toàn bộ tài khoản RHOBEAR của bạn, không chỉ ứng dụng này: dữ liệu đã lưu, khóa API và mọi máy chủ bạn thuê của chúng tôi, cùng tất cả những gì trên đó. Tín dụng chưa dùng sẽ mất. Không thể hoàn tác.</string>
     <string name="app_account_delete_details">Những gì bị xóa, những gì chúng tôi phải giữ lại và cách lấy bản sao trước: %1$s</string>

@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Odjava</string>
     <string name="app_account_delete">Izbriši račun</string>
     <string name="app_account_deleting">Brisanje vašega računa…</string>
+    <string name="app_account_signing_out">Odjavljanje…</string>
+    <string name="app_account_still_signed_in">Še vedno ste prijavljeni: RHOBEAR odjave ni potrdil. Preverite povezavo in poskusite znova.</string>
     <string name="app_account_delete_title">Želite izbrisati svoj račun RHOBEAR?</string>
     <string name="app_account_delete_message">S tem izbrišete celoten račun RHOBEAR, ne le te aplikacije: shranjene podatke, ključe API in vsak strežnik, ki ga najemate pri nas, z vsem, kar je na njem. Neporabljeno dobroimetje propade. Tega ni mogoče razveljaviti.</string>
     <string name="app_account_delete_details">Kaj se izbriše, kaj moramo obdržati in kako prej dobiti kopijo: %1$s</string>

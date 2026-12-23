@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Kijelentkezés</string>
     <string name="app_account_delete">Fiók törlése</string>
     <string name="app_account_deleting">Fiókja törlése folyamatban…</string>
+    <string name="app_account_signing_out">Kijelentkezés…</string>
+    <string name="app_account_still_signed_in">Továbbra is be van jelentkezve: a RHOBEAR nem erősítette meg a kijelentkezést. Ellenőrizze a kapcsolatot, és próbálja újra.</string>
     <string name="app_account_delete_title">Törli a RHOBEAR-fiókját?</string>
     <string name="app_account_delete_message">Ez a teljes RHOBEAR-fiókját törli, nem csak ezt az alkalmazást: a mentett adatait, az API-kulcsait és minden tőlünk bérelt kiszolgálót, mindennel, ami rajta van. A fel nem használt egyenleg elvész. Ez nem vonható vissza.</string>
     <string name="app_account_delete_details">Mit törlünk, mit kell megőriznünk, és hogyan kérhet előtte másolatot: %1$s</string>
