@@ -103,8 +103,15 @@ tap("Look through my Downloads", exact=False); time.sleep(2); say("s10-typed"); 
 maybe("Send", exact=False); time.sleep(6); shot("s11-working"); time.sleep(25); say("s12-answer"); time.sleep(20); say("s13-answer")
 keep(g, "2-first-job")
 h = film("3-reads-itself", 90)
-maybe("More", 6); say("s14-menu"); maybe("Read Answers Aloud", 5); say("s15-chosen")
+maybe("More", 6); say("s14-menu"); sh("input", "tap", "951", "1027"); time.sleep(2); say("s15-chosen"); maybe("More", 6); shot("s15-menu-on"); back()
 tap("Message", last=True); type_text("In one short sentence: what is a planter?"); sh("input", "keyevent", "4"); time.sleep(1); maybe("Send", exact=False)
 for i in range(14): time.sleep(3); shot(f"s16-reads-{i}") if i % 3 == 1 else None
 say("s17-reads")
 keep(h, "3-reads-itself")
+sh("settings", "put", "system", "font_scale", "2.0"); sh("pm", "clear", "ai.rhobear.openrho.debug"); time.sleep(2)
+start(); shot("big-01-open"); tap("Show me"); shot("big-02-job"); tap("Next", last=True); time.sleep(2); shot("big-03-picture")
+for name in ("big-04-models", "big-05-stay", "big-06-hands"):
+    maybe("Next", 6); time.sleep(1); shot(name)
+maybe("Next", 6); time.sleep(3); shot("big-07-home"); maybe("Next", 6); shot("big-08-ways")
+if not maybe("Connect my computer", 6): swipe(600, 1700, 600, 500); maybe("Connect my computer", 6)
+shot("big-09-connect"); swipe(600, 1700, 600, 500); shot("big-10-connect-down"); code(); maybe("Scan the code on my computer", 6); maybe("While using the app", 8); time.sleep(6); shot("big-11-connected"); time.sleep(8); shot("big-12-first")
