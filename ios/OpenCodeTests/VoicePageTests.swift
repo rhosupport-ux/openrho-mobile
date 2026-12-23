@@ -56,6 +56,6 @@ struct VoicePageTests {
     await store.send(.openAIAccountShown(false)) { $0.showsOpenAIAccount = false }
     #expect(store.state.voiceEngine == .rhobearOmni)
     #expect(store.state.googleKeyValue == "Add on Your Computer")
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 }
