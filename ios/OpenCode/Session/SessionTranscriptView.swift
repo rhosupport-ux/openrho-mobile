@@ -447,6 +447,7 @@ struct SessionTranscriptView: View {
       showsEmptyState: store.showsEmptyState,
       isRunning: showsWorking,
       hasPendingRequests: store.hasPendingRequests,
+      callOwnsAudio: store.callOwnsAudio,
       working: working,
       opensThoughts: store.thinkingView == .open,
       actionableRunErrorID: actionableErrorID,
@@ -551,6 +552,7 @@ struct SessionTranscriptView: View {
     let key = store.workingOrbKey
     // The growing reply's last row: its length says whether words still come.
     let growing = visibleItems.last.flatMap { store.liveText[$0.id]?.utf8.count } ?? 0
+    if !store.isRunning { scrollEdgeBridge.workingRunEnded() }
     let running = store.isRunning ? WorkingActivity(
       phase: store.isInterrupting ? .stopping : .running,
       startedAt: run.startID.map { scrollEdgeBridge.workingRunTime(token($0), now: now) },

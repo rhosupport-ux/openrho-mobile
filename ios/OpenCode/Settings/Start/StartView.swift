@@ -62,7 +62,15 @@ struct StartView<SignIn: View, Computers: View>: View {
         StartTitle("Connect your computer")
         StartLead("OpenRho works on your computer. Connect it, and you can talk to it from anywhere.")
         if isSignedIn {
-          StartNote("Signed in on the computer too? Then it shows up here by itself.")
+          Text("Signed in on the computer too? Then it shows up here by itself.")
+            .font(.subheadline)
+            .foregroundStyle(ThemePalette.text)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity)
+            .startCard()
           computers
         }
       } footer: {
@@ -187,7 +195,7 @@ private struct StartScenes: View {
       StartPlain("Skip") { store.send(.go(.choose)) }
         .frame(maxWidth: .infinity, alignment: .trailing)
     } content: {
-      StartTitle(words.title)
+      StartTitle(words.title, size: 27)
       if let lead = words.lead { StartLead(lead) }
       Spacer(minLength: 0)
       if let catalog {
@@ -237,9 +245,9 @@ struct StartJobs: View {
     StartPairs(items: catalog.jobs) { job in
       StartCard(isChosen: store.answers.job == job.id, action: { store.send(.jobPicked(job.id)) }) {
         VStack(spacing: 6) {
-          StartPicture(file: job.icon).frame(width: 48, height: 48)
+          StartPicture(file: job.icon).frame(width: 60, height: 60)
           Text(job.name)
-            .font(.subheadline.weight(.semibold))
+            .font(.callout.weight(.semibold))
             .foregroundStyle(ThemePalette.text)
             .multilineTextAlignment(.center)
         }
@@ -459,7 +467,7 @@ struct StartHands: View {
     Hand(icon: "envelope", name: "Gmail", does: "Reads your mail", isOurs: false),
     Hand(icon: "calendar", name: "Calendar", does: "Knows your day", isOurs: false),
     Hand(icon: "folder", name: "Drive", does: "Opens your files", isOurs: false),
-    Hand(icon: "apple.terminal", name: "GitHub", does: "Works on your code", isOurs: false),
+    Hand(icon: "mcp-github", name: "GitHub", does: "Works on your code", isOurs: false),
   ]
 
   let store: StoreOf<StartFeature>
@@ -477,6 +485,14 @@ struct StartHands: View {
     )
   }
 
+  @ViewBuilder private func glyph(_ icon: String) -> some View {
+    if icon.hasPrefix("mcp-") {
+      Image(icon).renderingMode(.template).resizable().scaledToFit().frame(width: 18, height: 18)
+    } else {
+      Image(systemName: icon)
+    }
+  }
+
   private func card(_ hand: Hand) -> some View {
     let isPicked = store.answers.hands.contains(hand.name)
     return StartCard(isChosen: isPicked, padding: 10, action: { store.send(.handTapped(hand.name)) }) {
@@ -484,7 +500,7 @@ struct StartHands: View {
         if hand.isOurs {
           StartPicture(file: catalog.icons[hand.icon]).frame(width: 32, height: 32)
         } else {
-          Image(systemName: hand.icon)
+          glyph(hand.icon)
             .foregroundStyle(ThemePalette.text)
             .frame(width: 32, height: 32)
             .background(ThemePalette.tertiaryText.opacity(0.18), in: .rect(cornerRadius: 8, style: .continuous))

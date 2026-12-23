@@ -55,7 +55,7 @@ struct ResonanceConnectedPage: View {
     let message = ResonanceMessage(
       title: "Your computer is connected.",
       subtitle: screen.picked.isEmpty ? nil : AttributedString("Picked for it: \(screen.picked.formatted(.list(type: .and)))."),
-      host: screen.computerName ?? screen.host,
+      computer: screen.computerName,
       palette: palette
     )
     .allowsHitTesting(false)

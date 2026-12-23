@@ -292,9 +292,9 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   `.paired`; removing every computer doesn't reset it) opens a ready session (t485): `HomeFeature.Action.firstComputerPaired` makes a new draft in
   `firstSessionProject`, the computer's home folder (where Downloads is), else the most recently
   used project, with `SessionFeature.State.firstSessionStarters(hands:)` as starter prompts: one
-  safe first job, then what was ticked under “Give it hands”. They stand above the draft's recent
-  projects under “What shall we do first?” (`StarterPromptList`) until the person composes; a tap
-  types one in, unsent (`starterPromptTapped`). Once the composer has anything to send, the reducer
+  safe first job, then what was ticked under “Give it hands”. They stand as cards under
+  “What shall we do first?” (`StarterPromptList`), in the middle of the page and in the place of the
+  draft's recent projects, until the person composes; a tap types one in, unsent (`starterPromptTapped`). Once the composer has anything to send, the reducer
   clears them for good. While that computer has no model yet (`lacksModels`), `OneThingLeft` stands
   there instead and leaves by itself once it has one. Every pairing that lands plays the
   handshake: `.success` (the scan itself only taps) and a VoiceOver announcement
