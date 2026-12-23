@@ -23,7 +23,7 @@ jobs:
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
           ios/scripts/ensure-project.sh
           xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Debug \
-            -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build.log 2>&1 \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build.log 2>&1 \
             || { grep -E 'error:' build.log | sort -u | head -40; tail -40 build.log; exit 1; }
       - name: Test
         run: |
@@ -32,10 +32,16 @@ jobs:
           ds = [(r, d) for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l if re.match(r"iPhone 1[678] Pro$", d["name"])]
           ds.sort(key=lambda x: [int(n) for n in re.findall(r"\d+", x[0])]); print(ds[-1][1]["udid"])')
           xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
-          set -o pipefail
-          xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd -parallel-testing-enabled NO \
-            -only-testing:OpenCodeTests/MainThreadStackBudgetTests -only-testing:OpenCodeTests/SessionFeatureStackBudgetTests > tests.log 2>&1 && code=0 || code=$?
-          grep -aE "StackBudget|recorded an issue|Test run with|error:|crash" tests.log | cut -c1-500 | sort -u | head -60; exit $code
+          for code in fixed live; do
+            if [ $code = live ]; then
+              git apply -R tools-crash/fix.patch
+              xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Debug -destination "generic/platform=iOS Simulator" \
+                -derivedDataPath dd ARCHS=$(uname -m) EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > build-live.log 2>&1 || { grep -E 'error:' build-live.log | sort -u | head; exit 1; }
+            fi
+            xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "id=$sim" -derivedDataPath dd -parallel-testing-enabled NO \
+              -only-testing:OpenCodeTests/MainThreadStackBudgetTests -only-testing:OpenCodeTests/SessionFeatureStackBudgetTests -only-testing:OpenCodeTests/HomeFeatureTests -only-testing:OpenCodeTests/SendOutboxTests > tests-$code.log 2>&1 && echo "== $code: PASSED" || echo "== $code: FAILED"
+            grep -aE "StackBudget|recorded an issue|Test run with|error:|crash" tests-$code.log | cut -c1-500 | sort -u | head -60
+          done
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: big-taps, path: "*.log", retention-days: 7 }
