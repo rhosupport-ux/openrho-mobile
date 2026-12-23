@@ -1,5 +1,6 @@
 package ai.opencode.feature.voice
 
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeServer
 
@@ -102,6 +103,7 @@ sealed interface VoiceRoute {
         voice = voice,
         instructions = VoiceInstructions.build(context, route = this),
         tools = if (engine == VoiceEngine.gptLive) emptyList() else VoiceInstructions.tools,
+        turns = shared(VoiceSharedKeys.voiceTurns).value,
         isAtEar = isAtEar,
         serverVoice = if (isServer) server else null,
         provider = provider,
