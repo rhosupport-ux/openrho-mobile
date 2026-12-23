@@ -2,8 +2,9 @@ import Foundation
 
 /// What a running turn is doing right now, for the Working line.
 nonisolated enum WorkingNow: Equatable, Sendable {
-  /// The latest tool still running. Its `id` starts a new clock for the same command run twice.
-  case using(String, id: String = "")
+  /// The latest tool still running. Its `id` starts a new clock for the same command run twice;
+  /// `looks` when it only reads or searches.
+  case using(String, id: String = "", looks: Bool = false)
   case thinking(LiveThought)
   case answering
   /// A step is under way and nothing of it has come.
@@ -13,10 +14,12 @@ nonisolated enum WorkingNow: Equatable, Sendable {
   /// (`State.watchdogSeconds`), so by now it has checked the connection.
   static let silence = 30
 
+  private static let looking: Set<String> = ["read", "list", "glob", "grep", "webfetch", "websearch"]
+
   /// Without the time: the line's identity, and what VoiceOver reads.
   var title: String {
     switch self {
-    case let .using(title, _): title
+    case let .using(title, _, _): title
     case .thinking: "Thinking"
     case .answering: "Writing the answer"
     case .waiting: "Waiting for the model"
@@ -55,7 +58,7 @@ nonisolated enum WorkingNow: Equatable, Sendable {
       switch item {
       case .userText, .userImages, .userFiles: break search
       case let .tool(id, call) where call.status == .running || call.status == .streaming:
-        return .using(title(of: call), id: id)
+        return .using(title(of: call), id: id, looks: looking.contains(call.name))
       case let .assistantMarkdown(_, _, inProgress) where inProgress == true && last == nil:
         last = .answering
       default: continue

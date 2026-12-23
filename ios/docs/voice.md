@@ -264,36 +264,25 @@ carried up above the card's top still grows smoothly instead of jumping.
   The sheet's foot runs 48 pt past the screen's bottom edge (`foot`), so no glass rim or
   shadow lines the screen's foot; its content lays out in the part on screen
   (`visible`). The sheet's backing stops at 0.55 so it stays glass, not an opaque
-  sheet. The resting orb's face is placed with a bloom the size of the glass, so its
-  dots run to the glass's edge and the glass clips them.
+  sheet. The resting orb's face is placed with a bloom the size of the glass, so it
+  fills the glass.
 
-**The orb is OpenRho's own (Rho).** The call's orb is a glass sphere on the midnight
-ground with a waveform ring both voices draw — the agent's arc over the top in the house
-violet, yours below in ice — and a signal layer for the call's phase: a winding arc while
-connecting, a sweep (a scan band reading, sparks on shells and edits) while thinking, a
-slow double beat while a request waits, dim when the call ends. It's the only style, and a
-saved `living-orb-style` or `living-orb-presets.json` from the retired styles is still
-removed once at launch (`removeRetiredOrbStyles`). The resting orb, the card's and
-sheet's bigger field and the full call all draw it.
+**The orb is our own (Rho).** The call's orb is `RhoOrbAtWork` (`Core/RhoOrb/`), the
+dotted ball with three small balls around it that the desktop, the web and the Working line
+show too. It is copied unchanged from rhobear-design `parts/orb-at-work` (tag
+orb-at-work-v1); change it there, never here. The resting orb, the card, the sheet and the
+full call all draw it. A saved `living-orb-style` or `living-orb-presets.json` from the
+retired styles is still removed once at launch (`removeRetiredOrbStyles`).
 
-- Sim: `RhoOrbSim` (`RhoOrbSim.swift`) is a plain Swift object the renderer steps at
-  display rate (`AnimationTimeScale` seconds): voice followers with fast rise and slow
-  settle, a 64-step trace per voice, per-phase weights and the body-tint easing. It hands
-  the GPU one `RhoOrbUniforms` per frame (every field a `float4`, mirrored in
-  `RhoOrb.metal`) plus the newest 64 trace steps.
-- GPU: `rhoOrbFragment` shades the sphere (tint, key light, fresnel rim), the ring and
-  the phase's signal in one pass, through `DotScopeMetalShared`. No compute pass, no
-  per-pixel CPU work and no per-frame actions.
-- States (`RhoOrbConfig.rhoPhase`): connecting → Connecting, an open call →
-  Listening, the agent speaking → Speaking (with you talking, Both Speaking unless
-  muted), working → Thinking, a pending request → Confirming, ended → Sleeping. The tool
-  the agent runs (`sessionDelegator.runningTools.last`) picks Thinking's accent: reading
-  and searching scan, editing and shells spark, the rest reason.
-- Size: `call.rhoOrb.size` (87 pt). Everything else defaults to the house look:
-  `call.rhoOrb.*` (disc size, rest scale, ring width, waveform reach, glow, brightness,
-  voice response), under Tuning only.
-- Reduce Motion holds a still pose per phase; the levels still read on the ring. The
-  glass looks the same in light and dark.
+- States (`RhoOrbConfig.rhoPhase`, then `work`): connecting → Thinking, an open call →
+  Listening, the agent speaking → Speaking, you speaking over it → Interrupted for 0.9 s and
+  then Listening, working → Thinking, Searching or Using a Tool by the tool the agent runs
+  (`sessionDelegator.runningTools.last`), a pending request → Waiting. Muted strikes it
+  through. It rests when the call ends, is hidden or the app is away.
+- It asks for the loudness of the voice that speaks once per picture (`VoiceAudioLevels`), so
+  no per-frame action or view update.
+- Size: `call.rhoOrb.size` (87 pt), under Tuning only.
+- Reduce Motion holds one still picture per state.
 
 **Lift and Spin Up (D-144).** The drawer's Call button is where the orb starts, a
 composer-control-sized circle on its glyph (`breakoutFrom`), however the call was started

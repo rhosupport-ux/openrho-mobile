@@ -31,6 +31,26 @@ struct WorkingNowTests {
     #expect(WorkingNow.title(of: writing) == "Writing notes.md", "its input is still arriving")
   }
 
+  @Test func ourOrbShowsWhatTheTurnDoes() {
+    func orb(_ what: WorkingNow?, _ phase: WorkingActivity.Phase = .running, needsInput: Bool = false) -> RhoOrbState {
+      WorkingActivity(
+        phase: phase, needsInput: needsInput, arrival: what.map { WorkingArrival(what: $0, at: start, sawStart: true) }
+      ).orb
+    }
+    func running(_ name: String) -> WorkingNow {
+      WorkingNow.of([.tool(id: "a", call: call(name, ["path": .string("a.md")]))], thought: nil)
+    }
+    #expect(orb(nil) == .thinking)
+    #expect(orb(.waiting) == .thinking)
+    #expect(orb(.thinking(LiveThought(since: start))) == .thinking)
+    #expect(orb(.answering) == .writing)
+    #expect(orb(running("read")) == .searching)
+    #expect(orb(running("edit")) == .tool)
+    #expect(orb(running("edit"), needsInput: true) == .waiting, "a question comes before the tool that asks it")
+    #expect(orb(running("edit"), .done, needsInput: true) == .done)
+    #expect(orb(nil, .failed) == .failed)
+  }
+
   @Test func theLastThingOfTheTurnIsWhatHappensNow() {
     let prompt = OpenCodeTranscriptItem.userText(id: "u", text: "hi")
     let answer = OpenCodeTranscriptItem.assistantMarkdown(id: "t", blocks: [], inProgress: true)

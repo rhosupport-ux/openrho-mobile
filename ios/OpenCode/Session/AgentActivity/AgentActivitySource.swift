@@ -147,6 +147,21 @@ nonisolated struct WorkingActivity: Equatable, Sendable {
     return nil
   }
 
+  /// What our orb does beside the line.
+  var orb: RhoOrbState {
+    switch phase {
+    case .done: return .done
+    case .failed: return .failed
+    case .running where needsInput: return .waiting
+    case .running, .stopping: break
+    }
+    return switch arrival?.what {
+    case let .using(_, _, looks): looks ? .searching : .tool
+    case .answering: .writing
+    case .thinking, .waiting, nil: .thinking
+    }
+  }
+
   func activity(at now: TimeInterval) -> AgentActivity {
     switch phase {
     case .done: return .done
