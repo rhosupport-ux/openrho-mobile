@@ -57,6 +57,7 @@ let webRTC = PackageRef("WebRTC", url: "https://github.com/stasel/WebRTC", .exac
 let swiftMath = PackageRef("SwiftMath", url: "https://github.com/mgriebling/SwiftMath", .exact("1.7.3"))
 let runeKit = PackageRef("RuneKit", path: "Vendor/RuneKit")
 let scrawlKit = PackageRef("ScrawlKit", path: "Vendor/ScrawlKit")
+let phoneModels = PackageRef("PhoneModels", path: "Vendor/PhoneModels")
 let hotReloadKit = PackageRef(
     "HotReloadKit",
     path: Env.string("HOT_RELOAD_KIT_PATH", default: "../hot-reload-kit")
@@ -182,6 +183,7 @@ var openCode = AppTarget(
         swiftMath.product(),
         runeKit.product("RuneMermaidKit"),
         runeKit.product("RuneSVGKit"),
+        phoneModels.product("PhoneModels"),
     ] + (appStore ? [] : [scrawlKit.product()]),
     embed: [openCodeShare, openCodeWidgets, openCodeNotifications],
     entitlements: .file(
