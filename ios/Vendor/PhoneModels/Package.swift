@@ -8,16 +8,20 @@ let package = Package(
   platforms: [.iOS(.v18), .macOS(.v15)],
   products: [
     .library(name: "PhoneModels", targets: ["PhoneModels"]),
+    // MCP servers by address, for apps that want them.
+    .library(name: "PhoneConnectors", targets: ["PhoneConnectors"]),
     // Measuring only: the spike app and the Mac command use it, no app ships it.
     .library(name: "PhoneModelsBench", targets: ["PhoneModelsBench"]),
   ],
   dependencies: [
     .package(url: "https://github.com/huggingface/AnyLanguageModel", exact: "1.5.2", traits: ["Llama"]),
+    .package(url: "https://github.com/modelcontextprotocol/swift-sdk", exact: "1.0.0"),
   ],
   targets: [
     .target(name: "PhoneModels", dependencies: [.product(name: "AnyLanguageModel", package: "AnyLanguageModel")]),
+    .target(name: "PhoneConnectors", dependencies: ["PhoneModels", .product(name: "MCP", package: "swift-sdk")]),
     .target(name: "PhoneModelsBench", dependencies: ["PhoneModels"], resources: [.copy("Fixtures/asks.json")]),
-    .executableTarget(name: "phone-bench", dependencies: ["PhoneModelsBench"]),
-    .testTarget(name: "PhoneModelsTests", dependencies: ["PhoneModels"]),
+    .executableTarget(name: "phone-bench", dependencies: ["PhoneModelsBench", "PhoneConnectors"]),
+    .testTarget(name: "PhoneModelsTests", dependencies: ["PhoneModels", "PhoneConnectors"]),
   ]
 )
