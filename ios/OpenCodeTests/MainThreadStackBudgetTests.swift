@@ -93,29 +93,7 @@ struct MainThreadStackBudgetTests {
       $0.date = .constant(awayStart)
       $0.continuousClock = TestClock()
       $0.serverLink.streamSilence = { _ in nil }
-      $0.openCodeClient.events = { _ in AsyncThrowingStream { $0.finish() } }
-      $0.openCodeClient.homeSnapshot = { _ throws(OpenCodeClientError) in
-        throw OpenCodeClientError(message: "offline")
-      }
-      $0.dictation.prepare = {}
-      $0.dictation.releaseHold = { _ in }
-      $0.openCodeClient.getSession = { _, _ in openSession }
-      $0.openCodeClient.homeAttention = { _, _, _ in [] }
-      $0.openCodeClient.transcript = { _, _, _ in [] }
-      $0.openCodeClient.viewSession = { _, _, _ in }
-      $0.openCodeClient.familyPendingRequests = { _, _, _ in .init(permissions: [], forms: []) }
-      $0.openCodeClient.pendingInputs = { _, _ in [] }
-      $0.openCodeClient.runningShells = { _, _ in [] }
-      $0.openCodeClient.modelCatalog = { _, _ in .init(models: [], defaultModel: nil) }
-      $0.openCodeClient.sessionFamily = { _, root in .init(sessions: [root], activeSessionIDs: []) }
-      $0.openCodeClient.mentionSessions = { _, _, _ in [] }
-      $0.openCodeClient.skills = { _, _ in [] }
-      $0.openCodeClient.agents = { _, _ in [] }
-      $0.openCodeClient.findFiles = { _, _, _, _ in [] }
-      $0.openCodeClient.commands = { _, _ in [] }
-      $0.openCodeClient.createSession = { _, _, _ in openSession }
-      $0.openCodeClient.sendPrompt = { _, _, _, _, _, _, _ in }
-      $0.openCodeClient.waitForIdle = OpenCodeClient.neverIdle
+      Self.stubServer(&$0, session: openSession)
     }
 
     let homeStore: StoreOf<HomeFeature> = try #require(store.scope(\.home, action: \.home))
@@ -188,6 +166,117 @@ struct MainThreadStackBudgetTests {
     print(
       "[StackBudget] send=\(sendBytes)B caretClosed=\(caretClosedBytes)B caretOpen=\(caretOpenBytes)B returnedToApp=\(returnedBytes)B budget=\(Self.debugStoreSendBudget)B"
     )
+  }
+
+  /// Send is not the only tap that carries a large action down the same reducers: every other tap
+  /// that starts something is held to the same budget, in an open session.
+  @Test func otherBigTapsFitDeviceStackBudget() throws {
+    let now = Date(timeIntervalSince1970: 50_000)
+    let memory = InMemoryStorage()
+    let server = OpenCodeServer(url: "https://stack-budget-taps.example", username: "opencode", password: "")
+    let project = OpenCodeProject(id: "proj_1", name: "Project", directory: "/project")
+    let session = OpenCodeSession(id: "ses_open", title: "Open Session", projectID: project.id, directory: project.directory, updatedAt: now)
+    let permissions = ["per_1", "per_2"].map {
+      OpenCodePermissionRequest(id: $0, sessionID: session.id, action: "shell", resources: ["git status"], save: nil)
+    }
+    let form = OpenCodeFormRequest(
+      id: "frm_1", sessionID: session.id, title: "Which one?",
+      fields: [OpenCodeFormField(key: "q0", type: .string, title: "Which one?", options: [.init(value: "a", label: "A"), .init(value: "b", label: "B")])],
+      metadata: ["kind": .string("question")]
+    )
+    let failed = SessionFeature.PendingPrompt(messageID: "msg_failed", text: "Hey", attachments: [], requestEpoch: 1)
+
+    let appState = withDependencies {
+      $0.defaultInMemoryStorage = memory
+      $0.defaultFileStorage = .inMemory
+    } operation: {
+      var home = HomeFeature.State(
+        server: server,
+        snapshot: .init(projects: [project], sessions: [session], activeSessionIDs: [])
+      )
+      var detail = SessionFeature.State(server: server, session: session, cachedItems: [])
+      detail.failedSends = [SessionFeature.FailedSend(pending: failed, reason: "Bad request")]
+      detail.permissionRequests = permissions
+      detail.formRequests = [form]
+      detail.$voiceModeEnabled.withLock { $0 = true }
+      detail.$openAIAPIKey.withLock { $0 = "sk-test" }
+      home.sessionDetail = detail
+      var initial = AppFeature.State()
+      initial.$savedServer.withLock { $0 = server }
+      initial.$savedServers.withLock { $0 = [server] }
+      initial.home = home
+      return initial
+    }
+    defer {
+      appState.home?.sessionDetail?.$voiceModeEnabled.withLock { $0 = false }
+      appState.home?.sessionDetail?.$openAIAPIKey.withLock { $0 = nil }
+    }
+
+    let store = Store(initialState: appState) {
+      WindowAppFeature()
+    } withDependencies: {
+      $0.defaultInMemoryStorage = memory
+      $0.defaultFileStorage = .inMemory
+      $0.appAwayDate = DateGenerator { now }
+      $0.date = .constant(now)
+      $0.continuousClock = TestClock()
+      $0.serverLink.streamSilence = { _ in nil }
+      Self.stubServer(&$0, session: session)
+    }
+    let homeStore: StoreOf<HomeFeature> = try #require(store.scope(\.home, action: \.home))
+    let sessionStore: StoreOf<SessionFeature> = try #require(
+      homeStore.scope(\.sessionDetail, action: \.sessionDetail.presented)
+    )
+
+    func fits(_ name: String, _ tap: () -> Void) {
+      let bytes = StackHighWater.measure { withAnimation { tap() } }
+      print("[StackBudget] \(name)=\(bytes)B budget=\(Self.debugStoreSendBudget)B")
+      #expect(bytes < Self.debugStoreSendBudget, "\(name) used \(bytes / 1024) KB of stack (budget \(Self.debugStoreSendBudget / 1024) KB)")
+    }
+
+    fits("tryAgain") { _ = sessionStore.send(.failedSendRetryTapped(failed.messageID)) }
+    #expect(sessionStore.failedSends.isEmpty)
+    fits("allowOnce") { _ = sessionStore.send(.permissionReplyTapped(permissions[0].id, .once)) }
+    fits("deny") { _ = sessionStore.send(.permissionReplyTapped(permissions[1].id, .reject)) }
+    #expect(sessionStore.respondingRequestIDs.isSuperset(of: permissions.map(\.id)))
+    fits("answerPicked") { _ = sessionStore.send(.formValueChanged(formID: form.id, key: "q0", value: .string("a"))) }
+    fits("answerSent") { _ = sessionStore.send(.formSubmitTapped(form.id)) }
+    #expect(sessionStore.respondingRequestIDs.contains(form.id))
+    fits("stop") { _ = sessionStore.send(.interruptTapped) }
+    fits("startCall") { _ = sessionStore.send(.voiceTapped) }
+    #expect(sessionStore.voice != nil)
+    fits("newSession") { _ = homeStore.send(.newSessionTapped) }
+    #expect(store.home?.sessionDetail?.isDraft == true)
+  }
+
+  /// A server that answers at once with nothing new, so only the tap itself is measured.
+  private static func stubServer(_ values: inout DependencyValues, session openSession: OpenCodeSession) {
+    values.openCodeClient.events = { _ in AsyncThrowingStream { $0.finish() } }
+    values.openCodeClient.homeSnapshot = { _ throws(OpenCodeClientError) in
+      throw OpenCodeClientError(message: "offline")
+    }
+    values.dictation.prepare = {}
+    values.dictation.releaseHold = { _ in }
+    values.openCodeClient.getSession = { _, _ in openSession }
+    values.openCodeClient.homeAttention = { _, _, _ in [] }
+    values.openCodeClient.transcript = { _, _, _ in [] }
+    values.openCodeClient.viewSession = { _, _, _ in }
+    values.openCodeClient.familyPendingRequests = { _, _, _ in .init(permissions: [], forms: []) }
+    values.openCodeClient.pendingInputs = { _, _ in [] }
+    values.openCodeClient.runningShells = { _, _ in [] }
+    values.openCodeClient.modelCatalog = { _, _ in .init(models: [], defaultModel: nil) }
+    values.openCodeClient.sessionFamily = { _, root in .init(sessions: [root], activeSessionIDs: []) }
+    values.openCodeClient.mentionSessions = { _, _, _ in [] }
+    values.openCodeClient.skills = { _, _ in [] }
+    values.openCodeClient.agents = { _, _ in [] }
+    values.openCodeClient.findFiles = { _, _, _, _ in [] }
+    values.openCodeClient.commands = { _, _ in [] }
+    values.openCodeClient.createSession = { _, _, _ in openSession }
+    values.openCodeClient.sendPrompt = { _, _, _, _, _, _, _ in }
+    values.openCodeClient.waitForIdle = OpenCodeClient.neverIdle
+    values.openCodeClient.replyPermission = { _, _, _, _, _ in }
+    values.openCodeClient.replyForm = { _, _, _, _ in }
+    values.openCodeClient.interrupt = { _, _ in true }
   }
 
   @Test func autocompleteMotionControllerCoalescesDeferredFramePublishOffReducerStack() {
