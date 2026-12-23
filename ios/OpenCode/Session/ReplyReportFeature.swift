@@ -158,13 +158,14 @@ struct ReplyReportView: View {
       Section {
         Text(ReplyReport.target).font(.footnote).foregroundStyle(.secondary)
         if let model = store.model { LabeledContent("Model", value: ReplyReport.sentModel(model)) }
+        if let note = ReplyReport.sentNote(store.note) { LabeledContent("Your Line", value: note) }
         Text(ReplyReport.sentReply(store.reply))
           .font(.footnote)
           .accessibilityIdentifier("reply-report-preview")
       } header: {
         Text("What Is Sent")
       } footer: {
-        Text("This goes to RHOBEAR, with the reason and the line you add. If the reply holds a password or a key, don’t send it. By sending it you say the report is honest and accurate.")
+        Text("This goes to RHOBEAR, with the reason you pick. If the reply holds a password or a key, don’t send it. By sending it you say the report is honest and accurate.")
       }
     }
     .disabled(store.isSending)

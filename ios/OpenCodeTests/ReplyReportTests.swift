@@ -20,6 +20,16 @@ struct ReplyReportTests {
 
   private let accepted = #"{"reference":"RB-20261223-ABCDEFGH","acknowledged":false}"#
 
+  /// The sheet shows the line as it leaves the phone: trimmed, and without a file pasted into it.
+  @Test
+  func theLineShownIsTheLineSent() {
+    #expect(ReplyReport.sentNote("  \n ") == nil)
+    let note = " Look: data:image/png;base64,AAAA "
+    #expect(ReplyReport.sentNote(note) == "Look: [file left out]")
+    let sent = ReplyReport(reason: .hate, reply: "A rude reply.", model: nil, note: note).description
+    #expect(sent.contains("Added by the person: Look: [file left out]\n"))
+  }
+
   @Test
   func aReportNeedsNoAccountAndSaysOnlyWhatThePersonSaw() async throws {
     let requests = LockIsolated<[URLRequest]>([])

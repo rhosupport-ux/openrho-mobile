@@ -188,6 +188,62 @@ struct RhobearAccountTests {
     #expect(after.state.pending == nil)
   }
 
+  // Each way a sign-in fails leaves the buttons working, waits for nothing, and says why.
+
+  @Test
+  func aRefusedStartSaysSoAndCanBeTriedAgain() async {
+    let store = store(client([:]))
+    await store.send(.signInTapped(method: "google", email: nil)) { $0.isWorking = true }
+    await store.receive(\.signInStarted) {
+      $0.isWorking = false
+      $0.error = "Couldn’t reach RHOBEAR. Check your connection and try again."
+    }
+    #expect(store.state.pending == nil)
+  }
+
+  @Test
+  func aSignInPageThatDidNotOpenSaysSoAndCanBeTriedAgain() async {
+    let store = store(client(["POST /v1/auth/rhobear/start": start]), browser: { _ in .failed })
+    await store.send(.signInTapped(method: "google", email: nil)) { $0.isWorking = true }
+    await store.receive(\.signInStarted) { $0.$pending.withLock { $0 = .init(handoff: "h", secret: "s") } }
+    await store.receive(\.browserClosed) {
+      $0.$pending.withLock { $0 = nil }
+      $0.isWorking = false
+      $0.error = "Couldn’t open the sign-in page. Try again."
+    }
+  }
+
+  @Test
+  func thisPhonesOwnExpiredSignInSaysSoAndCanBeTriedAgain() async {
+    let back = URL(string: "openrho://auth/done?handoff=h&error=expired")!
+    let store = store(client(["POST /v1/auth/rhobear/start": start]), browser: { _ in .returned(back) })
+    await store.send(.signInTapped(method: "google", email: nil)) { $0.isWorking = true }
+    await store.receive(\.signInStarted) { $0.$pending.withLock { $0 = .init(handoff: "h", secret: "s") } }
+    await store.receive(\.browserClosed) {
+      $0.isPresented = true
+      $0.$pending.withLock { $0 = nil }
+      $0.isWorking = false
+      $0.error = "That sign-in took too long and expired. Try again."
+    }
+  }
+
+  @Test
+  func aRefusedFinishSaysSoAndCanBeTriedAgain() async {
+    let back = URL(string: "openrho://auth/done?handoff=h&code=c")!
+    let store = store(client([
+      "POST /v1/auth/rhobear/start": start, "POST /v1/auth/rhobear/finish": (410, #"{"error":"sign_in_expired"}"#),
+    ]), browser: { _ in .returned(back) })
+    await store.send(.signInTapped(method: "google", email: nil)) { $0.isWorking = true }
+    await store.receive(\.signInStarted) { $0.$pending.withLock { $0 = .init(handoff: "h", secret: "s") } }
+    await store.receive(\.browserClosed) { $0.isPresented = true }
+    await store.receive(\.signInFinished) {
+      $0.$pending.withLock { $0 = nil }
+      $0.isWorking = false
+      $0.error = "That sign-in took too long and expired. Try again."
+    }
+    #expect(store.state.account == nil)
+  }
+
   @Test
   func closingTheSignInPageIsNotAnError() async {
     let store = store(client(["POST /v1/auth/rhobear/start": start]))

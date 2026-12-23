@@ -354,7 +354,6 @@
     },
     {
       "id": "ios-rhobear-account",
-      "id": "ios-send-stack",
       "kind": "licensed-derivative-change",
       "upstream": "https://github.com/anomalyco/opencode-mobile",
       "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
@@ -443,7 +442,14 @@
         "ios/OpenCode/Voice/VoiceTranscript.swift",
         "ios/OpenCodeTests/VoiceHandoffParseTests.swift"
       ],
-      "original_files": [],
+      "original_files": []
+    },
+    {
+      "id": "ios-send-stack",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
       "summary": "Send no longer overflows an iPhone's 1 MB main-thread stack: the action is matched, not compared as a whole (reported upstream as #342), and the full-state actions are indirect (upstream 4406fe1, MIT).",
       "modified_upstream_files": [
         "ios/OpenCode/Drawer/HomeFeature+DrawerState.swift",
