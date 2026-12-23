@@ -15,6 +15,7 @@ actor VoiceCallHost {
     case live(LiveCallCoordinator)
     case realtime(VoiceCallCoordinator)
     case gemini(GeminiCallCoordinator)
+    case free(FreeCallCoordinator)
     #if DEBUG
     case testing(any VoiceCallTestingCoordinator)
     #endif
@@ -24,6 +25,7 @@ actor VoiceCallHost {
       case let .live(coordinator): coordinator
       case let .realtime(coordinator): coordinator
       case let .gemini(coordinator): coordinator
+      case .free: nil
       #if DEBUG
       case .testing: nil
       #endif
@@ -31,6 +33,7 @@ actor VoiceCallHost {
     }
 
     var object: AnyObject {
+      if case let .free(coordinator) = self { return coordinator }
       #if DEBUG
       if case let .testing(coordinator) = self { return coordinator }
       #endif
@@ -39,6 +42,7 @@ actor VoiceCallHost {
 
     func isFinished() async -> Bool {
       if let coordinator { return await coordinator.isFinished }
+      if case let .free(coordinator) = self { return await coordinator.isFinished }
       #if DEBUG
       if case let .testing(coordinator) = self { return await coordinator.checkIsFinished() }
       #endif
@@ -50,6 +54,7 @@ actor VoiceCallHost {
         await coordinator.setAtEar(atEar)
         return
       }
+      if case let .free(coordinator) = self { return await coordinator.setAtEar(atEar) }
       #if DEBUG
       if case let .testing(coordinator) = self { await coordinator.setAtEar(atEar) }
       #endif
@@ -60,6 +65,7 @@ actor VoiceCallHost {
         await coordinator.end()
         return
       }
+      if case let .free(coordinator) = self { return await coordinator.end() }
       #if DEBUG
       if case let .testing(coordinator) = self { await coordinator.end() }
       #endif
@@ -139,6 +145,31 @@ actor VoiceCallHost {
     }
   }
 
+  /// The free call: no key, no server, no voice model.
+  func startFree(
+    atEar: Bool, audio: VoiceAudioClient, feed: FreeCallFeed, ears: FreeCallEars, mouth: FreeCallMouth,
+    voice: @escaping @Sendable () -> String
+  ) async throws -> AsyncThrowingStream<VoiceCallEvent, any Error> {
+    let attemptID = UUID()
+    startingAttemptID = attemptID
+    pendingAtEar = nil
+    await endCurrent()
+    guard startingAttemptID == attemptID else { throw CancellationError() }
+    var atEar = atEar
+    if let pendingAtEar, pendingAtEar.attemptID == attemptID { atEar = pendingAtEar.value }
+    pendingAtEar = nil
+    startingAttemptID = nil
+    let coordinator = FreeCallCoordinator(ears: ears, mouth: mouth, voice: voice)
+    return try await launch(.free(coordinator)) {
+      try await coordinator.start(atEar: atEar, audio: audio, content: feed.open())
+    }
+  }
+
+  /// Stops what the free call is saying; it listens again.
+  func hush() async {
+    if case let .free(coordinator) = current { await coordinator.hush() }
+  }
+
   private func launch(
     _ active: Active,
     _ start: () async throws -> AsyncThrowingStream<VoiceCallEvent, any Error>
@@ -154,6 +185,7 @@ actor VoiceCallHost {
   }
 
   func completeFunction(callID: String, output: String) async {
+    if case let .free(coordinator) = current { return await coordinator.completeFunction(callID: callID, output: output) }
     await current?.coordinator?.completeFunction(callID: callID, output: output)
   }
 
@@ -175,6 +207,8 @@ actor VoiceCallHost {
       await coordinator.announce(text, sessionID: sessionID, promptIDs: promptIDs)
     case let .gemini(coordinator):
       await coordinator.announce(text)
+    case let .free(coordinator):
+      await coordinator.announce(text)
     default:
       break
     }
@@ -187,6 +221,7 @@ actor VoiceCallHost {
   }
 
   func closeDelegation(callID: String, reason: VoiceDelegationCloseReason) async {
+    if case let .free(coordinator) = current { return await coordinator.closeDelegation(callID: callID) }
     await current?.coordinator?.closeDelegation(callID: callID, reason: reason)
   }
 
@@ -195,6 +230,7 @@ actor VoiceCallHost {
   }
 
   func setMuted(_ muted: Bool) async {
+    if case let .free(coordinator) = current { return await coordinator.setMuted(muted) }
     await current?.coordinator?.setMuted(muted)
   }
 

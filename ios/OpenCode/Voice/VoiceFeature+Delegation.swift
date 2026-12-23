@@ -13,6 +13,7 @@ extension VoiceFeature {
       return delegateToDelegator(&state, callID: callID, rawFraming: rawFraming)
     }
     let isClientDelegation = state.activeEngine == .gptLive
+    let isFree = state.activeRoute == .onDevice
     // One request creates a draft's session; a second one spoken while it is
     // being created would make another.
     if state.isOnDraft, state.pendingWork.contains(where: state.isHere) {
@@ -45,10 +46,11 @@ extension VoiceFeature {
     state.pendingWork.append(State.PendingWork(callID: callID, capture: capture, explainsHeader: explainsHeader, target: state.target, move: state.moves))
     let text = VoiceHandoff.format(
       instruction: resolvedInstruction,
-      transcriptDelta: capture.lines,
+      // On this device alone both sides are already in the session.
+      transcriptDelta: isFree ? [] : capture.lines,
       context: isClientDelegation ? state.appContextSummary : nil,
       framing: framing,
-      header: explainsHeader ? .full : .continued
+      header: !explainsHeader ? .continued : isFree ? .free : .full
     )
     var submission = state.target
     submission.model = state.pendingModel

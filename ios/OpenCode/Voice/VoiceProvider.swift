@@ -381,10 +381,9 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     if case let .unavailable(.missingPhoneKey(engine)) = route {
       return VoiceCallDiagnosis(sentence: missingKey(engine), fix: phoneFix, place: nil)
     }
-    // Rho Omni's setup lives in Settings › Voice: its failures point there,
-    // keeping the gateway's own sentence (sign-in, limits, transport).
-    if route == .unavailable(.rhoVoiceNotReady) {
-      return VoiceCallDiagnosis(sentence: VoiceRoute.Reason.rhoVoiceNotReady.message, fix: phoneFix, place: nil)
+    if route == .onDevice {
+      let fix: VoiceCallFix = message == FreeCallError.speechDenied.errorDescription ? .openSettings : .tryAgain
+      return VoiceCallDiagnosis(sentence: VoiceCallUserMessage.sanitizeDisplayMessage(message), fix: fix, place: nil)
     }
     if case .server(.rhobearOmni) = route {
       return VoiceCallDiagnosis(

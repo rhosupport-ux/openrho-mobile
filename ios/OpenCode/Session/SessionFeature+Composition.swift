@@ -205,6 +205,9 @@ extension SessionFeature {
     let targetPendingRequests = SessionWatchedValues.makeVoiceTargetPendingRequests(&state)
     if old.voiceTargetPendingRequests != targetPendingRequests {
       let needsInput = state.hasPendingRequests
+      if needsInput, state.voice?.targetNeedsInput == false, state.voice?.activeRoute == .onDevice {
+        effects.append(.send(.voice(.presented(.sessionNeedsInput))))
+      }
       state.voice?.targetNeedsInput = needsInput
     }
 

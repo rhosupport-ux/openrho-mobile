@@ -12,7 +12,7 @@ struct VoiceRouteTests {
   let session = OpenCodeSession(id: "route", title: "Routing", projectID: "p", directory: "/project", updatedAt: .distantPast)
 
   /// 384 combinations. Expected precedence is tabulated independently of the resolver:
-  /// Rho Omni is always its own route (unready without the gateway/account);
+  /// RHOBEAR Omni waits for its server and runs as GPT-Live;
   /// Grok always phone; active Gemini always server; a broker whose support is
   /// supported/undetermined owns remaining OpenAI; confirmed 404 falls back.
   @Test func completePrecedenceTable() {
@@ -25,9 +25,6 @@ struct VoiceRouteTests {
               for xai in [false, true] {
                 let expected: VoiceRoute
                 switch (engine, enabled, provider, support) {
-                case (.rhobearOmni, _, _, _):
-                  // No gateway configured in this table: never a fallback.
-                  expected = .unavailable(.rhoVoiceNotReady)
                 case (.grok, _, _, _):
                   expected = xai ? .phoneKey(.grok) : .unavailable(.missingPhoneKey(.grok))
                 case (_, true, .geminiLive, .unsupported):
@@ -35,9 +32,10 @@ struct VoiceRouteTests {
                 case (_, true, .geminiLive, _):
                   expected = .server(.geminiLive)
                 case (_, true, _, .unknown), (_, true, _, .checking), (_, true, _, .supported):
-                  expected = .server(.openAI(engine == .gptLive ? .gptLive : .realtime))
+                  expected = .server(.openAI(engine == .realtime ? .realtime : .gptLive))
                 default:
-                  expected = openAI ? .phoneKey(engine) : .unavailable(.missingPhoneKey(engine))
+                  let runs = engine == .rhobearOmni ? .gptLive : engine
+                  expected = openAI ? .phoneKey(runs) : .unavailable(.missingPhoneKey(runs))
                 }
                 let route = VoiceRoute.resolve(
                   selectedEngine: engine,
@@ -56,24 +54,11 @@ struct VoiceRouteTests {
     #expect(count == 384)
   }
 
-  /// A ready Rho Omni routes to the RHOBEAR gateway in every server/key
-  /// combination, and never silently becomes another engine or a phone key.
-  @Test func rhoOmniIsItsOwnRoute() {
-    for enabled in [false, true] {
-      for ready in [false, true] {
-        let route = VoiceRoute.resolve(
-          selectedEngine: .rhobearOmni,
-          serverVoiceEnabled: enabled, serverVoiceProvider: .openAI, serverVoiceSupport: .supported,
-          hasOpenAIKey: true, hasXAIKey: true,
-          rhoVoiceReady: ready
-        )
-        #expect(route == (ready ? .server(.rhobearOmni) : .unavailable(.rhoVoiceNotReady)))
-        #expect(route.engine == (ready ? .rhobearOmni : nil))
-        #expect(route.provider == .rhobear)
-        #expect(route.keySource == .server(providerName: "RHOBEAR"))
-      }
-    }
-    // A ready Rho session negotiates through the gateway, not the server.
+  /// Nobody can pick RHOBEAR Omni until its server answers; its session is ready for that day.
+  @Test func rhoOmniIsNotOfferedYet() {
+    #expect(!VoiceProvider.callable.contains(.rhobear))
+    #expect(VoiceEngine.rhobearOmni.offered == .gptLive)
+    // Its session negotiates on its own, not through the server.
     let route = VoiceRoute.server(.rhobearOmni)
     let config = route.sessionConfig(
       voice: .marin, context: VoiceInstructions.Context(
@@ -223,84 +208,6 @@ struct VoiceRouteTests {
       #expect(config.instructions.contains("Gemini Live (gemini-3.8-live) from Google"))
       #expect(!config.instructions.contains("voice layer is the Realtime model"))
     }
-  }
-
-  @Test func rhoStartUsesAttachedServerAndSessionNotSelectedBroker() async throws {
-    let restore = preserveSettings(); defer { restore() }
-    let broker = OpenCodeServer(url: "http://other.local:4096", username: "", password: "")
-    @Shared(.savedServers) var savedServers
-    let oldSaved = savedServers
-    defer { $savedServers.withLock { $0 = oldSaved } }
-    $savedServers.withLock { $0 = [broker] }
-    let preferences = VoiceRoutePreferences()
-    preferences.$engine.withLock { $0 = .rhobearOmni }
-    preferences.$voiceServer.withLock { $0 = VoiceServerChoice(broker) }
-    @Shared(.rhoVoiceCredential) var credential
-    @Shared(.rhoVoiceCatalogAnswer) var answer
-    let old = (credential, answer)
-    defer {
-      $credential.withLock { $0 = old.0 }
-      $answer.withLock { $0 = old.1 }
-    }
-    $credential.withLock { $0 = RhoVoiceCredential(gateway: "https://voice.example", token: "secret") }
-    $answer.withLock { $0 = .unsupported }
-
-    let configs = LockIsolated<[RealtimeSessionConfig]>([])
-    let store = TestStore(initialState: VoiceFeature.State(server: server, session: session)) { VoiceFeature() } withDependencies: {
-      $0.voiceWork.recentMessages = { _, _, _ in [] }
-      $0.voiceCall.start = { _, config in
-        configs.withValue { $0.append(config) }
-        return .finished()
-      }
-    }
-    store.exhaustivity = .off(showSkippedAssertions: false)
-    await store.send(.start)
-    await store.finish()
-
-    let config = try #require(configs.value.first)
-    #expect(config.rhoTargetServerID == VoiceDelegatorWorkspace.serverID(server))
-    #expect(config.rhoTargetSessionID == session.id)
-    #expect(config.rhoConfiguration?.baseURL.host() == "voice.example")
-    #expect(config.serverVoice == nil)
-  }
-
-  @Test func rhoCallSnapshotRejectsPicksMissingFromTheAuthoritativeCatalog() async throws {
-    let restore = preserveSettings(); defer { restore() }
-    let preferences = VoiceRoutePreferences()
-    preferences.$engine.withLock { $0 = .rhobearOmni }
-    @Shared(.rhoVoiceCredential) var credential
-    @Shared(.rhoVoiceCatalogAnswer) var answer
-    @Shared(.rhoVoiceModel) var model
-    @Shared(.rhoVoice) var voice
-    let old = (credential, answer, model, voice)
-    defer {
-      $credential.withLock { $0 = old.0 }
-      $answer.withLock { $0 = old.1 }
-      $model.withLock { $0 = old.2 }
-      $voice.withLock { $0 = old.3 }
-    }
-    $credential.withLock { $0 = RhoVoiceCredential(gateway: "https://voice.example", token: "secret") }
-    $answer.withLock { $0 = .listed(RhoVoiceCatalog(
-      engines: [RhoVoiceEngineInfo(id: "rho", models: [RhoVoiceModelInfo(id: "current-model")])],
-      voices: [RhoVoiceOption(id: "current-voice")]
-    )) }
-    $model.withLock { $0 = "retired-model" }
-    $voice.withLock { $0 = "retired-voice" }
-    let configs = LockIsolated<[RealtimeSessionConfig]>([])
-    let store = TestStore(initialState: VoiceFeature.State(server: server, session: session)) { VoiceFeature() } withDependencies: {
-      $0.voiceWork.recentMessages = { _, _, _ in [] }
-      $0.voiceCall.start = { _, config in
-        configs.withValue { $0.append(config) }
-        return .finished()
-      }
-    }
-    store.exhaustivity = .off(showSkippedAssertions: false)
-
-    await store.send(.start)
-    await store.finish()
-    let config = try #require(configs.value.first)
-    #expect(config.model == RealtimeSessionConfig.rhoDefaultModel)
-    #expect(config.rhoVoiceID == nil)
   }
 
   @Test func retargetUsesTheStartedRouteEvenAfterSettingsChange() async {

@@ -60,7 +60,41 @@ struct VoiceDictateSection: View {
   }
 }
 
-/// Settings › Voice, API Keys: OpenAI's on this device, Google's on the computer.
+/// One way to talk, picked by a tap.
+struct VoiceWayRow: View {
+  let title: String
+  let detail: String
+  let isSelected: Bool
+  let onSelect: () -> Void
+  @Environment(\.isEnabled) private var isEnabled
+
+  var body: some View {
+    Button(action: onSelect) {
+      HStack(spacing: 10) {
+        VStack(alignment: .leading, spacing: 2) {
+          Text(title)
+            .foregroundStyle(isEnabled ? Color.primary : Color.secondary)
+          Text(detail)
+            .font(.footnote)
+            .foregroundStyle(Color.secondary)
+        }
+        Spacer(minLength: 4)
+        Image(systemName: "checkmark")
+          .font(.subheadline.weight(.semibold))
+          .foregroundStyle(Color.accentColor)
+          .opacity(isSelected ? 1 : 0)
+          .accessibilityHidden(true)
+      }
+      .frame(maxWidth: .infinity, minHeight: 28, alignment: .leading)
+      .contentShape(.rect)
+    }
+    .buttonStyle(.plain)
+    .accessibilityAddTraits(isSelected ? .isSelected : [])
+  }
+}
+
+/// Settings › Voice, the keys a live voice model needs: OpenAI's on this device, Google's on the computer.
+/// Chats take every provider's, on the computer, and the last row says how.
 struct VoiceKeysSection: View {
   let store: StoreOf<VoiceSettingsFeature>
   var send: (HomeFeature.SettingsAction) -> Void
@@ -73,13 +107,68 @@ struct VoiceKeysSection: View {
         LabeledContent("OpenAI", value: store.openAIKeyValue)
       }
       .accessibilityIdentifier("voice-keys-openai")
-      LabeledContent("Google", value: store.googleKeyValue)
-        .accessibilityIdentifier("voice-keys-google")
+      NavigationLink {
+        ComputerKeyPage(kind: .google)
+      } label: {
+        LabeledContent("Google", value: store.googleKeyValue)
+      }
+      .accessibilityIdentifier("voice-keys-google")
+      NavigationLink("Keys for Your Chats") { ComputerKeyPage(kind: .chats) }
+        .accessibilityIdentifier("voice-keys-chats")
     } header: {
-      Label("API Keys", systemImage: "key.fill")
+      Label("Keys for Live Talking", systemImage: "key.fill")
     } footer: {
-      Text("Talk needs one of these. An OpenAI key stays in this \(ThisDevice.name)’s keychain and goes only to OpenAI.")
+      Text("Only a live voice model needs one of these two. For your chats any provider works.")
     }
+  }
+}
+
+/// How to add a provider's key on the computer, where OpenRho keeps the keys chats and Google's voice use.
+struct ComputerKeyPage: View {
+  enum Kind {
+    case chats, google
+  }
+
+  let kind: Kind
+
+  private var steps: [String] {
+    [
+      "On your computer, open OpenRho’s Settings, then Providers.",
+      kind == .google
+        ? "Choose Google and paste your key from aistudio.google.com."
+        : "Choose any provider, such as Anthropic, OpenRouter or DeepInfra, and paste its key.",
+      kind == .google
+        ? "Come back here: Google says On and your computer’s name."
+        : "Its models are in this \(ThisDevice.name)’s model list right away.",
+    ]
+  }
+
+  var body: some View {
+    List {
+      Section {
+        Image("ProvidersOnComputer")
+          .resizable()
+          .scaledToFit()
+          .clipShape(.rect(cornerRadius: 12, style: .continuous))
+          .listRowInsets(EdgeInsets())
+          .listRowBackground(Color.clear)
+          .accessibilityLabel("The Providers page in OpenRho’s Settings on a computer")
+      }
+      Section {
+        ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+          Label {
+            Text(step)
+          } icon: {
+            Image(systemName: "\(index + 1).circle.fill")
+              .foregroundStyle(.tint)
+          }
+        }
+      }
+    }
+    .listSectionSpacing(.compact)
+    .navigationTitle(kind == .google ? "Google’s Key" : "Keys for Your Chats")
+    .navigationBarTitleDisplayMode(.inline)
+    .screenName(kind == .google ? "Settings › Voice › Google’s Key" : "Settings › Voice › Keys for Your Chats")
   }
 }
 
@@ -100,7 +189,7 @@ struct ListenVoicePicker: View {
         row(id: "", name: "Automatic", detail: "The voice iOS uses for your language")
         ForEach(voices) { row(id: $0.id, name: $0.name, detail: $0.detail()) }
       } footer: {
-        Text("Download more voices in the Settings app, under Accessibility.")
+        Text("For a more natural voice, open the Settings app, then Accessibility, Read & Speak, Voices, and download a Premium or Enhanced one. It is free and shows up here.")
       }
     }
     .listSectionSpacing(.compact)
