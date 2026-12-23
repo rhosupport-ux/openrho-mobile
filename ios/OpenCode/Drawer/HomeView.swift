@@ -440,6 +440,7 @@ struct HomeView: View {
     switch action {
     case .retry: store.send(.retryConnectionTapped)
     case .pairAgain: store.send(.pairServerRequested)
+    case .signIn: store.send(.accountRequested)
     case .editServer: store.send(.editServerRequested(store.server))
     }
   }

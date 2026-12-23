@@ -104,7 +104,8 @@ everyone since p217.
 - **The pill.** A session whose server drops shows a glass pill above the composer
   (`ServerConnectionPill`, `ServerConnectionNotice`): “Reconnecting to <name>…”, then
   “Couldn’t connect to <name>” with Try Again, or “Couldn’t sign in to <name>” with
-  Pair Again. When it's known why, it says that instead (`ServerAbsence`): “You have no
+  Pair Again, or Sign In when the computer came from the RHOBEAR account: that opens the
+  account sheet, where there is nothing to pair. When it's known why, it says that instead (`ServerAbsence`): “You have no
   internet”, or, for a signed-in computer, what the relay answers at `GET /v1/machines/:id`:
   “OpenRho is closed on <name>”, “Phone access is off on <name>”, “<name> is off or has no
   internet”, or “<name> isn’t connected” from an OpenRho that never says; with when it was

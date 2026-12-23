@@ -115,8 +115,11 @@ nonisolated struct ServerSwitchNote: Equatable, Sendable {
     }
   }
 
-  /// A rejected sign-in can't be fixed by trying again: pair it again.
-  var action: String { reason == .signInFailed ? "Pair Again" : "Try Again" }
+  /// A rejected sign-in can't be fixed by trying again: sign in or pair again.
+  var action: String {
+    guard reason == .signInFailed else { return "Try Again" }
+    return RhobearAccountClient.isSignedIn(server) ? "Sign In" : "Pair Again"
+  }
 
   var reachability: ServerReachability { reason == .signInFailed ? .signInFailed : .unreachable }
 }
@@ -181,6 +184,9 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
   var serverName: String
   /// Why it failed, when the error says more than the title.
   var detail: String?
+  /// Reached with the RHOBEAR account, not a password: a refused sign-in is
+  /// signed in again, never paired.
+  var isAccountServer = false
 
   init(kind: Kind, serverName: String, detail: String? = nil) {
     self.kind = kind
@@ -202,6 +208,7 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
   ) {
     guard !isSwitching else { return nil }
     serverName = server.friendlyName
+    isAccountServer = RhobearAccountClient.isSignedIn(server)
     switch status {
     case .connected: return nil
     case .reconnecting:
@@ -241,12 +248,14 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
   }
 
   nonisolated enum Action: Equatable, Sendable {
-    case retry, pairAgain, editServer
+    case retry, pairAgain, signIn, editServer
   }
 
-  /// The pill's tap: retry, or pair again for a sign-in the server refused.
+  /// The pill's tap: retry, or for a sign-in the server refused, sign in or
+  /// pair again.
   var primary: Action {
-    kind == .signInFailed ? .pairAgain : .retry
+    guard kind == .signInFailed else { return .retry }
+    return isAccountServer ? .signIn : .pairAgain
   }
 
   /// The word at the pill's end, naming its tap.
@@ -254,7 +263,7 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
     switch kind {
     case .reconnecting: nil
     case .failed, .away: "Try Again"
-    case .signInFailed: "Pair Again"
+    case .signInFailed: isAccountServer ? "Sign In" : "Pair Again"
     }
   }
 
