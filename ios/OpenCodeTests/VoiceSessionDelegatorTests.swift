@@ -1042,6 +1042,7 @@ struct VoiceSessionDelegatorTests {
     await staleStore.send(.callEvent(.functionCall(callID: "del_recover", name: "delegate", arguments: .object([:]))))
     await staleStore.skipReceivedActions(strict: false)
     #expect(staleStore.state.voiceDelegatorSessionIDs[serverKey] == "ses_fresh_voice")
+    await eventually(timeout: .seconds(5), step: .milliseconds(5), wallClock: true) { !completed.value.isEmpty }
     #expect(completed.value.first?.1 == "[COMPLETE] Recovered onto a new Voice session.")
 
     // 3. Active delegator session deleted mid-turn via SSE cancels the wait and reports deletion.
@@ -1077,8 +1078,9 @@ struct VoiceSessionDelegatorTests {
     await deleteStore.skipReceivedActions(strict: false)
     #expect(deleteStore.state.voiceDelegatorSessionIDs[serverKey] == nil)
     #expect(deleteStore.state.sessionDelegator.turns.isEmpty)
+    await eventually(timeout: .seconds(5), step: .milliseconds(5), wallClock: true) { !completed.value.isEmpty }
     #expect(completed.value.count == 1)
-    #expect(completed.value[0].1.contains("The delegator session was deleted."))
+    #expect(completed.value.first?.1.contains("The delegator session was deleted.") == true)
 
     waitStream.continuation.finish()
   }
