@@ -100,10 +100,12 @@ print("AFTER SCAN", on[:20], flush=True); shot("s8-landed"); time.sleep(5); say(
 keep(f, "1-start")
 g = film("2-first-job", 100)
 tap("Look through my Downloads", exact=False); time.sleep(2); say("s10-typed"); sh("input", "keyevent", "4"); time.sleep(1)
-maybe("Send", exact=False); time.sleep(6); shot("s11-working"); time.sleep(25); say("s12-answer"); time.sleep(20); say("s13-answer")
+maybe("Send", exact=False); 
+for i in range(7): time.sleep(1); shot(f"s11-working-{i}")
+back(); time.sleep(1); shot("s11-list-while-working"); maybe("Close", 2); time.sleep(20); say("s12-answer"); time.sleep(20); say("s13-answer")
 keep(g, "2-first-job")
 h = film("3-reads-itself", 90)
-maybe("More", 6); say("s14-menu"); sh("input", "tap", "951", "1027"); time.sleep(2); say("s15-chosen"); maybe("More", 6); shot("s15-menu-on"); back()
+maybe("More", 6); say("s14-menu"); maybe("Read Answers Aloud", 5, exact=False); time.sleep(2); say("s15-chosen"); maybe("More", 6); shot("s15-menu-on"); maybe("Thinking", 5); say("s15-thinking"); back()
 tap("Message", last=True); type_text("In one short sentence: what is a planter?"); sh("input", "keyevent", "4"); time.sleep(1); maybe("Send", exact=False)
 for i in range(14): time.sleep(3); shot(f"s16-reads-{i}") if i % 3 == 1 else None
 say("s17-reads")
