@@ -207,4 +207,9 @@
     <string name="composer_model_list_full_description">전체 화면</string>
     <string name="composer_model_list_half_description">절반 화면</string>
     <string name="composer_model_favorite_description">즐겨찾기</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">컨텍스트 %1$s</string>
+    <string name="composer_model_sees_pictures_description">사진을 볼 수 있음</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">생각하는 과정은 출력으로 요금이 부과돼요.</string>
 </resources>

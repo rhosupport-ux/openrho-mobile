@@ -363,6 +363,7 @@ private fun connectionAction(action: Action): HomeConnectionFeature.Action? = wh
     Action.SceneBecameActive -> HomeConnectionFeature.Action.SceneBecameActive
     Action.ReconnectingGraceElapsed -> HomeConnectionFeature.Action.ReconnectingGraceElapsed
     is Action.OfflineGraceElapsed -> HomeConnectionFeature.Action.OfflineGraceElapsed(action.pathDown)
+    is Action.AbsenceLearned -> HomeConnectionFeature.Action.AbsenceLearned(action.absence)
     is Action.ServerEvent -> HomeConnectionFeature.Action.ServerEvent(action.event)
     else -> null
 }
@@ -381,6 +382,7 @@ private fun homeAction(action: HomeConnectionFeature.Action): Action = when (act
     HomeConnectionFeature.Action.SceneBecameActive -> Action.SceneBecameActive
     HomeConnectionFeature.Action.ReconnectingGraceElapsed -> Action.ReconnectingGraceElapsed
     is HomeConnectionFeature.Action.OfflineGraceElapsed -> Action.OfflineGraceElapsed(action.pathDown)
+    is HomeConnectionFeature.Action.AbsenceLearned -> Action.AbsenceLearned(action.absence)
     is HomeConnectionFeature.Action.ServerEvent -> Action.ServerEvent(action.event)
 }
 

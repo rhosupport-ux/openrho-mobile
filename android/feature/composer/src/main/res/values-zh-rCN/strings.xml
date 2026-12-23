@@ -207,4 +207,9 @@
     <string name="composer_model_list_full_description">全屏</string>
     <string name="composer_model_list_half_description">半屏</string>
     <string name="composer_model_favorite_description">收藏</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s 上下文</string>
+    <string name="composer_model_sees_pictures_description">能看图片</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">思考按输出计费。</string>
 </resources>

@@ -233,6 +233,17 @@
     <string name="session_server_reconnecting">%1$s에 다시 연결 중…</string>
     <string name="session_server_connect_failed">%1$s에 연결할 수 없어요</string>
     <string name="session_server_sign_in_failed">%1$s에 로그인할 수 없어요</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s에서 OpenRho가 닫혀 있어요</string>
+    <string name="session_server_switched_off">%1$s에서 휴대전화 접속이 꺼져 있어요</string>
+    <string name="session_server_lost">%1$s이(가) 꺼져 있거나 인터넷이 없어요</string>
+    <string name="session_server_not_connected">%1$s이(가) 연결되어 있지 않아요</string>
+    <string name="session_server_no_internet">인터넷에 연결되어 있지 않아요</string>
+    <string name="session_server_chats_readable">채팅은 여기에서 계속 읽을 수 있어요</string>
+    <string name="session_server_maybe_closed">그곳에서 OpenRho가 닫혀 있을 수 있어요</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">마지막 확인: %1$s</string>
+    <string name="session_server_seen_just_now">마지막 확인: 방금</string>
     <string name="session_server_pair_again">다시 페어링</string>
     <string name="session_server_try_again_click_label">다시 시도</string>
     <string name="session_server_pair_again_click_label">다시 페어링</string>

@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Verbindung zu %1$s wird wiederhergestellt…</string>
     <string name="session_server_connect_failed">Verbindung zu %1$s fehlgeschlagen</string>
     <string name="session_server_sign_in_failed">Anmeldung bei %1$s fehlgeschlagen</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho ist auf %1$s geschlossen</string>
+    <string name="session_server_switched_off">Der Telefonzugriff ist auf %1$s ausgeschaltet</string>
+    <string name="session_server_lost">%1$s ist aus oder hat kein Internet</string>
+    <string name="session_server_not_connected">%1$s ist nicht verbunden</string>
+    <string name="session_server_no_internet">Du hast kein Internet</string>
+    <string name="session_server_chats_readable">Deine Chats kannst du hier weiterhin lesen</string>
+    <string name="session_server_maybe_closed">OpenRho ist dort vielleicht geschlossen</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Zuletzt gesehen: %1$s</string>
+    <string name="session_server_seen_just_now">Zuletzt gesehen: gerade eben</string>
     <string name="session_server_pair_again">Erneut koppeln</string>
     <string name="session_server_try_again_click_label">Erneut versuchen</string>
     <string name="session_server_pair_again_click_label">Erneut koppeln</string>

@@ -9,8 +9,10 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.feature.composer.R
 import ai.opencode.server.model.OpenCodeModel
+import android.icu.text.CompactDecimalFormat
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -112,9 +114,22 @@ data class OnePickerRowItem(
 ) {
     val diffID: String get() = "$sectionID::${model.id}"
 
+    /** "131K": how much the model reads at once. Null while the server doesn't know it. */
+    val contextText: String? by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        model.contextLimit?.takeIf { it > 0 }?.let {
+            CompactDecimalFormat.getInstance(appFormattingLocale(), CompactDecimalFormat.CompactStyle.SHORT).format(it.toLong())
+        }
+    }
+    val seesPictures: Boolean get() = "image" in model.inputs
+
+    /** The words under the name; the pictures mark follows them. */
+    val subtitle: String get() = listOfNotNull(providerSubtitle, contextText).filter { it.isNotEmpty() }.joinToString(" · ")
+
     val accessibilityValue: String
         get() = buildList {
             add(providerTitle)
+            contextText?.let { add(localized(R.string.composer_model_context_description, it)) }
+            if (seesPictures) add(localized(R.string.composer_model_sees_pictures_description))
             if (isAdjustable) add(levelLabel)
             if (isFavorite) add(localized(R.string.composer_model_favorite_description))
         }.joinToString(", ")
@@ -406,8 +421,20 @@ private fun OnePickerRowCell(item: OnePickerRowItem, actions: OnePickerListActio
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
-                            item.providerSubtitle?.let {
-                                Text(it, style = OpenCodeTextStyles.footnote, color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            if (item.subtitle.isNotEmpty() || item.seesPictures) {
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    if (item.subtitle.isNotEmpty()) {
+                                        Text(
+                                            item.subtitle,
+                                            style = OpenCodeTextStyles.footnote,
+                                            color = colors.secondaryText,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                            modifier = Modifier.weight(1f, fill = false),
+                                        )
+                                    }
+                                    if (item.seesPictures) OpenCodeIcon(SFSymbol.Eye, null, size = 13.dp, tint = colors.secondaryText)
+                                }
                             }
                         }
                         if (item.isFavorite && !item.inFavoritesSection) {
@@ -433,7 +460,7 @@ private fun rowHoldConfiguration(base: ViewConfiguration): ViewConfiguration = o
 @Composable
 private fun OnePickerLevelButton(item: OnePickerRowItem, onPickLevel: (String?) -> Unit) {
     val colors = OpenCodeTheme.colors
-    val scale = ModelLevelScale(item.model.variants)
+    val scale = ModelLevelScale(item.model)
     val currentIndex = scale.index(item.shownLevel)
     var menuOpen by remember { mutableStateOf(false) }
     val tint = if (item.hasParsedSearchLevel) colors.text else colors.text.copy(alpha = item.levelAlpha.toFloat())
@@ -471,10 +498,16 @@ private fun OnePickerLevelButton(item: OnePickerRowItem, onPickLevel: (String?) 
             )
         }
         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            Text(
+                stringResource(R.string.composer_model_thinking_billed),
+                style = OpenCodeTextStyles.footnote,
+                color = colors.secondaryText,
+                modifier = Modifier.widthIn(max = 240.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+            )
             for (index in (0 until scale.count).reversed()) {
                 val option = scale.level(index)
                 DropdownMenuItem(
-                    text = { Text(ModelLevelScale.label(option)) },
+                    text = { Text(scale.label(option)) },
                     leadingIcon = { AnimatedLevelArc(scale, option, size = 15.dp) },
                     trailingIcon = if (index == currentIndex) ({ OpenCodeIcon(SFSymbol.Checkmark, null) }) else null,
                     onClick = {

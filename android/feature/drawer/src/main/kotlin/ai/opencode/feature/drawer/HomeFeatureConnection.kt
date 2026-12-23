@@ -171,7 +171,7 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
         if (!s.connection.resyncsWhenActive(silence)) Reduced(s, removeStaleNotifications(s)) else refreshSnapshot(s.unsettlingNotices())
     }
 
-    Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed -> Reduced(state)
+    Action.ReconnectingGraceElapsed, is Action.OfflineGraceElapsed, is Action.AbsenceLearned -> Reduced(state)
 
     is Action.SnapshotRefreshed -> snapshotRefreshed(state, action)
 
@@ -363,6 +363,7 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
         Effect.cancel(HomeFeature.CancelID.SnapshotRetry),
         Effect.cancel(HomeFeature.CancelID.LastKnownActivity),
         Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+        Effect.cancel(HomeFeature.CancelID.Absence),
         retry,
     )
     // The open screen hears the server is back, a draft too: a draft that becomes a session in

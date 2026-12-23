@@ -13,6 +13,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
+import java.time.Instant
 
 /** Signing in to RHOBEAR and listing the account's servers ("Your servers"), as the phone sends it. */
 class RhobearAccountTests {
@@ -54,6 +55,29 @@ class RhobearAccountTests {
             assertEquals("apple", request.json()["method"]?.jsonPrimitive?.content)
             assertEquals("openrho", request.json()["returnTo"]?.jsonPrimitive?.content)
             assertNull("no account token before sign-in", request.header("Authorization"))
+        }
+    }
+
+    @Test
+    fun oneComputerSaysWhyItIsAway() = runTest {
+        var machine = ""
+        val fixture = WireFixture { Reply.Json(200, "{\"machine\":$machine}") }
+        withFixture(fixture) { client ->
+            val server = client.server(RhobearMachine(id = "m1", name = "Studio"), account)
+            suspend fun absence(fields: String): ServerAbsence? {
+                machine = "{\"id\":\"m1\",\"name\":\"S\",$fields}"
+                return client.machine(server).absence
+            }
+            val at = "\"lastSeenAt\":\"2026-12-23T06:00:00.000Z\""
+            val seen = Instant.parse("2026-12-23T06:00:00Z")
+            assertEquals(ServerAbsence(ServerAbsence.Reason.Closed, seen), absence("\"online\":false,\"away\":\"closed\",$at"))
+            assertEquals(ServerAbsence(ServerAbsence.Reason.SwitchedOff, seen), absence("\"online\":false,\"away\":\"switched_off\",$at"))
+            assertEquals(ServerAbsence(ServerAbsence.Reason.Lost, seen), absence("\"online\":false,\"away\":\"lost\",$at"))
+            // An older OpenRho never says why, and a reason this app doesn't know is no reason.
+            assertEquals(ServerAbsence(ServerAbsence.Reason.NotConnected), absence("\"online\":false,\"away\":null"))
+            assertEquals(ServerAbsence(ServerAbsence.Reason.NotConnected), absence("\"online\":false,\"away\":\"moved\""))
+            assertNull(absence("\"online\":true,\"away\":\"closed\",$at"))
+            assertTrue(fixture.requests.all { it.route == "GET /v1/machines/m1" && it.header("Authorization") == "Bearer rho_session_1" })
         }
     }
 

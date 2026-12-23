@@ -210,4 +210,9 @@
     <string name="composer_model_list_full_description">Full stærð</string>
     <string name="composer_model_list_half_description">Hálf stærð</string>
     <string name="composer_model_favorite_description">Setja í eftirlæti</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s samhengi</string>
+    <string name="composer_model_sees_pictures_description">Sér myndir</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Hugsun er gjaldfærð sem úttak.</string>
 </resources>

@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">%1$s වෙත නැවත සම්බන්ධ වෙමින්…</string>
     <string name="session_server_connect_failed">%1$s වෙත සම්බන්ධ වීමට නොහැකි විය</string>
     <string name="session_server_sign_in_failed">%1$s වෙත පිවිසීමට නොහැකි විය</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s හි OpenRho වසා ඇත</string>
+    <string name="session_server_switched_off">%1$s හි දුරකථන ප්‍රවේශය අක්‍රියයි</string>
+    <string name="session_server_lost">%1$s ක්‍රියාවිරහිතයි හෝ අන්තර්ජාලය නැත</string>
+    <string name="session_server_not_connected">%1$s සම්බන්ධ වී නැත</string>
+    <string name="session_server_no_internet">ඔබට අන්තර්ජාලය නැත</string>
+    <string name="session_server_chats_readable">ඔබේ කතාබස් තවමත් මෙහි කියවිය හැකිය</string>
+    <string name="session_server_maybe_closed">එහි OpenRho වසා තිබිය හැකිය</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">අවසන් වරට දුටුවේ: %1$s</string>
+    <string name="session_server_seen_just_now">අවසන් වරට දුටුවේ: මේ දැන්</string>
     <string name="session_server_pair_again">නැවත යුගල කරන්න</string>
     <string name="session_server_try_again_click_label">නැවත උත්සාහ කරන්න</string>
     <string name="session_server_pair_again_click_label">නැවත යුගල කරන්න</string>

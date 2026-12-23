@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Fær samband við %1$s aftur…</string>
     <string name="session_server_connect_failed">Kundi ikki fáa samband við %1$s</string>
     <string name="session_server_sign_in_failed">Kundi ikki rita inn á %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho er stongt á %1$s</string>
+    <string name="session_server_switched_off">Telefonatgongd er sløkt á %1$s</string>
+    <string name="session_server_lost">%1$s er sløkt ella hevur einki internet</string>
+    <string name="session_server_not_connected">%1$s er ikki í sambandi</string>
+    <string name="session_server_no_internet">Tú hevur einki internet</string>
+    <string name="session_server_chats_readable">Tú kanst framvegis lesa tínar samrøður her</string>
+    <string name="session_server_maybe_closed">OpenRho er kanska stongt har</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Seinast sæð: %1$s</string>
+    <string name="session_server_seen_just_now">Seinast sæð: beint nú</string>
     <string name="session_server_pair_again">Para aftur</string>
     <string name="session_server_try_again_click_label">royn aftur</string>
     <string name="session_server_pair_again_click_label">para aftur</string>

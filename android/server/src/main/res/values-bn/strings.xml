@@ -202,6 +202,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">বন্ধ</string>
+    <string name="server_model_variant_on">চালু</string>
     <string name="server_model_variant_extra_high">অতিরিক্ত উচ্চ</string>
     <string name="server_model_variant_max">সর্বোচ্চ</string>
     <string name="server_delivery_steering">দিকনির্দেশ</string>

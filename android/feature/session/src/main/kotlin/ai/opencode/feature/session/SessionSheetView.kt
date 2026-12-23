@@ -742,8 +742,8 @@ private fun DetailRow(key: String, modifier: Modifier = Modifier, value: @Compos
 
 @Composable
 private fun ModelRow(details: SessionSheetDetails, onModelTapped: () -> Unit, providerIcon: (@Composable (String, String?, Dp) -> Unit)?) {
-    // The current reasoning level, when the model has levels and one is chosen.
-    val level = details.currentModel?.variant?.takeIf { it != "default" }
+    // The current reasoning level, when the model has levels and one is chosen or known as its default.
+    val level = details.currentModel?.variant?.takeIf { it != "default" } ?: details.currentModelInfo?.defaultVariant
     val variants = details.currentModelInfo?.variants?.takeIf { it.isNotEmpty() }
     val currentLevel = if (level != null && variants != null) ModelVariant.sorted(variants) to level else null
     val iconSize = with(LocalDensity.current) { (18 * fontScale).dp }
@@ -765,7 +765,7 @@ private fun ModelRow(details: SessionSheetDetails, onModelTapped: () -> Unit, pr
             Text(details.currentModelName, style = OpenCodeTextStyles.callout, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
             if (currentLevel != null) {
                 ModelLevelBars(currentLevel.first, currentLevel.second, Modifier.padding(start = 3.dp), color = OpenCodeTheme.colors.text)
-                Text(ModelVariant.label(currentLevel.second), style = OpenCodeTextStyles.callout, color = OpenCodeTheme.colors.secondaryText, maxLines = 1)
+                Text(ModelVariant.label(currentLevel.second, currentLevel.first), style = OpenCodeTextStyles.callout, color = OpenCodeTheme.colors.secondaryText, maxLines = 1)
             }
             OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.tertiaryText)
         }

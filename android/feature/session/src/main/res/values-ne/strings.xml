@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">%1$s मा फेरि जडान गर्दै…</string>
     <string name="session_server_connect_failed">%1$s मा जडान गर्न सकिएन</string>
     <string name="session_server_sign_in_failed">%1$s मा साइन इन गर्न सकिएन</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s मा OpenRho बन्द छ</string>
+    <string name="session_server_switched_off">%1$s मा फोन पहुँच बन्द छ</string>
+    <string name="session_server_lost">%1$s बन्द छ वा इन्टरनेट छैन</string>
+    <string name="session_server_not_connected">%1$s जडान भएको छैन</string>
+    <string name="session_server_no_internet">तपाईंसँग इन्टरनेट छैन</string>
+    <string name="session_server_chats_readable">तपाईंका च्याटहरू अझै यहाँ पढ्न सकिन्छ</string>
+    <string name="session_server_maybe_closed">त्यहाँ OpenRho बन्द हुन सक्छ</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">अन्तिम पटक देखिएको: %1$s</string>
+    <string name="session_server_seen_just_now">अन्तिम पटक देखिएको: भर्खरै</string>
     <string name="session_server_pair_again">फेरि जोड्ने</string>
     <string name="session_server_try_again_click_label">फेरि प्रयास गर्नुहोस्</string>
     <string name="session_server_pair_again_click_label">फेरि जोड्ने</string>

@@ -213,4 +213,9 @@
     <string name="composer_model_list_full_description">Schermo intero</string>
     <string name="composer_model_list_half_description">Metà schermo</string>
     <string name="composer_model_favorite_description">Aggiungi ai preferiti</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s di contesto</string>
+    <string name="composer_model_sees_pictures_description">Vede le immagini</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Il ragionamento viene fatturato come output.</string>
 </resources>

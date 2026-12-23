@@ -507,7 +507,7 @@ internal fun ModelPickerState.onePickerSnapshotSections(sections: List<ModelPick
         }
         val duplicateShortNames = section.models.groupingBy { it.shortName }.eachCount().filterValues { it > 1 }.keys
         val rows = section.models.map { model ->
-            val scale = ModelLevelScale(model.variants)
+            val scale = ModelLevelScale(model)
             val parsed = OnePickerCatalog.parsedSearchLevel(query, model)
             val shown = if (parsed.matched) parsed.level else rememberedLevel(model)
             val providerTitle = model.providerTitle
@@ -526,7 +526,7 @@ internal fun ModelPickerState.onePickerSnapshotSections(sections: List<ModelPick
                 inFavoritesSection = section.kind == ModelPickerSection.Kind.Favorites,
                 isAdjustable = scale.isAdjustable,
                 shownLevel = shown,
-                levelLabel = ModelLevelScale.label(shown),
+                levelLabel = scale.label(shown),
                 hasParsedSearchLevel = parsed.matched,
                 showsArc = OnePickerTunables.ROW_SHOWS_ARC,
                 rowHeight = OnePickerTunables.ROW_HEIGHT,

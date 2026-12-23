@@ -233,6 +233,17 @@
     <string name="session_server_reconnecting">%1$s ལུ་ལོག་མཐུད་དོ…</string>
     <string name="session_server_connect_failed">%1$s ལུ་མཐུད་མ་ཚུགས།</string>
     <string name="session_server_sign_in_failed">%1$s ནང་ནང་བསྐྱོད་འབད་མ་ཚུགས།</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s ནང་ OpenRho ཁ་བསྡམས་ཡོདཔ།</string>
+    <string name="session_server_switched_off">%1$s ནང་ བརྒྱུད་འཕྲིན་འཛུལ་སྤྱོད་བསྒོ་བཞག་ཡོདཔ།</string>
+    <string name="session_server_lost">%1$s བསྒོ་བཞག་ཡོདཔ་ ཡང་ན་ ཨིན་ཊར་ནེཊི་མེད།</string>
+    <string name="session_server_not_connected">%1$s མཐུད་དེ་མེད།</string>
+    <string name="session_server_no_internet">ཁྱོད་ལུ་ཨིན་ཊར་ནེཊི་མེད།</string>
+    <string name="session_server_chats_readable">ཁྱོད་ཀྱི་ཁ་སླབ་ཚུ་ ད་ལྟོ་ཡང་ནཱ་ལྷག་ཚུགས།</string>
+    <string name="session_server_maybe_closed">ཕར་ OpenRho ཁ་བསྡམས་ཡོདཔ་འོང་།</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">མཇུག་མཐོང་ཡོདཔ། %1$s</string>
+    <string name="session_server_seen_just_now">མཇུག་མཐོང་ཡོདཔ། ད་ལྟོ་རང་།</string>
     <string name="session_server_pair_again">ལོག་ཆ་སྒྲིག་འབད།</string>
     <string name="session_server_try_again_click_label">བསྐྱར་དུ་ཚོད་ལྟ་</string>
     <string name="session_server_pair_again_click_label">ལོག་ཆ་སྒྲིག་འབད།</string>

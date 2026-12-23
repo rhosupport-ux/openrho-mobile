@@ -202,6 +202,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">बंद</string>
+    <string name="server_model_variant_on">चालू</string>
     <string name="server_model_variant_extra_high">बहुत उच्च</string>
     <string name="server_model_variant_max">अधिकतम</string>
     <string name="server_delivery_steering">दिशा देना</string>

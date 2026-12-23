@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">%1$s bilen täzeden birikdirilýär…</string>
     <string name="session_server_connect_failed">%1$s bilen birigip bolmady</string>
     <string name="session_server_sign_in_failed">%1$s serwerine girip bolmady</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho %1$s kompýuterinde ýapyk</string>
+    <string name="session_server_switched_off">Telefon girişi %1$s kompýuterinde öçürilen</string>
+    <string name="session_server_lost">%1$s öçük ýa-da interneti ýok</string>
+    <string name="session_server_not_connected">%1$s birikdirilmedik</string>
+    <string name="session_server_no_internet">Siziň internetiňiz ýok</string>
+    <string name="session_server_chats_readable">Söhbetleriňizi şu ýerde henizem okap bilersiňiz</string>
+    <string name="session_server_maybe_closed">OpenRho ol ýerde ýapyk bolup biler</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Soňky gezek görlen wagty: %1$s</string>
+    <string name="session_server_seen_just_now">Soňky gezek görlen wagty: ýaňyja</string>
     <string name="session_server_pair_again">Täzeden jübütleşdir</string>
     <string name="session_server_try_again_click_label">täzeden synanyş</string>
     <string name="session_server_pair_again_click_label">täzeden jübütleşdir</string>

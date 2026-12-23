@@ -202,6 +202,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Изключено</string>
+    <string name="server_model_variant_on">Включено</string>
     <string name="server_model_variant_extra_high">Много високо</string>
     <string name="server_model_variant_max">Максимално</string>
     <string name="server_delivery_steering">Насочване</string>

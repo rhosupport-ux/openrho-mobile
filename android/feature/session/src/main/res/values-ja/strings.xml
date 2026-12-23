@@ -233,6 +233,17 @@
     <string name="session_server_reconnecting">%1$sに再接続中…</string>
     <string name="session_server_connect_failed">%1$sに接続できませんでした</string>
     <string name="session_server_sign_in_failed">%1$sにサインインできませんでした</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$sでOpenRhoが閉じています</string>
+    <string name="session_server_switched_off">%1$sでスマートフォンからのアクセスがオフです</string>
+    <string name="session_server_lost">%1$sの電源が切れているか、インターネットに接続されていません</string>
+    <string name="session_server_not_connected">%1$sは接続されていません</string>
+    <string name="session_server_no_internet">インターネットに接続されていません</string>
+    <string name="session_server_chats_readable">チャットは引き続きここで読めます</string>
+    <string name="session_server_maybe_closed">そこでOpenRhoが閉じている可能性があります</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">最終確認: %1$s</string>
+    <string name="session_server_seen_just_now">最終確認: たった今</string>
     <string name="session_server_pair_again">再ペアリング</string>
     <string name="session_server_try_again_click_label">もう一度試す</string>
     <string name="session_server_pair_again_click_label">再ペアリング</string>

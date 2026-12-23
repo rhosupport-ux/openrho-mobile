@@ -189,6 +189,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">ཨོཕ།</string>
+    <string name="server_model_variant_on">ཨོན།</string>
     <string name="server_model_variant_extra_high">ཧ་ཅང་མཐོ་བ།</string>
     <string name="server_model_variant_max">མཐོ་ཤོས།</string>
     <string name="server_delivery_steering">ཁ་ཕྱོགས་སྟོན་དོ།</string>

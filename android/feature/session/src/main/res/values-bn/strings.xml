@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">%1$s-এর সাথে আবার সংযোগ করা হচ্ছে…</string>
     <string name="session_server_connect_failed">%1$s-এর সাথে সংযোগ করা যায়নি</string>
     <string name="session_server_sign_in_failed">%1$s-এ সাইন-ইন করা যায়নি</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s-এ OpenRho বন্ধ আছে</string>
+    <string name="session_server_switched_off">%1$s-এ ফোন অ্যাক্সেস বন্ধ আছে</string>
+    <string name="session_server_lost">%1$s বন্ধ আছে বা ইন্টারনেট নেই</string>
+    <string name="session_server_not_connected">%1$s সংযুক্ত নেই</string>
+    <string name="session_server_no_internet">আপনার ইন্টারনেট নেই</string>
+    <string name="session_server_chats_readable">আপনার চ্যাটগুলো এখনও এখানে পড়া যাবে</string>
+    <string name="session_server_maybe_closed">সেখানে OpenRho বন্ধ থাকতে পারে</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">শেষ দেখা গেছে: %1$s</string>
+    <string name="session_server_seen_just_now">শেষ দেখা গেছে: এইমাত্র</string>
     <string name="session_server_pair_again">আবার পেয়ার করুন</string>
     <string name="session_server_try_again_click_label">আবার চেষ্টা করুন</string>
     <string name="session_server_pair_again_click_label">আবার পেয়ার করুন</string>

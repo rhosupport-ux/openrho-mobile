@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
@@ -44,6 +45,8 @@ data class RhobearMachine(
     val version: String? = null,
     val lastSeenAt: String? = null,
     val online: Boolean = false,
+    /** Why it isn't connected (`closed`, `switched_off`, `lost`), when the cloud knows. */
+    val away: String? = null,
 )
 
 /** A refused or failed account call: [code] is the cloud's `error` (or `network`), [status] its HTTP status (0 offline). */
@@ -62,6 +65,7 @@ class RhobearAccountError(val code: String, val status: Int, cause: Throwable? =
 class RhobearAccountClient(
     private val baseURL: String = DEFAULT_BASE_URL,
     private val http: () -> OkHttpClient = { dependency(OpenCodeTransport).request },
+    private val io: CoroutineDispatcher = Dispatchers.IO,
 ) {
     data class Started(val handoff: String, val secret: String, val url: String?)
 
@@ -104,6 +108,20 @@ class RhobearAccountClient(
     suspend fun machines(account: RhobearAccount): List<RhobearMachine> {
         val answer = call(signed(account, url("v1/machines")).get().build())
         return decode { json.decodeFromJsonElement(MachineList.serializer(), answer).machines }
+    }
+
+    /**
+     * `GET /v1/machines/:id` for a signed-in computer ([server]'s relay address), asked with the session that address
+     * already carries.
+     */
+    suspend fun machine(server: OpenCodeServer): RhobearMachine {
+        val relay = server.relayPath
+        if (relay.isEmpty()) throw malformed()
+        val address = server.url.trim().toHttpUrl().newBuilder().encodedPath(relay.removeSuffix("/c")).query(null).fragment(null).build()
+        val request = Request.Builder().url(address)
+        server.headers.forEach { request.header(it.name, it.value) }
+        val answer = call(request.get().build())
+        return decode { json.decodeFromJsonElement(OneMachine.serializer(), answer).machine }
     }
 
     /**
@@ -156,7 +174,7 @@ class RhobearAccountClient(
     private fun signed(account: RhobearAccount, url: HttpUrl): Request.Builder =
         Request.Builder().url(url).header("Authorization", "Bearer ${account.token}")
 
-    private suspend fun call(request: Request): JsonObject = withContext(Dispatchers.IO) {
+    private suspend fun call(request: Request): JsonObject = withContext(io) {
         val (status, text) = try {
             http().newCall(request).execute().use { it.code to it.body.string() }
         } catch (error: IOException) {
@@ -176,6 +194,8 @@ class RhobearAccountClient(
     @Serializable private data class Options(val enabled: Boolean = false, val methods: List<String> = emptyList())
 
     @Serializable private data class MachineList(val machines: List<RhobearMachine>)
+
+    @Serializable private data class OneMachine(val machine: RhobearMachine)
 
     companion object Key : DependencyKey<RhobearAccountClient> {
         override val liveValue: RhobearAccountClient by lazy { RhobearAccountClient() }

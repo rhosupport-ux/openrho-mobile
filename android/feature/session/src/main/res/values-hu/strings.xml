@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Újracsatlakozás: %1$s…</string>
     <string name="session_server_connect_failed">Nem sikerült csatlakozni: %1$s</string>
     <string name="session_server_sign_in_failed">Nem sikerült bejelentkezni: %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">Az OpenRho be van zárva itt: %1$s</string>
+    <string name="session_server_switched_off">A telefonos hozzáférés ki van kapcsolva itt: %1$s</string>
+    <string name="session_server_lost">%1$s: ki van kapcsolva, vagy nincs internete</string>
+    <string name="session_server_not_connected">%1$s nincs csatlakoztatva</string>
+    <string name="session_server_no_internet">Nincs interneted</string>
+    <string name="session_server_chats_readable">A csevegéseidet itt továbbra is elolvashatod</string>
+    <string name="session_server_maybe_closed">Lehet, hogy az OpenRho ott be van zárva</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Utoljára láttuk: %1$s</string>
+    <string name="session_server_seen_just_now">Utoljára láttuk: épp most</string>
     <string name="session_server_pair_again">Újrapárosítás</string>
     <string name="session_server_try_again_click_label">próbálja újra</string>
     <string name="session_server_pair_again_click_label">újrapárosítás</string>

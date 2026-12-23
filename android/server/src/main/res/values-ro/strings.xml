@@ -215,6 +215,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Dezactivat</string>
+    <string name="server_model_variant_on">Activat</string>
     <string name="server_model_variant_extra_high">Foarte ridicat</string>
     <string name="server_model_variant_max">Maxim</string>
     <string name="server_delivery_steering">Ghidare</string>

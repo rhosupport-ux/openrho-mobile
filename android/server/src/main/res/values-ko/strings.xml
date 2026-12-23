@@ -189,6 +189,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">끄기</string>
+    <string name="server_model_variant_on">켜기</string>
     <string name="server_model_variant_extra_high">매우 높음</string>
     <string name="server_model_variant_max">최대</string>
     <string name="server_delivery_steering">방향 조정</string>

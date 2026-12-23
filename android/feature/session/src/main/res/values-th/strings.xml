@@ -233,6 +233,17 @@
     <string name="session_server_reconnecting">กำลังเชื่อมต่อกับ %1$s ใหม่…</string>
     <string name="session_server_connect_failed">เชื่อมต่อกับ %1$s ไม่ได้</string>
     <string name="session_server_sign_in_failed">ลงชื่อเข้าใช้ %1$s ไม่ได้</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho ปิดอยู่บน %1$s</string>
+    <string name="session_server_switched_off">การเข้าถึงจากโทรศัพท์ปิดอยู่บน %1$s</string>
+    <string name="session_server_lost">%1$s ปิดเครื่องอยู่หรือไม่มีอินเทอร์เน็ต</string>
+    <string name="session_server_not_connected">%1$s ไม่ได้เชื่อมต่อ</string>
+    <string name="session_server_no_internet">คุณไม่มีอินเทอร์เน็ต</string>
+    <string name="session_server_chats_readable">แชทของคุณยังอ่านได้ที่นี่</string>
+    <string name="session_server_maybe_closed">OpenRho อาจปิดอยู่ที่นั่น</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">เห็นล่าสุด: %1$s</string>
+    <string name="session_server_seen_just_now">เห็นล่าสุด: เมื่อสักครู่</string>
     <string name="session_server_pair_again">จับคู่อีกครั้ง</string>
     <string name="session_server_try_again_click_label">ลองอีกครั้ง</string>
     <string name="session_server_pair_again_click_label">จับคู่อีกครั้ง</string>

@@ -233,6 +233,17 @@
     <string name="session_server_reconnecting">正在重新連線至 %1$s…</string>
     <string name="session_server_connect_failed">無法連線至 %1$s</string>
     <string name="session_server_sign_in_failed">無法登入 %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s 上的 OpenRho 已關閉</string>
+    <string name="session_server_switched_off">%1$s 上的手機存取已關閉</string>
+    <string name="session_server_lost">%1$s 已關機或沒有網路</string>
+    <string name="session_server_not_connected">%1$s 未連線</string>
+    <string name="session_server_no_internet">你沒有連上網際網路</string>
+    <string name="session_server_chats_readable">你的聊天仍可在這裡閱讀</string>
+    <string name="session_server_maybe_closed">那裡的 OpenRho 可能已關閉</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">上次上線：%1$s</string>
+    <string name="session_server_seen_just_now">上次上線：剛剛</string>
     <string name="session_server_pair_again">重新配對</string>
     <string name="session_server_try_again_click_label">再試一次</string>
     <string name="session_server_pair_again_click_label">重新配對</string>

@@ -202,6 +202,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Söndürülüb</string>
+    <string name="server_model_variant_on">Yandırılıb</string>
     <string name="server_model_variant_extra_high">Çox yüksək</string>
     <string name="server_model_variant_max">Maksimum</string>
     <string name="server_delivery_steering">İstiqamətləndirmə</string>

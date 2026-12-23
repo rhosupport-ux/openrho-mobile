@@ -699,8 +699,8 @@ fun SessionComposer(
 private fun chipLevelLabel(state: SessionFeature.State): String? {
     val model = state.currentModelInfo ?: return null
     if (model.variants.none { it != "default" }) return null
-    val level = state.currentModel?.variant?.takeIf { it != "default" } ?: return localized(R.string.session_model_level_default)
-    return ai.opencode.server.model.ModelVariant.label(level)
+    val level = state.currentModel?.variant?.takeIf { it != "default" } ?: model.defaultVariant ?: return localized(R.string.session_model_level_default)
+    return ai.opencode.server.model.ModelVariant.label(level, model.variants)
 }
 
 /**

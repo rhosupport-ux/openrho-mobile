@@ -189,6 +189,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">オフ</string>
+    <string name="server_model_variant_on">オン</string>
     <string name="server_model_variant_extra_high">非常に高い</string>
     <string name="server_model_variant_max">最大</string>
     <string name="server_delivery_steering">方向修正</string>

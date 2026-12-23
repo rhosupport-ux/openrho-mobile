@@ -189,6 +189,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">ปิด</string>
+    <string name="server_model_variant_on">เปิด</string>
     <string name="server_model_variant_extra_high">สูงเป็นพิเศษ</string>
     <string name="server_model_variant_max">สูงสุด</string>
     <string name="server_delivery_steering">ปรับทิศทาง</string>

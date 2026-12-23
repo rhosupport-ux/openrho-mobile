@@ -210,4 +210,9 @@
     <string name="composer_model_list_full_description">Целосно</string>
     <string name="composer_model_list_half_description">Половина</string>
     <string name="composer_model_favorite_description">Додадете во омилени</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s контекст</string>
+    <string name="composer_model_sees_pictures_description">Гледа слики</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Размислувањето се наплаќа како излез.</string>
 </resources>

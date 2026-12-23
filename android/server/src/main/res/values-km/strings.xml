@@ -189,6 +189,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">បិទ</string>
+    <string name="server_model_variant_on">បើក</string>
     <string name="server_model_variant_extra_high">ខ្ពស់ខ្លាំង</string>
     <string name="server_model_variant_max">អតិបរមា</string>
     <string name="server_delivery_steering">ការណែនាំទិសដៅ</string>

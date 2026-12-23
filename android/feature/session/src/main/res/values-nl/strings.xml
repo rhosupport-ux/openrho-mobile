@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Opnieuw verbinden met %1$s…</string>
     <string name="session_server_connect_failed">Verbinden met %1$s mislukt</string>
     <string name="session_server_sign_in_failed">Aanmelden bij %1$s mislukt</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho is gesloten op %1$s</string>
+    <string name="session_server_switched_off">Telefoontoegang staat uit op %1$s</string>
+    <string name="session_server_lost">%1$s staat uit of heeft geen internet</string>
+    <string name="session_server_not_connected">%1$s is niet verbonden</string>
+    <string name="session_server_no_internet">Je hebt geen internet</string>
+    <string name="session_server_chats_readable">Je chats kun je hier nog steeds lezen</string>
+    <string name="session_server_maybe_closed">OpenRho is daar misschien gesloten</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Laatst gezien: %1$s</string>
+    <string name="session_server_seen_just_now">Laatst gezien: zojuist</string>
     <string name="session_server_pair_again">Opnieuw koppelen</string>
     <string name="session_server_try_again_click_label">opnieuw proberen</string>
     <string name="session_server_pair_again_click_label">opnieuw koppelen</string>

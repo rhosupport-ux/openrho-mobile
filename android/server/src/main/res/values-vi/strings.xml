@@ -189,6 +189,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Tắt</string>
+    <string name="server_model_variant_on">Bật</string>
     <string name="server_model_variant_extra_high">Rất cao</string>
     <string name="server_model_variant_max">Tối đa</string>
     <string name="server_delivery_steering">Định hướng</string>

@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">ხელახლა უკავშირდება %1$s-ს…</string>
     <string name="session_server_connect_failed">%1$s-სთან დაკავშირება ვერ მოხერხდა</string>
     <string name="session_server_sign_in_failed">%1$s-ში შესვლა ვერ მოხერხდა</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho დახურულია: %1$s</string>
+    <string name="session_server_switched_off">ტელეფონით წვდომა გამორთულია: %1$s</string>
+    <string name="session_server_lost">%1$s გამორთულია ან ინტერნეტი არ აქვს</string>
+    <string name="session_server_not_connected">%1$s დაკავშირებული არ არის</string>
+    <string name="session_server_no_internet">ინტერნეტი არ გაქვთ</string>
+    <string name="session_server_chats_readable">თქვენი ჩატები კვლავ აქაა წასაკითხად</string>
+    <string name="session_server_maybe_closed">შესაძლოა, OpenRho იქ დახურულია</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">ბოლოს ჩანდა: %1$s</string>
+    <string name="session_server_seen_just_now">ბოლოს ჩანდა: ახლახან</string>
     <string name="session_server_pair_again">ხელახლა დაწყვილება</string>
     <string name="session_server_try_again_click_label">ხელახლა ცდა</string>
     <string name="session_server_pair_again_click_label">ხელახლა დაწყვილება</string>

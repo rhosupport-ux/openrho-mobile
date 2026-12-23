@@ -228,6 +228,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Išjungta</string>
+    <string name="server_model_variant_on">Įjungta</string>
     <string name="server_model_variant_extra_high">Ypač aukštas</string>
     <string name="server_model_variant_max">Maksimalus</string>
     <string name="server_delivery_steering">Nukreipimas</string>

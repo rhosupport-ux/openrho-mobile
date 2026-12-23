@@ -202,6 +202,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Pois käytöstä</string>
+    <string name="server_model_variant_on">Käytössä</string>
     <string name="server_model_variant_extra_high">Erittäin korkea</string>
     <string name="server_model_variant_max">Suurin</string>
     <string name="server_delivery_steering">Ohjaus</string>

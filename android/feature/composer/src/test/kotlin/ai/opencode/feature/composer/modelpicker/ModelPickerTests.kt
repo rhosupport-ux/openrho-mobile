@@ -146,8 +146,26 @@ class ModelPickerTests {
         assertEquals("max", scale.stepped(from = "high", by = 1))
         assertEquals("max", scale.stepped(from = "max", by = 1))
         assertNull(scale.stepped(from = null, by = -1))
-        assertEquals("Default", ModelLevelScale.label(null))
-        assertEquals("Extra High", ModelLevelScale.label("xhigh"))
+        assertEquals("Default", scale.label(null))
+        assertEquals("Extra High", scale.label("xhigh"))
+    }
+
+    @Test fun aKnownDefaultIsNamedInsteadOfAskingWhatDefaultMeans() {
+        val scale = ModelLevelScale(listOf("low", "medium", "high"), defaultVariant = "medium")
+        assertEquals(listOf("low", "medium", "high"), scale.levels)
+        assertEquals("Medium", scale.label(null))
+        assertEquals(1, scale.index(null))
+        assertEquals("A level the model no longer offers reads as its default", 1, scale.index("ultra"))
+        assertEquals("high", scale.stepped(from = null, by = 1))
+        assertEquals("A default the model doesn't offer is no default", listOf(null, "low"), ModelLevelScale(listOf("low"), "max").levels)
+        assertFalse(ModelLevelScale(listOf("low"), "low").isAdjustable)
+    }
+
+    @Test fun aModelThatOnlySwitchesThinkingSaysOnAndOff() {
+        val scale = ModelLevelScale(listOf("high", "none"), defaultVariant = "high")
+        assertEquals(listOf("Off", "On"), scale.levels.map { scale.label(it) })
+        assertEquals("On", scale.label(null))
+        assertEquals("With other levels beside it, high is a level", "High", ModelLevelScale(listOf("none", "low", "high")).label("high"))
     }
 
     @Test fun scrubbingStepsOneLevelPerThirtyPointsFromWhereTheHoldBegan() {

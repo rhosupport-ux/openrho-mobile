@@ -207,4 +207,9 @@
     <string name="composer_model_list_full_description">အပြည့်</string>
     <string name="composer_model_list_half_description">တစ်ဝက်</string>
     <string name="composer_model_favorite_description">အကြိုက်ဆုံးအဖြစ် မှတ်ပါ</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s ကွန်တက်စ်</string>
+    <string name="composer_model_sees_pictures_description">ပုံများကို မြင်နိုင်သည်</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">စဉ်းစားခြင်းကို အထွက်အဖြစ် ငွေတောင်းခံသည်။</string>
 </resources>

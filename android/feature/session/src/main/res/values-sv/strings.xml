@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Återansluter till %1$s…</string>
     <string name="session_server_connect_failed">Kunde inte ansluta till %1$s</string>
     <string name="session_server_sign_in_failed">Kunde inte logga in på %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho är stängt på %1$s</string>
+    <string name="session_server_switched_off">Telefonåtkomst är avstängd på %1$s</string>
+    <string name="session_server_lost">%1$s är avstängd eller saknar internet</string>
+    <string name="session_server_not_connected">%1$s är inte ansluten</string>
+    <string name="session_server_no_internet">Du har inget internet</string>
+    <string name="session_server_chats_readable">Dina chattar går fortfarande att läsa här</string>
+    <string name="session_server_maybe_closed">OpenRho kan vara stängt där</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Senast sedd: %1$s</string>
+    <string name="session_server_seen_just_now">Senast sedd: alldeles nyss</string>
     <string name="session_server_pair_again">Para ihop igen</string>
     <string name="session_server_try_again_click_label">försök igen</string>
     <string name="session_server_pair_again_click_label">para ihop igen</string>

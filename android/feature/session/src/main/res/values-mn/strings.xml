@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">%1$s руу дахин холбож байна…</string>
     <string name="session_server_connect_failed">%1$s руу холбогдож чадсангүй</string>
     <string name="session_server_sign_in_failed">%1$s руу нэвтэрч чадсангүй</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s дээр OpenRho хаалттай байна</string>
+    <string name="session_server_switched_off">%1$s дээр утасны хандалт унтраалттай байна</string>
+    <string name="session_server_lost">%1$s унтарсан эсвэл интернетгүй байна</string>
+    <string name="session_server_not_connected">%1$s холбогдоогүй байна</string>
+    <string name="session_server_no_internet">Танд интернет алга</string>
+    <string name="session_server_chats_readable">Таны чатуудыг эндээс уншсаар байж болно</string>
+    <string name="session_server_maybe_closed">Тэнд OpenRho хаалттай байж магадгүй</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Сүүлд харагдсан: %1$s</string>
+    <string name="session_server_seen_just_now">Сүүлд харагдсан: дөнгөж сая</string>
     <string name="session_server_pair_again">Дахин хослуулах</string>
     <string name="session_server_try_again_click_label">Дахин оролдох</string>
     <string name="session_server_pair_again_click_label">Дахин хослуулах</string>

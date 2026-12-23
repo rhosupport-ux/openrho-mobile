@@ -249,6 +249,17 @@
     <string name="session_server_reconnecting">S\'està reconnectant a %1$s…</string>
     <string name="session_server_connect_failed">No s\'ha pogut connectar a %1$s</string>
     <string name="session_server_sign_in_failed">No s\'ha pogut iniciar sessió a %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">L’OpenRho està tancat a %1$s</string>
+    <string name="session_server_switched_off">L’accés des del telèfon està desactivat a %1$s</string>
+    <string name="session_server_lost">%1$s està apagat o no té internet</string>
+    <string name="session_server_not_connected">%1$s no està connectat</string>
+    <string name="session_server_no_internet">No tens internet</string>
+    <string name="session_server_chats_readable">Els teus xats continuen aquí per llegir-los</string>
+    <string name="session_server_maybe_closed">Potser l’OpenRho hi està tancat</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Vist per última vegada: %1$s</string>
+    <string name="session_server_seen_just_now">Vist per última vegada: ara mateix</string>
     <string name="session_server_pair_again">Torna a aparellar</string>
     <string name="session_server_try_again_click_label">torna-ho a provar</string>
     <string name="session_server_pair_again_click_label">torna a aparellar</string>

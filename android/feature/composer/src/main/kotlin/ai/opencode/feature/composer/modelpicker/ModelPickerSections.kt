@@ -158,7 +158,7 @@ data class ModelPickerState(
     val currentLevelScale: ModelLevelScale?
         get() {
             val model = currentModelInfo ?: return null
-            return ModelLevelScale(model.variants).takeIf { it.isAdjustable }
+            return ModelLevelScale(model).takeIf { it.isAdjustable }
         }
 
     /** The current level; null is the model's default. */
@@ -177,8 +177,7 @@ data class ModelPickerState(
     /** The level word shown on the chip (`"High"`, `"Default"`, or null when the current model has no adjustable variants). */
     val currentChipLevelLabel: String?
         get() {
-            if (currentLevelScale == null) return null
-            return ModelLevelScale.label(currentLevel)
+            return currentLevelScale?.label(currentLevel)
         }
 
     /**
@@ -187,7 +186,7 @@ data class ModelPickerState(
      * the remembered variant in [modelVariants], else null (`"Default"`).
      */
     fun rememberedLevel(model: OpenCodeModel): String? {
-        val scale = ModelLevelScale(model.variants)
+        val scale = ModelLevelScale(model)
         if (!scale.isAdjustable) return null
         if (isFilteringModels) {
             val parsed = ModelSearch.parseLevelQuery(modelFilter).level

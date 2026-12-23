@@ -123,23 +123,21 @@ class HomeChildFeatureTests {
                 isEventStreamLive = false,
                 lastKnownActivityDeadline = now.plusMillis(HomeFeature.lastKnownActivityLifetime.inWholeMilliseconds),
                 isRecovering = true,
-                recoveryFailures = 1,
             )
         }
         // A second failure inside the grace stays Reconnecting.
-        store.send(HomeConnectionFeature.Action.ConnectionLost) { it.copy(recoveryFailures = 2) }
+        store.send(HomeConnectionFeature.Action.ConnectionLost)
         clock.advance(2.5.seconds)
         store.receive(HomeConnectionFeature.Action.ReconnectingGraceElapsed) { it.copy(showsRecovery = true) }
-        clock.advance(9.5.seconds)
+        clock.advance(2.5.seconds)
         store.receive(HomeConnectionFeature.Action.OfflineGraceElapsed(pathDown = false)) {
             it.copy(
                 connectionStatus = HomeConnectionFeature.State.ConnectionStatus.disconnected,
                 isRecovering = false,
                 showsRecovery = false,
-                recoveryFailures = 0,
             )
         }
-        clock.advance(HomeFeature.lastKnownActivityLifetime - 12.seconds)
+        clock.advance(HomeFeature.lastKnownActivityLifetime - 5.seconds)
         store.receive(HomeConnectionFeature.Action.LastKnownActivityExpired) { it.copy(lastKnownActivityDeadline = null) }
         store.finish()
     }
@@ -297,20 +295,19 @@ class HomeChildFeatureTests {
                 isEventStreamLive = false,
                 lastKnownActivityDeadline = now.plusMillis(HomeFeature.lastKnownActivityLifetime.inWholeMilliseconds),
                 isRecovering = true,
-                recoveryFailures = 1,
             )
         }
         clock.advance(1.seconds)
         second.send(OpenCodeServerEvent.Connected)
         store.receive(HomeConnectionFeature.Action.ServerConnected(server)) {
-            it.copy(isEventStreamLive = true, isRecovering = false, recoveryFailures = 0)
+            it.copy(isEventStreamLive = true, isRecovering = false)
         }
         assertEquals(2, subscriptions)
         store.send(HomeConnectionFeature.Action.ConnectionLost) {
-            it.copy(isEventStreamLive = false, isRecovering = true, recoveryFailures = 1)
+            it.copy(isEventStreamLive = false, isRecovering = true)
         }
         store.send(HomeConnectionFeature.Action.SceneEnteredBackground) {
-            it.copy(isInBackground = true, isRecovering = false, recoveryFailures = 0)
+            it.copy(isInBackground = true, isRecovering = false)
         }
         clock.advance(HomeFeature.lastKnownActivityLifetime)
         store.receive(HomeConnectionFeature.Action.LastKnownActivityExpired) { it.copy(lastKnownActivityDeadline = null) }

@@ -249,6 +249,17 @@
     <string name="session_server_reconnecting">Ponovno povezivanje sa %1$s…</string>
     <string name="session_server_connect_failed">Povezivanje sa %1$s nije uspjelo</string>
     <string name="session_server_sign_in_failed">Prijava na %1$s nije uspjela</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho je zatvoren na %1$s</string>
+    <string name="session_server_switched_off">Pristup s telefona je isključen na %1$s</string>
+    <string name="session_server_lost">%1$s je isključen ili nema internet</string>
+    <string name="session_server_not_connected">%1$s nije povezan</string>
+    <string name="session_server_no_internet">Nemate internet</string>
+    <string name="session_server_chats_readable">Vaši razgovori su i dalje ovdje za čitanje</string>
+    <string name="session_server_maybe_closed">OpenRho je tamo možda zatvoren</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Posljednji put viđen: %1$s</string>
+    <string name="session_server_seen_just_now">Posljednji put viđen: upravo sada</string>
     <string name="session_server_pair_again">Ponovo upari</string>
     <string name="session_server_try_again_click_label">pokušaj ponovo</string>
     <string name="session_server_pair_again_click_label">ponovo upari</string>

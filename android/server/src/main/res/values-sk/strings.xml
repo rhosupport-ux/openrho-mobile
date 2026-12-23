@@ -228,6 +228,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Vypnuté</string>
+    <string name="server_model_variant_on">Zapnuté</string>
     <string name="server_model_variant_extra_high">Mimoriadne vysoké</string>
     <string name="server_model_variant_max">Maximum</string>
     <string name="server_delivery_steering">Usmerňovanie</string>

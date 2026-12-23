@@ -233,6 +233,17 @@
     <string name="session_server_reconnecting">%1$s သို့ ပြန်ချိတ်ဆက်နေသည်…</string>
     <string name="session_server_connect_failed">%1$s သို့ မချိတ်ဆက်နိုင်ပါ</string>
     <string name="session_server_sign_in_failed">%1$s တွင် အကောင့်မဝင်နိုင်ပါ</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s တွင် OpenRho ပိတ်ထားသည်</string>
+    <string name="session_server_switched_off">%1$s တွင် ဖုန်းဝင်ရောက်ခွင့် ပိတ်ထားသည်</string>
+    <string name="session_server_lost">%1$s ပိတ်ထားသည် သို့မဟုတ် အင်တာနက် မရှိပါ</string>
+    <string name="session_server_not_connected">%1$s ချိတ်ဆက်မထားပါ</string>
+    <string name="session_server_no_internet">သင့်တွင် အင်တာနက် မရှိပါ</string>
+    <string name="session_server_chats_readable">သင့်ချတ်များကို ဤနေရာတွင် ဆက်ဖတ်နိုင်သည်</string>
+    <string name="session_server_maybe_closed">OpenRho ကို ထိုနေရာတွင် ပိတ်ထားနိုင်သည်</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">နောက်ဆုံးတွေ့ရချိန်- %1$s</string>
+    <string name="session_server_seen_just_now">နောက်ဆုံးတွေ့ရချိန်- ယခုလေးတင်</string>
     <string name="session_server_pair_again">ပြန်တွဲချိတ်ပါ</string>
     <string name="session_server_try_again_click_label">ပြန်ကြိုးစားပါ</string>
     <string name="session_server_pair_again_click_label">ပြန်တွဲချိတ်ပါ</string>

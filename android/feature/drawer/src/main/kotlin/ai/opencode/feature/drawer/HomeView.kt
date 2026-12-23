@@ -469,6 +469,7 @@ internal fun HomeFeature.State.serverConnectionNotice(): ServerConnectionNotice?
         errorMessage = connectionErrorMessage,
         server = server,
         isSwitching = switchingTo != null,
+        absence = connection.absence,
     )
 
 /** The pill's action, as Home's. */

@@ -215,6 +215,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Desactivat</string>
+    <string name="server_model_variant_on">Activat</string>
     <string name="server_model_variant_extra_high">Molt alt</string>
     <string name="server_model_variant_max">Màxim</string>
     <string name="server_delivery_steering">Redirecció</string>

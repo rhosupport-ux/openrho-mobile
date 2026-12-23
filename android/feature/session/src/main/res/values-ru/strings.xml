@@ -257,6 +257,17 @@
     <string name="session_server_reconnecting">Повторное подключение к %1$s…</string>
     <string name="session_server_connect_failed">Не удалось подключиться к %1$s</string>
     <string name="session_server_sign_in_failed">Не удалось войти на %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho закрыт на %1$s</string>
+    <string name="session_server_switched_off">Доступ с телефона выключен на %1$s</string>
+    <string name="session_server_lost">%1$s выключен или без интернета</string>
+    <string name="session_server_not_connected">%1$s не подключён</string>
+    <string name="session_server_no_internet">У вас нет интернета</string>
+    <string name="session_server_chats_readable">Ваши чаты по-прежнему можно читать здесь</string>
+    <string name="session_server_maybe_closed">Возможно, OpenRho там закрыт</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Последний раз в сети: %1$s</string>
+    <string name="session_server_seen_just_now">Последний раз в сети: только что</string>
     <string name="session_server_pair_again">Создать пару снова</string>
     <string name="session_server_try_again_click_label">попробовать снова</string>
     <string name="session_server_pair_again_click_label">создать пару снова</string>

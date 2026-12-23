@@ -210,4 +210,9 @@
     <string name="composer_model_list_full_description">Koko näyttö</string>
     <string name="composer_model_list_half_description">Puoli näyttöä</string>
     <string name="composer_model_favorite_description">Lisää suosikkeihin</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s konteksti</string>
+    <string name="composer_model_sees_pictures_description">Näkee kuvat</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Ajattelu laskutetaan tulosteena.</string>
 </resources>

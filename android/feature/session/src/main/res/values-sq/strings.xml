@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Po rilidhet me %1$s…</string>
     <string name="session_server_connect_failed">Nuk u lidh dot me %1$s</string>
     <string name="session_server_sign_in_failed">Nuk u krye dot hyrja në %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho është i mbyllur në %1$s</string>
+    <string name="session_server_switched_off">Hyrja nga telefoni është çaktivizuar në %1$s</string>
+    <string name="session_server_lost">%1$s është i fikur ose pa internet</string>
+    <string name="session_server_not_connected">%1$s nuk është i lidhur</string>
+    <string name="session_server_no_internet">Nuk keni internet</string>
+    <string name="session_server_chats_readable">Bisedat tuaja janë ende këtu për t’i lexuar</string>
+    <string name="session_server_maybe_closed">OpenRho mund të jetë i mbyllur atje</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Parë së fundi: %1$s</string>
+    <string name="session_server_seen_just_now">Parë së fundi: pikërisht tani</string>
     <string name="session_server_pair_again">Çifto sërish</string>
     <string name="session_server_try_again_click_label">provo sërish</string>
     <string name="session_server_pair_again_click_label">çifto sërish</string>

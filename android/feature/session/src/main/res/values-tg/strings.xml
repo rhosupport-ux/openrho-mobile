@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Ба %1$s аз нав пайваст шуда истодааст…</string>
     <string name="session_server_connect_failed">Ба %1$s пайваст нашуд</string>
     <string name="session_server_sign_in_failed">Воридшавӣ ба %1$s нашуд</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho дар %1$s пӯшида аст</string>
+    <string name="session_server_switched_off">Дастрасӣ аз телефон дар %1$s хомӯш аст</string>
+    <string name="session_server_lost">%1$s хомӯш аст ё интернет надорад</string>
+    <string name="session_server_not_connected">%1$s пайваст нест</string>
+    <string name="session_server_no_internet">Шумо интернет надоред</string>
+    <string name="session_server_chats_readable">Сӯҳбатҳои шуморо ҳанӯз дар ин ҷо хондан мумкин аст</string>
+    <string name="session_server_maybe_closed">Шояд OpenRho дар он ҷо пӯшида бошад</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Бори охир дида шуд: %1$s</string>
+    <string name="session_server_seen_just_now">Бори охир дида шуд: ҳозир</string>
     <string name="session_server_pair_again">Аз нав ҷуфт кунед</string>
     <string name="session_server_try_again_click_label">Аз нав кӯшиш кунед</string>
     <string name="session_server_pair_again_click_label">Аз нав ҷуфт кунед</string>

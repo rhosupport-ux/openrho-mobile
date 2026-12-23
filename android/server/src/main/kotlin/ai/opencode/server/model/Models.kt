@@ -76,6 +76,8 @@ data class OpenCodeModel(
     val catalogID: String? = null,
     /** Reasoning variants (`low`, `high`, `max`, …), in the server's order. */
     val variants: List<String> = emptyList(),
+    /** The variant a request without one behaves as, when the server knows: what shows until the person picks a level. */
+    val defaultVariant: String? = null,
     /** `canonical`: the provider this one stands for, for its icon. */
     val canonicalProviderID: String? = null,
     val providerName: String? = null,
@@ -181,10 +183,12 @@ val List<OpenCodeModel>.ambiguousShortNames: Set<String>
 object ModelVariant {
     private val order = listOf("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
 
-    fun label(id: String): String = when (id) {
-        "none" -> localized(R.string.server_model_variant_off)
-        "xhigh" -> localized(R.string.server_model_variant_extra_high)
-        "max" -> localized(R.string.server_model_variant_max)
+    /** [offered]: the model's variants. One that only switches thinking off or on has no levels to name. */
+    fun label(id: String, offered: List<String> = emptyList()): String = when {
+        id == "none" -> localized(R.string.server_model_variant_off)
+        id == "high" && offered.size == 2 && "none" in offered -> localized(R.string.server_model_variant_on)
+        id == "xhigh" -> localized(R.string.server_model_variant_extra_high)
+        id == "max" -> localized(R.string.server_model_variant_max)
         else -> id.take(1).uppercase() + id.drop(1)
     }
 

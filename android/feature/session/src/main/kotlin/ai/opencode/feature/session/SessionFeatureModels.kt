@@ -231,7 +231,7 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
 
 /** Picks [model] at [explicitLevel]; remembers the level and the model as recent. */
 private fun SessionFeature.pickWithLevel(model: OpenCodeModel, explicitLevel: String?, ticked: Boolean, state: State): State {
-    val scale = ModelLevelScale(model.variants)
+    val scale = ModelLevelScale(model)
     val normalized = explicitLevel?.takeIf { it != "default" && it in scale.levels }
     val ref = model.ref(normalized)
     val changes = state.currentModel?.let(model::matches) != true || state.currentLevel != normalized
@@ -249,7 +249,7 @@ private fun SessionFeature.pickWithLevel(model: OpenCodeModel, explicitLevel: St
 
 /** Scrubs or adjusts a model's remembered reasoning level in place. */
 private fun SessionFeature.modelRowLevelChanged(model: OpenCodeModel, level: String?, state: State): State {
-    val scale = ModelLevelScale(model.variants)
+    val scale = ModelLevelScale(model)
     if (!scale.isAdjustable) return state
     val normalized = level?.takeIf { it != "default" && it in scale.levels }
     val storedVariant = normalized ?: "default"

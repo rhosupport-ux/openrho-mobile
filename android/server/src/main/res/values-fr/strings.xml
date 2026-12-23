@@ -215,6 +215,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Désactivé</string>
+    <string name="server_model_variant_on">Activé</string>
     <string name="server_model_variant_extra_high">Très élevé</string>
     <string name="server_model_variant_max">Max</string>
     <string name="server_delivery_steering">Orientation</string>

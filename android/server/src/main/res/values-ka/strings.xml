@@ -202,6 +202,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">გამორთული</string>
+    <string name="server_model_variant_on">ჩართული</string>
     <string name="server_model_variant_extra_high">ძალიან მაღალი</string>
     <string name="server_model_variant_max">მაქსიმალური</string>
     <string name="server_delivery_steering">მიმართულების მიცემა</string>

@@ -239,6 +239,7 @@ internal data class ModelInfoPayload(
     val capabilities: Capabilities? = null,
     val limit: Limit? = null,
     val variants: List<Variant>? = null,
+    val defaultVariant: String? = null,
 ) {
     @Serializable data class Capabilities(val input: List<String>? = null)
     @Serializable data class Limit(val context: Int? = null)
@@ -279,6 +280,7 @@ internal data class ModelInfoPayload(
             contextLimit = limit?.context?.takeIf { it > 0 },
             catalogID = id?.takeIf { it != modelID },
             variants = (variants ?: emptyList()).map { it.id }.filter { it != "default" },
+            defaultVariant = defaultVariant?.takeIf { default -> variants.orEmpty().any { it.id == default } && default != "default" },
             canonicalProviderID = canonical,
             providerName = providerNames[providerID],
         )

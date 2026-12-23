@@ -210,4 +210,9 @@
     <string name="composer_model_list_full_description">Fuld</string>
     <string name="composer_model_list_half_description">Halv</string>
     <string name="composer_model_favorite_description">Gør til favorit</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s kontekst</string>
+    <string name="composer_model_sees_pictures_description">Ser billeder</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Tænkning afregnes som output.</string>
 </resources>

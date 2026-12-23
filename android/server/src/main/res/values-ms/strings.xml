@@ -189,6 +189,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Dimatikan</string>
+    <string name="server_model_variant_on">Dihidupkan</string>
     <string name="server_model_variant_extra_high">Sangat tinggi</string>
     <string name="server_model_variant_max">Maksimum</string>
     <string name="server_delivery_steering">Mengarah</string>

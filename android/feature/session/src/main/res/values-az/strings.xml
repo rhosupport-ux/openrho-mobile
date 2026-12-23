@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">%1$s ilə yenidən bağlantı qurulur…</string>
     <string name="session_server_connect_failed">%1$s ilə bağlantı qurmaq mümkün olmadı</string>
     <string name="session_server_sign_in_failed">%1$s serverinə giriş alınmadı</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho %1$s üzərində bağlıdır</string>
+    <string name="session_server_switched_off">%1$s üzərində telefon girişi söndürülüb</string>
+    <string name="session_server_lost">%1$s sönülüdür və ya internetə qoşulmayıb</string>
+    <string name="session_server_not_connected">%1$s qoşulu deyil</string>
+    <string name="session_server_no_internet">İnternet bağlantınız yoxdur</string>
+    <string name="session_server_chats_readable">Söhbətləriniz hələ də buradadır, oxuya bilərsiniz</string>
+    <string name="session_server_maybe_closed">OpenRho orada bağlı ola bilər</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Son görülmə: %1$s</string>
+    <string name="session_server_seen_just_now">Son görülmə: indicə</string>
     <string name="session_server_pair_again">Yenidən cütləşdir</string>
     <string name="session_server_try_again_click_label">Yenidən cəhd et</string>
     <string name="session_server_pair_again_click_label">Yenidən cütləşdir</string>

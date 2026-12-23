@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Reconnecting to %1$s…</string>
     <string name="session_server_connect_failed">Couldn’t connect to %1$s</string>
     <string name="session_server_sign_in_failed">Couldn’t sign in to %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho is closed on %1$s</string>
+    <string name="session_server_switched_off">Phone access is off on %1$s</string>
+    <string name="session_server_lost">%1$s is off or has no internet</string>
+    <string name="session_server_not_connected">%1$s isn’t connected</string>
+    <string name="session_server_no_internet">You have no internet</string>
+    <string name="session_server_chats_readable">Your chats are still here to read</string>
+    <string name="session_server_maybe_closed">OpenRho may be closed there</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Last seen %1$s</string>
+    <string name="session_server_seen_just_now">Last seen just now</string>
     <string name="session_server_pair_again">Pair Again</string>
     <string name="session_server_try_again_click_label">try again</string>
     <string name="session_server_pair_again_click_label">pair again</string>

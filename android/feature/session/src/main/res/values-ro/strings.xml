@@ -249,6 +249,17 @@
     <string name="session_server_reconnecting">Se reconectează la %1$s…</string>
     <string name="session_server_connect_failed">Conectarea la %1$s nu a reușit</string>
     <string name="session_server_sign_in_failed">Autentificarea la %1$s nu a reușit</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho este închis pe %1$s</string>
+    <string name="session_server_switched_off">Accesul de pe telefon este dezactivat pe %1$s</string>
+    <string name="session_server_lost">%1$s este oprit sau nu are internet</string>
+    <string name="session_server_not_connected">%1$s nu este conectat</string>
+    <string name="session_server_no_internet">Nu ai internet</string>
+    <string name="session_server_chats_readable">Conversațiile tale pot fi citite în continuare aici</string>
+    <string name="session_server_maybe_closed">Este posibil ca OpenRho să fie închis acolo</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Văzut ultima dată: %1$s</string>
+    <string name="session_server_seen_just_now">Văzut ultima dată: chiar acum</string>
     <string name="session_server_pair_again">Asociază din nou</string>
     <string name="session_server_try_again_click_label">încearcă din nou</string>
     <string name="session_server_pair_again_click_label">asociază din nou</string>

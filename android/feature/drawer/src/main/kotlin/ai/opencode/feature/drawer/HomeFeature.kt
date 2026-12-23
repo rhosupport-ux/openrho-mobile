@@ -52,6 +52,7 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.SessionActivity
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.learningFirstPrompt
+import ai.opencode.server.rhobear.ServerAbsence
 import java.time.Instant
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -666,6 +667,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object SceneBecameActive : Action
         data object ReconnectingGraceElapsed : Action
         data class OfflineGraceElapsed(val pathDown: Boolean) : Action
+        data class AbsenceLearned(val absence: ServerAbsence?) : Action
         /** Server Flow: the note's Try Again or Pair Again. */
         data object ServerSwitchNoteActionTapped : Action
         /** The network path came back or moved to another interface. */
@@ -797,6 +799,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object LastKnownActivity : CancelID
         data object NetworkPath : CancelID
         data object ConnectionGrace : CancelID
+        data object Absence : CancelID
         data object LiveUpdatesAfterLeaving : CancelID
         data object SessionActivityWait : CancelID
         data class CachedTranscript(val sessionID: String) : CancelID

@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Επανασύνδεση με %1$s…</string>
     <string name="session_server_connect_failed">Αδυναμία σύνδεσης με %1$s</string>
     <string name="session_server_sign_in_failed">Αδυναμία εισόδου σε %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">Το OpenRho είναι κλειστό στο %1$s</string>
+    <string name="session_server_switched_off">Η πρόσβαση από το τηλέφωνο είναι ανενεργή στο %1$s</string>
+    <string name="session_server_lost">Το %1$s είναι σβηστό ή δεν έχει ίντερνετ</string>
+    <string name="session_server_not_connected">Το %1$s δεν είναι συνδεδεμένο</string>
+    <string name="session_server_no_internet">Δεν έχετε ίντερνετ</string>
+    <string name="session_server_chats_readable">Οι συνομιλίες σας είναι ακόμη εδώ για ανάγνωση</string>
+    <string name="session_server_maybe_closed">Το OpenRho μπορεί να είναι κλειστό εκεί</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Τελευταία εμφάνιση: %1$s</string>
+    <string name="session_server_seen_just_now">Τελευταία εμφάνιση: μόλις τώρα</string>
     <string name="session_server_pair_again">Νέα ζευγοποίηση</string>
     <string name="session_server_try_again_click_label">δοκιμάστε ξανά</string>
     <string name="session_server_pair_again_click_label">νέα ζευγοποίηση</string>

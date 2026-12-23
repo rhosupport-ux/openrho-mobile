@@ -215,6 +215,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Izslēgts</string>
+    <string name="server_model_variant_on">Ieslēgts</string>
     <string name="server_model_variant_extra_high">Īpaši augsts</string>
     <string name="server_model_variant_max">Maksimāls</string>
     <string name="server_delivery_steering">Virzīšana</string>

@@ -257,6 +257,17 @@
     <string name="session_server_reconnecting">Iš naujo jungiamasi prie %1$s…</string>
     <string name="session_server_connect_failed">Nepavyko prisijungti prie %1$s</string>
     <string name="session_server_sign_in_failed">Nepavyko prisijungti prie %1$s paskyros</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">„OpenRho“ uždaryta kompiuteryje %1$s</string>
+    <string name="session_server_switched_off">Prieiga iš telefono išjungta kompiuteryje %1$s</string>
+    <string name="session_server_lost">%1$s išjungtas arba neturi interneto</string>
+    <string name="session_server_not_connected">%1$s neprijungtas</string>
+    <string name="session_server_no_internet">Neturite interneto</string>
+    <string name="session_server_chats_readable">Pokalbius vis dar galite skaityti čia</string>
+    <string name="session_server_maybe_closed">„OpenRho“ ten gali būti uždaryta</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Paskutinį kartą matytas: %1$s</string>
+    <string name="session_server_seen_just_now">Paskutinį kartą matytas: ką tik</string>
     <string name="session_server_pair_again">Susieti iš naujo</string>
     <string name="session_server_try_again_click_label">bandyti dar kartą</string>
     <string name="session_server_pair_again_click_label">susieti iš naujo</string>

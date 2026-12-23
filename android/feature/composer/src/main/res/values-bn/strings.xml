@@ -210,4 +210,9 @@
     <string name="composer_model_list_full_description">পুরো</string>
     <string name="composer_model_list_half_description">অর্ধেক</string>
     <string name="composer_model_favorite_description">পছন্দের তালিকায় যোগ করুন</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s কনটেক্সট</string>
+    <string name="composer_model_sees_pictures_description">ছবি দেখতে পারে</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">চিন্তার খরচ আউটপুট হিসেবে ধরা হয়।</string>
 </resources>

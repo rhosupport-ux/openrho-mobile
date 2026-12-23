@@ -241,6 +241,17 @@
     <string name="session_server_reconnecting">Yhdistetään uudelleen palvelimeen %1$s…</string>
     <string name="session_server_connect_failed">Yhteys palvelimeen %1$s epäonnistui</string>
     <string name="session_server_sign_in_failed">Kirjautuminen palvelimeen %1$s epäonnistui</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho on suljettu koneella %1$s</string>
+    <string name="session_server_switched_off">Puhelimen käyttö on pois päältä koneella %1$s</string>
+    <string name="session_server_lost">%1$s on sammutettu tai ilman nettiä</string>
+    <string name="session_server_not_connected">%1$s ei ole yhteydessä</string>
+    <string name="session_server_no_internet">Sinulla ei ole nettiyhteyttä</string>
+    <string name="session_server_chats_readable">Keskustelusi ovat yhä luettavissa täällä</string>
+    <string name="session_server_maybe_closed">OpenRho voi olla siellä suljettu</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Viimeksi nähty: %1$s</string>
+    <string name="session_server_seen_just_now">Viimeksi nähty: juuri nyt</string>
     <string name="session_server_pair_again">Muodosta laitepari uudelleen</string>
     <string name="session_server_try_again_click_label">yritä uudelleen</string>
     <string name="session_server_pair_again_click_label">muodosta laitepari uudelleen</string>

@@ -189,6 +189,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">ပိတ်</string>
+    <string name="server_model_variant_on">ဖွင့်</string>
     <string name="server_model_variant_extra_high">အလွန်မြင့်</string>
     <string name="server_model_variant_max">အမြင့်ဆုံး</string>
     <string name="server_delivery_steering">လမ်းညွှန်ခြင်း</string>

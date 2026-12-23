@@ -207,4 +207,9 @@
     <string name="composer_model_list_full_description">ពេញ</string>
     <string name="composer_model_list_half_description">ពាក់កណ្តាល</string>
     <string name="composer_model_favorite_description">ដាក់ជាចំណូលចិត្ត</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">បរិបទ %1$s</string>
+    <string name="composer_model_sees_pictures_description">មើលឃើញរូបភាព</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">ការគិតត្រូវបានគិតថ្លៃជាលទ្ធផលចេញ។</string>
 </resources>

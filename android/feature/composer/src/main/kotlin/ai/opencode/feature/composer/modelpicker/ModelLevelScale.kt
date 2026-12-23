@@ -3,17 +3,23 @@ package ai.opencode.feature.composer.modelpicker
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.composer.R
 import ai.opencode.server.model.ModelVariant
+import ai.opencode.server.model.OpenCodeModel
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.sign
 
 /**
  * The thinking levels a model offers, as the level panel and the meter's slide step through
- * them: the model's default first, then its variants lowest to highest. A null level is the
- * default.
+ * them: its variants lowest to highest. A null level is the model's default: the variant it stands
+ * for when the server says which, else a stop of its own, first.
  */
-class ModelLevelScale(variants: List<String>) {
-    val levels: List<String?> = listOf<String?>(null) + ModelVariant.sorted(variants.filter { it != "default" })
+class ModelLevelScale(variants: List<String>, defaultVariant: String? = null) {
+    constructor(model: OpenCodeModel) : this(model.variants, model.defaultVariant)
+
+    private val defaultLevel: String? = defaultVariant?.takeIf { it != "default" && it in variants }
+
+    val levels: List<String?> =
+        (if (defaultLevel == null) listOf<String?>(null) else emptyList()) + ModelVariant.sorted(variants.filter { it != "default" })
 
     val count: Int get() = levels.size
 
@@ -23,10 +29,14 @@ class ModelLevelScale(variants: List<String>) {
     /** The variants alone, for the level bars. */
     val variants: List<String> get() = levels.filterNotNull()
 
-    /** A level's stop; the default, `"default"`, or a level the model no longer offers is the first. */
-    fun index(of: String?): Int {
-        if (of == null || of == "default") return 0
-        return levels.indexOf(of).takeIf { it >= 0 } ?: 0
+    /** A level's stop; null, `"default"`, or a level the model no longer offers is the default's. */
+    fun index(of: String?): Int =
+        levels.indexOf(of?.takeIf { it != "default" } ?: defaultLevel).takeIf { it >= 0 } ?: levels.indexOf(defaultLevel).coerceAtLeast(0)
+
+    /** The word for [level]: the default says which level it is, when that's known. */
+    fun label(level: String?): String {
+        val shown = level?.takeIf { it != "default" } ?: defaultLevel ?: return localized(R.string.composer_model_level_default)
+        return ModelVariant.label(shown, variants)
     }
 
     fun level(at: Int): String? = levels[at.coerceIn(0, levels.size - 1)]
@@ -45,16 +55,11 @@ class ModelLevelScale(variants: List<String>) {
         return (from + moved).coerceIn(0, levels.size - 1)
     }
 
-    override fun equals(other: Any?): Boolean = other is ModelLevelScale && other.levels == levels
-    override fun hashCode(): Int = levels.hashCode()
+    override fun equals(other: Any?): Boolean = other is ModelLevelScale && other.levels == levels && other.defaultLevel == defaultLevel
+    override fun hashCode(): Int = 31 * levels.hashCode() + defaultLevel.hashCode()
     override fun toString(): String = "ModelLevelScale($levels)"
 
     companion object {
-        fun label(level: String?): String {
-            if (level == null || level == "default") return localized(R.string.composer_model_level_default)
-            return ModelVariant.label(level)
-        }
-
         /** `ModelLevelScale.scrubStep` (pt → dp). */
         const val SCRUB_STEP: Double = 30.0
     }

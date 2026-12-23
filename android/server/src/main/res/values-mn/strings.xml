@@ -202,6 +202,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Унтраалттай</string>
+    <string name="server_model_variant_on">Асаалттай</string>
     <string name="server_model_variant_extra_high">Маш өндөр</string>
     <string name="server_model_variant_max">Дээд</string>
     <string name="server_delivery_steering">Чиглүүлж байна</string>

@@ -5,6 +5,8 @@ import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.feature.session.ServerConnectionNotice
+import ai.opencode.server.rhobear.ServerAbsence
+import java.time.Instant
 import ai.opencode.feature.session.ServerFlowTunables
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
@@ -120,6 +122,8 @@ operator fun ServerConnectionNotice.Companion.invoke(
     errorMessage: String?,
     server: OpenCodeServer,
     isSwitching: Boolean,
+    absence: ServerAbsence? = null,
+    now: Instant = Instant.now(),
 ): ServerConnectionNotice? = of(
     isConnected = status == HomeConnectionFeature.State.ConnectionStatus.connected,
     isReconnecting = status == HomeConnectionFeature.State.ConnectionStatus.reconnecting,
@@ -127,6 +131,8 @@ operator fun ServerConnectionNotice.Companion.invoke(
     errorMessage = errorMessage,
     serverName = server.friendlyName,
     isSwitching = isSwitching,
+    absence = absence,
+    now = now,
 )
 
 /** The server the drawer shows. */
