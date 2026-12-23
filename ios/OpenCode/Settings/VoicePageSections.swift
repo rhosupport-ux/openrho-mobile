@@ -19,23 +19,125 @@ extension VoiceSettingsFeature.State {
   }
 }
 
-/// Settings › Voice, Read Aloud: the voice Listen reads replies with.
-struct VoiceReadAloudSection: View {
+/// The four signs in the order a talk goes. Large text sets them two by two.
+struct VoicePartTabs: View {
+  @Binding var part: VoicePart
+  let value: (VoicePart) -> String
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+  @ScaledMetric(relativeTo: .title) private var signSize = 36.0
+
+  var body: some View {
+    let columns = Array(repeating: GridItem(.flexible(), spacing: 8, alignment: .top), count: dynamicTypeSize.isAccessibilitySize ? 2 : 4)
+    LazyVGrid(columns: columns, spacing: 8) {
+      ForEach(VoicePart.allCases) { tab($0) }
+    }
+    .accessibilityElement(children: .contain)
+    .accessibilityLabel("Parts of a talk")
+  }
+
+  private func tab(_ item: VoicePart) -> some View {
+    let isPicked = item == part
+    return Button {
+      part = item
+    } label: {
+      VStack(spacing: 4) {
+        Image(item.sign)
+          .resizable()
+          .scaledToFit()
+          .frame(width: min(signSize, 56), height: min(signSize, 56))
+          .foregroundStyle(isPicked ? Color.accentColor : Color.primary)
+        Text(item.rawValue)
+          .font(.footnote.weight(.semibold))
+          .foregroundStyle(Color.primary)
+          .lineLimit(1)
+          .minimumScaleFactor(0.8)
+        Text(value(item))
+          .font(.caption)
+          .foregroundStyle(Color.secondary)
+          .lineLimit(1)
+          .minimumScaleFactor(0.8)
+      }
+      .frame(maxWidth: .infinity)
+      .padding(.horizontal, 4)
+      .padding(.vertical, 12)
+      .background(isPicked ? Color.accentColor.opacity(0.12) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22, style: .continuous))
+      .contentShape(.rect(cornerRadius: 22, style: .continuous))
+    }
+    .openCodePressStyle()
+    .accessibilityElement(children: .combine)
+    .accessibilityAddTraits(isPicked ? .isSelected : [])
+    .accessibilityIdentifier("voice-part-\(item)")
+  }
+}
+
+/// One of a list to pick from.
+struct VoiceChoiceRow: View {
+  let title: String
+  var note: String?
+  let isPicked: Bool
+
+  var body: some View {
+    HStack(spacing: 10) {
+      VStack(alignment: .leading, spacing: 2) {
+        Text(title)
+          .foregroundStyle(Color.primary)
+        if let note {
+          Text(note)
+            .font(.footnote)
+            .foregroundStyle(Color.secondary)
+        }
+      }
+      Spacer(minLength: 4)
+      Image(systemName: "checkmark")
+        .font(.subheadline.weight(.semibold))
+        .foregroundStyle(Color.accentColor)
+        .opacity(isPicked ? 1 : 0)
+        .accessibilityHidden(true)
+    }
+    .frame(maxWidth: .infinity, minHeight: 28, alignment: .leading)
+    .contentShape(.rect)
+    .accessibilityElement(children: .combine)
+  }
+}
+
+/// Speaks: the voice of a live talk, then the one that reads answers aloud and how fast.
+struct VoiceSpeaksSections: View {
+  let store: StoreOf<VoiceSettingsFeature>
+  var send: (HomeFeature.SettingsAction) -> Void
   @Shared(.listenVoice) private var saved
   @State private var name: String?
 
   var body: some View {
+    if let talkVoice = store.talkVoice {
+      Section("In a live talk") {
+        NavigationLink {
+          CallVoicePicker(store: store, send: send)
+        } label: {
+          LabeledContent("Voice", value: talkVoice)
+        }
+        .accessibilityIdentifier("voice-picker-row")
+      }
+    }
     Section {
       NavigationLink {
         ListenVoicePicker()
       } label: {
-        LabeledContent("Voice", value: name ?? "Automatic")
+        LabeledContent("This \(ThisDevice.name)", value: name ?? "Automatic")
       }
       .accessibilityIdentifier("listen-voice-row")
+      VStack(alignment: .leading, spacing: 8) {
+        Text("Speed")
+        Picker("Speed", selection: Binding(get: { store.listenSpeed }, set: { store.send(.listenSpeedPicked($0)) })) {
+          ForEach(ListenPlace.speeds, id: \.self) { Text("\($0.formatted())×").tag($0) }
+        }
+        .pickerStyle(.segmented)
+        .accessibilityIdentifier("listen-speed")
+      }
+      .padding(.vertical, 4)
     } header: {
-      Label("Read Aloud", systemImage: "speaker.wave.2.fill")
+      Text("Reading answers aloud")
     } footer: {
-      Text("Tap Listen under an answer to hear it. These are \(ThisDevice.name) voices: free, no key.")
+      Text("Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices.")
     }
     .task(id: saved) {
       name = saved.isEmpty ? nil : await ListenVoice.installed().first { $0.id == saved }?.name
@@ -43,39 +145,130 @@ struct VoiceReadAloudSection: View {
   }
 }
 
-/// Settings › Voice, Dictate: what turns speech into words in the message box.
-struct VoiceDictateSection: View {
-  var body: some View {
-    Section {
-      LabeledContent("Model", value: "Apple, on This \(ThisDevice.name)")
-        .accessibilityIdentifier("dictate-model-row")
-    } header: {
-      Label("Dictate", systemImage: "mic.fill")
-    } footer: {
-      Text("The microphone writes what you say into the message box. Your voice stays on this \(ThisDevice.name).")
-    }
-  }
-}
-
-/// Settings › Voice, API Keys: OpenAI's on this device, Google's on the computer.
-struct VoiceKeysSection: View {
+/// Takes turns: when your turn is over. Only Realtime takes a setting.
+struct VoiceTurnsSection: View {
   let store: StoreOf<VoiceSettingsFeature>
   var send: (HomeFeature.SettingsAction) -> Void
 
   var body: some View {
-    Section {
-      NavigationLink {
-        VoiceProviderAccountPage(store: store, send: send)
-      } label: {
-        LabeledContent("OpenAI", value: store.openAIKeyValue)
+    let turns = store.voiceTurns
+    if store.pageEngine == .realtime {
+      Section {
+        mode(.smart, "Smart", "It hears if your sentence is finished")
+        mode(.simple, "Simple", "A pause ends your turn")
+        if turns.mode == .simple {
+          slider(
+            "How long a pause ends your turn", value: "\((Double(turns.pause) / 1000).formatted(.number.precision(.fractionLength(1)))) s",
+            ends: ("Quick", "Patient"), at: turns.pause, in: VoiceTurns.pauses, step: 100
+          ) { $0.pause = $1 }
+          slider(
+            "What counts as speech", value: (Double(turns.loudness) / 100).formatted(.percent.precision(.fractionLength(0))),
+            ends: ("A whisper", "Noisy room"), at: turns.loudness, in: VoiceTurns.loudnesses, step: 5, note: "How sure it must be that you are talking."
+          ) { $0.loudness = $1 }
+          if !turns.isNormal {
+            Button("Back to normal") { store.send(.turnsChanged(VoiceTurns(mode: .simple))) }
+              .accessibilityIdentifier("voice-turns-normal")
+          }
+        }
+      } footer: {
+        if turns.mode == .smart {
+          Text("It listens to how you say it. A thinking pause does not end your turn, a finished sentence does. You can cut in at any time. Your next talk starts with this.")
+        } else {
+          Text("You can cut in at any time. Your next talk starts with this.")
+        }
       }
-      .accessibilityIdentifier("voice-keys-openai")
-      LabeledContent("Google", value: store.googleKeyValue)
-        .accessibilityIdentifier("voice-keys-google")
-    } header: {
-      Label("API Keys", systemImage: "key.fill")
-    } footer: {
-      Text("Talk needs one of these. An OpenAI key stays in this \(ThisDevice.name)’s keychain and goes only to OpenAI.")
+    } else {
+      Section {
+        VStack(alignment: .leading, spacing: 2) {
+          Text("By itself")
+          Text("\(store.thinksName) hears by itself when you have finished. There is nothing to set.")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+        if store.pageEngine == .gptLive {
+          Button("Set it myself, with Realtime") {
+            store.send(.voiceEngineChanged(.realtime))
+            send(.voiceEngineChanged(.realtime))
+          }
+          .accessibilityIdentifier("voice-turns-realtime")
+        }
+      }
+    }
+  }
+
+  private func mode(_ mode: VoiceTurns.Mode, _ title: String, _ note: String) -> some View {
+    let isPicked = store.voiceTurns.mode == mode
+    return Button {
+      change { $0.mode = mode }
+    } label: {
+      VoiceChoiceRow(title: title, note: note, isPicked: isPicked)
+    }
+    .buttonStyle(.plain)
+    .accessibilityAddTraits(isPicked ? .isSelected : [])
+    .accessibilityIdentifier("voice-turns-\(mode.rawValue)")
+  }
+
+  private func slider(
+    _ title: String, value: String, ends: (String, String), at: Int, in range: ClosedRange<Int>, step: Int, note: String? = nil,
+    set: @escaping (inout VoiceTurns, Int) -> Void
+  ) -> some View {
+    VStack(alignment: .leading, spacing: 4) {
+      LabeledContent(title, value: value)
+      Slider(
+        value: Binding(get: { Double(at) }, set: { at in change { set(&$0, Int(at.rounded())) } }),
+        in: Double(range.lowerBound)...Double(range.upperBound), step: Double(step)
+      ) {
+        Text(title)
+      }
+      .accessibilityValue(value)
+      HStack {
+        Text(ends.0)
+        Spacer()
+        Text(ends.1)
+      }
+      .font(.footnote)
+      .foregroundStyle(.secondary)
+      .accessibilityHidden(true)
+      if let note {
+        Text(note)
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+      }
+    }
+    .padding(.vertical, 4)
+  }
+
+  private func change(_ change: (inout VoiceTurns) -> Void) {
+    var turns = store.voiceTurns
+    change(&turns)
+    store.send(.turnsChanged(turns))
+  }
+}
+
+/// Whose key a pasted text is, told by how it starts.
+nonisolated enum VoiceKeyOwner: Equatable {
+  case openAI, xAI, google
+
+  init?(key: String) {
+    if key.hasPrefix("sk-") { self = .openAI } else if key.hasPrefix("xai-") { self = .xAI } else if key.hasPrefix("AIza") { self = .google } else { return nil }
+  }
+
+  /// The model calls move to with this key.
+  var engine: VoiceEngine? {
+    switch self {
+    case .openAI: .gptLive
+    case .xAI: .grok
+    case .google: nil
+    }
+  }
+
+  /// Why this key can't be used here. It is not kept and goes to nobody.
+  func refusal(onAccountPage: Bool) -> String? {
+    switch self {
+    case .openAI: nil
+    case .google: "That is a Google key. Google talks run through your computer: add the key there."
+    case .xAI: onAccountPage || !VoiceProvider.callable.contains(.xAI) ? "That is an xAI key. This one needs an OpenAI key." : nil
     }
   }
 }

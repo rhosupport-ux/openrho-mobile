@@ -7,7 +7,6 @@ import SwiftUI
 /// Grok's xAI Key row, and on Your OpenAI Account.
 struct VoiceKeyEditor: View {
   let store: StoreOf<VoiceSettingsFeature>
-  var send: (HomeFeature.SettingsAction) -> Void
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   var body: some View {
@@ -74,20 +73,9 @@ struct VoiceKeyEditor: View {
   }
 
   private var apiKeyBinding: Binding<String> {
-    let provider = store.activeProvider
-    return Binding(
+    Binding(
       get: { store.keyEngine.apiKey(openAI: store.openAIAPIKey, xAI: store.xaiAPIKey) ?? "" },
-      set: { value in
-        store.send(.apiKeyEdited(value))
-        let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
-        let saved = trimmed.isEmpty ? nil : trimmed
-        switch provider {
-        case .openAI: send(.openAIAPIKeyChanged(saved))
-        case .xAI: send(.xaiAPIKeyChanged(saved))
-        // Rho Omni has no phone key: its account lives in RHOBEAR Omni settings.
-        case .rhobear: break
-        }
-      }
+      set: { store.send(.apiKeyEdited($0)) }
     )
   }
 }

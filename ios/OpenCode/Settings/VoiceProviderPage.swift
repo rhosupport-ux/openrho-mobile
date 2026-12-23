@@ -165,7 +165,7 @@ struct VoiceProviderAccountPage: View {
       }
       Section {
         // The key, revealed or about to be, out of every screenshot.
-        VoiceKeyEditor(store: store, send: send)
+        VoiceKeyEditor(store: store)
           .hidesFromScreenshots()
         if store.isCheckingKey {
           Text("Checking with OpenAI…")

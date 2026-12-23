@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import XCTest
 
 /// Settings → Voice → Voice against `scripts/session-lab.py`, then the
@@ -59,6 +61,7 @@ final class VoicePickerTests: SessionLabUITestCase {
     tap(app.navigationBars["Session rendering lab"].buttons.firstMatch)
     tap(app.navigationBars["History"].buttons.firstMatch)
     XCTAssertTrue(app.navigationBars["Voice"].waitForExistence(timeout: 5))
+    tap(app.buttons["voice-part-speaks"])
     try await choose("marin")
   }
 
@@ -68,6 +71,9 @@ final class VoicePickerTests: SessionLabUITestCase {
     XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(600))
     tap(app.buttons["settings-voice"])
+    let speaks = app.buttons["voice-part-speaks"]
+    XCTAssertTrue(speaks.waitForExistence(timeout: 5))
+    tap(speaks)
     XCTAssertTrue(voiceRow.waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(700))
   }
