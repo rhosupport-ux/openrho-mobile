@@ -1,7 +1,5 @@
 package ai.opencode.feature.settings.start
 
-import ai.opencode.core.ui.OpenCodeIconButton
-import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -98,10 +96,7 @@ private fun Pill(text: String, enabled: Boolean, onClick: () -> Unit) {
 /** The first start's three answers, to change any time. */
 @Composable
 private fun About(state: StartFeature.State, catalog: StartCatalog, send: (Action) -> Unit) {
-    OpenCodeIconButton(
-        symbol = SFSymbol.ChevronBackward, contentDescription = stringResource(ai.opencode.core.R.string.common_back),
-        onClick = { send(Action.AboutTapped(false)) }, style = OpenCodeIconButtonStyle.Standard,
-    )
+    StartBack({ send(Action.AboutTapped(false)) })
     StartTitle(stringResource(R.string.settings_start_job_title), Modifier.semantics { heading() })
     StartJobs(state, catalog, send)
     StartTitle(stringResource(R.string.settings_start_view_title), Modifier.padding(top = 16.dp).semantics { heading() })

@@ -2,8 +2,6 @@ package ai.opencode.feature.settings.start
 
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
-import ai.opencode.core.ui.OpenCodeIconButton
-import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -22,16 +20,19 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -54,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -163,18 +165,13 @@ private fun StartFrame(
 ) {
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp), contentAlignment = Alignment.CenterStart) {
-            OpenCodeIconButton(
-                symbol = SFSymbol.ChevronBackward,
-                contentDescription = stringResource(ai.opencode.core.R.string.common_back),
-                onClick = { send(Action.Back) },
-                style = OpenCodeIconButtonStyle.Standard,
-            )
+            StartBack({ send(Action.Back) })
             header()
         }
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = if (centred) Alignment.Center else Alignment.TopCenter) {
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
             Column(
-                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight).padding(horizontal = 24.dp, vertical = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp, if (centred) Alignment.CenterVertically else Alignment.Top),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 content = content,
             )
@@ -217,7 +214,7 @@ private fun StartScenes(state: StartFeature.State, catalog: StartCatalog?, reduc
             val (title, lead) = words(state.scene)
             StartTitle(stringResource(title), Modifier.semantics { heading() })
             lead?.let { StartLead(stringResource(it)) }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.weight(1f))
             if (catalog != null) when (state.scene) {
                 Scene.Job -> StartJobs(state, catalog, send)
                 Scene.Tools -> StartTools(state, catalog, send)
@@ -226,6 +223,7 @@ private fun StartScenes(state: StartFeature.State, catalog: StartCatalog?, reduc
                 Scene.Hands -> StartHands(state, catalog, send)
                 Scene.Server -> StartServer(catalog, reduceMotion)
             }
+            Spacer(Modifier.weight(1f))
         }
     }
 }
@@ -346,27 +344,34 @@ private fun StartKeep(state: StartFeature.State, reduceMotion: Boolean, send: (A
     }
     val action = stringResource(R.string.settings_start_keep_action)
     Box(
-        Modifier.fillMaxWidth().height(230.dp).clip(CARD).clickable(role = Role.Button, onClickLabel = action) { send(Action.MessageSent) }
+        Modifier.fillMaxWidth().height(270.dp).clip(CARD).clickable(role = Role.Button, onClickLabel = action) { send(Action.MessageSent) }
             .semantics { contentDescription = action },
     ) {
         Column(Modifier.align(Alignment.BottomStart).padding(start = 8.dp, bottom = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Column(
-                Modifier.size(width = 230.dp, height = 144.dp).clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)).background(colors.text).padding(7.dp)
-                    .clip(RoundedCornerShape(6.dp)).background(colors.canvas).padding(10.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+            Row(
+                Modifier.size(width = 264.dp, height = 176.dp).clip(RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)).background(colors.text).padding(7.dp)
+                    .clip(RoundedCornerShape(6.dp)).background(colors.canvas),
             ) {
-                for (wide in listOf(0.62f, 0.4f, 0.7f, 0.46f).withIndex()) Box(
-                    Modifier.align(if (wide.index % 2 == 0) Alignment.Start else Alignment.End).fillMaxWidth(wide.value).height(12.dp).clip(CircleShape)
-                        .background(if (wide.index % 2 == 0) startFill else colors.accent.copy(alpha = 0.18f)),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    repeat(3) { OpenCodeIcon(SFSymbol.Folder, contentDescription = null, size = 22.dp, tint = colors.accent) }
+                Column(Modifier.width(62.dp).fillMaxHeight().background(startFill).padding(8.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    for (line in 0..3) Box(
+                        Modifier.fillMaxWidth().height(6.dp).clip(CircleShape)
+                            .background(if (line == 0) colors.accent.copy(alpha = 0.6f) else colors.tertiaryText.copy(alpha = 0.3f)),
+                    )
+                }
+                Column(Modifier.weight(1f).padding(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    for (wide in listOf(0.62f, 0.4f, 0.7f, 0.46f).withIndex()) Box(
+                        Modifier.align(if (wide.index % 2 == 0) Alignment.Start else Alignment.End).fillMaxWidth(wide.value).height(12.dp).clip(CircleShape)
+                            .background(if (wide.index % 2 == 0) startFill else colors.accent.copy(alpha = 0.18f)),
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                        repeat(3) { OpenCodeIcon(SFSymbol.Folder, contentDescription = null, size = 22.dp, tint = colors.accent) }
+                    }
                 }
             }
-            Box(Modifier.size(width = 262.dp, height = 9.dp).clip(RoundedCornerShape(bottomStart = 9.dp, bottomEnd = 9.dp)).background(colors.secondaryText))
+            Box(Modifier.size(width = 292.dp, height = 9.dp).clip(RoundedCornerShape(bottomStart = 9.dp, bottomEnd = 9.dp)).background(colors.secondaryText))
         }
         val dots = colors.secondaryText
-        androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+        Canvas(Modifier.matchParentSize()) {
             val way = androidx.compose.ui.graphics.Path().apply {
                 moveTo(size.width - 146.dp.toPx(), 74.dp.toPx())
                 quadraticTo(size.width - 142.dp.toPx(), 32.dp.toPx(), size.width - 64.dp.toPx(), 32.dp.toPx())
@@ -456,6 +461,14 @@ private fun StartServer(catalog: StartCatalog, reduceMotion: Boolean) {
                 Box(Modifier.size(width = 116.dp, height = 7.dp).clip(RoundedCornerShape(bottomStart = 6.dp, bottomEnd = 6.dp)).background(colors.secondaryText))
             }
             StartNote(stringResource(R.string.settings_start_server_shut))
+        }
+        // The work goes on over there: a dot runs along the wire as each thing gets done.
+        val wire = colors.accent
+        Canvas(Modifier.size(width = 36.dp, height = 10.dp)) {
+            val y = size.height / 2
+            for (step in 0..4) drawCircle(wire, 1.dp.toPx(), Offset((2 + step * 6).dp.toPx(), y))
+            val run = if (shown.value >= done.size) 1f else shown.value % 1f
+            drawCircle(wire, 4.dp.toPx(), Offset(size.width * run.coerceIn(0.1f, 0.88f), y))
         }
         Column(Modifier.weight(0.58f).clip(CARD).background(startFill).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             StartPicture(catalog.icons["servers"], null, Modifier.size(44.dp).align(Alignment.CenterHorizontally))

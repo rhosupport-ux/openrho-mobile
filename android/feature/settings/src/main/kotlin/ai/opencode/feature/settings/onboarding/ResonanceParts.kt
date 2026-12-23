@@ -186,7 +186,7 @@ internal fun ResonancePrimaryButton(
             .heightIn(min = 50.dp)
             .motionPress(interaction)
             .graphicsLayer { alpha = if (enabled) 1f else 0.4f }
-            .clip(OpenCodeShape.control)
+            .clip(OpenCodeShape.capsule)
             .background(palette.ctaBackground)
             .clickable(interactionSource = interaction, indication = ripple(color = palette.ctaForeground), enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
@@ -206,13 +206,13 @@ internal fun ResonanceQuietButton(text: String, palette: ResonancePalette, onCli
         modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .clip(OpenCodeShape.control)
-            .clickable(interactionSource = interaction, indication = ripple(color = palette.fg), role = Role.Button, onClick = onClick)
+            .clip(OpenCodeShape.capsule)
+            .clickable(interactionSource = interaction, indication = ripple(color = palette.ctaBackground), role = Role.Button, onClick = onClick)
             .openCodeTapTarget()
             .padding(horizontal = 16.dp, vertical = 10.dp),
         contentAlignment = Alignment.Center,
     ) {
-        Text(text, style = ResonanceText.quiet, color = palette.fg2, textAlign = TextAlign.Center)
+        Text(text, style = ResonanceText.quiet, color = palette.ctaBackground, textAlign = TextAlign.Center)
     }
 }
 

@@ -82,7 +82,7 @@ data class ResonancePalette(
             val lift = increasedContrast
             if (dark) {
                 return ResonancePalette(
-                    canvas = Color.Black,
+                    canvas = Color(0xFF10192E),
                     fg = Color(0xFFF7F7F8),
                     fg2 = Color(235, 235, 245).copy(alpha = if (lift) 0.8f else 0.62f),
                     fg3 = Color(235, 235, 245).copy(alpha = if (lift) 0.6f else 0.34f),
@@ -91,8 +91,8 @@ data class ResonancePalette(
                     track = Color(118, 118, 128).copy(alpha = 0.22f),
                     thumb = Color.White.copy(alpha = 0.15f),
                     well = Color.White.copy(alpha = 0.045f),
-                    ctaBackground = Color.White,
-                    ctaForeground = Color(0xFF0A0A0C),
+                    ctaBackground = Color(0xFFB9ADFF),
+                    ctaForeground = Color(0xFF10192E),
                     sheet = Color(0xFF1C1C1E),
                     group = Color(118, 118, 128).copy(alpha = 0.18f),
                     scrim = Color.Black.copy(alpha = 0.5f),
@@ -102,7 +102,7 @@ data class ResonancePalette(
                 )
             }
             return ResonancePalette(
-                canvas = Color(0xFFF6F6F4),
+                canvas = Color.White,
                 fg = Color(0xFF111113),
                 fg2 = Color(17, 17, 19).copy(alpha = if (lift) 0.8f else 0.62f),
                 fg3 = Color(17, 17, 19).copy(alpha = if (lift) 0.6f else 0.38f),
@@ -111,7 +111,7 @@ data class ResonancePalette(
                 track = Color(118, 118, 128).copy(alpha = 0.14f),
                 thumb = Color.White,
                 well = Color.Black.copy(alpha = 0.035f),
-                ctaBackground = Color(0xFF111113),
+                ctaBackground = Color(0xFF5A46C8),
                 ctaForeground = Color.White,
                 sheet = Color(0xFFF2F2F4),
                 group = Color.White,
@@ -147,7 +147,7 @@ data class ResonanceGeometry(val width: Float, val height: Float, val safeTop: F
      * One page's field placement: the mark's centre y, the field's radius and edges, and the top
      * of the text the field must clear.
      */
-    data class Placement(val markY: Float, val radius: Float, val maskTop: Float, val maskBottom: Float, val textTop: Float)
+    data class Placement(val markY: Float, val radius: Float, val maskTop: Float, val maskBottom: Float, val textTop: Float, val orb: Float = ORB_RADIUS)
 
     /** The field's placement while the pages flow under large font scales. */
     val accessiblePlacement: Placement
@@ -157,6 +157,7 @@ data class ResonanceGeometry(val width: Float, val height: Float, val safeTop: F
             maskTop = top,
             maskBottom = top + ACCESSIBLE_BAND,
             textTop = top + ACCESSIBLE_BAND,
+            orb = MARK_RADIUS,
         )
 
     /**
@@ -174,6 +175,7 @@ data class ResonanceGeometry(val width: Float, val height: Float, val safeTop: F
             maskTop = top + (d.maskTop - DESIGN_TOP),
             maskBottom = d.maskBottom + (textTop - d.textTop),
             textTop = textTop,
+            orb = d.orb * min(1f, scale),
         )
     }
 
@@ -186,7 +188,8 @@ data class ResonanceGeometry(val width: Float, val height: Float, val safeTop: F
         /** The mark's module: the lattice pitch is a third of it. */
         const val MARK_UNIT = 18f
 
-        /** Rho, the field's mark, is a round orb. */
+        /** Our orb at the field's source, as drawn, and where there is less room for it. */
+        const val ORB_RADIUS = 76f
         const val MARK_RADIUS = 45f
 
         /** Under large font scales the mark keeps this band at the top to itself. */
@@ -200,7 +203,7 @@ data class ResonanceGeometry(val width: Float, val height: Float, val safeTop: F
             ResonanceFieldPage.pairing -> Placement(markY = 300f, radius = 320f, maskTop = 58f, maskBottom = 566f, textTop = 578f)
             ResonanceFieldPage.connected -> Placement(markY = 312f, radius = 330f, maskTop = 58f, maskBottom = 578f, textTop = 590f)
             ResonanceFieldPage.failure -> Placement(markY = 276f, radius = 270f, maskTop = 58f, maskBottom = 516f, textTop = 524f)
-            ResonanceFieldPage.manual -> Placement(markY = 206f, radius = 188f, maskTop = 58f, maskBottom = 360f, textTop = 372f)
+            ResonanceFieldPage.manual -> Placement(markY = 206f, radius = 188f, maskTop = 58f, maskBottom = 360f, textTop = 372f, orb = MARK_RADIUS)
         }
     }
 }
