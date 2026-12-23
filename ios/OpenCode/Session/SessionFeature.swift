@@ -169,6 +169,8 @@ struct SessionFeature {
     /// Its words, for whoever opened it.
     var thoughtWords: ThoughtWords?
     var thoughtChoice: ThoughtChoice?
+    /// What a long thought was offered, and whether it was answered.
+    var thinkingOffer: ThinkingOffer?
     var dictation = DictationFeature.State()
     /// The scene is active. A held mic's touch that ends while it isn't (the
     /// app leaving, Control Center) was taken by the system, not let go.
@@ -659,6 +661,11 @@ struct SessionFeature {
     case copyTextTapped(String)
     /// The Working line, while the model thinks: opens or closes its thoughts.
     case thoughtTapped
+    /// One thought has gone on for `ThinkingOffer.after`.
+    case thinkingRanLong(thoughtID: String)
+    /// Nil is Keep Going.
+    case thinkingAskTapped(thoughtID: String, OpenCodeThinkingAsk?)
+    case thinkingAskFailed(sessionID: String, thoughtID: String)
     /// Selected text in an assistant reply quoted into the composer draft.
     case quoteTextTapped(String)
     case voiceExitFinished

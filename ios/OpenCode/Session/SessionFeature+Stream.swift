@@ -262,6 +262,7 @@ extension SessionFeature {
       run.batchArriving(events, sessionID: sessionID, isRunning: state.isRunning, items: state.items)
       if run != state.workingRun { state.workingRun = run }
       let thought = LiveThought.after(events, state.liveThought, now: date.now)
+      let longThought = timeThought(thought, after: state.liveThought, server: state.server)
       if thought != state.liveThought { state.liveThought = thought }
       state.isExternallyActive = true
       state.streamIsHealthy = true
@@ -328,6 +329,7 @@ extension SessionFeature {
       return .merge(
         settledMessageID.map { .send(.refreshRequested(.settlement(messageID: $0))) } ?? .none,
         retune,
+        longThought,
         watchdog(&state)
       )
 

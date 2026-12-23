@@ -665,11 +665,15 @@
         "ios/OpenCode/Server/OpenCodeClient+Events.swift",
         "ios/OpenCode/Server/OpenCodeClient+Models.swift",
         "ios/OpenCode/Server/OpenCodeClient+Payloads.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Sessions.swift",
         "ios/OpenCode/Server/OpenCodeClient+Transcript.swift",
+        "ios/OpenCode/Server/OpenCodeClient.swift",
         "ios/OpenCode/Server/OpenCodeTranscriptItem.swift",
         "ios/OpenCode/Session/AgentActivity/AgentActivitySource.swift",
         "ios/OpenCode/Session/SessionFeature+Bindings.swift",
+        "ios/OpenCode/Session/SessionFeature+Composition.swift",
         "ios/OpenCode/Session/SessionFeature+PendingInputs.swift",
+        "ios/OpenCode/Session/SessionFeature+Run.swift",
         "ios/OpenCode/Session/SessionFeature+StateTranscript.swift",
         "ios/OpenCode/Session/SessionFeature+Stream.swift",
         "ios/OpenCode/Session/SessionFeature.swift",
@@ -693,9 +697,11 @@
         "ios/docs/transcript.md"
       ],
       "original_files": [
+        "ios/OpenCode/Session/AgentActivity/ThinkingOffer.swift",
         "ios/OpenCode/Settings/ThinkingView.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-06-thoughts.swift",
         "ios/OpenCode/Transcript/ThoughtView.swift",
+        "ios/OpenCodeTests/ThinkingOfferTests.swift",
         "ios/OpenCodeTests/ThoughtTests.swift"
       ]
     }

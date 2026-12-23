@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 extension SessionFeature {
@@ -59,6 +61,17 @@ extension SessionFeature {
       haptics.play(.error)
       appendInfo(&state, Self.stopFailedText)
       return .none
+
+    case let .thinkingRanLong(thoughtID):
+      guard state.isRunning, state.liveThought?.id == thoughtID, state.thinkingOffer?.thoughtID != thoughtID else { return .none }
+      state.thinkingOffer = ThinkingOffer(thoughtID: thoughtID, canThinkLess: state.canThinkLess)
+      return .none
+
+    case let .thinkingAskTapped(thoughtID, ask):
+      return thinkingAsked(ask, thoughtID: thoughtID, in: &state)
+
+    case let .thinkingAskFailed(sessionID, thoughtID):
+      return thinkingAskFailed(sessionID: sessionID, thoughtID: thoughtID, in: &state)
 
     case let .sessionCreated(session):
       // Heard once; a draft's Stop may already have moved here.
