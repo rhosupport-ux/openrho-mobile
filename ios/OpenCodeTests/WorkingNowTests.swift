@@ -12,9 +12,9 @@ struct WorkingNowTests {
 
   @Test func aToolSaysWhatItDoesAndToWhat() {
     let said = [
-      call("read", ["path": .string("/home/me/knox.md")]),
+      call("read", ["path": .string("/home/me/notes.md")]),
       call("webfetch", ["url": .string("https://www.example.com/a/b")]),
-      call("write", ["path": .string("knox.md")]),
+      call("write", ["path": .string("notes.md")]),
       call("edit", ["path": .string("src/x.ts")]),
       call("websearch", ["query": .string("best squat form")]),
       call("shell", ["command": .string("npm test\nnpm run build")]),
@@ -23,12 +23,12 @@ struct WorkingNowTests {
       call("todowrite"),
     ].map(WorkingNow.title(of:))
     #expect(said == [
-      "Reading knox.md", "Reading example.com", "Writing knox.md", "Editing x.ts", "Searching for “best squat form”",
-      "Running npm test", "Running npm run build --workspace p…", "Asking explore", "Todowrite",
+      "Reading notes.md", "Reading example.com", "Writing notes.md", "Editing x.ts", "Searching for “best squat form”",
+      "Running npm test", "Running npm run build --wor…", "Asking explore", "Todowrite",
     ])
     var writing = call("write", status: .streaming)
-    writing.input = .string(##"{"path": "/a/knox.md", "content": "# Kn"##)
-    #expect(WorkingNow.title(of: writing) == "Writing knox.md", "its input is still arriving")
+    writing.input = .string(##"{"path": "/a/notes.md", "content": "# Kn"##)
+    #expect(WorkingNow.title(of: writing) == "Writing notes.md", "its input is still arriving")
   }
 
   @Test func theLastThingOfTheTurnIsWhatHappensNow() {
@@ -39,7 +39,7 @@ struct WorkingNowTests {
     #expect(WorkingNow.of([answer, prompt], thought: nil) == .waiting, "an old turn says nothing about this one")
     #expect(WorkingNow.of([prompt, answer], thought: nil) == .answering)
     #expect(WorkingNow.of([prompt, answer], thought: thought) == .thinking(thought))
-    #expect(WorkingNow.of([prompt, .tool(id: "a", call: call("shell", ["command": .string("ls")]))], thought: nil) == .using("Running ls"))
+    #expect(WorkingNow.of([prompt, .tool(id: "a", call: call("shell", ["command": .string("ls")]))], thought: nil) == .using("Running ls", id: "a"))
     #expect(WorkingNow.of([prompt, .tool(id: "a", call: call("read", status: .completed))], thought: nil) == .waiting)
   }
 
@@ -78,7 +78,9 @@ struct WorkingNowTests {
 
   @MainActor @Test func theSecondsOutliveScrollingAway() {
     let bridge = SessionScrollEdgeBridge()
-    #expect(!bridge.workingArrival(.using("Running ls"), now: start).sawStart)
+    #expect(!bridge.workingArrival(.using("Running ls", id: "a"), now: start).sawStart)
+    // The same command again is a new step with a new clock.
+    #expect(bridge.workingArrival(.using("Running ls", id: "b"), now: after(5)).at == after(5))
     let waiting = bridge.workingArrival(.waiting, now: after(10))
     #expect(waiting.sawStart)
     #expect(bridge.workingArrival(.waiting, now: after(18)) == waiting)

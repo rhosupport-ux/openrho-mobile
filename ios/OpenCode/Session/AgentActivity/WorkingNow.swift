@@ -2,8 +2,8 @@ import Foundation
 
 /// What a running turn is doing right now, for the Working line.
 nonisolated enum WorkingNow: Equatable, Sendable {
-  /// The latest tool still running.
-  case using(String)
+  /// The latest tool still running. Its `id` starts a new clock for the same command run twice.
+  case using(String, id: String = "")
   case thinking(LiveThought)
   case answering
   /// A step is under way and nothing of it has come.
@@ -16,7 +16,7 @@ nonisolated enum WorkingNow: Equatable, Sendable {
   /// Without the time: the line's identity, and what VoiceOver reads.
   var title: String {
     switch self {
-    case let .using(title): title
+    case let .using(title, _): title
     case .thinking: "Thinking"
     case .answering: "Writing the answer"
     case .waiting: "Waiting for the model"
@@ -54,8 +54,8 @@ nonisolated enum WorkingNow: Equatable, Sendable {
     search: for item in items.reversed() {
       switch item {
       case .userText, .userImages, .userFiles: break search
-      case let .tool(_, call) where call.status == .running || call.status == .streaming:
-        return .using(title(of: call))
+      case let .tool(id, call) where call.status == .running || call.status == .streaming:
+        return .using(title(of: call), id: id)
       case let .assistantMarkdown(_, _, inProgress) where inProgress == true && last == nil:
         last = .answering
       default: continue
@@ -67,8 +67,8 @@ nonisolated enum WorkingNow: Equatable, Sendable {
   }
 
   static func title(of call: OpenCodeToolCall) -> String {
-    /// Short enough that the seconds after it stay on the line.
-    func cut(_ text: String) -> String { text.count > 28 ? text.prefix(27).trimmingCharacters(in: .whitespaces) + "…" : text }
+    /// Short enough that the seconds after it stay on the line; a command shares it with Move to Background.
+    func cut(_ text: String, _ most: Int = 28) -> String { text.count > most ? text.prefix(most - 1).trimmingCharacters(in: .whitespaces) + "…" : text }
     func string(_ key: String) -> String? {
       call.input.object?[key]?.string?.trimmingCharacters(in: .whitespacesAndNewlines)
         .split(whereSeparator: \.isNewline).first.map(String.init)
@@ -82,11 +82,11 @@ nonisolated enum WorkingNow: Equatable, Sendable {
     case "edit", "patch", "apply_patch": file.map { "Editing \(cut($0))" }
     case "grep", "glob": string("pattern").map { "Searching for “\(cut($0))”" }
     case "websearch": string("query").map { "Searching for “\(cut($0))”" }
-    case "shell", "bash": string("command").map { "Running \(cut($0))" }
+    case "shell", "bash": string("command").map { "Running \(cut($0, 20))" }
     case "subagent", "task": (string("agent") ?? string("subagent_type")).map { "Asking \(cut($0))" }
     default: nil
     }
-    return said ?? [call.displayName, call.subtitle.map(cut)].compactMap(\.self).joined(separator: " ")
+    return said ?? [call.displayName, call.subtitle.map { cut($0) }].compactMap(\.self).joined(separator: " ")
   }
 
   /// The file a call still being written names: its input is a piece of JSON until it ends.
