@@ -264,7 +264,8 @@ extension SessionFeature {
       state.stoppingIDs = []
       state.shellOutput = nil
       state.replyReport = nil
-      state.showsTalkSetup = false
+      state.talkNeed = nil
+      state.isCheckingTalk = false
       // The parent's page never stays over a subagent (or back).
       let closesPage = closeBrowser(&state)
       state.movedWorkKeys = []

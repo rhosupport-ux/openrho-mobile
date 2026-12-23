@@ -38,7 +38,7 @@ extension SessionFeature {
       haptics.play(.tap)
       return .none
 
-    case .talkTapped, .talkKeyTapped, .talkSetupClosed:
+    case .talkTapped, .talkChecked, .talkSetupTapped, .talkSetupClosed:
       return reduceTalk(&state, action)
 
     case .voiceTapped:

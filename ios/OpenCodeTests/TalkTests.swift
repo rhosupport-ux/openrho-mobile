@@ -3,41 +3,78 @@ import Foundation
 import Testing
 @testable import OpenCode
 
-/// The composer's wave: a call when there is a voice, the one short sheet when there is none.
+/// The composer's wave: a call when the computer has a voice, the one short sheet when it has none.
 @MainActor
+@Suite(.serialized)
 struct TalkTests {
-  let server = OpenCodeServer(url: "http://localhost:4096", username: "", password: "")
+  let server = OpenCodeServer(url: "http://talk.example:4096", username: "", password: "")
   let session = OpenCodeSession(id: "ses_talk", title: "Talk", projectID: "p", directory: "/Users/kit/project", updatedAt: .distantPast)
 
-  private func state() -> SessionFeature.State {
+  private func state(_ answer: ServerVoiceModelsAnswer?) -> SessionFeature.State {
     let state = SessionFeature.State(server: server, session: session, cachedItems: [])
     state.$voiceModeEnabled.withLock { $0 = false }
     state.$openAIAPIKey.withLock { $0 = nil }
+    state.$voiceModelsByServer.withLock { $0[server.persistenceID] = answer }
     return state
   }
 
-  @Test func withNoVoiceItSaysWhatACallNeedsAndNeverCalls() async {
-    let store = TestStore(initialState: state()) { SessionFeature() }
-    await store.send(.talkTapped) { $0.showsTalkSetup = true }
+  /// A computer that knows the voice but holds no key for it.
+  private let withoutKey = ServerVoiceModelsAnswer.listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)])
+
+  @Test func aComputerWithoutAKeyGetsTheSheetAndNeverACall() async {
+    let store = TestStore(initialState: state(withoutKey)) { SessionFeature() }
+    await store.send(.talkTapped) { $0.talkNeed = .key }
     #expect(store.state.voice == nil)
     #expect(!store.state.voiceModeEnabled, "Voice stays off until there is something to call")
-    await store.send(.binding(.set(\.showsTalkSetup, false))) { $0.showsTalkSetup = false }
+    await store.send(.binding(.set(\.talkNeed, nil))) { $0.talkNeed = nil }
     await store.send(.talkSetupClosed)
   }
 
-  @Test func theKeyPageOpensOnceTheSheetHasGone() async {
-    let store = TestStore(initialState: state()) { SessionFeature() }
-    await store.send(.talkTapped) { $0.showsTalkSetup = true }
-    await store.send(.talkKeyTapped) {
-      $0.showsTalkSetup = false
-      $0.opensVoiceSettings = true
+  @Test func aComputerThatHasNotSaidIsAskedOnceFirst() async {
+    let asked = LockIsolated(0)
+    let store = TestStore(initialState: state(nil)) { SessionFeature() } withDependencies: {
+      $0.serverVoice.models = { [withoutKey] _ in asked.withValue { $0 += 1 }; return withoutKey.models }
     }
-    await store.send(.talkSetupClosed) { $0.opensVoiceSettings = false }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.talkTapped) { $0.isCheckingTalk = true }
+    await store.send(.talkTapped)
+    await store.receive(\.talkChecked) {
+      $0.isCheckingTalk = false
+      $0.talkNeed = .key
+    }
+    #expect(asked.value == 1)
+    #expect(store.state.voice == nil)
+  }
+
+  @Test func wordsWrittenWhileItAsksKeepTheCallAway() async {
+    var state = state(nil)
+    state.isCheckingTalk = true
+    state.draft = "Never mind"
+    let store = TestStore(initialState: state) { SessionFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.talkChecked(serverID: server.persistenceID, epoch: VoiceModelsCache.epoch(of: server.persistenceID), .noAnswer))
+    #expect(!store.state.isCheckingTalk)
+    #expect(store.state.voice == nil)
+    #expect(store.state.talkNeed == nil)
+  }
+
+  @Test func theButtonWaitsUntilTheSheetHasGone() async {
+    let store = TestStore(initialState: state(withoutKey)) { SessionFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.talkTapped)
+    await store.send(.talkSetupTapped) {
+      $0.talkNeed = nil
+      $0.continuesTalkSetup = true
+    }
+    await store.send(.talkSetupClosed) { $0.continuesTalkSetup = false }
+#if !APP_STORE
     await store.receive(.delegate(.openVoiceSettings(.provider)))
+#endif
+    await store.skipInFlightEffects()
   }
 
   @Test func withAKeyOneTapCallsAndTurnsVoiceOn() async {
-    let state = state()
+    let state = state(withoutKey)
     state.$openAIAPIKey.withLock { $0 = "sk-test" }
     defer {
       state.$voiceModeEnabled.withLock { $0 = false }
@@ -48,13 +85,13 @@ struct TalkTests {
     await store.send(.talkTapped)
     await store.receive(\.voiceTapped)
     #expect(store.state.voiceModeEnabled)
-    #expect(!store.state.showsTalkSetup)
+    #expect(store.state.talkNeed == nil)
     #expect(store.state.voice?.target.sessionID == session.id)
     await store.skipInFlightEffects()
   }
 
   @Test func aSecondTapNeverEndsTheCallItStarted() async {
-    var state = state()
+    var state = state(withoutKey)
     state.voice = VoiceFeature.State(server: server, session: session)
     let store = TestStore(initialState: state) { SessionFeature() }
     await store.send(.talkTapped)

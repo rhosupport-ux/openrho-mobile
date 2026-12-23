@@ -522,16 +522,18 @@ struct SessionFeature {
     @Presents var shellOutput: ShellOutputFeature.State?
     /// The report sheet for one reply (OpenRho).
     @Presents var replyReport: ReplyReportFeature.State?
-    /// Talk with no voice set up: the sheet that says what a call needs.
-    var showsTalkSetup = false
-    /// Its button was tapped: Settings opens once the sheet has gone.
-    var opensVoiceSettings = false
+    /// Talk with no voice to call: the sheet that says what to do now.
+    var talkNeed: TalkNeed?
+    /// Its button was tapped: what it does waits until the sheet has gone.
+    var continuesTalkSetup = false
+    /// Talk was tapped and the computer is being asked whether it has a voice.
+    var isCheckingTalk = false
 
     /// Something the person opened over this session: a picker or sheet
     /// (model, project, requests, session), a call, folders, a shell's
     /// output, the in-app browser, or an answer to a request.
     var presentsOverSession: Bool {
-      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil || replyReport != nil || showsTalkSetup
+      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil || replyReport != nil || talkNeed != nil
         || browser.isOpen || requestDock.isAnswering
     }
 
@@ -635,7 +637,10 @@ struct SessionFeature {
     case voiceTapped
     /// The empty composer's wave: a call, or how to get one (`+Talk`).
     case talkTapped
-    case talkKeyTapped
+    /// What the computer that would run the call says it has.
+    case talkChecked(serverID: String, epoch: Int, ServerVoiceModelsAnswer)
+    /// The sheet's button, and the sheet gone.
+    case talkSetupTapped
     case talkSetupClosed
     /// Dictation let go of the audio session: the call it waited for starts.
     case callAudioYielded(atEar: Bool)

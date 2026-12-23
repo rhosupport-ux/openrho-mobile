@@ -217,12 +217,7 @@ extension SessionFeature.State {
     /// without either, the call button stays hidden.
     var voiceRoute: VoiceRoute {
       let hasOpenAIKey = !(openAIAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      let broker = VoiceBroker(
-        choice: voiceServer, provider: serverVoiceProvider, connected: server, saved: VoiceFeature.savedServers,
-        readiness: VoiceReadiness(
-          answers: voiceModelsByServer, support: serverVoiceSupportByServer, hasPhoneKey: hasOpenAIKey, engine: voiceEngine
-        )
-      )
+      let broker = voiceBroker.broker
       return broker.route(
         engine: voiceEngine, support: broker.support(in: serverVoiceSupportByServer), hasOpenAIKey: hasOpenAIKey,
         hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
@@ -233,15 +228,21 @@ extension SessionFeature.State {
       )
     }
 
+    /// Who would run a call from here, and what is known of every candidate.
+    var voiceBroker: (broker: VoiceBroker, readiness: VoiceReadiness) {
+      VoiceBroker.resolve(
+        choice: voiceServer, provider: serverVoiceProvider, connected: server, saved: VoiceFeature.savedServers,
+        answers: voiceModelsByServer, support: serverVoiceSupportByServer,
+        hasOpenAIKey: !(openAIAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, engine: voiceEngine
+      )
+    }
+
     var isVoiceAvailable: Bool {
 #if DEBUG
       if VoiceLabDemo.isEnabled || VoiceLabDemo.hasStandInServer || VoiceLabDemo.labAPIKey != nil { return true }
 #endif
       return voiceModeEnabled && voiceRoute.isAvailable
     }
-
-    /// Whether a call can start once Voice is on: Talk turns it on itself.
-    var canTalk: Bool { isVoiceAvailable || voiceRoute.isAvailable }
 
     enum ActivePicker: String, Identifiable, Equatable {
       case model, project, requests, session, media

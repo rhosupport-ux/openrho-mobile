@@ -268,9 +268,11 @@ extra attempts; the identity is observational only (network-resilience.md).
   - Empty and idle: dictation · Talk. Any words, picture or file turn the wave into
     Send's arrow in place; emptied again, it turns back. An attachment that failed or
     a call still landing holds a dimmed Send there instead.
-  - No voice set up: Talk opens one short sheet, Talk with Rho, which says what a call
-    needs and opens Settings > Voice > Provider; never an error. With a key, the tap
-    turns Voice on and calls.
+  - No voice to call (`talkState`, from what the computer said of its voices; one that
+    hasn't said is asked once): Talk opens one short sheet, Talk with Rho, which says
+    what to do now; never an error. The App Store build keeps no key on the phone, so
+    there it says to add one on the computer, and Try Again asks it again. With a
+    voice, the tap turns Voice on and calls.
   - On a call: End in the same place (Stop too gives way to it). The call holds the
     microphone, so dictation leaves until it ends.
   - During a run: mic · Stop, Stop in Send's place. Typing swaps Send in.

@@ -333,7 +333,7 @@ extension SessionView {
         ComposerSendLabel(
           systemImage: control.symbolName,
           enabled: control != .send(enabled: false),
-          showsProgress: store.isWaitingForUploads,
+          showsProgress: store.isWaitingForUploads || (control == .talk && store.isCheckingTalk),
           reducedMotion: reducedMotion, visualOffsetX: visualOffset
         )
       } else {
