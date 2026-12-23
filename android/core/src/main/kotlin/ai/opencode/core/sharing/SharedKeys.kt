@@ -44,8 +44,8 @@ object SharedKeys {
     /** [thinkingView] was changed here and the account doesn't have it yet. */
     val thinkingViewUnsent = SharedKey.appStorage("thinking-view-unsent", false)
 
-    /** Settings › Sessions › Verbosity. [TranscriptVerbosity.Low] by default. */
-    val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Low)
+    /** Settings › Sessions › Verbosity. [TranscriptVerbosity.Medium] by default. */
+    val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Medium)
 
     /** Settings › Sessions › Dictation: the composer shows the mic. On by default. */
     val dictation = SharedKey.appStorage("dictation", true)

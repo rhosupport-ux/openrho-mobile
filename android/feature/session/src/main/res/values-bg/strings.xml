@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Неуспешно</string>
     <string name="session_working_stopping">Спиране…</string>
     <string name="session_status_working">Работи</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Писане на отговора</string>
+    <string name="session_now_waiting">Изчакване на модела</string>
+    <string name="session_now_words">%1$s думи</string>
+    <string name="session_now_silent">Няма отговор от %1$s</string>
+    <string name="session_now_checking">Няма отговор от %1$s. Проверка на връзката</string>
+    <string name="session_now_lost">Връзката е прекъсната. Нов опит</string>
+    <string name="session_now_reading">Четене на %1$s</string>
+    <string name="session_now_writing">Писане на %1$s</string>
+    <string name="session_now_editing">Редактиране на %1$s</string>
+    <string name="session_now_searching">Търсене на „%1$s“</string>
+    <string name="session_now_running">Изпълнение на %1$s</string>
+    <string name="session_now_asking">Запитване към %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">показване на мислите</string>
+    <string name="session_now_hide_thoughts">скриване на мислите</string>
+    <string name="session_thinking_still">Още мисли.</string>
+    <string name="session_thinking_answer_now">Отговори сега</string>
+    <string name="session_thinking_less">Мисли по-малко</string>
+    <string name="session_thinking_keep_going">Продължи</string>
+    <string name="session_thinking_ask_failed">Няма връзка с модела. Той продължава да мисли</string>
     <string name="session_status_needs_input">Изисква се отговор</string>
     <string name="session_status_done">Готово</string>
 

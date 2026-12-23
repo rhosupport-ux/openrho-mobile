@@ -201,6 +201,27 @@
     <string name="session_activity_failed">असफल</string>
     <string name="session_working_stopping">रोका जा रहा है…</string>
     <string name="session_status_working">कार्य जारी है</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">जवाब लिख रहा है</string>
+    <string name="session_now_waiting">मॉडल का इंतज़ार है</string>
+    <string name="session_now_words">%1$s शब्द</string>
+    <string name="session_now_silent">%1$s से कोई शब्द नहीं आया</string>
+    <string name="session_now_checking">%1$s से कोई शब्द नहीं आया। कनेक्शन जाँचा जा रहा है</string>
+    <string name="session_now_lost">कनेक्शन टूट गया। फिर से कोशिश हो रही है</string>
+    <string name="session_now_reading">%1$s पढ़ रहा है</string>
+    <string name="session_now_writing">%1$s लिख रहा है</string>
+    <string name="session_now_editing">%1$s में बदलाव कर रहा है</string>
+    <string name="session_now_searching">“%1$s” खोज रहा है</string>
+    <string name="session_now_running">%1$s चला रहा है</string>
+    <string name="session_now_asking">%1$s से पूछ रहा है</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">विचार दिखाएँ</string>
+    <string name="session_now_hide_thoughts">विचार छिपाएँ</string>
+    <string name="session_thinking_still">अब भी सोच रहा है।</string>
+    <string name="session_thinking_answer_now">अभी जवाब दो</string>
+    <string name="session_thinking_less">कम सोचो</string>
+    <string name="session_thinking_keep_going">जारी रखो</string>
+    <string name="session_thinking_ask_failed">मॉडल से संपर्क नहीं हो सका। वह सोचना जारी रखेगा</string>
     <string name="session_status_needs_input">आपका इनपुट चाहिए</string>
     <string name="session_status_done">हो गया</string>
 

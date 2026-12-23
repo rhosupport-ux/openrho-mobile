@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Средна</string>
     <string name="settings_sessions_verbosity_high">Висока</string>
     <string name="settings_sessions_verbosity_low_summary">Извикванията на инструменти се свиват в един ред.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Всяко извикване на инструмент е на отделен ред.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Докато агентът работи, всяко извикване на инструмент е на отделен ред.</string>
     <string name="settings_sessions_verbosity_high_summary">За shell командите и редакциите се показват и подробности.</string>
     <string name="settings_sessions_thinking">Мислене</string>
     <string name="settings_sessions_thinking_open">Винаги отворено</string>

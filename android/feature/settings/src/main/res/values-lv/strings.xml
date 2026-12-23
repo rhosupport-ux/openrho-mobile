@@ -75,7 +75,7 @@
     <string name="settings_sessions_verbosity_medium">Vidēja</string>
     <string name="settings_sessions_verbosity_high">Augsta</string>
     <string name="settings_sessions_verbosity_low_summary">Instrumentu izsaukumi sakļaujas vienā rindā.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Katram instrumenta izsaukumam ir sava rinda.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Kamēr aģents strādā, katram instrumenta izsaukumam ir sava rinda.</string>
     <string name="settings_sessions_verbosity_high_summary">Rāda arī čaulas komandu un labojumu detaļas.</string>
     <string name="settings_sessions_thinking">Domāšana</string>
     <string name="settings_sessions_thinking_open">Vienmēr atvērta</string>

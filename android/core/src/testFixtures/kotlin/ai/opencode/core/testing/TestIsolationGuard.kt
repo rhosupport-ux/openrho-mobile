@@ -215,7 +215,7 @@ object TestIsolationGuard {
         sharedProbe("Shared.returnKeySends", SharedKeys.returnKeySends, "false"),
         sharedProbe("Shared.thinkingView", SharedKeys.thinkingView, "Folded"),
         sharedProbe("Shared.thinkingViewUnsent", SharedKeys.thinkingViewUnsent, "false"),
-        sharedProbe("Shared.transcriptVerbosity", SharedKeys.transcriptVerbosity, "Low"),
+        sharedProbe("Shared.transcriptVerbosity", SharedKeys.transcriptVerbosity, "Medium"),
         sharedProbe("Shared.developerMode", SharedKeys.developerMode, "false"),
         sharedProbe("Shared.voiceDemoMode", SharedKeys.voiceDemoMode, "false"),
         sharedProbe("Shared.voiceModeEnabled", SharedKeys.voiceModeEnabled, "false"),

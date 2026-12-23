@@ -206,6 +206,27 @@
     <string name="session_activity_failed">Ha fallat</string>
     <string name="session_working_stopping">S\'està aturant…</string>
     <string name="session_status_working">Treballant</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Escrivint la resposta</string>
+    <string name="session_now_waiting">Esperant el model</string>
+    <string name="session_now_words">%1$s paraules</string>
+    <string name="session_now_silent">Cap paraula des de fa %1$s</string>
+    <string name="session_now_checking">Cap paraula des de fa %1$s. Comprovant la connexió</string>
+    <string name="session_now_lost">S\'ha perdut la connexió. Tornant-ho a provar</string>
+    <string name="session_now_reading">Llegint %1$s</string>
+    <string name="session_now_writing">Escrivint %1$s</string>
+    <string name="session_now_editing">Editant %1$s</string>
+    <string name="session_now_searching">Cercant «%1$s»</string>
+    <string name="session_now_running">Executant %1$s</string>
+    <string name="session_now_asking">Preguntant a %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">mostra els pensaments</string>
+    <string name="session_now_hide_thoughts">amaga els pensaments</string>
+    <string name="session_thinking_still">Encara pensa.</string>
+    <string name="session_thinking_answer_now">Respon ara</string>
+    <string name="session_thinking_less">Pensa menys</string>
+    <string name="session_thinking_keep_going">Continua</string>
+    <string name="session_thinking_ask_failed">No s’ha pogut contactar amb el model. Continua pensant</string>
     <string name="session_status_needs_input">Cal la teva resposta</string>
     <string name="session_status_done">Fet</string>
 

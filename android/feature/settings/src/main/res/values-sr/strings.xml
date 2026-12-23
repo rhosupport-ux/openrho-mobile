@@ -75,7 +75,7 @@
     <string name="settings_sessions_verbosity_medium">Средња</string>
     <string name="settings_sessions_verbosity_high">Висока</string>
     <string name="settings_sessions_verbosity_low_summary">Позиви алата се сажимају у један ред.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Сваки позив алата има свој ред.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Док агент ради, сваки позив алата има свој ред.</string>
     <string name="settings_sessions_verbosity_high_summary">Приказују се и детаљи за shell команде и измене.</string>
     <string name="settings_sessions_thinking">Размишљање</string>
     <string name="settings_sessions_thinking_open">Увек отворено</string>

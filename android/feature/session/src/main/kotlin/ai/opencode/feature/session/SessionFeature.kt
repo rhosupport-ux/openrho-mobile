@@ -85,6 +85,7 @@ import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
+import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
@@ -378,6 +379,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val shellOutput: ShellOutputFeature.State? = null,
         /** The report sheet for one reply (OpenRho; `@Presents`). */
         val replyReport: ReplyReportFeature.State? = null,
+        /** What a long thought was offered, and whether it was answered. */
+        val thinkingOffer: ThinkingOffer? = null,
         /** Whether the Working line offers Move to Background at all. */
         val offersManualMoveToBackground: Boolean = MoveToBackground.showsManualAction,
         /** The foreground work that has blocked the run long enough to offer moving it. */
@@ -749,6 +752,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ReportTapped(val replyID: String, val texts: List<String>) : Action
         data class ReplyReport(val action: PresentationAction<ReplyReportFeature.Action>) : Action
         data class BackgroundHintElapsed(val key: String) : Action
+        /** The Working line showed one thought for [ThinkingOffer.AFTER]. */
+        data class ThinkingRanLong(val thoughtID: String) : Action
+        /** Null: Keep Going. */
+        data class ThinkingAskTapped(val thoughtID: String, val ask: OpenCodeThinkingAsk?) : Action
+        data class ThinkingAskFailed(val sessionID: String, val thoughtID: String) : Action
         data object MoveToBackgroundTapped : Action
         data class MoveToBackgroundFinished(
             val sessionID: String,
@@ -1064,6 +1072,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceSending,
             SessionFeature::reduceDictation,
             SessionFeature::reduceRunLifecycle,
+            SessionFeature::reduceThinkingOffer,
             SessionFeature::reduceModelsAndFamily,
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,

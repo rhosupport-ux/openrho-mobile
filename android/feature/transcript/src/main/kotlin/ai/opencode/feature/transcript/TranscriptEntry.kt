@@ -260,7 +260,8 @@ sealed interface TranscriptEntry {
                     }
                     is OpenCodeTranscriptItem.Tool, is OpenCodeTranscriptItem.Notice -> append(item, Run.Tools)
                     is OpenCodeTranscriptItem.Reasoning -> {
-                        if (item.isBlink) continue
+                        // A running one is the Working line's.
+                        if (item.isBlink || item.inProgress) continue
                         val isSummary = item.model?.let(models::model)?.summarizesThoughts == true
                         append(if (isSummary) item.copy(isSummary = true) else item, Run.Tools)
                     }

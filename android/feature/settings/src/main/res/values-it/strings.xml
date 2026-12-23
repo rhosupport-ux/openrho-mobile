@@ -75,7 +75,7 @@
     <string name="settings_sessions_verbosity_medium">Medio</string>
     <string name="settings_sessions_verbosity_high">Alto</string>
     <string name="settings_sessions_verbosity_low_summary">Le chiamate agli strumenti si raggruppano su una sola riga.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Ogni chiamata a uno strumento occupa una riga.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Mentre l’agente lavora, ogni chiamata a uno strumento occupa una riga.</string>
     <string name="settings_sessions_verbosity_high_summary">Comandi shell e modifiche mostrano anche i dettagli.</string>
     <string name="settings_sessions_thinking">Ragionamento</string>
     <string name="settings_sessions_thinking_open">Sempre aperto</string>

@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Orta</string>
     <string name="settings_sessions_verbosity_high">Yüksək</string>
     <string name="settings_sessions_verbosity_low_summary">Alət çağırışları bir sətirə yığılır.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Hər alət çağırışı ayrıca sətirdə göstərilir.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Agent işləyərkən hər alət çağırışı ayrıca sətirdə göstərilir.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell əmrləri və redaktələrin təfərrüatları da göstərilir.</string>
     <string name="settings_sessions_thinking">Düşünmə</string>
     <string name="settings_sessions_thinking_open">Həmişə açıq</string>

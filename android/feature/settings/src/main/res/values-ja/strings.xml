@@ -73,7 +73,7 @@
     <string name="settings_sessions_verbosity_medium">中</string>
     <string name="settings_sessions_verbosity_high">高</string>
     <string name="settings_sessions_verbosity_low_summary">ツール呼び出しを1行にまとめます。</string>
-    <string name="settings_sessions_verbosity_medium_summary">ツール呼び出しを1行ずつ表示します。</string>
+    <string name="settings_sessions_verbosity_medium_summary">エージェントの作業中は、ツール呼び出しを1行ずつ表示します。</string>
     <string name="settings_sessions_verbosity_high_summary">シェルコマンドと編集の詳細も表示します。</string>
     <string name="settings_sessions_thinking">思考</string>
     <string name="settings_sessions_thinking_open">常に開く</string>

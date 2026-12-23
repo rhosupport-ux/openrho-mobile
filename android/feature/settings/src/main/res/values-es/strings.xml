@@ -75,7 +75,7 @@
     <string name="settings_sessions_verbosity_medium">Medio</string>
     <string name="settings_sessions_verbosity_high">Alto</string>
     <string name="settings_sessions_verbosity_low_summary">Las llamadas a herramientas se agrupan en una línea.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Cada llamada a herramienta tiene su propia línea.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Mientras el agente trabaja, cada llamada a herramienta tiene su propia línea.</string>
     <string name="settings_sessions_verbosity_high_summary">Los comandos de shell y las ediciones también muestran sus detalles.</string>
     <string name="settings_sessions_thinking">Razonamiento</string>
     <string name="settings_sessions_thinking_open">Siempre abierto</string>

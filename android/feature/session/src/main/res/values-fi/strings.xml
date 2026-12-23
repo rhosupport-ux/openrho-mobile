@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Epäonnistui</string>
     <string name="session_working_stopping">Pysäytetään…</string>
     <string name="session_status_working">Työskennellään</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Kirjoittaa vastausta</string>
+    <string name="session_now_waiting">Odottaa mallia</string>
+    <string name="session_now_words">%1$s sanaa</string>
+    <string name="session_now_silent">Ei sanaakaan: %1$s</string>
+    <string name="session_now_checking">Ei sanaakaan: %1$s. Tarkistetaan yhteyttä</string>
+    <string name="session_now_lost">Yhteys katkesi. Yritetään uudelleen</string>
+    <string name="session_now_reading">Lukee: %1$s</string>
+    <string name="session_now_writing">Kirjoittaa: %1$s</string>
+    <string name="session_now_editing">Muokkaa: %1$s</string>
+    <string name="session_now_searching">Hakee: ”%1$s”</string>
+    <string name="session_now_running">Suorittaa: %1$s</string>
+    <string name="session_now_asking">Kysyy: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">näytä ajatukset</string>
+    <string name="session_now_hide_thoughts">piilota ajatukset</string>
+    <string name="session_thinking_still">Miettii yhä.</string>
+    <string name="session_thinking_answer_now">Vastaa nyt</string>
+    <string name="session_thinking_less">Mieti vähemmän</string>
+    <string name="session_thinking_keep_going">Jatka</string>
+    <string name="session_thinking_ask_failed">Malliin ei saatu yhteyttä. Se jatkaa miettimistä</string>
     <string name="session_status_needs_input">Sinua tarvitaan</string>
     <string name="session_status_done">Valmis</string>
 

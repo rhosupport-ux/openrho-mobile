@@ -206,6 +206,27 @@
     <string name="session_activity_failed">Operazione non riuscita</string>
     <string name="session_working_stopping">Interruzione in corso…</string>
     <string name="session_status_working">In elaborazione</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Scrive la risposta</string>
+    <string name="session_now_waiting">In attesa del modello</string>
+    <string name="session_now_words">%1$s parole</string>
+    <string name="session_now_silent">Nessuna parola da %1$s</string>
+    <string name="session_now_checking">Nessuna parola da %1$s. Controllo della connessione</string>
+    <string name="session_now_lost">Connessione persa. Nuovo tentativo</string>
+    <string name="session_now_reading">Legge %1$s</string>
+    <string name="session_now_writing">Scrive %1$s</string>
+    <string name="session_now_editing">Modifica %1$s</string>
+    <string name="session_now_searching">Cerca “%1$s”</string>
+    <string name="session_now_running">Esegue %1$s</string>
+    <string name="session_now_asking">Chiede a %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">mostra i pensieri</string>
+    <string name="session_now_hide_thoughts">nascondi i pensieri</string>
+    <string name="session_thinking_still">Sta ancora pensando.</string>
+    <string name="session_thinking_answer_now">Rispondi ora</string>
+    <string name="session_thinking_less">Pensa meno</string>
+    <string name="session_thinking_keep_going">Continua</string>
+    <string name="session_thinking_ask_failed">Impossibile raggiungere il modello. Continua a pensare</string>
     <string name="session_status_needs_input">Serve il tuo intervento</string>
     <string name="session_status_done">Fatto</string>
 

@@ -610,8 +610,7 @@ private fun serverEvent(type: String, data: EventPayload?, at: Instant?): OpenCo
             ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.TextEnded(id, ordinal, text) }
         }
         "session.reasoning.started" -> {
-            val shows = shared(SharedKeys.thinkingView).value != ThinkingView.Hidden
-            ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningStarted(id, ordinal, at.takeIf { shows }) }
+            ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningStarted(id, ordinal, at) }
         }
         "session.reasoning.delta" -> {
             val delta = if (shared(SharedKeys.thinkingView).value != ThinkingView.Hidden) data?.delta else null

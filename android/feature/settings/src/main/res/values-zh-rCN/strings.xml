@@ -73,7 +73,7 @@
     <string name="settings_sessions_verbosity_medium">中</string>
     <string name="settings_sessions_verbosity_high">高</string>
     <string name="settings_sessions_verbosity_low_summary">工具调用折叠为一行。</string>
-    <string name="settings_sessions_verbosity_medium_summary">每次工具调用单独占一行。</string>
+    <string name="settings_sessions_verbosity_medium_summary">智能体工作时，每次工具调用单独占一行。</string>
     <string name="settings_sessions_verbosity_high_summary">Shell 命令和编辑也会显示详情。</string>
     <string name="settings_sessions_thinking">思考过程</string>
     <string name="settings_sessions_thinking_open">始终展开</string>

@@ -73,7 +73,7 @@
     <string name="settings_sessions_verbosity_medium">བར་མ།</string>
     <string name="settings_sessions_verbosity_high">མཐོ་བ།</string>
     <string name="settings_sessions_verbosity_low_summary">ལག་ཆ་བཀོལ་སྤྱོད་ཚུ་ གྲལ་ཐིག་གཅིག་ནང་བསྡུཝ་ཨིན།</string>
-    <string name="settings_sessions_verbosity_medium_summary">ལག་ཆ་བཀོལ་སྤྱོད་རེ་རེ་ལུ་ རང་སོའི་གྲལ་ཐིག་རེ་ཐོབ་ཨིན།</string>
+    <string name="settings_sessions_verbosity_medium_summary">ངོ་ཚབ་ཀྱིས་ལཱ་འབད་བའི་སྐབས་ ལག་ཆ་བཀོལ་སྤྱོད་རེ་རེ་ལུ་ རང་སོའི་གྲལ་ཐིག་རེ་ཐོབ་ཨིན།</string>
     <string name="settings_sessions_verbosity_high_summary">Shell བརྡ་བཀོད་དང་ ཞུན་དག་ཚུ་གི་ཁ་གསལ་ཡང་སྟོནམ་ཨིན།</string>
     <string name="settings_sessions_thinking">བསམ་ཤེས།</string>
     <string name="settings_sessions_thinking_open">ཨ་རྟག་རང་ ཁ་ཕྱེ།</string>

@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">O‘rtacha</string>
     <string name="settings_sessions_verbosity_high">Yuqori</string>
     <string name="settings_sessions_verbosity_low_summary">Vosita chaqiruvlari bitta qatorga yig‘iladi.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Har bir vosita chaqiruvi alohida qatorda ko‘rsatiladi.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Agent ishlayotganda har bir vosita chaqiruvi alohida qatorda ko‘rsatiladi.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell buyruqlari va tahrirlarning tafsilotlari ham ko‘rsatiladi.</string>
     <string name="settings_sessions_thinking">Fikrlash</string>
     <string name="settings_sessions_thinking_open">Doim ochiq</string>

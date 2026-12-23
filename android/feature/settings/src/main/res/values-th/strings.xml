@@ -73,7 +73,7 @@
     <string name="settings_sessions_verbosity_medium">ปานกลาง</string>
     <string name="settings_sessions_verbosity_high">สูง</string>
     <string name="settings_sessions_verbosity_low_summary">ยุบการเรียกใช้เครื่องมือรวมเป็นบรรทัดเดียว</string>
-    <string name="settings_sessions_verbosity_medium_summary">แสดงการเรียกใช้เครื่องมือแต่ละครั้งแยกบรรทัด</string>
+    <string name="settings_sessions_verbosity_medium_summary">ขณะที่เอเจนต์ทำงาน จะแสดงการเรียกใช้เครื่องมือแต่ละครั้งแยกบรรทัด</string>
     <string name="settings_sessions_verbosity_high_summary">แสดงรายละเอียดของคำสั่งเชลล์และการแก้ไขด้วย</string>
     <string name="settings_sessions_thinking">การคิด</string>
     <string name="settings_sessions_thinking_open">เปิดเสมอ</string>

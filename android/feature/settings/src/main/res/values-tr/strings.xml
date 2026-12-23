@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Orta</string>
     <string name="settings_sessions_verbosity_high">Yüksek</string>
     <string name="settings_sessions_verbosity_low_summary">Araç çağrıları tek satırda toplanır.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Her araç çağrısı kendi satırında görünür.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Aracı çalışırken her araç çağrısı kendi satırında görünür.</string>
     <string name="settings_sessions_verbosity_high_summary">Kabuk komutları ve düzenlemeler de ayrıntılarıyla gösterilir.</string>
     <string name="settings_sessions_thinking">Düşünme</string>
     <string name="settings_sessions_thinking_open">Her zaman açık</string>

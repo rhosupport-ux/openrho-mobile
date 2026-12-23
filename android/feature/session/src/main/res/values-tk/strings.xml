@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Şowsuz</string>
     <string name="session_working_stopping">Duruzylýar…</string>
     <string name="session_status_working">Işleýär</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Jogap ýazylýar</string>
+    <string name="session_now_waiting">Modele garaşylýar</string>
+    <string name="session_now_words">%1$s söz</string>
+    <string name="session_now_silent">%1$s bäri söz gelmedi</string>
+    <string name="session_now_checking">%1$s bäri söz gelmedi. Baglanyşyk barlanýar</string>
+    <string name="session_now_lost">Baglanyşyk kesildi. Täzeden synanyşylýar</string>
+    <string name="session_now_reading">Okalýar: %1$s</string>
+    <string name="session_now_writing">Ýazylýar: %1$s</string>
+    <string name="session_now_editing">Redaktirlenýär: %1$s</string>
+    <string name="session_now_searching">Gözlenýär: “%1$s”</string>
+    <string name="session_now_running">Işledilýär: %1$s</string>
+    <string name="session_now_asking">Soralýar: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">pikirleri görkez</string>
+    <string name="session_now_hide_thoughts">pikirleri gizle</string>
+    <string name="session_thinking_still">Entek pikirlenýär.</string>
+    <string name="session_thinking_answer_now">Häzir jogap ber</string>
+    <string name="session_thinking_less">Az pikirlen</string>
+    <string name="session_thinking_keep_going">Dowam et</string>
+    <string name="session_thinking_ask_failed">Modele ýetip bolmady. Ol pikirlenmegini dowam edýär</string>
     <string name="session_status_needs_input">Jogabyňyz gerek</string>
     <string name="session_status_done">Taýýar</string>
 

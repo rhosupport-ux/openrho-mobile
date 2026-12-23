@@ -201,6 +201,27 @@
     <string name="session_activity_failed">අසාර්ථකයි</string>
     <string name="session_working_stopping">නවත්වමින්…</string>
     <string name="session_status_working">ක්‍රියා කරමින්</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">පිළිතුර ලියමින්</string>
+    <string name="session_now_waiting">ආකෘතිය එනතුරු රැඳී සිටී</string>
+    <string name="session_now_words">වචන %1$s</string>
+    <string name="session_now_silent">%1$s තිස්සේ වචනයක්වත් නැත</string>
+    <string name="session_now_checking">%1$s තිස්සේ වචනයක්වත් නැත. සම්බන්ධතාව පරීක්ෂා කරමින්</string>
+    <string name="session_now_lost">සම්බන්ධතාව බිඳුණි. නැවත උත්සාහ කරමින්</string>
+    <string name="session_now_reading">%1$s කියවමින්</string>
+    <string name="session_now_writing">%1$s ලියමින්</string>
+    <string name="session_now_editing">%1$s සංස්කරණය කරමින්</string>
+    <string name="session_now_searching">“%1$s” සොයමින්</string>
+    <string name="session_now_running">%1$s ධාවනය කරමින්</string>
+    <string name="session_now_asking">%1$s ගෙන් අසමින්</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">සිතුවිලි පෙන්වන්න</string>
+    <string name="session_now_hide_thoughts">සිතුවිලි සඟවන්න</string>
+    <string name="session_thinking_still">තවමත් සිතමින් සිටී.</string>
+    <string name="session_thinking_answer_now">දැන් පිළිතුරු දෙන්න</string>
+    <string name="session_thinking_less">අඩුවෙන් සිතන්න</string>
+    <string name="session_thinking_keep_going">ඉදිරියට යන්න</string>
+    <string name="session_thinking_ask_failed">ආකෘතිය වෙත ළඟා විය නොහැකි විය. එය තවදුරටත් සිතයි</string>
     <string name="session_status_needs_input">ඔබේ යෙදවුම අවශ්‍යයි</string>
     <string name="session_status_done">අවසන්</string>
 

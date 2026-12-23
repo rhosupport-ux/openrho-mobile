@@ -75,7 +75,7 @@
     <string name="settings_sessions_verbosity_medium">Mediu</string>
     <string name="settings_sessions_verbosity_high">Ridicat</string>
     <string name="settings_sessions_verbosity_low_summary">Apelurile de instrumente se restrâng pe un singur rând.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Fiecare apel de instrument are propriul rând.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Cât timp lucrează agentul, fiecare apel de instrument are propriul rând.</string>
     <string name="settings_sessions_verbosity_high_summary">Se afișează și detaliile pentru comenzi shell și editări.</string>
     <string name="settings_sessions_thinking">Gândire</string>
     <string name="settings_sessions_thinking_open">Mereu deschisă</string>

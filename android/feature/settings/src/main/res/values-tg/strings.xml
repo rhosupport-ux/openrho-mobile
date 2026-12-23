@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Миёна</string>
     <string name="settings_sessions_verbosity_high">Баланд</string>
     <string name="settings_sessions_verbosity_low_summary">Даъватҳои абзор дар як сатр ҷамъ мешаванд.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Ҳар даъвати абзор сатри алоҳида мегирад.</string>
+    <string name="settings_sessions_verbosity_medium_summary">То агент кор мекунад, ҳар даъвати абзор сатри алоҳида мегирад.</string>
     <string name="settings_sessions_verbosity_high_summary">Фармонҳои shell ва таҳрирҳо низ бо тафсилот нишон дода мешаванд.</string>
     <string name="settings_sessions_thinking">Андешаронӣ</string>
     <string name="settings_sessions_thinking_open">Ҳамеша кушода</string>

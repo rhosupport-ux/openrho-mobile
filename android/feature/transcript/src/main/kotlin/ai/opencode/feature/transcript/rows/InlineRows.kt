@@ -31,11 +31,10 @@ data class InlineToolRow(
         /** Consecutive settled reads: “Read .config, README.md, …”. */
         data class Reads(val calls: List<OpenCodeToolCall>) : Kind
         data class Notice(val text: String, val isError: Boolean) : Kind
-        /** [seconds] is how long a finished thought took; a running one counts from [startedAt]. */
+        /** [seconds] is how long it took. One [inProgress] is the Working line's (`LiveThoughtView`), never a row. */
         data class Thought(
             val text: String,
             val inProgress: Boolean = false,
-            val startedAt: Instant? = null,
             val seconds: Long? = null,
             val isSummary: Boolean = false,
         ) : Kind
@@ -47,7 +46,6 @@ data class InlineToolRow(
             is Kind.Reads -> localized(R.string.transcript_tool_read)
             is Kind.Notice -> TranscriptNoticeKind.headingOfNotice(kind.text)
             is Kind.Thought -> when {
-                kind.inProgress -> localized(R.string.transcript_thinking)
                 kind.seconds != null -> localized(R.string.transcript_thought_for, thoughtTime(kind.seconds))
                 else -> localized(R.string.transcript_thought)
             }
@@ -58,7 +56,7 @@ data class InlineToolRow(
             is Kind.Tool -> detail(kind.call)
             is Kind.Reads -> kind.calls.mapNotNull(::detail).joinToString(", ").nonEmpty
             is Kind.Notice -> kind.text.split(" · ").drop(1).joinToString(" · ").nonEmpty
-            is Kind.Thought -> if (kind.inProgress) summaryTitle(kind.text) else thoughtTitle(kind.text)
+            is Kind.Thought -> thoughtTitle(kind.text)
         }
 
     /** Only commands are mono. */
@@ -74,7 +72,7 @@ data class InlineToolRow(
     val isRunning: Boolean
         get() = when (kind) {
             is Kind.Tool -> kind.call.status == OpenCodeToolCall.Status.Running || kind.call.status == OpenCodeToolCall.Status.Streaming
-            is Kind.Thought -> kind.inProgress
+            is Kind.Thought -> false
             is Kind.Reads -> kind.calls.any { it.status != OpenCodeToolCall.Status.Completed }
             is Kind.Notice -> false
         }
@@ -84,10 +82,6 @@ data class InlineToolRow(
     /** How many times in a row a Code Mode script made this call, when more than once. */
     val repeatCount: Int?
         get() = ((kind as? Kind.Tool)?.call?.metadata?.get(REPEAT_COUNT) as? OpenCodeJSONValue.Number)?.value?.toInt()
-
-    /** The key a reader's tap is kept under. A folded thought opened while it runs folds again when it ends. */
-    fun choiceID(thinking: ThinkingView): String =
-        if ((kind as? Kind.Thought)?.inProgress == true && thinking == ThinkingView.Folded) "$id:live" else id
 
     /**
      * Whether the row starts with its detail open: a thought by [thinking], shell output and file changes at High
@@ -223,7 +217,7 @@ data class InlineToolRow(
                     is OpenCodeTranscriptItem.Notice ->
                         rows += InlineToolRow(item.id, listOf(item.id), Kind.Notice(item.text, item.isError))
                     is OpenCodeTranscriptItem.Reasoning ->
-                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text, item.inProgress, item.startedAt, seconds(item), item.isSummary))
+                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text, seconds = seconds(item), isSummary = item.isSummary))
                     else -> continue
                 }
             }
@@ -309,8 +303,6 @@ data class InlineToolGroupHeader(
     /** A lone thought's title. */
     val detail: String? = null,
     val isRunning: Boolean = false,
-    /** When a lone thought still running started. */
-    val thinkingSince: Instant? = null,
 ) {
     val spoken: String
         get() {
@@ -325,10 +317,7 @@ data class InlineToolGroupHeader(
         operator fun invoke(items: List<OpenCodeTranscriptItem>): InlineToolGroupHeader {
             if (items.singleOrNull() is OpenCodeTranscriptItem.Reasoning) {
                 val row = InlineToolRow.rows(items)[0]
-                return InlineToolGroupHeader(
-                    row.name, 0, null, row.detail, row.isRunning,
-                    (row.kind as? InlineToolRow.Kind.Thought)?.takeIf { it.inProgress }?.startedAt,
-                )
+                return InlineToolGroupHeader(row.name, 0, null, row.detail)
             }
             val (label, cue) = ToolGroupLabel.of(items)
             val failed = items.count { item ->

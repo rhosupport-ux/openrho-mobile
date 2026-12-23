@@ -196,6 +196,27 @@
     <string name="session_activity_failed">ล้มเหลว</string>
     <string name="session_working_stopping">กำลังหยุด…</string>
     <string name="session_status_working">กำลังทำงาน</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">กำลังเขียนคำตอบ</string>
+    <string name="session_now_waiting">กำลังรอโมเดล</string>
+    <string name="session_now_words">%1$s คำ</string>
+    <string name="session_now_silent">ไม่มีคำตอบกลับมา %1$s แล้ว</string>
+    <string name="session_now_checking">ไม่มีคำตอบกลับมา %1$s แล้ว กำลังตรวจสอบการเชื่อมต่อ</string>
+    <string name="session_now_lost">การเชื่อมต่อขาดหาย กำลังลองใหม่</string>
+    <string name="session_now_reading">กำลังอ่าน %1$s</string>
+    <string name="session_now_writing">กำลังเขียน %1$s</string>
+    <string name="session_now_editing">กำลังแก้ไข %1$s</string>
+    <string name="session_now_searching">กำลังค้นหา “%1$s”</string>
+    <string name="session_now_running">กำลังรัน %1$s</string>
+    <string name="session_now_asking">กำลังถาม %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">แสดงความคิด</string>
+    <string name="session_now_hide_thoughts">ซ่อนความคิด</string>
+    <string name="session_thinking_still">ยังคิดอยู่</string>
+    <string name="session_thinking_answer_now">ตอบเลย</string>
+    <string name="session_thinking_less">คิดน้อยลง</string>
+    <string name="session_thinking_keep_going">คิดต่อไป</string>
+    <string name="session_thinking_ask_failed">ติดต่อโมเดลไม่ได้ โมเดลจะคิดต่อไป</string>
     <string name="session_status_needs_input">ต้องการคำตอบจากคุณ</string>
     <string name="session_status_done">เสร็จสิ้น</string>
 

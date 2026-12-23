@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Амжилтгүй</string>
     <string name="session_working_stopping">Зогсоож байна…</string>
     <string name="session_status_working">Ажиллаж байна</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Хариултаа бичиж байна</string>
+    <string name="session_now_waiting">Загварыг хүлээж байна</string>
+    <string name="session_now_words">%1$s үг</string>
+    <string name="session_now_silent">%1$s үг ирсэнгүй</string>
+    <string name="session_now_checking">%1$s үг ирсэнгүй. Холболтыг шалгаж байна</string>
+    <string name="session_now_lost">Холболт тасарлаа. Дахин оролдож байна</string>
+    <string name="session_now_reading">%1$s уншиж байна</string>
+    <string name="session_now_writing">%1$s бичиж байна</string>
+    <string name="session_now_editing">%1$s засаж байна</string>
+    <string name="session_now_searching">“%1$s” хайж байна</string>
+    <string name="session_now_running">%1$s ажиллуулж байна</string>
+    <string name="session_now_asking">Асууж байна: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">бодлыг харуулах</string>
+    <string name="session_now_hide_thoughts">бодлыг нуух</string>
+    <string name="session_thinking_still">Бодсоор байна.</string>
+    <string name="session_thinking_answer_now">Одоо хариул</string>
+    <string name="session_thinking_less">Бага бод</string>
+    <string name="session_thinking_keep_going">Үргэлжлүүл</string>
+    <string name="session_thinking_ask_failed">Загвартай холбогдож чадсангүй. Энэ нь үргэлжлүүлэн бодож байна</string>
     <string name="session_status_needs_input">Таны оролцоо хэрэгтэй</string>
     <string name="session_status_done">Болсон</string>
 

@@ -196,6 +196,27 @@
     <string name="session_activity_failed">失敗</string>
     <string name="session_working_stopping">停止中…</string>
     <string name="session_status_working">工作中</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">正在撰寫回答</string>
+    <string name="session_now_waiting">正在等待模型</string>
+    <string name="session_now_words">%1$s 個詞</string>
+    <string name="session_now_silent">已有 %1$s 沒有新內容</string>
+    <string name="session_now_checking">已有 %1$s 沒有新內容。正在檢查連線</string>
+    <string name="session_now_lost">連線已中斷。正在重試</string>
+    <string name="session_now_reading">正在讀取 %1$s</string>
+    <string name="session_now_writing">正在寫入 %1$s</string>
+    <string name="session_now_editing">正在編輯 %1$s</string>
+    <string name="session_now_searching">正在搜尋「%1$s」</string>
+    <string name="session_now_running">正在執行 %1$s</string>
+    <string name="session_now_asking">正在詢問 %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">顯示思考內容</string>
+    <string name="session_now_hide_thoughts">隱藏思考內容</string>
+    <string name="session_thinking_still">仍在思考。</string>
+    <string name="session_thinking_answer_now">立即回答</string>
+    <string name="session_thinking_less">減少思考</string>
+    <string name="session_thinking_keep_going">繼續思考</string>
+    <string name="session_thinking_ask_failed">無法連線到模型，它會繼續思考</string>
     <string name="session_status_needs_input">需要你回應</string>
     <string name="session_status_done">完成</string>
 

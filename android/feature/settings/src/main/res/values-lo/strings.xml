@@ -73,7 +73,7 @@
     <string name="settings_sessions_verbosity_medium">ປານກາງ</string>
     <string name="settings_sessions_verbosity_high">ສູງ</string>
     <string name="settings_sessions_verbosity_low_summary">ການເອີ້ນໃຊ້ເຄື່ອງມືຈະຫຍໍ້ເປັນແຖວດຽວ.</string>
-    <string name="settings_sessions_verbosity_medium_summary">ການເອີ້ນໃຊ້ເຄື່ອງມືແຕ່ລະຄັ້ງຈະມີແຖວຂອງຕົນເອງ.</string>
+    <string name="settings_sessions_verbosity_medium_summary">ຂະນະທີ່ຕົວແທນເຮັດວຽກ, ການເອີ້ນໃຊ້ເຄື່ອງມືແຕ່ລະຄັ້ງຈະມີແຖວຂອງຕົນເອງ.</string>
     <string name="settings_sessions_verbosity_high_summary">ຄຳສັ່ງ shell ແລະການແກ້ໄຂຈະສະແດງລາຍລະອຽດນຳ.</string>
     <string name="settings_sessions_thinking">ການຄິດ</string>
     <string name="settings_sessions_thinking_open">ເປີດສະເໝີ</string>

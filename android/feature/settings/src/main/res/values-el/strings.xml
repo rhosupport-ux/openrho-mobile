@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Μεσαίο</string>
     <string name="settings_sessions_verbosity_high">Υψηλό</string>
     <string name="settings_sessions_verbosity_low_summary">Οι κλήσεις εργαλείων συμπτύσσονται σε μία γραμμή.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Κάθε κλήση εργαλείου έχει τη δική της γραμμή.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Όσο εργάζεται ο πράκτορας, κάθε κλήση εργαλείου έχει τη δική της γραμμή.</string>
     <string name="settings_sessions_verbosity_high_summary">Εμφανίζονται επίσης λεπτομέρειες για εντολές κελύφους και επεξεργασίες.</string>
     <string name="settings_sessions_thinking">Σκέψη</string>
     <string name="settings_sessions_thinking_open">Πάντα ανοιχτή</string>

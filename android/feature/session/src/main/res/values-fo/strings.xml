@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Mistókst</string>
     <string name="session_working_stopping">Steðgar…</string>
     <string name="session_status_working">Arbeiða</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Skrivar svarið</string>
+    <string name="session_now_waiting">Bíðar eftir modellinum</string>
+    <string name="session_now_words">%1$s orð</string>
+    <string name="session_now_silent">Einki orð í %1$s</string>
+    <string name="session_now_checking">Einki orð í %1$s. Kannar sambandið</string>
+    <string name="session_now_lost">Sambandið er slitið. Roynir aftur</string>
+    <string name="session_now_reading">Lesur %1$s</string>
+    <string name="session_now_writing">Skrivar %1$s</string>
+    <string name="session_now_editing">Rættar %1$s</string>
+    <string name="session_now_searching">Leitar eftir “%1$s”</string>
+    <string name="session_now_running">Koyrir %1$s</string>
+    <string name="session_now_asking">Spyr %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">vís tankarnar</string>
+    <string name="session_now_hide_thoughts">fjal tankarnar</string>
+    <string name="session_thinking_still">Hugsar enn.</string>
+    <string name="session_thinking_answer_now">Svara nú</string>
+    <string name="session_thinking_less">Hugsa minni</string>
+    <string name="session_thinking_keep_going">Halt fram</string>
+    <string name="session_thinking_ask_failed">Fekk ikki samband við modellið. Tað hugsar víðari</string>
     <string name="session_status_needs_input">Tín luttøka krevst</string>
     <string name="session_status_done">Liðugt</string>
 

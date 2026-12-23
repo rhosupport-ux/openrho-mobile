@@ -76,7 +76,7 @@
     <string name="settings_sessions_verbosity_medium">Средняя</string>
     <string name="settings_sessions_verbosity_high">Высокая</string>
     <string name="settings_sessions_verbosity_low_summary">Вызовы инструментов сворачиваются в одну строку.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Каждый вызов инструмента занимает отдельную строку.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Пока агент работает, каждый вызов инструмента занимает отдельную строку.</string>
     <string name="settings_sessions_verbosity_high_summary">Для команд оболочки и правок также показываются подробности.</string>
     <string name="settings_sessions_thinking">Размышление</string>
     <string name="settings_sessions_thinking_open">Всегда открыто</string>

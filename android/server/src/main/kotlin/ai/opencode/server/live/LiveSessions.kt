@@ -3,6 +3,7 @@ package ai.opencode.server.live
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.strings.localized
+import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
@@ -77,6 +78,23 @@ internal suspend fun requestInterrupt(server: OpenCodeServer, sessionID: String)
         method = "POST",
         server = server,
     ).interrupted
+
+internal suspend fun requestAskThinking(server: OpenCodeServer, sessionID: String, ask: OpenCodeThinkingAsk): Boolean =
+    request<InterruptPayload>(
+        "/api/session/$sessionID/interrupt",
+        query = listOf("think" to ask.wire),
+        method = "POST",
+        server = server,
+    ).interrupted
+
+/** Since OpenRho 2.6. An unknown version doesn't. */
+internal fun takesThinkingAsks(server: OpenCodeServer): Boolean =
+    versionTakesThinkingAsks(OpenCodeReadCache.shared.serverVersion(server.persistenceID))
+
+internal fun versionTakesThinkingAsks(version: String?): Boolean {
+    val (major, minor) = version?.split(".")?.takeIf { it.size >= 3 }?.take(2)?.map { it.toIntOrNull() ?: return false } ?: return false
+    return major > 2 || major == 2 && minor >= 6
+}
 
 internal suspend fun requestSearchSessions(server: OpenCodeServer, query: String, limit: Int): List<OpenCodeSession> =
     requestRootSessions(server, search = query, includeEmptySearch = true, limit = limit)

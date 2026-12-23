@@ -76,7 +76,7 @@
     <string name="settings_sessions_verbosity_medium">Srednja</string>
     <string name="settings_sessions_verbosity_high">Visoka</string>
     <string name="settings_sessions_verbosity_low_summary">Klici orodij se strnejo v eno vrstico.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Vsak klic orodja ima svojo vrstico.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Dokler agent dela, ima vsak klic orodja svojo vrstico.</string>
     <string name="settings_sessions_verbosity_high_summary">Prikažejo se tudi podrobnosti ukazov lupine in urejanj.</string>
     <string name="settings_sessions_thinking">Razmišljanje</string>
     <string name="settings_sessions_thinking_open">Vedno odprto</string>

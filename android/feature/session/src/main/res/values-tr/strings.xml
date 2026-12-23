@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Başarısız</string>
     <string name="session_working_stopping">Durduruluyor…</string>
     <string name="session_status_working">Çalışma</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Yanıt yazılıyor</string>
+    <string name="session_now_waiting">Model bekleniyor</string>
+    <string name="session_now_words">%1$s kelime</string>
+    <string name="session_now_silent">%1$s boyunca tek kelime gelmedi</string>
+    <string name="session_now_checking">%1$s boyunca tek kelime gelmedi. Bağlantı denetleniyor</string>
+    <string name="session_now_lost">Bağlantı koptu. Yeniden deneniyor</string>
+    <string name="session_now_reading">Okunuyor: %1$s</string>
+    <string name="session_now_writing">Yazılıyor: %1$s</string>
+    <string name="session_now_editing">Düzenleniyor: %1$s</string>
+    <string name="session_now_searching">Aranıyor: “%1$s”</string>
+    <string name="session_now_running">Çalıştırılıyor: %1$s</string>
+    <string name="session_now_asking">Soruluyor: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">düşünceleri göster</string>
+    <string name="session_now_hide_thoughts">düşünceleri gizle</string>
+    <string name="session_thinking_still">Hâlâ düşünüyor.</string>
+    <string name="session_thinking_answer_now">Şimdi Yanıtla</string>
+    <string name="session_thinking_less">Daha Az Düşün</string>
+    <string name="session_thinking_keep_going">Devam Et</string>
+    <string name="session_thinking_ask_failed">Modele ulaşılamadı. Düşünmeye devam ediyor</string>
     <string name="session_status_needs_input">Yanıtınız gerekiyor</string>
     <string name="session_status_done">Bitti</string>
 

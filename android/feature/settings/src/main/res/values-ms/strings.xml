@@ -73,7 +73,7 @@
     <string name="settings_sessions_verbosity_medium">Sederhana</string>
     <string name="settings_sessions_verbosity_high">Tinggi</string>
     <string name="settings_sessions_verbosity_low_summary">Panggilan alat digabungkan menjadi satu baris.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Setiap panggilan alat mempunyai baris sendiri.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Semasa ejen bekerja, setiap panggilan alat mempunyai baris sendiri.</string>
     <string name="settings_sessions_verbosity_high_summary">Arahan shell dan suntingan juga memaparkan butirannya.</string>
     <string name="settings_sessions_thinking">Pemikiran</string>
     <string name="settings_sessions_thinking_open">Sentiasa terbuka</string>

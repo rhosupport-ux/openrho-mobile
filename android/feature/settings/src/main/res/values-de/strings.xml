@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Mittel</string>
     <string name="settings_sessions_verbosity_high">Hoch</string>
     <string name="settings_sessions_verbosity_low_summary">Tool-Aufrufe werden in einer Zeile zusammengefasst.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Jeder Tool-Aufruf bekommt eine eigene Zeile.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Solange der Agent arbeitet, bekommt jeder Tool-Aufruf eine eigene Zeile.</string>
     <string name="settings_sessions_verbosity_high_summary">Bei Shell-Befehlen und Bearbeitungen werden auch die Details angezeigt.</string>
     <string name="settings_sessions_thinking">Gedanken</string>
     <string name="settings_sessions_thinking_open">Immer offen</string>

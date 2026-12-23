@@ -65,7 +65,7 @@ class ThemePaletteTests {
         assertEquals(ThinkingView.Open, shared.get(SharedKeys.thinkingView))
         assertFalse("signed out, there is no account to tell", shared.get(SharedKeys.thinkingViewUnsent))
 
-        assertEquals(TranscriptVerbosity.Low, shared.get(SharedKeys.transcriptVerbosity))
+        assertEquals(TranscriptVerbosity.Medium, shared.get(SharedKeys.transcriptVerbosity))
         store.send(HomeSettingsFeature.Action.TranscriptVerbosityChanged(TranscriptVerbosity.High))
         assertEquals(TranscriptVerbosity.High, shared.get(SharedKeys.transcriptVerbosity))
         store.finish()

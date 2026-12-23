@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Orta</string>
     <string name="settings_sessions_verbosity_high">Ýokary</string>
     <string name="settings_sessions_verbosity_low_summary">Gural çagyryşlary bir setire ýygnanýar.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Her gural çagyryşy aýratyn setirde görkezilýär.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Agent işleýän wagty her gural çagyryşy aýratyn setirde görkezilýär.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell buýruklarynyň we redaktirlemeleriň jikme-jiklikleri hem görkezilýär.</string>
     <string name="settings_sessions_thinking">Pikirlenme</string>
     <string name="settings_sessions_thinking_open">Hemişe açyk</string>

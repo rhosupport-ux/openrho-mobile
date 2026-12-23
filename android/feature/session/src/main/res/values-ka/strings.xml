@@ -201,6 +201,27 @@
     <string name="session_activity_failed">ვერ შედგა</string>
     <string name="session_working_stopping">ჩერდება…</string>
     <string name="session_status_working">მუშაობს</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">წერს პასუხს</string>
+    <string name="session_now_waiting">ელოდება მოდელს</string>
+    <string name="session_now_words">%1$s სიტყვა</string>
+    <string name="session_now_silent">%1$s სიტყვა არ მოსულა</string>
+    <string name="session_now_checking">%1$s სიტყვა არ მოსულა. მოწმდება კავშირი</string>
+    <string name="session_now_lost">კავშირი გაწყდა. ხელახლა ცდა</string>
+    <string name="session_now_reading">კითხულობს: %1$s</string>
+    <string name="session_now_writing">წერს: %1$s</string>
+    <string name="session_now_editing">ასწორებს: %1$s</string>
+    <string name="session_now_searching">ეძებს: „%1$s“</string>
+    <string name="session_now_running">უშვებს: %1$s</string>
+    <string name="session_now_asking">ეკითხება: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">ფიქრების ჩვენება</string>
+    <string name="session_now_hide_thoughts">ფიქრების დამალვა</string>
+    <string name="session_thinking_still">ჯერ კიდევ ფიქრობს.</string>
+    <string name="session_thinking_answer_now">უპასუხე ახლავე</string>
+    <string name="session_thinking_less">ნაკლები ფიქრი</string>
+    <string name="session_thinking_keep_going">გაგრძელება</string>
+    <string name="session_thinking_ask_failed">მოდელთან დაკავშირება ვერ მოხერხდა. ის ფიქრს აგრძელებს</string>
     <string name="session_status_needs_input">საჭიროა თქვენი პასუხი</string>
     <string name="session_status_done">დასრულება</string>
 

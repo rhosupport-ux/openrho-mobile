@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">मध्यम</string>
     <string name="settings_sessions_verbosity_high">उच्च</string>
     <string name="settings_sessions_verbosity_low_summary">उपकरण प्रयोगहरू एउटै लाइनमा समेटिन्छन्।</string>
-    <string name="settings_sessions_verbosity_medium_summary">प्रत्येक उपकरण प्रयोग छुट्टै लाइनमा देखिन्छ।</string>
+    <string name="settings_sessions_verbosity_medium_summary">एजेन्टले काम गर्दा प्रत्येक उपकरण प्रयोग छुट्टै लाइनमा देखिन्छ।</string>
     <string name="settings_sessions_verbosity_high_summary">शेल आदेशहरू र सम्पादनहरूको विवरण पनि देखिन्छ।</string>
     <string name="settings_sessions_thinking">सोचाइ</string>
     <string name="settings_sessions_thinking_open">सधैँ खुला</string>

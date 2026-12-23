@@ -935,13 +935,19 @@ private fun SessionFeature.applyLiveEvent(event: OpenCodeLiveContentEvent, proje
                     metadata = event.metadata,
                 )
             }
-        is OpenCodeLiveContentEvent.ReasoningEnded ->
-            event.text?.let { text ->
-                val id = "${event.messageID}-reasoning-${event.ordinal}"
-                val insertedID = projection.upsertText(upsertLiveTextChange(id, text, items = projection.items, at = event.at), id)
-                projection.liveText.remove(id)
-                insertedID
+        is OpenCodeLiveContentEvent.ReasoningEnded -> {
+            val id = "${event.messageID}-reasoning-${event.ordinal}"
+            val text = event.text
+            projection.liveText.remove(id)
+            if (text != null) {
+                projection.upsertText(upsertLiveTextChange(id, text, items = projection.items, at = event.at), id)
+            } else {
+                // Hidden: no words of it came, and nothing of it stays.
+                val started = (projection.items.lastOrNull { it.id == id } as? OpenCodeTranscriptItem.Reasoning)?.startedAt
+                if (started != null) projection.upsertText(upsertLiveTextChange(id, "", items = projection.items, at = started), id)
+                null
             }
+        }
         // Its row shows at once and counts, whether or not the model's maker shares a word of it.
         is OpenCodeLiveContentEvent.ReasoningStarted ->
             event.at?.let {

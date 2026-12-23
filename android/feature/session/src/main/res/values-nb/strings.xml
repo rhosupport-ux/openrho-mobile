@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Mislyktes</string>
     <string name="session_working_stopping">Stopper…</string>
     <string name="session_status_working">Arbeider</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Skriver svaret</string>
+    <string name="session_now_waiting">Venter på modellen</string>
+    <string name="session_now_words">%1$s ord</string>
+    <string name="session_now_silent">Ikke et ord på %1$s</string>
+    <string name="session_now_checking">Ikke et ord på %1$s. Sjekker tilkoblingen</string>
+    <string name="session_now_lost">Tilkoblingen er brutt. Prøver igjen</string>
+    <string name="session_now_reading">Leser %1$s</string>
+    <string name="session_now_writing">Skriver %1$s</string>
+    <string name="session_now_editing">Redigerer %1$s</string>
+    <string name="session_now_searching">Søker etter «%1$s»</string>
+    <string name="session_now_running">Kjører %1$s</string>
+    <string name="session_now_asking">Spør %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">vis tankene</string>
+    <string name="session_now_hide_thoughts">skjul tankene</string>
+    <string name="session_thinking_still">Tenker fortsatt.</string>
+    <string name="session_thinking_answer_now">Svar nå</string>
+    <string name="session_thinking_less">Tenk mindre</string>
+    <string name="session_thinking_keep_going">Fortsett</string>
+    <string name="session_thinking_ask_failed">Fikk ikke kontakt med modellen. Den tenker videre</string>
     <string name="session_status_needs_input">Trenger svar fra deg</string>
     <string name="session_status_done">Ferdig</string>
 

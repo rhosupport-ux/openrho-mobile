@@ -201,6 +201,27 @@
     <string name="session_activity_failed">አልተሳካም</string>
     <string name="session_working_stopping">በማቆም ላይ…</string>
     <string name="session_status_working">በመስራት ላይ</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">መልሱን በመጻፍ ላይ</string>
+    <string name="session_now_waiting">ሞዴሉን በመጠበቅ ላይ</string>
+    <string name="session_now_words">%1$s ቃላት</string>
+    <string name="session_now_silent">ለ%1$s ምንም ቃል የለም</string>
+    <string name="session_now_checking">ለ%1$s ምንም ቃል የለም። ግንኙነቱን በመፈተሽ ላይ</string>
+    <string name="session_now_lost">ግንኙነቱ ተቋርጧል። እንደገና በመሞከር ላይ</string>
+    <string name="session_now_reading">%1$s በማንበብ ላይ</string>
+    <string name="session_now_writing">%1$s በመጻፍ ላይ</string>
+    <string name="session_now_editing">%1$s በማርትዕ ላይ</string>
+    <string name="session_now_searching">“%1$s” በመፈለግ ላይ</string>
+    <string name="session_now_running">%1$s በማስኬድ ላይ</string>
+    <string name="session_now_asking">%1$sን በመጠየቅ ላይ</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">ሐሳቦቹን አሳይ</string>
+    <string name="session_now_hide_thoughts">ሐሳቦቹን ደብቅ</string>
+    <string name="session_thinking_still">አሁንም እያሰበ ነው።</string>
+    <string name="session_thinking_answer_now">አሁን መልስ</string>
+    <string name="session_thinking_less">ያነሰ አስብ</string>
+    <string name="session_thinking_keep_going">ቀጥል</string>
+    <string name="session_thinking_ask_failed">ሞዴሉን ማግኘት አልተቻለም። ማሰቡን ይቀጥላል</string>
     <string name="session_status_needs_input">የእርስዎን ግቤት ይፈልጋል</string>
     <string name="session_status_done">ተጠናቋል</string>
 

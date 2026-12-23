@@ -69,13 +69,6 @@ class InlineRowsTests {
         assertEquals("The row already shows a summary's title", "The cache looks stale.", InlineToolRow.thoughtBody(thoughts[0].text))
         assertEquals("Run it again.", InlineToolRow.thoughtBody(thoughts[1].text))
         assertEquals("A title still arriving isn't the thought", listOf("", "", "Next"), listOf("**Checking the", "**Checking the build**", "**Checking the build**\n\nNext").map { InlineToolRow.thoughtBody(it, inProgress = true) })
-        val streaming = InlineToolRow.rows(listOf(thoughts[1].copy(inProgress = true)))
-        assertTrue("A thought still arriving reads as running", streaming[0].isRunning && !rows[2].isRunning)
-        assertEquals("Thinking", streaming[0].name)
-        assertNull("Only a finished thought is named by its first line", streaming[0].detail)
-        val titled = InlineToolGroupHeader(listOf(thoughts[0].copy(inProgress = true)))
-        assertEquals("Thinking, Checking the build", titled.spoken)
-        assertTrue(titled.isRunning)
     }
 
     @Test fun failedReadsKeepTheirOwnRows() {
@@ -288,28 +281,22 @@ class InlineRowsTests {
         assertEquals("Thought for 2 min 5 s", name(125.0))
         assertEquals("Thought for 1 s", name(1.2))
         assertEquals("a thought that was cut off has no time", "Thought", name(null))
-
-        val running = InlineToolGroupHeader(listOf(OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "", inProgress = true, startedAt = start)))
-        assertEquals("Thinking", running.title)
-        assertEquals(start, running.thinkingSince)
     }
 
     @Test fun aFoldedThoughtOpenedWhileItRunsFoldsWhenItEnds() {
-        fun row(inProgress: Boolean) = InlineToolRow.rows(listOf(OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Hm", inProgress = inProgress))).single()
+        val id = "m-reasoning-0"
+        val done = InlineToolRow.rows(listOf(OpenCodeTranscriptItem.Reasoning(id, "Hm"))).single()
         val state = TranscriptDisclosureState()
-        fun isOpen(inProgress: Boolean) = row(inProgress).let {
-            state.isOpen(TranscriptDisclosureState.Kind.Tools, it.choiceID(state.thinking), it.startsOpen(state.verbosity, state.thinking))
-        }
-        assertFalse(isOpen(inProgress = true))
-        state.setOpen(TranscriptDisclosureState.Kind.Tools, row(inProgress = true).choiceID(state.thinking), true)
-        assertTrue(isOpen(inProgress = true))
-        assertFalse(isOpen(inProgress = false))
-        state.setOpen(TranscriptDisclosureState.Kind.Tools, row(inProgress = false).choiceID(state.thinking), true)
-        assertTrue("opened again, it stays open", isOpen(inProgress = false))
+        fun isOpen() = state.isOpen(TranscriptDisclosureState.Kind.Tools, id, done.startsOpen(state.verbosity, state.thinking))
+        assertFalse(state.isLiveThoughtOpen(id))
+        state.toggleLiveThought(id)
+        assertTrue(state.isLiveThoughtOpen(id))
+        assertFalse(isOpen())
 
         state.changeThinking(ThinkingView.Open)
-        state.setOpen(TranscriptDisclosureState.Kind.Tools, row(inProgress = true).choiceID(state.thinking), false)
-        assertFalse("always open, one the reader closed stays closed", isOpen(inProgress = false))
+        assertTrue(state.isLiveThoughtOpen(id))
+        state.toggleLiveThought(id)
+        assertFalse("always open, one the reader closed stays closed", isOpen())
     }
 
     @Test fun anEditWithNoPatchIsADiffOfItsTwoStrings() {

@@ -211,6 +211,27 @@
     <string name="session_activity_failed">Zlyhalo</string>
     <string name="session_working_stopping">Zastavuje sa…</string>
     <string name="session_status_working">Pracuje</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Píše odpoveď</string>
+    <string name="session_now_waiting">Čaká sa na model</string>
+    <string name="session_now_words">Slová: %1$s</string>
+    <string name="session_now_silent">Bez odozvy už %1$s</string>
+    <string name="session_now_checking">Bez odozvy už %1$s. Kontroluje sa pripojenie</string>
+    <string name="session_now_lost">Spojenie sa stratilo. Skúša sa znova</string>
+    <string name="session_now_reading">Číta %1$s</string>
+    <string name="session_now_writing">Píše %1$s</string>
+    <string name="session_now_editing">Upravuje %1$s</string>
+    <string name="session_now_searching">Hľadá „%1$s“</string>
+    <string name="session_now_running">Spúšťa %1$s</string>
+    <string name="session_now_asking">Pýta sa: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">zobraziť myšlienky</string>
+    <string name="session_now_hide_thoughts">skryť myšlienky</string>
+    <string name="session_thinking_still">Stále premýšľa.</string>
+    <string name="session_thinking_answer_now">Odpovedať hneď</string>
+    <string name="session_thinking_less">Premýšľať menej</string>
+    <string name="session_thinking_keep_going">Pokračovať</string>
+    <string name="session_thinking_ask_failed">Model nie je dostupný. Premýšľa ďalej</string>
     <string name="session_status_needs_input">Je potrebný váš vstup</string>
     <string name="session_status_done">Hotovo</string>
 

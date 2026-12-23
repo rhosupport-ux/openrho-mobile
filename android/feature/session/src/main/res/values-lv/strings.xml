@@ -206,6 +206,27 @@
     <string name="session_activity_failed">Neizdevās</string>
     <string name="session_working_stopping">Notiek apturēšana…</string>
     <string name="session_status_working">Darbojas</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Raksta atbildi</string>
+    <string name="session_now_waiting">Gaida modeli</string>
+    <string name="session_now_words">Vārdi: %1$s</string>
+    <string name="session_now_silent">Neviena vārda jau %1$s</string>
+    <string name="session_now_checking">Neviena vārda jau %1$s. Pārbauda savienojumu</string>
+    <string name="session_now_lost">Savienojums zudis. Mēģina vēlreiz</string>
+    <string name="session_now_reading">Lasa: %1$s</string>
+    <string name="session_now_writing">Raksta: %1$s</string>
+    <string name="session_now_editing">Rediģē: %1$s</string>
+    <string name="session_now_searching">Meklē: “%1$s”</string>
+    <string name="session_now_running">Izpilda: %1$s</string>
+    <string name="session_now_asking">Jautā: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">rādīt domas</string>
+    <string name="session_now_hide_thoughts">slēpt domas</string>
+    <string name="session_thinking_still">Joprojām domā.</string>
+    <string name="session_thinking_answer_now">Atbildēt tagad</string>
+    <string name="session_thinking_less">Domāt mazāk</string>
+    <string name="session_thinking_keep_going">Turpināt</string>
+    <string name="session_thinking_ask_failed">Neizdevās sasniegt modeli. Tas turpina domāt</string>
     <string name="session_status_needs_input">Vajadzīga tava ievade</string>
     <string name="session_status_done">Gatavs</string>
 

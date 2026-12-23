@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Муваффақ шуд</string>
     <string name="session_working_stopping">Қатъ мешавад…</string>
     <string name="session_status_working">Кор карда истодааст</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Ҷавобро менависад</string>
+    <string name="session_now_waiting">Интизори модел</string>
+    <string name="session_now_words">%1$s калима</string>
+    <string name="session_now_silent">%1$s ягон калима наомад</string>
+    <string name="session_now_checking">%1$s ягон калима наомад. Пайвастшавӣ санҷида мешавад</string>
+    <string name="session_now_lost">Пайвастшавӣ канда шуд. Кӯшиши дубора</string>
+    <string name="session_now_reading">Мехонад: %1$s</string>
+    <string name="session_now_writing">Менависад: %1$s</string>
+    <string name="session_now_editing">Таҳрир мекунад: %1$s</string>
+    <string name="session_now_searching">Меҷӯяд: «%1$s»</string>
+    <string name="session_now_running">Иҷро мекунад: %1$s</string>
+    <string name="session_now_asking">Мепурсад: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">нишон додани андешаҳо</string>
+    <string name="session_now_hide_thoughts">пинҳон кардани андешаҳо</string>
+    <string name="session_thinking_still">Ҳоло фикр мекунад.</string>
+    <string name="session_thinking_answer_now">Ҳозир ҷавоб деҳ</string>
+    <string name="session_thinking_less">Камтар фикр кун</string>
+    <string name="session_thinking_keep_going">Идома деҳ</string>
+    <string name="session_thinking_ask_failed">Бо модел пайваст шудан нашуд. Он фикр карданро идома медиҳад</string>
     <string name="session_status_needs_input">Ба посухи шумо ниёз дорад</string>
     <string name="session_status_done">Тайёр</string>
 

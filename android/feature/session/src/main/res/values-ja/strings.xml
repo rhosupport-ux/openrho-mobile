@@ -196,6 +196,27 @@
     <string name="session_activity_failed">失敗</string>
     <string name="session_working_stopping">停止中…</string>
     <string name="session_status_working">作業中</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">回答を書いています</string>
+    <string name="session_now_waiting">モデルの応答を待っています</string>
+    <string name="session_now_words">%1$s語</string>
+    <string name="session_now_silent">%1$s応答がありません</string>
+    <string name="session_now_checking">%1$s応答がありません。接続を確認中</string>
+    <string name="session_now_lost">接続が切れました。再試行中</string>
+    <string name="session_now_reading">%1$sを読んでいます</string>
+    <string name="session_now_writing">%1$sを書いています</string>
+    <string name="session_now_editing">%1$sを編集中</string>
+    <string name="session_now_searching">「%1$s」を検索中</string>
+    <string name="session_now_running">%1$sを実行中</string>
+    <string name="session_now_asking">%1$sに問い合わせ中</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">思考を表示</string>
+    <string name="session_now_hide_thoughts">思考を隠す</string>
+    <string name="session_thinking_still">まだ考えています。</string>
+    <string name="session_thinking_answer_now">今すぐ回答</string>
+    <string name="session_thinking_less">考える量を減らす</string>
+    <string name="session_thinking_keep_going">そのまま続ける</string>
+    <string name="session_thinking_ask_failed">モデルに接続できませんでした。引き続き考えています</string>
     <string name="session_status_needs_input">入力が必要です</string>
     <string name="session_status_done">完了</string>
 

@@ -206,6 +206,27 @@
     <string name="session_activity_failed">Eroare</string>
     <string name="session_working_stopping">Se oprește…</string>
     <string name="session_status_working">De lucru</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Scrie răspunsul</string>
+    <string name="session_now_waiting">Așteaptă modelul</string>
+    <string name="session_now_words">%1$s cuvinte</string>
+    <string name="session_now_silent">Niciun cuvânt de %1$s</string>
+    <string name="session_now_checking">Niciun cuvânt de %1$s. Se verifică conexiunea</string>
+    <string name="session_now_lost">Conexiune pierdută. Se încearcă din nou</string>
+    <string name="session_now_reading">Citește %1$s</string>
+    <string name="session_now_writing">Scrie %1$s</string>
+    <string name="session_now_editing">Editează %1$s</string>
+    <string name="session_now_searching">Caută „%1$s”</string>
+    <string name="session_now_running">Rulează %1$s</string>
+    <string name="session_now_asking">Întreabă: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">afișează gândurile</string>
+    <string name="session_now_hide_thoughts">ascunde gândurile</string>
+    <string name="session_thinking_still">Încă se gândește.</string>
+    <string name="session_thinking_answer_now">Răspunde acum</string>
+    <string name="session_thinking_less">Gândește mai puțin</string>
+    <string name="session_thinking_keep_going">Continuă</string>
+    <string name="session_thinking_ask_failed">Modelul nu a putut fi contactat. Se gândește în continuare</string>
     <string name="session_status_needs_input">E nevoie de tine</string>
     <string name="session_status_done">Gata</string>
 

@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Mellem</string>
     <string name="settings_sessions_verbosity_high">Højt</string>
     <string name="settings_sessions_verbosity_low_summary">Værktøjskald samles på én linje.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Hvert værktøjskald får sin egen linje.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Mens agenten arbejder, får hvert værktøjskald sin egen linje.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell-kommandoer og redigeringer viser også detaljer.</string>
     <string name="settings_sessions_thinking">Tænkning</string>
     <string name="settings_sessions_thinking_open">Altid åben</string>

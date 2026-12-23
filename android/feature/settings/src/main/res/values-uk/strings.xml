@@ -76,7 +76,7 @@
     <string name="settings_sessions_verbosity_medium">Середня</string>
     <string name="settings_sessions_verbosity_high">Висока</string>
     <string name="settings_sessions_verbosity_low_summary">Виклики інструментів згортаються в один рядок.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Кожен виклик інструмента займає окремий рядок.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Поки агент працює, кожен виклик інструмента займає окремий рядок.</string>
     <string name="settings_sessions_verbosity_high_summary">Команди термінала й редагування також показуються з деталями.</string>
     <string name="settings_sessions_thinking">Міркування</string>
     <string name="settings_sessions_thinking_open">Завжди відкрито</string>

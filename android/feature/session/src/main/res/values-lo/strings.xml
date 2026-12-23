@@ -196,6 +196,27 @@
     <string name="session_activity_failed">ລົ້ມເຫລວ</string>
     <string name="session_working_stopping">ກຳລັງຢຸດ…</string>
     <string name="session_status_working">ເຮັດວຽກ</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">ກຳລັງຂຽນຄຳຕອບ</string>
+    <string name="session_now_waiting">ກຳລັງລໍຖ້າໂມເດລ</string>
+    <string name="session_now_words">%1$s ຄຳ</string>
+    <string name="session_now_silent">ບໍ່ມີຄຳໃດມາ %1$s ແລ້ວ</string>
+    <string name="session_now_checking">ບໍ່ມີຄຳໃດມາ %1$s ແລ້ວ. ກຳລັງກວດການເຊື່ອມຕໍ່</string>
+    <string name="session_now_lost">ການເຊື່ອມຕໍ່ຂາດ. ກຳລັງລອງໃໝ່</string>
+    <string name="session_now_reading">ກຳລັງອ່ານ %1$s</string>
+    <string name="session_now_writing">ກຳລັງຂຽນ %1$s</string>
+    <string name="session_now_editing">ກຳລັງແກ້ໄຂ %1$s</string>
+    <string name="session_now_searching">ກຳລັງຊອກຫາ “%1$s”</string>
+    <string name="session_now_running">ກຳລັງແລ່ນ %1$s</string>
+    <string name="session_now_asking">ກຳລັງຖາມ %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">ສະແດງຄວາມຄິດ</string>
+    <string name="session_now_hide_thoughts">ເຊື່ອງຄວາມຄິດ</string>
+    <string name="session_thinking_still">ຍັງຄິດຢູ່.</string>
+    <string name="session_thinking_answer_now">ຕອບດຽວນີ້</string>
+    <string name="session_thinking_less">ຄິດໜ້ອຍລົງ</string>
+    <string name="session_thinking_keep_going">ສືບຕໍ່</string>
+    <string name="session_thinking_ask_failed">ຕິດຕໍ່ໂມເດວບໍ່ໄດ້. ມັນຍັງສືບຕໍ່ຄິດ</string>
     <string name="session_status_needs_input">ຕ້ອງການຄຳຕອບຈາກເຈົ້າ</string>
     <string name="session_status_done">ສຳເລັດ</string>
 

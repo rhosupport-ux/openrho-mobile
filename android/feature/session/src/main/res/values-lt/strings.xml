@@ -211,6 +211,27 @@
     <string name="session_activity_failed">Nepavyko</string>
     <string name="session_working_stopping">Stabdoma…</string>
     <string name="session_status_working">Darbas</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Rašomas atsakymas</string>
+    <string name="session_now_waiting">Laukiama modelio</string>
+    <string name="session_now_words">Žodžių: %1$s</string>
+    <string name="session_now_silent">Jokio žodžio jau %1$s</string>
+    <string name="session_now_checking">Jokio žodžio jau %1$s. Tikrinamas ryšys</string>
+    <string name="session_now_lost">Ryšys nutrūko. Bandoma dar kartą</string>
+    <string name="session_now_reading">Skaitoma: %1$s</string>
+    <string name="session_now_writing">Rašoma: %1$s</string>
+    <string name="session_now_editing">Redaguojama: %1$s</string>
+    <string name="session_now_searching">Ieškoma: „%1$s“</string>
+    <string name="session_now_running">Vykdoma: %1$s</string>
+    <string name="session_now_asking">Klausiama: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">rodyti mintis</string>
+    <string name="session_now_hide_thoughts">slėpti mintis</string>
+    <string name="session_thinking_still">Vis dar galvoja.</string>
+    <string name="session_thinking_answer_now">Atsakyti dabar</string>
+    <string name="session_thinking_less">Galvoti mažiau</string>
+    <string name="session_thinking_keep_going">Tęsti</string>
+    <string name="session_thinking_ask_failed">Nepavyko pasiekti modelio. Jis galvoja toliau</string>
     <string name="session_status_needs_input">Reikia jūsų atsakymo</string>
     <string name="session_status_done">Atlikta</string>
 

@@ -7,6 +7,7 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
+import ai.opencode.server.live.versionTakesThinkingAsks
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeDelivery
@@ -15,6 +16,7 @@ import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
+import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.Dispatchers
@@ -167,6 +169,17 @@ class WireRequestTests {
                 assertEquals(listOf("resume" to "true"), request.queryItems)
             }
         }
+    }
+
+    @Test
+    fun aThinkingAskIsAnInterruptWithAWord() = runTest {
+        withFixture(WireFixture { Reply.Json(200, """{"interrupted":true}""") }) { fixture ->
+            assertTrue(OpenCodeClient.liveValue.askThinking(fixture.server, "ses_1", OpenCodeThinkingAsk.Less))
+            val request = fixture.requests.single()
+            assertEquals("POST /api/session/ses_1/interrupt", request.route.substringBefore("?"))
+            assertEquals(listOf("think" to "less"), request.queryItems)
+        }
+        assertEquals(listOf(true, true, true, false, false, false), listOf("2.6.0", "2.10.1", "3.0.0-beta.1", "2.5.9", "local", null).map(::versionTakesThinkingAsks))
     }
 
     @Test

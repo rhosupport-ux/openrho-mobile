@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Keskitaso</string>
     <string name="settings_sessions_verbosity_high">Korkea</string>
     <string name="settings_sessions_verbosity_low_summary">Työkalukutsut tiivistyvät yhdelle riville.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Jokainen työkalukutsu näkyy omalla rivillään.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Agentin työskennellessä jokainen työkalukutsu näkyy omalla rivillään.</string>
     <string name="settings_sessions_verbosity_high_summary">Myös shell-komentojen ja muokkausten tiedot näkyvät.</string>
     <string name="settings_sessions_thinking">Ajattelu</string>
     <string name="settings_sessions_thinking_open">Aina auki</string>

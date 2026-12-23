@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Muvaffaqiyatsiz</string>
     <string name="session_working_stopping">To‘xtatilmoqda…</string>
     <string name="session_status_working">Bajarilmoqda</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Javob yozilmoqda</string>
+    <string name="session_now_waiting">Model kutilmoqda</string>
+    <string name="session_now_words">%1$s so‘z</string>
+    <string name="session_now_silent">%1$s davomida so‘z kelmadi</string>
+    <string name="session_now_checking">%1$s davomida so‘z kelmadi. Ulanish tekshirilmoqda</string>
+    <string name="session_now_lost">Ulanish uzildi. Qayta urinilmoqda</string>
+    <string name="session_now_reading">O‘qilmoqda: %1$s</string>
+    <string name="session_now_writing">Yozilmoqda: %1$s</string>
+    <string name="session_now_editing">Tahrirlanmoqda: %1$s</string>
+    <string name="session_now_searching">Qidirilmoqda: “%1$s”</string>
+    <string name="session_now_running">Ishga tushirildi: %1$s</string>
+    <string name="session_now_asking">So‘ralmoqda: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">fikrlarni ko‘rsatish</string>
+    <string name="session_now_hide_thoughts">fikrlarni yashirish</string>
+    <string name="session_thinking_still">Hali ham o‘ylayapti.</string>
+    <string name="session_thinking_answer_now">Hozir javob ber</string>
+    <string name="session_thinking_less">Kamroq o‘yla</string>
+    <string name="session_thinking_keep_going">Davom et</string>
+    <string name="session_thinking_ask_failed">Modelga ulanib bo‘lmadi. U o‘ylashda davom etadi</string>
     <string name="session_status_needs_input">Javobingiz kerak</string>
     <string name="session_status_done">Tayyor</string>
 

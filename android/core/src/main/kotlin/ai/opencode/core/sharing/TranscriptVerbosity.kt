@@ -9,7 +9,7 @@ enum class TranscriptVerbosity {
     /** One “Used N tools” line. */
     @SerialName("low") Low,
 
-    /** A line for each tool call. */
+    /** A line for each tool call while the turn runs, then one “Used N tools” line. */
     @SerialName("medium") Medium,
 
     /** A line for each tool call, with shell commands, edits and thoughts open. */

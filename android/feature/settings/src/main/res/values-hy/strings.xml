@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Միջին</string>
     <string name="settings_sessions_verbosity_high">Բարձր</string>
     <string name="settings_sessions_verbosity_low_summary">Գործիքների կանչերը ծալվում են մեկ տողում։</string>
-    <string name="settings_sessions_verbosity_medium_summary">Գործիքի յուրաքանչյուր կանչ առանձին տողում է։</string>
+    <string name="settings_sessions_verbosity_medium_summary">Քանի դեռ գործակալն աշխատում է, գործիքի յուրաքանչյուր կանչ առանձին տողում է։</string>
     <string name="settings_sessions_verbosity_high_summary">Ցույց են տրվում նաև Shell հրամանների և խմբագրումների մանրամասները։</string>
     <string name="settings_sessions_thinking">Մտածում</string>
     <string name="settings_sessions_thinking_open">Միշտ բաց</string>

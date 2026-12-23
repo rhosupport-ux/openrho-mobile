@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Közepes</string>
     <string name="settings_sessions_verbosity_high">Magas</string>
     <string name="settings_sessions_verbosity_low_summary">Az eszközhívások egy sorba csukódnak össze.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Minden eszközhívás külön sort kap.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Amíg az ügynök dolgozik, minden eszközhívás külön sort kap.</string>
     <string name="settings_sessions_verbosity_high_summary">A shell parancsok és szerkesztések részletei is megjelennek.</string>
     <string name="settings_sessions_thinking">Gondolkodás</string>
     <string name="settings_sessions_thinking_open">Mindig nyitva</string>

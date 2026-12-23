@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Miðal</string>
     <string name="settings_sessions_verbosity_high">Høgt</string>
     <string name="settings_sessions_verbosity_low_summary">Tólkøll verða løgd saman á eina linju.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Hvørt tólkall fær sína egnu linju.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Meðan agenturin arbeiðir, fær hvørt tólkall sína egnu linju.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell-skipanir og rættingar vísa eisini smálutirnar.</string>
     <string name="settings_sessions_thinking">Hugsan</string>
     <string name="settings_sessions_thinking_open">Altíð opin</string>

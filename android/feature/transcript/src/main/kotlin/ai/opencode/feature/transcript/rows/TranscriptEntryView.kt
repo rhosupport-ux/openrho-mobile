@@ -73,7 +73,7 @@ fun TranscriptEntryView(
         when (entry) {
             is TranscriptEntry.Single -> ItemView(entry, entry.item, rowID, props)
             is TranscriptEntry.UserGroup -> Unit
-            is TranscriptEntry.ToolGroup -> InlineToolGroupView(entry, rowID, entry.tools, props.subagents)
+            is TranscriptEntry.ToolGroup -> InlineToolGroupView(entry, rowID, entry.tools, props.subagents, props.isRunningTurn)
             is TranscriptEntry.ReplyEnd -> {
                 val actions: @Composable () -> Unit = {
                     ReplyActions(

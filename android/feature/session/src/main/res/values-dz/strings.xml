@@ -196,6 +196,27 @@
     <string name="session_activity_failed">མཐར་མ་འཁྱོལ་བ</string>
     <string name="session_working_stopping">བཀག་དོ…</string>
     <string name="session_status_working">ལཱ་འབད་དོ།</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">ལན་གསལ་འབྲི་དོ</string>
+    <string name="session_now_waiting">མོ་ཌེལ་ལུ་སྒུག་དོ</string>
+    <string name="session_now_words">མིང་ཚིག་ %1$s</string>
+    <string name="session_now_silent">%1$s རིང་ མིང་ཚིག་མིན་འདུག</string>
+    <string name="session_now_checking">%1$s རིང་ མིང་ཚིག་མིན་འདུག། མཐུད་ལམ་བརྟག་དཔྱད་འབད་དོ</string>
+    <string name="session_now_lost">མཐུད་ལམ་ཆད་སོ་ཡི། ལོག་འབད་རྩོལ་བསྐྱེད་དོ</string>
+    <string name="session_now_reading">%1$s ལྷག་དོ</string>
+    <string name="session_now_writing">%1$s འབྲི་དོ</string>
+    <string name="session_now_editing">%1$s ཞུན་དག་འབད་དོ</string>
+    <string name="session_now_searching">“%1$s” འཚོལ་དོ</string>
+    <string name="session_now_running">%1$s གཡོག་བཀོལ་དོ</string>
+    <string name="session_now_asking">%1$s ལུ་འདྲི་དོ</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">བསམ་བློ་སྟོན།</string>
+    <string name="session_now_hide_thoughts">བསམ་བློ་སྦ།</string>
+    <string name="session_thinking_still">ད་ལྟོ་ཡང་མནོ་བསམ་གཏང་དོ།</string>
+    <string name="session_thinking_answer_now">ད་ལྟོ་ལན་གསལ་འབད།</string>
+    <string name="session_thinking_less">མནོ་བསམ་ཉུངམ་གཏང་།</string>
+    <string name="session_thinking_keep_going">འཕྲོ་མཐུད།</string>
+    <string name="session_thinking_ask_failed">དཔེ་ཚད་ལུ་འབྲེལ་མ་ཚུགས། འདི་གིས་མནོ་བསམ་འཕྲོ་མཐུད་གཏང་འོང་།</string>
     <string name="session_status_needs_input">ཁྱོད་ཀྱི་ལན་དགོཔ་ཨིན།</string>
     <string name="session_status_done">འབད་ཚར།</string>
 

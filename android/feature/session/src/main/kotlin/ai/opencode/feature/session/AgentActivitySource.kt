@@ -149,6 +149,8 @@ data class WorkingActivity(
      * still until it answers.
      */
     val isHeld: Boolean = false,
+    /** What the running turn is doing; null where nobody knows (a browser's run). */
+    val arrival: WorkingArrival? = null,
 ) {
     enum class Phase { running, stopping, done, failed }
 
@@ -166,6 +168,8 @@ data class WorkingActivity(
         // Past its time the attempt is under way, and the run reads as Working.
         val retry = retry
         if (phase == Phase.running && retry != null && retry.at.isAfter(now.minusSeconds(1))) return retry.title(now)
+        if (phase == Phase.running && isHeld) return localized(R.string.session_now_lost)
+        if (phase == Phase.running) arrival?.let { return it.what.title }
         return localized(R.string.session_status_working)
     }
 

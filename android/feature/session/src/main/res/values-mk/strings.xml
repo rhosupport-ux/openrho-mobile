@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Не успеа</string>
     <string name="session_working_stopping">Се запира…</string>
     <string name="session_status_working">Работи</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Го пишува одговорот</string>
+    <string name="session_now_waiting">Се чека моделот</string>
+    <string name="session_now_words">%1$s зборови</string>
+    <string name="session_now_silent">Без збор веќе %1$s</string>
+    <string name="session_now_checking">Без збор веќе %1$s. Се проверува врската</string>
+    <string name="session_now_lost">Врската е прекината. Нов обид</string>
+    <string name="session_now_reading">Чита %1$s</string>
+    <string name="session_now_writing">Пишува %1$s</string>
+    <string name="session_now_editing">Уредува %1$s</string>
+    <string name="session_now_searching">Бара „%1$s“</string>
+    <string name="session_now_running">Извршува %1$s</string>
+    <string name="session_now_asking">Прашува: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">прикажи ги мислите</string>
+    <string name="session_now_hide_thoughts">скриј ги мислите</string>
+    <string name="session_thinking_still">Сè уште размислува.</string>
+    <string name="session_thinking_answer_now">Одговори сега</string>
+    <string name="session_thinking_less">Размислувај помалку</string>
+    <string name="session_thinking_keep_going">Продолжи</string>
+    <string name="session_thinking_ask_failed">Моделот не е достапен. Продолжува да размислува</string>
     <string name="session_status_needs_input">Се бара твој внес</string>
     <string name="session_status_done">Готово</string>
 

@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Middels</string>
     <string name="settings_sessions_verbosity_high">Høyt</string>
     <string name="settings_sessions_verbosity_low_summary">Verktøykall slås sammen til én linje.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Hvert verktøykall får sin egen linje.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Mens agenten jobber, får hvert verktøykall sin egen linje.</string>
     <string name="settings_sessions_verbosity_high_summary">Skallkommandoer og redigeringer viser også detaljer.</string>
     <string name="settings_sessions_thinking">Tenking</string>
     <string name="settings_sessions_thinking_open">Alltid åpen</string>

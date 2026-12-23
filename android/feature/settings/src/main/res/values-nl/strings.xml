@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Gemiddeld</string>
     <string name="settings_sessions_verbosity_high">Hoog</string>
     <string name="settings_sessions_verbosity_low_summary">Hulpmiddelacties worden samengevouwen tot één regel.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Elke hulpmiddelactie krijgt een eigen regel.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Zolang de agent werkt, krijgt elke hulpmiddelactie een eigen regel.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell-opdrachten en bewerkingen tonen ook details.</string>
     <string name="settings_sessions_thinking">Denken</string>
     <string name="settings_sessions_thinking_open">Altijd open</string>

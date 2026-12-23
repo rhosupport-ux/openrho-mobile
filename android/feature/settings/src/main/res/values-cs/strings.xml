@@ -76,7 +76,7 @@
     <string name="settings_sessions_verbosity_medium">Střední</string>
     <string name="settings_sessions_verbosity_high">Vysoká</string>
     <string name="settings_sessions_verbosity_low_summary">Volání nástrojů se sbalí do jednoho řádku.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Každé volání nástroje má vlastní řádek.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Dokud agent pracuje, má každé volání nástroje vlastní řádek.</string>
     <string name="settings_sessions_verbosity_high_summary">U příkazů shellu a úprav se zobrazují i podrobnosti.</string>
     <string name="settings_sessions_thinking">Přemýšlení</string>
     <string name="settings_sessions_thinking_open">Vždy otevřené</string>

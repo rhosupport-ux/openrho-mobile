@@ -211,6 +211,27 @@
     <string name="session_activity_failed">Ошибка</string>
     <string name="session_working_stopping">Остановка…</string>
     <string name="session_status_working">Работает</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Пишет ответ</string>
+    <string name="session_now_waiting">Ожидание модели</string>
+    <string name="session_now_words">Слов: %1$s</string>
+    <string name="session_now_silent">Нет ответа уже %1$s</string>
+    <string name="session_now_checking">Нет ответа уже %1$s. Проверка соединения</string>
+    <string name="session_now_lost">Соединение потеряно. Новая попытка</string>
+    <string name="session_now_reading">Читает %1$s</string>
+    <string name="session_now_writing">Пишет %1$s</string>
+    <string name="session_now_editing">Правит %1$s</string>
+    <string name="session_now_searching">Ищет «%1$s»</string>
+    <string name="session_now_running">Выполняет %1$s</string>
+    <string name="session_now_asking">Спрашивает: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">показать мысли</string>
+    <string name="session_now_hide_thoughts">скрыть мысли</string>
+    <string name="session_thinking_still">Всё ещё думает.</string>
+    <string name="session_thinking_answer_now">Ответить сейчас</string>
+    <string name="session_thinking_less">Думать меньше</string>
+    <string name="session_thinking_keep_going">Продолжать</string>
+    <string name="session_thinking_ask_failed">Не удалось связаться с моделью. Она продолжает думать</string>
     <string name="session_status_needs_input">Нужен ваш ответ</string>
     <string name="session_status_done">Готово</string>
 

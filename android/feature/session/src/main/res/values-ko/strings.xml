@@ -196,6 +196,27 @@
     <string name="session_activity_failed">실패</string>
     <string name="session_working_stopping">중지 중…</string>
     <string name="session_status_working">일하고 있는</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">답변 작성 중</string>
+    <string name="session_now_waiting">모델을 기다리는 중</string>
+    <string name="session_now_words">단어 %1$s개</string>
+    <string name="session_now_silent">%1$s 동안 응답 없음</string>
+    <string name="session_now_checking">%1$s 동안 응답 없음. 연결 확인 중</string>
+    <string name="session_now_lost">연결이 끊겼어요. 다시 시도하는 중</string>
+    <string name="session_now_reading">%1$s 읽는 중</string>
+    <string name="session_now_writing">%1$s 쓰는 중</string>
+    <string name="session_now_editing">%1$s 편집 중</string>
+    <string name="session_now_searching">“%1$s” 검색 중</string>
+    <string name="session_now_running">%1$s 실행 중</string>
+    <string name="session_now_asking">%1$s에게 묻는 중</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">생각 보기</string>
+    <string name="session_now_hide_thoughts">생각 숨기기</string>
+    <string name="session_thinking_still">아직 생각 중입니다.</string>
+    <string name="session_thinking_answer_now">지금 답변</string>
+    <string name="session_thinking_less">덜 생각하기</string>
+    <string name="session_thinking_keep_going">계속하기</string>
+    <string name="session_thinking_ask_failed">모델에 연결할 수 없습니다. 계속 생각합니다</string>
     <string name="session_status_needs_input">입력이 필요해요</string>
     <string name="session_status_done">완료</string>
 

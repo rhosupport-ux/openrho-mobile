@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">මධ්‍යම</string>
     <string name="settings_sessions_verbosity_high">ඉහළ</string>
     <string name="settings_sessions_verbosity_low_summary">මෙවලම් කැඳවීම් එක් පේළියකට හැකිළේ.</string>
-    <string name="settings_sessions_verbosity_medium_summary">සෑම මෙවලම් කැඳවීමකටම වෙනම පේළියක් ලැබේ.</string>
+    <string name="settings_sessions_verbosity_medium_summary">නියෝජිතයා වැඩ කරන අතරතුර සෑම මෙවලම් කැඳවීමකටම වෙනම පේළියක් ලැබේ.</string>
     <string name="settings_sessions_verbosity_high_summary">ෂෙල් විධාන සහ සංස්කරණවල විස්තරද පෙන්වයි.</string>
     <string name="settings_sessions_thinking">සිතීම</string>
     <string name="settings_sessions_thinking_open">සැමවිට විවෘත</string>

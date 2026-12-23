@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Дунд</string>
     <string name="settings_sessions_verbosity_high">Өндөр</string>
     <string name="settings_sessions_verbosity_low_summary">Хэрэгслийн дуудлагууд нэг мөрөнд хураагдана.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Хэрэгслийн дуудлага бүр тусдаа мөрөнд харагдана.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Агент ажиллаж байх үед хэрэгслийн дуудлага бүр тусдаа мөрөнд харагдана.</string>
     <string name="settings_sessions_verbosity_high_summary">Shell тушаал болон засварын дэлгэрэнгүй мөн харагдана.</string>
     <string name="settings_sessions_thinking">Бодол</string>
     <string name="settings_sessions_thinking_open">Үргэлж нээлттэй</string>

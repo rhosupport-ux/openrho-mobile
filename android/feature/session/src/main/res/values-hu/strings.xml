@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Sikertelen</string>
     <string name="session_working_stopping">Leállítás…</string>
     <string name="session_status_working">Dolgozik</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">A válasz írása</string>
+    <string name="session_now_waiting">Várakozás a modellre</string>
+    <string name="session_now_words">%1$s szó</string>
+    <string name="session_now_silent">%1$s óta nem jött szó</string>
+    <string name="session_now_checking">%1$s óta nem jött szó. Kapcsolat ellenőrzése</string>
+    <string name="session_now_lost">A kapcsolat megszakadt. Újrapróbálkozás</string>
+    <string name="session_now_reading">Olvasás: %1$s</string>
+    <string name="session_now_writing">Írás: %1$s</string>
+    <string name="session_now_editing">Szerkesztés: %1$s</string>
+    <string name="session_now_searching">Keresés: „%1$s”</string>
+    <string name="session_now_running">Futtatás: %1$s</string>
+    <string name="session_now_asking">Kérdezés: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">gondolatok megjelenítése</string>
+    <string name="session_now_hide_thoughts">gondolatok elrejtése</string>
+    <string name="session_thinking_still">Még gondolkodik.</string>
+    <string name="session_thinking_answer_now">Válaszolj most</string>
+    <string name="session_thinking_less">Gondolkodj kevesebbet</string>
+    <string name="session_thinking_keep_going">Folytasd</string>
+    <string name="session_thinking_ask_failed">A modell nem érhető el. Tovább gondolkodik</string>
     <string name="session_status_needs_input">Beavatkozás szükséges</string>
     <string name="session_status_done">Kész</string>
 

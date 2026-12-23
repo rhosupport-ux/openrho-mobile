@@ -75,7 +75,7 @@
     <string name="settings_sessions_verbosity_medium">Mitjà</string>
     <string name="settings_sessions_verbosity_high">Alt</string>
     <string name="settings_sessions_verbosity_low_summary">Les crides d\'eines s\'agrupen en una sola línia.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Cada crida d\'eina té la seva pròpia línia.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Mentre l\'agent treballa, cada crida d\'eina té la seva pròpia línia.</string>
     <string name="settings_sessions_verbosity_high_summary">Les ordres de shell i les edicions també mostren els detalls.</string>
     <string name="settings_sessions_thinking">Pensament</string>
     <string name="settings_sessions_thinking_open">Sempre obert</string>

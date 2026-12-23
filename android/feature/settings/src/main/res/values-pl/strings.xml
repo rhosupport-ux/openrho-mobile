@@ -76,7 +76,7 @@
     <string name="settings_sessions_verbosity_medium">Średnia</string>
     <string name="settings_sessions_verbosity_high">Wysoka</string>
     <string name="settings_sessions_verbosity_low_summary">Wywołania narzędzi zwijają się do jednej linii.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Każde wywołanie narzędzia ma własną linię.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Gdy agent pracuje, każde wywołanie narzędzia ma własną linię.</string>
     <string name="settings_sessions_verbosity_high_summary">Polecenia powłoki i zmiany pokazują też szczegóły.</string>
     <string name="settings_sessions_thinking">Myślenie</string>
     <string name="settings_sessions_thinking_open">Zawsze otwarte</string>

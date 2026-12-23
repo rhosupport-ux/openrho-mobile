@@ -34,6 +34,7 @@ import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionHeaderStyle
 import ai.opencode.feature.session.header.titleBreathing
+import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.NewMessagesPlacement
 import ai.opencode.feature.transcript.ReplyListenState
 import ai.opencode.feature.transcript.TranscriptAction
@@ -45,16 +46,21 @@ import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.feature.transcript.list.TranscriptList
 import ai.opencode.feature.transcript.list.TranscriptSlots
 import ai.opencode.feature.transcript.rows.AgentGlyphState
+import ai.opencode.feature.transcript.rows.DisclosureChevron
+import ai.opencode.feature.transcript.rows.InlineToolRow
+import ai.opencode.feature.transcript.rows.LiveThoughtView
 import ai.opencode.feature.transcript.rows.LocalTranscriptRowSlots
 import ai.opencode.feature.transcript.rows.ReplyCopyGlyph
 import ai.opencode.feature.voice.ListenPlayback
 import ai.opencode.feature.transcript.rows.TranscriptFonts
 import ai.opencode.feature.transcript.rows.TranscriptRowSlots
 import ai.opencode.feature.transcript.rows.TranscriptTimeStamps
+import ai.opencode.feature.transcript.rows.rowClickable
 import ai.opencode.feature.transcript.user.TranscriptSendFailure
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.model.OpenCodeModel
+import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import android.content.Context
 import android.content.Intent
@@ -73,6 +79,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -87,6 +94,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -196,6 +205,8 @@ fun SessionTranscriptView(
     }.collectAsState(remember(store, hour24, holdsWorking, offersReport) { project(store.state) })
     val latestProjection by rememberUpdatedState(projection)
     val showsMoveToBackground by store.observe { it.showsMoveToBackground }
+    val isChecking by store.observe { it.refresh != null }
+    val thinkingOffer by store.observe { state -> state.thinkingOffer?.takeUnless { it.isAnswered } }
 
     val theme = if (OpenCodeTheme.colors.isDark) MermaidTheme.Dark else MermaidTheme.Light
     val send: (TranscriptAction) -> Unit = remember(store, context, host, presenter, reducedMotion, theme) {
@@ -210,6 +221,10 @@ fun SessionTranscriptView(
                         activity = working,
                         showsMoveToBackground = showsMoveToBackground,
                         onMoveToBackground = { store.send(Action.MoveToBackgroundTapped) },
+                        isChecking = isChecking,
+                        thinkingOffer = thinkingOffer,
+                        onThinkingRanLong = { store.send(Action.ThinkingRanLong(it)) },
+                        onThinkingAsk = { thought, ask -> store.send(Action.ThinkingAskTapped(thought, ask)) },
                     )
                 }
             },
@@ -747,6 +762,7 @@ object SessionTranscriptView {
                 key = key,
                 retry = WorkingActivity.retry(visibleItems),
                 isHeld = holdsWorking,
+                arrival = scrollEdgeBridge.arrival(WorkingNow.of(visibleItems), now, sawRunStart = run.startID != null),
             )
         } else {
             null
@@ -873,7 +889,13 @@ fun SyncingSessionTitle(
  * once a second.
  */
 @Composable
-fun WorkingIndicator(activity: WorkingActivity, modifier: Modifier = Modifier) {
+fun WorkingIndicator(
+    activity: WorkingActivity,
+    modifier: Modifier = Modifier,
+    isChecking: Boolean = false,
+    /** Whether the running thought is open below; null when there is none to open. */
+    isOpen: Boolean? = null,
+) {
     val density = LocalDensity.current
     val fontScale = density.fontScale
     // The subagent cards' orb, scaled with the body text it leads.
@@ -889,13 +911,13 @@ fun WorkingIndicator(activity: WorkingActivity, modifier: Modifier = Modifier) {
         val style = TranscriptFonts.metaFont(FontWeight.Medium)
         val reduceMotion = rememberReduceMotion()
         val retrying = activity.retry != null && activity.phase == WorkingActivity.Phase.running && !activity.needsInput
+        val doing = activity.arrival?.takeIf { activity.phase == WorkingActivity.Phase.running && !activity.needsInput && !activity.isHeld && !retrying }
+        val ticks = retrying || doing != null
         var now by remember { mutableStateOf(Instant.now()) }
-        LaunchedEffect(activity.retry, retrying) {
-            if (retrying) {
-                while (true) {
-                    now = Instant.now()
-                    delay(1000)
-                }
+        LaunchedEffect(activity.retry, ticks) {
+            while (ticks) {
+                now = Instant.now()
+                delay(1000)
             }
         }
         // Countdown ticks update in place; only a change of status owns a transition.
@@ -921,11 +943,16 @@ fun WorkingIndicator(activity: WorkingActivity, modifier: Modifier = Modifier) {
             label = "WorkingStatusSwap",
         ) { (title, isRetry) ->
             Text(
-                if (isRetry) activity.title(now) else title,
-                style = if (isRetry) style.copy(fontFeatureSettings = "tnum") else style,
+                if (isRetry) activity.title(now) else if (doing != null && doing.what.title == title) doing.what.line(now, doing.instant, doing.sawStart, isChecking) else title,
+                // The seconds are for the eye.
+                Modifier.semantics { if (!isRetry) contentDescription = title },
+                style = style.copy(fontFeatureSettings = "tnum"),
                 color = OpenCodeTheme.colors.secondaryText,
+                maxLines = if (doing?.what is WorkingNow.Using) 1 else 2,
+                overflow = TextOverflow.Ellipsis,
             )
         }
+        if (isOpen != null) DisclosureChevron(isOpen)
     }
 }
 
@@ -944,8 +971,24 @@ fun WorkingLineRow(
     modifier: Modifier = Modifier,
     showsMoveToBackground: Boolean = false,
     onMoveToBackground: () -> Unit = {},
+    isChecking: Boolean = false,
+    thinkingOffer: ThinkingOffer? = null,
+    onThinkingRanLong: (String) -> Unit = {},
+    onThinkingAsk: (String, OpenCodeThinkingAsk?) -> Unit = { _, _ -> },
 ) {
     val reduceMotion = rememberReduceMotion()
+    // The line is the running thought's own header: a tap opens what has come of it.
+    val disclosure = LocalTranscriptRowContext.current.disclosure
+    val thinking = (activity.arrival?.what as? WorkingNow.Thinking)
+        ?.takeIf { activity.phase == WorkingActivity.Phase.running && !activity.needsInput && !activity.isHeld }
+    val thought = thinking?.takeIf { it.words > 0 }?.thought
+    val longSince = thinking?.thought?.startedAt?.plusMillis(ThinkingOffer.AFTER.inWholeMilliseconds)
+    val currentRanLong by rememberUpdatedState(onThinkingRanLong)
+    LaunchedEffect(thinking?.thought?.id, longSince) {
+        if (thinking == null || longSince == null) return@LaunchedEffect
+        delay(java.time.Duration.between(Instant.now(), longSince).toMillis())
+        currentRanLong(thinking.thought.id)
+    }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     // In the list its timeline follows the list's gate (iOS `transcriptTimelineGate`).
     val active = lifecycle.isAtLeast(Lifecycle.State.RESUMED) && !LocalTranscriptTimelinePaused.current
@@ -962,27 +1005,66 @@ fun WorkingLineRow(
             if (activity.handoff(now.doubleValue) >= 1) break
         }
     }
-    Box(
+    val isOpen = thought?.let { disclosure.isLiveThoughtOpen(it.id) }
+    Column(
         modifier
             .fillMaxWidth()
             .padding(top = TranscriptMetrics.flowHalf, bottom = TranscriptMetrics.turnHalf),
     ) {
-        WorkingLine(activity, { now.doubleValue }, reduceMotion, offersMove, onMoveToBackground)
-        // An overlay, so offering it never changes the row's height.
-        AnimatedVisibility(
-            visible = offersMove,
-            modifier = Modifier.align(Alignment.CenterEnd),
-            enter = if (reduceMotion) fadeIn(Motion.microIn.animation(MotionPhase.Enter, reduceMotion = true))
-            else fadeIn(Motion.microIn.animation(MotionPhase.Enter)) + slideInHorizontally(Motion.microIn.animation(MotionPhase.Enter)) { 8 },
-            exit = if (reduceMotion) fadeOut(Motion.microIn.animation(MotionPhase.Exit, reduceMotion = true))
-            else fadeOut(Motion.microIn.animation(MotionPhase.Exit)) + slideOutHorizontally(Motion.microIn.animation(MotionPhase.Exit)) { 8 },
-        ) {
-            MoveToBackgroundAction(activity, onMoveToBackground)
+        Box(Modifier.fillMaxWidth()) {
+            WorkingLine(
+                activity, { now.doubleValue }, reduceMotion, offersMove, onMoveToBackground, isChecking,
+                isOpen = isOpen,
+                onToggle = { thought?.let { disclosure.toggleLiveThought(it.id) } },
+            )
+            // An overlay, so offering it never changes the row's height.
+            androidx.compose.animation.AnimatedVisibility(
+                visible = offersMove,
+                modifier = Modifier.matchParentSize().wrapContentHeight(Alignment.CenterVertically, unbounded = true).wrapContentWidth(Alignment.End),
+                enter = if (reduceMotion) fadeIn(Motion.microIn.animation(MotionPhase.Enter, reduceMotion = true))
+                else fadeIn(Motion.microIn.animation(MotionPhase.Enter)) + slideInHorizontally(Motion.microIn.animation(MotionPhase.Enter)) { 8 },
+                exit = if (reduceMotion) fadeOut(Motion.microIn.animation(MotionPhase.Exit, reduceMotion = true))
+                else fadeOut(Motion.microIn.animation(MotionPhase.Exit)) + slideOutHorizontally(Motion.microIn.animation(MotionPhase.Exit)) { 8 },
+            ) {
+                MoveToBackgroundAction(activity, onMoveToBackground)
+            }
         }
+        if (thinking != null && thinkingOffer?.thoughtID == thinking.thought.id) {
+            ThinkingOfferRow(thinkingOffer) { onThinkingAsk(thinking.thought.id, it) }
+        }
+        if (thought != null && isOpen == true) LiveThoughtView(thought, Modifier.padding(top = TranscriptMetrics.clustered))
+    }
+}
+
+/** Below the line it speaks of. A narrow phone or large text wraps the choices, never cuts them. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun ThinkingOfferRow(offer: ThinkingOffer, onAsk: (OpenCodeThinkingAsk?) -> Unit) {
+    androidx.compose.foundation.layout.FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.session_thinking_still), style = TranscriptFonts.metaFont(), color = OpenCodeTheme.colors.secondaryText)
+        @Composable
+        fun choice(label: Int, ask: OpenCodeThinkingAsk?) {
+            Box(
+                Modifier.heightIn(min = 48.dp).widthIn(min = 48.dp).clickable(role = Role.Button) { onAsk(ask) },
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(stringResource(label), style = TranscriptFonts.metaFont(FontWeight.Medium), color = OpenCodeTheme.colors.text)
+            }
+        }
+        choice(R.string.session_thinking_answer_now, OpenCodeThinkingAsk.Answer)
+        if (offer.canThinkLess) choice(R.string.session_thinking_less, OpenCodeThinkingAsk.Less)
+        choice(R.string.session_thinking_keep_going, null)
     }
 }
 
 /** SwiftUI `.snappy(duration: 0.35)`. */
+
+/** Digits as wide as a long command's time, so its seconds never run into the action. */
+private const val LONGEST_TIME = 3_599L
 
 /** The copy glyph's centre from the text edge (its slot starts [ReplyCopyGlyph.leading] out). */
 private val COPY_CENTRE = ReplyCopyGlyph.slot / 2 + ReplyCopyGlyph.leading
@@ -994,6 +1076,9 @@ private fun WorkingLine(
     reduceMotion: Boolean,
     offersMove: Boolean,
     onMove: () -> Unit,
+    isChecking: Boolean,
+    isOpen: Boolean?,
+    onToggle: () -> Unit,
 ) {
     val copyLayer = rememberGraphicsLayer()
     val indicatorLayer = rememberGraphicsLayer()
@@ -1019,10 +1104,17 @@ private fun WorkingLine(
         // Shrinks about the copy glyph's centre, 9 dp in, where the orb sits. Drawn through a
         // GraphicsLayer rather than Modifier.offset + Modifier.graphicsLayer so the finale never
         // mutates layout bounds or fires per-frame subtree accessibility events.
+        val showLabel = stringResource(R.string.session_now_show_thoughts)
+        val hideLabel = stringResource(R.string.session_now_hide_thoughts)
         WorkingIndicator(
             activity,
-            Modifier
+            isChecking = isChecking,
+            isOpen = isOpen,
+            modifier = Modifier
                 .align(Alignment.CenterStart)
+                // The action's glyph.
+                .padding(end = if (offersMove) 60.dp else 0.dp)
+                .then(if (isOpen == null) Modifier else Modifier.rowClickable(role = Role.Button, onClickLabel = if (isOpen) hideLabel else showLabel, onClick = onToggle))
                 .drawWithContent {
                     if (activity.finaleStartedAt == null) {
                         drawContent()
@@ -1064,7 +1156,7 @@ private fun MoveToBackgroundAction(activity: WorkingActivity, onMove: () -> Unit
         // Working's footprint (orb slot + its text) and the 12 dp before the action, without a
         // second animating orb; the title shows only where the whole label fits beside it
         // (iOS `ViewThatFits`).
-        val workingText = stringResource(if (activity.needsInput) R.string.session_status_needs_input else R.string.session_status_working)
+        val workingText = "${activity.title}, ${InlineToolRow.thoughtTime(LONGEST_TIME)}"
         val working = remember(workingText, workingStyle, density) {
             measurer.measure(workingText, workingStyle).size.width
         }

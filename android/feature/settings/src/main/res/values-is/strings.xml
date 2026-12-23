@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Miðlungs</string>
     <string name="settings_sessions_verbosity_high">Mikill</string>
     <string name="settings_sessions_verbosity_low_summary">Verkfæraköll dragast saman í eina línu.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Hvert verkfærakall fær sína eigin línu.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Meðan fulltrúinn vinnur fær hvert verkfærakall sína eigin línu.</string>
     <string name="settings_sessions_verbosity_high_summary">Skeljarskipanir og breytingar sýna einnig nánari upplýsingar.</string>
     <string name="settings_sessions_thinking">Hugsun</string>
     <string name="settings_sessions_thinking_open">Alltaf opin</string>

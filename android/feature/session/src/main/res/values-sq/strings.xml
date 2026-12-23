@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Dështoi</string>
     <string name="session_working_stopping">Po ndalet…</string>
     <string name="session_status_working">Duke punuar</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Duke shkruar përgjigjen</string>
+    <string name="session_now_waiting">Duke pritur modelin</string>
+    <string name="session_now_words">%1$s fjalë</string>
+    <string name="session_now_silent">Asnjë fjalë prej %1$s</string>
+    <string name="session_now_checking">Asnjë fjalë prej %1$s. Po kontrollohet lidhja</string>
+    <string name="session_now_lost">Lidhja u ndërpre. Po provohet përsëri</string>
+    <string name="session_now_reading">Duke lexuar %1$s</string>
+    <string name="session_now_writing">Duke shkruar %1$s</string>
+    <string name="session_now_editing">Duke redaktuar %1$s</string>
+    <string name="session_now_searching">Duke kërkuar “%1$s”</string>
+    <string name="session_now_running">Duke ekzekutuar %1$s</string>
+    <string name="session_now_asking">Duke pyetur %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">shfaq mendimet</string>
+    <string name="session_now_hide_thoughts">fshih mendimet</string>
+    <string name="session_thinking_still">Ende po mendon.</string>
+    <string name="session_thinking_answer_now">Përgjigju tani</string>
+    <string name="session_thinking_less">Mendo më pak</string>
+    <string name="session_thinking_keep_going">Vazhdo</string>
+    <string name="session_thinking_ask_failed">Modeli nuk u arrit. Ai vazhdon të mendojë</string>
     <string name="session_status_needs_input">Kërkohet përgjigjja jote</string>
     <string name="session_status_done">U krye</string>
 

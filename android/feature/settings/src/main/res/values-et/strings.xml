@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Keskmine</string>
     <string name="settings_sessions_verbosity_high">Kõrge</string>
     <string name="settings_sessions_verbosity_low_summary">Tööriistakutsed koonduvad ühele reale.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Iga tööriistakutse saab oma rea.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Kuni agent töötab, saab iga tööriistakutse oma rea.</string>
     <string name="settings_sessions_verbosity_high_summary">Näidatakse ka shellikäskude ja muudatuste üksikasju.</string>
     <string name="settings_sessions_thinking">Mõtlemine</string>
     <string name="settings_sessions_thinking_open">Alati avatud</string>

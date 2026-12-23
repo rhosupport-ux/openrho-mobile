@@ -211,6 +211,27 @@
     <string name="session_activity_failed">Ni uspelo</string>
     <string name="session_working_stopping">Ustavljanje…</string>
     <string name="session_status_working">Deluje</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Piše odgovor</string>
+    <string name="session_now_waiting">Čaka na model</string>
+    <string name="session_now_words">Besede: %1$s</string>
+    <string name="session_now_silent">Brez besede že %1$s</string>
+    <string name="session_now_checking">Brez besede že %1$s. Preverjanje povezave</string>
+    <string name="session_now_lost">Povezava je prekinjena. Nov poskus</string>
+    <string name="session_now_reading">Bere %1$s</string>
+    <string name="session_now_writing">Piše %1$s</string>
+    <string name="session_now_editing">Ureja %1$s</string>
+    <string name="session_now_searching">Išče »%1$s«</string>
+    <string name="session_now_running">Izvaja %1$s</string>
+    <string name="session_now_asking">Sprašuje: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">pokaži misli</string>
+    <string name="session_now_hide_thoughts">skrij misli</string>
+    <string name="session_thinking_still">Še vedno razmišlja.</string>
+    <string name="session_thinking_answer_now">Odgovori zdaj</string>
+    <string name="session_thinking_less">Razmišljaj manj</string>
+    <string name="session_thinking_keep_going">Nadaljuj</string>
+    <string name="session_thinking_ask_failed">Model ni dosegljiv. Razmišlja naprej</string>
     <string name="session_status_needs_input">Potreben je tvoj vnos</string>
     <string name="session_status_done">Končano</string>
 

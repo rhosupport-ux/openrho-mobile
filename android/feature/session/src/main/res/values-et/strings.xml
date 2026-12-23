@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Ebaõnnestunud</string>
     <string name="session_working_stopping">Peatamine…</string>
     <string name="session_status_working">Töötab</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Kirjutab vastust</string>
+    <string name="session_now_waiting">Ootab mudelit</string>
+    <string name="session_now_words">%1$s sõna</string>
+    <string name="session_now_silent">%1$s ilma ühegi sõnata</string>
+    <string name="session_now_checking">%1$s ilma ühegi sõnata. Kontrollib ühendust</string>
+    <string name="session_now_lost">Ühendus katkes. Proovib uuesti</string>
+    <string name="session_now_reading">Loeb: %1$s</string>
+    <string name="session_now_writing">Kirjutab: %1$s</string>
+    <string name="session_now_editing">Muudab: %1$s</string>
+    <string name="session_now_searching">Otsib: „%1$s“</string>
+    <string name="session_now_running">Käitab: %1$s</string>
+    <string name="session_now_asking">Küsib: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">näita mõtteid</string>
+    <string name="session_now_hide_thoughts">peida mõtted</string>
+    <string name="session_thinking_still">Mõtleb endiselt.</string>
+    <string name="session_thinking_answer_now">Vasta kohe</string>
+    <string name="session_thinking_less">Mõtle vähem</string>
+    <string name="session_thinking_keep_going">Jätka</string>
+    <string name="session_thinking_ask_failed">Mudeliga ei saanud ühendust. See mõtleb edasi</string>
     <string name="session_status_needs_input">Vajab sinu sisendit</string>
     <string name="session_status_done">Valmis</string>
 

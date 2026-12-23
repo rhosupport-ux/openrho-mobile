@@ -73,7 +73,7 @@
     <string name="settings_sessions_verbosity_medium">보통</string>
     <string name="settings_sessions_verbosity_high">높음</string>
     <string name="settings_sessions_verbosity_low_summary">도구 호출이 한 줄로 접혀요.</string>
-    <string name="settings_sessions_verbosity_medium_summary">각 도구 호출이 한 줄씩 표시돼요.</string>
+    <string name="settings_sessions_verbosity_medium_summary">에이전트가 작업하는 동안 각 도구 호출이 한 줄씩 표시돼요.</string>
     <string name="settings_sessions_verbosity_high_summary">셸 명령어와 편집의 세부 정보도 표시돼요.</string>
     <string name="settings_sessions_thinking">생각 과정</string>
     <string name="settings_sessions_thinking_open">항상 열기</string>

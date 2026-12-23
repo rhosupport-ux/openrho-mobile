@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">መካከለኛ</string>
     <string name="settings_sessions_verbosity_high">ከፍተኛ</string>
     <string name="settings_sessions_verbosity_low_summary">የመሳሪያ ጥሪዎች በአንድ መስመር ይጠቃለላሉ።</string>
-    <string name="settings_sessions_verbosity_medium_summary">እያንዳንዱ የመሳሪያ ጥሪ የራሱ መስመር ይኖረዋል።</string>
+    <string name="settings_sessions_verbosity_medium_summary">ወኪሉ በሚሠራበት ጊዜ እያንዳንዱ የመሳሪያ ጥሪ የራሱ መስመር ይኖረዋል።</string>
     <string name="settings_sessions_verbosity_high_summary">የሼል ትዕዛዞች እና አርትዖቶች ዝርዝሮቻቸውንም ያሳያሉ።</string>
     <string name="settings_sessions_thinking">ማሰብ</string>
     <string name="settings_sessions_thinking_open">ሁልጊዜ ክፍት</string>

@@ -21,6 +21,8 @@ data class RowProps(
     val canEditMessage: Boolean = false,
     /** The running reply's last text row: streamed text there holds its lines. */
     val isGrowing: Boolean = false,
+    /** Part of the turn that is running: its tool calls show line by line until it is over. */
+    val isRunningTurn: Boolean = false,
     val runErrorActions: List<OpenCodeRunError.Action> = emptyList(),
     val subagents: Map<String, TranscriptSubagent> = emptyMap(),
     /** The targets of the session IDs this row reported showing. */
@@ -81,6 +83,13 @@ class TranscriptDisclosureState(
         thinking = view
         choices[Kind.Tools.ordinal].keys.filter { "-reasoning-" in it }.forEach(choices[Kind.Tools.ordinal]::remove)
     }
+
+    /** Whether the running thought [id] is open under the Working line. A folded one opened there folds again when it ends. */
+    fun isLiveThoughtOpen(id: String): Boolean = isOpen(Kind.Tools, liveID(id), thinking == ThinkingView.Open)
+
+    fun toggleLiveThought(id: String) = setOpen(Kind.Tools, liveID(id), !isLiveThoughtOpen(id))
+
+    private fun liveID(id: String) = if (thinking == ThinkingView.Folded) "$id:live" else id
 
     companion object {
         /**

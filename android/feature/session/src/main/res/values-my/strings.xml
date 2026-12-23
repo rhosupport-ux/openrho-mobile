@@ -196,6 +196,27 @@
     <string name="session_activity_failed">မအောင်မြင်ပါ။</string>
     <string name="session_working_stopping">ရပ်တန့်နေသည်…</string>
     <string name="session_status_working">အလုပ်လုပ်တယ်။</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">အဖြေကို ရေးနေသည်</string>
+    <string name="session_now_waiting">မော်ဒယ်ကို စောင့်နေသည်</string>
+    <string name="session_now_words">စကားလုံး %1$s လုံး</string>
+    <string name="session_now_silent">%1$s ကြာ စကားလုံး မလာပါ</string>
+    <string name="session_now_checking">%1$s ကြာ စကားလုံး မလာပါ။ ချိတ်ဆက်မှုကို စစ်ဆေးနေသည်</string>
+    <string name="session_now_lost">ချိတ်ဆက်မှု ပြတ်သွားသည်။ ထပ်ကြိုးစားနေသည်</string>
+    <string name="session_now_reading">%1$s ကို ဖတ်နေသည်</string>
+    <string name="session_now_writing">%1$s ကို ရေးနေသည်</string>
+    <string name="session_now_editing">%1$s ကို ပြင်နေသည်</string>
+    <string name="session_now_searching">“%1$s” ကို ရှာနေသည်</string>
+    <string name="session_now_running">%1$s ကို လုပ်ဆောင်နေသည်</string>
+    <string name="session_now_asking">%1$s ကို မေးနေသည်</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">အတွေးများကို ပြရန်</string>
+    <string name="session_now_hide_thoughts">အတွေးများကို ဖျောက်ရန်</string>
+    <string name="session_thinking_still">စဉ်းစားနေဆဲဖြစ်သည်။</string>
+    <string name="session_thinking_answer_now">ယခုဖြေပါ</string>
+    <string name="session_thinking_less">လျှော့စဉ်းစားပါ</string>
+    <string name="session_thinking_keep_going">ဆက်လုပ်ပါ</string>
+    <string name="session_thinking_ask_failed">မော်ဒယ်ကို ဆက်သွယ်၍မရပါ။ ဆက်လက်စဉ်းစားနေသည်</string>
     <string name="session_status_needs_input">သင့်တုံ့ပြန်မှု လိုအပ်သည်</string>
     <string name="session_status_done">ပြီးပါပြီ</string>
 

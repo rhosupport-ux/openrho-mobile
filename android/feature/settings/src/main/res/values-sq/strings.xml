@@ -74,7 +74,7 @@
     <string name="settings_sessions_verbosity_medium">Mesatar</string>
     <string name="settings_sessions_verbosity_high">I lartë</string>
     <string name="settings_sessions_verbosity_low_summary">Thirrjet e mjeteve mblidhen në një rresht.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Çdo thirrje mjeti ka rreshtin e vet.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Ndërsa agjenti punon, çdo thirrje mjeti ka rreshtin e vet.</string>
     <string name="settings_sessions_verbosity_high_summary">Komandat shell dhe redaktimet shfaqin edhe detajet e tyre.</string>
     <string name="settings_sessions_thinking">Të menduarit</string>
     <string name="settings_sessions_thinking_open">Gjithmonë hapur</string>

@@ -196,6 +196,27 @@
     <string name="session_activity_failed">Thất bại</string>
     <string name="session_working_stopping">Đang dừng…</string>
     <string name="session_status_working">Đang làm việc</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Đang viết câu trả lời</string>
+    <string name="session_now_waiting">Đang chờ mô hình</string>
+    <string name="session_now_words">%1$s từ</string>
+    <string name="session_now_silent">Không có từ nào trong %1$s</string>
+    <string name="session_now_checking">Không có từ nào trong %1$s. Đang kiểm tra kết nối</string>
+    <string name="session_now_lost">Mất kết nối. Đang thử lại</string>
+    <string name="session_now_reading">Đang đọc %1$s</string>
+    <string name="session_now_writing">Đang viết %1$s</string>
+    <string name="session_now_editing">Đang sửa %1$s</string>
+    <string name="session_now_searching">Đang tìm “%1$s”</string>
+    <string name="session_now_running">Đang chạy %1$s</string>
+    <string name="session_now_asking">Đang hỏi %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">hiện suy nghĩ</string>
+    <string name="session_now_hide_thoughts">ẩn suy nghĩ</string>
+    <string name="session_thinking_still">Vẫn đang suy nghĩ.</string>
+    <string name="session_thinking_answer_now">Trả lời ngay</string>
+    <string name="session_thinking_less">Suy nghĩ ít hơn</string>
+    <string name="session_thinking_keep_going">Tiếp tục</string>
+    <string name="session_thinking_ask_failed">Không thể kết nối với mô hình. Mô hình vẫn tiếp tục suy nghĩ</string>
     <string name="session_status_needs_input">Cần bạn phản hồi</string>
     <string name="session_status_done">Xong</string>
 

@@ -196,6 +196,27 @@
     <string name="session_activity_failed">Gagal</string>
     <string name="session_working_stopping">Menghentikan…</string>
     <string name="session_status_working">Sedang bekerja</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Menulis jawapan</string>
+    <string name="session_now_waiting">Menunggu model</string>
+    <string name="session_now_words">%1$s perkataan</string>
+    <string name="session_now_silent">Tiada perkataan selama %1$s</string>
+    <string name="session_now_checking">Tiada perkataan selama %1$s. Menyemak sambungan</string>
+    <string name="session_now_lost">Sambungan terputus. Mencuba lagi</string>
+    <string name="session_now_reading">Membaca %1$s</string>
+    <string name="session_now_writing">Menulis %1$s</string>
+    <string name="session_now_editing">Menyunting %1$s</string>
+    <string name="session_now_searching">Mencari “%1$s”</string>
+    <string name="session_now_running">Menjalankan %1$s</string>
+    <string name="session_now_asking">Bertanya kepada %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">tunjukkan fikiran</string>
+    <string name="session_now_hide_thoughts">sembunyikan fikiran</string>
+    <string name="session_thinking_still">Masih berfikir.</string>
+    <string name="session_thinking_answer_now">Jawab Sekarang</string>
+    <string name="session_thinking_less">Kurangkan Berfikir</string>
+    <string name="session_thinking_keep_going">Teruskan</string>
+    <string name="session_thinking_ask_failed">Tidak dapat menghubungi model. Model terus berfikir</string>
     <string name="session_status_needs_input">Memerlukan input anda</string>
     <string name="session_status_done">Selesai</string>
 

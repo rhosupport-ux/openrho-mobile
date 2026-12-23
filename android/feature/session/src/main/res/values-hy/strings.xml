@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Չհաջողվեց</string>
     <string name="session_working_stopping">Կանգնեցվում է…</string>
     <string name="session_status_working">Աշխատում է</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Գրում է պատասխանը</string>
+    <string name="session_now_waiting">Սպասում է մոդելին</string>
+    <string name="session_now_words">%1$s բառ</string>
+    <string name="session_now_silent">%1$s ոչ մի բառ</string>
+    <string name="session_now_checking">%1$s ոչ մի բառ։ Ստուգվում է կապը</string>
+    <string name="session_now_lost">Կապն ընդհատվել է։ Նոր փորձ</string>
+    <string name="session_now_reading">Կարդում է՝ %1$s</string>
+    <string name="session_now_writing">Գրում է՝ %1$s</string>
+    <string name="session_now_editing">Խմբագրում է՝ %1$s</string>
+    <string name="session_now_searching">Որոնում է՝ «%1$s»</string>
+    <string name="session_now_running">Գործարկում է՝ %1$s</string>
+    <string name="session_now_asking">Հարցնում է՝ %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">ցույց տալ մտքերը</string>
+    <string name="session_now_hide_thoughts">թաքցնել մտքերը</string>
+    <string name="session_thinking_still">Դեռ մտածում է։</string>
+    <string name="session_thinking_answer_now">Պատասխանել հիմա</string>
+    <string name="session_thinking_less">Քիչ մտածել</string>
+    <string name="session_thinking_keep_going">Շարունակել</string>
+    <string name="session_thinking_ask_failed">Չհաջողվեց կապվել մոդելի հետ։ Այն շարունակում է մտածել</string>
     <string name="session_status_needs_input">Ձեր արձագանքն է պետք</string>
     <string name="session_status_done">Պատրաստ է</string>
 

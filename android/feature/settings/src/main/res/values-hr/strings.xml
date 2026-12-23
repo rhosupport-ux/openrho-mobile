@@ -75,7 +75,7 @@
     <string name="settings_sessions_verbosity_medium">Srednja</string>
     <string name="settings_sessions_verbosity_high">Visoka</string>
     <string name="settings_sessions_verbosity_low_summary">Pozivi alata sažimaju se u jedan redak.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Svaki poziv alata ima svoj redak.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Dok agent radi, svaki poziv alata ima svoj redak.</string>
     <string name="settings_sessions_verbosity_high_summary">Za naredbe ljuske i uređivanja prikazuju se i pojedinosti.</string>
     <string name="settings_sessions_thinking">Razmišljanje</string>
     <string name="settings_sessions_thinking_open">Uvijek otvoreno</string>

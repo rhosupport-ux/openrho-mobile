@@ -262,10 +262,10 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
-    fun hiddenThinkingLeavesAThoughtsWordsAndTimesOut() {
+    fun hiddenThinkingKeepsOnlyThatAThoughtRuns() {
         val thinking = "hmm ".repeat(10_000)
         val cases = listOf(
-            Triple("session.reasoning.started", "text", ReasoningStarted("m", 2)),
+            Triple("session.reasoning.started", "text", ReasoningStarted("m", 2, Instant.ofEpochSecond(5))),
             Triple("session.reasoning.delta", "delta", ReasoningDelta("m", 2)),
             Triple("session.reasoning.ended", "text", ReasoningEnded("m", 2)),
         )

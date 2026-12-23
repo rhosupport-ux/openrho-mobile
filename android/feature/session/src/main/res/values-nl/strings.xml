@@ -201,6 +201,27 @@
     <string name="session_activity_failed">Mislukt</string>
     <string name="session_working_stopping">Bezig met stoppen…</string>
     <string name="session_status_working">Bezig</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Schrijft het antwoord</string>
+    <string name="session_now_waiting">Wacht op het model</string>
+    <string name="session_now_words">%1$s woorden</string>
+    <string name="session_now_silent">Al %1$s geen woord</string>
+    <string name="session_now_checking">Al %1$s geen woord. Verbinding wordt gecontroleerd</string>
+    <string name="session_now_lost">Verbinding verbroken. Nieuwe poging</string>
+    <string name="session_now_reading">Leest %1$s</string>
+    <string name="session_now_writing">Schrijft %1$s</string>
+    <string name="session_now_editing">Bewerkt %1$s</string>
+    <string name="session_now_searching">Zoekt naar ‘%1$s’</string>
+    <string name="session_now_running">Voert %1$s uit</string>
+    <string name="session_now_asking">Vraagt %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">gedachten tonen</string>
+    <string name="session_now_hide_thoughts">gedachten verbergen</string>
+    <string name="session_thinking_still">Denkt nog na.</string>
+    <string name="session_thinking_answer_now">Nu antwoorden</string>
+    <string name="session_thinking_less">Minder nadenken</string>
+    <string name="session_thinking_keep_going">Doorgaan</string>
+    <string name="session_thinking_ask_failed">Het model was niet bereikbaar. Het denkt verder na</string>
     <string name="session_status_needs_input">Je invoer is nodig</string>
     <string name="session_status_done">Klaar</string>
 
