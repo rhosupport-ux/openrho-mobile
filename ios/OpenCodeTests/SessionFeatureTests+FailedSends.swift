@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -485,7 +487,7 @@ extension SessionFeatureTests {
     var state = makeState(session: session, draft: "hello")
     state.pendingAttachments = [OpenCodeOutgoingAttachment(data: Data([0x89, 0x50]), mime: "image/png")]
     let store = failedSendStore(state, kept: kept, attempts: .init([])) { _ throws(OpenCodeClientError) in
-      throw OpenCodeClientError(message: "Couldn’t reach the OpenCode server.")
+      throw OpenCodeClientError(message: "Couldn’t reach the OpenRho server.")
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.sendTapped)

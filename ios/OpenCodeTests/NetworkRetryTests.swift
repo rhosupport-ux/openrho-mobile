@@ -122,7 +122,7 @@ enum RetryScopeProbe: Equatable {
     }
     // Validation, auth, missing routes, server bugs, and unreadable replies never do.
     for error in [400, 401, 403, 404, 409, 422, 500, 501].map({ OpenCodeClientError(message: "", statusCode: $0) })
-      + [OpenCodeClientError(message: "The transcript does not match the current OpenCode V2 contract."), .uploadsUnsupported] {
+      + [OpenCodeClientError(message: "The transcript does not match the current OpenRho V2 contract."), .uploadsUnsupported] {
       #expect(error.retryVerdict(.idempotent) == .permanent, "\(error)")
       #expect(error.retryVerdict(.unsafe) == .permanent, "\(error)")
     }

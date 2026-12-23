@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import AVFoundation
 import ComposableArchitecture
 import Foundation
@@ -238,7 +240,7 @@ extension VoiceFeatureTests {
         reply: nil,
         failure: OpenCodeClientError(message: "Couldn’t reach the OpenRho server"),
         expectsFailedSpan: true,
-        expectedNoticeSubstring: "Couldn’t reach the OpenCode server while waiting for “Blog game”"
+        expectedNoticeSubstring: "Couldn’t reach the OpenRho server while waiting for “Blog game”"
       ),
     ]
   }
