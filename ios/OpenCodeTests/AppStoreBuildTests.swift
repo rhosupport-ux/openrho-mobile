@@ -86,14 +86,14 @@ struct AppStoreBuildTests {
     let before = (voiceEngine, voiceServer, consent)
     let server = OpenCodeServer(url: "http://127.0.0.1:4096", username: "opencode", password: "secret", name: "My Mac")
     let session = OpenCodeSession(id: "ses_grok", title: "Voice", projectID: "proj_1", directory: "/tmp/app", updatedAt: .distantPast)
-    let started = LockIsolated<[(key: String, engine: VoiceEngine)]>([])
+    let started = LockIsolated<[(key: String, engine: VoiceEngine?)]>([])
     let store = TestStore(initialState: VoiceFeature.State(server: server, session: session)) {
       VoiceFeature()
     } withDependencies: {
       $0.date.now = Date(timeIntervalSince1970: 0)
       $0.realtimePreflight.verify = { key, _ in #expect(key == "sk-openai") }
       $0.voiceCall.start = { key, config in
-        started.withValue { $0.append((key, config.engine)) }
+        started.withValue { $0.append((key: key, engine: config.engine)) }
         return .finished()
       }
     }

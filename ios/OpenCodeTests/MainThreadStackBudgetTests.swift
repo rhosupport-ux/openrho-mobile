@@ -154,7 +154,7 @@ struct MainThreadStackBudgetTests {
     )
 
     // Send in the new session: 1.0 crashed here on iPhones, before anything was drawn or sent.
-    _ = sessionStore.send(.binding(.set(\.draft, "Hey")))
+    sessionStore.draft = "Hey"
     let sendBytes = StackHighWater.measure {
       withAnimation { _ = sessionStore.send(.sendTapped) }
     }
