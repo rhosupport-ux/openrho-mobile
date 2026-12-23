@@ -620,6 +620,20 @@
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-04-computer-away.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-05-model-facts.swift"
       ]
+    },
+    {
+      "id": "ios-tests-both-builds",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "Tests follow OpenRho's own words and links, and hold in the App Store build, which asks before a call and has no What's New.",
+      "modified_upstream_files": [
+        "ios/OpenCodeTests/AppFeatureTests.swift",
+        "ios/OpenCodeTests/VoiceSessionDelegatorTests.swift",
+        "ios/OpenCodeTests/WhatsNewTests.swift"
+      ],
+      "original_files": []
     }
   ],
   "excluded_upstream_assets": [
