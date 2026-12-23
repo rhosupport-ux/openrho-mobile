@@ -105,6 +105,15 @@ struct AppStoreBuildTests {
     #expect(started.value.map { $0.engine } == [.gptLive])
   }
 
+  /// The sheet is answered once for every later call, so it names both ways a
+  /// call to OpenAI can take, and Google's only one.
+  @Test func theConsentNamesEveryWayTheAudioCanTake() {
+    let openAI = VoiceAIConsentSheet.way(.openAI)
+    #expect(openAI.contains("straight from this") && openAI.contains("through OpenRho on your computer"))
+    #expect(!openAI.contains("if your key"))
+    #expect(!VoiceAIConsentSheet.way(.geminiLive).contains("straight"))
+  }
+
   /// Starting the app corrects a leftover Grok pick, and keeps This iPhone picked.
   @Test func startingTheAppKeepsThisIPhonePicked() async {
     @Shared(.voiceEngine) var voiceEngine = .gptLive
