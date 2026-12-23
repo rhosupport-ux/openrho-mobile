@@ -8,7 +8,7 @@
     "license": "MIT",
     "license_snapshot": "provenance/opencode-mobile-LICENSE.txt"
   },
-  "origin_header": "// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, \u00a9 2026 Anomaly), modified for OpenRho.",
+  "origin_header": "// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.",
   "records": [
     {
       "id": "ios-docs",
@@ -467,7 +467,7 @@
       "upstream": "https://github.com/anomalyco/opencode-mobile",
       "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
       "license": "MIT",
-      "summary": "The empty composer's trailing control is Talk (two-way voice with this chat's agent) and turns into Send with the first word; End stands there on a call; with no voice set up one sheet says what a call needs. The Stop button's tap guard serves all three. Nothing is hidden for want of a key or an update: the drawer's Call button and Files in the + menu stay in place and say what to do now, and a failed Listen says so. Settings \u203a Voice gains Read Aloud, Dictate and API Keys, and the App Store build keeps the person's own OpenAI key on the phone.",
+      "summary": "The empty composer's trailing control is Talk (two-way voice with this chat's agent) and turns into Send with the first word; End stands there on a call; with no voice set up one sheet says what a call needs. The Stop button's tap guard serves all three. Nothing is hidden for want of a key or an update: the drawer's Call button and Files in the + menu stay in place and say what to do now, and a failed Listen says so. Settings › Voice gains Read Aloud, Dictate and API Keys, and the App Store build keeps the person's own OpenAI key on the phone.",
       "modified_upstream_files": [
         "ios/OpenCode/App/AppFeature+Migrations.swift",
         "ios/OpenCode/Composer/AttachmentMenu.swift",
