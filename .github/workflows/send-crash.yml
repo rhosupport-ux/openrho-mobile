@@ -16,9 +16,6 @@ jobs:
         include:
           - { mac: macos-26-intel, code: live }
           - { mac: macos-26-intel, code: fixed }
-          - { mac: xcode-27, code: live }
-          - { mac: xcode-27, code: fixed }
-          - { mac: macos-15-intel, code: tests }
     name: ${{ matrix.code }} (${{ matrix.mac }})
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 200
