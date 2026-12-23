@@ -24,7 +24,7 @@ extension AppFeature {
 
     /// A typed address or a computer of the account: nil unless it is the
     /// install's first, which lands as a paired one does.
-    static func first(_ server: OpenCodeServer, among saved: [OpenCodeServer]) -> Self? {
+    @MainActor static func first(_ server: OpenCodeServer, among saved: [OpenCodeServer]) -> Self? {
       @Shared(.installHistory) var history
       let arrival = Self(server, among: saved, history: history)
       return arrival == .firstComputer ? arrival : nil
