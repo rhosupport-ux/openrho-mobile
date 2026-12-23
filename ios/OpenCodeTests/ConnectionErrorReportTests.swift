@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -258,7 +260,7 @@ struct ConnectionErrorReportTests {
     await store.send(.pairingCodeScanned("invalid QR containing a private password"))
     #expect(store.state.errorContext == nil)
     let report = store.state.errorReport(appVersion: "1", build: "2", generatedAt: Date(timeIntervalSince1970: 0))
-    #expect(report?.contains("That isn’t an OpenCode pairing code.") == true)
+    #expect(report?.contains("That isn’t an OpenRho pairing code.") == true)
     #expect(report?.contains("private password") == false)
     #expect(report?.contains("Server:") == false)
     #expect(report?.contains("Attempt:") == false)

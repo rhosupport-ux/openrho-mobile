@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Sharing
@@ -303,7 +305,7 @@ struct ServerDetailsAndPairingFixTests {
     ])
     #expect(unsupported.statusCode == 404)
     #expect(unsupported.message.hasPrefix("Couldn’t pair"))
-    #expect(unsupported.message.contains("OpenCode Desktop or CLI"))
+    #expect(unsupported.message.contains("OpenRho Desktop or CLI"))
     #expect(!unsupported.message.contains("'"))
   }
 

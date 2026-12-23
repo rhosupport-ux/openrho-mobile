@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import AVFoundation
 import ComposableArchitecture
 import Foundation
@@ -339,7 +341,7 @@ struct VoiceProviderTests {
       $0.replyWatch.callPhase = .ended
     }
     #expect(store.state.failureDiagnosis == VoiceCallDiagnosis(
-      sentence: "My Mac needs a newer OpenCode for voice calls.", fix: .updateOpenCode, place: "My Mac"
+      sentence: "My Mac needs a newer OpenRho for voice calls.", fix: .updateOpenCode, place: "My Mac"
     ))
   }
 

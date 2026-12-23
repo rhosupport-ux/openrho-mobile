@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Metal
@@ -93,7 +95,7 @@ struct ResonanceOnboardingTests {
     )
     // Title always displays the real host so link.name cannot spoof the headline.
     #expect(named.title == "Pair with 18272ed1b352d8aa.opentunnel.xyz?")
-    #expect(named.message == "OpenCode will pair with 18272ed1b352d8aa.opentunnel.xyz (“Olive Box”) and switch to it.")
+    #expect(named.message == "OpenRho will pair with 18272ed1b352d8aa.opentunnel.xyz (“Olive Box”) and switch to it.")
 
     // Multi-address confirmation also includes sanitized link.name while disclosing every host.
     let twoHost = AppFeature.State.PendingPairing(
@@ -107,7 +109,7 @@ struct ResonanceOnboardingTests {
       replacedServerNames: []
     )
     #expect(twoHost.title == "Pair with 100.64.0.3:4096?")
-    #expect(twoHost.message == "OpenCode will try 100.64.0.3:4096 and 192.168.1.10:4096 for “Olive Box” and switch to the first that answers.")
+    #expect(twoHost.message == "OpenRho will try 100.64.0.3:4096 and 192.168.1.10:4096 for “Olive Box” and switch to the first that answers.")
 
     let threeHost = AppFeature.State.PendingPairing(
       id: UUID(96),
@@ -120,7 +122,7 @@ struct ResonanceOnboardingTests {
       replacedServerNames: []
     )
     #expect(threeHost.title == "Pair with 100.64.0.3:4096?")
-    #expect(threeHost.message == "OpenCode will try 100.64.0.3:4096, 192.168.1.10:4096, and box.example for “Olive Box” and switch to the first that answers.")
+    #expect(threeHost.message == "OpenRho will try 100.64.0.3:4096, 192.168.1.10:4096, and box.example for “Olive Box” and switch to the first that answers.")
 
     let dualScheme = AppFeature.State.PendingPairing(
       id: UUID(95),
@@ -133,7 +135,7 @@ struct ResonanceOnboardingTests {
       replacedServerNames: []
     )
     #expect(dualScheme.title == "Pair with box.example?")
-    #expect(dualScheme.message == "OpenCode will try box.example for “Olive Box” and switch to the first address that answers.")
+    #expect(dualScheme.message == "OpenRho will try box.example for “Olive Box” and switch to the first address that answers.")
 
     let blank = AppFeature.State.PendingPairing(
       id: UUID(99),
@@ -145,7 +147,7 @@ struct ResonanceOnboardingTests {
       replacedServerNames: []
     )
     #expect(blank.title == "Pair with 18272ed1b352d8aa.opentunnel.xyz?")
-    #expect(blank.message == "OpenCode will pair with 18272ed1b352d8aa.opentunnel.xyz and switch to it.")
+    #expect(blank.message == "OpenRho will pair with 18272ed1b352d8aa.opentunnel.xyz and switch to it.")
 
     let sameAsHost = AppFeature.State.PendingPairing(
       id: UUID(100),
@@ -157,7 +159,7 @@ struct ResonanceOnboardingTests {
       replacedServerNames: []
     )
     #expect(sameAsHost.title == "Pair with box.example?")
-    #expect(sameAsHost.message == "OpenCode will pair with box.example and switch to it.")
+    #expect(sameAsHost.message == "OpenRho will pair with box.example and switch to it.")
   }
 
   @Test
