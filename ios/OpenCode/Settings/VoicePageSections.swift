@@ -109,7 +109,9 @@ struct ListenVoicePicker: View {
   }
 
   private func row(id: String, name: String, detail: String) -> some View {
-    Button {
+    // A pick with no sound says why, in its own row.
+    let detail = (saved == id ? controller.note(for: Self.sampleID) : nil) ?? detail
+    return Button {
       $saved.withLock { $0 = id }
       controller.stop()
       controller.toggle(entryID: Self.sampleID, text: "Hi, I’m Rho. This is how I read your answers.")
