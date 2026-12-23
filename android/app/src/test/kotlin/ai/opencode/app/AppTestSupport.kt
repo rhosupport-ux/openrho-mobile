@@ -20,8 +20,9 @@ import kotlin.time.Duration.Companion.seconds
  * One in-memory [SharedStore] per test, installed both where a test builds `AppFeature.State()` and
  * in the store, so their `Shared` references agree.
  */
-class AppTestShared {
-    val store: SharedStore = SharedStore.inMemory()
+class AppTestShared(val store: SharedStore = SharedStore.inMemory()) {
+    /** The next start of the app: nothing is left but what was saved. */
+    fun reopened() = AppTestShared(store.reopened())
 
     val values: DependencyValues get() = DependencyValues.testing().update { this[SharedStore] = store }
 

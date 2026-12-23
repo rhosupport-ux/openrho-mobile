@@ -60,6 +60,7 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.rhobear.RhobearAccount
+import ai.opencode.server.rhobear.RhobearPendingSignIn
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
@@ -137,6 +138,11 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val lastViewedSessionIDs: Shared<Map<String, String>>,
         /** The RHOBEAR account "Your servers" lists, kept in the keychain. */
         val rhobearAccount: Shared<RhobearAccount?> = shared(ServerSharedKeys.rhobearAccount),
+        /**
+         * The sign-in waiting for the browser or the emailed link to come back on `openrho://auth/done`; only this phone
+         * holds its secret. Kept like a password, because Android may end the app while the person is in another one.
+         */
+        val pendingSignIn: Shared<RhobearPendingSignIn?> = shared(ServerSharedKeys.rhobearPendingSignIn),
         val account: AccountFlow = AccountFlow(),
     ) {
         sealed interface Connection {

@@ -10,14 +10,13 @@ import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearAccountError
 import ai.opencode.server.rhobear.RhobearMachine
+import ai.opencode.server.rhobear.RhobearPendingSignIn
 
 /**
  * Signing in to RHOBEAR and "Your servers": the account's computers from `GET /v1/machines`, each reached through
  * the cloud relay with the session instead of a password. Address and password (and pairing) stay the other way in.
  */
 data class AccountFlow(
-    /** The sign-in waiting for the browser to come back on `openrho://auth/done`; only this phone holds its secret. */
-    val pending: PendingSignIn? = null,
     /** The ways in the cloud offers (`GET /v1/auth/rhobear/options`); null until it answers, empty while switched off. */
     val methods: List<String>? = null,
     /** A start or finish call is out. */
@@ -33,12 +32,7 @@ data class AccountFlow(
     /** How a deletion went, when that isn't an error. */
     val notice: String? = null,
     val error: String? = null,
-) {
-    data class PendingSignIn(val handoff: String, val secret: String, val method: String) {
-        /** The secret proves this phone started the sign-in: never in a log or a crash report. */
-        override fun toString() = "PendingSignIn(method=$method)"
-    }
-}
+)
 
 sealed interface AccountAction {
     data object OptionsRequested : AccountAction
@@ -84,26 +78,30 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
         }
         is AccountAction.SignInStarted -> {
             val started = action.result.getOrElse { return Reduced(with(flow.copy(isWorking = false, error = accountProblem(it)))) }
-            val pending = AccountFlow.PendingSignIn(started.handoff, started.secret, action.method)
+            state.pendingSignIn.set(RhobearPendingSignIn(started.handoff, started.secret, action.method))
             val url = started.url
-                ?: return Reduced(with(flow.copy(isWorking = false, pending = pending, emailSentTo = action.email)))
+                ?: return Reduced(with(flow.copy(isWorking = false, emailSentTo = action.email)))
             val browser = dependency(OpenURLClient)
             Reduced(
-                with(flow.copy(isWorking = false, pending = pending)),
+                with(flow.copy(isWorking = false)),
                 Effect.run { send -> send(AppFeature.Action.Account(AccountAction.BrowserOpened(browser.openInBrowser(url)))) },
             )
         }
-        is AccountAction.BrowserOpened ->
-            if (action.opened) Reduced(state)
-            else Reduced(with(flow.copy(pending = null, error = localized(R.string.app_account_no_browser))))
+        is AccountAction.BrowserOpened -> {
+            if (action.opened) return Reduced(state)
+            state.pendingSignIn.set(null)
+            Reduced(with(flow.copy(error = localized(R.string.app_account_no_browser))))
+        }
         is AccountAction.BrowserReturned -> {
             val callback = RhobearAccountClient.callback(action.url) ?: return Reduced(state)
-            val pending = flow.pending
+            val pending = state.pendingSignIn.value
             when {
                 // Only the sign-in this phone is waiting on can fail: a stray link (any app can open one) changes nothing.
-                callback is RhobearAccountClient.Callback.Failed ->
-                    if (pending == null || pending.handoff != callback.handoff) Reduced(state)
-                    else Reduced(with(flow.copy(pending = null, isWorking = false, error = returnProblem(callback.reason))))
+                callback is RhobearAccountClient.Callback.Failed -> {
+                    if (pending == null || pending.handoff != callback.handoff) return Reduced(state)
+                    state.pendingSignIn.set(null)
+                    Reduced(with(flow.copy(isWorking = false, error = returnProblem(callback.reason))))
+                }
                 callback !is RhobearAccountClient.Callback.Done -> Reduced(state)
                 // A link from another phone or an older try: its secret isn't here, so it can't finish.
                 pending == null || pending.handoff != callback.handoff ->
@@ -121,14 +119,15 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             }
         }
         is AccountAction.SignInFinished -> {
+            state.pendingSignIn.set(null)
             val account = action.result.getOrElse {
-                return Reduced(with(flow.copy(pending = null, isWorking = false, error = accountProblem(it))))
+                return Reduced(with(flow.copy(isWorking = false, error = accountProblem(it))))
             }
             AppLog.app.info { "Signed in to RHOBEAR with=${account.signedInWith}" }
             state.rhobearAccount.set(account)
             Reduced(
                 // A sign-out or deletion still out is the earlier account's: its answer changes nothing here.
-                with(flow.copy(pending = null, isWorking = false, emailSentTo = null, isSigningOut = false, isDeleting = false, error = null)),
+                with(flow.copy(isWorking = false, emailSentTo = null, isSigningOut = false, isDeleting = false, error = null)),
                 Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)),
             )
         }
@@ -199,7 +198,8 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
 /** Forgets the session and every server it signed in, the same way a deleted server is forgotten. */
 private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     state.rhobearAccount.set(null)
-    var next = state.copy(account = state.account.copy(pending = null, machines = null, isLoadingMachines = false, isDeleting = false, isSigningOut = false))
+    state.pendingSignIn.set(null)
+    var next = state.copy(account = state.account.copy(machines = null, isLoadingMachines = false, isDeleting = false, isSigningOut = false))
     val effects = mutableListOf<Effect<AppFeature.Action>>()
     for (server in next.knownServers.filter(RhobearAccountClient::isSignedInServer)) {
         val removed = serverDeleted(next, server)
