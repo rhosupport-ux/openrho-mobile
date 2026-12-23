@@ -160,10 +160,6 @@
         <item quantity="one">%1$d андеша</item>
         <item quantity="other">%1$d андеша</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d абзор истифода шуд</item>
-        <item quantity="other">%1$d абзор истифода шуд</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Савол</string>

@@ -2,7 +2,6 @@ package ai.opencode.feature.session
 
 import ai.opencode.feature.session.agentactivity.ActivityAccent
 import ai.opencode.feature.session.agentactivity.ActivityGyro
-import ai.opencode.feature.session.agentactivity.AgentActivityGlyphModel
 import ai.opencode.feature.session.agentactivity.AgentActivityOrb
 import ai.opencode.feature.session.agentactivity.GlyphModelCache
 import ai.opencode.feature.session.agentactivity.Gyro
@@ -12,11 +11,13 @@ import ai.opencode.feature.session.agentactivity.GyroCell
 import ai.opencode.feature.session.agentactivity.GyroField
 import ai.opencode.feature.session.agentactivity.GyroPattern
 import ai.opencode.feature.session.agentactivity.GyroSpringKey
+import ai.opencode.feature.session.agentactivity.ShellGlyphModel
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeRunError
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.rhobear.design.orb.RhoOrbWork
 import java.util.UUID
 import kotlin.math.abs
 import kotlin.math.exp
@@ -36,14 +37,22 @@ import org.junit.Test
 
 class AgentRevealAndOrbModelTests {
     @Test fun revisitingAnOrbKeepsItsSimulationAndBoundsRetention() {
-        val cache = GlyphModelCache(::AgentActivityGlyphModel)
+        val cache = GlyphModelCache { ShellGlyphModel() }
         val first = cache.model("server|session|summary")
-        first.advance(now = 10.0, source = AgentActivitySource.Running, lab = null, reduceMotion = false)
         cache.model("server|other|summary")
         assertSame(first, cache.model("server|session|summary"))
         assertNotSame(first, cache.model("other-server|session|summary"))
         for (index in 0 until 65) cache.model("session-$index")
         assertNotSame(first, cache.model("server|session|summary"))
+    }
+
+    @Test fun everyActivityHasItsOwnOrb() {
+        assertEquals(RhoOrbWork.Tool, AgentActivity.tool.orb)
+        assertEquals(RhoOrbWork.Writing, AgentActivity.streaming.orb)
+        assertEquals(RhoOrbWork.Waiting, AgentActivity.waiting.orb)
+        assertEquals(RhoOrbWork.Done, AgentActivity.done.orb)
+        assertEquals(RhoOrbWork.Failed, AgentActivity.failed.orb)
+        assertEquals(RhoOrbWork.Thinking, AgentActivity.thinking.orb)
     }
 
     // region Status orb

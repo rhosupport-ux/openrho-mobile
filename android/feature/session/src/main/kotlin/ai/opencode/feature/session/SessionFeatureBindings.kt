@@ -1,5 +1,7 @@
 package ai.opencode.feature.session
 
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.ComposerQuote
 import ai.opencode.feature.composer.ComposerCommandOutcome
@@ -130,6 +132,17 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
         haptics.play(Haptic.tap)
         state.readsAnswersAloud.set(action.isOn)
         if (action.isOn) Reduced(state) else Reduced(state, Effect.send(Action.AnswerBegan))
+    }
+
+    is Action.ThinkingViewChanged -> {
+        // The account hears of it with the next look at its settings; signed out, the choice is this phone's alone.
+        val thinking = shared(SharedKeys.thinkingView)
+        if (thinking.value != action.view) {
+            haptics.play(Haptic.tap)
+            thinking.set(action.view)
+            shared(SharedKeys.thinkingViewUnsent).set(shared(ServerSharedKeys.rhobearAccount).value != null)
+        }
+        Reduced(state)
     }
 
     is Action.ListenMoved -> {

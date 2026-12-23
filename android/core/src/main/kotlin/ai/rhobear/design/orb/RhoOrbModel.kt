@@ -11,6 +11,7 @@ import kotlin.math.exp
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -141,21 +142,25 @@ internal class RhoOrbModel(state: RhoOrbWork = RhoOrbWork.Thinking, private var 
         val grid = if (side <= 26) 3.0 else if (side <= 40) 4.0 else 5.0
         val drawn = DOTS.first { s <= it.upTo }
         val count = if (plain) (if (side < 30) 2 else 3) else drawn.balls
-        val lines = if (plain) max(4, whole(side * .62 / grid).toInt()) else drawn.across
+        // Beside a line of words there is room for few dots, so there they are small and many, and light and shadow are laid
+        // on thicker than on the big orb: that is what makes a ball of it and not a patch.
+        val small = !plain && drawn.across == 0
+        val big = if (small) .335 else .315
+        val lines = if (plain) max(4, whole(side * .62 / grid).toInt()) else if (small) max(7, whole(side * big * 2 / 5).toInt()) else drawn.across
         val across = lines.toDouble()
         val middle = s / 2
         val over = if (still) 9.0 else since
-        val ball = if (plain) (side * .075 + (if (side < 37) 1.15 else .8)) / sharp else s * .062 + .45
+        val ball = if (plain) (side * .075 + (if (side < 37) 1.15 else .8)) / sharp else if (small) s * .085 else s * .062 + .45
         val out1 = max(0.0, now.wave) * (if (still) 0.0 else loud)
         val in1 = max(0.0, -now.wave) * (if (still) 0.0 else loud)
         val shrinks = if (state == RhoOrbWork.Interrupted && over < .4) sin(over / .4 * PI) else 0.0
         val breath = (if (still) 0.0 else now.breath * sin(time * TURN * .8)) + .8 * out1 - 1.3 * shrinks
-        val radius = if (plain) across * grid / 2 / sharp else s * .315 * (1 + .13 * breath)
+        val radius = if (plain) across * grid / 2 / sharp else s * big * (1 + .13 * breath)
         val pitch = radius * 2 / across
         val falls = if (state == RhoOrbWork.Done) ease(over / .5) else 0.0
         val gone = if (state == RhoOrbWork.Done) ease((over - .3) / .3) else 0.0
         val orbit = now.orbit + .12 * out1
-        val wide = (middle - ball * 1.35) * orbit * (1 - falls)
+        val wide = (middle - ball * (if (small) 1.1 else 1.35)) * orbit * (1 - falls)
         val deep = s * .17 * orbit * (1 - falls)
         fun dot(x: Double, y: Double, r: Double, tone: RhoOrbTone, alpha: Double) {
             if (r > 0) out += RhoOrbMark.Dot(x, y, r, tone, alpha)
@@ -173,7 +178,7 @@ internal class RhoOrbModel(state: RhoOrbWork = RhoOrbWork.Thinking, private var 
             if (state == RhoOrbWork.Failed && b.i == 0) return
             var r = ball * (1 + .14 * b.depth) * (1 - gone) * (1 - .5 * now.scan) * (1 + .3 * in1)
             if (b.i == glows) {
-                val beat = if (state != RhoOrbWork.Waiting) max(.35, lit) else if (still) 1.0 else .5 - .5 * cos(time * TURN * .6)
+                val beat = if (state != RhoOrbWork.Waiting) max(.35, lit) else if (still) 1.0 else .5 - .5 * cos(time * TURN * .3)
                 dot(b.x, b.y, r * (1.2 + .75 * beat), RhoOrbTone.ball, .3)
                 r *= 1 + .22 * beat
             } else if (b.front) {
@@ -199,7 +204,8 @@ internal class RhoOrbModel(state: RhoOrbWork = RhoOrbWork.Thinking, private var 
                 val deepness = sqrt(max(0.0, 1 - far))
                 val sun = max(0.0, -.5 * x - .6 * y + .62 * deepness)
                 val band = .5 + .5 * cos(atan2(x, deepness + .15) * 2 - turned * TURN)
-                var size = .25 + .13 * sun + .13 * band + .2 * light(time, (x + 1) / 2, (y + 1) / 2)
+                val real = light(time, (x + 1) / 2, (y + 1) / 2)
+                var size = if (small) .14 + .31 * min(1.0, sun).pow(.8) + (.1 * band + .14 * real) * (.3 + sun) else .25 + .13 * sun + .13 * band + .2 * real
                 if (now.scan > .01) size = size * (1 - .35 * now.scan) + .3 * now.scan * max(0.0, 1 - abs(y - line) * 2.6)
                 if (waves > .01) size = size * (1 - .45 * waves) + .34 * waves * (.5 + .5 * cos(TURN * (sqrt(far) * 1.15 - rippled)))
                 if (lift != null) size = max(.08, size + .3 * lift(x * radius, y * radius))
@@ -210,7 +216,7 @@ internal class RhoOrbModel(state: RhoOrbWork = RhoOrbWork.Thinking, private var 
                     shades[min(3, (sun * 4).toInt())] += doubleArrayOf(middle + x * radius, middle + y * radius, min(.5, size) * pitch * (1 - gone))
                 }
             }
-            shades.forEachIndexed { i, dots -> dots.forEach { dot(it[0], it[1], it[2], RhoOrbTone.ink, now.ink * (.72 + .28 * i / 3)) } }
+            shades.forEachIndexed { i, dots -> dots.forEach { dot(it[0], it[1], it[2], RhoOrbTone.ink, now.ink * (if (small) .45 + .55 * i / 3 else .72 + .28 * i / 3)) } }
             if (now.scan > .01) {
                 val reach = radius * 1.28
                 val y = middle + line * radius
@@ -255,7 +261,7 @@ internal class RhoOrbModel(state: RhoOrbWork = RhoOrbWork.Thinking, private var 
         const val TURN = PI * 2
         const val TILT = -.38
         val DOTS = listOf(
-            Drawn(18.0, 5, 2), Drawn(22.0, 6, 2), Drawn(28.0, 7, 3), Drawn(40.0, 9, 3), Drawn(64.0, 13, 3), Drawn(110.0, 17, 3),
+            Drawn(22.0, 0, 2), Drawn(48.0, 0, 3), Drawn(64.0, 13, 3), Drawn(110.0, 17, 3),
             Drawn(160.0, 23, 3), Drawn(Double.POSITIVE_INFINITY, 31, 3),
         )
         val LIGHTS = RhoOrbSmall.FRAMES.map { frame -> IntArray(frame.length) { frame[it].digitToInt(16) } }

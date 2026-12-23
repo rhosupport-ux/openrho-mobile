@@ -160,10 +160,6 @@
         <item quantity="one">%1$d düşünce</item>
         <item quantity="other">%1$d düşünce</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d araç kullanıldı</item>
-        <item quantity="other">%1$d araç kullanıldı</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Soru</string>

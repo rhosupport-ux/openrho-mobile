@@ -1,6 +1,8 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 package ai.opencode.feature.session
 
+import androidx.compose.ui.semantics.selected
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.strings.localized
 import ai.opencode.core.R as CoreR
 
@@ -545,6 +547,27 @@ private fun SessionMenu(
             onClick = { send(Action.ReadsAnswersAloudChanged(!readsAloud)) },
             modifier = Modifier.testTag("session-menu-read-aloud").semantics { stateDescription = readsState },
         )
+        val thinking = remember { shared(SharedKeys.thinkingView).flow }.collectAsState().value
+        var thinkingOpen by remember { mutableStateOf(false) }
+        val thinkingState = stringResource(thinking.titleRes)
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.session_menu_thinking)) },
+            leadingIcon = { OpenCodeIcon(SFSymbol.Sparkles, contentDescription = null, size = OpenCodeIconSize.small) },
+            trailingIcon = { OpenCodeIcon(if (thinkingOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small) },
+            onClick = { thinkingOpen = !thinkingOpen },
+            modifier = Modifier.testTag("session-menu-thinking").semantics { stateDescription = thinkingState },
+        )
+        if (thinkingOpen) {
+            ThinkingView.entries.forEach { view ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(view.titleRes)) },
+                    trailingIcon = if (view == thinking) { { OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = OpenCodeIconSize.small) } } else null,
+                    onClick = { send(Action.ThinkingViewChanged(view)) },
+                    contentPadding = PaddingWithIndent,
+                    modifier = Modifier.semantics { selected = view == thinking },
+                )
+            }
+        }
         MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
         MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
         val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
@@ -592,3 +615,10 @@ private fun SessionMenu(
 }
 
 private val PaddingWithIndent = PaddingValues(start = 48.dp, end = 12.dp)
+
+private val ThinkingView.titleRes: Int
+    get() = when (this) {
+        ThinkingView.Open -> R.string.session_menu_thinking_open
+        ThinkingView.Folded -> R.string.session_menu_thinking_folded
+        ThinkingView.Hidden -> R.string.session_menu_thinking_hidden
+    }

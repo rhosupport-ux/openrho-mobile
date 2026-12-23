@@ -160,10 +160,6 @@
         <item quantity="one">%1$d hugsan</item>
         <item quantity="other">%1$d hugsanir</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Brúkti %1$d tól</item>
-        <item quantity="other">Brúkti %1$d tól</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Spurningur</string>

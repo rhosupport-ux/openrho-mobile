@@ -163,11 +163,6 @@
         <item quantity="one">%1$d doma</item>
         <item quantity="other">%1$d domas</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="zero">Izmantots %1$d instrumentu</item>
-        <item quantity="one">Izmantots %1$d instruments</item>
-        <item quantity="other">Izmantoti %1$d instrumenti</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Jautājums</string>

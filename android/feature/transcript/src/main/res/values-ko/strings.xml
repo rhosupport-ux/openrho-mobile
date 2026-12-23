@@ -157,9 +157,6 @@
     <plurals name="transcript_thought_count">
         <item quantity="other">생각 %1$d개</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">도구 %1$d개 사용</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">질문</string>

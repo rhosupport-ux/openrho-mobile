@@ -166,12 +166,6 @@
         <item quantity="many">%1$d myšlenky</item>
         <item quantity="other">%1$d myšlenek</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Použit %1$d nástroj</item>
-        <item quantity="few">Použity %1$d nástroje</item>
-        <item quantity="many">Použito %1$d nástroje</item>
-        <item quantity="other">Použito %1$d nástrojů</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Otázka</string>

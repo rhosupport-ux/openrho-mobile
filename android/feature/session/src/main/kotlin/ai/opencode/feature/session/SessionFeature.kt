@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sound.SoundEffectsClient
 import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
 import ai.opencode.feature.composer.RequestDockFeature
@@ -623,6 +624,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** A new run began: an answer that reads by itself ends. */
         data object AnswerBegan : Action
         data class ReadsAnswersAloudChanged(val isOn: Boolean) : Action
+        data class ThinkingViewChanged(val view: ThinkingView) : Action
         /** The play bar: some seconds on, or back. */
         data class ListenMoved(val seconds: Int) : Action
         /** The play bar's speed: the next one. */

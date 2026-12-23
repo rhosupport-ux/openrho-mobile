@@ -166,12 +166,6 @@
         <item quantity="many">%1$d myśli</item>
         <item quantity="other">%1$d myśli</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Użyto %1$d narzędzia</item>
-        <item quantity="few">Użyto %1$d narzędzi</item>
-        <item quantity="many">Użyto %1$d narzędzi</item>
-        <item quantity="other">Użyto %1$d narzędzia</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Pytanie</string>

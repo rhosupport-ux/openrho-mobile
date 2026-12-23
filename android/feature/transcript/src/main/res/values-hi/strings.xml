@@ -160,10 +160,6 @@
         <item quantity="one">%1$d विचार</item>
         <item quantity="other">%1$d विचार</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d टूल इस्तेमाल किया</item>
-        <item quantity="other">%1$d टूल इस्तेमाल किए</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">प्रश्न</string>

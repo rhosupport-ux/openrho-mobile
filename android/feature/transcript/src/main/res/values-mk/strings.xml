@@ -160,10 +160,6 @@
         <item quantity="one">%1$d мисла</item>
         <item quantity="other">%1$d мисли</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Користена е %1$d алатка</item>
-        <item quantity="other">Користени се %1$d алатки</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Прашање</string>

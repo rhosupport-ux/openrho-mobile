@@ -163,11 +163,6 @@
         <item quantity="few">%1$d gânduri</item>
         <item quantity="other">%1$d de gânduri</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">S-a folosit %1$d instrument</item>
-        <item quantity="few">S-au folosit %1$d instrumente</item>
-        <item quantity="other">S-au folosit %1$d de instrumente</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Întrebare</string>

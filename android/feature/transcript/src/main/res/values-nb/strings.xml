@@ -160,10 +160,6 @@
         <item quantity="one">%1$d tanke</item>
         <item quantity="other">%1$d tanker</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Brukte %1$d verktøy</item>
-        <item quantity="other">Brukte %1$d verktøy</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Spørsmål</string>

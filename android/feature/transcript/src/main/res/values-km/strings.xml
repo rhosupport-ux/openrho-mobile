@@ -157,9 +157,6 @@
     <plurals name="transcript_thought_count">
         <item quantity="other">គំនិត %1$d</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">បានប្រើឧបករណ៍ %1$d</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">សំណួរ</string>

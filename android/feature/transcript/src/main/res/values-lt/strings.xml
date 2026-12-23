@@ -166,12 +166,6 @@
         <item quantity="many">%1$d minties</item>
         <item quantity="other">%1$d minčių</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Naudotas %1$d įrankis</item>
-        <item quantity="few">Naudoti %1$d įrankiai</item>
-        <item quantity="many">Naudota %1$d įrankio</item>
-        <item quantity="other">Naudota %1$d įrankių</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Klausimas</string>
