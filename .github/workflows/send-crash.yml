@@ -1,0 +1,81 @@
+# Temporary: presses Send in the App Store build (121) and keeps the crash report. Never merged. No message reaches a model.
+name: Send crash (temporary)
+on:
+  push:
+    branches: [chore/ios-send-crash]
+permissions:
+  contents: read
+concurrency:
+  group: send-crash
+  cancel-in-progress: true
+jobs:
+  send:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { mac: macos-26-intel, config: Release }
+          - { mac: xcode-27, config: Release }
+          - { mac: macos-26, config: Release }
+          - { mac: macos-15-intel, config: Debug }
+    name: ${{ matrix.config }} (${{ matrix.mac }})
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 200
+    env:
+      APP_STORE: "1"
+      UPSTREAM_HOST: review.openrho.rhobear.ai
+      TEST_RUNNER_STORE_SERVER: http://127.0.0.1:8199
+      TEST_RUNNER_STORE_PASSWORD: ${{ secrets.OPENRHO_REVIEW_PASSWORD }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          x=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1); [ -n "$x" ] && sudo xcode-select -s "$x"
+          xcodebuild -version; uname -m; xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "^--|Pro"
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain
+          find ios/OpenCodeUITests -name '*.swift' ! -name SendCrashTests.swift -delete
+          ios/scripts/ensure-project.sh
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration ${{ matrix.config }} \
+            -destination "generic/platform=iOS Simulator" -derivedDataPath dd ARCHS=$(uname -m) ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO \
+            STRIP_INSTALLED_PRODUCT=NO DEPLOYMENT_POSTPROCESSING=NO DEBUG_INFORMATION_FORMAT=dwarf-with-dsym > build.log 2>&1 \
+            || { grep -E 'error:' build.log | sort -u | head -40; tail -40 build.log; exit 1; }
+      - name: Send
+        run: |
+          mkdir -p shots; export TEST_RUNNER_STORE_SHOTS="$PWD/shots"
+          python3 tools-crash/proxy.py > shots/proxy.log 2>&1 &
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, re, sys
+          ds = [(r, d) for r, l in json.load(sys.stdin)["devices"].items() if "iOS" in r for d in l if re.match(r"iPhone 1[678] Pro$", d["name"])]
+          ds.sort(key=lambda x: [int(n) for n in re.findall(r"\d+", x[0])])
+          print("chose", ds[-1][0], ds[-1][1]["name"], file=sys.stderr); print(ds[-1][1]["udid"])')
+          xcrun simctl boot "$sim" || true; xcrun simctl bootstatus "$sim" -b > /dev/null
+          app=$(find dd/Build/Products -maxdepth 2 -name "*.app" | grep -v Runner | head -1); id=$(plutil -extract CFBundleIdentifier raw "$app/Info.plist"); echo "$app $id"
+          sleep 60; xcrun simctl install "$sim" "$app"; xcrun simctl launch "$sim" "$id" || true; sleep 45; xcrun simctl terminate "$sim" "$id" || true
+          xcrun simctl spawn "$sim" log stream --level debug --predicate 'process == "OpenCode" OR process == "OpenRho"' > shots/system.log 2>&1 & 
+          for try in 1 2; do
+            xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -configuration ${{ matrix.config }} -destination "id=$sim" \
+              -derivedDataPath dd -parallel-testing-enabled NO -only-testing:OpenCodeUITests/SendCrashTests > shots/walk-$try.log 2>&1 || true
+            grep -E "SHOT|WALK|ALERT|RESULT|error:|\*\* TEST|crash" shots/walk-$try.log | sort -u | head -40
+            grep -q "RESULT" shots/walk-$try.log && break
+          done
+          sleep 25
+          cp ~/Library/Logs/DiagnosticReports/*.ips shots/ 2>/dev/null; ls shots
+          grep -iE "fatal error|uncaught exception|terminating|precondition|NSInternalInconsistency|assertion" shots/system.log shots/walk-*.log | cut -c1-600 | sort -u | head -30
+          python3 - <<'P'
+          import glob, json
+          for f in glob.glob("shots/*.ips"):
+              head, body = open(f).read().split("\n", 1); d = json.loads(body); t = d["threads"][d.get("faultingThread", 0)]; im = d["usedImages"]
+              print("==", f, d.get("procName"), d.get("exception"), d.get("termination"), json.dumps(d.get("asi"))); print(json.dumps(d.get("lastExceptionBacktrace"))[:200])
+              for fr in (d.get("lastExceptionBacktrace") or [])[:40] + t["frames"][:60]: print("  ", im[fr["imageIndex"]].get("name"), fr.get("symbol"), fr.get("sourceFile"), fr.get("sourceLine"), hex(fr.get("imageOffset", 0)))
+          P
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: send-${{ matrix.mac }}
+          path: |
+            shots
+            build.log
+          retention-days: 7
