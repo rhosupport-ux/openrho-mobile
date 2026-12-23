@@ -3,6 +3,7 @@ package ai.opencode.feature.session
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.rhobear.design.orb.RhoOrbWork
 import android.app.Application
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -66,6 +67,22 @@ class WorkingNowTests {
         assertEquals(WorkingNow.Answering(5), WorkingNow.of(listOf(prompt, thought.copy(inProgress = false), answer)))
         val ls = item(call("shell", "command" to "ls"))
         assertEquals(WorkingNow.Using("Running ls", ls.id), WorkingNow.of(listOf(prompt, ls, done)))
+    }
+
+    @Test
+    fun ourOrbShowsWhatTheTurnDoes() {
+        fun orb(what: WorkingNow?, phase: WorkingActivity.Phase = WorkingActivity.Phase.running, needsInput: Boolean = false) =
+            WorkingActivity(phase = phase, needsInput = needsInput, arrival = what?.let { WorkingArrival(it, 0.0, true) }).orb
+        fun running(name: String) = WorkingNow.of(listOf(item(call(name, "path" to "a.md"))))
+        assertEquals(RhoOrbWork.Thinking, orb(null))
+        assertEquals(RhoOrbWork.Thinking, orb(WorkingNow.Waiting))
+        assertEquals(RhoOrbWork.Thinking, orb(WorkingNow.Thinking(thought, 3)))
+        assertEquals(RhoOrbWork.Writing, orb(WorkingNow.Answering(5)))
+        assertEquals(RhoOrbWork.Searching, orb(running("read")))
+        assertEquals(RhoOrbWork.Tool, orb(running("edit")))
+        assertEquals("a question comes before the tool that asks it", RhoOrbWork.Waiting, orb(running("edit"), needsInput = true))
+        assertEquals(RhoOrbWork.Done, orb(running("edit"), WorkingActivity.Phase.done, needsInput = true))
+        assertEquals(RhoOrbWork.Failed, orb(null, WorkingActivity.Phase.failed))
     }
 
     @Test

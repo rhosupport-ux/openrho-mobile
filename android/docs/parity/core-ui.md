@@ -77,8 +77,8 @@ the OpenCode desktop design system (`packages/ui`, theme `oc-2`), not iOS's SF /
   containers (composer, drawer search, browser bar, share dock) keep their containers; the
   model picker's search rows use `Modifier.openCodeFieldContainer`.
 - Call orb (`feature/voice` `RhoOrbView`): OpenRho divergence — upstream Wisp's artwork is
-  removed; Rho is an original Compose Canvas orb (layered glass membranes, plasma iris,
-  swimming chamber lights) on the house tokens (docs/android/DIFFERENTIATION.md).
+  removed; the call and the Working line show our own dotted orb, `RhoOrbAtWork`
+  (`ai.rhobear.design.orb`, docs/android/DIFFERENTIATION.md). Text colour for its dots, the accent for its balls.
 - Call card (`feature/voice` `FloatingCall`, `VoiceCallSurfaceDefaults`): one step off the
   page (`card`: 5% toward the text colour in light, 6% in dark) with a hairline and a soft
   20 dp shadow, so it separates from the canvas in both themes; the controls are 12 dp rounded

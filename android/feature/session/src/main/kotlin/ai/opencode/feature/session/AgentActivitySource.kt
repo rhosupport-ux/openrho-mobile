@@ -7,6 +7,7 @@ import ai.opencode.server.model.OpenCodeRunRetry
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.rhobear.design.orb.RhoOrbWork
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -184,6 +185,19 @@ data class WorkingActivity(
         if (startedAt != null && now - startedAt < STARTUP) return AgentActivity.startup
         return AgentActivity.thinking
     }
+
+    /** What our orb does beside the line. */
+    val orb: RhoOrbWork
+        get() = when {
+            phase == Phase.done -> RhoOrbWork.Done
+            phase == Phase.failed -> RhoOrbWork.Failed
+            phase == Phase.running && needsInput -> RhoOrbWork.Waiting
+            else -> when (val what = arrival?.what) {
+                is WorkingNow.Using -> if (what.looks) RhoOrbWork.Searching else RhoOrbWork.Tool
+                is WorkingNow.Answering -> RhoOrbWork.Writing
+                is WorkingNow.Thinking, WorkingNow.Waiting, null -> RhoOrbWork.Thinking
+            }
+        }
 
     companion object {
         /** Subagents' Starting Up lasts as long. */

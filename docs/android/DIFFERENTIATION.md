@@ -58,15 +58,12 @@ OpenMono for code (OFL, texts shipped), the desktop type scale.
 Removed (exclusion record): upstream Wisp artwork (`WispOrbCells/Parts/Personality/
 Shaders/Sim/Tunables`), `LivingOrbView` and its test.
 
-Original replacement (`RhoOrbView.kt`, carries the OpenRho origin header): layered
-glass membranes, a plasma iris and swimming chamber lights in the house violets
-(listening/speaking), house blue (thinking) and house amber (confirming); levitation
-and damped squash springs; Thinking's tool choreography (`RhoOrbChoreo.classify`:
-spiral/sweep/burst). Same call-moment semantics as upstream (`RhoOrbConfig`,
-`rhoState(userLevel)`, bloom inside the floating call's card/sheet), so behaviour
-parity is kept while the artwork is OpenRho's. The RHOBEAR provider tile is a violet
-gradient `#6D5BD0 → #4C3FA8` with a `waveform.circle` symbol
-(`VoiceProviderViews.kt`).
+Since 1.1 the replacement is the house's own dotted orb, `RhoOrbAtWork` (`android/core`,
+`ai.rhobear.design.orb`): a dithered ball with three smaller balls in orbit, copied unchanged
+from rhobear-design `parts/orb-at-work` (tag orb-at-work-v1). It is the call's orb and the sign
+on the Working line. `RhoOrbView.kt` keeps the same call-moment semantics as upstream
+(`RhoOrbConfig`, `RhoOrbState`) and says what the orb does for each. The RHOBEAR provider tile is a violet
+gradient `#6D5BD0 → #4C3FA8` with a `waveform.circle` symbol (`VoiceProviderViews.kt`).
 
 ## Copy and labels
 

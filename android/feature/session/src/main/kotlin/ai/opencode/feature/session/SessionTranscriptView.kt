@@ -62,6 +62,7 @@ import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.rhobear.design.orb.RhoOrbAtWork
 import android.content.Context
 import android.content.Intent
 import android.text.format.DateFormat
@@ -115,6 +116,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.layer.drawLayer
@@ -898,16 +900,21 @@ fun WorkingIndicator(
 ) {
     val density = LocalDensity.current
     val fontScale = density.fontScale
-    // The subagent cards' orb, scaled with the body text it leads.
-    val orbSize = (18 * fontScale).dp
+    val orbSize = (20 * fontScale).dp
     val spacing = (8 * fontScale).dp
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing)) {
-        AgentActivityGlyph(
-            source = AgentActivitySource.Session(activity),
-            size = orbSize,
-            isPaused = activity.phase == WorkingActivity.Phase.stopping || activity.isHeld,
-            modifier = Modifier.clearAndSetSemantics {},
-        )
+        // The words beside it say the state.
+        Box(Modifier.clearAndSetSemantics {}) {
+            RhoOrbAtWork(
+                activity.orb,
+                ink = OpenCodeTheme.colors.text,
+                ball = OpenCodeTheme.colors.accent,
+                size = orbSize,
+                good = if (OpenCodeTheme.colors.isDark) Color(0xFF8DE4AB) else Color(0xFF13703B), // the house look's green,
+                bad = OpenCodeTheme.colors.danger,
+                still = rememberReduceMotion() || activity.phase == WorkingActivity.Phase.stopping || activity.isHeld,
+            )
+        }
         val style = TranscriptFonts.metaFont(FontWeight.Medium)
         val reduceMotion = rememberReduceMotion()
         val retrying = activity.retry != null && activity.phase == WorkingActivity.Phase.running && !activity.needsInput
@@ -1162,7 +1169,7 @@ private fun MoveToBackgroundAction(activity: WorkingActivity, onMove: () -> Unit
         }
         val title = remember(labelStyle, moveToBackgroundLabel, density) { measurer.measure(moveToBackgroundLabel, labelStyle, maxLines = 1).size.width }
         val showsTitle = with(density) {
-            val reserved = (26 * fontScale).dp + working.toDp() + 12.dp
+            val reserved = (28 * fontScale).dp + working.toDp() + 12.dp
             val label = iconSize + 6.dp + title.toDp()
             maxWidth - reserved >= label
         }

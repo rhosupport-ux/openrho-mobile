@@ -20,8 +20,8 @@ data class WorkingArrival(val what: WorkingNow, val at: Double, val sawStart: Bo
  * something arrived, so a value that stays is silence.
  */
 sealed interface WorkingNow {
-    /** The latest tool still running. Its [id] starts a new clock for the same command run twice. */
-    data class Using(override val title: String, val id: String = "") : WorkingNow
+    /** The latest tool still running. Its [id] starts a new clock for the same command run twice; [looks] when it only reads or searches. */
+    data class Using(override val title: String, val id: String = "", val looks: Boolean = false) : WorkingNow
 
     /** [words] counts what the model's maker has sent of it. */
     data class Thinking(val thought: OpenCodeTranscriptItem.Reasoning, val words: Int = words(thought.text)) : WorkingNow
@@ -62,6 +62,8 @@ sealed interface WorkingNow {
         /** The session reads itself again after 20 quiet seconds (`State.watchdogSeconds`), so by now it has checked. */
         const val SILENCE = 30L
 
+        private val LOOKING = setOf("read", "list", "glob", "grep", "webfetch", "websearch")
+
         private fun seconds(since: Instant, now: Instant): Long = Duration.between(since, now).seconds.coerceAtLeast(0)
 
         fun of(items: List<OpenCodeTranscriptItem>): WorkingNow {
@@ -71,7 +73,7 @@ sealed interface WorkingNow {
                     is OpenCodeTranscriptItem.UserText, is OpenCodeTranscriptItem.UserImages, is OpenCodeTranscriptItem.UserFiles -> break
                     is OpenCodeTranscriptItem.Tool ->
                         if (item.call.status == OpenCodeToolCall.Status.Running || item.call.status == OpenCodeToolCall.Status.Streaming) {
-                            return Using(title(item.call), item.id)
+                            return Using(title(item.call), item.id, looks = item.call.name in LOOKING)
                         }
                     is OpenCodeTranscriptItem.Reasoning ->
                         if (item.inProgress && last == null) last = Thinking(item)
