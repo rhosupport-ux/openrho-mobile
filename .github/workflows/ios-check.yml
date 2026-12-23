@@ -2,11 +2,11 @@
 name: iPhone voice check (temporary)
 on:
   push:
-    branches: [chore/ios-voice-check]
+    branches: [chore/ios-voice-final]
 permissions:
   contents: read
 concurrency:
-  group: ios-voice-check
+  group: ios-voice-final
   cancel-in-progress: true
 jobs:
   check:
