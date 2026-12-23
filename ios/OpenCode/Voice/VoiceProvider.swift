@@ -124,7 +124,7 @@ nonisolated struct VoiceReadiness: Equatable, Sendable {
     switch provider {
     case .geminiLive: .geminiLive
     case .rhobear: .rhobearOmni
-    case .openAI: .openAI(engine == .gptLive ? .gptLive : .realtime)
+    case .openAI: .openAI(engine.offered == .gptLive ? .gptLive : .realtime)
     }
   }
 
