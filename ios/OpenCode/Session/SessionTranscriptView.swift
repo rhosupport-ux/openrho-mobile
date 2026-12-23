@@ -768,8 +768,8 @@ struct WorkingIndicator: View {
   @Environment(\.dynamicTypeSize) var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.transcriptTimelineGate) private var timelineGate
-  /// The subagent cards' orb, scaled with the body text it leads.
-  @ScaledMetric(relativeTo: .body) private var orbSize: CGFloat = 18
+  /// Scaled with the body text it leads.
+  @ScaledMetric(relativeTo: .body) private var orbSize: CGFloat = 20
   /// Body's cap height: the orb centres on the capitals, not the line box.
   @ScaledMetric(relativeTo: .body) private var capHeight: CGFloat = 12
   @ScaledMetric(relativeTo: .body) var spacing: CGFloat = 8
@@ -827,7 +827,12 @@ struct WorkingIndicator: View {
 
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: spacing) {
-      AgentActivityGlyph(source: .session(activity), size: orbSize, isPaused: activity.phase == .stopping || activity.isHeld)
+      RhoOrbAtWork(
+        activity.orb, size: orbSize, showsWord: false,
+        ink: ThemePalette.text, ball: ThemePalette.accent, good: ThemePalette.syntaxString, bad: .red,
+        isHidden: activity.phase == .stopping || activity.isHeld || timelineGate?.isPaused == true
+      )
+      .orbAlone(size: orbSize)
         .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + capHeight / 2 }
         .accessibilityHidden(true)
       ZStack(alignment: .leading) {
@@ -853,8 +858,7 @@ struct WorkingIndicator: View {
       .animation(HouseMotion.easeOut(reduceMotion ? HouseMotion.reducedDuration : HouseMotion.durationInstant), value: isRetrying)
     }
     // The size of the Used N rows around it, a step heavier so it reads as live.
-    // VoiceOver finds the text alone, on its own frame: the orb's glow spills
-    // past the line's.
+    // VoiceOver finds the text alone, on its own frame.
     .font(TranscriptMetrics.metaFont(weight: .medium, dynamicTypeSize: dynamicTypeSize))
   }
 }

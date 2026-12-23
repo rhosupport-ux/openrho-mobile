@@ -516,11 +516,9 @@ private struct FloatingCallSurface: View {
   private static let fieldAbove: CGFloat = 220
   private static let fieldHeight: CGFloat = 720
 
-  /// The orb's dot field grown with the shape: one disc, centred near the
-  /// card's top, whose light runs on past its edge, then smaller and higher
-  /// as the sheet fills, its dots fading out above the transcript. The view
-  /// keeps one size while the shape grows (no grid rebuilds mid-drag) and
-  /// moves with the bloom, so the dots stay put under it.
+  /// The orb grown with the shape: centred near the card's top, then smaller
+  /// and higher as the sheet fills, fading out above the transcript. The view
+  /// keeps one size while the shape grows and moves with the bloom.
   private func bloomField(frame: CGRect, geometry: FloatingCallStageGeometry, grown: CGFloat, full: CGFloat, isHidden: Bool) -> some View {
     let bloom = geometry.bloom(in: frame)
     let origin = CGPoint(x: bloom.center.x - screen.width / 2, y: bloom.center.y - Self.fieldAbove)
@@ -529,13 +527,11 @@ private struct FloatingCallSurface: View {
       center: CGPoint(x: screen.width / 2, y: Self.fieldAbove),
       radius: bloom.radius,
       bottom: bottom - origin.y,
-      fade: full > 0 ? 40 : 0.5,
-      visible: frame.offsetBy(dx: -origin.x, dy: -origin.y)
+      fade: full > 0 ? 40 : 0.5
     )
     return RhoOrbView(config: RhoOrbConfig(
-      mood: mood, isMuted: store.isMuted, isSpeaking: store.isAssistantSpeaking, scene: center.scene, bloom: placed,
-      tool: runningTool
-    ), isHidden: isHidden)
+      mood: mood, isMuted: store.isMuted, isSpeaking: store.isAssistantSpeaking, scene: center.scene, tool: runningTool
+    ), bloom: placed, isHidden: isHidden)
     .frame(width: screen.width, height: Self.fieldHeight)
     .offset(x: origin.x - frame.minX, y: origin.y - frame.minY)
     .allowsHitTesting(false)
@@ -572,15 +568,13 @@ private struct FloatingCallSurface: View {
     GeometryReader { proxy in
       let size = proxy.size
       RhoOrbView(config: RhoOrbConfig(
-        mood: mood, isMuted: store.isMuted, isSpeaking: store.isAssistantSpeaking, scene: center.scene,
-        // Placed rather than filling, the disc's ring runs on to the glass,
-        // which clips them, instead of fading out short of its edge. The
-        // capsule's face sits inside wider glass, so it keeps its own edge.
-        bloom: style == .orb
-          ? RhoOrbBloom(center: CGPoint(x: size.width / 2, y: size.height / 2), radius: min(size.width, size.height) / 2)
-          : nil,
-        tool: runningTool
-      ), isHidden: isHidden)
+        mood: mood, isMuted: store.isMuted, isSpeaking: store.isAssistantSpeaking, scene: center.scene, tool: runningTool
+      ),
+      // Alone it fills the glass; the capsule's face keeps clear of its edge.
+      bloom: style == .orb
+        ? RhoOrbBloom(center: CGPoint(x: size.width / 2, y: size.height / 2), radius: min(size.width, size.height) / 2)
+        : nil,
+      isHidden: isHidden)
     }
   }
 

@@ -329,15 +329,20 @@
       "upstream": "https://github.com/anomalyco/opencode-mobile",
       "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
       "license": "MIT",
-      "summary": "The Rho orb replaces Wisp's orb: original glass sphere + waveform ring + phase signals; Wisp orb sim/personality/parts/tunables/shader removed.",
+      "summary": "The Rho orb replaces Wisp's orb: our own dotted orb (Core/RhoOrb, copied unchanged from rhobear-design parts/orb-at-work, tag orb-at-work-v1); Wisp orb sim/personality/parts/tunables/shader removed.",
       "modified_upstream_files": [
+        "ios/OpenCode/Session/AgentActivity/AgentActivitySource.swift",
+        "ios/OpenCode/Session/SessionTranscriptView.swift",
         "ios/OpenCode/Voice/AGENTS.md",
         "ios/OpenCode/Voice/FloatingCall.swift",
+        "ios/docs/transcript.md",
         "ios/docs/voice.md"
       ],
       "original_files": [
-        "ios/OpenCode/Voice/RhoOrb.metal",
-        "ios/OpenCode/Voice/RhoOrbSim.swift",
+        "ios/OpenCode/Core/RhoOrb/RhoOrbAlone.swift",
+        "ios/OpenCode/Core/RhoOrb/RhoOrbAtWork.swift",
+        "ios/OpenCode/Core/RhoOrb/RhoOrbModel.swift",
+        "ios/OpenCode/Core/RhoOrb/RhoOrbSmall.swift",
         "ios/OpenCode/Voice/RhoOrbTunables.swift",
         "ios/OpenCode/Voice/RhoOrbView.swift",
         "ios/OpenCodeTests/RhoOrbTests.swift"
@@ -687,12 +692,11 @@
     },
     {
       "path": "ios/OpenCode/Voice/WispOrb.metal, WispOrbParts.swift, WispOrbPersonality.swift, WispOrbSim.swift, WispOrbTunables.swift, LivingOrbView.swift, OpenCodeTests/WispOrbTests.swift",
-      "reason": "The Wisp orb port (wisp-orb b55d486); replaced by the original Rho orb (RhoOrb.metal, RhoOrbSim.swift, RhoOrbTunables.swift, RhoOrbView.swift, RhoOrbTests.swift)."
+      "reason": "The Wisp orb port (wisp-orb b55d486); replaced by our own dotted orb (Core/RhoOrb/, RhoOrbView.swift, RhoOrbTunables.swift, RhoOrbTests.swift)."
     }
   ],
   "notes": [
     "Every Swift source file modified from the upstream baseline carries the origin header above; new files are OpenRho-original unless their record says otherwise.",
-    "RhoOrbView.swift's scripted-voice helper (RhoOrbVoiceSignal) is carried over from upstream's LivingOrbVoiceSignal unchanged except the name.",
     "No upstream source was paraphrase-laundered: modifications are direct licensed edits, recorded per commit."
   ]
 }

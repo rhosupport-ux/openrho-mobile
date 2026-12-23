@@ -551,9 +551,9 @@ change must keep, and the tests that pin them.
   they outlive scrolling; a light crosses the words every 1.2 s while the run works, and a
   run that starts with the row's motion paused reads again what paused it
   (`watchWorkingLine`, logged as `working_line`). What was already going on when the screen opened shows none.
-  It is centred with the orb, and VoiceOver reads it without the seconds. It leads with the activity orb
-  (`WorkingIndicator`): Starting Up for 1.4 s from a run this screen saw start,
-  Thinking, Waiting for Input on a pending request, then a 0.55 s Done or Failed
+  It is centred with the orb, and VoiceOver reads it without the seconds. It leads with our dotted orb
+  (`RhoOrbAtWork`, `WorkingActivity.orb`): Thinking, Searching, Using a Tool, Writing, Waiting
+  for You on a pending request, then a 1 s Done or Failed
   flash when a run the server answered ends. A run that answers after an earlier
   run's error in the same turn ends Done, and that error row stays put.
 - It then hands off to the reply's copy button in the same row (D-25,
