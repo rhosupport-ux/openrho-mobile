@@ -190,7 +190,7 @@ private struct AgentThinkingGlow: View {
 }
 
 /// The collapsed Used N header: “Used 12 tools”, or a red “· 1 failed”.
-private struct InlineToolGroupHeaderLabel: View {
+struct InlineToolGroupHeaderLabel: View {
   var header: InlineToolGroupHeader
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
