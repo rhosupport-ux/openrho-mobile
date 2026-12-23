@@ -35,7 +35,7 @@ struct ListenSpeechAdapterTests {
         deactivate: { released.withValue { $0 += 1 } }
       )
     } operation: {
-      SpeechClient.liveValue.read(ListenText.pieces(of: Self.longReply), "")
+      SpeechClient.liveValue.read(ListenText.pieces(of: Self.longReply), "", 1)
     }
     #expect(sessions.value == [false], "Listen asks for the sound itself, so the ring switch can’t mute it")
     let began = ContinuousClock.now
@@ -56,7 +56,7 @@ struct ListenSpeechAdapterTests {
       $0.audioSessionOwner = owner
       $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in }, deactivate: {})
     } operation: {
-      SpeechClient.liveValue.read(["Hello there."], "")
+      SpeechClient.liveValue.read(["Hello there."], "", 1)
     }
     let call = owner.holder(deactivate: {})
     try call.activate {}
@@ -73,7 +73,7 @@ struct ListenSpeechAdapterTests {
       $0.audioSessionOwner = AudioSessionOwner()
       $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in asked.withValue { $0 += 1 } }, deactivate: {})
     } operation: {
-      SpeechClient.liveValue.read(["Hello there."], "")
+      SpeechClient.liveValue.read(["Hello there."], "", 1)
     }
     reading.pause()
     reading.resume()
@@ -87,7 +87,7 @@ struct ListenSpeechAdapterTests {
       $0.audioSessionOwner = AudioSessionOwner()
       $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in asked.withValue { $0 += 1 } }, deactivate: {})
     } operation: {
-      SpeechClient.liveValue.read(ListenText.pieces(of: Self.longReply), "")
+      SpeechClient.liveValue.read(ListenText.pieces(of: Self.longReply), "", 1)
     }
     func phone(_ type: AVAudioSession.InterruptionType, _ options: AVAudioSession.InterruptionOptions = []) {
       NotificationCenter.default.post(name: AVAudioSession.interruptionNotification, object: nil, userInfo: [
@@ -110,12 +110,65 @@ struct ListenSpeechAdapterTests {
     #expect(asked.value == 2, "one the person paused stays paused")
   }
 
+  /// The real voice goes on after a jump and a new speed, and a jump past the end ends it.
+  @Test func theRealVoiceJumpsAndGoesOn() async throws {
+    let reading = withDependencies {
+      $0.audioSessionOwner = AudioSessionOwner()
+      $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in }, deactivate: {})
+    } operation: {
+      SpeechClient.liveValue.read(ListenText.pieces(of: Self.longReply), "", 1)
+    }
+    var events = reading.events.makeAsyncIterator()
+    #expect(try await events.next() == .sounding)
+    reading.move(60)
+    while try await events.next() != .sounding {}
+    var part = 0.0
+    while part == 0, case let .reached(now) = try await events.next() { part = now }
+    #expect(part > 0.05)
+    reading.setSpeed(2)
+    while try await events.next() != .sounding {}
+    reading.move(3600)
+    while let event = try await events.next() {
+      if case .reached(1) = event { part = 1 }
+    }
+    #expect(part == 1)
+  }
+
+  /// Renders one sentence at each speed: twice as fast takes about half as long.
+  @Test func theSpeedsAreWhatTheySay() async throws {
+    let text = "The fix is in the login form, and the tests for it are green. Next, I will look at the page that comes after it."
+    func length(_ speed: Double) async -> Double {
+      let synthesizer = AVSpeechSynthesizer()
+      let utterance = AVSpeechUtterance(string: text)
+      utterance.rate = SpeechClient.rate(at: speed)
+      let seconds = LockIsolated(0.0)
+      await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+        let isDone = LockIsolated(false)
+        synthesizer.write(utterance) { buffer in
+          if let buffer = buffer as? AVAudioPCMBuffer, buffer.frameLength > 0 {
+            seconds.withValue { $0 += Double(buffer.frameLength) / buffer.format.sampleRate }
+          } else if isDone.withValue({ was in defer { was = true }; return !was }) {
+            done.resume()
+          }
+        }
+      }
+      withExtendedLifetime(synthesizer) {}
+      return seconds.value
+    }
+    let normal = await length(1)
+    for speed in ListenPlace.speeds.dropFirst() {
+      let factor = normal / (await length(speed))
+      print("LISTEN SPEED \(speed): \(factor)")
+      #expect(abs(factor / speed - 1) < 0.15, "\(speed)× reads \(factor)× as fast")
+    }
+  }
+
   @Test func aRefusedSessionIsAReason() async {
     let reading = withDependencies {
       $0.audioSessionOwner = AudioSessionOwner()
       $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in throw URLError(.unknown) }, deactivate: {})
     } operation: {
-      SpeechClient.liveValue.read(["Hello there."], "")
+      SpeechClient.liveValue.read(["Hello there."], "", 1)
     }
     await #expect(throws: ListenError.audioBusy) {
       for try await _ in reading.events {}

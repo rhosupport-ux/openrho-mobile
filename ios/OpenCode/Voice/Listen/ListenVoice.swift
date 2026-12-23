@@ -10,6 +10,13 @@ extension SharedKey where Self == AppStorageKey<String>.Default {
   }
 }
 
+extension SharedKey where Self == AppStorageKey<Double>.Default {
+  /// How fast Listen reads: one of `ListenPlace.speeds`.
+  nonisolated static var listenSpeed: Self {
+    Self[.appStorage("listen-speed"), default: 1]
+  }
+}
+
 /// A voice on this device that Listen can read with.
 nonisolated struct ListenVoice: Equatable, Identifiable, Sendable {
   enum Quality: Int, Comparable, Sendable {

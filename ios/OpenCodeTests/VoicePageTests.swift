@@ -26,7 +26,7 @@ struct VoicePageTests {
     @Shared(.listenVoice) var picked
     defer { $picked.withLock { $0 = "" } }
     let voices = LockIsolated<[String]>([])
-    let controller = ListenController(speech: SpeechClient(read: { _, voice in
+    let controller = ListenController(speech: SpeechClient(read: { _, voice, _ in
       voices.withValue { $0.append(voice) }
       return SpeechClient.Reading(events: AsyncThrowingStream { _ in }, pause: {}, resume: {})
     }))
