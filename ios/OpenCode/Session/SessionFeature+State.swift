@@ -215,9 +215,11 @@ extension SessionFeature.State {
     /// Voice is an opt-in feature (Settings → Voice): calls go through a
     /// server that brokers them, or the user's own key for the chosen engine;
     /// without either, the call button stays hidden.
-    var voiceRoute: VoiceRoute {
-      let hasOpenAIKey = !(openAIAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-      let broker = voiceBroker.broker
+    var voiceRoute: VoiceRoute { voiceRoute(hasOpenAIKey: hasOpenAIKey) }
+
+    /// The route a call would take with, or without, an OpenAI key on this phone.
+    func voiceRoute(hasOpenAIKey: Bool) -> VoiceRoute {
+      let broker = voiceBroker(hasOpenAIKey: hasOpenAIKey).broker
       return broker.route(
         engine: voiceEngine, support: broker.support(in: serverVoiceSupportByServer), hasOpenAIKey: hasOpenAIKey,
         hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
@@ -229,11 +231,17 @@ extension SessionFeature.State {
     }
 
     /// Who would run a call from here, and what is known of every candidate.
-    var voiceBroker: (broker: VoiceBroker, readiness: VoiceReadiness) {
+    var voiceBroker: (broker: VoiceBroker, readiness: VoiceReadiness) { voiceBroker(hasOpenAIKey: hasOpenAIKey) }
+
+    private var hasOpenAIKey: Bool {
+      !(openAIAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    private func voiceBroker(hasOpenAIKey: Bool) -> (broker: VoiceBroker, readiness: VoiceReadiness) {
       VoiceBroker.resolve(
         choice: voiceServer, provider: serverVoiceProvider, connected: server, saved: VoiceFeature.savedServers,
         answers: voiceModelsByServer, support: serverVoiceSupportByServer,
-        hasOpenAIKey: !(openAIAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, engine: voiceEngine
+        hasOpenAIKey: hasOpenAIKey, engine: voiceEngine
       )
     }
 
