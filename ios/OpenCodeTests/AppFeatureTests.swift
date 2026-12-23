@@ -632,7 +632,7 @@ struct AppFeatureTests {
     #expect(pathForm == .init(origin: "https://mini-trial.taila8e7c7.ts.net:4196", code: "Ab3_x-9Q"))
 
     let roundTrip = try #require(multiple?.deepLinkURL)
-    #expect(roundTrip.scheme == "opencode-ios")
+    #expect(roundTrip.scheme == "openrho-ios")
     #expect(OpenCodePairingLink.decode(roundTrip.absoluteString) == multiple)
     #expect(OpenCodePairingLink.shouldHandleOpenURL(roundTrip))
   }
@@ -700,6 +700,8 @@ struct AppFeatureTests {
     // First redemption consumes the single-use code.
     let firstServer = try await OpenCodeClient.liveValue.redeemPairing(link)
     #expect(firstServer.password == "1790000000.synthetic_token_signature")
+    #expect(firstServer.headers.isEmpty, "The device's name goes along with the code only")
+    #expect(fixture.requests.first?.headers["X-OpenCode-Device-Name"]?.hasPrefix("iP") == true)
     #expect(fixture.requests.filter { $0.path == "/auth/connect/synth_code_1" }.count == 1)
 
     // A second attempt (e.g. after a browser preview consumed the code) fails once with 401 and no retry.
@@ -709,6 +711,13 @@ struct AppFeatureTests {
     #expect(error?.statusCode == 401)
     #expect(error?.message == "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Settings › Pairing in OpenRho desktop to make a fresh code.")
     #expect(fixture.requests.filter { $0.path == "/auth/connect/synth_code_1" }.count == 2)
+  }
+
+  @Test
+  func aComputersListNamesThePhoneByItsModel() {
+    #expect(PairedDeviceName.title(model: "iPhone18,1") == "iPhone 17 Pro")
+    #expect(PairedDeviceName.title(model: "iPhone99,1") == "iPhone")
+    #expect(PairedDeviceName.title(model: "iPad16,3") == "iPad")
   }
 
   @Test

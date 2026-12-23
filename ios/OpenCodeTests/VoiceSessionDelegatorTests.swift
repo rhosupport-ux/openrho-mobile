@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Sharing
@@ -49,6 +51,11 @@ struct VoiceSessionDelegatorTests {
     @Shared(.voiceTranscripts) var transcripts: [String: VoiceTranscriptRecord]
     @Shared(.pinnedSessionKeys) var pinnedSessionKeys: [String]
 
+    // The App Store build asks before a call; these calls start after the yes.
+    @Shared(.voiceAIConsent(.openAI)) var consent
+    let oldConsent = consent
+    $consent.withLock { $0 = true }
+
     let oldExperiment = sessionDelegatorExperiment
     let oldSavedServer = savedServer
     let oldSavedServers = savedServers
@@ -76,6 +83,7 @@ struct VoiceSessionDelegatorTests {
     $pinnedSessionKeys.withLock { $0 = [] }
 
     return {
+      $consent.withLock { $0 = oldConsent }
       prefs.$enabled.withLock { $0 = enabled }
       prefs.$engine.withLock { $0 = engine }
       prefs.$openAIKey.withLock { $0 = openAI }
