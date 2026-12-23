@@ -6,7 +6,7 @@ import ai.opencode.server.internal.UrlParts
 
 /**
  * Moved down to `:server` because App and Drawer both name servers with it. A name to show, never
- * an address: the user's name, else the machine's from a tailnet or Bonjour address, else the
+ * an address: the user's name, else the one the computer reports, else the machine's from a tailnet or Bonjour address, else the
  * address in use when it's a name ("my-mac" → "My Mac"). An IP the server hasn't named reads as
  * "Server" and its last part, as a last resort.
  */
@@ -32,11 +32,19 @@ private val OpenCodeServer.baseFriendlyName: String
     get() {
         val chosen = name?.trim().orEmpty()
         if (chosen.isNotEmpty()) return chosen
+        reportedHostname?.let { return it }
         val named = candidateURLs.asSequence()
             .mapNotNull { UrlParts.parse(it)?.host?.lowercase() }
             .firstOrNull { it.endsWith(".ts.net") || it.endsWith(".local") }
         return friendlyServerName(named ?: url)
     }
+
+/** `GET /api/info`'s hostname as the computer's Machines page shows it, or null when it names nothing. */
+internal fun computerName(hostname: String?): String? {
+    val name = hostname?.trim()?.trim('.')?.removeSuffix(".local").orEmpty()
+    if (name.isEmpty() || name.startsWith("localhost", ignoreCase = true) || HostAddress.of(name)?.isIP == true) return null
+    return name
+}
 
 /** The port of the address in use, or its scheme's. */
 private val OpenCodeServer.port: Int?
@@ -48,6 +56,8 @@ private val OpenCodeServer.port: Int?
             else -> null
         }
     }
+
+private val tunnels = listOf(".opentunnel.xyz", ".trycloudflare.com")
 
 /** A friendly name for an address: a URL, `host`, `host:port`, `[v6]:port` or a bare IPv6 address. */
 fun friendlyServerName(address: String): String {
@@ -71,6 +81,8 @@ fun friendlyServerName(address: String): String {
     }
     val labels = host.split(".").filter { it.isNotEmpty() }
     if (labels.size == 4 && labels.all { label -> label.all(Char::isDigit) }) return localized(R.string.server_friendly_name_numbered, labels[3])
+    // A tunnel's address is random words, not a name.
+    if (tunnels.any { host.endsWith(it, ignoreCase = true) }) return localized(R.string.server_friendly_name_fallback)
     val first = labels.firstOrNull()?.takeIf { it.isNotEmpty() } ?: return localized(R.string.server_friendly_name_fallback)
     return first.split('-', '_').filter { it.isNotEmpty() }
         .joinToString(" ") { it.substring(0, 1).uppercase() + it.substring(1) }

@@ -9,6 +9,7 @@ import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.AccessibilityFocusTarget
@@ -535,6 +536,15 @@ private fun SessionMenu(
             }
         }
         HorizontalDivider()
+        val readsAloud = remember { shared(VoiceSharedKeys.readsAnswersAloud).flow }.collectAsState().value
+        val readsState = stringResource(if (readsAloud) R.string.session_toggle_on_description else R.string.session_toggle_off_description)
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.session_read_answers_aloud)) },
+            leadingIcon = { OpenCodeIcon(SFSymbol.SpeakerWave2, contentDescription = null, size = OpenCodeIconSize.small) },
+            trailingIcon = if (readsAloud) { { OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = OpenCodeIconSize.small) } } else null,
+            onClick = { send(Action.ReadsAnswersAloudChanged(!readsAloud)) },
+            modifier = Modifier.testTag("session-menu-read-aloud").semantics { stateDescription = readsState },
+        )
         MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
         MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
         val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)

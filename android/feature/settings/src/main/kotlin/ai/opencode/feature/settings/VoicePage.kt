@@ -51,6 +51,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -90,6 +91,7 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
     val state = rememberVoiceState(voice)
     val listenVoice by remember { shared(VoiceSharedKeys.listenVoice).flow }.collectAsState()
     val listenSpeed by remember { shared(VoiceSharedKeys.listenSpeed).flow }.collectAsState()
+    val readsAloud by remember { shared(VoiceSharedKeys.readsAnswersAloud).flow }.collectAsState()
     val turns by remember { shared(VoiceSharedKeys.voiceTurns).flow }.collectAsState()
     var part by rememberSaveable { mutableStateOf(first) }
     val settings = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
@@ -123,6 +125,7 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
     )
     val hearsFooter = stringResource(R.string.settings_voice_page_hears_footer, thinks)
     val turnsFooter = stringResource(R.string.settings_voice_page_turns_footer)
+    val readsFooter = stringResource(R.string.settings_voice_page_read_answers_footer)
     val words = VoicePageWords(
         talk = stringResource(R.string.settings_voice_page_speaks_talk), aloud = stringResource(R.string.settings_voice_page_speaks_aloud),
         key = stringResource(R.string.settings_voice_page_key_header), keyFooter = stringResource(R.string.settings_voice_page_key_footer),
@@ -147,7 +150,13 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
             VoicePart.Thinks -> settingsSection(key = "thinks", footer = footerText(keySource.footer)) { ThinksRows(state, engine, store, voice, settings) }
             VoicePart.Speaks -> {
                 if (callVoice != null) settingsSection(key = "speaks", header = words.talk) { TalkVoiceRows(state, engine, callVoice, store, voice) }
-                settingsSection(key = "aloud", header = words.aloud) {
+                settingsSection(key = "aloud", header = words.aloud, footer = if (readsAloud) footerText(readsFooter) else null) {
+                    SettingsToggleRow(
+                        stringResource(R.string.settings_voice_page_read_answers), readsAloud,
+                        { voice.send(VoiceSettingsFeature.Action.ReadsAnswersAloudChanged(it)) },
+                        Modifier.testTag("listen-reads-answers"),
+                    )
+                    SettingsDivider()
                     SettingsChoiceRow(thisDevice, value = listenVoiceName(listenVoice, state.listenVoices)) {
                         store.send(SettingsFeature.Action.PagePushed(SettingsPage.ListenVoicePicker))
                     }

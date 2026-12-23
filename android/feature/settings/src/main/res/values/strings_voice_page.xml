@@ -35,4 +35,6 @@
     <string name="settings_voice_page_key_header">Paste a key</string>
     <string name="settings_voice_page_key_footer">We see whose it is and test it. The key stays on this device. A Google key goes on your computer.</string>
     <string name="settings_voice_page_key_google">That is a Google key. Google talks run through your computer: add the key there.</string>
+    <string name="settings_voice_page_read_answers">Read Answers Aloud</string>
+    <string name="settings_voice_page_read_answers_footer">Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it.</string>
 </resources>

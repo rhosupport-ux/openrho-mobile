@@ -15,7 +15,7 @@ object ResonanceTunables {
     val pairingMinimum = Tunable("resonance.pairing.minimum", "Pairing at least (s)", default = 2.4, range = 0.0..6.0, step = 0.1)
     /** Pairing shows at least this long before a failure replaces it. */
     val failureMinimum = Tunable("resonance.pairing.failureMinimum", "Pairing before a failure (s)", default = 1.2, range = 0.0..3.0, step = 0.1)
-    val connectedHold = Tunable("resonance.connected.hold", "Connected before the app (s)", default = 1.5, range = 0.4..5.0, step = 0.1)
+    val connectedHold = Tunable("resonance.connected.hold", "Connected before the app (s)", default = 2.5, range = 0.4..5.0, step = 0.1)
     val copiedHold = Tunable("resonance.copy.hold", "Copied check (s)", default = 1.6, range = 0.4..4.0, step = 0.1)
     val pastedHold = Tunable("resonance.paste.hold", "Pasted label (s)", default = 1.4, range = 0.4..4.0, step = 0.1)
     /** How far the pairing field creeps toward the next step while it waits (0 … 1 of a step). */

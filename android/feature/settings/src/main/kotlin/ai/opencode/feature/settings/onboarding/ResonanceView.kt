@@ -8,18 +8,17 @@ import ai.opencode.core.ui.rememberHighContrast
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.servers.CameraPermissionHost
 import ai.opencode.server.OpenCodeServer
+import ai.rhobear.design.orb.RhoOrbAtWork
+import ai.rhobear.design.orb.RhoOrbWork
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.AnimatedVisibility
-import ai.rhobear.design.orb.RhoOrbWork
-import ai.rhobear.design.orb.RhoOrbAtWork
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.VisibilityThreshold
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -27,9 +26,9 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
@@ -48,7 +47,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -200,7 +201,14 @@ fun ResonanceView(
             val shownPalette = if (shown.isOverCamera) cameraPalette else basePalette
             ResonanceColumnWidth {
                 when (shown.page) {
-                    ResonanceScreen.Page.Onboarding -> ResonanceOpeningPage(shownPalette, layout, opening, onOverflow, onTextTop)
+                    ResonanceScreen.Page.Onboarding -> {
+                        // Straight from the pages over it to the scanner: its words don't flash by.
+                        var isUnseen by remember { mutableStateOf(isCovered) }
+                        if (isCovered) isUnseen = true else if (screen.page == ResonanceScreen.Page.Onboarding) isUnseen = false
+                        Box(Modifier.alpha(if (isUnseen) 0f else 1f)) {
+                            ResonanceOpeningPage(shownPalette, layout, opening, onOverflow, onTextTop)
+                        }
+                    }
                     ResonanceScreen.Page.Scan -> ResonanceScanPage(shown, shownPalette, layout, send, onPasteLink, onOverflow)
                     is ResonanceScreen.Page.Pairing -> ResonancePairingPage(shown, shownPalette, layout, send, onOverflow)
                     ResonanceScreen.Page.Connected -> ResonanceConnectedPage(shown, shownPalette, layout, onOverflow)

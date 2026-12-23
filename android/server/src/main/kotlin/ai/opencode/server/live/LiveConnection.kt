@@ -6,14 +6,15 @@ import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
 import ai.opencode.server.ServerLinkStore
+import ai.opencode.server.computerName
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * Whether this address answers as this server. Probes race every address and the first verified
@@ -73,12 +74,13 @@ internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeSe
     val server = outcome.getOrElse { throw it }
     // Other reachable addresses (LAN, tailnet) let the phone reconnect when it changes
     // networks. The server's own list is optional: an older server without it still pairs.
-    val reported = try { request<InfoPayload>("/api/info", server = server).urls ?: emptyList() } catch (_: OpenCodeClientError) { emptyList() }
+    val info = try { request<InfoPayload>("/api/info", server = server) } catch (_: OpenCodeClientError) { null }
+    val reported = info?.urls ?: emptyList()
     // The code's own addresses are preferred: one `opencode pair --url` named is used whenever
     // it answers, even when the tunnel the server also reports answers sooner.
     val preferred = usableAddresses(candidates)
     val alternates = usableAddresses(candidates + reported).filter { it != server.url }
-    return server.copy(alternateURLs = alternates, preferredURLs = preferred)
+    return server.copy(alternateURLs = alternates, preferredURLs = preferred, reportedHostname = computerName(info?.hostname))
 }
 
 /** Addresses without a trailing slash, loopback or anything that isn't an HTTP(S) address, deduplicated. */

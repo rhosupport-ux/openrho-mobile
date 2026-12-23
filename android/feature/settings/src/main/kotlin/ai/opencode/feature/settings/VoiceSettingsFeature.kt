@@ -195,6 +195,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         data class TurnsChanged(val turns: VoiceTurns) : Action
         /** How fast Listen reads. */
         data class ListenSpeedPicked(val speed: Float) : Action
+        data class ReadsAnswersAloudChanged(val isOn: Boolean) : Action
         data class CallSoundPackSelected(val pack: VoiceCallSoundPack) : Action
         data object ProviderPageAppeared : Action
         data class VoiceModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
@@ -351,6 +352,10 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         is Action.ListenSpeedPicked -> {
             val speed = shared(VoiceSharedKeys.listenSpeed)
             if (speed.value != action.speed) speed.set(action.speed)
+            Reduced(state)
+        }
+        is Action.ReadsAnswersAloudChanged -> {
+            shared(VoiceSharedKeys.readsAnswersAloud).set(action.isOn)
             Reduced(state)
         }
         is Action.CallSoundPackSelected -> {

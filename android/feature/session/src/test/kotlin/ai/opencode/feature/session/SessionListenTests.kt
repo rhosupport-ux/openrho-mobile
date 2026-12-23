@@ -119,6 +119,33 @@ class SessionListenTests {
         store.finish()
     }
 
+    @Test fun aFinishedAnswerReadsItselfOnlyWithTheSwitchAndEndsWithTheNextQuestion() = sessionTest { h ->
+        val listen = FakeListen()
+        val store = h.store(h.makeState()) {
+            this[ListenClient] = listen.client
+            this[HapticsClient] = HapticsRecorder().client
+        }
+        store.exhaustive = false
+        store.send(Action.AnswerFinished("reply-1", listOf("Done.")))
+        assertEquals(emptyList<Toggle>(), listen.toggles.value)
+
+        store.send(Action.ReadsAnswersAloudChanged(true))
+        store.send(Action.AnswerFinished("reply-2", listOf("Done.")))
+        assertEquals(listOf("reply-2"), listen.toggles.value.map { it.replyID })
+        assertEquals("reply-2", store.state.readsItself)
+        store.receive(Action.ListenPlaybackChanged(ListenPlayback.Loading("reply-2")))
+        store.send(Action.AnswerBegan)
+        assertEquals(1, listen.stops.value)
+        assertEquals(null, store.state.readsItself)
+
+        // One the person tapped goes on.
+        store.send(Action.ListenTapped("reply-1", listOf("Done.")))
+        store.send(Action.AnswerBegan)
+        assertEquals(1, listen.stops.value)
+        listen.playback.value = ListenPlayback.Idle
+        store.finish()
+    }
+
     @Test fun theRowsReadThePlaybackPerReply() = with(SessionTranscriptView) {
         assertEquals(emptyMap<String, ReplyListen>(), ListenPlayback.Idle.rowStates())
         assertEquals(mapOf("r1" to ReplyListen(ReplyListenState.Loading)), ListenPlayback.Loading("r1").rowStates())

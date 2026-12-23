@@ -44,6 +44,8 @@ data class OpenCodeServer(
      * before this was kept: every address is equal, as before.
      */
     val preferredURLs: List<String> = emptyList(),
+    /** What the computer calls itself, as its Machines page shows it ([computerName]). */
+    val reportedHostname: String? = null,
 ) {
     @Serializable
     data class Header(val name: String, val value: String) {
@@ -128,6 +130,7 @@ data class OpenCodeServer(
      */
     val defaultName: String
         get() {
+            reportedHostname?.let { return it }
             val named = candidateURLs.asSequence()
                 .mapNotNull { UrlParts.parse(it)?.host?.lowercase() }
                 .firstOrNull { it.endsWith(".ts.net") || it.endsWith(".local") }
@@ -178,7 +181,7 @@ data class OpenCodeServer(
     fun keepingLocalSettings(saved: List<OpenCodeServer>): OpenCodeServer {
         val old = saved.firstOrNull(::supersedes) ?: return this
         // A name the user gave wins over the one the computer reports.
-        return copy(name = old.name ?: name, headers = headers.ifEmpty { old.headers })
+        return copy(name = old.name ?: name, reportedHostname = reportedHostname ?: old.reportedHostname, headers = headers.ifEmpty { old.headers })
     }
 
     /** No saved entry is this server or shares one of its addresses: pairing it adds a computer. */
