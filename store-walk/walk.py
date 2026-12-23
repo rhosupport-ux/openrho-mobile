@@ -106,7 +106,13 @@ start(); time.sleep(3); say("launched-again")
 # A computer, by its address: our own test box, never the review server. No message is sent.
 tap("Chat"); tap("Connect my computer"); tap("Type its address"); time.sleep(2); say("address-1")
 maybe("Enter a Server Address"); say("address-2")
-field("Server address"); type_text(os.environ["STORE_SERVER"]); field("Password"); type_text(SECRET); sh("input", "keyevent", "4"); time.sleep(1)
+field("Server address"); type_text("https://no-such-computer.example"); field("Password"); type_text("wrong-word"); sh("input", "keyevent", "4"); time.sleep(1)
+tap("Connect"); time.sleep(3); say("address-wrong-3s"); time.sleep(20); say("address-wrong")
+def wipe():
+    sh("input", "keyevent", "123"); sh("input", "keyevent", *["67"] * 45); time.sleep(1)
+n = [m for m in nodes() if m["cls"].endswith("EditText")]
+for box in n[:1]: sh("input", "tap", str(box["x"]), str(box["y"])); time.sleep(1); wipe()
+type_text(os.environ["STORE_SERVER"]); field("Password"); wipe(); type_text(SECRET); sh("input", "keyevent", "4"); time.sleep(1)
 g = film("lands", 40); tap("Connect"); time.sleep(14); say("23-chat"); keep(g, "lands")
 maybe("Look around"); say("home-look"); maybe("Works with"); maybe("Gmail", exact=False); say("home-card"); maybe("Ask my AI to set it up"); time.sleep(3); say("home-asked")
 maybe("You"); back(); maybe("You"); say("home-you"); maybe("My computers", exact=False); time.sleep(3); say("home-computers"); back(); say("home-you-again")
