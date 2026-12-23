@@ -47,9 +47,14 @@ class AccountSignInTests {
 
     @After fun closeCloud() = cloud.close()
 
-    private fun store(state: AppFeature.State, effects: kotlinx.coroutines.CoroutineScope) = shared.appStore(state, effects) {
+    private fun store(
+        state: AppFeature.State,
+        effects: kotlinx.coroutines.CoroutineScope,
+        shared: AppTestShared = this.shared,
+        hasBrowser: Boolean = true,
+    ) = shared.appStore(state, effects) {
         this[RhobearAccountClient] = RhobearAccountClient(baseURL = cloud.url)
-        this[OpenURLClient] = OpenURLClient(open = { error("only the in-app browser signs in") }, openInBrowser = { url -> opened.update { it + url }; true })
+        this[OpenURLClient] = OpenURLClient(open = { error("only the in-app browser signs in") }, openInBrowser = { url -> opened.update { it + url }; hasBrowser })
     }.apply { exhaustive = false }
 
     private fun account(action: AccountAction) = AppFeature.Action.Account(action)
@@ -107,14 +112,28 @@ class AccountSignInTests {
         before.send(account(AccountAction.SignInTapped("email", "me@example.com")))
         before.receiveCase<AppFeature.Action.Account>()
 
-        // Started again: a new state with nothing but what was saved.
-        val after = store(shared.appState(), effects)
+        val restarted = shared.reopened()
+        val after = store(restarted.appState(), effects, restarted)
         assertNull(after.state.account.emailSentTo)
+        assertEquals(RhobearPendingSignIn("rho_app_hand_openrho.h1", "rho_app_secret_s1", "email"), after.state.pendingSignIn.value)
         after.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=c")))
         after.receiveCase<AppFeature.Action.Account>()
-        assertEquals(RhobearAccount("rho_session_1", "me@example.com", "apple"), savedAccount)
+        assertEquals(RhobearAccount("rho_session_1", "me@example.com", "apple"), after.state.rhobearAccount.value)
         assertNull(after.state.pendingSignIn.value)
         assertNull(after.state.account.error)
+        assertNull("nor after the next start", restarted.reopened().appState().pendingSignIn.value)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun withoutABrowserNothingIsLeftWaiting() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(shared.appState(), effects, hasBrowser = false)
+        store.send(account(AccountAction.SignInTapped("apple")))
+        store.receiveCase<AppFeature.Action.Account>()
+        store.receiveCase<AppFeature.Action.Account>()
+        assertEquals(store.withDependencies { localized(R.string.app_account_no_browser) }, store.state.account.error)
+        assertNull(shared.reopened().appState().pendingSignIn.value)
         effects.skipInFlightEffects()
     }
 
@@ -195,6 +214,7 @@ class AccountSignInTests {
         shared.run {
             shared(ServerSharedKeys.rhobearAccount).set(session)
             shared(ServerSharedKeys.savedServers).set(listOf(relayed, paired))
+            shared(ServerSharedKeys.rhobearPendingSignIn).set(RhobearPendingSignIn("h1", "s1", "google"))
         }
         val store = store(shared.appState(), effects)
         store.send(account(AccountAction.SignOutTapped))
@@ -202,6 +222,7 @@ class AccountSignInTests {
         assertEquals("not before the cloud says so", session, savedAccount)
         store.receiveCase<AppFeature.Action.Account>()
         assertNull(savedAccount)
+        assertNull(shared.reopened().appState().pendingSignIn.value)
         assertFalse(store.state.account.isSigningOut)
         assertEquals(listOf(paired), shared.run { shared(ServerSharedKeys.savedServers).value })
         assertEquals(1, cloud.requests.count { it.route == "POST /v1/auth/devices/sign-out" })
