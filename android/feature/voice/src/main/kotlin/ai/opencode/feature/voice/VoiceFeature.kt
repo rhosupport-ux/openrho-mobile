@@ -709,6 +709,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         /** The server brokering the call, named as it connects (null on this phone). */
         data class CallPlaceChanged(val place: VoiceCallPlace?) : Action
 
+        /** What the call asked its server before it connected: which keys it holds. */
+        data class CallModelsLoaded(val serverID: String, val asked: Int, val answer: ServerVoiceModelsAnswer) : Action
+
         /** Automatic moved the call to another server (null: the session's own). */
         data class CallBrokerMoved(val server: OpenCodeServer?, val place: VoiceCallPlace?) : Action
 
@@ -862,6 +865,11 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             }
 
             is Action.CallPlaceChanged -> Reduced(state.copy(callPlace = action.place))
+
+            is Action.CallModelsLoaded -> {
+                VoiceModelsCache.record(action.answer, action.serverID, action.asked)
+                Reduced(state)
+            }
 
             is Action.FailureFixTapped -> when (action.fix) {
                 VoiceCallFix.setUpOnIPhone -> Reduced(

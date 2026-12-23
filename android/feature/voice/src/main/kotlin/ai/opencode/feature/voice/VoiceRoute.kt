@@ -215,7 +215,7 @@ class VoiceBroker(
     /** Chosen automatically: a server without the voice routes falls back to the phone's key. A pick never does. */
     val isAutomatic: Boolean
 
-    /** The provider the broker runs: the picked one, OpenAI automatically. */
+    /** The provider the broker runs: the picked one, or the one Automatic found. */
     val provider: ServerVoiceProvider
 
     init {
