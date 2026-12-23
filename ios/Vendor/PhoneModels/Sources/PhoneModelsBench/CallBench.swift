@@ -176,3 +176,29 @@ public func call(_ model: BenchModel, _ engine: LoadedPhoneModel.Engine, _ style
     say("\(label)|\(right) of \(asks.count)|wrong deeds \(wrongDeeds)|claimed without doing \(falseWords)|seconds here, middle \(waits.isEmpty ? "?" : String(format: "%.1f", waits.sorted()[waits.count / 2]))")
   }
 }
+
+/// Does the wait grow with the chat? Six messages in one chat, the third needs a tool.
+public func longChat(_ model: BenchModel, _ engine: LoadedPhoneModel.Engine) async throws {
+  let loaded = LoadedPhoneModel(file: try await fetch(model), engine: engine, window: 8192)
+  let search = PhoneTool(name: "web_search", summary: "Search the web.", schema: schema([("query", "What to look for")]), effect: .reads) { _ in
+    "Harbour Museum, Lindholm. Open Tuesday to Sunday, 10:40 to 17:20. Ticket 14 euros, children free."
+  }
+  let chat = try PhoneChat(model: loaded, instructions: "You are the assistant on the person's phone. Use a tool only when you need one.", tools: [search], prefill: model.prefill) { _ in .yes }
+  let asks = [
+    "Explain in about 120 words how a lighthouse works.", "And who looked after them in the old days?",
+    "Search the web: when is the Harbour Museum in Lindholm open?", "What does a ticket for two adults cost there?",
+    "Write a short invitation to a friend for a visit on Sunday.", "Make it shorter.",
+  ]
+  for (i, ask) in asks.enumerated() {
+    var words = ""
+    do {
+      for try await event in chat.send(ask, temperature: 0) {
+        if case .text(let text) = event { words = text }
+        if case .toolStarted(let name, _) = event { say("\(model.name)|long chat, message \(i + 1)|uses \(name)") }
+        if case .finished(let usage) = event {
+          say("\(model.name)|long chat, message \(i + 1)|in \(usage.tokensIn), of these known \(usage.tokensReused)|first word \(String(format: "%.1f", usage.secondsToFirstWord)) s|\(words.replacingOccurrences(of: "\n", with: " ").prefix(110))")
+        }
+      }
+    } catch PhoneChatError.noAnswer { say("\(model.name)|long chat, message \(i + 1)|no answer") }
+  }
+}

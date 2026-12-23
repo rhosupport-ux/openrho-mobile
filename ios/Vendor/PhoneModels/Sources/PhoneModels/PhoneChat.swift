@@ -12,6 +12,8 @@ public enum PhoneChatEvent: Sendable, Equatable {
 
 public struct PhoneChatUsage: Sendable, Equatable {
   public var tokensIn = 0
+  /// How much of `tokensIn` was still known from the message before. The rest had to be read again.
+  public var tokensReused = 0
   public var tokensOut = 0
   public var secondsToFirstWord = 0.0
   public var seconds = 0.0
@@ -128,6 +130,7 @@ public actor PhoneChat {
     guard last.contains(where: { !$0.isWhitespace }) else { throw PhoneChatError.noAnswer }
     usage.seconds = (clock.now - start).inSeconds
     usage.tokensIn = session.usage.input.totalTokenCount - before.input.totalTokenCount
+    usage.tokensReused = session.usage.input.cachedTokenCount - before.input.cachedTokenCount
     usage.tokensOut = session.usage.output.totalTokenCount - before.output.totalTokenCount
     out.yield(.finished(usage))
   }

@@ -9,6 +9,7 @@ if CommandLine.arguments.contains("asks") { try await twentyAsks(model, .process
 if CommandLine.arguments.contains("speed") { try await speed(model, .processor) }
 if CommandLine.arguments.contains("search") { try await oneSearch(model, .processor) }
 if CommandLine.arguments.contains("call") { for style in CallStyle.allCases { try await call(model, .processor, style) } }
+if CommandLine.arguments.contains("long") { try await longChat(model, .processor) }
 if let at = CommandLine.arguments.firstIndex(of: "connect"), let address = URL(string: CommandLine.arguments[at + 1]) {
   let connector = PhoneConnector(address: address, appName: "phone-bench", appVersion: "1")
   let tools = try await connector.tools()
