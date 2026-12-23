@@ -101,6 +101,26 @@ struct RhobearAccountTests {
   }
 
   @Test
+  func oneComputerSaysWhyItIsAway() async throws {
+    let requests = Requests()
+    func absence(_ machine: String) async throws -> ServerAbsence? {
+      let client = client(["GET /v1/machines/m1": (200, "{\"machine\":\(machine)}")], recording: requests)
+      return try await client.machine(client.server(studio, account)).absence
+    }
+    let seen = Date(timeIntervalSince1970: 1_798_005_600)
+    let at = #""lastSeenAt":"2026-12-23T06:00:00.000Z""#
+    #expect(try await absence(#"{"id":"m1","name":"S","online":false,"away":"closed",\#(at)}"#) == .init(reason: .closed, lastSeen: seen))
+    #expect(try await absence(#"{"id":"m1","name":"S","online":false,"away":"switched_off",\#(at)}"#) == .init(reason: .switchedOff, lastSeen: seen))
+    #expect(try await absence(#"{"id":"m1","name":"S","online":false,"away":"lost",\#(at)}"#) == .init(reason: .lost, lastSeen: seen))
+    // An older OpenRho never says why, and a reason this app doesn't know is no reason.
+    #expect(try await absence(#"{"id":"m1","name":"S","online":false,"away":null}"#) == .init(reason: .notConnected))
+    #expect(try await absence(#"{"id":"m1","name":"S","online":false,"away":"moved"}"#) == .init(reason: .notConnected))
+    #expect(try await absence(#"{"id":"m1","name":"S","online":true,"away":"closed",\#(at)}"#) == nil)
+    #expect(requests.all.withLock { $0 }.allSatisfy { $0.value(forHTTPHeaderField: "Authorization") == "Bearer session" })
+    await #expect(throws: RhobearAccountError.malformed) { try await client([:]).machine(laptop) }
+  }
+
+  @Test
   func refusalsKeepTheCloudsReason() async {
     let refusing = client(["GET /v1/machines": (401, #"{"error":"unauthorized"}"#)])
     await #expect(throws: RhobearAccountError(code: "unauthorized", status: 401)) { try await refusing.machines(account) }

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import CoreGraphics
 import Foundation
@@ -85,7 +87,7 @@ nonisolated enum OnePickerCatalog {
   /// resolved against `model.variants`, or `nil` when no level word was typed.
   static func parsedSearchLevel(query: String, for model: OpenCodeModel) -> (level: String?, matched: Bool) {
     let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !trimmed.isEmpty, ModelLevelScale(variants: model.variants).isAdjustable,
+    guard !trimmed.isEmpty, ModelLevelScale(model).isAdjustable,
           let requested = ModelSearch.parseLevelQuery(trimmed).level
     else { return (nil, false) }
     return (ModelSearch.resolveVariant(requested, for: model), true)

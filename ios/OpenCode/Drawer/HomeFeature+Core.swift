@@ -51,6 +51,7 @@ extension HomeFeature {
          .sceneBecameActive,
          .reconnectingGraceElapsed,
          .offlineGraceElapsed,
+         .absenceLearned,
          .networkRerouted,
          .snapshotRefreshed,
          .defaultDirectoryLoaded,

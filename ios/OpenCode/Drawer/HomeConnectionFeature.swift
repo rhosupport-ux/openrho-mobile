@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 
@@ -30,11 +32,9 @@ struct HomeConnectionFeature {
     /// Between losing the server (or launching without it) and hearing from
     /// it again, timed by `CancelID.connectionGrace`.
     @ObservationStateIgnored var isRecovering = false
-    /// Attempts that failed since the reconnect began.
-    @ObservationStateIgnored var recoveryFailures = 0
-    /// `ServerFlowTunables.offlineGrace` has passed: the next failure, or the
-    /// second in all, reads as Offline.
-    @ObservationStateIgnored var offlineGraceElapsed = false
+    /// Why the server is out of reach, once known; nil also while it only
+    /// doesn't answer.
+    var absence: ServerAbsence?
     /// Left for the background and not yet active again.
     @ObservationStateIgnored var isInBackground = false
 
@@ -57,15 +57,14 @@ struct HomeConnectionFeature {
 
     /// No reconnect to settle: `settleRecovery` would change nothing.
     var isRecoverySettled: Bool {
-      !isRecovering && !showsRecovery && recoveryFailures == 0 && !offlineGraceElapsed
+      !isRecovering && !showsRecovery && absence == nil
     }
 
     /// Heard from the server: the reconnect, and its timer, are over.
     mutating func settleRecovery() {
       isRecovering = false
       showsRecovery = false
-      recoveryFailures = 0
-      offlineGraceElapsed = false
+      absence = nil
     }
   }
 
@@ -87,6 +86,8 @@ struct HomeConnectionFeature {
     /// `pathDown`: the phone has had no network path for
     /// `ServerFlowTunables.unsatisfiedOfflineGrace`.
     case offlineGraceElapsed(pathDown: Bool)
+    /// What the relay says of a signed-in computer: why it's away, or nil while it's connected.
+    case absenceLearned(ServerAbsence?)
     case serverEvent(OpenCodeServerEvent)
   }
 
@@ -99,6 +100,10 @@ struct HomeConnectionFeature {
   @Dependency(\.serverLink) var serverLink
   @Dependency(\.backgroundTime) var backgroundTime
   @Dependency(\.homeSnapshotDate) var snapshotDate
+  @Dependency(\.rhobearAccount) var rhobearAccount
+
+  /// How often a computer that is away is asked for again, on screen only.
+  nonisolated static let absenceInterval: Duration = .seconds(10)
 
   /// A stream silent this long has missed its heartbeats (every 15 s).
   nonisolated static let foregroundSilence: Duration = .seconds(20)
@@ -111,6 +116,8 @@ struct HomeConnectionFeature {
         let networkPath = networkPath
         return .merge(
           eventStream(state.server),
+          // A watch left from the server before this one.
+          .cancel(id: CancelID.absence),
           .run { send in
             for await _ in networkPath.reroutes() { await send(.networkRerouted) }
           }
@@ -124,7 +131,7 @@ struct HomeConnectionFeature {
         // Nothing reads as Offline while nobody is looking; coming back
         // starts the reconnect over.
         state.settleRecovery()
-        let grace = Effect<Action>.cancel(id: CancelID.connectionGrace)
+        let grace = Effect<Action>.merge(.cancel(id: CancelID.connectionGrace), .cancel(id: CancelID.absence))
         guard state.isEventStreamLive else { return .merge(grace, .cancel(id: CancelID.events)) }
         // Hold the live stream briefly so a quick return has already caught up.
         return .merge(
@@ -152,14 +159,14 @@ struct HomeConnectionFeature {
         state.credentialsRejected = false
         state.settleRecovery()
         PerfTimeline.streamConnected()
-        return .cancel(id: CancelID.connectionGrace)
+        return .merge(.cancel(id: CancelID.connectionGrace), .cancel(id: CancelID.absence))
 
       case let .eventStreamFailed(error):
         if state.isEventStreamLive { PerfTimeline.streamLost() }
         state.connectionErrorMessage = error.message
         state.credentialsRejected = error.statusCode == HomeFeature.State.credentialsRejectedStatus
         state.isEventStreamLive = false
-        return goOffline(&state)
+        return .merge(goOffline(&state, because: nil), .cancel(id: CancelID.absence))
 
       case .connectionLost:
         let wasConnected = state.isConnected
@@ -174,10 +181,10 @@ struct HomeConnectionFeature {
           // No reconnect loop in the background: becoming active starts one.
           return .merge(expiry, .cancel(id: CancelID.events), .cancel(id: CancelID.liveUpdatesAfterLeaving))
         }
-        return .merge(expiry, recoveryFailed(&state))
+        return .merge(expiry, recovering(&state))
 
       case .snapshotFailed:
-        guard state.isEventStreamLive else { return recoveryFailed(&state) }
+        guard state.isEventStreamLive else { return recovering(&state) }
         state.snapshotFailures += 1
         let delays = HomeFeature.snapshotRetryDelays
         let delay = delays[min(state.snapshotFailures, delays.count) - 1]
@@ -206,6 +213,8 @@ struct HomeConnectionFeature {
           )
         }
         startConnectionsOver(state.server, .reroute)
+        // The internet is back; whether the computer is, isn't known yet.
+        if state.absence?.reason == .noInternet { state.absence = nil }
         return eventStream(state.server)
 
       case .retryConnectionTapped:
@@ -215,12 +224,24 @@ struct HomeConnectionFeature {
       case .reconnectingGraceElapsed:
         guard state.isRecovering, state.connectionStatus == .reconnecting else { return .none }
         state.showsRecovery = true
-        return .none
+        return learnAbsence(state.server)
 
       case let .offlineGraceElapsed(pathDown):
         guard state.isRecovering, state.connectionStatus == .reconnecting else { return .none }
-        state.offlineGraceElapsed = true
-        return pathDown || state.recoveryFailures >= 2 ? goOffline(&state) : .none
+        return goOffline(&state, because: pathDown ? ServerAbsence(reason: .noInternet) : nil)
+
+      case let .absenceLearned(absence):
+        guard !state.isConnected, !state.isEventStreamLive, !state.credentialsRejected else { return .none }
+        let wasAway = state.absence != nil
+        if let absence {
+          // Known for sure: nothing is gained by saying Reconnecting any longer.
+          guard state.connectionStatus == .disconnected else { return goOffline(&state, because: absence) }
+          state.absence = absence
+          return .none
+        }
+        state.absence = nil
+        // It's back: the stream's own wait may still be minutes long.
+        return wasAway && state.isStreaming ? eventStream(state.server) : .none
 
       case .snapshotRetryRequested, .serverEvent:
         // Transport output consumed by Home's snapshot/session coordination.
@@ -237,7 +258,10 @@ struct HomeConnectionFeature {
     if !state.isConnected {
       state.connectionStatus = .reconnecting
       state.settleRecovery()
-      recovery = beginRecovery(&state, visible: visible)
+      recovery = .merge(
+        beginRecovery(&state, visible: visible),
+        visible ? learnAbsence(state.server) : .cancel(id: CancelID.absence)
+      )
     }
     guard state.isStreaming else { return .merge(.cancel(id: CancelID.liveUpdatesAfterLeaving), recovery) }
     startConnectionsOver(state.server, reason)
@@ -260,14 +284,13 @@ struct HomeConnectionFeature {
   }
 
   /// Starts the reconnect's timer unless one is running: quiet until
-  /// `grace`, Offline once `offlineGrace` has passed with two
-  /// failed attempts, or `unsatisfiedOfflineGrace` with no network path.
+  /// `grace`, Offline once `offlineGrace` has passed (however many attempts
+  /// that took: one that hangs must not keep it Reconnecting), or
+  /// `unsatisfiedOfflineGrace` with no network path.
   private func beginRecovery(_ state: inout State, visible: Bool) -> Effect<Action> {
     if visible { state.showsRecovery = true }
     guard !state.isRecovering else { return .none }
     state.isRecovering = true
-    state.recoveryFailures = 0
-    state.offlineGraceElapsed = false
     let networkPath = networkPath
     let quiet = Duration.seconds(ServerFlowTunables.grace.value)
     let pathDown = Duration.seconds(ServerFlowTunables.unsatisfiedOfflineGrace.value)
@@ -293,20 +316,38 @@ struct HomeConnectionFeature {
     .cancellable(id: CancelID.connectionGrace, cancelInFlight: true)
   }
 
-  /// One more attempt failed while reconnecting.
-  private func recoveryFailed(_ state: inout State) -> Effect<Action> {
+  /// An attempt failed.
+  private func recovering(_ state: inout State) -> Effect<Action> {
     guard state.connectionStatus != .disconnected, !state.isInBackground else { return .none }
     state.connectionStatus = .reconnecting
-    let recovery = beginRecovery(&state, visible: false)
-    state.recoveryFailures += 1
-    guard state.offlineGraceElapsed, state.recoveryFailures >= 2 else { return recovery }
-    return .merge(recovery, goOffline(&state))
+    return beginRecovery(&state, visible: false)
   }
 
-  private func goOffline(_ state: inout State) -> Effect<Action> {
+  private func goOffline(_ state: inout State, because absence: ServerAbsence?) -> Effect<Action> {
     state.connectionStatus = .disconnected
     state.settleRecovery()
+    state.absence = absence
     return .cancel(id: CancelID.connectionGrace)
+  }
+
+  /// Asks the relay what became of a signed-in computer, and again while it's
+  /// away, so the pill stays true and the app is back as soon as it is. A
+  /// server paired by its own address has nobody to ask.
+  private func learnAbsence(_ server: OpenCodeServer) -> Effect<Action> {
+    guard !server.relayPath.isEmpty else { return .none }
+    return .run { [rhobearAccount, networkPath, clock] send in
+      while !Task.isCancelled {
+        if networkPath.isOffline() {
+          await send(.absenceLearned(ServerAbsence(reason: .noInternet)))
+        } else {
+          // No answer says nothing about the computer: what's known stands.
+          let machine = try? await rhobearAccount.machine(server)
+          if let machine, !Task.isCancelled { await send(.absenceLearned(machine.absence)) }
+        }
+        try await clock.sleep(for: Self.absenceInterval)
+      }
+    }
+    .cancellable(id: CancelID.absence, cancelInFlight: true)
   }
 
   /// A route change, a return or Try Again starts connections over first
@@ -454,6 +495,7 @@ extension HomeFeature.Action.AllCasePaths {
         case .retryConnectionTapped: .retryConnectionTapped
         case .reconnectingGraceElapsed: .reconnectingGraceElapsed
         case let .offlineGraceElapsed(value): .offlineGraceElapsed(pathDown: value)
+        case let .absenceLearned(value): .absenceLearned(value)
         case let .serverEvent(value): .serverEvent(value)
         }
       },
@@ -472,6 +514,7 @@ extension HomeFeature.Action.AllCasePaths {
         case .retryConnectionTapped: .retryConnectionTapped
         case .reconnectingGraceElapsed: .reconnectingGraceElapsed
         case let .offlineGraceElapsed(value): .offlineGraceElapsed(pathDown: value)
+        case let .absenceLearned(value): .absenceLearned(value)
         case let .serverEvent(value): .serverEvent(value)
         default: nil
         }

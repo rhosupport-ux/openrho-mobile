@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -429,7 +431,8 @@ struct HomeView: View {
       credentialsRejected: store.credentialsRejected,
       errorMessage: store.connectionErrorMessage,
       server: store.server,
-      isSwitching: store.switchingTo != nil
+      isSwitching: store.switchingTo != nil,
+      absence: store.connection.absence
     )
   }
 

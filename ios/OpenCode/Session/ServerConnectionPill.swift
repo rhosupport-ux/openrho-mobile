@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 
 /// Server Flow: a glass pill right above the composer while the session's
@@ -9,7 +11,7 @@ struct ServerConnectionPill: View {
 
   private var tint: Color {
     switch notice.kind {
-    case .reconnecting: .secondary
+    case .reconnecting, .away: .secondary
     case .failed: .red
     case .signInFailed: .orange
     }
@@ -33,7 +35,8 @@ struct ServerConnectionPill: View {
         VStack(alignment: .leading, spacing: 1) {
           Text(notice.title)
             .font(.subheadline.weight(.medium))
-            .lineLimit(1)
+            // The sentence that says why must be read whole.
+            .lineLimit(2)
           if let detail = notice.detail {
             Text(detail)
               .font(.caption)
