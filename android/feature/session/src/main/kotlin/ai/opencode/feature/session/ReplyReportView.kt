@@ -110,6 +110,7 @@ private fun Form(state: ReplyReportFeature.State, onClose: () -> Unit, send: (Re
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
+        Text(ReplyReport.TARGET, style = OpenCodeTextStyles.footnote, color = colors.secondaryText)
         state.model?.let {
             Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(stringResource(R.string.session_sheet_model), style = OpenCodeTextStyles.footnote, color = colors.secondaryText)

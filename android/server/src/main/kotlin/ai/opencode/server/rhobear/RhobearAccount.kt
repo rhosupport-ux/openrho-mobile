@@ -121,7 +121,7 @@ class RhobearAccountClient(
     suspend fun report(report: ReplyReport): String {
         val body = buildJsonObject {
             put("category", report.reason.category)
-            put("target", "OpenRho for Android: an AI reply")
+            put("target", ReplyReport.TARGET)
             put("description", report.description)
             put("good_faith", true)
             put("accurate", true)

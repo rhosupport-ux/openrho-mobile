@@ -30,6 +30,8 @@ data class ReplyReport(val reason: Reason, val reply: String, val model: String?
         }
 
     companion object {
+        /** What the report is about, sent and shown as it is. */
+        const val TARGET = "OpenRho for Android: an AI reply"
         const val NOTE_LIMIT = 500
         private const val MODEL_LIMIT = 120
         /** The server takes 5,000 characters in all. */
