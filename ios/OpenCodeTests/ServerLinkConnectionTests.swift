@@ -10,6 +10,11 @@ import Testing
 /// leaving the app does to the event stream.
 @MainActor
 struct ServerLinkConnectionTests {
+  /// An install that has paired before: its first computer is `FirstComputerPairingTests`.
+  init() {
+    @Shared(.installHistory) var history
+    $history.withLock { $0 = .paired }
+  }
   private let server = OpenCodeServer(url: "https://home.example", username: "", password: "")
 
   /// Adam's phone away from home: "Adams Mini" was saved with its LAN

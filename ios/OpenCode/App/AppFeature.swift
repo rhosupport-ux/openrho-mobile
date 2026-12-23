@@ -543,13 +543,13 @@ struct AppFeature {
     guard oldServer != state.server else { return effect }
     // Dismissing the credential sheet can send unchanged field bindings.
     // Only an actual edit invalidates the in-flight connection attempt.
-    guard state.connectionAttempt != nil else { return effect }
+    guard let attempt = state.connectionAttempt else { return effect }
     // While connecting a manual entry, a text field flushing its final
     // value after Connect (the keyboard was still up) retries with the
     // completed entry instead of silently abandoning the attempt.
     if state.manualEntryDraft != nil {
       state.manualEntryDraft = state.server
-      return .merge(effect, connect(&state))
+      return .merge(effect, connect(&state, pairing: attempt.pairing))
     }
     return .merge(effect, cancelConnection(&state))
   }
@@ -783,7 +783,7 @@ struct AppFeature {
         // edit of the server in use reconnects it, which ends its Home first.
         let target = state.server
         let keepsHome = state.keepsHome(switchingTo: target)
-        return connect(&state, keepingHome: keepsHome)
+        return connect(&state, keepingHome: keepsHome, pairing: .first(target, among: state.knownServers))
 
       case .addServerTapped:
         beginNewServer(&state)
