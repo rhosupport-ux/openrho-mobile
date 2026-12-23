@@ -1,6 +1,7 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 // The change record lives in provenance/ios.json.
 import Observation
+import Sharing
 import SwiftUI
 import UIKit
 
@@ -163,7 +164,7 @@ extension TranscriptListViewController {
     guard visit.awaitsAnswer, case let .replyEnd(id, blocks)? = configuration.entries.last else { return }
     visit.awaitsAnswer = false
     @Shared(.readsAnswersAloud) var reads
-    guard reads, !timelineGate.isPaused, !store.callOwnsAudio else { return }
+    guard reads, !timelineGate.isPaused, !configuration.callOwnsAudio else { return }
     let text = ListenText.spoken(from: OpenCodeMarkdownBlock.markdown(from: blocks))
     // Next turn: this runs inside SwiftUI's update, and the rows observe Listen.
     Task { @MainActor [weak self] in self?.listenController.readFinished(entryID: id, text: text) }

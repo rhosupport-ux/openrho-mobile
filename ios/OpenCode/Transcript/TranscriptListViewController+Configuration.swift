@@ -19,6 +19,8 @@ extension TranscriptListViewController {
     var showsEmptyState: Bool = true
     var isRunning: Bool
     var hasPendingRequests: Bool
+    /// A voice call has the sound: nothing reads itself aloud.
+    var callOwnsAudio: Bool = false
     /// The Working line's orb, while the line shows.
     var working: WorkingActivity? = nil
     /// Settings › Sessions › Thinking is Always Open.
@@ -67,6 +69,7 @@ extension TranscriptListViewController {
             lhs.showsEmptyState == rhs.showsEmptyState,
             lhs.isRunning == rhs.isRunning,
             lhs.hasPendingRequests == rhs.hasPendingRequests,
+            lhs.callOwnsAudio == rhs.callOwnsAudio,
             lhs.working == rhs.working,
             lhs.opensThoughts == rhs.opensThoughts,
             lhs.actionableRunErrorID == rhs.actionableRunErrorID,

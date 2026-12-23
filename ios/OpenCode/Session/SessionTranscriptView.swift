@@ -447,6 +447,7 @@ struct SessionTranscriptView: View {
       showsEmptyState: store.showsEmptyState,
       isRunning: showsWorking,
       hasPendingRequests: store.hasPendingRequests,
+      callOwnsAudio: store.callOwnsAudio,
       working: working,
       opensThoughts: store.thinkingView == .open,
       actionableRunErrorID: actionableErrorID,
