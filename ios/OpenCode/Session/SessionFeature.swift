@@ -337,7 +337,6 @@ struct SessionFeature {
     var sessionLinks: [String: SessionLinkTarget] = [:]
     @Shared(.favoriteModelIDs) var favoriteModelIDs: Set<String>
     @Shared(.modelVisibilityByServer) var modelVisibilityByServer: [String: ModelVisibility]
-    @Shared(.experimental(.hideModels)) var hideModelsExperiment = false
     @Shared(.recentModelIDs) var recentModelIDs: [String] = []
     @Shared(.modelVariants) var modelVariants: [String: String] = [:]
     @Shared(.modelDisplayNamesByServer) var modelDisplayNamesByServer: [String: ModelDisplayNames] = [:]

@@ -1,8 +1,10 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Sharing
 import SwiftUI
 
-// Agent Selection (experimental `agentSelection`, OC-511): choose the primary
+// Agent Selection (OC-511): choose the primary
 // agent (Build, Plan, or a custom one) from the composer.
 
 extension SharedKey where Self == AppStorageKey<String>.Default {
@@ -45,7 +47,7 @@ nonisolated extension OpenCodeAutocompleteAgent {
   }
 }
 
-/// The agent chip beside the model chip, only while Agent Selection is on.
+/// The agent chip beside the model chip. It names the agent even when there is only one.
 struct ComposerAgentChip: View {
   let store: StoreOf<SessionFeature>
   var isFolded = false
