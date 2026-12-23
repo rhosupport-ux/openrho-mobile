@@ -910,7 +910,7 @@ fun WorkingIndicator(
                 ink = OpenCodeTheme.colors.text,
                 ball = OpenCodeTheme.colors.accent,
                 size = orbSize,
-                good = if (OpenCodeTheme.colors.isDark) Color(0xFF8DE4AB) else Color(0xFF13703B), // the house look's green,
+                good = if (OpenCodeTheme.colors.isDark) Color(0xFF8DE4AB) else Color(0xFF13703B), // the house look's green
                 bad = OpenCodeTheme.colors.danger,
                 still = rememberReduceMotion() || activity.phase == WorkingActivity.Phase.stopping || activity.isHeld,
             )

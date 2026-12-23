@@ -396,7 +396,7 @@ data class WorkingRun(
 
     companion object {
         /** How long the Done or Failed flash holds the line. */
-        const val finale: Double = 0.55
+        const val finale: Double = 1.0
 
         /** Then the line hands off to the reply's copy button in the same row. */
         const val handoff: Double = 0.34

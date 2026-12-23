@@ -332,17 +332,17 @@ class AgentRevealAndOrbModelTests {
         assertEquals(AgentActivity.longWork, subagent.activity(now + 15))
     }
 
-    /** A 0.55 s Done or Failed flash, then 0.34 s into the copy button. */
+    /** A 1 s Done or Failed flash (our orb draws its check mark after 0.55 s), then 0.34 s into the copy button. */
     @Test fun workingFinaleIsShortThenHandsOffToTheCopyButton() {
-        assertTrue(abs(WorkingRun.Finale(id = 1, kind = WorkingRun.Finale.Kind.done, turn = null).duration - 0.89) < 1e-9)
+        assertTrue(abs(WorkingRun.Finale(id = 1, kind = WorkingRun.Finale.Kind.done, turn = null).duration - 1.34) < 1e-9)
         assertEquals(WorkingRun.SETTLE, WorkingRun.Finale(id = 1, kind = WorkingRun.Finale.Kind.pending, turn = null).duration, 0.0)
-        assertTrue(abs(WorkingActivity.finaleRate - 1.2 / 0.55) < 1e-9)
+        assertTrue(abs(WorkingActivity.finaleRate - 1.2) < 1e-9)
 
         val start = 1000.0
         val done = WorkingActivity(phase = WorkingActivity.Phase.done, finaleStartedAt = start, handsOffToCopy = true)
-        assertEquals("The flash plays out whole", 0.0, done.handoff(start + 0.3), 0.0)
-        assertEquals(0.0, done.handoff(start + 0.55), 0.0)
-        assertTrue(abs(done.handoff(start + 0.55 + 0.17) - 0.5) < 1e-9)
+        assertEquals("The flash plays out whole", 0.0, done.handoff(start + 0.6), 0.0)
+        assertEquals(0.0, done.handoff(start + 1), 0.0)
+        assertTrue(abs(done.handoff(start + 1 + 0.17) - 0.5) < 1e-9)
         assertEquals(1.0, done.handoff(start + 2), 0.0)
         assertEquals(0.0, WorkingActivity(phase = WorkingActivity.Phase.running).handoff(start), 0.0)
     }
