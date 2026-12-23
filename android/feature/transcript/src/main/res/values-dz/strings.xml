@@ -49,6 +49,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">ལན་འདེབས་འདྲ་བཤུས།</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">ལན་འདི་སྙན་ཞུ་འབད།</string>
     <string name="transcript_reply_listen_description">ལན་ལ་ཉན།</string>
     <string name="transcript_reply_listen_loading">ལན་གྱི་སྒྲ་འདྲེན་བཞིན་པ།</string>
     <string name="transcript_reply_listen_pause">མཚམས་འཇོག</string>

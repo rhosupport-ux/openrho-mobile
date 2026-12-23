@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">ምላሹን ኮፒ አድርግ</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">ይህን መልስ ሪፖርት አድርግ</string>
     <string name="transcript_reply_listen_description">መልሱን ማዳመጥ</string>
     <string name="transcript_reply_listen_loading">የመልስ ኦዲዮ በመጫን ላይ</string>
     <string name="transcript_reply_listen_pause">ማቆም</string>

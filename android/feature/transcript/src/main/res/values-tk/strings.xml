@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Jogaby göçüriň</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Bu jogap barada habar ber</string>
     <string name="transcript_reply_listen_description">Jogaba diňle</string>
     <string name="transcript_reply_listen_loading">Jogap sesi ýüklenýär</string>
     <string name="transcript_reply_listen_pause">Duruz</string>

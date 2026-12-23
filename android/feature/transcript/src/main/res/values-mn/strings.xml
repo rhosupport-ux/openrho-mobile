@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Хариултыг хуулах</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Энэ хариултыг мэдээлэх</string>
     <string name="transcript_reply_listen_description">Хариултыг сонсох</string>
     <string name="transcript_reply_listen_loading">Хариултын аудио ачаалж байна</string>
     <string name="transcript_reply_listen_pause">Түр зогсоох</string>

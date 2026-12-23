@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Ҷавобро нусхабардорӣ кунед</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Гузориш дар бораи ин ҷавоб</string>
     <string name="transcript_reply_listen_description">Ҷавобро гӯш кунед</string>
     <string name="transcript_reply_listen_loading">Боркунии аудиои ҷавоб</string>
     <string name="transcript_reply_listen_pause">Таваққуф</string>

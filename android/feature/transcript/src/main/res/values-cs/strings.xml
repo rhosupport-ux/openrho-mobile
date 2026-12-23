@@ -52,6 +52,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Zkopírujte odpověď</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Nahlásit tuto odpověď</string>
     <string name="transcript_reply_listen_description">Poslechnout odpověď</string>
     <string name="transcript_reply_listen_loading">Načítání zvuku odpovědi</string>
     <string name="transcript_reply_listen_pause">Pozastavit</string>

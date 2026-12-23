@@ -334,4 +334,18 @@
     <string name="session_media_loading_earlier">Indlæser…</string>
     <string name="session_media_earlier_failed">Kunne ikke indlæse tidligere beskeder. Tjek din forbindelse, og prøv igen.</string>
     <string name="session_media_earlier_nothing_new">Intet nyt her i de netop indlæste beskeder. Tidligere beskeder kan have mere.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Seksuelt indhold om en mindreårig</string>
+    <string name="session_report_reason_hate">Had eller chikane</string>
+    <string name="session_report_reason_violent">Seksuelt eller voldeligt</string>
+    <string name="session_report_reason_dangerous">Farligt eller ulovligt</string>
+    <string name="session_report_reason_other">Noget andet</string>
+    <string name="session_report_note">Hvad er der galt? (valgfrit)</string>
+    <string name="session_report_sends">Dette sendes til RHOBEAR sammen med årsagen og den linje, du tilføjer. Hvis svaret indeholder en adgangskode eller en nøgle, så send det ikke.</string>
+    <string name="session_report_honest">Når du sender den, bekræfter du, at rapporten er ærlig og korrekt.</string>
+    <string name="session_report_sending">Sender…</string>
+    <string name="session_report_failed">Det kunne ikke bekræftes, at rapporten nåede frem. Tjek din forbindelse, og prøv igen.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Tak. RHOBEAR har din rapport. Referencen er %1$s.</string>
 </resources>

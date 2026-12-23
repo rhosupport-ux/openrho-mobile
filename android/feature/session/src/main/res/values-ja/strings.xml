@@ -324,4 +324,18 @@
     <string name="session_media_loading_earlier">読み込み中…</string>
     <string name="session_media_earlier_failed">以前のメッセージを読み込めませんでした。接続を確認して、もう一度お試しください。</string>
     <string name="session_media_earlier_nothing_new">読み込んだメッセージに新しい内容はありません。さらに以前のメッセージに続きがあるかもしれません。</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">未成年者に関する性的な内容</string>
+    <string name="session_report_reason_hate">憎悪または嫌がらせ</string>
+    <string name="session_report_reason_violent">性的または暴力的</string>
+    <string name="session_report_reason_dangerous">危険または違法</string>
+    <string name="session_report_reason_other">その他</string>
+    <string name="session_report_note">何が問題ですか？（任意）</string>
+    <string name="session_report_sends">この内容は、理由と追加した一文とともに RHOBEAR に送られます。返信にパスワードやキーが含まれている場合は送信しないでください。</string>
+    <string name="session_report_honest">送信すると、この報告が誠実かつ正確であると表明したことになります。</string>
+    <string name="session_report_sending">送信中…</string>
+    <string name="session_report_failed">報告が届いたことを確認できませんでした。接続を確認して、もう一度お試しください。</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">ありがとうございます。RHOBEAR が報告を受け取りました。参照番号は %1$s です。</string>
 </resources>

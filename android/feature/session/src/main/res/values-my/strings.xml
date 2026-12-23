@@ -324,4 +324,18 @@
     <string name="session_media_loading_earlier">တင်နေသည်…</string>
     <string name="session_media_earlier_failed">အစောပိုင်း မက်ဆေ့ဂျ်များကို မဖွင့်နိုင်ပါ။ သင့်ချိတ်ဆက်မှုကို စစ်ပြီး ပြန်ကြိုးစားပါ။</string>
     <string name="session_media_earlier_nothing_new">ယခုလေးတင် ဖွင့်ထားသော မက်ဆေ့ဂျ်များတွင် အသစ်ဘာမှ မရှိပါ။ ပိုစောသော မက်ဆေ့ဂျ်များတွင် ရှိနိုင်ပါသည်။</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">အရွယ်မရောက်သူအကြောင်း လိင်ပိုင်းဆိုင်ရာ အကြောင်းအရာ</string>
+    <string name="session_report_reason_hate">အမုန်းစကား သို့မဟုတ် နှောင့်ယှက်မှု</string>
+    <string name="session_report_reason_violent">လိင်ပိုင်းဆိုင်ရာ သို့မဟုတ် အကြမ်းဖက်မှု</string>
+    <string name="session_report_reason_dangerous">အန္တရာယ်ရှိသော သို့မဟုတ် တရားမဝင်သော</string>
+    <string name="session_report_reason_other">အခြားအရာ</string>
+    <string name="session_report_note">ဘာမှားနေသလဲ။ (မဖြည့်လည်းရ)</string>
+    <string name="session_report_sends">ဤအရာကို အကြောင်းရင်း၊ သင်ထည့်သော စာကြောင်းတို့နှင့်အတူ RHOBEAR သို့ ပို့ပါမည်။ အဖြေတွင် စကားဝှက် သို့မဟုတ် ကီး ပါနေလျှင် မပို့ပါနှင့်။</string>
+    <string name="session_report_honest">ပို့ခြင်းဖြင့် ဤတိုင်ကြားချက်သည် ရိုးသားပြီး မှန်ကန်ကြောင်း သင်ဖော်ပြသည်။</string>
+    <string name="session_report_sending">ပို့နေသည်…</string>
+    <string name="session_report_failed">တိုင်ကြားချက် ရောက်ရှိကြောင်း အတည်မပြုနိုင်ပါ။ ချိတ်ဆက်မှုကို စစ်ပြီး ထပ်စမ်းပါ။</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">ကျေးဇူးတင်ပါသည်။ RHOBEAR က သင့်တိုင်ကြားချက်ကို လက်ခံရရှိပါပြီ။ ရည်ညွှန်းနံပါတ်မှာ %1$s ဖြစ်သည်။</string>
 </resources>

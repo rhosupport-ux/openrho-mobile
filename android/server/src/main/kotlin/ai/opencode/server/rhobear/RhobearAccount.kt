@@ -117,6 +117,18 @@ class RhobearAccountClient(
         return answer.string("erased") == "true"
     }
 
+    /** `POST /v1/safety/reports`, the public report channel: its reference. No account goes with it. */
+    suspend fun report(report: ReplyReport): String {
+        val body = buildJsonObject {
+            put("category", report.reason.category)
+            put("target", ReplyReport.TARGET)
+            put("description", report.description)
+            put("good_faith", true)
+            put("accurate", true)
+        }
+        return call(post("v1/safety/reports", body)).string("reference") ?: throw malformed()
+    }
+
     /** The paired-server form of [machine]: the relay's address for it, authorized by the session. */
     fun server(machine: RhobearMachine, account: RhobearAccount): OpenCodeServer = OpenCodeServer(
         url = url("v1/machines", machine.id, "c").toString(),

@@ -587,7 +587,8 @@ struct SessionFeature {
     case binding(BindingAction<State>)
     case task
     case firstContentFrameRendered
-    case previewStateReplaced(State)
+    /// Indirect: a whole state inside would make every action, and every reducer frame that holds one, as large.
+    indirect case previewStateReplaced(State)
     /// The Working line drew a run's Starting Up or finale for as long as it lasts.
     case workingRunElapsed(Int)
     case visibilityChanged(Bool)

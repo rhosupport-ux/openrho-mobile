@@ -324,4 +324,18 @@
     <string name="session_media_loading_earlier">Đang tải…</string>
     <string name="session_media_earlier_failed">Không thể tải các tin nhắn trước đó. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="session_media_earlier_nothing_new">Không có gì mới trong các tin nhắn vừa tải. Các tin nhắn trước đó có thể còn nhiều nội dung hơn.</string>
+
+    <!-- Report This Reply -->
+    <string name="session_report_reason_minor">Nội dung tình dục về trẻ vị thành niên</string>
+    <string name="session_report_reason_hate">Thù ghét hoặc quấy rối</string>
+    <string name="session_report_reason_violent">Tình dục hoặc bạo lực</string>
+    <string name="session_report_reason_dangerous">Nguy hiểm hoặc bất hợp pháp</string>
+    <string name="session_report_reason_other">Điều khác</string>
+    <string name="session_report_note">Có gì không ổn? (không bắt buộc)</string>
+    <string name="session_report_sends">Nội dung này được gửi tới RHOBEAR, kèm lý do và dòng bạn thêm. Nếu câu trả lời có mật khẩu hoặc khóa, đừng gửi.</string>
+    <string name="session_report_honest">Khi gửi, bạn xác nhận báo cáo này trung thực và chính xác.</string>
+    <string name="session_report_sending">Đang gửi…</string>
+    <string name="session_report_failed">Không thể xác nhận báo cáo đã đến nơi. Hãy kiểm tra kết nối và thử lại.</string>
+    <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
+    <string name="session_report_sent_message">Cảm ơn bạn. RHOBEAR đã nhận được báo cáo. Mã tham chiếu là %1$s.</string>
 </resources>

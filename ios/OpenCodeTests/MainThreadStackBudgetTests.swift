@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import CoreGraphics
 import Darwin
@@ -24,6 +26,15 @@ struct MainThreadStackBudgetTests {
   /// observation must leave generous headroom.
   static let debugStoreSendBudget = 512 * 1024
   static let debugTranscriptMeasureBudget = 512 * 1024
+  static let actionSizeBudget = 1024
+
+  /// Every reducer frame on the way down holds the action.
+  @Test func actionsStaySmallEnoughForTheReducersToHold() {
+    print("[StackBudget] action sizes: session=\(MemoryLayout<SessionFeature.Action>.size) home=\(MemoryLayout<HomeFeature.Action>.size) app=\(MemoryLayout<AppFeature.Action>.size)")
+    #expect(MemoryLayout<SessionFeature.Action>.size <= Self.actionSizeBudget)
+    #expect(MemoryLayout<HomeFeature.Action>.size <= Self.actionSizeBudget)
+    #expect(MemoryLayout<AppFeature.Action>.size <= Self.actionSizeBudget)
+  }
 
   @Test func windowAppStoreSendCaretChangedAndReturnedToAppFitDeviceStackBudget() throws {
     let awayStart = Date(timeIntervalSince1970: 50_000)
@@ -102,6 +113,9 @@ struct MainThreadStackBudgetTests {
       $0.openCodeClient.agents = { _, _ in [] }
       $0.openCodeClient.findFiles = { _, _, _, _ in [] }
       $0.openCodeClient.commands = { _, _ in [] }
+      $0.openCodeClient.createSession = { _, _, _ in openSession }
+      $0.openCodeClient.sendPrompt = { _, _, _, _, _, _, _ in }
+      $0.openCodeClient.waitForIdle = OpenCodeClient.neverIdle
     }
 
     let homeStore: StoreOf<HomeFeature> = try #require(store.scope(\.home, action: \.home))
@@ -160,8 +174,19 @@ struct MainThreadStackBudgetTests {
       returnedBytes < Self.debugStoreSendBudget,
       "sceneWillEnterForeground (returnedToApp) used \(returnedBytes / 1024) KB of stack (budget \(Self.debugStoreSendBudget / 1024) KB)"
     )
+
+    // Send in the new session: 1.0 crashed here on iPhones, before anything was drawn or sent.
+    _ = sessionStore.send(.binding(.set(\.draft, "Hey")))
+    let sendBytes = StackHighWater.measure {
+      withAnimation { _ = sessionStore.send(.sendTapped) }
+    }
+    #expect(sessionStore.isAwaitingReply)
+    #expect(
+      sendBytes < Self.debugStoreSendBudget,
+      "sendTapped used \(sendBytes / 1024) KB of stack (budget \(Self.debugStoreSendBudget / 1024) KB)"
+    )
     print(
-      "[StackBudget] caretClosed=\(caretClosedBytes)B caretOpen=\(caretOpenBytes)B returnedToApp=\(returnedBytes)B budget=\(Self.debugStoreSendBudget)B"
+      "[StackBudget] send=\(sendBytes)B caretClosed=\(caretClosedBytes)B caretOpen=\(caretOpenBytes)B returnedToApp=\(returnedBytes)B budget=\(Self.debugStoreSendBudget)B"
     )
   }
 

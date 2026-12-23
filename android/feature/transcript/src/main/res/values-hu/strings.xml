@@ -50,6 +50,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Válasz másolása</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Válasz jelentése</string>
     <string name="transcript_reply_listen_description">Válasz meghallgatása</string>
     <string name="transcript_reply_listen_loading">Válaszhang betöltése</string>
     <string name="transcript_reply_listen_pause">Szünet</string>

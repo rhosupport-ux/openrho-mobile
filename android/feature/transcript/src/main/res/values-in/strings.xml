@@ -49,6 +49,8 @@
 
     <!-- Reply actions -->
     <string name="transcript_reply_copy_description">Salin balasan</string>
+    <!-- The button under a reply and the title of the sheet it opens. -->
+    <string name="transcript_reply_report">Laporkan Balasan Ini</string>
     <string name="transcript_reply_listen_description">Dengarkan balasan</string>
     <string name="transcript_reply_listen_loading">Memuat audio balasan</string>
     <string name="transcript_reply_listen_pause">Jeda</string>
