@@ -764,7 +764,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
      */
     private fun serverEdited(old: State, new: State): Reduced<State, Action> {
         if (old.server == new.server || new.connectionAttempt == null) return Reduced(new)
-        if (new.manualEntryDraft != null) return connect(new.copy(manualEntryDraft = new.server))
+        if (new.manualEntryDraft != null) return connect(new.copy(manualEntryDraft = new.server), pairing = new.connectionAttempt.pairing)
         return cancelConnection(new)
     }
 
@@ -793,7 +793,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val target = next.server
         val keepsHome = next.keepsHome(switchingTo = target)
         if (keepsHome) next = next.showingSwitch(target)
-        return connect(next, keepingHome = keepsHome)
+        return connect(next, keepingHome = keepsHome, pairing = PairingArrival.ofFirst(target, state.knownServers))
     }
 
     private fun home(state: State, action: HomeFeature.Action): Reduced<State, Action> = when (action) {

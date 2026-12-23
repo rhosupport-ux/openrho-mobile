@@ -239,8 +239,9 @@ private fun words(scene: Scene): Pair<Int, Int?> = when (scene) {
 
 @Composable
 internal fun StartJobs(state: StartFeature.State, catalog: StartCatalog, send: (Action) -> Unit) {
+    val said = state.said()
     Pairs(catalog.jobs) { job, modifier ->
-        StartCard({ send(Action.JobPicked(job.id)) }, modifier, chosen = state.job == job.id) {
+        StartCard({ send(Action.JobPicked(job.id)) }, modifier, chosen = said.job == job.id) {
             StartPicture(job.icon, null, Modifier.size(48.dp).align(Alignment.CenterHorizontally))
             Text(job.name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = OpenCodeTheme.colors.text, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
@@ -404,10 +405,11 @@ internal fun StartHands(state: StartFeature.State, catalog: StartCatalog, send: 
         Triple("mail", "Gmail", R.string.settings_start_hand_mail), Triple("day", "Calendar", R.string.settings_start_hand_day),
         Triple("files", "Drive", R.string.settings_start_hand_files), Triple("code", "GitHub", R.string.settings_start_hand_code),
     )
+    val hands = state.said().hands
     for ((heading, list) in listOf(R.string.settings_start_hands_ours to ours, R.string.settings_start_hands_common to common)) {
         StartHeading(stringResource(heading))
         Pairs(list) { (icon, name, does), modifier ->
-            val picked = name in state.hands
+            val picked = name in hands
             StartCard({ send(Action.HandTapped(name)) }, modifier, chosen = picked, padding = 10.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (list === ours) StartPicture(catalog.icons[icon], null, Modifier.size(32.dp)) else StartGlyph(glyphs.getValue(icon))
@@ -423,7 +425,7 @@ internal fun StartHands(state: StartFeature.State, catalog: StartCatalog, send: 
             }
         }
     }
-    StartNote(if (state.hands.isEmpty()) stringResource(R.string.settings_start_hands_note) else stringResource(R.string.settings_start_hands_picked, state.hands.size))
+    StartNote(if (hands.isEmpty()) stringResource(R.string.settings_start_hands_note) else stringResource(R.string.settings_start_hands_picked, hands.size))
 }
 
 @Composable

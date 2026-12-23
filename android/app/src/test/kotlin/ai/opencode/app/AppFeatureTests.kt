@@ -3,6 +3,10 @@ package ai.opencode.app
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.sharing.InstallHistory
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.installHistory
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeConnectionFeature
@@ -12,8 +16,8 @@ import ai.opencode.feature.drawer.indicator
 import ai.opencode.feature.drawer.persistingSnapshot
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.media.BrowserLinkPolicy
-import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.media.LinkPreviewPolicy
+import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.system.NotificationDestination
@@ -32,7 +36,11 @@ import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
-import ai.opencode.core.sharing.shared
+import java.time.Instant
+import java.util.Base64
+import java.util.UUID
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
@@ -49,16 +57,16 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.time.Instant
-import java.util.Base64
-import java.util.UUID
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 class AppFeatureTests {
     @get:Rule val isolation = TestIsolationRule()
 
     private val shared = AppTestShared()
+
+    /** An install that has paired before: its first computer is `FirstComputerPairingTests`. */
+    init {
+        shared.run { shared(SharedKeys.installHistory).set(InstallHistory.paired) }
+    }
     private lateinit var effects: CoroutineScope
 
     private val Instant0: Instant = Instant.EPOCH

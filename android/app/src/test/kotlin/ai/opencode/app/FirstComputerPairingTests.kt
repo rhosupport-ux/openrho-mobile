@@ -182,6 +182,20 @@ class FirstComputerPairingTests {
     }
 
     @Test
+    fun aFirstComputerByItsAddressLandsAsAPairedOneDoes() = runTest {
+        val snapshot = snapshot
+        val gates = Gates()
+        val store = pairingStore(shared.appState().copy(serverURL = paired.url, password = paired.password), snapshot, gates)
+        store.exhaustive = false
+        store.send(AppFeature.Action.ConnectButtonTapped)
+        gates.health.trySend(Unit)
+        gates.list.trySend(Unit)
+        store.receive(AppFeature.Action.Home(HomeFeature.Action.FirstComputerPaired))
+        assertEquals(SessionFeature.State.firstSessionStarters(), store.state.home?.sessionDetail?.starterPrompts)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
     fun pairingAgainAfterRemovingEveryComputerOpensTheDrawer() = runTest {
         history = InstallHistory.paired
         val snapshot = snapshot
