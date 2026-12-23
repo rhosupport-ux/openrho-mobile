@@ -154,4 +154,5 @@
     <string name="app_server_form_hint_new">Paste the pairing link from Settings → Pairing in OpenRho desktop, or use the address and password your OpenRho server runs with.</string>
     <string name="app_server_form_hint_edit_paired">Changes are saved once this server connects. This server was paired, so its password is a session token; scan a new pairing code instead of changing it.</string>
     <string name="app_server_form_hint_edit">Changes are saved once this server connects.</string>
+    <string name="app_account_unreachable">Sign-in can’t be reached right now. Check your internet, or connect your computer instead.</string>
 </resources>

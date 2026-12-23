@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">ស្កេនកូដ</string>
     <string name="settings_resonance_add_manually">បន្ថែមម៉ាស៊ីនមេដោយដៃ</string>
     <string name="settings_resonance_send_link">មិនទាន់មាន OpenRho នៅទីនោះទេ? ផ្ញើតំណ</string>
-    <string name="settings_resonance_scan_hint">តម្រង់កាមេរ៉ាទៅកូដនៅលើម៉ាស៊ីនមេរបស់អ្នក</string>
     <string name="settings_resonance_paste_link">បិទភ្ជាប់តំណ</string>
     <string name="settings_resonance_no_camera_title">មិនមានកាមេរ៉ា</string>
     <string name="settings_resonance_camera_off_title">ការចូលប្រើកាមេរ៉ាត្រូវបានបិទ</string>
     <string name="settings_resonance_camera_off_message">អនុញ្ញាតការចូលប្រើកាមេរ៉ាក្នុងការកំណត់ ដើម្បីស្កេនកូដផ្គូផ្គង ឬបិទភ្ជាប់តំណជំនួសវិញ។</string>
     <string name="settings_resonance_no_camera_message">ចម្លងតំណផ្គូផ្គងពី ការកំណត់ → ផ្គូផ្គង ក្នុង OpenRho ដេស្កតុប លើម៉ាស៊ីនមេរបស់អ្នក រួចបិទភ្ជាប់វានៅទីនេះ។</string>
-    <string name="settings_resonance_pairing">កំពុងផ្គូផ្គង…</string>
-    <string name="settings_resonance_connected">បានភ្ជាប់ទៅ\n%1$s</string>
     <string name="settings_resonance_failure_title">មិនអាចផ្គូផ្គងបាន</string>
     <string name="settings_resonance_copy_error_report">ចម្លងរបាយការណ៍កំហុស</string>
     <string name="settings_resonance_add_server">បន្ថែមម៉ាស៊ីនមេ</string>

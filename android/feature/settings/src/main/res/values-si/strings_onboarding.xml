@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">කේතය පරිලෝකනය කරන්න</string>
     <string name="settings_resonance_add_manually">සේවාදායකය අතින් එක් කරන්න</string>
     <string name="settings_resonance_send_link">එහි තවම OpenRho නැද්ද? සබැඳිය යවන්න</string>
-    <string name="settings_resonance_scan_hint">ඔබේ සේවාදායකයේ ඇති කේතය වෙත යොමු කරන්න</string>
     <string name="settings_resonance_paste_link">සබැඳිය අලවන්න</string>
     <string name="settings_resonance_no_camera_title">කැමරාවක් නොමැත</string>
     <string name="settings_resonance_camera_off_title">කැමරා ප්‍රවේශය අක්‍රියයි</string>
     <string name="settings_resonance_camera_off_message">යුගල කිරීමේ කේතයක් පරිලෝකනය කිරීමට සැකසීම් තුළ කැමරා ප්‍රවේශයට ඉඩ දෙන්න, නැතහොත් ඒ වෙනුවට සබැඳිය අලවන්න.</string>
     <string name="settings_resonance_no_camera_message">ඔබේ සේවාදායකයේ ඇති OpenRho ඩෙස්ක්ටොප් හි සැකසීම් → යුගල කරමින් වෙතින් යුගල කිරීමේ සබැඳිය පිටපත් කර, ඉන්පසු එය මෙහි අලවන්න.</string>
-    <string name="settings_resonance_pairing">යුගල කරමින්…</string>
-    <string name="settings_resonance_connected">%1$s\nවෙත සම්බන්ධ වුණා</string>
     <string name="settings_resonance_failure_title">යුගල කිරීමට නොහැකි විය</string>
     <string name="settings_resonance_copy_error_report">දෝෂ වාර්තාව පිටපත් කරන්න</string>
     <string name="settings_resonance_add_server">සේවාදායකය එක් කරන්න</string>

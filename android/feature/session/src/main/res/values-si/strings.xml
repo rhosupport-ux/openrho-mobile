@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">සේවාදායකය සංස්කරණය කරන්න…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">මෙහෙම අහන්න</string>
     <string name="session_starter_prompt_pick_label">එය පණිවිඩයට ඇතුළත් කරන්න</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">නැවත නම් කිරීමට නොහැකි විය</string>
@@ -334,9 +333,6 @@
     <string name="session_context_accessibility_value">ටෝකන %2$s න් %1$d%% භාවිත කර ඇත</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">මේ ව්යාපෘතියෙන් මොකක්ද කරන්නේ?</string>
-    <string name="session_starter_code_tour">කේතය ගැන කෙටි හැඳින්වීමක් දෙන්න</string>
-    <string name="session_starter_recent_changes">මෑතකදී මෙහි වෙනස් වුණේ මොනවාද?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ප්‍රතිදානය නැවුම් කිරීමට නොහැකි විය</string>

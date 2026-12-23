@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Rediger server…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Prøv å spørre</string>
     <string name="session_starter_prompt_pick_label">Sett teksten inn i meldingen</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Kunne ikke endre navn</string>
@@ -334,9 +333,6 @@
     <string name="session_context_accessibility_value">%1$d%% brukt av %2$s tokener</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Hva gjør dette prosjektet?</string>
-    <string name="session_starter_code_tour">Gi meg en rask gjennomgang av koden</string>
-    <string name="session_starter_recent_changes">Hva har endret seg her i det siste?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunne ikke oppdatere utdata</string>

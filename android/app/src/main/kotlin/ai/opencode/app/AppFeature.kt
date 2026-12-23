@@ -33,6 +33,7 @@ import ai.opencode.feature.drawer.persistingSnapshot
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.settings.onboarding.ResonanceFeature
+import ai.opencode.feature.settings.start.StartFeature
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.SystemAction
@@ -96,6 +97,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val pasteError: String? = null,
         /** The first run's Resonance onboarding. */
         val resonance: ResonanceFeature.State = ResonanceFeature.State(),
+        /** The first start around that pairing, and the three tabs. */
+        val start: StartFeature.State = StartFeature.State(),
         /** How the onboarding's last redeemed pairing arrives, so Try Again still lands it as the first (or a new) computer. */
         val resonanceRetryArrival: PairingArrival? = null,
         /** The phone's client tools' socket (Share Screen with Agents and the other call tools). */
@@ -537,6 +540,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object LocalNetworkSettingsTapped : Action
         data class Home(val action: HomeFeature.Action) : Action
         data class Resonance(val action: ResonanceFeature.Action) : Action
+        data class Start(val action: StartFeature.Action) : Action
         /** Signing in to RHOBEAR and "Your servers" (AppFeatureAccount.kt). */
         data class Account(val action: AccountAction) : Action
         data class ClientTools(val action: ClientToolsFeature.Action) : Action
@@ -574,12 +578,21 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             embed = Action::Resonance,
             child = ResonanceFeature(),
         ),
+        scope(
+            state = { it.start },
+            setState = { s, start -> s.copy(start = start) },
+            action = { (it as? Action.Start)?.action },
+            embed = Action::Start,
+            child = StartFeature(),
+        ),
+        startRequests,
         resonanceRequests,
     )
         .onChange({ it.resonanceFlow }) { old, _, state -> mirrorResonance(old, state) }
         .onChange({ it.resonance.landing == ResonanceFeature.Landing.Connected }) { _, connected, state ->
             announceResonanceLanding(connected, state)
         }
+        .onChange({ it.startNews }) { _, news, state -> tellAboutYou(news, state) }
 
     /**
      * Leaving Home cancels a call or a recording without Home seeing it end, so their ongoing
@@ -737,7 +750,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is Action.HomeResponse -> homeResponse(state, action)
         is Action.ServerSwitchTimedOut -> serverSwitchTimedOut(action.attemptID, state)
         is Action.Home -> home(state, action.action)
-        is Action.Resonance, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
+        is Action.Resonance, is Action.Start, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
     }
 
     /**

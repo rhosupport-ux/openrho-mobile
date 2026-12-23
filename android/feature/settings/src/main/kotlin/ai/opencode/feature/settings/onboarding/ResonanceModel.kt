@@ -26,6 +26,8 @@ data class ResonanceScreen(
     /** The sheet's connection in flight (“Connecting”), shown on its Connect button. */
     val manualProgress: String? = null,
     val deepLink: DeepLink? = null,
+    /** What was ticked under "Give it hands", said on the Connected page. */
+    val picked: List<String> = emptyList(),
     val mode: ResonanceFeature.Mode = ResonanceFeature.Mode.desktop,
     /** The camera, once the scanner asked; null before. */
     val camera: CameraAccess? = null,

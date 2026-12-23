@@ -45,15 +45,15 @@ object StarterPromptTunables {
 }
 
 /**
- * The first computer's ready session: questions any project can answer from its files alone, so the
- * first send shows the agent reading and replying.
+ * The first computer's ready session: one safe first job that shows the agent reading and answering,
+ * then what was ticked under "Give it hands".
  */
-val SessionFeature.State.Companion.firstSessionStarters: List<String>
-    get() = listOf(
-        localized(R.string.session_starter_project_purpose),
-        localized(R.string.session_starter_code_tour),
-        localized(R.string.session_starter_recent_changes),
-    )
+fun SessionFeature.State.Companion.firstSessionStarters(hands: List<String> = emptyList()): List<String> =
+    listOf(localized(R.string.session_starter_downloads)) + hands.take(3).map { localized(R.string.session_starter_set_up, it) }
+
+/** With [text] typed in, not sent. */
+fun SessionFeature.State.asking(text: String): SessionFeature.State =
+    setTyped(text).copy(composerFocusRequest = composerFocusRequest + 1)
 
 /**
  * Once there's something to send, the starter prompts retire for good: erasing it doesn't bring
@@ -91,7 +91,7 @@ fun StarterPromptList(prompts: List<String>, onPick: (String) -> Unit, modifier:
                 Box(Modifier.width(iconWidth), contentAlignment = Alignment.Center) {
                     OpenCodeIcon(SFSymbol.TextBubble, contentDescription = null, size = 22.dp, tint = OpenCodeTheme.colors.secondaryText)
                 }
-                Text(prompt, modifier = Modifier.starterTextReveal(index + 1), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(prompt, modifier = Modifier.starterTextReveal(index + 1), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text, maxLines = 3, overflow = TextOverflow.Ellipsis)
             }
         }
     }

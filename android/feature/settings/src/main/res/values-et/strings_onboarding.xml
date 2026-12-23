@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Skaneeri kood</string>
     <string name="settings_resonance_add_manually">Lisa server käsitsi</string>
     <string name="settings_resonance_send_link">Seal pole veel OpenRhod? Saada link</string>
-    <string name="settings_resonance_scan_hint">Suuna kaamera serveri ekraanil olevale koodile</string>
     <string name="settings_resonance_paste_link">Kleebi link</string>
     <string name="settings_resonance_no_camera_title">Kaamera pole saadaval</string>
     <string name="settings_resonance_camera_off_title">Kaamera ligipääs on väljas</string>
     <string name="settings_resonance_camera_off_message">Luba seadetes kaamera ligipääs, et skaneerida sidumiskoodi, või kleebi selle asemel link.</string>
     <string name="settings_resonance_no_camera_message">Kopeeri sidumislink oma serveri OpenRho töölauarakenduse jaotisest Seaded → Sidumine ja kleebi see siia.</string>
-    <string name="settings_resonance_pairing">Sidumine…</string>
-    <string name="settings_resonance_connected">Ühendatud serveriga\n%1$s</string>
     <string name="settings_resonance_failure_title">Sidumine ebaõnnestus</string>
     <string name="settings_resonance_copy_error_report">Kopeeri veaaruanne</string>
     <string name="settings_resonance_add_server">Lisa server</string>

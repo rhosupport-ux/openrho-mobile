@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Nuskaityti kodą</string>
     <string name="settings_resonance_add_manually">Pridėti serverį rankiniu būdu</string>
     <string name="settings_resonance_send_link">Ten dar nėra „OpenRho“? Siųsti nuorodą</string>
-    <string name="settings_resonance_scan_hint">Nukreipkite į kodą jūsų serveryje</string>
     <string name="settings_resonance_paste_link">Įklijuoti nuorodą</string>
     <string name="settings_resonance_no_camera_title">Kamera nepasiekiama</string>
     <string name="settings_resonance_camera_off_title">Prieiga prie kameros išjungta</string>
     <string name="settings_resonance_camera_off_message">Leiskite prieigą prie kameros nustatymuose, kad galėtumėte nuskaityti susiejimo kodą, arba įklijuokite nuorodą.</string>
     <string name="settings_resonance_no_camera_message">Nukopijuokite susiejimo nuorodą iš OpenRho darbalaukio jūsų serveryje, skilties Nustatymai → Susiejama, tada įklijuokite ją čia.</string>
-    <string name="settings_resonance_pairing">Siejama…</string>
-    <string name="settings_resonance_connected">Prisijungta prie\n%1$s</string>
     <string name="settings_resonance_failure_title">Nepavyko susieti</string>
     <string name="settings_resonance_copy_error_report">Kopijuoti klaidos ataskaitą</string>
     <string name="settings_resonance_add_server">Pridėti serverį</string>

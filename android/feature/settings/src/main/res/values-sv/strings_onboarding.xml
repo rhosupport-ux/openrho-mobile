@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Skanna kod</string>
     <string name="settings_resonance_add_manually">Lägg till server manuellt</string>
     <string name="settings_resonance_send_link">Inget OpenRho där än? Skicka länken</string>
-    <string name="settings_resonance_scan_hint">Rikta mot koden på din server</string>
     <string name="settings_resonance_paste_link">Klistra in länk</string>
     <string name="settings_resonance_no_camera_title">Ingen kamera tillgänglig</string>
     <string name="settings_resonance_camera_off_title">Kameraåtkomst är avstängd</string>
     <string name="settings_resonance_camera_off_message">Tillåt kameraåtkomst i Inställningar för att skanna en parkopplingskod, eller klistra in länken i stället.</string>
     <string name="settings_resonance_no_camera_message">Kopiera parningslänken från Inställningar → Parar ihop i OpenRho-datorappen på din server och klistra in den här.</string>
-    <string name="settings_resonance_pairing">Parar ihop…</string>
-    <string name="settings_resonance_connected">Ansluten till\n%1$s</string>
     <string name="settings_resonance_failure_title">Kunde inte para ihop</string>
     <string name="settings_resonance_copy_error_report">Kopiera felrapport</string>
     <string name="settings_resonance_add_server">Lägg till server</string>

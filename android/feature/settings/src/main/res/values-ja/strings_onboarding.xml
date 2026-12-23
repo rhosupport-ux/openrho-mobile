@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">コードをスキャン</string>
     <string name="settings_resonance_add_manually">サーバーを手動で追加</string>
     <string name="settings_resonance_send_link">まだOpenRhoがありませんか？リンクを送信</string>
-    <string name="settings_resonance_scan_hint">サーバーに表示されたコードにカメラを向けてください</string>
     <string name="settings_resonance_paste_link">リンクを貼り付け</string>
     <string name="settings_resonance_no_camera_title">カメラが利用できません</string>
     <string name="settings_resonance_camera_off_title">カメラへのアクセスがオフです</string>
     <string name="settings_resonance_camera_off_message">ペアリングコードをスキャンするには設定でカメラへのアクセスを許可するか、代わりにリンクを貼り付けてください。</string>
     <string name="settings_resonance_no_camera_message">サーバーのOpenRhoデスクトップで「設定 → ペアリング」からペアリングリンクをコピーし、ここに貼り付けてください。</string>
-    <string name="settings_resonance_pairing">ペアリング中…</string>
-    <string name="settings_resonance_connected">接続しました\n%1$s</string>
     <string name="settings_resonance_failure_title">ペアリングできませんでした</string>
     <string name="settings_resonance_copy_error_report">エラーレポートをコピー</string>
     <string name="settings_resonance_add_server">サーバーを追加</string>

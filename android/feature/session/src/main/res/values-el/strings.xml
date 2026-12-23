@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Επεξεργασία διακομιστή…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Δοκιμάστε να ρωτήσετε</string>
     <string name="session_starter_prompt_pick_label">Εισαγωγή στο μήνυμα</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Αδυναμία μετονομασίας</string>
@@ -334,9 +333,6 @@
     <string name="session_context_accessibility_value">Χρήση %1$d%% από %2$s διακριτικά</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Τι κάνει αυτό το έργο;</string>
-    <string name="session_starter_code_tour">Δώσε μου μια σύντομη περιήγηση στον κώδικα</string>
-    <string name="session_starter_recent_changes">Τι άλλαξε εδώ πρόσφατα;</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Αδυναμία ανανέωσης εξόδου</string>

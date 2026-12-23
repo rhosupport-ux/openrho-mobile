@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">코드 스캔</string>
     <string name="settings_resonance_add_manually">서버 직접 추가</string>
     <string name="settings_resonance_send_link">아직 OpenRho가 없나요? 링크 보내기</string>
-    <string name="settings_resonance_scan_hint">서버에 표시된 코드를 카메라로 비춰 주세요</string>
     <string name="settings_resonance_paste_link">링크 붙여넣기</string>
     <string name="settings_resonance_no_camera_title">사용 가능한 카메라 없음</string>
     <string name="settings_resonance_camera_off_title">카메라 권한이 꺼져 있어요</string>
     <string name="settings_resonance_camera_off_message">설정에서 카메라 권한을 허용해 페어링 코드를 스캔하거나 대신 링크를 붙여넣으세요.</string>
     <string name="settings_resonance_no_camera_message">서버의 OpenRho 데스크톱에서 설정 → 페어링으로 이동해 페어링 링크를 복사한 후, 여기에 붙여넣으세요.</string>
-    <string name="settings_resonance_pairing">페어링 중…</string>
-    <string name="settings_resonance_connected">%1$s에\n연결됐어요</string>
     <string name="settings_resonance_failure_title">페어링할 수 없어요</string>
     <string name="settings_resonance_copy_error_report">오류 보고서 복사</string>
     <string name="settings_resonance_add_server">서버 추가</string>

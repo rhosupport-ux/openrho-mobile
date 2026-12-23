@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Serveri redaktə et…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Belə soruşun</string>
     <string name="session_starter_prompt_pick_label">Mesaja əlavə et</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Adını dəyişmək mümkün olmadı</string>
@@ -334,9 +333,6 @@
     <string name="session_context_accessibility_value">%2$s tokenin %1$d%%-i istifadə olunub</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Bu layihə nə edir?</string>
-    <string name="session_starter_code_tour">Kodu mənə qısaca tanıt</string>
-    <string name="session_starter_recent_changes">Burada son vaxtlar nə dəyişib?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Çıxışı yeniləmək mümkün olmadı</string>

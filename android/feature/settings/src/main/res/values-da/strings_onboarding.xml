@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Scan kode</string>
     <string name="settings_resonance_add_manually">Tilføj server manuelt</string>
     <string name="settings_resonance_send_link">Ikke noget OpenRho der endnu? Send linket</string>
-    <string name="settings_resonance_scan_hint">Ret kameraet mod koden på din server</string>
     <string name="settings_resonance_paste_link">Indsæt link</string>
     <string name="settings_resonance_no_camera_title">Intet kamera tilgængeligt</string>
     <string name="settings_resonance_camera_off_title">Kameraadgang er slået fra</string>
     <string name="settings_resonance_camera_off_message">Tillad kameraadgang i Indstillinger for at scanne en parringskode, eller indsæt linket i stedet.</string>
     <string name="settings_resonance_no_camera_message">Kopier parringslinket fra Indstillinger → Parrer i OpenRho desktop på din server, og indsæt det derefter her.</string>
-    <string name="settings_resonance_pairing">Parrer…</string>
-    <string name="settings_resonance_connected">Forbundet til\n%1$s</string>
     <string name="settings_resonance_failure_title">Kunne ikke parre</string>
     <string name="settings_resonance_copy_error_report">Kopier fejlrapport</string>
     <string name="settings_resonance_add_server">Tilføj server</string>

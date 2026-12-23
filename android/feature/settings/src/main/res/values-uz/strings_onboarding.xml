@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Kodni skanerlash</string>
     <string name="settings_resonance_add_manually">Serverni qo‘lda qo‘shish</string>
     <string name="settings_resonance_send_link">U yerda hali OpenRho yo‘qmi? Havolani yuboring</string>
-    <string name="settings_resonance_scan_hint">Serveringizdagi kodga qarating</string>
     <string name="settings_resonance_paste_link">Havolani joylashtirish</string>
     <string name="settings_resonance_no_camera_title">Kamera mavjud emas</string>
     <string name="settings_resonance_camera_off_title">Kameraga ruxsat o‘chirilgan</string>
     <string name="settings_resonance_camera_off_message">Juftlash kodini skanerlash uchun Sozlamalarda kameraga ruxsat bering yoki uning o‘rniga havolani joylashtiring.</string>
     <string name="settings_resonance_no_camera_message">Serveringizdagi OpenRho desktop ilovasida Sozlamalar → Juftlash bo\'limidan ulash havolasini nusxalang, keyin shu yerga joylashtiring.</string>
-    <string name="settings_resonance_pairing">Juftlanmoqda…</string>
-    <string name="settings_resonance_connected">Ulandi:\n%1$s</string>
     <string name="settings_resonance_failure_title">Juftlab bo‘lmadi</string>
     <string name="settings_resonance_copy_error_report">Xato hisobotini nusxalash</string>
     <string name="settings_resonance_add_server">Server qo\'shish</string>

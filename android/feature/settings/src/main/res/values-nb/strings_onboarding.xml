@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Skann kode</string>
     <string name="settings_resonance_add_manually">Legg til server manuelt</string>
     <string name="settings_resonance_send_link">Ikke noe OpenRho der ennå? Send lenken</string>
-    <string name="settings_resonance_scan_hint">Pek mot koden på serveren din</string>
     <string name="settings_resonance_paste_link">Lim inn lenke</string>
     <string name="settings_resonance_no_camera_title">Kamera ikke tilgjengelig</string>
     <string name="settings_resonance_camera_off_title">Kameratilgang er av</string>
     <string name="settings_resonance_camera_off_message">Tillat kameratilgang i Innstillinger for å skanne en sammenkoblingskode, eller lim inn lenken i stedet.</string>
     <string name="settings_resonance_no_camera_message">Kopier paringslenken fra Innstillinger → Kobler sammen i OpenRho-skrivebordsappen på serveren din, og lim den inn her.</string>
-    <string name="settings_resonance_pairing">Kobler sammen…</string>
-    <string name="settings_resonance_connected">Koblet til\n%1$s</string>
     <string name="settings_resonance_failure_title">Kunne ikke koble sammen</string>
     <string name="settings_resonance_copy_error_report">Kopier feilrapport</string>
     <string name="settings_resonance_add_server">Legg til server</string>

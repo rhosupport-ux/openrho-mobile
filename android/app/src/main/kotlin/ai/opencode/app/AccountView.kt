@@ -12,7 +12,6 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.server.rhobear.RhobearMachine
-import ai.opencode.feature.settings.onboarding.ResonanceExtraAction
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -68,22 +67,45 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
-/**
- * The pairing page's way into RHOBEAR, once the cloud offers one: "Sign in with RHOBEAR" (or "Your
- * servers" when signed in) under Scan Code, so a first launch can skip pairing.
- */
+
+/** The first start's sign-in page: the ways in, or why there are none right now. */
 @Composable
-internal fun onboardingAccountAction(store: StoreOf<AppFeature.State, AppFeature.Action>, onOpen: () -> Unit): ResonanceExtraAction? {
-    val signedIn by store.observe { it.rhobearAccount.value != null }
-    val methods by store.observe { it.account.methods }
-    LaunchedEffect(signedIn) { if (!signedIn) store.send(AppFeature.Action.Account(AccountAction.OptionsRequested)) }
-    if (!signedIn && methods.isNullOrEmpty()) return null
-    return ResonanceExtraAction(
-        stringResource(if (signedIn) R.string.app_account_your_servers else R.string.app_account_sign_in_rhobear),
-        onOpen,
-    )
+internal fun StartSignIn(store: StoreOf<AppFeature.State, AppFeature.Action>) {
+    val flow by store.observe { it.account }
+    LaunchedEffect(Unit) { store.send(AppFeature.Action.Account(AccountAction.OptionsRequested)) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        when {
+            flow.methods == null -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            flow.methods.isNullOrEmpty() -> {
+                Text(stringResource(R.string.app_account_unreachable), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText, textAlign = TextAlign.Center)
+                TextButton(onClick = { store.send(AppFeature.Action.Account(AccountAction.OptionsRequested)) }) { Text(stringResource(CoreR.string.common_try_again)) }
+            }
+            else -> SignInOptions(store, flow, showsHint = false)
+        }
+        flow.notice?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText, textAlign = TextAlign.Center) }
+        flow.error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive, textAlign = TextAlign.Center) }
+    }
+}
+
+/** Signed in: the account's computers, looked for again while the page shows. */
+@Composable
+internal fun StartComputers(store: StoreOf<AppFeature.State, AppFeature.Action>) {
+    val machines by store.observe { it.account.machines }
+    val error by store.observe { it.account.error }
+    LaunchedEffect(Unit) {
+        while (true) {
+            store.send(AppFeature.Action.Account(AccountAction.MachinesRequested))
+            delay(5_000)
+        }
+    }
+    for (machine in machines.orEmpty()) androidx.compose.runtime.key(machine.id) {
+        MachineRow(machine) { store.send(AppFeature.Action.Account(AccountAction.MachineTapped(machine))) }
+    }
+    error?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.destructive, textAlign = TextAlign.Center) }
 }
 
 /** [YourServersSection] in a sheet over the onboarding. */
@@ -235,9 +257,9 @@ private fun DeleteAccountDialog(onDismiss: () -> Unit, onDelete: () -> Unit) {
 private const val DELETE_DETAILS = "rhobear.ai/delete-account"
 
 @Composable
-private fun SignInOptions(store: StoreOf<AppFeature.State, AppFeature.Action>, flow: AccountFlow) {
+private fun SignInOptions(store: StoreOf<AppFeature.State, AppFeature.Action>, flow: AccountFlow, showsHint: Boolean = true) {
     fun signIn(method: String, email: String? = null) = store.send(AppFeature.Action.Account(AccountAction.SignInTapped(method, email)))
-    Text(
+    if (showsHint) Text(
         stringResource(R.string.app_account_sign_in_hint),
         style = OpenCodeTextStyles.body,
         color = OpenCodeTheme.colors.secondaryText,

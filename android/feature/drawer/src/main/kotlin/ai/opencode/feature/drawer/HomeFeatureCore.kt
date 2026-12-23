@@ -227,6 +227,7 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     is Action.PlaygroundReplaceState,
     Action.PairedComputerOpened,
     Action.FirstComputerPaired,
+    is Action.NewSessionAsked,
     Action.DrawerOpenRequestHandled,
     Action.DrawerCallTapped,
     -> reduceDrawer(state.adoptingSearchResultFor(action), action)

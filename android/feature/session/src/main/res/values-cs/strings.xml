@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Upravit server…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Zkuste se zeptat</string>
     <string name="session_starter_prompt_pick_label">Vložit do zprávy</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nepodařilo se přejmenovat</string>
@@ -354,9 +353,6 @@
     <string name="session_context_accessibility_value">Využito %1$d%% z %2$s tokenů</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">K čemu tento projekt slouží?</string>
-    <string name="session_starter_code_tour">Stručně mě proveď kódem</string>
-    <string name="session_starter_recent_changes">Co se tu v poslední době změnilo?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nepodařilo se obnovit výstup</string>

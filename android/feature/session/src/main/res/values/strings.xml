@@ -65,7 +65,7 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Edit Server…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Try Asking</string>
+    <string name="session_starter_prompts_title">What shall we do first?</string>
     <string name="session_starter_prompt_pick_label">Type it into the message</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Couldn’t rename</string>
@@ -334,9 +334,8 @@
     <string name="session_context_accessibility_value">%1$d%% used of %2$s tokens</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">What does this project do?</string>
-    <string name="session_starter_code_tour">Give me a quick tour of the code</string>
-    <string name="session_starter_recent_changes">What changed here recently?</string>
+    <string name="session_starter_downloads">Look through my Downloads and tell me what can go. Change nothing yet.</string>
+    <string name="session_starter_set_up">Help me set up %1$s in OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Couldn’t refresh output</string>

@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">სერვერის რედაქტირება…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">სცადეთ, ჰკითხოთ</string>
     <string name="session_starter_prompt_pick_label">შეტყობინებაში ჩასმა</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">გადარქმევა ვერ მოხერხდა</string>
@@ -334,9 +333,6 @@
     <string name="session_context_accessibility_value">%2$s ტოკენიდან გამოყენებულია %1$d%%</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">რას აკეთებს ეს პროექტი?</string>
-    <string name="session_starter_code_tour">მოკლედ გამაცანი კოდი</string>
-    <string name="session_starter_recent_changes">რა შეიცვალა აქ ბოლო დროს?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">შედეგის განახლება ვერ მოხერხდა</string>

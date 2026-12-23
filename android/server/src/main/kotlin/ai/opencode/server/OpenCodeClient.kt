@@ -35,6 +35,7 @@ import ai.opencode.server.live.requestIntegrationOAuthStatus
 import ai.opencode.server.live.requestIntegrations
 import ai.opencode.server.live.requestAskThinking
 import ai.opencode.server.live.requestInterrupt
+import ai.opencode.server.live.requestTellAboutYou
 import ai.opencode.server.live.takesThinkingAsks
 import ai.opencode.server.live.requestIsSessionActive
 import ai.opencode.server.live.requestListDirectory
@@ -191,6 +192,8 @@ data class OpenCodeClient(
     val askThinking: suspend (server: OpenCodeServer, sessionID: String, ask: OpenCodeThinkingAsk) -> Boolean,
     /** Whether [askThinking] may be sent: a server that doesn't know it would just stop the run. */
     val takesThinkingAsks: (server: OpenCodeServer) -> Boolean,
+    /** Tells the computer who its AI talks to (About you). Without `replaces`, answers it already has stay. */
+    val tellAboutYou: suspend (server: OpenCodeServer, answers: ai.opencode.server.model.StartAnswers, replaces: Boolean) -> Unit,
     /** `id`, when given, names the session: creating it again returns the same one. */
     val createSession: suspend (server: OpenCodeServer, directory: String, id: String?) -> OpenCodeSession,
     val deleteSession: suspend (server: OpenCodeServer, sessionID: String) -> Unit,
@@ -367,6 +370,7 @@ data class OpenCodeClient(
             interrupt = ::requestInterrupt,
             askThinking = ::requestAskThinking,
             takesThinkingAsks = ::takesThinkingAsks,
+            tellAboutYou = ::requestTellAboutYou,
             createSession = ::requestCreateSession,
             deleteSession = ::requestDeleteSession,
             sessionFamily = ::requestSessionFamily,
@@ -467,6 +471,7 @@ data class OpenCodeClient(
                     interrupt = { _, _ -> unimplemented("interrupt") },
                     askThinking = { _, _, _ -> unimplemented("askThinking") },
                     takesThinkingAsks = { unimplemented("takesThinkingAsks") },
+                    tellAboutYou = { _, _, _ -> unimplemented("tellAboutYou") },
                     createSession = { _, _, _ -> unimplemented("createSession") },
                     deleteSession = { _, _ -> unimplemented("deleteSession") },
                     sessionFamily = { _, _ -> unimplemented("sessionFamily") },

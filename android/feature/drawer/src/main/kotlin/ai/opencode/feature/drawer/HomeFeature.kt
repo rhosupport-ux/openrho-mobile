@@ -687,6 +687,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The drawer visually reached the other edge: its haptic. */
         data class SessionDrawerArrived(val isOpen: Boolean) : Action
         data object NewSessionTapped : Action
+        /** Look Around: a new chat with [text] in the message box, for the person to send. */
+        data class NewSessionAsked(val text: String) : Action
         /** A computer paired for the first time: open the drawer on its sessions. */
         data object PairedComputerOpened : Action
         /** The install's first computer paired: a ready session in its latest project, with starter prompts. */

@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">ສະແກນລະຫັດ</string>
     <string name="settings_resonance_add_manually">ເພີ່ມເຊີບເວີດ້ວຍຕົນເອງ</string>
     <string name="settings_resonance_send_link">ຍັງບໍ່ມີ OpenRho ຢູ່ບ່ອນນັ້ນບໍ? ສົ່ງລິ້ງ</string>
-    <string name="settings_resonance_scan_hint">ສ່ອງກ້ອງໄປທີ່ລະຫັດໃນເຊີບເວີຂອງເຈົ້າ</string>
     <string name="settings_resonance_paste_link">ວາງລິ້ງ</string>
     <string name="settings_resonance_no_camera_title">ບໍ່ມີກ້ອງໃຫ້ໃຊ້</string>
     <string name="settings_resonance_camera_off_title">ການເຂົ້າເຖິງກ້ອງປິດຢູ່</string>
     <string name="settings_resonance_camera_off_message">ອະນຸຍາດໃຫ້ເຂົ້າເຖິງກ້ອງໃນການຕັ້ງຄ່າເພື່ອສະແກນລະຫັດຈັບຄູ່ ຫຼື ວາງລິ້ງແທນ.</string>
     <string name="settings_resonance_no_camera_message">ສຳເນົາລິ້ງຈັບຄູ່ຈາກ ການຕັ້ງຄ່າ → ຈັບຄູ່ ໃນ OpenRho ເດັສທັອບ ເທິງເຊີບເວີຂອງເຈົ້າ ແລ້ວວາງລິ້ງຢູ່ນີ້</string>
-    <string name="settings_resonance_pairing">ກຳລັງຈັບຄູ່…</string>
-    <string name="settings_resonance_connected">ເຊື່ອມຕໍ່ກັບ\n%1$s</string>
     <string name="settings_resonance_failure_title">ຈັບຄູ່ບໍ່ໄດ້</string>
     <string name="settings_resonance_copy_error_report">ສຳເນົາລາຍງານຄວາມຜິດພາດ</string>
     <string name="settings_resonance_add_server">ເພີ່ມເຊີບເວີ</string>

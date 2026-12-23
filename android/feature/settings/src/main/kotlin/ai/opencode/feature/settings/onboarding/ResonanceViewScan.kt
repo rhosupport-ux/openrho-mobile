@@ -5,6 +5,8 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.servers.QRCameraPreview
 import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.fadeIn
@@ -70,15 +72,13 @@ internal fun ResonanceScanPage(
 
     if (hasCameraLayout) {
         val hint = screen.scanProblem ?: stringResource(R.string.settings_resonance_scan_hint)
-        val hintColor = if (screen.scanProblem != null) palette.problem else palette.fg2
+        val hintColor = if (screen.scanProblem != null) palette.problem else palette.fg
         val hintText: @Composable () -> Unit = {
-            Text(
-                hint,
-                style = ResonanceText.body,
-                color = hintColor,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 32.dp),
-            )
+            Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(hint, style = ResonanceText.title, color = hintColor, textAlign = TextAlign.Center)
+                Text(stringResource(R.string.settings_resonance_scan_where), style = ResonanceText.body, color = palette.fg2, textAlign = TextAlign.Center)
+                Text(stringResource(R.string.settings_resonance_scan_older), style = ResonanceText.host, color = palette.fg2, textAlign = TextAlign.Center)
+            }
         }
         val paste: @Composable () -> Unit = {
             ResonancePillButton(pasteLink, palette, onClick = onPasteLink, symbol = SFSymbol.DocOnClipboard)

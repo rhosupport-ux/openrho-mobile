@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">ဆာဗာကို တည်းဖြတ်ပါ…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">မေးကြည့်ပါ</string>
     <string name="session_starter_prompt_pick_label">မက်ဆေ့ဂျ်ထဲ ထည့်ပါ</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">အမည် မပြောင်းနိုင်ပါ</string>
@@ -324,9 +323,6 @@
     <string name="session_context_accessibility_value">တိုကင် %2$s ၏ %1$d%% ကို သုံးထားသည်</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">ဒီပရောဂျက်က ဘာလုပ်တာလဲ?</string>
-    <string name="session_starter_code_tour">ကုဒ်အကြောင်း အကျဉ်းချုပ် ရှင်းပြပါ</string>
-    <string name="session_starter_recent_changes">ဒီမှာ မကြာသေးခင်က ဘာတွေ ပြောင်းထားလဲ?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">ရလဒ်ကို ပြန်မဖွင့်နိုင်ပါ</string>

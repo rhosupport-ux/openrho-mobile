@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Kodu skan et</string>
     <string name="settings_resonance_add_manually">Serveri əl ilə əlavə et</string>
     <string name="settings_resonance_send_link">Orada hələ OpenRho yoxdur? Linki göndərin</string>
-    <string name="settings_resonance_scan_hint">Kameranı serverinizdəki koda tutun</string>
     <string name="settings_resonance_paste_link">Linki yapışdır</string>
     <string name="settings_resonance_no_camera_title">Kamera mövcud deyil</string>
     <string name="settings_resonance_camera_off_title">Kamera icazəsi bağlıdır</string>
     <string name="settings_resonance_camera_off_message">Cütləşdirmə kodunu skan etmək üçün Tənzimləmələrdə kamera icazəsi verin və ya əvəzində linki yapışdırın.</string>
     <string name="settings_resonance_no_camera_message">Serverinizdəki OpenRho masaüstü tətbiqində Tənzimləmələr → Cütləşdirmə bölməsindən cütləşdirmə linkini kopyalayıb buraya yapışdırın.</string>
-    <string name="settings_resonance_pairing">Cütləşdirilir…</string>
-    <string name="settings_resonance_connected">Qoşuldu:\n%1$s</string>
     <string name="settings_resonance_failure_title">Cütləşdirmək mümkün olmadı</string>
     <string name="settings_resonance_copy_error_report">Xəta hesabatını kopyala</string>
     <string name="settings_resonance_add_server">Server əlavə et</string>

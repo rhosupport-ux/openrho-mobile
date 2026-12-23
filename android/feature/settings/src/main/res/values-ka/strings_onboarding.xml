@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">კოდის სკანირება</string>
     <string name="settings_resonance_add_manually">სერვერის ხელით დამატება</string>
     <string name="settings_resonance_send_link">იქ OpenRho ჯერ არ არის? გაგზავნეთ ბმული</string>
-    <string name="settings_resonance_scan_hint">მიმართეთ კამერა თქვენს სერვერზე არსებულ კოდს</string>
     <string name="settings_resonance_paste_link">ბმულის ჩასმა</string>
     <string name="settings_resonance_no_camera_title">კამერა მიუწვდომელია</string>
     <string name="settings_resonance_camera_off_title">კამერაზე წვდომა გამორთულია</string>
     <string name="settings_resonance_camera_off_message">დაწყვილების კოდის სკანირებისთვის დაუშვით კამერაზე წვდომა პარამეტრებში, ან ჩასვით ბმული.</string>
     <string name="settings_resonance_no_camera_message">დააკოპირეთ დაწყვილების ბმული თქვენს სერვერზე გაშვებული OpenRho დესკტოპის პარამეტრები → დაწყვილება განყოფილებიდან და ჩასვით აქ.</string>
-    <string name="settings_resonance_pairing">დაწყვილება…</string>
-    <string name="settings_resonance_connected">დაკავშირებულია\n%1$s-თან</string>
     <string name="settings_resonance_failure_title">დაწყვილება ვერ მოხერხდა</string>
     <string name="settings_resonance_copy_error_report">შეცდომის ანგარიშის კოპირება</string>
     <string name="settings_resonance_add_server">სერვერის დამატება</string>

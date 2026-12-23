@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Skenēt kodu</string>
     <string name="settings_resonance_add_manually">Pievienot serveri manuāli</string>
     <string name="settings_resonance_send_link">Tur vēl nav OpenRho? Nosūtiet saiti</string>
-    <string name="settings_resonance_scan_hint">Norādi uz kodu tavā serverī</string>
     <string name="settings_resonance_paste_link">Ielīmēt saiti</string>
     <string name="settings_resonance_no_camera_title">Kamera nav pieejama</string>
     <string name="settings_resonance_camera_off_title">Piekļuve kamerai ir izslēgta</string>
     <string name="settings_resonance_camera_off_message">Atļauj piekļuvi kamerai iestatījumos, lai skenētu pāra savienošanas kodu, vai tā vietā ielīmē saiti.</string>
     <string name="settings_resonance_no_camera_message">Nokopē saiti savienošanai pārī no Iestatījumi → Savieno pārī OpenRho datora lietotnē tavā serverī, pēc tam ielīmē to šeit.</string>
-    <string name="settings_resonance_pairing">Savieno pārī…</string>
-    <string name="settings_resonance_connected">Savienots ar\n%1$s</string>
     <string name="settings_resonance_failure_title">Neizdevās savienot pārī</string>
     <string name="settings_resonance_copy_error_report">Kopēt kļūdas pārskatu</string>
     <string name="settings_resonance_add_server">Pievienot serveri</string>

@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">ကုဒ် စကင်ဖတ်ပါ</string>
     <string name="settings_resonance_add_manually">ဆာဗာကို ကိုယ်တိုင်ထည့်ပါ</string>
     <string name="settings_resonance_send_link">ထိုနေရာတွင် OpenRho မရှိသေးဘူးလား။ လင့်ခ်ကို ပို့ပါ</string>
-    <string name="settings_resonance_scan_hint">သင့်ဆာဗာပေါ်ရှိ ကုဒ်ဆီ ညွှန်ပါ</string>
     <string name="settings_resonance_paste_link">လင့်ခ် ကူးထည့်ပါ</string>
     <string name="settings_resonance_no_camera_title">ကင်မရာ မရရှိနိုင်ပါ</string>
     <string name="settings_resonance_camera_off_title">ကင်မရာ ခွင့်ပြုချက် ပိတ်ထားသည်</string>
     <string name="settings_resonance_camera_off_message">တွဲချိတ်ကုဒ်ကို စကင်ဖတ်ရန် ဆက်တင်များတွင် ကင်မရာ ခွင့်ပြုချက်ပေးပါ၊ သို့မဟုတ် လင့်ခ်ကို ကူးထည့်ပါ။</string>
     <string name="settings_resonance_no_camera_message">သင့်ဆာဗာပေါ်ရှိ OpenRho ဒက်စ်တော့၏ ဆက်တင်များ → တွဲချိတ်ခြင်းမှ Pairing လင့်ခ်ကို ကူးယူပြီး ဤနေရာတွင် ကူးထည့်ပါ။</string>
-    <string name="settings_resonance_pairing">တွဲချိတ်နေသည်…</string>
-    <string name="settings_resonance_connected">%1$s သို့\nချိတ်ဆက်ပြီးပါပြီ</string>
     <string name="settings_resonance_failure_title">မတွဲချိတ်နိုင်ပါ</string>
     <string name="settings_resonance_copy_error_report">အမှားအစီရင်ခံစာကို ကူးယူပါ</string>
     <string name="settings_resonance_add_server">ဆာဗာထည့်ပါ။</string>

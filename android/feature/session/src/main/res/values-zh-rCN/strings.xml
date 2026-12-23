@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">编辑服务器…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">试着问问</string>
     <string name="session_starter_prompt_pick_label">填入消息</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">无法重命名</string>
@@ -324,9 +323,6 @@
     <string name="session_context_accessibility_value">已用 %1$d%%，共 %2$s 个词元</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">这个项目是做什么的？</string>
-    <string name="session_starter_code_tour">带我快速了解一下代码</string>
-    <string name="session_starter_recent_changes">最近有哪些改动？</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">无法刷新输出</string>

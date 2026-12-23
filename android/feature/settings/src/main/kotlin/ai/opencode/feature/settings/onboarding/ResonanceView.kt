@@ -97,13 +97,13 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/** One more way in on the pairing page, under Scan Code: the host app's own (RHOBEAR sign-in). */
-data class ResonanceExtraAction(val label: String, val onClick: () -> Unit)
+/** The opening page's two ways on: the scenes, or straight to how to start. */
+data class ResonanceOpening(val onShow: () -> Unit, val onSkip: () -> Unit)
 
 /**
  * The Resonance onboarding's root: the field under every page, the page [screen] says shows, the
  * scanner's camera, the Add Server sheet and the deep link dialog. [onPasteLink] pairs from the
- * clipboard (the scanner's Paste Link). [extraAction], when there is one, sits under Scan Code.
+ * clipboard (the scanner's Paste Link). [opening] is what the first page's buttons do.
  */
 @Composable
 fun ResonanceView(
@@ -120,7 +120,7 @@ fun ResonanceView(
     onCopyErrorReport: () -> Unit,
     onPasteLink: () -> Unit,
     modifier: Modifier = Modifier,
-    extraAction: ResonanceExtraAction? = null,
+    opening: ResonanceOpening = ResonanceOpening({}, {}),
 ) {
     val reduceMotion = rememberReduceMotion()
     val highContrast = rememberHighContrast()
@@ -228,7 +228,7 @@ fun ResonanceView(
             val shownPalette = if (shown.isOverCamera) cameraPalette else basePalette
             ResonanceColumnWidth {
                 when (shown.page) {
-                    ResonanceScreen.Page.Onboarding -> ResonanceOnboardingPage(shown, shownPalette, layout, send, onCopy, onOverflow, onTextTop, extraAction)
+                    ResonanceScreen.Page.Onboarding -> ResonanceOpeningPage(shownPalette, layout, opening, onOverflow, onTextTop)
                     ResonanceScreen.Page.Scan -> ResonanceScanPage(shown, shownPalette, layout, send, onPasteLink, onOverflow)
                     is ResonanceScreen.Page.Pairing -> ResonancePairingPage(shown, shownPalette, layout, send, onOverflow)
                     ResonanceScreen.Page.Connected -> ResonanceConnectedPage(shown, shownPalette, layout, onOverflow)
@@ -316,30 +316,21 @@ private fun ResonanceStatusAnnouncement(screen: ResonanceScreen) {
     )
 }
 
-/** Pair with your server: what OpenRho is, Desktop or CLI steps, then the ways in, typing an address last (a small phone scrolls to it). */
+/** What OpenRho is, over the field: nobody lands in pairing. */
 @Composable
-private fun ResonanceOnboardingPage(
-    screen: ResonanceScreen,
+private fun ResonanceOpeningPage(
     palette: ResonancePalette,
     layout: ResonancePageLayout,
-    send: (ResonanceFeature.Action) -> Unit,
-    onCopy: (String) -> Unit,
+    opening: ResonanceOpening,
     onOverflow: () -> Unit,
     onTextTop: (Float) -> Unit,
-    extraAction: ResonanceExtraAction?,
 ) {
-    val actions: @Composable () -> Unit = {
-        ResonanceActions {
-            ResonancePrimaryButton(
-                stringResource(R.string.settings_resonance_scan_code),
-                palette,
-                onClick = { send(ResonanceFeature.Action.ScanTapped) },
-                symbol = SFSymbol.QrcodeViewfinder,
-            )
-            extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
-            ResonanceQuietButton(stringResource(R.string.settings_resonance_send_link), palette, onClick = { send(ResonanceFeature.Action.SendLinkTapped) })
-            ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
-        }
+    val buttons: @Composable () -> Unit = {
+        ResonancePrimaryButton(stringResource(R.string.settings_start_show), palette, onClick = opening.onShow)
+        ResonanceQuietButton(stringResource(R.string.settings_start_skip), palette, onClick = opening.onSkip)
+    }
+    val words: @Composable () -> Unit = {
+        ResonanceMessage(stringResource(R.string.settings_start_title), palette, subtitle = stringResource(R.string.settings_start_intro))
     }
     if (!layout.flowing) {
         ResonancePinnedPage(
@@ -349,68 +340,12 @@ private fun ResonanceOnboardingPage(
             onOverflow = onOverflow,
             onBodyTop = onTextTop,
             bodyGap = 23.dp,
-            actions = actions,
-        ) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                ResonanceOnboardingWords(screen.mode, palette, layout, send, onCopy)
-            }
-        }
+            actions = { ResonanceActions { buttons() } },
+        ) { words() }
     } else {
-        ResonanceFlowPage(
-            geometry = layout.geometry,
-            bottomPadding = layout.bottomPadding,
-            reservesMark = true,
-            actions = {
-                ResonancePrimaryButton(
-                    stringResource(R.string.settings_resonance_scan_code),
-                    palette,
-                    onClick = { send(ResonanceFeature.Action.ScanTapped) },
-                    symbol = SFSymbol.QrcodeViewfinder,
-                )
-                extraAction?.let { ResonanceQuietButton(it.label, palette, onClick = it.onClick) }
-                ResonanceQuietButton(stringResource(R.string.settings_resonance_send_link), palette, onClick = { send(ResonanceFeature.Action.SendLinkTapped) })
-                ResonanceQuietButton(stringResource(R.string.settings_resonance_add_manually), palette, onClick = { send(ResonanceFeature.Action.AddManuallyTapped) })
-            },
-        ) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                ResonanceOnboardingWords(screen.mode, palette, layout, send, onCopy)
-            }
-        }
+        ResonanceFlowPage(geometry = layout.geometry, bottomPadding = layout.bottomPadding, reservesMark = true, actions = { buttons() }) { words() }
     }
 }
-
-@Composable
-private fun ResonanceOnboardingWords(
-    mode: ResonanceFeature.Mode,
-    palette: ResonancePalette,
-    layout: ResonancePageLayout,
-    send: (ResonanceFeature.Action) -> Unit,
-    onCopy: (String) -> Unit,
-) {
-    Text(
-        stringResource(R.string.settings_resonance_title),
-        style = ResonanceText.title,
-        color = palette.fg,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.semantics { heading() },
-    )
-    Spacer(Modifier.height(6.dp))
-    Text(
-        stringResource(R.string.settings_resonance_intro),
-        style = ResonanceText.sub,
-        color = palette.fg2,
-        textAlign = TextAlign.Center,
-    )
-    Spacer(Modifier.height(7.dp))
-    if (CLI_RELEASED) {
-        ResonanceModePicker(mode, palette, layout.reduceMotion, onSelect = { send(ResonanceFeature.Action.ModeTapped(it)) })
-        Spacer(Modifier.height(15.dp))
-    } else {
-        Spacer(Modifier.height(8.dp))
-    }
-    ResonanceSteps(if (CLI_RELEASED) mode else ResonanceFeature.Mode.desktop, palette, layout, onCopy)
-}
-
 /** Desktop or CLI: a two-segment control whose thumb slides. */
 @Composable
 private fun ResonanceModePicker(

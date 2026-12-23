@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Сканувати код</string>
     <string name="settings_resonance_add_manually">Додати сервер вручну</string>
     <string name="settings_resonance_send_link">Там ще немає OpenRho? Надішліть посилання</string>
-    <string name="settings_resonance_scan_hint">Наведіть на код на вашому сервері</string>
     <string name="settings_resonance_paste_link">Вставити посилання</string>
     <string name="settings_resonance_no_camera_title">Камера недоступна</string>
     <string name="settings_resonance_camera_off_title">Доступ до камери вимкнено</string>
     <string name="settings_resonance_camera_off_message">Дозвольте доступ до камери в налаштуваннях, щоб сканувати код сполучення, або вставте посилання.</string>
     <string name="settings_resonance_no_camera_message">Скопіюйте посилання для сполучення з «Налаштування → Сполучення» в OpenRho desktop на вашому сервері та вставте його тут.</string>
-    <string name="settings_resonance_pairing">Сполучення…</string>
-    <string name="settings_resonance_connected">Підключено до\n%1$s</string>
     <string name="settings_resonance_failure_title">Не вдалося сполучити</string>
     <string name="settings_resonance_copy_error_report">Копіювати звіт про помилку</string>
     <string name="settings_resonance_add_server">Додати сервер</string>

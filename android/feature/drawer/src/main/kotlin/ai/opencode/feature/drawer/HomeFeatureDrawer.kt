@@ -151,6 +151,12 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             return Reduced(state.leavingCatchUp().openingDraft(directory = project?.directory, reason = "you tapped New Session"))
         }
 
+        is Action.NewSessionAsked -> {
+            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            val s = state.leavingCatchUp().openingDraft(reason = "you asked for something in Look Around")
+            return Reduced(s.copy(sessionDetail = s.sessionDetail?.asking(action.text)))
+        }
+
         is Action.NewSessionInProjectTapped -> {
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
             return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Session"))
@@ -188,17 +194,16 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         }
 
         Action.FirstComputerPaired -> {
-            // The install's first computer opens a new session in its latest project, with starter
-            // prompts, ready to send. With no project but the home folder, or something already on
-            // screen, it lands as any new computer does.
+            // The install's first computer opens a new session in its home folder (where Downloads is), with
+            // starter prompts, ready to send. With something already on screen it lands as any new computer does.
             val project = state.firstSessionProject
-            if (state.sessionDetail?.isDraft == false || state.catchUp != null || project == null) {
-                AppLog.app.info { "first computer has no project to open projects=${state.projects.size}" }
+            if (state.sessionDetail?.isDraft == false || state.catchUp != null) {
+                AppLog.app.info { "first computer keeps what is on screen projects=${state.projects.size}" }
                 return reduceDrawer(state, Action.PairedComputerOpened)
             }
             AppLog.app.info { "first computer opens a ready session projects=${state.projects.size}" }
-            val (s, draft) = state.makeDraft(directory = project.directory, reason = "you paired your first computer")
-            return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstSessionStarters)))
+            val (s, draft) = state.makeDraft(directory = project?.directory, reason = "you paired your first computer")
+            return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstSessionStarters(shared(ServerSharedKeys.startAnswers).value.hands))))
         }
 
         Action.DrawerOpenRequestHandled -> return Reduced(state.copy(drawerOpenRequest = null))

@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Skannaa koodi</string>
     <string name="settings_resonance_add_manually">Lisää palvelin käsin</string>
     <string name="settings_resonance_send_link">Eikö siellä ole vielä OpenRhoa? Lähetä linkki</string>
-    <string name="settings_resonance_scan_hint">Suuntaa kamera palvelimellasi näkyvään koodiin</string>
     <string name="settings_resonance_paste_link">Liitä linkki</string>
     <string name="settings_resonance_no_camera_title">Kameraa ei ole käytettävissä</string>
     <string name="settings_resonance_camera_off_title">Kameran käyttö on pois käytöstä</string>
     <string name="settings_resonance_camera_off_message">Salli kameran käyttö Asetuksissa, jotta voit skannata parituskoodin, tai liitä linkki sen sijaan.</string>
     <string name="settings_resonance_no_camera_message">Avaa palvelimellasi OpenRho-työpöytäsovellus, kopioi pariliitoslinkki kohdasta Asetukset → Laiteparin muodostus ja liitä se tänne.</string>
-    <string name="settings_resonance_pairing">Muodostetaan laiteparia…</string>
-    <string name="settings_resonance_connected">Yhdistetty palvelimeen\n%1$s</string>
     <string name="settings_resonance_failure_title">Laiteparin muodostus epäonnistui</string>
     <string name="settings_resonance_copy_error_report">Kopioi virheraportti</string>
     <string name="settings_resonance_add_server">Lisää palvelin</string>

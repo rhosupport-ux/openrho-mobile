@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">掃描配對碼</string>
     <string name="settings_resonance_add_manually">手動新增伺服器</string>
     <string name="settings_resonance_send_link">那邊還沒有 OpenRho？傳送連結</string>
-    <string name="settings_resonance_scan_hint">將鏡頭對準伺服器上的配對碼</string>
     <string name="settings_resonance_paste_link">貼上連結</string>
     <string name="settings_resonance_no_camera_title">沒有可用的相機</string>
     <string name="settings_resonance_camera_off_title">相機權限已關閉</string>
     <string name="settings_resonance_camera_off_message">請在「設定」中允許相機權限以掃描配對碼，或改為貼上連結。</string>
     <string name="settings_resonance_no_camera_message">從伺服器上 OpenRho 桌面版的「設定 → 配對中」複製配對連結，然後貼到這裡。</string>
-    <string name="settings_resonance_pairing">配對中…</string>
-    <string name="settings_resonance_connected">已連線至\n%1$s</string>
     <string name="settings_resonance_failure_title">無法配對</string>
     <string name="settings_resonance_copy_error_report">複製錯誤報告</string>
     <string name="settings_resonance_add_server">新增伺服器</string>

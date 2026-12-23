@@ -475,6 +475,9 @@ object ServerSharedKeys {
     val rhobearPendingSignIn =
         SharedKey.keychain<ai.opencode.server.rhobear.RhobearPendingSignIn?>("rhobear-pending-sign-in", null)
 
+    /** The first start's answers: what they do, how they want to see it, what it may use. */
+    val startAnswers = SharedKey.fileStorage(FileDirectory.Documents, "start-answers.json", ai.opencode.server.model.StartAnswers())
+
     /** Agent Selection: the primary agents last listed, for Settings › Composer › Default Agent. */
     val knownPrimaryAgents = SharedKey.fileStorage<List<ai.opencode.server.model.OpenCodeAutocompleteAgent>>(
         FileDirectory.Documents,

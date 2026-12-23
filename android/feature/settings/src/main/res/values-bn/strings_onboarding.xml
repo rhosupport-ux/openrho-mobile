@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">কোড স্ক্যান করুন</string>
     <string name="settings_resonance_add_manually">ম্যানুয়ালি সার্ভার যোগ করুন</string>
     <string name="settings_resonance_send_link">সেখানে এখনও OpenRho নেই? লিঙ্কটি পাঠান</string>
-    <string name="settings_resonance_scan_hint">আপনার সার্ভারের কোডটির দিকে ক্যামেরা ধরুন</string>
     <string name="settings_resonance_paste_link">লিঙ্ক পেস্ট করুন</string>
     <string name="settings_resonance_no_camera_title">কোনো ক্যামেরা নেই</string>
     <string name="settings_resonance_camera_off_title">ক্যামেরা অ্যাক্সেস বন্ধ</string>
     <string name="settings_resonance_camera_off_message">পেয়ারিং কোড স্ক্যান করতে সেটিংস থেকে ক্যামেরা অ্যাক্সেসের অনুমতি দিন, অথবা লিঙ্কটি পেস্ট করুন।</string>
     <string name="settings_resonance_no_camera_message">আপনার সার্ভারের OpenRho ডেস্কটপে সেটিংস → পেয়ারিং থেকে পেয়ারিং লিঙ্কটি কপি করুন, তারপর এখানে পেস্ট করুন।</string>
-    <string name="settings_resonance_pairing">পেয়ার করা হচ্ছে…</string>
-    <string name="settings_resonance_connected">সংযুক্ত হয়েছে\n%1$s</string>
     <string name="settings_resonance_failure_title">পেয়ার করা যায়নি</string>
     <string name="settings_resonance_copy_error_report">ত্রুটির রিপোর্ট কপি করুন</string>
     <string name="settings_resonance_add_server">সার্ভার যোগ করুন</string>

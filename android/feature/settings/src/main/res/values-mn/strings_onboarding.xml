@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Код сканнердах</string>
     <string name="settings_resonance_add_manually">Сервер гараар нэмэх</string>
     <string name="settings_resonance_send_link">Тэнд OpenRho хараахан алга уу? Холбоосыг илгээх</string>
-    <string name="settings_resonance_scan_hint">Сервер дээрх код руу чиглүүлэх</string>
     <string name="settings_resonance_paste_link">Холбоос буулгах</string>
     <string name="settings_resonance_no_camera_title">Камер байхгүй байна</string>
     <string name="settings_resonance_camera_off_title">Камерын зөвшөөрөл унтраалттай</string>
     <string name="settings_resonance_camera_off_message">Хослуулах кодыг сканнердахын тулд Тохиргооноос камерын зөвшөөрөл олгоно уу, эсвэл холбоосыг буулгана уу.</string>
     <string name="settings_resonance_no_camera_message">Сервер дээрх OpenRho десктопын Тохиргоо → Хослуулах хэсгээс хослуулах холбоосыг хуулаад энд буулгана уу.</string>
-    <string name="settings_resonance_pairing">Хослуулж байна…</string>
-    <string name="settings_resonance_connected">%1$s рүү\nхолбогдлоо</string>
     <string name="settings_resonance_failure_title">Хослуулж чадсангүй</string>
     <string name="settings_resonance_copy_error_report">Алдааны тайланг хуулах</string>
     <string name="settings_resonance_add_server">Сервер нэмэх</string>

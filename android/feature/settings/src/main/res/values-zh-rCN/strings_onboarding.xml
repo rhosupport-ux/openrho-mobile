@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">扫码</string>
     <string name="settings_resonance_add_manually">手动添加服务器</string>
     <string name="settings_resonance_send_link">那边还没有 OpenRho？发送链接</string>
-    <string name="settings_resonance_scan_hint">对准你服务器上的配对码</string>
     <string name="settings_resonance_paste_link">粘贴链接</string>
     <string name="settings_resonance_no_camera_title">无可用相机</string>
     <string name="settings_resonance_camera_off_title">相机权限已关闭</string>
     <string name="settings_resonance_camera_off_message">请在“设置”中允许访问相机以扫描配对码，或者直接粘贴链接。</string>
     <string name="settings_resonance_no_camera_message">在你服务器上的 OpenRho 桌面端中，从“设置 → 正在配对”复制配对链接，然后粘贴到这里。</string>
-    <string name="settings_resonance_pairing">正在配对…</string>
-    <string name="settings_resonance_connected">已连接到\n%1$s</string>
     <string name="settings_resonance_failure_title">无法配对</string>
     <string name="settings_resonance_copy_error_report">复制错误报告</string>
     <string name="settings_resonance_add_server">添加服务器</string>

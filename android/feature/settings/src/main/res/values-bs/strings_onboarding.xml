@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Skeniraj kod</string>
     <string name="settings_resonance_add_manually">Dodaj server ručno</string>
     <string name="settings_resonance_send_link">Još nema OpenRho tamo? Pošaljite link</string>
-    <string name="settings_resonance_scan_hint">Usmjeri kameru prema kodu na svom serveru</string>
     <string name="settings_resonance_paste_link">Zalijepi link</string>
     <string name="settings_resonance_no_camera_title">Kamera nije dostupna</string>
     <string name="settings_resonance_camera_off_title">Pristup kameri je isključen</string>
     <string name="settings_resonance_camera_off_message">Dozvoli pristup kameri u Postavkama da skeniraš kod za uparivanje ili umjesto toga zalijepi link.</string>
     <string name="settings_resonance_no_camera_message">Kopiraj link za uparivanje iz odjeljka Postavke → Uparivanje u OpenRho desktopu na svom serveru, a zatim ga zalijepi ovdje.</string>
-    <string name="settings_resonance_pairing">Uparivanje…</string>
-    <string name="settings_resonance_connected">Povezano sa\n%1$s</string>
     <string name="settings_resonance_failure_title">Nije moguće uparivanje</string>
     <string name="settings_resonance_copy_error_report">Kopiraj izvještaj o grešci</string>
     <string name="settings_resonance_add_server">Dodaj server</string>

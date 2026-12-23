@@ -8,6 +8,11 @@ android {
     testOptions.unitTests.isIncludeAndroidResources = true
 }
 
+// The first start's pictures, voices and cards: one copy for both phones.
+androidComponents {
+    onVariants { it.sources.assets?.addStaticSourceDirectory("../../../shared") }
+}
+
 // The graph is acyclic: media, voice, system < transcript, composer, settings < session < drawer <
 // app.
 dependencies {

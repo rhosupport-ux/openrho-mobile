@@ -169,9 +169,9 @@ fun HomeFeature.State.sessionsByPriority(): List<OpenCodeSession> {
     }
 }
 
-/** Where the first computer's ready session starts: its most recently used project, never the home folder or root sessions fall back to. */
+/** Where the first computer's ready session starts: its home folder, where Downloads is; else its most recent project. */
 val HomeFeature.State.firstSessionProject: OpenCodeProject?
-    get() = projectsByRecency.firstOrNull { !it.isHomeFolder }
+    get() = projectsByRecency.let { all -> all.firstOrNull { it.isHomeFolder } ?: all.firstOrNull() }
 
 /**
  * Root sessions only: subagents' sessions are kept for their family's activity but open from their

@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Zeskanuj kod</string>
     <string name="settings_resonance_add_manually">Dodaj serwer ręcznie</string>
     <string name="settings_resonance_send_link">Nie ma tam jeszcze OpenRho? Wyślij link</string>
-    <string name="settings_resonance_scan_hint">Skieruj aparat na kod na swoim serwerze</string>
     <string name="settings_resonance_paste_link">Wklej link</string>
     <string name="settings_resonance_no_camera_title">Brak dostępnego aparatu</string>
     <string name="settings_resonance_camera_off_title">Dostęp do aparatu wyłączony</string>
     <string name="settings_resonance_camera_off_message">Zezwól na dostęp do aparatu w Ustawieniach, aby zeskanować kod parowania, albo wklej link.</string>
     <string name="settings_resonance_no_camera_message">Skopiuj link parowania z Ustawienia → Parowanie w OpenRho desktop na swoim serwerze, a następnie wklej go tutaj.</string>
-    <string name="settings_resonance_pairing">Parowanie…</string>
-    <string name="settings_resonance_connected">Połączono z\n%1$s</string>
     <string name="settings_resonance_failure_title">Nie udało się sparować</string>
     <string name="settings_resonance_copy_error_report">Kopiuj raport błędu</string>
     <string name="settings_resonance_add_server">Dodaj serwer</string>

@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Kody skanirläň</string>
     <string name="settings_resonance_add_manually">Serweri el bilen goşuň</string>
     <string name="settings_resonance_send_link">Ol ýerde entek OpenRho ýokmy? Baglanyşygy iberiň</string>
-    <string name="settings_resonance_scan_hint">Serweriňizdäki koda kamerany gönüdiriň</string>
     <string name="settings_resonance_paste_link">Baglanyşygy goý</string>
     <string name="settings_resonance_no_camera_title">Kamera elýeterli däl</string>
     <string name="settings_resonance_camera_off_title">Kamera rugsady öçürilen</string>
     <string name="settings_resonance_camera_off_message">Jübütleşdiriş koduny skanirlemek üçin Sazlamalarda kamera rugsat beriň ýa-da baglanyşygy goýuň.</string>
     <string name="settings_resonance_no_camera_message">Serweriňizdäki OpenRho desktop-da Sazlamalar → Jübütleşdirme bölümünden jübütleme baglanyşygyny göçüriň, soňra ony bu ýere goýuň.</string>
-    <string name="settings_resonance_pairing">Jübütleşdirilýär…</string>
-    <string name="settings_resonance_connected">%1$s\nbilen birikdirildi</string>
     <string name="settings_resonance_failure_title">Jübütleşip bolmady</string>
     <string name="settings_resonance_copy_error_report">Ýalňyşlyk hasabatyny göçüriň</string>
     <string name="settings_resonance_add_server">Serwer goşuň</string>

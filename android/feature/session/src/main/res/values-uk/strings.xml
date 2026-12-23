@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Редагувати сервер…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Спробуйте запитати</string>
     <string name="session_starter_prompt_pick_label">Вставити в повідомлення</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Не вдалося перейменувати</string>
@@ -354,9 +353,6 @@
     <string name="session_context_accessibility_value">Використано %1$d%% із %2$s токенів</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Що робить цей проєкт?</string>
-    <string name="session_starter_code_tour">Коротко ознайом мене з кодом</string>
-    <string name="session_starter_recent_changes">Що тут змінилося останнім часом?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Не вдалося оновити вивід</string>

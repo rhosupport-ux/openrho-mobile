@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">कोड स्क्यान गर्नुहोस्</string>
     <string name="settings_resonance_add_manually">सर्भर आफैं थप्नुहोस्</string>
     <string name="settings_resonance_send_link">त्यहाँ अझै OpenRho छैन? लिङ्क पठाउनुहोस्</string>
-    <string name="settings_resonance_scan_hint">तपाईंको सर्भरमा देखिएको कोड क्यामेरामा देखाउनुहोस्</string>
     <string name="settings_resonance_paste_link">लिङ्क टाँस्नुहोस्</string>
     <string name="settings_resonance_no_camera_title">कुनै क्यामेरा उपलब्ध छैन</string>
     <string name="settings_resonance_camera_off_title">क्यामेरा पहुँच बन्द छ</string>
     <string name="settings_resonance_camera_off_message">जोड्ने कोड स्क्यान गर्न सेटिङहरूमा क्यामेरा पहुँच अनुमति दिनुहोस्, वा यसको सट्टा लिङ्क टाँस्नुहोस्।</string>
     <string name="settings_resonance_no_camera_message">तपाईंको सर्भरमा रहेको OpenRho डेस्कटपको सेटिङहरू → जोड्दै बाट जोडी लिङ्क प्रतिलिपि गर्नुहोस्, अनि यहाँ टाँस्नुहोस्।</string>
-    <string name="settings_resonance_pairing">जोड्दै…</string>
-    <string name="settings_resonance_connected">%1$s सँग\nजडान भयो</string>
     <string name="settings_resonance_failure_title">जोड्न सकिएन</string>
     <string name="settings_resonance_copy_error_report">त्रुटि रिपोर्ट प्रतिलिपि गर्नुहोस्</string>
     <string name="settings_resonance_add_server">सर्भर थप्नुहोस्</string>

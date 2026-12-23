@@ -35,14 +35,11 @@
     <string name="settings_resonance_scan_code">Code scannen</string>
     <string name="settings_resonance_add_manually">Server manuell hinzufügen</string>
     <string name="settings_resonance_send_link">Noch kein OpenRho dort? Link senden</string>
-    <string name="settings_resonance_scan_hint">Richte die Kamera auf den Code auf deinem Server</string>
     <string name="settings_resonance_paste_link">Link einfügen</string>
     <string name="settings_resonance_no_camera_title">Keine Kamera verfügbar</string>
     <string name="settings_resonance_camera_off_title">Kamerazugriff ist aus</string>
     <string name="settings_resonance_camera_off_message">Erlaube den Kamerazugriff in den Einstellungen, um einen Kopplungscode zu scannen, oder füge stattdessen den Link ein.</string>
     <string name="settings_resonance_no_camera_message">Kopiere in OpenRho Desktop auf deinem Server den Kopplungslink aus „Einstellungen → Kopplung“ und füge ihn hier ein.</string>
-    <string name="settings_resonance_pairing">Wird gekoppelt…</string>
-    <string name="settings_resonance_connected">Verbunden mit\n%1$s</string>
     <string name="settings_resonance_failure_title">Kopplung fehlgeschlagen</string>
     <string name="settings_resonance_copy_error_report">Fehlerbericht kopieren</string>
     <string name="settings_resonance_add_server">Server hinzufügen</string>

@@ -43,7 +43,7 @@ import java.time.Instant
 
 /**
  * The `AppFeature` halves. `makeDraft` draws a new session ID, so
- * `theFirstComputerOpensAReadySessionInItsLatestProject` receives it non-exhaustively.
+ * `theFirstComputerOpensAReadySessionInItsHomeFolder` receives it non-exhaustively.
  */
 class FirstComputerPairingTests {
     @get:Rule val isolation = TestIsolationRule()
@@ -160,7 +160,7 @@ class FirstComputerPairingTests {
         set(value) = shared.run { shared(WhatsNewFeature.seenIDsKey).set(value) }
 
     @Test
-    fun theFirstComputerOpensAReadySessionInItsLatestProject() = runTest {
+    fun theFirstComputerOpensAReadySessionInItsHomeFolder() = runTest {
         val haptics = Locked<List<Haptic>>(emptyList())
         val announcements = Locked<List<String>>(emptyList())
         val snapshot = snapshot
@@ -170,9 +170,9 @@ class FirstComputerPairingTests {
         store.exhaustive = false
         store.receive(AppFeature.Action.Home(HomeFeature.Action.FirstComputerPaired))
         val detail = store.state.home?.sessionDetail
-        assertEquals("The home folder is never the project", "web", detail?.draftProject?.name)
+        assertEquals("Downloads is there", true, detail?.draftProject?.isHomeFolder)
         assertEquals(true, detail?.isDraft)
-        assertEquals(SessionFeature.State.firstSessionStarters, detail?.starterPrompts)
+        assertEquals(SessionFeature.State.firstSessionStarters(), detail?.starterPrompts)
         assertNull(store.state.home?.drawerOpenRequest)
         // The scan answers the finger; the pairing landing is the handshake.
         assertEquals(listOf(Haptic.tap, Haptic.success), haptics.value)
@@ -194,19 +194,18 @@ class FirstComputerPairingTests {
     }
 
     @Test
-    fun aFirstComputerWithOnlyItsHomeFolderOpensTheDrawer() = runTest {
+    fun aBrandNewComputerWithNothingOnItStillHasAFirstThingToAsk() = runTest {
         val snapshot = OpenCodeHomeSnapshot(
-            projects = listOf(project("/Users/kit")),
-            sessions = listOf(session("home", directory = "/Users/kit", updated = 30)),
+            projects = emptyList(),
+            sessions = emptyList(),
             activeSessionIDs = emptySet(),
         )
         val gates = Gates()
         val store = pairingStore(snapshot = snapshot, gates = gates)
+        store.exhaustive = false
         pairAndLand(store, gates, snapshot, arrival = PairingArrival.firstComputer)
-        store.receive(AppFeature.Action.Home(HomeFeature.Action.FirstComputerPaired)) {
-            it.copy(home = it.home?.copy(drawerOpenRequest = it.home?.detailGeneration))
-        }
-        assertEquals(emptyList<String>(), store.state.home?.sessionDetail?.starterPrompts)
+        store.receive(AppFeature.Action.Home(HomeFeature.Action.FirstComputerPaired))
+        assertEquals(SessionFeature.State.firstSessionStarters(), store.state.home?.sessionDetail?.starterPrompts)
         effects.skipInFlightEffects()
     }
 
