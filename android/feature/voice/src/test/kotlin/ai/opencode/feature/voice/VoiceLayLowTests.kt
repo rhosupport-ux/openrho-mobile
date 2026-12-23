@@ -75,6 +75,7 @@ class VoiceLayLowTests {
         assertTrue(live.contains("if the user starts talking while you give one, stop at once"))
         assertTrue(live.contains("- The speech isn't meant for you or makes no sense: say nothing (What You Hear)."))
         assertTrue(live.contains("such as greetings meant for you, small talk"))
+        assertTrue(live.contains("tell the story they ask for"))
     }
 
     /**
@@ -85,6 +86,7 @@ class VoiceLayLowTests {
         val realtime = VoiceInstructions.build(context, engine = VoiceEngine.realtime)
         assertTrue(realtime.contains("Delegate only actual requests made to you. Commentary to you gets a conversational reply; speech not meant for you gets none (What You Hear)."))
         assertTrue(realtime.contains("Answer greetings meant for you, small talk"))
+        assertTrue(realtime.contains("tell the story they ask for"))
         assertTrue(realtime.contains("A goodbye to someone else (\"Bye, Keanu\") isn't one."))
     }
 }

@@ -1,5 +1,6 @@
 package ai.opencode.server.live
 
+import android.os.Build
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
@@ -46,6 +47,7 @@ import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import java.net.URLEncoder
 
 /** Response bytes with the identity of the request that fetched them. */
 internal class MeasuredResponse(val data: ByteArray, val requestID: String, val correlation: NetworkRetry.Correlation) {
@@ -75,6 +77,9 @@ internal fun applyCapabilities(request: Request.Builder): Request.Builder {
     if (capability in values) return request
     return request.header(CAPABILITIES_HEADER, (values + capability).joinToString(", "))
 }
+
+/** This device's model, percent-encoded for a header. */
+internal val encodedDeviceModel: String = URLEncoder.encode(Build.MODEL ?: "Android phone", "UTF-8").replace("+", "%20")
 
 internal const val CAPABILITIES_HEADER = "X-OpenCode-Capabilities"
 
@@ -311,6 +316,8 @@ private suspend fun performOnce(
         .method(method, requestBody(method, body))
         .header("Accept", "application/json")
     server.authorize(builder)
+    // On every request: a phone paired before this shows its model in the computer's list too.
+    builder.header("X-OpenRho-Device-Model", encodedDeviceModel)
     applyCapabilities(builder)
     if (proof != null) builder.header(KeyDoor.ASK_HEADER, proof)
     correlation.identify(builder, requestID)

@@ -8,13 +8,11 @@ import ai.opencode.server.R
 import ai.opencode.server.ServerLinkStore
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
-import android.os.Build
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
-import java.net.URLEncoder
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -39,7 +37,7 @@ internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeSe
     // tried at once. The code is single-use: at most one redemption succeeds.
     val candidates = link.redeemOrigins
     // What the computer's list of paired devices calls this phone.
-    val deviceName = OpenCodeServer.Header("X-OpenCode-Device-Name", URLEncoder.encode(Build.MODEL ?: "Android phone", "UTF-8").replace("+", "%20"))
+    val deviceName = OpenCodeServer.Header("X-OpenCode-Device-Name", encodedDeviceModel)
     val outcome: Result<OpenCodeServer> = coroutineScope {
         val results = Channel<Result<OpenCodeServer>>(Channel.UNLIMITED)
         for (origin in candidates) {
