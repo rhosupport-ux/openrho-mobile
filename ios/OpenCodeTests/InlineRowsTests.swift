@@ -142,17 +142,18 @@ struct InlineRowsTests {
       tool("t2", call("shell", status: .completed, startedAt: start.addingTimeInterval(30), completedAt: start.addingTimeInterval(108))),
     ]
     let header = InlineToolGroupHeader(items)
-    #expect(header.title == "Used 3 tools", "Notices don't count")
+    #expect(header.title == "Ran 2 commands, read a.md", "Notices aren't told")
     #expect(header.failed == 0)
-    #expect(header.spoken == "Used 3 tools", "No elapsed duration in the header")
+    #expect(header.identifier == "Used 3 tools")
+    #expect(header.spoken == "Ran 2 commands, read a.md", "No elapsed duration in the header")
 
     let failed = InlineToolGroupHeader(items + [tool("t3", call("shell", status: .error))])
-    #expect(failed.title == "Used 4 tools")
+    #expect(failed.title == "Ran 3 commands, read a.md")
     #expect(failed.failed == 1)
-    #expect(failed.spoken == "Used 4 tools, 1 failed")
+    #expect(failed.spoken == "Ran 3 commands, read a.md, 1 failed")
 
-    #expect(InlineToolGroupHeader([tool("t1", call("shell", status: .running, startedAt: start))]).spoken == "Used 1 tool")
-    #expect(InlineToolGroupHeader([read("r1", "a.md")]).title == "Used 1 tool")
+    #expect(InlineToolGroupHeader([tool("t1", call("shell", status: .running, startedAt: start))]).spoken == "Ran a command")
+    #expect(InlineToolGroupHeader([read("r1", "a.md")]).title == "Read a.md")
     #expect(InlineToolGroupHeader([.notice(id: "n1", text: "Shell finished", kind: .init(source: .shell, outcome: .finished))]).title == "Shell finished")
   }
 
@@ -162,7 +163,7 @@ struct InlineRowsTests {
     let header = InlineToolGroupHeader([tool("t1", denied)])
     #expect(header.failed == 0)
     #expect(header.cue == "Denied")
-    #expect(header.spoken == "Used 1 tool, Denied")
+    #expect(header.spoken == "Ran a command, Denied")
   }
 
   /// The row's edge layer can go mid-motion (its cell reused or scrolled

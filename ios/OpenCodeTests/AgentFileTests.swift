@@ -712,7 +712,7 @@ struct ToolSummaryTests {
     let tools = Array(repeating: tool("read"), count: 9) + [tool("shell"), tool("shell")]
       + Array(repeating: tool("opencode_image_edit"), count: 6) + [tool("opencode_image_edit", .error), tool("grep")]
     let header = InlineToolGroupHeader(tools)
-    #expect(header.title == "Used 19 tools")
+    #expect(header.title == "Read 9 files, ran 2 commands, and more")
     #expect(header.failed == 1)
     #expect(header.cue == nil)
     #expect(TranscriptEntryView.toolGroupFailedNotices(tools) == nil)
@@ -785,10 +785,10 @@ struct ToolSummaryTests {
     #expect(label(updates) == "Updates", "Only shells and subagents are counted")
   }
 
-  @Test func groupsWithToolsKeepTheUsedWording() {
+  @Test func groupsWithToolsSayWhatTheyDid() {
     let notice = OpenCodeTranscriptItem.notice(id: "n", text: "Shell failed · swift test", isError: true)
-    #expect(label([tool("shell"), notice]) == "Used 1 tool · Shell failed")
-    #expect(label([tool("read"), tool("read")]) == "Used 2 tools")
+    #expect(label([tool("shell"), notice]) == "Ran a command · Shell failed")
+    #expect(label([tool("read"), tool("read")]) == "Read 2 files")
   }
 
   /// Like the TUI and desktop, a subagent's notice names its agent.

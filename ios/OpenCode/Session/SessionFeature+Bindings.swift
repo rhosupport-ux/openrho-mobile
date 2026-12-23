@@ -30,6 +30,17 @@ extension SessionFeature {
       state.thoughtChoice = ThoughtChoice(run: state.workingRun.startID, isOpen: isOpen)
       return .none
 
+    case let .thinkingViewChanged(next):
+      guard state.thinkingView != next else { return .none }
+      state.$thinkingView.withLock { $0 = next }
+      state.thoughtChoice = nil
+      // The account hears of it with the next look at its settings.
+      @Shared(.rhobearAccount) var account
+      @Shared(.thinkingViewUnsent) var unsent
+      let isSignedIn = account != nil
+      $unsent.withLock { $0 = isSignedIn }
+      return .none
+
     case let .copyTextTapped(text):
       guard !text.isEmpty else { return .none }
       haptics.play(.tap)

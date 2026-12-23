@@ -432,9 +432,8 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   (`drawer.projectIcon.size`, `drawer.projectIcon.cornerRadius = 5.5`, `drawer.projectIcon.gap = 9`;
   also shown via `ProjectIconTile` in `DraftProjectList`, `ProjectPickerSheet`, `InboxSidebarList`,
   and `ArchivedSessionsPage`)
-  followed by the one-line session title and the trailing status indicator (`DrawerListActivityRing`
-  when running, turned by a `RenderServerLoop` so it's still turning after its cell is reused or the
-  app comes back from the background, orange dot when waiting, blue dot when unread; running never replaces the
+  followed by the one-line session title and the trailing status indicator (our dotted orb,
+  `DrawerListOrb`, when running: it moves only while its row is in a window, orange dot when waiting, blue dot when unread; running never replaces the
   project tile). Display names resolve in priority order: `name`, then `repository`
   (git-remote repo name), then the folder basename (`host:path` remotes without `user@`
   have no `repository` and fall back to the folder name). Icon precedence matches desktop:

@@ -119,6 +119,36 @@ struct ThoughtTests {
     await store.skipInFlightEffects()
   }
 
+  @Test func foldedShowsItsNewestWordsUntilItEnds() {
+    @Shared(.thinkingView) var view = .folded
+    defer { $view.withLock { $0 = .folded } }
+    var state = running([.userText(id: "msg_u", text: "Go")])
+    state.liveThought = LiveThought(id: "t")
+    #expect(state.thoughtPeek == nil, "a model that sends no words shows none")
+    state.thoughtWords = ThoughtWords(id: "t", text: "First south. ")
+    #expect(state.thoughtPeek == "First south.")
+    state.thoughtWords = ThoughtWords(id: "t", text: String(repeating: "word ", count: 200) + "north")
+    #expect(state.thoughtPeek?.hasSuffix("word north") == true)
+    #expect((state.thoughtPeek?.count ?? 0) <= 400)
+    state.thoughtChoice = ThoughtChoice(run: state.workingRun.startID, isOpen: true)
+    #expect(state.thoughtPeek == nil, "all of it is open")
+    state.thoughtChoice = nil
+    state.$thinkingView.withLock { $0 = .hidden }
+    #expect(state.thoughtPeek == nil)
+    state.$thinkingView.withLock { $0 = .folded }
+    state.liveThought = nil
+    #expect(state.thoughtPeek == nil, "it folds when it is over")
+  }
+
+  @Test func theSessionMenuTurnsThemOnAndOff() async {
+    @Shared(.thinkingView) var view = .folded
+    defer { $view.withLock { $0 = .folded } }
+    let store = TestStore(initialState: running([.userText(id: "msg_u", text: "Go")])) { SessionFeature() }
+    store.exhaustivity = .off
+    await store.send(.thinkingViewChanged(.hidden))
+    #expect(view == .hidden)
+  }
+
   @Test func theSettingOpensOrHidesThem() {
     @Shared(.thinkingView) var view = .folded
     defer { $view.withLock { $0 = .folded } }
@@ -149,7 +179,7 @@ struct ThoughtTests {
   @Test func aThoughtJoinsTheToolsAroundItAndIsNotCountedAsOne() {
     let entries = TranscriptEntry.build(from: [thought("t1"), tool("a"), tool("b"), .assistantMarkdown(id: "answer", blocks: [])])
     #expect(entries.map(\.id) == ["group-t1", "answer"])
-    #expect(TranscriptEntryView.toolGroupLabel([thought("t1"), tool("a"), tool("b")]).text == "Used 2 tools")
+    #expect(TranscriptEntryView.toolGroupLabel([thought("t1"), tool("a"), tool("b")]).text == "Searched the files")
     #expect(TranscriptEntryView.toolGroupLabel([thought("t1")]).text == "Thought for 43 s")
     #expect(TranscriptEntryView.toolGroupLabel([thought("t1"), thought("t2", seconds: 30)]).text == "Thought for 1 min 13 s")
     #expect(TranscriptEntryView.toolGroupLabel([thought("t1", seconds: nil)]).text == "Thought")

@@ -3,17 +3,18 @@ import Testing
 @testable import OpenCode
 
 struct AgentRevealAndOrbModelTests {
-  @MainActor @Test func revisitingAnOrbKeepsItsSimulationAndBoundsRetention() {
-    let cache = AgentActivityGlyphModels()
-    let first = cache.model(for: "server|session|summary")
-    _ = first.advance(to: 10, source: .running, lab: nil, reduceMotion: false)
-    _ = cache.model(for: "server|other|summary")
-    #expect(cache.model(for: "server|session|summary") === first)
-    #expect(cache.model(for: "other-server|session|summary") !== first)
-    for index in 0..<65 { _ = cache.model(for: "session-\(index)") }
-    #expect(cache.model(for: "server|session|summary") !== first)
+  @Test func everyActivityHasItsOwnOrb() {
+    #expect(AgentActivity.allCases.map(\.orb) == AgentActivity.allCases.map { activity in
+      switch activity {
+      case .tool: .tool
+      case .streaming: .writing
+      case .waiting: .waiting
+      case .done: .done
+      case .failed: .failed
+      default: .thinking
+      }
+    })
   }
-  // MARK: Inner glow
 
   @Test func onlyAgentsMessagesReveal() {
     func message(_ text: String, source: OpenCodePromptSource? = nil) -> TranscriptUserMessage {

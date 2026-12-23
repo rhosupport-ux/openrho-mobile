@@ -664,6 +664,8 @@ struct SessionFeature {
     case copyTextTapped(String)
     /// The Working line, while the model thinks: opens or closes its thoughts.
     case thoughtTapped
+    /// The session menu's Thinking.
+    case thinkingViewChanged(ThinkingView)
     /// One thought has gone on for `ThinkingOffer.after`.
     case thinkingRanLong(thoughtID: String)
     /// Nil is Keep Going.

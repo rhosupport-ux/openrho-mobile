@@ -125,7 +125,7 @@ struct InlineScriptRowsTests {
     #expect(rows.map(text) == ["Read a.md", "Shell swift test", "Shell git stash"])
     #expect(rows.map(\.isFailed) == [false, true, false], "Interrupted is not failed")
     let header = InlineToolGroupHeader([tool("e1", script)])
-    #expect(header.title == "Used 1 tool")
+    #expect(header.title == "Read a.md, ran 2 commands")
     #expect(header.failed == 1, "A script whose call failed counts as failed")
     #expect(InlineToolGroupHeader([tool("e1", execute([readFile("a.md")]))]).failed == 0)
   }
@@ -317,7 +317,7 @@ struct InlineScriptRowsTests {
     #expect(rows[0].id == "e1" && rows[0].memberIDs.count == 25)
     #expect(InlineScriptRowsTests.scriptsBehind(rows[0]) == scripts)
     #expect(rows[1].isRunning && rows[1].kind == .tool(running))
-    #expect(InlineToolGroupHeader(items).title == "Used 26 tools")
+    #expect(InlineToolGroupHeader(items).title == "Ran 26 scripts")
   }
 
   private static func scriptsBehind(_ row: InlineToolRow) -> [OpenCodeToolCall] { scripts(row) }

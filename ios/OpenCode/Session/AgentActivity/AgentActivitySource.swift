@@ -99,6 +99,8 @@ nonisolated struct WorkingActivity: Equatable, Sendable {
   var arrival: WorkingArrival?
   /// Whether the running thought is open; nil when there is none to open.
   var showsThought: Bool?
+  /// The newest words of the running thought while it is folded; nil when none have come.
+  var peek: String?
   /// Answer Now, Think Less, Keep Going: the running thought has gone on for long.
   var offer: ThinkingOffer?
   /// The session is being read again right now.
