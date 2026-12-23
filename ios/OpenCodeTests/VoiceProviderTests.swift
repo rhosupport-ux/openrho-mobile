@@ -37,6 +37,11 @@ struct VoiceProviderTests {
     @Shared(.voiceModelsByServer) var voiceModels: [String: ServerVoiceModelsAnswer]
     @Shared(.savedServers) var savedServers
     @Shared(.savedServer) var savedServer
+    // The App Store build asks before a call; these calls start after the yes.
+    for provider in [ServerVoiceProvider.openAI, .geminiLive] {
+      @Shared(.voiceAIConsent(provider)) var consent
+      $consent.withLock { $0 = true }
+    }
     $voiceEngine.withLock { $0 = .gptLive }
     $callVoice.withLock { $0 = .marin }
     $apiKey.withLock { $0 = nil }
