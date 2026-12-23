@@ -40,7 +40,6 @@ class AccountSignInTests {
             "POST /v1/auth/rhobear/start" -> Reply.Json(200, """{"handoff":"rho_app_hand_openrho.h1","secret":"rho_app_secret_s1","method":"apple","url":"https://auth.example/apple"}""")
             "POST /v1/auth/rhobear/finish" -> Reply.Json(200, """{"accessToken":"rho_session_1","accountId":"acc_1","signedInWith":"apple","email":"me@example.com"}""")
             "GET /v1/machines" -> Reply.Json(200, machinesJson)
-            "GET /v1/auth/devices" -> Reply.Json(200, """{"devices":[{"id":"dev_mine","current":true}]}""")
             else -> Reply.Json(200, """{"ok":true}""")
         }
     }
@@ -178,10 +177,46 @@ class AccountSignInTests {
         }
         val store = store(shared.appState(), effects)
         store.send(account(AccountAction.SignOutTapped))
+        assertTrue(store.state.account.isSigningOut)
+        assertEquals("not before the cloud says so", session, savedAccount)
+        store.receiveCase<AppFeature.Action.Account>()
         assertNull(savedAccount)
+        assertFalse(store.state.account.isSigningOut)
         assertEquals(listOf(paired), shared.run { shared(ServerSharedKeys.savedServers).value })
-        eventually { cloud.requests.any { it.route == "DELETE /v1/auth/devices/dev_mine" } }
+        assertEquals(1, cloud.requests.count { it.route == "POST /v1/auth/devices/sign-out" })
         effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun aSignOutTheCloudDidNotConfirmSaysThePhoneIsStillSignedIn() = signingOut(503, """{"error":"unavailable"}""") { state, session, text ->
+        assertEquals(session, savedAccount)
+        assertEquals(text(R.string.app_account_still_signed_in), state.account.error)
+        assertFalse(state.account.isSigningOut)
+    }
+
+    @Test
+    fun aSessionThatHadAlreadyEndedIsSignedOut() = signingOut(401, """{"error":"unauthorized"}""") { state, _, _ ->
+        assertNull(savedAccount)
+        assertNull(state.account.error)
+    }
+
+    /** Signs out against a cloud that answers [status] with [body]; the store after its answer. */
+    private fun signingOut(status: Int, body: String, check: (AppFeature.State, RhobearAccount, (Int) -> String) -> Unit) = runBlocking {
+        val answering = WireFixture { Reply.Json(status, body) }
+        try {
+            val effects = detachedScope(coroutineContext)
+            val session = RhobearAccount("rho_session_1", "me@example.com")
+            shared.run { shared(ServerSharedKeys.rhobearAccount).set(session) }
+            val store = shared.appStore(shared.appState(), effects) {
+                this[RhobearAccountClient] = RhobearAccountClient(baseURL = answering.url)
+            }.apply { exhaustive = false }
+            store.send(account(AccountAction.SignOutTapped))
+            store.receiveCase<AppFeature.Action.Account>()
+            check(store.state, session) { id -> store.withDependencies { localized(id) } }
+            effects.skipInFlightEffects()
+        } finally {
+            answering.close()
+        }
     }
 
     /** Deletes the account against a cloud that answers [status] with [body]; the store after its answer. */

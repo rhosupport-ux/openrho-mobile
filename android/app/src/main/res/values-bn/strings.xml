@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">সাইন আউট</string>
     <string name="app_account_delete">অ্যাকাউন্ট মুছুন</string>
     <string name="app_account_deleting">আপনার অ্যাকাউন্ট মোছা হচ্ছে…</string>
+    <string name="app_account_signing_out">সাইন আউট হচ্ছে…</string>
+    <string name="app_account_still_signed_in">আপনি এখনও সাইন ইন করা আছেন: RHOBEAR সাইন আউট নিশ্চিত করেনি। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।</string>
     <string name="app_account_delete_title">আপনার RHOBEAR অ্যাকাউন্ট মুছবেন?</string>
     <string name="app_account_delete_message">এটি শুধু এই অ্যাপ নয়, আপনার পুরো RHOBEAR অ্যাকাউন্ট মুছে দেয়: আপনার সংরক্ষিত ডেটা, API কী এবং আমাদের কাছ থেকে ভাড়া নেওয়া যেকোনো সার্ভার, তার সবকিছুসহ। অব্যবহৃত ক্রেডিট হারিয়ে যাবে। এটি আর ফেরানো যাবে না।</string>
     <string name="app_account_delete_details">কী মুছে যায়, আমাদের কী রাখতে হয় এবং আগে কীভাবে কপি নেবেন: %1$s</string>

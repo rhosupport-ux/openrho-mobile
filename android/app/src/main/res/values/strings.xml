@@ -122,6 +122,8 @@
     <string name="app_account_sign_out">Sign out</string>
     <string name="app_account_delete">Delete account</string>
     <string name="app_account_deleting">Deleting your account…</string>
+    <string name="app_account_signing_out">Signing out…</string>
+    <string name="app_account_still_signed_in">You’re still signed in: RHOBEAR hasn’t confirmed the sign-out. Check your connection and try again.</string>
     <string name="app_account_delete_title">Delete your RHOBEAR account?</string>
     <string name="app_account_delete_message">This deletes your whole RHOBEAR account, not only this app: your saved data, your API keys and any server you rent from us, with everything on it. Unused credit is lost. It can’t be undone.</string>
     <string name="app_account_delete_details">What goes, what we must keep and how to get a copy first: %1$s</string>

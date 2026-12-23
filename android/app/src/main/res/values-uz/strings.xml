@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Chiqish</string>
     <string name="app_account_delete">Hisobni o‘chirish</string>
     <string name="app_account_deleting">Hisobingiz o‘chirilmoqda…</string>
+    <string name="app_account_signing_out">Chiqilmoqda…</string>
+    <string name="app_account_still_signed_in">Siz hali ham hisobingizdasiz: RHOBEAR chiqishni tasdiqlamadi. Ulanishni tekshirib, qayta urinib ko‘ring.</string>
     <string name="app_account_delete_title">RHOBEAR hisobingiz o‘chirilsinmi?</string>
     <string name="app_account_delete_message">Bu faqat ushbu ilovani emas, butun RHOBEAR hisobingizni o‘chiradi: saqlangan ma’lumotlaringiz, API kalitlaringiz va bizdan ijaraga olgan har qanday serveringizni undagi hamma narsa bilan birga. Ishlatilmagan kredit yo‘qoladi. Buni qaytarib bo‘lmaydi.</string>
     <string name="app_account_delete_details">Nima o‘chiriladi, nimani saqlashimiz shart va avval nusxani qanday olish mumkin: %1$s</string>

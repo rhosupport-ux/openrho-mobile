@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">መውጣት</string>
     <string name="app_account_delete">መለያን ሰርዝ</string>
     <string name="app_account_deleting">መለያዎን በመሰረዝ ላይ…</string>
+    <string name="app_account_signing_out">በመውጣት ላይ…</string>
+    <string name="app_account_still_signed_in">አሁንም እንደገቡ ነዎት፦ RHOBEAR መውጣቱን አላረጋገጠም። ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
     <string name="app_account_delete_title">የ RHOBEAR መለያዎ ይሰረዝ?</string>
     <string name="app_account_delete_message">ይህ መተግበሪያውን ብቻ ሳይሆን መላውን የ RHOBEAR መለያዎን ይሰርዛል፦ የተቀመጠ ውሂብዎን፣ የ API ቁልፎችዎን እና ከእኛ የተከራዩትን ማንኛውንም አገልጋይ በውስጡ ካለው ሁሉ ጋር። ያልተጠቀሙበት ክሬዲት ይጠፋል። ይህን መቀልበስ አይቻልም።</string>
     <string name="app_account_delete_details">ምን እንደሚሰረዝ፣ ምን ማቆየት እንዳለብን እና መጀመሪያ ቅጂ እንዴት እንደሚያገኙ፦ %1$s</string>

@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">Dil</string>
     <string name="app_account_delete">Fshi llogarinë</string>
     <string name="app_account_deleting">Llogaria jote po fshihet…</string>
+    <string name="app_account_signing_out">Po dilet…</string>
+    <string name="app_account_still_signed_in">Je ende brenda llogarisë: RHOBEAR nuk e ka konfirmuar daljen. Kontrollo lidhjen dhe provo sërish.</string>
     <string name="app_account_delete_title">Të fshihet llogaria jote RHOBEAR?</string>
     <string name="app_account_delete_message">Kjo fshin të gjithë llogarinë tënde RHOBEAR, jo vetëm këtë aplikacion: të dhënat e ruajtura, çelësat API dhe çdo server që merr me qira nga ne, me gjithçka në të. Krediti i papërdorur humbet. Kjo nuk mund të zhbëhet.</string>
     <string name="app_account_delete_details">Çfarë fshihet, çfarë duhet të mbajmë dhe si të marrësh më parë një kopje: %1$s</string>

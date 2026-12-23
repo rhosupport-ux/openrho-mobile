@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">ອອກຈາກລະບົບ</string>
     <string name="app_account_delete">ລຶບບັນຊີ</string>
     <string name="app_account_deleting">ກຳລັງລຶບບັນຊີຂອງທ່ານ…</string>
+    <string name="app_account_signing_out">ກຳລັງອອກຈາກລະບົບ…</string>
+    <string name="app_account_still_signed_in">ເຈົ້າຍັງເຂົ້າລະບົບຢູ່: RHOBEAR ຍັງບໍ່ໄດ້ຢືນຢັນການອອກ. ກວດການເຊື່ອມຕໍ່ຂອງເຈົ້າ ແລ້ວລອງໃໝ່.</string>
     <string name="app_account_delete_title">ລຶບບັນຊີ RHOBEAR ຂອງທ່ານບໍ?</string>
     <string name="app_account_delete_message">ນີ້ຈະລຶບບັນຊີ RHOBEAR ທັງໝົດຂອງທ່ານ ບໍ່ແມ່ນແຕ່ແອັບນີ້: ຂໍ້ມູນທີ່ບັນທຶກໄວ້, ກະແຈ API ແລະ ເຊີບເວີທີ່ທ່ານເຊົ່າຈາກພວກເຮົາ ພ້ອມທຸກຢ່າງທີ່ຢູ່ໃນນັ້ນ. ເຄຣດິດທີ່ບໍ່ໄດ້ໃຊ້ຈະເສຍໄປ. ບໍ່ສາມາດຍົກເລີກໄດ້.</string>
     <string name="app_account_delete_details">ສິ່ງທີ່ຖືກລຶບ, ສິ່ງທີ່ພວກເຮົາຕ້ອງເກັບໄວ້ ແລະ ວິທີຮັບສຳເນົາກ່ອນ: %1$s</string>

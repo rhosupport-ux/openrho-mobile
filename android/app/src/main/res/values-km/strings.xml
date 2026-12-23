@@ -118,6 +118,8 @@
     <string name="app_account_sign_out">ចេញគណនី</string>
     <string name="app_account_delete">លុបគណនី</string>
     <string name="app_account_deleting">កំពុងលុបគណនីរបស់អ្នក…</string>
+    <string name="app_account_signing_out">កំពុងចេញ…</string>
+    <string name="app_account_still_signed_in">អ្នកនៅតែចូលគណនីនៅឡើយ៖ RHOBEAR មិនទាន់បានបញ្ជាក់ការចេញទេ។ ពិនិត្យការតភ្ជាប់របស់អ្នក រួចព្យាយាមម្តងទៀត។</string>
     <string name="app_account_delete_title">លុបគណនី RHOBEAR របស់អ្នកឬ?</string>
     <string name="app_account_delete_message">វានឹងលុបគណនី RHOBEAR ទាំងមូលរបស់អ្នក មិនមែនតែកម្មវិធីនេះទេ៖ ទិន្នន័យដែលបានរក្សាទុក សោ API និងម៉ាស៊ីនមេណាមួយដែលអ្នកជួលពីយើង រួមទាំងអ្វីៗទាំងអស់នៅលើវា។ ក្រេឌីតដែលមិនទាន់ប្រើនឹងបាត់បង់។ វាមិនអាចត្រឡប់វិញបានទេ។</string>
     <string name="app_account_delete_details">អ្វីដែលត្រូវលុប អ្វីដែលយើងត្រូវរក្សាទុក និងរបៀបទទួលច្បាប់ចម្លងជាមុន៖ %1$s</string>
