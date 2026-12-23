@@ -73,7 +73,7 @@ struct VoiceAIConsentSheet: View {
   /// What a call is, for someone who has never made one. The Talk sheet says it too.
   static let liveAudio = """
   This is live audio: you talk, it answers, and you can cut in. Your agents keep working while you talk. \
-  It uses more than typing: listening, speaking and the AI, all on your own key.
+  It uses more than typing: listening, speaking and the AI.
   """
 
   var body: some View {
