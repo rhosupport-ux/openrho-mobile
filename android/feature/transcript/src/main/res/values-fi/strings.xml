@@ -160,10 +160,6 @@
         <item quantity="one">%1$d ajatus</item>
         <item quantity="other">%1$d ajatusta</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Käytetty %1$d työkalu</item>
-        <item quantity="other">Käytetty %1$d työkalua</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Kysymys</string>

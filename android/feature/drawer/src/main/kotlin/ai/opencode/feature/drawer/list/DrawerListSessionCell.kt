@@ -125,7 +125,7 @@ interface DrawerListRevealValues {
 
 object DrawerListSessionCell {
     /** The status slot (ring or dot). */
-    val indicatorSize: Dp = 18.dp
+    val indicatorSize: Dp = 22.dp
 
     /** Session List Options: where a project's rail starts, from the list's edge, and its width. */
     val railStart: Dp = 27.dp
@@ -435,11 +435,12 @@ fun DrawerListSessionCell(
                         .size(DrawerListSessionCell.indicatorSize),
                     contentAlignment = Alignment.Center,
                 ) {
-                    DrawerListActivityRing(
-                        isSpinning = row.indicator == Indicator.running && !row.reducedMotion,
-                        opaqueTail = row.increasedContrast,
-                        modifier = Modifier.size(14.dp).graphicsLayer { alpha = ringAlpha },
-                    )
+                    if (ringAlpha > 0f) {
+                        DrawerListOrb(
+                            isWorking = row.indicator == Indicator.running && !row.reducedMotion,
+                            modifier = Modifier.graphicsLayer { alpha = ringAlpha },
+                        )
+                    }
                     OpenCodeIcon(
                         SFSymbol.CircleFill,
                         contentDescription = null,

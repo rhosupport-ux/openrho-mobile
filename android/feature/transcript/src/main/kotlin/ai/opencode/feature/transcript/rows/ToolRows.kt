@@ -1,5 +1,9 @@
 package ai.opencode.feature.transcript.rows
 
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.clipToBounds
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.HouseMotion
 import ai.opencode.core.motion.rememberReduceMotion
@@ -388,6 +392,48 @@ fun LiveThoughtView(thought: OpenCodeTranscriptItem.Reasoning, modifier: Modifie
     TranscriptBand(modifier, verticalPadding = InlineRowMetrics.bandPadding) {
         ThoughtBody(thought.id, InlineToolRow.Kind.Thought(thought.text, inProgress = true, isSummary = thought.isSummary), Modifier.padding(vertical = TranscriptMetrics.compact))
     }
+}
+
+/**
+ * The newest words of a thought on its way, three lines of them, under the Working line. They come
+ * and go with the thought; a tap opens all of it.
+ */
+@Composable
+fun ThoughtPeek(thought: OpenCodeTranscriptItem.Reasoning, onOpen: () -> Unit) {
+    val words = thoughtTail(thought.text)
+    if (words.isEmpty()) return
+    val style = OpenCodeTextStyles.subheadline
+    val height = with(LocalDensity.current) { style.lineHeight.toDp() * 3 }
+    Box(
+        Modifier
+            .fillMaxWidth()
+            // The words change too fast to be read out; the line itself opens them.
+            .clearAndSetSemantics {}
+            .clickable(interactionSource = null, indication = null, onClick = onOpen)
+            .heightIn(max = height)
+            .clipToBounds()
+            // The oldest line leaves softly.
+            .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+            .drawWithContent {
+                drawContent()
+                drawRect(Brush.verticalGradient(0f to Color.Black.copy(alpha = .25f), 1f / 3 to Color.Black), blendMode = BlendMode.DstIn)
+            },
+    ) {
+        Text(
+            words,
+            Modifier.fillMaxWidth().wrapContentHeight(Alignment.Bottom, unbounded = true),
+            style = style,
+            color = OpenCodeTheme.colors.tertiaryText,
+        )
+    }
+}
+
+/** The last words of a thought, without the Markdown marks that mean nothing in three lines. */
+internal fun thoughtTail(text: String): String {
+    val plain = text.trim().replace("**", "").replace("`", "").replace(Regex("(?m)^#+ +"), "").replace(Regex("\n{2,}"), "\n")
+    if (plain.length <= 400) return plain
+    val tail = plain.takeLast(400)
+    return tail.drop(tail.indexOfFirst(Char::isWhitespace).coerceAtLeast(0)).trim()
 }
 
 @Composable

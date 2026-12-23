@@ -160,10 +160,6 @@
         <item quantity="one">%1$d Gedanke</item>
         <item quantity="other">%1$d Gedanken</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d Tool verwendet</item>
-        <item quantity="other">%1$d Tools verwendet</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Frage</string>

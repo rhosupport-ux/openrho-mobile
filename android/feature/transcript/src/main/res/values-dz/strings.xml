@@ -157,9 +157,6 @@
     <plurals name="transcript_thought_count">
         <item quantity="other">བསམ་བློ་ %1$d</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">ལག་ཆ་ %1$d ལག་ལེན་འཐབ་ཡོདཔ།</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">དྲི་བ།</string>

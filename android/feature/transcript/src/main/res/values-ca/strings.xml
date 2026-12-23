@@ -163,11 +163,6 @@
         <item quantity="many">%1$d de pensaments</item>
         <item quantity="other">%1$d pensaments</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">S\'ha fet servir %1$d eina</item>
-        <item quantity="many">S\'han fet servir %1$d eines</item>
-        <item quantity="other">S\'han fet servir %1$d eines</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Pregunta</string>

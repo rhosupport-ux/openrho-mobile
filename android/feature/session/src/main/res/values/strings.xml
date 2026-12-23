@@ -81,6 +81,10 @@
     <string name="session_fork">Fork</string>
     <string name="session_toggle_on_description">On</string>
     <string name="session_toggle_off_description">Off</string>
+    <string name="session_menu_thinking">Thinking</string>
+    <string name="session_menu_thinking_open">Always Open</string>
+    <string name="session_menu_thinking_folded">Folded</string>
+    <string name="session_menu_thinking_hidden">Hidden</string>
     <string name="session_read_answers_aloud">Read Answers Aloud</string>
     <string name="session_export">Export</string>
     <string name="session_export_markdown">Markdown</string>

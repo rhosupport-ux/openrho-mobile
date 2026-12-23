@@ -2,6 +2,7 @@
 
 package ai.opencode.feature.session
 
+import ai.opencode.feature.transcript.rows.ThoughtPeek
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.HouseMotion
@@ -941,7 +942,7 @@ fun WorkingIndicator(
 ) {
     val density = LocalDensity.current
     val fontScale = density.fontScale
-    val orbSize = (20 * fontScale).dp
+    val orbSize = (32 * fontScale).dp
     val spacing = (8 * fontScale).dp
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(spacing)) {
         // The words beside it say the state.
@@ -1105,6 +1106,7 @@ fun WorkingLineRow(
             ThinkingOfferRow(thinkingOffer) { onThinkingAsk(thinking.thought.id, it) }
         }
         if (thought != null && isOpen == true) LiveThoughtView(thought, Modifier.padding(top = TranscriptMetrics.clustered))
+        if (thought != null && isOpen == false) ThoughtPeek(thought) { disclosure.toggleLiveThought(thought.id) }
     }
 }
 

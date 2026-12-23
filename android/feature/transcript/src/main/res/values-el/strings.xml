@@ -160,10 +160,6 @@
         <item quantity="one">%1$d σκέψη</item>
         <item quantity="other">%1$d σκέψεις</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Χρησιμοποιήθηκε %1$d εργαλείο</item>
-        <item quantity="other">Χρησιμοποιήθηκαν %1$d εργαλεία</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Ερώτηση</string>

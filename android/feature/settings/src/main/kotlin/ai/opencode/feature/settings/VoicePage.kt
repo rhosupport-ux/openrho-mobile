@@ -185,7 +185,13 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
                 }
             }
         }
-        settingsSection(key = "key", header = words.key, footer = if (keySource.isPhoneKey) footerText(words.keyFooter) else null) { KeyRows(state, store, voice) }
+        settingsSection(key = "key", header = words.key, footer = footerText(words.keyFooter)) {
+            KeyRows(state, store, voice)
+            SettingsDivider()
+            SettingsRow(stringResource(R.string.settings_voice_page_key_chats), symbol = null, modifier = Modifier.testTag("voice-keys-chats")) {
+                store.send(SettingsFeature.Action.PagePushed(SettingsPage.Connections))
+            }
+        }
         settingsSection(key = "calls", header = words.calls) { CallRows(state, store, voice, settings) }
     }
 }

@@ -166,12 +166,6 @@
         <item quantity="few">%1$d misli</item>
         <item quantity="other">%1$d misli</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Uporabljeno %1$d orodje</item>
-        <item quantity="two">Uporabljeni %1$d orodji</item>
-        <item quantity="few">Uporabljena %1$d orodja</item>
-        <item quantity="other">Uporabljenih %1$d orodij</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Vprašanje</string>

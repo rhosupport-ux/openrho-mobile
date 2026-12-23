@@ -160,9 +160,41 @@
         <item quantity="one">%1$d thought</item>
         <item quantity="other">%1$d thoughts</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Used %1$d tool</item>
-        <item quantity="other">Used %1$d tools</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s, and more</string>
+    <string name="transcript_tools_searched_web">Searched the web</string>
+    <string name="transcript_tools_searched_files">Searched the files</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Read %1$s</string>
+    <string name="transcript_tools_changed_one">Changed %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Read a page</item>
+        <item quantity="other">Read %1$d pages</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Read a file</item>
+        <item quantity="other">Read %1$d files</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Changed a file</item>
+        <item quantity="other">Changed %1$d files</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Ran a command</item>
+        <item quantity="other">Ran %1$d commands</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Ran a script</item>
+        <item quantity="other">Ran %1$d scripts</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Asked an agent</item>
+        <item quantity="other">Asked %1$d agents</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Used %1$s</item>
+        <item quantity="other">Used %1$s %2$d times</item>
     </plurals>
 
     <!-- Question rows -->

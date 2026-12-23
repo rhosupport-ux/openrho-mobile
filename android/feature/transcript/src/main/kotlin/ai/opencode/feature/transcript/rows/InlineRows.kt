@@ -331,7 +331,7 @@ data class InlineToolGroupHeader(
 
 object ToolGroupLabel {
     /**
-     * The collapsed row's label and quiet cue. With tools, “Used 12 tools”; a lone notice says
+     * The collapsed row's label and quiet cue. With tools, what they did ([ToolSummary]); a lone notice says
      * what it was (“Shell finished”), several of one kind are counted (“2 subagents finished”),
      * and any other notices are Updates.
      */
@@ -352,7 +352,7 @@ object ToolGroupLabel {
         }
         val denied = tools.any { (it as? OpenCodeTranscriptItem.Tool)?.call?.decline == OpenCodeToolCall.Decline.Denied }
         // A denied call is an answer: a quiet cue, like a failed notice's.
-        return localizedPlural(R.plurals.transcript_tool_group_used, toolCount, toolCount) to (failedNotices(tools) ?: if (denied) localized(R.string.transcript_tool_denied) else null)
+        return ToolSummary.of(tools.mapNotNull { (it as? OpenCodeTranscriptItem.Tool)?.call }) to (failedNotices(tools) ?: if (denied) localized(R.string.transcript_tool_denied) else null)
     }
 
     /**

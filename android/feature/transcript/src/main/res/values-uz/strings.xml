@@ -160,10 +160,6 @@
         <item quantity="one">%1$d ta fikr</item>
         <item quantity="other">%1$d ta fikr</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d ta vosita ishlatildi</item>
-        <item quantity="other">%1$d ta vosita ishlatildi</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Savol</string>

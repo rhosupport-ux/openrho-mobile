@@ -157,9 +157,6 @@
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d件の思考</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">%1$d個のツールを使用</item>
-    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">質問</string>
