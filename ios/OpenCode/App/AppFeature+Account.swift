@@ -16,6 +16,9 @@ extension AppFeature {
         guard state.home != nil else { return selectServer(server, &state) }
         return switchServer(to: server, &state)
 
+      case .account(.signInFinished(_, .success)):
+        return state.home == nil ? .none : .send(.home(.settings(.thinkingSyncRequested)))
+
       case .account(.delegate(.signedOut)):
         var seen: Set<String> = []
         let forgotten = state.knownServers.filter {

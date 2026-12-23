@@ -387,6 +387,7 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
     self.dismissKeyboard = dismissKeyboard
     self.onPreviewImage = onPreviewImage
     super.init(nibName: nil, bundle: nil)
+    disclosure.setOpensThoughts(configuration.opensThoughts)
     inlineAudioPlayer.fallbackPathsProvider = { [weak self] in
       self?.inlineAudioFallbackPaths() ?? []
     }
@@ -771,6 +772,7 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
     let oldConfiguration = configuration
     let wasBrowsingBeforeApply = !sessionChanged && visit.behavior.mode == .browsing
     configuration = newConfiguration
+    disclosure.setOpensThoughts(newConfiguration.opensThoughts)
     // A run that ends settles every reply's line hold, rows off screen too.
     if oldConfiguration.isRunning, !newConfiguration.isRunning { textReveal.settleAll() }
     if !sessionChanged {

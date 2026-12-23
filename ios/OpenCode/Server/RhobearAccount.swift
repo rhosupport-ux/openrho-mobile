@@ -122,6 +122,31 @@ nonisolated struct RhobearAccountClient: Sendable {
     return answer.machine
   }
 
+  /// The account's Thinking choice (`/v1/account/settings`, key `thinking`), after sending it `unsent` when given.
+  /// Nil when none was ever chosen. The settings are versioned: a change from another device meanwhile is read again once.
+  func syncThinking(_ account: RhobearAccount, unsent: ThinkingView?) async throws(RhobearAccountError) -> ThinkingView? {
+    struct Answer: Decodable {
+      struct Settings: Decodable { var thinking: String? }
+      var version: Int
+      var settings: Settings?
+      var thinking: ThinkingView? { settings?.thinking.flatMap(ThinkingView.init(rawValue:)) }
+    }
+    let path = ["v1", "account", "settings"]
+    for attempt in 0..<2 {
+      let current: Answer = try await call("GET", path, account: account)
+      guard let unsent, current.thinking != unsent else { return current.thinking }
+      do throws(RhobearAccountError) {
+        let saved: Answer = try await call(
+          "PATCH", path, account: account, body: ["version": current.version, "settings": ["thinking": unsent.rawValue]]
+        )
+        return saved.thinking
+      } catch {
+        guard error.status == 409, attempt == 0 else { throw error }
+      }
+    }
+    throw .malformed
+  }
+
   /// Ends this phone's session only (`POST /v1/auth/devices/sign-out`), whether
   /// or not the phone is on the account's device list; the other sign-ins stay.
   /// Returns only when the cloud said so.

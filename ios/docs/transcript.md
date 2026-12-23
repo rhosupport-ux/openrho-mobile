@@ -554,6 +554,16 @@ change must keep, and the tests that pin them.
   Thinking, Waiting for Input on a pending request, then a 0.55 s Done or Failed
   flash when a run the server answered ends. A run that answers after an earlier
   run's error in the same turn ends Done, and that error row stays put.
+- **Thoughts.** While the model thinks, a tap on the line opens its thoughts under the reply
+  (`ThoughtView`): quieter type, a frame of at most 320 pt that follows the newest words,
+  Copy. When the thought ends it folds to “Thought for 43 s” among the tools around it
+  (it isn't counted as one), and opens again there, also in old sessions. A model whose maker
+  sends no words reads “This model does not share its thoughts.”; one that sends a summary
+  (`OpenCodeModel.summarizesThoughts`) says so. **Settings › Sessions › Thinking** is Always
+  Open, Folded (the default) or Hidden (`@Shared(.thinkingView)`), kept in the RHOBEAR account
+  for every device. A tap counts for the running turn; the next one follows Settings again.
+  The words live apart from the line's state (`ThoughtWords`), so a closed thought redraws
+  nothing. Listen, calls, Copy of a reply and the New divider never use a thought.
 - It then hands off to the reply's copy button in the same row (D-25,
   `WorkingHandoffPose`); `WorkingLineRow` lays out like the reply end, so nothing
   moves. A turn without text only fades it out; Reduce Motion cross-fades.

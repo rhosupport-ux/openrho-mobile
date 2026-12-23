@@ -220,6 +220,7 @@ nonisolated extension OpenCodeClient {
     var limit: Limit?
     var variants: [Variant]?
     var defaultVariant: String?
+    var thoughts: String?
 
     // An audio-capable model behind a Chat Completions route still receives
     // an unsupported-file error. Mirror the server's audio protocol gate.
@@ -264,7 +265,8 @@ nonisolated extension OpenCodeClient {
           level != "default" && (variants ?? []).contains { $0.id == level } ? level : nil
         },
         canonicalProviderID: canonical,
-        providerName: providerNames[providerID]
+        providerName: providerNames[providerID],
+        summarizesThoughts: thoughts == "summary"
       )
     }
   }
@@ -597,8 +599,10 @@ nonisolated extension OpenCodeClient {
         name = try c.decodeIfPresent(String.self, forKey: .name)
         state = try c.decodeIfPresent(ToolStatePayload.self, forKey: .state)
         time = try c.decodeIfPresent(PartTime.self, forKey: .time)
+      case "reasoning":
+        text = try c.decodeIfPresent(String.self, forKey: .text)
+        time = try c.decodeIfPresent(PartTime.self, forKey: .time)
       default:
-        // Skip `"reasoning"` text and encrypted state payloads.
         break
       }
     }

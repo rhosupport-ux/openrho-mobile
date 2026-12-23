@@ -116,7 +116,9 @@ extension HomeFeature {
     eventStreamFocus.publish(sceneWindow.id, state.streamFocusSessionIDs)
     let voiceLiveActivity = voiceLiveActivity
     let dictationLiveActivity = dictationLiveActivity
+    @Shared(.rhobearAccount) var account
     return .merge(
+      account == nil ? .none : .send(.settings(.thinkingSyncRequested)),
       state.isConnected
         ? .merge(refreshAttention(state), resolveActiveAncestry(state))
         : refreshSnapshot(&state),

@@ -419,7 +419,7 @@ struct SessionTranscriptView: View {
     let isFailedFinale = working?.phase == WorkingActivity.Phase.failed
     let sentNow: Bool? = store.isDraft || store.draftBecameSessionID != nil ? true : nil
     let (entries, newMessages) = cache.resolveEntries(
-      visibleItems: visibleItems,
+      visibleItems: store.state.withThoughts(visibleItems),
       allItems: store.items,
       revision: revision,
       showsWorking: showsWorking,
@@ -448,6 +448,7 @@ struct SessionTranscriptView: View {
       isRunning: showsWorking,
       hasPendingRequests: store.hasPendingRequests,
       working: working,
+      opensThoughts: store.thinkingView == .open,
       actionableRunErrorID: actionableErrorID,
       actionableRunErrorActions: actionableErrorID == nil ? [] : store.actionableRunErrorActions,
       subagents: store.transcriptSubagents,
@@ -560,6 +561,7 @@ struct SessionTranscriptView: View {
       arrival: scrollEdgeBridge.workingArrival(
         .of(visibleItems, thought: store.liveThought), textLength: growing, sawRunStart: run.startID != nil, now: Date()
       ),
+      showsThought: store.liveThought == nil || store.thinkingView == .hidden ? nil : store.showsLiveThought,
       isChecking: store.refresh != nil
     ) : nil
     // The flash plays on through events that trail the run's end.
@@ -763,6 +765,8 @@ struct SyncingSessionTitle: View {
 /// input”) with the house text swap when the status changes.
 struct WorkingIndicator: View {
   var activity = WorkingActivity()
+  /// Opens or closes the running thought.
+  var toggleThought: (() -> Void)?
   @Environment(\.dynamicTypeSize) var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.transcriptTimelineGate) private var timelineGate
@@ -849,6 +853,25 @@ struct WorkingIndicator: View {
       .foregroundStyle(.secondary)
       .animation(HouseMotion.easeOut(reduceMotion ? HouseMotion.reducedDuration : HouseMotion.durationInstant), value: activity.title)
       .animation(HouseMotion.easeOut(reduceMotion ? HouseMotion.reducedDuration : HouseMotion.durationInstant), value: isRetrying)
+      if let isOpen = activity.showsThought, let toggleThought, activity.phase == .running, !activity.needsInput, !isRetrying {
+        Button(action: toggleThought) {
+          Image(systemName: "chevron.right")
+            .font(.caption.weight(.semibold))
+            .rotationEffect(.degrees(isOpen ? 90 : 0))
+            .foregroundStyle(ThemePalette.tertiaryText)
+            // The words beside it take the tap too.
+            .padding(.leading, 200)
+            .padding(.trailing, 16)
+            .padding(.vertical, 14)
+            .contentShape(.rect)
+            .padding(.leading, -200)
+            .padding(.trailing, -16)
+            .padding(.vertical, -14)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(isOpen ? "Hide Thoughts" : "Show Thoughts")
+        .accessibilityIdentifier("working-thoughts")
+      }
     }
     // The size of the Used N rows around it, a step heavier so it reads as live.
     // VoiceOver finds the text alone, on its own frame: the orb's glow spills
@@ -864,6 +887,7 @@ struct WorkingIndicator: View {
 /// glyph sharpens in where the reply's copy button then takes over.
 struct WorkingLineRow: View {
   var activity: WorkingActivity
+  var toggleThought: (() -> Void)?
   @Environment(\.accessibilityReduceMotion) var reduceMotion
   @Environment(\.scenePhase) var scenePhase
   @Environment(\.transcriptTimelineGate) private var timelineGate
@@ -898,7 +922,7 @@ struct WorkingLineRow: View {
       .overlay(alignment: .leading) {
         // Shrinks about the copy glyph's centre, 9 pt in, where the orb sits.
         let scale = pose.indicatorScale
-        WorkingIndicator(activity: activity)
+        WorkingIndicator(activity: activity, toggleThought: toggleThought)
           .fixedSize(horizontal: false, vertical: true)
           .blur(radius: pose.indicatorBlur)
           .scaleEffect(scale, anchor: .leading)
