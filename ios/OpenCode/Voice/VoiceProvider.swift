@@ -101,6 +101,16 @@ nonisolated enum VoiceProviderState: Equatable, Sendable {
     }
   }
 
+  /// What makes it ready.
+  var wayOn: String? {
+    switch self {
+    case .unknown, .ready: label
+    case .noKey: "Add a key in OpenRho on that computer."
+    case .needsUpdate: "Update OpenRho on that computer."
+    case .offline: "Start that computer, then look again."
+    }
+  }
+
   var symbol: String? {
     switch self {
     case .unknown: nil
@@ -185,7 +195,7 @@ nonisolated struct VoiceProviderOption: Equatable, Identifiable, Sendable {
 
   /// "OpenAI on My Mac", or the server's name alone while it can't run calls.
   var name: String { brand == nil ? title : "\(title) on \(placeName)" }
-  var subtitle: String { brand == nil ? (state.label ?? "") : "On \(placeName)" }
+  var subtitle: String { brand == nil ? (state.wayOn ?? "") : "On \(placeName)" }
   var isReady: Bool { state == .ready }
 }
 

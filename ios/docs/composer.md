@@ -1422,7 +1422,7 @@ extra attempts; the identity is observational only (network-resilience.md).
   last 30 s, every 3 s once all have sat unchanged, and stops with the glyph: the
   capsule's glyphs and probe hold while the session isn't drawn (`DrawnProbe`: a
   pushed subagent or web page at rest, Catch Up, Settings). `shell-glyph` checkpoint.
-- **Subagent orb** (`AgentActivityGlyph`, `ActivityGyro`, `GyroPhosphor`): states morph
+- **Subagent orb** (`AgentActivityGlyph`, which draws our `RhoOrbAtWork`): states morph
   with momentum and never double back; Done and Failed stop once settled; still under
   Reduce Motion (`AgentRevealAndOrbModelTests`). State is derived in the view layer
   (`SubagentActivity`) from app state and `AgentActivityLedger`.
