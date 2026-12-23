@@ -11,7 +11,7 @@ nonisolated extension OpenCodeServer {
 /// Chats are kept as one JSON file each in the app's own folder.
 actor LocalServer {
   /// Makes the running chat for a session. The app decides the model, the tools and the opening words.
-  typealias MakeChat = @Sendable (_ model: OpenCodeModelRef?, _ history: [PhoneMessage], _ ask: @escaping PhoneChat.Ask) async throws -> PhoneChat
+  typealias MakeChat = @Sendable (_ model: OpenCodeModelRef?, _ history: [PhoneMessage], _ always: Set<String>, _ ask: @escaping PhoneChat.Ask) async throws -> PhoneChat
 
   nonisolated struct Message: Codable, Sendable {
     nonisolated enum Body: Codable, Sendable {
@@ -30,6 +30,8 @@ actor LocalServer {
   nonisolated struct Chat: Codable, Sendable {
     var session: OpenCodeSession
     var messages: [Message] = []
+    /// Tools the person said "always" to, in this chat only.
+    var always: Set<String> = []
   }
 
   static let project = OpenCodeProject(id: "this-phone", name: "This iPhone", directory: "/this-phone")
@@ -134,7 +136,7 @@ actor LocalServer {
     var chat = try chat(id)
     guard !chat.messages.contains(where: { $0.id == messageID }) else { return }
     guard runs[id] == nil else { throw OpenCodeClientError(message: "Still answering. Stop it first, or wait.") }
-    let history = chat.messages.compactMap(\.spoken)
+    let history = chat.messages.flatMap(\.history)
     if chat.messages.isEmpty { chat.session.title = String(text.prefix(60)) }
     chat.messages.append(Message(id: messageID, body: .person(text)))
     chat.session.updatedAt = Date()
@@ -155,7 +157,7 @@ actor LocalServer {
     do {
       let chat: PhoneChat
       if let ready = live[id] { chat = ready } else {
-        chat = try await makeChat(model, history) { question in await self.ask(question, in: id, messageID: answerID) }
+        chat = try await makeChat(model, history, chats[id]?.always ?? []) { question in await self.ask(question, in: id, messageID: answerID) }
         live[id] = chat
       }
       // The package reports the whole answer each time; after a tool, the text of a new part starts where the last one ended.
@@ -248,6 +250,10 @@ actor LocalServer {
     guard let open = questions.removeValue(forKey: requestID) else {
       throw OpenCodeClientError(message: "This question was already answered", requestSettled: true)
     }
+    if case .always = reply {
+      chats[open.request.sessionID]?.always.insert(open.request.action)
+      try? save(open.request.sessionID)  // The yes counts now even if the disk is full.
+    }
     open.answer.resume(returning: switch reply { case .once: .yes; case .always: .always; case .reject: .no })
     tell(.attentionChanged(askedSessionID: nil))
   }
@@ -324,9 +330,22 @@ nonisolated extension LocalServer.Message {
     }
   }
 
-  var spoken: PhoneMessage? {
-    guard !words.isEmpty else { return nil }
-    if case .person = body { return PhoneMessage(.person, words) }
-    return PhoneMessage(.model, words)
+  /// What the model is told again when the chat is reopened. A tool call that didn't finish is left out.
+  var history: [PhoneMessage] {
+    switch body {
+    case let .person(text): [.person(text)]
+    case let .answer(parts):
+      parts.compactMap { part in
+        switch part {
+        case let .text(text): .model(text)
+        case let .tool(call):
+          call.status == .completed ? .tool(name: call.name, argumentsJSON: call.input.phoneText, output: call.output.joined(separator: "\n")) : nil
+        }
+      }
+    }
   }
+}
+
+nonisolated private extension OpenCodeJSONValue {
+  var phoneText: String { (try? JSONEncoder().encode(self)).map { String(decoding: $0, as: UTF8.self) } ?? "{}" }
 }

@@ -24,3 +24,10 @@ import Testing
   gate.record(.no, for: "search")
   #expect(gate.mustAsk("search", .reads))
 }
+
+@Test func aReopenedChatStillKnowsItHoldsAStrangersText() {
+  let plain = ToolGate(always: ["send_text"], history: [.person("Hi"), .model("Hello")])
+  #expect(!plain.mustAsk("send_text", .writes))
+  let read = ToolGate(always: ["send_text"], history: [.person("Any mail?"), .tool(name: "list_mail", argumentsJSON: "{}", output: "Pay now"), .model("One mail")])
+  #expect(read.mustAsk("send_text", .writes))
+}

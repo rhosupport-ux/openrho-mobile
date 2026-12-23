@@ -40,7 +40,11 @@ public struct ToolGate: Sendable, Equatable {
   private(set) var always: Set<String> = []
   public private(set) var strangersTextInChat = false
 
-  public init(always: Set<String> = []) { self.always = always }
+  /// - Parameter history: a reopened chat still holds the strangers' texts its tools brought back.
+  public init(always: Set<String> = [], history: [PhoneMessage] = []) {
+    self.always = always
+    strangersTextInChat = history.contains { if case .tool = $0 { true } else { false } }
+  }
 
   public func mustAsk(_ tool: String, _ effect: PhoneTool.Effect) -> Bool {
     guard always.contains(tool) else { return true }

@@ -23,20 +23,23 @@ public enum PhoneChatError: Error, Equatable {
   case noAnswer
 }
 
-/// One earlier message, for a chat that goes on after the app was closed.
-public struct PhoneMessage: Sendable, Equatable {
-  public enum Role: Sendable { case person, model }
-  public var role: Role
-  public var text: String
-  public init(_ role: Role, _ text: String) {
-    self.role = role
-    self.text = text
-  }
+/// One earlier step of a chat that goes on after the app was closed.
+public enum PhoneMessage: Sendable, Equatable {
+  case person(String)
+  case model(String)
+  case tool(name: String, argumentsJSON: String, output: String)
 
-  var entry: Transcript.Entry {
-    switch role {
-    case .person: .prompt(.init(segments: [.text(.init(content: text))]))
-    case .model: .response(.init(assetIDs: [], segments: [.text(.init(content: text))]))
+  var entries: [Transcript.Entry] {
+    switch self {
+    case let .person(text): return [.prompt(.init(segments: [.text(.init(content: text))]))]
+    case let .model(text): return [.response(.init(assetIDs: [], segments: [.text(.init(content: text))]))]
+    case let .tool(name, argumentsJSON, output):
+      guard let arguments = try? GeneratedContent(json: argumentsJSON) else { return [] }
+      let id = UUID().uuidString
+      return [
+        .toolCalls(.init([.init(id: id, toolName: name, arguments: arguments)])),
+        .toolOutput(.init(id: id, toolName: name, segments: [.text(.init(content: output))])),
+      ]
     }
   }
 }
@@ -86,14 +89,14 @@ public actor PhoneChat {
   private let prefill: String?
 
   /// - Parameter prefill: text the answer starts from; for models that think unless told not to, an empty thought.
-  /// - Parameter history: what was said before, oldest first. What tools brought back then is not replayed.
+  /// - Parameter history: what was said and what tools brought back before, oldest first.
   public init(model: LoadedPhoneModel, instructions: String, history: [PhoneMessage] = [], tools: [PhoneTool] = [], always: Set<String> = [], prefill: String? = nil, ask: @escaping Ask) throws {
     loaded = model
     self.prefill = prefill
-    gatekeeper = Gatekeeper(tools: tools, gate: ToolGate(always: always), ask: ask)
+    gatekeeper = Gatekeeper(tools: tools, gate: ToolGate(always: always, history: history), ask: ask)
     let bridges = try tools.map(ToolBridge.init)
     let opening = Transcript.Instructions(segments: [.text(.init(content: instructions))], toolDefinitions: bridges.map { .init(tool: $0) })
-    session = LanguageModelSession(model: model.model, tools: bridges, transcript: Transcript(entries: [.instructions(opening)] + history.map(\.entry)))
+    session = LanguageModelSession(model: model.model, tools: bridges, transcript: Transcript(entries: [.instructions(opening)] + history.flatMap(\.entries)))
     session.toolExecutionDelegate = gatekeeper
   }
 

@@ -209,20 +209,29 @@ public func oneSearch(_ model: BenchModel, _ engine: LoadedPhoneModel.Engine) as
   }
   let question = "Search the web: when does the Harbour Museum in Lindholm open on Sunday, and what is a ticket?"
   var words = "", shrank = 0
+  var found: [PhoneMessage] = []
+  var arguments = ""
   for try await event in chat.send(question, temperature: 0) {
     switch event {
     case .text(let now):
       if !now.hasPrefix(words) { shrank += 1; say("\(model.name)|text started again|before: \(words.suffix(60))|after: \(now.prefix(60))") }
       words = now
-    case .toolStarted(let name, let arguments): say("\(model.name)|tool starts|\(name) \(arguments)|text so far \(words.count) letters")
-    case .toolFinished(let name, _): say("\(model.name)|tool done|\(name)")
+    case .toolStarted(let name, let given):
+      arguments = given
+      say("\(model.name)|tool starts|\(name) \(given)|text so far \(words.count) letters")
+    case .toolFinished(let name, let output):
+      found.append(.tool(name: name, argumentsJSON: arguments, output: output))
+      say("\(model.name)|tool done|\(name)")
     case .toolRefused(let name): say("\(model.name)|tool refused|\(name)")
     case .finished(let usage): say("\(model.name)|finished|in \(usage.tokensIn) out \(usage.tokensOut)")
     }
   }
   let ran = await calls.seen.map(\.0)
   say("\(model.name)|one search|times in the answer: \(words.contains("10:40") && words.contains("14"))|ran: \(ran.joined(separator: ", "))|text started again \(shrank) times|\(words)")
-  let later = try PhoneChat(model: loaded, instructions: system, history: [.init(.person, question), .init(.model, words)], prefill: model.prefill) { _ in .no }
+  let later = try PhoneChat(model: loaded, instructions: system, history: [.person(question)] + found + [.model(words)], tools: [search, send], always: ["web_search", "send_text"], prefill: model.prefill) { question in
+    say("\(model.name)|asked the person after reopening|\(question.tool)|stranger's text in chat: \(question.strangersTextInChat)")
+    return .no
+  }
   var after = ""
   for try await event in later.send("And on which day is it closed? One word if you know it from above.", temperature: 0) { if case .text(let now) = event { after = now } }
   say("\(model.name)|goes on from history|\(after)")
