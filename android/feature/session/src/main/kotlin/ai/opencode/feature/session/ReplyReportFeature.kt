@@ -9,6 +9,8 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.rhobear.ReplyReport
 import ai.opencode.server.rhobear.ReplyReportClient
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 
 /** Reporting one AI reply to RHOBEAR, from the reply itself and without leaving the app. */
 class ReplyReportFeature : Reducer<ReplyReportFeature.State, ReplyReportFeature.Action> {
@@ -50,7 +52,8 @@ class ReplyReportFeature : Reducer<ReplyReportFeature.State, ReplyReportFeature.
                     state.copy(isSending = true, failed = false),
                     Effect.run { send ->
                         val reference = try {
-                            client.send(report)
+                            // Once sent it finishes, even if the session under the sheet changes.
+                            withContext(NonCancellable) { client.send(report) }
                         } catch (cancellation: CancellationException) {
                             throw cancellation
                         } catch (_: Exception) {

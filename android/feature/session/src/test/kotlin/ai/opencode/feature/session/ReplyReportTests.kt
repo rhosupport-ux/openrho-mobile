@@ -13,6 +13,7 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.rhobear.ReplyReport
 import ai.opencode.server.rhobear.ReplyReportClient
 import ai.opencode.server.rhobear.RhobearAccountError
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -97,6 +98,25 @@ class ReplyReportTests {
         store.receive(Report.Sent("RB-2")) { it.copy(isSending = false, reference = "RB-2") }
         assertFalse(store.state.canSend)
         store.finish()
+    }
+
+    @Test fun aSentReportArrivesEvenWhenItsSheetGoesAway() = sessionTest { h ->
+        val started = CompletableDeferred<Unit>()
+        val answer = CompletableDeferred<String>()
+        val arrived = LockIsolated(listOf<String>())
+        val sheet = open.copy(reason = ReplyReport.Reason.Hate)
+        val store = h.store(h.makeState().copy(replyReport = sheet)) {
+            this[ReplyReportClient] = ReplyReportClient {
+                started.complete(Unit)
+                answer.await().also { arrived.append(it) }
+            }
+        }
+        store.send(Action.ReplyReport(PresentationAction.Presented(Report.SendTapped))) { it.copy(replyReport = sheet.copy(isSending = true)) }
+        started.await()
+        store.send(Action.ReplyReport(PresentationAction.Dismiss)) { it.copy(replyReport = null) }
+        answer.complete("RB-3")
+        store.finish()
+        assertEquals(listOf("RB-3"), arrived.value)
     }
 
     @Test fun anEmptyReplyOpensNothingAndWhatIsBeingSentCannotChange() = sessionTest { h ->

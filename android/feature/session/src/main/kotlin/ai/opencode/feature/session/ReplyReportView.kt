@@ -27,6 +27,7 @@ import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -46,9 +47,14 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ReplyReportView(store: StoreOf<ReplyReportFeature.State, ReplyReportFeature.Action>, onClose: () -> Unit) {
     val state by store.collectState()
+    // While it sends the sheet stays, so the answer, or that none came, is always seen.
+    val sheetState = rememberModalBottomSheetState(
+        skipPartiallyExpanded = true,
+        confirmValueChange = { it != SheetValue.Hidden || !store.state.isSending },
+    )
     OpenCodeBottomSheet(
-        onDismissRequest = onClose,
-        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+        onDismissRequest = { if (!store.state.isSending) onClose() },
+        sheetState = sheetState,
         modifier = Modifier.imePadding().testTag("reply-report"),
     ) {
         ReplyReportContent(state, onClose, store::send)
@@ -127,7 +133,7 @@ private fun Form(state: ReplyReportFeature.State, onClose: () -> Unit, send: (Re
         modifier = Modifier.fillMaxWidth().testTag("reply-report-send"),
         enabled = state.canSend,
     )
-    TextButton(onClick = onClose, modifier = Modifier.fillMaxWidth()) { Text(stringResource(CoreR.string.common_cancel)) }
+    TextButton(onClick = onClose, modifier = Modifier.fillMaxWidth(), enabled = !state.isSending) { Text(stringResource(CoreR.string.common_cancel)) }
 }
 
 @Composable
