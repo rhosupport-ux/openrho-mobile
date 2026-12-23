@@ -45,7 +45,7 @@ struct VoicePartTabs: View {
           .resizable()
           .scaledToFit()
           .frame(width: min(signSize, 56), height: min(signSize, 56))
-          .foregroundStyle(isPicked ? Color.accentColor : Color.primary)
+          .foregroundStyle(isPicked ? ThemePalette.accent : Color.primary)
         Text(item.rawValue)
           .font(.footnote.weight(.semibold))
           .foregroundStyle(Color.primary)
@@ -60,7 +60,7 @@ struct VoicePartTabs: View {
       .frame(maxWidth: .infinity)
       .padding(.horizontal, 4)
       .padding(.vertical, 12)
-      .background(isPicked ? Color.accentColor.opacity(0.12) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22, style: .continuous))
+      .background(isPicked ? ThemePalette.accent.opacity(0.12) : Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 22, style: .continuous))
       .contentShape(.rect(cornerRadius: 22, style: .continuous))
     }
     .openCodePressStyle()
@@ -90,7 +90,7 @@ struct VoiceChoiceRow: View {
       Spacer(minLength: 4)
       Image(systemName: "checkmark")
         .font(.subheadline.weight(.semibold))
-        .foregroundStyle(Color.accentColor)
+        .foregroundStyle(ThemePalette.accent)
         .opacity(isPicked ? 1 : 0)
         .accessibilityHidden(true)
     }
@@ -105,6 +105,7 @@ struct VoiceSpeaksSections: View {
   let store: StoreOf<VoiceSettingsFeature>
   var send: (HomeFeature.SettingsAction) -> Void
   @Shared(.listenVoice) private var saved
+  @Shared(.readsAnswersAloud) private var reads
   @State private var name: String?
 
   var body: some View {
@@ -119,6 +120,8 @@ struct VoiceSpeaksSections: View {
       }
     }
     Section {
+      Toggle("Read Answers Aloud", isOn: Binding($reads))
+        .accessibilityIdentifier("listen-reads-answers")
       NavigationLink {
         ListenVoicePicker()
       } label: {
@@ -137,7 +140,7 @@ struct VoiceSpeaksSections: View {
     } header: {
       Text("Reading answers aloud")
     } footer: {
-      Text("Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices.")
+      Text(reads ? "Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it. Free, your \(ThisDevice.name) already has the voices." : "Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices.")
     }
     .task(id: saved) {
       name = saved.isEmpty ? nil : await ListenVoice.installed().first { $0.id == saved }?.name
@@ -322,7 +325,7 @@ struct ListenVoicePicker: View {
         Spacer(minLength: 4)
         Image(systemName: "checkmark")
           .font(.subheadline.weight(.semibold))
-          .foregroundStyle(Color.accentColor)
+          .foregroundStyle(ThemePalette.accent)
           .opacity(saved == id ? 1 : 0)
           .accessibilityHidden(true)
       }

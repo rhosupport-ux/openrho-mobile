@@ -151,6 +151,45 @@ extension TranscriptListViewController {
     }
   }
 
+  /// Read Aloud by itself (`readsAnswersAloud`): the answer of a run this
+  /// screen saw, once it is whole and the reader has it in front. Never in a
+  /// call, whose sound it would take.
+  func readFinishedAnswer(wasRunning: Bool, sessionChanged: Bool) {
+    if configuration.isRunning {
+      if !wasRunning || sessionChanged { listenController.stopReadingItself() }
+      visit.awaitsAnswer = true
+      return
+    }
+    guard visit.awaitsAnswer, case let .replyEnd(id, blocks)? = configuration.entries.last else { return }
+    visit.awaitsAnswer = false
+    @Shared(.readsAnswersAloud) var reads
+    guard reads, !timelineGate.isPaused, !store.callOwnsAudio else { return }
+    let text = ListenText.spoken(from: OpenCodeMarkdownBlock.markdown(from: blocks))
+    // Next turn: this runs inside SwiftUI's update, and the rows observe Listen.
+    Task { @MainActor [weak self] in self?.listenController.readFinished(entryID: id, text: text) }
+  }
+
+  /// The Working line must never stand still in front of the reader: a run
+  /// that finds the timelines paused reads again what paused them, on the
+  /// next turn (this runs inside SwiftUI's update).
+  func watchWorkingLine(isNew: Bool) {
+    guard isNew || timelineGate.isPaused else { return }
+    Task { @MainActor [weak self] in
+      guard let self, isViewLoaded else { return }
+      let wasPaused = timelineGate.isPaused
+      if wasPaused {
+        isSceneInBackground = readSceneInBackground()
+        // UIKit draws it, so a disappearance that never got its return is over.
+        if ViewVisibilityObserver.isShown(collectionView) { isListHidden = false }
+        observeListVisibility()
+      }
+      guard isNew || wasPaused != timelineGate.isPaused else { return }
+      AppLog.app.notice(
+        "working_line paused=\(timelineGate.isPaused) was_paused=\(wasPaused) reduce_motion=\(UIAccessibility.isReduceMotionEnabled) low_power=\(ProcessInfo.processInfo.isLowPowerModeEnabled)"
+      )
+    }
+  }
+
   /// An ancestor's visibility or the cover trait changed: an ancestor's alpha
   /// can be set every frame of a drag, so only a flip reconfigures anything.
   /// Covered, the list's motion lands (`landOffscreenMotion`); uncovered, a
