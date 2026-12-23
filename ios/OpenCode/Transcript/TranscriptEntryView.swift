@@ -953,7 +953,7 @@ struct ReplyCopyGlyph: View {
 }
 
 /// The reply's Listen glyph beside Copy, in the same 44 pt slot language: a
-/// speaker at rest, a spinner while the clip renders, pause/play while it
+/// speaker at rest, a spinner until the first sound, pause/play while it
 /// sounds, and a mark when it failed (a tap retries).
 private struct ReplyListenGlyph: View {
   let phase: ListenController.Phase?
@@ -1047,9 +1047,9 @@ private struct ReplyActions: View {
         Label("Report This Reply", systemImage: "exclamationmark.bubble")
       }
       .accessibilityIdentifier("reply-report")
-      // One line in the row's own height, so a failure never moves the transcript.
-      if listenController?.phase(for: entryID) == .failed {
-        Text("Couldn’t read this aloud. Tap ! to retry.")
+      // One line in the row's own height, so it never moves the transcript.
+      if let note = listenController?.note(for: entryID) {
+        Text(note)
           .font(.footnote)
           .foregroundStyle(.secondary)
           .lineLimit(1)

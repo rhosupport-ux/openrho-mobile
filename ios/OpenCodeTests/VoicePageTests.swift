@@ -22,35 +22,19 @@ struct VoicePageTests {
     #expect(voices[2].detail(locale: Locale(identifier: "en_US")) == "United Kingdom")
   }
 
-  /// A voice picked in Settings is its own clip: the old voice's never plays.
-  @Test func anotherVoiceReadsTheReplyAgain() async throws {
+  @Test func listenReadsWithThePickedVoice() {
     @Shared(.listenVoice) var picked
     defer { $picked.withLock { $0 = "" } }
-    let spoken = LockIsolated(0)
-    let directory = URL.temporaryDirectory.appending(component: "listen-voice-\(UUID().uuidString)", directoryHint: .isDirectory)
-    defer { try? FileManager.default.removeItem(at: directory) }
-    let controller = ListenController(
-      speech: SpeechClient(
-        synthesize: { _, _ in
-          spoken.withValue { $0 += 1 }
-          return SpeechAudio(samples: [0, 0.1], sampleRate: 22_050)
-        },
-        stop: { _ in }
-      ),
-      cache: ListenCache(directory: directory),
-      backend: ListenPlaybackBackend(play: { _, _ in }, pause: {}, resume: {}, stop: { _ in })
-    )
-    func read() async throws {
-      controller.toggle(entryID: "reply", text: "Done.")
-      for _ in 0..<200 where controller.phase(for: "reply") != nil { try await Task.sleep(for: .milliseconds(10)) }
-      #expect(controller.phase(for: "reply") == nil)
-    }
-    try await read()
-    try await read()
-    #expect(spoken.value == 1)
+    let voices = LockIsolated<[String]>([])
+    let controller = ListenController(speech: SpeechClient(read: { _, voice in
+      voices.withValue { $0.append(voice) }
+      return SpeechClient.Reading(events: AsyncThrowingStream { _ in }, pause: {}, resume: {})
+    }))
+    controller.toggle(entryID: "one", text: "Done.")
     $picked.withLock { $0 = "com.example.voice" }
-    try await read()
-    #expect(spoken.value == 2)
+    controller.toggle(entryID: "two", text: "Done.")
+    #expect(voices.value == ["", "com.example.voice"])
+    controller.stop()
   }
 
   /// Your OpenAI Account edits OpenAI's key even while calls use a model that has none.
