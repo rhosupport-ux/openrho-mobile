@@ -114,7 +114,7 @@
     <string name="server_error_load_server_details">Couldn’t load server details</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">This pairing code expired or was already used. Make a fresh one in OpenRho desktop (Settings → Pairing).</string>
+    <string name="server_error_pairing_expired">This pairing code expired or was already used. Make a fresh one in OpenRho on your computer: Machines → Pair a Phone (older versions: Settings → Pairing).</string>
     <string name="server_error_pairing_unsupported">This server doesn’t support pairing links. Update OpenRho on your server, or enter the server manually.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->

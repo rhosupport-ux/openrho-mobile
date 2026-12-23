@@ -19,14 +19,14 @@
     <string name="settings_whatsnew_action_open_page">Open %1$s</string>
     <string name="settings_whatsnew_page_servers">Servers</string>
     <string name="settings_resonance_clipboard_empty">Your clipboard is empty</string>
-    <string name="settings_resonance_link_problem">Enter a full pairing link from Settings → Pairing in OpenRho desktop.</string>
+    <string name="settings_resonance_link_problem">Enter a full pairing link from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing).</string>
     <string name="settings_resonance_scan_code">Scan Code</string>
     <string name="settings_resonance_scan_hint">Point at the code</string>
     <string name="settings_resonance_paste_link">Paste Link</string>
     <string name="settings_resonance_no_camera_title">No Camera Available</string>
     <string name="settings_resonance_camera_off_title">Camera Access Is Off</string>
     <string name="settings_resonance_camera_off_message">Allow camera access in Settings to scan a pairing code, or paste the link instead.</string>
-    <string name="settings_resonance_no_camera_message">Copy the pairing link from Settings → Pairing in OpenRho desktop on your server, then paste it here.</string>
+    <string name="settings_resonance_no_camera_message">Copy the pairing link from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing), then paste it here.</string>
     <string name="settings_resonance_pairing">Connecting…</string>
     <string name="settings_resonance_connected">Your computer is connected.</string>
     <string name="settings_resonance_failure_title">Couldn’t Pair</string>
@@ -34,7 +34,7 @@
     <string name="settings_resonance_add_server">Add Server</string>
     <string name="settings_resonance_link_header">Pairing link</string>
     <string name="settings_resonance_link_placeholder" translatable="false">https://…/auth/connect/…</string>
-    <string name="settings_resonance_link_hint">Copy it from **Settings → Pairing** in OpenRho desktop.</string>
+    <string name="settings_resonance_link_hint">Copy it from **Machines → Pair a Phone** in OpenRho on your computer.</string>
     <string name="settings_resonance_name_header">Server name (optional)</string>
     <string name="settings_resonance_name_label">Server name</string>
     <string name="settings_resonance_paste">Paste</string>

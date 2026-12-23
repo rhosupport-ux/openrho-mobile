@@ -5,6 +5,7 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.TemplateAssetImage
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.start.StartFeature.Action
 import ai.opencode.feature.settings.start.StartFeature.Page
@@ -69,6 +70,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /** The first start after its opening: the scenes, how to begin, and the computer. [signIn] is the app's own sign-in. */
 @Composable
@@ -136,7 +138,10 @@ fun StartView(
                     StartTitle(stringResource(R.string.settings_start_connect_title), Modifier.semantics { heading() })
                     StartLead(stringResource(R.string.settings_start_connect_intro))
                     if (computers != null) {
-                        StartNote(stringResource(R.string.settings_start_connect_signed_in))
+                        Text(
+                            stringResource(R.string.settings_start_connect_signed_in), style = OpenCodeTextStyles.callout, color = OpenCodeTheme.colors.text, textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth().clip(CARD).background(startFill).padding(horizontal = 16.dp, vertical = 12.dp),
+                        )
                         computers()
                     }
                 }
@@ -212,7 +217,7 @@ private fun StartScenes(state: StartFeature.State, catalog: StartCatalog?, reduc
             footer = { StartPrimary(stringResource(R.string.settings_start_next), { send(Action.Next) }) },
         ) {
             val (title, lead) = words(state.scene)
-            StartTitle(stringResource(title), Modifier.semantics { heading() })
+            StartTitle(stringResource(title), Modifier.semantics { heading() }, size = 27.sp)
             lead?.let { StartLead(stringResource(it)) }
             Spacer(Modifier.weight(1f))
             if (catalog != null) when (state.scene) {
@@ -242,8 +247,8 @@ internal fun StartJobs(state: StartFeature.State, catalog: StartCatalog, send: (
     val said = state.said()
     Pairs(catalog.jobs) { job, modifier ->
         StartCard({ send(Action.JobPicked(job.id)) }, modifier, chosen = said.job == job.id) {
-            StartPicture(job.icon, null, Modifier.size(48.dp).align(Alignment.CenterHorizontally))
-            Text(job.name, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = OpenCodeTheme.colors.text, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+            StartPicture(job.icon, null, Modifier.size(60.dp).align(Alignment.CenterHorizontally))
+            Text(job.name, style = strong(16), color = OpenCodeTheme.colors.text, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
     }
     StartNote(stringResource(R.string.settings_start_job_note))
@@ -412,9 +417,9 @@ internal fun StartHands(state: StartFeature.State, catalog: StartCatalog, send: 
             val picked = name in hands
             StartCard({ send(Action.HandTapped(name)) }, modifier, chosen = picked, padding = 10.dp) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (list === ours) StartPicture(catalog.icons[icon], null, Modifier.size(32.dp)) else StartGlyph(glyphs.getValue(icon))
+                    if (list === ours) StartPicture(catalog.icons[icon], null, Modifier.size(32.dp)) else StartGlyph(icon)
                     Column(Modifier.weight(1f)) {
-                        Text(stringResource(does), style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = OpenCodeTheme.colors.text)
+                        Text(stringResource(does), style = strong(15).copy(lineHeight = 19.sp), color = OpenCodeTheme.colors.text)
                         Text(name, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
                     }
                     Box(
@@ -430,15 +435,17 @@ internal fun StartHands(state: StartFeature.State, catalog: StartCatalog, send: 
 
 @Composable
 internal fun StartHeading(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText, modifier = modifier.fillMaxWidth().padding(start = 4.dp).semantics { heading() })
+    Text(text, style = strong(14), color = OpenCodeTheme.colors.secondaryText, modifier = modifier.fillMaxWidth().padding(start = 4.dp).semantics { heading() })
 }
 
-private val glyphs = mapOf("mail" to SFSymbol.EnvelopeBadge, "day" to SFSymbol.Calendar, "files" to SFSymbol.Folder, "code" to SFSymbol.AppleTerminal)
+private val glyphs = mapOf("mail" to SFSymbol.EnvelopeBadge, "day" to SFSymbol.Calendar, "files" to SFSymbol.Folder)
 
 @Composable
-private fun StartGlyph(symbol: SFSymbol) {
+private fun StartGlyph(hand: String) {
     Box(Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)).background(OpenCodeTheme.colors.tertiaryText.copy(alpha = 0.18f)), contentAlignment = Alignment.Center) {
-        OpenCodeIcon(symbol, contentDescription = null, size = 18.dp, tint = OpenCodeTheme.colors.text)
+        val symbol = glyphs[hand]
+        if (symbol != null) OpenCodeIcon(symbol, contentDescription = null, size = 18.dp, tint = OpenCodeTheme.colors.text)
+        else TemplateAssetImage("mcp-github", Modifier.size(18.dp), tint = OpenCodeTheme.colors.text)
     }
 }
 

@@ -75,11 +75,11 @@ internal fun ResonanceConnectedPage(
             bodyTop = layout.geometry.bottomAnchored(ResonanceGeometry.design(ResonanceFieldPage.connected).textTop),
             onOverflow = onOverflow,
         ) {
-            ResonanceMessage(title, palette, subtitle = note, host = screen.computerName ?: screen.host)
+            ResonanceMessage(title, palette, subtitle = note, computer = screen.computerName)
         }
     } else {
         ResonanceFlowPage(geometry = layout.geometry, bottomPadding = layout.bottomPadding, reservesMark = true) {
-            ResonanceMessage(title, palette, subtitle = note, host = screen.computerName ?: screen.host)
+            ResonanceMessage(title, palette, subtitle = note, computer = screen.computerName)
         }
     }
 }

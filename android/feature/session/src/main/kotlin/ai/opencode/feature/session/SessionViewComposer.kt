@@ -1165,10 +1165,9 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
             Layout(
                 content = {
                     HiddenUnderComposerPanel(host.composerPanelCovers || givesWay) {
-                        Column(verticalArrangement = Arrangement.spacedBy(StarterPromptTunables.listGap.dp)) {
-                            AnimatedVisibility(visible = showsStarterPrompts, enter = fadeIn(), exit = fadeOut()) {
-                                StarterPromptList(s.starterPrompts, onPick = { store.send(Action.StarterPromptTapped(it)) })
-                            }
+                        if (showsStarterPrompts) {
+                            StarterPromptList(s.starterPrompts, onPick = { store.send(Action.StarterPromptTapped(it)) })
+                        } else {
                             DraftProjectList(
                                 identity = s.taskIdentity,
                                 projects = s.recentProjects,
@@ -1183,7 +1182,9 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                 modifier = Modifier.onGloballyPositioned { listTop = it.positionInWindow().y },
             ) { measurables, constraints ->
                 val list = measurables.single().measure(constraints)
-                layout(list.width, list.height) { if (!givesWay || shown > 0f) list.place(0, 0) }
+                // The first jobs stand in the middle of the page, as the question they are.
+                val raised = if (showsStarterPrompts && listTop.isFinite()) ((listTop - headerBottom) / 2).roundToInt().coerceAtLeast(0) else 0
+                layout(list.width, list.height) { if (!givesWay || shown > 0f) list.place(0, -raised) }
             }
         }
     }

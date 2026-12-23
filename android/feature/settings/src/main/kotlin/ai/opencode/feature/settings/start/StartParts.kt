@@ -62,7 +62,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -106,18 +108,18 @@ internal fun StartBack(onBack: () -> Unit, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun StartTitle(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = OpenCodeTextStyles.title1.copy(lineBreak = LineBreak.Heading), color = OpenCodeTheme.colors.strongText, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
+internal fun StartTitle(text: String, modifier: Modifier = Modifier, size: TextUnit = OpenCodeTextStyles.pageTitle.fontSize) {
+    Text(text, style = OpenCodeTextStyles.pageTitle.copy(fontSize = size, lineBreak = LineBreak.Heading), color = OpenCodeTheme.colors.strongText, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
 }
 
 @Composable
 internal fun StartLead(text: String, modifier: Modifier = Modifier) {
-    Text(text, style = OpenCodeTextStyles.callout.copy(lineBreak = LineBreak.Heading), color = OpenCodeTheme.colors.secondaryText, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
+    Text(text, style = OpenCodeTextStyles.pageLead.copy(lineBreak = LineBreak.Heading), color = OpenCodeTheme.colors.secondaryText, textAlign = TextAlign.Center, modifier = modifier.fillMaxWidth())
 }
 
 @Composable
 internal fun StartNote(text: String, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Center) {
-    Text(text, style = OpenCodeTextStyles.footnote.copy(lineBreak = LineBreak.Heading), color = OpenCodeTheme.colors.secondaryText, textAlign = align, modifier = modifier.fillMaxWidth())
+    Text(text, style = OpenCodeTextStyles.callout.copy(lineBreak = LineBreak.Heading), color = OpenCodeTheme.colors.secondaryText, textAlign = align, modifier = modifier.fillMaxWidth())
 }
 
 @Composable
@@ -136,7 +138,7 @@ private fun StartButton(text: String, fill: Color, ink: Color, onClick: () -> Un
         modifier.fillMaxWidth().heightIn(min = 50.dp).clip(OpenCodeShape.capsule).background(fill)
             .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 12.dp),
         contentAlignment = Alignment.Center,
-    ) { Text(text, style = OpenCodeTextStyles.headline, color = ink, textAlign = TextAlign.Center) }
+    ) { Text(text, style = strong(17), color = ink, textAlign = TextAlign.Center) }
 }
 
 /** Words only: Skip, Later, Show me another. */
@@ -147,7 +149,7 @@ internal fun StartPlain(text: String, onClick: () -> Unit, modifier: Modifier = 
         horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), color = OpenCodeTheme.colors.accent, textAlign = TextAlign.Center)
+        Text(text, style = strong(16), color = OpenCodeTheme.colors.accent, textAlign = TextAlign.Center)
         if (leads) OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = 12.dp, tint = OpenCodeTheme.colors.accent)
     }
 }
@@ -175,7 +177,10 @@ internal fun StartCard(
 internal val startFill: Color
     @Composable @ReadOnlyComposable get() = MaterialTheme.colorScheme.surfaceContainerHigh
 
-internal val CARD = RoundedCornerShape(18.dp)
+internal val CARD = RoundedCornerShape(20.dp)
+
+/** What a card or button says first, at the drawing's size. */
+internal fun strong(size: Int) = OpenCodeTextStyles.headline.copy(fontSize = size.sp, fontWeight = FontWeight.SemiBold)
 
 /** Picture, name and what it means, in one row. */
 @Composable
@@ -188,12 +193,12 @@ internal fun StartRow(
     chosen: Boolean? = null,
     trailing: SFSymbol? = SFSymbol.ChevronRight,
 ) {
-    StartCard(onClick, modifier.fillMaxWidth(), chosen) {
+    StartCard(onClick, modifier.fillMaxWidth(), chosen, padding = 16.dp) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             icon()
             Column(Modifier.weight(1f)) {
-                Text(title, style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text)
-                note?.let { Text(it, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText) }
+                Text(title, style = strong(17), color = OpenCodeTheme.colors.text)
+                note?.let { Text(it, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText) }
             }
             trailing?.let { OpenCodeIcon(it, contentDescription = null, size = 14.dp, tint = OpenCodeTheme.colors.secondaryText) }
         }

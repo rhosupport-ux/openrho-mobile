@@ -26,6 +26,7 @@ import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
+import ai.opencode.server.ownName
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.retry.TransportFailure
 import kotlinx.coroutines.CoroutineScope
@@ -102,7 +103,7 @@ class AppFeatureResonanceTests {
 
     private fun saveServer() = shared.run { shared(ServerSharedKeys.savedServers).set(listOf(paired)) }
 
-    private fun home(): HomeFeature.State = shared.run { HomeFeature.State(paired, emptySnapshot) }
+    private fun home(server: OpenCodeServer = paired): HomeFeature.State = shared.run { HomeFeature.State(server, emptySnapshot) }
 
     // MARK: The landing
 
@@ -264,7 +265,12 @@ class AppFeatureResonanceTests {
         assertEquals(paired.host, ready.host)
         val connected = screen(landing.copy(resonance = idle.resonance.copy(landing = Landing.Connected)))
         assertEquals(ResonanceScreen.Page.Connected, connected.page)
-        assertEquals(paired.friendlyName, connected.computerName)
+        assertEquals(paired.ownName, connected.computerName)
+        fun nameOf(server: OpenCodeServer) = screen(landing.copy(home = home(server), resonance = idle.resonance.copy(landing = Landing.Connected))).computerName
+        val tunnel = paired.copy(url = "https://decreased-metal.opentunnel.xyz", alternateURLs = emptyList(), name = null, reportedHostname = null)
+        assertNull("random words are nobody's name", nameOf(tunnel))
+        assertEquals("Kitchen-Mac", nameOf(tunnel.copy(reportedHostname = "Kitchen-Mac")))
+        assertEquals("the form keeps it", "Kitchen-Mac", idle.load(tunnel.copy(reportedHostname = "Kitchen-Mac")).server.reportedHostname)
         assertEquals(paired.host, connected.host)
     }
 
