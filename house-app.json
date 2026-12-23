@@ -1,0 +1,151 @@
+{
+  "app": "OpenRho for phones",
+  "platforms": [
+    "iphone",
+    "android"
+  ],
+  "parts": {
+    "1": {
+      "iphone": {
+        "yes": "ios/OpenCode/Server/OpenCodeClient.swift"
+      },
+      "android": {
+        "yes": "android/server/src/main/kotlin/ai/opencode/server/OpenCodeClient.kt"
+      }
+    },
+    "2": {
+      "iphone": {
+        "yes": "ios/OpenCode/Session/TalkSetup.swift"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "phone 1.1",
+        "missing": "the wave in the empty message box; calls are not in the first version"
+      }
+    },
+    "3": {
+      "iphone": {
+        "later": "2027-01-15",
+        "who": "phone 1.1",
+        "missing": "pause, 15 seconds and speeds while it reads aloud; the RHOBEAR voice first in the list"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "phone 1.1",
+        "missing": "two-way talk in the first version, and pause, 15 seconds and speeds while it reads aloud"
+      }
+    },
+    "4": {
+      "iphone": {
+        "later": "2027-01-15",
+        "who": "local models",
+        "missing": "models that run on the phone; adding a provider or your own address"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "local models",
+        "missing": "models that run on the phone; adding a provider or your own address"
+      }
+    },
+    "5": {
+      "iphone": {
+        "later": "2027-01-15",
+        "who": "phone 1.1, local models",
+        "missing": "a page of their own, also away from home; connectors that run on the phone"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "phone 1.1, local models",
+        "missing": "a page of their own, also away from home; connectors that run on the phone"
+      }
+    },
+    "6": {
+      "iphone": {
+        "later": "2027-01-15",
+        "who": "phone 1.1",
+        "missing": "pages for agents, skills and memory with search; memory only at home"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "phone 1.1",
+        "missing": "pages for agents, skills and memory with search; memory only at home"
+      }
+    },
+    "7": {
+      "iphone": {
+        "later": "2027-03-31",
+        "who": "phone store",
+        "missing": "everything for sale; store rules decide what a phone may sell"
+      },
+      "android": {
+        "later": "2027-03-31",
+        "who": "phone store",
+        "missing": "everything for sale; store rules decide what a phone may sell"
+      }
+    },
+    "8": {
+      "iphone": {
+        "later": "2027-01-15",
+        "who": "phone 1.1",
+        "missing": "parts that are switched off today and not shown: choosing the agent, hiding models, sounds"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "phone 1.1",
+        "missing": "parts that are switched off today and not shown: choosing the agent, hiding models, sounds"
+      }
+    },
+    "9": {
+      "iphone": {
+        "later": "2027-01-15",
+        "who": "phone 1.1",
+        "missing": "the circle, the check and the confetti, as one component"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "phone 1.1",
+        "missing": "the circle, the check and the confetti, as one component"
+      }
+    },
+    "10": {
+      "iphone": {
+        "yes": "ios/OpenCode/Settings/Account/AccountView.swift"
+      },
+      "android": {
+        "yes": "android/app/src/main/kotlin/ai/opencode/app/AppFeatureAccount.kt"
+      }
+    },
+    "11": {
+      "iphone": {
+        "later": "2027-01-15",
+        "who": "phone 1.1",
+        "missing": "a comparison of every screen with the house look"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "phone 1.1",
+        "missing": "a comparison of every screen with the house look"
+      }
+    },
+    "12": {
+      "iphone": {
+        "later": "2027-01-15",
+        "who": "phone 1.1",
+        "missing": "the dithered orb behind the empty chat"
+      },
+      "android": {
+        "later": "2027-01-31",
+        "who": "phone 1.1",
+        "missing": "the dithered orb behind the empty chat"
+      }
+    },
+    "13": {
+      "iphone": {
+        "yes": "THIRD_PARTY_NOTICES.md"
+      },
+      "android": {
+        "yes": "THIRD_PARTY_NOTICES.md"
+      }
+    }
+  }
+}
