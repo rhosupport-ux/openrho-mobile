@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">এই উত্তর রিপোর্ট করুন</string>
     <string name="transcript_reply_listen_description">উত্তর শুনুন</string>
-    <string name="transcript_reply_listen_loading">উত্তরের অডিও লোড হচ্ছে</string>
     <string name="transcript_reply_listen_pause">বিরতি</string>
     <string name="transcript_reply_listen_resume">চালিয়ে যান</string>
-    <string name="transcript_reply_listen_failed">এই উত্তরটি বাজানো যায়নি</string>
-    <string name="transcript_reply_listen_unavailable">এই সার্ভারে শোনার সুবিধা নেই</string>
+    <string name="transcript_reply_listen_stop">শোনা বন্ধ করুন</string>
+    <string name="transcript_reply_listen_retry">আবার শুনুন</string>
+    <string name="transcript_listen_ready">কণ্ঠ প্রস্তুত হচ্ছে…</string>
+    <string name="transcript_listen_volume">ভলিউম একদম কমানো আছে।</string>
+    <string name="transcript_listen_busy">একটি কল শব্দ ব্যবহার করছে। আবার চেষ্টা করতে ! ট্যাপ করুন।</string>
+    <string name="transcript_listen_no_sound">কোনো শব্দ নেই। অন্য কণ্ঠের জন্য ! ট্যাপ করুন।</string>
+    <string name="transcript_listen_no_voice">এই ফোনে পড়ার কোনো কণ্ঠ নেই। Android-এর টেক্সট-টু-স্পিচ সেটিংসে একটি যোগ করুন।</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">কপি ত্রুটি</string>

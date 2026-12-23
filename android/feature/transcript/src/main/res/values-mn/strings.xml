@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Энэ хариултыг мэдээлэх</string>
     <string name="transcript_reply_listen_description">Хариултыг сонсох</string>
-    <string name="transcript_reply_listen_loading">Хариултын аудио ачаалж байна</string>
     <string name="transcript_reply_listen_pause">Түр зогсоох</string>
     <string name="transcript_reply_listen_resume">Үргэлжлүүлэх</string>
-    <string name="transcript_reply_listen_failed">Энэ хариултыг тоглох боломжгүй</string>
-    <string name="transcript_reply_listen_unavailable">Энэ сервер дээр сонсох боломжгүй</string>
+    <string name="transcript_reply_listen_stop">Сонсохоо зогсоох</string>
+    <string name="transcript_reply_listen_retry">Дахин сонсох</string>
+    <string name="transcript_listen_ready">Хоолойг бэлтгэж байна…</string>
+    <string name="transcript_listen_volume">Дууны түвшин бүрэн буурсан байна.</string>
+    <string name="transcript_listen_busy">Дуудлага дууг ашиглаж байна. Дахин оролдохын тулд ! дээр товшино уу.</string>
+    <string name="transcript_listen_no_sound">Дуу алга. Өөр хоолой сонсохын тулд ! дээр товшино уу.</string>
+    <string name="transcript_listen_no_voice">Энэ утсанд унших хоолой алга. Android-ын текстийг яриа болгох тохиргоонд нэмнэ үү.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Хуулбарлах алдаа</string>

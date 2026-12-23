@@ -52,11 +52,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">ລາຍງານຄຳຕອບນີ້</string>
     <string name="transcript_reply_listen_description">ຟັງຄຳຕອບນີ້</string>
-    <string name="transcript_reply_listen_loading">ກຳລັງໂຫຼດສຽງຄຳຕອບ</string>
     <string name="transcript_reply_listen_pause">ຢຸດຊົ່ວຄາຍ</string>
     <string name="transcript_reply_listen_resume">ສືບຕໍ່</string>
-    <string name="transcript_reply_listen_failed">ບໍ່ສາມາດຫຼິ້ນຄຳຕອບນີ້ໄດ້</string>
-    <string name="transcript_reply_listen_unavailable">ການຟັງບໍ່ພ້ອມໃຊ້ງານໃນເຊີບເວີນີ້</string>
+    <string name="transcript_reply_listen_stop">ຢຸດຟັງ</string>
+    <string name="transcript_reply_listen_retry">ຟັງອີກຄັ້ງ</string>
+    <string name="transcript_listen_ready">ກຳລັງກຽມສຽງ…</string>
+    <string name="transcript_listen_volume">ລະດັບສຽງຖືກຫຼຸດລົງຈົນສຸດ.</string>
+    <string name="transcript_listen_busy">ການໂທກຳລັງໃຊ້ສຽງຢູ່. ແຕະ ! ເພື່ອລອງໃໝ່.</string>
+    <string name="transcript_listen_no_sound">ບໍ່ມີສຽງ. ແຕະ ! ເພື່ອໃຊ້ສຽງອື່ນ.</string>
+    <string name="transcript_listen_no_voice">ໂທລະສັບນີ້ບໍ່ມີສຽງສຳລັບອ່ານ. ເພີ່ມໃນການຕັ້ງຄ່າຂໍ້ຄວາມເປັນສຽງເວົ້າຂອງ Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">ການສຳເນົາຜິດພາດ</string>

@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">ამ პასუხის გასაჩივრება</string>
     <string name="transcript_reply_listen_description">პასუხის მოსმენა</string>
-    <string name="transcript_reply_listen_loading">პასუხის აუდიოს ჩატვირთვა</string>
     <string name="transcript_reply_listen_pause">შეჩერება</string>
     <string name="transcript_reply_listen_resume">გაგრძელება</string>
-    <string name="transcript_reply_listen_failed">ამ პასუხის დაკვრა ვერ მოხერხდა</string>
-    <string name="transcript_reply_listen_unavailable">მოსმენა ამ სერვერზე მიუწვდომელია</string>
+    <string name="transcript_reply_listen_stop">მოსმენის შეჩერება</string>
+    <string name="transcript_reply_listen_retry">ხელახლა მოსმენა</string>
+    <string name="transcript_listen_ready">ხმა მზადდება…</string>
+    <string name="transcript_listen_volume">ხმა ბოლომდე ჩაწეულია.</string>
+    <string name="transcript_listen_busy">ხმას ზარი იყენებს. ხელახლა საცდელად შეეხეთ !-ს.</string>
+    <string name="transcript_listen_no_sound">ხმა არ ისმის. სხვა ხმისთვის შეეხეთ !-ს.</string>
+    <string name="transcript_listen_no_voice">ამ ტელეფონს საკითხავი ხმა არ აქვს. დაამატეთ Android-ის ტექსტის გახმოვანების პარამეტრებში.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">ასლის შეცდომა</string>

@@ -55,11 +55,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Nahlásit tuto odpověď</string>
     <string name="transcript_reply_listen_description">Poslechnout odpověď</string>
-    <string name="transcript_reply_listen_loading">Načítání zvuku odpovědi</string>
     <string name="transcript_reply_listen_pause">Pozastavit</string>
     <string name="transcript_reply_listen_resume">Pokračovat</string>
-    <string name="transcript_reply_listen_failed">Tuto odpověď se nepodařilo přehrát</string>
-    <string name="transcript_reply_listen_unavailable">Poslech není na tomto serveru k dispozici</string>
+    <string name="transcript_reply_listen_stop">Zastavit poslech</string>
+    <string name="transcript_reply_listen_retry">Poslechnout znovu</string>
+    <string name="transcript_listen_ready">Hlas se připravuje…</string>
+    <string name="transcript_listen_volume">Hlasitost je úplně stažená.</string>
+    <string name="transcript_listen_busy">Zvuk používá hovor. Klepnutím na ! to zkuste znovu.</string>
+    <string name="transcript_listen_no_sound">Žádný zvuk. Klepnutím na ! zkusíte jiný hlas.</string>
+    <string name="transcript_listen_no_voice">Tento telefon nemá hlas pro čtení. Přidejte ho v nastavení převodu textu na řeč v Androidu.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Chyba kopírování</string>

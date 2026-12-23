@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Bu cavabı bildir</string>
     <string name="transcript_reply_listen_description">Cavabı dinlə</string>
-    <string name="transcript_reply_listen_loading">Cavab səsi yüklənir</string>
     <string name="transcript_reply_listen_pause">Pauza</string>
     <string name="transcript_reply_listen_resume">Davam et</string>
-    <string name="transcript_reply_listen_failed">Bu cavabı dinləmək mümkün olmadı</string>
-    <string name="transcript_reply_listen_unavailable">Bu serverdə dinləmə mövcud deyil</string>
+    <string name="transcript_reply_listen_stop">Dinləməni dayandır</string>
+    <string name="transcript_reply_listen_retry">Yenidən dinlə</string>
+    <string name="transcript_listen_ready">Səs hazırlanır…</string>
+    <string name="transcript_listen_volume">Səs səviyyəsi tam aşağıdır.</string>
+    <string name="transcript_listen_busy">Səsi zəng istifadə edir. Yenidən cəhd üçün ! işarəsinə toxunun.</string>
+    <string name="transcript_listen_no_sound">Səs yoxdur. Başqa səs üçün ! işarəsinə toxunun.</string>
+    <string name="transcript_listen_no_voice">Bu telefonda oxumaq üçün səs yoxdur. Android-in mətndən nitqə ayarlarında əlavə edin.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopyalama xətası</string>

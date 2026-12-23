@@ -20,9 +20,6 @@ import ai.opencode.feature.composer.ComposerAutocompleteReducer
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.voice.DotScopeSimulation
 import ai.opencode.feature.voice.ListenPlayback
-import ai.opencode.feature.voice.RhoVoiceSelectionResolver
-import ai.opencode.feature.voice.SpeechSettings
-import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.feature.transcript.markdown.MarkdownQuote
@@ -105,32 +102,18 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
         }
     }
 
-    Action.ListenOffered -> Reduced(state.copy(offersListen = true))
     is Action.ListenTapped -> {
         if (action.texts.isEmpty() || state.isDraft) {
             Reduced(state)
         } else {
             haptics.play(Haptic.tap)
-            val server = state.server
-            val omni = state.voiceEngine.value == VoiceEngine.rhobearOmni
-            val selection = if (omni) RhoVoiceSelectionResolver.effective(server.persistenceID) else null
-            val settings = SpeechSettings(
-                voiceID = if (omni) selection?.voiceID else state.callVoice.value.rawValue,
-                engineID = state.voiceEngine.value.rawValue,
-                modelID = selection?.modelID,
-            )
             val owner = state.taskIdentity.toString()
             val listen = listen
-            val toggleOwned = listen.toggleOwned
             Reduced(
                 state,
                 Effect.run<Action> { send ->
-                    if (toggleOwned != null) {
-                        toggleOwned(owner, action.replyID, action.texts, server, settings)
-                    } else {
-                        listen.toggle(action.replyID, action.texts, server, settings)
-                    }
-                    // Until the playback is back at rest or done; a new tap replaces this collector.
+                    listen.toggle(owner, action.replyID, action.texts)
+                    // Until the playback is back at rest or failed; a new tap replaces this collector.
                     listen.state.transformWhile {
                         emit(it)
                         it is ListenPlayback.Loading || it is ListenPlayback.Playing || it is ListenPlayback.Paused

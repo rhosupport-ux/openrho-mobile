@@ -54,11 +54,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Signaler cette réponse</string>
     <string name="transcript_reply_listen_description">Écouter la réponse</string>
-    <string name="transcript_reply_listen_loading">Chargement de l’audio de la réponse</string>
     <string name="transcript_reply_listen_pause">Pause</string>
     <string name="transcript_reply_listen_resume">Reprendre</string>
-    <string name="transcript_reply_listen_failed">Impossible de lire cette réponse</string>
-    <string name="transcript_reply_listen_unavailable">Écouter n’est pas disponible sur ce serveur</string>
+    <string name="transcript_reply_listen_stop">Arrêter l’écoute</string>
+    <string name="transcript_reply_listen_retry">Réécouter</string>
+    <string name="transcript_listen_ready">Préparation de la voix…</string>
+    <string name="transcript_listen_volume">Le volume est au minimum.</string>
+    <string name="transcript_listen_busy">Un appel utilise le son. Touchez ! pour réessayer.</string>
+    <string name="transcript_listen_no_sound">Pas de son. Touchez ! pour essayer une autre voix.</string>
+    <string name="transcript_listen_no_voice">Ce téléphone n’a pas de voix pour lire. Ajoutez-en une dans les réglages de synthèse vocale d’Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Copier l’erreur</string>

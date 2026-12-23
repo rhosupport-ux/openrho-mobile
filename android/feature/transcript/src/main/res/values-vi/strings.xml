@@ -52,11 +52,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Báo cáo câu trả lời này</string>
     <string name="transcript_reply_listen_description">Nghe phản hồi</string>
-    <string name="transcript_reply_listen_loading">Đang tải âm thanh phản hồi</string>
     <string name="transcript_reply_listen_pause">Tạm dừng</string>
     <string name="transcript_reply_listen_resume">Tiếp tục</string>
-    <string name="transcript_reply_listen_failed">Không thể phát phản hồi này</string>
-    <string name="transcript_reply_listen_unavailable">Tính năng Nghe không khả dụng trên máy chủ này</string>
+    <string name="transcript_reply_listen_stop">Dừng nghe</string>
+    <string name="transcript_reply_listen_retry">Nghe lại</string>
+    <string name="transcript_listen_ready">Đang chuẩn bị giọng đọc…</string>
+    <string name="transcript_listen_volume">Âm lượng đang ở mức thấp nhất.</string>
+    <string name="transcript_listen_busy">Một cuộc gọi đang dùng âm thanh. Nhấn ! để thử lại.</string>
+    <string name="transcript_listen_no_sound">Không có tiếng. Nhấn ! để dùng giọng khác.</string>
+    <string name="transcript_listen_no_voice">Điện thoại này không có giọng đọc. Hãy thêm trong phần cài đặt chuyển văn bản thành giọng nói của Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Sao chép lỗi</string>

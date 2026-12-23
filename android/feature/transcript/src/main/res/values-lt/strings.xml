@@ -55,11 +55,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Pranešti apie šį atsakymą</string>
     <string name="transcript_reply_listen_description">Klausyti atsakymo</string>
-    <string name="transcript_reply_listen_loading">Įkeliamas atsakymo garsas</string>
     <string name="transcript_reply_listen_pause">Pristabdyti</string>
     <string name="transcript_reply_listen_resume">Tęsti</string>
-    <string name="transcript_reply_listen_failed">Nepavyko atkurti šio atsakymo</string>
-    <string name="transcript_reply_listen_unavailable">Klausymas neprieinamas šiame serveryje</string>
+    <string name="transcript_reply_listen_stop">Nebeklausyti</string>
+    <string name="transcript_reply_listen_retry">Klausyti dar kartą</string>
+    <string name="transcript_listen_ready">Balsas ruošiamas…</string>
+    <string name="transcript_listen_volume">Garsas visiškai nutildytas.</string>
+    <string name="transcript_listen_busy">Garsą naudoja skambutis. Bakstelėkite !, kad bandytumėte dar kartą.</string>
+    <string name="transcript_listen_no_sound">Garso nėra. Bakstelėkite !, kad išbandytumėte kitą balsą.</string>
+    <string name="transcript_listen_no_voice">Šiame telefone nėra skaitymo balso. Pridėkite jį „Android“ teksto vertimo kalba nustatymuose.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopijavimo klaida</string>

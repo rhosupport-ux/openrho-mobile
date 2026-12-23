@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">इस जवाब की रिपोर्ट करें</string>
     <string name="transcript_reply_listen_description">जवाब सुनें</string>
-    <string name="transcript_reply_listen_loading">जवाब का ऑडियो लोड हो रहा है</string>
     <string name="transcript_reply_listen_pause">रोकें</string>
     <string name="transcript_reply_listen_resume">जारी रखें</string>
-    <string name="transcript_reply_listen_failed">इस जवाब को प्ले नहीं किया जा सका</string>
-    <string name="transcript_reply_listen_unavailable">इस सर्वर पर सुनना उपलब्ध नहीं है</string>
+    <string name="transcript_reply_listen_stop">सुनना बंद करें</string>
+    <string name="transcript_reply_listen_retry">फिर से सुनें</string>
+    <string name="transcript_listen_ready">आवाज़ तैयार हो रही है…</string>
+    <string name="transcript_listen_volume">वॉल्यूम पूरी तरह कम है।</string>
+    <string name="transcript_listen_busy">कॉल ध्वनि का उपयोग कर रही है। फिर से कोशिश के लिए ! पर टैप करें।</string>
+    <string name="transcript_listen_no_sound">कोई आवाज़ नहीं। दूसरी आवाज़ के लिए ! पर टैप करें।</string>
+    <string name="transcript_listen_no_voice">इस फ़ोन में पढ़ने की कोई आवाज़ नहीं है। Android की टेक्स्ट-टू-स्पीच सेटिंग में एक जोड़ें।</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">त्रुटि कॉपी करें</string>

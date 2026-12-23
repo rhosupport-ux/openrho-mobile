@@ -54,11 +54,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Raportează acest răspuns</string>
     <string name="transcript_reply_listen_description">Ascultă răspunsul</string>
-    <string name="transcript_reply_listen_loading">Se încarcă audio-ul răspunsului</string>
     <string name="transcript_reply_listen_pause">Pauză</string>
     <string name="transcript_reply_listen_resume">Reia</string>
-    <string name="transcript_reply_listen_failed">Nu s-a putut reda acest răspuns</string>
-    <string name="transcript_reply_listen_unavailable">Ascultarea nu este disponibilă pe acest server</string>
+    <string name="transcript_reply_listen_stop">Oprește ascultarea</string>
+    <string name="transcript_reply_listen_retry">Ascultă din nou</string>
+    <string name="transcript_listen_ready">Se pregătește vocea…</string>
+    <string name="transcript_listen_volume">Volumul este dat la minimum.</string>
+    <string name="transcript_listen_busy">Un apel folosește sunetul. Atinge ! pentru a încerca din nou.</string>
+    <string name="transcript_listen_no_sound">Nu se aude nimic. Atinge ! pentru altă voce.</string>
+    <string name="transcript_listen_no_voice">Acest telefon nu are o voce pentru citire. Adaugă una în setările Android de transformare a textului în vorbire.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Eroare la copiere</string>

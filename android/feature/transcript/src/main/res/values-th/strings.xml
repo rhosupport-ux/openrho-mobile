@@ -52,11 +52,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">รายงานคำตอบนี้</string>
     <string name="transcript_reply_listen_description">ฟังคำตอบ</string>
-    <string name="transcript_reply_listen_loading">กำลังโหลดเสียงคำตอบ</string>
     <string name="transcript_reply_listen_pause">หยุดชั่วคราว</string>
     <string name="transcript_reply_listen_resume">เล่นต่อ</string>
-    <string name="transcript_reply_listen_failed">เล่นคำตอบนี้ไม่ได้</string>
-    <string name="transcript_reply_listen_unavailable">ฟังไม่พร้อมใช้งานบนเซิร์ฟเวอร์นี้</string>
+    <string name="transcript_reply_listen_stop">หยุดฟัง</string>
+    <string name="transcript_reply_listen_retry">ฟังอีกครั้ง</string>
+    <string name="transcript_listen_ready">กำลังเตรียมเสียง…</string>
+    <string name="transcript_listen_volume">ระดับเสียงถูกลดจนสุด</string>
+    <string name="transcript_listen_busy">สายโทรกำลังใช้เสียงอยู่ แตะ ! เพื่อลองอีกครั้ง</string>
+    <string name="transcript_listen_no_sound">ไม่มีเสียง แตะ ! เพื่อใช้เสียงอื่น</string>
+    <string name="transcript_listen_no_voice">โทรศัพท์นี้ไม่มีเสียงสำหรับอ่าน เพิ่มได้ในการตั้งค่าการอ่านออกเสียงข้อความของ Android</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">คัดลอกข้อผิดพลาด</string>

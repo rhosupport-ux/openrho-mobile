@@ -136,9 +136,9 @@ class TranscriptRowContext(
     val send: (TranscriptAction) -> Unit,
     /** Image previews inside the transcript; other Markdown surfaces show cards. */
     val imagePreviews: Boolean = true,
-    /** Each reply's Listen glyph state (OpenRho, spec §13); absent reads as [ReplyListenState.Idle]. */
-    val listenStates: Map<String, ReplyListenState> = emptyMap(),
-    /** The server can read replies aloud. */
+    /** Each reply's Listen button; absent IDs are idle. */
+    val listenStates: Map<String, ReplyListen> = emptyMap(),
+    /** Replies can be read aloud. */
     val offersListen: Boolean = false,
     /** Replies can be reported. */
     val offersReport: Boolean = false,

@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Докладване на този отговор</string>
     <string name="transcript_reply_listen_description">Слушане на отговора</string>
-    <string name="transcript_reply_listen_loading">Зарежда аудиото на отговора</string>
     <string name="transcript_reply_listen_pause">Пауза</string>
     <string name="transcript_reply_listen_resume">Продължи</string>
-    <string name="transcript_reply_listen_failed">Този отговор не може да бъде възпроизведен</string>
-    <string name="transcript_reply_listen_unavailable">Слушането не е налично на този сървър</string>
+    <string name="transcript_reply_listen_stop">Спиране на слушането</string>
+    <string name="transcript_reply_listen_retry">Повторно слушане</string>
+    <string name="transcript_listen_ready">Гласът се подготвя…</string>
+    <string name="transcript_listen_volume">Силата на звука е намалена докрай.</string>
+    <string name="transcript_listen_busy">Звукът е зает от разговор. Докоснете ! за нов опит.</string>
+    <string name="transcript_listen_no_sound">Няма звук. Докоснете ! за друг глас.</string>
+    <string name="transcript_listen_no_voice">Този телефон няма глас за четене. Добавете в настройките на Android за преобразуване на текст в говор.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Копиране на грешката</string>

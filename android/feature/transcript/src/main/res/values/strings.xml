@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Report This Reply</string>
     <string name="transcript_reply_listen_description">Listen to reply</string>
-    <string name="transcript_reply_listen_loading">Loading reply audio</string>
     <string name="transcript_reply_listen_pause">Pause</string>
     <string name="transcript_reply_listen_resume">Resume</string>
-    <string name="transcript_reply_listen_failed">Couldn’t play this reply</string>
-    <string name="transcript_reply_listen_unavailable">Listen isn’t available on this server</string>
+    <string name="transcript_reply_listen_stop">Stop listening</string>
+    <string name="transcript_reply_listen_retry">Retry listening</string>
+    <string name="transcript_listen_ready">Getting the voice ready…</string>
+    <string name="transcript_listen_volume">Your volume is all the way down.</string>
+    <string name="transcript_listen_busy">A call has the sound. Tap ! to retry.</string>
+    <string name="transcript_listen_no_sound">No sound. Tap ! for another voice.</string>
+    <string name="transcript_listen_no_voice">This phone has no voice for reading. Add one in Android’s text-to-speech settings.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Copy Error</string>

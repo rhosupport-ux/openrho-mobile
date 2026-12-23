@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Boða frá hesum svarinum</string>
     <string name="transcript_reply_listen_description">Lurta eftir svarið</string>
-    <string name="transcript_reply_listen_loading">Heintar ljóð av svari</string>
     <string name="transcript_reply_listen_pause">Steðga</string>
     <string name="transcript_reply_listen_resume">Halt fram</string>
-    <string name="transcript_reply_listen_failed">Kundi ikki spæla hetta svarið</string>
-    <string name="transcript_reply_listen_unavailable">Lurting er ikki tøk á hesum serveri</string>
+    <string name="transcript_reply_listen_stop">Gevst at lurta</string>
+    <string name="transcript_reply_listen_retry">Lurta aftur</string>
+    <string name="transcript_listen_ready">Røddin verður gjørd klár…</string>
+    <string name="transcript_listen_volume">Ljóðstyrkin er heilt niðri.</string>
+    <string name="transcript_listen_busy">Eitt samtal brúkar ljóðið. Trýst á ! fyri at royna aftur.</string>
+    <string name="transcript_listen_no_sound">Einki ljóð. Trýst á ! fyri eina aðra rødd.</string>
+    <string name="transcript_listen_no_voice">Hendan telefonin hevur onga rødd at lesa við. Legg eina afturat í Android-stillingunum fyri tekst til talu.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Avritingarfeilur</string>

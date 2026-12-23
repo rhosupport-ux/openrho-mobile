@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Bu jogap barada habar ber</string>
     <string name="transcript_reply_listen_description">Jogaba diňle</string>
-    <string name="transcript_reply_listen_loading">Jogap sesi ýüklenýär</string>
     <string name="transcript_reply_listen_pause">Duruz</string>
     <string name="transcript_reply_listen_resume">Dowam et</string>
-    <string name="transcript_reply_listen_failed">Bu jogap çalynyp bilmedi</string>
-    <string name="transcript_reply_listen_unavailable">Diňleme bu serwerde elýeterli däl</string>
+    <string name="transcript_reply_listen_stop">Diňlemegi bes et</string>
+    <string name="transcript_reply_listen_retry">Gaýtadan diňle</string>
+    <string name="transcript_listen_ready">Ses taýýarlanýar…</string>
+    <string name="transcript_listen_volume">Ses derejesi doly peseldilen.</string>
+    <string name="transcript_listen_busy">Sesi jaň ulanýar. Gaýtalamak üçin ! belgisine basyň.</string>
+    <string name="transcript_listen_no_sound">Ses ýok. Başga ses üçin ! belgisine basyň.</string>
+    <string name="transcript_listen_no_voice">Bu telefonda okamak üçin ses ýok. Android-iň tekstden söze sazlamalarynda goşuň.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Ýalňyşlygy göçür</string>

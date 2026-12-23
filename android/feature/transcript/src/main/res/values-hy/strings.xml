@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Բողոքել այս պատասխանից</string>
     <string name="transcript_reply_listen_description">Լսել պատասխանը</string>
-    <string name="transcript_reply_listen_loading">Պատասխանի ձայնագրությունը բեռնվում է</string>
     <string name="transcript_reply_listen_pause">Դադարեցնել</string>
     <string name="transcript_reply_listen_resume">Շարունակել</string>
-    <string name="transcript_reply_listen_failed">Չհաջողվեց նվագարկել այս պատասխանը</string>
-    <string name="transcript_reply_listen_unavailable">Լսելը հասանելի չէ այս սերվերում</string>
+    <string name="transcript_reply_listen_stop">Դադարեցնել լսելը</string>
+    <string name="transcript_reply_listen_retry">Նորից լսել</string>
+    <string name="transcript_listen_ready">Ձայնը պատրաստվում է…</string>
+    <string name="transcript_listen_volume">Ձայնի ուժգնությունը լրիվ իջեցված է։</string>
+    <string name="transcript_listen_busy">Զանգն օգտագործում է ձայնը։ Կրկին փորձելու համար հպեք ! նշանին։</string>
+    <string name="transcript_listen_no_sound">Ձայն չկա։ Այլ ձայնի համար հպեք ! նշանին։</string>
+    <string name="transcript_listen_no_voice">Այս հեռախոսը կարդալու ձայն չունի։ Ավելացրեք Android-ի տեքստից խոսք կարգավորումներում։</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Պատճենման սխալ</string>

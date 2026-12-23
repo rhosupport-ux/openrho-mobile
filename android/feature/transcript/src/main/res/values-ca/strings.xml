@@ -54,11 +54,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Denuncia aquesta resposta</string>
     <string name="transcript_reply_listen_description">Escolta la resposta</string>
-    <string name="transcript_reply_listen_loading">Carregant l’àudio de la resposta</string>
     <string name="transcript_reply_listen_pause">Pausa</string>
     <string name="transcript_reply_listen_resume">Reprèn</string>
-    <string name="transcript_reply_listen_failed">No s’ha pogut reproduir aquesta resposta</string>
-    <string name="transcript_reply_listen_unavailable">Escoltar no està disponible en aquest servidor</string>
+    <string name="transcript_reply_listen_stop">Atura l’escolta</string>
+    <string name="transcript_reply_listen_retry">Torna a escoltar</string>
+    <string name="transcript_listen_ready">S’està preparant la veu…</string>
+    <string name="transcript_listen_volume">El volum és al mínim.</string>
+    <string name="transcript_listen_busy">Una trucada fa servir el so. Toca ! per tornar-ho a provar.</string>
+    <string name="transcript_listen_no_sound">No hi ha so. Toca ! per provar una altra veu.</string>
+    <string name="transcript_listen_no_voice">Aquest telèfon no té cap veu per llegir. Afegeix-ne una a la configuració de síntesi de veu d’Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Error de còpia</string>

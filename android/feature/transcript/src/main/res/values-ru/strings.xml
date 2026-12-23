@@ -55,11 +55,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Пожаловаться на этот ответ</string>
     <string name="transcript_reply_listen_description">Прослушать ответ</string>
-    <string name="transcript_reply_listen_loading">Загрузка аудио ответа</string>
     <string name="transcript_reply_listen_pause">Приостановить</string>
     <string name="transcript_reply_listen_resume">Возобновить</string>
-    <string name="transcript_reply_listen_failed">Не удалось воспроизвести этот ответ</string>
-    <string name="transcript_reply_listen_unavailable">Функция прослушивания недоступна на этом сервере</string>
+    <string name="transcript_reply_listen_stop">Остановить прослушивание</string>
+    <string name="transcript_reply_listen_retry">Прослушать снова</string>
+    <string name="transcript_listen_ready">Голос готовится…</string>
+    <string name="transcript_listen_volume">Громкость убавлена до нуля.</string>
+    <string name="transcript_listen_busy">Звук занят звонком. Нажмите !, чтобы повторить.</string>
+    <string name="transcript_listen_no_sound">Нет звука. Нажмите !, чтобы включить другой голос.</string>
+    <string name="transcript_listen_no_voice">На этом телефоне нет голоса для чтения. Добавьте его в настройках синтеза речи Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Скопировать ошибку</string>

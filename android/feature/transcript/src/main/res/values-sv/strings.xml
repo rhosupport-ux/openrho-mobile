@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Rapportera det här svaret</string>
     <string name="transcript_reply_listen_description">Lyssna på svaret</string>
-    <string name="transcript_reply_listen_loading">Läser in ljud till svaret</string>
     <string name="transcript_reply_listen_pause">Pausa</string>
     <string name="transcript_reply_listen_resume">Fortsätt</string>
-    <string name="transcript_reply_listen_failed">Kunde inte spela upp det här svaret</string>
-    <string name="transcript_reply_listen_unavailable">Lyssna är inte tillgängligt på den här servern</string>
+    <string name="transcript_reply_listen_stop">Sluta lyssna</string>
+    <string name="transcript_reply_listen_retry">Lyssna igen</string>
+    <string name="transcript_listen_ready">Rösten förbereds…</string>
+    <string name="transcript_listen_volume">Volymen är helt nere.</string>
+    <string name="transcript_listen_busy">Ett samtal använder ljudet. Tryck på ! för att försöka igen.</string>
+    <string name="transcript_listen_no_sound">Inget ljud. Tryck på ! för en annan röst.</string>
+    <string name="transcript_listen_no_voice">Telefonen har ingen röst för uppläsning. Lägg till en i Androids inställningar för text till tal.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopiera felet</string>

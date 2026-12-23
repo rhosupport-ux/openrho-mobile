@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Bu Yanıtı Bildir</string>
     <string name="transcript_reply_listen_description">Yanıtı dinle</string>
-    <string name="transcript_reply_listen_loading">Yanıt sesi yükleniyor</string>
     <string name="transcript_reply_listen_pause">Duraklat</string>
     <string name="transcript_reply_listen_resume">Sürdür</string>
-    <string name="transcript_reply_listen_failed">Bu yanıt oynatılamadı</string>
-    <string name="transcript_reply_listen_unavailable">Dinleme bu sunucuda kullanılamıyor</string>
+    <string name="transcript_reply_listen_stop">Dinlemeyi durdur</string>
+    <string name="transcript_reply_listen_retry">Yeniden dinle</string>
+    <string name="transcript_listen_ready">Ses hazırlanıyor…</string>
+    <string name="transcript_listen_volume">Ses tamamen kısık.</string>
+    <string name="transcript_listen_busy">Sesi bir arama kullanıyor. Yeniden denemek için ! simgesine dokunun.</string>
+    <string name="transcript_listen_no_sound">Ses yok. Başka bir ses için ! simgesine dokunun.</string>
+    <string name="transcript_listen_no_voice">Bu telefonda okuma sesi yok. Android’in metin okuma ayarlarından bir tane ekleyin.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Hatayı kopyala</string>

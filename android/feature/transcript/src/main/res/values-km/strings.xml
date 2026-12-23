@@ -52,11 +52,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">រាយការណ៍ចម្លើយនេះ</string>
     <string name="transcript_reply_listen_description">ស្ដាប់ការឆ្លើយ</string>
-    <string name="transcript_reply_listen_loading">កំពុងផ្ទុកសំឡេងការឆ្លើយ</string>
     <string name="transcript_reply_listen_pause">ផ្អាក</string>
     <string name="transcript_reply_listen_resume">បន្ត</string>
-    <string name="transcript_reply_listen_failed">មិនអាចចាក់ការឆ្លើយនេះបានទេ</string>
-    <string name="transcript_reply_listen_unavailable">មុខងារស្ដាប់មិនមានលើម៉ាស៊ីនបម្រើនេះទេ</string>
+    <string name="transcript_reply_listen_stop">ឈប់ស្តាប់</string>
+    <string name="transcript_reply_listen_retry">ស្តាប់ម្តងទៀត</string>
+    <string name="transcript_listen_ready">កំពុងរៀបចំសំឡេង…</string>
+    <string name="transcript_listen_volume">កម្រិតសំឡេងបានបន្ថយអស់ហើយ។</string>
+    <string name="transcript_listen_busy">ការហៅកំពុងប្រើសំឡេង។ ចុច ! ដើម្បីព្យាយាមម្តងទៀត។</string>
+    <string name="transcript_listen_no_sound">គ្មានសំឡេងទេ។ ចុច ! សម្រាប់សំឡេងផ្សេង។</string>
+    <string name="transcript_listen_no_voice">ទូរសព្ទនេះគ្មានសំឡេងសម្រាប់អានទេ។ បន្ថែមមួយក្នុងការកំណត់អត្ថបទទៅជាសំដីរបស់ Android។</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">ចម្លងកំហុស</string>

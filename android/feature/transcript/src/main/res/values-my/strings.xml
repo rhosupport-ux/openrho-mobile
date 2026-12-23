@@ -52,11 +52,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">ဤအဖြေကို တိုင်ကြားရန်</string>
     <string name="transcript_reply_listen_description">အဖြေကို နားထောင်</string>
-    <string name="transcript_reply_listen_loading">အဖြေအသံကို တင်နေသည်</string>
     <string name="transcript_reply_listen_pause">ခဏရပ်</string>
     <string name="transcript_reply_listen_resume">ပြန်ဆက်လုပ်</string>
-    <string name="transcript_reply_listen_failed">ဤအဖြေကို ဖွင့်မရပါ</string>
-    <string name="transcript_reply_listen_unavailable">ဤဆာဗာတွင် နားထောင်နိုင်မှု မရှိပါ</string>
+    <string name="transcript_reply_listen_stop">နားထောင်ခြင်းကို ရပ်ရန်</string>
+    <string name="transcript_reply_listen_retry">ထပ်နားထောင်ရန်</string>
+    <string name="transcript_listen_ready">အသံကို ပြင်ဆင်နေသည်…</string>
+    <string name="transcript_listen_volume">အသံအတိုးအကျယ်ကို အကုန်လျှော့ထားသည်။</string>
+    <string name="transcript_listen_busy">ဖုန်းခေါ်ဆိုမှုက အသံကို သုံးနေသည်။ ထပ်စမ်းရန် ! ကို တို့ပါ။</string>
+    <string name="transcript_listen_no_sound">အသံမထွက်ပါ။ အခြားအသံအတွက် ! ကို တို့ပါ။</string>
+    <string name="transcript_listen_no_voice">ဤဖုန်းတွင် ဖတ်ပြမည့်အသံ မရှိပါ။ Android ၏ စာသားမှ အသံသို့ ဆက်တင်များတွင် ထည့်ပါ။</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">မိတ္တူအမှား</string>

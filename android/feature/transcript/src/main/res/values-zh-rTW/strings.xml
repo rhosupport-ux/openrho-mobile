@@ -52,11 +52,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">檢舉此回覆</string>
     <string name="transcript_reply_listen_description">聆聽回覆</string>
-    <string name="transcript_reply_listen_loading">正在載入回覆音訊</string>
     <string name="transcript_reply_listen_pause">暫停</string>
     <string name="transcript_reply_listen_resume">繼續</string>
-    <string name="transcript_reply_listen_failed">無法播放此回覆</string>
-    <string name="transcript_reply_listen_unavailable">此伺服器不支援聆聽功能</string>
+    <string name="transcript_reply_listen_stop">停止收聽</string>
+    <string name="transcript_reply_listen_retry">重新收聽</string>
+    <string name="transcript_listen_ready">正在準備語音…</string>
+    <string name="transcript_listen_volume">音量已調到最低。</string>
+    <string name="transcript_listen_busy">通話正在使用聲音。輕觸 ! 重試。</string>
+    <string name="transcript_listen_no_sound">沒有聲音。輕觸 ! 換一個語音。</string>
+    <string name="transcript_listen_no_voice">這支手機沒有可用於朗讀的語音。請在 Android 的文字轉語音設定中新增。</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">複製錯誤</string>

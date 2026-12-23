@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Raporto këtë përgjigje</string>
     <string name="transcript_reply_listen_description">Dëgjo përgjigjen</string>
-    <string name="transcript_reply_listen_loading">Po ngarkohet audio e përgjigjes</string>
     <string name="transcript_reply_listen_pause">Pauzë</string>
     <string name="transcript_reply_listen_resume">Vazhdo</string>
-    <string name="transcript_reply_listen_failed">Nuk mund të luhet këtë përgjigje</string>
-    <string name="transcript_reply_listen_unavailable">Dëgjo nuk është në dispozicion në këtë server</string>
+    <string name="transcript_reply_listen_stop">Ndalo dëgjimin</string>
+    <string name="transcript_reply_listen_retry">Dëgjo përsëri</string>
+    <string name="transcript_listen_ready">Zëri po përgatitet…</string>
+    <string name="transcript_listen_volume">Volumi është ulur plotësisht.</string>
+    <string name="transcript_listen_busy">Një telefonatë po përdor zërin. Prek ! për të provuar përsëri.</string>
+    <string name="transcript_listen_no_sound">Nuk ka zë. Prek ! për një zë tjetër.</string>
+    <string name="transcript_listen_no_voice">Ky telefon nuk ka zë për lexim. Shto një te cilësimet e Android për tekst në të folur.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Gabim kopjimi</string>

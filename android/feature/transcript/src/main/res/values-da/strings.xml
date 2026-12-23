@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Rapportér dette svar</string>
     <string name="transcript_reply_listen_description">Lyt til svar</string>
-    <string name="transcript_reply_listen_loading">Indlæser svarlyd</string>
     <string name="transcript_reply_listen_pause">Pause</string>
     <string name="transcript_reply_listen_resume">Fortsæt</string>
-    <string name="transcript_reply_listen_failed">Kunne ikke afspille dette svar</string>
-    <string name="transcript_reply_listen_unavailable">Lyt er ikke tilgængelig på denne server</string>
+    <string name="transcript_reply_listen_stop">Stop oplæsning</string>
+    <string name="transcript_reply_listen_retry">Lyt igen</string>
+    <string name="transcript_listen_ready">Stemmen gøres klar…</string>
+    <string name="transcript_listen_volume">Der er skruet helt ned for lyden.</string>
+    <string name="transcript_listen_busy">Et opkald bruger lyden. Tryk på ! for at prøve igen.</string>
+    <string name="transcript_listen_no_sound">Ingen lyd. Tryk på ! for en anden stemme.</string>
+    <string name="transcript_listen_no_voice">Telefonen har ingen stemme til oplæsning. Tilføj en i Androids indstillinger for oplæsning af tekst.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopier fejl</string>

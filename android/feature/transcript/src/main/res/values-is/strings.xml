@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Tilkynna þetta svar</string>
     <string name="transcript_reply_listen_description">Hlusta á svar</string>
-    <string name="transcript_reply_listen_loading">Hleð inn hljóðupptöku svars</string>
     <string name="transcript_reply_listen_pause">Hlé</string>
     <string name="transcript_reply_listen_resume">Halda áfram</string>
-    <string name="transcript_reply_listen_failed">Gat ekki spilað þetta svar</string>
-    <string name="transcript_reply_listen_unavailable">Hlustun er ekki í boði á þessum þjóni</string>
+    <string name="transcript_reply_listen_stop">Hætta að hlusta</string>
+    <string name="transcript_reply_listen_retry">Hlusta aftur</string>
+    <string name="transcript_listen_ready">Röddin er undirbúin…</string>
+    <string name="transcript_listen_volume">Hljóðstyrkurinn er alveg niðri.</string>
+    <string name="transcript_listen_busy">Símtal notar hljóðið. Ýttu á ! til að reyna aftur.</string>
+    <string name="transcript_listen_no_sound">Ekkert hljóð. Ýttu á ! fyrir aðra rödd.</string>
+    <string name="transcript_listen_no_voice">Þessi sími hefur enga rödd til að lesa. Bættu við einni í talgervilsstillingum Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Afritunarvilla</string>

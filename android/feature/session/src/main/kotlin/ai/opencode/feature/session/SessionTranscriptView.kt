@@ -36,6 +36,8 @@ import ai.opencode.feature.session.header.SessionHeaderStyle
 import ai.opencode.feature.session.header.titleBreathing
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.NewMessagesPlacement
+import ai.opencode.feature.transcript.R as TranscriptR
+import ai.opencode.feature.transcript.ReplyListen
 import ai.opencode.feature.transcript.ReplyListenState
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptConfiguration
@@ -51,6 +53,7 @@ import ai.opencode.feature.transcript.rows.InlineToolRow
 import ai.opencode.feature.transcript.rows.LiveThoughtView
 import ai.opencode.feature.transcript.rows.LocalTranscriptRowSlots
 import ai.opencode.feature.transcript.rows.ReplyCopyGlyph
+import ai.opencode.feature.voice.ListenNote
 import ai.opencode.feature.voice.ListenPlayback
 import ai.opencode.feature.transcript.rows.TranscriptFonts
 import ai.opencode.feature.transcript.rows.TranscriptRowSlots
@@ -570,7 +573,7 @@ object SessionTranscriptView {
             sessionLinks = state.sessionLinks,
             isDraft = state.isDraft,
             listenStates = state.listen.rowStates(),
-            offersListen = state.offersListen,
+            offersListen = true,
             offersReport = offersReport,
             // Steering messages land at the next step, so they sit in the transcript as dim
             // bubbles; queued ones wait in the pill.
@@ -709,14 +712,24 @@ object SessionTranscriptView {
         is TranscriptAction.OpenFile, is TranscriptAction.PreviewImage, is TranscriptAction.OpenPastedText -> null
     }
 
-    /** The Listen controller's playback as the rows' per-reply glyph states (OpenRho, spec §13). */
-    internal fun ListenPlayback.rowStates(): Map<String, ReplyListenState> = when (val playback = this) {
-        ListenPlayback.Idle -> emptyMap()
-        is ListenPlayback.Loading -> mapOf(playback.replyID to ReplyListenState.Loading)
-        is ListenPlayback.Playing -> mapOf(playback.replyID to ReplyListenState.Playing)
-        is ListenPlayback.Paused -> mapOf(playback.replyID to ReplyListenState.Paused)
-        is ListenPlayback.Failed -> mapOf(playback.replyID to ReplyListenState.Failed)
-        is ListenPlayback.Unavailable -> mapOf(playback.replyID to ReplyListenState.Unavailable)
+    /** The Listen controller's playback as the rows' buttons. */
+    internal fun ListenPlayback.rowStates(): Map<String, ReplyListen> {
+        val state = when (this) {
+            ListenPlayback.Idle -> return emptyMap()
+            is ListenPlayback.Loading -> ReplyListenState.Loading
+            is ListenPlayback.Playing -> ReplyListenState.Playing
+            is ListenPlayback.Paused -> ReplyListenState.Paused
+            is ListenPlayback.Failed -> ReplyListenState.Failed
+        }
+        val words = when (note) {
+            null -> null
+            ListenNote.GettingReady -> TranscriptR.string.transcript_listen_ready
+            ListenNote.VolumeDown -> TranscriptR.string.transcript_listen_volume
+            ListenNote.AudioBusy -> TranscriptR.string.transcript_listen_busy
+            ListenNote.NoSound -> TranscriptR.string.transcript_listen_no_sound
+            ListenNote.NoVoice -> TranscriptR.string.transcript_listen_no_voice
+        }
+        return mapOf(replyID.orEmpty() to ReplyListen(state, words))
     }
 
     /** A transcript row's subagent glyph as the activity orb reads it. */

@@ -55,11 +55,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Zgłoś tę odpowiedź</string>
     <string name="transcript_reply_listen_description">Odsłuchaj odpowiedź</string>
-    <string name="transcript_reply_listen_loading">Ładowanie dźwięku odpowiedzi</string>
     <string name="transcript_reply_listen_pause">Wstrzymaj</string>
     <string name="transcript_reply_listen_resume">Wznów</string>
-    <string name="transcript_reply_listen_failed">Nie można odtworzyć tej odpowiedzi</string>
-    <string name="transcript_reply_listen_unavailable">Odsłuchiwanie nie jest dostępne na tym serwerze</string>
+    <string name="transcript_reply_listen_stop">Zatrzymaj odsłuch</string>
+    <string name="transcript_reply_listen_retry">Odsłuchaj ponownie</string>
+    <string name="transcript_listen_ready">Przygotowywanie głosu…</string>
+    <string name="transcript_listen_volume">Głośność jest całkowicie ściszona.</string>
+    <string name="transcript_listen_busy">Dźwięku używa połączenie. Stuknij !, aby spróbować ponownie.</string>
+    <string name="transcript_listen_no_sound">Brak dźwięku. Stuknij !, aby użyć innego głosu.</string>
+    <string name="transcript_listen_no_voice">Ten telefon nie ma głosu do czytania. Dodaj go w ustawieniach zamiany tekstu na mowę w Androidzie.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopiuj błąd</string>

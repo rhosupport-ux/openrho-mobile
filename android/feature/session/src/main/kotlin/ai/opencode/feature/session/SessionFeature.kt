@@ -1,6 +1,5 @@
 package ai.opencode.feature.session
 
-import ai.opencode.feature.voice.SpeechClient
 import ai.opencode.core.sound.SoundEffectsClient
 import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
 import ai.opencode.feature.composer.RequestDockFeature
@@ -300,8 +299,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val voice: VoiceFeature.State? = null,
         /** What Listen is playing for this screen's replies (OpenRho, spec §13). */
         val listen: ListenPlayback = ListenPlayback.Idle,
-        /** The server can read replies aloud (it has the Listen route): replies show the button. */
-        val offersListen: Boolean = false,
         /** A subagent pushed over its parent: its calls start on the root's session. */
         val callsFromRoot: Boolean = false,
         /** A pushed subagent covers this screen. */
@@ -617,8 +614,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ListenTapped(val replyID: String, val texts: List<String>) : Action
         /** The Listen controller's playback moved. */
         data class ListenPlaybackChanged(val playback: ListenPlayback) : Action
-        /** The server said it can read replies aloud. */
-        data object ListenOffered : Action
         /** Selected text in an assistant reply quoted into the composer draft. */
         data class QuoteTextTapped(val text: String) : Action
         data object VoiceExitFinished : Action
@@ -1111,7 +1106,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
     internal val sessionTimers by Dependency(SessionTimers)
     internal val liveSocketWarmer by Dependency(LiveSocketWarmerClient)
     internal val listen by Dependency(ListenClient)
-    internal val speech by Dependency(SpeechClient)
 
     // endregion
 

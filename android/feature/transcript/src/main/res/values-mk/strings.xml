@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Пријави го овој одговор</string>
     <string name="transcript_reply_listen_description">Слушни го одговорот</string>
-    <string name="transcript_reply_listen_loading">Се вчитува аудио од одговорот</string>
     <string name="transcript_reply_listen_pause">Паузирај</string>
     <string name="transcript_reply_listen_resume">Продолжи</string>
-    <string name="transcript_reply_listen_failed">Не може да се пушти овој одговор</string>
-    <string name="transcript_reply_listen_unavailable">Слушањето не е достапно на овој сервер</string>
+    <string name="transcript_reply_listen_stop">Прекини слушање</string>
+    <string name="transcript_reply_listen_retry">Слушај повторно</string>
+    <string name="transcript_listen_ready">Гласот се подготвува…</string>
+    <string name="transcript_listen_volume">Јачината на звукот е целосно намалена.</string>
+    <string name="transcript_listen_busy">Повик го користи звукот. Допрете ! за повторен обид.</string>
+    <string name="transcript_listen_no_sound">Нема звук. Допрете ! за друг глас.</string>
+    <string name="transcript_listen_no_voice">Телефонов нема глас за читање. Додајте во поставките на Android за претворање текст во говор.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Грешка во копирање</string>

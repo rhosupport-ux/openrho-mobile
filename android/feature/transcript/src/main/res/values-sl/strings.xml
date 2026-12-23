@@ -55,11 +55,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Prijavi ta odgovor</string>
     <string name="transcript_reply_listen_description">Poslušaj odgovor</string>
-    <string name="transcript_reply_listen_loading">Nalaganje zvoka odgovora</string>
     <string name="transcript_reply_listen_pause">Premor</string>
     <string name="transcript_reply_listen_resume">Nadaljuj</string>
-    <string name="transcript_reply_listen_failed">Tega odgovora ni bilo mogoče predvajati</string>
-    <string name="transcript_reply_listen_unavailable">Poslušanje ni na voljo na tem strežniku</string>
+    <string name="transcript_reply_listen_stop">Ustavi poslušanje</string>
+    <string name="transcript_reply_listen_retry">Poslušaj znova</string>
+    <string name="transcript_listen_ready">Glas se pripravlja…</string>
+    <string name="transcript_listen_volume">Glasnost je povsem znižana.</string>
+    <string name="transcript_listen_busy">Zvok uporablja klic. Tapnite ! za nov poskus.</string>
+    <string name="transcript_listen_no_sound">Ni zvoka. Tapnite ! za drug glas.</string>
+    <string name="transcript_listen_no_voice">Ta telefon nima glasu za branje. Dodajte ga v Androidovih nastavitvah pretvorbe besedila v govor.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopiraj napako</string>

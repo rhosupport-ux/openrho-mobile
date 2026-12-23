@@ -96,7 +96,7 @@ or session systems.
 
 | Area | Evidence | Call |
 | --- | --- | --- |
-| Listen affordance | — | **ADD**: `SpeechClient` (replaceable), `SpeechCache` keyed by message ID + revision + voice + speech settings, `ListenController` with loading/playing/paused/failed states, Listen glyph on every reply row. Replay never regenerates unchanged audio; never invokes the coding agent. **NEEDS BACKEND** for the streaming speech route; client is interface-first with fakes for tests |
+| Listen affordance | — | **DONE**: the phone's own voice reads the reply sentence by sentence (`ListenController`, `SpeechClient` replaceable), a button on every reply, words beside it when there is no sound; never invokes the coding agent, sends nothing anywhere |
 
 ## Account and entitlement
 

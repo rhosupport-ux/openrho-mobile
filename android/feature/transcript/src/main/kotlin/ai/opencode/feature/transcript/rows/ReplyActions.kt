@@ -9,6 +9,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.R
+import ai.opencode.feature.transcript.ReplyListen
 import ai.opencode.feature.transcript.ReplyListenState
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.user.TranscriptDragPayload
@@ -41,11 +42,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -104,17 +108,16 @@ object ReplyCopyGlyph {
 }
 
 /**
- * Under a finished reply: copy the whole reply as Markdown (iOS `ReplyActions`), and Listen
- * (OpenRho, spec §13; no iOS counterpart). The reply's texts are parsed and serialized at tap
+ * Under a finished reply: copy the whole reply as Markdown, or listen to it (iOS `ReplyActions`). The reply's texts are parsed and serialized at tap
  * time; `SessionFeature` plays `.tap` and writes the clipboard for `TranscriptAction.CopyTextTapped`,
  * and owns playback for `TranscriptAction.ListenTapped`, as on iOS for Copy.
  */
 @Composable
 fun ReplyActions(
     texts: List<String>,
-    listenState: ReplyListenState = ReplyListenState.Idle,
+    listen: ReplyListen = ReplyListen(),
     modifier: Modifier = Modifier,
-    /** Null while the server can't read a reply aloud: no Listen button. */
+    /** Null where nothing reads aloud: no Listen button. */
     onListen: (() -> Unit)? = null,
     /** Null where nothing can take a report: no Report button. */
     onReport: (() -> Unit)? = null,
@@ -155,12 +158,20 @@ fun ReplyActions(
                         },
                 ),
         )
-        if (onListen != null) ReplyListenGlyph(listenState, onListen)
+        if (onListen != null) ReplyListenGlyph(listen.state, onListen)
         if (onReport != null) ReplyReportGlyph(onReport)
+        listen.note?.let { note ->
+            Text(
+                stringResource(note),
+                Modifier.align(Alignment.CenterVertically).weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                color = OpenCodeTheme.colors.secondaryText,
+                style = OpenCodeTextStyles.footnote,
+            )
+        }
     }
 }
 
-/** The reply's Listen button, one [ReplyCopyGlyph.slot] beside Copy (OpenRho, spec §13). */
+/** The reply's Listen button, one [ReplyCopyGlyph.slot] beside Copy. */
 @Composable
 private fun ReplyListenGlyph(state: ReplyListenState, onListen: () -> Unit) {
     // Same dynamic-type cap as the copy glyph so the row never grows unevenly.
@@ -169,11 +180,10 @@ private fun ReplyListenGlyph(state: ReplyListenState, onListen: () -> Unit) {
     val label = stringResource(
         when (state) {
             ReplyListenState.Idle -> R.string.transcript_reply_listen_description
-            ReplyListenState.Loading -> R.string.transcript_reply_listen_loading
+            ReplyListenState.Loading -> R.string.transcript_reply_listen_stop
             ReplyListenState.Playing -> R.string.transcript_reply_listen_pause
             ReplyListenState.Paused -> R.string.transcript_reply_listen_resume
-            ReplyListenState.Failed -> R.string.transcript_reply_listen_failed
-            ReplyListenState.Unavailable -> R.string.transcript_reply_listen_unavailable
+            ReplyListenState.Failed -> R.string.transcript_reply_listen_retry
         },
     )
     Box(
@@ -211,7 +221,6 @@ private fun ReplyListenGlyph(state: ReplyListenState, onListen: () -> Unit) {
                     size = size,
                     tint = when (current) {
                         ReplyListenState.Failed -> OpenCodeTheme.colors.danger
-                        ReplyListenState.Unavailable -> OpenCodeTheme.colors.secondaryText.copy(alpha = 0.4f)
                         else -> OpenCodeTheme.colors.secondaryText
                     },
                 )

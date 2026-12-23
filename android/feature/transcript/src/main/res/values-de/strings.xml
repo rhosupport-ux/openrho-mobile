@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Diese Antwort melden</string>
     <string name="transcript_reply_listen_description">Antwort anhören</string>
-    <string name="transcript_reply_listen_loading">Antwort-Audio wird geladen</string>
     <string name="transcript_reply_listen_pause">Pause</string>
     <string name="transcript_reply_listen_resume">Fortsetzen</string>
-    <string name="transcript_reply_listen_failed">Antwort konnte nicht abgespielt werden</string>
-    <string name="transcript_reply_listen_unavailable">Anhören ist auf diesem Server nicht verfügbar</string>
+    <string name="transcript_reply_listen_stop">Vorlesen stoppen</string>
+    <string name="transcript_reply_listen_retry">Erneut vorlesen</string>
+    <string name="transcript_listen_ready">Stimme wird vorbereitet…</string>
+    <string name="transcript_listen_volume">Die Lautstärke ist ganz heruntergedreht.</string>
+    <string name="transcript_listen_busy">Ein Anruf belegt den Ton. Tippe auf !, um es erneut zu versuchen.</string>
+    <string name="transcript_listen_no_sound">Kein Ton. Tippe auf ! für eine andere Stimme.</string>
+    <string name="transcript_listen_no_voice">Dieses Telefon hat keine Stimme zum Vorlesen. Füge eine in den Android-Einstellungen zur Sprachausgabe hinzu.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Fehler kopieren</string>

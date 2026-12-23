@@ -1,6 +1,5 @@
 package ai.opencode.feature.session
 
-import ai.opencode.feature.voice.SpeechSupportCache
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.composer.RequestDockFeature
 import ai.opencode.core.store.Effect
@@ -258,7 +257,7 @@ internal fun SessionFeature.reduceStream(
         }
         Reduced(s)
     }
-    is Action.Task -> task(state).let { Reduced(it.state, Effect.merge(it.effect, askForListen(it.state))) }
+    is Action.Task -> task(state)
     is Action.WorkingRunElapsed -> Reduced(state.copy(workingRun = state.workingRun.elapsed(action.id)))
     is Action.PreviewStateReplaced -> Reduced(action.state)
     is Action.FirstContentFrameRendered -> firstContentFrameRendered(state)
@@ -658,11 +657,10 @@ private fun SessionFeature.visibilityChanged(state: SessionFeature.State, visibl
         val abandoned = abandonRefresh(s)
         val listen = listen
         val listenOwner = state.taskIdentity.toString()
-        val stopOwned = listen.stopOwned
         return Reduced(
             abandoned.state,
             Effect.merge(
-                Effect.run { if (stopOwned != null) stopOwned(listenOwner) else listen.stop() },
+                Effect.run { listen.stop(listenOwner) },
                 Effect.cancel(CancelID.Listen),
                 releaseDictationHold(DictationHoldRelease.Left),
                 Effect.cancel(CancelID.ViewReceipt),
@@ -707,14 +705,6 @@ private fun SessionFeature.resyncDelayElapsed(state: SessionFeature.State, refre
             send(Action.ResyncMinimumElapsed)
         }.cancellable(CancelID.ResyncMinimum, cancelInFlight = true),
     )
-}
-
-/** Listen shows only where the server can speak, so a reply never offers a button that can't work. */
-private fun SessionFeature.askForListen(state: SessionFeature.State): Effect<Action> {
-    if (state.offersListen) return Effect.none()
-    val server = state.server
-    val speech = speech
-    return Effect.run { send -> if (SpeechSupportCache.offersListen(server, speech)) send(Action.ListenOffered) }
 }
 
 private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFeature.State, Action> {

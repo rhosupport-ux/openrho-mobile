@@ -54,11 +54,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Denunciar esta respuesta</string>
     <string name="transcript_reply_listen_description">Escuchar la respuesta</string>
-    <string name="transcript_reply_listen_loading">Cargando el audio de la respuesta</string>
     <string name="transcript_reply_listen_pause">Pausar</string>
     <string name="transcript_reply_listen_resume">Reanudar</string>
-    <string name="transcript_reply_listen_failed">No se pudo reproducir esta respuesta</string>
-    <string name="transcript_reply_listen_unavailable">Escuchar no está disponible en este servidor</string>
+    <string name="transcript_reply_listen_stop">Dejar de escuchar</string>
+    <string name="transcript_reply_listen_retry">Volver a escuchar</string>
+    <string name="transcript_listen_ready">Preparando la voz…</string>
+    <string name="transcript_listen_volume">El volumen está al mínimo.</string>
+    <string name="transcript_listen_busy">Una llamada está usando el sonido. Toca ! para reintentar.</string>
+    <string name="transcript_listen_no_sound">No hay sonido. Toca ! para probar otra voz.</string>
+    <string name="transcript_listen_no_voice">Este teléfono no tiene ninguna voz para leer. Añade una en los ajustes de síntesis de voz de Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Copiar error</string>

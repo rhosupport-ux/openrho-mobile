@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">ይህን መልስ ሪፖርት አድርግ</string>
     <string name="transcript_reply_listen_description">መልሱን ማዳመጥ</string>
-    <string name="transcript_reply_listen_loading">የመልስ ኦዲዮ በመጫን ላይ</string>
     <string name="transcript_reply_listen_pause">ማቆም</string>
     <string name="transcript_reply_listen_resume">መቀጠል</string>
-    <string name="transcript_reply_listen_failed">ይህን መልስ ማጫወት አልተቻለም</string>
-    <string name="transcript_reply_listen_unavailable">ማዳመጥ በዚህ ሰርቨር ላይ አይገኝም</string>
+    <string name="transcript_reply_listen_stop">ማዳመጥ አቁም</string>
+    <string name="transcript_reply_listen_retry">እንደገና አዳምጥ</string>
+    <string name="transcript_listen_ready">ድምፁ በመዘጋጀት ላይ…</string>
+    <string name="transcript_listen_volume">የድምፅ መጠኑ ሙሉ በሙሉ ዝቅ ብሏል።</string>
+    <string name="transcript_listen_busy">ጥሪ ድምፁን እየተጠቀመ ነው። እንደገና ለመሞከር ! ን መታ ያድርጉ።</string>
+    <string name="transcript_listen_no_sound">ድምፅ የለም። ለሌላ ድምፅ ! ን መታ ያድርጉ።</string>
+    <string name="transcript_listen_no_voice">ይህ ስልክ የሚያነብ ድምፅ የለውም። በAndroid የጽሑፍ-ወደ-ንግግር ቅንብሮች ውስጥ ያክሉ።</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">ስህተት ቅጂ</string>

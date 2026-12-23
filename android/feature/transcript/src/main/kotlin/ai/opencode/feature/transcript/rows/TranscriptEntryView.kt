@@ -7,7 +7,7 @@ import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.R
-import ai.opencode.feature.transcript.ReplyListenState
+import ai.opencode.feature.transcript.ReplyListen
 import ai.opencode.feature.transcript.RowProps
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptDisclosureState
@@ -78,7 +78,7 @@ fun TranscriptEntryView(
                 val actions: @Composable () -> Unit = {
                     ReplyActions(
                         entry.texts,
-                        listenState = context.listenStates[entry.replyID] ?: ReplyListenState.Idle,
+                        listen = context.listenStates[entry.replyID] ?: ReplyListen(),
                         onListen = if (context.offersListen) {
                             { context.send(TranscriptAction.ListenTapped(entry.replyID, entry.texts)) }
                         } else {

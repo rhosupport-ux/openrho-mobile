@@ -53,11 +53,15 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">මෙම පිළිතුර වාර්තා කරන්න</string>
     <string name="transcript_reply_listen_description">පිළිතුර අහන්න</string>
-    <string name="transcript_reply_listen_loading">පිළිතුරු ශ්රව්ය එක පූරණය වෙනවා</string>
     <string name="transcript_reply_listen_pause">විරාමය</string>
     <string name="transcript_reply_listen_resume">නැවත ආරම්භ කරන්න</string>
-    <string name="transcript_reply_listen_failed">මෙම පිළිතුර වාදනය කළ නොහැකි වුණා</string>
-    <string name="transcript_reply_listen_unavailable">Listen මෙම සර්වරය තුළ ලැබෙන්නේ නැහැ</string>
+    <string name="transcript_reply_listen_stop">සවන් දීම නවත්වන්න</string>
+    <string name="transcript_reply_listen_retry">නැවත සවන් දෙන්න</string>
+    <string name="transcript_listen_ready">හඬ සූදානම් කරමින්…</string>
+    <string name="transcript_listen_volume">හඬ පරිමාව සම්පූර්ණයෙන්ම අඩු කර ඇත.</string>
+    <string name="transcript_listen_busy">ඇමතුමක් හඬ භාවිත කරයි. නැවත උත්සාහ කිරීමට ! තට්ටු කරන්න.</string>
+    <string name="transcript_listen_no_sound">හඬක් නැත. වෙනත් හඬක් සඳහා ! තට්ටු කරන්න.</string>
+    <string name="transcript_listen_no_voice">මෙම දුරකථනයේ කියවීමට හඬක් නැත. Android හි පෙළ-කථනයට සැකසීම් තුළ එකක් එක් කරන්න.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">දෝෂය පිටපත් කරන්න</string>
