@@ -434,8 +434,10 @@ actor VoiceAudioEngine {
     }
     try CallAudioPlayer.attach(to: engine)
     _ = engine.outputNode
-    try await waitForUsableHardware()
-    if demo {
+    if !VoiceLabInput.isEnabled { try await waitForUsableHardware() }
+    if VoiceLabInput.isEnabled {
+      note(.audio, "Lab recording: no microphone")
+    } else if demo {
       note(.audio, "Demo Mode: voice plays as media, without echo cancellation")
     } else {
       try AudioEngineGuard.perform("Enabling voice processing") {
@@ -444,12 +446,14 @@ actor VoiceAudioEngine {
       engine.inputNode.voiceProcessingOtherAudioDuckingConfiguration = Self.otherAudioDucking
     }
 
+    if !VoiceLabInput.isEnabled {
     let hardwareFormat = engine.inputNode.outputFormat(forBus: 0)
     guard hardwareFormat.sampleRate > 0, hardwareFormat.channelCount > 0 else {
       note(.audio, "⚠︎ Capture format unusable: \(VoiceAudioHardware.Format(hardwareFormat).text)")
       throw VoiceAudioError.formatUnavailable
     }
     try installTap(format: hardwareFormat)
+    }
     startQualityReports()
     // ~43 ms windows at 24 kHz: the tap runs as audio renders, so the meter
     // follows playback instead of network arrival.
@@ -544,14 +548,14 @@ actor VoiceAudioEngine {
     CallAudioPlayer.detach(from: engine)
     engine.stop()
     _ = OCCatchException {
-      engine.inputNode.removeTap(onBus: 0)
+      if !VoiceLabInput.isEnabled { engine.inputNode.removeTap(onBus: 0) }
       player.removeTap(onBus: 0)
     }
     if hasCueTap {
       cueMixer.removeTap(onBus: 0)
       hasCueTap = false
     }
-    if !demo, engine.inputNode.isVoiceProcessingEnabled {
+    if !VoiceLabInput.isEnabled, !demo, engine.inputNode.isVoiceProcessingEnabled {
       try? AudioEngineGuard.perform("Disabling voice processing") {
         try engine.inputNode.setVoiceProcessingEnabled(false)
       }
@@ -575,7 +579,8 @@ actor VoiceAudioEngine {
     let delay = VoiceLabInput.delay
     let continuation = captureContinuation
     let quality = quality
-    labInputTask = Task.detached(priority: .userInitiated) {
+    labInputTask = Task.detached(priority: .userInitiated) { [samples] in
+      var samples = samples
       let clock = ContinuousClock()
       let start = clock.now
       let chunkBytes = PCM.chunkFrames * 2
@@ -586,6 +591,13 @@ actor VoiceAudioEngine {
         n += 1
         try? await clock.sleep(until: start + .seconds(chunkSeconds * Double(n)))
         var chunk = Data(count: chunkBytes)
+        // Temporary: the next recording is spoken as soon as it lies there.
+        if offset >= samples.count, let path = VoiceLabInput.path, FileManager.default.fileExists(atPath: path + ".next") {
+          try? FileManager.default.removeItem(atPath: path)
+          try? FileManager.default.moveItem(atPath: path + ".next", toPath: path)
+          samples = VoiceLabInput.samples()
+          offset = 0
+        }
         if Double(n) * chunkSeconds > delay, offset < samples.count {
           let end = min(samples.count, offset + chunkBytes)
           chunk.replaceSubrange(0..<(end - offset), with: samples[(samples.startIndex + offset)..<(samples.startIndex + end)])
@@ -871,7 +883,7 @@ actor VoiceAudioEngine {
     let endSamples = VoiceCallSounds.shared.endCallClock(id: id, playEndCue: shouldPlayEnd)
     // Stop capture and disable VPIO immediately so the microphone and capture
     // engine are released at once.
-    engine.inputNode.removeTap(onBus: 0)
+    if !VoiceLabInput.isEnabled { engine.inputNode.removeTap(onBus: 0) }
     player.removeTap(onBus: 0)
     if hasCueTap {
       cueMixer.removeTap(onBus: 0)
@@ -881,8 +893,10 @@ actor VoiceAudioEngine {
     CallAudioPlayer.detach(from: engine)
     for cuePlayer in cuePlayers { cuePlayer.stop() }
     stopCues()
-    try? AudioEngineGuard.perform("Disabling voice processing") {
-      try engine.inputNode.setVoiceProcessingEnabled(false)
+    if !VoiceLabInput.isEnabled {
+      try? AudioEngineGuard.perform("Disabling voice processing") {
+        try engine.inputNode.setVoiceProcessingEnabled(false)
+      }
     }
     engine.stop()
     finishStreams()
@@ -1073,7 +1087,7 @@ actor VoiceAudioEngine {
       cancelSpeakerRamp()
       // The route may have changed while interrupted (AirPods during a phone
       // call): rebuild the tap for the format the engine has now.
-      if customSession == nil {
+      if customSession == nil, !VoiceLabInput.isEnabled {
         let hardwareFormat = engine.inputNode.outputFormat(forBus: 0)
         guard hardwareFormat.sampleRate > 0, hardwareFormat.channelCount > 0 else { return }
         engine.inputNode.removeTap(onBus: 0)
@@ -1122,6 +1136,7 @@ actor VoiceAudioEngine {
       eventContinuation?.yield(.routeChanged)
       return
     }
+    if VoiceLabInput.isEnabled { return }
     // Keep the old tap until there's a usable format to replace it with.
     let hardwareFormat = engine.inputNode.outputFormat(forBus: 0)
     guard hardwareFormat.sampleRate > 0, hardwareFormat.channelCount > 0 else { return }
