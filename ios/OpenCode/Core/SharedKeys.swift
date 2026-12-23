@@ -614,6 +614,13 @@ extension SharedKey where Self == KeychainKey<RhobearAccount?>.Default {
   }
 }
 
+extension SharedKey where Self == KeychainKey<AccountFeature.PendingSignIn?>.Default {
+  /// A RHOBEAR sign-in that hasn't come back yet, with the secret that finishes it.
+  static var rhobearPendingSignIn: Self {
+    Self[.keychain("rhobear-pending-sign-in"), default: nil]
+  }
+}
+
 extension SharedKey where Self == KeychainKey<[OpenCodeServer]>.Default {
   /// Every server you've connected to, most recent first, so switching between
   /// a laptop and a tailnet box doesn't mean retyping credentials.

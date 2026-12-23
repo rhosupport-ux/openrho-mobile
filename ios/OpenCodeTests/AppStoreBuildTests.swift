@@ -67,6 +67,17 @@ struct AppStoreBuildTests {
     #expect(!VoiceProvider.callable.contains(.xAI))
   }
 
+  /// With that pick, a computer that offers GPT-Live is ready to call, not short of a key.
+  @Test func aLeftoverGrokPickFindsAComputersGPTLive() {
+    let server = OpenCodeServer(url: "http://127.0.0.1:4096", username: "opencode", password: "secret", name: "My Mac")
+    let readiness = VoiceReadiness(
+      answers: [server.persistenceID: .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: true)])],
+      support: [server.persistenceID: .supported],
+      engine: .grok
+    )
+    #expect(readiness.state(of: server) == .ready)
+  }
+
   /// A Grok pick an earlier build left calls OpenAI with OpenAI's key, never xAI's.
   @Test func aLeftoverGrokPickCallsWithTheOpenAIKey() async {
     @Shared(.voiceEngine) var voiceEngine = .gptLive
