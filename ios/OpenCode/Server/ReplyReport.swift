@@ -22,6 +22,8 @@ nonisolated struct ReplyReport: Equatable, Sendable {
   var model: String?
   var note = ""
 
+  /// What the report is about, sent and shown as it is.
+  static let target = "OpenRho for iPhone: an AI reply"
   static let noteLimit = 500
   /// The server takes 5,000 UTF-16 units in all.
   private static let replyLimit = 4000

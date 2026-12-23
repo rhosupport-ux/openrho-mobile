@@ -110,7 +110,7 @@ nonisolated struct RhobearAccountClient: Sendable {
   func report(_ report: ReplyReport) async throws(RhobearAccountError) -> String {
     struct Answer: Decodable { var reference: String }
     let answer: Answer = try await call("POST", ["v1", "safety", "reports"], body: [
-      "category": report.reason.category, "target": "OpenRho for iPhone: an AI reply",
+      "category": report.reason.category, "target": ReplyReport.target,
       "description": report.description, "good_faith": true, "accurate": true,
     ])
     return answer.reference

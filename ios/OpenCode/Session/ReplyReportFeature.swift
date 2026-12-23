@@ -156,6 +156,7 @@ struct ReplyReportView: View {
           .accessibilityIdentifier("reply-report-note")
       }
       Section {
+        Text(ReplyReport.target).font(.footnote).foregroundStyle(.secondary)
         if let model = store.model { LabeledContent("Model", value: model) }
         Text(ReplyReport.sentReply(store.reply))
           .font(.footnote)
