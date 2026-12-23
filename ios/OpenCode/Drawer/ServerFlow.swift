@@ -69,8 +69,11 @@ nonisolated struct ServerAbsence: Equatable, Sendable {
     if reason == .noInternet { return "Your chats are still here to read" }
     guard let lastSeen else { return reason == .notConnected ? "OpenRho may be closed there" : "Your chats are still here to read" }
     // A clock ahead of the cloud's must not read "in 3 seconds".
-    let style = Date.RelativeFormatStyle(presentation: .named, locale: Locale(identifier: "en_US"))
-    return "Last seen \(now.timeIntervalSince(lastSeen) < 60 ? "just now" : style.format(lastSeen))"
+    if now.timeIntervalSince(lastSeen) < 60 { return "Last seen just now" }
+    let formatter = RelativeDateTimeFormatter()
+    formatter.locale = Locale(identifier: "en_US")
+    formatter.dateTimeStyle = .named
+    return "Last seen \(formatter.localizedString(for: lastSeen, relativeTo: now))"
   }
 }
 
