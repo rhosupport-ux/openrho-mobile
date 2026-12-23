@@ -80,7 +80,8 @@ What the App Store build leaves out or changes:
 - **No Grok in voice calls**: the consent sheet doesn't name xAI yet, so its model and key
   aren't offered. The person's own OpenAI key on the phone works as in every other build.
 - **Consent**: before a provider (OpenAI or Google) first hears a call, a sheet says so,
-  with Continue and Not Now (`VoiceAIConsentSheet`, stored per provider).
+  with Continue and Not Now (`VoiceAIConsentSheet`, stored per provider), also when Automatic
+  moves a starting call to the other one.
 - **Settings**: Developer becomes **About** (version, build, Privacy Policy, Support, the
   on-device recorder and Troubleshooting export); Server Details sits under the server card;
   a Privacy Policy row; no What's New.
