@@ -178,13 +178,18 @@ struct TranscriptStreamWorkTests {
     // Settle what the first batch of a run writes.
     store.send(batch(.reasoningStarted(messageID: live, ordinal: 0)))
     // Its first words tell the Working line so, then at most once a second.
-    store.send(batch(.reasoningDelta(messageID: live, ordinal: 0)))
+    store.send(batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "Hm. ")))
     store.send(.pendingRequestsResponse(sessionID: session.id, .success(.init(permissions: [], forms: []))))
     store.send(.viewAcknowledged(sessionID: session.id, idle: 50))
 
     for _ in 0..<10 {
-      #expect(!invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0))))
+      #expect(!invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "more "))))
     }
+    // Opened, its words do redraw; closed again, they don't.
+    store.send(.thoughtTapped)
+    #expect(invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "seen"))))
+    store.send(.thoughtTapped)
+    #expect(!invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "unseen"))))
     #expect(!invalidates(store, .pendingRequestsResponse(sessionID: session.id, .success(.init(permissions: [], forms: [])))))
     #expect(!invalidates(store, .viewAcknowledged(sessionID: session.id, idle: 50)))
     let tally = NewMessagesMark.Tally()

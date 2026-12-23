@@ -106,6 +106,8 @@ nonisolated struct OpenCodeModel: Equatable, Identifiable, Sendable {
   /// `console-…` names its upstream), for its icon.
   var canonicalProviderID: String? = nil
   var providerName: String? = nil
+  /// `thoughts: "summary"`: its maker sends a summary, not the thoughts themselves.
+  var summarizesThoughts = false
 
   var providerTitle: String { providerName ?? ModelProviderGroup.title(for: providerID) }
 

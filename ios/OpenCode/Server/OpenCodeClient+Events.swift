@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Synchronization
@@ -107,11 +109,11 @@ nonisolated enum OpenCodeLiveContentEvent: Equatable, Sendable {
   /// `accumulatedText` includes this delta when the batcher saw the part from its start.
   case textDelta(messageID: String, ordinal: Int, delta: String, accumulatedText: String? = nil)
   case textEnded(messageID: String, ordinal: Int, text: String)
-  /// Reasoning only marks the run as thinking; its text is never shown, so
-  /// it isn't decoded or carried.
-  case reasoningStarted(messageID: String, ordinal: Int)
-  case reasoningDelta(messageID: String, ordinal: Int)
-  case reasoningEnded(messageID: String, ordinal: Int)
+  /// `at` is the server's own time, for how long the thought took.
+  case reasoningStarted(messageID: String, ordinal: Int, at: Date? = nil)
+  /// Empty when the model's maker sends no words. `accumulatedText` as in `textDelta`.
+  case reasoningDelta(messageID: String, ordinal: Int, delta: String = "", accumulatedText: String? = nil)
+  case reasoningEnded(messageID: String, ordinal: Int, text: String? = nil, at: Date? = nil)
   case toolInputStarted(messageID: String, toolID: String, name: String)
   case toolInputDelta(messageID: String, toolID: String, delta: String)
   case toolInputEnded(messageID: String, toolID: String, text: String)
@@ -124,7 +126,7 @@ nonisolated enum OpenCodeLiveContentEvent: Equatable, Sendable {
     switch self {
     case let .stepStarted(id), let .stepStreamed(id), let .stepEnded(id): id
     case let .textStarted(id, _), let .textDelta(id, _, _, _), let .textEnded(id, _, _): id
-    case let .reasoningStarted(id, _), let .reasoningDelta(id, _), let .reasoningEnded(id, _): id
+    case let .reasoningStarted(id, _, _), let .reasoningDelta(id, _, _, _), let .reasoningEnded(id, _, _, _): id
     case let .toolInputStarted(id, _, _), let .toolInputDelta(id, _, _), let .toolInputEnded(id, _, _),
          let .toolCalled(id, _, _), let .toolProgress(id, _, _), let .toolSucceeded(id, _, _, _),
          let .toolFailed(id, _, _, _, _, _): id
@@ -159,6 +161,9 @@ nonisolated enum OpenCodeLiveContentEvent: Equatable, Sendable {
          let .toolProgress(id, toolID, _), let .toolSucceeded(id, toolID, _, _),
          let .toolFailed(id, toolID, _, _, _, _):
       "\(id)-tool-\(toolID)"
+    // A thought is a row once it is over; until then the Working line has it.
+    case let .reasoningEnded(id, ordinal, text?, _):
+      OpenCodeThought.id(id, ordinal)
     case .stepStarted, .stepStreamed, .stepEnded,
          .reasoningStarted, .reasoningDelta, .reasoningEnded:
       nil
@@ -173,9 +178,9 @@ nonisolated enum OpenCodeLiveContentEvent: Equatable, Sendable {
     case let (.textDelta(message, ordinal, delta, nil), .textDelta(nextMessage, nextOrdinal, nextDelta, nil))
       where message == nextMessage && ordinal == nextOrdinal:
       .textDelta(messageID: message, ordinal: ordinal, delta: delta + nextDelta)
-    case let (.reasoningDelta(message, ordinal), .reasoningDelta(nextMessage, nextOrdinal))
+    case let (.reasoningDelta(message, ordinal, delta, nil), .reasoningDelta(nextMessage, nextOrdinal, nextDelta, nil))
       where message == nextMessage && ordinal == nextOrdinal:
-      self
+      .reasoningDelta(messageID: message, ordinal: ordinal, delta: delta + nextDelta)
     case let (.toolInputDelta(message, tool, delta), .toolInputDelta(nextMessage, nextTool, nextDelta))
       where message == nextMessage && tool == nextTool:
       .toolInputDelta(messageID: message, toolID: tool, delta: delta + nextDelta)
@@ -284,7 +289,20 @@ actor EventBatcher {
         let id = "\(messageID)-text-\(ordinal)"
         textParts[id] = nil
         if focused { markdown.prepare(id, text, false) }
-      case .reasoningDelta, .toolInputDelta:
+      case let .reasoningStarted(messageID, ordinal, _):
+        let id = OpenCodeThought.id(messageID, ordinal)
+        if textParts[id] == nil { textParts[id] = TextPart(sessionID: sessionID, sawStart: true) }
+      case let .reasoningDelta(messageID, ordinal, delta, _):
+        let id = OpenCodeThought.id(messageID, ordinal)
+        // One whose start never came keeps no copy: nothing could use half a thought.
+        textParts[id]?.append(delta, focused: focused, shed: shed)
+        if shed { continue }
+        if let text = textParts[id]?.text {
+          event = .reasoningDelta(messageID: messageID, ordinal: ordinal, delta: delta, accumulatedText: text)
+        }
+      case let .reasoningEnded(messageID, ordinal, _, _):
+        textParts[OpenCodeThought.id(messageID, ordinal)] = nil
+      case .toolInputDelta:
         if shed { continue }
       default:
         break
@@ -697,11 +715,13 @@ nonisolated extension OpenCodeClient {
     var _tag: String?
     /// `experimental.job.updated`'s job.
     var job: OpenCodeJob?
+    /// When the server made a thought's start or end; read only for those.
+    var at: Date?
 
     private struct JobPayload: Decodable { var info: JobInfo }
 
     private enum CodingKeys: String, CodingKey {
-      case type, data, location, _tag
+      case type, data, location, _tag, created
     }
 
     private static let catalogTypes: Set<String> = ["model.updated", "provider.updated", "agent.updated"]
@@ -735,10 +755,13 @@ nonisolated extension OpenCodeClient {
       if _tag != nil {
         data = nil
       } else if let type, type.hasPrefix("session.reasoning.") {
-        // Thinking streams for tens of seconds; its text is never read.
+        // Thinking streams for tens of seconds: only its own few fields are read.
         data = (try? container.decodeIfPresent(Payload.Part.self, forKey: .data)).map {
-          Payload(sessionID: $0.sessionID, assistantMessageID: $0.assistantMessageID, ordinal: $0.ordinal)
+          Payload(
+            sessionID: $0.sessionID, assistantMessageID: $0.assistantMessageID, ordinal: $0.ordinal, delta: $0.delta, text: $0.text
+          )
         }
+        at = (try? container.decodeIfPresent(Double.self, forKey: .created)).map { Date(timeIntervalSince1970: $0 / 1_000) }
       } else if type == "experimental.job.updated" {
         // Its `info` is a job, not a shell.
         data = nil
@@ -809,6 +832,8 @@ nonisolated extension OpenCodeClient {
         var sessionID: String?
         var assistantMessageID: String?
         var ordinal: Int?
+        var delta: String?
+        var text: String?
       }
 
       struct Form: Decodable { var sessionID: String }
@@ -931,11 +956,11 @@ nonisolated extension OpenCodeClient {
       guard let text = envelope.data?.text else { return nil }
       return ordinalContentEvent(envelope) { .textEnded(messageID: $0, ordinal: $1, text: text) }
     case "session.reasoning.started":
-      return ordinalContentEvent(envelope) { .reasoningStarted(messageID: $0, ordinal: $1) }
+      return ordinalContentEvent(envelope) { .reasoningStarted(messageID: $0, ordinal: $1, at: envelope.at) }
     case "session.reasoning.delta":
-      return ordinalContentEvent(envelope) { .reasoningDelta(messageID: $0, ordinal: $1) }
+      return ordinalContentEvent(envelope) { .reasoningDelta(messageID: $0, ordinal: $1, delta: envelope.data?.delta ?? "") }
     case "session.reasoning.ended":
-      return ordinalContentEvent(envelope) { .reasoningEnded(messageID: $0, ordinal: $1) }
+      return ordinalContentEvent(envelope) { .reasoningEnded(messageID: $0, ordinal: $1, text: envelope.data?.text ?? "", at: envelope.at) }
     case "session.tool.input.started":
       guard let name = envelope.data?.name else { return nil }
       return toolContentEvent(envelope) { messageID, toolID, _ in

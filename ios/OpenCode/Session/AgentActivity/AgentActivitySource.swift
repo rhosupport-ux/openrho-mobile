@@ -97,6 +97,8 @@ nonisolated struct WorkingActivity: Equatable, Sendable {
   var isHeld = false
   /// What the running turn is doing; nil where nobody knows (a browser's run).
   var arrival: WorkingArrival?
+  /// Whether the running thought is open; nil when there is none to open.
+  var showsThought: Bool?
   /// The session is being read again right now.
   var isChecking = false
 

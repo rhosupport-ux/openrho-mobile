@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Sharing
@@ -231,6 +233,15 @@ extension TestIsolationGuard {
     ),
     sharedBoolProbe("Shared.touchProbe", key: .touchProbe),
     sharedBoolProbe("Shared.returnKeySends", key: .returnKeySends),
+    sharedBoolProbe("Shared.thinkingViewUnsent", key: .thinkingViewUnsent),
+    sharedProbe(
+      "Shared.thinkingView",
+      key: .thinkingView,
+      storageKind: .userDefaults,
+      expected: "folded",
+      initial: .folded,
+      snapshot: \.rawValue
+    ),
     sharedProbe(
       "Shared.newSessionStart",
       key: .newSessionStart,

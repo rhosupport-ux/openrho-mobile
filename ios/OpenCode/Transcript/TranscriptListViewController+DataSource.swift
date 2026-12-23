@@ -377,7 +377,7 @@ extension TranscriptListViewController {
         // Pinned to the top like message rows, so it grows in clipped.
         TopAnchoredRow {
           let activity = configuration.working ?? WorkingActivity(needsInput: configuration.hasPendingRequests)
-          WorkingLineRow(activity: activity)
+          WorkingLineRow(activity: activity) { [weak self] in self?.send(.thoughtTapped) }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
         // Cells don't inherit the session's environment. The run's key

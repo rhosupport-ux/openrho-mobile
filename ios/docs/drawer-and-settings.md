@@ -1070,6 +1070,10 @@ window and every path below is off there (`SceneWindows.isSupported`,
     the project with the newest session. A folder asked for (the voice agent, the first
     computer paired) or a restored unsent draft's folder still wins. The footer names the
     folder once known.
+  - **Thinking** (`@Shared(.thinkingView)`): Always Open, Folded or Hidden
+    ([Working line](transcript.md#working-line)). Signed in to RHOBEAR it is the account's
+    (`/v1/account/settings`, key `thinking`): read when Home opens and after a sign-in, sent
+    on a change; one that couldn't be sent waits in `@Shared(.thinkingViewUnsent)`.
   - **Composer:** **Return Key Sends** (`@Shared(.returnKeySends)`, off by default, footer
     `“⌘↩︎ always sends.”`). Return inserts a new line unless enabled. **Send Voice as Audio**
     (`@Shared(.sendVoiceAsAudio)`, off by default per device) sends the recording to

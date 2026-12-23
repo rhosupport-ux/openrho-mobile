@@ -166,6 +166,9 @@ struct SessionFeature {
     var workingRun = WorkingRun()
     /// The thought arriving on the stream, for the Working line.
     var liveThought: LiveThought?
+    /// Its words, for whoever opened it.
+    var thoughtWords: ThoughtWords?
+    var thoughtChoice: ThoughtChoice?
     var dictation = DictationFeature.State()
     /// The scene is active. A held mic's touch that ends while it isn't (the
     /// app leaving, Control Center) was taken by the system, not let go.
@@ -350,6 +353,7 @@ struct SessionFeature {
     @Shared(.voiceModelsByServer) var voiceModelsByServer: [String: ServerVoiceModelsAnswer]
     @Shared(.uploadUnsupportedServerIDs) var uploadUnsupportedServerIDs: Set<String>
     @Shared(.returnKeySends) var returnKeySends = false
+    @Shared(.thinkingView) var thinkingView = .folded
     @Shared(.sendVoiceAsAudio) var sendVoiceAsAudio = false
 
     /// Plain optional, not `@Presents`: the Session sheet's state outlives the sheet
@@ -656,6 +660,8 @@ struct SessionFeature {
     /// Raise to Talk: the phone is at the ear, or left it.
     case atEarChanged(Bool)
     case copyTextTapped(String)
+    /// The Working line, while the model thinks: opens or closes its thoughts.
+    case thoughtTapped
     /// Selected text in an assistant reply quoted into the composer draft.
     case quoteTextTapped(String)
     case voiceExitFinished

@@ -23,6 +23,13 @@ extension SessionFeature {
       guard state.voice != nil else { return .none }
       return .send(.voice(.presented(.atEarChanged(atEar))))
 
+    case .thoughtTapped:
+      guard state.liveThought != nil, state.thinkingView != .hidden else { return .none }
+      let isOpen = !state.showsLiveThought
+      if isOpen { haptics.play(.selection) }
+      state.thoughtChoice = ThoughtChoice(run: state.workingRun.startID, isOpen: isOpen)
+      return .none
+
     case let .copyTextTapped(text):
       guard !text.isEmpty else { return .none }
       haptics.play(.tap)
