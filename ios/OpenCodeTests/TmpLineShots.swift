@@ -30,7 +30,7 @@ struct TmpLineShots {
       line(.waiting)
       line(.thinking(LiveThought(since: ago(252), heard: now)))
       line(.using("Reading weekend-shop.example"))
-      line(.using("Running npm run build --workspace p…"), 125)
+      line(.using("Running npm run build --wor…"), 125)
       line(.answering, 1)
       line(.thinking(LiveThought(since: ago(252), heard: ago(34))))
       line(.thinking(LiveThought(since: ago(252), heard: ago(34))), checking: true)
