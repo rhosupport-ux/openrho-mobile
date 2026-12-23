@@ -524,6 +524,43 @@
         "ios/OpenCodeTests/TalkTests.swift",
         "ios/OpenCodeTests/VoicePageTests.swift"
       ]
+    },
+    {
+      "id": "ios-key-door",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "The phone's half of the key door: it learns a computer from the QR code on its screen (or by typed digits both ways), seals an API key to it, and proves itself on the requests a computer away from home answers only to a phone that was let in. The transport sends that proof, and an error keeps the few refusals the app acts on.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Core/SharedKeys.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Transport.swift",
+        "ios/OpenCode/Server/OpenCodeClientError.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Server/KeyDoor.swift",
+        "ios/OpenCode/Server/KeyDoorClient.swift",
+        "ios/OpenCodeTests/KeyDoorTests.swift",
+        "ios/OpenCodeTests/KeyDoorWireTests.swift",
+        "ios/OpenCodeTests/key-door.json"
+      ],
+      "removed_upstream_files": []
+    },
+    {
+      "id": "ios-success-moment",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "The one way the app says a connection worked: a circle that forms with the real steps, a check, a light tap and confetti in two sizes. Drawn from our own motion standard.",
+      "modified_upstream_files": [],
+      "original_files": [
+        "ios/OpenCode/Core/Motion/SuccessTimeline.swift",
+        "ios/OpenCode/Core/SuccessMoment.swift",
+        "ios/OpenCodeTests/SuccessTimelineTests.swift",
+        "ios/OpenCodeTests/SuccessMomentTests.swift"
+      ],
+      "removed_upstream_files": []
     }
   ],
   "excluded_upstream_assets": [
