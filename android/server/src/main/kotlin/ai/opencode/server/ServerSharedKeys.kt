@@ -534,7 +534,7 @@ fun OpenCodeServer.remember(original: OpenCodeServer? = null) {
     var existing = savedServers.value.firstOrNull { it.persistenceID == persistenceID }
     if (existing == null) existing = savedServer.value?.takeIf { it.persistenceID == persistenceID }
     if (existing == null) existing = original?.takeIf { it.persistenceID == persistenceID }
-    val entry = keepingAddressOrder(existing)
+    val entry = keepingAddressOrder(existing).let { it.copy(reportedHostname = it.reportedHostname ?: existing?.reportedHostname) }
     if (installHistory.value != InstallHistory.paired) installHistory.set(InstallHistory.paired)
     if (savedServer.value != entry) savedServer.set(entry)
     if (savedServers.value.firstOrNull() == entry && original == null) return

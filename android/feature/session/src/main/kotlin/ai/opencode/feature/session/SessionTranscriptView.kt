@@ -3,10 +3,9 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.core.strings.localized
 import ai.opencode.core.experiments.key
-import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.HouseMotion
+import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionRollDirection
 import ai.opencode.core.motion.MotionTransition
@@ -14,6 +13,7 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.motion.transitionBlurEffect
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
+import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.ProviderIcon
@@ -21,13 +21,13 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.core.ui.inContainer
 import ai.opencode.feature.composer.PastedTextViewer
-import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentFileDestination
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.media.LocalMediaPresenter
-import ai.opencode.feature.media.MermaidTheme
 import ai.opencode.feature.media.MediaPresenter
+import ai.opencode.feature.media.MermaidTheme
+import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
@@ -54,15 +54,15 @@ import ai.opencode.feature.transcript.rows.InlineToolRow
 import ai.opencode.feature.transcript.rows.LiveThoughtView
 import ai.opencode.feature.transcript.rows.LocalTranscriptRowSlots
 import ai.opencode.feature.transcript.rows.ReplyCopyGlyph
-import ai.opencode.feature.voice.ListenClient
-import ai.opencode.feature.voice.ListenNote
-import ai.opencode.feature.voice.ListenPlayback
 import ai.opencode.feature.transcript.rows.TranscriptFonts
 import ai.opencode.feature.transcript.rows.TranscriptRowSlots
 import ai.opencode.feature.transcript.rows.TranscriptTimeStamps
 import ai.opencode.feature.transcript.rows.rowClickable
 import ai.opencode.feature.transcript.user.TranscriptSendFailure
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
+import ai.opencode.feature.voice.ListenClient
+import ai.opencode.feature.voice.ListenNote
+import ai.opencode.feature.voice.ListenPlayback
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeThinkingAsk
@@ -73,20 +73,24 @@ import android.content.Intent
 import android.text.format.DateFormat
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -100,8 +104,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -121,9 +125,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -154,6 +162,7 @@ import androidx.lifecycle.compose.currentStateAsState
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
+import kotlin.math.min
 import kotlin.math.roundToLong
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -302,6 +311,19 @@ fun SessionTranscriptView(
             borrowedDrag = scrollEdgeBridge.borrowedDrag,
             onHidesChanged = { host?.veilsJumpButton = it },
         )
+    }
+
+    val finished = projection.configuration.entries.lastOrNull() as? TranscriptEntry.ReplyEnd
+    val isRunning = projection.configuration.isRunning
+    val awaitsAnswer = remember(projection.configuration.sessionID) { mutableStateOf(false) }
+    LaunchedEffect(projection.configuration.sessionID, isRunning, finished?.endID) {
+        if (isRunning) {
+            if (!awaitsAnswer.value) store.send(Action.AnswerBegan)
+            awaitsAnswer.value = true
+        } else if (awaitsAnswer.value && finished != null) {
+            awaitsAnswer.value = false
+            store.send(Action.AnswerFinished(finished.replyID, finished.texts))
+        }
     }
 
     // Starting Up and the finale end on time, and a remount never replays them.
@@ -938,6 +960,7 @@ fun WorkingIndicator(
         val retrying = activity.retry != null && activity.phase == WorkingActivity.Phase.running && !activity.needsInput
         val doing = activity.arrival?.takeIf { activity.phase == WorkingActivity.Phase.running && !activity.needsInput && !activity.isHeld && !retrying }
         val ticks = retrying || doing != null
+        val lit = !reduceMotion && !retrying && !activity.isHeld && !activity.needsInput && activity.phase == WorkingActivity.Phase.running
         var now by remember { mutableStateOf(Instant.now()) }
         LaunchedEffect(activity.retry, ticks) {
             while (ticks) {
@@ -970,14 +993,37 @@ fun WorkingIndicator(
             Text(
                 if (isRetry) activity.title(now) else if (doing != null && doing.what.title == title) doing.what.line(now, doing.instant, doing.sawStart, isChecking) else title,
                 // The seconds are for the eye.
-                Modifier.semantics { if (!isRetry) contentDescription = title },
+                Modifier.semantics { if (!isRetry) contentDescription = title }.then(if (lit) Modifier.workingLight() else Modifier),
                 style = style.copy(fontFeatureSettings = "tnum"),
-                color = OpenCodeTheme.colors.secondaryText,
+                color = if (lit) OpenCodeTheme.colors.text else OpenCodeTheme.colors.secondaryText,
                 maxLines = if (doing?.what is WorkingNow.Using) 1 else 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         if (isOpen != null) DisclosureChevron(isOpen)
+    }
+}
+
+/**
+ * A soft light crosses the words from left to right, all the while a run works: every
+ * [HouseMotion.durationSweep], 85 % of it on the way. Read while drawing, so nothing recomposes.
+ */
+@Composable
+private fun Modifier.workingLight(): Modifier {
+    val phase = rememberInfiniteTransition(label = "WorkingLight").animateFloat(
+        0f, 1f, infiniteRepeatable(androidx.compose.animation.core.tween(HouseMotion.durationSweep, easing = LinearEasing)), label = "WorkingLight",
+    )
+    return graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithContent {
+        drawContent()
+        val center = (-0.25f + 1.5f * min(phase.value / 0.85f, 1f)) * size.width
+        val reach = 0.3f * size.width
+        drawRect(
+            Brush.horizontalGradient(
+                0f to Color.Black.copy(alpha = 0.4f), 0.5f to Color.Black, 1f to Color.Black.copy(alpha = 0.4f),
+                startX = center - reach, endX = center + reach,
+            ),
+            blendMode = BlendMode.DstIn,
+        )
     }
 }
 

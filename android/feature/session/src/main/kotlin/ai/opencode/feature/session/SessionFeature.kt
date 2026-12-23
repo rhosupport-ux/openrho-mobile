@@ -302,6 +302,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** What Listen is playing for this screen's replies (OpenRho, spec §13). */
         val listen: ListenPlayback = ListenPlayback.Idle,
         val listenSpeed: Shared<Float> = shared(VoiceSharedKeys.listenSpeed),
+        val readsAnswersAloud: Shared<Boolean> = shared(VoiceSharedKeys.readsAnswersAloud),
+        /** The answer Listen began by itself; a tapped one is never here. */
+        val readsItself: String? = null,
         /** A subagent pushed over its parent: its calls start on the root's session. */
         val callsFromRoot: Boolean = false,
         /** A pushed subagent covers this screen. */
@@ -615,6 +618,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class CopyTextTapped(val text: String) : Action
         /** The reply's Listen glyph (OpenRho, spec §13): play, pause/resume, or switch replies. */
         data class ListenTapped(val replyID: String, val texts: List<String>) : Action
+        /** A run this screen saw is over and its answer is whole. */
+        data class AnswerFinished(val replyID: String, val texts: List<String>) : Action
+        /** A new run began: an answer that reads by itself ends. */
+        data object AnswerBegan : Action
+        data class ReadsAnswersAloudChanged(val isOn: Boolean) : Action
         /** The play bar: some seconds on, or back. */
         data class ListenMoved(val seconds: Int) : Action
         /** The play bar's speed: the next one. */

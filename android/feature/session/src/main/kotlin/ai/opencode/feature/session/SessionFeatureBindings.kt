@@ -108,20 +108,28 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
             Reduced(state)
         } else {
             haptics.play(Haptic.tap)
-            val owner = state.taskIdentity.toString()
-            val listen = listen
-            Reduced(
-                state,
-                Effect.run<Action> { send ->
-                    listen.toggle(owner, action.replyID, action.texts)
-                    // Until the playback is back at rest or failed; a new tap replaces this collector.
-                    listen.state.transformWhile {
-                        emit(it)
-                        it is ListenPlayback.Loading || it is ListenPlayback.Playing || it is ListenPlayback.Paused
-                    }.collect { send(Action.ListenPlaybackChanged(it)) }
-                }.cancellable(SessionFeature.CancelID.Listen, cancelInFlight = true),
-            )
+            Reduced(state.copy(readsItself = null), listenTo(state, action.replyID, action.texts))
         }
+    }
+
+    is Action.AnswerFinished -> {
+        val inFront = !state.callOwnsAudio && !state.isDraft && !state.isCovered && !state.isTranscriptCovered
+        if (!state.readsAnswersAloud.value || !inFront || action.texts.isEmpty() || state.listen.replyID == action.replyID) Reduced(state)
+        else Reduced(state.copy(readsItself = action.replyID), listenTo(state, action.replyID, action.texts))
+    }
+
+    Action.AnswerBegan -> {
+        val readsItself = state.readsItself
+        val listen = listen
+        val owner = state.taskIdentity.toString()
+        if (readsItself == null) Reduced(state)
+        else Reduced(state.copy(readsItself = null), if (state.listen.replyID == readsItself) Effect.run { listen.stop(owner) } else Effect.none())
+    }
+
+    is Action.ReadsAnswersAloudChanged -> {
+        haptics.play(Haptic.tap)
+        state.readsAnswersAloud.set(action.isOn)
+        if (action.isOn) Reduced(state) else Reduced(state, Effect.send(Action.AnswerBegan))
     }
 
     is Action.ListenMoved -> {
@@ -498,3 +506,16 @@ internal fun SessionFeature.loadCommands(state: State): Reduced<State, Action> =
 
 private fun SessionFeature.reduceAutocomplete(action: ComposerAutocompleteAction, state: State): Reduced<State, Action> =
     applyAutocomplete(state, ComposerAutocompleteReducer.reduce(action, state.autocomplete, state.autocompleteHost, autocompleteEnvironment()))
+
+private fun SessionFeature.listenTo(state: State, replyID: String, texts: List<String>): Effect<Action> {
+    val owner = state.taskIdentity.toString()
+    val listen = listen
+    return Effect.run<Action> { send ->
+        listen.toggle(owner, replyID, texts)
+        // Until the playback is back at rest or failed; a new tap replaces this collector.
+        listen.state.transformWhile {
+            emit(it)
+            it is ListenPlayback.Loading || it is ListenPlayback.Playing || it is ListenPlayback.Paused
+        }.collect { send(Action.ListenPlaybackChanged(it)) }
+    }.cancellable(SessionFeature.CancelID.Listen, cancelInFlight = true)
+}

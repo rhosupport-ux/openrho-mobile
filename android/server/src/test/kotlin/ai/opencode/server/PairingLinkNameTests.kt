@@ -67,4 +67,28 @@ class PairingLinkNameTests {
             fixture.close()
         }
     }
+
+    @Test
+    fun aComputerIsCalledWhatItCallsItselfNotWhatItsTunnelIsCalled() = runTest {
+        val fixture = WireFixture { request ->
+            when (request.route) {
+                "GET /auth/connect/abc" -> Reply.Json(200, """{"token":"1790000000.synthetic_token_signature"}""")
+                "GET /api/info" -> Reply.Json(200, """{"version":"2","pid":1,"hostname":"MyBabyGirl.local","urls":[]}""")
+                else -> Reply.status(404)
+            }
+        }
+        try {
+            val paired = OpenCodeClient.liveValue.redeemPairing(OpenCodePairingLink(origin = fixture.server.url, code = "abc"))
+            assertEquals("MyBabyGirl", paired.displayName)
+            assertEquals("MyBabyGirl", paired.friendlyName(among = emptyList()))
+            assertEquals("Desk", paired.copy(name = "Desk").friendlyName(among = emptyList()))
+            // An older entry's name for itself stays when a later pairing has none.
+            assertEquals("MyBabyGirl", paired.copy(reportedHostname = null).keepingLocalSettings(listOf(paired)).displayName)
+        } finally {
+            fixture.close()
+        }
+        assertEquals("Server", friendlyServerName("https://violet-otter-lamp.opentunnel.xyz"))
+        assertEquals("Server", friendlyServerName("https://decreased-metal.trycloudflare.com"))
+        for (nothing in listOf(null, "", "localhost", "10.0.0.5", "localhost.localdomain")) assertNull(computerName(nothing))
+    }
 }

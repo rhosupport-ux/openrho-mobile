@@ -80,6 +80,9 @@ object VoiceSharedKeys {
     /** How fast Listen reads: one of [ListenPlace.speeds]. */
     val listenSpeed = SharedKey.appStorage("listen-speed", 1f)
 
+    /** Every finished answer in the session in front is read by itself. */
+    val readsAnswersAloud = SharedKey.appStorage("listen-reads-answers", false)
+
     /** Settings › Voice › Takes turns, for the next call. */
     val voiceTurns = SharedKey.appStorage("voice-turns", VoiceTurns())
 
