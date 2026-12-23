@@ -7,12 +7,12 @@ import UIKit
 /// Temporary, never merged: the first start, photographed.
 @MainActor
 struct TmpStartShots {
-  private func shot(_ name: String, dark: Bool = false, large: Bool = false, _ view: some View) async throws {
+  private func shot(_ name: String, dark: Bool = false, large: Bool = false, largest: Bool = false, _ view: some View) async throws {
     guard let folder = ProcessInfo.processInfo.environment["STORE_SHOTS"] else { return }
     let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
     let window = UIWindow(windowScene: scene)
     window.traitOverrides.appTheme = .openrho
-    window.rootViewController = UIHostingController(rootView: view.dynamicTypeSize(large ? .accessibility1 : .large))
+    window.rootViewController = UIHostingController(rootView: view.dynamicTypeSize(largest ? .accessibility5 : large ? .accessibility1 : .large))
     window.overrideUserInterfaceStyle = dark ? .dark : .light
     window.makeKeyAndVisible()
     try await Task.sleep(for: .seconds(4))
@@ -28,8 +28,8 @@ struct TmpStartShots {
     return Store(initialState: state) { StartFeature() }
   }
 
-  private func page(_ page: StartFeature.Page, _ change: (inout StartFeature.State) -> Void = { _ in }) -> some View {
-    StartView(store: store { $0.page = page; change(&$0) }, catalog: .bundled, isSignedIn: false) { Text("sign in") } computers: { EmptyView() }
+  private func page(_ page: StartFeature.Page, signedIn: Bool = false, _ change: (inout StartFeature.State) -> Void = { _ in }) -> some View {
+    StartView(store: store { $0.page = page; change(&$0) }, catalog: .bundled, isSignedIn: signedIn) { Text("sign in") } computers: { EmptyView() }
   }
 
   @Test func shots() async throws {
@@ -46,7 +46,29 @@ struct TmpStartShots {
     try await shot("08-models-large", large: true, page(.show) { $0.scene = .models })
     try await shot("15-start", page(.choose))
     try await shot("17-connect", page(.connect))
+    try await shot("17-connect-signed-in", page(.connect, signedIn: true))
     try await shot("18-link", page(.link))
+    var landed = ResonanceScreen()
+    landed.page = .connected
+    landed.picked = ["Imagine", "Gmail"]
+    func connected(_ name: String?) -> some View {
+      landed.computerName = name
+      let screen = landed
+      return GeometryReader { room in
+        ResonanceConnectedPage(screen: screen, geometry: ResonanceGeometry(size: room.size, safeTop: 59), palette: .make(dark: false))
+      }
+      .ignoresSafeArea()
+    }
+    try await shot("22-connected", connected("Kitchen-Mac"))
+    try await shot("22-connected-no-name", connected(nil))
+    let first = ["Look through my Downloads and tell me what can go. Change nothing yet.", "Make a picture of a planter for herbs.", "What in my mail needs an answer today?"]
+    try await shot("23-first", ScrollView { StarterPromptList(prompts: first) { _ in }.padding(.top, 160) })
+    try await shot("23-first-dark", dark: true, ScrollView { StarterPromptList(prompts: first) { _ in }.padding(.top, 160) })
+    try await shot("23-first-largest", largest: true, ScrollView { StarterPromptList(prompts: first) { _ in }.padding(.top, 60) })
+    for (scene, name) in names { try await shot(name + "-largest", largest: true, page(.show) { $0.scene = scene }) }
+    try await shot("15-start-largest", largest: true, page(.choose))
+    try await shot("17-connect-largest", largest: true, page(.connect, signedIn: true))
+    try await shot("18-link-largest", largest: true, page(.link))
     try await shot("29-look", LookAroundView(store: store { _ in }, catalog: .bundled, hasComputer: false))
     try await shot("shelf-imagine", LookAroundView(store: store { $0.shelf = "imagine" }, catalog: .bundled, hasComputer: false))
     try await shot("kind-works", LookAroundView(store: store { $0.kind = .works }, catalog: .bundled, hasComputer: false))
