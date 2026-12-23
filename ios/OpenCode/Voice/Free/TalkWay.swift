@@ -36,6 +36,10 @@ extension SharedKey where Self == AppStorageKey<Bool>.Default {
 
 /// Whether this build offers the free way. The tests of the other ways start without it.
 nonisolated struct FreeTalkClient: Sendable {
+  /// On once three spoken turns and a cut-in have worked on a real device. Until then a wave without a voice
+  /// behind it stays away (`SessionFeature.State.offersTalk`).
+  static let ships = false
+
   var isOffered: @Sendable () -> Bool
 }
 
@@ -43,8 +47,9 @@ nonisolated extension FreeTalkClient: DependencyKey {
   static let liveValue = Self(isOffered: {
 #if DEBUG
     if VoiceLabDemo.isEnabled || VoiceLabDemo.hasStandInServer || VoiceLabDemo.labAPIKey != nil { return false }
+    if ProcessInfo.processInfo.environment["OPENCODE_LAB_FREE_TALK"] == "1" { return true }
 #endif
-    return true
+    return ships
   })
   static let testValue = Self(isOffered: { false })
 }

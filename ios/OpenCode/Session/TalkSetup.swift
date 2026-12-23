@@ -33,6 +33,17 @@ extension SessionFeature.State {
     }
   }
 
+  /// Whether the wave stands in the empty message box and Call in the drawer: not while it is known that
+  /// nothing could answer. Settings › Voice says what a call needs.
+  var offersTalk: Bool {
+    @Dependency(\.freeTalk) var freeTalk
+    if freeTalk.isOffered() { return true }
+    return switch talkState {
+    case .noKey, .needsUpdate: false
+    case .ready, .unknown, .offline: true
+    }
+  }
+
   /// What the sheet asks for when there is no key for the call: this phone's OpenAI key only when the
   /// call would really run on it.
   var missingTalkKey: TalkNeed {
@@ -141,15 +152,26 @@ struct TalkSetupSheet: ViewModifier {
 }
 
 /// What a call is, and Start Talking. When the voice that was picked can't call yet it says why, and the free
-/// way starts all the same.
+/// way starts all the same; a build without the free way says what the call needs instead.
 struct TalkSetupView: View {
   let need: TalkNeed
   let onTalk: () -> Void
   let onContinue: () -> Void
   /// Whether speech becomes words on this device; nil until iOS has said.
   @State private var staysHere: Bool?
+  @Dependency(\.freeTalk) private var freeTalk
+
+  private var isFree: Bool { freeTalk.isOffered() }
 
   private var whatsMissing: String? {
+    guard isFree else {
+      return switch need {
+      case .first: nil
+      case .update: "The voice you picked needs a newer OpenRho. Update it on your computer, then tap the wave again."
+      case .voice: "The voice you picked has no key yet. Add it in OpenRho on your computer, or pick another voice."
+      case .key: "A live voice model needs a key. Paste your own OpenAI key once and talk."
+      }
+    }
     switch need {
     case .first: nil
     case .update: "The voice you picked needs a newer OpenRho on your computer. Until then you can talk for free."
@@ -186,9 +208,11 @@ struct TalkSetupView: View {
           .font(.title2.weight(.bold))
           .accessibilityAddTraits(.isHeader)
         if let whatsMissing { Text(whatsMissing) }
-        Text("Say what you want and pause: Rho answers out loud. Talk over it, or tap the ball, to stop it.")
-        Text(whoHears)
-          .foregroundStyle(.secondary)
+        if isFree {
+          Text("Say what you want and pause: Rho answers out loud. Talk over it, or tap the ball, to stop it.")
+          Text(whoHears)
+            .foregroundStyle(.secondary)
+        }
       }
       .fixedSize(horizontal: false, vertical: true)
       .frame(maxWidth: .infinity, alignment: .leading)
@@ -198,12 +222,20 @@ struct TalkSetupView: View {
     .scrollBounceBehavior(.basedOnSize)
     .safeAreaInset(edge: .bottom, spacing: 16) {
       VStack(spacing: 12) {
-        Button(action: onTalk) {
-          Text("Start Talking").frame(maxWidth: .infinity)
+        if isFree {
+          Button(action: onTalk) {
+            Text("Start Talking").frame(maxWidth: .infinity)
+          }
+          .openCodePrimaryButton()
+          .accessibilityIdentifier("talk-start")
+        } else {
+          Button(action: onContinue) {
+            Text(need == .key ? "Add Your Key" : "Open Voice Settings").frame(maxWidth: .infinity)
+          }
+          .openCodePrimaryButton()
+          .accessibilityIdentifier("talk-continue")
         }
-        .openCodePrimaryButton()
-        .accessibilityIdentifier("talk-start")
-        if let otherWay {
+        if isFree, let otherWay {
           Button(action: onContinue) {
             Text(otherWay).frame(maxWidth: .infinity)
           }
