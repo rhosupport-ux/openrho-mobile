@@ -52,4 +52,19 @@ struct TmpStartShots {
     try await shot("25-you", YouView(store: store { _ in }, catalog: .bundled, person: nil, computers: 1))
     try await shot("about", YouView(store: store { $0.isAboutOpen = true }, catalog: .bundled, person: nil, computers: 1))
   }
+
+  @Test func voice() async throws {
+    @Shared(.voiceEngine) var engine
+    @Shared(.voiceTurns) var turns
+    @Shared(.voiceModeEnabled) var isOn
+    $isOn.withLock { $0 = true }
+    defer { $engine.withLock { $0 = .gptLive }; $turns.withLock { $0 = VoiceTurns() }; $isOn.withLock { $0 = false } }
+    for part in VoicePart.allCases { try await shot("voice-\(part)", NavigationStack { VoiceSettingsView(part: part) }) }
+    $engine.withLock { $0 = .realtime }
+    try await shot("voice-smart", NavigationStack { VoiceSettingsView(part: .turns) })
+    $turns.withLock { $0 = VoiceTurns(mode: .simple, pause: 900) }
+    try await shot("voice-simple", NavigationStack { VoiceSettingsView(part: .turns) })
+    try await shot("voice-dark", dark: true, NavigationStack { VoiceSettingsView(part: .turns) })
+    try await shot("voice-large", large: true, NavigationStack { VoiceSettingsView(part: .thinks) })
+  }
 }

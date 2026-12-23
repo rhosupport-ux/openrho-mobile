@@ -3,7 +3,7 @@ import Foundation
 import Testing
 @testable import OpenCode
 
-/// Settings › Voice's Read Aloud and API Keys.
+/// Settings › Voice: the four parts of a talk and the key.
 @MainActor
 @Suite(.serialized)
 struct VoicePageTests {
@@ -57,5 +57,69 @@ struct VoicePageTests {
     #expect(store.state.voiceEngine == .rhobearOmni)
     #expect(store.state.googleKeyValue == "Add on Your Computer")
     await store.skipInFlightEffects()
+  }
+
+  /// The page's one key field: calls move to the maker the key belongs to.
+  @Test func aKeySaysWhoseItIs() async {
+    let initial = VoiceSettingsFeature.State(server: nil)
+    initial.$voiceEngine.withLock { $0 = .gptLive }
+    initial.$openAIAPIKey.withLock { $0 = nil }
+    initial.$xaiAPIKey.withLock { $0 = nil }
+    defer {
+      initial.$voiceEngine.withLock { $0 = .gptLive }
+      initial.$openAIAPIKey.withLock { $0 = nil }
+      initial.$xaiAPIKey.withLock { $0 = nil }
+    }
+    let store = TestStore(initialState: initial) { VoiceSettingsFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.apiKeyEdited("sk-one"))
+    #expect(store.state.openAIAPIKey == "sk-one")
+    await store.send(.apiKeyEdited("xai-two"))
+#if APP_STORE
+    #expect(store.state.keyVerificationError != nil)
+    #expect(store.state.xaiAPIKey == nil)
+    #expect(store.state.voiceEngine == .gptLive)
+#else
+    #expect(store.state.xaiAPIKey == "xai-two")
+    #expect(store.state.voiceEngine == .grok)
+#endif
+    #expect(store.state.openAIAPIKey == "sk-one", "The other key stays")
+    await store.send(.apiKeyEdited("sk-three"))
+    #expect(store.state.voiceEngine == .gptLive)
+    #expect(store.state.openAIAPIKey == "sk-three")
+    await store.send(.apiKeyEdited("AIzaFour"))
+    #expect(store.state.keyVerificationError == VoiceKeyOwner.google.refusal(onAccountPage: false))
+    #expect(store.state.openAIAPIKey == "sk-three", "A Google key is not kept here")
+    await store.skipInFlightEffects()
+  }
+
+  @Test func turnsAndSpeedAreKept() async {
+    let initial = VoiceSettingsFeature.State(server: nil)
+    defer {
+      initial.$voiceTurns.withLock { $0 = VoiceTurns() }
+      initial.$listenSpeed.withLock { $0 = 1 }
+    }
+    let store = TestStore(initialState: initial) { VoiceSettingsFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    let turns = VoiceTurns(mode: .simple, pause: 1200, loudness: 70)
+    await store.send(.turnsChanged(turns))
+    await store.send(.listenSpeedPicked(1.5))
+    #expect(store.state.voiceTurns == turns)
+    #expect(store.state.listenSpeed == 1.5)
+    #expect(VoiceTurns(rawValue: turns.rawValue) == turns)
+  }
+
+  @Test func simpleTurnsSendThePauseAndTheLoudness() {
+    func sent(_ turns: VoiceTurns) -> RealtimeJSON? {
+      RealtimeSessionConfig(instructions: "Be brief.", tools: [], turns: turns).sessionUpdate["session"]?["audio"]?["input"]?["turn_detection"]
+    }
+    let set = sent(VoiceTurns(mode: .simple, pause: 1200, loudness: 70))
+    #expect(set?["type"] == .string("server_vad"))
+    #expect(set?["silence_duration_ms"] == .number(1200))
+    #expect(set?["threshold"] == .number(0.7))
+    #expect(set?["interrupt_response"] == .bool(true), "Cutting in always works")
+    let far = sent(VoiceTurns(mode: .simple, pause: 9000, loudness: 5))
+    #expect(far?["silence_duration_ms"] == .number(2000))
+    #expect(far?["threshold"] == .number(0.3))
   }
 }
