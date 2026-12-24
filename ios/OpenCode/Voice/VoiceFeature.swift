@@ -366,7 +366,8 @@ struct VoiceFeature {
 
     nonisolated static func usableTitle(_ title: String) -> String? {
       let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-      guard !trimmed.isEmpty, trimmed.caseInsensitiveCompare("Untitled session") != .orderedSame else { return nil }
+      // "Untitled session" is what lists cached by earlier builds hold.
+      guard !trimmed.isEmpty, !["new chat", "untitled session"].contains(trimmed.lowercased()) else { return nil }
       return trimmed
     }
 
