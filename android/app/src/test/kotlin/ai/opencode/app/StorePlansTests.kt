@@ -11,6 +11,7 @@ import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearPlan
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
+import android.app.Application
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.jsonPrimitive
@@ -22,6 +23,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 import java.util.concurrent.CountDownLatch
 
 /** The plan on the account and buying one (AppFeaturePlans.kt), against a fake cloud and a fake store. */
@@ -338,10 +342,22 @@ class StorePlansTests {
         store.receiveCase<AppFeature.Action.Plans>()
         assertEquals("Pro", store.state.plans.current?.label)
         store.send(AppFeature.Action.Account(AccountAction.SignOutTapped))
+        store.receiveCase<AppFeature.Action.Account>()
         assertEquals(PlansFlow(), store.state.plans)
         effects.skipInFlightEffects()
     }
 
+    @Test
+    fun whatWasDoneIsSaidInTheCloudsOwnCounts() {
+        val usage = RhobearPlan.Usage(used = listOf(RhobearPlan.Usage.Item(12, "pictures"), RhobearPlan.Usage.Item(1, "answer from a model"), RhobearPlan.Usage.Item(0, "searches")))
+        assertEquals(listOf("12 pictures", "1 answer from a model"), usage.lines)
+    }
+}
+
+/** The plan on You. Its day is written the way the phone writes days. */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class)
+class YourPlanTests {
     @Test
     fun youSaysWhenAPlanRenewsAndOnlyAfterTheStoreThatItEnds() {
         fun plan(channel: String, renews: Boolean = true) =
@@ -352,12 +368,7 @@ class StorePlansTests {
         assertNull(plan("web").onYou().note)
         val ends = plan("google", renews = false).onYou()
         assertFalse(ends.canCancel)
-        assertTrue(ends.note != null && ends.note != localized(R.string.app_plans_you_google))
-    }
-
-    @Test
-    fun whatWasDoneIsSaidInTheCloudsOwnCounts() {
-        val usage = RhobearPlan.Usage(used = listOf(RhobearPlan.Usage.Item(12, "pictures"), RhobearPlan.Usage.Item(1, "answer from a model"), RhobearPlan.Usage.Item(0, "searches")))
-        assertEquals(listOf("12 pictures", "1 answer from a model"), usage.lines)
+        assertEquals("Ends January 14", ends.line)
+        assertEquals("Your plan ends on January 14. You keep everything until then.", ends.note)
     }
 }
