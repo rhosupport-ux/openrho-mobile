@@ -162,6 +162,8 @@ struct PhoneModelsFeature {
     case removeTapped(String)
     case removed(String)
     case useTapped(String)
+    /// "Start a Chat", before there is a computer: what is ready answers when nothing was chosen.
+    case chatTapped
 
     case searchTextChanged(String)
     case searchSubmitted
@@ -254,7 +256,18 @@ struct PhoneModelsFeature {
         if let becameReady, let offer = state.offer(becameReady) {
           state.readyNote = "\(offer.card.name) is ready."
         }
-        return .none
+        // The first model is the one that answers, without another tap.
+        guard let becameReady, state.inUse == nil else { return .none }
+        state.inUse = becameReady
+        let client = client
+        return .run { _ in await client.use(becameReady) }
+
+      case .chatTapped:
+        // Apple's own model never becomes ready before the page's eyes, so it is chosen here.
+        guard state.inUse == nil, let first = state.readyOffers.first?.id ?? (state.apple?.isReady == true ? Self.appleID : nil) else { return .none }
+        state.inUse = first
+        let client = client
+        return .run { _ in await client.use(first) }
 
       case .noteDismissed:
         state.readyNote = nil
