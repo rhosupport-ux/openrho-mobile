@@ -8,11 +8,12 @@ permissions:
   actions: read
 jobs:
   walk:
+    strategy: { fail-fast: false, matrix: { walk: [call, tour] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       MOTION: '1'
-      WALK: tour
+      WALK: ${{ matrix.walk }}
       STORE_SERVER: ${{ secrets.WALK_BOX_URL }}
       STORE_PASSWORD: ${{ secrets.WALK_BOX_PASSWORD }}
       STORE_SESSION: total miles
@@ -35,13 +36,13 @@ jobs:
           yes | sdkmanager --install "system-images;android-35;google_apis;x86_64" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; df -h / | tail -1; ls -l /dev/kvm
           echo no | avdmanager create avd -n walk -k "system-images;android-35;google_apis;x86_64" -d pixel_7 > /dev/null
-          sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils > /dev/null 2>&1; pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=dummy; pactl set-default-sink dummy
+          sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg > /dev/null 2>&1; pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=dummy; pactl set-default-sink dummy; pactl load-module module-null-sink sink_name=mic; pactl set-default-source mic.monitor
           # The emulator's room, with one picture right before the camera: the walk puts the code there.
           pip install -q "qrcode[pil]" --break-system-packages 2>/dev/null || pip install -q "qrcode[pil]"
           res="$ANDROID_HOME/emulator/resources"; ls "$res" | grep -i -E "poster|toren" ; cat "$res/Toren1BD.posters"
           printf 'poster wall\nsize 1.2 1.2\nposition 0 0 -1.6\nrotation 0 0 0\ndefault poster.png\n' > "$res/Toren1BD.posters"
           python3 -c "from PIL import Image; Image.new('RGB',(1024,1024),'white').save('poster.png')"; cp poster.png "$res/poster.png"
-          nohup emulator -avd walk -camera-back virtualscene -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 > emu.log 2>&1 &
+          QEMU_AUDIO_DRV=pa nohup emulator -avd walk -allow-host-audio -camera-back virtualscene -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 > emu.log 2>&1 &
           sleep 15; pgrep -f "emulator.*walk|qemu" > /dev/null || { tail -30 emu.log; exit 1; }
           timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 emu.log; adb devices; exit 1; }
           adb shell wm size 1200x2400; adb shell wm density 460
@@ -59,6 +60,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: android-first-start
+          name: android-${{ matrix.walk }}
           path: shots
           retention-days: 2
