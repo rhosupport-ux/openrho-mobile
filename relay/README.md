@@ -4,8 +4,12 @@ Upstream's `opencode-notify-relay` (MIT), run as a small service of our own: `sr
 It serves only the v2 routes; every `/v1/` address answers 404.
 
 - **The web server in front** ends HTTPS and must do three things. Keep the public `Host`: the callback URL is made
-  from it (Caddy does; nginx needs `proxy_set_header Host $host`). Pass the caller's bare address, without a port, as
-  `X-Real-IP`, and never the one a caller sent. Write no access log: the path of a callback URL is a capability.
+  from it. Set `X-Real-IP` to the caller's bare address, without a port, over whatever the caller sent: otherwise a
+  caller picks its own and no limit holds. Write no access log: the path of a callback URL is a capability.
+  - Caddy: `reverse_proxy 127.0.0.1:8797 { header_up X-Real-IP {remote_host} }` (it keeps `Host` by itself; without
+    this line it passes the caller's own `X-Real-IP` on), and no `log` for the site.
+  - nginx: `proxy_set_header Host $host;`, `proxy_set_header X-Real-IP $remote_addr;`, `access_log off;`.
+  - Without a usable `X-Real-IP` every `/v2/` address answers 500 `caller_unknown`.
 - **Settings:** `SEAL_KEY`, `APNS_TOPIC`, `APNS_TEAM_ID`, `APNS_KEY_ID`, `APNS_PRIVATE_KEY`; while a seal key changes,
   `SEAL_KEY_PREVIOUS`; for Android `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY`. A seal key or an Apple key
   that cannot work stops the start. `PORT` is 8797. `HOST` is 127.0.0.1; in a container with a published port set

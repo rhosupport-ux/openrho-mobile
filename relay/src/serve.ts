@@ -1,7 +1,7 @@
 /**
  * The relay as a small service of our own: index.ts behind Bun, with what Cloudflare gives a Worker (the limiters,
  * HTTP/2 to Apple). Listens on loopback; the web server in front ends HTTPS and names the caller in X-Real-IP.
- * Nothing is stored or logged. The v1 routes are for apps we never shipped, so they are not served.
+ * Nothing is stored, and no request is logged. The v1 routes are for apps we never shipped, so they are not served.
  */
 import { isIP } from "node:net"
 import { providerToken } from "./apns"
@@ -23,15 +23,15 @@ const refuse = (status: number, error: string) =>
   })
 
 /** Who counts as one caller: an IPv4 address, or an IPv6 /56, which many homes get whole. Only one bare address is one. */
-export function callerKey(address: string | null): string {
+export function callerKey(address: string | null): string | null {
   const version = address ? isIP(address) : 0
-  if (!address || !version) return "unknown"
+  if (!address || !version) return null
   if (version === 4) return address
   let host: string
   try {
     host = new URL(`http://[${address}]`).hostname.slice(1, -1)
   } catch {
-    return "unknown"
+    return null
   }
   const [head = "", tail] = host.split("::")
   const left = head ? head.split(":") : []
@@ -71,14 +71,22 @@ export function handler(env: Env, now: () => number = Date.now) {
       return { success }
     },
   })
+  let told = false
   return async (request: Request): Promise<Response> => {
-    if (new URL(request.url).pathname.startsWith("/v1/")) return refuse(404, "not_found")
+    const path = new URL(request.url).pathname
+    if (path.startsWith("/v1/")) return refuse(404, "not_found")
     const caller = callerKey(request.headers.get("x-real-ip"))
+    // A web server that names no caller would put everybody into one limit. Say so on the first request instead.
+    if (!caller && path.startsWith("/v2/")) {
+      if (!told) console.error("X-Real-IP does not name the caller: the web server in front must set it (README.md)")
+      told = true
+      return refuse(500, "caller_unknown")
+    }
     return worker.fetch(request, {
       APNS_FETCH: post,
       ...env,
-      REGISTER_LIMITER: real("register", caller),
-      NOTIFY_LIMITER: real("notify", caller),
+      REGISTER_LIMITER: real("register", caller ?? ""),
+      NOTIFY_LIMITER: real("notify", caller ?? ""),
     })
   }
 }
