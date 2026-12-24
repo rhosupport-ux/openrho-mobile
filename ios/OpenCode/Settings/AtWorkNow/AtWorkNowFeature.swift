@@ -21,11 +21,12 @@ struct AtWorkNowFeature {
     var openRequest: OpenRequest?
 
     init(current: OpenCodeServer?, saved: [OpenCodeServer] = []) {
-      self.current = current
-      computers = Self.ordered(current: current, saved: saved).map {
+      let all = Self.ordered(current: current, saved: saved).map {
         Computer(server: $0, isCurrent: $0.persistenceID == current?.persistenceID)
       }
-      isLoading = !computers.isEmpty
+      self.current = current
+      computers = all
+      isLoading = !all.isEmpty
     }
 
     /// The computer in use first, then the others by the name a person sees.
