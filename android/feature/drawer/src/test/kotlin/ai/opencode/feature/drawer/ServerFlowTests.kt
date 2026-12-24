@@ -120,6 +120,19 @@ class ServerFlowTests {
     // Drawer list
 
     @Test
+    fun aServerReadForTheFirstTimeShowsGreyRowsUntilItAnswersOrIsOutOfReach() {
+        fun recents(state: HomeFeature.State) = DrawerListModel.build(
+            state = state, inputs = DrawerListInputs(selectedSessionID = null, reducedMotion = false, increasedContrast = false),
+            liftedID = null, now = Instant.ofEpochSecond(100), timestamp = { _, _ -> "" }, project = { _, _ -> null },
+        ).sections[DrawerListSection.recents].orEmpty()
+        val first = HomeFeature.State(laptop, snapshot, loaded = false)
+        assertEquals((0 until DrawerListModel.ghostCount).map { DrawerListItem.Ghost(it) }, recents(first))
+        val away = first.copy(connection = first.connection.copy(connectionStatus = ConnectionStatus.disconnected))
+        assertEquals("nothing is coming", emptyList<DrawerListItem>(), recents(away))
+        assertEquals(false, recents(first.copy(snapshotLoaded = true)).any { it is DrawerListItem.Ghost })
+    }
+
+    @Test
     fun ghostRowsHoldTheListUntilTheServerAnswers() {
         var home = HomeFeature.State(laptop, snapshot).copy(
             switchingTo = studio,

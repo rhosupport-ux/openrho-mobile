@@ -3,6 +3,7 @@ package ai.opencode.feature.drawer.list
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.drawer.DrawerListFooter
+import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.HomeFeature.State.Indicator
 import ai.opencode.feature.drawer.R
@@ -207,6 +208,8 @@ data class DrawerListModel(
     val reducedMotion: Boolean = false,
     /** Session List Options: the projects with a header, by [DrawerListRow.groupID]. */
     val projects: Map<String, DrawerProjectGroup> = emptyMap(),
+    /** Grey rows for a first read, which may be over before anyone sees them. */
+    val ghostsWait: Boolean = false,
 ) {
     /** Every item in display order. */
     val items: List<DrawerListItem> get() = order.flatMap { sections[it].orEmpty() }
@@ -491,6 +494,11 @@ data class DrawerListModel(
             } else if (pinned.isEmpty() && (state.search.isNotEmpty() || state.hasConnected) && state.drawerListFooter == null) {
                 recentItems += DrawerListItem.Empty
             }
+            // Nothing of this server was ever read, and nothing says yet that it is out of reach.
+            val ghostsWait = !state.snapshotLoaded && !state.hasConnected && rows.isEmpty() && recentItems.isEmpty() &&
+                state.search.isEmpty() && state.drawerListFooter == null &&
+                state.connection.displayedStatus == HomeConnectionFeature.State.ConnectionStatus.connected
+            if (ghostsWait) recentItems += (0 until ghostCount).map { DrawerListItem.Ghost(it) }
             // Older pages are read from a project's own list, not from its three rows here, and only this server's.
             val groupsProjects = options?.grouping == SessionListGrouping.Project && scope == null
             val footer = if (groupsProjects || scope != null && scopeServer != null) null else state.drawerListFooter
@@ -503,6 +511,7 @@ data class DrawerListModel(
                     DrawerListSection.recents to recentItems,
                 ),
                 rows = rows,
+                ghostsWait = ghostsWait,
                 headerFollows = headerFollows,
                 shortcuts = shortcuts,
                 archivedCount = archivedCount,

@@ -6,6 +6,7 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
+import ai.opencode.core.ui.LoadingPage
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconButton
@@ -50,7 +51,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Text
@@ -284,7 +284,7 @@ private fun FilesPageStatus(
         when (val search = state.search) {
             FilesPageFeature.Search.Idle -> Unit
             is FilesPageFeature.Search.Searching -> if (rows.isEmpty()) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                LoadingPage(stringResource(CoreR.string.common_loading))
             }
             is FilesPageFeature.Search.Failed -> OpenCodeContentUnavailable(
                 symbol = SFSymbol.ExclamationmarkTriangle,
@@ -305,7 +305,7 @@ private fun FilesPageStatus(
     } else {
         when (val listing = state.listings[path]) {
             null, FilesPageFeature.Listing.Loading -> if (path in state.slowLoads) {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                LoadingPage(stringResource(CoreR.string.common_loading))
             }
             is FilesPageFeature.Listing.Failed -> OpenCodeContentUnavailable(
                 symbol = SFSymbol.ExclamationmarkTriangle,

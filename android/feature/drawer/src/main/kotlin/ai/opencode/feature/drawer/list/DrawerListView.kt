@@ -466,7 +466,7 @@ fun DrawerListView(
                         footer = current.footer ?: DrawerListFooter.loading,
                         retry = { store.send(HomeFeature.Action.SessionPages(SessionPagesAction.RetryTapped)) },
                     )
-                    is DrawerListItem.Ghost -> DrawerListGhostCell(item.index, current.reducedMotion)
+                    is DrawerListItem.Ghost -> DrawerListGhostCell(item.index, current.reducedMotion, waits = current.ghostsWait)
                     DrawerListItem.ServerNote -> current.serverNote?.let { note ->
                         DrawerServerNoteRow(note, onAction = { store.send(HomeFeature.Action.ServerSwitchNoteActionTapped) })
                     }
