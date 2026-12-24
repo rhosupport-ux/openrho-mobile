@@ -166,6 +166,11 @@ struct SessionFeature {
     var workingRun = WorkingRun()
     /// The thought arriving on the stream, for the Working line.
     var liveThought: LiveThought?
+    /// Its words, for whoever opened it.
+    var thoughtWords: ThoughtWords?
+    var thoughtChoice: ThoughtChoice?
+    /// What a long thought was offered, and whether it was answered.
+    var thinkingOffer: ThinkingOffer?
     var dictation = DictationFeature.State()
     /// The scene is active. A held mic's touch that ends while it isn't (the
     /// app leaving, Control Center) was taken by the system, not let go.
@@ -344,13 +349,13 @@ struct SessionFeature {
     @Shared(.voiceServerChoice) var voiceServer
     /// Rho Omni's availability inputs, so `voiceRoute` agrees with the call's
     /// own start (`VoiceFeature+Start`) on whether Rho can take it.
-    @Shared(.rhoVoiceCredential) var rhoVoiceCredential
-    @Shared(.rhoVoiceCatalogAnswer) var rhoVoiceCatalogAnswer: RhoVoiceCatalogAnswer?
-    @Shared(.rhoVoiceEntitlement) var rhoVoiceEntitlement: RhoVoiceEntitlement?
+    @Shared(.talkWay) var talkWay
+    @Shared(.talkIntroduced) var talkIntroduced
     @Shared(.serverVoiceSupportByServer) var serverVoiceSupportByServer: [String: ServerVoiceSupport]
     @Shared(.voiceModelsByServer) var voiceModelsByServer: [String: ServerVoiceModelsAnswer]
     @Shared(.uploadUnsupportedServerIDs) var uploadUnsupportedServerIDs: Set<String>
     @Shared(.returnKeySends) var returnKeySends = false
+    @Shared(.thinkingView) var thinkingView = .folded
     @Shared(.sendVoiceAsAudio) var sendVoiceAsAudio = false
 
     /// Plain optional, not `@Presents`: the Session sheet's state outlives the sheet
@@ -528,6 +533,8 @@ struct SessionFeature {
     var talkNeed: TalkNeed?
     /// Its button was tapped: what it does waits until the sheet has gone.
     var continuesTalkSetup = false
+    /// Start Talking was tapped: the call begins once the sheet has gone.
+    var talksAfterSetup = false
     /// Talk was tapped and the computer is being asked whether it has a voice.
     var isCheckingTalk = false
     /// Where Talk was last tapped, kept for the sheet's Try Again.
@@ -645,6 +652,8 @@ struct SessionFeature {
     case talkChecked(serverID: String, epoch: Int, ServerVoiceModelsAnswer)
     /// The sheet's button, and the sheet gone.
     case talkSetupTapped
+    /// Start Talking: the call on this device alone.
+    case talkFreeTapped
     case talkSetupClosed
     /// Dictation let go of the audio session: the call it waited for starts.
     case callAudioYielded(atEar: Bool)
@@ -653,6 +662,15 @@ struct SessionFeature {
     /// Raise to Talk: the phone is at the ear, or left it.
     case atEarChanged(Bool)
     case copyTextTapped(String)
+    /// The Working line, while the model thinks: opens or closes its thoughts.
+    case thoughtTapped
+    /// The session menu's Thinking.
+    case thinkingViewChanged(ThinkingView)
+    /// One thought has gone on for `ThinkingOffer.after`.
+    case thinkingRanLong(thoughtID: String)
+    /// Nil is Keep Going.
+    case thinkingAskTapped(thoughtID: String, OpenCodeThinkingAsk?)
+    case thinkingAskFailed(sessionID: String, thoughtID: String)
     /// Selected text in an assistant reply quoted into the composer draft.
     case quoteTextTapped(String)
     case voiceExitFinished

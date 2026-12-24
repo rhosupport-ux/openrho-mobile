@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import SwiftUI
 
 /// Server Flow (OC-582): what the drawer and a
@@ -10,8 +12,9 @@ import SwiftUI
 /// composer that retries (D-139).
 nonisolated enum ServerFlowTunables {
   static let timeout = Tunable<Double>("serverFlow.timeout", "Switch back after (s)", default: 8, in: 3...20, step: 0.5)
-  /// Offline after this long with two failed attempts.
-  static let offlineGrace = Tunable<Double>("serverFlow.offlineGrace", "Offline after (s)", default: 12, in: 3...60, step: 1)
+  /// Reconnecting never lasts longer than this: then the pill says the server
+  /// is away. The app keeps trying behind it.
+  static let offlineGrace = Tunable<Double>("serverFlow.offlineGrace", "Offline after (s)", default: 5, in: 3...60, step: 1)
   /// Offline sooner when the phone has no network at all.
   static let unsatisfiedOfflineGrace = Tunable<Double>("serverFlow.unsatisfiedOfflineGrace", "Offline without network after (s)", default: 4, in: 1...20, step: 0.5)
   /// How far each ghost row trails the one above (`ServerSwapMotion`); the
@@ -31,6 +34,46 @@ nonisolated enum ServerFlowTunables {
     store.register(chainLag)
     store.register(titleTravel, listTravel, blur)
     store.register(grace)
+  }
+}
+
+/// Why the server in use can't be reached, once that's known: the phone has no
+/// network, or the relay says what became of a signed-in computer.
+nonisolated struct ServerAbsence: Equatable, Sendable {
+  nonisolated enum Reason: Equatable, Sendable {
+    /// OpenRho was quit there.
+    case closed
+    /// Phone access was turned off there.
+    case switchedOff
+    /// It left without a word: off, asleep, or without internet.
+    case lost
+    /// Not connected to the relay, and nobody knows why (an older OpenRho).
+    case notConnected
+    case noInternet
+  }
+
+  var reason: Reason
+  var lastSeen: Date?
+
+  func title(_ serverName: String) -> String {
+    switch reason {
+    case .closed: "OpenRho is closed on \(serverName)"
+    case .switchedOff: "Phone access is off on \(serverName)"
+    case .lost: "\(serverName) is off or has no internet"
+    case .notConnected: "\(serverName) isn’t connected"
+    case .noInternet: "You have no internet"
+    }
+  }
+
+  func detail(now: Date) -> String {
+    if reason == .noInternet { return "Your chats are still here to read" }
+    guard let lastSeen else { return reason == .notConnected ? "OpenRho may be closed there" : "Your chats are still here to read" }
+    // A clock ahead of the cloud's must not read "in 3 seconds".
+    if now.timeIntervalSince(lastSeen) < 60 { return "Last seen just now" }
+    let formatter = RelativeDateTimeFormatter()
+    formatter.locale = Locale(identifier: "en_US")
+    formatter.dateTimeStyle = .named
+    return "Last seen \(formatter.localizedString(for: lastSeen, relativeTo: now))"
   }
 }
 
@@ -133,6 +176,8 @@ nonisolated enum ServerMenuStatus: Equatable, Sendable {
 nonisolated struct ServerConnectionNotice: Equatable, Sendable {
   nonisolated enum Kind: Equatable, Sendable {
     case reconnecting, failed, signInFailed
+    /// Known to be out of reach; the app reconnects by itself when it's back.
+    case away(ServerAbsence)
   }
 
   var kind: Kind
@@ -154,7 +199,9 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
     credentialsRejected: Bool,
     errorMessage: String?,
     server: OpenCodeServer,
-    isSwitching: Bool
+    isSwitching: Bool,
+    absence: ServerAbsence? = nil,
+    now: Date = .now
   ) {
     guard !isSwitching else { return nil }
     serverName = server.friendlyName
@@ -163,6 +210,11 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
     case .reconnecting:
       kind = .reconnecting
     case .disconnected:
+      if !credentialsRejected, let absence {
+        kind = .away(absence)
+        detail = absence.detail(now: now)
+        return
+      }
       kind = credentialsRejected ? .signInFailed : .failed
       if !credentialsRejected, let detailMessage = Self.sanitizedDetail(errorMessage) {
         detail = detailMessage
@@ -187,6 +239,7 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
     case .reconnecting: "Reconnecting to \(serverName)…"
     case .failed: "Couldn’t connect to \(serverName)"
     case .signInFailed: "Couldn’t sign in to \(serverName)"
+    case let .away(absence): absence.title(serverName)
     }
   }
 
@@ -203,7 +256,7 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
   var action: String? {
     switch kind {
     case .reconnecting: nil
-    case .failed: "Try Again"
+    case .failed, .away: "Try Again"
     case .signInFailed: "Pair Again"
     }
   }
@@ -212,6 +265,7 @@ nonisolated struct ServerConnectionNotice: Equatable, Sendable {
     switch kind {
     case .reconnecting: "arrow.triangle.2.circlepath"
     case .failed: "exclamationmark.circle.fill"
+    case let .away(absence): absence.reason == .noInternet ? "wifi.slash" : "desktopcomputer"
     case .signInFailed: "key.fill"
     }
   }

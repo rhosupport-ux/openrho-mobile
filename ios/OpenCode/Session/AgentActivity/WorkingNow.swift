@@ -2,8 +2,9 @@ import Foundation
 
 /// What a running turn is doing right now, for the Working line.
 nonisolated enum WorkingNow: Equatable, Sendable {
-  /// The latest tool still running. Its `id` starts a new clock for the same command run twice.
-  case using(String, id: String = "")
+  /// The latest tool still running. Its `id` starts a new clock for the same command run twice;
+  /// `looks` when it only reads or searches.
+  case using(String, id: String = "", looks: Bool = false)
   case thinking(LiveThought)
   case answering
   /// A step is under way and nothing of it has come.
@@ -13,10 +14,12 @@ nonisolated enum WorkingNow: Equatable, Sendable {
   /// (`State.watchdogSeconds`), so by now it has checked the connection.
   static let silence = 30
 
+  private static let looking: Set<String> = ["read", "list", "glob", "grep", "webfetch", "websearch"]
+
   /// Without the time: the line's identity, and what VoiceOver reads.
   var title: String {
     switch self {
-    case let .using(title, _): title
+    case let .using(title, _, _): title
     case .thinking: "Thinking"
     case .answering: "Writing the answer"
     case .waiting: "Waiting for the model"
@@ -55,7 +58,7 @@ nonisolated enum WorkingNow: Equatable, Sendable {
       switch item {
       case .userText, .userImages, .userFiles: break search
       case let .tool(id, call) where call.status == .running || call.status == .streaming:
-        return .using(title(of: call), id: id)
+        return .using(title(of: call), id: id, looks: looking.contains(call.name))
       case let .assistantMarkdown(_, _, inProgress) where inProgress == true && last == nil:
         last = .answering
       default: continue
@@ -109,8 +112,10 @@ nonisolated struct WorkingArrival: Equatable, Sendable {
   var sawStart: Bool
 }
 
-/// A thought on the stream. Its words aren't kept here, only that they come.
+/// A thought on the stream. Its words aren't kept here (`ThoughtWords`), only that they come.
 nonisolated struct LiveThought: Equatable, Sendable {
+  /// Its row's, once it is over.
+  var id: String?
   /// Nil when it was under way before this screen listened.
   var since: Date?
   /// When its latest words came: nil when its maker sends none.
@@ -123,10 +128,10 @@ nonisolated struct LiveThought: Equatable, Sendable {
     var thought = thought
     for event in events {
       switch event {
-      case .reasoningStarted:
-        thought = LiveThought(since: now())
-      case .reasoningDelta:
-        var next = thought ?? LiveThought()
+      case let .reasoningStarted(messageID, ordinal, _):
+        thought = LiveThought(id: OpenCodeThought.id(messageID, ordinal), since: now())
+      case let .reasoningDelta(messageID, ordinal, _, _):
+        var next = thought ?? LiveThought(id: OpenCodeThought.id(messageID, ordinal))
         let now = now()
         if next.heard.map({ now.timeIntervalSince($0) >= step }) ?? true { next.heard = now }
         thought = next
@@ -136,4 +141,58 @@ nonisolated struct LiveThought: Equatable, Sendable {
     }
     return thought
   }
+}
+
+/// The running thought's words. Kept apart from `LiveThought`, so a screen that
+/// doesn't show them isn't drawn again for every one.
+nonisolated struct ThoughtWords: Equatable, Sendable {
+  var id: String
+  /// By the server's clock, as its end will be.
+  var startedAt: Date?
+  var text = ""
+  /// False when it was under way before this phone listened: its first words are missing.
+  var isWhole = false
+
+  static func after(_ event: OpenCodeLiveContentEvent, _ words: ThoughtWords?) -> ThoughtWords? {
+    switch event {
+    case let .reasoningStarted(messageID, ordinal, at):
+      return ThoughtWords(id: OpenCodeThought.id(messageID, ordinal), startedAt: at, isWhole: true)
+    case let .reasoningDelta(messageID, ordinal, delta, accumulatedText):
+      let id = OpenCodeThought.id(messageID, ordinal)
+      var next = words.flatMap { $0.id == id ? $0 : nil } ?? ThoughtWords(id: id)
+      if let accumulatedText {
+        next.text = accumulatedText
+        next.isWhole = true
+      } else {
+        next.text += delta
+      }
+      return next
+    case .stepStarted, .stepStreamed:
+      return words
+    default:
+      return nil
+    }
+  }
+
+  /// What there is to show. `read` is what the session's last read had of it,
+  /// from OpenRho 2.6 on: it may end where the heard words begin, or inside them.
+  func shown(read: String?) -> String {
+    if isWhole { return text }
+    guard let read = read?.nonEmpty else { return text.isEmpty ? "" : "… " + text }
+    // A few letters match by chance: only a longer stretch counts as the same words.
+    let least = 8
+    if text.isEmpty || read.hasSuffix(text) || (text.utf8.count >= least && read.contains(text)) { return read }
+    let end = Array(read.utf8.suffix(4_000)), start = Array(text.utf8.prefix(4_000))
+    let most = min(end.count, start.count)
+    guard most >= least,
+          let twice = (least...most).reversed().first(where: { end.suffix($0).elementsEqual(start.prefix($0)) })
+    else { return read + text }
+    return read + String(decoding: text.utf8.dropFirst(twice), as: UTF8.self)
+  }
+}
+
+/// What the person chose for the running turn's thoughts; the next turn follows Settings again.
+nonisolated struct ThoughtChoice: Equatable, Sendable {
+  var run: Int?
+  var isOpen: Bool
 }

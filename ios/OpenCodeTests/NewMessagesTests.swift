@@ -416,10 +416,12 @@ struct NewMessagesTests {
     await store.send(.contentBatch(sessionID: "ses_away", events: [.reasoningDelta(messageID: "msg_a", ordinal: 0)])) {
       $0.isExternallyActive = true; $0.streamIsHealthy = true; $0.streamSupportsProjection = true
       $0.workingRun = WorkingRun(counter: 1, startID: 1, key: "ses_away", sawStart: true, startTurn: "u1", baseline: "msg_a-tool-q1")
-      $0.liveThought = LiveThought(heard: Date(timeIntervalSince1970: 1_000))
+      $0.liveThought = LiveThought(id: "msg_a-reasoning-0", heard: Date(timeIntervalSince1970: 1_000))
+      $0.thoughtWords = ThoughtWords(id: "msg_a-reasoning-0")
     }
     await store.send(.contentBatch(sessionID: "ses_away", events: [.toolSucceeded(messageID: "msg_a", toolID: "q1", output: [], metadata: [:])])) {
       $0.liveThought = nil
+      $0.thoughtWords = nil
       $0.projectedMessageIDs = ["msg_a"]; $0.lastProjectedMessageID = "msg_a"; $0.items[2] = question(.completed)
       $0.newMessagesFolded = nil; $0.newMessagesGeneration = 1
       $0.newMessages = NewMessagesMark(itemID: "msg_a-tool-q1", lastItemID: "msg_a-tool-q1", generation: 1)

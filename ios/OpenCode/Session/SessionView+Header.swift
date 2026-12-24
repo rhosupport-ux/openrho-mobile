@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 #if DEBUG && canImport(HotReloadUI)
 import HotReloadUI
@@ -127,7 +129,7 @@ extension SessionView {
       addLibraryPhotos(plusPhotos.picks)
     case let .sheetStepLevel(steps):
       guard store.activePicker == .model, let model = store.currentModelInfo else { return }
-      let scale = ModelLevelScale(variants: model.variants)
+      let scale = ModelLevelScale(model)
       guard scale.isAdjustable else { return }
       store.send(.modelLevelPicked(model, scale.stepped(from: store.rememberedLevel(for: model), by: steps)))
     case .sheetPickCurrent:
@@ -396,6 +398,15 @@ extension SessionView {
         ))
         .accessibilityIdentifier("session-menu-open-at-launch")
       }
+      Toggle("Read Answers Aloud", systemImage: "speaker.wave.2", isOn: Binding($readsAnswersAloud))
+        .accessibilityIdentifier("session-menu-read-answers")
+      Picker(selection: Binding(get: { store.thinkingView }, set: { store.send(.thinkingViewChanged($0)) })) {
+        ForEach(ThinkingView.allCases, id: \.self) { Text($0.title).tag($0) }
+      } label: {
+        Label("Thinking", systemImage: "brain")
+      }
+      .pickerStyle(.menu)
+      .accessibilityIdentifier("session-menu-thinking")
     }
     Section {
       Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }

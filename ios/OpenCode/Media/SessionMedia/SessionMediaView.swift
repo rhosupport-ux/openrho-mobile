@@ -259,6 +259,7 @@ private struct SessionMediaList: UIViewRepresentable {
 
   @MainActor
   final class Coordinator: NSObject, UICollectionViewDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private var dataSource: UICollectionViewDiffableDataSource<Int, String>?
     private var itemsByID: [String: SessionMediaItem] = [:]
     private var order: [String] = []

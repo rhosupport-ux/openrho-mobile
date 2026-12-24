@@ -101,6 +101,16 @@ nonisolated enum VoiceProviderState: Equatable, Sendable {
     }
   }
 
+  /// What makes it ready.
+  var wayOn: String? {
+    switch self {
+    case .unknown, .ready: label
+    case .noKey: "Add a key in OpenRho on that computer."
+    case .needsUpdate: "Update OpenRho on that computer."
+    case .offline: "Start that computer, then look again."
+    }
+  }
+
   var symbol: String? {
     switch self {
     case .unknown: nil
@@ -185,7 +195,7 @@ nonisolated struct VoiceProviderOption: Equatable, Identifiable, Sendable {
 
   /// "OpenAI on My Mac", or the server's name alone while it can't run calls.
   var name: String { brand == nil ? title : "\(title) on \(placeName)" }
-  var subtitle: String { brand == nil ? (state.label ?? "") : "On \(placeName)" }
+  var subtitle: String { brand == nil ? (state.wayOn ?? "") : "On \(placeName)" }
   var isReady: Bool { state == .ready }
 }
 
@@ -335,6 +345,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
   case chooseProvider
   case updateOpenCode
   case openSettings
+  case tryAgain
 
   /// Where Update OpenCode sends the person.
   static let downloadURL = URL(string: "https://rhobear.ai/openrho")!
@@ -351,6 +362,7 @@ nonisolated enum VoiceCallFix: Equatable, Sendable {
     case .chooseProvider: "Choose Provider"
     case .updateOpenCode: "Update OpenRho"
     case .openSettings: "Open Settings"
+    case .tryAgain: "Try Again"
     }
   }
 }
@@ -368,6 +380,10 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     if VoiceCallUserMessage.isMicrophoneDenied(message: message) {
       return VoiceCallDiagnosis(sentence: message, fix: .openSettings, place: nil)
     }
+    // The phone's own sound: the server had no part in it.
+    if [VoiceAudioError.formatUnavailable.errorDescription, VoiceCallUserMessage.audioStartFallback].contains(message) {
+      return VoiceCallDiagnosis(sentence: message, fix: .tryAgain, place: nil)
+    }
     let server = place ?? "Your server"
     if message == ServerVoiceError.unsupportedServerNotice || route == .unavailable(.serverUnsupported) {
       return VoiceCallDiagnosis(sentence: "\(server) needs a newer OpenRho for voice calls.", fix: .updateOpenCode, place: place)
@@ -375,10 +391,9 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     if case let .unavailable(.missingPhoneKey(engine)) = route {
       return VoiceCallDiagnosis(sentence: missingKey(engine), fix: phoneFix, place: nil)
     }
-    // Rho Omni's setup lives in Settings › Voice: its failures point there,
-    // keeping the gateway's own sentence (sign-in, limits, transport).
-    if route == .unavailable(.rhoVoiceNotReady) {
-      return VoiceCallDiagnosis(sentence: VoiceRoute.Reason.rhoVoiceNotReady.message, fix: phoneFix, place: nil)
+    if route == .onDevice {
+      let fix: VoiceCallFix = message == FreeCallError.speechDenied.errorDescription ? .openSettings : .tryAgain
+      return VoiceCallDiagnosis(sentence: VoiceCallUserMessage.sanitizeDisplayMessage(message), fix: fix, place: nil)
     }
     if case .server(.rhobearOmni) = route {
       return VoiceCallDiagnosis(

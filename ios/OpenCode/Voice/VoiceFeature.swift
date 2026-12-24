@@ -295,21 +295,14 @@ struct VoiceFeature {
     @Shared(.voiceDelegatorChoice) var voiceDelegatorChoice = .builtIn
     @Shared(.voiceDelegatorSessionIDs) var voiceDelegatorSessionIDs: [String: String]
     @Shared(.voiceTranscripts) var transcripts: [String: VoiceTranscriptRecord]
-    /// Rho Omni's gateway, account token, and last catalog answer: the
-    /// engine's only availability source (`RhoVoiceAvailability`).
-    @Shared(.rhoVoiceCredential) var rhoVoiceCredential
-    @Shared(.rhoVoiceCatalogAnswer) var rhoVoiceCatalogAnswer: RhoVoiceCatalogAnswer?
-    /// The account's last known entitlement (limits/sign-in recorded from a
-    /// refused session or Settings' probe).
-    @Shared(.rhoVoiceEntitlement) var rhoVoiceEntitlement: RhoVoiceEntitlement?
+    @Shared(.talkWay) var talkWay
 
-    /// Whether a Rho Omni call can start now. Routing reads this; it is never
-    /// inferred from anything but configuration plus the catalog probe.
-    var rhoVoiceReady: Bool {
-      RhoVoiceAvailability.resolve(
-        gateway: rhoVoiceCredential.gateway, token: rhoVoiceCredential.token,
-        answer: rhoVoiceCatalogAnswer, entitlement: rhoVoiceEntitlement
-      ).isReady
+    /// A call from here runs on this device alone (`startFreeCall`).
+    var talksFree: Bool {
+      TalkWay.isFree(
+        talkWay, hasPhoneKey: !(apiKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+        voiceServer: voiceServer
+      )
     }
 
     /// Nil on a draft, which has nothing to remember yet.
@@ -603,6 +596,12 @@ struct VoiceFeature {
     case sessionDelegatorSessionDeleted(String)
     case replyWatch(ReplyWatch.Event)
     case muteTapped
+    /// The free call: a tap on the orb while it speaks stops it.
+    case hushTapped
+    /// The free call: what its session writes and does, as it happens.
+    case sessionContent([OpenCodeLiveContentEvent])
+    /// The free call: the session waits for an answer on the screen.
+    case sessionNeedsInput
     case atEarChanged(Bool)
     /// The finger's own hang-up: the bar's End, or Close on a call's card.
     case endPressed
@@ -731,6 +730,8 @@ struct VoiceFeature {
           return .send(.delegate(.openVoiceSettings(.provider)))
         case .updateOpenCode:
           return .run { _ in await openURL(VoiceCallFix.downloadURL) }
+        case .tryAgain:
+          return .send(.tryAgainTapped)
         case .openSettings:
           return .run { _ in
             guard let url = await MainActor.run(body: { URL(string: UIApplication.openSettingsURLString) }) else { return }
@@ -1110,6 +1111,20 @@ struct VoiceFeature {
           }
         }
         return completeFunction(callID: callID, output: callID.hasPrefix("client_verify_") ? "" : VoiceHandoff.failure(message))
+
+      case .hushTapped:
+        haptics.play(.tap)
+        return .run { _ in await voiceCall.hush() }
+
+      case let .sessionContent(events):
+        // In this pass: an effect of its own for each batch could overtake the one before.
+        voiceCall.hearSession(events)
+        return .none
+
+      case .sessionNeedsInput:
+        guard state.activeRoute == .onDevice, state.phase == .live else { return .none }
+        return .run { _ in await voiceCall.announce(FreeCallText.needsInput) }
+          .cancellable(id: CancelID.callScope)
 
       case .muteTapped:
         state.isMuted.toggle()

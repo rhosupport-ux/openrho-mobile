@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import Testing
 @testable import OpenCode
@@ -167,15 +169,16 @@ struct OpenCodeEventDecodingTests {
     #expect(text.utf8.count == OpenCodeToolBounds.textLimit + "\n… output truncated".utf8.count)
   }
 
-  /// Nothing shows reasoning's text, so its frames don't carry it.
-  @Test func reasoningFramesDecodeWithoutTheirText() throws {
+  @Test func reasoningFramesCarryTheirWordsAndTimes() throws {
     let thinking = String(repeating: "hmm ", count: 10_000)
+    let at = Date(timeIntervalSince1970: 1_000)
     for (type, key, event) in [
-      ("session.reasoning.delta", "delta", OpenCodeLiveContentEvent.reasoningDelta(messageID: "m", ordinal: 2)),
-      ("session.reasoning.ended", "text", .reasoningEnded(messageID: "m", ordinal: 2)),
+      ("session.reasoning.started", "unused", OpenCodeLiveContentEvent.reasoningStarted(messageID: "m", ordinal: 2, at: at)),
+      ("session.reasoning.delta", "delta", .reasoningDelta(messageID: "m", ordinal: 2, delta: thinking)),
+      ("session.reasoning.ended", "text", .reasoningEnded(messageID: "m", ordinal: 2, text: thinking, at: at)),
     ] {
       let frame = try JSONSerialization.data(withJSONObject: [
-        "type": type, "data": ["sessionID": "s", "assistantMessageID": "m", "ordinal": 2, key: thinking],
+        "type": type, "created": 1_000_000, "data": ["sessionID": "s", "assistantMessageID": "m", "ordinal": 2, key: thinking],
       ])
       #expect(try OpenCodeClient.decodeStreamFrame(frame, decoder: JSONDecoder()) == .contentBatch(sessionID: "s", events: [event]))
     }
@@ -187,8 +190,8 @@ struct OpenCodeEventDecodingTests {
       .textDelta(messageID: "m", ordinal: 0, delta: "Hel"),
       .textDelta(messageID: "m", ordinal: 0, delta: "lo"),
       .textDelta(messageID: "m", ordinal: 1, delta: "Other part"),
-      .reasoningDelta(messageID: "m", ordinal: 0),
-      .reasoningDelta(messageID: "m", ordinal: 0),
+      .reasoningDelta(messageID: "m", ordinal: 0, delta: "W"),
+      .reasoningDelta(messageID: "m", ordinal: 0, delta: "hy"),
       .toolInputDelta(messageID: "m", toolID: "t", delta: "{\"a\""),
     ])
     pending.appendCoalescingDeltas([
@@ -202,7 +205,7 @@ struct OpenCodeEventDecodingTests {
     #expect(pending == [
       .textDelta(messageID: "m", ordinal: 0, delta: "Hello"),
       .textDelta(messageID: "m", ordinal: 1, delta: "Other part"),
-      .reasoningDelta(messageID: "m", ordinal: 0),
+      .reasoningDelta(messageID: "m", ordinal: 0, delta: "Why"),
       .toolInputDelta(messageID: "m", toolID: "t", delta: "{\"a\":1}"),
       .toolInputDelta(messageID: "m", toolID: "u", delta: "{}"),
       .textDelta(messageID: "m", ordinal: 0, delta: "!"),

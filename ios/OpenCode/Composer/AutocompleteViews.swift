@@ -205,6 +205,7 @@ struct AutocompleteKindIcon: View {
 
 /// UIKit view rendering the same filled 24×24 kind icon via `CAShapeLayer`.
 final class AutocompleteKindIconView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var kind: AutocompleteItem.Kind = .skill {
     didSet {
       guard kind != oldValue else { return }
@@ -535,6 +536,7 @@ struct AutocompleteFlightOverlay: View {
 
 /// Solid opaque inline chip view placed over its token range inside `ImagePasteTextView`.
 final class AutocompleteChipView: UIControl {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let chipID: UUID
   private let iconView = AutocompleteKindIconView()
   private let titleLabel = UILabel()

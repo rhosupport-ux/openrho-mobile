@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -121,20 +123,18 @@ struct HomeChildFeatureTests {
       $0.isEventStreamLive = false
       $0.lastKnownActivityDeadline = now.addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     // A second failure inside the grace stays Reconnecting.
-    await store.send(.connectionLost) { $0.recoveryFailures = 2 }
+    await store.send(.connectionLost)
     await clock.advance(by: .seconds(2.5))
     await store.receive(.reconnectingGraceElapsed) { $0.showsRecovery = true }
-    await clock.advance(by: .seconds(9.5))
+    await clock.advance(by: .seconds(2.5))
     await store.receive(.offlineGraceElapsed(pathDown: false)) {
       $0.connectionStatus = .disconnected
       $0.isRecovering = false
       $0.showsRecovery = false
-      $0.recoveryFailures = 0
     }
-    await clock.advance(by: .seconds(HomeFeature.lastKnownActivityLifetime - 12))
+    await clock.advance(by: .seconds(HomeFeature.lastKnownActivityLifetime - 5))
     await store.receive(.lastKnownActivityExpired) { $0.lastKnownActivityDeadline = nil }
     await store.finish()
   }
@@ -267,25 +267,21 @@ struct HomeChildFeatureTests {
       $0.isEventStreamLive = false
       $0.lastKnownActivityDeadline = now.addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     await clock.advance(by: .seconds(1))
     second.continuation.yield(.connected)
     await store.receive(.serverConnected(server)) {
       $0.isEventStreamLive = true
       $0.isRecovering = false
-      $0.recoveryFailures = 0
     }
     #expect(subscriptions.value == 2)
     await store.send(.connectionLost) {
       $0.isEventStreamLive = false
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     await store.send(.sceneEnteredBackground) {
       $0.isInBackground = true
       $0.isRecovering = false
-      $0.recoveryFailures = 0
     }
     await clock.advance(by: .seconds(HomeFeature.lastKnownActivityLifetime))
     await store.receive(.lastKnownActivityExpired) { $0.lastKnownActivityDeadline = nil }

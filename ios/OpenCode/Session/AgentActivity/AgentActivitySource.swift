@@ -97,6 +97,12 @@ nonisolated struct WorkingActivity: Equatable, Sendable {
   var isHeld = false
   /// What the running turn is doing; nil where nobody knows (a browser's run).
   var arrival: WorkingArrival?
+  /// Whether the running thought is open; nil when there is none to open.
+  var showsThought: Bool?
+  /// The newest words of the running thought while it is folded; nil when none have come.
+  var peek: String?
+  /// Answer Now, Think Less, Keep Going: the running thought has gone on for long.
+  var offer: ThinkingOffer?
   /// The session is being read again right now.
   var isChecking = false
 
@@ -141,6 +147,21 @@ nonisolated struct WorkingActivity: Equatable, Sendable {
       }
     }
     return nil
+  }
+
+  /// What our orb does beside the line.
+  var orb: RhoOrbState {
+    switch phase {
+    case .done: return .done
+    case .failed: return .failed
+    case .running where needsInput: return .waiting
+    case .running, .stopping: break
+    }
+    return switch arrival?.what {
+    case let .using(_, _, looks): looks ? .searching : .tool
+    case .answering: .writing
+    case .thinking, .waiting, nil: .thinking
+    }
   }
 
   func activity(at now: TimeInterval) -> AgentActivity {
@@ -636,6 +657,7 @@ nonisolated enum AgentActivityShowcase {
 @MainActor
 @Observable
 final class AgentActivityLab {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = AgentActivityLab()
 
   var override: AgentActivityOverride?

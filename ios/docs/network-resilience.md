@@ -313,8 +313,8 @@ until REST echoes them or the run settles.
 The batcher keeps the stream's work to what the app shows: it projects text to
 Markdown only for sessions on screen, bounds live tool output, input and metadata as
 REST windows do (`OpenCodeToolBounds`, 20,000 characters per string, 100 items per
-collection) so a settled read matches the live row, and decodes reasoning frames
-without their text, which nothing shows.
+collection) so a settled read matches the live row. A thought's words go out with their
+whole text so far, like a reply's, and are read by the screen only while it is open.
 
 Before it overflows, the direct stream sheds load. `EventBatcher` reads the
 buffer's free slots from each yield; while half or more of the buffer is waiting
@@ -503,8 +503,8 @@ addresses. A voice call's log notes the network from the same monitor
 ### What screens show
 
 `HomeConnectionFeature` owns the grace windows (docs/drawer-and-settings.md,
-Server Flow): quiet for 2 s (`serverFlow.pill.grace`), then Reconnecting, then Offline after 12 s with two
-failed attempts or 4 s without a network path; a 401 at once. Settings ›
+Server Flow): quiet for 2 s (`serverFlow.pill.grace`), then Reconnecting, then Offline after 5 s,
+or 4 s without a network path, or as soon as the relay says a computer is away; a 401 at once. Settings ›
 Developer › Troubleshooting summarises the last address race (route, time,
 addresses tried), the last path change and how often the stream watchdog fired.
 

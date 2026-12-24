@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 extension SessionFeature {
@@ -620,7 +622,7 @@ extension SessionFeature {
         id == files
       case let .tool(id, call):
         call.messageID == messageID || id == messageID || id.hasPrefix(prefix)
-      case let .assistantMarkdown(id, _, _), let .info(id, _), let .notice(id, _, _, _), let .sendFailure(id, _),
+      case let .assistantMarkdown(id, _, _), let .thought(id, _), let .info(id, _), let .notice(id, _, _, _), let .sendFailure(id, _),
            let .runError(id, _), let .runRetry(id, _), let .undone(id, _):
         id == messageID || id.hasPrefix(prefix)
       }

@@ -37,6 +37,11 @@ struct VoiceProviderTests {
     @Shared(.voiceModelsByServer) var voiceModels: [String: ServerVoiceModelsAnswer]
     @Shared(.savedServers) var savedServers
     @Shared(.savedServer) var savedServer
+    // The App Store build asks before a call; these calls start after the yes.
+    for provider in [ServerVoiceProvider.openAI, .geminiLive] {
+      @Shared(.voiceAIConsent(provider)) var consent
+      $consent.withLock { $0 = true }
+    }
     $voiceEngine.withLock { $0 = .gptLive }
     $callVoice.withLock { $0 = .marin }
     $apiKey.withLock { $0 = nil }
@@ -341,7 +346,7 @@ struct VoiceProviderTests {
       $0.replyWatch.callPhase = .ended
     }
     #expect(store.state.failureDiagnosis == VoiceCallDiagnosis(
-      sentence: "My Mac needs a newer OpenCode for voice calls.", fix: .updateOpenCode, place: "My Mac"
+      sentence: "My Mac needs a newer OpenRho for voice calls.", fix: .updateOpenCode, place: "My Mac"
     ))
   }
 
@@ -539,6 +544,10 @@ struct VoiceProviderTests {
     #expect(diagnose(rejected, .phoneKey(.gptLive), nil).fix == .setUpOnIPhone)
     let microphone = VoiceAudioError.microphoneDenied.errorDescription ?? ""
     #expect(diagnose(microphone, server).fix == .openSettings)
+    for audio in [VoiceAudioError.formatUnavailable, .engineRejected(operation: "Starting call audio", reason: "")] {
+      let sentence = VoiceCallUserMessage.message(for: audio)
+      #expect(diagnose(sentence, server) == VoiceCallDiagnosis(sentence: sentence, fix: .tryAgain, place: nil), "The phone’s own sound, not My Mac")
+    }
     #expect([VoiceCallFix.setUpOnIPhone, .chooseProvider, .updateOpenCode].map(\.title) == ["Set Up on iPhone", "Choose Provider", "Update OpenRho"])
   }
 

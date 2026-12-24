@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -155,7 +157,6 @@ struct ServerLinkConnectionTests {
       $0.isEventStreamLive = false
       $0.lastKnownActivityDeadline = Date(timeIntervalSince1970: 100).addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
       $0.isRecovering = true
-      $0.recoveryFailures = 1
     }
     #expect(store.state.displayedStatus == .connected)
     await clock.advance(by: .seconds(2.5))
@@ -164,9 +165,9 @@ struct ServerLinkConnectionTests {
     await clock.advance(by: .seconds(1.5))
     await store.receive(.offlineGraceElapsed(pathDown: true)) {
       $0.connectionStatus = .disconnected
+      $0.absence = ServerAbsence(reason: .noInternet)
       $0.isRecovering = false
       $0.showsRecovery = false
-      $0.recoveryFailures = 0
     }
     await clock.advance(by: .seconds(HomeFeature.lastKnownActivityLifetime))
     await store.receive(.lastKnownActivityExpired) { $0.lastKnownActivityDeadline = nil }
@@ -247,9 +248,120 @@ struct ServerLinkConnectionTests {
     #expect(store.state.displayedStatus == .connected, "The old failure doesn't greet the return")
     await clock.advance(by: .seconds(2.5))
     await store.receive(.reconnectingGraceElapsed) { $0.showsRecovery = true }
-    await clock.advance(by: .seconds(9.5))
-    await store.receive(.offlineGraceElapsed(pathDown: false)) { $0.offlineGraceElapsed = true }
+    // The stream hangs: not one attempt has failed, and still it ends.
+    await clock.advance(by: .seconds(2.5))
+    await store.receive(.offlineGraceElapsed(pathDown: false)) {
+      $0.connectionStatus = .disconnected
+      $0.isRecovering = false
+      $0.showsRecovery = false
+    }
     await store.finish()
+  }
+
+  // MARK: A signed-in computer that is away
+
+  private let studio = OpenCodeServer(
+    url: "https://api.rhobear.ai/v1/machines/m1/c", username: "opencode", password: "", name: "Studio",
+    headers: [.init(name: "Authorization", value: "Bearer session")]
+  )
+
+  private static func relay(_ answer: LockIsolated<String?>) -> RhobearAccountClient {
+    RhobearAccountClient { request in
+      guard let machine = answer.value else { throw URLError(.timedOut) }
+      return (
+        Data("{\"machine\":\(machine)}".utf8),
+        HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!
+      )
+    }
+  }
+
+  @Test func aClosedComputerIsNamedAtOnceAndConnectsTheMomentItIsBack() async {
+    let clock = TestClock()
+    let lostAt = Date(timeIntervalSince1970: 100)
+    let answer = LockIsolated<String?>(#"{"id":"m1","name":"Studio","online":false,"away":"closed","lastSeenAt":"2026-12-23T06:00:00.250Z"}"#)
+    let subscriptions = LockIsolated(0)
+    var state = HomeConnectionFeature.State(server: studio)
+    state.isStreaming = true
+    state.isEventStreamLive = true
+    let store = TestStore(initialState: state) { HomeConnectionFeature() } withDependencies: {
+      $0.continuousClock = clock
+      $0.homeSnapshotDate = .constant(lostAt)
+      $0.rhobearAccount = Self.relay(answer)
+      $0.openCodeClient.events = { _ in
+        subscriptions.withValue { $0 += 1 }
+        let pair = AsyncThrowingStream<OpenCodeServerEvent, any Error>.makeStream()
+        pair.continuation.yield(.connected)
+        return pair.stream
+      }
+    }
+    let closed = ServerAbsence(reason: .closed, lastSeen: Date(timeIntervalSince1970: 1_798_005_600.25))
+    await store.send(.connectionLost) {
+      $0.connectionStatus = .reconnecting
+      $0.isEventStreamLive = false
+      $0.lastKnownActivityDeadline = lostAt.addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
+      $0.isRecovering = true
+    }
+    await clock.advance(by: .seconds(2))
+    await store.receive(.reconnectingGraceElapsed) { $0.showsRecovery = true }
+    await store.receive(.absenceLearned(closed)) {
+      $0.connectionStatus = .disconnected
+      $0.absence = closed
+      $0.isRecovering = false
+      $0.showsRecovery = false
+    }
+    // The cloud doesn't answer: that says nothing new about the computer.
+    answer.setValue(nil)
+    await clock.advance(by: HomeConnectionFeature.absenceInterval)
+    #expect(store.state.absence == closed)
+    // OpenRho is opened again; the stream doesn't wait out its own backoff.
+    answer.setValue(#"{"id":"m1","name":"Studio","online":true,"away":null}"#)
+    await clock.advance(by: HomeConnectionFeature.absenceInterval)
+    await store.receive(.absenceLearned(nil)) { $0.absence = nil }
+    await store.receive(.serverConnected(studio)) {
+      $0.connectionStatus = .reconnecting
+      $0.hasConnected = true
+      $0.isEventStreamLive = true
+    }
+    #expect(subscriptions.value == 1)
+    await store.skipInFlightEffects()
+  }
+
+  @Test func aConnectedComputerThatDoesNotAnswerStillEndsTheReconnect() async {
+    let clock = TestClock()
+    let answer = LockIsolated<String?>(#"{"id":"m1","name":"Studio","online":true,"away":null}"#)
+    var state = HomeConnectionFeature.State(server: studio)
+    state.connectionStatus = .disconnected
+    let store = TestStore(initialState: state) { HomeConnectionFeature() } withDependencies: {
+      $0.continuousClock = clock
+      $0.rhobearAccount = Self.relay(answer)
+    }
+    await store.send(.retryConnectionTapped) {
+      $0.connectionStatus = .reconnecting
+      $0.isRecovering = true
+      $0.showsRecovery = true
+    }
+    await store.receive(.absenceLearned(nil))
+    await clock.advance(by: .seconds(5))
+    await store.receive(.offlineGraceElapsed(pathDown: false)) {
+      $0.connectionStatus = .disconnected
+      $0.isRecovering = false
+      $0.showsRecovery = false
+    }
+    await store.send(.sceneEnteredBackground) { $0.isInBackground = true }
+    await store.finish()
+  }
+
+  @Test func theInternetComingBackTakesBackYouHaveNoInternet() async {
+    var state = HomeConnectionFeature.State(server: server)
+    state.connectionStatus = .disconnected
+    state.absence = ServerAbsence(reason: .noInternet)
+    state.isStreaming = true
+    let store = TestStore(initialState: state) { HomeConnectionFeature() } withDependencies: {
+      $0.continuousClock = TestClock()
+      $0.openCodeClient.events = { _ in AsyncThrowingStream { _ in } }
+    }
+    await store.send(.networkRerouted) { $0.absence = nil }
+    await store.skipInFlightEffects()
   }
 
   /// The stream drops while the app holds it open in the background (the
@@ -443,7 +555,6 @@ struct ServerLinkConnectionTests {
       $0.connectionStatus = .reconnecting
       $0.lastKnownActivityDeadline = lostAt.addingTimeInterval(HomeFeature.lastKnownActivityLifetime)
       $0.connection.isRecovering = true
-      $0.connection.recoveryFailures = 1
     }
     await store.receive(.sessionDetail(.presented(.requestsConnectionChanged(false)))) {
       $0.sessionDetail?.requestsConnectionIsAvailable = false
@@ -455,26 +566,32 @@ struct ServerLinkConnectionTests {
     #expect(store.state.indicator(for: session) == .running, "Reconnecting keeps the last-known state on screen")
     await clock.advance(by: .seconds(2.5))
     await store.receive(.reconnectingGraceElapsed) { $0.connection.showsRecovery = true }
-    await clock.advance(by: .seconds(9.5))
-    // One failure in all: past the grace, but not yet an outage.
-    await store.receive(.offlineGraceElapsed(pathDown: false)) { $0.connection.offlineGraceElapsed = true }
-    // Not forever: two minutes after the stream was live, it's no longer trusted.
-    await clock.advance(by: .seconds(107))
-    #expect(store.state.indicator(for: session) == .running)
-    await clock.advance(by: .seconds(1))
+    await clock.advance(by: .seconds(2.5))
+    // One failure in all: an attempt that hangs must not keep it Reconnecting.
+    await store.receive(.offlineGraceElapsed(pathDown: false)) {
+      $0.connectionStatus = .disconnected
+      $0.connection.isRecovering = false
+      $0.connection.showsRecovery = false
+    }
+    #expect(store.state.indicator(for: session) == .none, "An outage has nothing trustworthy to show")
+    await clock.advance(by: .seconds(HomeFeature.lastKnownActivityLifetime - 5))
     await store.receive(.lastKnownActivityExpired) {
       $0.lastKnownActivityDeadline = nil
     }
-    #expect(store.state.indicator(for: session) == .none)
     await store.send(.retryConnectionTapped) {
-      $0.connection.offlineGraceElapsed = false
-      $0.connection.recoveryFailures = 0
+      $0.connectionStatus = .reconnecting
+      $0.connection.isRecovering = true
+      $0.connection.showsRecovery = true
     }
     await clock.advance(by: .milliseconds(250))
-    await store.receive(.snapshotFailed) { $0.connection.recoveryFailures = 1 }
+    await store.receive(.snapshotFailed)
     await store.receive(.sessionDetail(.presented(.requestsConnectionChanged(false))))
-    await clock.advance(by: .seconds(12))
-    await store.receive(.offlineGraceElapsed(pathDown: false)) { $0.connection.offlineGraceElapsed = true }
+    await clock.advance(by: .seconds(5))
+    await store.receive(.offlineGraceElapsed(pathDown: false)) {
+      $0.connectionStatus = .disconnected
+      $0.connection.isRecovering = false
+      $0.connection.showsRecovery = false
+    }
     #expect(!store.state.isConnected)
     #expect(store.state.projects == snapshot.projects)
     #expect(store.state.sessions == snapshot.sessions)

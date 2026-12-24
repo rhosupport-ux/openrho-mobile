@@ -5,6 +5,7 @@ import MetalKit
 /// phosphor in GPU buffers, and the fragment shader draws from the result.
 /// The CPU only builds the traces, a few hundred points each.
 final class DotScopeBeamField {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private struct Uniforms {
     var columns: UInt32, rows: UInt32, samples: UInt32, subsamples: UInt32
     var offset: UInt32

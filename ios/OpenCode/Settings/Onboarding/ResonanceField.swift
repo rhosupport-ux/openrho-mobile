@@ -79,6 +79,7 @@ private struct ResonanceFieldTouches: ViewModifier {
 /// its next frame.
 @MainActor
 final class ResonanceFieldInput {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// A ripple or wake sample waiting for the renderer to stamp it.
   enum Pending {
     case ripple(CGPoint, amplitude: Double)
@@ -305,6 +306,7 @@ nonisolated struct ResonanceCell: Equatable, Sendable {
 /// Springs the field's channels toward the scene and draws it: `resonanceCells`
 /// lights the lattice on the GPU, then `resonanceFragment` rasterises it.
 final class ResonanceFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRenderer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private struct Uniforms {
     var res: SIMD4<Float>       // w, h (px), k (px per pt), time (s)
     var mark: SIMD4<Float>      // mark x, y, radius, dark

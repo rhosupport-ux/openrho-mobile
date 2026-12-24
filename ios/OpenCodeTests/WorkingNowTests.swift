@@ -31,10 +31,30 @@ struct WorkingNowTests {
     #expect(WorkingNow.title(of: writing) == "Writing notes.md", "its input is still arriving")
   }
 
+  @Test func ourOrbShowsWhatTheTurnDoes() {
+    func orb(_ what: WorkingNow?, _ phase: WorkingActivity.Phase = .running, needsInput: Bool = false) -> RhoOrbState {
+      WorkingActivity(
+        phase: phase, needsInput: needsInput, arrival: what.map { WorkingArrival(what: $0, at: start, sawStart: true) }
+      ).orb
+    }
+    func running(_ name: String) -> WorkingNow {
+      WorkingNow.of([.tool(id: "a", call: call(name, ["path": .string("a.md")]))], thought: nil)
+    }
+    #expect(orb(nil) == .thinking)
+    #expect(orb(.waiting) == .thinking)
+    #expect(orb(.thinking(LiveThought(since: start))) == .thinking)
+    #expect(orb(.answering) == .writing)
+    #expect(orb(running("read")) == .searching)
+    #expect(orb(running("edit")) == .tool)
+    #expect(orb(running("edit"), needsInput: true) == .waiting, "a question comes before the tool that asks it")
+    #expect(orb(running("edit"), .done, needsInput: true) == .done)
+    #expect(orb(nil, .failed) == .failed)
+  }
+
   @Test func theLastThingOfTheTurnIsWhatHappensNow() {
     let prompt = OpenCodeTranscriptItem.userText(id: "u", text: "hi")
     let answer = OpenCodeTranscriptItem.assistantMarkdown(id: "t", blocks: [], inProgress: true)
-    let thought = LiveThought(since: start)
+    let thought = LiveThought(id: "m-reasoning-0", since: start)
     #expect(WorkingNow.of([], thought: nil) == .waiting)
     #expect(WorkingNow.of([answer, prompt], thought: nil) == .waiting, "an old turn says nothing about this one")
     #expect(WorkingNow.of([prompt, answer], thought: nil) == .answering)
@@ -47,10 +67,10 @@ struct WorkingNowTests {
     func line(_ what: WorkingNow, at seconds: Double, saw: Bool = true, checking: Bool = false) -> String {
       WorkingActivity(arrival: WorkingArrival(what: what, at: start, sawStart: saw), isChecking: checking).line(at: after(seconds))
     }
-    #expect(line(.thinking(LiveThought(since: start, heard: after(250))), at: 252) == "Thinking, 4 min 12 s")
-    #expect(line(.thinking(LiveThought(since: start, heard: after(250))), at: 280) == "No word for 30 s")
-    #expect(line(.thinking(LiveThought(since: start, heard: after(250))), at: 280, checking: true) == "No word for 30 s. Checking the connection")
-    #expect(line(.thinking(LiveThought(since: start)), at: 90) == "Thinking, 1 min 30 s", "a maker that sends no words is not silent")
+    #expect(line(.thinking(LiveThought(id: "m-reasoning-0", since: start, heard: after(250))), at: 252) == "Thinking, 4 min 12 s")
+    #expect(line(.thinking(LiveThought(id: "m-reasoning-0", since: start, heard: after(250))), at: 280) == "No word for 30 s")
+    #expect(line(.thinking(LiveThought(id: "m-reasoning-0", since: start, heard: after(250))), at: 280, checking: true) == "No word for 30 s. Checking the connection")
+    #expect(line(.thinking(LiveThought(id: "m-reasoning-0", since: start)), at: 90) == "Thinking, 1 min 30 s", "a maker that sends no words is not silent")
     #expect(line(.thinking(LiveThought()), at: 90) == "Thinking")
     #expect(line(.waiting, at: 0) == "Waiting for the model")
     #expect(line(.waiting, at: 8) == "Waiting for the model, 8 s")
@@ -68,11 +88,11 @@ struct WorkingNowTests {
 
   @Test func aThoughtCountsFromItsStartAndEndsWithWhatComesNext() {
     let began = LiveThought.after([.reasoningStarted(messageID: "m", ordinal: 0)], nil, now: start)
-    #expect(began == LiveThought(since: start))
+    #expect(began == LiveThought(id: "m-reasoning-0", since: start))
     let heard = LiveThought.after([.reasoningDelta(messageID: "m", ordinal: 0)], began, now: after(2))
-    #expect(heard == LiveThought(since: start, heard: after(2)))
+    #expect(heard == LiveThought(id: "m-reasoning-0", since: start, heard: after(2)))
     #expect(LiveThought.after([.reasoningDelta(messageID: "m", ordinal: 0)], heard, now: after(2.5)) == heard, "not a new state for every word")
-    #expect(LiveThought.after([.reasoningDelta(messageID: "m", ordinal: 0)], nil, now: start) == LiveThought(heard: start), "under way before we listened")
+    #expect(LiveThought.after([.reasoningDelta(messageID: "m", ordinal: 0)], nil, now: start) == LiveThought(id: "m-reasoning-0", heard: start), "under way before we listened")
     #expect(LiveThought.after([.reasoningEnded(messageID: "m", ordinal: 0)], heard, now: after(3)) == nil)
   }
 
@@ -89,5 +109,12 @@ struct WorkingNowTests {
     #expect(bridge.workingArrival(.answering, textLength: 9, now: after(40)).at == after(40))
     #expect(bridge.workingArrival(.answering, textLength: 9, now: after(60)).at == after(40))
     #expect(SessionScrollEdgeBridge().workingArrival(.waiting, sawRunStart: true, now: start).sawStart)
+  }
+
+  @MainActor @Test func theNextRunStartsItsOwnClock() {
+    let bridge = SessionScrollEdgeBridge()
+    _ = bridge.workingArrival(.waiting, sawRunStart: true, now: start)
+    bridge.workingRunEnded()
+    #expect(bridge.workingArrival(.waiting, sawRunStart: true, now: after(70)).at == after(70))
   }
 }

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -782,7 +784,8 @@ struct OpenCodeClientDecodingTests {
     ]}
     """#.utf8))
 
-    #expect(items.count == 4)
+    #expect(items.count == 5)
+    #expect(items.filter(\.isThought).map(\.id) == ["msg_assistant-reasoning-0"])
     let calls = items.compactMap { item -> OpenCodeToolCall? in
       guard case let .tool(_, call) = item else { return nil }
       return call

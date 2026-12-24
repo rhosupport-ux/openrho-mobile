@@ -196,7 +196,7 @@ final class AgentImagePreviews {
     }
   }
 
-  deinit {
+  nonisolated deinit {
     pathTask?.cancel()
   }
 

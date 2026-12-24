@@ -4,7 +4,7 @@ import ComposableArchitecture
 import Foundation
 
 extension SessionFeature {
-  nonisolated enum CancelID: Hashable, Sendable { case universalLink, models, requests, inbox, inboxFetch, promptEcho, requestsRetry, requestsChanged, freshness, watchdog, earlierHistory, familyRefresh, shells, jobs, revert, interrupt(Int), interruptSettle(Int), runEndCheck(Int), strandedSteer(Int), viewReceipt, resyncDelay, resyncMinimum, voiceExit, voiceViewing, autocompleteCatalog, autocompleteCommands, autocompleteFiles, autocompleteSessions, autocompleteAutoRun, autocompleteCommand, autocompleteCommandWait, agents, missingFolderMove, windowReset }
+  nonisolated enum CancelID: Hashable, Sendable { case universalLink, models, requests, inbox, inboxFetch, promptEcho, requestsRetry, requestsChanged, freshness, watchdog, earlierHistory, familyRefresh, shells, jobs, revert, interrupt(Int), interruptSettle(Int), runEndCheck(Int), strandedSteer(Int), viewReceipt, resyncDelay, resyncMinimum, voiceExit, voiceViewing, autocompleteCatalog, autocompleteCommands, autocompleteFiles, autocompleteSessions, autocompleteAutoRun, autocompleteCommand, autocompleteCommandWait, agents, missingFolderMove, windowReset, longThought }
 
   typealias BodyCache = ReducerBodyCache<State, Action, Void>
 
@@ -205,6 +205,9 @@ extension SessionFeature {
     let targetPendingRequests = SessionWatchedValues.makeVoiceTargetPendingRequests(&state)
     if old.voiceTargetPendingRequests != targetPendingRequests {
       let needsInput = state.hasPendingRequests
+      if needsInput, state.voice?.targetNeedsInput == false, state.voice?.activeRoute == .onDevice {
+        effects.append(.send(.voice(.presented(.sessionNeedsInput))))
+      }
       state.voice?.targetNeedsInput = needsInput
     }
 

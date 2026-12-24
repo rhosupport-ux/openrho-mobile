@@ -389,7 +389,6 @@ struct VoiceServerPickerTests {
     defer { resetSharedState() }
     @Shared(.voiceModelsByServer) var voiceModels: [String: ServerVoiceModelsAnswer]
     @Shared(.serverVoiceProvider) var serverVoiceProvider = .openAI
-    @Shared(.voiceEngine) var voiceEngine = .gptLive
 
     // The picked computer has no key for its voice.
     save([server, studio], choice: VoiceServerChoice(studio))
@@ -402,13 +401,8 @@ struct VoiceServerPickerTests {
     $voiceModels.withLock { $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gemini-3.8-live", provider: "google", available: false)]) }
     await expectTheWaveOpensThePick()
 
-    // The RHOBEAR voice is picked and isn't ready.
-    $serverVoiceProvider.withLock { $0 = .openAI }
-    $voiceEngine.withLock { $0 = .rhobearOmni }
-    await expectTheWaveOpensThePick()
-
     // Nothing is picked: then an OpenAI key on this phone is what's missing.
-    $voiceEngine.withLock { $0 = .gptLive }
+    $serverVoiceProvider.withLock { $0 = .openAI }
     $voiceModels.withLock { $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)]) }
     #expect(SessionFeature.State(server: server, session: session).missingTalkKey == .key)
   }

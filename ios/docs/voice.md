@@ -54,7 +54,10 @@ starting call to another provider, so the check runs again right before the call
   `Saved`, or `Missing` and expanding inline to edit). Then **Voice**
   (`CallVoicePicker`). These stand under **Talk** (a wave) whether or not Voice is on.
   Then (`VoicePageSections.swift`) **Read Aloud** (a speaker): the device voice Listen reads
-  replies with (`ListenVoice`, `@Shared(.listenVoice)`; a tap picks it and plays a sample);
+  replies with (`ListenVoice`, `@Shared(.listenVoice)`; a tap picks it and plays a sample)
+  and **Read Answers Aloud** (`@Shared(.readsAnswersAloud)`, off; also in the session's menu):
+  the answer of a run seen in front is read once it is whole, never in a call, and ends
+  with the next question;
   **Dictate** (a microphone): Apple's on-device model, the only one; **API Keys** (a key):
   OpenAI's, kept on the phone, and Google's, which says whether the computer has it. Then
   **Raise to Talk**, **Call Sounds** and **Call History**. The phone's OpenAI key is edited on
@@ -122,9 +125,39 @@ starting call to another provider, so the check runs again right before the call
 - Play GPT-Live audio through `PlaybackScheduler`'s growing pre-roll; never schedule it
   straight on arrival.
 
+## Free Talk
+
+Not shipped yet: `FreeTalkClient.ships` turns it on, `OPENCODE_LAB_FREE_TALK=1` in a debug build. Without it
+the wave and the drawer’s Call stay away while no voice could answer (`offersTalk`).
+
+What the wave does before anybody sets anything up (`Voice/Free/`, `TalkWay`): this device
+hears and speaks, the session's own model answers. No key, no server of ours, no voice model.
+
+- `FreeCallCoordinator` takes the place of a voice model behind the same `VoiceCallClient`
+  events, so the orb, the transcript, mute and End are the ones every call has. A turn goes
+  into the session through `delegate`; its reply is said sentence by sentence as the session's
+  live text arrives (`FreeCallFeed`), and `completeFunction` says only what was not said yet.
+- Hearing (`FreeCallEars`): `SpeechAnalyzer`, the one dictation uses; a language or device it
+  does not serve gets `SFSpeechRecognizer`, on this device when it supports that. When it does
+  not, the sheet before the first call says that Apple turns the speech into words.
+- Speaking (`FreeCallMouth`): `AVSpeechSynthesizer` written to PCM and played by the call's
+  own engine, so echo cancellation knows it. The voice is the one Listen uses.
+- A turn ends 1.2 s after the last new word; sound still coming in holds it, 4 s at most.
+  Words over the answer cut it off, unless seven in ten of them are the answer's own (echo) or
+  they are only listening sounds (“mhm”). “Stop” only silences. A tap on the orb does too.
+- While the session works: one short line after 6, 25 and then every 60 seconds, never over
+  anybody. Code, tables and links are named, not read (`FreeCallText`).
+- `TalkWay` is the pick in Settings › Voice. Automatic means free until a key or a provider
+  was set up. The sheet “Talk with Rho” shows once, with Start Talking.
+- Lab: `OPENCODE_LAB_VOICE_INPUT` speaks for the person. The demo call, the stand-in servers
+  and `OPENCODE_LAB_OPENAI_KEY` switch the free way off.
+
 ## RHOBEAR Omni and Listen
 
-- RHOBEAR Omni stores its gateway and account token as one `RhoVoiceCredential`
+- **Omni is not offered** (`VoiceEngine.offered`) until its server answers. No screen asks for
+  an address or a token: the RHOBEAR sign-in the app has will be the key.
+
+- Kept underneath, reached by no route: Omni stores its gateway and account token as one `RhoVoiceCredential`
   keychain record. Every probe and call captures one immutable configuration;
   a failed keychain read or save fails closed rather than combining origins and
   tokens from different records. Changing the origin requires re-entering the token.
@@ -265,36 +298,25 @@ carried up above the card's top still grows smoothly instead of jumping.
   The sheet's foot runs 48 pt past the screen's bottom edge (`foot`), so no glass rim or
   shadow lines the screen's foot; its content lays out in the part on screen
   (`visible`). The sheet's backing stops at 0.55 so it stays glass, not an opaque
-  sheet. The resting orb's face is placed with a bloom the size of the glass, so its
-  dots run to the glass's edge and the glass clips them.
+  sheet. The resting orb's face is placed with a bloom the size of the glass, so it
+  fills the glass.
 
-**The orb is OpenRho's own (Rho).** The call's orb is a glass sphere on the midnight
-ground with a waveform ring both voices draw — the agent's arc over the top in the house
-violet, yours below in ice — and a signal layer for the call's phase: a winding arc while
-connecting, a sweep (a scan band reading, sparks on shells and edits) while thinking, a
-slow double beat while a request waits, dim when the call ends. It's the only style, and a
-saved `living-orb-style` or `living-orb-presets.json` from the retired styles is still
-removed once at launch (`removeRetiredOrbStyles`). The resting orb, the card's and
-sheet's bigger field and the full call all draw it.
+**The orb is our own (Rho).** The call's orb is `RhoOrbAtWork` (`Core/RhoOrb/`), the
+dotted ball with three small balls around it that the desktop, the web and the Working line
+show too. It is copied unchanged from rhobear-design `parts/orb-at-work` (tag
+orb-at-work-v1); change it there, never here. The resting orb, the card, the sheet and the
+full call all draw it. A saved `living-orb-style` or `living-orb-presets.json` from the
+retired styles is still removed once at launch (`removeRetiredOrbStyles`).
 
-- Sim: `RhoOrbSim` (`RhoOrbSim.swift`) is a plain Swift object the renderer steps at
-  display rate (`AnimationTimeScale` seconds): voice followers with fast rise and slow
-  settle, a 64-step trace per voice, per-phase weights and the body-tint easing. It hands
-  the GPU one `RhoOrbUniforms` per frame (every field a `float4`, mirrored in
-  `RhoOrb.metal`) plus the newest 64 trace steps.
-- GPU: `rhoOrbFragment` shades the sphere (tint, key light, fresnel rim), the ring and
-  the phase's signal in one pass, through `DotScopeMetalShared`. No compute pass, no
-  per-pixel CPU work and no per-frame actions.
-- States (`RhoOrbConfig.rhoPhase`): connecting → Connecting, an open call →
-  Listening, the agent speaking → Speaking (with you talking, Both Speaking unless
-  muted), working → Thinking, a pending request → Confirming, ended → Sleeping. The tool
-  the agent runs (`sessionDelegator.runningTools.last`) picks Thinking's accent: reading
-  and searching scan, editing and shells spark, the rest reason.
-- Size: `call.rhoOrb.size` (87 pt). Everything else defaults to the house look:
-  `call.rhoOrb.*` (disc size, rest scale, ring width, waveform reach, glow, brightness,
-  voice response), under Tuning only.
-- Reduce Motion holds a still pose per phase; the levels still read on the ring. The
-  glass looks the same in light and dark.
+- States (`RhoOrbConfig.rhoPhase`, then `work`): connecting → Thinking, an open call →
+  Listening, the agent speaking → Speaking, you speaking over it → Interrupted for 0.9 s and
+  then Listening, working → Thinking, Searching or Using a Tool by the tool the agent runs
+  (`sessionDelegator.runningTools.last`), a pending request → Waiting. Muted strikes it
+  through. It rests when the call ends, is hidden or the app is away.
+- It asks for the loudness of the voice that speaks once per picture (`VoiceAudioLevels`), so
+  no per-frame action or view update.
+- Size: `call.rhoOrb.size` (87 pt), under Tuning only.
+- Reduce Motion holds one still picture per state.
 
 **Lift and Spin Up (D-144).** The drawer's Call button is where the orb starts, a
 composer-control-sized circle on its glyph (`breakoutFrom`), however the call was started

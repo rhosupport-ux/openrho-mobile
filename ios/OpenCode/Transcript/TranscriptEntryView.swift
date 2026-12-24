@@ -189,7 +189,7 @@ private struct AgentThinkingGlow: View {
   }
 }
 
-/// The collapsed Used N header: “Used 12 tools”, or a red “· 1 failed”.
+/// The collapsed header: “Searched the web, read 6 pages”, or a red “· 1 failed”.
 private struct InlineToolGroupHeaderLabel: View {
   var header: InlineToolGroupHeader
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -380,12 +380,17 @@ struct TranscriptEntryView: View {
     }
   }
 
-  /// The collapsed row's label and quiet cue. With tools, “Used 12 tools”;
+  /// The collapsed row's label and quiet cue. With tools, what they did (`ToolSummary`);
   /// a lone notice says what it was (“Shell finished”), several of one kind
   /// are counted (“2 subagents finished”), and any other notices are Updates.
   static func toolGroupLabel(_ tools: [OpenCodeTranscriptItem]) -> (text: String, cue: String?) {
-    let toolCount = tools.count { if case .tool = $0 { true } else { false } }
-    if toolCount == 0 {
+    let calls = tools.compactMap { if case let .tool(_, call) = $0 { call } else { nil } }
+    let thoughts = tools.compactMap { if case let .thought(_, thought) = $0 { thought } else { nil } }
+    if thoughts.count == tools.count, let last = thoughts.last {
+      let seconds = thoughts.compactMap(\.seconds).reduce(0, +)
+      return (seconds > 0 ? "Thought for \(WorkingNow.time(seconds))" : last.title, nil)
+    }
+    if calls.isEmpty {
       let notices = tools.compactMap { item -> (heading: String, kind: TranscriptNoticeKind?)? in
         guard case let .notice(_, text, _, kind) = item else { return nil }
         return (TranscriptNoticeKind.heading(ofNotice: text), kind)
@@ -399,7 +404,7 @@ struct TranscriptEntryView: View {
     }
     let denied = tools.contains { if case let .tool(_, call) = $0 { call.decline == .denied } else { false } }
     // A denied call is an answer: a quiet cue, like a failed notice's.
-    return ("Used \(toolCount) \(toolCount == 1 ? "tool" : "tools")", toolGroupFailedNotices(tools) ?? (denied ? "Denied" : nil))
+    return (ToolSummary.of(calls), toolGroupFailedNotices(tools) ?? (denied ? "Denied" : nil))
   }
 
   /// The collapsed row's quiet cue: what failed among the group's background
@@ -473,6 +478,11 @@ struct TranscriptEntryView: View {
 
     case .runRetry:
       EmptyView()
+
+    case let .thought(_, thought):
+      TranscriptBand(verticalPadding: InlineRowMetrics.bandPadding) {
+        ThoughtView(thought: thought) { send(.copyTextTapped($0)) }
+      }
     }
   }
 
@@ -505,7 +515,7 @@ struct TranscriptEntryView: View {
           needsInput: child?.needsInput == true
         )))
         .environment(\.agentActivityScope, agentActivityScope)
-        .frame(width: 18, height: 20)
+        .frame(width: 20, height: 20)
         .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: TranscriptMetrics.compact) {
           Text(child?.title ?? name).font(.subheadline.weight(.medium))
@@ -542,11 +552,12 @@ struct TranscriptEntryView: View {
 
   // MARK: Inline Rows
 
-  /// “Used 12 tools”, opening to one row per tool on the band code
+  /// “Searched the web, read 6 pages”, opening to one row per tool on the band code
   /// and tables use. Grouping, notices and counting are unchanged.
   private func inlineToolGroupView(tools: [OpenCodeTranscriptItem]) -> some View {
     let key = rowID ?? entry.id
-    var isExpanded = disclosure.toolGroups.contains(key)
+    let startsOpen = disclosure.opensThoughts && tools.contains { if case .thought = $0 { true } else { false } }
+    var isExpanded = disclosure.toolGroups.contains(key) != startsOpen
 #if DEBUG
     if TranscriptDisclosureState.labExpandsTools { isExpanded = !isExpanded }
 #endif
@@ -556,7 +567,7 @@ struct TranscriptEntryView: View {
     // Rows read every script's calls: built only for a band that shows, never
     // for a collapsed group, which is drawn again on every scroll and update.
     let rows = isExpanded ? InlineToolRow.rows(tools) : []
-    let toggle = { disclosure.toggle(\.toolGroups, key, in: entry.id, crossFades: true) }
+    let toggle = { disclosure.toggle(\.toolGroups, key, in: entry.id, crossFades: true, startsOpen: startsOpen) }
     return VStack(alignment: .leading, spacing: TranscriptMetrics.clustered) {
       Button(action: toggle) {
         InlineToolGroupHeaderLabel(header: header)
@@ -565,6 +576,7 @@ struct TranscriptEntryView: View {
       }
       .buttonStyle(.plain)
       .accessibilityLabel(header.spoken)
+      .accessibilityIdentifier(header.identifier)
       .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
 
       if !images.isEmpty {
@@ -596,7 +608,12 @@ struct TranscriptEntryView: View {
   private func toolBand(_ rows: [InlineToolRow]) -> some View {
     TranscriptBand(verticalPadding: InlineRowMetrics.bandPadding) {
       VStack(alignment: .leading, spacing: 0) {
-        ForEach(rows) { row in inlineToolRow(row) }
+        if rows.allSatisfy({ if case .thought = $0.kind { true } else { false } }) {
+          // The header already said it is a thought: its words follow.
+          ForEach(rows) { row in thoughtBody(row) }
+        } else {
+          ForEach(rows) { row in inlineToolRow(row) }
+        }
       }
     }
   }
@@ -610,6 +627,21 @@ struct TranscriptEntryView: View {
     case .notice:
       inlineRowLabel(row, expanded: false)
         .accessibilityElement(children: .combine)
+    case .thought:
+      let expanded = disclosure.tools.contains(row.id) != disclosure.opensThoughts
+      VStack(alignment: .leading, spacing: 0) {
+        Button {
+          disclosure.toggle(\.tools, row.id, in: entry.id, crossFades: true, startsOpen: disclosure.opensThoughts)
+        } label: {
+          inlineRowLabel(row, expanded: false)
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(expanded ? "Expanded" : "Collapsed")
+        .accessibilityHint(expanded ? "Hides the thoughts" : "Shows the thoughts")
+        if expanded {
+          thoughtBody(row).padding(.top, TranscriptMetrics.compact).disclosedTransition()
+        }
+      }
     case let .tool(call):
       inlineRowDisclosure(row, bodies: [(row.id, call)])
     case let .reads(calls):
@@ -617,6 +649,14 @@ struct TranscriptEntryView: View {
     case let .script(_, scripts):
       // Any of a script's rows opens the script: its code and what it printed.
       inlineRowDisclosure(row, bodies: Array(zip(row.memberIDs, scripts)))
+    }
+  }
+
+  @ViewBuilder
+  private func thoughtBody(_ row: InlineToolRow) -> some View {
+    if case let .thought(thought) = row.kind {
+      ThoughtView(thought: thought) { send(.copyTextTapped($0)) }
+        .padding(.vertical, InlineRowMetrics.rowPadding)
     }
   }
 

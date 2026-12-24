@@ -152,6 +152,8 @@ extension SessionFeature {
       return call.messageID ?? item.id.range(of: "-tool-").map { String(item.id[..<$0.lowerBound]) } ?? item.id
     case .assistantMarkdown:
       return item.id.range(of: "-text-", options: .backwards).map { String(item.id[..<$0.lowerBound]) } ?? item.id
+    case .thought:
+      return item.id.range(of: "-reasoning-", options: .backwards).map { String(item.id[..<$0.lowerBound]) } ?? item.id
     case let .runError(id, error):
       // An assistant message's error carries its ID with `-error`; an idle message's is its own.
       return error.beforeReply ? id : String(id.dropLast("-error".count))
@@ -237,6 +239,7 @@ extension SessionFeature {
       state.liveText.removeAll(keepingCapacity: true)
       state.lastProjectedMessageID = nil
       state.liveThought = nil
+      state.thoughtWords = nil
       // Shell events are ephemeral: an exit may have been missed. The
       // reconnect's re-list replaces every listed shell.
       for index in state.shells.indices { state.shells[index].isListed = true }
@@ -259,18 +262,19 @@ extension SessionFeature {
       run.batchArriving(events, sessionID: sessionID, isRunning: state.isRunning, items: state.items)
       if run != state.workingRun { state.workingRun = run }
       let thought = LiveThought.after(events, state.liveThought, now: date.now)
+      let longThought = timeThought(thought, after: state.liveThought, server: state.server)
       if thought != state.liveThought { state.liveThought = thought }
       state.isExternallyActive = true
       state.streamIsHealthy = true
       state.streamSupportsProjection = true
       let retune = retunePendingWork(&state)
       // Streaming text survives a refresh through `liveText`; replaying its
-      // deltas afterwards would append them a second time. Reasoning events
-      // project no transcript items and need not be buffered either.
+      // deltas afterwards would append them a second time. A thought on its
+      // way projects no transcript item and need not be buffered either.
       if state.refresh != nil {
         let raced = events.filter {
           switch $0 {
-          case .textDelta, .reasoningStarted, .reasoningDelta, .reasoningEnded: false
+          case .textDelta, .reasoningStarted, .reasoningDelta: false
           default: true
           }
         }
@@ -325,6 +329,7 @@ extension SessionFeature {
       return .merge(
         settledMessageID.map { .send(.refreshRequested(.settlement(messageID: $0))) } ?? .none,
         retune,
+        longThought,
         watchdog(&state)
       )
 
@@ -736,6 +741,9 @@ extension SessionFeature {
   /// while streaming, and progress must never restart a settled tool.
   @discardableResult
   private func applyLiveEvent(_ event: OpenCodeLiveContentEvent, to state: inout State) -> String? {
+    let thinking = state.thoughtWords
+    let words = ThoughtWords.after(event, thinking)
+    if words != thinking { state.thoughtWords = words }
     switch event {
     case let .textStarted(messageID, ordinal):
       state.liveText["\(messageID)-text-\(ordinal)"] = state.liveText["\(messageID)-text-\(ordinal)"] ?? ""
@@ -805,6 +813,22 @@ extension SessionFeature {
         call.output = output
         call.metadata = metadata
       }
+    case let .reasoningEnded(messageID, ordinal, text?, at):
+      let id = OpenCodeThought.id(messageID, ordinal)
+      let index = state.items.lastIndex(where: { $0.id == id })
+      var known: OpenCodeThought?
+      if let index, case let .thought(_, thought) = state.items[index] { known = thought }
+      let thought = OpenCodeThought(
+        text: text, startedAt: known?.startedAt ?? (thinking?.id == id ? thinking?.startedAt : nil),
+        completedAt: at ?? known?.completedAt, model: known?.model
+      )
+      guard thought.saysSomething else { return nil }
+      if let index {
+        state.replaceItem(at: index, with: .thought(id: id, thought: thought))
+        return nil
+      }
+      state.items.insert(.thought(id: id, thought: thought), at: Self.liveInsertionIndex(messageID: messageID, in: state.items))
+      return id
     case .stepStarted, .stepStreamed, .stepEnded, .reasoningStarted, .reasoningDelta, .reasoningEnded:
       return nil
     }

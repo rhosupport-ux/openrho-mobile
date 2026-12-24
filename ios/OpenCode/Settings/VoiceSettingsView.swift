@@ -29,10 +29,7 @@ struct VoiceSettingsFeature {
     @Shared(.openAIAPIKey) var openAIAPIKey: String?
     @Shared(.xaiAPIKey) var xaiAPIKey: String?
     @Shared(.verifiedVoiceKeyFingerprint) var verifiedKeyFingerprint: String?
-    /// Rho Omni's configuration and last catalog answer, for its Settings row.
-    @Shared(.rhoVoiceCredential) var rhoVoiceCredential
-    @Shared(.rhoVoiceCatalogAnswer) var rhoVoiceCatalogAnswer: RhoVoiceCatalogAnswer?
-    @Shared(.rhoVoiceEntitlement) var rhoVoiceEntitlement: RhoVoiceEntitlement?
+    @Shared(.talkWay) var talkWay
     var isEditingKey = false
     var revealsKey = false
     var isCheckingKey = false
@@ -62,17 +59,19 @@ struct VoiceSettingsFeature {
     }
 
     /// The Voice Provider row stands in for the key row. Grok always uses
-    /// this iPhone's xAI key, so it keeps its key row; Rho Omni keeps its own
-    /// RHOBEAR Omni setup row (gateway, account, catalog) instead.
-    var showsProviderRow: Bool { voiceEngine != .grok && voiceEngine != .rhobearOmni }
+    /// this iPhone's xAI key, so it keeps its key row.
+    var showsProviderRow: Bool { voiceEngine != .grok }
 
-    /// Rho Omni's availability, from configuration and the catalog probe only.
-    var rhoVoiceAvailability: RhoVoiceAvailability {
-      RhoVoiceAvailability.resolve(
-        gateway: rhoVoiceCredential.gateway, token: rhoVoiceCredential.token,
-        answer: rhoVoiceCatalogAnswer, entitlement: rhoVoiceEntitlement
-      )
+    var offersFreeTalk: Bool {
+      @Dependency(\.freeTalk) var freeTalk
+      return freeTalk.isOffered()
     }
+
+    /// Calls run on this device alone; `route` is the way with a key.
+    var talksFree: Bool { TalkWay.isFree(talkWay, hasPhoneKey: hasOpenAIKey, voiceServer: voiceServer) }
+
+    /// A live voice model could take a call now.
+    var ownKeyIsReady: Bool { showsProviderRow ? providerCatalog.active.isReady : route.isAvailable }
 
     var serverVoiceSupport: ServerVoiceSupport {
       broker.support(in: serverVoiceSupportByServer)
@@ -81,8 +80,7 @@ struct VoiceSettingsFeature {
     var route: VoiceRoute {
       broker.route(
         engine: voiceEngine, support: serverVoiceSupport, hasOpenAIKey: hasOpenAIKey,
-        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-        rhoVoiceReady: rhoVoiceAvailability.isReady
+        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       )
     }
 
@@ -133,6 +131,7 @@ struct VoiceSettingsFeature {
     case task
     case voiceModeEnabledChanged(Bool)
     case voiceEngineChanged(VoiceEngine)
+    case talkWaySelected(TalkWay)
     case routeChanged
     case keyRowTapped
     case apiKeyEdited(String)
@@ -192,6 +191,10 @@ struct VoiceSettingsFeature {
         guard state.keySource.isPhoneKey else { return .none }
         return verifyCurrentKey(state: &state, debounce: true)
 
+      case let .talkWaySelected(way):
+        if state.talkWay != way { state.$talkWay.withLock { $0 = way } }
+        return .none
+
       case let .voiceEngineChanged(engine):
         @Shared(.voiceEngineMigratedToGPTLive) var migrated = false
         if !migrated {
@@ -245,7 +248,7 @@ struct VoiceSettingsFeature {
           if state.xaiAPIKey != saved {
             state.$xaiAPIKey.withLock { $0 = saved }
           }
-        // Rho Omni has no phone key: its account lives in RHOBEAR Omni settings.
+        // RHOBEAR's own voice never takes a key.
         case .rhobear:
           break
         }
@@ -450,9 +453,10 @@ struct VoiceSettingsView: View {
 
 /// The Voice page's content, each part under its symbol:
 /// 1. Enable Voice
-/// 2. Talk: the Voice Provider row (`VoiceProviderSettingsRow`) and Model; for
-///    Grok, Model (provider plus model) and its xAI Key row. Then Voice
-/// 3. Read Aloud, Dictate and API Keys (`VoicePageSections.swift`)
+/// 2. Talk: free on this device, then Use Your Own Key: the Voice Provider row
+///    (`VoiceProviderSettingsRow`) and Model; for Grok, Model (provider plus
+///    model) and its xAI Key row. Then Voice
+/// 3. Read Aloud, Dictate and Keys for Live Talking (`VoicePageSections.swift`)
 /// 4. Options: Raise to Talk and Call History
 struct AdvancedSettingsView: View {
   var send: (HomeFeature.SettingsAction) -> Void = { _ in }
@@ -463,6 +467,7 @@ struct AdvancedSettingsView: View {
   private let server: OpenCodeServer?
   private let sessions: [OpenCodeSession]
   @State private var showsProvider = false
+  @State private var showsOwnKey = false
   @State private var openedPage = false
   @Environment(\.raiseToEar) private var raiseToEar
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -527,6 +532,7 @@ struct AdvancedSettingsView: View {
       VoiceProviderDetailPage(store: store, send: send, opensAccount: opensPage == .account)
     }
     .onAppear {
+      if !store.talksFree { showsOwnKey = true }
       guard !openedPage, store.showsProviderRow, opensPage == .provider || opensPage == .account else { return }
       openedPage = true
       showsProvider = true
@@ -559,36 +565,70 @@ struct AdvancedSettingsView: View {
         )
       )
       .accessibilityIdentifier("voice-enable-toggle")
+    } footer: {
+      if !store.offersFreeTalk, !store.ownKeyIsReady {
+        Text("The wave comes into the message box once a voice can answer: see Keys for Live Talking below.")
+      } else if store.voiceModeEnabled {
+        Text("Tap the wave in the message box and talk.")
+      } else {
+        Text("Tapping the wave in the message box turns this on.")
+      }
     }
   }
 
+  /// The free way first; every maker's own key under one row, closed until it is the one calls use.
   private var configurationSection: some View {
     Section {
-      if store.showsProviderRow {
-        VoiceProviderSettingsRow(store: store, send: send)
-      }
-      if store.route != .server(.geminiLive) {
-        modelRow
-      }
-      if store.voiceEngine == .rhobearOmni {
-        rhoOmniRow
-      } else if !store.showsProviderRow {
-        keyRow
-        if store.isEditingKey, store.keySource.isPhoneKey {
-          // The key, revealed or about to be, out of every screenshot.
-          VoiceKeyEditor(store: store, send: send).hidesFromScreenshots()
-        }
-      }
-      if store.voiceEngine != .rhobearOmni {
-        voicePickerRow
-      }
-      if store.showsDelegatorRow {
-        VoiceDelegatorSettingsRow(store: store, send: send)
+      if store.offersFreeTalk {
+        VoiceWayRow(
+          title: "Free, on This \(ThisDevice.name)",
+          detail: "Apple hears you and speaks; this session’s own model answers. No key.",
+          isSelected: store.talksFree
+        ) { store.send(.talkWaySelected(.free)) }
+          .accessibilityIdentifier("talk-way-free")
+        DisclosureGroup(isExpanded: $showsOwnKey) { ownKeyRows } label: { Text("Use Your Own Key") }
+          .accessibilityIdentifier("talk-way-own")
+      } else {
+        ownKeyRows
       }
     } header: {
       Label("Talk", systemImage: "waveform")
     } footer: {
-      Text(voiceFooterText)
+      Text(store.talksFree ? "Rho talks with the voice you pick under Read Aloud." : store.keySource.footer)
+    }
+  }
+
+  @ViewBuilder
+  private var ownKeyRows: some View {
+    if store.offersFreeTalk {
+      VoiceWayRow(
+        title: "Talk with a Live Voice Model",
+        detail: store.ownKeyIsReady
+          ? "It costs what \(store.route.provider == .geminiLive ? "Google" : store.voiceEngine.provider.name) charges for your key."
+          : "Needs a key first: see Keys for Live Talking below.",
+        isSelected: !store.talksFree
+      ) { store.send(.talkWaySelected(.ownKey)) }
+        .disabled(store.talksFree && !store.ownKeyIsReady)
+        .accessibilityIdentifier("talk-way-own-use")
+    }
+    if store.showsProviderRow {
+      VoiceProviderSettingsRow(store: store, send: send)
+    }
+    if store.route != .server(.geminiLive) {
+      modelRow
+    }
+    if !store.showsProviderRow {
+      keyRow
+      if store.isEditingKey, store.keySource.isPhoneKey {
+        // The key, revealed or about to be, out of every screenshot.
+        VoiceKeyEditor(store: store, send: send).hidesFromScreenshots()
+      }
+    }
+    if picksCallVoice {
+      voicePickerRow
+    }
+    if store.showsDelegatorRow {
+      VoiceDelegatorSettingsRow(store: store, send: send)
     }
   }
 
@@ -628,21 +668,8 @@ struct AdvancedSettingsView: View {
     }
   }
 
-  private var voiceFooterText: String {
-    store.voiceEngine == .rhobearOmni
-      ? "Calls use your RHOBEAR account on the configured voice gateway."
-      : store.keySource.footer
-  }
-
-  /// Settings › Voice, Rho Omni selected: the gateway/account/catalog setup.
-  private var rhoOmniRow: some View {
-    NavigationLink {
-      RhoVoiceSettingsView()
-    } label: {
-      LabeledContent("RHOBEAR Omni", value: store.rhoVoiceAvailability.label)
-    }
-    .accessibilityIdentifier("rho-omni-row")
-  }
+  /// A live voice model picks its own voices; Google's calls have one of Google's, so there is nothing to pick.
+  private var picksCallVoice: Bool { store.route != .server(.geminiLive) }
 
   private var modelRow: some View {
     Menu {

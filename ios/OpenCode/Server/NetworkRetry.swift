@@ -478,6 +478,7 @@ nonisolated enum NetworkRetry {
   /// Observation owned by an existing manual retry loop. Advancing it never
   /// decides whether/when to retry and never changes a request's identity key.
   final class ManualOperation: Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private struct State: Sendable {
       var correlation = Correlation()
       var hasStarted = false

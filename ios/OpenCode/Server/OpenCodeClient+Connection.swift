@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 
 nonisolated extension OpenCodeClient {
@@ -43,7 +45,7 @@ nonisolated extension OpenCodeClient {
       for origin in candidates {
         group.addTask {
           // The connect route is unauthenticated; the single-use code is the credential.
-          let anonymous = OpenCodeServer(url: origin, username: "opencode", password: "")
+          let anonymous = OpenCodeServer(url: origin, username: "opencode", password: "", headers: [.init(name: PairedDeviceName.nameHeader, value: PairedDeviceName.encoded)])
           do throws(OpenCodeClientError) {
             // The server spends the code as the request arrives, so giving up early
             // leaves only a used code. A first request through a remote tunnel

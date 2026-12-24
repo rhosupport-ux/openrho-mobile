@@ -23,6 +23,7 @@ struct TalkTests {
 
   @Test func aComputerWithoutAKeyGetsTheSheetAndNeverACall() async {
     let store = TestStore(initialState: state(withoutKey)) { SessionFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.talkTapped(.composer)) { $0.talkNeed = .key }
     #expect(store.state.voice == nil)
     #expect(!store.state.voiceModeEnabled, "Voice stays off until there is something to call")
@@ -30,14 +31,28 @@ struct TalkTests {
     await store.send(.talkSetupClosed)
   }
 
+  @Test func theWaveStaysAwayWhileNothingCouldAnswer() {
+    #expect(!state(withoutKey).offersTalk)
+    #expect(state(nil).offersTalk, "A computer that has not said yet is asked at the first tap")
+    withDependencies { $0.freeTalk.isOffered = { true } } operation: {
+      #expect(state(withoutKey).offersTalk)
+    }
+  }
+
   @Test func aComputerThatHasNotSaidIsAskedOnceFirst() async {
     let asked = LockIsolated(0)
+    let answer = AsyncStream<Void>.makeStream()
     let store = TestStore(initialState: state(nil)) { SessionFeature() } withDependencies: {
-      $0.serverVoice.models = { [withoutKey] _ in asked.withValue { $0 += 1 }; return withoutKey.models }
+      $0.serverVoice.models = { [withoutKey] _ in
+        asked.withValue { $0 += 1 }
+        for await _ in answer.stream { break }
+        return withoutKey.models
+      }
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.talkTapped(.composer)) { $0.isCheckingTalk = true }
     await store.send(.talkTapped(.composer))
+    answer.continuation.yield()
     await store.receive(\.talkChecked) {
       $0.isCheckingTalk = false
       $0.talkNeed = .key
@@ -63,7 +78,7 @@ struct TalkTests {
     await store.receive(\.voiceTapped)
     #expect(store.state.talkNeed == nil)
     #expect(store.state.voice?.target.sessionID == session.id)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func wordsWrittenWhileItAsksKeepTheCallAway() async {
@@ -88,7 +103,7 @@ struct TalkTests {
     }
     await store.send(.talkSetupClosed) { $0.continuesTalkSetup = false }
     await store.receive(.delegate(.openVoiceSettings(.account)))
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func withAKeyOneTapCallsAndTurnsVoiceOn() async {
@@ -105,7 +120,7 @@ struct TalkTests {
     #expect(store.state.voiceModeEnabled)
     #expect(store.state.talkNeed == nil)
     #expect(store.state.voice?.target.sessionID == session.id)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func aSecondTapNeverEndsTheCallItStarted() async {

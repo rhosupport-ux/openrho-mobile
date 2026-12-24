@@ -16,8 +16,27 @@ nonisolated struct RhobearMachine: Equatable, Codable, Sendable, Identifiable {
   var name: String
   var os: String?
   var online: Bool?
+  /// Why it isn't connected (`closed`, `switched_off`, `lost`), when the cloud knows.
+  var away: String?
+  /// When it last dialled in or left, ISO 8601.
+  var lastSeenAt: String?
 
   var isOnline: Bool { online == true }
+
+  /// Why it can't be reached, or nil while it's connected.
+  var absence: ServerAbsence? {
+    guard !isOnline else { return nil }
+    let reason: ServerAbsence.Reason = switch away {
+    case "closed": .closed
+    case "switched_off": .switchedOff
+    case "lost": .lost
+    default: .notConnected
+    }
+    let seen = lastSeenAt.flatMap {
+      (try? Date($0, strategy: Date.ISO8601FormatStyle(includingFractionalSeconds: true))) ?? (try? Date($0, strategy: .iso8601))
+    }
+    return ServerAbsence(reason: reason, lastSeen: seen)
+  }
 }
 
 /// A refused or failed account call: `code` is the cloud's `error` (or
@@ -86,6 +105,46 @@ nonisolated struct RhobearAccountClient: Sendable {
     struct Answer: Decodable { var machines: [RhobearMachine] }
     let answer: Answer = try await call("GET", ["v1", "machines"], account: account)
     return answer.machines
+  }
+
+  /// `GET /v1/machines/:id` for a signed-in computer (`server`'s relay
+  /// address), asked with the session that address already carries.
+  func machine(_ server: OpenCodeServer) async throws(RhobearAccountError) -> RhobearMachine {
+    struct Answer: Decodable { var machine: RhobearMachine }
+    guard !server.relayPath.isEmpty, var url = URLComponents(string: server.url) else { throw .malformed }
+    url.percentEncodedPath = String(server.relayPath.dropLast("/c".count))
+    url.percentEncodedQuery = nil
+    url.fragment = nil
+    guard let address = url.url else { throw .malformed }
+    var request = URLRequest(url: address, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+    server.authorize(&request)
+    let answer: Answer = try await answer(request)
+    return answer.machine
+  }
+
+  /// The account's Thinking choice (`/v1/account/settings`, key `thinking`), after sending it `unsent` when given.
+  /// Nil when none was ever chosen. The settings are versioned: a change from another device meanwhile is read again once.
+  func syncThinking(_ account: RhobearAccount, unsent: ThinkingView?) async throws(RhobearAccountError) -> ThinkingView? {
+    struct Answer: Decodable {
+      struct Settings: Decodable { var thinking: String? }
+      var version: Int
+      var settings: Settings?
+      var thinking: ThinkingView? { settings?.thinking.flatMap(ThinkingView.init(rawValue:)) }
+    }
+    let path = ["v1", "account", "settings"]
+    for attempt in 0..<2 {
+      let current: Answer = try await call("GET", path, account: account)
+      guard let unsent, current.thinking != unsent else { return current.thinking }
+      do throws(RhobearAccountError) {
+        let saved: Answer = try await call(
+          "PATCH", path, account: account, body: ["version": current.version, "settings": ["thinking": unsent.rawValue]]
+        )
+        return saved.thinking
+      } catch {
+        guard error.status == 409, attempt == 0 else { throw error }
+      }
+    }
+    throw .malformed
   }
 
   /// Ends this phone's session only (`POST /v1/auth/devices/sign-out`), whether
@@ -171,6 +230,10 @@ nonisolated struct RhobearAccountClient: Sendable {
       request.setValue("application/json", forHTTPHeaderField: "Content-Type")
       request.httpBody = try? JSONSerialization.data(withJSONObject: body)
     }
+    return try await answer(request)
+  }
+
+  private func answer<Answer: Decodable>(_ request: URLRequest) async throws(RhobearAccountError) -> Answer {
     let data: Data
     let response: URLResponse
     do {
@@ -193,6 +256,7 @@ nonisolated struct RhobearAccountClient: Sendable {
 nonisolated extension RhobearAccountClient: DependencyKey {
   /// A redirect is never followed: it would carry the session to wherever it points.
   private final class NoRedirect: NSObject, URLSessionTaskDelegate, Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     func urlSession(
       _: URLSession, task _: URLSessionTask, willPerformHTTPRedirection _: HTTPURLResponse,
       newRequest _: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void

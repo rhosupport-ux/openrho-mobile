@@ -9,6 +9,7 @@ import SwiftUI
 /// coding session — no delegation, no message, no agent.
 @MainActor @Observable
 final class ListenController {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// The app's controller, reached through `\.listen`; tests build their own
   /// with fakes.
   fileprivate static let shared = ListenController(speech: .liveValue)
@@ -37,6 +38,7 @@ final class ListenController {
   private var hearing: Task<Void, Never>?
   private var silence: Task<Void, Never>?
   private var sounded = false
+  private var startedItself = false
   /// Fences a stopped reading's late events from the one that replaced it.
   private var generation = 0
 
@@ -78,12 +80,24 @@ final class ListenController {
     active = nil
   }
 
+  /// Read Answers Aloud: the answer that just finished takes over from any other.
+  func readFinished(entryID: String, text: String) {
+    start(entryID: entryID, text: text)
+    startedItself = active != nil
+  }
+
+  /// The person asked something new: an answer that reads by itself ends.
+  func stopReadingItself() {
+    if startedItself { stop() }
+  }
+
   private func end() {
     generation += 1
     hearing?.cancel()
     silence?.cancel()
     reading = nil
     sounded = false
+    startedItself = false
     words = nil
   }
 

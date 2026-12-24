@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Foundation
 import Synchronization
 
@@ -14,6 +16,7 @@ nonisolated extension OpenCodeClient {
     }
 
     private final class Box: Sendable {
+      nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
       struct State: Sendable {
         var outcome: Outcome?
         var adopted = false
@@ -297,6 +300,7 @@ nonisolated extension OpenCodeClient {
 
     case "assistant":
       var textOrdinal = 0
+      var thoughtOrdinal = 0
       var parts: [OpenCodeTranscriptItem] = (message.content ?? []).compactMap { part in
         switch part.type {
         case "text":
@@ -304,6 +308,16 @@ nonisolated extension OpenCodeClient {
           textOrdinal += 1
           guard let text = part.text?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty else { return nil }
           return .assistantMarkdown(id: partID, blocks: OpenCodeMarkdownBlock.blocks(from: text))
+        case "reasoning":
+          let partID = OpenCodeThought.id(message.id, thoughtOrdinal)
+          thoughtOrdinal += 1
+          let thought = OpenCodeThought(
+            text: part.text ?? "",
+            startedAt: part.time?.created.map { Date(timeIntervalSince1970: $0 / 1_000) },
+            completedAt: part.time?.completed.map { Date(timeIntervalSince1970: $0 / 1_000) },
+            model: message.model?.ref
+          )
+          return thought.saysSomething ? .thought(id: partID, thought: thought) : nil
         case "tool":
           let partID = "\(message.id)-tool-\(part.id ?? "unknown")"
           let state = part.state

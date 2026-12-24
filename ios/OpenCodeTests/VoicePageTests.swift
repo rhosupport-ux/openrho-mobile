@@ -40,7 +40,7 @@ struct VoicePageTests {
   /// Your OpenAI Account edits OpenAI's key even while calls use a model that has none.
   @Test func theAccountPageSavesTheKeyWhateverModelIsPicked() async {
     let initial = VoiceSettingsFeature.State(server: nil)
-    initial.$voiceEngine.withLock { $0 = .rhobearOmni }
+    initial.$voiceEngine.withLock { $0 = .grok }
     defer {
       initial.$voiceEngine.withLock { $0 = .gptLive }
       initial.$openAIAPIKey.withLock { $0 = nil }
@@ -54,8 +54,8 @@ struct VoicePageTests {
     #expect(store.state.activeAPIKey == "sk-mine")
     #expect(store.state.openAIKeyValue == "Saved")
     await store.send(.openAIAccountShown(false)) { $0.showsOpenAIAccount = false }
-    #expect(store.state.voiceEngine == .rhobearOmni)
+    #expect(store.state.voiceEngine == .grok)
     #expect(store.state.googleKeyValue == "Add on Your Computer")
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 }

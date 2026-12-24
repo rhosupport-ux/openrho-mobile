@@ -23,6 +23,8 @@ nonisolated enum VoiceAIConsent {
   static func require(for route: VoiceRoute) throws {
 #if APP_STORE
     if case .unavailable = route { return }
+    // Nobody outside this device hears it.
+    if route == .onDevice { return }
     guard isGiven(route.provider) else { throw Needed(provider: route.provider) }
 #endif
   }

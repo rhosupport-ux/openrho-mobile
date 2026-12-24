@@ -39,6 +39,7 @@ struct ConnectionScopeView: View {
 
 /// Rasterises the trace on the CPU each frame and draws the lit grid.
 final class ConnectionScopeRenderer: NSObject, MTKViewDelegate, DotScopeMetalRenderer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private struct Uniforms {
     var grid: SIMD4<Float>
     var origin: SIMD4<Float>

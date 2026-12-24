@@ -1,7 +1,9 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Sharing
 import SwiftUI
 
-/// Settings › Sessions: Open at Launch, New Sessions (where they start) and
+/// Settings › Sessions: Open at Launch, New Sessions (where they start), Thinking and
 /// Composer (Return Key Sends and the default agent).
 struct SessionsSettingsView: View {
   /// The folder the connected server was started in, once it has said.
@@ -12,6 +14,7 @@ struct SessionsSettingsView: View {
   var send: (HomeFeature.SettingsAction) -> Void = { _ in }
   @Shared(.returnKeySends) private var returnKeySends = false
   @Shared(.sendVoiceAsAudio) private var sendVoiceAsAudio = false
+  @Shared(.thinkingView) private var thinkingView = .folded
   @Shared(.newSessionStart) private var newSessionStart = .defaultDirectory
 
   var body: some View {
@@ -37,6 +40,14 @@ struct SessionsSettingsView: View {
         Text("New Sessions")
       } footer: {
         Text(startFooter)
+      }
+      Section {
+        Picker("Thinking", selection: Binding(get: { thinkingView }, set: { send(.thinkingViewChanged($0)) })) {
+          ForEach(ThinkingView.allCases, id: \.self) { Text($0.title).tag($0) }
+        }
+        .accessibilityIdentifier("settings-thinking")
+      } footer: {
+        Text("What a model thinks before it answers. Folded shows its newest lines while it thinks, then how long it took; tap to read it.")
       }
       Section {
         Toggle("Return Key Sends", isOn: Binding(get: { returnKeySends }, set: { send(.returnKeySendsChanged($0)) }))

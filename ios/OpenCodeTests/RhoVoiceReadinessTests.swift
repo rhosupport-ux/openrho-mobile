@@ -82,7 +82,7 @@ struct RhoVoiceReadinessTests {
     await store.finish()
   }
 
-  @Test func launchAndSettingsShareOneEpochAcrossOutOfOrderCompletion() async {
+  @Test func aNewerProbeWinsOverAnOlderLaunchAnswer() async {
     let restore = preserve(); defer { restore() }
     let configuration = RhoVoiceConfiguration(gateway: "https://voice.example", token: "secret")!
     @Shared(.rhoVoiceCredential) var credential
@@ -91,19 +91,16 @@ struct RhoVoiceReadinessTests {
     @Shared(.rhoVoiceReadinessEpoch) var epoch
     $credential.withLock { $0 = RhoVoiceCredential(gateway: configuration.gateway, token: configuration.token) }
     $epoch.withLock { $0 = 1 }
-    let settings = TestStore(initialState: RhoVoiceSettingsFeature.State()) { RhoVoiceSettingsFeature() }
     let app = TestStore(initialState: AppFeature.State()) { AppFeature() }
 
-    // The newer Settings denial wins even though the older launch answer lands last.
+    // The newer denial wins even though the older launch answer lands last.
     $epoch.withLock { $0 = 2 }
-    await settings.send(.probeResponse(
-      generation: 2, configuration: configuration,
-      answer: .unauthorized, entitlement: .signInRequired
-    ))
+    RhoVoiceReadiness.publish(
+      generation: 2, configuration: configuration, answer: .unauthorized, entitlement: .signInRequired
+    )
     await app.send(.rhoVoiceReadinessRefreshed(1, configuration, .unsupported, .unknown))
     #expect(answer == .unauthorized)
     #expect(entitlement == .signInRequired)
-    await settings.finish()
     await app.finish()
   }
 
@@ -117,15 +114,14 @@ struct RhoVoiceReadinessTests {
     $epoch.withLock { $0 = 7 }
     RhoVoiceEntitlement.recordFailure(RhoVoiceError.limited(message: "Limit reached"), configuration: configuration)
     #expect(epoch == 8)
-    let settings = TestStore(initialState: RhoVoiceSettingsFeature.State()) { RhoVoiceSettingsFeature() }
 
-    await settings.send(.probeResponse(
+    RhoVoiceReadiness.publish(
       generation: 7, configuration: configuration,
       answer: .unsupported, entitlement: .entitled(RhoVoiceUsage(tiers: []))
-    ))
+    )
     #expect(entitlement == .limited("Limit reached"))
-    #expect(settings.state.usage == nil)
-    await settings.finish()
+    @Shared(.rhoVoiceUsage) var usage: RhoVoiceUsage?
+    #expect(usage == nil)
   }
 
   @Test func lateLaunchProbeCannotOverwriteAnotherAccount() async {

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import UIKit
 
 /// What a session cell does, as closures: the cell never holds a store.
@@ -18,12 +20,13 @@ struct DrawerListRowActions {
 }
 
 /// A drawer session row, laid out by hand. The project tile, the fading
-/// title, the status (a Core Animation ring or a dot), the selected
+/// title, the status (our orb or a dot), the selected
 /// highlight and the time the reveal slides in all live in `slide`, which
 /// the time reveal moves; the touch surface (`DrawerRowInteraction`'s row
 /// view and coordinator: tap, hold menu, lift to pin or reorder) stays put
 /// over the row, where `DrawerPinDrag` finds and moves this cell.
 final class DrawerListSessionCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let slide = UIView()
   private let fill = UIView()
   private let outline = CAShapeLayer()
@@ -31,7 +34,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
   private let tile = DrawerListProjectTile()
   private let title = DrawerListTitleView()
   private let dot = UIImageView()
-  private let ring = DrawerListActivityRing()
+  private let orb = DrawerListOrb()
   private let time = UILabel()
   private let surface = DrawerRowInteraction.DrawerRowView()
   private var coordinator: DrawerRowInteraction.Coordinator?
@@ -78,7 +81,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     slide.addSubview(title)
     dot.contentMode = .center
     slide.addSubview(dot)
-    slide.addSubview(ring)
+    slide.addSubview(orb)
     time.numberOfLines = 1
     time.textColor = .secondaryLabel
     time.textAlignment = .right
@@ -279,15 +282,15 @@ final class DrawerListSessionCell: UICollectionViewCell {
 
   private func applyIndicator(_ row: DrawerListRow, animated: Bool) {
     let change = {
-      self.ring.alpha = row.indicator == .running ? 1 : 0
+      self.orb.alpha = row.indicator == .running ? 1 : 0
       self.dot.alpha = row.indicator == .attention || row.indicator == .unread ? 1 : 0
     }
-    ring.isSpinning = row.indicator == .running && !row.reducedMotion
-    ring.opaqueTail = UIAccessibility.isReduceTransparencyEnabled || row.increasedContrast
+    orb.isStill = row.reducedMotion
+    orb.isWorking = row.indicator == .running
     let config = UIImage.SymbolConfiguration(textStyle: .caption2)
     dot.image = UIImage(systemName: "circle.fill", withConfiguration: config)?.withRenderingMode(.alwaysTemplate)
     dot.tintColor = row.indicator == .attention ? .systemOrange : tintColor
-    // The dot and the ring arrive on `Motion.microIn` and leave on
+    // The dot and the orb arrive on `Motion.microIn` and leave on
     // `microOut`, cross-fading (`Motion.reduced`) under Reduce Motion.
     if animated, window != nil {
       Motion.microIn.animate(row.indicator == .none ? .exit : .enter, reduceMotion: row.reducedMotion, animations: change)
@@ -430,7 +433,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     let titleMaxX = width - style.trailingInset - statusInset
     place(title, CGRect(x: x, y: lineMidY - lineHeight / 2, width: max(0, titleMaxX - x), height: lineHeight))
     let indicatorX = width - style.trailingInset - indicator
-    place(ring, CGRect(x: indicatorX + 2, y: lineMidY - 7, width: 14, height: 14))
+    place(orb, CGRect(x: indicatorX + indicator / 2 - 11, y: lineMidY - 11, width: 22, height: 22))
     place(dot, CGRect(x: indicatorX, y: lineMidY - indicator / 2, width: indicator, height: indicator))
 
     // Right-aligned in the gutter the slide opens, `spacing` before the row.
@@ -442,6 +445,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
 /// The session row as VoiceOver and UI tests see it: one Button over the
 /// row, with its state as the value and the menu's actions as custom actions.
 final class DrawerListRowAccessibilityView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var activate: (() -> Void)?
 
   override func accessibilityActivate() -> Bool {

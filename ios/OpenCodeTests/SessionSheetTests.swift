@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -909,15 +911,16 @@ struct SessionSheetTests {
     let fixture = WireFixture { request in
       switch request.path {
       case "/api/model":
-        .json(status: 200, body: #"{"data":[{"id":"alias","modelID":"api-model","providerID":"p","name":"Model","enabled":true,"status":"active","limit":{"context":400000,"output":32000}},{"id":"same","modelID":"same","providerID":"p","name":"Same","enabled":true,"status":"active","limit":{"context":0,"output":1}}]}"#)
+        .json(status: 200, body: #"{"data":[{"id":"alias","modelID":"api-model","providerID":"p","name":"Model","enabled":true,"status":"active","limit":{"context":400000,"output":32000}},{"id":"same","modelID":"same","providerID":"p","name":"Same","enabled":true,"status":"active","limit":{"context":0,"output":1}},{"id":"thinks","modelID":"thinks","providerID":"p","name":"Thinks","enabled":true,"status":"active","variants":[{"id":"low"},{"id":"high"}],"defaultVariant":"low"},{"id":"odd","modelID":"odd","providerID":"p","name":"Odd","enabled":true,"status":"active","variants":[{"id":"low"}],"defaultVariant":"max"}]}"#)
       default:
         .json(status: 200, body: #"{"data":null}"#)
       }
     }
     defer { fixture.close() }
     let catalog = try await OpenCodeClient.liveValue.modelCatalog(fixture.server, "/work/app")
-    #expect(catalog.models.map(\.contextLimit) == [400_000, nil])
-    #expect(catalog.models.map(\.catalogID) == ["alias", nil])
+    #expect(catalog.models.map(\.contextLimit) == [400_000, nil, nil, nil])
+    #expect(catalog.models.map(\.catalogID) == ["alias", nil, nil, nil])
+    #expect(catalog.models.map(\.defaultVariant) == [nil, nil, "low", nil], "A default it doesn't offer is no default")
     #expect(catalog.models[0].matches(.init(id: "alias", providerID: "p")))
     #expect(!catalog.models[0].matches(.init(id: "api-model", providerID: "p")))
     #expect(catalog.models.model(for: .init(id: "api-model", providerID: "p")) == nil)

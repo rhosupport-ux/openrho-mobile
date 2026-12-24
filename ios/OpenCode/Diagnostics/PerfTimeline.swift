@@ -350,6 +350,7 @@ nonisolated enum PerfTimeline {
 /// while a snapshot waits for an on-screen transcript.
 @MainActor
 private final class PerfFrames {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = PerfFrames()
   private var link: CADisplayLink?
 
