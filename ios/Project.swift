@@ -60,6 +60,7 @@ let swiftMath = PackageRef("SwiftMath", url: "https://github.com/mgriebling/Swif
 let runeKit = PackageRef("RuneKit", path: "Vendor/RuneKit")
 let scrawlKit = PackageRef("ScrawlKit", path: "Vendor/ScrawlKit")
 let phoneModels = PackageRef("PhoneModels", path: "Vendor/PhoneModels")
+let localVoice = PackageRef("LocalVoice", path: "Vendor/LocalVoice")
 let hotReloadKit = PackageRef(
     "HotReloadKit",
     path: Env.string("HOT_RELOAD_KIT_PATH", default: "../hot-reload-kit")
@@ -199,6 +200,7 @@ var openCode = AppTarget(
         phoneModels.product("PhoneModels"),
         phoneModels.product("PhoneLibrary"),
         phoneModels.product("PhoneConnectors"),
+        localVoice.product(),
     ] + (appStore ? [] : [scrawlKit.product()]),
     embed: [openCodeShare, openCodeWidgets, openCodeNotifications],
     entitlements: .file(
