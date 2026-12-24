@@ -28,7 +28,7 @@ class SessionTitleTests {
 
     @Test
     fun placeholderOrMissingTitleShowsFirstPrompt() {
-        for (title in listOf(null, "", "  \n", "Untitled session", "untitled SESSION")) {
+        for (title in listOf(null, "", "  \n", "Untitled session", "untitled SESSION", "New Chat")) {
             assertEquals("Please fix the login", SessionTitle.display(title, "Please fix the login"))
         }
         assertEquals("Please fix the login", session(firstPrompt = "Please fix the login").title)
@@ -36,9 +36,9 @@ class SessionTitleTests {
 
     @Test
     fun nothingKnownShowsPlaceholder() {
-        assertEquals("Untitled session", SessionTitle.display(null, null))
-        assertEquals("Untitled session", SessionTitle.display("", "   "))
-        assertEquals("Untitled session", session().title)
+        assertEquals("New Chat", SessionTitle.display(null, null))
+        assertEquals("New Chat", SessionTitle.display("", "   "))
+        assertEquals("New Chat", session().title)
         assertTrue(session().isUntitled)
         assertFalse(session("Named").isUntitled)
     }
@@ -112,7 +112,7 @@ class SessionTitleTests {
         // Once the server names it, the real title shows; the prompt it knew stays behind it.
         assertEquals("Login fix", session("Login fix").keepingFirstPrompt(known).title)
         val list = listOf(fresh, session(id = "ses_b")).keepingFirstPrompts(listOf(known))
-        assertEquals(listOf("First", "Untitled session"), list.map { it.title })
+        assertEquals(listOf("First", "New Chat"), list.map { it.title })
     }
 
     @Test

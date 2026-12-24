@@ -73,7 +73,7 @@
     <string name="server_local_network_denied">OpenRho isn’t allowed to reach devices on your local network. Turn on Nearby devices for OpenRho in Settings, then try again.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Untitled session</string>
+    <string name="server_session_title_untitled">New Chat</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
