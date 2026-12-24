@@ -110,10 +110,10 @@
     <string name="app_account_your_servers">My Servers</string>
     <string name="app_account_sign_in_hint">Sign in to RHOBEAR to reach the servers on your account from anywhere, no address or password needed.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
-    <string name="app_account_sign_in_apple" translatable="false">Sign in with Apple</string>
-    <string name="app_account_sign_in_google" translatable="false">Sign in with Google</string>
-    <string name="app_account_sign_in_github" translatable="false">Sign in with GitHub</string>
-    <string name="app_account_email_instead">Email me a sign-in link instead</string>
+    <string name="app_account_sign_in_apple" translatable="false">Continue with Apple</string>
+    <string name="app_account_sign_in_google" translatable="false">Continue with Google</string>
+    <string name="app_account_sign_in_github" translatable="false">Continue with GitHub</string>
+    <string name="app_account_email_instead">Email me a link</string>
     <string name="app_account_email_label">Email</string>
     <string name="app_account_email_send">Send the link</string>
     <string name="app_account_email_sent">We sent a sign-in link to %1$s. Open it on this phone.</string>
@@ -155,6 +155,17 @@
     <string name="app_plans_other_account">The plan on this Google account belongs to another RHOBEAR account. Sign in with that one to use it.</string>
     <string name="app_plans_paid_not_open">You’ve paid, but we couldn’t open your plan yet. You won’t pay twice.</string>
     <string name="app_plans_failed">Couldn’t get the plan. Try again.</string>
+    <string name="app_plans_you_renews">Renews %1$s</string>
+    <string name="app_plans_you_ends">Ends %1$s</string>
+    <string name="app_plans_you_google">Google holds this plan, so you cancel it on Google’s own page.</string>
+    <string name="app_plans_you_ended">Your plan ends on %1$s. You keep everything until then.</string>
+    <string name="app_plans_cancel_title">Cancel %1$s?</string>
+    <string name="app_plans_cancel_did_since">What you did with it since %1$s</string>
+    <string name="app_plans_cancel_did">What you did with it</string>
+    <string name="app_plans_cancel_until">Your plan runs until %1$s. You keep everything until then. After that the credits from this plan end.</string>
+    <string name="app_plans_cancel_credit">Credit you bought yourself stays yours.</string>
+    <string name="app_plans_cancel_keep">Keep my plan</string>
+    <string name="app_plans_cancel_at_google">Cancel at Google</string>
     <string name="app_plans_delete_first">Google Play still renews your plan. Cancel it there first, then delete your account.</string>
     <string name="app_pairing_invalid_code">That isn’t an OpenRho pairing code. In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), then scan its QR code or copy its link.</string>
     <string name="app_pairing_unusable_address">Couldn’t use “%1$s” from this pairing code: it %2$s.</string>

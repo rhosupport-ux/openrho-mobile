@@ -124,4 +124,6 @@
     <string name="settings_start_view_builder_note">Show me the code and commands.</string>
     <string name="settings_start_view_results">Results</string>
     <string name="settings_start_view_results_note">Show me progress and what got done.</string>
+    <string name="settings_start_you_plan">Your plan</string>
+    <string name="settings_start_you_plan_cancel">Cancel plan</string>
 </resources>

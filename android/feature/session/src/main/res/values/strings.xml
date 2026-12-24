@@ -321,7 +321,7 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Send message</string>
     <string name="session_stop_description">Stop</string>
-    <string name="session_start_voice_call_description">Start voice call</string>
+    <string name="session_start_voice_call_description">Talk</string>
     <string name="session_model_level_default">Default</string>
 
     <!-- Server connection pill -->
