@@ -1,16 +1,37 @@
-# Temporary, never merged: the on-phone models on one free standard Mac. The app with the adapter and its tests (package tests and the iPhone test app passed on 24 Dec, run 51513529585; this time with For You and the model library). No secrets.
-name: On-phone models (temporary)
+# Temporary, never merged: the on-phone models on free standard Macs. The app with the adapter and its tests (package tests and the iPhone test app passed on 24 Dec, run 51513529585; this time with For You and the model library). No secrets.
+name: For You on iPhone, model library (temporary)
 on:
   push:
-    branches: [chore/local-mac]
+    branches: [chore/local-mac-2]
 permissions:
   contents: read
 concurrency:
-  group: local-mac
+  group: local-mac-2
   cancel-in-progress: true
 jobs:
+  library:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; mkdir -p "$RUNNER_TEMP/log"
+      - name: The model library's tests, with one real piece from the website
+        run: |
+          L="$RUNNER_TEMP/log/library.log"; c=0; cd ios/Vendor/PhoneModels
+          PHONE_LIBRARY_LIVE=1 swift test --filter PhoneLibraryTests > "$L" 2>&1 || c=$?
+          grep -E "error:|failed|Executed" "$L" | sort -u | head -60; tail -3 "$L"
+          grep -qE "Executed [1-9]" "$L" || { echo "no test ran"; exit 1; }
+          exit $c
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: library-log
+          path: ${{ runner.temp }}/log
+          retention-days: 2
   models:
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -22,20 +43,13 @@ jobs:
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           command -v xcodegen > /dev/null || HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen > /dev/null
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
-      - name: The model library's tests, with one real piece from the website
-        run: |
-          L="$RUNNER_TEMP/log/library.log"; c=0; cd ios/Vendor/PhoneModels
-          PHONE_LIBRARY_LIVE=1 swift test --filter PhoneLibraryTests > "$L" 2>&1 || c=$?
-          grep -E "error:|failed|Executed" "$L" | sort -u | head -60; tail -3 "$L"
-          grep -qE "Executed [1-9]" "$L" || { echo "no test ran"; exit 1; }
-          exit $c
       - name: The app with For You and the adapter, for the simulator
         if: ${{ !cancelled() }}
         run: |
           L="$RUNNER_TEMP/log/app.log"; c=0; ios/scripts/ensure-project.sh; : > "$L"
           for scheme in OpenCode OpenCodeApprovals; do
             xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme $scheme -destination "generic/platform=iOS Simulator" -derivedDataPath dd \
-              ARCHS=x86_64 EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO >> "$L" 2>&1 || { c=$?; break; }
+              ARCHS=arm64 EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO >> "$L" 2>&1 || { c=$?; break; }
           done
           grep -E "error:" "$L" | sort -u | head -60; tail -3 "$L"; ls dd/Build/Products/*.xctestrun; exit $c
       - name: The tests inside the app
