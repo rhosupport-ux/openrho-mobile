@@ -147,6 +147,7 @@ object ModelProviderGroup {
         "amazon-bedrock" -> "Amazon Bedrock"
         "google-vertex" -> "Google Vertex"
         "azure" -> "Azure"
+        "rhobear" -> "RHOBEAR"
         else -> providerID.split("-").filter { it.isNotEmpty() }
             .joinToString(" ") { it.take(1).uppercase() + it.drop(1) }
     }
