@@ -344,14 +344,10 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
   /// Context reads ride along with page refreshes; tests opt in to them.
   static var testValue: Self {
     let testImages = DecodedImageCache()
-<<<<<<< HEAD
     var client = network
-=======
-    var client = liveValue
     client.atWorkInfo = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
     client.activeSessionIDs = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
     client.atWorkSession = { _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
->>>>>>> ios/gaps
     client.beginTranscript = { _, _, _, _ in nil }
     client.activeSessionParents = { _, _, _ in [:] }
     client.contextUsage = { _, _ in .inconclusive }
