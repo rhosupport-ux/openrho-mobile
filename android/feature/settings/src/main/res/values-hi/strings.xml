@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">सूचनाएँ</string>
     <string name="settings_email_support">सहायता को ईमेल करें</string>
+    <string name="settings_notifications_notify_about">इनके बारे में सूचित करें</string>
+    <string name="settings_notifications_level_all">सब कुछ</string>
+    <string name="settings_notifications_level_attention">केवल जब मेरी ज़रूरत हो</string>
     <string name="settings_notifications_off_footer">जब कोई सेशन पूरा हो, प्रश्न पूछे या अनुमति चाहिए हो, तो सूचना पाएँ।</string>
     <string name="settings_notifications_blocked_footer">Android सेटिंग्स में OpenRho के लिए सूचनाएँ बंद हैं।</string>
     <string name="settings_notifications_unsupported_footer">यह सर्वर सूचनाओं का समर्थन नहीं करता। अपने सर्वर पर OpenRho अपडेट करें।</string>

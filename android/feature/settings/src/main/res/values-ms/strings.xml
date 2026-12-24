@@ -52,6 +52,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notifikasi</string>
     <string name="settings_email_support">E-mel sokongan</string>
+    <string name="settings_notifications_notify_about">Beritahu tentang</string>
+    <string name="settings_notifications_level_all">Semuanya</string>
+    <string name="settings_notifications_level_attention">Hanya apabila perlukan saya</string>
     <string name="settings_notifications_off_footer">Terima notifikasi apabila sesi selesai, bertanya soalan atau memerlukan kebenaran.</string>
     <string name="settings_notifications_blocked_footer">Notifikasi dimatikan untuk OpenRho dalam tetapan Android.</string>
     <string name="settings_notifications_unsupported_footer">Pelayan ini tidak menyokong notifikasi. Kemas kini OpenRho pada pelayan anda.</string>

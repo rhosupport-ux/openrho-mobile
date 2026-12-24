@@ -45,9 +45,10 @@ class FirstComputerPairingTests {
         store.finish()
     }
 
-    @Test fun aChatWithoutATitleReadsNewChat() = sessionTest { h ->
+    @Test fun theFirstChatIsCalledAChatAndLaterOnesSessions() = sessionTest { h ->
         val state = h.state { SessionFeature.State.draft(server = testServer, draftProject = project("/web"), projects = listOf(project("/web"))) }
-        assertEquals("New Chat", SessionHeaderModel.headerTitleText(state))
+        assertEquals("New Session", SessionHeaderModel.headerTitleText(state))
+        assertEquals("New Chat", SessionHeaderModel.headerTitleText(state.copy(isFirstChat = true)))
     }
 
     @Test fun aComputerWithNothingToThinkWithSaysSoUntilItHas() = sessionTest { h ->

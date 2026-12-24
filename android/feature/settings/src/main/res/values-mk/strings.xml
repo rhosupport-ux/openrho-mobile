@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Известувања</string>
     <string name="settings_email_support">Е-пошта до поддршката</string>
+    <string name="settings_notifications_notify_about">Известувај за</string>
+    <string name="settings_notifications_level_all">Сè</string>
+    <string name="settings_notifications_level_attention">Само кога бара внимание</string>
     <string name="settings_notifications_off_footer">Добивај известување кога сесија ќе заврши, ќе постави прашање или ќе побара дозвола.</string>
     <string name="settings_notifications_blocked_footer">Известувањата за OpenRho се исклучени во поставките на Android.</string>
     <string name="settings_notifications_unsupported_footer">Овој сервер не поддржува известувања. Ажурирај OpenRho на твојот сервер.</string>

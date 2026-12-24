@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Aviseringar</string>
     <string name="settings_email_support">Mejla supporten</string>
+    <string name="settings_notifications_notify_about">Avisera om</string>
+    <string name="settings_notifications_level_all">Allt</string>
+    <string name="settings_notifications_level_attention">Endast när jag behövs</string>
     <string name="settings_notifications_off_footer">Få en avisering när en session blir klar, ställer en fråga eller behöver behörighet.</string>
     <string name="settings_notifications_blocked_footer">Aviseringar är avstängda för OpenRho i Androids inställningar.</string>
     <string name="settings_notifications_unsupported_footer">Den här servern har inte stöd för aviseringar. Uppdatera OpenRho på din server.</string>

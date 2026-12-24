@@ -94,13 +94,6 @@ internal fun percentEncodePath(text: String, keepSlash: Boolean = true): String 
     return builder.toString()
 }
 
-/**
- * A path whose parts may already be percent-encoded: each part is decoded and encoded once, so
- * `a%2Fb` stays one part and a raw space becomes `%20`.
- */
-internal fun percentEncodedPath(text: String): String =
-    text.split("/").joinToString("/") { part -> percentEncodePath(percentDecode(part), keepSlash = false) }
-
 /** Foundation's `URLComponents.queryItems`: `name=value` pairs, percent-decoded (`+` kept), value null without `=`. */
 internal fun parseQueryItems(rawQuery: String?): List<Pair<String, String?>>? {
     rawQuery ?: return null

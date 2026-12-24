@@ -7,8 +7,6 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
 import ai.opencode.server.ServerLinkStore
 import ai.opencode.server.computerName
-import ai.opencode.server.model.OpenCodeAtWorkInfo
-import ai.opencode.server.retry.withRetryPolicy
 import ai.opencode.server.retry.RequestIdempotency
 import ai.opencode.server.retry.RetryPolicy
 import kotlin.time.Duration.Companion.seconds
@@ -33,58 +31,6 @@ internal suspend fun requestHealth(server: OpenCodeServer) {
     )
     if (!info.identifies(server)) throw OpenCodeClientError("A different OpenRho server answered at this address.")
     OpenCodeReadCache.shared.storeServerVersion(info.version, server.persistenceID)
-}
-
-/**
- * `/api/info`'s health from the first address that answers as this server. Every address is
- * raced once, as a probe is, and nothing is remembered: a page that watches computers never
- * moves the one in use.
- */
-internal suspend fun requestAtWorkInfo(server: OpenCodeServer): OpenCodeAtWorkInfo {
-    val candidates = server.candidateURLs
-    val outcome: Result<OpenCodeAtWorkInfo> = coroutineScope {
-        val results = Channel<Result<OpenCodeAtWorkInfo>>(Channel.UNLIMITED)
-        for (url in candidates) {
-            launch {
-                val candidate = server.at(url)
-                val result = try {
-                    Result.success(
-                        withRetryPolicy(RetryPolicy.once) {
-                            val info = request<ServerInfoPayload>(
-                                "/api/info",
-                                timeout = ServerLinkStore.probeTimeout,
-                                retry = RetryPolicy.once,
-                                followsRedirects = false,
-                                isConnectionProbe = true,
-                                server = candidate,
-                            )
-                            if (!info.identifies(candidate)) {
-                                throw OpenCodeClientError("A different OpenRho server answered at this address.")
-                            }
-                            OpenCodeAtWorkInfo(candidate, info.health?.health())
-                        },
-                    )
-                } catch (error: OpenCodeClientError) {
-                    Result.failure(error)
-                }
-                results.send(result)
-            }
-        }
-        val failures = mutableListOf<OpenCodeClientError>()
-        repeat(candidates.size) {
-            val result = results.receive()
-            if (result.isSuccess) {
-                coroutineContext.cancelChildren()
-                return@coroutineScope result
-            }
-            failures += result.exceptionOrNull() as OpenCodeClientError
-        }
-        val details = failures.flatMap { it.connectionFailures }
-        val failure = failures.firstOrNull { it.statusCode == 401 } ?: failures.lastOrNull()
-            ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
-        Result.failure(failure.copy(connectionFailures = details))
-    }
-    return outcome.getOrThrow()
 }
 
 internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeServer {
@@ -179,7 +125,7 @@ private data class PushRegisterBody(
     val settings: Settings,
 ) {
     @Serializable
-    data class Settings(val default: String, val off: List<String>? = null)
+    data class Settings(val default: String)
 }
 
 @Serializable
@@ -196,12 +142,11 @@ internal suspend fun requestRegisterPushDevice(
     publicKey: String,
     name: String,
     level: String,
-    off: List<String>,
 ): String {
     val reply = request<PushRegisterReply>(
         "/api/experimental/push/device/$deviceID",
         method = "PUT",
-        body = encodedBody(PushRegisterBody(callbackURL, expiresAt, publicKey, "android", name, PushRegisterBody.Settings(level, off.ifEmpty { null }))),
+        body = encodedBody(PushRegisterBody(callbackURL, expiresAt, publicKey, "android", name, PushRegisterBody.Settings(level))),
         timeout = 3.seconds,
         retry = RetryPolicy.once,
         followsRedirects = false,

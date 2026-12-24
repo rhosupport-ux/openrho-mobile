@@ -508,7 +508,7 @@ class SessionDrawerSettleTests {
         harness.waitForSettle()
         assertEquals(listOf(true), harness.settled)
         harness.controller.setPresented(false, animated = true)
-        assertEquals("Choosing a session or New Chat closes it quietly: that tap is navigation", 1, harness.commits)
+        assertEquals("Choosing a session or New Session closes it quietly: that tap is navigation", 1, harness.commits)
         harness.waitForSettle()
         assertEquals(listOf(true, false), harness.settled)
         harness.controller.setPresented(true, animated = true)

@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirimler</string>
     <string name="settings_email_support">Desteğe e-posta gönder</string>
+    <string name="settings_notifications_notify_about">Bildirilecekler</string>
+    <string name="settings_notifications_level_all">Her şey</string>
+    <string name="settings_notifications_level_attention">Yalnızca beni beklediğinde</string>
     <string name="settings_notifications_off_footer">Bir oturum tamamlandığında, soru sorduğunda veya izin gerektiğinde bildirim alın.</string>
     <string name="settings_notifications_blocked_footer">Android ayarlarında OpenRho için bildirimler kapalı.</string>
     <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>

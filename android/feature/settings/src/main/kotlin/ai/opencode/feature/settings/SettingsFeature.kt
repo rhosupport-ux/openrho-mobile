@@ -8,15 +8,14 @@ import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
-import ai.opencode.feature.settings.atworknow.AtWorkNowFeature
 import ai.opencode.feature.settings.keydoor.KeyDoorFeature
-import ai.opencode.feature.settings.serverdetails.ServerCapabilitiesFeature
+import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.feature.settings.whatsnew.canTryWhatsNew
 import ai.opencode.feature.settings.whatsnew.whatsNewVoiceAvailable
 import ai.opencode.core.sharing.shared
-import ai.opencode.feature.system.notifications.PushKind
+import ai.opencode.feature.system.notifications.PushLevel
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
@@ -51,10 +50,6 @@ sealed interface SettingsPage {
     data class ModelProvider(val providerID: String) : SettingsPage
     /** Settings › What may it do ([WhatMayItDoFeature]). */
     data object WhatMayItDo : SettingsPage
-    /** Settings › Skills ([ServerCapabilitiesFeature], page Skills). */
-    data object Skills : SettingsPage
-    /** Settings › Connectors ([ServerCapabilitiesFeature], page Connectors). */
-    data object Connectors : SettingsPage
     data object Voice : SettingsPage
     /** Settings › Voice › Voice Provider; [opensAccount] pushes Your Account over it. */
     data class VoiceProvider(val opensAccount: Boolean = false) : SettingsPage
@@ -80,8 +75,6 @@ sealed interface SettingsPage {
     data class WhatsNewDetail(val entryID: String) : SettingsPage
     /** What's New › Smaller Changes. */
     data object WhatsNewSmallerChanges : SettingsPage
-    /** Settings › Open-Source Licenses. */
-    data object Licenses : SettingsPage
     /** Settings › Developer › Server Details. */
     data object ServerDetails : SettingsPage
     /** Settings › Experimental; [focus] scrolls to and tints that experiment's row (What's New). */
@@ -118,17 +111,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         /** Pages pushed above the root, innermost last. */
         val path: List<SettingsPage> = emptyList(),
         val whatsNew: WhatsNewFeature.State = WhatsNewFeature.State(),
-        val serverDetails: ServerCapabilitiesFeature.State? = null,
+        val serverDetails: ServerDetailsFeature.State? = null,
         val connections: ConnectionsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
         val whatMayItDo: WhatMayItDoFeature.State? = null,
-        val skills: ServerCapabilitiesFeature.State? = null,
-        val connectors: ServerCapabilitiesFeature.State? = null,
         /** Let This Phone Add Keys, over the page that needed it. */
         val keyDoor: KeyDoorFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
-        /** The At Work Now page, over the server page. */
-        val atWorkNow: AtWorkNowFeature.State? = null,
     ) {
         enum class Root { settings, whatsNew }
 
@@ -179,15 +168,12 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 
         data class Settings(val action: HomeSettingsFeature.Action) : Action
         data class WhatsNew(val action: WhatsNewFeature.Action) : Action
-        data class ServerDetails(val action: ServerCapabilitiesFeature.Action) : Action
-        data class Skills(val action: ServerCapabilitiesFeature.Action) : Action
-        data class Connectors(val action: ServerCapabilitiesFeature.Action) : Action
+        data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
         data class Connections(val action: ConnectionsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
         data class WhatMayItDo(val action: WhatMayItDoFeature.Action) : Action
         data class KeyDoor(val action: KeyDoorFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
-        data class AtWorkNow(val action: AtWorkNowFeature.Action) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
     }
@@ -206,7 +192,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         /** Notifications opened, or the app came back to it. */
         data object NotificationSettingsRequested : SettingsDelegate
         data class NotificationsToggled(val isOn: Boolean) : SettingsDelegate
-        data class NotificationKindToggled(val kind: PushKind, val isOn: Boolean) : SettingsDelegate
+        data class NotifyAboutPicked(val level: PushLevel) : SettingsDelegate
         data object AndroidNotificationSettingsTapped : SettingsDelegate
         /** A provider connected: the server's models changed. */
         data object ConnectionsChanged : SettingsDelegate
@@ -214,10 +200,6 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ModelChosen(val model: OpenCodeModel) : SettingsDelegate
         /** What's New's action that leaves Settings for a session (`HomeFeature.tryWhatsNew`). */
         data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
-        /** The Servers section's At Work Now row. */
-        data object OpenAtWorkNow : SettingsDelegate
-        /** A session at work tapped: Settings closes and Home switches there, then opens it. */
-        data class OpenSessionOnServer(val server: OpenCodeServer, val sessionID: String) : SettingsDelegate
     }
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
@@ -249,42 +231,26 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 parent = ifLet(
                     parent = ifLet(
                         parent = ifLet(
-                            parent = ifLet(
-                                parent = ifLet(
-                                    parent = core,
-                                    state = { it.whatMayItDo },
-                                    setState = { s, c -> s.copy(whatMayItDo = c) },
-                                    action = { (it as? Action.WhatMayItDo)?.action },
-                                    embed = { Action.WhatMayItDo(it) },
-                                    child = WhatMayItDoFeature(),
-                                    childID = { it.server.persistenceID },
-                                ),
-                                state = { it.keyDoor },
-                                setState = { s, c -> s.copy(keyDoor = c) },
-                                action = { (it as? Action.KeyDoor)?.action },
-                                embed = { Action.KeyDoor(it) },
-                                child = KeyDoorFeature(),
-                                childID = { it.server.persistenceID },
-                            ),
-                            state = { it.serverDetails },
-                            setState = { s, c -> s.copy(serverDetails = c) },
-                            action = { (it as? Action.ServerDetails)?.action },
-                            embed = { Action.ServerDetails(it) },
-                            child = ServerCapabilitiesFeature(),
+                            parent = core,
+                            state = { it.whatMayItDo },
+                            setState = { s, c -> s.copy(whatMayItDo = c) },
+                            action = { (it as? Action.WhatMayItDo)?.action },
+                            embed = { Action.WhatMayItDo(it) },
+                            child = WhatMayItDoFeature(),
                             childID = { it.server.persistenceID },
                         ),
-                        state = { it.skills },
-                        setState = { s, c -> s.copy(skills = c) },
-                        action = { (it as? Action.Skills)?.action },
-                        embed = { Action.Skills(it) },
-                        child = ServerCapabilitiesFeature(),
+                        state = { it.keyDoor },
+                        setState = { s, c -> s.copy(keyDoor = c) },
+                        action = { (it as? Action.KeyDoor)?.action },
+                        embed = { Action.KeyDoor(it) },
+                        child = KeyDoorFeature(),
                         childID = { it.server.persistenceID },
                     ),
-                    state = { it.connectors },
-                    setState = { s, c -> s.copy(connectors = c) },
-                    action = { (it as? Action.Connectors)?.action },
-                    embed = { Action.Connectors(it) },
-                    child = ServerCapabilitiesFeature(),
+                    state = { it.serverDetails },
+                    setState = { s, c -> s.copy(serverDetails = c) },
+                    action = { (it as? Action.ServerDetails)?.action },
+                    embed = { Action.ServerDetails(it) },
+                    child = ServerDetailsFeature(),
                     childID = { it.server.persistenceID },
                 ),
                 state = { it.connections },
@@ -326,7 +292,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             if (serverChanged) next = next.copy(keyDoor = null)
             // Server Details is keyed by the server: a switch opens a fresh page.
             if (serverChanged && next.serverDetails != null) {
-                next = next.copy(serverDetails = action.server?.let { ServerCapabilitiesFeature.State(it) })
+                next = next.copy(serverDetails = action.server?.let { ServerDetailsFeature.State(it) })
             }
             if (serverChanged && next.modelVisibility != null) {
                 next = next.copy(modelVisibility = action.server?.let { ModelVisibilityFeature.State(it) })
@@ -334,32 +300,16 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             if (serverChanged && next.whatMayItDo != null) {
                 next = next.copy(whatMayItDo = action.server?.let { WhatMayItDoFeature.State(it) })
             }
-            if (serverChanged && next.skills != null) {
-                next = next.copy(
-                    skills = action.server?.let { ServerCapabilitiesFeature.State(it, page = ServerCapabilitiesFeature.Page.Skills) },
-                )
-            }
-            if (serverChanged && next.connectors != null) {
-                next = next.copy(
-                    connectors = action.server?.let { ServerCapabilitiesFeature.State(it, page = ServerCapabilitiesFeature.Page.Connectors) },
-                )
-            }
             if (serverChanged && next.connections != null) {
                 next = next.copy(connections = action.server?.let { ConnectionsFeature.State(it) })
             }
-            if (serverChanged) next = next.copy(atWorkNow = null)
             Reduced(
                 next,
                 if (serverChanged) {
                     Effect.merge(
-                        leaveServerDetails(state.serverDetails) { Action.ServerDetails(it) },
-                        leaveServerDetails(state.skills) { Action.Skills(it) },
-                        leaveServerDetails(state.connectors) { Action.Connectors(it) },
-                        leaveAtWorkNow(state.atWorkNow),
+                        leaveServerDetails(state.serverDetails),
                         if (next.modelVisibility != null) Effect.send(Action.ModelVisibility(ModelVisibilityFeature.Action.Task)) else Effect.none(),
                         if (next.whatMayItDo != null) Effect.send(Action.WhatMayItDo(WhatMayItDoFeature.Action.Task)) else Effect.none(),
-                        if (next.skills != null) Effect.send(Action.Skills(ServerCapabilitiesFeature.Action.Task)) else Effect.none(),
-                        if (next.connectors != null) Effect.send(Action.Connectors(ServerCapabilitiesFeature.Action.Task)) else Effect.none(),
                         if (next.connections != null) Effect.send(Action.Connections(ConnectionsFeature.Action.Task)) else Effect.none(),
                     )
                 } else {
@@ -372,22 +322,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         Action.BackTapped ->
             if (state.path.isEmpty()) close(state) else setPath(state, state.path.dropLast(1))
         Action.ShowSettingsRoot -> Reduced(
-            state.copy(
-                root = State.Root.settings,
-                path = emptyList(),
-                atWorkNow = null,
-                whatsNew = state.whatsNew.copy(isPresented = false),
-            ),
-            leaveAtWorkNow(state.atWorkNow),
+            state.copy(root = State.Root.settings, path = emptyList(), whatsNew = state.whatsNew.copy(isPresented = false)),
         )
         is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
-        is Action.ServerDetails -> if (action.action == ServerCapabilitiesFeature.Action.DoorTapped) openDoor(state) else Reduced(state)
-        is Action.Skills -> if (action.action == ServerCapabilitiesFeature.Action.DoorTapped) openDoor(state) else Reduced(state)
-        is Action.Connectors -> if (action.action == ServerCapabilitiesFeature.Action.DoorTapped) openDoor(state) else Reduced(state)
+        is Action.ServerDetails -> if (action.action == ServerDetailsFeature.Action.DoorTapped) openDoor(state) else Reduced(state)
         is Action.ModelVisibility, is Action.WhatMayItDo, is Action.Voice -> Reduced(state)
         is Action.KeyDoor -> keyDoor(state, action.action)
-        is Action.AtWorkNow -> reduceAtWorkNow(state, action.action)
         is Action.Connections -> {
             val child = action.action
             val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
@@ -400,7 +341,6 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             }
         }
         is Action.Delegate -> when (action.action) {
-            SettingsDelegate.OpenAtWorkNow -> openAtWorkNow(state)
             else -> Reduced(state)
         }
     }
@@ -418,35 +358,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             state.copy(keyDoor = null),
             Effect.merge(
                 if (state.connections != null) Effect.send(Action.Connections(ConnectionsFeature.Action.Task)) else Effect.none(),
-                if (state.serverDetails != null) Effect.send(Action.ServerDetails(ServerCapabilitiesFeature.Action.CapabilitiesChanged)) else Effect.none(),
-                if (state.skills != null) Effect.send(Action.Skills(ServerCapabilitiesFeature.Action.CapabilitiesChanged)) else Effect.none(),
-                if (state.connectors != null) Effect.send(Action.Connectors(ServerCapabilitiesFeature.Action.CapabilitiesChanged)) else Effect.none(),
+                if (state.serverDetails != null) Effect.send(Action.ServerDetails(ServerDetailsFeature.Action.CapabilitiesChanged)) else Effect.none(),
             ),
         )
     }
 
     private fun close(state: State): Reduced<State, Action> =
-        markWhatsNewRead(
-            state.copy(atWorkNow = null),
-            Effect.merge(leaveAtWorkNow(state.atWorkNow), Effect.send(Action.Delegate(SettingsDelegate.Close))),
-        )
-
-    private fun openAtWorkNow(state: State): Reduced<State, Action> {
-        val server = state.server ?: return Reduced(state)
-        return Reduced(state.copy(atWorkNow = AtWorkNowFeature.State.of(server, shared(ServerSharedKeys.savedServers).value)))
-    }
-
-    private fun reduceAtWorkNow(state: State, action: AtWorkNowFeature.Action): Reduced<State, Action> {
-        val child = state.atWorkNow ?: return Reduced(state)
-        val reduced = AtWorkNowFeature().reduce(child, action)
-        val effect = reduced.effect.map { Action.AtWorkNow(it) }
-        if (action == AtWorkNowFeature.Action.Closed) return Reduced(state.copy(atWorkNow = null), effect)
-        return Reduced(state.copy(atWorkNow = reduced.state), effect)
-    }
-
-    /** Ends the page's asks and reads when the page goes. */
-    private fun leaveAtWorkNow(old: AtWorkNowFeature.State?): Effect<Action> =
-        old?.let { AtWorkNowFeature().cancelAll(it).map { Action.AtWorkNow(it) } } ?: Effect.none()
+        markWhatsNewRead(state, Effect.send(Action.Delegate(SettingsDelegate.Close)))
 
     /**
      * Settings closing marks what was read in What's New as seen. Reduced inline, before the close
@@ -464,7 +382,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         when (page) {
             SettingsPage.ServerDetails ->
                 if (server != null && next.serverDetails?.server?.persistenceID != server.persistenceID) {
-                    next = next.copy(serverDetails = ServerCapabilitiesFeature.State(server))
+                    next = next.copy(serverDetails = ServerDetailsFeature.State(server))
                 }
             SettingsPage.Connections ->
                 if (server != null && next.connections?.server?.persistenceID != server.persistenceID) {
@@ -478,14 +396,6 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (server != null && next.whatMayItDo?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(whatMayItDo = WhatMayItDoFeature.State(server))
                 }
-            SettingsPage.Skills ->
-                if (server != null && next.skills?.server?.persistenceID != server.persistenceID) {
-                    next = next.copy(skills = ServerCapabilitiesFeature.State(server, page = ServerCapabilitiesFeature.Page.Skills))
-                }
-            SettingsPage.Connectors ->
-                if (server != null && next.connectors?.server?.persistenceID != server.persistenceID) {
-                    next = next.copy(connectors = ServerCapabilitiesFeature.State(server, page = ServerCapabilitiesFeature.Page.Connectors))
-                }
             else -> Unit
         }
         return Reduced(next)
@@ -494,26 +404,18 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     /** Leaving a page drops what only it owned, which cancels its reads. */
     private fun setPath(state: State, path: List<SettingsPage>): Reduced<State, Action> {
         var next = state.copy(path = path)
-        var effect: Effect<Action> = Effect.none()
-        if (SettingsPage.Server !in path && next.atWorkNow != null) {
-            effect = leaveAtWorkNow(next.atWorkNow)
-            next = next.copy(atWorkNow = null)
-        }
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
-        if (SettingsPage.Skills !in path) next = next.copy(skills = null)
-        if (SettingsPage.Connectors !in path) next = next.copy(connectors = null)
         if (SettingsPage.Connections !in path) next = next.copy(connections = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
         if (SettingsPage.WhatMayItDo !in path) next = next.copy(whatMayItDo = null)
+        var effect: Effect<Action> = Effect.none()
         if (SettingsPage.ListenVoicePicker in state.path && SettingsPage.ListenVoicePicker !in path) {
             effect = Effect.merge(effect, Effect.send(Action.Voice(VoiceSettingsFeature.Action.ListenPickerDisappeared)))
         }
         if (SettingsPage.CallVoicePicker in state.path && SettingsPage.CallVoicePicker !in path) {
-            effect = Effect.merge(effect, Effect.send(Action.Voice(VoiceSettingsFeature.Action.VoicePickerDisappeared)))
+            effect = Effect.send(Action.Voice(VoiceSettingsFeature.Action.VoicePickerDisappeared))
         }
-        if (next.serverDetails == null) effect = Effect.merge(effect, leaveServerDetails(state.serverDetails) { Action.ServerDetails(it) })
-        if (next.skills == null) effect = Effect.merge(effect, leaveServerDetails(state.skills) { Action.Skills(it) })
-        if (next.connectors == null) effect = Effect.merge(effect, leaveServerDetails(state.connectors) { Action.Connectors(it) })
+        if (next.serverDetails == null) effect = Effect.merge(effect, leaveServerDetails(state.serverDetails))
         return Reduced(next, effect)
     }
 
@@ -521,12 +423,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
      * `ifLet` cancels the removed child's reads and polling. Cancel its server-side sign-in from
      * the parent so that cleanup survives the child's removal.
      */
-    private fun leaveServerDetails(
-        old: ServerCapabilitiesFeature.State?,
-        wrap: (ServerCapabilitiesFeature.Action) -> Action,
-    ): Effect<Action> {
+    private fun leaveServerDetails(old: ServerDetailsFeature.State?): Effect<Action> {
         old ?: return Effect.none()
-        return ServerCapabilitiesFeature().cancelSignIn(old).map(wrap)
+        return ServerDetailsFeature().cancelSignIn(old).map { Action.ServerDetails(it) }
     }
 
     private fun whatsNew(state: State, action: WhatsNewFeature.Action): Reduced<State, Action> = when (action) {

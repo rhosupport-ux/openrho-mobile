@@ -55,6 +55,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Upozornenia</string>
     <string name="settings_email_support">Napísať podpore</string>
+    <string name="settings_notifications_notify_about">Upozorňovať na</string>
+    <string name="settings_notifications_level_all">Všetko</string>
+    <string name="settings_notifications_level_attention">Len keď ma potrebuje</string>
     <string name="settings_notifications_off_footer">Dostávajte upozornenia, keď sa relácia dokončí, položí otázku alebo bude potrebovať povolenie.</string>
     <string name="settings_notifications_blocked_footer">Upozornenia pre OpenRho sú v nastaveniach Androidu vypnuté.</string>
     <string name="settings_notifications_unsupported_footer">Tento server nepodporuje upozornenia. Aktualizujte OpenRho na vašom serveri.</string>

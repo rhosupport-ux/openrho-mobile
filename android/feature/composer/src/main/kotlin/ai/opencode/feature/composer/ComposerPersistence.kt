@@ -18,7 +18,7 @@ import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Typed drafts, unsent outbox lanes and failed sends that outlive the process, keyed by server
- * persistence ID and session ID (null: the New Chat draft). Typing is debounced (500 ms) and
+ * persistence ID and session ID (null: the New Session draft). Typing is debounced (500 ms) and
  * written at once by [flush]. Entries untouched for 30 days, or of a deleted session or server, are
  * removed with their blobs. Draft text is never logged.
  */

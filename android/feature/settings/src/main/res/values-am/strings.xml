@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">ማሳወቂያዎች</string>
     <string name="settings_email_support">ለድጋፍ ኢሜይል ይላኩ</string>
+    <string name="settings_notifications_notify_about">ማሳወቂያ የሚላክባቸው</string>
+    <string name="settings_notifications_level_all">ሁሉም ነገር</string>
+    <string name="settings_notifications_level_attention">እኔን ሲፈልግ ብቻ</string>
     <string name="settings_notifications_off_footer">ክፍለ ጊዜ ሲጠናቀቅ፣ ጥያቄ ሲጠይቅ ወይም ፈቃድ ሲፈልግ ማሳወቂያ ያግኙ።</string>
     <string name="settings_notifications_blocked_footer">በAndroid ቅንብሮች ውስጥ ለOpenRho ማሳወቂያዎች ጠፍተዋል።</string>
     <string name="settings_notifications_unsupported_footer">ይህ አገልጋይ ማሳወቂያዎችን አይደግፍም። OpenRhoን በአገልጋይዎ ላይ ያዘምኑ።</string>

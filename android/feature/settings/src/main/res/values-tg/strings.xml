@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Огоҳиҳо</string>
     <string name="settings_email_support">Ба дастгирӣ почта фиристед</string>
+    <string name="settings_notifications_notify_about">Огоҳ кардан дар бораи</string>
+    <string name="settings_notifications_level_all">Ҳама чиз</string>
+    <string name="settings_notifications_level_attention">Танҳо вақте ба ман ниёз дорад</string>
     <string name="settings_notifications_off_footer">Вақте сессия анҷом меёбад, савол медиҳад ё ба иҷозат ниёз дорад, огоҳӣ гиред.</string>
     <string name="settings_notifications_blocked_footer">Огоҳиҳо барои OpenRho дар танзимоти Android хомӯш карда шудаанд.</string>
     <string name="settings_notifications_unsupported_footer">Ин сервер огоҳиҳоро дастгирӣ намекунад. OpenRho-ро дар сервери шумо навсозӣ кунед.</string>

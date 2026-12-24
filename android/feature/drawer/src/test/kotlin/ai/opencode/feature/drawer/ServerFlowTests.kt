@@ -11,12 +11,10 @@ import ai.opencode.feature.drawer.list.DrawerListSection
 import ai.opencode.feature.drawer.style.DrawerSectionHeaderKind
 import ai.opencode.feature.session.ServerConnectionNotice
 import ai.opencode.server.OpenCodeServer
-import ai.opencode.feature.session.state.AgentState
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeSession
-import ai.opencode.server.model.PushedSign
 import java.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -145,10 +143,6 @@ class ServerFlowTests {
         assertEquals("Opus 5.5", rows["a"]?.model)
         assertEquals("GPT 5.6 Luna", rows["b"]?.model)
         assertNull(rows["c"]?.model)
-        // What became of its work stands last, and takes the place of the words that say the same.
-        val row = rows.getValue("a").copy(state = AgentState(AgentState.Name.Works), sign = PushedSign.NeedsWork)
-        assertEquals(listOf("Working", "Opus 5.5", "Needs Work"), row.detail)
-        assertEquals(listOf("Opus 5.5", "Needs Work"), row.copy(state = AgentState(AgentState.Name.PullRequestOpen)).detail)
     }
 
     @Test

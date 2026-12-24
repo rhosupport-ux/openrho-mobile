@@ -36,7 +36,7 @@ class DrawerKeyboardTests {
         assertFalse(DrawerKeyboard.restoresFocus(openedOn = "ses_a", closedOn = "ses_b", sheetPresented = false))
         // A sheet over the card (Settings from the drawer) keeps it down.
         assertFalse(DrawerKeyboard.restoresFocus(openedOn = "ses_a", closedOn = "ses_a", sheetPresented = true))
-        // New Chat's draft keeps its own focus behaviour.
+        // New Session's draft keeps its own focus behaviour.
         assertTrue(DrawerKeyboard.restoresFocus(openedOn = "ses_a", closedOn = null, sheetPresented = false))
         // A draft that became a session is another session.
         assertFalse(DrawerKeyboard.restoresFocus(openedOn = null, closedOn = "ses_b", sheetPresented = false))

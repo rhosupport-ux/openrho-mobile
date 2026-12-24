@@ -52,6 +52,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
     <string name="settings_email_support">サポートにメール</string>
+    <string name="settings_notifications_notify_about">通知する内容</string>
+    <string name="settings_notifications_level_all">すべて</string>
+    <string name="settings_notifications_level_attention">対応が必要なときのみ</string>
     <string name="settings_notifications_off_footer">セッションが完了したときや、質問・許可が必要なときに通知を受け取ります。</string>
     <string name="settings_notifications_blocked_footer">Androidの設定でOpenRhoの通知がオフになっています。</string>
     <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。サーバー上のOpenRhoを更新してください。</string>

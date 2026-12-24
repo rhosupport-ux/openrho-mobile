@@ -72,7 +72,7 @@ data class SharedComposerDraft(
     val location: SharedLocation? = null,
     val chips: List<ComposerAutocompleteChip> = emptyList(),
     val quotes: List<ComposerQuote> = emptyList(),
-    /** Where a New Chat draft should start. */
+    /** Where a New Session draft should start. */
     val projectID: String? = null,
     /** Continue in OpenCode: the composer takes the keyboard when it opens. */
     val focusesComposer: Boolean = false,
@@ -81,7 +81,7 @@ data class SharedComposerDraft(
 ) {
     data class Send(
         val messageID: String? = null,
-        /** A New Chat the share sheet may already have created. */
+        /** A New Session the share sheet may already have created. */
         val sessionID: String? = null,
     )
 

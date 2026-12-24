@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Известия</string>
     <string name="settings_email_support">Имейл до поддръжката</string>
+    <string name="settings_notifications_notify_about">Известяване за</string>
+    <string name="settings_notifications_level_all">Всичко</string>
+    <string name="settings_notifications_level_attention">Само когато се нуждае от мен</string>
     <string name="settings_notifications_off_footer">Получавайте известие, когато сесия завърши, зададе въпрос или изисква разрешение.</string>
     <string name="settings_notifications_blocked_footer">Известията за OpenRho са изключени в настройките на Android.</string>
     <string name="settings_notifications_unsupported_footer">Този сървър не поддържа известия. Актуализирайте OpenRho на вашия сървър.</string>

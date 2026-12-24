@@ -45,7 +45,7 @@ data class CaptionTarget(
 
 /**
  * One voice call attached to the open session. It follows the screen: the drawer moves it to
- * another session, and New Chat moves it to the draft, where the first spoken request creates
+ * another session, and New Session moves it to the draft, where the first spoken request creates
  * the session. The voice model converses; the target session does the work; its reply comes back as
  * speech.
  *
@@ -291,7 +291,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
 
         /**
          * Where the call is and what it let go of. Home tells the voice model
-         * when either changes; New Chat from a draft in the same folder
+         * when either changes; New Session from a draft in the same folder
          * leaves the target as it was but still lets work go, while a session
          * changing folders stays the same session.
          */

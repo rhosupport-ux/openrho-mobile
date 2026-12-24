@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Teavitused</string>
     <string name="settings_email_support">Kirjuta toele</string>
+    <string name="settings_notifications_notify_about">Millest teavitada</string>
+    <string name="settings_notifications_level_all">Kõik</string>
+    <string name="settings_notifications_level_attention">Ainult siis, kui mind on vaja</string>
     <string name="settings_notifications_off_footer">Saad teavituse, kui seanss lõpeb, esitab küsimuse või vajab luba.</string>
     <string name="settings_notifications_blocked_footer">OpenRho\'i teavitused on Androidi seadetes välja lülitatud.</string>
     <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda oma serveris OpenRho\'i.</string>

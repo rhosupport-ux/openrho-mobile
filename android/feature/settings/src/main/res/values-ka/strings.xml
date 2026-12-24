@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">შეტყობინებები</string>
     <string name="settings_email_support">მიწერეთ მხარდაჭერას</string>
+    <string name="settings_notifications_notify_about">შემატყობინე</string>
+    <string name="settings_notifications_level_all">ყველაფერი</string>
+    <string name="settings_notifications_level_attention">მხოლოდ როცა ვჭირდები</string>
     <string name="settings_notifications_off_footer">მიიღეთ შეტყობინება, როცა სესია დასრულდება, კითხვას დასვამს ან ნებართვა დასჭირდება.</string>
     <string name="settings_notifications_blocked_footer">OpenRho-ის შეტყობინებები გამორთულია Android-ის პარამეტრებში.</string>
     <string name="settings_notifications_unsupported_footer">ეს სერვერი შეტყობინებებს არ უჭერს მხარს. განაახლეთ OpenRho თქვენს სერვერზე.</string>

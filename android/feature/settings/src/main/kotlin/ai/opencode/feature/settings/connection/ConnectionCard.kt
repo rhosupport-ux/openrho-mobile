@@ -37,7 +37,6 @@ import ai.opencode.feature.settings.SettingsSection
 import ai.opencode.feature.settings.SettingsStore
 import ai.opencode.feature.settings.SettingsText
 import ai.opencode.feature.settings.SettingsValueRow
-import ai.opencode.feature.settings.atworknow.AtWorkNowPresenter
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
 import androidx.annotation.StringRes
@@ -729,13 +728,6 @@ fun ServerPage(store: SettingsStore) {
             dismissButton = { TextButton(onClick = { renaming = false }) { Text(stringResource(CoreR.string.common_cancel)) } },
         )
     }
-
-    AtWorkNowPresenter(
-        parent = store,
-        onOpenSession = { server, sessionID ->
-            store.send(SettingsFeature.Action.Delegate(SettingsDelegate.OpenSessionOnServer(server, sessionID)))
-        },
-    )
 }
 
 /**

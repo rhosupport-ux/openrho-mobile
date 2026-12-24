@@ -334,6 +334,7 @@
 
     <!-- Header and screens -->
     <string name="session_new_session_title">አዲስ ክፍለ ጊዜ</string>
+    <string name="session_new_chat_title">አዲስ ውይይት</string>
     <string name="session_pasted_text_screen_title">የተለጠፈ ጽሑፍ</string>
     <string name="session_pasted_text_viewer_screen_title">የተለጠፈ ጽሑፍ መመልከቻ</string>
     <string name="session_context_summary">ከ%2$s፣ %1$d%%</string>

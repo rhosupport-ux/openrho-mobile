@@ -39,7 +39,7 @@ object NewSessionIntent {
     }
 }
 
-/** The default: a call in the session you were last looking at. Its Session can instead be New Chat or any session. */
+/** The default: a call in the session you were last looking at. Its Session can instead be New Session or any session. */
 object StartVoiceCallIntent {
     val TITLE: String get() = localized(R.string.system_intent_start_voice_call_title)
     val DESCRIPTION: String get() = localized(R.string.system_intent_start_voice_call_description)

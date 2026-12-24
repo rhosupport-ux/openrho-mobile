@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Értesítések</string>
     <string name="settings_email_support">E-mail a támogatásnak</string>
+    <string name="settings_notifications_notify_about">Értesítés ezekről</string>
+    <string name="settings_notifications_level_all">Mindenről</string>
+    <string name="settings_notifications_level_attention">Csak ha rám van szükség</string>
     <string name="settings_notifications_off_footer">Értesítést kap, ha egy munkamenet befejeződik, kérdést tesz fel vagy engedélyt kér.</string>
     <string name="settings_notifications_blocked_footer">Az OpenRho értesítései ki vannak kapcsolva az Android beállításaiban.</string>
     <string name="settings_notifications_unsupported_footer">Ez a kiszolgáló nem támogatja az értesítéseket. Frissítse az OpenRho-t a kiszolgálóján.</string>

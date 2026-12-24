@@ -15,7 +15,7 @@ import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.feature.settings.SettingsFeature
-import ai.opencode.feature.settings.serverdetails.ServerCapabilitiesFeature
+import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.SessionFeature
@@ -439,7 +439,7 @@ internal fun HomeFeature.sessionMoved(state: State, sessionID: String, directory
 
 private fun reloadServerDetails(state: State): Effect<Action> {
     if (state.settings?.serverDetails == null) return Effect.none()
-    val reload = SettingsFeature.Action.ServerDetails(ServerCapabilitiesFeature.Action.CapabilitiesChanged)
+    val reload = SettingsFeature.Action.ServerDetails(ServerDetailsFeature.Action.CapabilitiesChanged)
     return Effect.send(Action.SettingsScreen(PresentationAction.Presented(reload)))
 }
 

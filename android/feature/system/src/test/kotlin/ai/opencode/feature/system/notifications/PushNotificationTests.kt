@@ -180,33 +180,6 @@ class PushNotificationTests {
         assertNull(shown("""{"v":1,"type":"clear","ids":["per_1"],"time":2000}"""))
     }
 
-    private fun agent(data: String): PushMessage = PushMessage.parse(
-        """{"v":1,"type":"agent","id":"claude:8f2c","time":1000,"attention":true,"title":"Shop","body":"Claude asks for your OK","data":$data}""",
-    )!!
-
-    @Test fun anotherAgentsPermissionShowsNoButtons() {
-        val shown = PushShown.from(agent("""{"harness":"claude","reason":"permission","externalID":"8f2c"}"""))!!
-        assertEquals(PushShown.Kind.Permission, shown.kind)
-        assertEquals("Claude asks for your OK", shown.text)
-        assertTrue(shown.actions.isEmpty() && shown.rows.isEmpty() && shown.code.isEmpty())
-        assertEquals(PushShown.Kind.Question, PushShown.from(agent("""{"harness":"codex","reason":"question"}"""))!!.kind)
-        assertEquals(PushShown.Kind.Other, PushShown.from(agent("""{"harness":"codex"}"""))!!.kind)
-    }
-
-    @Test fun onlyClaudeAndCodexHaveAnAppToOpen() {
-        assertEquals("com.anthropic.claude", agent("""{"harness":"claude"}""").agent?.appPackage)
-        assertEquals("com.openai.chatgpt", agent("""{"harness":"codex"}""").agent?.appPackage)
-        for (data in listOf("""{"harness":"kimi"}""", """{"harness":"grok"}""", """{"harness":7}""", "{}")) assertNull(agent(data).agent?.appPackage)
-        assertNull(PushMessage.parse("""{"v":1,"type":"turn","data":{"harness":"claude"}}""")!!.agent)
-    }
-
-    @Test fun aClearTakesAnotherAgentsMessageAway() {
-        val (shown, first) = PushLedger().message("ref:${agent("{}").id}", 1000, 0)
-        val clear = PushMessage.parse("""{"v":1,"type":"clear","ids":["claude:8f2c"],"time":2000}""")!!
-        assertTrue(first)
-        assertTrue(shown.clear("ref:${clear.ids.single()}", clear.time, 1).second)
-    }
-
     @Test fun parsingIgnoresWhatIsNotAPushMessage() {
         assertNull(PushMessage.parse("not json"))
         assertNull(PushMessage.parse("""{"title":"Fix","body":"Finished","sessionID":"ses_a","status":"succeeded"}"""))

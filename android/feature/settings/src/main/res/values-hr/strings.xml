@@ -54,6 +54,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Obavijesti</string>
     <string name="settings_email_support">Pošalji e-poštu podršci</string>
+    <string name="settings_notifications_notify_about">Obavijesti o</string>
+    <string name="settings_notifications_level_all">Sve</string>
+    <string name="settings_notifications_level_attention">Samo kad me treba</string>
     <string name="settings_notifications_off_footer">Primite obavijest kad sesija završi, postavi pitanje ili treba dozvolu.</string>
     <string name="settings_notifications_blocked_footer">Obavijesti za OpenRho isključene su u postavkama Androida.</string>
     <string name="settings_notifications_unsupported_footer">Ovaj poslužitelj ne podržava obavijesti. Ažuriraj OpenRho na svom poslužitelju.</string>

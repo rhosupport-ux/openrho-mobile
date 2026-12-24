@@ -38,9 +38,9 @@ data class SystemAction(
         /** The session you'd see on opening the app: the last viewed, else the newest. */
         data object LastViewed : Destination
         data class Session(val id: String) : Destination
-        /** A New Chat draft, in a project when one is named. */
+        /** A New Session draft, in a project when one is named. */
         data class Draft(val projectID: String?) : Destination
-        /** A New Chat draft with words from a web page typed in, never sent. */
+        /** A New Session draft with words from a web page typed in, never sent. */
         data class Words(val text: String) : Destination
     }
 

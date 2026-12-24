@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Ilmoitukset</string>
     <string name="settings_email_support">Lähetä sähköpostia tukeen</string>
+    <string name="settings_notifications_notify_about">Mistä ilmoitetaan</string>
+    <string name="settings_notifications_level_all">Kaikki</string>
+    <string name="settings_notifications_level_attention">Vain kun minua tarvitaan</string>
     <string name="settings_notifications_off_footer">Saat ilmoituksen, kun istunto valmistuu, esittää kysymyksen tai tarvitsee luvan.</string>
     <string name="settings_notifications_blocked_footer">OpenRhon ilmoitukset on poistettu käytöstä Androidin asetuksissa.</string>
     <string name="settings_notifications_unsupported_footer">Tämä palvelin ei tue ilmoituksia. Päivitä OpenRho palvelimellasi.</string>

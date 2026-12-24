@@ -9,7 +9,6 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
 import ai.opencode.server.SelfViewReceipts
-import ai.opencode.server.ServerLinkStore
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
@@ -67,30 +66,6 @@ internal suspend fun requestWaitForIdle(server: OpenCodeServer, sessionID: Strin
             clock.sleep(delay)
         }
     }
-}
-
-/** Every chat whose agent runs right now (`GET /api/session/active`), at the address a health probe found. */
-internal suspend fun requestActiveSessionIDs(server: OpenCodeServer): Set<String> {
-    val active = request<DataPayload<Map<String, ActiveSessionPayload>>>(
-        "/api/session/active",
-        timeout = ServerLinkStore.probeTimeout,
-        retry = RetryPolicy.once,
-        isConnectionProbe = true,
-        server = server,
-    )
-    return active.data.keys
-}
-
-/** One chat's title, folder and parent at the address a health probe found, as a probe itself. */
-internal suspend fun requestAtWorkSession(server: OpenCodeServer, sessionID: String): OpenCodeSession {
-    val payload = request<DataPayload<SessionPayload>>(
-        "/api/session/$sessionID",
-        timeout = ServerLinkStore.probeTimeout,
-        retry = RetryPolicy.once,
-        isConnectionProbe = true,
-        server = server,
-    )
-    return session(payload.data)
 }
 
 internal suspend fun requestIsSessionActive(server: OpenCodeServer, sessionID: String): Boolean {

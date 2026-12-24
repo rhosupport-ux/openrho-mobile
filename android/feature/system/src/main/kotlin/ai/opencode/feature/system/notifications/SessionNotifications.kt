@@ -54,21 +54,13 @@ import kotlin.time.Duration.Companion.seconds
 
 enum class NotificationPermission { NotDetermined, Disabled, Enabled }
 
-/** A kind of notification a person can leave out; [wire] is the server's name for it. */
+/** What a server notifies this phone about; [wire] is the server's push level. */
 @Serializable
-enum class PushKind(val wire: String) {
-    NeedsYou("needs-you"), Finished("finished"), Failed("failed"), OtherAgents("other-agents")
-}
+enum class PushLevel(val wire: String) { All("all"), Attention("attention") }
 
 /** This phone's choice for one server. */
 @Serializable
-data class PushSetting(val isOn: Boolean = true, val off: Set<PushKind> = emptySet()) {
-    /** The coarser choice of a server that can't leave out single kinds. */
-    val level: String get() = if (PushKind.Finished in off && PushKind.Failed in off) "attention" else "all"
-
-    /** [off] in one fixed order, as the server is told. */
-    val offKinds: List<String> get() = PushKind.entries.filter { it in off }.map { it.wire }
-}
+data class PushSetting(val isOn: Boolean = true, val level: PushLevel = PushLevel.All)
 
 class NotificationPermissionClient(
     val status: suspend () -> NotificationPermission,
@@ -240,7 +232,7 @@ class SessionNotifications internal constructor(
 
     data class Minted(val url: String, val expiresAt: Instant)
 
-    private data class Registered(val callbackURL: String, val setting: PushSetting, val checkAt: Instant)
+    private data class Registered(val callbackURL: String, val level: PushLevel, val checkAt: Instant)
 
     fun permissionStatus(): NotificationPermission {
         val context = dependency(AppContext)
@@ -308,7 +300,7 @@ class SessionNotifications internal constructor(
     }
 
     /**
-     * Registers this phone with [server] with its saved choice, when notifications are on and allowed.
+     * Registers this phone with [server] at its saved level, when notifications are on and allowed.
      * A server already told the same thing is asked again a day later.
      */
     suspend fun register(server: OpenCodeServer) {
@@ -322,7 +314,7 @@ class SessionNotifications internal constructor(
     private suspend fun tell(server: OpenCodeServer, key: String, setting: PushSetting, force: Boolean): Boolean = try {
         withContext(Dispatchers.IO) {
             if (setting.isOn) {
-                register(server, key, setting, force)
+                register(server, key, setting.level, force)
             } else {
                 val ref = savedRef(key)
                 if (ref != null) client.removePushDevice(server, ref)
@@ -338,7 +330,7 @@ class SessionNotifications internal constructor(
         false
     }
 
-    private suspend fun register(server: OpenCodeServer, key: String, setting: PushSetting, force: Boolean): Boolean {
+    private suspend fun register(server: OpenCodeServer, key: String, level: PushLevel, force: Boolean): Boolean {
         // No relay, no registration: no permission check, no push token, no key (OpenRho runs no relay yet).
         if (RELAY_URL.toHttpUrlOrNull() == null) return false
         val environment = pushEnvironment() ?: return false
@@ -354,12 +346,12 @@ class SessionNotifications internal constructor(
             callback = made
         }
         val last = registered[key]
-        if (!force && last != null && last.callbackURL == callback.url && last.setting == setting && last.checkAt.isAfter(Instant.now())) return true
+        if (!force && last != null && last.callbackURL == callback.url && last.level == level && last.checkAt.isAfter(Instant.now())) return true
         val serverKey = client.registerPushDevice(
-            server, ref, callback.url, callback.expiresAt.toEpochMilli(), publicKey, Build.MODEL ?: "Android", setting.level, setting.offKinds,
+            server, ref, callback.url, callback.expiresAt.toEpochMilli(), publicKey, Build.MODEL ?: "Android", level.wire,
         )
         keys.establish(ref, serverKey)
-        registered[key] = Registered(callback.url, setting, Instant.now().plusSeconds(86_400))
+        registered[key] = Registered(callback.url, level, Instant.now().plusSeconds(86_400))
         AppLog.app.info { "Push device registered" }
         dropRetired(server, key)
         syncMuted(server, key, ref)

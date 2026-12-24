@@ -57,7 +57,7 @@ data class OpenCodeAutocompleteSession(
     val sentToken: String get() = "@session:$id"
 
     companion object {
-        /** An empty title reads “New Chat”. */
+        /** An empty title reads “New Session”. */
         fun of(id: String, title: String, project: String, updatedAt: Instant): OpenCodeAutocompleteSession {
             val trimmed = title.trimmedWhitespaceAndNewlines()
             return OpenCodeAutocompleteSession(id, trimmed.ifEmpty { localized(R.string.composer_autocomplete_new_session) }, project, updatedAt)

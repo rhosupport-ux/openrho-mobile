@@ -89,27 +89,27 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ServerDetailsTray(
-    state: ServerCapabilitiesFeature.State,
-    tray: ServerCapabilitiesFeature.Tray,
-    send: (ServerCapabilitiesFeature.Action) -> Unit,
+    state: ServerDetailsFeature.State,
+    tray: ServerDetailsFeature.Tray,
+    send: (ServerDetailsFeature.Action) -> Unit,
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = tray == ServerCapabilitiesFeature.Tray.Skills)
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = tray == ServerDetailsFeature.Tray.Skills)
     val scope = rememberCoroutineScope()
     val close: () -> Unit = {
-        scope.launch { sheetState.hide() }.invokeOnCompletion { send(ServerCapabilitiesFeature.Action.TrayChanged(null)) }
+        scope.launch { sheetState.hide() }.invokeOnCompletion { send(ServerDetailsFeature.Action.TrayChanged(null)) }
     }
     ModalBottomSheet(
-        onDismissRequest = { send(ServerCapabilitiesFeature.Action.TrayChanged(null)) },
+        onDismissRequest = { send(ServerDetailsFeature.Action.TrayChanged(null)) },
         sheetState = sheetState,
         containerColor = OpenCodeTheme.colors.groupedCanvas,
         dragHandle = { OpenCodeSheetHandle() },
         shape = OpenCodeShape.sheetTop,
     ) {
         when (tray) {
-            ServerCapabilitiesFeature.Tray.Mcp -> MCPServersTray(state, send, close)
-            ServerCapabilitiesFeature.Tray.Accounts -> AccountsTray(state.capabilities?.accounts ?: emptyList(), close)
-            ServerCapabilitiesFeature.Tray.Skills -> SkillsTray(state.capabilities?.skills ?: emptyList(), close)
-            is ServerCapabilitiesFeature.Tray.Server -> MCPServerTray(state, tray.name, send, close, onBack = null)
+            ServerDetailsFeature.Tray.Mcp -> MCPServersTray(state, send, close)
+            ServerDetailsFeature.Tray.Accounts -> AccountsTray(state.capabilities?.accounts ?: emptyList(), close)
+            ServerDetailsFeature.Tray.Skills -> SkillsTray(state.capabilities?.skills ?: emptyList(), close)
+            is ServerDetailsFeature.Tray.Server -> MCPServerTray(state, tray.name, send, close, onBack = null)
         }
     }
 }
@@ -150,8 +150,8 @@ private fun TrayCard(modifier: Modifier = Modifier, content: @Composable () -> U
 
 @Composable
 private fun MCPServersTray(
-    state: ServerCapabilitiesFeature.State,
-    send: (ServerCapabilitiesFeature.Action) -> Unit,
+    state: ServerDetailsFeature.State,
+    send: (ServerDetailsFeature.Action) -> Unit,
     close: () -> Unit,
 ) {
     var detail by rememberSaveable { mutableStateOf<String?>(null) }
@@ -201,8 +201,8 @@ private val PageUnderpaint = 2000.dp
 
 @Composable
 private fun MCPServersList(
-    state: ServerCapabilitiesFeature.State,
-    send: (ServerCapabilitiesFeature.Action) -> Unit,
+    state: ServerDetailsFeature.State,
+    send: (ServerDetailsFeature.Action) -> Unit,
     close: () -> Unit,
     open: (String) -> Unit,
 ) {
@@ -223,7 +223,7 @@ private fun MCPServersList(
                     MCPServerRow(
                         mcp = mcp,
                         onOpen = { open(mcp.name) },
-                        action = { ServerCapabilitiesFeature.Action.primaryAction(mcp)?.let(send) },
+                        action = { ServerDetailsFeature.Action.primaryAction(mcp)?.let(send) },
                     )
                     if (index != servers.lastIndex) SettingsDivider(inset = true)
                 }
@@ -272,9 +272,9 @@ internal fun actionKind(status: OpenCodeMCPServer.Status): CapsuleKind = when (s
 /** One MCP server: its status, the full error when it failed, and one action. */
 @Composable
 private fun MCPServerTray(
-    state: ServerCapabilitiesFeature.State,
+    state: ServerDetailsFeature.State,
     name: String,
-    send: (ServerCapabilitiesFeature.Action) -> Unit,
+    send: (ServerDetailsFeature.Action) -> Unit,
     close: () -> Unit,
     onBack: (() -> Unit)?,
 ) {
@@ -347,12 +347,12 @@ private fun MCPServerTray(
                 }
                 OpenCodeMCPServer.Status.Connected -> OpenCodeSecondaryButton(
                     "Disconnect",
-                    onClick = { send(ServerCapabilitiesFeature.Action.DisconnectTapped(mcp.name)) },
+                    onClick = { send(ServerDetailsFeature.Action.DisconnectTapped(mcp.name)) },
                     modifier = Modifier.fillMaxWidth(),
                 )
                 else -> OpenCodePrimaryButton(
                     actionTitle(mcp.status),
-                    onClick = { ServerCapabilitiesFeature.Action.primaryAction(mcp)?.let(send) },
+                    onClick = { ServerDetailsFeature.Action.primaryAction(mcp)?.let(send) },
                     modifier = Modifier.fillMaxWidth(),
                 )
             }

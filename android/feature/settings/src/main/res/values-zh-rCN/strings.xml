@@ -52,6 +52,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">通知</string>
     <string name="settings_email_support">发邮件给支持团队</string>
+    <string name="settings_notifications_notify_about">通知内容</string>
+    <string name="settings_notifications_level_all">全部</string>
+    <string name="settings_notifications_level_attention">仅在需要我时</string>
     <string name="settings_notifications_off_footer">会话完成、提出问题或需要权限时接收通知。</string>
     <string name="settings_notifications_blocked_footer">已在 Android 设置中关闭 OpenRho 的通知。</string>
     <string name="settings_notifications_unsupported_footer">此服务器不支持通知。请在你的服务器上更新 OpenRho。</string>

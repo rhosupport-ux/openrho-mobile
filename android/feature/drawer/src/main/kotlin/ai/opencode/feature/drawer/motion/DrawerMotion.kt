@@ -229,7 +229,7 @@ fun rememberDisplayCornerRadius(): Dp {
  *   halfway mark; the card then
  *   rides [DrawerSpring] from the finger's velocity. Reduce Motion places it without moving.
  * - [Callbacks.onCommitted] fires when a release or tap commits to the other side (play
- *   `Haptic.snap`); programmatic closes (a row, New Chat) stay quiet, as on iOS.
+ *   `Haptic.snap`); programmatic closes (a row, New Session) stay quiet, as on iOS.
  * - [Callbacks.onArrived] fires the frame the card first lands on the far edge (send the
  *   reducer `sessionDrawerArrived(isOpen:)`); a reversal before then never arrives.
  *
@@ -448,7 +448,7 @@ class DrawerMotionState(
 
     /**
      * The drawer button opens it (plays [Callbacks.onCommitted]); a programmatic close is a row,
-     * New Chat, Catch Up or What’s New taking the card back, and stays quiet.
+     * New Session, Catch Up or What’s New taking the card back, and stays quiet.
      */
     fun setPresented(presented: Boolean, animated: Boolean = true) {
         if (presented == isPresented) return

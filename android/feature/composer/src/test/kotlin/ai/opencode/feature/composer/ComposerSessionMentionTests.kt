@@ -45,7 +45,7 @@ class ComposerSessionMentionTests {
 
         assertTrue(OpenCodeAutocompleteSession.isMentionable(mentionID("DrawerPolish")))
         assertFalse(OpenCodeAutocompleteSession.isMentionable("ses_short"))
-        assertEquals("New Chat", OpenCodeAutocompleteSession.of(id = "ses_x", title = "  ", project = "", updatedAt = Instant.MIN).title)
+        assertEquals("New Session", OpenCodeAutocompleteSession.of(id = "ses_x", title = "  ", project = "", updatedAt = Instant.MIN).title)
         assertEquals("@session:${mentionID("DrawerPolish")}", drawerPolish.sentToken)
 
         // Only the mention already open keeps single spaces in its query.

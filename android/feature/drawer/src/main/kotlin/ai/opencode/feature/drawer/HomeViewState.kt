@@ -140,7 +140,7 @@ class HomeViewState internal constructor(
         store.send(HomeFeature.Action.Delegate(HomeFeature.DelegateAction.SessionOnServerTapped(server, sessionID)))
     }
 
-    /** New Chat in the drawer. */
+    /** New Session in the drawer. */
     fun startNewSessionFromDrawer() {
         keyboardHold?.cardWillChange()
         closeSessionDrawer()
@@ -174,7 +174,7 @@ class HomeViewState internal constructor(
         val top = state.topDetail ?: return "Sessions"
         if (top.browser.pageID != null) return "In-App Browser"
         if (state.subagentStack.isNotEmpty()) return "Session · subagent"
-        return if (top.session == null) "New Chat" else "Session"
+        return if (top.session == null) "New Session" else "Session"
     }
 }
 

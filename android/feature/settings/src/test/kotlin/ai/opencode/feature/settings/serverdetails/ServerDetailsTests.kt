@@ -5,9 +5,9 @@ import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.settings.Locked
-import ai.opencode.feature.settings.serverdetails.ServerCapabilitiesFeature.Action
-import ai.opencode.feature.settings.serverdetails.ServerCapabilitiesFeature.SignIn
-import ai.opencode.feature.settings.serverdetails.ServerCapabilitiesFeature.State
+import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature.Action
+import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature.SignIn
+import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature.State
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -50,7 +50,7 @@ class ServerDetailsTests {
     )
 
     @Test fun loadsOnceOnAppear() = runTest {
-        val store = TestStore(State(server), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server), ServerDetailsFeature(), this) {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(serverCapabilities = { capabilities })
         }
         store.send(Action.Task) { it.copy(isLoading = true) }
@@ -60,7 +60,7 @@ class ServerDetailsTests {
     }
 
     @Test fun loadFailureKeepsTheError() = runTest {
-        val store = TestStore(State(server), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server), ServerDetailsFeature(), this) {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(serverCapabilities = { throw OpenCodeClientError("Offline") })
         }
         store.send(Action.Task) { it.copy(isLoading = true) }
@@ -73,7 +73,7 @@ class ServerDetailsTests {
         val reloaded = capabilities.copy(
             mcpServers = capabilities.mcpServers.mapIndexed { index, mcp -> if (index == 1) mcp.copy(status = Status.Connected) else mcp },
         )
-        val store = TestStore(State(server, capabilities = capabilities), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server, capabilities = capabilities), ServerDetailsFeature(), this) {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                 setMCPConnected = { _, name, isConnected -> calls.update { it + "$name:$isConnected" } },
                 serverCapabilities = { reloaded },
@@ -88,7 +88,7 @@ class ServerDetailsTests {
 
     @Test fun serverChangeRereadsTheList() = runTest {
         val reloaded = capabilities.copy(mcpServers = capabilities.mcpServers.map { it.copy(status = Status.Connected) })
-        val store = TestStore(State(server, capabilities = capabilities), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server, capabilities = capabilities), ServerDetailsFeature(), this) {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(serverCapabilities = { reloaded })
         }
         store.send(Action.CapabilitiesChanged) { it.copy(isLoading = true) }
@@ -97,7 +97,7 @@ class ServerDetailsTests {
     }
 
     @Test fun failedMCPChangeSaysWhich() = runTest {
-        val store = TestStore(State(server, capabilities = capabilities), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server, capabilities = capabilities), ServerDetailsFeature(), this) {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                 setMCPConnected = { _, _, _ -> throw OpenCodeClientError("404") },
                 serverCapabilities = { capabilities },
@@ -138,7 +138,7 @@ class ServerDetailsTests {
         val connected = Locked(listOf<String>())
         val attempt = OpenCodeOAuthAttempt(attemptID = "att_1", url = URI("https://linear.app/oauth"), instructions = "", mode = OpenCodeOAuthAttempt.Mode.Auto)
         val after = needsAuth.copy(mcpServers = needsAuth.mcpServers.map { it.copy(status = Status.Connected) })
-        val store = TestStore(State(server, capabilities = needsAuth), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server, capabilities = needsAuth), ServerDetailsFeature(), this) {
             this[Clock] = clock
             this[OpenURLClient] = OpenURLClient { url -> opened.update { it + url } }
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
@@ -169,7 +169,7 @@ class ServerDetailsTests {
     @Test fun codeSignInCanBeCancelled() = runTest {
         val cancelled = Locked(listOf<String>())
         val attempt = OpenCodeOAuthAttempt(attemptID = "att_2", url = URI("https://example.com/device"), instructions = "Paste the code", mode = OpenCodeOAuthAttempt.Mode.Code)
-        val store = TestStore(State(server, capabilities = needsAuth), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server, capabilities = needsAuth), ServerDetailsFeature(), this) {
             this[OpenURLClient] = OpenURLClient { }
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                 startIntegrationOAuth = { _, _ -> attempt },
@@ -188,7 +188,7 @@ class ServerDetailsTests {
     }
 
     @Test fun failedSignInSaysWhich() = runTest {
-        val store = TestStore(State(server, capabilities = needsAuth), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server, capabilities = needsAuth), ServerDetailsFeature(), this) {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(startIntegrationOAuth = { _, _ -> throw OpenCodeClientError("nope") })
         }
         store.send(Action.SignInTapped("linear")) { it.copy(changingMCP = setOf("linear"), signingIn = "linear") }
@@ -214,7 +214,7 @@ class ServerDetailsTests {
         val polls = Locked(0)
         val cancelled = Locked(listOf<String>())
         val attempt = OpenCodeOAuthAttempt(attemptID = "att_3", url = URI("https://linear.app/oauth"), instructions = "", mode = OpenCodeOAuthAttempt.Mode.Auto)
-        val store = TestStore(State(server, capabilities = needsAuth), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server, capabilities = needsAuth), ServerDetailsFeature(), this) {
             this[Clock] = clock
             this[OpenURLClient] = OpenURLClient { }
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
@@ -240,7 +240,7 @@ class ServerDetailsTests {
     }
 
     @Test fun leavingWhileLoadingCancelsTheRead() = runTest {
-        val store = TestStore(State(server), ServerCapabilitiesFeature(), this) {
+        val store = TestStore(State(server), ServerDetailsFeature(), this) {
             this[OpenCodeClient] = OpenCodeClient.testValue.copy(
                 serverCapabilities = {
                     delay(60.seconds)

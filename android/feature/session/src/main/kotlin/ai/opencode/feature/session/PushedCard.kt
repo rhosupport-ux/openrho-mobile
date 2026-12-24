@@ -121,7 +121,7 @@ private fun PushedRow(item: PushedBranch, send: (Action) -> Unit) {
 }
 
 @get:StringRes
-val PushedSign.words: Int
+internal val PushedSign.words: Int
     get() = when (this) {
         PushedSign.Live -> R.string.session_pushed_live
         PushedSign.Merged -> R.string.session_state_merged

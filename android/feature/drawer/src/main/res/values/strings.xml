@@ -27,7 +27,7 @@
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Delete “%1$s”?</string>
     <string name="drawer_delete_session_message">This removes the session from the server for all clients.</string>
-    <string name="drawer_new_session">New Chat</string>
+    <string name="drawer_new_session">New Session</string>
     <string name="drawer_start_voice_call_description">Start Voice Call</string>
 
     <!-- Archived page -->
@@ -59,7 +59,7 @@
     <string name="drawer_section_older">Older</string>
     <string name="drawer_show_all">Show All</string>
     <string name="drawer_all_projects">All Projects</string>
-    <string name="drawer_new_session_in_project">New Chat in %1$s</string>
+    <string name="drawer_new_session_in_project">New Session in %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d session</item>
         <item quantity="other">%1$d sessions</item>
@@ -69,7 +69,7 @@
     <string name="drawer_whats_new">What’s New</string>
     <string name="drawer_whats_new_hide">Hide</string>
     <string name="drawer_empty_title">No Sessions</string>
-    <string name="drawer_empty_message">Start one with New Chat.</string>
+    <string name="drawer_empty_message">Start one with New Session.</string>
     <string name="drawer_search_no_results_title">No Results for “%1$s”</string>
     <string name="drawer_search_no_results_message">Check the spelling or try a new search.</string>
     <string name="drawer_load_more_description">Loading more sessions</string>

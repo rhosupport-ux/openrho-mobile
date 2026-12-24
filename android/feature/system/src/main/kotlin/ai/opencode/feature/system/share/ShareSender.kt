@@ -92,7 +92,7 @@ sealed class ShareSendFailure : Exception() {
 
 /**
  * The share sheet's whole conversation with the server, in the app's wire format: `POST
- * /api/session` for New Chat (client-made ID), uploads through `/api/experimental/fs/write`,
+ * /api/session` for New Session (client-made ID), uploads through `/api/experimental/fs/write`,
  * then `POST /api/session/{id}/prompt` with a client-made message ID.
  *
  * Every request it makes is safe to repeat (a GET, writes to one path, creates and prompts the

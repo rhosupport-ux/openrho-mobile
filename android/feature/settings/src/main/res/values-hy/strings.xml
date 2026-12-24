@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Ծանուցումներ</string>
     <string name="settings_email_support">Գրել աջակցությանը</string>
+    <string name="settings_notifications_notify_about">Ինչի մասին ծանուցել</string>
+    <string name="settings_notifications_level_all">Ամեն ինչ</string>
+    <string name="settings_notifications_level_attention">Միայն երբ իմ կարիքն ունի</string>
     <string name="settings_notifications_off_footer">Ստացեք ծանուցում, երբ նիստն ավարտվում է, հարց է տալիս կամ թույլտվություն է պահանջում։</string>
     <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում OpenRho-ի ծանուցումներն անջատված են։</string>
     <string name="settings_notifications_unsupported_footer">Այս սերվերը չի աջակցում ծանուցումներ։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>

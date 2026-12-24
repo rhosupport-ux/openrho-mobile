@@ -152,7 +152,7 @@ internal class DrawerListModelHolder {
  * @param inputs the list's view-local values (selection, environment).
  * @param isDrawerVisible The drawer shows: the shortcut rows animate only then.
  * @param catchUpFocusRequests bumped when leaving Catch Up hands TalkBack back to its row.
- * @param contentPadding room under the title and above New Chat and Settings.
+ * @param contentPadding room under the title and above New Session and Settings.
  * @param panRegions the drawer pan's regions: a rightward drag on the list reveals the rows' times.
  */
 @Composable

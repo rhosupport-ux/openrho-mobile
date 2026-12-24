@@ -52,6 +52,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">การแจ้งเตือน</string>
     <string name="settings_email_support">ส่งอีเมลถึงฝ่ายสนับสนุน</string>
+    <string name="settings_notifications_notify_about">แจ้งเตือนเกี่ยวกับ</string>
+    <string name="settings_notifications_level_all">ทุกอย่าง</string>
+    <string name="settings_notifications_level_attention">เฉพาะเมื่อรอคุณดำเนินการ</string>
     <string name="settings_notifications_off_footer">รับการแจ้งเตือนเมื่อเซสชันทำงานเสร็จ มีคำถาม หรือต้องการการอนุญาต</string>
     <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ OpenRho ปิดอยู่ในการตั้งค่า Android</string>
     <string name="settings_notifications_unsupported_footer">เซิร์ฟเวอร์นี้ไม่รองรับการแจ้งเตือน อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ</string>

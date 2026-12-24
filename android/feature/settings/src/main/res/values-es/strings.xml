@@ -54,6 +54,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notificaciones</string>
     <string name="settings_email_support">Escribir a soporte</string>
+    <string name="settings_notifications_notify_about">Notificar sobre</string>
+    <string name="settings_notifications_level_all">Todo</string>
+    <string name="settings_notifications_level_attention">Solo cuando me necesite</string>
     <string name="settings_notifications_off_footer">Recibe una notificación cuando una sesión termine, haga una pregunta o necesite permiso.</string>
     <string name="settings_notifications_blocked_footer">Las notificaciones de OpenRho están desactivadas en los ajustes de Android.</string>
     <string name="settings_notifications_unsupported_footer">Este servidor no admite notificaciones. Actualiza OpenRho en tu servidor.</string>

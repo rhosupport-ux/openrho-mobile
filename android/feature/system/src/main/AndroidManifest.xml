@@ -10,12 +10,9 @@
     <!-- Ask OpenCode hides other apps' overlays while its Send shows (setHideOverlayWindows). -->
     <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
 
-    <!-- The assistant AppActionActivity.isVerifiedAssistant checks the signature of, and the two
-         apps a notification about the person's own agent opens (PushMessage.Agent). -->
+    <!-- The assistant AppActionActivity.isVerifiedAssistant checks the signature of. -->
     <queries>
         <package android:name="com.google.android.googlequicksearchbox" />
-        <package android:name="com.anthropic.claude" />
-        <package android:name="com.openai.chatgpt" />
     </queries>
 
     <application>

@@ -52,6 +52,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">ການແຈ້ງເຕືອນ</string>
     <string name="settings_email_support">ສົ່ງອີເມວຫາຝ່າຍຊ່ວຍເຫຼືອ</string>
+    <string name="settings_notifications_notify_about">ແຈ້ງເຕືອນກ່ຽວກັບ</string>
+    <string name="settings_notifications_level_all">ທຸກຢ່າງ</string>
+    <string name="settings_notifications_level_attention">ສະເພາະເມື່ອຕ້ອງການຂ້ອຍ</string>
     <string name="settings_notifications_off_footer">ຮັບການແຈ້ງເຕືອນເມື່ອເຊດຊັນສຳເລັດ, ຖາມຄຳຖາມ ຫຼື ຕ້ອງການການອະນຸຍາດ.</string>
     <string name="settings_notifications_blocked_footer">ການແຈ້ງເຕືອນສຳລັບ OpenRho ຖືກປິດໄວ້ໃນການຕັ້ງຄ່າ Android.</string>
     <string name="settings_notifications_unsupported_footer">ເຊີບເວີນີ້ບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ອັບເດດ OpenRho ໃນເຊີບເວີຂອງເຈົ້າ.</string>

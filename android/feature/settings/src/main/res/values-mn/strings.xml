@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Мэдэгдэл</string>
     <string name="settings_email_support">Тусламж руу имэйл илгээх</string>
+    <string name="settings_notifications_notify_about">Мэдэгдэх зүйлс</string>
+    <string name="settings_notifications_level_all">Бүх зүйл</string>
+    <string name="settings_notifications_level_attention">Зөвхөн миний оролцоо хэрэгтэй үед</string>
     <string name="settings_notifications_off_footer">Сесс дуусах, асуулт асуух эсвэл зөвшөөрөл хэрэгтэй үед мэдэгдэл авна.</string>
     <string name="settings_notifications_blocked_footer">Android-ын тохиргоонд OpenRho-ийн мэдэгдэл унтраалттай байна.</string>
     <string name="settings_notifications_unsupported_footer">Энэ сервер мэдэгдлийг дэмждэггүй. Таны сервер дээр OpenRho-ийг шинэчлээрэй.</string>

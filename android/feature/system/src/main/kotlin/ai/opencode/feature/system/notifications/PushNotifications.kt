@@ -185,7 +185,7 @@ internal object PushNotifications {
         if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
         SystemNotificationChannels.ensure(context)
         val target = Target(ref, key, message.sessionID, shown.title)
-        val open = openIntent(context, target, message.agent)
+        val open = openIntent(context, target)
         val channel = channel(shown.kind)
         val folder = message.directory?.trimEnd('/')?.substringAfterLast('/')?.takeIf { it.isNotEmpty() }
         val group = "$ref:${message.directory.orEmpty()}"
@@ -382,17 +382,12 @@ internal object PushNotifications {
         return PendingIntent.getBroadcast(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or mutability)
     }
 
-    /** The other agent's own app, or null when it isn't on this phone. */
-    internal fun agentIntent(context: Context, agent: PushMessage.Agent?): Intent? =
-        agent?.appPackage?.let(context.packageManager::getLaunchIntentForPackage)
-
-    private fun openIntent(context: Context, target: Target, agent: PushMessage.Agent? = null): PendingIntent? {
+    private fun openIntent(context: Context, target: Target): PendingIntent? {
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         if (target.sessionID != null) {
             val intent = SystemActionActivity.pushIntent(context, target.ref, target.sessionID)
             return PendingIntent.getActivity(context, target.sessionID.hashCode(), intent, flags)
         }
-        agentIntent(context, agent)?.let { return PendingIntent.getActivity(context, agent?.appPackage.hashCode(), it, flags) }
         val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return null
         return PendingIntent.getActivity(context, 0, launch, flags)
     }

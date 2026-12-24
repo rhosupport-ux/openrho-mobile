@@ -46,7 +46,7 @@ object ShareComposition {
 
     /**
      * A suggestion's session when it names one this server offers, else the session last
-     * viewed, else a New Chat in the latest project.
+     * viewed, else a New Session in the latest project.
      */
     fun initialDestination(targets: ShareTargets, conversation: String?): Destination? {
         if (conversation != null) {
@@ -66,7 +66,7 @@ object ShareComposition {
         (listOf(message.trim()) + shared).filter { it.isNotEmpty() }.joinToString("\n\n")
 
     /**
-     * What a send asks for, or null when the sheet can't send there itself (a New Chat in a
+     * What a send asks for, or null when the sheet can't send there itself (a New Session in a
      * project whose folder the app hasn't published).
      */
     fun request(

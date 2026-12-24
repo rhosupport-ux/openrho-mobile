@@ -53,6 +53,9 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Tilkynningar</string>
     <string name="settings_email_support">Senda þjónustu tölvupóst</string>
+    <string name="settings_notifications_notify_about">Tilkynna um</string>
+    <string name="settings_notifications_level_all">Allt</string>
+    <string name="settings_notifications_level_attention">Aðeins þegar mín er þörf</string>
     <string name="settings_notifications_off_footer">Fáðu tilkynningu þegar setu lýkur, hún spyr spurningar eða þarf heimild.</string>
     <string name="settings_notifications_blocked_footer">Slökkt er á tilkynningum fyrir OpenRho í stillingum Android.</string>
     <string name="settings_notifications_unsupported_footer">Þessi netþjónn styður ekki tilkynningar. Uppfærðu OpenRho á netþjóninum þínum.</string>

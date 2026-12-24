@@ -255,7 +255,7 @@ class TitleHoldTests {
      * its identity as it becomes its session.
      */
     @Test fun aTitleWithoutABreathShowsAtOnce() {
-        var hold = TitleHold(identity = "draft-3", title = "New Chat", isBreathing = false)
+        var hold = TitleHold(identity = "draft-3", title = "New Session", isBreathing = false)
         hold = hold.update(identity = "draft-3", title = "Fix the upload test", isBreathing = false, now = 10.0)
         assertEquals("Fix the upload test", hold.shown)
         assertNull(hold.wakeAt)

@@ -156,8 +156,7 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
                 ),
             )
             is SettingsDelegate.NotificationsToggled -> Reduced(state, Effect.send(Action.Notifications(HomeNotificationsFeature.Action.Toggled(delegate.isOn))))
-            is SettingsDelegate.NotificationKindToggled ->
-                Reduced(state, Effect.send(Action.Notifications(HomeNotificationsFeature.Action.KindToggled(delegate.kind, delegate.isOn))))
+            is SettingsDelegate.NotifyAboutPicked -> Reduced(state, Effect.send(Action.Notifications(HomeNotificationsFeature.Action.LevelPicked(delegate.level))))
             SettingsDelegate.AndroidNotificationSettingsTapped ->
                 Reduced(state, Effect.send(Action.Notifications(HomeNotificationsFeature.Action.AndroidSettingsTapped)))
             SettingsDelegate.ConnectionsChanged -> Reduced(state, forwardToScreens(state, SessionFeature.Action.ModelsChanged))
@@ -166,9 +165,6 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
                 if (state.sessionDetail == null) Effect.none() else Effect.send(Action.detail(SessionFeature.Action.ModelPicked(delegate.model))),
             )
             is SettingsDelegate.TryWhatsNew -> tryWhatsNew(delegate.destination, delegate.entryID, state)
-            is SettingsDelegate.OpenSessionOnServer ->
-                Reduced(state.copy(settings = null), Effect.send(Action.Delegate(DelegateAction.SessionOnServerTapped(delegate.server, delegate.sessionID))))
-            SettingsDelegate.OpenAtWorkNow -> Reduced(state)
         }
         else -> Reduced(state)
     }
@@ -197,7 +193,7 @@ internal fun HomeFeature.tryWhatsNew(destination: WhatsNewEntry.Destination, ent
         WhatsNewEntry.Destination.NewSession -> reduceDrawer(s, Action.NewSessionTapped)
         is WhatsNewEntry.Destination.Prompt -> {
             // There's one new-session draft. Words already in it stay, and the prompt goes below
-            // them; New Chat over a draft would clear it.
+            // them; New Session over a draft would clear it.
             val detail = s.sessionDetail
             if (s.catchUp == null && s.subagentStack.isEmpty() && detail != null && detail.isDraft && detail.readsOnView &&
                 !detail.sessionComposer.isEmpty

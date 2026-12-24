@@ -110,10 +110,10 @@ data class AgentState(
 
 /** The symbol and its one or two words, then [after] (a chat's model). */
 @Composable
-fun AgentStateLabel(state: AgentState, modifier: Modifier = Modifier, color: Color? = null, still: Boolean = false, presses: Int = 0, words: String = state.words()) {
+fun AgentStateLabel(state: AgentState, modifier: Modifier = Modifier, color: Color? = null, still: Boolean = false, presses: Int = 0, after: String? = null) {
     val ink = color ?: if (state.name == AgentState.Name.NeedsYou) OpenCodeTheme.colors.text else OpenCodeTheme.colors.secondaryText
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         state.symbol?.let { StateSymbol(it, size = (16 * LocalDensity.current.fontScale).dp, color = ink, still = still, presses = presses) }
-        Text(words, style = OpenCodeTextStyles.footnote, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(listOfNotNull(state.words(), after).joinToString(" · "), style = OpenCodeTextStyles.footnote, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
