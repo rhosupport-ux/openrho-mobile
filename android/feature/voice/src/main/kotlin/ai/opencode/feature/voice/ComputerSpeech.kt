@@ -288,9 +288,9 @@ data class VoiceMakerPicks(val hears: VoiceMakerPick? = null, val speaks: VoiceM
 /** The picks as the phone reads them: the computer in front, and its part. */
 object VoiceMakerChoices {
     /** The pick for [part] on [server], if the person made one. */
-    fun pick(part: VoiceMakerPart, on server: OpenCodeServer?): VoiceMakerPick? {
-        if (server == null) return null
-        return shared(VoiceSharedKeys.voiceMakersByServer).value[server.persistenceID]?.get(part)
+    fun pick(part: VoiceMakerPart, on: OpenCodeServer?): VoiceMakerPick? {
+        if (on == null) return null
+        return shared(VoiceSharedKeys.voiceMakersByServer).value[on.persistenceID]?.get(part)
     }
 
     /** The pick for [part] on the computer in front. */
