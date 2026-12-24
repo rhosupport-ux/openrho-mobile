@@ -218,6 +218,10 @@ without a release.
 - **Reading** (Read Answers Aloud, Listen) goes through `MakerReading`: one sentence a call, the next
   one asked for ahead, every clip kept, so a jump back never costs twice. Pause, 15 seconds and speed
   work inside the clip (`AVAudioPlayer`), never at the maker.
+- **A talk, dictation or an audio file pauses a reading** (`soundTaken` in `ListenSpeech.swift` and
+  `MakerReading`): it keeps its word and gives the audio session back, so the call's own ending still
+  releases it. It never goes on by itself; a tap reads on from that word. A phone call or Siri is
+  iOS's interruption, which goes on when iOS says so.
 - **Dictation** shows this device's own words while one talks; when the press ends, the picked maker
   gets the whole recording (`audio/wav`) and its words take their place (`LiveDictation.settle`). A
   press that goes out as sound asks no maker.

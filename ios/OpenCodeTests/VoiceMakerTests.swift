@@ -155,6 +155,35 @@ struct VoiceMakerTests {
     listening.cancel()
   }
 
+  /// Dictation or a talk pauses a maker's reading too; a tap goes on in the same clip.
+  @Test func aCallPausesAMakersReadingAndATapGoesOn() async throws {
+    let sounds = FakeSounds(), asked = LockIsolated<[String]>([]), owner = AudioSessionOwner()
+    let reading = withDependencies {
+      $0.audioSessionOwner = owner
+      $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in }, deactivate: {})
+    } operation: {
+      reading(["One is a longer sentence.", "Two."], sounds: sounds, asked: asked)
+    }
+    let isPaused = LockIsolated(false)
+    let listening = Task {
+      for try await event in reading.events where event == .paused { isPaused.setValue(true) }
+    }
+    await until("It sounds") { sounds.isPlaying }
+    sounds.share = 0.5
+    let ended = LockIsolated(false)
+    let call = owner.holder(deactivate: { ended.setValue(true) })
+    try call.activate {}
+    await until("It waits") { !sounds.isPlaying && isPaused.value }
+    call.release()
+    #expect(ended.value, "The paused reading doesn’t keep the call’s audio session")
+    #expect(sounds.heard.count == 1)
+    reading.resume()
+    await until("It sounds again") { sounds.isPlaying }
+    #expect(sounds.share == 0.5)
+    #expect(asked.value.filter { $0.hasPrefix("One") }.count == 1)
+    listening.cancel()
+  }
+
   /// A maker that stops answering is named, this device reads what is left,
   /// and the controls reach that voice.
   @Test func aMakerThatFailsSaysSoAndThePhoneReadsOn() async throws {
