@@ -39,6 +39,7 @@ struct ForYouCardView: View {
           onPreviewImage: onPreviewImage,
           onOpenFile: onOpenFile
         )
+        .environment(\.markdownImageMaxHeight, card.choices.isEmpty ? 360 : 220)
         .frame(maxWidth: .infinity, alignment: .leading)
       }
       .padding(.horizontal, TranscriptMetrics.contentGutter)
@@ -74,7 +75,8 @@ struct ForYouCardView: View {
     .disabled(answered)
     .frame(maxWidth: TranscriptMetrics.readableColumnWidth)
     .padding(.horizontal, 12)
-    .padding(.vertical, 8)
+    .padding(.top, 12)
+    .padding(.bottom, 16)
     .frame(maxWidth: .infinity)
     .background(Color(.systemBackground))
   }

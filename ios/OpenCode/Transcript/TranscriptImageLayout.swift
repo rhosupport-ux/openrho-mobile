@@ -274,6 +274,7 @@ struct MarkdownImage: View {
   /// A `data:` source can be megabytes, so the key is built once per view value.
   private let cacheKey: String
   @Dependency(\.openCodeClient) private var openCodeClient
+  @Environment(\.markdownImageMaxHeight) private var maxHeight
   @State private var image: UIImage?
   /// Bumped by Try Again, to load once more.
   @State private var attempt = 0
@@ -310,8 +311,8 @@ struct MarkdownImage: View {
         Button {
           onPreview(.init(id: cacheKey, image: shown, label: alt.isEmpty ? "Image" : alt))
         } label: {
-          MediaThumbnail(image: shown, ids: [cacheKey], fits: true, maxHeight: 360, cornerRadius: TranscriptMetrics.cardCornerRadius)
-            .frame(maxWidth: .infinity, maxHeight: 360)
+          MediaThumbnail(image: shown, ids: [cacheKey], fits: true, maxHeight: maxHeight, cornerRadius: TranscriptMetrics.cardCornerRadius)
+            .frame(maxWidth: .infinity, maxHeight: maxHeight)
             .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: TranscriptMetrics.cardCornerRadius))
             .clipShape(.rect(cornerRadius: TranscriptMetrics.cardCornerRadius))
         }
@@ -444,4 +445,9 @@ struct MarkdownImage: View {
     .accessibilityHint("Tries again")
     .accessibilityIdentifier("markdown-image-failed")
   }
+}
+
+extension EnvironmentValues {
+  /// How tall a picture in an answer may stand. Smaller on a For You card, whose own answers want the room.
+  @Entry var markdownImageMaxHeight: CGFloat = 360
 }
