@@ -55,7 +55,7 @@ final class PhoneModelsUITests: FixtureUITestCase {
     XCTAssertTrue(phone.waitForExistence(timeout: 10), "the iPhone stands in the list of computers")
     phone.tap()
     if app.navigationBars["Settings"].waitForExistence(timeout: 2) { tap(settingsBackButton) }
-    let new = button("New Session")
+    let new = button("New Chat")
     if new.waitForExistence(timeout: 10), new.isHittable { new.tap() }
 
     let field = app.textViews.firstMatch
