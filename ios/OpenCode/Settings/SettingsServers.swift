@@ -32,7 +32,8 @@ struct SettingsServersSection: View {
   var body: some View {
     Section {
       NavigationLink {
-        AtWorkNowView(current: current, saved: savedServers) { server, sessionID in
+        // The phone's own chats need no page about how their computer is doing.
+        AtWorkNowView(current: current.isThisPhone ? nil : current, saved: savedServers.filter { !$0.isThisPhone }) { server, sessionID in
           send(.sessionOnServerTapped(server, sessionID))
         }
       } label: {
