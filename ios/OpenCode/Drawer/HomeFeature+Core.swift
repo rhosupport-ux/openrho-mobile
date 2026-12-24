@@ -230,7 +230,7 @@ extension HomeFeature {
       }
       return .none
 
-    case .binding, .sessionDetail(.dismiss), .serverSwitchTapped, .sessionOnServerTapped,
+    case .binding, .sessionDetail(.dismiss), .serverSwitchTapped, .sessionOnServerTapped, .newSessionOnServerTapped,
          .editServerRequested, .serverRemovalConfirmed, .pairServerRequested, .addServerRequested, .accountRequested,
          .openIOSSettingsRequested,
          .whatsNew, .feedback, .inboxSidebar:

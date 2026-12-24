@@ -303,7 +303,7 @@ extension HomeFeature {
             detail.sessionComposer
           )
         }
-        return .send(.serverSwitchTapped(server))
+        return .send(.newSessionOnServerTapped(server))
       case .reportProblem:
 #if APP_STORE
         return .none

@@ -138,6 +138,32 @@ struct ServerFlowTests {
     #expect(store.state.home?.sessionDetail?.draft == "Half typed", "The draft is still there on the computer it came from")
   }
 
+  /// A new chat's other computer: the new chat waits for the switch, and is
+  /// forgotten when the switch goes back.
+  @Test
+  func aNewChatOnAnotherComputerIsForgottenWhenTheSwitchGoesBack() async {
+    let clock = TestClock()
+    let store = store(connectedState(), clock: clock) {
+      $0.health = { _ in
+        try? await Task.sleep(for: .seconds(3600))
+      }
+    }
+    await store.send(.home(.newSessionOnServerTapped(studio))) {
+      $0.pendingSystemAction = SystemAction(serverKey: SessionDirectory.serverKey(for: self.studio.persistenceID), destination: .draft(projectID: nil))
+      $0.returnServer = self.laptop
+      $0.home?.switchingTo = self.studio
+      $0.load(self.studio)
+      $0.connection = .connecting
+      $0.connectionGeneration = 1
+      $0.connectionAttempt = .init(id: 1, server: self.studio, switchesBack: true)
+    }
+    await clock.advance(by: .seconds(ServerFlowTunables.timeout.value))
+    await store.receive(\.serverSwitchTimedOut) {
+      self.switchedBack(&$0, reason: .timedOut(ServerFlowTunables.timeout.value))
+      $0.pendingSystemAction = nil
+    }
+  }
+
   /// Session List Options: a new chat's computer row switches with the existing
   /// switch, and the draft is saved on the computer it leaves.
   @Test
@@ -157,6 +183,7 @@ struct ServerFlowTests {
       }
       store.exhaustivity = .off(showSkippedAssertions: false)
       await store.send(.sessionDetail(.presented(.delegate(.switchServer(studio)))))
+      await store.receive(\.newSessionOnServerTapped, studio)
       await store.skipInFlightEffects(strict: false)
       #expect(persistence.loadDraft(serverID: laptop.persistenceID, sessionID: nil)?.draft.text == "Half typed")
       #expect(persistence.loadDraft(serverID: studio.persistenceID, sessionID: nil) == nil, "Nothing is written on the other computer")
