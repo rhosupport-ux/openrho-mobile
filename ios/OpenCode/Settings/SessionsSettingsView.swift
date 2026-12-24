@@ -3,6 +3,67 @@
 import Sharing
 import SwiftUI
 
+/// Settings › Sessions › Session List: Group By, Open Sessions, and which
+/// computers' chats the drawer shows. The experiment, or a second saved
+/// computer, puts it up.
+private struct SessionListSettingsSection: View {
+  var send: (HomeFeature.SettingsAction) -> Void
+  @Shared(.experimental(.sessionList)) private var sessionListSwitch
+  @Shared(.savedServers) private var savedServers: [OpenCodeServer]
+  @Shared(.savedServer) private var savedServer: OpenCodeServer?
+  @Shared(.sessionListGrouping) private var grouping: SessionListGrouping
+  @Shared(.sessionListShowsOpen) private var showsOpen: Bool
+  @Shared(.sessionListHiddenServerIDs) private var hiddenServerIDs: Set<String>
+  @State private var showsAllServers = false
+
+  var body: some View {
+    if sessionListOptionsOn(experimentOn: experimentOn, savedServers: savedServers.count) {
+      Section {
+        Picker("Group By", selection: Binding(
+          get: { grouping.shown(savedServers: savedServers.count) }, set: { send(.sessionListGroupingChanged($0)) }
+        )) {
+          ForEach(sessionListGroupingOptions(savedServers: savedServers.count), id: \.self) { option in
+            Text(option.title).tag(option)
+          }
+        }
+        .accessibilityIdentifier("settings-session-list-grouping")
+        if experimentOn {
+          Toggle("Open Sessions", isOn: Binding(get: { showsOpen }, set: { send(.sessionListShowsOpenChanged($0)) }))
+            .accessibilityIdentifier("settings-session-list-open")
+        }
+      } header: {
+        Text("Session List")
+      } footer: {
+        if experimentOn { Text("Chats you open wait in Open until you close them.") }
+      }
+      if savedServers.count > 1 {
+        Section {
+          ForEach(visibleServers, id: \.persistenceID) { server in
+            Toggle(server.friendlyName, isOn: Binding(
+              get: { server.persistenceID == savedServer?.persistenceID || !hiddenServerIDs.contains(server.persistenceID) },
+              set: { send(.sessionListServerShownChanged(server.persistenceID, $0)) }
+            ))
+            .disabled(server.persistenceID == savedServer?.persistenceID)
+          }
+          if visibleServers.count < savedServers.count {
+            Button("Show All \(savedServers.count) Computers") { showsAllServers = true }
+          }
+        } header: {
+          Text("Show Chats From")
+        } footer: {
+          Text("The computer in use always shows.")
+        }
+      }
+    }
+  }
+
+  private var experimentOn: Bool { ExperimentalFeature.sessionList.isActive(sessionListSwitch) }
+
+  private var visibleServers: [OpenCodeServer] {
+    showsAllServers ? savedServers : Array(savedServers.prefix(5))
+  }
+}
+
 /// Settings › Sessions: Open at Launch, New Chats (where they start), Thinking and
 /// Composer (Return Key Sends and the default agent), and Sound Effects.
 struct SessionsSettingsView: View {
@@ -64,6 +125,7 @@ struct SessionsSettingsView: View {
         Text("Compatible models hear your recording. Stop before sending to edit the text instead.")
       }
       DefaultAgentSection { send(.defaultAgentChanged($0)) }
+      SessionListSettingsSection(send: send)
       SoundEffectsSection(send: send)
     }
     .listSectionSpacing(.compact)

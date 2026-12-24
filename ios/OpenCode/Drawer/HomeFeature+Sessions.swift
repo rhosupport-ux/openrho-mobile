@@ -291,6 +291,19 @@ extension HomeFeature {
         return .send(.deleteSessionConfirmed)
       case .sendFeedback:
         return .send(.feedback(.requested(state.feedbackContext)))
+      case let .switchServer(server):
+        if server.persistenceID == state.server.persistenceID { return .none }
+        // The other computer's Home takes this one's place: the draft is saved
+        // here, where it waits for a return.
+        if let detail = state.sessionDetail, state.catchUp == nil, detail.readsOnView, !detail.sessionComposer.isEmpty {
+          composerPersistence.scheduleDraft(
+            state.server.persistenceID,
+            detail.session?.id,
+            detail.session == nil ? detail.draftProject : nil,
+            detail.sessionComposer
+          )
+        }
+        return .send(.serverSwitchTapped(server))
       case .reportProblem:
 #if APP_STORE
         return .none

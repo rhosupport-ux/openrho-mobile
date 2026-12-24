@@ -60,10 +60,17 @@ struct HomeView: View {
   /// Counts the times leaving Catch Up hands VoiceOver back to its row.
   @State var catchUpFocusRequests = 0
   @State private var catchUpPreviews = CatchUpPreviewStores()
-  @Shared(.savedServers) private var savedServers
+  @Shared(.savedServers) var savedServers
   @SharedReader(.modelDisplayNamesByServer) var modelNamesByServer
+  @SharedReader(.cachedHomeSnapshots) var cachedHomeSnapshots
+  /// Session List Options: how the drawer groups the chats, and which computers it lists.
+  @Shared(.sessionListGrouping) var sessionListGrouping
+  @Shared(.sessionListShowsOpen) var sessionListShowsOpen
+  @Shared(.sessionListHiddenServerIDs) var sessionListHiddenServerIDs: Set<String>
   /// Inbox Sidebar (experimental): the drawer lists sessions as an inbox.
   @Shared(.experimental(.inboxSidebar)) var inboxSidebarSwitch
+  /// Session List Options (experimental, or on with a second computer).
+  @Shared(.experimental(.sessionList)) var sessionListSwitch
   @State var serverSwap = ServerSwapMotion()
   /// The header shows the search field in place of the title.
   @State var search = DrawerSearchState()

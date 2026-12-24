@@ -775,6 +775,8 @@ struct SessionFeature {
     case projectPicked(OpenCodeProject)
     /// A recent project above a draft's composer was tapped.
     case draftProjectTapped(OpenCodeProject)
+    /// A new chat's computer row: another saved computer, which takes this Home's place.
+    case serverPicked(OpenCodeServer)
     case starterPromptTapped(String)
     /// Swaps the family member on screen in place (Catch Up, a member that
     /// went away). Opening a subagent from its card pushes it instead.
@@ -909,6 +911,8 @@ struct SessionFeature {
       case reportProblem
       /// Send Feedback, from the header's menu: Home opens the form.
       case sendFeedback
+      /// A new chat's computer row: switch to that computer, keeping this draft.
+      case switchServer(OpenCodeServer)
     }
 
     static var micTapped: Self { .dictation(.micTapped) }

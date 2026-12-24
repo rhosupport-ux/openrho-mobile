@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import Synchronization
 import Testing
 import UIKit
 @testable import OpenCode
@@ -33,6 +34,58 @@ struct HomeFeatureTests {
     }
   }
 
+
+  /// Session List Options: a second saved computer's chats are read when the
+  /// drawer opens, without the experiment; a computer that doesn't answer
+  /// keeps its last read chats, and isn't asked again inside the fresh window.
+  @Test
+  func otherComputersChatsAreReadForTheDrawerWithoutTheExperiment() async {
+    let server = OpenCodeServer(url: "https://saved.example", username: "kit", password: "test")
+    let other = OpenCodeServer(url: "https://other.example", username: "kit", password: "test")
+    let mine = OpenCodeSession(id: "ses_mine", title: "Mine", projectID: "p", directory: "/work", updatedAt: Date(timeIntervalSince1970: 20))
+    let theirs = OpenCodeSession(id: "ses_theirs", title: "Theirs", projectID: "p", directory: "/work", updatedAt: Date(timeIntervalSince1970: 10))
+    await withDependencies {
+      $0.defaultAppStorage = .inMemory
+      $0.defaultFileStorage = .inMemory
+      $0.keychainStorage = KeychainStorage.inMemory()
+    } operation: {
+      @Shared(.savedServers) var savedServers
+      $savedServers.withLock { $0 = [server, other] }
+      @Shared(.cachedHomeSnapshots) var cachedHomeSnapshots
+      $cachedHomeSnapshots.withLock {
+        $0[other.persistenceID] = CachedHomeSnapshot(
+          serverID: other.persistenceID,
+          snapshot: .init(projects: [], sessions: [theirs], activeSessionIDs: []),
+          capturedAt: Date(timeIntervalSince1970: 0)
+        )
+      }
+      let reads = Mutex(0)
+      let store = TestStore(
+        initialState: HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [mine], activeSessionIDs: []))
+      ) {
+        HomeFeature()
+      } withDependencies: {
+        $0.homeSnapshotDate = .constant(Date(timeIntervalSince1970: 1_000))
+        $0.openCodeClient.homeSnapshot = { asked in
+          reads.withLock { $0 += 1 }
+          #expect(asked == other)
+          throw OpenCodeClientError(message: "Offline")
+        }
+      }
+      store.exhaustivity = .off(showSkippedAssertions: false)
+
+      await store.send(.sessionDrawerArrived(isOpen: true))
+      await store.skipInFlightEffects(strict: false)
+      #expect(reads.withLock { $0 } == 1, "A second saved computer is enough; no experiment needed")
+      #expect(cachedHomeSnapshots[other.persistenceID]?.snapshot.sessions.map(\.id) == ["ses_theirs"], "Its last read chats stay")
+      #expect(store.state.otherServerReads[other.persistenceID] == Date(timeIntervalSince1970: 1_000))
+
+      await store.send(.sessionDrawerArrived(isOpen: true))
+      await store.skipInFlightEffects(strict: false)
+      #expect(reads.withLock { $0 } == 1, "Not asked again inside the fresh window")
+      #expect(store.state.recentSessions.map(\.id) == ["ses_mine"], "The rest of the list still works")
+    }
+  }
   /// The drawer's Settings pushes Settings over the drawer rather than
   /// presenting a sheet, and Back (the binding) returns to it.
   @Test

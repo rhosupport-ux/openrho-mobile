@@ -115,6 +115,53 @@ struct ServerFlowTests {
     #expect(store.state.home?.serverSwitchNote?.action == "Try Again")
   }
 
+
+  /// Session List Options: a switch that goes back on its own leaves the draft
+  /// where it was written.
+  @Test
+  func aSwitchThatGoesBackKeepsTheDraftOnTheComputerItCameFrom() async {
+    let clock = TestClock()
+    var state = connectedState()
+    state.home?.sessionDetail = SessionFeature.State(server: laptop, draftProject: nil, projects: [])
+    state.home?.sessionDetail?.draft = "Half typed"
+    let store = store(state, clock: clock) {
+      $0.health = { _ in
+        try? await Task.sleep(for: .seconds(3600))
+      }
+    }
+    await switchToStudio(store)
+    await clock.advance(by: .seconds(ServerFlowTunables.timeout.value))
+    await store.receive(\.serverSwitchTimedOut) {
+      self.switchedBack(&$0, reason: .timedOut(ServerFlowTunables.timeout.value))
+    }
+    #expect(store.state.home?.server.persistenceID == laptop.persistenceID)
+    #expect(store.state.home?.sessionDetail?.draft == "Half typed", "The draft is still there on the computer it came from")
+  }
+
+  /// Session List Options: a new chat's computer row switches with the existing
+  /// switch, and the draft is saved on the computer it leaves.
+  @Test
+  func aNewChatsComputerRowSavesTheDraftOnTheComputerItLeaves() async {
+    let persistence = ComposerPersistence.inMemory(debounce: .seconds(60))
+    await withDependencies {
+      $0.defaultAppStorage = .inMemory
+      $0.defaultFileStorage = .inMemory
+    } operation: {
+      var state = HomeFeature.State(server: laptop, snapshot: snapshot)
+      state.sessionDetail = SessionFeature.State(server: laptop, draftProject: nil, projects: [])
+      state.sessionDetail?.draft = "Half typed"
+      let store = TestStore(initialState: state) {
+        HomeFeature()
+      } withDependencies: {
+        $0.composerPersistence = persistence
+      }
+      store.exhaustivity = .off(showSkippedAssertions: false)
+      await store.send(.sessionDetail(.presented(.delegate(.switchServer(studio)))))
+      await store.skipInFlightEffects(strict: false)
+      #expect(persistence.loadDraft(serverID: laptop.persistenceID, sessionID: nil)?.draft.text == "Half typed")
+      #expect(persistence.loadDraft(serverID: studio.persistenceID, sessionID: nil) == nil, "Nothing is written on the other computer")
+    }
+  }
   @Test
   func anUnreachableServerGoesBackAndIsMarkedInTheMenu() async {
     let store = store(connectedState()) {
@@ -362,7 +409,7 @@ struct ServerFlowTests {
       selectedSessionID: nil, reducedMotion: false, increasedContrast: false,
       isDrawerVisible: true, customBottom: false, hardBottomEdge: false, topGap: 0, bottomGap: 0,
       style: DrawerListStyle(),
-      modelNames: ModelDisplayNames(models: [OpenCodeModel(modelID: "claude-opus-5-5", providerID: "anthropic", name: "Claude Opus 5.5")])
+      modelNamesByServer: [laptop.persistenceID: ModelDisplayNames(models: [OpenCodeModel(modelID: "claude-opus-5-5", providerID: "anthropic", name: "Claude Opus 5.5")])]
     )
     var rows = DrawerListModel.build(
       state: HomeFeature.State(server: laptop, snapshot: filled), inputs: inputs,

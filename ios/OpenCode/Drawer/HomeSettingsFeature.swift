@@ -71,6 +71,11 @@ struct HomeSettingsFeature {
     case openAtLaunchChanged(OpenAtLaunch)
     /// Agent Selection: the agent new sessions start with ("" is the server's).
     case defaultAgentChanged(String)
+    /// Settings › Sessions › Session List.
+    case sessionListGroupingChanged(SessionListGrouping)
+    case sessionListShowsOpenChanged(Bool)
+    /// Settings › Sessions › Show Chats From.
+    case sessionListServerShownChanged(String, Bool)
   }
 
   @Dependency(\.serverVoice) var serverVoice
@@ -324,6 +329,23 @@ struct HomeSettingsFeature {
       case let .openAtLaunchChanged(next):
         guard OpenAtLaunch.stored(serverID: server.persistenceID) != next else { return .none }
         OpenAtLaunch.store(next, serverID: server.persistenceID)
+        return .none
+
+      case let .sessionListGroupingChanged(next):
+        guard setShared(.sessionListGrouping, to: next) else { return .none }
+        haptics.play(.selection)
+        return .none
+
+      case let .sessionListShowsOpenChanged(on):
+        setShared(.sessionListShowsOpen, to: on)
+        return .none
+
+      case let .sessionListServerShownChanged(serverID, on):
+        @Shared(.sessionListHiddenServerIDs) var hidden
+        guard hidden.contains(serverID) == !on else { return .none }
+        $hidden.withLock { hidden in
+          if on { _ = hidden.remove(serverID) } else { hidden.insert(serverID) }
+        }
         return .none
 
       case let .defaultAgentChanged(id):

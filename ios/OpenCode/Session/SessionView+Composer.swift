@@ -8,6 +8,12 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 extension SessionView {
+  /// The computers a new chat can start on: the one in use first, only while a
+  /// second is saved.
+  var draftComputers: [OpenCodeServer] {
+    guard savedServers.count > 1 else { return [] }
+    return [store.server] + savedServers.filter { $0.persistenceID != store.server.persistenceID }
+  }
 
   var composerArea: some View {
     ComposerKeyboardMorph(
@@ -108,7 +114,9 @@ extension SessionView {
                     chosen: store.draftProject,
                     isComposing: isComposingDraft,
                     onPick: { store.send(.draftProjectTapped($0)) },
-                    onAll: { store.send(.projectButtonTapped) }
+                    onAll: { store.send(.projectButtonTapped) },
+                    computers: draftComputers,
+                    onPickComputer: { store.send(.serverPicked($0)) }
                   )
                 }
               }
