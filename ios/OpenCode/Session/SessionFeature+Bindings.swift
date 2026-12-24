@@ -235,7 +235,7 @@ extension SessionFeature {
          .shellStarted, .shellEnded, .jobsResponse, .jobUpdated, .stopScriptTapped, .stopSubagentTapped, .stopFinished, .shellOutputTapped, .shellOutput,
          .reportReplyTapped, .replyReport,
          .moveToBackgroundFinished, .autoBackgroundClaimLapsed, .composerAttachments,
-         .failedSendRetryTapped, .failedSendEditTapped, .failedSendDeleteTapped,
+         .forYouChoiceTapped, .failedSendRetryTapped, .failedSendEditTapped, .failedSendDeleteTapped,
          .failedSendMoveTapped, .missingFolderMoved, .missingFolderMoveFailed, .sessionMoved,
          .runErrorActionTapped, .lastMessageUndone, .revertToHereTapped,
          .messageReverted, .redoTapped, .redone, .revertChanged,

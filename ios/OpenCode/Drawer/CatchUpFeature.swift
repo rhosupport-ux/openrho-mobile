@@ -9,6 +9,19 @@ struct CatchUpFeature {
   enum Disposition: Equatable, Sendable {
     case markRead
     case keepUnread
+    /// The person's message to the card's session: it can't be taken back,
+    /// so neither can the card.
+    case answered
+  }
+
+  /// What the buttons and swipes of a card do.
+  nonisolated enum CardKind: Equatable, Sendable {
+    /// A chat, as Catch Up shows it: Keep Unread, Mark as Read.
+    case chat
+    /// For You, nothing asked: Later, Done.
+    case shows
+    /// For You, waiting for an answer: Later only.
+    case asks
   }
 
   /// Enough to put an unread session back as it was if a Mark All receipt fails.
@@ -35,16 +48,21 @@ struct CatchUpFeature {
       returnComposerSessionID ?? returnSessionID
     }
 
+    var canUndo: Bool { handled.last.map { $0.disposition != .answered } ?? false }
+
     struct Handled: Equatable {
       var sessionID: String
       var disposition: Disposition
       var idleMilliseconds: Int64?
       var updatedAt: Date
       var neededAttention: Bool
+      var forYou: ForYouCard? = nil
 
       /// New activity since the card was handled brings it back this pass.
       func isSuperseded(by session: OpenCodeSession, needsAttention: Bool) -> Bool {
         if needsAttention && !neededAttention { return true }
+        // One card for each session: only another one is news.
+        if session.forYou != nil || forYou != nil { return session.forYou != nil && session.forYou?.id != forYou?.id }
         if let idle = session.idleMilliseconds, let handledIdle = idleMilliseconds { return idle > handledIdle }
         return session.updatedAt > updatedAt
       }
@@ -62,7 +80,8 @@ struct CatchUpFeature {
         disposition: disposition,
         idleMilliseconds: session.idleMilliseconds,
         updatedAt: session.updatedAt,
-        neededAttention: neededAttention
+        neededAttention: neededAttention,
+        forYou: session.forYou
       ))
     }
 
@@ -163,7 +182,7 @@ struct CatchUpFeature {
     Reduce { state, action in
       switch action {
       case .undoTapped:
-        guard let card = state.stack?.handled.popLast() else { return .none }
+        guard state.stack?.canUndo == true, let card = state.stack?.handled.popLast() else { return .none }
         state.stack?.queue.removeAll { $0 == card.sessionID }
         state.stack?.queue.insert(card.sessionID, at: 0)
         state.lastUndone = card

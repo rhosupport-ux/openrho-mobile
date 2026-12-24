@@ -342,7 +342,7 @@ extension HomeView {
 
   /// The screen Scrawl recordings name while nothing covers Home.
   var visibleScreenName: String {
-    if store.catchUp != nil { return "Catch Up" }
+    if store.catchUp != nil { return store.offersForYou ? "For You" : "Catch Up" }
     if isSessionDrawerPresented || store.isDrawerOpen { return "Sessions" }
     guard let top = store.topDetail else { return "Sessions" }
     if top.browser.pageID != nil { return "In-App Browser" }
