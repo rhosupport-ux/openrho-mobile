@@ -515,6 +515,17 @@ class VoiceDelegatorWorkspace(
                 val decision = string(arguments, "decision")
                 val reply = permissionReply(decision)
                     ?: throw OpenCodeClientError("decision must be once, always, or reject.")
+                // A misheard yes must not delete, send, publish or pay.
+                if (reply != OpenCodePermissionReply.Reject) {
+                    val request = client.familyPendingRequests(server, listOf(session.id), session.directory).permissions
+                        .firstOrNull { it.id == requestID }
+                        ?: throw OpenCodeClientError("That request no longer waits. Call list_requests.")
+                    if (request.isBigThing) {
+                        throw OpenCodeClientError(
+                            "This is a big thing: only the user's own tap on the card in the session allows it. Tell them what it is and that the card waits. You can still reject it.",
+                        )
+                    }
+                }
                 client.replyPermission(server, session.id, requestID, reply, if (reply == OpenCodePermissionReply.Reject) note(arguments) else null)
                 effects.settledRequest(session.id)
                 effects.note(
@@ -1259,7 +1270,12 @@ class VoiceDelegatorWorkspace(
         fun requests(pending: OpenCodePendingRequests, session: OpenCodeSession): Map<String, Any?> = mapOf(
             "session" to session.title,
             "permissions" to pending.permissions.map {
-                mapOf("request_id" to it.id, "action" to it.action, "resources" to it.resources)
+                buildMap<String, Any> {
+                    put("request_id", it.id)
+                    put("action", it.action)
+                    put("resources", it.resources)
+                    if (it.isBigThing) put("allowed_only_by_tap", true)
+                }
             },
             "questions" to pending.forms.map { form ->
                 mapOf(
