@@ -1,4 +1,4 @@
-# Temporary, never merged: the on-phone models on one free standard Mac. The app with the adapter and its tests (package tests and the iPhone test app passed on 24 Dec, run 51513529585). No secrets.
+# Temporary, never merged: the on-phone models on one free standard Mac. The app with the adapter and its tests (package tests and the iPhone test app passed on 24 Dec, run 51513529585; this time with For You and the model library). No secrets.
 name: On-phone models (temporary)
 on:
   push:
@@ -22,25 +22,51 @@ jobs:
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           command -v xcodegen > /dev/null || HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen > /dev/null
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
-      - name: The app with the adapter, for the simulator
+      - name: The model library's tests, with one real piece from the website
+        run: |
+          L="$RUNNER_TEMP/log/library.log"; c=0; cd ios/Vendor/PhoneModels
+          PHONE_LIBRARY_LIVE=1 swift test --filter PhoneLibraryTests > "$L" 2>&1 || c=$?
+          grep -E "error:|failed|Executed" "$L" | sort -u | head -60; tail -3 "$L"
+          grep -qE "Executed [1-9]" "$L" || { echo "no test ran"; exit 1; }
+          exit $c
+      - name: The app with For You and the adapter, for the simulator
         if: ${{ !cancelled() }}
         run: |
-          L="$RUNNER_TEMP/log/app.log"; c=0; ios/scripts/ensure-project.sh
-          xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "generic/platform=iOS Simulator" -derivedDataPath dd \
-            ARCHS=x86_64 EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$L" 2>&1 || c=$?
-          grep -E "error:" "$L" | sort -u | head -60; tail -3 "$L"; exit $c
-      - name: The adapter's tests inside the app
+          L="$RUNNER_TEMP/log/app.log"; c=0; ios/scripts/ensure-project.sh; : > "$L"
+          for scheme in OpenCode OpenCodeApprovals; do
+            xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme $scheme -destination "generic/platform=iOS Simulator" -derivedDataPath dd \
+              ARCHS=x86_64 EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO >> "$L" 2>&1 || { c=$?; break; }
+          done
+          grep -E "error:" "$L" | sort -u | head -60; tail -3 "$L"; ls dd/Build/Products/*.xctestrun; exit $c
+      - name: The tests inside the app
+        id: inside
         run: |
           L="$RUNNER_TEMP/log/adapter.log"; c=0
           sim=$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           rows = sorted((r, d["udid"]) for r, l in json.load(sys.stdin)["devices"].items() if "iOS-26" in r for d in l if d["name"].startswith("iPhone 17 Pro"))
           print(rows[0][0], file=sys.stderr); print(rows[0][1])')
+          echo "SIM=$sim" >> "$GITHUB_ENV"
           xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" > /dev/null
-          xcodebuild test-without-building -xctestrun "$(ls -t dd/Build/Products/OpenCode_*.xctestrun | head -1)" -destination "id=$sim" -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests > "$L" 2>&1 || c=$?
-          grep -E "✔|✘|Test run with|crash|Restarting" "$L" | sort -u | head -60; tail -4 "$L"
+          xcodebuild test-without-building -xctestrun "$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)" -destination "id=$sim" -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests -only-testing:OpenCodeTests/ForYouTests \
+            -only-testing:OpenCodeTests/CatchUpTests -only-testing:OpenCodeTests/CatchUpFinishTests -only-testing:OpenCodeTests/WhatsNewTests \
+            -only-testing:OpenCodeTests/OpenCodeClientDecodingTests -only-testing:OpenCodeTests/OpenCodeEventDecodingTests > "$L" 2>&1 || c=$?
+          grep -E "✘|Test run with|crash|Restarting|(LocalServer|ForYou)Tests.*✔" "$L" | sort -u | head -90; tail -4 "$L"
           grep -qE "Test run with [1-9]" "$L" || { echo "no test ran"; exit 1; }
+          exit $c
+      - name: The card on the screen, filmed
+        if: ${{ !cancelled() && env.SIM != '' }}
+        run: |
+          L="$RUNNER_TEMP/log/screen.log"; c=0
+          python3 ios/scripts/for-you-fixture.py > "$RUNNER_TEMP/log/computer.log" 2>&1 &
+          xcrun simctl io "$SIM" recordVideo --codec h264 --force "$RUNNER_TEMP/log/for-you.mp4" > /dev/null 2>&1 & film=$!
+          xcodebuild test-without-building -xctestrun "$(ls dd/Build/Products/OpenCodeApprovals_All*.xctestrun | head -1)" -destination "id=$SIM" -parallel-testing-enabled NO \
+            -only-testing:OpenCodeUITests/ForYouUITests > "$L" 2>&1 || c=$?
+          kill -INT $film; wait $film || true
+          cp ios/.lab-output/for-you/*.png "$RUNNER_TEMP/log/" || true
+          grep -E "error:|Test Case.*(passed|failed|skipped)|Executed" "$L" | sort -u | head -40; tail -3 "$L"
+          grep -qE "Executed [1-9]" "$L" || { echo "no test ran"; exit 1; }
           exit $c
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
