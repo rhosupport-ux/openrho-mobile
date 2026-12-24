@@ -257,7 +257,10 @@ class ComposerPersistenceTests {
         store.exhaustive = false
 
         store.send(detail(SessionFeature.Action.Delegate(SessionFeature.Delegate.SwitchServer(otherServer))))
-        store.receiveBounded({ it is HomeFeature.Action.Delegate }, "serverSwitchTapped")
+        store.receiveBounded(
+            { (it as? HomeFeature.Action.Delegate)?.action == HomeFeature.DelegateAction.NewSessionOnServerTapped(otherServer) },
+            "newSessionOnServerTapped",
+        )
 
         val saved = persistence.loadDraft(server.persistenceID, null)
         assertEquals("The words wait on the computer they were written for", "Half typed", saved?.draft?.text)

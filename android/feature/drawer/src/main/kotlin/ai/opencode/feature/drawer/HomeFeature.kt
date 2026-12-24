@@ -634,6 +634,9 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class ServerSwitchTapped(val server: OpenCodeServer) : DelegateAction
         /** Session List Options: a session of another saved server, which opens once that server connects. */
         data class SessionOnServerTapped(val server: OpenCodeServer, val sessionID: String) : DelegateAction
+
+        /** A new chat on a saved computer: switching there first. */
+        data class NewSessionOnServerTapped(val server: OpenCodeServer) : DelegateAction
         /** Renames a saved server in place, without reconnecting (Home also takes the name). */
         data class ServerRenamed(val server: OpenCodeServer, val name: String) : DelegateAction
         /** Opens a saved server's address, credentials and headers for editing. */

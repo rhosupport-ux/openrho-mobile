@@ -846,6 +846,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             val pending = NotificationDestination(serverKey = action.server.persistenceID, sessionID = action.sessionID)
             switchServer(action.server, state.copy(pendingNotification = pending), preservingPending = true)
         }
+        is HomeFeature.DelegateAction.NewSessionOnServerTapped -> {
+            val pending = SystemAction(
+                serverKey = SessionDirectory.serverKey(action.server.persistenceID),
+                destination = SystemAction.Destination.Draft(projectID = null),
+            )
+            switchServer(action.server, state.copy(pendingSystemAction = pending), preservingPending = true)
+        }
         is HomeFeature.DelegateAction.ServerRenamed -> Reduced(renameServer(action.server, action.name, state))
         is HomeFeature.DelegateAction.EditServerRequested -> Reduced(editServer(action.server, state))
         is HomeFeature.DelegateAction.ServerRemovalConfirmed -> serverDeleted(state, action.server)

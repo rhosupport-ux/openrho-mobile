@@ -308,7 +308,7 @@ private fun HomeFeature.reduceSessionDelegate(state: State, delegate: SessionFea
                 detail.sessionComposer,
             )
         }
-        Reduced(state, Effect.send(Action.Delegate(HomeFeature.DelegateAction.ServerSwitchTapped(delegate.server))))
+        Reduced(state, Effect.send(Action.Delegate(HomeFeature.DelegateAction.NewSessionOnServerTapped(delegate.server))))
     }
     SessionFeature.Delegate.ReportProblem -> {
         val context = state.problemReportContext
