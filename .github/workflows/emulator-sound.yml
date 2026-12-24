@@ -1,0 +1,38 @@
+# Temporary: which switch gives the emulator this machine's sound. Never merged.
+name: Emulator sound (temporary)
+on:
+  push:
+    branches: [chore/android-sound]
+permissions:
+  contents: read
+jobs:
+  sound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: env, env: "QEMU_AUDIO_DRV=pa", flag: "" }
+          - { name: flag, env: "A=1", flag: "-audio pa" }
+          - { name: both-qemu, env: "QEMU_AUDIO_DRV=pa QEMU_PA_SERVER=/run/user/1001/pulse/native", flag: "-audio pa" }
+          - { name: alsa, env: "QEMU_AUDIO_DRV=alsa", flag: "-audio alsa" }
+    steps:
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          yes | sdkmanager --install "system-images;android-35;google_apis;x86_64" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd -n walk -k "system-images;android-35;google_apis;x86_64" -d pixel_7 > /dev/null
+          sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils libasound2-plugins ffmpeg > /dev/null 2>&1
+          pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=dummy; pactl set-default-sink dummy; pactl load-module module-null-sink sink_name=mic; pactl set-default-source mic.monitor
+          pactl info | grep -i "server string"; id -u
+          emulator -version | head -1; emulator -help-audio 2>&1 | head -30; grep -i audio "$ANDROID_AVD_HOME/walk.avd/config.ini"
+          grep -q "hw.audioInput=yes" "$ANDROID_AVD_HOME/walk.avd/config.ini" || printf 'hw.audioInput=yes\nhw.audioOutput=yes\n' >> "$ANDROID_AVD_HOME/walk.avd/config.ini"
+          env ${{ matrix.env }} nohup emulator -avd walk -allow-host-audio ${{ matrix.flag }} -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 -verbose > emu.log 2>&1 &
+          sleep 15; timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 15
+          timeout 12 parec -d dummy.monitor --file-format=wav out.wav & sleep 1
+          adb shell 'cmd media_session volume --stream 3 --set 15; f=$(ls /product/media/audio/ringtones/*.ogg | head -1); echo "$f"; am start -a android.intent.action.VIEW -d "file://$f" -t audio/ogg' ; adb shell cmd notification post -t hi tag text > /dev/null; sleep 8
+          echo "== clients"; pactl list short clients; echo "== plays"; pactl list short sink-inputs; echo "== listens"; pactl list short source-outputs; wait %2 2>/dev/null; ffmpeg -v info -i out.wav -af volumedetect -f null - 2>&1 | grep max_volume
+          echo "== emulator on sound"; grep -iE "audio|pulse|alsa| pa" emu.log | grep -v "^INFO.*feature" | head -30
