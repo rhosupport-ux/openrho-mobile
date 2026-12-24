@@ -10,8 +10,10 @@ It serves only the v2 routes; every `/v1/` address answers 404.
   `SEAL_KEY_PREVIOUS`; for Android `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY`. A seal key or an Apple key
   that cannot work stops the start. `PORT` is 8797. `HOST` is 127.0.0.1; in a container with a published port set
   `HOST=0.0.0.0` and publish it on loopback only (`-p 127.0.0.1:8797:8797`).
-- **Limits a minute:** 10 registrations and 20 messages per phone, 120 requests per caller (an IPv4 address or an IPv6
-  /56), 6,000 for everyone. They are counted in memory: a caller's address is kept for at most a minute, nowhere else.
+- **Limits a minute:** 10 registrations and 20 messages per phone; then, for registrations and for messages apart, 120
+  per caller (an IPv4 address or an IPv6 /56), 600 per IPv6 /48 and 6,000 for everyone. Only a valid registration and a
+  message to an address that opens count, so junk never costs a known phone its place. Counted in memory only: a
+  caller's address stays there until the first request after its minute.
 - `src/http2.ts` is there because APNs speaks only HTTP/2 and neither Bun's nor Node's `fetch` does.
 
 The rest of this file is upstream's description of the Worker. What it says about v1, Cloudflare, rate limiting,
@@ -106,8 +108,8 @@ a relay misconfiguration never makes the plugin forget working URLs.
   `{ title, body, sessionID, status }` from an old plugin. The old fields are
   validated and then discarded: an upgraded relay only ever sends the generic
   alert for a v1 URL, never their text.
-- Older apps therefore get "OpenRho: New activity" with no session to open and
-  no badge count. The upgraded phone does not reuse v1 callbacks. An old plugin
+- Older apps therefore get "New activity" under the title their own build
+  carries, with no session to open and no badge count. The upgraded phone does not reuse v1 callbacks. An old plugin
   only recognizes v1 URLs, so newly requested v2 notifications need the updated
   plugin. Roll out the relay first, then the plugin, then the app; no re-pairing
   or separate notification setting is needed. On an HTTP-only server the updated

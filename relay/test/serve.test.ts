@@ -4,7 +4,7 @@ import { createServer as createTCPServer, type AddressInfo } from "node:net"
 import { post } from "../src/http2"
 import type { Env } from "../src/index"
 import { Limiter } from "../src/limit"
-import { callerKey, EVERYONE, handler, PER_CALLER, PER_DEVICE, proveSettings } from "../src/serve"
+import { callerKey, EVERYONE, handler, PER_CALLER, PER_SITE, PER_DEVICE, proveSettings } from "../src/serve"
 
 const REF = "0f8fad5b-d9cb-469f-a165-70867728950e"
 const BOX = btoa("x".repeat(64))
@@ -99,20 +99,56 @@ describe("our own service", () => {
     const serve = handler(env(), () => now)
     for (let i = 0; i < PER_DEVICE.register; i++) expect((await register(serve, 5)).status).toBe(200)
     expect((await register(serve, 5)).status).toBe(429)
-    for (let i = PER_DEVICE.register + 1; i < PER_CALLER; i++) await register(serve, 1000 + i)
+    for (let i = PER_DEVICE.register; i < PER_CALLER; i++) await register(serve, 1000 + i)
     expect((await register(serve, 6)).status).toBe(429)
     expect((await register(serve, 6, "192.0.2.2")).status).toBe(200)
     now = 60_000
     expect((await register(serve, 5)).status).toBe(200)
   })
 
-  test("everyone together has a limit, which only real routes count towards", async () => {
+  test("everyone together has a limit, which only real requests count towards", async () => {
     const serve = handler(env(), () => 0)
     const from = (i: number) => `198.51.${i >> 8}.${i & 255}`
-    for (let i = 0; i < EVERYONE; i++) expect((await serve(call("/x", {}, from(i % 200)))).status).toBeOneOf([404, 429])
-    expect((await register(serve, 1, "192.0.2.1")).status).toBe(200)
-    for (let i = 1; i < EVERYONE; i++) await serve(call("/v2/notify/x", {}, from(1000 + (i % 100))))
+    for (const junk of ["/x", "/v2/junk", "/v2/notify/x"])
+      for (let i = 0; i < EVERYONE; i++) await serve(call(junk, {}, from(i % 200)))
+    for (let i = 0; i < EVERYONE; i++) await serve(call("/v2/register", {}, from(i % 200)))
+    const { body } = await register(serve, 1, "192.0.2.1")
+    for (let i = 1; i < EVERYONE; i++)
+      expect((await register(serve, 10_000 + i, from(1000 + (i % 100)))).status).toBe(200)
     expect((await register(serve, 2, "192.0.2.9")).status).toBe(429)
+    expect((await serve(call(path(body.callbackURL!), {}, "192.0.2.9"))).status).not.toBe(429)
+  })
+
+  test("junk from a phone's own network never costs that phone its place", async () => {
+    const serve = handler(env(), () => 0)
+    const { body } = await register(serve, 1, "192.0.2.1")
+    for (const junk of ["/x", "/v2/notify/x", "/v2/register"])
+      for (let i = 0; i < PER_CALLER * 2; i++) await serve(call(junk, {}, "192.0.2.1"))
+    for (let i = 0; i < PER_CALLER; i++) await register(serve, 30_000 + i, "192.0.2.1")
+    expect((await register(serve, 2, "192.0.2.1")).status).toBe(429)
+    expect((await serve(call(path(body.callbackURL!), { box: BOX }, "192.0.2.1"))).status).toBe(202)
+  })
+
+  test("one network cannot use up the messages for everyone, also with many phones it made up", async () => {
+    const serve = handler(env(), () => 0)
+    const made = []
+    for (let i = 0; i < PER_SITE; i++) {
+      const caller = `2001:db8:0:${((i % 50) * 256).toString(16)}::1`
+      made.push({ caller, to: path((await register(serve, 40_000 + i, caller)).body.callbackURL!) })
+    }
+    const { body } = await register(serve, 1, "192.0.2.1")
+    let passed = 0
+    for (let round = 0; round < 12; round++)
+      for (const { caller, to } of made) if ((await serve(call(to, "plain", caller))).status === 400) passed++
+    expect(passed).toBe(PER_SITE)
+    expect((await serve(call(path(body.callbackURL!), { box: BOX }, "192.0.2.1"))).status).toBe(202)
+  })
+
+  test("a flood of addresses cannot shut a new caller out", async () => {
+    const serve = handler(env(), () => 0)
+    for (const junk of ["/x", "/v2/notify/x"])
+      for (let i = 0; i < 50_000; i++) await serve(call(junk, {}, `10.${i >> 16}.${(i >> 8) & 255}.${i & 255}`))
+    expect((await register(serve, 1, "192.0.2.1")).status).toBe(200)
   })
 
   test("one home's IPv6 addresses count as one caller", async () => {
@@ -129,18 +165,28 @@ describe("our own service", () => {
     expect((await register(serve, 1, "192.0.2.1")).status).toBe(200)
   })
 
+  test("one IPv6 /48 has a limit of its own, below the one for everyone", async () => {
+    const serve = handler(env(), () => 0)
+    let passed = 0
+    for (let i = 0; i < EVERYONE; i++) {
+      const caller = `2001:db8:0:${((i % 50) * 256).toString(16)}::1`
+      if ((await register(serve, 20_000 + i, caller)).status === 200) passed++
+    }
+    expect(passed).toBe(PER_SITE)
+    expect((await register(serve, 1, "2001:db8:1::1")).status).toBe(200)
+    expect((await register(serve, 1, "192.0.2.1")).status).toBe(200)
+  })
+
   test("a caller is an IPv4 address or an IPv6 network", () => {
     expect(callerKey("192.0.2.1")).toBe("192.0.2.1")
     expect(callerKey("::ffff:192.0.2.1")).toBe("192.0.2.1")
-    expect(callerKey("192.0.2.1:5678")).toBe("192.0.2.1")
     expect(callerKey("2001:DB8::1")).toBe("2001:db8:0:0")
-    expect(callerKey("[2001:db8::1]:443")).toBe("2001:db8:0:0")
-    expect(callerKey("[2001:db8::1]")).toBe("2001:db8:0:0")
     expect(callerKey("2001:db8:1:12ff::1")).toBe("2001:db8:1:1200")
     expect(callerKey("1::")).toBe("1:0:0:0")
     expect(callerKey("::1")).toBe("0:0:0:0")
     expect(callerKey(null)).toBe("unknown")
-    expect(callerKey("not:an address")).toBe("unknown")
+    for (const other of ["not:an address", "1.2.3.4, 5.6.7.8", "1.2.3.4 x", "1.2.3.999", "192.0.2.1:5678", "[2001:db8::1]", ""])
+      expect(callerKey(other)).toBe("unknown")
   })
 
   test("settings that cannot work stop the start", async () => {
@@ -153,11 +199,13 @@ describe("our own service", () => {
       await expect(proveSettings({ ...env(), APNS_PRIVATE_KEY: broken })).rejects.toThrow("APNS_PRIVATE_KEY cannot sign")
   })
 
-  test("a flood of new names does not fill the memory", async () => {
-    const limiter = new Limiter(5, () => 0, 3)
-    for (const name of ["a", "b", "c"]) expect((await limiter.limit({ key: name })).success).toBe(true)
-    expect((await limiter.limit({ key: "d" })).success).toBe(false)
-    expect((await limiter.limit({ key: "a" })).success).toBe(true)
+  test("a flood of new names neither fills the memory nor frees the one that is still asking", async () => {
+    const limiter = new Limiter(2, () => 0, 3)
+    const ask = async (key: string) => (await limiter.limit({ key })).success
+    for (const name of ["a", "b", "c", "a"]) expect(await ask(name)).toBe(true)
+    expect(await ask("d")).toBe(true)
+    expect(await ask("a")).toBe(false)
+    expect((limiter as unknown as { counts: Map<string, number> }).counts.size).toBe(3)
   })
 
   test("nothing is written to the log, also when Apple cannot be reached", async () => {

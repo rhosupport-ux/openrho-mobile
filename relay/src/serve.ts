@@ -3,6 +3,7 @@
  * HTTP/2 to Apple). Listens on loopback; the web server in front ends HTTPS and names the caller in X-Real-IP.
  * Nothing is stored or logged. The v1 routes are for apps we never shipped, so they are not served.
  */
+import { isIP } from "node:net"
 import { providerToken } from "./apns"
 import worker, { type Env } from "./index"
 import { post } from "./http2"
@@ -11,6 +12,8 @@ import { seal, unseal } from "./seal"
 
 export const PER_DEVICE = { register: 10, notify: 20 }
 export const PER_CALLER = 120
+/** An IPv6 /48 is 256 callers in one hand. */
+export const PER_SITE = 600
 export const EVERYONE = 6_000
 
 const refuse = (status: number, error: string) =>
@@ -19,11 +22,11 @@ const refuse = (status: number, error: string) =>
     headers: { "content-type": "application/json", "cache-control": "no-store" },
   })
 
-/** Who counts as one caller: an IPv4 address, or an IPv6 /56, which many homes get whole. A port is left out. */
-export function callerKey(value: string | null): string {
-  if (!value) return "unknown"
-  const address = /^\[(.+)\](?::\d+)?$/.exec(value)?.[1] ?? /^(\d+(?:\.\d+){3}):\d+$/.exec(value)?.[1] ?? value
-  if (!address.includes(":")) return address
+/** Who counts as one caller: an IPv4 address, or an IPv6 /56, which many homes get whole. Only one bare address is one. */
+export function callerKey(address: string | null): string {
+  const version = address ? isIP(address) : 0
+  if (!address || !version) return "unknown"
+  if (version === 4) return address
   let host: string
   try {
     host = new URL(`http://[${address}]`).hostname.slice(1, -1)
@@ -51,25 +54,32 @@ export async function proveSettings(env: Env): Promise<void> {
 }
 
 export function handler(env: Env, now: () => number = Date.now) {
+  const devices = { register: new Limiter(PER_DEVICE.register, now), notify: new Limiter(PER_DEVICE.notify, now) }
   const callers = new Limiter(PER_CALLER, now)
+  const sites = new Limiter(PER_SITE, now)
   const everyone = new Limiter(EVERYONE, now)
-  const full: Env = {
-    APNS_FETCH: post,
-    ...env,
-    REGISTER_LIMITER: new Limiter(PER_DEVICE.register, now),
-    NOTIFY_LIMITER: new Limiter(PER_DEVICE.notify, now),
-  }
+  // index.ts asks this only once a registration is valid or a sealed address has opened. So junk is answered and counts
+  // for nobody, and registrations never use up what is there for messages.
+  const real = (kind: keyof typeof devices, caller: string) => ({
+    limit: async ({ key }: { key: string }) => {
+      const site = caller.includes(":") ? caller.split(":").slice(0, 3).join(":") : caller
+      const success =
+        (await devices[kind].limit({ key })).success &&
+        (await callers.limit({ key: `${kind} ${caller}` })).success &&
+        (await sites.limit({ key: `${kind} ${site}` })).success &&
+        (await everyone.limit({ key: kind })).success
+      return { success }
+    },
+  })
   return async (request: Request): Promise<Response> => {
-    const { pathname } = new URL(request.url)
-    if (pathname.startsWith("/v1/")) return refuse(404, "not_found")
-    if (pathname !== "/") {
-      const caller = callerKey(request.headers.get("x-real-ip"))
-      if (!(await callers.limit({ key: caller })).success) return refuse(429, "rate_limited")
-      // Junk never uses up what is there for everyone.
-      if (!pathname.startsWith("/v2/")) return refuse(404, "not_found")
-      if (!(await everyone.limit({ key: "all" })).success) return refuse(429, "rate_limited")
-    }
-    return worker.fetch(request, full)
+    if (new URL(request.url).pathname.startsWith("/v1/")) return refuse(404, "not_found")
+    const caller = callerKey(request.headers.get("x-real-ip"))
+    return worker.fetch(request, {
+      APNS_FETCH: post,
+      ...env,
+      REGISTER_LIMITER: real("register", caller),
+      NOTIFY_LIMITER: real("notify", caller),
+    })
   }
 }
 
