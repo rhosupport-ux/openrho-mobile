@@ -1208,7 +1208,7 @@ extra attempts; the identity is observational only (network-resilience.md).
 
 ## New session (draft)
 
-- The header capsule reads **New Session** over its project; the draft and the session
+- The header capsule reads **New Chat** over its project; the draft and the session
   it becomes share that view, and the draft keeps the menu's 44 pt slot
   (`holdsSessionMenuSlot`), so the first send moves nothing. The transcript and screen
   task (`taskIdentity`) continue into the session (`draftBecameSessionID`), while a new

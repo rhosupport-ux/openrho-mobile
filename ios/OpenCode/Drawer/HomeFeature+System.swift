@@ -112,7 +112,7 @@ extension HomeFeature {
     }
 
     guard let session else {
-      // A draft, as New Session makes one; one already open keeps its text.
+      // A draft, as New Chat makes one; one already open keeps its text.
       guard state.connectionStatus != .disconnected else { return .none }
       state.catchUp = nil
       let projectID: String? = if case let .draft(projectID) = destination { projectID } else { nil }

@@ -147,7 +147,7 @@ nonisolated struct OpenCodeClient: Sendable {
   /// computer's public key (`PUT /api/experimental/push/device/<id>`).
   var registerPushDevice: @Sendable (
     _ server: OpenCodeServer, _ ref: String, _ callbackURL: URL, _ expiresAt: Date,
-    _ publicKey: String, _ name: String, _ level: String
+    _ publicKey: String, _ name: String, _ level: String, _ off: [String]
   ) async throws(OpenCodeClientError) -> String
   /// Stops the computer sending this phone notifications.
   var removePushDevice: @Sendable (_ server: OpenCodeServer, _ ref: String) async throws(OpenCodeClientError) -> Void

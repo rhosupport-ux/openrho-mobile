@@ -139,7 +139,7 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
     view.addSubview(collectionView)
     self.collectionView = collectionView
 
-    // New Session and Settings are SwiftUI over the list; this transparent
+    // New Chat and Settings are SwiftUI over the list; this transparent
     // band under them tells the scroll view where its bottom soft edge runs.
     edgeContainer.isUserInteractionEnabled = false
     let edge = UIScrollEdgeElementContainerInteraction()
@@ -971,7 +971,7 @@ extension DrawerListController: UIGestureRecognizerDelegate {
   }
 }
 
-/// The drawer's list. Rows scrolled under New Session, Call and Settings never
+/// The drawer's list. Rows scrolled under New Chat, Call and Settings never
 /// take a touch there: the band their controls cover (`footerBand`, the bar's
 /// safe area plus the controls' raised reach) is outside the list, so a tap
 /// aimed at a button — or catching a margin, gap, corner or disabled button —

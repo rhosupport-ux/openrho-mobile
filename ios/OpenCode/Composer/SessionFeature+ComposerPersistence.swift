@@ -100,7 +100,7 @@ extension SessionFeature {
            let created = entry.createdSession ?? entry.sessionID.map({
              OpenCodeSession(
                id: $0,
-               title: "New Session",
+               title: "New Chat",
                projectID: state.draftProject?.id ?? "",
                directory: entry.directory ?? state.draftProject?.directory ?? "",
                updatedAt: entry.updatedAt

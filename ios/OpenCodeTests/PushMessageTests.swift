@@ -261,6 +261,39 @@ private let pushCasesJSON = #"""
   }
 }
 
+private func agentMessage(_ data: String) throws -> PushMessage {
+  try #require(PushMessage.parse(
+    #"{"v":1,"type":"agent","id":"claude:8f2c","time":1000,"attention":true,"title":"Shop","body":"Claude asks for your OK","data":"# + data + "}"
+  ))
+}
+
+@Test func anotherAgentsPermissionNamesOnlyItsKindWhenHidden() throws {
+  let shown = try #require(PushShown.from(agentMessage(#"{"harness":"claude","reason":"permission","externalID":"8f2c"}"#)))
+  #expect(shown == PushShown(kind: .permission, title: "Shop", body: "Claude asks for your OK"))
+  #expect(shown.hiddenBody == "Needs permission")
+  #expect(PushShown.from(try agentMessage(#"{"harness":"codex","reason":"question"}"#))?.hiddenBody == "Has a question")
+  #expect(PushShown.from(try agentMessage(#"{"harness":"codex"}"#))?.kind == .other)
+}
+
+@Test func onlyClaudeAndCodexHaveAnAppToOpen() throws {
+  #expect(try agentMessage(#"{"harness":"claude"}"#).agent?.appURL?.host() == "claude.ai")
+  #expect(try agentMessage(#"{"harness":"codex"}"#).agent?.appURL?.host() == "chatgpt.com")
+  for data in [#"{"harness":"kimi"}"#, #"{"harness":"grok"}"#, #"{"harness":7}"#, "{}"] {
+    #expect(try agentMessage(data).agent?.appURL == nil)
+  }
+  #expect(PushMessage.parse(#"{"v":1,"type":"turn","data":{"harness":"claude"}}"#)?.agent == nil)
+}
+
+@Test func aClearTakesAnotherAgentsMessageAway() throws {
+  let message = try agentMessage("{}")
+  var ledger = PushLedger()
+  let shown = ledger.message(key: PushLedger.ledgerKey(ref: "ref", message: message), time: message.time, now: 0)
+  #expect(shown)
+  let clear = try #require(PushMessage.parse(#"{"v":1,"type":"clear","ids":["claude:8f2c"],"time":2000}"#))
+  let removes = ledger.clear(key: "ref:\(clear.ids[0])", time: clear.time, now: 1)
+  #expect(removes)
+}
+
 @Test func parsingLeavesOutWhatIsNotAMessage() {
   #expect(PushMessage.parse("not json") == nil)
   #expect(PushMessage.parse(#"{"title":"Fix","body":"Finished","sessionID":"ses_a","status":"succeeded"}"#) == nil)

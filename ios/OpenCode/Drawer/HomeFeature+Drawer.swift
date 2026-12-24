@@ -67,7 +67,7 @@ extension HomeFeature {
       // Only a confirmed outage blocks it.
       guard state.connectionStatus != .disconnected else { return .none }
       state.leaveCatchUp()
-      state.sessionDetail = state.makeDraft(reason: "you tapped New Session")
+      state.sessionDetail = state.makeDraft(reason: "you tapped New Chat")
       return .none
 
     case let .newSessionAsked(text):
@@ -127,7 +127,6 @@ extension HomeFeature {
       AppLog.app.info("first computer opens a ready session projects=\(state.projects.count)")
       state.sessionDetail = state.makeDraft(directory: directory, reason: "you paired your first computer")
       state.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters(hands: answers.hands)
-      state.sessionDetail?.isFirstChat = true
       return .none
 
     case .drawerOpenRequestHandled:

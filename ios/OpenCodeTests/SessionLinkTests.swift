@@ -96,7 +96,7 @@ struct SessionLinkTests {
   @Test func longTitlesAreShortened() {
     let title = String(repeating: "a", count: 60)
     #expect(SessionLinkTarget.session(title: title, parentID: nil).label(for: Self.id).count == SessionLinkTarget.maximumTitle)
-    #expect(SessionLinkTarget.session(title: " ", parentID: nil).label(for: Self.id) == "New Session")
+    #expect(SessionLinkTarget.session(title: " ", parentID: nil).label(for: Self.id) == "New Chat")
     #expect(SessionLinkTarget.missing.label(for: Self.id) == "ses_ea0c…KB2l")
   }
 

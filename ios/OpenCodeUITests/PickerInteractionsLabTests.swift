@@ -218,7 +218,7 @@ final class PickerInteractionsLabTests: SessionLabUITestCase {
   func testPhotosInANewSessionDraft() async throws {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments("dark") + ["-lab-photo-fixture"])
     try await openDrawer()
-    tap(button("New Session"))
+    tap(button("New Chat"))
     let allProjects = app.buttons["All Projects"]
     _ = allProjects.waitForExistence(timeout: 8)
     try await Task.sleep(for: .seconds(1))

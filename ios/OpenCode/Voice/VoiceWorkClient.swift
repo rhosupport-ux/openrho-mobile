@@ -17,6 +17,8 @@ nonisolated struct VoiceWorkTarget: Equatable, Sendable {
   /// Set only on a submission from a draft whose session the screen is
   /// already creating: creating it again finds that one.
   var newSessionID: String? = nil
+  /// Set only on a submission: the message box's pictures it carries.
+  var pictures: [OpenCodeOutgoingAttachment] = []
 }
 
 nonisolated struct VoiceWorkAdmission: Equatable, Sendable {
@@ -367,7 +369,7 @@ nonisolated extension VoiceWorkClient: DependencyKey {
         }
         if created == nil { await client.moveToBackgroundBeforeSteer(target.server, sessionID) }
         let promptID = try await budget.required { () throws(OpenCodeClientError) in
-          try await client.sendPromptConfirming(target.server, sessionID, text, .steer)
+          try await client.sendPromptConfirming(target.server, sessionID, text, .steer, attachments: target.pictures)
         }
         return VoiceWorkAdmission(promptID: promptID, createdSession: created)
       },

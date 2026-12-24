@@ -661,6 +661,12 @@ extension SessionFeature.State {
       return completedCompactionMark
     }
 
+    /// The pictures in the message box while a call is on this session or draft; nil without one.
+    var voicePictures: [OpenCodeOutgoingAttachment]? {
+      guard let voice, voice.target.sessionID == session?.id else { return nil }
+      return pendingAttachments.filter { $0.mime.hasPrefix("image/") }
+    }
+
     /// Projects this screen's (or `targetScreen`'s) model pick, pending
     /// request state, and finished compaction onto the active call when the
     /// call targets that screen.

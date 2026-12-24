@@ -151,7 +151,7 @@ final class ShareModel {
     ShareComposition.text(message: message, shared: sharedText)
   }
 
-  /// Chips: New Session, then pinned and recent sessions.
+  /// Chips: New Chat, then pinned and recent sessions.
   var sessions: [ShareTargets.Session] { targets?.sessions ?? [] }
   var projects: [ShareTargets.Project] { targets?.newSessionProjects ?? [] }
 
@@ -279,7 +279,7 @@ final class ShareModel {
       let title = if case .session = prepared.destination {
         prepared.destination.title
       } else {
-        "New Session · \(prepared.destination.projectName)"
+        "New Chat · \(prepared.destination.projectName)"
       }
       return (ShareConversation.serverKey(for: prepared.targets.serverID), sessionID, title)
     } catch {

@@ -115,7 +115,7 @@ nonisolated struct SharedComposerDraft: Equatable, Sendable {
   var parkedFiles: [ComposerFileAttachment] = []
   var location: SharedLocation?
   var chips: [ComposerAutocompleteChip] = []
-  /// Where a New Session draft should start.
+  /// Where a New Chat draft should start.
   var projectID: String?
   /// Continue in OpenCode: the composer takes the keyboard when it opens.
   var focusesComposer = false
@@ -125,7 +125,7 @@ nonisolated struct SharedComposerDraft: Equatable, Sendable {
 
   struct Send: Equatable, Sendable {
     var messageID: String?
-    /// A New Session the share sheet may already have created.
+    /// A New Chat the share sheet may already have created.
     var sessionID: String?
   }
 

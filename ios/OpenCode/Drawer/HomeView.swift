@@ -41,10 +41,10 @@ struct HomeView: View {
   @Environment(\.colorSchemeContrast) var contrast
   @Environment(\.floatingCallCenter) var floatingCallCenter
   @State var pinDrag = DrawerPinDrag()
-  /// New Session and Settings, measured, so the last row scrolls clear of
+  /// New Chat and Settings, measured, so the last row scrolls clear of
   /// them at any text size.
   @State var drawerControlsHeight: CGFloat = 50
-  /// New Session's width, for the target over its raised part.
+  /// New Chat's width, for the target over its raised part.
   @State var drawerNewSessionWidth: CGFloat = 0
   /// How far the drawer's list has scrolled beneath its title.
   @State var headerScroll = DrawerHeaderScrollState()
@@ -210,7 +210,7 @@ struct HomeView: View {
     }
   }
 
-  /// The drawer's insets with the window's bottom safe area: New Session and
+  /// The drawer's insets with the window's bottom safe area: New Chat and
   /// Settings sit on it whatever the keyboard does, even when a reader's
   /// inset goes stale with the keyboard's height (OC-528).
   private func drawerInsets(_ insets: EdgeInsets) -> EdgeInsets {
@@ -222,7 +222,7 @@ struct HomeView: View {
   private var homeSignals: some View {
     homeLayout
     // The drawer's insets never include the keyboard: its bottom inset pads
-    // New Session and Settings, which raised them with the keyboard (and,
+    // New Chat and Settings, which raised them with the keyboard (and,
     // when that inset went stale, left them in the middle of the drawer).
     .ignoresSafeArea(.keyboard)
     // Settings, sheets, and viewers shown over Home name themselves later,

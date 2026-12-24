@@ -39,7 +39,7 @@ struct OwnServicesTests {
     let signedUp = LockIsolated(false)
     let keyMade = LockIsolated(false)
     await withDependencies {
-      $0.openCodeClient.registerPushDevice = { _, _, _, _, _, _, _ throws(OpenCodeClientError) in
+      $0.openCodeClient.registerPushDevice = { _, _, _, _, _, _, _, _ throws(OpenCodeClientError) in
         signedUp.setValue(true)
         return "server-public"
       }
@@ -50,7 +50,7 @@ struct OwnServicesTests {
     } operation: {
       await SessionNotifications.shared.register(server: server)
       #expect(await SessionNotifications.shared.setSetting(
-        server: server, setting: PushSetting(isOn: true, level: .attention)
+        server: server, setting: PushSetting(isOn: true, off: [.finished])
       ) == false)
     }
     #expect(!signedUp.value)
@@ -67,11 +67,11 @@ struct OwnServicesTests {
       $0.openCodeClient.removePushDevice = { _, ref in removed.withValue { $0.append(ref) } }
     } operation: {
       #expect(await SessionNotifications.shared.setSetting(
-        server: server, setting: PushSetting(isOn: false, level: .all)
+        server: server, setting: PushSetting(isOn: false)
       ) == true)
     }
     #expect(removed.value == [ref])
-    #expect(SessionNotifications.shared.setting(key) == PushSetting(isOn: false, level: .all))
+    #expect(SessionNotifications.shared.setting(key) == PushSetting(isOn: false))
     await withDependencies {
       $0.openCodeClient.removePushDevice = { _, _ in }
     } operation: {
@@ -106,6 +106,16 @@ struct OwnServicesTests {
     }
   }
 
+  @Test func theKindsLeftOutAreToldInOneOrder() throws {
+    #expect(PushSetting().offKinds.isEmpty && PushSetting().level == "all")
+    let quiet = PushSetting().with(.failed, isOn: false).with(.finished, isOn: false)
+    #expect(quiet.offKinds == ["finished", "failed"] && quiet.level == "attention")
+    #expect(quiet.with(.failed, isOn: true).level == "all")
+    #expect(quiet.with(.failed, isOn: true).with(.finished, isOn: true) == PushSetting())
+    let before = try JSONDecoder().decode(PushSetting.self, from: Data(#"{"isOn":false,"level":"all"}"#.utf8))
+    #expect(before == PushSetting(isOn: false))
+  }
+
   @Test func aPhoneSavedByAnEarlierBuildDecodesWithoutItsChoice() throws {
     let earlier = Data(#"{"refs":{"kit|https://saved.example":"ref-1"},"callbacks":{}}"#.utf8)
     let saved = try JSONDecoder().decode(SessionNotifications.Saved.self, from: earlier)
@@ -113,7 +123,7 @@ struct OwnServicesTests {
     #expect(saved.settings.isEmpty)
 
     var current = SessionNotifications.Saved()
-    current.settings["kit|https://saved.example"] = PushSetting(isOn: false, level: .attention)
+    current.settings["kit|https://saved.example"] = PushSetting(isOn: false, off: [.finished])
     let roundTripped = try JSONDecoder().decode(SessionNotifications.Saved.self, from: JSONEncoder().encode(current))
     #expect(roundTripped == current)
   }

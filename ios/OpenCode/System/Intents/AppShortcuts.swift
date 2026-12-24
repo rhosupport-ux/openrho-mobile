@@ -93,7 +93,7 @@ nonisolated struct OpenCodeShortcuts: AppShortcutsProvider {
         "Start a new session in \(.applicationName)",
         "New \(.applicationName) session in \(\.$project)",
       ],
-      shortTitle: "New Session",
+      shortTitle: "New Chat",
       systemImageName: "square.and.pencil"
     )
     AppShortcut(

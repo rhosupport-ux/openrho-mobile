@@ -147,7 +147,7 @@ struct SystemEntityQueryTests {
       .init(id: "ses_remote", title: "Remote", projectID: "p", projectName: nil),
     ], projects: []))
     let resolved = directory.sessionEntities(for: ["\(serverKey):ses_newer", "\(otherKey):ses_remote", "\(serverKey):ses_gone", SessionEntity.newSessionID])
-    #expect(resolved.map(\.title) == ["Fix login", "Remote", "New Session"])
+    #expect(resolved.map(\.title) == ["Fix login", "Remote", "New Chat"])
   }
 
   @Test
@@ -214,7 +214,7 @@ struct SessionControlTests {
     #expect(server.projects.allSatisfy { $0.directory.isEmpty })
     #expect(server.name.isEmpty)
     // The configuration's suggestions and stored choices still resolve.
-    #expect(copy.suggestedSessionEntities().prefix(3).map(\.title) == ["Last Viewed Session", "New Session", "Scratch"])
+    #expect(copy.suggestedSessionEntities().prefix(3).map(\.title) == ["Last Viewed Session", "New Chat", "Scratch"])
     #expect(copy.sessionEntities(for: ["\(serverKey):ses_older"]).map(\.title) == ["Older work"])
     #expect(SessionEntity.newSession(in: server).detail == "app")
   }
@@ -243,7 +243,7 @@ struct SessionControlTests {
     #expect(SessionControlValue(nil, in: directory()).targetID == nil)
     #expect(SessionControlValue(.lastViewed(in: nil), in: SessionDirectory()).title == "Last Viewed Session")
     let new = SessionControlValue(.newSession(in: nil), in: SessionDirectory())
-    #expect(new.title == "New Session")
+    #expect(new.title == "New Chat")
     #expect(new.isNewSession)
   }
 
@@ -394,7 +394,7 @@ struct QuickActionTests {
     #expect(SystemQuickAction.Kind.openSession.rawValue == "\(OpenRhoIdentity.bundleID).open-session")
     #expect(SystemQuickAction.action(type: "ai.rhobear.openrho.start-call", userInfo: ["server": serverKey])
       == SystemAction(serverKey: serverKey, destination: .lastViewed, startsCall: true, origin: .quickAction))
-    // The static New Session item carries no user info.
+    // The static New Chat item carries no user info.
     #expect(SystemQuickAction.action(type: "ai.rhobear.openrho.new-session", userInfo: nil) == SystemAction(destination: .draft(projectID: nil)))
     #expect(SystemQuickAction.action(type: "ai.rhobear.openrho.open-session", userInfo: nil) == nil)
     #expect(SystemQuickAction.action(type: "com.example.other", userInfo: nil) == nil)

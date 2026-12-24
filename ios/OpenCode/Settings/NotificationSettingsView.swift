@@ -32,19 +32,14 @@ struct NotificationSettingsView: View {
         .accessibilityIdentifier("notifications-switch")
 
         if store.isNotificationsOn {
-          SettingsMenuRow(
-            "Notify About",
-            value: store.pushSetting.level.title,
-            selection: Binding(
-              get: { store.pushSetting.level },
-              set: { store.send(.notifyAboutPicked($0)) }
-            )
-          ) {
-            ForEach(PushLevel.allCases) { level in
-              Text(level.title).tag(level)
-            }
+          ForEach(PushKind.allCases) { kind in
+            Toggle(kind.title, isOn: Binding(
+              get: { !store.pushSetting.leavesOut(kind) },
+              set: { store.send(.notificationKindToggled(kind, $0)) }
+            ))
+            .disabled(store.isChangingPushSetting)
+            .accessibilityIdentifier("notifications-kind-\(kind.rawValue)")
           }
-          .accessibilityIdentifier("notifications-level")
 
           Toggle("Hide Words on the Lock Screen", isOn: $hidesWords)
             .accessibilityIdentifier("notifications-hide-words")

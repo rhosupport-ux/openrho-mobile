@@ -29,7 +29,7 @@ enum TapAudit {
     "drawer-call", "Dictate message", "Send message", "Steer message", "Stop",
     "composer-model", "attachment-menu-button",
     "request-deny", "request-allow-once", "request-always", "request-next", "request-send", "request-custom",
-    "background-activity", "New Session", "drawer-search",
+    "background-activity", "New Chat", "drawer-search",
   ]
   static let prefixes = ["request-option-"]
 

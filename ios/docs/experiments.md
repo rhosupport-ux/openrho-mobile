@@ -119,7 +119,7 @@ gone; `ExperimentalFeature.retiredKeys` clears their saved keys at launch.
 `inbox-sidebar`, **Inbox Sidebar**, is off by default under Drawer. It swaps the drawer's
 session list (`DrawerListView`) for a plain SwiftUI `List` (`InboxSidebarList`), after the
 desktop's Inbox interface mode, T3 Code's thread list and Conductor's workspaces. The header,
-search, New Session and Settings stay. Each item shows an unread dot, the title (semibold
+search, New Chat and Settings stay. Each item shows an unread dot, the title (semibold
 while unread), a short age (“now”, “5m”, “3h”, “2d”, then the date), the project, and a last
 line: **Needs your input**, **Working**, or the latest reply's opening prose from the cached
 transcript. Needs your input comes first, then unread, then newest
@@ -204,7 +204,7 @@ changes with the experiment off. State and actions: `InboxSidebarFeature+Selecti
 - **Header and footer.** As in Mail and Files, the state sits at the top and the actions at
   the bottom, under the thumb. The title and search give way to “Select Sessions”, “1
   Selected”, “N Selected” (the count rolls, `numericText`) and **Cancel Selection** (`xmark`,
-  where search sits, `.cancel`, Escape); New Session and Settings give way to one glass
+  where search sits, `.cancel`, Escape); New Chat and Settings give way to one glass
   capsule: **Mark as Read** (or **Mark as Unread** when none is unread), **Archive**,
   **Delete** and **More** (**Select All** or **Deselect All**, **Mute** or **Unmute** when all are
   muted). The swap is `motionSwap` both ways, and the old controls leave the hierarchy, so

@@ -278,7 +278,7 @@ extension PlaygroundFixtureEngine {
         }
       },
       moveSession: { _, _, _ in },
-      registerPushDevice: { _, _, _, _, _, _, _ in "" },
+      registerPushDevice: { _, _, _, _, _, _, _, _ in "" },
       removePushDevice: { _, _ in },
       offersPush: { _ in true },
       mutedPushSessions: { _, _ in [] },

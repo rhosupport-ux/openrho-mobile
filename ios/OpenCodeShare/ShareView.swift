@@ -667,7 +667,7 @@ private struct SharedLink {
   }
 }
 
-/// New Session (in its project) first, then pinned and recent sessions,
+/// New Chat (in its project) first, then pinned and recent sessions,
 /// then search. The chosen one is filled.
 private struct ShareTargetChips: View {
   let model: ShareModel
@@ -741,12 +741,12 @@ private struct ShareTargetChips: View {
       } label: {
         chipLabel(isSelected: true) {
           Image(systemName: "plus").font(.footnote.weight(.semibold))
-          Text("New Session")
+          Text("New Chat")
           Text(project.name).opacity(0.65)
           Image(systemName: "chevron.down").font(.caption2.weight(.semibold))
         }
       }
-      .accessibilityLabel("New Session in \(project.name)")
+      .accessibilityLabel("New Chat in \(project.name)")
       .accessibilityHint("Chooses its project")
       .accessibilityAddTraits(.isSelected)
     } else if let project = model.projects.first {
@@ -754,9 +754,9 @@ private struct ShareTargetChips: View {
         model.choose(.newSession(project))
       } label: {
         Image(systemName: "plus").font(.footnote.weight(.semibold))
-        Text("New Session")
+        Text("New Chat")
       }
-      .accessibilityLabel("New Session")
+      .accessibilityLabel("New Chat")
     }
   }
 

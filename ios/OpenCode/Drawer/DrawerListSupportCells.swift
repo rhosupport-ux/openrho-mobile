@@ -212,7 +212,7 @@ struct DrawerListEmptyRow: View {
       if search.isEmpty {
         Text("No Sessions")
           .font(.headline)
-        Text("Start one with New Session.")
+        Text("Start one with New Chat.")
           .foregroundStyle(.secondary)
       } else {
         Text("No Results for “\(search)”")

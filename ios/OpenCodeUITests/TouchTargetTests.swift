@@ -429,15 +429,15 @@ final class TranscriptTouchTargetTests: TouchTargetUITestCase {
     } else {
       tap(openSessions)
     }
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     XCTAssertTrue(newSession.waitForExistence(timeout: 8))
     try await Task.sleep(for: .milliseconds(800))
-    let newSessionFrame = assertTarget(newSession, "New Session")
+    let newSessionFrame = assertTarget(newSession, "New Chat")
     XCTAssertLessThanOrEqual(
       newSessionFrame.height, 76,
-      "New Session pill stays on one line at ax5 instead of wrapping into a vertical stack (\(newSessionFrame.size))"
+      "New Chat pill stays on one line at ax5 instead of wrapping into a vertical stack (\(newSessionFrame.size))"
     )
-    XCTAssertGreaterThanOrEqual(newSessionFrame.width, 130, "New Session keeps its words beside the call button (\(newSessionFrame.size))")
+    XCTAssertGreaterThanOrEqual(newSessionFrame.width, 130, "New Chat keeps its words beside the call button (\(newSessionFrame.size))")
     _ = assertTarget(app.buttons["drawer-call"], "drawer-call")
     _ = assertTarget(app.buttons["Settings"], "Settings")
     let drawerSearch = app.buttons["drawer-search"]

@@ -504,7 +504,7 @@ Working, Speaking, Both Speaking and Needs Your Input, silently.
   start it again.
 - The screen stays awake while connecting or connected in the foreground
   (`keepsScreenAwake` → `ScreenAwakeClient`, which re-enables only what it disabled).
-- The call follows the screen: the drawer retargets it, New Session moves it to the
+- The call follows the screen: the drawer retargets it, New Chat moves it to the
   draft, and every move sends the voice model new instructions. A call on a draft is
   covered in [composer.md](composer.md#new-session-draft).
 - Switches the user makes (orb, drawer, a tap) stay quiet: no “Now talking in …” tag on
@@ -540,6 +540,15 @@ Working, Speaking, Both Speaking and Needs Your Input, silently.
   and only the 64 sessions called most recently are kept (`VoiceTranscriptRecord.maxSessions`).
 - `OPENCODE_LAB_VOICE_DEMO` runs a scripted call (`VoiceCallTests`);
   `OPENCODE_LAB_VOICE_FAIL=<message>` fails one.
+
+## Pictures in a call
+
+A picture in the message box while a call is on goes with the next spoken request (`VoiceFeature+Pictures`), on
+every path: straight to the session, through the built-in delegator's `send_message` and `create_session`, and to an
+OpenRho session as delegator. The session's agent sees it, so it needs a model that can see, as a typed send does.
+The voice model never gets it: `VoiceInstructions.pictures` tells it that one waits, that it can't see it, and to
+delegate every question about it. Taken, the picture leaves the box; refused, it waits for the next request. Other
+files stay in the box.
 
 ## Voice messages in the transcript
 

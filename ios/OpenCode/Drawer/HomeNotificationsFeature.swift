@@ -36,7 +36,7 @@ struct HomeNotificationsFeature {
     case notificationOfferRequested
     case notificationOfferLoaded(Bool?)
     case notificationsToggled(Bool)
-    case notifyAboutPicked(PushLevel)
+    case notificationKindToggled(PushKind, Bool)
     case notificationsChanged(NotificationPermission, PushSetting, String?)
     /// Opens iOS's own notifications settings for this app.
     case openNotificationSettingsTapped
@@ -75,10 +75,10 @@ struct HomeNotificationsFeature {
         return .none
 
       case let .notificationsToggled(isOn):
-        return change(&state, to: PushSetting(isOn: isOn, level: state.status.setting.level))
+        return change(&state, to: PushSetting(isOn: isOn, off: state.status.setting.off))
 
-      case let .notifyAboutPicked(level):
-        return change(&state, to: PushSetting(isOn: state.status.setting.isOn, level: level))
+      case let .notificationKindToggled(kind, isOn):
+        return change(&state, to: state.status.setting.with(kind, isOn: isOn))
 
       case let .notificationsChanged(permission, setting, error):
         state.status.notificationPermission = permission
@@ -153,7 +153,7 @@ extension HomeFeature.Action.AllCasePaths {
         case .notificationOfferRequested: .notificationOfferRequested
         case let .notificationOfferLoaded(isOffered): .notificationOfferLoaded(isOffered)
         case let .notificationsToggled(isOn): .notificationsToggled(isOn)
-        case let .notifyAboutPicked(level): .notifyAboutPicked(level)
+        case let .notificationKindToggled(kind, isOn): .notificationKindToggled(kind, isOn)
         case let .notificationsChanged(permission, setting, error): .notificationsChanged(permission, setting, error)
         case .openNotificationSettingsTapped: .openNotificationSettingsTapped
         case let .notificationSettingsOpened(opened): .notificationSettingsOpened(opened)
@@ -167,7 +167,7 @@ extension HomeFeature.Action.AllCasePaths {
         case .notificationOfferRequested: .notificationOfferRequested
         case let .notificationOfferLoaded(isOffered): .notificationOfferLoaded(isOffered)
         case let .notificationsToggled(isOn): .notificationsToggled(isOn)
-        case let .notifyAboutPicked(level): .notifyAboutPicked(level)
+        case let .notificationKindToggled(kind, isOn): .notificationKindToggled(kind, isOn)
         case let .notificationsChanged(permission, setting, error): .notificationsChanged(permission, setting, error)
         case .openNotificationSettingsTapped: .openNotificationSettingsTapped
         case let .notificationSettingsOpened(opened): .notificationSettingsOpened(opened)

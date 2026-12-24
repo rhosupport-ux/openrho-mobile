@@ -5,7 +5,7 @@ extension WhatsNewEntry.Destination {
   /// The page's button: what it does, in Title Case.
   func title(voiceAvailable: Bool) -> String {
     switch self {
-    case .newSession: "New Session"
+    case .newSession: "New Chat"
     case .prompt: "Try It"
     case .modelList: "Choose a Model"
     case .call: voiceAvailable ? "Start a Call" : "Set Up Voice"

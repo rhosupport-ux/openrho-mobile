@@ -347,7 +347,7 @@ extension GauntletTests {
     XCTAssertFalse(lift.exists, "Unpin leaves no lifted row behind")
     XCTAssertFalse(cover.exists, "or a cover")
     XCTAssertGreaterThan(try app.inkFraction(in: drawerRow(id(6)).frame), 0.005, "The row paints in its new place")
-    XCTAssertTrue(button("New Session").isHittable)
+    XCTAssertTrue(button("New Chat").isHittable)
     capture("hold-unpinned")
   }
 

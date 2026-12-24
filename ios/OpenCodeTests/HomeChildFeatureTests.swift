@@ -41,7 +41,7 @@ struct HomeChildFeatureTests {
   }
 
   @Test func notificationsSettingsReadsThePermissionAndTheChoice() async {
-    let saved = PushSetting(isOn: false, level: .attention)
+    let saved = PushSetting(isOn: false, off: [.finished])
     let store = TestStore(initialState: HomeNotificationsFeature.State(server: server)) {
       HomeNotificationsFeature()
     } withDependencies: {
@@ -80,8 +80,8 @@ struct HomeChildFeatureTests {
   @Test func turningOnAsksForPermissionWhenNeverAskedThenSavesTheChoice() async {
     var state = HomeNotificationsFeature.State(server: server)
     state.status.notificationPermission = .notDetermined
-    state.status.setting = PushSetting(isOn: false, level: .all)
-    let wanted = PushSetting(isOn: true, level: .all)
+    state.status.setting = PushSetting(isOn: false)
+    let wanted = PushSetting(isOn: true)
     let told = LockIsolated<[PushSetting]>([])
     let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
       $0.notificationPermission.status = { .notDetermined }
@@ -108,7 +108,7 @@ struct HomeChildFeatureTests {
   @Test func turningOnWithoutPermissionKeepsItOffAndAsksNothing() async {
     var state = HomeNotificationsFeature.State(server: server)
     state.status.notificationPermission = .disabled
-    state.status.setting = PushSetting(isOn: false, level: .all)
+    state.status.setting = PushSetting(isOn: false)
     let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
       $0.notificationPermission.status = { .disabled }
       $0.notificationPermission.request = {
@@ -121,11 +121,11 @@ struct HomeChildFeatureTests {
       }
     }
     await store.send(.notificationsToggled(true)) {
-      $0.status.setting = PushSetting(isOn: true, level: .all)
+      $0.status.setting = PushSetting(isOn: true)
       $0.status.isChanging = true
     }
-    await store.receive(.notificationsChanged(.disabled, PushSetting(isOn: false, level: .all), nil)) {
-      $0.status.setting = PushSetting(isOn: false, level: .all)
+    await store.receive(.notificationsChanged(.disabled, PushSetting(isOn: false), nil)) {
+      $0.status.setting = PushSetting(isOn: false)
       $0.status.isChanging = false
     }
     await store.finish()
@@ -134,19 +134,19 @@ struct HomeChildFeatureTests {
   @Test func aRefusedChangeKeepsTheChoiceAndSaysSo() async {
     var state = HomeNotificationsFeature.State(server: server)
     state.status.notificationPermission = .enabled
-    state.status.setting = PushSetting(isOn: true, level: .all)
+    state.status.setting = PushSetting(isOn: true)
     let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
       $0.notificationPermission.status = { .enabled }
       $0.sessionNotifications.setSetting = { _, _ in false }
     }
-    await store.send(.notifyAboutPicked(.attention)) {
-      $0.status.setting = PushSetting(isOn: true, level: .attention)
+    await store.send(.notificationKindToggled(.finished, false)) {
+      $0.status.setting = PushSetting(isOn: true, off: [.finished])
       $0.status.isChanging = true
     }
     await store.receive(.notificationsChanged(
-      .enabled, PushSetting(isOn: true, level: .all), "Couldn’t change notifications. Try again."
+      .enabled, PushSetting(isOn: true), "Couldn’t change notifications. Try again."
     )) {
-      $0.status.setting = PushSetting(isOn: true, level: .all)
+      $0.status.setting = PushSetting(isOn: true)
       $0.status.isChanging = false
       $0.status.error = "Couldn’t change notifications. Try again."
     }
@@ -156,13 +156,13 @@ struct HomeChildFeatureTests {
   @Test func pickingWhatToBeNotifiedAboutSavesIt() async {
     var state = HomeNotificationsFeature.State(server: server)
     state.status.notificationPermission = .enabled
-    state.status.setting = PushSetting(isOn: true, level: .all)
-    let wanted = PushSetting(isOn: true, level: .attention)
+    state.status.setting = PushSetting(isOn: true)
+    let wanted = PushSetting(isOn: true, off: [.finished])
     let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
       $0.notificationPermission.status = { .enabled }
       $0.sessionNotifications.setSetting = { _, setting in setting == wanted }
     }
-    await store.send(.notifyAboutPicked(.attention)) {
+    await store.send(.notificationKindToggled(.finished, false)) {
       $0.status.setting = wanted
       $0.status.isChanging = true
     }

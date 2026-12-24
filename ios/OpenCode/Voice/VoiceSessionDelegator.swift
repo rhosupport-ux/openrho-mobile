@@ -487,6 +487,7 @@ nonisolated extension VoiceSessionDelegator {
     var draftDirectory: String
     var draftModel: OpenCodeModelRef?
     var draftSessionID: String?
+    var pictures: [OpenCodeOutgoingAttachment] = []
     var preferredVoiceModel: OpenCodeModelRef?
     var cachedAutomaticSessionID: String?
     var provisionalAutomaticSessionID: String?
@@ -815,7 +816,7 @@ nonisolated extension VoiceSessionDelegator.Client: DependencyKey {
           do throws(OpenCodeClientError) {
             let promptID = try await budget.required { () throws(OpenCodeClientError) in
               try await client.sendPromptConfirming(
-                server, picked.sessionID, built.text, .steer, messageID: submission.messageID
+                server, picked.sessionID, built.text, .steer, attachments: submission.pictures, messageID: submission.messageID
               )
             }
             return .init(
@@ -846,7 +847,7 @@ nonisolated extension VoiceSessionDelegator.Client: DependencyKey {
             do throws(OpenCodeClientError) {
               let promptID = try await budget.required { () throws(OpenCodeClientError) in
                 try await client.sendPromptConfirming(
-                  server, viewing.id, built.text, .steer, messageID: submission.messageID
+                  server, viewing.id, built.text, .steer, attachments: submission.pictures, messageID: submission.messageID
                 )
               }
               return .init(
@@ -879,7 +880,7 @@ nonisolated extension VoiceSessionDelegator.Client: DependencyKey {
           let built = makePrompt(for: created.id)
           let promptID = try await budget.required { [createdID = created.id] () throws(OpenCodeClientError) in
             try await client.sendPromptConfirming(
-              server, createdID, built.text, .steer, messageID: submission.messageID
+              server, createdID, built.text, .steer, attachments: submission.pictures, messageID: submission.messageID
             )
           }
           return .init(
@@ -950,7 +951,7 @@ nonisolated extension VoiceSessionDelegator.Client: DependencyKey {
             do throws(OpenCodeClientError) {
               let promptID = try await budget.required { () throws(OpenCodeClientError) in
                 try await client.sendPromptConfirming(
-                  server, cachedID, built.text, .steer, messageID: submission.messageID
+                  server, cachedID, built.text, .steer, attachments: submission.pictures, messageID: submission.messageID
                 )
               }
               return .init(
@@ -1033,7 +1034,7 @@ nonisolated extension VoiceSessionDelegator.Client: DependencyKey {
           }
           let promptID = try await budget.required { () throws(OpenCodeClientError) in
             try await client.sendPromptConfirming(
-              server, resolved.sessionID, built.text, .steer, messageID: messageID
+              server, resolved.sessionID, built.text, .steer, attachments: submission.pictures, messageID: messageID
             )
           }
           return .init(

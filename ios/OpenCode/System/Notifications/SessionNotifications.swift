@@ -20,16 +20,20 @@ nonisolated enum NotificationPermission: Equatable, Sendable {
   case notDetermined, disabled, enabled
 }
 
-/// What the computer notifies this phone about; `wire` is the computer's push level.
-nonisolated enum PushLevel: String, Codable, Equatable, Sendable, CaseIterable, Identifiable {
-  case all, attention
+/// A kind of notification a person can leave out, under the computer's name for it.
+nonisolated enum PushKind: String, Codable, Equatable, Sendable, CaseIterable, Identifiable {
+  case needsYou = "needs-you"
+  case finished, failed
+  case otherAgents = "other-agents"
 
   var id: String { rawValue }
 
   var title: String {
     switch self {
-    case .all: "Everything"
-    case .attention: "Only When I’m Needed"
+    case .needsYou: "It Needs You"
+    case .finished: "Finished"
+    case .failed: "Something Went Wrong"
+    case .otherAgents: "Your Own Claude or Codex Asks"
     }
   }
 }
@@ -37,7 +41,23 @@ nonisolated enum PushLevel: String, Codable, Equatable, Sendable, CaseIterable, 
 /// This phone's choice for one computer.
 nonisolated struct PushSetting: Codable, Equatable, Sendable {
   var isOn = true
-  var level: PushLevel = .all
+  var off: Set<PushKind>? = nil
+
+  /// The coarser choice of a computer that can't leave out single kinds.
+  var level: String { leavesOut(.finished) && leavesOut(.failed) ? "attention" : "all" }
+
+  /// `off` in one fixed order, as the computer is told.
+  var offKinds: [String] { PushKind.allCases.filter(leavesOut).map(\.rawValue) }
+
+  func leavesOut(_ kind: PushKind) -> Bool { off?.contains(kind) == true }
+
+  func with(_ kind: PushKind, isOn: Bool) -> PushSetting {
+    var next = self
+    var kinds = off ?? []
+    if isOn { kinds.remove(kind) } else { kinds.insert(kind) }
+    next.off = kinds.isEmpty ? nil : kinds
+    return next
+  }
 }
 
 nonisolated struct NotificationPermissionClient: Sendable {
@@ -310,7 +330,7 @@ final class SessionNotifications {
 
   private struct Registered {
     var callbackURL: URL
-    var level: PushLevel
+    var setting: PushSetting
     var checkAt: Date
   }
 
@@ -412,7 +432,7 @@ final class SessionNotifications {
     }
   }
 
-  /// Signs this phone up with `server` at its saved level, when notifications
+  /// Signs this phone up with `server` with its saved choice, when notifications
   /// are on and allowed. A computer already told the same thing is asked again
   /// a day later.
   func register(server: OpenCodeServer) async {
@@ -427,7 +447,7 @@ final class SessionNotifications {
   private func tell(_ server: OpenCodeServer, key: String, setting: PushSetting, force: Bool) async -> Bool {
     do {
       if setting.isOn {
-        return await signUp(server, key: key, level: setting.level, force: force)
+        return await signUp(server, key: key, setting: setting, force: force)
       }
       if let ref = savedRef(key) {
         try await client.removePushDevice(server, ref)
@@ -440,7 +460,7 @@ final class SessionNotifications {
     }
   }
 
-  private func signUp(_ server: OpenCodeServer, key: String, level: PushLevel, force: Bool) async -> Bool {
+  private func signUp(_ server: OpenCodeServer, key: String, setting: PushSetting, force: Bool) async -> Bool {
     // No relay, no sign-up: no permission read, no push token, no key.
     guard let relay = Self.relayURL, let environment = Self.environment else { return false }
     guard await permissionStatus() == .enabled else { return false }
@@ -467,12 +487,13 @@ final class SessionNotifications {
     }
     guard let callback else { return false }
     let last = registered[key]
-    if !force, let last, last.callbackURL == callback.url, last.level == level, last.checkAt > Date() {
+    if !force, let last, last.callbackURL == callback.url, last.setting == setting, last.checkAt > Date() {
       return true
     }
     do {
       let serverKey = try await client.registerPushDevice(
-        server, ref, callback.url, callback.expiresAt, publicKey, PairedDeviceName.current, level.rawValue
+        server, ref, callback.url, callback.expiresAt, publicKey, PairedDeviceName.current,
+        setting.level, setting.offKinds
       )
       try await keys.establish(ref, serverKey)
     } catch {
@@ -480,7 +501,7 @@ final class SessionNotifications {
       return false
     }
     // Only a computer that answered its public key and took ours counts as signed up.
-    registered[key] = Registered(callbackURL: callback.url, level: level, checkAt: Date().addingTimeInterval(86_400))
+    registered[key] = Registered(callbackURL: callback.url, setting: setting, checkAt: Date().addingTimeInterval(86_400))
     AppLog.app.info("Push device signed up")
     await dropRetired(server, key: key)
     await syncMuted(server, key: key, ref: ref)
@@ -794,9 +815,12 @@ final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcur
     Task { @MainActor in
       defer { completionHandler() }
       // Without a session, or a box that doesn't open, the app just opens.
-      guard let verified = await SessionNotifications.shared.verify(envelope),
-            let sessionID = verified.message.sessionID else { return }
-      SessionNotifications.shared.open(ref: verified.ref, sessionID: sessionID)
+      guard let verified = await SessionNotifications.shared.verify(envelope) else { return }
+      if let sessionID = verified.message.sessionID {
+        SessionNotifications.shared.open(ref: verified.ref, sessionID: sessionID)
+      } else if let app = verified.message.agent?.appURL {
+        _ = await UIApplication.shared.open(app, options: [.universalLinksOnly: true])
+      }
     }
   }
 

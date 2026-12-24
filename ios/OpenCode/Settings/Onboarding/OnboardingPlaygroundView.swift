@@ -493,7 +493,7 @@ private struct FirstSessionPage: View {
       }
       .overlay {
         VStack(spacing: 0) {
-          Text("New Session").font(.headline)
+          Text("New Chat").font(.headline)
           Text("My Mac").font(.caption).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
