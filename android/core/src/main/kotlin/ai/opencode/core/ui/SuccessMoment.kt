@@ -147,7 +147,7 @@ fun SuccessMoment(
 ) {
     val reduceMotion = rememberReduceMotion()
     val colors = OpenCodeTheme.colors
-    val pieces = listOf(colors.accent, colors.warning, colors.syntaxString, colors.syntaxNumber, colors.syntaxType)
+    val pieces = confettiPieces()
     val haptics = remember { dependency(HapticsClient) }
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val isVisible = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
@@ -185,6 +185,26 @@ fun SuccessMoment(
         }
     }
 }
+
+/**
+ * The big confetti once, over whatever it is laid on, where a screen of its own says "it worked" (the phone paired). Not
+ * under Reduce Motion, and it stops drawing when the last piece is out.
+ */
+@Composable
+fun ConfettiFall(modifier: Modifier = Modifier) {
+    if (rememberReduceMotion()) return
+    val pieces = confettiPieces()
+    val fall = remember { Confetti.fall(pieces.size, 7) }
+    var time by remember { mutableDoubleStateOf(0.0) }
+    LaunchedEffect(Unit) {
+        val start = withFrameNanos { it }
+        while (time < fall.lasts) time = (withFrameNanos { it } - start) / 1e9
+    }
+    if (time < fall.lasts) Canvas(modifier.fillMaxSize()) { confetti(fall, time, pieces, size, center) }
+}
+
+@Composable
+private fun confettiPieces(): List<Color> = with(OpenCodeTheme.colors) { listOf(accent, warning, syntaxString, syntaxNumber, syntaxType) }
 
 internal fun DrawScope.mark(frame: SuccessTimeline.Frame, track: Color, line: Color) = scale(frame.scale.toFloat()) {
     val stroke = Stroke(size.minDimension * 0.07f, cap = StrokeCap.Round, join = StrokeJoin.Round)

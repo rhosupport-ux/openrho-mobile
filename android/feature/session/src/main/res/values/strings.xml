@@ -386,10 +386,10 @@
         <item quantity="other">%1$d files couldn’t be added.</item>
     </plurals>
     <string name="session_large_upload_title">Upload %1$s?</string>
-    <string name="session_large_upload_message_one">“%1$s” is a large file. The message sends once the upload to your server finishes.</string>
+    <string name="session_large_upload_message_one">“%1$s” is a large file. The message sends once the upload to your computer finishes.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d file is large. The message sends once the upload to your server finishes.</item>
-        <item quantity="other">%1$d files are large. The message sends once the upload to your server finishes.</item>
+        <item quantity="one">%1$d file is large. The message sends once the upload to your computer finishes.</item>
+        <item quantity="other">%1$d files are large. The message sends once the upload to your computer finishes.</item>
     </plurals>
 
     <!-- Header and screens -->

@@ -66,8 +66,8 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Couldn’t reach the OpenRho server</string>
     <string name="server_error_folder_gone">The folder is gone</string>
-    <string name="server_error_uploads_unsupported">This server doesn’t support file attachments. Update OpenRho on your server.</string>
-    <string name="server_error_archiving_unsupported">This server doesn’t support archiving. Update OpenRho on your server.</string>
+    <string name="server_error_uploads_unsupported">This computer doesn’t take files yet. Update OpenRho on it.</string>
+    <string name="server_error_archiving_unsupported">This computer doesn’t archive yet. Update OpenRho on it.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho isn’t allowed to reach devices on your local network. Turn on Nearby devices for OpenRho in Settings, then try again.</string>
@@ -115,7 +115,7 @@
 
     <!-- LiveConnection.kt -->
     <string name="server_error_pairing_expired">This pairing code expired or was already used. Make a fresh one in OpenRho on your computer: Machines → Pair a Phone (older versions: Settings → Pairing).</string>
-    <string name="server_error_pairing_unsupported">This server doesn’t support pairing links. Update OpenRho on your server, or enter the server manually.</string>
+    <string name="server_error_pairing_unsupported">This computer doesn’t know pairing links yet. Update OpenRho on it, or enter its address yourself.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Enter a valid HTTP or HTTPS server URL.</string>

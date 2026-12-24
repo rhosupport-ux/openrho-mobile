@@ -200,9 +200,9 @@ class VoiceServerPickerTests {
         )
         shared.read {
             assertEquals(VoiceKeySource.OpenCode, settings.keySource)
-            assertEquals("Key on Your Server", settings.keyRowTitle)
-            assertEquals("OpenCode", settings.keyBadgeTitle)
-            assertEquals("Calls are billed to your OpenRho Console workspace.", settings.keySource.footer)
+            assertEquals("Key on Your Computer", settings.keyRowTitle)
+            assertEquals("Signed In", settings.keyBadgeTitle)
+            assertEquals("Calls are billed to the account your computer is signed in to.", settings.keySource.footer)
 
         }
         shared.set(
@@ -219,7 +219,7 @@ class VoiceServerPickerTests {
         shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.realtime)
         shared.read {
             assertEquals("OpenCode hosts only GPT-Live there", VoiceKeySource.Server(providerName = "OpenAI"), settings.keySource)
-            assertEquals("Calls use your server’s OpenAI key.", settings.keySource.footer)
+            assertEquals("Calls use your computer’s OpenAI key.", settings.keySource.footer)
         }
         shared.set(VoiceSharedKeys.voiceEngine, VoiceEngine.gptLive)
 
