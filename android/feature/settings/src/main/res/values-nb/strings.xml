@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Varsler</string>
     <string name="settings_email_support">Send e-post til kundestøtte</string>
-    <string name="settings_notifications_notify_about">Varsle om</string>
-    <string name="settings_notifications_level_all">Alt</string>
-    <string name="settings_notifications_level_attention">Bare når den trenger meg</string>
     <string name="settings_notifications_off_footer">Få varsel når en sesjon er ferdig, stiller et spørsmål eller trenger tillatelse.</string>
     <string name="settings_notifications_blocked_footer">Varsler er slått av for OpenRho i Android-innstillingene.</string>
     <string name="settings_notifications_unsupported_footer">Denne serveren støtter ikke varsler. Oppdater OpenRho på serveren din.</string>

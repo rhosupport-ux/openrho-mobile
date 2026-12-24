@@ -179,7 +179,7 @@ private data class PushRegisterBody(
     val settings: Settings,
 ) {
     @Serializable
-    data class Settings(val default: String)
+    data class Settings(val default: String, val off: List<String>? = null)
 }
 
 @Serializable
@@ -196,11 +196,12 @@ internal suspend fun requestRegisterPushDevice(
     publicKey: String,
     name: String,
     level: String,
+    off: List<String>,
 ): String {
     val reply = request<PushRegisterReply>(
         "/api/experimental/push/device/$deviceID",
         method = "PUT",
-        body = encodedBody(PushRegisterBody(callbackURL, expiresAt, publicKey, "android", name, PushRegisterBody.Settings(level))),
+        body = encodedBody(PushRegisterBody(callbackURL, expiresAt, publicKey, "android", name, PushRegisterBody.Settings(level, off.ifEmpty { null }))),
         timeout = 3.seconds,
         retry = RetryPolicy.once,
         followsRedirects = false,

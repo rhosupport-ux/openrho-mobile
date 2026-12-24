@@ -35,7 +35,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.LocalLifecycleOwner
 
 internal typealias CapabilitiesStore = StoreOf<ServerCapabilitiesFeature.State?, ServerCapabilitiesFeature.Action>
 
@@ -55,9 +54,8 @@ internal fun rememberCapabilitiesStore(store: SettingsStore, page: ServerCapabil
 /** Reads the list again when the app comes back, not on the first resume (Task reads then). */
 @Composable
 internal fun CapabilitiesReturnRefresh(store: CapabilitiesStore) {
-    val lifecycleOwner = LocalLifecycleOwner.current
     var first by remember { mutableStateOf(true) }
-    LifecycleResumeEffect(lifecycleOwner) {
+    LifecycleResumeEffect(Unit) {
         if (first) first = false else store.send(ServerCapabilitiesFeature.Action.RefreshPulled)
         onPauseOrDispose { }
     }

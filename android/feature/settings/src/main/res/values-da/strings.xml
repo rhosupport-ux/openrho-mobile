@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Meddelelser</string>
     <string name="settings_email_support">Skriv til support</string>
-    <string name="settings_notifications_notify_about">Giv besked om</string>
-    <string name="settings_notifications_level_all">Alt</string>
-    <string name="settings_notifications_level_attention">Kun når der er brug for mig</string>
     <string name="settings_notifications_off_footer">Få en meddelelse, når en session er færdig, stiller et spørgsmål eller kræver tilladelse.</string>
     <string name="settings_notifications_blocked_footer">Meddelelser er slået fra for OpenRho i Android-indstillingerne.</string>
     <string name="settings_notifications_unsupported_footer">Denne server understøtter ikke meddelelser. Opdater OpenRho på din server.</string>

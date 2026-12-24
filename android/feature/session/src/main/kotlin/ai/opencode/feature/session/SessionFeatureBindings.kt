@@ -87,6 +87,8 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
 
     Action.CallButtonTapped -> {
         CallTrigger.CallButton.log()
+        // The tap is the choice: Voice needs no switch first.
+        state.voiceModeEnabled.set(true)
         Reduced(state, Effect.send(Action.VoiceTapped))
     }
 
@@ -344,6 +346,9 @@ private fun SessionFeature.reduceVoice(state: State, action: PresentationAction<
 
         // A delegation applied the pick before its prompt, as a typed send would; one picked since still waits.
         is VoiceFeature.DelegateAction.PendingModelApplied -> Reduced(state.modelApplied(delegate.model, delegate.sessionID))
+
+        is VoiceFeature.DelegateAction.PicturesSent ->
+            Reduced(state.withPendingAttachments(state.pendingAttachments.filterNot { it.id in delegate.ids }))
 
         // A session the call created couldn't take the draft's model: it waits here, shown on the
         // model button, for the next send.

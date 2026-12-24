@@ -5,6 +5,9 @@ import ai.opencode.core.dependencies.withDependenciesSuspending
 import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.testing.TestIsolationRule
 import android.Manifest
+import android.content.ComponentName
+import android.content.Intent
+import android.content.IntentFilter
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.keydoor.KeyDoorClient
 import kotlinx.coroutines.test.runTest
@@ -52,6 +55,28 @@ class OwnServicesTests {
             notifications.setSetting(server, PushSetting(isOn = true))
         }
         assertEquals("no push token is requested without a relay", 0, asked.get())
+    }
+
+    @Test
+    fun theKindsLeftOutAreToldInOneOrder() {
+        assertEquals(emptyList<String>() to "all", PushSetting().let { it.offKinds to it.level })
+        val quiet = PushSetting(off = setOf(PushKind.Failed, PushKind.Finished))
+        assertEquals(listOf("finished", "failed") to "attention", quiet.offKinds to quiet.level)
+        assertEquals("all", PushSetting(off = setOf(PushKind.Finished, PushKind.OtherAgents)).level)
+    }
+
+    @Test
+    fun aMissingAgentAppLeavesOurOwnToOpen() {
+        val app = RuntimeEnvironment.getApplication()
+        val claude = PushMessage.Agent(harness = "claude")
+        assertNull(PushNotifications.agentIntent(app, claude))
+        val activity = ComponentName("com.anthropic.claude", "com.anthropic.claude.Main")
+        shadowOf(app.packageManager).apply {
+            addActivityIfNotPresent(activity)
+            addIntentFilterForActivity(activity, IntentFilter(Intent.ACTION_MAIN).apply { addCategory(Intent.CATEGORY_LAUNCHER) })
+        }
+        assertEquals(activity, PushNotifications.agentIntent(app, claude)?.component)
+        assertNull(PushNotifications.agentIntent(app, PushMessage.Agent(harness = "kimi")))
     }
 
     /** One phone, two computers, two ids. */

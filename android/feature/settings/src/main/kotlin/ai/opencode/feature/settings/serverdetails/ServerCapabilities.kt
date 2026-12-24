@@ -540,12 +540,10 @@ class ServerCapabilitiesFeature : Reducer<ServerCapabilitiesFeature.State, Serve
         val name = state.capabilities?.skills?.firstOrNull { it.id == id }?.name ?: id
         val next = state.copy(wishedSkills = state.wishedSkills - id, changingSkills = state.changingSkills - id)
         if (statusCode == 404) {
+            val loading = load(next.copy(skillError = localized(R.string.settings_skills_gone)))
             return Reduced(
-                next.copy(skillError = localized(R.string.settings_skills_gone)),
-                Effect.merge(
-                    Effect.run { _ -> dependency(HapticsClient).play(Haptic.error) },
-                    load(next),
-                ),
+                loading.state,
+                Effect.merge(Effect.run { _ -> dependency(HapticsClient).play(Haptic.error) }, loading.effect),
             )
         }
         return Reduced(
