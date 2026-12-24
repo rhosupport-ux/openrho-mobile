@@ -7,7 +7,7 @@ Specs: [docs/system-integrations.md](../../docs/system-integrations.md), [docs/d
 - **App Intents, Siri, Shortcuts, Controls & Spotlight (`Intents/`):** `AppShortcuts.swift`, `ControlIntents.swift`, `QuickActions.swift`, `SessionDirectory.swift`, `SystemAction.swift`, `SystemEntities.swift`, `SystemIntegrationClient.swift`, `SystemIntents.swift`, `SystemPromptSender.swift`.
 - **Live Activities (`LiveActivity/`):** `VoiceCallActivity.swift`, `VoiceLiveActivityClient.swift`, `DictationActivity.swift`, `DictationLiveActivityClient.swift`, `SessionActivity.swift`, `SessionLiveActivityClient.swift` (Session Live Activity, Experimental).
 - **Share Extension handoff, dictation & sender (`Share/`):** `ShareComposition.swift`, `ShareConversation.swift`, `ShareCredentials.swift`, `ShareDictation.swift` (App Group dictation switch, PCM/RMS helpers and `@Observable` dictation controller), `ShareHandoff.swift` (models and the `Shares/` queue), `SharedImageEncoder.swift`, `ComposerFileStaging.swift`, `SharedItemLoader.swift`, `ShareInbox.swift`, `ShareSender.swift`, `ShareSuggestion.swift`.
-- **Push notifications & app badge (`Notifications/`):** `SessionNotifications.swift`, `AppBadgeLedger.swift`, `AppIconBadge.swift`.
+- **Push notifications & app badge (`Notifications/`):** `SessionNotifications.swift`, `AppBadgeLedger.swift`, `AppIconBadge.swift`, `PushMessage.swift` (the one reader of the sealed message), `PushShown.swift` (its words), `PushLedger.swift` (order across the app and the extension).
 - **Web sign-in:** `WebSignIn.swift` (`@Dependency(\.webSignIn)`, iOS's sign-in sheet for a page that comes back on `openrho://`).
 - **Does not belong here:** Extension-only UI controllers/views (`OpenCodeShare/`, `OpenCodeWidgets/`, `OpenCodeNotifications/`).
 
@@ -16,7 +16,7 @@ Specs: [docs/system-integrations.md](../../docs/system-integrations.md), [docs/d
 Several files in `OpenCode/System/` are compiled directly into app extensions that **do not link TCA (`ComposableArchitecture`) or `Sharing`**:
 
 - **Compiled into `OpenCodeShare`:** `ShareHandoff.swift`, `SharedImageEncoder.swift`, `ComposerFileStaging.swift`, `SharedItemLoader.swift`, `ShareCredentials.swift`, `ShareSender.swift`, `ShareConversation.swift`, `ShareComposition.swift`, `ShareDictation.swift`, `ShareSuggestion.swift` (alongside `Core/AppGroup.swift`, `Composer/AttachmentFileType.swift`, and `Server/OpenCodeServer.swift`). Keep these `Foundation` / `AVFAudio` / `Observation` / `UIKit` / `Intents` / `ImageIO` / `Security` only.
-- **Compiled into `OpenCodeNotifications`:** `AppBadgeLedger.swift`, `NotificationContent.swift`, `NotificationCrypto.swift`, `NotificationKeyStore.swift`. Apple frameworks only; the extension reads the dedicated notification Keychain group, not server credentials.
+- **Compiled into `OpenCodeNotifications`:** `AppBadgeLedger.swift`, `PushMessage.swift`, `PushShown.swift`, `PushLedger.swift`, `NotificationContent.swift`, `NotificationCrypto.swift`, `NotificationKeyStore.swift`. Apple frameworks only; the extension reads the dedicated notification Keychain group, not server credentials. `PushMessage` is the one reader of the decrypted message; `PushShown` turns it into words; `PushLedger` keeps order across the app and the extension.
 - **Compiled into `OpenCodeWidgets` (`OPENCODE_WIDGETS`):** `VoiceCallActivity.swift`, `DictationActivity.swift`, `SystemAction.swift`, `ControlIntents.swift`, `SystemEntities.swift`, `SessionDirectory.swift`. Note that `OpenCodeWidgets` has **no App Group entitlement**; widget entity queries read from the shared Keychain access group via `SessionDirectory.forQueries` (`#if OPENCODE_WIDGETS`).
 
 ## Canonical primitives (reuse, don't duplicate)
@@ -29,5 +29,5 @@ Several files in `OpenCode/System/` are compiled directly into app extensions th
 
 ## Verification
 
-- Unit: `SystemIntegrationTests`, `ShareHandoffTests`, `ShareComposerTests`, `AppIconBadgeTests`, `VoiceLiveActivityTests`, `DictationLiveActivityTests`, `SessionLiveActivityTests`.
+- Unit: `SystemIntegrationTests`, `ShareHandoffTests`, `ShareComposerTests`, `AppIconBadgeTests`, `PushMessageTests`, `VoiceLiveActivityTests`, `DictationLiveActivityTests`, `SessionLiveActivityTests`.
 - UI: `SystemIntegrationTests`, `ShareComposerUITests`, `AppIconBadgeUITests`, `VoiceLiveActivityUITests`.

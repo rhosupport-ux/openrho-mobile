@@ -1310,20 +1310,26 @@ the contract is <https://blhp.app/docs/feedback.md>, which rejects unknown field
 
 - Notifications are opt-in and anonymous. Composer sends (never voice delegations)
   attach `metadata.notification.callbackURL` (`PromptNotification`); the server's notify
-  plugin (`packages/notify-plugin`) encrypts the title, body, session ID and status on
-  the user's server, for this phone. The app automatically exchanges P-256 public keys
-  directly with the plugin over the saved server's HTTPS connection (never via the relay);
+  plugin (`packages/notify-plugin`) seals one push message (`v`, `type`, `id`, `time`,
+  `sessionID`, `title`, `body`, `data`) on the user's server, for this phone. The app
+  automatically exchanges P-256 public keys directly with the plugin over the saved
+  server's HTTPS connection (never via the relay);
   it uses a saved HTTPS alternate if the current address is HTTP. No additional setting
   or pairing code. With no secure enrollment, the updated plugin sends only a generic alert.
 - The stateless relay (`anomalyco/opencode-notify-relay`) receives a sealed callback on `/v2/notify`
-  and forwards only ciphertext and a random ref under “OpenCode” / “New activity”. The
+  and forwards only ciphertext and a random ref under “OpenRho” / “New activity”. The
   notification extension authenticates and decrypts locally before showing a preview or
-  counting it. A failed or unavailable key leaves the placeholder; a tap routes only
-  from verified content. Removing the server forgets the ref, key and cached callback.
+  counting it (`NotificationCrypto.open` → `PushMessage` → `PushShown`). A failed or
+  unavailable key leaves the placeholder; a tap routes only from verified content.
+  Removing the server forgets the ref, key and cached callback.
   The app reads keys off the main actor (`NotificationKeysClient`) and caches each
   ref's derived key until it is paired again or removed. Clearing delivered
   notifications reads the session from the `<ref>:<sessionID>` thread the extension
-  wrote after verifying, decrypting only when it isn't there.
+  wrote after verifying, decrypting only when it isn't there. `PushLedger` (the App
+  Group's defaults) keeps a later `time` and remembers a clear for a day; a message older
+  than its clear shows silent and passive as “Already answered”, and a clear removes the
+  notifications it names through `DeliveredNotifications.clear(_:ref:)`, taking the
+  session off the badge ledger once none of its notifications is left.
   Empty `NOTIFY_RELAY_URL` hides notifications, and their row in Settings. OpenRho ships it empty until it
   runs its own relay. The share sheet keeps and sends no relay callback either
   (`ShareCredentials.keepsRelayCallbacks`), including one an earlier install saved. Older plugins do not understand v2 URLs;

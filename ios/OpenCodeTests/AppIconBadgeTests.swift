@@ -214,8 +214,9 @@ struct AppIconBadgeTests {
 
   // Node crypto ECDH/HKDF/AES-GCM vector: private scalars 1 and 2, nonce 00…0b.
   // Synthetic keys only; this also pins UTF-8, padded base64 and wire ordering.
+  // The box carries a v1 plugin message, so the phone's reader accepts it.
   private let encryptedRef = "12345678-1234-1234-1234-123456789abc"
-  private let encryptedBox = "AAECAwQFBgcICQoLC4dJyQruN1/zqsh/R/xDql8IOBGM6LrqRHv2TWWhg6SckoCRnM4Via3Ut8PuKBcnmgv5Cdv/yeOoUC/38P5ewf6O/jRfz49VMw8i4VvesvFmd8H8cN/N/YKJw2fd/yHT3bVOTwVKrJEpuEP3ljI3"
+  private let encryptedBox = "AAECAwQFBgcICQoLC4dLgkSzfl+98ep/BKIY+tHhzFrO6PSnSWb2TWWOzKCLpMfSxIlBkqXC4JWrMQw+jkyoSJGmkb/ROC++t/5I286J2QQYh8JWdFBf+0HLo/Z6JdnyId7H6ouJhTibjzlCpJu9SN/5xzmGwfPO0RQoLV+IkRwxAbFbM227Om/r3oqiE51I0Lj1Vklf9Wy9k4RMyhLDS8IQYjLiAwpHuQ=="
 
   private func notificationKey() throws -> SymmetricKey {
     let privateKey = try P256.KeyAgreement.PrivateKey(rawRepresentation: Data(repeating: 0, count: 31) + Data([1]))
@@ -244,11 +245,11 @@ struct AppIconBadgeTests {
     try store.establish(ref: ref, serverPublicKey: sender.publicKey.x963Representation.base64EncodedString())
     let peer = try NotificationCrypto.sharedKey(privateKey: sender, publicKey: phone, ref: ref)
     #expect(try store.sharedKey(ref: ref) == peer)
-    let message = NotificationCrypto.Payload(title: "Ready", body: "Review the change", sessionID: "ses_device", status: "succeeded")
-    let encrypted = try AES.GCM.seal(JSONEncoder().encode(message), using: peer, authenticating: Data("\(NotificationCrypto.context):\(ref)".utf8))
+    let text = #"{"v":1,"type":"plugin","id":"note_device","time":1795644290720,"sessionID":"ses_device","title":"Ready","body":"Review the change","data":{}}"#
+    let encrypted = try AES.GCM.seal(Data(text.utf8), using: peer, authenticating: Data("\(NotificationCrypto.context):\(ref)".utf8))
     let box = try #require(encrypted.combined).base64EncodedString()
     let remote: [AnyHashable: Any] = ["opencode": ["v": 2, "ref": ref, "box": box] as [String: Any]]
-    #expect(NotificationContent.verifiedPayload(in: remote)?.payload == message)
+    #expect(NotificationContent.verifiedPayload(in: remote)?.message == PushMessage.parse(text))
     // Pairing again replaces the cached key.
     let resender = P256.KeyAgreement.PrivateKey()
     try store.establish(ref: ref, serverPublicKey: resender.publicKey.x963Representation.base64EncodedString())
@@ -260,8 +261,11 @@ struct AppIconBadgeTests {
   }
 
   @Test func encryptedNotificationMatchesNodeCrypto() throws {
-    let payload = try NotificationCrypto.open(box: encryptedBox, ref: encryptedRef, key: notificationKey())
-    #expect(payload == .init(title: "Ready ✓", body: "A private result.", sessionID: "ses_interop", status: "succeeded"))
+    let message = try NotificationCrypto.open(box: encryptedBox, ref: encryptedRef, key: notificationKey())
+    #expect(message.type == "plugin")
+    #expect(message.title == "Ready ✓")
+    #expect(message.body == "A private result.")
+    #expect(message.sessionID == "ses_interop")
   }
 
   @Test func encryptedNotificationRejectsWrongKeyRefAndTampering() throws {
@@ -285,17 +289,17 @@ struct AppIconBadgeTests {
 
   @Test func notificationBoxLimitCountsDecodedBytes() throws {
     let key = try notificationKey()
-    var payload = NotificationCrypto.Payload(title: "Ready", body: "x", sessionID: "ses_limit", status: "succeeded")
-    let overhead = try JSONEncoder().encode(payload).count - 1
-    payload.body = String(repeating: "x", count: 2700 - 28 - overhead)
+    let prefix = "{\"v\":1,\"type\":\"plugin\",\"id\":\"limit\",\"time\":1,\"sessionID\":\"ses_limit\",\"title\":\"Ready\",\"body\":\""
+    let suffix = "\",\"data\":{}}"
+    let body = String(repeating: "x", count: 2700 - 28 - prefix.utf8.count - suffix.utf8.count)
+    let text = prefix + body + suffix
     let aad = Data("\(NotificationCrypto.context):\(encryptedRef)".utf8)
-    let sealed = try AES.GCM.seal(JSONEncoder().encode(payload), using: key, authenticating: aad)
+    let sealed = try AES.GCM.seal(Data(text.utf8), using: key, authenticating: aad)
     let bytes = try #require(sealed.combined)
     #expect(bytes.count == 2700)
     #expect(bytes.base64EncodedString().utf8.count == 3600)
-    #expect(try NotificationCrypto.open(box: bytes.base64EncodedString(), ref: encryptedRef, key: key) == payload)
-    payload.body += "x"
-    let oversized = try AES.GCM.seal(JSONEncoder().encode(payload), using: key, authenticating: aad)
+    #expect(try NotificationCrypto.open(box: bytes.base64EncodedString(), ref: encryptedRef, key: key).body == body)
+    let oversized = try AES.GCM.seal(Data((prefix + body + "x" + suffix).utf8), using: key, authenticating: aad)
     let box = try #require(oversized.combined).base64EncodedString()
     #expect(throws: (any Error).self) { try NotificationCrypto.open(box: box, ref: encryptedRef, key: key) }
   }
@@ -312,7 +316,7 @@ struct AppIconBadgeTests {
     let key = try notificationKey()
     let verified = try #require(NotificationContent.verifiedPayload(in: original.userInfo, sharedKey: { _ in key }))
     #expect(verified.ref == encryptedRef)
-    #expect(verified.payload.sessionID == "ses_interop")
+    #expect(verified.message.sessionID == "ses_interop")
     let content = NotificationContent.content(original, verified: verified)
     #expect(content.title == "Ready ✓")
     #expect(content.body == "A private result.")
@@ -322,7 +326,7 @@ struct AppIconBadgeTests {
     let envelope = try #require(content.userInfo["opencode"] as? [String: Any])
     #expect(Set(envelope.keys) == ["v", "ref", "box"])
     #expect(envelope["box"] as? String == encryptedBox)
-    #expect(NotificationContent.verifiedPayload(in: content.userInfo, sharedKey: { _ in key })?.payload == verified.payload)
+    #expect(NotificationContent.verifiedPayload(in: content.userInfo, sharedKey: { _ in key })?.message == verified.message)
   }
 
   @Test func hiddenWordsLeaveNeitherTheTitleNorTheAnswer() throws {
@@ -332,9 +336,40 @@ struct AppIconBadgeTests {
     let verified = try #require(NotificationContent.verifiedPayload(in: original.userInfo, sharedKey: { _ in key }))
     let content = NotificationContent.content(original, verified: verified, hidesWords: true)
     #expect(content.title == "OpenRho")
-    #expect(content.body == "Your agent is done or needs you.")
+    #expect(content.body == "New activity")
     // It still opens the right session.
     #expect(content.threadIdentifier == "\(encryptedRef):ses_interop")
+  }
+
+  @Test func hiddenWordsNameTheKindAndKeepTheCommandOut() throws {
+    let key = try notificationKey()
+    let aad = Data("\(NotificationCrypto.context):\(encryptedRef)".utf8)
+    let text = #"{"v":1,"type":"permission","id":"per_1","time":1,"sessionID":"ses_interop","title":"Fix the login bug","body":"Needs permission: shell","data":{"requestID":"per_1","replySessionID":"ses_interop","action":"shell","resources":["git push origin main"],"decisions":["once","reject"]}}"#
+    let sealed = try AES.GCM.seal(Data(text.utf8), using: key, authenticating: aad)
+    let box = try #require(sealed.combined).base64EncodedString()
+    let original = UNMutableNotificationContent()
+    original.userInfo = ["opencode": ["v": 2, "ref": encryptedRef, "box": box]]
+    let verified = try #require(NotificationContent.verifiedPayload(in: original.userInfo, sharedKey: { _ in key }))
+    let content = NotificationContent.content(original, verified: verified, hidesWords: true)
+    #expect(content.title == "OpenRho")
+    #expect(content.body == "Needs permission")
+    #expect(!content.body.contains("git push origin main"))
+    #expect(!content.body.contains("Fix the login bug"))
+    #expect(content.threadIdentifier == "\(encryptedRef):ses_interop")
+  }
+
+  @Test func aMessageWithoutASessionThreadsOnlyItsRef() throws {
+    let key = try notificationKey()
+    let text = #"{"v":1,"type":"plugin","id":"note_1","title":"Tests","body":"Something happened","data":{}}"#
+    let sealed = try AES.GCM.seal(Data(text.utf8), using: key, authenticating: Data("\(NotificationCrypto.context):\(encryptedRef)".utf8))
+    let box = try #require(sealed.combined).base64EncodedString()
+    let original = UNMutableNotificationContent()
+    original.userInfo = ["opencode": ["v": 2, "ref": encryptedRef, "box": box]]
+    let verified = try #require(NotificationContent.verifiedPayload(in: original.userInfo, sharedKey: { _ in key }))
+    let content = NotificationContent.content(original, verified: verified)
+    #expect(content.threadIdentifier == encryptedRef)
+    #expect(content.title == "Tests")
+    #expect(content.body == "Something happened")
   }
 
   @Test func unavailableKeysMissingBoxesAndTimeoutStayGeneric() throws {

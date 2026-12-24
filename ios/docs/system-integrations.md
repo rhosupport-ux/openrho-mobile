@@ -337,6 +337,29 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   tailnet). A server route that streams a workspace file to the phone would remove that
   step; it isn't built.
 
+## Push notifications
+
+- The engine seals one JSON message for this phone (`rho/push.md`): `v`, `type`,
+  `id`, `time`, `sessionID`, `directory`, `attention`, `title`, `body`, `data`.
+  `NotificationCrypto.open` returns `PushMessage`, the one reader of that JSON; it
+  needs only `v` and `type` and leaves out a key of the wrong type.
+- `PushShown.from` turns a message into a title and one line by kind (permission,
+  question, finished, failed, other), using Android’s `system_push_*` words. A known
+  type without its data, an unknown `type`, or an unknown `v` shows the message’s
+  own `title` and `body`; without a `body` it shows “New activity”. Hidden words are
+  “OpenRho” and one line by kind; no session title or command.
+- The thread is `<ref>:<sessionID>`, or only `<ref>` without a session. A tap
+  authenticates the box again and opens the session; with no session it opens the app.
+- `PushLedger` (App Group defaults, beside `AppBadgeLedger`) keeps order: a later
+  `time` wins, and a clear is remembered for a day. The service extension makes a
+  message older than its clear silent, passive and “Already answered”, and removes a
+  notification Notification Center still holds under the same id by opening its box.
+  A clear arrives silently to the app, which removes what it names through
+  `DeliveredNotifications.clear(_:ref:)` and takes a session off the badge ledger when
+  none of its notifications is left.
+- The extension’s Info.plist needs no background mode; the app’s
+  `UIBackgroundModes` has `remote-notification` beside `audio` for the silent clear.
+
 ## Verifying
 
 - Siri, the Action button, and a control's tap need a phone. `SystemIntegrationTests`
