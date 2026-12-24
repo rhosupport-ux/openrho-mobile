@@ -88,6 +88,7 @@
       "imported_at": "2026-12-20"
     },
     {
+<<<<<<< HEAD
       "id": "android-this-phone",
       "kind": "original-work",
       "upstream": "None",
@@ -98,6 +99,8 @@
       "imported_at": "2026-12-24"
     },
     {
+=======
+>>>>>>> android/gaps
       "id": "android-stl-view",
       "kind": "original-work",
       "upstream": "None",

@@ -435,19 +435,19 @@ fun DrawerListSessionCell(
                             modifier = Modifier.fillMaxWidth(),
                             revealProgress = { reveal.progress },
                         )
-                        // The state, then the model: in a narrow row the model gives way first.
                         val state = row.state
+                        val detail = row.detail
                         if (state != null) {
                             AgentStateLabel(
                                 state,
                                 color = if (onTint) Color.White else null,
                                 still = row.reducedMotion || LocalDrawerHidden.current.value,
                                 presses = presses,
-                                after = row.model,
+                                words = detail.joinToString(" · "),
                             )
-                        } else if (row.model != null) {
+                        } else if (detail.isNotEmpty()) {
                             Text(
-                                row.model,
+                                detail.joinToString(" · "),
                                 style = OpenCodeTextStyles.footnote,
                                 color = if (onTint) Color.White else colors.secondaryText,
                                 maxLines = 1,

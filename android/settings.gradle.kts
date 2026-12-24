@@ -24,6 +24,7 @@ include(
     ":server",
     ":engine",
     ":local",
+    ":phone",
     ":feature:session",
     ":feature:transcript",
     ":feature:composer",
