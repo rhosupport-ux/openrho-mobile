@@ -23,6 +23,8 @@ struct SessionSheetFeature {
     /// The composer's pick waiting for the next send: compaction applies it
     /// first, as the TUI does.
     var pendingModel: OpenCodeModelRef?
+    /// The timers this session set. Empty until the computer names some.
+    var timers: [SessionTimer] = []
 
     init(server: OpenCodeServer, sessionID: String) {
       self.server = server
@@ -71,6 +73,12 @@ struct SessionSheetFeature {
     case deleteTapped
     case deleteConfirmed
     case failureDismissed
+    case timersRequested
+    /// Nil when the computer didn't say: what is shown stays.
+    case timersLoaded([SessionTimer]?)
+    case timerPauseTapped(SessionTimer)
+    case timerDeleteTapped(SessionTimer)
+    case timerFailed(OpenCodeClientError)
     case delegate(Delegate)
 
     @CasePathable
@@ -94,6 +102,7 @@ struct SessionSheetFeature {
   @Dependency(\.continuousClock) var clock
   @Dependency(\.sessionExport) var sessionExport
   @Dependency(\.pasteboard) var pasteboard
+  @Dependency(\.sessionTimersClient) var sessionTimers
 
   var body: some Reducer<State, Action> {
     BindingReducer()
@@ -276,11 +285,56 @@ struct SessionSheetFeature {
       case .failureDismissed:
         state.failure = nil
         return .none
+
+      case .timersRequested:
+        return loadTimers(state)
+
+      case let .timersLoaded(timers):
+        if let timers { state.timers = timers }
+        return .none
+
+      case let .timerPauseTapped(timer):
+        guard let index = state.timers.firstIndex(where: { $0.id == timer.id }) else { return .none }
+        haptics.play(.tap)
+        let paused = !timer.isPaused
+        state.timers[index].status = paused ? "paused" : "active"
+        return change(state) { [sessionTimers, server = state.server] () throws(OpenCodeClientError) in
+          try await sessionTimers.setPaused(server, timer.id, paused)
+        }
+
+      case let .timerDeleteTapped(timer):
+        guard state.timers.contains(where: { $0.id == timer.id }) else { return .none }
+        haptics.play(.tap)
+        state.timers.removeAll { $0.id == timer.id }
+        return change(state) { [sessionTimers, server = state.server] () throws(OpenCodeClientError) in
+          try await sessionTimers.delete(server, timer.id)
+        }
+
+      case let .timerFailed(error):
+        return fail(&state, title: "Couldn’t Change the Timer", error)
       }
     }
   }
 
   nonisolated enum CancelID: Hashable, Sendable { case autoRenameFailure }
+
+  private func loadTimers(_ state: State) -> Effect<Action> {
+    .run { [sessionTimers, server = state.server, sessionID = state.sessionID] send in
+      await send(.timersLoaded(sessionTimers.list(server, sessionID)))
+    }
+  }
+
+  /// Sends the change, then shows what the computer has: also when it refused.
+  private func change(_ state: State, _ work: @escaping @Sendable () async throws(OpenCodeClientError) -> Void) -> Effect<Action> {
+    .run { [sessionTimers, server = state.server, sessionID = state.sessionID] send in
+      do throws(OpenCodeClientError) {
+        try await work()
+      } catch {
+        await send(.timerFailed(error))
+      }
+      await send(.timersLoaded(sessionTimers.list(server, sessionID)))
+    }
+  }
 
   private func fail(_ state: inout State, title: String, _ error: OpenCodeClientError) -> Effect<Action> {
     state.operation = nil

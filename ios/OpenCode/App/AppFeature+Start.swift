@@ -31,6 +31,7 @@ extension AppFeature {
     case .enterAddress: .send(.resonance(.addManuallyTapped))
     case let .ask(text): hasHome ? .send(.home(.newSessionAsked(text))) : .none
     case .computers: .send(hasHome ? .home(.serversRequested) : .start(.go(.connect)))
+    case .settings: hasHome ? .send(.home(.settingsTapped)) : .none
     case .signOut: .send(.account(.signOutTapped))
     case .signIn: .send(hasHome ? .account(.opened) : .start(.go(.signIn)))
     }

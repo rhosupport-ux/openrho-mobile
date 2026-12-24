@@ -42,7 +42,7 @@ struct YourPlan: View {
       }
       .padding(14)
       .startCard()
-      .sheet(isPresented: $asksToKeep) { KeepOrCancel(plan: plan) { store.send(.requested) } }
+      .sheet(isPresented: $asksToKeep) { KeepOrCancel(plan: plan, onReason: { store.send(.reasonGiven($0)) }) { store.send(.requested) } }
       if let note = plan.note {
         Text(note)
           .font(.footnote)
@@ -56,8 +56,10 @@ struct YourPlan: View {
 /// "Cancel Pro?": what the plan did, what stays, and two buttons that weigh the same.
 struct KeepOrCancel: View {
   let plan: RhobearPlan
+  let onReason: ([CancelReason]) -> Void
   /// Apple's own page was closed again: the cloud knows what came of it.
   let onReturn: () -> Void
+  @State private var why: Set<CancelReason> = []
   @State private var showsApple = false
   @Environment(\.dismiss) private var dismiss
 
@@ -76,10 +78,29 @@ struct KeepOrCancel: View {
           }
         }
         Text(plan.whatStays)
+        VStack(alignment: .leading, spacing: 0) {
+          Text("Why? Only if you want to say.").font(.headline).padding(.bottom, 4)
+          ForEach(CancelReason.allCases, id: \.self) { reason in
+            let isPicked = why.contains(reason)
+            Button { why.formSymmetricDifference([reason]) } label: {
+              HStack(spacing: 12) {
+                Image(systemName: isPicked ? "checkmark.square.fill" : "square")
+                  .foregroundStyle(isPicked ? ThemePalette.accent : ThemePalette.secondaryText)
+                Text(reason.title)
+                Spacer(minLength: 0)
+              }
+              .frame(minHeight: 44)
+              .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .accessibilityAddTraits(isPicked ? .isSelected : [])
+            .accessibilityIdentifier("plan-why-\(reason.rawValue)")
+          }
+        }
         VStack(spacing: 12) {
           Button { dismiss() } label: { Text("Keep my plan").frame(maxWidth: .infinity) }
             .accessibilityIdentifier("plan-keep")
-          Button { showsApple = true } label: { Text("Cancel at Apple").frame(maxWidth: .infinity) }
+          Button { leave() } label: { Text("Cancel at Apple").frame(maxWidth: .infinity) }
             .accessibilityIdentifier("plan-cancel-at-apple")
         }
         .openCodeSecondaryButton()
@@ -100,6 +121,13 @@ struct KeepOrCancel: View {
       onReturn()
       dismiss()
     }
+  }
+}
+
+extension KeepOrCancel {
+  private func leave() {
+    onReason(CancelReason.allCases.filter(why.contains))
+    showsApple = true
   }
 }
 

@@ -184,8 +184,9 @@ an emailed link. Signed in: the account's computers (`GET /v1/machines`), Sign O
   Prices are the store's own. The app never mentions buying anywhere else.
 - **Your plan (`YourPlan`), on You, same builds:** the plan's name and the day it renews. Cancel plan stands only
   where Apple bills it and opens Cancel Pro? (`KeepOrCancel`): what was done with it, in the cloud's own counts
-  (`GET /v1/billing/plan/tokens`; none, or no answer, and those lines aren't there), what stays, and two buttons that
-  weigh the same, Keep my plan and Cancel at Apple (Apple's own page). Your plan ends on a day is said only once the
+  (`GET /v1/billing/plan/tokens`; none, or no answer, and those lines aren't there), what stays, why (five answers, none
+  ticked beforehand, sent to `POST /v1/billing/plan/tokens/why` on the way out and never waited for), and two buttons
+  that weigh the same, Keep my plan and Cancel at Apple (Apple's own page). Your plan ends on a day is said only once the
   cloud says it no longer renews.
 - Tests: `RhobearAccountTests`, `StorePlansTests`.
 
@@ -934,7 +935,9 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   (tap to rename), project, directory, model, context (a ring that turns orange from
   80% of the window and red from 95%, hidden when the window is unknown), cost (a root
   includes its subagents), a **Media** row (Session Media, which replaces the sheet;
-  [media.md](media.md#session-media)), then Compact, Fork, Export (Markdown or JSON),
+  [media.md](media.md#session-media)), above it the **Timers** this session set on its computer, when
+  there are any (`SessionTimersCard`, `SessionTimersClient`, `/api/experimental/automation`): when each
+  runs next, Pause or Resume, Delete; a refused change is said and undone, then Compact, Fork, Export (Markdown or JSON),
   Pin, Mark as Read/Unread, Mute, Delete. The title's rename target grows downward over the location line to 44 pt
   or more as drawn: the sheet's grabber takes touches just above it.
 - The glass **…** button opens the same actions as a menu
@@ -1212,7 +1215,10 @@ window and every path below is off there (`SceneWindows.isSupported`,
   one **Let This Phone In** row opening `KeyDoorFeature`, then the list loads by itself.
   Each page says its own words for a first load, a computer that is off, an empty list, and an
   old computer without the route, with **Try Again** where trying helps; an old list stays
-  while a new one loads. Nothing is added or removed from the phone. The overview page keeps
+  while a new one loads. Nothing is added or removed from the phone. A computer that sends `may` with a connector gets a
+  menu under it while it isn't Off: **Allowed**, **Ask**, **Never**, and **Reads** only until one is
+  chosen (`PUT /api/experimental/mcp/{server}/may`); the choice shows at once and is read back from
+  the computer when it refuses. Without `may` there is no menu. The overview page keeps
   its look and uses the same reducer.
 - **Experimental** page (`ExperimentalSettingsView`, `Settings › Experimental`): the
   experiments in open groups by `ExperimentalGroup` (Composer, Calls, Drawer, Transcript;

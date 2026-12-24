@@ -11,9 +11,16 @@ nonisolated struct OpenCodeMCPServer: Equatable, Identifiable, Sendable {
     case unknown(String)
   }
 
+  /// What agents may do with it. `reads` holds until the person chooses.
+  enum May: String, CaseIterable, Sendable {
+    case allow, ask, never, reads
+  }
+
   var name: String
   var status: Status
   var integrationID: String?
+  /// Nil on a computer that doesn't offer the choice.
+  var may: May? = nil
 
   var id: String { name }
 }
@@ -98,6 +105,7 @@ nonisolated extension OpenCodeClient {
     var name: String
     var status: Status
     var integrationID: String?
+    var may: String?
 
     var server: OpenCodeMCPServer {
       let error = status.error ?? ""
@@ -109,7 +117,7 @@ nonisolated extension OpenCodeClient {
       case "needs_auth": .needsAuth(error)
       default: .unknown(status.status)
       }
-      return OpenCodeMCPServer(name: name, status: mapped, integrationID: integrationID)
+      return OpenCodeMCPServer(name: name, status: mapped, integrationID: integrationID, may: may.flatMap(OpenCodeMCPServer.May.init))
     }
   }
 
@@ -369,6 +377,23 @@ nonisolated extension OpenCodeClient {
   /// server that may already be stopped and sets it Off, the same either way.
   static func mcpConnectionIdempotency(connected: Bool) -> RequestIdempotency {
     connected ? .unsafe : .idempotent
+  }
+
+  /// `PUT /api/experimental/mcp/{server}/may`: `{"may": "allow" | "ask" | "never"}`, 204.
+  @concurrent
+  static func requestSetConnectorMay(
+    _ server: OpenCodeServer,
+    name: String,
+    may: OpenCodeMCPServer.May
+  ) async throws(OpenCodeClientError) {
+    struct Body: Encodable { var may: String }
+    _ = try await perform(
+      path: "/api/experimental/mcp/\(pathComponent(name))/may",
+      method: "PUT",
+      body: encodedBody(Body(may: may.rawValue)),
+      timeout: 30,
+      server: server
+    )
   }
 
   /// `POST /api/experimental/skill/{id}/turn`: `{"on": …}`, 204, and 404 when

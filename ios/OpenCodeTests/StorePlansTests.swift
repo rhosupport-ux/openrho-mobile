@@ -24,16 +24,23 @@ struct StorePlansTests {
     let status = Mutex(StorePlansTests.none)
     let prepare: (Int, String)
     let verify: (Int, String)
+    /// A purchase the cloud can't find, beside ones it knows.
+    let unknown: String?
+    /// Whether a purchase handed in shows as a plan at once.
+    let opens: Bool
     let sent = Mutex<[String]>([])
     let bought = Mutex<[String]>([])
     let finished = Mutex<[String]>([])
+    let reasons = Mutex<[String]>([])
 
     init(
       prepare: (Int, String) = (200, #"{"accountToken":"6f9619ff-8b86-d011-b42d-00c04fc964ff","products":{}}"#),
-      verify: (Int, String) = (200, #"{"active":true}"#)
+      verify: (Int, String) = (200, #"{"active":true}"#), unknown: String? = nil, opens: Bool = true
     ) {
       self.prepare = prepare
       self.verify = verify
+      self.unknown = unknown
+      self.opens = opens
     }
 
     var cloud: RhobearAccountClient {
@@ -44,9 +51,17 @@ struct StorePlansTests {
         case "/v1/plans/status": answer = (200, self.status.withLock { $0 })
         case "/v1/plans/store/prepare": answer = self.prepare
         case "/v1/plans/store/verify":
-          self.sent.withLock { $0.append(String(decoding: request.httpBody ?? Data(), as: UTF8.self)) }
-          if self.verify.0 == 200 { self.status.withLock { $0 = StorePlansTests.pro("apple") } }
+          let body = String(decoding: request.httpBody ?? Data(), as: UTF8.self)
+          self.sent.withLock { $0.append(body) }
+          if let unknown = self.unknown, body.contains(#""\#(unknown)""#) {
+            answer = (404, #"{"error":"purchase_not_found"}"#)
+            break
+          }
+          if self.verify.0 == 200, self.opens { self.status.withLock { $0 = StorePlansTests.pro("apple") } }
           answer = self.verify
+        case "/v1/billing/plan/tokens/why":
+          self.reasons.withLock { $0.append(String(decoding: request.httpBody ?? Data(), as: UTF8.self)) }
+          answer = (404, #"{"error":"no_plan"}"#)
         default: throw URLError(.notConnectedToInternet)
         }
         return (Data(answer.1.utf8), HTTPURLResponse(url: request.url!, statusCode: answer.0, httpVersion: nil, headerFields: nil)!)
@@ -138,6 +153,28 @@ struct StorePlansTests {
     await store.receive(\.loaded)
     #expect(world.bought.withLock { $0 }.isEmpty)
     #expect(store.state.shown.error == "This account already has a plan.")
+    #expect(store.state.shown.offers.isEmpty, "Nothing is for sale beside that sentence")
+  }
+
+  @Test
+  func anOldPurchaseTheCloudCannotFindDoesNotHideAGoodOne() async {
+    let world = World(unknown: "t-old")
+    let store = store(world, owned: ["t-old", "t-new"])
+    await store.send(.requested)
+    await store.receive(\.loaded)
+    #expect(world.sent.withLock { $0 }.count == 2)
+    #expect(world.finished.withLock { $0 } == ["t-new"])
+    #expect(store.state.shown.current?.channel == "apple")
+    #expect(store.state.shown.error == nil)
+  }
+
+  @Test
+  func aPaidPlanTheCloudDoesNotShowYetDoesNotVanish() async {
+    let store = store(World(opens: false), shown: onSale)
+    await store.send(.buyTapped(offers[1]))
+    await store.receive(\.loaded)
+    #expect(store.state.shown.error == "You’ve paid, but we couldn’t open your plan yet. You won’t pay twice.")
+    #expect(store.state.shown.offers.isEmpty)
   }
 
   @Test
@@ -190,6 +227,17 @@ struct StorePlansTests {
     await store.receive(\.loaded)
     #expect(store.state.shown == onSale)
     #expect(world.finished.withLock { $0 } == ["t8", "t9"])
+  }
+
+  @Test
+  func aReasonIsHandedOnAndARefusalOfItIsNotTheirs() async {
+    let world = World()
+    let store = store(world, shown: onSale)
+    await store.send(.reasonGiven([]))
+    await store.send(.reasonGiven([.costs, .once]))
+    await store.finish()
+    #expect(world.reasons.withLock { $0 } == [#"{"why":["costs","once"]}"#])
+    #expect(store.state.shown == onSale)
   }
 
   @Test
