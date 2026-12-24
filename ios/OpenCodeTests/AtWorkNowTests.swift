@@ -159,7 +159,7 @@ struct AtWorkNowTests {
     let store = makeStore(
       current: studio,
       saved: [laptop, shed],
-      atWork: { server in
+      atWork: { server throws(OpenCodeClientError) in
         if server.friendlyName == "Laptop" {
           throw OpenCodeClientError.unreachable(.timedOut)
         }

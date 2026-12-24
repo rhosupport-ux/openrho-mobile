@@ -107,7 +107,7 @@ struct PhoneModelsTests {
     }
 
     /// The first value is the state now, so a page opened again catches up.
-    private func makeStates() -> AsyncStream<[String: PhoneModelState]> {
+    private nonisolated func makeStates() -> AsyncStream<[String: PhoneModelState]> {
       AsyncStream { continuation in
         continuation.onTermination = { _ in
           self.terminations.withValue { $0 += 1 }
@@ -311,7 +311,7 @@ struct PhoneModelsTests {
     let store = makeStore(state, fake: fake)
 
     await store.send(.loadTapped(qwen.id))
-    await store.receive(.loadFailed(id: qwen.id, failure: .wrongFile)) {
+    await store.receive(.loadFailed(id: qwen.id, .wrongFile)) {
       $0.states[qwen.id] = .failed(.wrongFile)
     }
     #expect(store.state.stateOf(qwen.id) == .failed(.wrongFile))
@@ -320,7 +320,7 @@ struct PhoneModelsTests {
     #expect(PhoneModelFailure.wrongFile.actionTitle == "Try Again")
 
     await store.send(.loadTapped(qwen.id))
-    await store.receive(.loadFailed(id: qwen.id, failure: .wrongFile)) {
+    await store.receive(.loadFailed(id: qwen.id, .wrongFile)) {
       $0.states[qwen.id] = .failed(.wrongFile)
     }
     #expect(fake.loadCalls.value.count == 2, "Try Again asks the library again")
@@ -336,7 +336,7 @@ struct PhoneModelsTests {
     let store = makeStore(state, fake: fake)
 
     await store.send(.loadTapped(qwen.id))
-    await store.receive(.loadFailed(id: qwen.id, failure: failure)) {
+    await store.receive(.loadFailed(id: qwen.id, failure)) {
       $0.states[qwen.id] = .failed(failure)
     }
     #expect(store.state.stateOf(qwen.id) == .failed(failure))
@@ -539,7 +539,7 @@ struct PhoneModelsTests {
     let details = PhoneModelDetails(
       repo: hit.hit.repo, commit: "5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7081", isGated: true,
       files: [
-        PhoneModelFile(
+        PhoneFoundFile(
           name: "Llama-3.3-8B-Q4_K_M.gguf", bytes: 4_900_000_000,
           shape: "Q4_K_M", verdict: .slowly
         )
@@ -577,7 +577,7 @@ struct PhoneModelsTests {
     let details = PhoneModelDetails(
       repo: hit.hit.repo, commit: "9f2c1ab4c0d1e5f60718293a4b5c6d7e8f901234", isGated: false,
       files: [
-        PhoneModelFile(
+        PhoneFoundFile(
           name: "Qwen3.5-4B-Q4_K_M.gguf", bytes: 2_700_000_000,
           shape: "Q4_K_M", verdict: .well
         )
@@ -605,13 +605,13 @@ struct PhoneModelsTests {
     bytes: Int64 = 1_000_000,
     sha: String = "abc123",
     verdict: PhoneModelVerdict = .well
-  ) -> PhoneModelFile {
-    PhoneModelFile(name: name, bytes: bytes, sha256: sha, verdict: verdict)
+  ) -> PhoneFoundFile {
+    PhoneFoundFile(name: name, bytes: bytes, sha256: sha, verdict: verdict)
   }
 
   private func foundOffer(
     repo: String = "acme/Tiny-GGUF",
-    file: PhoneModelFile = PhoneModelFile(name: "tiny-Q4_K_M.gguf", bytes: 1_000_000, sha256: "abc123", verdict: .well)
+    file: PhoneFoundFile = PhoneFoundFile(name: "tiny-Q4_K_M.gguf", bytes: 1_000_000, sha256: "abc123", verdict: .well)
   ) -> PhoneModelOffer {
     PhoneModelOffer(
       card: PhoneModelCard(
@@ -784,7 +784,7 @@ struct PhoneModelsTests {
     let store = makeStore(state, fake: fake)
 
     await store.send(.loadTapped(qwen.id))
-    await store.receive(.loadFailed(id: qwen.id, failure: failure)) {
+    await store.receive(.loadFailed(id: qwen.id, failure)) {
       $0.states[qwen.id] = .failed(failure)
     }
     #expect(store.state.stateOf(qwen.id) == .failed(failure))

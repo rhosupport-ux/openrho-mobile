@@ -767,7 +767,7 @@ private struct PhoneModelFilesSheet: View {
 /// iPhone says so and has no button.
 private struct FileRow: View {
   let store: StoreOf<PhoneModelsFeature>
-  let file: PhoneModelFile
+  let file: PhoneFoundFile
   let fits: Bool
 
   private var isPreparing: Bool { store.preparingFile == file.id }

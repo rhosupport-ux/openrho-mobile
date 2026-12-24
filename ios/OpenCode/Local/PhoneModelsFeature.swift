@@ -47,7 +47,7 @@ struct PhoneModelsFeature {
     var details: PhoneModelDetails?
     var isLoadingDetails = false
     var detailsError: String?
-    /// The found file whose card is being made, by `PhoneModelFile.id`.
+    /// The found file whose card is being made, by `PhoneFoundFile.id`.
     var preparingFile: String?
     /// Why that file could not be made into a model, in plain words.
     var prepareError: String?
@@ -173,7 +173,7 @@ struct PhoneModelsFeature {
     case detailsDismissed
     /// A file row's Download: make the card, keep it, and start the same load
     /// as every other model.
-    case fileTapped(PhoneModelFile)
+    case fileTapped(PhoneFoundFile)
     case filePrepared(Result<PhoneModelOffer, PhoneModelFailure>)
 
     case keyFieldToggled
@@ -597,7 +597,7 @@ struct PhoneModelsFeature {
     let id = offer.id
     return .run { send in
       if let failure = await client.load(offer.card, allowMobile) {
-        await send(.loadFailed(id: id, failure: failure))
+        await send(.loadFailed(id: id, failure))
       }
     }
     .cancellable(id: CancelID.load(id), cancelInFlight: true)

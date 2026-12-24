@@ -48,7 +48,7 @@ struct PhoneModelsLiveTests {
   /// Search, details, then the card, exactly as the files sheet does.
   private func addTiny(
     _ live: PhoneModelsLiveLibrary
-  ) async -> (hit: PhoneModelSearchHit, file: PhoneModelFile, offer: PhoneModelOffer)? {
+  ) async -> (hit: PhoneModelSearchHit, file: PhoneFoundFile, offer: PhoneModelOffer)? {
     let hit: PhoneModelSearchHit
     switch await live.search("tiny") {
     case let .success(hits):

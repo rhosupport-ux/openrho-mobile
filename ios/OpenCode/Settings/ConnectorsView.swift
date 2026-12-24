@@ -79,7 +79,7 @@ struct ConnectorsView: View {
               mcp: mcp,
               computer: store.server.friendlyName,
               isChanging: store.changingMCP.contains(mcp.name),
-              signInOption: store.signInOption(mcp),
+              signInOption: store.state.signInOption(mcp),
               onToggle: { store.send(.connectorToggled(name: mcp.name, on: $0)) },
               onSignIn: { store.send(.signInTapped(mcp.name)) },
               onTryAgain: { store.send(.connectTapped(mcp.name)) },
