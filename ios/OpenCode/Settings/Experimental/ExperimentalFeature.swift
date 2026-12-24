@@ -17,6 +17,7 @@ nonisolated enum ExperimentalFeature: String, CaseIterable, Identifiable, Sendab
   case voiceCallMemory = "voice-call-memory"
   // Drawer
   case inboxSidebar = "inbox-sidebar"
+  case sessionList = "session-list"
   case sessionLiveActivity = "session-live-activity"
   case soundEffects = "sound-effects"
   // Transcript
@@ -40,6 +41,7 @@ nonisolated enum ExperimentalFeature: String, CaseIterable, Identifiable, Sendab
     // Calls start from earlier calls and can search them.
     case .voiceCallMemory: Row("Call Memory", .calls, "brain.head.profile", "Calls remember earlier calls")
     case .inboxSidebar: Row("Inbox Sidebar", .drawer, "tray")
+    case .sessionList: Row("Session List Options", .drawer, "list.bullet")
     case .sessionLiveActivity: Row("Session Live Activity", .drawer, "platter.filled.top.iphone", "Follow runs on the Lock Screen")
     // Settings › Sessions, in every build.
     case .soundEffects: Row("Sound Effects", nil, "speaker.wave.2.fill")

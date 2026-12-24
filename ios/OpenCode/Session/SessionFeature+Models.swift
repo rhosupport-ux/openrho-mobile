@@ -176,6 +176,9 @@ extension SessionFeature {
     case let .draftProjectTapped(project):
       return pickProject(project, byHand: true, &state)
 
+    case let .serverPicked(server):
+      return .send(.delegate(.switchServer(server)))
+
     case let .starterPromptTapped(text):
       // Typed in, not sent: the person sends it, as with What’s New’s Try It.
       guard state.canChooseProject, state.starterPrompts.contains(text), !state.hasPromptContent else { return .none }

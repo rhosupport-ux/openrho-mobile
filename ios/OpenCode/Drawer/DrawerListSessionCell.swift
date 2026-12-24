@@ -17,6 +17,8 @@ struct DrawerListRowActions {
   var delete: () -> Void
   var movePinUp: () -> Void
   var movePinDown: () -> Void
+  /// Session List Options: Close on an Open row; nil elsewhere.
+  var close: (() -> Void)? = nil
 }
 
 /// A drawer session row, laid out by hand. The project tile, the fading
@@ -198,21 +200,30 @@ final class DrawerListSessionCell: UICollectionViewCell {
     element.accessibilityLabel = row.session.title
     element.accessibilityValue = row.accessibilityValue
     element.accessibilityTraits = row.selected ? [.button, .selected] : .button
-    var custom = [
-      UIAccessibilityCustomAction(name: row.isPinnedSection ? "Unpin" : "Pin") { _ in actions.togglePin(); return true },
-      UIAccessibilityCustomAction(name: "Rename") { _ in actions.rename(); return true },
-      UIAccessibilityCustomAction(name: row.unread ? "Mark as Read" : "Mark as Unread") { _ in actions.toggleRead(); return true },
-    ]
-    if row.hidden, let unhide = actions.unhide {
-      custom.append(UIAccessibilityCustomAction(name: "Unhide") { _ in unhide(); return true })
+    var custom: [UIAccessibilityCustomAction] = []
+    if row.remote {
+      // Another computer's chat: a tap opens it there, and nothing changes it from here.
+      element.accessibilityTraits = .button
+    } else {
+      custom = [
+        UIAccessibilityCustomAction(name: row.isPinnedSection ? "Unpin" : "Pin") { _ in actions.togglePin(); return true },
+        UIAccessibilityCustomAction(name: "Rename") { _ in actions.rename(); return true },
+        UIAccessibilityCustomAction(name: row.unread ? "Mark as Read" : "Mark as Unread") { _ in actions.toggleRead(); return true },
+      ]
+      if row.hidden, let unhide = actions.unhide {
+        custom.append(UIAccessibilityCustomAction(name: "Unhide") { _ in unhide(); return true })
+      }
+      custom += [
+        UIAccessibilityCustomAction(name: "Archive") { _ in actions.archive(); return true },
+        UIAccessibilityCustomAction(name: "Delete") { _ in actions.delete(); return true },
+      ]
+      if row.isPinnedSection {
+        custom.append(UIAccessibilityCustomAction(name: "Move Up") { _ in actions.movePinUp(); return true })
+        custom.append(UIAccessibilityCustomAction(name: "Move Down") { _ in actions.movePinDown(); return true })
+      }
     }
-    custom += [
-      UIAccessibilityCustomAction(name: "Archive") { _ in actions.archive(); return true },
-      UIAccessibilityCustomAction(name: "Delete") { _ in actions.delete(); return true },
-    ]
-    if row.isPinnedSection {
-      custom.append(UIAccessibilityCustomAction(name: "Move Up") { _ in actions.movePinUp(); return true })
-      custom.append(UIAccessibilityCustomAction(name: "Move Down") { _ in actions.movePinDown(); return true })
+    if row.closable, let close = actions.close {
+      custom.append(UIAccessibilityCustomAction(name: "Close") { _ in close(); return true })
     }
     element.accessibilityCustomActions = custom
     element.activate = actions.select
@@ -265,15 +276,17 @@ final class DrawerListSessionCell: UICollectionViewCell {
   private func configureInteraction(_ row: DrawerListRow, actions: DrawerListRowActions, pinDrag: DrawerPinDrag?) {
     let interaction = DrawerRowInteraction(
       sessionID: row.session.id,
-      pinDrag: pinDrag,
+      reorderable: !row.remote,
+      holdsMenu: !row.remote,
+      pinDrag: row.remote ? nil : pinDrag,
       select: actions.select,
       pressed: { [weak self] in
         self?.symbol.press()
         actions.pressed()
       },
       menu: actions.menu,
-      beginDrag: actions.beginDrag,
-      windowTarget: row.style.row.opensWindows
+      beginDrag: row.remote ? nil : actions.beginDrag,
+      windowTarget: row.style.row.opensWindows && !row.remote
         ? SessionWindowTarget(serverID: row.server.persistenceID, sessionID: row.session.id) : nil,
       lifted: actions.lifted,
       reducedMotion: row.reducedMotion

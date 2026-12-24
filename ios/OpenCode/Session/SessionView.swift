@@ -50,6 +50,8 @@ struct SessionView: View {
   @Environment(\.motionXRay) var motionXRay
 #endif
   @Dependency(\.liveSocketWarmer) private var liveSocketWarmer
+  /// The saved computers, the one in use first: a new chat may start on another.
+  @Shared(.savedServers) var savedServers: [OpenCodeServer]
   @Dependency(\.sessionNotifications) var sessionNotifications
   @Dependency(\.diagnostics) private var diagnostics
   /// The header controls' laid-out height; the backdrop and pocket follow it.

@@ -287,6 +287,12 @@ struct HomeFeature {
     /// them, since it may have missed events.
     @ObservationStateIgnored var runChangesDuringRefresh: [String: Bool] = [:]
     @Shared(.pinnedSessionKeys) var pinnedSessionKeys: [String]
+    /// Session List Options: chats opened and not closed since, the last opened
+    /// first, keyed `serverID|sessionID` as the pins are.
+    @Shared(.openSessionKeys) var openSessionKeys: [String]
+    /// Session List Options: when each other saved computer's chats were last
+    /// asked for, so opening the drawer doesn't ask again too soon.
+    @ObservationStateIgnored var otherServerReads: [String: Date] = [:]
     @Shared(.lastViewedSessionIDs) var lastViewedSessionIDs: [String: String]
     @Shared(.openAtLaunchChoices) var openAtLaunchChoices: [String: OpenAtLaunch]
     @Shared(.openAtLaunchSessionIDs) var openAtLaunchSessionIDs: [String: String]
@@ -794,6 +800,10 @@ struct HomeFeature {
     /// The view opened the drawer `drawerOpenRequest` asked for.
     case drawerOpenRequestHandled
     case sessionTapped(String)
+    /// Session List Options: Close on a chat in Open.
+    case closeSession(server: OpenCodeServer, sessionID: String)
+    /// Session List Options: another saved computer's chats, read for the drawer.
+    case otherServerSnapshotLoaded(OpenCodeServer, OpenCodeHomeSnapshot)
     case togglePin(String)
     case toggleMute(String)
     /// Clears a legacy `hidden-sessions.json` entry; Hide itself is retired in favour of Archive.
@@ -906,6 +916,7 @@ struct HomeFeature {
     case viewReceipt(String)
     case forYou(String)
     case sessionSearch, olderSessions
+    case otherServers
   }
 
   /// Mark All as Read receipts in flight at once.
@@ -936,6 +947,8 @@ struct HomeFeature {
   /// How many uncached rows to warm after each snapshot. Rows that need you
   /// or are running come first; the rest by recency.
   static let prefetchCount = 3
+  /// Session List Options: how long another computer's chats stay fresh.
+  static let otherServersFreshSeconds: TimeInterval = 30
   /// Bounds the in-memory transcripts so long drawer browsing cannot keep an
   /// unbounded second copy of history.
   static let transcriptMemoryLimit = 8

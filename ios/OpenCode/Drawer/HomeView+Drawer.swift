@@ -102,6 +102,20 @@ extension HomeView {
   /// Home's state itself. Only what this view knows (selection, environment,
   /// the gaps) and does (navigation, menus) is passed in.
   private func sessionList(width: CGFloat, insets: EdgeInsets, footerBottom: CGFloat, customBottom: Bool) -> some View {
+    let sessionListExperiment = ExperimentalFeature.sessionList.isActive(sessionListSwitch)
+    let listOptions: DrawerSessionListOptions? = sessionListOptionsOn(
+      experimentOn: sessionListExperiment,
+      savedServers: savedServers.count
+    ) ? DrawerSessionListOptions(
+      showsOpen: sessionListShowsOpen && sessionListExperiment,
+      grouping: sessionListGrouping,
+      otherServers: drawerOtherServers(
+        savedServers: savedServers,
+        hiddenServerIDs: sessionListHiddenServerIDs,
+        cachedSnapshots: cachedHomeSnapshots,
+        currentServerID: store.server.persistenceID
+      )
+    ) : nil
     let inputs = DrawerListInputs(
       selectedSessionID: drawerSelectedSessionID,
       reducedMotion: reducedMotion,
@@ -115,7 +129,8 @@ extension HomeView {
       style: DrawerListStyle(),
       catchUpFocusRequests: catchUpFocusRequests,
       serverSwap: serverSwapTarget,
-      modelNames: modelNamesByServer[store.server.persistenceID] ?? ModelDisplayNames()
+      modelNamesByServer: modelNamesByServer,
+      sessionList: listOptions
     )
     let actions = DrawerListActions(
       select: { selectSession($0) },
@@ -151,6 +166,13 @@ extension HomeView {
         case nil:
           break
         }
+      },
+      selectOnServer: { server, id in
+        endSearch()
+        store.send(.sessionOnServerTapped(server, id))
+      },
+      closeSession: { server, id in
+        store.send(.closeSession(server: server, sessionID: id))
       }
     )
     return GeometryReader { proxy in

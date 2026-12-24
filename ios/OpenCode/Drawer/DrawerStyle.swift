@@ -418,6 +418,12 @@ struct RecentRowMenu<Items: View>: ViewModifier {
 nonisolated enum DrawerSectionHeaderKind: Hashable, Sendable {
   case pinned
   case recents
+  /// Session List Options: the chats opened and not closed since.
+  case open
+  /// Session List Options: Recents grouped by day.
+  case today
+  case yesterday
+  case older
 }
 
 /// Marks a Pinned or Recents section header cell so `DrawerPinDrag` can measure

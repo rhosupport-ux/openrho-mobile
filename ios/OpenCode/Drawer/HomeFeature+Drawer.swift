@@ -21,7 +21,10 @@ extension HomeFeature {
       // again now, so the one they open already has what's new.
       let likely = state.sessionsByPriority().prefix(Self.prefetchCount).map(\.id)
       // Ahead of any read still waiting out its delay.
-      return .merge(likely.map { refreshCachedTranscript(&state, $0, freshFor: 5, force: true) })
+      return .merge(
+        .merge(likely.map { refreshCachedTranscript(&state, $0, freshFor: 5, force: true) }),
+        readOtherServers(&state)
+      )
 
     case let .drawerRowPressed(sessionID):
       // The tap usually follows within a few hundred milliseconds.
@@ -133,9 +136,17 @@ extension HomeFeature {
       state.drawerOpenRequest = nil
       return .none
 
+    case let .closeSession(server, sessionID):
+      // Session List Options: Close on a chat in Open.
+      let key = server.persistenceID + "|" + sessionID
+      guard state.openSessionKeys.contains(key) else { return .none }
+      state.$openSessionKeys.withLock { $0.removeAll { $0 == key } }
+      return .none
+
     case let .sessionTapped(sessionID):
       // Navigation and cached transcripts do not require a live event stream.
       guard let session = state.sessions.first(where: { $0.id == sessionID }) else { return .none }
+      noteSessionOpened(session, into: &state)
       let moveReason = state.nextMoveReason
       if state.pendingSubagentPush?.parentID != sessionID { state.pendingSubagentPush = nil }
       // A subagent (a link, a notification, the voice agent) lands pushed

@@ -17,6 +17,8 @@ import UIKit.UIGestureRecognizerSubclass
 struct DrawerRowInteraction {
   var sessionID: String
   var reorderable: Bool = true
+  /// A hold opens a menu. Another computer's chat has none to open.
+  var holdsMenu: Bool = true
   var pinDrag: DrawerPinDrag? = nil
   var select: () -> Void
   /// A finger rested on the row (`Coordinator.pressDelay`) ahead of a tap;
@@ -36,7 +38,9 @@ struct DrawerRowInteraction {
     coordinator.rowView = view
     Coordinator.coordinators.add(coordinator)
     view.sessionID = coordinator.row.sessionID
-    view.addInteraction(UIContextMenuInteraction(delegate: coordinator))
+    if coordinator.row.holdsMenu {
+      view.addInteraction(UIContextMenuInteraction(delegate: coordinator))
+    }
     let drag = UIDragInteraction(delegate: coordinator)
     drag.isEnabled = coordinator.row.reorderable
     view.addInteraction(drag)
