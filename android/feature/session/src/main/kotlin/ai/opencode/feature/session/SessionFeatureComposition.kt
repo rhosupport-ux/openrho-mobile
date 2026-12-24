@@ -226,6 +226,12 @@ internal fun SessionFeature.composedBody(): Reducer<State, Action> {
                 val needsInput = state.hasPendingRequests
                 Reduced(state.copy(voice = state.voice?.copy(targetNeedsInput = needsInput)))
             }
+            // Pictures in the message box go with the next thing said.
+            .onChange({ state -> state.voicePictures?.map { it.id } }) { old, _, state ->
+                val pictures = state.voicePictures ?: return@onChange Reduced(state)
+                if (old.orEmpty() == pictures.map { it.id }) return@onChange Reduced(state)
+                Reduced(state, Effect.send(Action.voicePresented(VoiceFeature.Action.PicturesChanged(pictures))))
+            }
             // A compaction in the call's session drops the delegation header from its context, so
             // the next delegation explains itself again (D4a).
             .onChange({ it.voiceCompaction }) { _, _, state ->

@@ -15,6 +15,7 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.moveToBackgroundBeforeSteer
 import ai.opencode.server.retry.RetryBudget
 import ai.opencode.server.sendPromptConfirming
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -60,6 +61,8 @@ data class VoiceWorkTarget(
      * already creating: creating it again finds that one.
      */
     val newSessionID: String? = null,
+    /** Set only on a submission: the message box's pictures it carries. */
+    val pictures: List<OpenCodeOutgoingAttachment> = emptyList(),
 )
 
 data class VoiceWorkAdmission(
@@ -435,7 +438,7 @@ class VoiceWorkClient(
                     refused ?: run {
                         if (created == null) client.moveToBackgroundBeforeSteer(target.server, sessionID)
                         val promptID = budget.required {
-                            client.sendPromptConfirming(target.server, sessionID, text, OpenCodeDelivery.Steer)
+                            client.sendPromptConfirming(target.server, sessionID, text, OpenCodeDelivery.Steer, attachments = target.pictures)
                         }
                         VoiceWorkAdmission(promptID = promptID, createdSession = created)
                     }

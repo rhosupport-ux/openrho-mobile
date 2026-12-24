@@ -627,6 +627,8 @@ object VoiceInstructions {
         val userSeesScreen: Boolean = false,
         /** The built-in delegator can record the user saying they're looking (`set_user_looking`). */
         val recordsLooking: Boolean = false,
+        /** Pictures in the message box that wait for the next request. */
+        val pictures: Int = 0,
     )
 
     val delegateTool = RealtimeFunctionTool(
@@ -663,8 +665,17 @@ object VoiceInstructions {
         } else {
             "You are attached to the coding session \"${context.sessionTitle}\" in the project folder \"${context.directoryName}\"."
         }
-        val page = context.viewing ?: return session
-        return session + " " + viewing(page)
+        return listOfNotNull(session, context.viewing?.let(::viewing), if (context.pictures > 0) pictures(context.pictures) else null)
+            .joinToString(" ")
+    }
+
+    /** What the voice model hears of the pictures in the message box. */
+    fun pictures(count: Int): String {
+        val one = count == 1
+        val them = if (one) "it" else "them"
+        return "The user put ${if (one) "a picture" else "$count pictures"} in the message box to talk about. " +
+            "You can't see $them, the session can: ${if (one) "it goes" else "they go"} along with the next request you delegate. " +
+            "Delegate whatever they ask about $them, and never guess what ${if (one) "it shows" else "they show"}."
     }
 
     /** What the user is looking at in the in-app browser. */

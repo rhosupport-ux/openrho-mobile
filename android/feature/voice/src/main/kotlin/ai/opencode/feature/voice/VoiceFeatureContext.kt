@@ -113,6 +113,9 @@ internal fun delegatorContext(state: VoiceFeature.State, otherRequests: Int): St
         otherDelegatorRequestsInFlight = otherRequests,
         screen = state.screenVisibility,
     )
+    if (state.waitingPictures.isNotEmpty()) {
+        text += "\nThe user put ${state.waitingPictures.size} picture(s) in the message box: they go with the message you send, and the session's agent sees them."
+    }
     val move = state.lastMove
     if (move != null) {
         val ago = secondsBetween(move.at, now)
