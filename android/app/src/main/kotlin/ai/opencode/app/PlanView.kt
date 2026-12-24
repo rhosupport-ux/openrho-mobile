@@ -5,6 +5,7 @@ import ai.opencode.core.R as CoreR
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
+import ai.opencode.core.ui.LoadingRows
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.OpenURLClient
@@ -62,7 +63,7 @@ internal fun PlanSectionContent(flow: PlansFlow, onBuy: (String) -> Unit, onRetr
     if (!nothingYet && flow.current?.active != true && flow.offers.isEmpty() && flow.notice == null && flow.error == null) return
     Column(Modifier.fillMaxWidth().padding(top = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text(stringResource(R.string.app_plans_title), style = OpenCodeTextStyles.headline, modifier = Modifier.semantics { heading() })
-        if (nothingYet) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+        if (nothingYet) LoadingRows(stringResource(CoreR.string.common_loading), count = 3)
         flow.current?.takeIf { it.active }?.let { CurrentPlan(it) }
         flow.offers.forEach { offer -> OfferCard(offer, flow, onBuy) }
         if (flow.offers.isNotEmpty()) Line(stringResource(R.string.app_plans_terms))

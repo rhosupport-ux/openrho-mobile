@@ -11,6 +11,7 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
 import ai.opencode.core.strings.localized
+import ai.opencode.core.ui.LoadingPage
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -24,7 +25,6 @@ import ai.opencode.server.model.GuardState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -159,6 +159,7 @@ fun WhatMayItDoView(store: SettingsStore) {
 
     Box(Modifier.fillMaxSize()) {
         SettingsPageScaffold(title = stringResource(R.string.settings_may_do_title), store = store) {
+            if (everywhere == null && error == null && !state.hasLoaded) item(key = "loading") { LoadingPage(stringResource(CoreR.string.common_loading)) }
             if (everywhere != null) {
                 settingsSection(key = "everywhere", footer = footerText(everyChatFooter)) {
                     SettingsValueRow(
@@ -220,7 +221,6 @@ fun WhatMayItDoView(store: SettingsStore) {
                 modifier = Modifier.align(Alignment.Center),
                 description = stringResource(R.string.settings_may_do_update_description),
             )
-            else -> CircularProgressIndicator(Modifier.align(Alignment.Center))
         }
     }
 }

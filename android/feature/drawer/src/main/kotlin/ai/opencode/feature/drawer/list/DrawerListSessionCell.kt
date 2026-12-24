@@ -75,6 +75,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -434,12 +435,23 @@ fun DrawerListSessionCell(
                             modifier = Modifier.fillMaxWidth(),
                             revealProgress = { reveal.progress },
                         )
-                        row.state?.let {
+                        // The state, then the model: in a narrow row the model gives way first.
+                        val state = row.state
+                        if (state != null) {
                             AgentStateLabel(
-                                it,
+                                state,
                                 color = if (onTint) Color.White else null,
                                 still = row.reducedMotion || LocalDrawerHidden.current.value,
                                 presses = presses,
+                                after = row.model,
+                            )
+                        } else if (row.model != null) {
+                            Text(
+                                row.model,
+                                style = OpenCodeTextStyles.footnote,
+                                color = if (onTint) Color.White else colors.secondaryText,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }

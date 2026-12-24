@@ -1,6 +1,7 @@
 package ai.opencode.feature.session
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.LoadingPage
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.motion.transitionBlur
@@ -51,7 +52,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -635,7 +635,7 @@ fun FolderBrowserView(store: StoreOf<FolderBrowserFeature.State, FolderBrowserFe
                 }
             }
             when (listing) {
-                null, FolderBrowserFeature.Listing.Loading -> Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                null, FolderBrowserFeature.Listing.Loading -> LoadingPage(stringResource(CoreR.string.common_loading))
                 is FolderBrowserFeature.Listing.Failed -> OpenCodeContentUnavailable(
                     symbol = SFSymbol.ExclamationmarkTriangle,
                     title = stringResource(R.string.session_folder_open_failed_title),

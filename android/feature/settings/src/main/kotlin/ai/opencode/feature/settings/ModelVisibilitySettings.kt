@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.ui.LoadingPage
 import ai.opencode.core.ui.OpenCodeContentUnavailable
 import ai.opencode.core.ui.OpenCodeSearchField
 import ai.opencode.core.R as CoreR
@@ -32,7 +33,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -218,6 +218,7 @@ fun ModelVisibilitySettingsView(store: SettingsStore) {
                 }
             }
             val providers = state.providers
+            if (state.isLoading && state.models.isEmpty()) item(key = "loading") { LoadingPage(stringResource(CoreR.string.common_loading)) }
             if (providers.isNotEmpty()) {
                 settingsSection(key = "providers", header = providersHeader) {
                     providers.forEachIndexed { index, provider ->
@@ -261,9 +262,7 @@ fun ModelVisibilitySettingsView(store: SettingsStore) {
                 }
             }
         }
-        if (state.isLoading && state.models.isEmpty()) {
-            CircularProgressIndicator(Modifier.align(Alignment.Center))
-        } else if (state.loadError != null && state.models.isEmpty()) {
+        if (!state.isLoading && state.loadError != null && state.models.isEmpty()) {
             OpenCodeContentUnavailable(
                 symbol = SFSymbol.ExclamationmarkTriangle,
                 title = stringResource(R.string.settings_models_load_failed_title),

@@ -1119,7 +1119,7 @@ class OpenCodeClientDecodingTests {
               {"id":"msg_dropped","type":"assistant","content":[],"error":{"type":"provider.transport","message":"Connection lost while reading the response: ECONNRESET"}},
               {"id":"msg_filter","type":"assistant","content":[],"error":{"type":"provider.content-filter","message":"Provider blocked the response"}},
               {"id":"msg_long","type":"assistant","content":[],"error":{"type":"provider.invalid-request","message":"prompt is too long: 214733 tokens > 200000 maximum","status":400}},
-              {"id":"msg_rate","type":"assistant","content":[],"error":{"type":"provider.rate-limit","message":"Rate limited {\"code\":429}","status":429}},
+              {"id":"msg_rate","type":"assistant","model":{"id":"claude-opus-5-5","providerID":"anthropic"},"content":[],"error":{"type":"provider.rate-limit","message":"Rate limited {\"code\":429}","status":429}},
               {"id":"msg_stopped","type":"assistant","content":[],"error":{"type":"aborted","message":"Step interrupted"}},
               {"id":"msg_ok","type":"idle","outcome":"succeeded"}
             ]}
@@ -1149,6 +1149,7 @@ class OpenCodeClientDecodingTests {
             ),
             errors.map { it.second.action },
         )
+        assertEquals(listOf(null, "Anthropic · 429", "400", null, null, null), errors.map { it.second.refusedBy })
         assertEquals("provider.rate-limit · 429\nRate limited {\"code\":429}", errors[1].second.details)
         assertTrue(errors[5].second.beforeReply)
         assertTrue(errors[0].second.isStop && errors[0].second.actions.isEmpty())

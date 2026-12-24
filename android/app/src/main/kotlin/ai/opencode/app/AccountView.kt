@@ -4,6 +4,7 @@ import ai.opencode.core.R as CoreR
 import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
+import ai.opencode.core.ui.LoadingRows
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeSheetHandle
@@ -39,7 +40,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -80,7 +80,7 @@ internal fun StartSignIn(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     LaunchedEffect(Unit) { store.send(AppFeature.Action.Account(AccountAction.OptionsRequested)) }
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         when {
-            flow.methods == null -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+            flow.methods == null -> LoadingRows(stringResource(CoreR.string.common_loading), count = 3)
             flow.methods.isNullOrEmpty() -> {
                 Text(stringResource(R.string.app_account_unreachable), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.secondaryText, textAlign = TextAlign.Center)
                 TextButton(onClick = { store.send(AppFeature.Action.Account(AccountAction.OptionsRequested)) }) { Text(stringResource(CoreR.string.common_try_again)) }
@@ -180,7 +180,7 @@ internal fun YourServersSection(store: StoreOf<AppFeature.State, AppFeature.Acti
             }
             val machines = flow.machines
             when {
-                machines == null && flow.isLoadingMachines -> CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                machines == null && flow.isLoadingMachines -> LoadingRows(stringResource(CoreR.string.common_loading), count = 2)
                 machines.isNullOrEmpty() && flow.error == null -> Text(
                     stringResource(R.string.app_account_no_servers),
                     style = OpenCodeTextStyles.body,
