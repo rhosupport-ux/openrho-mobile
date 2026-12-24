@@ -325,6 +325,9 @@ extension SessionView {
           store.send(.familyPicked(rootID))
         }
       }
+      if showsSessionMenu, let guardState = store.guardState, guardState.now.mode == .go {
+        JustGoSign(ends: guardState.ends) { store.send(.guardChoice(.picked(.big))) }
+      }
       if showsSessionMenu {
         if hostsSessionMenu {
           sessionMenuButton
@@ -366,7 +369,8 @@ extension SessionView {
       Label("More", systemImage: "ellipsis")
     }
     .accessibilityIdentifier("session-menu")
-    .task(id: store.session?.id) { store.send(.guardChoice(.shown)) }
+    // Again after a lost connection: the computer may have changed the choice meanwhile.
+    .task(id: "\(store.session?.id ?? "") \(store.isResyncing)") { store.send(.guardChoice(.shown)) }
   }
 
   @ViewBuilder

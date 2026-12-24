@@ -64,4 +64,12 @@ struct WhatMayItDoTests {
       $0.hasLoaded = true
     }
   }
+
+  @Test func theComputersOwnChangeIsHeard() throws {
+    func event(_ frame: String) throws -> OpenCodeServerEvent? {
+      try OpenCodeClient.decodeStreamFrame(Data(frame.utf8), decoder: JSONDecoder())
+    }
+    #expect(try event(#"{"type":"guard.updated","data":{"sessionID":"ses_1"}}"#) == .guardChanged(sessionID: "ses_1"))
+    #expect(try event(#"{"type":"guard.updated","data":{}}"#) == .guardChanged(sessionID: nil))
+  }
 }

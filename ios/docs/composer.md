@@ -1097,7 +1097,8 @@ extra attempts; the identity is observational only (network-resilience.md).
   Always); No, which sends the bar's text as what to do instead. `allowGuarded` sends only a scope the card offers.
   A pick belongs to one request ID: when a file changes while the question waits, the computer asks again under a new one.
 - How freely an agent works (`GuardMode`: ask, big, go) is picked in the session's menu (`GuardChoiceMenu`,
-  `SessionFeature+Guard.swift`), read when the menu opens. The phone can end “Just Go”, never switch it on: the computer
+  `SessionFeature+Guard.swift`), read when the session and its menu open and on `guard.updated`. While “Just Go” is on, `JustGoSign` stands in the
+  header; a tap ends it. The phone can end “Just Go”, never switch it on: the computer
   refuses it from away. A computer without the choice answers 404 and the menu has no such row.
 - Permissions name the action from the tool call's `description` and fold what's asked
   to a one- or two-line summary (`PermissionSummary`: the command on one line, or the

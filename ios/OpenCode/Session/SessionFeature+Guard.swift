@@ -106,3 +106,33 @@ struct GuardChoiceMenu: View {
     }
   }
 }
+
+/// Stands in the chat's header for as long as nothing is asked; a tap ends it.
+struct JustGoSign: View {
+  let ends: Date?
+  let onEnd: () -> Void
+
+  var body: some View {
+    Button(action: onEnd) {
+      HStack(spacing: 6) {
+        Text("Just Go")
+        Image(systemName: "xmark")
+          .imageScale(.small)
+      }
+      .font(.footnote.weight(.semibold))
+      .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+      .foregroundStyle(.orange)
+      .lineLimit(1)
+      .fixedSize()
+      .padding(.horizontal, 12)
+      .frame(height: 44)
+      .openCodeGlass(in: .capsule, interactive: true)
+      .contentShape(.capsule)
+    }
+    .buttonStyle(.plain)
+    .accessibilityLabel("Just Go is on. Nothing is asked.")
+    .accessibilityHint("Ends it: big things are asked again")
+    .accessibilityValue(ends.map { "Until \($0.formatted(date: .omitted, time: .shortened))" } ?? "")
+    .accessibilityIdentifier("session-just-go")
+  }
+}
