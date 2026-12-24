@@ -143,7 +143,7 @@ struct ReplyReportView: View {
       if store.failed {
         Section {
           Label("Couldn’t confirm that the report arrived. Check your connection and try again.", systemImage: "exclamationmark.triangle")
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
         }
       }
       Section("What’s Wrong with It?") {

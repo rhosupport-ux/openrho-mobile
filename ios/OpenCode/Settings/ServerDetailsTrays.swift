@@ -170,8 +170,8 @@ struct MCPServerTray: View {
               .padding(14)
               .background {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                  .fill(.red.opacity(0.1))
-                  .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(.red.opacity(0.25), lineWidth: 0.5))
+                  .fill(ThemePalette.stopped.opacity(0.1))
+                  .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(ThemePalette.stopped.opacity(0.25), lineWidth: 0.5))
               }
               .accessibilityIdentifier("server-details-error")
           }

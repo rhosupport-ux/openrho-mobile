@@ -306,9 +306,9 @@ struct LinkPreviewSummary {
 
   static func stateColor(_ state: GitHubPreview.State) -> Color {
     switch state {
-    case .open: .green
+    case .open: ThemePalette.done
     case .merged, .completed: .purple
-    case .closed: .red
+    case .closed: ThemePalette.stopped
     case .draft, .notPlanned: .secondary
     }
   }

@@ -55,11 +55,15 @@ struct YouView: View {
   }
 
   @ViewBuilder private var account: some View {
-    Text("You")
-      .font(.title.weight(.bold))
-      .foregroundStyle(ThemePalette.strongText)
-      .accessibilityAddTraits(.isHeader)
-      .frame(maxWidth: .infinity, alignment: .leading)
+    HStack {
+      Text("You")
+        .font(.title.weight(.bold))
+        .foregroundStyle(ThemePalette.strongText)
+        .accessibilityAddTraits(.isHeader)
+      Spacer(minLength: 0)
+      AppearanceModeMenu { store.send(.modePicked($0)) }
+        .foregroundStyle(ThemePalette.secondaryText)
+    }
     HStack(spacing: 12) {
       if let person { StartLetter(letter: person.name.prefix(1).uppercased(), size: 40) }
       VStack(alignment: .leading, spacing: 2) {

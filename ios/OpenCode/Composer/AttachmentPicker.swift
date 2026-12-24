@@ -158,7 +158,7 @@ struct AttachmentPickerButton: View {
   private var dictationCircle: some View {
     let diameter = min(circleDiameter * (ComposerTunables.buttonDiameter.value / 34), 44)
     return Circle()
-      .fill(cancelArmed ? Color.red : Color(.tertiarySystemFill))
+      .fill(cancelArmed ? ThemePalette.stopped : Color(.tertiarySystemFill))
       .frame(width: diameter, height: diameter)
       .scaleEffect(reduceMotion ? 1 : isDictating ? (cancelArmed ? 1.1 : 1) : 0.6)
       .opacity(isDictating ? 1 : 0) // tap-target: ok the dictation circle is decoration under the mic, which owns the touch

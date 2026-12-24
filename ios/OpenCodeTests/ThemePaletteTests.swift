@@ -11,7 +11,7 @@ import UIKit
 struct ThemePaletteTests {
   @Test func allCuratedThemesResolveLightAndDarkPalettes() {
     #expect(AppTheme.allCases.map(\.rawValue) == [
-      "system", "openrho", "oc-2", "tokyonight", "catppuccin", "dracula", "rosepine", "github",
+      "system", "openrho", "graphite", "pink", "clear", "oc-2", "tokyonight", "catppuccin", "dracula", "rosepine", "github",
     ])
 
     for theme in AppTheme.allCases {
@@ -69,6 +69,30 @@ struct ThemePaletteTests {
         )
       }
     }
+  }
+
+  /// Colour alone never says a state, but in the house skins it can be read.
+  @Test func theHouseSkinsStateColoursStandOffEveryGround() throws {
+    for theme in [AppTheme.graphite, .pink, .clear] {
+      let definition = ThemePalette.definition(for: theme)
+      for (mode, variant) in [("light", definition.light), ("dark", definition.dark)] {
+        let states = try #require(variant.states)
+        for (name, color) in [("done", states.done), ("waiting", states.waiting), ("stopped", states.stopped), ("note", states.note)] {
+          for ground in [variant.canvas, variant.canvasWeak] {
+            #expect(color.contrastRatio(against: ground) >= 4.5, "\(theme.title) (\(mode)) \(name)")
+          }
+        }
+      }
+    }
+    #expect(ThemePalette.openrho.light.states == nil)
+  }
+
+  @Test func aSkinBringsItsStateColoursAndEveryOtherThemeKeepsTheSystems() {
+    let clear = UITraitCollection { $0.userInterfaceStyle = .light; $0.appTheme = .clear }
+    let house = UITraitCollection { $0.userInterfaceStyle = .light; $0.appTheme = .openrho }
+    #expect(ThemePalette.uiStopped.resolvedColor(with: clear) == ThemePalette.clear.light.states?.stopped.uiColor)
+    #expect(ThemePalette.uiStopped.resolvedColor(with: house) == UIColor.systemRed.resolvedColor(with: house))
+    #expect(ThemePalette.uiDone.resolvedColor(with: house) == UIColor.systemGreen.resolvedColor(with: house))
   }
 
   @Test func oklchDerivedSwatchesAndDiffsHaveConsistentPerceptualLightnessAndHue() {

@@ -181,7 +181,7 @@ struct VoiceProviderAccountPage: View {
             .foregroundStyle(.secondary)
         } else if store.hasOpenAIKey, store.isActiveKeyVerified {
           Label("OpenAI accepted this key.", systemImage: "checkmark.circle.fill")
-            .foregroundStyle(.green)
+            .foregroundStyle(ThemePalette.done)
             .accessibilityIdentifier("voice-key-verified")
         }
       } footer: {

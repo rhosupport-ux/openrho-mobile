@@ -265,7 +265,7 @@ private struct FeedbackThanks: View {
       Spacer()
       Image(systemName: "checkmark.circle.fill")
         .font(.system(size: 52))
-        .foregroundStyle(.green)
+        .foregroundStyle(ThemePalette.done)
         .accessibilityHidden(true)
       Text("Thanks for the Feedback")
         .font(.title3.weight(.semibold))

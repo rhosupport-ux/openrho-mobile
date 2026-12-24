@@ -27,7 +27,7 @@ struct InboxSidebarList: View {
         if let error = store.inboxSidebarStatus.archiveError ?? store.deletionError {
           Text(error)
             .font(.footnote)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .listRowBackground(Color.clear)
         }
         if catchUpCount > 0 {

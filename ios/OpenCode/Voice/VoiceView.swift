@@ -499,7 +499,7 @@ struct VoiceCallFailure: View {
       HStack(alignment: .firstTextBaseline) {
         Label("Couldn’t Connect Voice", systemImage: "exclamationmark.triangle.fill")
           .font(.subheadline.weight(.semibold))
-          .foregroundStyle(.orange)
+          .foregroundStyle(ThemePalette.waiting)
         Spacer(minLength: 0)
         VoiceFailureCloseButton { store.send(.endPressed) }
       }

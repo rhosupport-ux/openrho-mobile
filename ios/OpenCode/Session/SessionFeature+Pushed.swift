@@ -134,9 +134,9 @@ private struct PushedRow: View {
 
   private var tint: Color {
     switch item.sign {
-    case .live, .merged, .approved: .green
-    case .needsWork: .orange
-    case .closed: .red
+    case .live, .merged, .approved: ThemePalette.done
+    case .needsWork: ThemePalette.waiting
+    case .closed: ThemePalette.stopped
     case .draft, .checksRunning, .open, .pushed: .secondary
     }
   }

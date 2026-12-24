@@ -99,7 +99,7 @@ private struct AccountMessages: View {
       if let notice = store.notice { Text(notice) }
       if let error = store.error {
         Label(error, systemImage: "exclamationmark.triangle")
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
       }
     }
     .font(.footnote)

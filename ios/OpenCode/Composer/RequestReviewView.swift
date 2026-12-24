@@ -116,7 +116,7 @@ struct RequestReviewView: View {
         }
       }
       if let value = answers[field.key], let error = field.validationError(value: value) {
-        Text(error).font(.footnote).foregroundStyle(.red)
+        Text(error).font(.footnote).foregroundStyle(ThemePalette.stopped)
       }
     }
     .disabled(responding)

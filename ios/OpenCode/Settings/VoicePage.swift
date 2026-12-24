@@ -323,7 +323,7 @@ struct VoiceSettingsView: View {
       case .verified:
         Image(systemName: "checkmark.circle.fill")
           .font(.subheadline)
-          .foregroundStyle(.green)
+          .foregroundStyle(ThemePalette.done)
           .accessibilityHidden(true)
         Text("Verified")
           .foregroundStyle(.secondary)
@@ -338,7 +338,7 @@ struct VoiceSettingsView: View {
       case .invalid:
         Image(systemName: "exclamationmark.circle.fill")
           .font(.subheadline)
-          .foregroundStyle(.orange)
+          .foregroundStyle(ThemePalette.waiting)
           .accessibilityHidden(true)
         Text("Saved")
           .foregroundStyle(.secondary)

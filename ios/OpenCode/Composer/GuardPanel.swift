@@ -45,7 +45,7 @@ struct GuardDetails: View {
         GridRow {
           Text(row.name).foregroundStyle(.secondary)
           Text(verbatim: row.text)
-            .foregroundStyle(row.warns ? AnyShapeStyle(.red) : AnyShapeStyle(.primary))
+            .foregroundStyle(row.warns ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(.primary))
             .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityElement(children: .combine)

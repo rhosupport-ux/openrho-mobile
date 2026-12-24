@@ -496,7 +496,7 @@ private struct SessionSheetContent: View {
     } label: {
       Text("Delete Session")
         .font(.callout)
-        .foregroundStyle(.red)
+        .foregroundStyle(ThemePalette.stopped)
         .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
         .padding(.horizontal, 16)
         .padding(.vertical, dynamicTypeSize.isAccessibilitySize ? 10 : 0)

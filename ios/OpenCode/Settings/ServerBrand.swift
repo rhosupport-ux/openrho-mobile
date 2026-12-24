@@ -150,10 +150,10 @@ extension OpenCodeMCPServer.Status {
 
   var tint: Color {
     switch self {
-    case .connected: .green
+    case .connected: ThemePalette.done
     case .pending: .blue
-    case .needsAuth: .orange
-    case .failed: .red
+    case .needsAuth: ThemePalette.waiting
+    case .failed: ThemePalette.stopped
     case .disabled, .unknown: .secondary
     }
   }
@@ -191,9 +191,9 @@ struct StatusRingTile: View {
       .frame(width: outer, height: outer)
       .overlay {
         switch status {
-        case .connected: ring.strokeBorder(.green, lineWidth: 2)
-        case .needsAuth: ring.strokeBorder(.orange, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
-        case .failed: ring.strokeBorder(.red, lineWidth: 2)
+        case .connected: ring.strokeBorder(ThemePalette.done, lineWidth: 2)
+        case .needsAuth: ring.strokeBorder(ThemePalette.waiting, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+        case .failed: ring.strokeBorder(ThemePalette.stopped, lineWidth: 2)
         case .disabled, .unknown: ring.strokeBorder(.quaternary, lineWidth: 2)
         case .pending:
           if reduceMotion {

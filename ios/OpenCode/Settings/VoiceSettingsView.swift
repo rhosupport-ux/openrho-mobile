@@ -655,7 +655,7 @@ struct CallVoicePicker: View {
         Section {
           Label(previewError, systemImage: "exclamationmark.circle.fill")
             .font(.subheadline)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .accessibilityIdentifier("voice-preview-error")
         }
       }

@@ -253,7 +253,7 @@ struct VoiceMakerVoicesPage: View {
         Section {
           Label(error, systemImage: "exclamationmark.circle.fill")
             .font(.subheadline)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .accessibilityIdentifier("voice-maker-sample-error")
         }
       }

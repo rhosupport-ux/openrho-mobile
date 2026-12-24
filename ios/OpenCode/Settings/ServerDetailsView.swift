@@ -80,7 +80,7 @@ struct ServerDetailsView: View {
         if let error = store.mcpError {
           Label(error, systemImage: "exclamationmark.circle.fill")
             .font(.footnote.weight(.medium))
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 4)
             .motionMicroTransition()
