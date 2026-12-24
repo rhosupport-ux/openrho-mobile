@@ -1,5 +1,6 @@
 package ai.opencode.app
 
+import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.feature.settings.start.LookAroundView
@@ -15,13 +16,20 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 
 /** Chat ([chat]), Look around and You, with their bar. The chat stays composed under the other two, so nothing in it restarts. */
 @OptIn(ExperimentalLayoutApi::class)
@@ -34,7 +42,8 @@ internal fun StartTabs(store: StoreOf<AppFeature.State, AppFeature.Action>, hasC
     val showsBar = !showsSettings && !isTyping
     val send = { action: StartFeature.Action -> store.send(AppFeature.Action.Start(action)); Unit }
     Column(modifier) {
-        Box(Modifier.weight(1f).then(if (showsBar) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier)) {
+        // The bar stands on the system's; the message box keeps its small gap above the bar.
+        Box(Modifier.weight(1f).then(if (showsBar) Modifier.consumeWindowInsets(WindowInsets.navigationBars.exclude(WindowInsets(bottom = 8.dp))) else Modifier)) {
             Box(if (tab == StartFeature.Tab.Chat) Modifier else Modifier.clearAndSetSemantics {}) { chat() }
             when (tab) {
                 StartFeature.Tab.Chat -> Unit
@@ -54,7 +63,13 @@ private fun You(store: StoreOf<AppFeature.State, AppFeature.Action>, state: Star
     val credit by store.observe { it.account.credit }
     LaunchedEffect(account) { if (account != null) store.send(AppFeature.Action.Account(AccountAction.CreditRequested)) }
     val person = account?.let { StartPerson(it.email ?: "RHOBEAR", providerName(it.signedInWith), isLeaving, credit) }
-    YouView(state, rememberStartCatalog(), person, computers, send)
+    val plan by store.observe { state -> state.plans.current?.takeIf { it.active } }
+    var asksToKeep by rememberSaveable { mutableStateOf(false) }
+    if (account != null && LaunchFeatures.storePlans) {
+        LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { store.send(AppFeature.Action.Plans(PlansAction.Requested)) }
+    }
+    YouView(state, rememberStartCatalog(), person, computers, send, plan = plan?.onYou(), onCancelPlan = { asksToKeep = true })
+    plan?.takeIf { asksToKeep }?.let { KeepOrCancel(it) { asksToKeep = false } }
 }
 
 private fun providerName(id: String?): String? = when (id) {

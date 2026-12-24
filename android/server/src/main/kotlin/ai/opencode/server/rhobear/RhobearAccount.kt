@@ -60,7 +60,16 @@ data class RhobearPlan(
     val label: String? = null,
     val channel: String? = null,
     val credits: Credits? = null,
+    /** What was done with it, from [RhobearAccountClient.planUsage]; the status doesn't carry it. */
+    val usage: Usage? = null,
 ) {
+    @Serializable
+    data class Usage(val since: String? = null, val used: List<Item> = emptyList()) {
+        /** One of the cloud's own counts, in its words: only finished things, only above zero. */
+        @Serializable
+        data class Item(val n: Int, val what: String)
+    }
+
     @Serializable
     data class Credits(val granted: Double = 0.0, val left: Double = 0.0, val periodEnd: String? = null, val renews: Boolean = true)
 }
@@ -210,6 +219,12 @@ class RhobearAccountClient(
     suspend fun plan(account: RhobearAccount): RhobearPlan {
         val answer = call(signed(account, url("v1/plans/status")).get().build())
         return decode { json.decodeFromJsonElement(RhobearPlan.serializer(), answer) }
+    }
+
+    /** `GET /v1/billing/plan/tokens`: what the account did with its plan since it began or last renewed. */
+    suspend fun planUsage(account: RhobearAccount): RhobearPlan.Usage {
+        val answer = call(signed(account, url("v1/billing/plan/tokens")).get().build())
+        return decode { json.decodeFromJsonElement(RhobearPlan.Usage.serializer(), answer) }
     }
 
     /**
