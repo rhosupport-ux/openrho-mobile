@@ -530,7 +530,7 @@ struct DrawerPerfGateTests {
     let computer = build(state, DrawerSessionListOptions(showsOpen: true, grouping: .server))
     let none = build(state, DrawerSessionListOptions(showsOpen: true, grouping: .none))
     #expect(itemKeys(computer) == itemKeys(none))
-    #expect(!computer.items.contains { if case .computerHeader = $0 { return true } else { return false } })
+    #expect(!computer.sections.values.joined().contains { if case .computerHeader = $0 { return true } else { return false } })
     #expect(computer.rows.values.allSatisfy { $0.serverName == nil })
   }
 

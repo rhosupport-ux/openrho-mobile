@@ -66,7 +66,7 @@ struct HomeFeatureTests {
         HomeFeature()
       } withDependencies: {
         $0.homeSnapshotDate = .constant(Date(timeIntervalSince1970: 1_000))
-        $0.openCodeClient.homeSnapshot = { asked in
+        $0.openCodeClient.homeSnapshot = { (asked: OpenCodeServer) async throws(OpenCodeClientError) in
           reads.withLock { $0 += 1 }
           #expect(asked == other)
           throw OpenCodeClientError(message: "Offline")

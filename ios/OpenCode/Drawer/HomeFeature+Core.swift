@@ -275,7 +275,7 @@ extension HomeFeature {
         do {
           await send(.otherServerSnapshotLoaded(server, try await client.homeSnapshot(server)))
         } catch {
-          AppLog.network.notice("Other computer's chats not read status=\(error.statusCode ?? 0)")
+          AppLog.network.notice("Other computer's chats not read status=\((error as? OpenCodeClientError)?.statusCode ?? 0)")
         }
       }
     })
