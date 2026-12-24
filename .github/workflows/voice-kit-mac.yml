@@ -10,8 +10,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   speak:
-    # macos-26 gave no machine on 24 Dec; macos-15 is the other free Apple-silicon one.
-    runs-on: macos-15
+    # The Apple-chip hosted Macs gave no machine on 24 Dec; the engine ships an Intel simulator slice too.
+    runs-on: macos-26-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
