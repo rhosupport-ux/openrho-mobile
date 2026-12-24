@@ -509,7 +509,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             effect = Effect.merge(effect, Effect.send(Action.Voice(VoiceSettingsFeature.Action.ListenPickerDisappeared)))
         }
         if (SettingsPage.CallVoicePicker in state.path && SettingsPage.CallVoicePicker !in path) {
-            effect = Effect.send(Action.Voice(VoiceSettingsFeature.Action.VoicePickerDisappeared))
+            effect = Effect.merge(effect, Effect.send(Action.Voice(VoiceSettingsFeature.Action.VoicePickerDisappeared)))
         }
         if (next.serverDetails == null) effect = Effect.merge(effect, leaveServerDetails(state.serverDetails) { Action.ServerDetails(it) })
         if (next.skills == null) effect = Effect.merge(effect, leaveServerDetails(state.skills) { Action.Skills(it) })
