@@ -218,7 +218,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     element.activate = actions.select
 
     let reflow = previous?.session.id == row.session.id
-      && (previous?.indicator == .unread) != (row.indicator == .unread) || (previous?.state == nil) != (row.state == nil)
+      && (previous?.indicator == .unread) != (row.indicator == .unread) || (previous?.detail == nil) != (row.detail == nil)
     setNeedsLayout()
     // The title makes room for the status on the indicator's own spring.
     if reflow, window != nil, !row.reducedMotion {
@@ -292,7 +292,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     let urgent = row.state?.name == .needsYou
     let ink: UIColor = row.selected && row.style.row.selection == .tint ? .white : urgent ? .label : .secondaryLabel
     words.font = Self.wordsFont(traitCollection)
-    words.text = row.state?.words
+    words.text = row.detail
     words.textColor = ink
     symbol.tintColor = ink
     symbol.isStill = row.reducedMotion
@@ -317,7 +317,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     DrawerListFonts.font(.caption1, weight: .regular, traits: traits)
   }
 
-  /// The state's line under the title.
+  /// The small line under the title.
   private static func wordsHeight(_ traits: UITraitCollection) -> CGFloat { ceil(wordsFont(traits).lineHeight) }
 
   /// The time reveal: the row slides toward the card, its time riding in on
@@ -395,7 +395,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     if row.project != nil {
       line = max(line, DrawerListProjectTile.side(base: style.row.projectIconSize, category: traits.preferredContentSizeCategory))
     }
-    if row.state != nil { line += wordsHeight(traits) + 4 }
+    if row.detail != nil { line += wordsHeight(traits) + 4 }
     return max(style.rowHeight, line) + style.row.rowGap
   }
 
@@ -443,7 +443,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     bar.layer.cornerRadius = 1.5
 
     let lineHeight = max(title.lineHeight, tile.isHidden ? 0 : tile.side)
-    let wordsHeight = row.state == nil ? 0 : Self.wordsHeight(traitCollection)
+    let wordsHeight = row.detail == nil ? 0 : Self.wordsHeight(traitCollection)
     let middle = height / 2
     let lineMidY = middle - wordsHeight / 2
 

@@ -348,6 +348,34 @@ struct ServerFlowTests {
   // MARK: Drawer list
 
   @Test
+  func aRowNamesItsModelAsTheComputerDoesOrFromItsID() {
+    func chat(_ id: String, _ model: OpenCodeModelRef?) -> OpenCodeSession {
+      OpenCodeSession(id: id, title: id, projectID: "p", directory: "/p", updatedAt: .distantPast, model: model)
+    }
+    var filled = snapshot
+    filled.sessions = [
+      chat("a", OpenCodeModelRef(id: "claude-opus-5-5", providerID: "anthropic", variant: "high")),
+      chat("b", OpenCodeModelRef(id: "gpt-5-6-luna", providerID: "openai")),
+      chat("c", nil),
+    ]
+    let inputs = DrawerListInputs(
+      selectedSessionID: nil, reducedMotion: false, increasedContrast: false,
+      isDrawerVisible: true, customBottom: false, hardBottomEdge: false, topGap: 0, bottomGap: 0,
+      style: DrawerListStyle(),
+      modelNames: ModelDisplayNames(models: [OpenCodeModel(modelID: "claude-opus-5-5", providerID: "anthropic", name: "Claude Opus 5.5")])
+    )
+    var rows = DrawerListModel.build(
+      state: HomeFeature.State(server: laptop, snapshot: filled), inputs: inputs,
+      liftedID: nil, catchUpMounted: false, whatsNewMounted: false
+    ).rows
+    #expect(rows["a"]?.model == "Opus 5.5")
+    #expect(rows["b"]?.model == "GPT 5.6 Luna")
+    #expect(rows["c"]?.model == nil)
+    rows["a"]?.state = .works
+    #expect(rows["a"]?.detail == "Working · Opus 5.5")
+  }
+
+  @Test
   func aServerReadForTheFirstTimeShowsGreyRowsUntilItAnswersOrIsOutOfReach() {
     var home = HomeFeature.State(server: laptop, snapshot: snapshot, loaded: false)
     let inputs = DrawerListInputs(
