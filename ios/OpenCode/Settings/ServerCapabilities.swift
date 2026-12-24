@@ -155,6 +155,8 @@ struct ServerCapabilitiesFeature {
     case disconnectTapped(String)
     /// The Connectors page's switch: on connects, off disconnects.
     case connectorToggled(name: String, on: Bool)
+    /// What agents may do with a connector: shown at once, taken back if the computer refuses.
+    case connectorChosen(name: String, may: OpenCodeMCPServer.May)
     case signInTapped(String)
     case mcpChanged(name: String)
     case mcpChangeFailed(name: String, message: String)
@@ -278,6 +280,25 @@ struct ServerCapabilitiesFeature {
         default:
           return .none
         }
+
+      case let .connectorChosen(name, may):
+        guard may != .reads, !state.changingMCP.contains(name),
+          let index = state.capabilities?.mcpServers.firstIndex(where: { $0.name == name }),
+          let now = state.capabilities?.mcpServers[index].may, now != may
+        else { return .none }
+        state.capabilities?.mcpServers[index].may = may
+        state.mcpError = nil
+        let server = state.server
+        return .merge(
+          .run { _ in await haptics.play(.tap) },
+          .run { send in
+            do throws(OpenCodeClientError) {
+              try await client.setConnectorMay(server, name, may)
+            } catch {
+              await send(.mcpChangeFailed(name: name, message: error.message))
+            }
+          }
+        )
 
       case let .signInTapped(name):
         if state.isAway {
@@ -546,6 +567,18 @@ struct ServerCapabilitiesFeature {
       return .unreachable(server.friendlyName)
     }
     return .other(error.message)
+  }
+}
+
+extension OpenCodeMCPServer.May {
+  /// The computer's own words for the choice.
+  var words: String {
+    switch self {
+    case .allow: "Allowed"
+    case .ask: "Ask"
+    case .never: "Never"
+    case .reads: "Reads"
+    }
   }
 }
 

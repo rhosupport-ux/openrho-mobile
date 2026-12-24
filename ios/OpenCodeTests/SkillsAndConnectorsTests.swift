@@ -304,6 +304,48 @@ struct SkillsAndConnectorsTests {
     #expect((body["on"] as? NSNumber)?.boolValue == true)
   }
 
+  @Test func aChoiceShowsAtOnceAndARefusedOneIsTakenBack() async {
+    let refuses = LockIsolated(false)
+    let chosen = LockIsolated<[String]>([])
+    let reads = OpenCodeMCPServer(name: "linear", status: .connected, may: .reads)
+    let store = TestStore(initialState: connectorState([reads])) { ServerCapabilitiesFeature() } withDependencies: {
+      $0.openCodeClient.setConnectorMay = { _, name, may throws(OpenCodeClientError) in
+        if refuses.value { throw OpenCodeClientError(message: "Nope") }
+        chosen.withValue { $0.append("\(name) \(may.rawValue)") }
+      }
+      $0.openCodeClient.mcpServers = { _ in [OpenCodeMCPServer(name: "linear", status: .connected, may: .ask)] }
+    }
+    await store.send(.connectorChosen(name: "linear", may: .reads))
+    await store.send(.connectorChosen(name: "linear", may: .ask)) { $0.capabilities?.mcpServers[0].may = .ask }
+    await store.finish()
+    #expect(chosen.value == ["linear ask"])
+    refuses.setValue(true)
+    await store.send(.connectorChosen(name: "linear", may: .never)) { $0.capabilities?.mcpServers[0].may = .never }
+    await store.receive(\.mcpChangeFailed) {
+      $0.mcpError = "Couldn’t change linear"
+      $0.isLoading = true
+    }
+    await store.receive(\.loaded) {
+      $0.isLoading = false
+      $0.capabilities?.mcpServers[0].may = .ask
+    }
+  }
+
+  @Test func theChoiceIsReadFromTheComputerAndSentToOneDoor() async throws {
+    let fixture = WireFixture { request in
+      request.method == "GET"
+        ? .json(status: 200, body: #"{"data":[{"name":"a","status":{"status":"connected"},"may":"never"},{"name":"b","status":{"status":"connected"}},{"name":"c","status":{"status":"connected"},"may":"later"}]}"#)
+        : .status(204)
+    }
+    defer { fixture.close() }
+    let servers = try await OpenCodeClient.requestMCPServers(fixture.server)
+    #expect(servers.map(\.may) == [.never, nil, nil], "An older or a newer computer shows no choice")
+    try await OpenCodeClient.requestSetConnectorMay(fixture.server, name: "a b", may: .allow)
+    let request = try #require(fixture.requests.last)
+    #expect(request.method == "PUT" && request.percentEncodedPath == "/api/experimental/mcp/a%20b/may")
+    #expect(try request.json()["may"] as? String == "allow")
+  }
+
   @Test func signInRefusedFromAway() async {
     let linear = OpenCodeMCPServer(name: "linear", status: .needsAuth("Sign in"), integrationID: "linear")
     let store = TestStore(initialState: connectorState([linear], server: away)) {
