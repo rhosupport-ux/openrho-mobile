@@ -1029,7 +1029,9 @@
         "ios/OpenCode/Server/ForYouCard.swift",
         "ios/OpenCode/Session/ForYouCardView.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-24-03-for-you.swift",
-        "ios/OpenCodeTests/ForYouTests.swift"
+        "ios/OpenCodeTests/ForYouTests.swift",
+        "ios/OpenCodeUITests/ForYouUITests.swift",
+        "ios/scripts/for-you-fixture.py"
       ]
     }
   ],
