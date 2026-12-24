@@ -197,6 +197,20 @@ struct StartFeatureTests {
   }
 
   @Test
+  func youLeadsToSettingsOnceAComputerIsThere() async {
+    var state = AppFeature.State()
+    let without = TestStore(initialState: state) { AppFeature() }
+    await without.send(.start(.asked(.settings)))
+    state.home = HomeFeature.State(server: server, snapshot: OpenCodeHomeSnapshot(projects: [], sessions: [], activeSessionIDs: []))
+    state.start.tab = .you
+    let store = TestStore(initialState: state) { AppFeature() }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.start(.asked(.settings)))
+    await store.receive(\.home.settingsTapped)
+    #expect(store.state.home?.isSettingsShown == true)
+  }
+
+  @Test
   func theOpenComputerHearsTheAnswerOnce() async {
     let told = LockIsolated<[StartAnswers]>([])
     var state = AppFeature.State()
