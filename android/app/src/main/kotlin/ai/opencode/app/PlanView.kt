@@ -6,6 +6,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.LoadingRows
+import ai.opencode.core.ui.OpenCodePrimaryButton
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.OpenURLClient
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -129,7 +129,7 @@ private fun OfferCard(offer: StoreOffer, flow: PlansFlow, onBuy: (String) -> Uni
                 Text(stringResource(R.string.app_plans_per_month, offer.price), style = OpenCodeTextStyles.body)
                 if (offer.description.isNotBlank()) Line(offer.description)
             }
-            Button(onClick = { onBuy(plan) }, enabled = flow.buying == null && !flow.isLoading, modifier = Modifier.heightIn(min = 48.dp)) {
+            OpenCodePrimaryButton(onClick = { onBuy(plan) }, enabled = flow.buying == null && !flow.isLoading) {
                 if (flow.buying == plan) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
                 else Text(stringResource(R.string.app_plans_get, NAMES.getValue(plan)))
             }
