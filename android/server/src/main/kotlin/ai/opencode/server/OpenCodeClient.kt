@@ -112,6 +112,7 @@ import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeIntegration
+import ai.opencode.server.model.OpenCodeMCPServer
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOAuthAttempt
@@ -282,6 +283,10 @@ data class OpenCodeClient(
     /** Settings › Developer › Server Details: MCP servers, skills, and sign-ins for the server's own location. */
     val serverCapabilities: suspend (server: OpenCodeServer) -> OpenCodeServerCapabilities,
     val setMCPConnected: suspend (server: OpenCodeServer, name: String, connected: Boolean) -> Unit,
+    /** The server's MCP servers and their status (`GET /api/mcp`), for Settings › Connectors. */
+    val mcpServers: suspend (server: OpenCodeServer) -> List<OpenCodeMCPServer>,
+    /** Turns a skill on or off (`POST /api/experimental/skill/{id}/turn`). */
+    val setSkillEnabled: suspend (server: OpenCodeServer, id: String, on: Boolean) -> Unit,
     /** A resource an MCP App's view reads in a session, such as the view's own HTML: its contents. */
     val mcpAppResource: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String) -> List<JsonObject>,
     /** A tool call from an MCP App's view, which asks permission as the model's call would: the tool's result. */
@@ -444,6 +449,8 @@ data class OpenCodeClient(
             historyPage = ::requestHistoryPage,
             serverCapabilities = ::requestServerCapabilities,
             setMCPConnected = ::requestSetMCPConnected,
+            mcpServers = ::requestMCPServers,
+            setSkillEnabled = ::requestSetSkillEnabled,
             mcpAppResource = ::requestMCPAppResource,
             callMCPAppTool = ::requestCallMCPAppTool,
             startIntegrationOAuth = ::requestStartIntegrationOAuth,
@@ -553,6 +560,8 @@ data class OpenCodeClient(
                     historyPage = { _, _, _ -> unimplemented("historyPage") },
                     serverCapabilities = { OpenCodeServerCapabilities.empty },
                     setMCPConnected = { _, _, _ -> },
+                    mcpServers = { emptyList() },
+                    setSkillEnabled = { _, _, _ -> },
                     mcpAppResource = { _, _, _, _, _ -> unimplemented("mcpAppResource") },
                     callMCPAppTool = { _, _, _, _, _, _ -> unimplemented("callMCPAppTool") },
                     startIntegrationOAuth = { _, _ -> throw OpenCodeClientError("Unstubbed") },

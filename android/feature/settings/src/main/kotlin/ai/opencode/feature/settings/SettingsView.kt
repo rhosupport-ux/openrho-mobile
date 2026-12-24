@@ -34,7 +34,9 @@ import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
 import ai.opencode.feature.settings.keydoor.KeyDoorPresenter
+import ai.opencode.feature.settings.serverdetails.ConnectorsSettingsView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
+import ai.opencode.feature.settings.serverdetails.SkillsSettingsView
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
@@ -152,6 +154,8 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Models -> ModelVisibilitySettingsView(store)
         is SettingsPage.ModelProvider -> ModelVisibilityProviderView(store, page.providerID)
         SettingsPage.WhatMayItDo -> WhatMayItDoView(store)
+        SettingsPage.Skills -> SkillsSettingsView(store)
+        SettingsPage.Connectors -> ConnectorsSettingsView(store)
         SettingsPage.Voice -> VoiceSettingsView(store)
         is SettingsPage.VoiceProvider -> VoiceProviderDetailPage(store, page.opensAccount)
         SettingsPage.VoiceAccount -> VoiceProviderAccountPage(store)
@@ -304,6 +308,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }
                 SettingsDivider(inset = true)
                 SettingsRow(stringResource(R.string.settings_may_do_title), "hand.raised.fill", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatMayItDo)) { push(SettingsPage.WhatMayItDo) }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_skills_title), "book.closed", SettingsTint.Purple, modifier = returnFocus.on(SettingsPage.Skills)) { push(SettingsPage.Skills) }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_connectors_title), "server.rack", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Connectors)) { push(SettingsPage.Connectors) }
                 if (LaunchFeatures.voiceCalls) {
                     SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {

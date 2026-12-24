@@ -2,7 +2,7 @@ package ai.opencode.server
 
 import ai.opencode.core.strings.localized
 import ai.opencode.server.internal.UrlParts
-import ai.opencode.server.internal.percentEncodePath
+import ai.opencode.server.internal.percentEncodedPath
 import ai.opencode.server.internal.percentEncodeQueryComponent
 import ai.opencode.server.model.MachinePath
 import ai.opencode.server.model.trimmedWhitespace
@@ -207,7 +207,7 @@ data class OpenCodeServer(
         if (parts.host.isNullOrEmpty()) return null
         val base = trimmed.toHttpUrlOrNull() ?: return null
         val builder = base.newBuilder()
-            .encodedPath(relayPath + percentEncodePath(path).let { if (it.startsWith("/")) it else "/$it" })
+            .encodedPath(relayPath + percentEncodedPath(path).let { if (it.startsWith("/")) it else "/$it" })
             .query(null)
             .fragment(null)
         // Encoded as `URLComponents.queryItems` does: `/`, `:`, `?` stay literal, `[` `]` don't.
