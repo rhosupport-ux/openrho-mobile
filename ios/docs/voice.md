@@ -349,8 +349,9 @@ carried up above the card's top still grows smoothly instead of jumping.
 
 **The orb is our own (Rho).** The call's orb is `RhoOrbAtWork` (`Core/RhoOrb/`), the
 dotted ball with three small balls around it that the desktop, the web and the Working line
-show too. It is copied unchanged from rhobear-design `parts/orb-at-work` (tag
-orb-at-work-v1); change it there, never here. The resting orb, the card, the sheet and the
+show too. It comes from rhobear-design `parts/orb-at-work` (tag
+orb-at-work-v2): the model and the small orb unchanged, `RhoOrbAtWork` with our own rules for a
+transcript row off screen and a finished row. Change it there first. The resting orb, the card, the sheet and the
 full call all draw it. A saved `living-orb-style` or `living-orb-presets.json` from the
 retired styles is still removed once at launch (`removeRetiredOrbStyles`).
 
