@@ -920,7 +920,9 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   (tap to rename), project, directory, model, context (a ring that turns orange from
   80% of the window and red from 95%, hidden when the window is unknown), cost (a root
   includes its subagents), a **Media** row (Session Media, which replaces the sheet;
-  [media.md](media.md#session-media)), then Compact, Fork, Export (Markdown or JSON),
+  [media.md](media.md#session-media)), above it the **Timers** this session set on its computer, when
+  there are any (`SessionTimersCard`, `SessionTimersClient`, `/api/experimental/automation`): when each
+  runs next, Pause or Resume, Delete; a refused change is said and undone, then Compact, Fork, Export (Markdown or JSON),
   Pin, Mark as Read/Unread, Mute, Delete. The title's rename target grows downward over the location line to 44 pt
   or more as drawn: the sheet's grabber takes touches just above it.
 - The glass **…** button opens the same actions as a menu
