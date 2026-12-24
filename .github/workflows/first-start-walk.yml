@@ -2,13 +2,13 @@
 name: First start walk (temporary)
 on:
   push:
-    branches: [chore/android-first-start]
+    branches: [chore/android-first-start, chore/android-call]
 permissions:
   contents: read
   actions: read
 jobs:
   walk:
-    strategy: { fail-fast: false, matrix: { walk: [call, tour] } }
+    strategy: { fail-fast: false, matrix: { walk: "${{ fromJSON(github.ref_name == 'chore/android-call' && '[\"call\"]' || '[\"tour\"]') }}" } }
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -26,7 +26,7 @@ jobs:
       - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with: { distribution: temurin, java-version: 17 }
       - name: Build
-        run: cd android && ./gradlew --no-daemon :app:assembleDebug --console=plain > ../build.log 2>&1 || { tail -40 ../build.log; exit 1; }
+        run: cd android && for n in 1 2 3; do ./gradlew --no-daemon :app:assembleDebug --console=plain > ../build.log 2>&1 && exit 0; sleep 40; done; { tail -40 ../build.log; exit 1; }
       - name: Boot an Android phone
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
@@ -36,13 +36,16 @@ jobs:
           yes | sdkmanager --install "system-images;android-35;google_apis;x86_64" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
           export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; df -h / | tail -1; ls -l /dev/kvm
           echo no | avdmanager create avd -n walk -k "system-images;android-35;google_apis;x86_64" -d pixel_7 > /dev/null
-          sudo apt-get update -qq; sudo apt-get install -y -qq pulseaudio pulseaudio-utils ffmpeg > /dev/null 2>&1; pulseaudio --start --exit-idle-time=-1; pactl load-module module-null-sink sink_name=dummy; pactl set-default-sink dummy; pactl load-module module-null-sink sink_name=mic; pactl set-default-source mic.monitor
+          sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg > /dev/null 2>&1
+          grep -q "hw.audioInput=yes" "$ANDROID_AVD_HOME/walk.avd/config.ini" || printf 'hw.audioInput=yes\nhw.audioOutput=yes\n' >> "$ANDROID_AVD_HOME/walk.avd/config.ini"
+          pip install -q grpcio grpcio-tools --break-system-packages 2>/dev/null || pip install -q grpcio grpcio-tools
+          mkdir -p proto; P="$ANDROID_HOME/emulator/lib"; python3 -m grpc_tools.protoc -I"$P" --python_out=proto --grpc_python_out=proto "$P/emulator_controller.proto"
           # The emulator's room, with one picture right before the camera: the walk puts the code there.
           pip install -q "qrcode[pil]" --break-system-packages 2>/dev/null || pip install -q "qrcode[pil]"
           res="$ANDROID_HOME/emulator/resources"; ls "$res" | grep -i -E "poster|toren" ; cat "$res/Toren1BD.posters"
           printf 'poster wall\nsize 1.2 1.2\nposition 0 0 -1.6\nrotation 0 0 0\ndefault poster.png\n' > "$res/Toren1BD.posters"
           python3 -c "from PIL import Image; Image.new('RGB',(1024,1024),'white').save('poster.png')"; cp poster.png "$res/poster.png"
-          QEMU_AUDIO_DRV=pa nohup emulator -avd walk -allow-host-audio -camera-back virtualscene -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 > emu.log 2>&1 &
+          nohup emulator -avd walk -audio none -grpc 8554 -camera-back virtualscene -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 > emu.log 2>&1 &
           sleep 15; pgrep -f "emulator.*walk|qemu" > /dev/null || { tail -30 emu.log; exit 1; }
           timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 emu.log; adb devices; exit 1; }
           adb shell wm size 1200x2400; adb shell wm density 460

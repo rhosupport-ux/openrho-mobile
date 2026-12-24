@@ -54,9 +54,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notificări</string>
     <string name="settings_email_support">Scrie echipei de asistență</string>
-    <string name="settings_notifications_notify_about">Notificări pentru</string>
-    <string name="settings_notifications_level_all">Totul</string>
-    <string name="settings_notifications_level_attention">Doar când are nevoie de mine</string>
     <string name="settings_notifications_off_footer">Primești o notificare când o sesiune se încheie, pune o întrebare sau necesită permisiune.</string>
     <string name="settings_notifications_blocked_footer">Notificările pentru OpenRho sunt dezactivate în setările Android.</string>
     <string name="settings_notifications_unsupported_footer">Acest server nu suportă notificări. Actualizează OpenRho pe serverul tău.</string>

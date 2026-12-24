@@ -6,6 +6,8 @@ import ai.opencode.server.OpenCodeServer
 
 /** The only precedence table for a new call. Never contains a phone key. */
 sealed interface VoiceRoute {
+    /** This phone hears and speaks; the session's own model answers. */
+    data object OnDevice : VoiceRoute
     data class Server(val server: ServerRoute) : VoiceRoute
     data class PhoneKey(override val engine: VoiceEngine) : VoiceRoute
     data class Unavailable(val reason: Reason) : VoiceRoute
@@ -57,11 +59,15 @@ sealed interface VoiceRoute {
                 ServerRoute.GeminiLive -> null
                 ServerRoute.RhoOmni -> VoiceEngine.rhobearOmni
             }
-            is Unavailable -> null
+            OnDevice, is Unavailable -> null
         }
 
     val logEngine: String
-        get() = engine?.rawValue ?: if (this == serverGeminiLive) "gemini-live" else "unavailable"
+        get() = when (this) {
+            serverGeminiLive -> "gemini-live"
+            OnDevice -> "on-device"
+            else -> engine?.rawValue ?: "unavailable"
+        }
     val provider: ServerVoiceProvider
         get() = when {
             this == serverGeminiLive -> ServerVoiceProvider.geminiLive
@@ -82,6 +88,7 @@ sealed interface VoiceRoute {
                 is Reason.MissingPhoneKey -> VoiceKeySource.Phone(reason.engine.provider)
             }
             is PhoneKey -> VoiceKeySource.Phone(engine.provider)
+            OnDevice -> VoiceKeySource.Phone(VoiceProvider.openAI)
         }
 
     fun sessionConfig(

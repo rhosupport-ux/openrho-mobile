@@ -3,7 +3,7 @@ package ai.opencode.feature.drawer
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 
-/** An archive, unarchive or delete the server refused, shown above New Session for a few seconds. */
+/** An archive, unarchive or delete the server refused, shown above New Chat for a few seconds. */
 data class DrawerFailure(
     val action: Action,
     /** The session that failed last. */

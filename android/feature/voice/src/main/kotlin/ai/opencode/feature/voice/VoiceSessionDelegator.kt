@@ -13,6 +13,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.moveToBackgroundBeforeSteer
 import ai.opencode.server.retry.RetryBudget
 import ai.opencode.server.sendPromptConfirming
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -474,6 +475,7 @@ object VoiceSessionDelegator {
         val draftDirectory: String,
         val draftModel: OpenCodeModelRef?,
         val draftSessionID: String?,
+        val pictures: List<OpenCodeOutgoingAttachment> = emptyList(),
         val preferredVoiceModel: OpenCodeModelRef?,
         val cachedAutomaticSessionID: String?,
         val provisionalAutomaticSessionID: String?,
@@ -546,7 +548,7 @@ object VoiceSessionDelegator {
 
         suspend fun steer(sessionID: String, text: String, messageID: String = submission.messageID): String =
             budget.required {
-                client.sendPromptConfirming(server, sessionID, text, OpenCodeDelivery.Steer, messageID = messageID)
+                client.sendPromptConfirming(server, sessionID, text, OpenCodeDelivery.Steer, attachments = submission.pictures, messageID = messageID)
             }
 
         when (val choice = submission.choice) {

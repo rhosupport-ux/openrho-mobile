@@ -31,6 +31,12 @@ object VoiceSharedKeys {
     /** Settings › Voice › Voice Provider. Automatic by default. */
     val voiceServerChoice = SharedKey.appStorage<VoiceServerChoice>("voice-server", VoiceServerChoice.Automatic)
 
+    /** Settings › Voice › Thinks: this phone alone, or a voice model on the person's own key. */
+    val talkWay = SharedKey.appStorage("talk-way", TalkWay.automatic)
+
+    /** The first tap on the wave said what a call is. */
+    val talkIntroduced = SharedKey.appStorage("talk-introduced", false)
+
     /** Settings › Voice › Delegator. Built-in by default. */
     val voiceDelegatorChoice = SharedKey.appStorage<VoiceDelegatorChoice>("voice-delegator-choice", VoiceDelegatorChoice.BuiltIn)
 

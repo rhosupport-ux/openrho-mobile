@@ -211,7 +211,7 @@ class InboxSidebarFeature : Reducer<InboxSidebarFeature.State, InboxSidebarFeatu
         }
     }
 
-    /** Shows [failure] above New Session for a few seconds. */
+    /** Shows [failure] above New Chat for a few seconds. */
     private fun failed(state: State, failure: DrawerFailure): Reduced<State, Action> {
         dependency(HapticsClient).play(Haptic.error)
         val clock = dependency(Clock)

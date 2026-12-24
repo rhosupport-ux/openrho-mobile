@@ -14,11 +14,16 @@ import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.composer.SharedLocation
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.TranscriptSubagent
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.feature.voice.FreeTalkClient
+import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceBroker
 import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.feature.voice.VoiceLabDemo
+import ai.opencode.feature.voice.VoiceProviderState
 import ai.opencode.feature.voice.VoiceReadiness
 import ai.opencode.feature.voice.VoiceRoute
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
@@ -327,25 +332,29 @@ fun State.Companion.peekText(markdown: String): String {
 
 // region Voice
 
-/**
- * Voice is an opt-in feature (Settings → Voice): calls go through a server that brokers them, or
- * the user's own key for the chosen engine; without either, the call button stays hidden.
- */
+/** Who would run a call from here, and what is known of every candidate. */
+private val State.voiceBroker: Pair<VoiceBroker, VoiceReadiness>
+    get() = VoiceBroker.resolve(
+        choice = voiceServer.value,
+        provider = serverVoiceProvider.value,
+        connected = server,
+        saved = VoiceFeature.savedServers,
+        answers = voiceModelsByServer.value,
+        support = serverVoiceSupportByServer.value,
+        hasOpenAIKey = !openAIAPIKey.value.isNullOrBlank(),
+        engine = voiceEngine.value,
+    )
+
+/** A call from here runs on this phone alone. */
+val State.talksFree: Boolean
+    get() = TalkWay.isFree(talkWay.value, hasPhoneKey = !openAIAPIKey.value.isNullOrBlank(), voiceServer = voiceServer.value)
+
+/** Calls go through this phone alone, a server that brokers them, or the user's own key for the chosen engine. */
 val State.voiceRoute: VoiceRoute
     get() {
         val hasOpenAIKey = !openAIAPIKey.value.isNullOrBlank()
-        val broker = VoiceBroker(
-            choice = voiceServer.value,
-            provider = serverVoiceProvider.value,
-            connected = server,
-            saved = VoiceFeature.savedServers,
-            readiness = VoiceReadiness(
-                answers = voiceModelsByServer.value,
-                support = serverVoiceSupportByServer.value,
-                hasPhoneKey = hasOpenAIKey,
-                engine = voiceEngine.value,
-            ),
-        )
+        if (talksFree) return VoiceRoute.OnDevice
+        val broker = voiceBroker.first
         return broker.route(
             engine = voiceEngine.value,
             support = broker.support(serverVoiceSupportByServer.value),
@@ -356,6 +365,40 @@ val State.voiceRoute: VoiceRoute
 
 val State.isVoiceAvailable: Boolean
     get() = LaunchFeatures.voiceCalls && (voiceLabOverride || (voiceModeEnabled.value && voiceRoute.isAvailable))
+
+/** Whether a call could be answered now, by what the computer that would run it last said of its voices. */
+val State.talkState: VoiceProviderState
+    get() = when (val route = voiceRoute) {
+        is VoiceRoute.Unavailable ->
+            if (route.reason == VoiceRoute.Reason.ServerUnsupported) VoiceProviderState.needsUpdate else VoiceProviderState.noKey
+        VoiceRoute.OnDevice, is VoiceRoute.PhoneKey -> VoiceProviderState.ready
+        is VoiceRoute.Server -> {
+            val (broker, readiness) = voiceBroker
+            broker.server?.let { readiness.state(it, broker.provider) } ?: VoiceProviderState.noKey
+        }
+    }
+
+/** What the sheet has to say before a call from here; null when it can start. Without the free way there is no sheet. */
+val State.neededBeforeTalk: TalkNeed?
+    get() = when {
+        voiceLabOverride || !dependency(FreeTalkClient).isOffered() -> null
+        voiceRoute == VoiceRoute.OnDevice -> if (shared(VoiceSharedKeys.talkIntroduced).value) null else TalkNeed.First
+        talkState == VoiceProviderState.noKey -> TalkNeed.Key
+        talkState == VoiceProviderState.needsUpdate -> TalkNeed.Update
+        else -> null
+    }
+
+/**
+ * Whether the wave stands in the empty message box and Call in the drawer: before Voice was ever switched on too,
+ * but not while it is known that nothing could answer.
+ */
+val State.offersTalk: Boolean
+    get() = LaunchFeatures.voiceCalls && (
+        voiceLabOverride || dependency(FreeTalkClient).isOffered() || when (talkState) {
+            VoiceProviderState.noKey, VoiceProviderState.needsUpdate -> false
+            VoiceProviderState.ready, VoiceProviderState.unknown, VoiceProviderState.offline -> true
+        }
+    )
 
 /**
  * A scripted call, a stand-in server, or the lab's key make the call button available.
@@ -408,6 +451,14 @@ val State.voiceCompaction: VoiceFeature.State.CompactionMark?
         val session = session ?: return null
         if (voice?.target?.sessionID != session.id) return null
         return completedCompactionMark
+    }
+
+/** The pictures in the message box while a call is on this session or draft; null without one. */
+val State.voicePictures: List<OpenCodeOutgoingAttachment>?
+    get() {
+        val voice = voice ?: return null
+        if (voice.target.sessionID != session?.id) return null
+        return pendingAttachments.filter { it.mime.startsWith("image/") }
     }
 
 /** Projects this screen's (or [targetScreen]'s) model pick, request state, and compaction onto the active call. */

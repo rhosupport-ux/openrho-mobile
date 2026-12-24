@@ -19,6 +19,7 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.CancelID
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.voice.VoiceFeature
+import ai.opencode.feature.voice.VoiceRoute
 import kotlin.time.Duration.Companion.milliseconds
 
 // How the session's reducers compose: the core steps, the child features, and the `onChange` hooks
@@ -224,7 +225,18 @@ internal fun SessionFeature.composedBody(): Reducer<State, Action> {
                 if (voice == null || voice.target.sessionID != state.session?.id) null else state.hasPendingRequests
             }) { _, _, state ->
                 val needsInput = state.hasPendingRequests
-                Reduced(state.copy(voice = state.voice?.copy(targetNeedsInput = needsInput)))
+                val voice = state.voice
+                val says = needsInput && voice != null && !voice.targetNeedsInput && voice.activeRoute == VoiceRoute.OnDevice
+                Reduced(
+                    state.copy(voice = voice?.copy(targetNeedsInput = needsInput)),
+                    if (says) Effect.send(Action.voicePresented(VoiceFeature.Action.SessionNeedsInput)) else Effect.none(),
+                )
+            }
+            // Pictures in the message box go with the next thing said.
+            .onChange({ state -> state.voicePictures?.map { it.id } }) { old, _, state ->
+                val pictures = state.voicePictures ?: return@onChange Reduced(state)
+                if (old.orEmpty() == pictures.map { it.id }) return@onChange Reduced(state)
+                Reduced(state, Effect.send(Action.voicePresented(VoiceFeature.Action.PicturesChanged(pictures))))
             }
             // A compaction in the call's session drops the delegation header from its context, so
             // the next delegation explains itself again (D4a).

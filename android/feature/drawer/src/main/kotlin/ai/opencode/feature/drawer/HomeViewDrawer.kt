@@ -129,16 +129,16 @@ import kotlin.math.max
 import kotlin.math.min
 
 /*
- * The drawer's chrome (its title, which is the server switcher, and search; New Session and
+ * The drawer's chrome (its title, which is the server switcher, and search; New Chat and
  * Settings at its bottom), the list's inputs and selection mode's bar. The container
  * (`SessionDrawerContainer`) places [HomeDrawer] in its drawer slot.
  *
- * The title and search, and New Session and Settings, lie over the list rather than beside it:
+ * The title and search, and New Chat and Settings, lie over the list rather than beside it:
  * rows scroll on beneath them and soften into their edges, and they set the list's content
  * padding, so the first row starts below the title and the last scrolls clear of the controls.
  *
  * The drawer always draws its own footer wash. `drawerControlsRaisedTargets` is n/a: the controls
- * draw above the list, so Compose's hit testing already gives the part of New Session and Settings
+ * draw above the list, so Compose's hit testing already gives the part of New Chat and Settings
  * that rises above their bar to the buttons. `scrawlScreenName` and `tuningContext` live with
  * [HomeViewState] / have no Tuning Panel.
  */
@@ -150,7 +150,7 @@ import kotlin.math.min
 private val DrawerHeaderTop: Dp = 8.dp
 
 /**
- * New Session and Settings centred on the resting composer's line (`ComposerTunables.bottomGap` 0 +
+ * New Chat and Settings centred on the resting composer's line (`ComposerTunables.bottomGap` 0 +
  * (bar 56 − footer 50) / 2).
  */
 private val DrawerFooterBottom: Dp = ((ComposerTunables.barHeight - DrawerTunables.footerHeight.value) / 2).dp
@@ -159,7 +159,7 @@ private val DrawerFooterBottom: Dp = ((ComposerTunables.barHeight - DrawerTunabl
  * The session drawer's panel: everything inside the drawer, for the container's `drawer` slot.
  *
  * Size it with [modifier] (the drawer's width, full height); it pads itself by the system bars
- * and display cutout (never the keyboard: New Session and Settings stay put while it comes and
+ * and display cutout (never the keyboard: New Chat and Settings stay put while it comes and
  * goes) and fills its background with the theme's canvas. It owns the drawer's
  * [DrawerPinDrag] and installs [HomeViewState.cancelPinDrag] while composed; it reads
  * [HomeViewState.shortcutMotion] and [HomeViewState.keyboardHold] when the container has set them.
@@ -306,7 +306,7 @@ fun HomeDrawer(
             .fillMaxSize()
             .background(colors.drawerCanvas)
             // TalkBack reads top to bottom, list and bottom bar: the title and search, the list,
-            // then New Session and Settings. The bands lie over the full-height list, so without an
+            // then New Chat and Settings. The bands lie over the full-height list, so without an
             // order TalkBack read the controls first.
             .semantics { isTraversalGroup = true },
     ) {
@@ -434,7 +434,7 @@ fun HomeDrawer(
             OpenCodeNotice(it.title, detail = it.detail, modifier = Modifier.testTag("drawer-failure-notice"))
         }
 
-        // New Session and Settings, pinned to the drawer's bottom; they never move with the keyboard.
+        // New Chat and Settings, pinned to the drawer's bottom; they never move with the keyboard.
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -519,7 +519,7 @@ fun HomeDeleteConfirmation(store: StoreOf<HomeFeature.State, HomeFeature.Action>
 }
 
 /**
- * New Session's pill. The symbol's ink sits as far from the pill's leading end as from its top at
+ * New Chat's pill. The symbol's ink sits as far from the pill's leading end as from its top at
  * every text size, so its leading padding shrinks as the symbol grows; the trailing stays
  * `footerPadding`. Disconnected, the label dims (not the capsule) and it takes no taps.
  */

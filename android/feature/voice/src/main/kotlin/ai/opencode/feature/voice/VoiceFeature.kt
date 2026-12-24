@@ -22,6 +22,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeRunMessage
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.SessionTitle
@@ -45,7 +46,7 @@ data class CaptionTarget(
 
 /**
  * One voice call attached to the open session. It follows the screen: the drawer moves it to
- * another session, and New Session moves it to the draft, where the first spoken request creates
+ * another session, and New Chat moves it to the draft, where the first spoken request creates
  * the session. The voice model converses; the target session does the work; its reply comes back as
  * speech.
  *
@@ -131,6 +132,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
          * one isn't a move.
          */
         val pendingModel: OpenCodeModelRef? = null,
+        /** Pictures in the message box of the call's session (`VoiceFeaturePictures.kt`). */
+        val pictures: List<OpenCodeOutgoingAttachment> = emptyList(),
+        val picturesOnTheirWay: Set<String> = emptySet(),
         /** The route locked in when the call starts: its engine and provider are what the call runs on. */
         val activeRoute: VoiceRoute = VoiceRoute.PhoneKey(VoiceEngine.gptLive),
         /** Whether [supportServer] supports `POST /api/experimental/voice/session`. */
@@ -291,7 +295,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
 
         /**
          * Where the call is and what it let go of. Home tells the voice model
-         * when either changes; New Session from a draft in the same folder
+         * when either changes; New Chat from a draft in the same folder
          * leaves the target as it was but still lets work go, while a session
          * changing folders stays the same session.
          */
@@ -365,6 +369,18 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         val transcriptKey: String? get() = target.sessionID?.let { "${target.server.id}:$it" }
         val isOnDraft: Boolean get() = target.sessionID == null
 
+        /** A call from here runs on this phone alone. */
+        val talksFree: Boolean
+            get() = TalkWay.isFree(
+                shared(VoiceSharedKeys.talkWay).value,
+                hasPhoneKey = !apiKey.isNullOrBlank(),
+                voiceServer = voiceServer,
+            )
+
+        /** The free call says what its session writes. */
+        fun hearsContent(sessionID: String): Boolean =
+            activeRoute == VoiceRoute.OnDevice && !phase.isTerminal && target.sessionID == sessionID
+
         /**
          * The key a call on [engine] uses. The lab's scripted call needs no key;
          * a debug build can take one from the lab (debug builds only).
@@ -397,6 +413,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 viewing = viewing,
                 userSeesScreen = screenVisibility.userSeesScreen,
                 recordsLooking = usesDelegator,
+                pictures = waitingPictures.size,
             )
 
         val isWorking: Boolean
@@ -436,9 +453,11 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             var next = copy(sessionTitle = usableTitle(session.title) ?: newSessionTitle)
             if (next.target.sessionID == session.id) return next
             next = next.leave(title = leaving, reason = reason, at = endedAt)
-            // The new screen hands over its own pick, if any.
+            // The new screen hands over its own pick and pictures, if any.
             next = next.copy(
                 pendingModel = null,
+                pictures = emptyList(),
+                picturesOnTheirWay = emptySet(),
                 target = next.target.copy(sessionID = session.id, directory = session.directory),
             )
             return next.copy(previousCallTail = emptyList(), previousEndedAt = null)
@@ -459,6 +478,8 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 previousCallTail = emptyList(),
                 previousEndedAt = null,
                 pendingModel = model,
+                pictures = emptyList(),
+                picturesOnTheirWay = emptySet(),
                 target = next.target.copy(sessionID = null, directory = directory),
                 sessionTitle = newSessionTitle,
             )
@@ -678,6 +699,12 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         /** A request applied the screen's waiting pick to its session before its prompt. */
         data class PendingModelApplied(val sessionID: String, val model: OpenCodeModelRef) : Action
 
+        /** The message box's pictures changed. */
+        data class PicturesChanged(val pictures: List<OpenCodeOutgoingAttachment>) : Action
+
+        /** A request that carried these pictures was taken, or refused. */
+        data class PicturesSettled(val ids: Set<String>, val sent: Boolean) : Action
+
         /**
          * A session the delegator created couldn't take the draft's model: it
          * waits there for the next send.
@@ -689,6 +716,15 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         data class DelegatorFinished(val callID: String, val result: Result<VoiceDelegator.Outcome>) : Action
         data class ReplyWatch(val event: ai.opencode.feature.voice.ReplyWatch.Event) : Action
         data object MuteTapped : Action
+
+        /** A tap on the ball while the free call speaks: it stops and listens. */
+        data object HushTapped : Action
+
+        /** What the free call's session writes and does. */
+        data class SessionContent(val events: List<OpenCodeLiveContentEvent>) : Action
+
+        /** The session waits for an answer only the screen can take. */
+        data object SessionNeedsInput : Action
         data class AtEarChanged(val atEar: Boolean) : Action
 
         /** The finger's own hang-up: the bar's End, or Close on a call's card. */
@@ -775,6 +811,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
 
         /** A request applied the screen's waiting pick (`pendingModel`). */
         data class PendingModelApplied(val sessionID: String, val model: OpenCodeModelRef) : DelegateAction
+
+        /** A spoken request carried these pictures: they leave the message box. */
+        data class PicturesSent(val ids: Set<String>) : DelegateAction
 
         /** The session's model is picked but not set: it waits for the next send. */
         data class PickWaiting(val sessionID: String, val model: OpenCodeModelRef) : DelegateAction
@@ -1093,6 +1132,9 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 Reduced(next, Effect.send(Action.Delegate(DelegateAction.PendingModelApplied(action.sessionID, action.model))))
             }
 
+            is Action.PicturesChanged -> picturesChanged(state, action.pictures)
+            is Action.PicturesSettled -> picturesSettled(state, action.ids, action.sent)
+
             is Action.DelegatorKeptPick -> {
                 var next = state
                 if (action.sessionID == next.target.sessionID) next = next.copy(pendingModel = action.model)
@@ -1121,6 +1163,21 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 }
                 Reduced(next, completeFunction(action.callID, if (action.callID.startsWith("client_verify_")) "" else VoiceHandoff.failure(action.message)))
             }
+
+            Action.HushTapped -> Reduced(state, Effect.run { voiceCall.hush() })
+
+            is Action.SessionContent -> {
+                // In this pass: an effect of its own for each batch could overtake the one before.
+                voiceCall.hearSession(action.events)
+                Reduced(state)
+            }
+
+            Action.SessionNeedsInput ->
+                if (state.activeRoute != VoiceRoute.OnDevice || state.phase != State.Phase.Live) {
+                    Reduced(state)
+                } else {
+                    Reduced(state, Effect.run<Action> { voiceCall.announce(FreeCallText.needsInput) }.cancellable(CancelID.CallScope))
+                }
 
             Action.MuteTapped -> {
                 val muted = !state.isMuted

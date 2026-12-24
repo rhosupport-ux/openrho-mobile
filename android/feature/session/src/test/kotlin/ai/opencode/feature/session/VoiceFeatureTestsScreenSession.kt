@@ -8,6 +8,7 @@ import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.PresentationAction
+import ai.opencode.feature.composer.ComposerAttachmentsFeature
 import ai.opencode.feature.composer.ComposerFileAttachment
 import ai.opencode.feature.composer.PendingPrompt
 import ai.opencode.feature.composer.PromptOutbox
@@ -40,6 +41,7 @@ import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodeProject
@@ -293,6 +295,44 @@ class VoiceFeatureTestsScreenSession {
         assertNull(store.state.pendingModel)
         assertNull(store.state.voice?.pendingModel)
         assertEquals(fast.ref, store.state.currentModel)
+    }
+
+    /** A picture in the message box goes with the next thing said, once, and leaves the box only when it was taken. */
+    @Test fun aPictureInTheMessageBoxGoesWithTheNextSpokenRequest() = sessionTest { h ->
+        val session = OpenCodeSession(id = "ses_1", serverTitle = "Fix", projectID = "p", directory = "/project", updatedAt = distantPast)
+        val picture = OpenCodeOutgoingAttachment(id = "photo", data = byteArrayOf(1), mime = "image/png")
+        val note = OpenCodeOutgoingAttachment(id = "note", data = byteArrayOf(2), mime = "text/plain", name = "note.txt")
+        val carried = LockIsolated(listOf<List<String>>())
+        val state = h.state { State.session(server = server, session = session, cachedItems = emptyList()).copy(voice = live(VoiceFeature.State(server, session)).copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.realtime), usesDelegator = false)) }
+        val store = h.store(state) {
+            this[Clock] = ImmediateClock()
+            this[DateClient] = DateClient.constant(date(0))
+            this[VoiceWorkClient] = workClient(
+                submit = { target, _ ->
+                    carried.update { it + listOf(target.pictures.map { picture -> picture.id }) }
+                    if (carried.value.size == 1) throw OpenCodeClientError(message = "Offline")
+                    VoiceWorkAdmission(promptID = "msg_${carried.value.size}", createdSession = null)
+                },
+                awaitReply = { _, _, _ -> "A cat." },
+            )
+            this[VoiceCallClient] = callClient()
+        }
+        store.exhaustive = false
+        store.send(Action.ComposerAttachments(ComposerAttachmentsFeature.Action.AttachmentAdded(note)))
+        store.send(Action.ComposerAttachments(ComposerAttachmentsFeature.Action.AttachmentAdded(picture)))
+        store.receive(voice<VoiceFeature.Action.PicturesChanged>(), "voice.presented.picturesChanged")
+        assertEquals(1, store.state.voice?.instructionsContext?.pictures)
+
+        store.send(delegate("c1", "What do you see?"))
+        store.receive(voice<VoiceFeature.Action.WorkFailed>(), "voice.presented.workFailed")
+        assertEquals("Refused, it waits for the next request", listOf("note", "photo"), store.state.pendingAttachments.map { it.id })
+
+        store.send(delegate("c2", "What do you see now?"))
+        store.receive(voiceDelegate<VoiceFeature.DelegateAction.PicturesSent>(), "voice.presented.delegate.picturesSent")
+        assertEquals(listOf("note"), store.state.pendingAttachments.map { it.id })
+        assertEquals(listOf(listOf("photo"), listOf("photo")), carried.value)
+        store.skipReceivedActions()
+        h.skipInFlightEffects()
     }
 
     @Test fun aCallOnADraftCreatesAnEmptySessionAndMovesOntoIt() = sessionTest { h ->

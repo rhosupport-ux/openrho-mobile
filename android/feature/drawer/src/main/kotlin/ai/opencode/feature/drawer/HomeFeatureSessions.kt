@@ -387,9 +387,14 @@ internal fun notifyVoiceContentBatch(state: State, sessionID: String, events: Li
     } else {
         Effect.send(Action.detail(SessionFeature.Action.voicePresented(VoiceFeature.Action.SessionDelegatorTools(sessionID, toolEvents))))
     }
+    val freeCallEffect: Effect<Action> = if (state.sessionDetail?.voice?.hearsContent(sessionID) == true) {
+        Effect.send(Action.detail(SessionFeature.Action.voicePresented(VoiceFeature.Action.SessionContent(events))))
+    } else {
+        Effect.none()
+    }
     val pushed = forwardToSubagents(state, sessionID, SessionFeature.Action.ContentBatch(sessionID, events))
-    if (state.sessionDetail?.session?.id != sessionID) return Effect.merge(voiceEffect, delegatorToolsEffect, pushed)
-    return Effect.merge(Effect.send(Action.detail(SessionFeature.Action.ContentBatch(sessionID, events))), voiceEffect, delegatorToolsEffect, pushed)
+    if (state.sessionDetail?.session?.id != sessionID) return Effect.merge(voiceEffect, delegatorToolsEffect, freeCallEffect, pushed)
+    return Effect.merge(Effect.send(Action.detail(SessionFeature.Action.ContentBatch(sessionID, events))), voiceEffect, delegatorToolsEffect, freeCallEffect, pushed)
 }
 
 /** A run ended: the call's reply watch settles it, or just hears it stopped. */

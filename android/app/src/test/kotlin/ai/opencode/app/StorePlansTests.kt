@@ -6,6 +6,7 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.CancelReason
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearPlan
@@ -41,6 +42,8 @@ class StorePlansTests {
     private val status = Locked(none)
     private val prepare = Locked<Reply>(Reply.Json(200, """{"accountToken":"tok-1","products":{"tokens_lite":"ai.rhobear.openrho.lite","tokens_pro":"ai.rhobear.openrho.pro","tokens_max":"ai.rhobear.openrho.max"}}"""))
     private val verify = Locked<Reply>(Reply.Json(200, """{"active":true}"""))
+    /** One answer for one purchase token, when a test hands in more than one. */
+    private val verifyFor = Locked<(String) -> Reply?>({ null })
     private val cloud = WireFixture { request ->
         when (request.route) {
             "GET /v1/plans/status" -> {
@@ -53,7 +56,10 @@ class StorePlansTests {
                 }
             }
             "POST /v1/plans/store/prepare" -> prepare.value
-            "POST /v1/plans/store/verify" -> verify.value.also { onVerify.value() }.also { if (it == Reply.Json(200, """{"active":true}""")) status.update { plan("google") } }
+            "POST /v1/plans/store/verify" -> {
+                val token = request.json()["purchaseToken"]?.jsonPrimitive?.content.orEmpty()
+                (verifyFor.value(token) ?: verify.value).also { onVerify.value() }.also { if (it == Reply.Json(200, """{"active":true}""")) status.update { plan("google") } }
+            }
             else -> Reply.Json(200, """{"ok":true}""")
         }
     }
@@ -93,6 +99,7 @@ class StorePlansTests {
 
     private fun plans(action: PlansAction) = AppFeature.Action.Plans(action)
     private fun calls(route: String) = cloud.requests.filter { it.route == route }
+    private fun verified() = calls("POST /v1/plans/store/verify").map { it.json()["purchaseToken"]?.jsonPrimitive?.content }
 
     private fun check(answers: Int = 1, act: PlansAction = PlansAction.Requested, then: suspend (PlansFlow) -> Unit) = runBlocking {
         val effects = detachedScope(coroutineContext)
@@ -104,6 +111,17 @@ class StorePlansTests {
             repeat(answers) { store.receiveCase<AppFeature.Action.Plans>() }
         }
         then(store.state.plans)
+        effects.skipInFlightEffects()
+    }
+
+    @Test fun aReasonIsHandedOnAndARefusalOfItIsNotTheirs() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(effects)
+        store.send(plans(PlansAction.ReasonGiven(emptyList())))
+        store.send(plans(PlansAction.ReasonGiven(listOf(CancelReason.Costs, CancelReason.Once))))
+        store.finish()
+        assertEquals(listOf("""{"why":["costs","once"]}"""), calls("POST /v1/billing/plan/tokens/why").map { it.bodyText })
+        assertNull(store.state.plans.error)
         effects.skipInFlightEffects()
     }
 
@@ -155,6 +173,7 @@ class StorePlansTests {
         check(act = PlansAction.BuyTapped("tokens_lite")) { flow ->
             assertTrue("the store's sheet never opened", bought.value.isEmpty())
             assertEquals(localized(R.string.app_plans_has_one), flow.error)
+            assertTrue("nothing is offered while the account has a plan", flow.offers.isEmpty())
             assertNull(flow.buying)
         }
     }
@@ -227,8 +246,52 @@ class StorePlansTests {
         verify.update { Reply.Json(409, """{"error":"purchase_refunded"}""") }
         owned.update { listOf(StorePurchase("token-old", isPending = false), StorePurchase("token-new", isPending = false)) }
         check { flow ->
-            assertEquals(listOf("token-old", "token-new"), calls("POST /v1/plans/store/verify").map { it.json()["purchaseToken"]?.jsonPrimitive?.content })
+            assertEquals(listOf("token-old", "token-new"), verified())
             assertEquals(3, flow.offers.size)
+        }
+    }
+
+    @Test
+    fun everyPaidPurchaseIsHandedIn() {
+        owned.update { listOf(StorePurchase("token-1", isPending = false), StorePurchase("token-2", isPending = false)) }
+        // The second plan is refused once the first is open, as the cloud does.
+        verifyFor.update { { token -> if (token == "token-2") Reply.Json(409, """{"error":"pack_active"}""") else null } }
+        check { flow ->
+            assertEquals(listOf("token-1", "token-2"), verified())
+            assertEquals("google", flow.current?.channel)
+            assertTrue(flow.offers.isEmpty())
+        }
+    }
+
+    @Test
+    fun aPurchaseTheCloudCannotFindDoesNotHideAPaidOne() {
+        owned.update { listOf(StorePurchase("token-old", isPending = false), StorePurchase("token-new", isPending = false)) }
+        verifyFor.update { { token -> if (token == "token-old") Reply.Json(404, """{"error":"purchase_not_found"}""") else null } }
+        check { flow ->
+            assertEquals(listOf("token-old", "token-new"), verified())
+            assertEquals("google", flow.current?.channel)
+            assertNull(flow.error)
+        }
+    }
+
+    @Test
+    fun anOpenPlanStillHandsInASecondPaidPurchase() {
+        status.update { plan("google") }
+        owned.update { listOf(StorePurchase("token-9", isPending = false)) }
+        check { flow ->
+            assertEquals(listOf("token-9"), verified())
+            assertEquals("google", flow.current?.channel)
+            assertTrue(flow.offers.isEmpty())
+        }
+    }
+
+    @Test
+    fun aPaidPlanWhoseStatusIsNotThereYetSaysItIsOpening() {
+        // Verify takes the payment, then the plan status still says none.
+        verify.update { Reply.Json(200, """{"active":true} """) }
+        check(act = PlansAction.BuyTapped("tokens_pro")) { flow ->
+            assertEquals(localized(R.string.app_plans_paid_not_open), flow.error)
+            assertTrue("never sold twice while the cloud catches up", flow.offers.isEmpty())
         }
     }
 

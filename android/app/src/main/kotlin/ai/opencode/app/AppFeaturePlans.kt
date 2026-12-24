@@ -6,6 +6,7 @@ import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.strings.localized
+import ai.opencode.server.rhobear.CancelReason
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearAccountError
@@ -32,6 +33,8 @@ sealed interface PlansAction {
     /** [account] asked; an answer for another one is dropped. */
     data class Loaded(val account: RhobearAccount, val flow: PlansFlow) : PlansAction
     data class BuyTapped(val plan: String) : PlansAction
+    /** On the way to Google's own page. Nobody waits for it, and a failure is nobody's concern but ours. */
+    data class ReasonGiven(val why: List<CancelReason>) : PlansAction
 }
 
 internal fun AppFeature.reducePlans(state: AppFeature.State, action: PlansAction): Reduced<AppFeature.State, AppFeature.Action> {
@@ -51,6 +54,11 @@ internal fun AppFeature.reducePlans(state: AppFeature.State, action: PlansAction
             if (offer == null || flow.isLoading || flow.buying != null) Reduced(state)
             else Reduced(state.copy(plans = flow.copy(buying = action.plan, notice = null, error = null)), answer { desk.buy(offer) })
         }
+        is PlansAction.ReasonGiven -> {
+            val cloud = dependency(RhobearAccountClient)
+            if (action.why.isEmpty()) Reduced(state)
+            else Reduced(state, Effect.run { try { cloud.giveReason(account, action.why) } catch (_: RhobearAccountError) { } })
+        }
         is PlansAction.Loaded -> if (action.account != account) Reduced(state) else Reduced(state.copy(plans = action.flow))
     }
 }
@@ -60,22 +68,43 @@ private class PlanDesk(private val account: RhobearAccount, private val cloud: R
     /** The plan now; without one, a paid purchase the cloud hasn't heard of is handed in before anything is offered. */
     suspend fun look(): PlansFlow = answered {
         val plan = cloud.plan(account)
-        if (plan.active) {
-            // Without the counts the plan still shows.
-            val usage = try { cloud.planUsage(account) } catch (_: RhobearAccountError) { null }
-            return@answered PlansFlow(current = plan.copy(usage = usage?.takeIf { it.used.isNotEmpty() }))
+        val owned = store.owned()
+        var opened: RhobearPlan? = null
+        var error: PlansFlow? = null
+        var notice: PlansFlow? = null
+        for (purchase in owned.orEmpty().filter { !it.isPending }) {
+            val answer = handIn(purchase) ?: continue
+            when {
+                answer.error == null && answer.notice == null -> opened = opened ?: answer.current
+                answer.error != null -> error = error ?: answer
+                else -> notice = notice ?: answer
+            }
         }
-        val owned = store.owned() ?: return@answered PlansFlow(current = plan, error = localized(R.string.app_plans_failed))
-        for (paid in owned.filter { !it.isPending }) handIn(paid)?.let { return@answered it }
+        // A plan already open still takes every paid purchase, so the cloud can refund a second one.
+        (opened ?: plan.takeIf { it.active })?.let { return@answered counted(it) }
+        if (owned == null) return@answered PlansFlow(current = plan, error = localized(R.string.app_plans_failed))
+        error?.let { return@answered it }
+        notice?.let { return@answered it }
         if (owned.any { it.isPending }) return@answered PlansFlow(current = plan, notice = localized(R.string.app_plans_pending))
         store.offers()?.let { PlansFlow(current = plan, offers = it) } ?: PlansFlow(current = plan, error = localized(R.string.app_plans_failed))
+    }
+
+    /** The plan with what was done on it; without the counts it still shows. */
+    private suspend fun counted(plan: RhobearPlan): PlansFlow {
+        val usage = try { cloud.planUsage(account) } catch (_: RhobearAccountError) { null }
+        return PlansFlow(current = plan.copy(usage = usage?.takeIf { it.used.isNotEmpty() }))
     }
 
     suspend fun buy(offer: StoreOffer): PlansFlow = answered {
         val token = try {
             cloud.preparePlanPurchase(account)
         } catch (error: RhobearAccountError) {
-            return@answered look().copy(error = if (error.code == "pack_active") localized(R.string.app_plans_has_one) else planProblem(error))
+            val failed = look()
+            return@answered if (error.code == "pack_active") {
+                failed.copy(error = localized(R.string.app_plans_has_one), offers = emptyList())
+            } else {
+                failed.copy(error = planProblem(error))
+            }
         }
         when (val answer = store.buy(offer.productID, token)) {
             is StoreAnswer.Bought ->
@@ -93,7 +122,12 @@ private class PlanDesk(private val account: RhobearAccount, private val cloud: R
         } catch (error: RhobearAccountError) {
             return refused(error)
         }
-        return PlansFlow(current = cloud.plan(account))
+        val plan = try {
+            cloud.plan(account)
+        } catch (error: RhobearAccountError) {
+            return PlansFlow(error = planProblem(error))
+        }
+        return if (plan.active) PlansFlow(current = plan) else PlansFlow(current = plan, error = localized(R.string.app_plans_paid_not_open))
     }
 
     private suspend fun refused(error: RhobearAccountError): PlansFlow? =

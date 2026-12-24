@@ -270,6 +270,8 @@ data class VoiceTranscriptTail private constructor(
 object VoiceHandoff {
     const val header = "Voice delegation. The user is on a voice call with a voice agent, which hands their requests to you. Instruction is the user's own spoken words since the previous delegation, transcribed from speech, so it may contain recognition errors and disfluencies: resolve meaning from the complete utterance, not a disfluent prefix. Voice, when present, is how the voice agent framed the request. Transcript delta is the surrounding voice conversation, both sides, for context, not additional commands. Lead your reply with one or two plain sentences suitable for reading aloud, then any detail; answer only what was asked, with no unrequested tips. If this arrives while you are already working (a follow-up, nudge, or status check), answer it promptly: a clear status update, the finished result if you have enough, or the precise blocker or input you need; then continue on the fastest safe path."
 
+    const val freeHeader = "Voice delegation. The user is talking with you hands-free on their phone. Instruction is what they said, transcribed from speech, so it may contain recognition errors: go by the meaning. Everything you write is read aloud as you write it, so write the way you would talk: short, friendly, plain sentences, the answer first, no headings, lists, tables or links unless they ask to see something; code goes in a code block, which is named and not read. Before work that takes longer, say in one short sentence what you are about to do. Small talk is welcome: answer it like a person would."
+
     /** Later delegations in a call point back at the first one's header (D4a). */
     const val continuedHeader = "Voice delegation (continued). Same fields as before."
 
@@ -288,6 +290,9 @@ object VoiceHandoff {
          * compaction or a lapse.
          */
         full,
+
+        /** The explanation when the session's own model is the one talking. */
+        free,
 
         /** A short marker for later delegations. */
         continued,
@@ -320,7 +325,12 @@ object VoiceHandoff {
         fields["transcript_delta"] = transcriptDelta
         if (!trimmedFraming.isNullOrEmpty()) fields["voice"] = trimmedFraming
         val json = PrettyJSON.obj(fields)
-        return "${if (header == Header.full) VoiceHandoff.header else continuedHeader}\n$json"
+        val opening = when (header) {
+            Header.full -> VoiceHandoff.header
+            Header.free -> freeHeader
+            Header.continued -> continuedHeader
+        }
+        return "$opening\n$json"
     }
 
     /**
@@ -627,6 +637,8 @@ object VoiceInstructions {
         val userSeesScreen: Boolean = false,
         /** The built-in delegator can record the user saying they're looking (`set_user_looking`). */
         val recordsLooking: Boolean = false,
+        /** Pictures in the message box that wait for the next request. */
+        val pictures: Int = 0,
     )
 
     val delegateTool = RealtimeFunctionTool(
@@ -663,8 +675,17 @@ object VoiceInstructions {
         } else {
             "You are attached to the coding session \"${context.sessionTitle}\" in the project folder \"${context.directoryName}\"."
         }
-        val page = context.viewing ?: return session
-        return session + " " + viewing(page)
+        return listOfNotNull(session, context.viewing?.let(::viewing), if (context.pictures > 0) pictures(context.pictures) else null)
+            .joinToString(" ")
+    }
+
+    /** What the voice model hears of the pictures in the message box. */
+    fun pictures(count: Int): String {
+        val one = count == 1
+        val them = if (one) "it" else "them"
+        return "The user put ${if (one) "a picture" else "$count pictures"} in the message box to talk about. " +
+            "You can't see $them, the session can: ${if (one) "it goes" else "they go"} along with the next request you delegate. " +
+            "Delegate whatever they ask about $them, and never guess what ${if (one) "it shows" else "they show"}."
     }
 
     /** What the user is looking at in the in-app browser. */

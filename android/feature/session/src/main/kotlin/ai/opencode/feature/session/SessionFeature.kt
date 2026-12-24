@@ -59,6 +59,7 @@ import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.media.MediaReferenceClient
 import ai.opencode.feature.voice.ServerVoiceModelsAnswer
 import ai.opencode.feature.voice.ServerVoiceSupport
+import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeClient
@@ -171,8 +172,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val projects: List<OpenCodeProject> = emptyList(),
         /** A new computer's first session offers these until composing retires them. */
         val starterPrompts: List<String> = emptyList(),
-        /** The first computer's own first session: until it has a title it reads New Chat, the start's word. */
-        val isFirstChat: Boolean = false,
         /** The first session's computer has nothing to think with yet: OpenRho there still asks. */
         val lacksModels: Boolean = false,
         val items: List<OpenCodeTranscriptItem> = emptyList(),
@@ -348,6 +347,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val callVoice: Shared<CallVoice> = shared(VoiceSharedKeys.callVoice),
         val serverVoiceProvider: Shared<ServerVoiceProvider> = shared(VoiceSharedKeys.serverVoiceProvider),
         val voiceServer: Shared<VoiceServerChoice> = shared(VoiceSharedKeys.voiceServerChoice),
+        val talkWay: Shared<TalkWay> = shared(VoiceSharedKeys.talkWay),
         val serverVoiceSupportByServer: Shared<Map<String, ServerVoiceSupport>> = shared(VoiceSharedKeys.serverVoiceSupportByServer),
         val voiceModelsByServer: Shared<Map<String, ServerVoiceModelsAnswer>> = shared(VoiceSharedKeys.voiceModelsByServer),
         val uploadUnsupportedServerIDs: Shared<Set<String>> = shared(SharedKeys.uploadUnsupportedServerIDs),
@@ -401,6 +401,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val shellOutput: ShellOutputFeature.State? = null,
         /** The report sheet for one reply (OpenRho; `@Presents`). */
         val replyReport: ReplyReportFeature.State? = null,
+        /** The sheet over the session: what a call is, the first time, and when the picked voice can't call yet. */
+        val talkNeed: TalkNeed? = null,
         /** What a long thought was offered, and whether it was answered. */
         val thinkingOffer: ThinkingOffer? = null,
         /** Whether the Working line offers Move to Background at all. */
@@ -626,6 +628,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class PollingPauseChanged(val paused: Boolean) : Action
         /** The empty composer's call button: logs its trigger, then [VoiceTapped]. */
         data object CallButtonTapped : Action
+
+        /** Start Talking on the sheet that says what a call is. */
+        data object TalkFreeTapped : Action
+        data object TalkSheetClosed : Action
         data object VoiceTapped : Action
         /** Dictation let go of the audio session: the call it waited for starts. */
         data class CallAudioYielded(val atEar: Boolean) : Action

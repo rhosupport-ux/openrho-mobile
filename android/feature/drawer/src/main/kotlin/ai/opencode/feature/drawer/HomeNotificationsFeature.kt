@@ -8,7 +8,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.feature.settings.NotificationsStatus
 import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
-import ai.opencode.feature.system.notifications.PushLevel
+import ai.opencode.feature.system.notifications.PushKind
 import ai.opencode.feature.system.notifications.PushSetting
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.server.OpenCodeServer
@@ -28,7 +28,7 @@ class HomeNotificationsFeature : Reducer<HomeNotificationsFeature.State, HomeNot
         data object OfferRequested : Action
         data class OfferLoaded(val isOffered: Boolean?) : Action
         data class Toggled(val isOn: Boolean) : Action
-        data class LevelPicked(val level: PushLevel) : Action
+        data class KindToggled(val kind: PushKind, val isOn: Boolean) : Action
         data class Changed(val permission: NotificationPermission, val setting: PushSetting, val error: String?) : Action
         data object AndroidSettingsTapped : Action
         /** Shows Android's permission prompt. */
@@ -63,7 +63,10 @@ class HomeNotificationsFeature : Reducer<HomeNotificationsFeature.State, HomeNot
 
             is Action.Toggled -> change(state, status.setting.copy(isOn = action.isOn))
 
-            is Action.LevelPicked -> change(state, status.setting.copy(level = action.level))
+            is Action.KindToggled -> {
+                val off = status.setting.off
+                change(state, status.setting.copy(off = if (action.isOn) off - action.kind else off + action.kind))
+            }
 
             is Action.Changed -> Reduced(
                 state.copy(status = status.copy(permission = action.permission, setting = action.setting, isChanging = false, error = action.error)),

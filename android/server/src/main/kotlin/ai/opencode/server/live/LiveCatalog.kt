@@ -165,6 +165,8 @@ internal fun pathComponent(value: String): String = percentEncodePath(value, kee
 @Serializable private data class KeyBody(val key: String, val answer: OpenCodeFormAnswer? = null)
 @Serializable private data class MethodBody(val methodID: String, val answer: OpenCodeFormAnswer? = null)
 @Serializable private data class CodeBody(val code: String)
+@Serializable private data class SkillTurnBody(val on: Boolean)
+@Serializable private data class ConnectorMayBody(val may: String)
 @Serializable private data class LabelBody(val label: String)
 
 /**
@@ -374,7 +376,7 @@ internal fun MCPServerPayload.server(): OpenCodeMCPServer {
         "needs_auth" -> OpenCodeMCPServer.Status.NeedsAuth(error)
         else -> OpenCodeMCPServer.Status.Unknown(status.status)
     }
-    return OpenCodeMCPServer(name, mapped, integrationID)
+    return OpenCodeMCPServer(name, mapped, integrationID, OpenCodeMCPServer.May.entries.firstOrNull { it.name == may })
 }
 
 internal fun IntegrationPayload.accounts(): List<OpenCodeAccount> = connections.mapNotNull { connection ->
@@ -425,6 +427,35 @@ internal suspend fun requestServerCapabilities(server: OpenCodeServer): OpenCode
     } catch (error: Exception) {
         throw OpenCodeClientError(error.message ?: localized(R.string.server_error_load_server_details))
     }
+}
+
+/** The server's MCP servers and their connection status (`GET /api/mcp`). */
+internal suspend fun requestMCPServers(server: OpenCodeServer): List<OpenCodeMCPServer> {
+    val payload = request<LocatedPayload<List<MCPServerPayload>>>("/api/mcp", timeout = 20.seconds, server = server)
+    return payload.data.map { it.server() }
+}
+
+/** What agents may do with a connector (`PUT /api/experimental/mcp/{server}/may`). */
+internal suspend fun requestSetConnectorMay(server: OpenCodeServer, name: String, may: OpenCodeMCPServer.May) {
+    perform(
+        "/api/experimental/mcp/${pathComponent(name)}/may",
+        method = "PUT",
+        body = encodedBody(ConnectorMayBody(may.name)),
+        timeout = 30.seconds,
+        server = server,
+    )
+}
+
+/** Turns a skill on or off (`POST /api/experimental/skill/{id}/turn`); 404 when it is gone. */
+internal suspend fun requestSetSkillEnabled(server: OpenCodeServer, id: String, on: Boolean) {
+    perform(
+        "/api/experimental/skill/${pathComponent(id)}/turn",
+        method = "POST",
+        body = encodedBody(SkillTurnBody(on)),
+        timeout = 30.seconds,
+        idempotency = RequestIdempotency.Idempotent,
+        server = server,
+    )
 }
 
 /** `POST /api/experimental/mcp/{server}/connect` or `/disconnect`. */

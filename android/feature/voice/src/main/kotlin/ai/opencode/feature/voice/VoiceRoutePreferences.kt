@@ -18,11 +18,14 @@ data class VoiceRoutePreferences(
     val xaiKey: Shared<String?> = shared(SharedKeys.xaiAPIKey),
     val provider: Shared<ServerVoiceProvider> = shared(VoiceSharedKeys.serverVoiceProvider),
     val voiceServer: Shared<VoiceServerChoice> = shared(VoiceSharedKeys.voiceServerChoice),
+    val talkWay: Shared<TalkWay> = shared(VoiceSharedKeys.talkWay),
     val support: Shared<Map<String, ServerVoiceSupport>> = shared(VoiceSharedKeys.serverVoiceSupportByServer),
     val voiceModels: Shared<Map<String, ServerVoiceModelsAnswer>> = shared(VoiceSharedKeys.voiceModelsByServer),
     val rhoVoiceModels: Shared<Map<String, RhoVoiceModelsAnswer>> = shared(VoiceSharedKeys.rhoVoiceModelsByServer),
 ) {
     fun route(server: OpenCodeServer): VoiceRoute {
+        val hasOpenAIKey = !(openAIKey.value ?: "").trim().isEmpty()
+        if (TalkWay.isFree(talkWay.value, hasPhoneKey = hasOpenAIKey, voiceServer = voiceServer.value)) return VoiceRoute.OnDevice
         if (engine.value == VoiceEngine.rhobearOmni) {
             val models = rhoVoiceModels.value[server.persistenceID]?.models.orEmpty()
             return VoiceRoute.resolve(
@@ -35,7 +38,6 @@ data class VoiceRoutePreferences(
                 fallsBackToPhoneKey = false,
             )
         }
-        val hasOpenAIKey = !(openAIKey.value ?: "").trim().isEmpty()
         val (broker, _) = VoiceBroker.resolve(
             choice = voiceServer.value,
             provider = provider.value,

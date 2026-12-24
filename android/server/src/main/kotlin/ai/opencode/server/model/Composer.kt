@@ -363,7 +363,16 @@ data class PastedTextSummary(
 
 /** A skill returned by `GET /api/skill`. */
 @Serializable
-data class OpenCodeAutocompleteSkill(val id: String, val name: String, val description: String? = null)
+data class OpenCodeAutocompleteSkill(
+    val id: String,
+    val name: String,
+    val description: String? = null,
+    /** Whether the skill is on; missing on a computer from before it. */
+    val on: Boolean? = null,
+) {
+    /** The switch's state; a computer that doesn't say is On. */
+    val isOn: Boolean get() = on ?: true
+}
 
 /** An agent returned by `GET /api/agent`; `id` falls back to `name` and vice versa. */
 @Serializable(with = OpenCodeAutocompleteAgentSerializer::class)

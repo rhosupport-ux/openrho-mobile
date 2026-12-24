@@ -108,13 +108,15 @@ class VoiceTimeline : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             is VoiceFeature.Action.SessionRenamed,
             is VoiceFeature.Action.CompactionObserved, is VoiceFeature.Action.DelegatorExplained, is VoiceFeature.Action.DelegatorPinned,
             is VoiceFeature.Action.DelegatorOpenedDraft, VoiceFeature.Action.DelegatorRequestedEnd, is VoiceFeature.Action.DelegatorSettledRequest,
-            is VoiceFeature.Action.PendingModelApplied, is VoiceFeature.Action.FloatingStage,
+            is VoiceFeature.Action.PendingModelApplied, is VoiceFeature.Action.PicturesChanged, is VoiceFeature.Action.PicturesSettled,
+            is VoiceFeature.Action.FloatingStage,
             is VoiceFeature.Action.DelegatorKeptPick, is VoiceFeature.Action.SessionDelegatorAutomaticResolved,
             is VoiceFeature.Action.SessionDelegatorTools, VoiceFeature.Action.SessionDelegatorStreamReconnected,
             is VoiceFeature.Action.SessionDelegatorReconciledTools, is VoiceFeature.Action.SessionDelegatorSessionDeleted,
             is VoiceFeature.Action.AtEarChanged, is VoiceFeature.Action.ServerVoiceSupportUpdated,
             is VoiceFeature.Action.CallModelsLoaded, is VoiceFeature.Action.CallPlaceChanged, is VoiceFeature.Action.CallBrokerMoved, is VoiceFeature.Action.FailureFixTapped,
             is VoiceFeature.Action.CallCommand, is VoiceFeature.Action.Delegate,
+            VoiceFeature.Action.HushTapped, is VoiceFeature.Action.SessionContent, VoiceFeature.Action.SessionNeedsInput,
             -> Unit
         }
         return Reduced(state)
