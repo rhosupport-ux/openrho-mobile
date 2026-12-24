@@ -1,0 +1,77 @@
+# Temporary, never merged: the on-phone models on one free standard Mac. Package tests, the test app for a real iPhone, the adapter's tests inside the app. No secrets.
+name: On-phone models (temporary)
+on:
+  push:
+    branches: [chore/local-mac]
+permissions:
+  contents: read
+concurrency:
+  group: local-mac
+  cancel-in-progress: true
+jobs:
+  models:
+    runs-on: macos-26-intel
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Tools
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcodebuild -version; mkdir -p "$RUNNER_TEMP/log"
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          command -v xcodegen > /dev/null || HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen > /dev/null
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+      - name: Package tests, with the voice detector
+        if: ${{ !cancelled() }}
+        run: |
+          cd ios/Vendor/PhoneModels; L="$RUNNER_TEMP/log/package.log"; c=0
+          swift test > "$L" 2>&1 || c=$?
+          grep -E "error:|✘|Test run with" "$L" | sort -u | head -60; tail -3 "$L"
+          grep -qE "Test run with [1-9]" "$L" || { echo "no test ran"; exit 1; }
+          exit $c
+      - name: Test app for a real iPhone
+        if: ${{ !cancelled() }}
+        run: |
+          L="$RUNNER_TEMP/log/device.log"; cd ios/LocalSpike && xcodegen generate -q
+          xcodebuild build-for-testing -project LocalSpike.xcodeproj -scheme LocalSpike -destination generic/platform=iOS -derivedDataPath dd \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO > "$L" 2>&1 || { grep -E 'error:' "$L" | sort -u | head -60; tail -30 "$L"; exit 1; }
+          cd dd/Build/Products; APP=Release-iphoneos/LocalSpike.app
+          # Test Lab signs it again with its own certificate; it only wants to find a whole signature. Inside first, the app last.
+          find "$APP" -depth \( -name '*.framework' -o -name '*.dylib' -o -name '*.xctest' \) -print -exec codesign -f -s - {} \;
+          codesign -f -s - "$APP"; codesign --verify --deep --strict --verbose "$APP"
+          find "$APP" -name asks.json | grep -q . || { echo "asks.json is missing"; exit 1; }
+          find "$APP" -name llama.framework | grep -q . || { echo "the engine is missing"; exit 1; }
+          zip -qry "$RUNNER_TEMP/spike-iphone.zip" Release-iphoneos *.xctestrun && ls -la "$RUNNER_TEMP/spike-iphone.zip"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !cancelled() }}
+        with:
+          name: spike-iphone
+          path: ${{ runner.temp }}/spike-iphone.zip
+          retention-days: 2
+      - name: The app with the adapter, for the simulator
+        if: ${{ !cancelled() }}
+        run: |
+          L="$RUNNER_TEMP/log/app.log"; c=0; ios/scripts/ensure-project.sh
+          xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "generic/platform=iOS Simulator" -derivedDataPath dd \
+            ARCHS=x86_64 EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$L" 2>&1 || c=$?
+          grep -E "error:" "$L" | sort -u | head -60; tail -3 "$L"; exit $c
+      - name: The adapter's tests inside the app
+        run: |
+          L="$RUNNER_TEMP/log/adapter.log"; c=0
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          rows = sorted((r, d["udid"]) for r, l in json.load(sys.stdin)["devices"].items() if "iOS-26" in r for d in l if d["name"].startswith("iPhone 17 Pro"))
+          print(rows[0][0], file=sys.stderr); print(rows[0][1])')
+          xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" > /dev/null
+          xcodebuild test-without-building -xctestrun "$(ls -t dd/Build/Products/OpenCode_*.xctestrun | head -1)" -destination "id=$sim" -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests > "$L" 2>&1 || c=$?
+          grep -E "✔|✘|Test run with|crash|Restarting" "$L" | sort -u | head -60; tail -4 "$L"
+          grep -qE "Test run with [1-9]" "$L" || { echo "no test ran"; exit 1; }
+          exit $c
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: always()
+        with:
+          name: log
+          path: ${{ runner.temp }}/log
+          retention-days: 2
