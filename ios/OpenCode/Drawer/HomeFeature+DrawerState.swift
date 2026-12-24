@@ -97,7 +97,8 @@ extension HomeFeature.State {
     return sessions.filter { session in
       session.archivedMilliseconds == nil && !archiving.contains(session.id) && status.needsCatchUp(session)
     }.sorted { a, b in
-      let aWaiting = attention.contains(a.id), bWaiting = attention.contains(b.id)
+      let aWaiting = attention.contains(a.id) || offersForYou && a.forYou?.asks == true
+      let bWaiting = attention.contains(b.id) || offersForYou && b.forYou?.asks == true
       if aWaiting != bWaiting { return aWaiting }
       return a.updatedAt > b.updatedAt
     }
