@@ -597,7 +597,7 @@ nonisolated struct ComputerSpeechClient: Sendable {
 
 nonisolated extension ComputerSpeechClient: DependencyKey {
   static let liveValue: Self = {
-    func makeRequest(
+    @Sendable func makeRequest(
       _ server: OpenCodeServer, path: String, method: String = "GET", query: [URLQueryItem] = [],
       contentType: String? = nil, accept: String = "application/json", body: Data? = nil, timeout: TimeInterval = 20
     ) -> URLRequest? {
@@ -615,7 +615,7 @@ nonisolated extension ComputerSpeechClient: DependencyKey {
       return request
     }
 
-    func get(_ server: OpenCodeServer, path: String, query: [URLQueryItem] = []) async -> (Int, Data)? {
+    @Sendable func get(_ server: OpenCodeServer, path: String, query: [URLQueryItem] = []) async -> (Int, Data)? {
       guard let request = makeRequest(server, path: path, query: query) else { return nil }
       @Dependency(\.openCodeTransport) var transport
       guard let (data, response) = try? await transport.request.data(for: request),
@@ -624,7 +624,7 @@ nonisolated extension ComputerSpeechClient: DependencyKey {
       return (http.statusCode, data)
     }
 
-    func send(_ server: OpenCodeServer, _ speech: VoiceSpeechRequest) async throws -> VoiceSpeechClip {
+    @Sendable func send(_ server: OpenCodeServer, _ speech: VoiceSpeechRequest) async throws -> VoiceSpeechClip {
       var fields: [String: RealtimeJSON] = [
         "maker": .string(speech.maker), "model": .string(speech.model), "text": .string(speech.text),
         "format": .string(speech.format),

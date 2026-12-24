@@ -280,6 +280,15 @@ actor LocalServer {
   /// Lets go of the model in memory, before its file is deleted or another one is chosen.
   func letGo() { live = [:] }
 
+  /// Other tools are on. An “always” was said to a tool by its name, and that name may be another tool’s now.
+  func toolsChanged() {
+    live = [:]
+    for (id, chat) in chats where !chat.always.isEmpty {
+      chats[id]?.always = []
+      try? save(id)
+    }
+  }
+
   // MARK: May this tool run?
 
   private func ask(_ question: ToolQuestion, in id: String, messageID: String) async -> ToolAnswer {

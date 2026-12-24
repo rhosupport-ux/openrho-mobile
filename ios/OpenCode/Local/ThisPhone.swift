@@ -1,4 +1,5 @@
 import Foundation
+import PhoneConnectors
 import PhoneLibrary
 import PhoneModels
 import Sharing
@@ -22,6 +23,14 @@ nonisolated enum ThisPhone {
   static let server = LocalServer(folder: home.appending(path: "Chats", directoryHint: .isDirectory)) { model, history, always, ask in
     try await talk(model, history, always, ask)
   }
+
+  private static let connectorKeys = KeychainStorage.deviceOnly(service: "\(OpenRhoIdentity.keychainService).connector-keys", accessGroup: nil)
+  static let connectors = PhoneConnectorBook(
+    file: home.appending(path: "Connectors.json"), keys: connectorKeys, reach: .live(keys: connectorKeys), changed: { await server.toolsChanged() }
+  )
+
+  /// Only models that passed our twenty questions get tools. The list in the app decides, not the note beside the file.
+  static func usesTools(_ card: PhoneModelCard) -> Bool { PhoneModelCard.picked.first { $0.sha256 == card.sha256 }?.usesTools == true }
 
   // MARK: Which model answers
 
@@ -53,8 +62,10 @@ nonisolated enum ThisPhone {
     let wanted = model?.id ?? inUse
     let loaded: LoadedPhoneModel
     var prefill: String?
+    var tools: [PhoneTool] = []
     if let card = files.first(where: { $0.sha256 == wanted }) ?? (wanted == nil ? files.first : nil), let file = await library.path(card) {
       loaded = LoadedPhoneModel(file: file)
+      if usesTools(card) { tools = await connectors.tools() }
       // Qwen thinks for minutes on a phone unless its answer starts after an empty thought.
       if card.name.lowercased().contains("qwen") { prefill = "<think>\n\n</think>\n\n" }
     } else if wanted == nil || wanted == appleID, let apple = LoadedPhoneModel.apple() {
@@ -64,13 +75,13 @@ nonisolated enum ThisPhone {
         ? "There is no model on this iPhone. Get one in Settings, Models on this iPhone."
         : "This chat’s model is no longer on this iPhone. Pick another one.")
     }
-    let chat = try PhoneChat(model: loaded, instructions: instructions, history: history, always: always, prefill: prefill, ask: ask)
+    let chat = try PhoneChat(model: loaded, instructions: instructions(hasTools: !tools.isEmpty), history: history, tools: tools, always: always, prefill: prefill, ask: ask)
     return { chat.send($0) }
   }
 
-  private static var instructions: String {
+  private static func instructions(hasTools: Bool) -> String {
     """
-    You are a helpful assistant. You run on the person’s iPhone, without internet. Answer in the language they write in, \
+    You are a helpful assistant. You run on the person’s iPhone, \(hasTools ? "and reach the internet only through your tools" : "without internet"). Answer in the language they write in, \
     in short plain sentences. If you don’t know something, say so. Today is \(Date.now.formatted(date: .complete, time: .omitted)).
     """
   }
