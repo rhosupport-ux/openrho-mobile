@@ -119,6 +119,8 @@
     <string name="settings_start_you_computers_none">None connected yet</string>
     <string name="settings_start_you_computers_one">One connected</string>
     <string name="settings_start_you_computers_some">%1$d connected</string>
+    <string name="settings_start_you_settings">Settings</string>
+    <string name="settings_start_you_settings_note">Look, language, keys, models and voice</string>
     <string name="settings_start_view_title">How do you want to see it?</string>
     <string name="settings_start_view_builder">Builder</string>
     <string name="settings_start_view_builder_note">Show me the code and commands.</string>

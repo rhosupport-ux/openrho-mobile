@@ -32,6 +32,9 @@ internal val startRequests = Reducer<AppFeature.State, AppFeature.Action> { stat
         StartFeature.Request.Computers ->
             if (state.home == null) go(StartFeature.Page.Connect)
             else Reduced(state, Effect.send(AppFeature.Action.Home(HomeFeature.Action.ManageServersTapped)))
+        StartFeature.Request.Settings ->
+            if (state.home == null) Reduced(state)
+            else Reduced(state, Effect.send(AppFeature.Action.Home(HomeFeature.Action.SettingsTapped)))
         StartFeature.Request.SignOut -> Reduced(state, Effect.send(AppFeature.Action.Account(AccountAction.SignOutTapped)))
         StartFeature.Request.SignIn ->
             if (state.home == null) go(StartFeature.Page.SignIn)

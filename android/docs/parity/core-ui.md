@@ -192,6 +192,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `bolt.fill` | `bolt` (fill) | `ms_bolt_fill` | `SFSymbol.BoltFill` | AttachmentCameraLenses |
 | `bolt.slash.fill` | `flash_off` (fill) | `ms_flash_off_fill` | `SFSymbol.BoltSlashFill` | AttachmentCameraLenses |
 | `book.closed` | `book` | `ms_book` | `SFSymbol.BookClosed` | LinkPreviewViews, ServerDetailsTrays |
+| `brain` | `psychology` | `ms_psychology` | `SFSymbol.Brain` | What’s New entries |
 | `bubble.left` | `chat_bubble` | `ms_chat_bubble` | `SFSymbol.BubbleLeft` | AppShortcuts, OpenCodeControls, QuickActions, SystemEntities |
 | `bubble.left.and.bubble.right` | `forum` | `ms_forum` | `SFSymbol.BubbleLeftAndBubbleRight` | MarkLoadingView, TranscriptListRows, WhatsNewList |
 | `bubble.left.and.text.bubble.right` | `question_answer` | `ms_question_answer` | `SFSymbol.BubbleLeftAndTextBubbleRight` | LinkMenu |
@@ -234,6 +235,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `clock.arrow.circlepath` | `history` | `ms_history` | `SFSymbol.ClockArrowCirclepath` | ExperimentalFeatures |
 | `clock.badge.exclamationmark` | `history_toggle_off` | `ms_history_toggle_off` | `SFSymbol.ClockBadgeExclamationmark` | ShellOutputView |
 | `cpu` | `memory` | `ms_memory` | `SFSymbol.Cpu` | ExperimentalSettingsView, MetricKitClient, ModelListContent, ModelPickerSheet, RunError, SessionView+ModelPicker, SettingsView, WhatsNewList |
+| `creditcard` | `credit_card` | `ms_credit_card` | `SFSymbol.Creditcard` | What’s New entries |
 | `desktopcomputer` | `desktop_windows` | `ms_desktop_windows` | `SFSymbol.Desktopcomputer` | ShareView, WhatsNewList |
 | `diamond` | `diamond` | `ms_diamond` | `SFSymbol.Diamond` | TranscriptListRows |
 | `die.face.5` | `casino` | `ms_casino` | `SFSymbol.DieFace5` | TuningPanelView |
@@ -247,6 +249,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `doc.zipper` | `folder_zip` | `ms_folder_zip` | `SFSymbol.DocZipper` | AttachmentFileType |
 | `dot.radiowaves.left.and.right` | `sensors` | `ms_sensors` | `SFSymbol.DotRadiowavesLeftAndRight` | SettingsView |
 | `ellipsis` | `more_vert` | `ms_more_vert` | `SFSymbol.Ellipsis` | OnboardingPlaygroundView, SessionSwitcher, SessionView+Header, SettingsView, TuningPanelView, VoiceCallLiveActivity, VoiceCallLogView |
+| `ellipsis.bubble` | `sms` | `ms_sms` | `SFSymbol.EllipsisBubble` | What’s New entries |
 | `ellipsis.circle` | `pending` | `ms_pending` | `SFSymbol.EllipsisCircle` | SettingsServers |
 | `ellipsis.circle.fill` | `pending` (fill) | `ms_pending_fill` | `SFSymbol.EllipsisCircleFill` | SessionRunLiveActivity |
 | `envelope.badge` | `mark_email_unread` | `ms_mark_email_unread` | `SFSymbol.EnvelopeBadge` | HomeView+Drawer, SessionView+Header |
@@ -273,11 +276,13 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `gearshape.fill` | `settings` (fill) | `ms_settings_fill` | `SFSymbol.GearshapeFill` | HomeView+Drawer |
 | `gift` | `redeem` | `ms_redeem` | `SFSymbol.Gift` | WhatsNewList, WhatsNewView |
 | `globe` | `language` | `ms_language` | `SFSymbol.Globe` | InlineLinkIcons, LinkMenu, LinkPreviewViews |
+| `goforward.15` | `forward_media` | `ms_forward_media` | `SFSymbol.Goforward15` | What’s New entries |
 | `hammer.fill` | `construction` (fill) | `ms_construction_fill` | `SFSymbol.HammerFill` | SettingsView (Developer row) |
 | `hand.draw` | `draw` | `ms_draw` | `SFSymbol.HandDraw` | WhatsNewList |
 | `hand.draw.fill` | `draw` (fill) | `ms_draw_fill` | `SFSymbol.HandDrawFill` | TraceTriggers, WhatsNewList |
 | `hand.point.up.left` | `pan_tool_alt` | `ms_pan_tool_alt` | `SFSymbol.HandPointUpLeft` | WhatsNewList |
 | `hand.point.up.left.fill` | `pan_tool_alt` (fill) | `ms_pan_tool_alt_fill` | `SFSymbol.HandPointUpLeftFill` | TraceTriggers |
+| `hand.raised` | `back_hand` | `ms_back_hand` | `SFSymbol.HandRaised` | What’s New entries |
 | `hand.raised.fill` | `back_hand` (fill) | `ms_back_hand_fill` | `SFSymbol.HandRaisedFill` | RunErrorRow, ShellOutputView, VoiceCallCenterButton, WhatsNewList |
 | `hand.tap` | `touch_app` | `ms_touch_app` | `SFSymbol.HandTap` | WhatsNewList |
 | `hand.tap.fill` | `touch_app` (fill) | `ms_touch_app_fill` | `SFSymbol.HandTapFill` | TraceTriggers |
@@ -313,6 +318,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `music.note` | `music_note` | `ms_music_note` | `SFSymbol.MusicNote` | Audio in Calls (Experimental), VoiceCallRows |
 | `minus.circle.fill` | `do_not_disturb_on` (fill) | `ms_do_not_disturb_on_fill` | `SFSymbol.MinusCircleFill` | AppView |
 | `moon.fill` | `dark_mode` (fill) | `ms_dark_mode_fill` | `SFSymbol.MoonFill` | AppearanceSettingsView |
+| `pencil.line` | `edit` | `ms_edit` | `SFSymbol.PencilLine` | What’s New entries |
 | `sun.max.fill` | `light_mode` (fill) | `ms_light_mode_fill` | `SFSymbol.SunMaxFill` | AppearanceSettingsView |
 | `moon.zzz` | `bedtime` | `ms_bedtime` | `SFSymbol.MoonZzz` | ServerTitleView |
 | `network` | `public` | `ms_public` | `SFSymbol.Network` | AppLog, MetricKitClient, ServerTitleView, WhatsNewList |
@@ -412,6 +418,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `video.fill` | `videocam` (fill) | `ms_videocam_fill` | `SFSymbol.VideoFill` | FloatingCall |
 | `waveform` | `graphic_eq` | `ms_graphic_eq` | `SFSymbol.Waveform` | AgentFileReference, AgentFileViewer, AppShortcuts, AttachmentFileType, ComposerViews, ExperimentalFeatures, OnboardingPlaygroundView, OpenCodeControls, QuickActions, SettingsView, TranscriptUserMessage, VoiceCallLogView, WhatsNewList |
 | `waveform.and.magnifyingglass` | `troubleshoot` | `ms_troubleshoot` | `SFSymbol.WaveformAndMagnifyingglass` | TraceTriggers |
+| `waveform.and.person.filled` | `record_voice_over` | `ms_record_voice_over` | `SFSymbol.WaveformAndPersonFilled` | What’s New entries |
 | `waveform.path.ecg` | `monitor_heart` | `ms_monitor_heart` | `SFSymbol.WaveformPathEcg` | ConnectionCard, DiagnosticsView |
 | `wifi` | `wifi` | `ms_wifi` | `SFSymbol.Wifi` | WhatsNewList |
 | `wifi.exclamationmark` | `wifi_tethering_error` | `ms_wifi_tethering_error` | `SFSymbol.WifiExclamationmark` | ConnectionCard, VoiceCallCenterButton |

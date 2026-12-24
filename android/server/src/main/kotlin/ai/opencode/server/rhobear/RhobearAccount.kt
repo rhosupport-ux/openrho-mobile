@@ -13,6 +13,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.add
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
@@ -225,6 +227,12 @@ class RhobearAccountClient(
     suspend fun planUsage(account: RhobearAccount): RhobearPlan.Usage {
         val answer = call(signed(account, url("v1/billing/plan/tokens")).get().build())
         return decode { json.decodeFromJsonElement(RhobearPlan.Usage.serializer(), answer) }
+    }
+
+    /** `POST /v1/billing/plan/tokens/why`: why a plan that a store bills is being cancelled. It changes nothing about the plan. */
+    suspend fun giveReason(account: RhobearAccount, why: List<CancelReason>) {
+        val body = buildJsonObject { putJsonArray("why") { why.forEach { add(it.code) } } }
+        call(signedPost(account, "v1/billing/plan/tokens/why", body))
     }
 
     /**

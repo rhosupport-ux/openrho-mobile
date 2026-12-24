@@ -14,12 +14,16 @@ import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.composer.SharedLocation
 import ai.opencode.feature.transcript.TranscriptEntry
 import ai.opencode.feature.transcript.TranscriptSubagent
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.feature.voice.FreeTalkClient
+import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceBroker
 import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.feature.voice.VoiceLabDemo
 import ai.opencode.feature.voice.VoiceProviderState
 import ai.opencode.feature.voice.VoiceReadiness
 import ai.opencode.feature.voice.VoiceRoute
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
@@ -341,10 +345,15 @@ private val State.voiceBroker: Pair<VoiceBroker, VoiceReadiness>
         engine = voiceEngine.value,
     )
 
-/** Calls go through a server that brokers them, or the user's own key for the chosen engine. */
+/** A call from here runs on this phone alone. */
+val State.talksFree: Boolean
+    get() = TalkWay.isFree(talkWay.value, hasPhoneKey = !openAIAPIKey.value.isNullOrBlank(), voiceServer = voiceServer.value)
+
+/** Calls go through this phone alone, a server that brokers them, or the user's own key for the chosen engine. */
 val State.voiceRoute: VoiceRoute
     get() {
         val hasOpenAIKey = !openAIAPIKey.value.isNullOrBlank()
+        if (talksFree) return VoiceRoute.OnDevice
         val broker = voiceBroker.first
         return broker.route(
             engine = voiceEngine.value,
@@ -362,11 +371,21 @@ val State.talkState: VoiceProviderState
     get() = when (val route = voiceRoute) {
         is VoiceRoute.Unavailable ->
             if (route.reason == VoiceRoute.Reason.ServerUnsupported) VoiceProviderState.needsUpdate else VoiceProviderState.noKey
-        is VoiceRoute.PhoneKey -> VoiceProviderState.ready
+        VoiceRoute.OnDevice, is VoiceRoute.PhoneKey -> VoiceProviderState.ready
         is VoiceRoute.Server -> {
             val (broker, readiness) = voiceBroker
             broker.server?.let { readiness.state(it, broker.provider) } ?: VoiceProviderState.noKey
         }
+    }
+
+/** What the sheet has to say before a call from here; null when it can start. Without the free way there is no sheet. */
+val State.neededBeforeTalk: TalkNeed?
+    get() = when {
+        voiceLabOverride || !dependency(FreeTalkClient).isOffered() -> null
+        voiceRoute == VoiceRoute.OnDevice -> if (shared(VoiceSharedKeys.talkIntroduced).value) null else TalkNeed.First
+        talkState == VoiceProviderState.noKey -> TalkNeed.Key
+        talkState == VoiceProviderState.needsUpdate -> TalkNeed.Update
+        else -> null
     }
 
 /**
@@ -375,7 +394,7 @@ val State.talkState: VoiceProviderState
  */
 val State.offersTalk: Boolean
     get() = LaunchFeatures.voiceCalls && (
-        voiceLabOverride || when (talkState) {
+        voiceLabOverride || dependency(FreeTalkClient).isOffered() || when (talkState) {
             VoiceProviderState.noKey, VoiceProviderState.needsUpdate -> false
             VoiceProviderState.ready, VoiceProviderState.unknown, VoiceProviderState.offline -> true
         }

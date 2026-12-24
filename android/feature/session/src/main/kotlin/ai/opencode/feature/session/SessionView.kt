@@ -1175,6 +1175,10 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
     )?.let { shell ->
         ShellOutputView(shell, onClose = { store.send(Action.ShellOutput(PresentationAction.Dismiss)) })
     }
+    val talkNeed by store.observe { it.talkNeed }
+    talkNeed?.let { need ->
+        TalkSetupView(need, onTalk = { store.send(Action.TalkFreeTapped) }, onClose = { store.send(Action.TalkSheetClosed) })
+    }
     store.rememberOptionalScope<ReplyReportFeature.State, ReplyReportFeature.Action>(
         { it.replyReport },
         { Action.ReplyReport(PresentationAction.Presented(it)) },

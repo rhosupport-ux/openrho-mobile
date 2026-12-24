@@ -9,4 +9,176 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Send text, photos and files, or dictate instead of typing.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Share from any app straight into a session.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Open the session list and pick up where you left off</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Sign in with RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Reach the servers on your account from anywhere, with no address or password.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Sign in with Apple, Google, GitHub or an emailed link.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Your servers are listed as soon as OpenRho desktop is signed in with the same account.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">When a server doesn’t answer, the first screen now says what to try.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Settings › Servers › RHOBEAR Account</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Report a Reply</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Tell RHOBEAR when an answer is harmful or wrong, without leaving the app.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">You see exactly what is sent first: the reply and the model that wrote it.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">It works without an account.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Tap the last button under a finished reply</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Talk From the Message Box</string>
+    <string name="settings_whatsnew_entry_talk_summary">With a voice key, the empty message box has a wave: tap it to speak with this session’s agent.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Write something and it turns into Send.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">The microphone beside it still writes what you say.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Settings › Voice takes your own OpenAI key, right on your phone. A Google key goes on your computer.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Settings › Voice also picks the voice that reads answers to you.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Listen starts at once, also on long answers and with the ringer on silent.</string>
+    <string name="settings_whatsnew_entry_talk_example">Tap the wave in an empty message box</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Know Why You’re Offline</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Your phone says when OpenRho is closed on your computer, when the computer was last there, or that you have no internet. It connects by itself when it’s back.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">See What It Is Doing</string>
+    <string name="settings_whatsnew_entry_working_line_summary">While the agent works, the last line of the session says what happens right now.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Thinking and long commands count their seconds.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">It names the file it reads or writes, the site it opens and the command it runs.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">When no word comes for a while, or the connection is lost, it says so.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Thinking, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Calls with a Google Key</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">A Google key on your computer is enough to talk: the wave starts the call by itself.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">More About Each Model</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">The model list shows how much each model reads at once, an eye on the ones that see pictures, and the thinking level it uses until you choose.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Read Answers Aloud</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">One switch in Settings, Voice, or in a session’s menu, and every finished answer is read to you.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">See What It Thinks</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Tap the line that says Thinking and read the model’s thoughts as they come.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">When it answers, they fold to one line you can open again, also in old sessions.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Settings › Sessions › Thinking keeps them always open, folded or hidden, on all your devices.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">After three minutes of thinking you can say Answer Now, Think Less or Keep Going.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">When a model’s maker sends only a summary, or nothing, it says so.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Thought for 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Pick Your Agent</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">The name beside the model is the agent that answers. Tap it to choose another one.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Settings › Models hides the models you never use.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Settings › Sessions has soft sounds for a finished reply or a question. They are off until you turn them on.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Plan ▾</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Skip and Speed Up</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">While a reply is read aloud, jump 15 seconds back or on, and make the voice faster.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Tap the speed for 1.25, 1.5 or 2 times as fast. It stays that way for the next reply.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">The line shows how much was read.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Listen, then tap 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Back In With One Tap</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">When a computer from your RHOBEAR account asks for a new sign-in, its note says Sign In and opens the account, not the pairing scanner.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Asked Before Big Things</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Before an agent deletes, sends, publishes, pays or goes into another computer, a card says what, where and whether it can be undone.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">A yes counts once, or for this whole session.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Always shows exactly what you allow, and where.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">No takes a word along: write what it should do instead.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Settings › What May It Do lists every lasting yes. Take one back with a tap.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Needs OpenRho 2.6 on your computer.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Ask the agent to delete a folder and see the card</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Open in OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">On rhobear.ai, Open in OpenRho puts the words into your message box. You read them, change them and send them yourself.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">What Each Session Is Doing</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Every session in your list says how it stands, with a small drawing: working, waiting and until when, needs you, done, or stopped and why.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Pushed Work</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">When an agent pushes a branch or opens a pull request, a card above the message box shows it, with its checks and a link to GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Voices from Every Maker</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">The Voice page lists every maker your computer has a key for, to read answers to you and to write down what you say.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">A maker’s key stays on your computer: your phone never sees it.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Play a voice before you pick it.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">If a maker doesn’t answer, your phone’s own voice takes over and says so.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Open Settings, Voice, then Speaks, pick a maker, pick a voice, and tap play.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Add Keys from Your Phone</string>
+    <string name="settings_whatsnew_entry_keys_summary">Settings › Keys shows which model makers your computer has a key for, and adds one from here. Keys are saved on your computer, not on this phone.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Choose a maker, paste its key, and save.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Several keys for one maker? Pick the one to use.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">From away, let this phone in once at your computer first.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">It can add a key and pick one. It can never read a key.</string>
+    <string name="settings_whatsnew_entry_keys_example">Add an OpenAI key, then start a session</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Read Your Code on Your Phone</string>
+    <string name="settings_whatsnew_entry_files_page_summary">A session’s … menu has Files: its own folder, folder by folder, on your phone.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Tap a file to read it in color, Markdown as a page, pictures and PDFs as they are.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Search by name finds a file anywhere in the session’s folder and says which folder holds it.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Hold a file and Add to Message puts it in your message, like an @ mention.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Show Hidden Files in the … menu shows names that begin with a dot.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Open a session, tap … then Files</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Your Credit</string>
+    <string name="settings_whatsnew_entry_credit_summary">You shows how much RHOBEAR credit you have left while you’re signed in.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Graphite, Pink and Clear Colors</string>
+    <string name="settings_whatsnew_entry_skins_summary">Three new looks, each with its own day and night.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Clear Colors keeps done, waiting and stopped apart for people who see red and green alike.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Light or Dark is now one tap away at the top right of Settings and You.</string>
+    <string name="settings_whatsnew_entry_skins_example">Settings › Appearance › Theme</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">My Servers</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Every computer you connect has one place and one name, and a message about one says which it is.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Your Plan on You</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">You shows the plan you have and when it renews. Cancel plan says what you keep, then opens Google Play’s own page.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">One Button, Three Shapes</string>
+    <string name="settings_whatsnew_entry_message_button_summary">The button in the message box is a wave to talk, an arrow to send and a square to stop, and turns from one into the next.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Notifications from Your Computer</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Your computer tells this phone when a session finishes, asks a question or needs permission, for every session it runs.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Settings › Notifications: choose what for. When it needs you, when it finished, when something went wrong.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Your own Claude or Codex asks something on the computer? A tap opens its app.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Update OpenRho on your computer to a build that sends them.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Hide Words on the Lock Screen keeps the words off the banner.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Turn on notifications, then run a session on your computer</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Open-Source Licenses</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Settings now shows the licenses of everything OpenRho for Android is built from.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Skills and Connectors, On or Off</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Settings now has a Skills page and a Connectors page. See what your computer offers and switch each one on or off.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Every row says what it is doing: Ready, Connecting, Needs Sign-In, Off, or Couldn’t Connect.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">A connector that needs a sign-in says Sign In here, or where to do it.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Nothing is added or removed from this phone.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Open Settings › Connectors and turn one off</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Show It a Picture While You Talk</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Add a picture to the message box during a call and ask about it. It goes along with the next thing you say.</string>
 </resources>

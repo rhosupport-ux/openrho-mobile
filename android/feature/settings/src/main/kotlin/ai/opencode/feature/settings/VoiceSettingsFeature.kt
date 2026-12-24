@@ -6,6 +6,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -32,6 +33,8 @@ import ai.opencode.feature.voice.ServerVoiceSupport
 import ai.opencode.feature.voice.SpeechClient
 import ai.opencode.feature.voice.VoiceCallSoundPack
 import ai.opencode.feature.voice.VoiceDelegatorChoice
+import ai.opencode.feature.voice.FreeTalkClient
+import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceKeyFingerprint
 import ai.opencode.feature.voice.VoiceKeySource
@@ -131,6 +134,11 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         val voiceServer: VoiceServerChoice get() = shared(VoiceSharedKeys.voiceServerChoice).value
         val voiceModeEnabled: Boolean get() = shared(SharedKeys.voiceModeEnabled).value
         val voiceEngine: VoiceEngine get() = shared(VoiceSharedKeys.voiceEngine).value
+        val talkWay: TalkWay get() = shared(VoiceSharedKeys.talkWay).value
+
+        /** Whether this phone alone is offered beside the voice models. */
+        val offersFreeTalk: Boolean get() = dependency(FreeTalkClient).isOffered()
+        val talksFree: Boolean get() = TalkWay.isFree(talkWay, hasPhoneKey = hasOpenAIKey, voiceServer = voiceServer)
         val callVoice: CallVoice get() = shared(VoiceSharedKeys.callVoice).value
         val raiseToTalk: Boolean get() = shared(SharedKeys.raiseToTalk).value
         val openAIAPIKey: String? get() = shared(SharedKeys.openAIAPIKey).value
@@ -210,6 +218,7 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
         data object Task : Action
         data class VoiceModeEnabledChanged(val on: Boolean) : Action
         data class VoiceEngineChanged(val engine: VoiceEngine) : Action
+        data class TalkWaySelected(val way: TalkWay) : Action
         data object RouteChanged : Action
         data object KeyRowTapped : Action
         data class ApiKeyEdited(val value: String) : Action
@@ -312,6 +321,11 @@ class VoiceSettingsFeature : Reducer<VoiceSettingsFeature.State, VoiceSettingsFe
                 verifyCurrentKey(state, debounce = true)
             }
         }
+        is Action.TalkWaySelected -> {
+            if (state.talkWay != action.way) shared(VoiceSharedKeys.talkWay).set(action.way)
+            Reduced(state)
+        }
+
         is Action.VoiceEngineChanged -> {
             shared(SharedKeys.voiceEngineMigratedToGPTLive).set(true)
             val previousProvider = state.activeProvider

@@ -370,6 +370,18 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         val transcriptKey: String? get() = target.sessionID?.let { "${target.server.id}:$it" }
         val isOnDraft: Boolean get() = target.sessionID == null
 
+        /** A call from here runs on this phone alone. */
+        val talksFree: Boolean
+            get() = TalkWay.isFree(
+                shared(VoiceSharedKeys.talkWay).value,
+                hasPhoneKey = !apiKey.isNullOrBlank(),
+                voiceServer = voiceServer,
+            )
+
+        /** The free call says what its session writes. */
+        fun hearsContent(sessionID: String): Boolean =
+            activeRoute == VoiceRoute.OnDevice && !phase.isTerminal && target.sessionID == sessionID
+
         /**
          * The key a call on [engine] uses. The lab's scripted call needs no key;
          * a debug build can take one from the lab (debug builds only).
@@ -705,6 +717,15 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
         data class DelegatorFinished(val callID: String, val result: Result<VoiceDelegator.Outcome>) : Action
         data class ReplyWatch(val event: ai.opencode.feature.voice.ReplyWatch.Event) : Action
         data object MuteTapped : Action
+
+        /** A tap on the ball while the free call speaks: it stops and listens. */
+        data object HushTapped : Action
+
+        /** What the free call's session writes and does. */
+        data class SessionContent(val events: List<OpenCodeLiveContentEvent>) : Action
+
+        /** The session waits for an answer only the screen can take. */
+        data object SessionNeedsInput : Action
         data class AtEarChanged(val atEar: Boolean) : Action
 
         /** The finger's own hang-up: the bar's End, or Close on a call's card. */
@@ -1143,6 +1164,21 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
                 }
                 Reduced(next, completeFunction(action.callID, if (action.callID.startsWith("client_verify_")) "" else VoiceHandoff.failure(action.message)))
             }
+
+            Action.HushTapped -> Reduced(state, Effect.run { voiceCall.hush() })
+
+            is Action.SessionContent -> {
+                // In this pass: an effect of its own for each batch could overtake the one before.
+                voiceCall.hearSession(action.events)
+                Reduced(state)
+            }
+
+            Action.SessionNeedsInput ->
+                if (state.activeRoute != VoiceRoute.OnDevice || state.phase != State.Phase.Live) {
+                    Reduced(state)
+                } else {
+                    Reduced(state, Effect.run<Action> { voiceCall.announce(FreeCallText.needsInput) }.cancellable(CancelID.CallScope))
+                }
 
             Action.MuteTapped -> {
                 val muted = !state.isMuted

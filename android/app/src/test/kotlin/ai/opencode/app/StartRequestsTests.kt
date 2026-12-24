@@ -75,6 +75,25 @@ class StartRequestsTests {
     }
 
     @Test
+    fun youLeadsToSettingsOnceAComputerIsThere() = runTest {
+        val asked = AppFeature.Action.Start(StartFeature.Action.Asked(StartFeature.Request.Settings))
+        val without = shared.appStore(shared.appState(), detachedScope(coroutineContext))
+        without.exhaustive = false
+        without.send(asked)
+        assertNull(without.state.home)
+
+        val home = shared.run {
+            HomeFeature.State(server = computer, snapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet()))
+        }
+        val state = shared.appState().let { it.copy(home = home, start = it.start.copy(tab = Tab.You)) }
+        val store = shared.appStore(state, detachedScope(coroutineContext))
+        store.exhaustive = false
+        store.send(asked)
+        store.receive({ it is AppFeature.Action.Home && it.action == HomeFeature.Action.SettingsTapped }, "home.settingsTapped")
+        assertEquals(true, store.state.home?.isSettingsShown)
+    }
+
+    @Test
     fun whateverOpensAnotherSessionBringsChatToTheFront() = runTest {
         val session = OpenCodeSession(id = "ses_1", serverTitle = "Orders", projectID = "p", directory = "/project", updatedAt = Instant.ofEpochSecond(1))
         val home = shared.run {

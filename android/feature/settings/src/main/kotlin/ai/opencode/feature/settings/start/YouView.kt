@@ -103,7 +103,7 @@ fun YouView(
                 ) { send(Action.Asked(if (person == null) Request.SignIn else Request.SignOut)) }
             }
             StartRow(
-                { StartPicture(catalog?.jobs?.firstOrNull { it.id == said.job }?.icon ?: catalog?.icons?.get("settings"), null, Modifier.size(40.dp)) },
+                { StartPicture(catalog?.jobs?.firstOrNull { it.id == said.job }?.icon ?: catalog?.icons?.get("cub"), null, Modifier.size(40.dp)) },
                 stringResource(R.string.settings_start_you_about), stringResource(R.string.settings_start_you_about_note), { send(Action.AboutTapped(true)) },
             )
             StartRow(
@@ -115,6 +115,10 @@ fun YouView(
                     else -> stringResource(R.string.settings_start_you_computers_some, computers)
                 },
                 { send(Action.Asked(Request.Computers)) },
+            )
+            if (computers > 0) StartRow(
+                { StartPicture(catalog?.icons?.get("settings"), null, Modifier.size(40.dp)) },
+                stringResource(R.string.settings_start_you_settings), stringResource(R.string.settings_start_you_settings_note), { send(Action.Asked(Request.Settings)) },
             )
             if (person != null && plan != null) YourPlan(plan, catalog, onCancelPlan)
         }

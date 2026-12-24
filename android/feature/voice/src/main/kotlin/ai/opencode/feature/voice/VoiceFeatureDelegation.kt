@@ -39,6 +39,7 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
     if (state.usesSessionDelegator) return delegateToSessionDelegator(state, callID, rawFraming)
     if (state.usesDelegator) return delegateToDelegator(state, callID, rawFraming = rawFraming)
     val isClientDelegation = state.activeEngine == VoiceEngine.gptLive
+    val isFree = state.activeRoute == VoiceRoute.OnDevice
     // One request creates a draft's session; a second one spoken while it is
     // being created would make another.
     if (state.isOnDraft && state.pendingWork.any(state::isHere)) {
@@ -75,10 +76,15 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
     )
     val text = VoiceHandoff.format(
         instruction = resolvedInstruction,
-        transcriptDelta = capture.lines,
+        // On this phone alone both sides are already in the session.
+        transcriptDelta = if (isFree) emptyList() else capture.lines,
         context = if (isClientDelegation) next.appContextSummary else null,
         framing = framing,
-        header = if (explainsHeader) VoiceHandoff.Header.full else VoiceHandoff.Header.continued,
+        header = when {
+            !explainsHeader -> VoiceHandoff.Header.continued
+            isFree -> VoiceHandoff.Header.free
+            else -> VoiceHandoff.Header.full
+        },
     )
     val target = next.target.copy(
         model = next.pendingModel,

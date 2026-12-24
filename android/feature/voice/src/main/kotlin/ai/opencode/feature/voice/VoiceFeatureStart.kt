@@ -8,6 +8,7 @@ import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
+import ai.opencode.core.store.Send
 import ai.opencode.core.store.cancellable
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
@@ -35,7 +36,84 @@ fun VoiceFeature.State.setActiveRoute(
     usesSessionDelegator = usesSessionDelegator,
 )
 
+/** A new call's clean slate, whatever it runs on. */
+private fun beginCall(state: VoiceFeature.State): VoiceFeature.State {
+    dependency(VoiceCallSounds).voice(VoiceCallHaptic.callStarted)
+    val uuid = dependency(UuidClient)
+    AppLog.voice.notice("Call starting")
+    return state.copy(callLogID = if (dependency(VoiceCallLogClient).recorder == null) null else uuid.next())
+        .withPhase(VoiceFeature.State.Phase.Connecting)
+        // Every call opens a fresh, unmuted microphone.
+        .copy(
+            isMuted = false,
+            isAudioInterrupted = false,
+            isReconnecting = false,
+            isAssistantSpeaking = false,
+            connectedAt = null,
+            callNote = null,
+        ).clearLiveReply().copy(
+            adoptedDraftSessionID = null,
+            // A new call explains itself to each session again.
+            handoffs = emptyMap(),
+            sessionDelegator = state.sessionDelegator.resetForCallStart(),
+            // What this conversation said so far is an earlier call's now.
+            previousCallTail = state.tail.lines,
+            visitedSessionIDs = emptyList(),
+            lastMove = null,
+            userLooking = false,
+            startedTarget = state.target,
+            startedViewing = state.viewing,
+        )
+}
+
+/** The call on this phone alone: its audio starts with the tap, and the call adopts it once its ears are ready. */
+private fun VoiceFeature.startFreeCall(state: VoiceFeature.State): Reduced<VoiceFeature.State, VoiceFeature.Action> {
+    val next = beginCall(state).setActiveRoute(VoiceRoute.OnDevice, usesDelegator = false).copy(
+        callPlace = null,
+        diagnosesFailure = true,
+        delegatorResponseID = null,
+        callPresenceID = dependency(UuidClient).next(),
+    )
+    next.atEarBox.current = next.isAtEar
+    val atEar = next.isAtEar
+    val sounds = dependency(VoiceCallSounds)
+    val voiceAudio = dependency(VoiceAudioClient)
+    val voiceCall = dependency(VoiceCallClient)
+    val effect = Effect.run<VoiceFeature.Action> { send ->
+        val preparedAudio = voiceAudio.prepare(atEar)
+        val events = try {
+            voiceCall.startFree(atEar)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            if (currentCoroutineContext().isActive) sounds.cancelPendingStart()
+            AppLog.voice.error("Voice call start failed: ${error.javaClass.simpleName}")
+            send(VoiceFeature.Action.CallEnded(errorMessage = error.localizedMessage ?: error.toString()))
+            return@run
+        } finally {
+            withContext(NonCancellable) { voiceAudio.discardPrepared(preparedAudio) }
+        }
+        deliver(events, send)
+    }.cancellable(VoiceFeature.CancelID.Call, cancelInFlight = true)
+    return Reduced(next, effect)
+}
+
+/** A started call's events until it ends, and how it ended. */
+private suspend fun deliver(events: Flow<VoiceCallEvent>, send: Send<VoiceFeature.Action>) {
+    try {
+        events.collect { event -> send(VoiceFeature.Action.CallEvent(event)) }
+        send(VoiceFeature.Action.CallEnded(errorMessage = null))
+    } catch (error: CancellationException) {
+        throw error
+    } catch (_: RealtimeClientError.Dropped) {
+        send(VoiceFeature.Action.CallDropped)
+    } catch (error: Exception) {
+        send(VoiceFeature.Action.CallEnded(errorMessage = error.localizedMessage ?: error.toString()))
+    }
+}
+
 internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFeature.State, VoiceFeature.Action> {
+    if (state.talksFree) return startFreeCall(state)
     var next = state
     val target = next.target
     val selectedEngine = next.resolvedEngine
@@ -126,34 +204,8 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
     }
     val key = if (selectedEngine == VoiceEngine.grok) xaiKey else openAIKey
     val sounds = dependency(VoiceCallSounds)
-    sounds.voice(VoiceCallHaptic.callStarted)
-    val voiceCallLog = dependency(VoiceCallLogClient)
-    val uuid = dependency(UuidClient)
-    next = next.copy(callLogID = if (voiceCallLog.recorder == null) null else uuid.next())
-        .withPhase(VoiceFeature.State.Phase.Connecting)
-    AppLog.voice.notice("Call starting")
     val voiceDelegator = dependency(VoiceDelegatorClient)
-    // Every call opens a fresh, unmuted microphone.
-    next = next.copy(
-        isMuted = false,
-        isAudioInterrupted = false,
-        isReconnecting = false,
-        isAssistantSpeaking = false,
-        connectedAt = null,
-        callNote = null,
-    ).clearLiveReply().copy(
-        adoptedDraftSessionID = null,
-        // A new call explains itself to each session again.
-        handoffs = emptyMap(),
-        sessionDelegator = next.sessionDelegator.resetForCallStart(),
-        // What this conversation said so far is an earlier call's now.
-        previousCallTail = next.tail.lines,
-        visitedSessionIDs = emptyList(),
-        lastMove = null,
-        userLooking = false,
-        startedTarget = target,
-        startedViewing = next.viewing,
-    )
+    next = beginCall(next)
     val delegatorEnabled = voiceDelegator.isEnabled && key != "lab"
     val experimentalFeatures = dependency(ExperimentalFeatures)
     val sessionDelegatorEligible = experimentalFeatures(ExperimentalFeature.voiceSessionDelegator) &&
@@ -179,7 +231,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
         activeVoice = voice,
         delegatorResponseID = null,
         // Android: the call's ongoing notification, started with the call.
-        callPresenceID = uuid.next(),
+        callPresenceID = dependency(UuidClient).next(),
     )
     val initialContext = next.instructionsContext
     val responsesDelegation: LiveDelegation? = if (selectedEngine == VoiceEngine.gptLive && key != "lab") {
@@ -407,6 +459,8 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                                     is VoiceRoute.Server -> startOnServer(moved, callBroker)
                                     is VoiceRoute.PhoneKey -> startWithPhoneKey(context)
                                     is VoiceRoute.Unavailable -> throw RealtimePreflightError.Service(moved.reason.message)
+                                    // `startFreeCall` runs these; one that lands here has no maker to call.
+                                    VoiceRoute.OnDevice -> throw RealtimePreflightError.Service(FreeCallError.CannotHear.localizedMessage)
                                 }
                             }
                         }
@@ -420,6 +474,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                             voiceCall.start(key, config)
                         }
                         is VoiceRoute.Unavailable -> throw RealtimePreflightError.Service(chosen.reason.message)
+                        VoiceRoute.OnDevice -> throw RealtimePreflightError.Service(FreeCallError.CannotHear.localizedMessage)
                     }
                     events to null
                 } catch (error: CancellationException) {
@@ -440,16 +495,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
             }
             // Adopted by the call; anything left wasn't (a scripted call).
             discardPrepared()
-            try {
-                events.collect { event -> send(VoiceFeature.Action.CallEvent(event)) }
-                send(VoiceFeature.Action.CallEnded(errorMessage = null))
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: RealtimeClientError.Dropped) {
-                send(VoiceFeature.Action.CallDropped)
-            } catch (error: Exception) {
-                send(VoiceFeature.Action.CallEnded(errorMessage = error.localizedMessage ?: error.toString()))
-            }
+            deliver(events, send)
         } catch (error: CancellationException) {
             discardPrepared()
             throw error

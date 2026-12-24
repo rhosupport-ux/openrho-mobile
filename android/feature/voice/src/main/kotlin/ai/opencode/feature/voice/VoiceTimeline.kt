@@ -116,6 +116,7 @@ class VoiceTimeline : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             is VoiceFeature.Action.AtEarChanged, is VoiceFeature.Action.ServerVoiceSupportUpdated,
             is VoiceFeature.Action.CallModelsLoaded, is VoiceFeature.Action.CallPlaceChanged, is VoiceFeature.Action.CallBrokerMoved, is VoiceFeature.Action.FailureFixTapped,
             is VoiceFeature.Action.CallCommand, is VoiceFeature.Action.Delegate,
+            VoiceFeature.Action.HushTapped, is VoiceFeature.Action.SessionContent, VoiceFeature.Action.SessionNeedsInput,
             -> Unit
         }
         return Reduced(state)

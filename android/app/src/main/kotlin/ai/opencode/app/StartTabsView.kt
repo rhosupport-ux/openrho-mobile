@@ -75,7 +75,7 @@ private fun You(store: StoreOf<AppFeature.State, AppFeature.Action>, state: Star
         LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { store.send(AppFeature.Action.Plans(PlansAction.Requested)) }
     }
     YouView(state, rememberStartCatalog(), person, computers, send, plan = plan?.onYou(), onCancelPlan = { asksToKeep = true })
-    plan?.takeIf { asksToKeep }?.let { KeepOrCancel(it) { asksToKeep = false } }
+    plan?.takeIf { asksToKeep }?.let { KeepOrCancel(it, { why -> store.send(AppFeature.Action.Plans(PlansAction.ReasonGiven(why))) }) { asksToKeep = false } }
 }
 
 private fun providerName(id: String?): String? = when (id) {

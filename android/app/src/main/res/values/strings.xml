@@ -164,6 +164,12 @@
     <string name="app_plans_cancel_did">What you did with it</string>
     <string name="app_plans_cancel_until">Your plan runs until %1$s. You keep everything until then. After that the credits from this plan end.</string>
     <string name="app_plans_cancel_credit">Credit you bought yourself stays yours.</string>
+    <string name="app_plans_cancel_why">Why? Only if you want to say.</string>
+    <string name="app_plans_cancel_why_costs">Costs too much</string>
+    <string name="app_plans_cancel_why_unused">I don’t use it enough</string>
+    <string name="app_plans_cancel_why_missing">Something is missing</string>
+    <string name="app_plans_cancel_why_broken">Something didn’t work</string>
+    <string name="app_plans_cancel_why_once">Only needed it once</string>
     <string name="app_plans_cancel_keep">Keep my plan</string>
     <string name="app_plans_cancel_at_google">Cancel at Google</string>
     <string name="app_plans_delete_first">Google Play still renews your plan. Cancel it there first, then delete your account.</string>
