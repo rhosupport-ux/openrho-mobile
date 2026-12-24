@@ -64,6 +64,14 @@ struct VoiceProviderDetailPage: View {
           }
         }
       }
+      if active.state == .noKey, active.place != .phone {
+        Section {
+          NavigationLink("Add a Key on Your Computer") {
+            ComputerKeyPage(kind: active.provider == .geminiLive ? .google : .chats)
+          }
+          .accessibilityIdentifier("voice-provider-add-key")
+        }
+      }
       Section {
         Toggle("Choose Automatically", isOn: Binding(
           get: { catalog.isAutomatic },
@@ -135,6 +143,7 @@ struct VoiceProviderDetailPage: View {
 
   /// Stores `option` as the person's pick, or Automatic when nil.
   private func use(_ option: VoiceProviderOption?) {
+    if option != nil { store.send(.talkWaySelected(.ownKey)) }
     guard let option else {
       if store.serverVoiceProvider != .openAI { send(.serverVoiceProviderChanged(.openAI)) }
       send(.voiceServerChanged(.automatic))
@@ -180,7 +189,10 @@ struct VoiceProviderAccountPage: View {
       }
       if store.hasOpenAIKey, !isPicked {
         Section {
-          Button("Use for Calls") { send(.voiceServerChanged(.phone)) }
+          Button("Use for Calls") {
+            store.send(.talkWaySelected(.ownKey))
+            send(.voiceServerChanged(.phone))
+          }
             .accessibilityIdentifier("voice-provider-account-use")
         }
       }

@@ -274,6 +274,7 @@ private struct AgentMarkdownTable: View {
 /// survives scrolling every band offscreen. Keep motion entirely in UIKit.
 @MainActor
 private final class AgentTableScrollGroup {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let views = NSHashTable<UIScrollView>.weakObjects()
   private var offset: CGFloat = 0
   private var applying = false
@@ -308,6 +309,7 @@ private final class AgentTableScrollGroup {
 }
 
 private final class TableScrollGroups {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var groups: [Int: AgentTableScrollGroup] = [:]
 
   func group(_ id: Int) -> AgentTableScrollGroup {
@@ -334,6 +336,7 @@ private struct TableScrollMember: UIViewRepresentable {
   }
 
   final class Marker: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var group: AgentTableScrollGroup?
     private weak var scroll: UIScrollView?
     private var offsetObservation: NSKeyValueObservation?

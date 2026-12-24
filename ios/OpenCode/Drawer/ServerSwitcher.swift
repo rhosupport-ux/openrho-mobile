@@ -57,12 +57,18 @@ nonisolated extension OpenCodeServer {
   /// name ("my-mac" → "My Mac"). An IP the server hasn't named reads as
   /// "Server" and its last part, as a last resort.
   var friendlyName: String {
+    ownName ?? Self.friendlyName(host: preferredHostname ?? url)
+  }
+
+  /// The person's name for it, or the machine's own; nil when only an address is known.
+  var ownName: String? {
     let chosen = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
     if !chosen.isEmpty { return chosen }
     if let reported = reportedHostname?.trimmingCharacters(in: .whitespacesAndNewlines), !reported.isEmpty {
       return reported
     }
-    return Self.friendlyName(host: preferredHostname ?? url)
+    guard let host = preferredHostname, host.hasSuffix(".ts.net") || host.hasSuffix(".local") else { return nil }
+    return Self.friendlyName(host: host)
   }
 
   /// A friendly name for an address: a URL, `host`, `host:port`, `[v6]:port`

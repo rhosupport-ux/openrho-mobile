@@ -253,6 +253,6 @@ struct ResonanceScanPage: View {
     guard screen.camera == .unavailable else {
       return AttributedString("Allow camera access in Settings to scan a pairing code, or paste the link instead.")
     }
-    return AttributedString("Copy the pairing link from Settings → Pairing in OpenRho desktop on your server, then paste it here.")
+    return AttributedString("Copy the pairing link from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), then paste it here.")
   }
 }

@@ -215,18 +215,17 @@ extension SessionFeature.State {
     /// Voice is an opt-in feature (Settings → Voice): calls go through a
     /// server that brokers them, or the user's own key for the chosen engine;
     /// without either, the call button stays hidden.
-    var voiceRoute: VoiceRoute { voiceRoute(hasOpenAIKey: hasOpenAIKey) }
+    var voiceRoute: VoiceRoute { talksFree ? .onDevice : voiceRoute(hasOpenAIKey: hasOpenAIKey) }
 
-    /// The route a call would take with, or without, an OpenAI key on this phone.
+    /// Calls run on this device alone, without a key.
+    var talksFree: Bool { TalkWay.isFree(talkWay, hasPhoneKey: hasOpenAIKey, voiceServer: voiceServer) }
+
+    /// The route a call on the person's own key would take with, or without, an OpenAI key on this phone.
     func voiceRoute(hasOpenAIKey: Bool) -> VoiceRoute {
       let broker = voiceBroker(hasOpenAIKey: hasOpenAIKey).broker
       return broker.route(
         engine: voiceEngine, support: broker.support(in: serverVoiceSupportByServer), hasOpenAIKey: hasOpenAIKey,
-        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-        rhoVoiceReady: RhoVoiceAvailability.resolve(
-          gateway: rhoVoiceCredential.gateway, token: rhoVoiceCredential.token,
-          answer: rhoVoiceCatalogAnswer, entitlement: rhoVoiceEntitlement
-        ).isReady
+        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       )
     }
 

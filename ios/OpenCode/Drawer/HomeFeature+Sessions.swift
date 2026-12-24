@@ -379,12 +379,15 @@ extension HomeFeature {
     let delegatorToolsEffect: Effect<Action> = toolEvents.isEmpty
       ? .none
       : .send(.sessionDetail(.presented(.voice(.presented(.sessionDelegatorTools(sessionID: sessionID, events: toolEvents))))))
+    let freeCallEffect: Effect<Action> = state.sessionDetail?.voice?.hearsContent(of: sessionID) == true
+      ? .send(.sessionDetail(.presented(.voice(.presented(.sessionContent(events))))))
+      : .none
     let pushed = forwardToSubagents(state, sessionID: sessionID, .contentBatch(sessionID: sessionID, events: events))
     guard state.sessionDetail?.session?.id == sessionID else {
-      return .merge(stepEffect, delegatorToolsEffect, pushed)
+      return .merge(stepEffect, delegatorToolsEffect, freeCallEffect, pushed)
     }
     let batchEffect: Effect<Action> = .send(.sessionDetail(.presented(.contentBatch(sessionID: sessionID, events: events))))
-    return .merge(batchEffect, stepEffect, delegatorToolsEffect, pushed)
+    return .merge(batchEffect, stepEffect, delegatorToolsEffect, freeCallEffect, pushed)
   }
 
   func notifyVoiceExecutionEnded(_ state: inout State, sessionID: String) -> Effect<Action> {

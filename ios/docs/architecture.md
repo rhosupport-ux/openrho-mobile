@@ -79,7 +79,7 @@ flowchart TB
 ### Decision
 
 - **No raw `Foo.shared` calls for business logic, network state, or persisted user state inside `@Reducer` bodies, `.run` effects, or views.** Reducers, effects, and views access shared services through `@Dependency(\.foo)`.
-- **Process-global singletons are valid only as the private or internal backing of `DependencyKey.liveValue`, shared GPU/UIKit coordinators, or bounded view-continuity caches** when they own process-wide hardware resources (`LiveHaptics`, `NetworkPathMonitor`, `MermaidRenderer`, `BrowserWebViews`, `DotScopeMetalShared`), cross-boundary OS intent/ActivityKit queues (`SystemActionInbox`, `VoiceCallCommands`, `DictationCommands`, `LiveActivityCommands`, `LiveActivityRunner`), or bounded thread-safe/view-continuity caches (`OpenCodeReadCache`, `InlineCache`, `LinkPreviewLoader`, `SiteIconLoader`, `AgentActivityGlyphModels`, `ShellGlyphModels`).
+- **Process-global singletons are valid only as the private or internal backing of `DependencyKey.liveValue`, shared GPU/UIKit coordinators, or bounded view-continuity caches** when they own process-wide hardware resources (`LiveHaptics`, `NetworkPathMonitor`, `MermaidRenderer`, `BrowserWebViews`, `DotScopeMetalShared`), cross-boundary OS intent/ActivityKit queues (`SystemActionInbox`, `VoiceCallCommands`, `DictationCommands`, `LiveActivityCommands`, `LiveActivityRunner`), or bounded thread-safe/view-continuity caches (`OpenCodeReadCache`, `InlineCache`, `LinkPreviewLoader`, `SiteIconLoader`, `ShellGlyphModels`).
 - **In 60–120 Hz hot paths** (display links, Metal `MTKViewDelegate.draw(in:)`, `TimelineView` glyph stepping, and real-time `AVAudioNode` taps), **resolve dependencies once at initialization (`init`) and hold a direct stored reference**, or read an `Atomic`-gated process-global probe (`AnimationTimeScale.shared`, `TranscriptMotionTrace.isActive`).
 
 ### Why: Lookup Mechanics of `@Dependency`, `static let shared`, and `@Shared`
@@ -139,7 +139,7 @@ Every shared service or cache in `OpenCode/` belongs to one of four categories:
 3. **Process-wide hardware, OS-intent, and view-continuity backings:**
    - Hardware & network monitors backing `liveValue`: `LiveHaptics`, `NetworkPathMonitor`, `ServerContact`, `IdleTimerHold`, `DictationLevels`, `VoiceAudioLevels`, `VoiceCallSounds`, `LiveDictationActivity`, `LiveVoiceActivity`, `LiveActivityRunner`.
    - Cross-boundary OS intent & ActivityKit queues: `SystemActionInbox`, `VoiceCallCommands`, `DictationCommands`, `LiveActivityCommands`.
-   - GPU pipelines, UIKit coordinators, and view-continuity LRU caches: `DotScopeRenderer`, `ConnectionScopeRenderer`, `CatchUpDriftRenderer`, `AgentActivityGlyphModels`, `ShellGlyphModels`, `AgentActivityLedger`, `MediaZoomSources`, `DrawerKeyboardMonitor`, `DockedKeyboard`, `MermaidRenderer`, `TuningStore.shared`, `TuningOverlay`, `FloatingCallCenter`.
+   - GPU pipelines, UIKit coordinators, and view-continuity LRU caches: `DotScopeRenderer`, `ConnectionScopeRenderer`, `CatchUpDriftRenderer`, `ShellGlyphModels`, `AgentActivityLedger`, `MediaZoomSources`, `DrawerKeyboardMonitor`, `DockedKeyboard`, `MermaidRenderer`, `TuningStore.shared`, `TuningOverlay`, `FloatingCallCenter`.
 4. **Lock-free `Atomic` clocks and `#if DEBUG` lab probes:**
    - `AnimationTimeScale.shared`, `MotionWatch.shared`, `TranscriptMotionTrace.shared`, `WorkingHandoffTrace.shared`, `CatchUpSwipeTrace.shared`, `AgentActivityLab.shared`, `TitleLoadingReplay.shared`.
 

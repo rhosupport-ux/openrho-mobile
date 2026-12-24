@@ -372,7 +372,7 @@ nonisolated struct DictationModel: Sendable {
 
 nonisolated extension DictationEngine {
   static func live(audio: DictationAudio) -> Self {
-    let speech = SpeechSetup()
+    let speech = SpeechSetup.shared
     return Self(
       isPermissionGranted: { AVAudioApplication.shared.recordPermission == .granted },
       requestPermission: { await AVAudioApplication.requestRecordPermission() },
@@ -418,7 +418,7 @@ nonisolated extension DictationEngine {
 
 /// A transcriber and its analyzer with the model loaded, and the audio
 /// format it takes. Used by one recording's closures.
-nonisolated private final class LoadedSpeech: @unchecked Sendable {
+nonisolated final class LoadedSpeech: @unchecked Sendable {
   let transcriber: SpeechTranscriber
   let analyzer: SpeechAnalyzer
   let format: AVAudioFormat
@@ -431,7 +431,19 @@ nonisolated private final class LoadedSpeech: @unchecked Sendable {
 }
 
 /// The speech model's locale, install and audio format, resolved once.
-private actor SpeechSetup {
+actor SpeechSetup {
+  fileprivate static let shared = SpeechSetup()
+
+  /// The free call hears with the same model and shares its install.
+  static func loaded() async throws -> LoadedSpeech { try await shared.loadedModel() }
+
+  /// Whether the model knows the person's language, rather than falling back to English.
+  static func hearsThisLanguage() async -> Bool {
+    guard SpeechTranscriber.isAvailable else { return false }
+    let language = Locale.current.language.languageCode
+    return await SpeechTranscriber.supportedLocales.contains { $0.language.languageCode == language }
+  }
+
   /// A new analyzer with the model loaded, ready for audio.
   func loadedModel() async throws -> LoadedSpeech {
     let (transcriber, format) = try await setup()

@@ -1,6 +1,9 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Dependencies
 import Foundation
 import OSLog
+import Sharing
 
 nonisolated let voiceLog = AppLog.voice
 
@@ -14,6 +17,12 @@ nonisolated enum VoiceDelegationCloseReason: String, Equatable, Sendable {
 
 nonisolated struct VoiceCallClient: Sendable {
   var start: @Sendable (_ apiKey: String, _ config: RealtimeSessionConfig) async throws -> AsyncThrowingStream<VoiceCallEvent, any Error>
+  /// The call on this device alone (`FreeCallCoordinator`).
+  var startFree: @Sendable (_ atEar: Bool) async throws -> AsyncThrowingStream<VoiceCallEvent, any Error> = { _ in .finished() }
+  /// The free call: what its session writes and does, in order.
+  var hearSession: @Sendable (_ events: [OpenCodeLiveContentEvent]) -> Void = { _ in }
+  /// The free call: stop saying this, listen.
+  var hush: @Sendable () async -> Void = {}
   var completeFunction: @Sendable (_ callID: String, _ output: String) async -> Void
   /// What a delegation's work is doing right now, for its spoken "still
   /// working" line (`VoiceProgressLine`); nil when no named tool is running.
@@ -81,6 +90,7 @@ nonisolated extension VoiceCallClient: DependencyKey {
     if VoiceLabDemo.isEnabled { return VoiceLabDemo.call }
 #endif
     let host = VoiceCallHost()
+    let feed = FreeCallFeed()
     return Self(
       start: { apiKey, config in
         @Dependency(\.realtime) var realtime
@@ -96,6 +106,17 @@ nonisolated extension VoiceCallClient: DependencyKey {
           audio: voiceAudio
         )
       },
+      startFree: { atEar in
+        @Dependency(\.voiceAudio) var voiceAudio
+        @Dependency(\.freeCallEars) var ears
+        @Dependency(\.freeCallMouth) var mouth
+        return try await host.startFree(atEar: atEar, audio: voiceAudio, feed: feed, ears: ears, mouth: mouth) {
+          @Shared(.listenVoice) var picked
+          return picked
+        }
+      },
+      hearSession: { events in feed.send(events) },
+      hush: { await host.hush() },
       completeFunction: { callID, output in await host.completeFunction(callID: callID, output: output) },
       noteProgressActivity: { callID, activity in await host.noteProgressActivity(callID: callID, activity: activity) },
       stopProgressLine: { callID in await host.stopProgressLine(callID: callID) },

@@ -5,6 +5,7 @@ import UIKit
 /// No masks, transforms, row relayout or special Reduce Motion path.
 @MainActor
 final class TranscriptMarkHandoff {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let key = "mark.handoff"
   private let picture: UIView
   private let pictureOwner: AnyObject

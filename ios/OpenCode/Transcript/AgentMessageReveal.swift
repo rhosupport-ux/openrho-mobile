@@ -124,6 +124,7 @@ struct AgentMessageRevealLight: View {
 /// has no reveal.
 @MainActor
 final class TranscriptAgentMessageReveal {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var arrivals: [String: TimeInterval] = [:]
 
   /// Records `messageID` arriving now; false if it was already seen.

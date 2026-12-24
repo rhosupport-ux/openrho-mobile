@@ -635,6 +635,7 @@ struct ActivitySharePresenter: UIViewControllerRepresentable {
   }
 
   final class Coordinator {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var presented: URL?
     var onDismiss: () -> Void = {}
   }

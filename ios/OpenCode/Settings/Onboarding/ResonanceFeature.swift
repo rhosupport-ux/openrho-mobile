@@ -302,4 +302,4 @@ struct ResonanceFeature {
 }
 
 /// The sheet's link is neither a pairing link nor a server address.
-let resonanceLinkProblemMessage = "Enter a full pairing link from Settings → Pairing in OpenRho desktop."
+let resonanceLinkProblemMessage = "Enter a full pairing link from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing)."

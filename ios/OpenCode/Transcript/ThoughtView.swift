@@ -58,10 +58,44 @@ struct ThoughtView: View {
   }
 }
 
+/// The newest words of a thought on its way, three lines of them, under the
+/// Working line. They come and go with the thought; a tap opens all of it.
+struct ThoughtPeek: View {
+  var text: String
+  var open: () -> Void
+  @ScaledMetric(relativeTo: .subheadline) private var lines: CGFloat = 60
+
+  var body: some View {
+    Button(action: open) {
+      ThoughtFrame(mostHeight: lines, showsEnd: true) {
+        Text(ThoughtView.styled(text))
+          .font(.subheadline)
+          .foregroundStyle(ThemePalette.tertiaryText)
+          .multilineTextAlignment(.leading)
+          .frame(maxWidth: .infinity, alignment: .leading)
+      }
+      .clipped()
+      // The oldest line leaves softly.
+      .mask {
+        VStack(spacing: 0) {
+          LinearGradient(colors: [.black.opacity(0.25), .black], startPoint: .top, endPoint: .bottom).frame(height: lines / 3)
+          Color.black
+        }
+      }
+      .contentShape(.rect)
+    }
+    .buttonStyle(.plain)
+    // The words change too fast to be read out; the line's own button opens them.
+    .accessibilityHidden(true)
+  }
+}
+
 /// As tall as its scroll view's words, up to `mostHeight`; past that they scroll.
 /// A cell measures its row with no height offered, which `frame(maxHeight:)` would pass on.
 private struct ThoughtFrame: Layout {
   var mostHeight: CGFloat
+  /// Its last lines instead of its first, when there are more.
+  var showsEnd = false
 
   func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
     guard let child = subviews.first else { return .zero }
@@ -70,6 +104,11 @@ private struct ThoughtFrame: Layout {
   }
 
   func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-    subviews.first?.place(at: bounds.origin, anchor: .topLeading, proposal: ProposedViewSize(bounds.size))
+    if showsEnd {
+      let end = CGPoint(x: bounds.minX, y: bounds.maxY)
+      subviews.first?.place(at: end, anchor: .bottomLeading, proposal: ProposedViewSize(width: bounds.width, height: nil))
+    } else {
+      subviews.first?.place(at: bounds.origin, anchor: .topLeading, proposal: ProposedViewSize(bounds.size))
+    }
   }
 }

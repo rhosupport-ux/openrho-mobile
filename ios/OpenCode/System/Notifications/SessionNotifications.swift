@@ -147,6 +147,7 @@ nonisolated enum PromptNotification {
 /// derived from the server's address or credentials.
 @MainActor
 final class SessionNotifications {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = SessionNotifications()
 
   /// The session on screen while the app is in the foreground. Its own
@@ -501,6 +502,7 @@ nonisolated private extension JSONDecoder.DateDecodingStrategy {
 /// on a background executor and UIKit aborts the launch (TestFlight 169).
 /// Keychain work awaits off the main actor; the handlers still run on it.
 final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcurrency UNUserNotificationCenterDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil

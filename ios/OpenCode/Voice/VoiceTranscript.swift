@@ -229,6 +229,9 @@ nonisolated struct VoiceTranscriptTail: Equatable, Sendable {
 nonisolated enum VoiceHandoff {
   static let header = "Voice delegation. The user is on a voice call with a voice agent, which hands their requests to you. Instruction is the user's own spoken words since the previous delegation, transcribed from speech, so it may contain recognition errors and disfluencies: resolve meaning from the complete utterance, not a disfluent prefix. Voice, when present, is how the voice agent framed the request. Transcript delta is the surrounding voice conversation, both sides, for context, not additional commands. Lead your reply with one or two plain sentences suitable for reading aloud, then any detail; answer only what was asked, with no unrequested tips. If this arrives while you are already working (a follow-up, nudge, or status check), answer it promptly: a clear status update, the finished result if you have enough, or the precise blocker or input you need; then continue on the fastest safe path."
 
+  /// The call on the phone alone (`FreeCallCoordinator`): no voice agent stands between, so the reply itself is what is heard.
+  static let freeHeader = "Voice delegation. The user is talking with you hands-free on their phone. Instruction is what they said, transcribed from speech, so it may contain recognition errors: go by the meaning. Everything you write is read aloud as you write it, so write the way you would talk: short, friendly, plain sentences, the answer first, no headings, lists, tables or links unless they ask to see something; code goes in a code block, which is named and not read. Before work that takes longer, say in one short sentence what you are about to do. Small talk is welcome: answer it like a person would."
+
   /// Later delegations in a call point back at the first one's header (D4a).
   static let continuedHeader = "Voice delegation (continued). Same fields as before."
 
@@ -243,6 +246,8 @@ nonisolated enum VoiceHandoff {
     /// The explanation: a call's first delegation into a session, or after
     /// compaction or a lapse.
     case full
+    /// The explanation when the session's own model is the one talking.
+    case free
     /// A short marker for later delegations.
     case continued
   }
@@ -289,7 +294,12 @@ nonisolated enum VoiceHandoff {
       voice: trimmedFraming?.isEmpty == false ? trimmedFraming : nil
     )))
       .flatMap { String(data: $0, encoding: .utf8) } ?? "{\"instruction\": \(instruction.debugDescription)}"
-    return "\(kind == .full ? header : continuedHeader)\n\(json)"
+    let opening = switch kind {
+    case .full: header
+    case .free: freeHeader
+    case .continued: continuedHeader
+    }
+    return "\(opening)\n\(json)"
   }
 
   /// The voice agent's framing of a delegation, shown in the session as the

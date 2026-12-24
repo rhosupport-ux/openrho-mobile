@@ -551,6 +551,7 @@ final class PhotoFlights {
   /// One photo in the air.
   @MainActor
   final class Flight {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     enum State { case flying, landed, leaving, done }
 
     let id: UUID
@@ -684,6 +685,7 @@ nonisolated enum PhotoFlightLayout {
 /// The flights on screen: image layers moved directly each frame, above the
 /// photo sheet, the keyboard and everything else.
 final class PhotoFlightCanvas: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var views: [UUID: UIImageView] = [:]
   private var rings: [UUID: CAShapeLayer] = [:]
   private var closeBadges: [UUID: UIImageView] = [:]
@@ -909,6 +911,7 @@ nonisolated enum PhotoFlightAudit {
 /// the trace UI tests read).
 @MainActor
 final class PhotoFlightRecorder {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static var isListening: Bool {
     #if DEBUG
     if PhotoFlightTrace.isEnabled { return true }

@@ -358,7 +358,6 @@ PRIVATE_SINGLETON_ALLOWLIST = {
     ("OpenCode/Diagnostics/TouchProbe.swift", "fileprivate static let shared = TouchProbeRuntime()"),  # DEBUG touch-probe window hook
     ("OpenCode/Drawer/CatchUpStack+Gestures.swift", "fileprivate static let shared = CatchUpSwipeTrace()"),  # DEBUG Catch Up swipe trace
     ("OpenCode/Drawer/CatchUpDriftField.swift", 'nonisolated private static let shared = DotScopeMetalShared.make(fragment: "catchUpDriftFragment")'),  # compiled Metal fragment pipeline
-    ("OpenCode/Session/AgentActivity/AgentActivityGlyph.swift", "fileprivate static let shared = AgentActivityGlyphModels()"),  # 60 Hz glyph model pool
     ("OpenCode/Settings/ConnectionScope.swift", 'nonisolated private static let shared = DotScopeMetalShared.make(fragment: "connectionScopeFragment")'),  # compiled Metal fragment pipeline
     ("OpenCode/Voice/DotScopeView.swift", 'nonisolated private static let shared = DotScopeMetalShared.make(fragment: "dotScopeFragment")'),  # compiled Metal fragment pipeline
 }

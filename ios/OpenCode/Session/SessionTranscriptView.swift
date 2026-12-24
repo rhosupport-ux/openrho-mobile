@@ -552,6 +552,7 @@ struct SessionTranscriptView: View {
     let key = store.workingOrbKey
     // The growing reply's last row: its length says whether words still come.
     let growing = visibleItems.last.flatMap { store.liveText[$0.id]?.utf8.count } ?? 0
+    if !store.isRunning { scrollEdgeBridge.workingRunEnded() }
     let running = store.isRunning ? WorkingActivity(
       phase: store.isInterrupting ? .stopping : .running,
       startedAt: run.startID.map { scrollEdgeBridge.workingRunTime(token($0), now: now) },
@@ -563,6 +564,7 @@ struct SessionTranscriptView: View {
         .of(visibleItems, thought: store.liveThought), textLength: growing, sawRunStart: run.startID != nil, now: Date()
       ),
       showsThought: store.liveThought == nil || store.thinkingView == .hidden ? nil : store.showsLiveThought,
+      peek: store.thoughtPeek,
       offer: store.openThinkingOffer,
       isChecking: store.refresh != nil
     ) : nil
@@ -772,8 +774,8 @@ struct WorkingIndicator: View {
   @Environment(\.dynamicTypeSize) var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.transcriptTimelineGate) private var timelineGate
-  /// Scaled with the body text it leads.
-  @ScaledMetric(relativeTo: .body) private var orbSize: CGFloat = 20
+  /// Scaled with the body text it leads. Large enough to be seen as the ball it is.
+  @ScaledMetric(relativeTo: .body) private var orbSize: CGFloat = 32
   /// Body's cap height: the orb centres on the capitals, not the line box.
   @ScaledMetric(relativeTo: .body) private var capHeight: CGFloat = 12
   @ScaledMetric(relativeTo: .body) var spacing: CGFloat = 8
@@ -837,6 +839,9 @@ struct WorkingIndicator: View {
         isHidden: activity.phase == .stopping || activity.isHeld || timelineGate?.isPaused == true
       )
       .orbAlone(size: orbSize)
+        // Larger than its line: it reaches into the space around it and moves nothing.
+        .padding(.vertical, -orbSize * 0.19)
+        .padding(.leading, -orbSize * 0.12)
         .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + capHeight / 2 }
         .accessibilityHidden(true)
       ZStack(alignment: .leading) {
@@ -914,6 +919,9 @@ struct WorkingLineRow: View {
       VStack(alignment: .leading, spacing: 0) {
         line(pose)
           .frame(maxWidth: .infinity, alignment: .leading)
+        if let peek = activity.peek, activity.phase == .running, !activity.needsInput, !activity.isHeld {
+          ThoughtPeek(text: peek, open: toggleThought ?? {})
+        }
         if let offer = activity.offer, activity.phase == .running, !activity.needsInput, !activity.isHeld {
           ThinkingOfferRow(offer: offer) { askThinking(offer.thoughtID, $0) }
         }

@@ -292,9 +292,9 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   `.paired`; removing every computer doesn't reset it) opens a ready session (t485): `HomeFeature.Action.firstComputerPaired` makes a new draft in
   `firstSessionProject`, the computer's home folder (where Downloads is), else the most recently
   used project, with `SessionFeature.State.firstSessionStarters(hands:)` as starter prompts: one
-  safe first job, then what was ticked under “Give it hands”. They stand above the draft's recent
-  projects under “What shall we do first?” (`StarterPromptList`) until the person composes; a tap
-  types one in, unsent (`starterPromptTapped`). Once the composer has anything to send, the reducer
+  safe first job, then what was ticked under “Give it hands”. They stand as cards under
+  “What shall we do first?” (`StarterPromptList`), in the middle of the page and in the place of the
+  draft's recent projects, until the person composes; a tap types one in, unsent (`starterPromptTapped`). Once the composer has anything to send, the reducer
   clears them for good. While that computer has no model yet (`lacksModels`), `OneThingLeft` stands
   there instead and leaves by itself once it has one. Every pairing that lands plays the
   handshake: `.success` (the scan itself only taps) and a VoiceOver announcement
@@ -438,9 +438,8 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   (`drawer.projectIcon.size`, `drawer.projectIcon.cornerRadius = 5.5`, `drawer.projectIcon.gap = 9`;
   also shown via `ProjectIconTile` in `DraftProjectList`, `ProjectPickerSheet`, `InboxSidebarList`,
   and `ArchivedSessionsPage`)
-  followed by the one-line session title and the trailing status indicator (`DrawerListActivityRing`
-  when running, turned by a `RenderServerLoop` so it's still turning after its cell is reused or the
-  app comes back from the background, orange dot when waiting, blue dot when unread; running never replaces the
+  followed by the one-line session title and the trailing status indicator (our dotted orb,
+  `DrawerListOrb`, when running: it moves only while its row is in a window, orange dot when waiting, blue dot when unread; running never replaces the
   project tile). Display names resolve in priority order: `name`, then `repository`
   (git-remote repo name), then the folder basename (`host:path` remotes without `user@`
   have no `repository` and fall back to the folder name). Icon precedence matches desktop:

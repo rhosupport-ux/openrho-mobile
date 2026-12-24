@@ -14,19 +14,17 @@ extension AppFeature {
     shareInbox.syncDictation(experimentalFeatures(.shareSheetDictation))
     removeRetiredOrbStyles()
     removeConsoleSignInIfNeeded()
-#if APP_STORE
-    leaveGrok()
-#endif
+    leaveEnginesNotOffered()
   }
 
-#if APP_STORE
-  /// Grok isn't offered in the App Store build: a pick an earlier build left
-  /// becomes GPT-Live, so Settings shows what a call runs on.
-  private func leaveGrok() {
+  /// A pick an earlier build left of a model this build doesn't offer becomes GPT-Live, so Settings
+  /// shows what a call runs on. The address and token RHOBEAR Omni once asked for leave the keychain.
+  private func leaveEnginesNotOffered() {
     @Shared(.voiceEngine) var voiceEngine = .gptLive
     if voiceEngine != voiceEngine.offered { $voiceEngine.withLock { $0 = $0.offered } }
+    @Shared(.rhoVoiceCredential) var credential
+    if credential != .empty { $credential.withLock { $0 = .empty } }
   }
-#endif
 
   /// The voice orb is Wisp's alone: the old style pick and saved presets go.
   private func removeRetiredOrbStyles() {

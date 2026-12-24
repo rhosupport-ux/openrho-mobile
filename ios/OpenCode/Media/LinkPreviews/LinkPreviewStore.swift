@@ -297,7 +297,7 @@ final class LinkPreviewStore {
     }
   }
 
-  deinit {
+  nonisolated deinit {
     pathTask?.cancel()
   }
 

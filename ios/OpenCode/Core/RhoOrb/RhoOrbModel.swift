@@ -136,7 +136,7 @@ nonisolated struct RhoOrbModel {
     slash = isStruck ? 1 : 0
   }
 
-  private static let dots: [(upTo: Double, across: Int, balls: Int)] = [(18, 5, 2), (22, 6, 2), (28, 7, 3), (40, 9, 3), (64, 13, 3), (110, 17, 3), (160, 23, 3), (.infinity, 31, 3)]
+  private static let dots: [(upTo: Double, across: Int, balls: Int)] = [(22, 0, 2), (48, 0, 3), (64, 13, 3), (110, 17, 3), (160, 23, 3), (.infinity, 31, 3)]
   private static let circle = Double.pi * 2, tilt = -0.38
   private static func ease(_ x: Double) -> Double {
     let t = min(1, max(0, x))
@@ -153,15 +153,18 @@ nonisolated struct RhoOrbModel {
     // A screen under 2 pixels to a point has its own drawing: dots on whole pixels, larger balls.
     let plain = sharp < 2, grid = side <= 26 ? 3.0 : side <= 40 ? 4.0 : 5.0
     let row = Self.dots.first { s <= $0.upTo }!, count = plain ? (side < 30 ? 2 : 3) : row.balls
-    let lines = plain ? max(4, Int((side * 0.62 / grid).rounded())) : row.across
+    // Beside a line of words there is room for few dots, so there they are small and many, and light and shadow are laid
+    // on thicker than on the big orb: that is what makes a ball of it and not a patch.
+    let small = !plain && row.across == 0, big = small ? 0.335 : 0.315
+    let lines = plain ? max(4, Int((side * 0.62 / grid).rounded())) : small ? max(7, Int((side * big * 2 / 5).rounded())) : row.across
     let across = Double(lines), middle = s / 2, over = still ? 9 : since
-    let ball = plain ? (side * 0.075 + (side < 37 ? 1.15 : 0.8)) / sharp : s * 0.062 + 0.45
+    let ball = plain ? (side * 0.075 + (side < 37 ? 1.15 : 0.8)) / sharp : small ? s * 0.085 : s * 0.062 + 0.45
     let out1 = max(0, now.wave) * (still ? 0 : loud), in1 = max(0, -now.wave) * (still ? 0 : loud)
     let shrinks = state == .interrupted && over < 0.4 ? sin(over / 0.4 * .pi) : 0
     let breath = (still ? 0 : now.breath * sin(time * circle * 0.8)) + 0.8 * out1 - 1.3 * shrinks
-    let radius = plain ? across * grid / 2 / sharp : s * 0.315 * (1 + 0.13 * breath), pitch = radius * 2 / across
+    let radius = plain ? across * grid / 2 / sharp : s * big * (1 + 0.13 * breath), pitch = radius * 2 / across
     let falls = state == .done ? Self.ease(over / 0.5) : 0, gone = state == .done ? Self.ease((over - 0.3) / 0.3) : 0
-    let orbit = now.orbit + 0.12 * out1, wide = (middle - ball * 1.35) * orbit * (1 - falls), deep = s * 0.17 * orbit * (1 - falls)
+    let orbit = now.orbit + 0.12 * out1, wide = (middle - ball * (small ? 1.1 : 1.35)) * orbit * (1 - falls), deep = s * 0.17 * orbit * (1 - falls)
     func dot(_ x: Double, _ y: Double, _ r: Double, _ tone: RhoOrbTone, _ alpha: Double) {
       if r > 0 { out.append(.dot(x: x, y: y, radius: r, tone: tone, alpha: alpha)) }
     }
@@ -179,7 +182,7 @@ nonisolated struct RhoOrbModel {
       if state == .failed && b.i == 0 { return }
       var r = ball * (1 + 0.14 * b.depth) * (1 - gone) * (1 - 0.5 * now.scan) * (1 + 0.3 * in1)
       if b.i == glows {
-        let beat = state == .waiting ? (still ? 1 : 0.5 - 0.5 * cos(time * circle * 0.6)) : max(0.35, lit)
+        let beat = state == .waiting ? (still ? 1 : 0.5 - 0.5 * cos(time * circle * 0.3)) : max(0.35, lit)
         dot(b.x, b.y, r * (1.2 + 0.75 * beat), .ball, 0.3)
         r *= 1 + 0.22 * beat
       } else if b.front {
@@ -202,8 +205,13 @@ nonisolated struct RhoOrbModel {
           if far > (plain ? 1.1 : 1.02) { continue }
           let deepness = max(0, 1 - far).squareRoot(), sun = max(0, -0.5 * x - 0.6 * y + 0.62 * deepness)
           let around = atan2(x, deepness + 0.15), band = 0.5 + 0.5 * cos(around * 2 - turned * circle)
+          let real = RhoOrbSmall.light(time, (x + 1) / 2, (y + 1) / 2)
           var size = 0.25 + 0.13 * sun + 0.13 * band
-          size += 0.2 * RhoOrbSmall.light(time, (x + 1) / 2, (y + 1) / 2)
+          size += 0.2 * real
+          if small {
+            size = 0.14 + 0.31 * pow(min(1, sun), 0.8)
+            size += (0.1 * band + 0.14 * real) * (0.3 + sun)
+          }
           if now.scan > 0.01 { size = size * (1 - 0.35 * now.scan) + 0.3 * now.scan * max(0, 1 - abs(y - line) * 2.6) }
           if waves > 0.01 {
             let crest = 0.5 + 0.5 * cos(circle * (far.squareRoot() * 1.15 - rippled))
@@ -219,7 +227,7 @@ nonisolated struct RhoOrbModel {
         }
       }
       for (i, dots) in shades.enumerated() {
-        for d in dots { dot(d.0, d.1, d.2, .ink, now.ink * (0.72 + 0.28 * Double(i) / 3)) }
+        for d in dots { dot(d.0, d.1, d.2, .ink, now.ink * (small ? 0.45 + 0.55 * Double(i) / 3 : 0.72 + 0.28 * Double(i) / 3)) }
       }
       if now.scan > 0.01 {
         let reach = radius * 1.28, y = middle + line * radius

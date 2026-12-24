@@ -8,6 +8,7 @@ import UIKit
 /// no window, no socket, and every tunable reads its default.
 @MainActor
 final class TuningOverlay {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = TuningOverlay()
 
   let store: StoreOf<TuningFeature> = Store(initialState: TuningFeature.State()) { TuningFeature() }
@@ -155,6 +156,7 @@ final class TuningOverlay {
 /// reaches the app beneath, so the gestures it tunes keep working around
 /// it. Never becomes key, so the app keeps the keyboard.
 final class TuningWindow: UIWindow {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// The panel's, pill's and tab's frames, in this window.
   var interactiveFrames: [String: CGRect] = [:]
   /// Off as soon as the panel starts closing, so its frame stops taking
@@ -177,6 +179,7 @@ final class TuningWindow: UIWindow {
 
 /// Leaves the status bar to the app's window.
 private final class TuningHostingController: UIHostingController<TuningOverlayView> {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var appController: UIViewController? {
     var controller = view.window?.windowScene?.windows
       .first(where: { !($0 is TuningWindow) && !$0.isHidden && $0.windowLevel == .normal && $0.rootViewController != nil })?

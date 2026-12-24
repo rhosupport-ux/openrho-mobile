@@ -476,6 +476,7 @@ nonisolated enum ConnectionDoctorEngine {
   // MARK: - Non-Destructive HTTP Probe (GET /api/info, no redirects)
 
   private final class NoRedirect: NSObject, URLSessionTaskDelegate, Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     func urlSession(
       _ session: URLSession, task: URLSessionTask,
       willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,
@@ -600,7 +601,7 @@ nonisolated enum ConnectionDoctorEngine {
         ? "Your server is reachable on \(primary?.endpoint ?? "the network") — only the one-time QR code expired or was already used."
         : "Pairing codes are single-use and expire quickly."
       return make(.pairingCodeExpired, "Pairing code expired", note,
-        steps: ["Make a fresh QR code in OpenRho desktop (Settings › Pairing).", "Scan the new code right away."],
+        steps: ["Make a fresh QR code in OpenRho desktop (Machines › Pair a Phone).", "Scan the new code right away."],
         action: .scanNewQR)
     }
 
@@ -614,7 +615,7 @@ nonisolated enum ConnectionDoctorEngine {
     if !probes.isEmpty && probes.allSatisfy({ $0.route == ConnectionRoute.loopback.rawValue }) {
       return make(.loopbackAddress, "Server is only listening locally",
         "The address is loopback (127.0.0.1), which another device can’t reach.",
-        steps: ["Pair from Settings › Pairing in OpenRho desktop, which makes a link that works from anywhere."],
+        steps: ["Pair from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), which makes a link that works from anywhere."],
         action: .scanNewQR)
     }
 
@@ -628,7 +629,7 @@ nonisolated enum ConnectionDoctorEngine {
     if let tls = probes.first(where: { $0.http == .tlsError }) {
       return make(.tlsUntrusted, "HTTPS certificate isn’t trusted",
         "iOS rejected the TLS certificate for \(tls.host).",
-        steps: ["Use a trusted HTTPS certificate (such as Tailscale HTTPS or Let’s Encrypt), or pair from Settings › Pairing in OpenRho desktop."],
+        steps: ["Use a trusted HTTPS certificate (such as Tailscale HTTPS or Let’s Encrypt), or pair from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing)."],
         action: .editServer)
     }
 
@@ -665,14 +666,14 @@ nonisolated enum ConnectionDoctorEngine {
     if device.isCellular && onlyLAN {
       return make(.cellularVsLAN, "Connected to cellular, not Wi-Fi",
         "This server only has a local Wi-Fi address (\(primary?.host ?? "LAN")), which isn’t reachable over 5G or LTE.",
-        steps: ["Join the same Wi-Fi network as your server, or pair from Settings › Pairing in OpenRho desktop to connect from anywhere."],
+        steps: ["Join the same Wi-Fi network as your server, or pair from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing) to connect from anywhere."],
         action: .scanNewQR)
     }
 
     if device.isWiFi && onlyLAN, let lan = primary, device.isOnSameWiFiSubnet(lan.host) == false {
       return make(.differentWiFiSubnet, "Different Wi-Fi network than your server",
         "This \(deviceName) is on \(device.wifiIPv4 ?? "another subnet"), while your server is on \(lan.host) (such as Guest Wi-Fi).",
-        steps: ["Switch both devices to the same Wi-Fi network, or pair from Settings › Pairing in OpenRho desktop."],
+        steps: ["Switch both devices to the same Wi-Fi network, or pair from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing)."],
         action: .scanNewQR)
     }
 
@@ -700,7 +701,7 @@ nonisolated enum ConnectionDoctorEngine {
     if let refused = probes.first(where: { $0.tcp == .refused }) {
       return make(.portNotListening, "Nothing is listening on port \(refused.port)",
         "Your server (\(refused.host)) answered on the network, but refused port \(refused.port).",
-        steps: ["Make sure OpenRho desktop is running on your server, or pair it again from Settings › Pairing."],
+        steps: ["Make sure OpenRho desktop is running on your server, or pair it again from Machines › Pair a Phone."],
         action: isPairing ? .scanNewQR : .retry)
     }
 
@@ -742,7 +743,7 @@ nonisolated enum ConnectionDoctorEngine {
 
     return make(.unknown, "Couldn’t reach \(primary?.host ?? "the server")",
       input.errorMessage,
-      steps: ["Make sure OpenRho desktop is running on your server, or pair it again from Settings › Pairing."],
+      steps: ["Make sure OpenRho desktop is running on your server, or pair it again from Machines › Pair a Phone."],
       action: .retry)
   }
 

@@ -189,7 +189,7 @@ private struct AgentThinkingGlow: View {
   }
 }
 
-/// The collapsed Used N header: “Used 12 tools”, or a red “· 1 failed”.
+/// The collapsed header: “Searched the web, read 6 pages”, or a red “· 1 failed”.
 private struct InlineToolGroupHeaderLabel: View {
   var header: InlineToolGroupHeader
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -380,17 +380,17 @@ struct TranscriptEntryView: View {
     }
   }
 
-  /// The collapsed row's label and quiet cue. With tools, “Used 12 tools”;
+  /// The collapsed row's label and quiet cue. With tools, what they did (`ToolSummary`);
   /// a lone notice says what it was (“Shell finished”), several of one kind
   /// are counted (“2 subagents finished”), and any other notices are Updates.
   static func toolGroupLabel(_ tools: [OpenCodeTranscriptItem]) -> (text: String, cue: String?) {
-    let toolCount = tools.count { if case .tool = $0 { true } else { false } }
+    let calls = tools.compactMap { if case let .tool(_, call) = $0 { call } else { nil } }
     let thoughts = tools.compactMap { if case let .thought(_, thought) = $0 { thought } else { nil } }
     if thoughts.count == tools.count, let last = thoughts.last {
       let seconds = thoughts.compactMap(\.seconds).reduce(0, +)
       return (seconds > 0 ? "Thought for \(WorkingNow.time(seconds))" : last.title, nil)
     }
-    if toolCount == 0 {
+    if calls.isEmpty {
       let notices = tools.compactMap { item -> (heading: String, kind: TranscriptNoticeKind?)? in
         guard case let .notice(_, text, _, kind) = item else { return nil }
         return (TranscriptNoticeKind.heading(ofNotice: text), kind)
@@ -404,7 +404,7 @@ struct TranscriptEntryView: View {
     }
     let denied = tools.contains { if case let .tool(_, call) = $0 { call.decline == .denied } else { false } }
     // A denied call is an answer: a quiet cue, like a failed notice's.
-    return ("Used \(toolCount) \(toolCount == 1 ? "tool" : "tools")", toolGroupFailedNotices(tools) ?? (denied ? "Denied" : nil))
+    return (ToolSummary.of(calls), toolGroupFailedNotices(tools) ?? (denied ? "Denied" : nil))
   }
 
   /// The collapsed row's quiet cue: what failed among the group's background
@@ -515,7 +515,7 @@ struct TranscriptEntryView: View {
           needsInput: child?.needsInput == true
         )))
         .environment(\.agentActivityScope, agentActivityScope)
-        .frame(width: 18, height: 20)
+        .frame(width: 20, height: 20)
         .accessibilityHidden(true)
         VStack(alignment: .leading, spacing: TranscriptMetrics.compact) {
           Text(child?.title ?? name).font(.subheadline.weight(.medium))
@@ -552,7 +552,7 @@ struct TranscriptEntryView: View {
 
   // MARK: Inline Rows
 
-  /// “Used 12 tools”, opening to one row per tool on the band code
+  /// “Searched the web, read 6 pages”, opening to one row per tool on the band code
   /// and tables use. Grouping, notices and counting are unchanged.
   private func inlineToolGroupView(tools: [OpenCodeTranscriptItem]) -> some View {
     let key = rowID ?? entry.id
@@ -576,6 +576,7 @@ struct TranscriptEntryView: View {
       }
       .buttonStyle(.plain)
       .accessibilityLabel(header.spoken)
+      .accessibilityIdentifier(header.identifier)
       .accessibilityValue(isExpanded ? "Expanded" : "Collapsed")
 
       if !images.isEmpty {

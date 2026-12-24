@@ -300,7 +300,7 @@ private struct OnboardingPages: View {
           .contentTransition(.opacity)
           .entrance(on, 0)
         Text(wrongCode
-             ? "Open Settings › Pairing in OpenRho desktop, or run rho pair in a terminal, then scan the new code."
+             ? "Open Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), or run rho pair in a terminal, then scan the new code."
              : "Check that OpenRho is running on your server, then try again.")
           .foregroundStyle(.secondary)
           .contentTransition(.opacity)

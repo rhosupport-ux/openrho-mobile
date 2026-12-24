@@ -132,6 +132,7 @@ enum PerfTransitionWindow {
 
 @MainActor
 private final class PerfTransitionLink {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = PerfTransitionLink()
 
   private var link: CADisplayLink?

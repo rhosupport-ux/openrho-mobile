@@ -110,4 +110,11 @@ struct WorkingNowTests {
     #expect(bridge.workingArrival(.answering, textLength: 9, now: after(60)).at == after(40))
     #expect(SessionScrollEdgeBridge().workingArrival(.waiting, sawRunStart: true, now: start).sawStart)
   }
+
+  @MainActor @Test func theNextRunStartsItsOwnClock() {
+    let bridge = SessionScrollEdgeBridge()
+    _ = bridge.workingArrival(.waiting, sawRunStart: true, now: start)
+    bridge.workingRunEnded()
+    #expect(bridge.workingArrival(.waiting, sawRunStart: true, now: after(70)).at == after(70))
+  }
 }

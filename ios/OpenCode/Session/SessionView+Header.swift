@@ -400,6 +400,13 @@ extension SessionView {
       }
       Toggle("Read Answers Aloud", systemImage: "speaker.wave.2", isOn: Binding($readsAnswersAloud))
         .accessibilityIdentifier("session-menu-read-answers")
+      Picker(selection: Binding(get: { store.thinkingView }, set: { store.send(.thinkingViewChanged($0)) })) {
+        ForEach(ThinkingView.allCases, id: \.self) { Text($0.title).tag($0) }
+      } label: {
+        Label("Thinking", systemImage: "brain")
+      }
+      .pickerStyle(.menu)
+      .accessibilityIdentifier("session-menu-thinking")
     }
     Section {
       Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }

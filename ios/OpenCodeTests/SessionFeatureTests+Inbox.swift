@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import Foundation
 import Testing
@@ -121,7 +123,7 @@ extension SessionFeatureTests {
       #expect(TranscriptEntryView.toolGroupLabel([Self.pendingNotice]).text == "General finished", "A lone notice says what it was")
     } else {
       #expect(entries.last == .toolGroup(id: "msg_0-tool-1", tools: [Self.noticeTool("1"), Self.pendingNotice]))
-      #expect(TranscriptEntryView.toolGroupLabel([Self.noticeTool("1"), Self.pendingNotice]).text == "Used 1 tool", "Notices don't inflate the count")
+      #expect(TranscriptEntryView.toolGroupLabel([Self.noticeTool("1"), Self.pendingNotice]).text == "Ran a command", "Notices don't inflate the count")
     }
   }
 
@@ -234,7 +236,7 @@ extension SessionFeatureTests {
     let entries = TranscriptEntry.build(from: store.state.visibleItems, isRunning: true)
     #expect(entries.map(\.id) == ["msg_0-text-0", "group-msg_1-tool-read", "msg_1-text-0"], "No Updates row of its own")
     #expect(entries[1] == .toolGroup(id: "msg_1-tool-read", tools: [read, Self.pendingNotice]))
-    #expect(TranscriptEntryView.toolGroupLabel([read, Self.pendingNotice]).text == "Used 1 tool", "Notices don't inflate the count")
+    #expect(TranscriptEntryView.toolGroupLabel([read, Self.pendingNotice]).text == "Ran a command", "Notices don't inflate the count")
   }
 
   @Test func cancelledPendingNoticeLeavesTheTranscript() async {

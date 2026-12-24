@@ -76,6 +76,7 @@ enum FloatingCallTouchArea: Equatable {
 @MainActor
 @Observable
 final class FloatingCallCenter {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = FloatingCallCenter()
 
   /// Where the drawer's Call button was when it was tapped: the break-out
@@ -835,6 +836,10 @@ private struct FloatingCallSurface: View {
 
   private func expand() {
     guard !store.phase.isTerminal, float.position == nil, dragMode == nil else { return }
+    if store.activeRoute == .onDevice, store.isAssistantSpeaking {
+      store.send(.hushTapped)
+      return
+    }
     store.send(.floatingStage(.orbTapped))
   }
 

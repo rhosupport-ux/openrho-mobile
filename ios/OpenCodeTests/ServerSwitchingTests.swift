@@ -34,6 +34,19 @@ struct ServerSwitchingTests {
     #expect(named.friendlyName == "Kit’s Studio")
   }
 
+  /// A page that names the computer says its own name, or nothing: never a tunnel's random words.
+  @Test
+  func aTunnelsWordsAreNobodysName() {
+    var server = OpenCodeServer(url: "https://decreased-metal-consisting.trycloudflare.com", username: "opencode", password: "")
+    #expect(server.ownName == nil)
+    server.reportedHostname = "Kitchen-Mac"
+    #expect(server.ownName == "Kitchen-Mac")
+    server.name = "Kitchen"
+    #expect(server.ownName == "Kitchen")
+    let home = OpenCodeServer(url: "http://my-mac.local:4096", username: "opencode", password: "")
+    #expect(home.ownName == "My Mac")
+  }
+
   @Test
   func defaultNameComesFromATailnetOrBonjourAddressBeforeTheOneInUse() {
     let paired = OpenCodeServer(

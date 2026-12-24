@@ -34,6 +34,7 @@ struct CatchUpDriftFieldView: View {
 }
 
 final class CatchUpDriftRenderer: NSObject, MTKViewDelegate, DotScopeMetalRenderer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private struct Uniforms {
     var grid: SIMD4<Float>
     var origin: SIMD4<Float>

@@ -31,6 +31,14 @@ struct TalkTests {
     await store.send(.talkSetupClosed)
   }
 
+  @Test func theWaveStaysAwayWhileNothingCouldAnswer() {
+    #expect(!state(withoutKey).offersTalk)
+    #expect(state(nil).offersTalk, "A computer that has not said yet is asked at the first tap")
+    withDependencies { $0.freeTalk.isOffered = { true } } operation: {
+      #expect(state(withoutKey).offersTalk)
+    }
+  }
+
   @Test func aComputerThatHasNotSaidIsAskedOnceFirst() async {
     let asked = LockIsolated(0)
     let answer = AsyncStream<Void>.makeStream()

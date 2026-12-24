@@ -207,7 +207,7 @@ extension AppFeature.State {
     switch resonance.landing {
     case .connected:
       screen.page = .connected
-      screen.computerName = home?.server.friendlyName
+      screen.computerName = home?.server.ownName
       screen.host = home?.server.host
       return screen
     case .pairing(_, homeReady: true):

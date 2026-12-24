@@ -2,11 +2,13 @@ import UIKit
 
 /// A position in a reply's selection document: a UTF-16 offset.
 final class TranscriptTextPosition: UITextPosition {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let offset: Int
   init(_ offset: Int) { self.offset = offset }
 }
 
 final class TranscriptTextRange: UITextRange {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let lower: Int
   let upper: Int
   init(_ lower: Int, _ upper: Int) {
@@ -22,6 +24,7 @@ final class TranscriptTextRange: UITextRange {
 }
 
 final class TranscriptSelectionRect: UITextSelectionRect {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let storedRect: CGRect
   private let storedStart: Bool
   private let storedEnd: Bool
@@ -49,6 +52,7 @@ final class TranscriptSelectionRect: UITextSelectionRect {
 /// leaves. It takes touches only on its handles.
 final class TranscriptReplySelectionView: UIView, UITextInput, UITextSelectionDisplayInteractionDelegate,
   UIEditMenuInteractionDelegate, UIGestureRecognizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   enum End { case start, end }
 
   /// The reply text nearest a point.

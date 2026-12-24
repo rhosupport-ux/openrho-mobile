@@ -13,6 +13,7 @@ import UIKit
 /// open points at a session from elsewhere (the transcript, another window).
 @MainActor
 final class DrawerDragDiagnostics {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   struct Hold: Equatable {
     var sessionID: String
     var menuShown = false

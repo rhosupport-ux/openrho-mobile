@@ -35,7 +35,7 @@
 	(ShareCredentialsTests.extensionTransportSecurityMatchesTheApp).
 	-->
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Dictate messages on device, and talk with Rho in voice calls. Call audio goes to the voice engine your calls use: RHOBEAR Omni, or a provider you configure, such as OpenAI or Google.</string>
+	<string>Dictate messages, and talk with Rho in voice calls. Call audio goes to the voice provider you set up, such as OpenAI.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Send shared items to the OpenRho server running on a computer on your network.</string>
 	<key>NSAppTransportSecurity</key>

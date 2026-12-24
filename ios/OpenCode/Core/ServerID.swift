@@ -44,6 +44,7 @@ nonisolated enum ServerID {
   /// last-millisecond counter so IDs made in the same millisecond still
   /// ascend. Ascending and descending IDs share the counter, as there.
   final class Generator: Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let tick = Mutex<(milliseconds: UInt64, counter: UInt64)>((0, 0))
     private let now: @Sendable () -> UInt64
     private let randomBytes: @Sendable (Int) -> [UInt8]

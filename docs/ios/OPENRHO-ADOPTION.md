@@ -24,7 +24,7 @@ References: `docs/OPENRHO-NATIVE-VOICE-OMNI-ENGINEERING.md` (voice contract), ro
 | Transcript (rows, Markdown, math, scroll) | KEEP + CHANGE | `TranscriptEntry.replyEnd` carries the assistant message id (`reply-end-<id>`) — Listen keys off it. Only additive change: a Listen control beside Copy in `ReplyActions` (`TranscriptEntryView.swift`). |
 | Composer, attachments, outbox, steer/queue | KEEP | `Composer/AGENTS.md` invariants hold; untouched except identity copy. |
 | Dictation | KEEP | Already a replaceable seam: `DictationClient`/`DictationEngine` (`Composer/DictationClient.swift`) with explicit press-to-start, visible phases, cancel, and no background streaming. Lifecycle tests added (`OpenCodeTests/…`). |
-| Settings & pairing (`OpenCode/Settings/`) | KEEP + CHANGE | Adds the RHOBEAR Omni voice section (gateway, account, catalog-driven engine/voice pickers) and appearance default. Pairing flow unchanged. |
+| Settings & pairing (`OpenCode/Settings/`) | KEEP + CHANGE | Adds the free talk, keys for live talking and the appearance default. RHOBEAR Omni has no page until its server answers. Pairing flow unchanged. |
 | Media, browser, Mermaid, link previews | KEEP | No change. |
 | System integrations (Siri, widgets, share, push, Live Activities) | KEEP | Bundle/app-group/keychain identifiers change with the new bundle identity (§2). |
 | Tuning, Diagnostics | KEEP | Unchanged. |
@@ -52,7 +52,7 @@ References: `docs/OPENRHO-NATIVE-VOICE-OMNI-ENGINEERING.md` (voice contract), ro
 | Hosted Realtime (OpenAI) + GPT-Live + Grok | KEEP | Working engines retained as the control path; phone-key and server-brokered routes unchanged. |
 | RHOBEAR Omni engine | CHANGE (new) | New `VoiceEngine.rhobearOmni` / `ServerVoiceProvider.rhobear` / `VoiceRoute.Server.rhobearOmni`; negotiation via new `RhoVoiceClient` against the configured RHOBEAR voice gateway (`POST /v1/voice/session`, `/models`, `/voices`, `/session/{id}/resume`, `/end`); transport: Realtime-compatible WebSocket from the Omni adapter reusing `RealtimeSocket`/`VoiceCallCoordinator` wholesale. LiveKit transport decoded but gated unsupported until a native LiveKit client ships (follow-up). |
 | Engine/model/voice catalogs | CHANGE (new) | Server-driven: pickers list only what the configured gateway returns; no hard-coded model, provider URL, key name, or false `gpt-*` alias. |
-| Availability/entitlement | CHANGE (new) | Omni stays `unconfigured`/`unavailable` until a gateway is set and answers; entitlement failures (402/403) surface the server's remedy message. No fake connected state. |
+| Availability/entitlement | CHANGE (new) | Omni is not offered until its server answers, and never asks for an address or a token; entitlement failures (402/403) surface the server's remedy message. No fake connected state. |
 | Delegation | KEEP | `delegate` tool flow unchanged; Omni rides the same coordinator, so call-ID correlation and session targeting are the existing code. |
 
 ## 4. Sessions, paired machines, account

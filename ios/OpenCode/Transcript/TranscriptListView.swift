@@ -145,6 +145,9 @@ final class SessionScrollEdgeBridge {
     return next
   }
 
+  /// The next run counts its own seconds: it often starts with the words this one ended with.
+  func workingRunEnded() { arrival = nil }
+
   /// Tracked even when nothing reveals with the scroll (the system edge), so
   /// an app blur that takes over (a Tuning Panel change) is drawn at once
   /// over content already under the header, not from nothing.
@@ -225,6 +228,7 @@ struct ComposerTopEdge: UIViewRepresentable {
   let bridge: SessionScrollEdgeBridge
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var bridge: SessionScrollEdgeBridge?
     private var centerObservation: NSKeyValueObservation?
 
