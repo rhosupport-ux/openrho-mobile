@@ -165,6 +165,9 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
                 if (state.sessionDetail == null) Effect.none() else Effect.send(Action.detail(SessionFeature.Action.ModelPicked(delegate.model))),
             )
             is SettingsDelegate.TryWhatsNew -> tryWhatsNew(delegate.destination, delegate.entryID, state)
+            is SettingsDelegate.OpenSessionOnServer ->
+                Reduced(state.copy(settings = null), Effect.send(Action.Delegate(DelegateAction.SessionOnServerTapped(delegate.server, delegate.sessionID))))
+            SettingsDelegate.OpenAtWorkNow -> Reduced(state)
         }
         else -> Reduced(state)
     }
