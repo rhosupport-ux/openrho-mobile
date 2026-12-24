@@ -32,6 +32,16 @@ struct VoiceSettingsFeature {
     @Shared(.xaiAPIKey) var xaiAPIKey: String?
     @Shared(.verifiedVoiceKeyFingerprint) var verifiedKeyFingerprint: String?
     @Shared(.talkWay) var talkWay
+    @Shared(.voiceMakersByServer) var voiceMakersByServer: [String: VoiceMakerPicks]
+    /// The computer's makers, as it last answered.
+    var makersAnswer: VoiceMakersAnswer = .noAnswer
+    /// Each maker's models, as it last answered, by maker.
+    var makerModels: [String: VoiceMakerModelsAnswer] = [:]
+    /// Each model's voices, by "maker|model".
+    var makerVoices: [String: VoiceMakerVoicesAnswer] = [:]
+    /// The sample playing now, by "maker|model|voice": a second tap stops it.
+    var previewingMakerVoice: String?
+    var makerSampleError: String?
     var isEditingKey = false
     var revealsKey = false
     var isCheckingKey = false
@@ -74,6 +84,15 @@ struct VoiceSettingsFeature {
 
     /// A live voice model could take a call now.
     var ownKeyIsReady: Bool { showsProviderRow ? providerCatalog.active.isReady : route.isAvailable }
+
+    /// What the person picked for `part` on the computer in front.
+    func makerPick(_ part: VoiceMakerPart) -> VoiceMakerPick? {
+      guard let server = connectedServer else { return nil }
+      return voiceMakersByServer[server.persistenceID]?[part]
+    }
+
+    /// Whether the computer knows the makers at all: a 404 shows today's page.
+    var showsVoiceMakers: Bool { makersAnswer.showsMakers }
 
     var serverVoiceSupport: ServerVoiceSupport {
       broker.support(in: serverVoiceSupportByServer)
@@ -155,6 +174,19 @@ struct VoiceSettingsFeature {
     case voiceDelegatorChoiceChanged(VoiceDelegatorChoice)
     case delegatorPageAppeared
     case delegatorSessionsLoaded([OpenCodeSession])
+    case makersAsked
+    case makersLoaded(VoiceMakersAnswer)
+    case makerModelsAsked(String)
+    case makerModelsLoaded(maker: String, VoiceMakerModelsAnswer)
+    case makerVoicesAsked(maker: String, model: String)
+    case makerVoicesLoaded(maker: String, model: String, VoiceMakerVoicesAnswer)
+    case makerChoiceMade(part: VoiceMakerPart, VoiceMakerPick)
+    case makerChoiceCleared(VoiceMakerPart)
+    case makerSampleTapped(maker: VoiceMaker, model: String, voice: VoiceMakerVoice)
+    case makerSampleFinished
+    case makerSampleFailed(String)
+    case makerSampleStopped
+    case makerKeyPageOpened(String)
   }
 
   nonisolated enum CancelID: Hashable, Sendable {
@@ -162,6 +194,10 @@ struct VoiceSettingsFeature {
     case voicePreview
     case voiceModels(serverID: String)
     case delegatorSessions
+    case makers
+    case makerModels(String)
+    case makerVoices(String)
+    case makerSample
   }
 
   @Dependency(\.continuousClock) private var clock
@@ -169,14 +205,17 @@ struct VoiceSettingsFeature {
   @Dependency(\.voicePreview) private var voicePreview
   @Dependency(\.serverVoice) var serverVoice
   @Dependency(\.openCodeClient) private var openCodeClient
+  @Dependency(\.computerSpeech) private var computerSpeech
+  @Dependency(\.openURL) private var openURL
 
   var body: some Reducer<State, Action> {
     Reduce { state, action in
       switch action {
       case .task:
         let voiceServers = checkVoiceServers([state.connectedServer].compactMap { $0 })
-        guard state.voiceModeEnabled, state.keySource.isPhoneKey else { return voiceServers }
-        return .merge(voiceServers, verifyCurrentKey(state: &state, debounce: true))
+        let makers = askMakers(&state)
+        guard state.voiceModeEnabled, state.keySource.isPhoneKey else { return .merge(voiceServers, makers) }
+        return .merge(voiceServers, makers, verifyCurrentKey(state: &state, debounce: true))
 
       case let .voiceModeEnabledChanged(on):
         if state.voiceModeEnabled != on {
@@ -381,8 +420,122 @@ struct VoiceSettingsFeature {
       case let .delegatorSessionsLoaded(sessions):
         state.sessions = sessions
         return .none
+
+      case .makersAsked:
+        return askMakers(&state)
+
+      case let .makersLoaded(answer):
+        state.makersAnswer = answer
+        return .none
+
+      case let .makerModelsAsked(maker):
+        guard let server = state.connectedServer else { return .none }
+        return .run { [computerSpeech] send in
+          let answer = await computerSpeech.models(server, maker)
+          await send(.makerModelsLoaded(maker: maker, answer))
+        }
+        .cancellable(id: CancelID.makerModels(maker), cancelInFlight: true)
+
+      case let .makerModelsLoaded(maker, answer):
+        state.makerModels[maker] = answer
+        return .none
+
+      case let .makerVoicesAsked(maker, model):
+        guard let server = state.connectedServer else { return .none }
+        let key = VoiceMakerSample.key(maker: maker, model: model, voice: "")
+        return .run { [computerSpeech] send in
+          let answer = await computerSpeech.voices(server, maker, model)
+          await send(.makerVoicesLoaded(maker: maker, model: model, answer))
+        }
+        .cancellable(id: CancelID.makerVoices(key), cancelInFlight: true)
+
+      case let .makerVoicesLoaded(maker, model, answer):
+        state.makerVoices[VoiceMakerSample.key(maker: maker, model: model, voice: "")] = answer
+        return .none
+
+      case let .makerChoiceMade(part, pick):
+        guard let server = state.connectedServer else { return .none }
+        state.$voiceMakersByServer.withLock { picks in
+          var forServer = picks[server.persistenceID] ?? VoiceMakerPicks()
+          forServer[part] = pick
+          picks[server.persistenceID] = forServer
+        }
+        state.makerSampleError = nil
+        return stopMakerSample(&state)
+
+      case let .makerChoiceCleared(part):
+        guard let server = state.connectedServer else { return .none }
+        state.$voiceMakersByServer.withLock { picks in
+          guard var forServer = picks[server.persistenceID] else { return }
+          forServer[part] = nil
+          picks[server.persistenceID] = forServer.isEmpty ? nil : forServer
+        }
+        return stopMakerSample(&state)
+
+      case let .makerSampleTapped(maker, model, voice):
+        guard let server = state.connectedServer else { return .none }
+        let key = VoiceMakerSample.key(maker: maker.id, model: model, voice: voice.id)
+        if state.previewingMakerVoice == key { return stopMakerSample(&state) }
+        state.previewingMakerVoice = key
+        state.makerSampleError = nil
+        return .run { [computerSpeech] send in
+          do {
+            // The maker's own recording costs nothing.
+            let clip = if let address = voice.sample {
+              try await computerSpeech.sample(address)
+            } else {
+              try await computerSpeech.speak(server, VoiceSpeechRequest(
+                maker: maker.id, model: model, voice: voice.id, text: VoiceMakerWire.sampleText
+              ))
+            }
+            try await computerSpeech.play(clip)
+            await send(.makerSampleFinished)
+          } catch is CancellationError {
+            return
+          } catch {
+            guard !Task.isCancelled else { return }
+            AppLog.voice.error("Voice maker sample failed: \(VoiceCallUserMessage.diagnosticSummary(for: error))")
+            await send(.makerSampleFailed(VoiceMakerSay.why(error, maker: maker.name)))
+          }
+        }
+        .cancellable(id: CancelID.makerSample, cancelInFlight: true)
+
+      case .makerSampleFinished:
+        state.previewingMakerVoice = nil
+        return .none
+
+      case let .makerSampleFailed(why):
+        state.previewingMakerVoice = nil
+        state.makerSampleError = why
+        return .none
+
+      case .makerSampleStopped:
+        state.makerSampleError = nil
+        return stopMakerSample(&state)
+
+      case let .makerKeyPageOpened(address):
+        guard let url = URL(string: address) else { return .none }
+        return .run { _ in await openURL(url) }
       }
     }
+  }
+
+  private func askMakers(_ state: inout State) -> Effect<Action> {
+    guard let server = state.connectedServer else { return .none }
+    return .run { [computerSpeech] send in
+      let answer = await computerSpeech.makers(server)
+      await send(.makersLoaded(answer))
+    }
+    .cancellable(id: CancelID.makers, cancelInFlight: true)
+  }
+
+  private func stopMakerSample(_ state: inout State) -> Effect<Action> {
+    guard state.previewingMakerVoice != nil else { return .none }
+    state.previewingMakerVoice = nil
+    return .merge(
+      .cancel(id: CancelID.makerSample),
+      .run { [computerSpeech] _ in await computerSpeech.stop() }
+    )
   }
 
   private func pick(_ engine: VoiceEngine, state: inout State) -> Effect<Action> {

@@ -41,6 +41,8 @@ final class ListenController {
   private var silence: Task<Void, Never>?
   private var sounded = false
   private var startedItself = false
+  /// Why this device's own voice reads in place of the picked maker, for as long as it does.
+  private var standInNote: String?
   /// Fences a stopped reading's late events from the one that replaced it.
   private var generation = 0
 
@@ -115,6 +117,7 @@ final class ListenController {
     reading = nil
     sounded = false
     startedItself = false
+    standInNote = nil
     words = nil
   }
 
@@ -159,13 +162,16 @@ final class ListenController {
             sounded = true
             silence?.cancel()
             active = (entryID, .playing)
-            words = speech.isSilenced() ? "Your volume is all the way down." : nil
+            words = speech.isSilenced() ? "Your volume is all the way down." : standInNote
           case .waiting:
             watchSilence()
           case .paused:
             hold()
           case let .reached(part):
             progress = part
+          case let .note(text):
+            standInNote = text
+            say(text)
           }
         }
         guard generation == mine, !Task.isCancelled else { return }

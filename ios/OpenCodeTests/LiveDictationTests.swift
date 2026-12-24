@@ -535,4 +535,67 @@ struct LiveDictationTests {
     #expect(fake.stoppedBeforeCapture.value == [0, 1])
     await dictation.cancel(second)
   }
+  /// A press that a picked maker writes down, with one sound in it.
+  private func makerInput() throws -> DictationInput {
+    let input = DictationInput(maker: (
+      server: OpenCodeServer(url: "http://127.0.0.1:4110", username: "opencode", password: ""),
+      pick: VoiceMakerPick(maker: "deepgram", makerName: "Deepgram", model: "nova", modelName: "Nova")
+    ))
+    let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 16_000, channels: 1))
+    let sound = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 1600))
+    sound.frameLength = 1600
+    input.recordOnly(from: format)
+    input.append(sound)
+    return input
+  }
+
+  private func heard(_ stream: AsyncThrowingStream<String, Error>) -> (words: LockIsolated<[String]>, error: LockIsolated<DictationError?>) {
+    let words = LockIsolated<[String]>([]), failure = LockIsolated<DictationError?>(nil)
+    Task {
+      do { for try await text in stream { words.withValue { $0.append(text) } } } catch { failure.setValue(error as? DictationError) }
+    }
+    return (words, failure)
+  }
+
+  /// This device's words show while one talks; the maker's take their place at the end.
+  @Test func theMakersWordsTakeThePlaceOfThisDevices() async throws {
+    let fake = Fake(), recordings = LockIsolated<[Data]>([])
+    try await withDependencies {
+      $0.computerSpeech.transcribe = { _, request, recording in
+        #expect(request.maker == "deepgram" && request.contentType == "audio/wav")
+        recordings.withValue { $0.append(recording) }
+        return "Meet me at six."
+      }
+    } operation: {
+      let dictation = LiveDictation(engine: fake.engine)
+      let press = dictation.begin(try makerInput())
+      let heard = heard(try await dictation.start(press))
+      await until { fake.started.value.count == 1 }
+      fake.say("Meat me at sicks", model: 1)
+      await until { !heard.words.value.isEmpty }
+      await dictation.stop(press)
+      await until { heard.words.value.count == 2 }
+      #expect(heard.words.value == ["Meat me at sicks", "Meet me at six."])
+      #expect(recordings.value.first?.prefix(4) == Data("RIFF".utf8))
+      #expect(heard.error.value == nil)
+    }
+  }
+
+  /// A maker that doesn't answer leaves this device's words, and says so.
+  @Test func aMakerThatFailsLeavesThisDevicesWords() async throws {
+    let fake = Fake()
+    try await withDependencies {
+      $0.computerSpeech.transcribe = { _, _, _ in throw VoiceSpeechError.code(.noCredit) }
+    } operation: {
+      let dictation = LiveDictation(engine: fake.engine)
+      let press = dictation.begin(try makerInput())
+      let heard = heard(try await dictation.start(press))
+      await until { fake.started.value.count == 1 }
+      fake.say("Meet me at six", model: 1)
+      await dictation.stop(press)
+      await until { heard.error.value != nil }
+      #expect(heard.words.value == ["Meet me at six"])
+      #expect(heard.error.value == .maker("Deepgram has no credit left. Your \(ThisDevice.name) wrote this down."))
+    }
+  }
 }
