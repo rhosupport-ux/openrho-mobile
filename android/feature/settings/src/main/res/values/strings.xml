@@ -409,4 +409,40 @@
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
     <string name="settings_pairing_computer_hint">In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), or run rho pair in a terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">At Work Now</string>
+    <string name="settings_at_work_now_checking">Checking…</string>
+    <string name="settings_at_work_now_at_work">At Work</string>
+    <string name="settings_at_work_now_quiet">Quiet</string>
+    <string name="settings_at_work_now_off">Off or not reachable</string>
+    <string name="settings_at_work_now_sign_in_failed">Sign-in failed</string>
+    <string name="settings_at_work_now_processor">Processor</string>
+    <string name="settings_at_work_now_memory">Memory</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% busy</string>
+    <string name="settings_at_work_now_free">%1$s free</string>
+    <string name="settings_at_work_now_free_of">%1$s of %2$s free</string>
+    <string name="settings_at_work_now_not_known">Not known</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Low</string>
+    <string name="settings_at_work_now_update">Update OpenRho on this computer to see this</string>
+    <string name="settings_at_work_now_add_computer">Add a computer to see its agents.</string>
+    <string name="settings_at_work_now_last_seen">Last seen %1$s</string>
+    <string name="settings_at_work_now_just_now">just now</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d min ago</string>
+    <string name="settings_at_work_now_hours_ago">%1$d h ago</string>
+    <string name="settings_at_work_now_days_ago">%1$d d ago</string>
+    <string name="settings_at_work_now_helper_one">and 1 helper</string>
+    <string name="settings_at_work_now_helpers_many">and %1$d helpers</string>
+    <string name="settings_at_work_now_untitled">Untitled session</string>
+    <string name="settings_at_work_now_opens">Opens this session</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Low</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, and 1 helper</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, and %3$d helpers</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, and 1 helper</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, and %2$d helpers</string>
 </resources>

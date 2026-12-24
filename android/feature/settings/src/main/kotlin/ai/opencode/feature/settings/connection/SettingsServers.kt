@@ -12,9 +12,11 @@ import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.SettingsButtonRow
 import ai.opencode.feature.settings.SettingsDivider
 import ai.opencode.feature.settings.SettingsFeature.SettingsDelegate
+import ai.opencode.feature.settings.SettingsRow
 import ai.opencode.feature.settings.SettingsRowFrame
 import ai.opencode.feature.settings.SettingsSection
 import ai.opencode.feature.settings.SettingsText
+import ai.opencode.feature.settings.SettingsTint
 import ai.opencode.feature.settings.footerText
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
@@ -96,6 +98,13 @@ fun SettingsServersSection(
         switchableServers(current, savedServers).sortedWith { a, b -> localizedStandardCompare(a.friendlyName, b.friendlyName) }
     }
 
+        SettingsRow(
+            stringResource(R.string.settings_at_work_now_title),
+            symbol = "desktopcomputer",
+            tint = SettingsTint.Indigo,
+            onClick = { send(SettingsDelegate.OpenAtWorkNow) },
+        )
+        SettingsDivider()
     SettingsSection(
         modifier,
         header = stringResource(R.string.settings_servers_header),
@@ -302,7 +311,7 @@ private fun AddServerRow(send: (SettingsDelegate) -> Unit) {
  * (“Mac 2” before “Mac 10”). (Was in the removed `servers/ServerTitleFeature.kt`; the drawer's
  * server menu keeps its own copy.)
  */
-private fun localizedStandardCompare(a: String, b: String): Int {
+internal fun localizedStandardCompare(a: String, b: String): Int {
     val collator = java.text.Collator.getInstance().apply { strength = java.text.Collator.PRIMARY }
     val left = chunks(a)
     val right = chunks(b)
