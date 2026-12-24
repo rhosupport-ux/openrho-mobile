@@ -65,6 +65,8 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
   let session: any PhoneLibrarySession
   let library: PhoneLibrary
   let finder: PhoneModelSearch
+  /// The voices the page offers beside the models.
+  let voices: [PhoneModelCard]
 
   private struct State {
     var found: [PhoneFoundModel]
@@ -80,7 +82,10 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
 
   private let state: Mutex<State>
 
-  init(folder: URL, session: any PhoneLibrarySession, library: PhoneLibrary? = nil) {
+  init(
+    folder: URL, session: any PhoneLibrarySession, library: PhoneLibrary? = nil, voices: [PhoneModelCard] = []
+  ) {
+    self.voices = voices
     self.folder = folder
     self.session = session
     self.library = library ?? PhoneLibrary(folder: folder, session: session)
@@ -94,7 +99,8 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
     )
   }
 
-  /// The page and the chat share one library and one downloader, both `ThisPhone`'s.
+  /// The page and the chat share one library and one downloader, both `ThisPhone`'s. No voice is offered until a
+  /// sentence was heard from it on an iPhone; then this gets `voices: PhoneModelCard.voices`.
   fileprivate static let shared = PhoneModelsLiveLibrary(
     folder: ThisPhone.models, session: ThisPhone.downloads, library: ThisPhone.library
   )
@@ -115,8 +121,14 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
       offers.append(offer(for: model.card, purpose: model.purpose))
       seen.insert(model.card.id)
     }
+    offers += voices.filter { !seen.contains($0.id) }.map { card in
+      PhoneModelOffer(card: card, verdict: .well, purpose: Self.voicePurpose)
+    }
     return offers
   }
+
+  /// The maker's licence asks for the speaker's name.
+  static let voicePurpose = "Reads answers aloud in English. Spoken by Alba MacKenna, made by Kyutai."
 
   /// One plain line for each of the eight, true and modest, by card id. The
   /// names are read from `PhoneModelCard.picked` so the ids are never retyped.
@@ -216,7 +228,7 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
         state.overrides[id] = nil
       }
       var next = incoming
-      for card in Self.allCards(found: state.found) where next[card.id] == nil {
+      for card in allCards(found: state.found) where next[card.id] == nil {
         if let known = state.states[card.id] { next[card.id] = known }
       }
       for (id, value) in state.overrides { next[id] = value }
@@ -522,11 +534,11 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
   }
 
   private func cards() -> [PhoneModelCard] {
-    Self.allCards(found: state.withLock { $0.found })
+    allCards(found: state.withLock { $0.found })
   }
 
-  private static func allCards(found: [PhoneFoundModel]) -> [PhoneModelCard] {
-    var list = PhoneModelCard.picked
+  private func allCards(found: [PhoneFoundModel]) -> [PhoneModelCard] {
+    var list = PhoneModelCard.picked + voices
     var seen = Set(list.map(\.id))
     for model in found where !seen.contains(model.card.id) {
       list.append(model.card)

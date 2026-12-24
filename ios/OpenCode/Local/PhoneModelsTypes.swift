@@ -17,6 +17,8 @@ nonisolated struct PhoneModelOffer: Equatable, Sendable, Identifiable {
   /// True when the person found this model on Hugging Face and we keep its card
   /// beside the models: deleting it takes the card away too.
   var isFound: Bool
+  /// A voice reads aloud; it answers no chat. Only a voice is a model of several files.
+  var isVoice: Bool { card.files?.isEmpty == false }
 
   init(card: PhoneModelCard, verdict: PhoneModelVerdict, purpose: String, isFound: Bool = false) {
     self.card = card

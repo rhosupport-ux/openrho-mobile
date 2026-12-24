@@ -222,7 +222,7 @@ struct AtWorkNowView: View {
   private func stateColor(_ reach: AtWorkNowFeature.Reach) -> Color {
     switch reach {
     case .atWork: ThemePalette.done
-    case .quiet: ThemePalette.note
+    case .quiet: .gray
     case .off: ThemePalette.stopped
     case .signInFailed: ThemePalette.waiting
     case .waiting: .gray

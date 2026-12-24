@@ -27,6 +27,7 @@ final class PhoneModelFilesTests: XCTestCase {
     var payload: Data
     var repo: String?
     var commit: String?
+    var from: String?
   }
 
   private static let commit = String(repeating: "a", count: 40)
@@ -54,7 +55,8 @@ final class PhoneModelFilesTests: XCTestCase {
       bytes: Int64(part.payload.count),
       sha256: Self.hash(part.payload),
       repo: part.repo,
-      commit: part.commit
+      commit: part.commit,
+      from: part.from
     )
   }
 
@@ -549,6 +551,55 @@ final class PhoneModelFilesTests: XCTestCase {
     XCTAssertEqual(call.url.path, "/voice/maker/resolve/\(otherCommit)/voices/en.onnx")
     let own = try XCTUnwrap(fake.calls.first { FakeSession.filePath(in: $0.url) == "speech.gguf" })
     XCTAssertEqual(own.url.path, "/test/voice-kit/resolve/\(Self.commit)/speech.gguf")
+  }
+
+  func testAFileIsAskedByItsOwnNameAndKeptUnderOurs() async throws {
+    var parts = threeParts()
+    parts[1].from = "maker/casual.wav"
+    let card = makeCard(parts)
+    // The website knows the file by its own name only.
+    var website = parts
+    website[1].path = "maker/casual.wav"
+    let library = makeLibrary(fake(for: website))
+    try await library.load(card)
+
+    let folderAnswer = await library.folder(card)
+    let ready = try XCTUnwrap(folderAnswer)
+    XCTAssertEqual(try Data(contentsOf: ready.appendingPathComponent("voices/en.onnx")), parts[1].payload)
+
+    let renamed = PhoneModelFile(path: "c.bin", bytes: 3, sha256: "CC", from: "maker/c.bin")
+    XCTAssertEqual(PhoneModelCard.sha256(of: [renamed]), Self.hash(Data("c.bin cc 3 maker/c.bin".utf8)))
+  }
+
+  /// The voices in the app are the list the crew keeps for both phones, address for address.
+  func testTheVoiceIsTheSharedList() throws {
+    struct Shared: Decodable {
+      struct File: Decodable {
+        var name: String
+        var url: String
+        var bytes: Int64
+        var sha256: String
+      }
+      var licence: String
+      var files: [File]
+    }
+    var root = URL(fileURLWithPath: #filePath)
+    for _ in 0..<6 { root.deleteLastPathComponent() }
+    let shared = try JSONDecoder().decode(
+      Shared.self, from: Data(contentsOf: root.appendingPathComponent("shared/local-voice.json"))
+    )
+    let card = try XCTUnwrap(PhoneModelCard.voices.first)
+    XCTAssertNil(card.refusal())
+    XCTAssertEqual(card.licence, shared.licence)
+    let files = try XCTUnwrap(card.files)
+    XCTAssertEqual(files.count, shared.files.count)
+    for (file, wanted) in zip(files, shared.files) {
+      XCTAssertEqual(file.path, wanted.name)
+      XCTAssertEqual(file.bytes, wanted.bytes)
+      XCTAssertEqual(file.sha256, wanted.sha256)
+      let address = "https://huggingface.co/\(file.repo ?? card.repo)/resolve/\(file.commit ?? card.commit)/\(file.from ?? file.path)"
+      XCTAssertEqual(address, wanted.url)
+    }
   }
 
   func testAFileWithARepoOnlyUsesTheCardsCommit() async throws {
