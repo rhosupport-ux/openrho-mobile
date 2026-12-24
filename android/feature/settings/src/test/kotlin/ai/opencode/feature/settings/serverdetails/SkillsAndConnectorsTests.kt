@@ -275,6 +275,50 @@ class SkillsAndConnectorsTests {
         }
     }
 
+    @Test fun aChoiceShowsAtOnceAndARefusedOneIsTakenBack() = runTest {
+        val refuses = Locked(false)
+        val chosen = Locked(listOf<String>())
+        fun linear(may: OpenCodeMCPServer.May) = OpenCodeMCPServer("linear", Status.Connected, null, may)
+        val asks = connectorCapabilities(linear(OpenCodeMCPServer.May.ask))
+        val store = TestStore(connectorsState(linear(OpenCodeMCPServer.May.reads)), ServerCapabilitiesFeature(), this) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                setConnectorMay = { _, name, may ->
+                    if (refuses.value) throw OpenCodeClientError("Nope")
+                    chosen.update { it + "$name $may" }
+                },
+                mcpServers = { listOf(linear(OpenCodeMCPServer.May.ask)) },
+            )
+        }
+        store.send(Action.ConnectorChosen("linear", OpenCodeMCPServer.May.reads))
+        store.send(Action.ConnectorChosen("linear", OpenCodeMCPServer.May.ask)) { it.copy(capabilities = asks) }
+        store.finish()
+        assertEquals(listOf("linear ask"), chosen.value)
+        refuses.set(true)
+        store.send(Action.ConnectorChosen("linear", OpenCodeMCPServer.May.never)) {
+            it.copy(capabilities = connectorCapabilities(linear(OpenCodeMCPServer.May.never)))
+        }
+        store.receive(Action.MCPChangeFailed("linear", "Nope")) {
+            it.copy(mcpError = localized(R.string.settings_connectors_change_failed, "linear"), isLoading = true)
+        }
+        store.receive(Action.Loaded(asks)) { it.copy(isLoading = false, capabilities = asks) }
+        store.finish()
+    }
+
+    @Test fun theChoiceIsReadFromTheComputerAndSentToOneDoor() = runTest {
+        val rows = """{"data":[{"name":"a","status":{"status":"connected"},"may":"never"},{"name":"b","status":{"status":"connected"}},{"name":"c","status":{"status":"connected"},"may":"later"}]}"""
+        val fixture = WireFixture { if (it.route.startsWith("GET")) WireFixture.Reply.Json(200, rows) else WireFixture.Reply.status(204) }
+        try {
+            val servers = OpenCodeClient.liveValue.mcpServers(fixture.server)
+            assertEquals("An older or a newer computer shows no choice", listOf(OpenCodeMCPServer.May.never, null, null), servers.map { it.may })
+            OpenCodeClient.liveValue.setConnectorMay(fixture.server, "a b", OpenCodeMCPServer.May.allow)
+            val request = fixture.requests.last()
+            assertEquals("PUT /api/experimental/mcp/a%20b/may", request.route)
+            assertEquals("""{"may":"allow"}""", request.bodyText)
+        } finally {
+            fixture.close()
+        }
+    }
+
     @Test fun signInRefusedFromAway() = runTest {
         val linear = OpenCodeMCPServer("linear", Status.NeedsAuth("Sign in"), "linear")
         val state = State(away, page = Page.Connectors, capabilities = connectorCapabilities(linear))

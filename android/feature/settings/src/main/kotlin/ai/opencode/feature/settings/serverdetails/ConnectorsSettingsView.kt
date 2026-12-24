@@ -5,6 +5,7 @@ import ai.opencode.core.diagnostics.HidesFromScreenshots
 import ai.opencode.core.store.collectState
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeContentUnavailable
+import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.openCodeTapTarget
@@ -29,6 +30,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -44,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -137,6 +141,8 @@ fun ConnectorsSettingsView(store: SettingsStore) {
                                         Text(stringResource(CoreR.string.common_try_again))
                                     }
                                 }
+                                state.mcpServers.any { it.may != null && it.status != OpenCodeMCPServer.Status.Disabled } ->
+                                    Text(stringResource(R.string.settings_connectors_may_note), style = SettingsText.summary, color = OpenCodeTheme.colors.secondaryText)
                                 else -> Unit
                             }
                         },
@@ -149,6 +155,7 @@ fun ConnectorsSettingsView(store: SettingsStore) {
                                 isChanging = mcp.name in state.changingMCP,
                                 signInOption = state.signInOption(mcp),
                                 onToggle = { send(ServerCapabilitiesFeature.Action.ConnectorToggled(mcp.name, it)) },
+                                onChoose = { send(ServerCapabilitiesFeature.Action.ConnectorChosen(mcp.name, it)) },
                                 onSignIn = { send(ServerCapabilitiesFeature.Action.SignInTapped(mcp.name)) },
                                 onTryAgain = { send(ServerCapabilitiesFeature.Action.ConnectTapped(mcp.name)) },
                                 onShowReason = { reasonFor = mcp },
@@ -210,6 +217,7 @@ private fun ConnectorRow(
     isChanging: Boolean,
     signInOption: ServerCapabilitiesFeature.SignInOption?,
     onToggle: (Boolean) -> Unit,
+    onChoose: (OpenCodeMCPServer.May) -> Unit,
     onSignIn: () -> Unit,
     onTryAgain: () -> Unit,
     onShowReason: () -> Unit,
@@ -239,6 +247,7 @@ private fun ConnectorRow(
                     Text(words, style = SettingsText.summary, color = mcp.status.tintColor())
                 }
             }
+            mcp.may?.takeIf { mcp.status != OpenCodeMCPServer.Status.Disabled }?.let { ConnectorChoice(name, it, enabled = !isChanging, onChoose) }
             when {
                 mcp.status is OpenCodeMCPServer.Status.NeedsAuth -> when (signInOption) {
                     ServerCapabilitiesFeature.SignInOption.Button -> CapsuleAction(
@@ -276,3 +285,41 @@ private fun ConnectorRow(
         )
     }
 }
+
+/** What agents may do with it: the computer's own words. */
+@Composable
+private fun ConnectorChoice(name: String, may: OpenCodeMCPServer.May, enabled: Boolean, onChoose: (OpenCodeMCPServer.May) -> Unit) {
+    var isOpen by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.settings_connectors_may, name)
+    val words = stringResource(may.words)
+    Box {
+        TextButton(
+            onClick = { isOpen = true },
+            enabled = enabled,
+            modifier = Modifier.openCodeTapTarget().testTag("connectors-may-$name").semantics {
+                contentDescription = label
+                stateDescription = words
+            },
+        ) {
+            Text(words, style = SettingsText.summary)
+            OpenCodeIcon(SFSymbol.ChevronUpChevronDown, contentDescription = null, size = 14.dp)
+        }
+        DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }) {
+            for (choice in OpenCodeMCPServer.May.entries.filter { it != OpenCodeMCPServer.May.reads || may == it }) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(choice.words)) },
+                    onClick = { isOpen = false; onChoose(choice) },
+                    trailingIcon = if (choice == may) ({ OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 18.dp) }) else null,
+                )
+            }
+        }
+    }
+}
+
+private val OpenCodeMCPServer.May.words: Int
+    get() = when (this) {
+        OpenCodeMCPServer.May.allow -> R.string.settings_connectors_may_allow
+        OpenCodeMCPServer.May.ask -> R.string.settings_connectors_may_ask
+        OpenCodeMCPServer.May.never -> R.string.settings_connectors_may_never
+        OpenCodeMCPServer.May.reads -> R.string.settings_connectors_may_reads
+    }

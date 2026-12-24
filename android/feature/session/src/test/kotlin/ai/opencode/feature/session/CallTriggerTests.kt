@@ -1,7 +1,6 @@
 package ai.opencode.feature.session
 
 import org.junit.Assert.assertNull
-import ai.opencode.feature.voice.VoiceRoute
 import ai.opencode.feature.voice.FreeTalkClient
 import ai.opencode.core.log.CallTrigger
 import ai.opencode.core.log.SystemActionOrigin
@@ -72,7 +71,7 @@ class CallTriggerTests {
         store.send(Action.TalkFreeTapped)
         store.receive(Action.VoiceTapped)
         assertNull(store.state.talkNeed)
-        assertEquals(VoiceRoute.OnDevice, store.state.voice?.activeRoute)
+        assertEquals(true, store.withDependencies { store.state.voice?.talksFree })
         h.skipInFlightEffects()
     }
 
