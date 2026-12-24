@@ -21,6 +21,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeRunMessage
 import ai.opencode.server.model.OpenCodeSession

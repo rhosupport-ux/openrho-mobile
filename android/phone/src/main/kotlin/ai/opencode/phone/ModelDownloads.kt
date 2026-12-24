@@ -32,6 +32,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.Json
@@ -57,6 +60,10 @@ object ModelDownloads {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
     private var running: Download? = null
     private var command: Command? = null
+    private val now = MutableStateFlow<String?>(null)
+
+    /** The `sha256` of the model being fetched, from [start] until it is ready, failed or paused. Null when none is. */
+    val downloading: StateFlow<String?> = now.asStateFlow()
 
     @VisibleForTesting
     internal var sessionFactory: (Context) -> PhoneLibrarySession = { context ->
@@ -85,8 +92,9 @@ object ModelDownloads {
     ) {
         stop(context, clearCommand = false)
         synchronized(lock) { command = Command(card, allowsCellular, token, library) }
+        now.value = card.sha256
         val scheduled = Build.VERSION.SDK_INT >= 34 && scheduleJob(context, card, allowsCellular)
-        if (!scheduled) startService(context, card, allowsCellular)
+        if (!scheduled && !startService(context, card, allowsCellular)) now.compareAndSet(card.sha256, null)
     }
 
     /** Stops the download and keeps its pieces. The state reads as Paused. */
@@ -114,6 +122,8 @@ object ModelDownloads {
         val current = synchronized(lock) { running.also { running = null } }
         cancelJobAndService(context)
         if (current == null) {
+            // Asked for, and Android hadn't begun it yet.
+            if (clearCommand) now.value = null
             onDone?.invoke()
             return
         }
@@ -155,7 +165,12 @@ object ModelDownloads {
             library = library,
             owned = owned,
             scope = CoroutineScope(SupervisorJob() + Dispatchers.IO),
-            finished = finished,
+            finished = {
+                // One that was stopped for another, or paused and asked for again, no longer speaks for it.
+                val latest = synchronized(lock) { this.command.let { it == null || it === command } }
+                if (latest) now.value = null
+                finished()
+            },
         )
         synchronized(lock) { running = download }
         download.scope.launch {
@@ -276,15 +291,18 @@ object ModelDownloads {
         }
     }
 
-    private fun startService(context: Context, card: PhoneModelCard, allowsCellular: Boolean) {
+    /** False when Android refuses it, as it does while the app isn't on screen. */
+    private fun startService(context: Context, card: PhoneModelCard, allowsCellular: Boolean): Boolean {
         val intent = Intent(context, ModelDownloadService::class.java)
             .setAction(ACTION_START)
             .putExtra(EXTRA_CARD, json.encodeToString(PhoneModelCard.serializer(), card))
             .putExtra(EXTRA_ALLOWS_CELLULAR, allowsCellular)
-        try {
+        return try {
             ContextCompat.startForegroundService(context, intent)
+            true
         } catch (error: Exception) {
             AppLog.app.notice { "Model download service refused: ${error::class.simpleName}" }
+            false
         }
     }
 

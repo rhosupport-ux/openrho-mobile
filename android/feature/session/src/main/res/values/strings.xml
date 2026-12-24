@@ -219,6 +219,8 @@
     <string name="session_menu_export_expanded_description">Expanded</string>
     <string name="session_menu_export_collapsed_description">Collapsed</string>
     <string name="session_info">Session Info</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Continue on %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Couldn’t Load Session</string>
     <string name="session_location_share_failed_title">Couldn’t Share Location</string>

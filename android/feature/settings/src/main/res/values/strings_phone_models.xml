@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › Models on this phone (iOS PhoneModelsView, PhoneModelsWords). %1$s after "on" is "this phone" or "this tablet". -->
+<resources>
+    <string name="settings_phone_models_title">Models on %1$s</string>
+    <string name="settings_phone_models_intro">They answer without a computer. Free, without internet, and nothing you write leaves %1$s.</string>
+    <string name="settings_phone_models_cannot_run">Models can’t run on %1$s. They need a newer kind of processor.</string>
+    <string name="settings_phone_models_reading">Checking what is on %1$s</string>
+    <string name="settings_phone_models_no_internet">There’s no internet right now.</string>
+    <string name="settings_phone_models_no_internet_more">Models already here still answer. Downloads and search wait for Wi-Fi or mobile data.</string>
+    <string name="settings_phone_models_note_ready">%1$s is ready.</string>
+    <string name="settings_phone_models_note_freed">Deleted %1$s. %2$s is free again.</string>
+    <string name="settings_phone_models_note_deleted">Deleted %1$s.</string>
+    <string name="settings_phone_models_on_phone">On %1$s</string>
+    <string name="settings_phone_models_empty">Nothing is on %1$s yet.</string>
+    <string name="settings_phone_models_empty_offered">Nothing is on %1$s yet. The models under Runs well here fit it.</string>
+    <string name="settings_phone_models_space_none">No space used yet.</string>
+    <string name="settings_phone_models_space_used">%1$s used.</string>
+    <string name="settings_phone_models_space">%1$s used, %2$s free.</string>
+    <string name="settings_phone_models_runs_well_here">Runs well here</string>
+    <string name="settings_phone_models_runs_slowly">Runs, but slowly</string>
+    <string name="settings_phone_models_runs_slowly_more">These answer here, but you will wait longer for each one.</string>
+    <string name="settings_phone_models_too_big">Too big for %1$s</string>
+    <string name="settings_phone_models_too_big_more">These need more memory than there is. They are here so you know what is out there.</string>
+    <string name="settings_phone_models_fits">Fits %1$s</string>
+    <string name="settings_phone_models_runs_well">Runs well</string>
+
+    <string name="settings_phone_models_in_use">In Use</string>
+    <string name="settings_phone_models_ready">Ready</string>
+    <string name="settings_phone_models_paused">Paused</string>
+    <string name="settings_phone_models_checking">Checking</string>
+    <string name="settings_phone_models_checking_file">Checking the file</string>
+    <string name="settings_phone_models_waits_for">Waits for %1$s</string>
+    <string name="settings_phone_models_paused_at">Paused at %1$s</string>
+    <string name="settings_phone_models_downloading">Downloading %1$s</string>
+    <string name="settings_phone_models_download">Download</string>
+    <string name="settings_phone_models_pause">Pause</string>
+    <string name="settings_phone_models_resume">Resume</string>
+    <string name="settings_phone_models_use">Use</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s of %2$s</string>
+
+    <string name="settings_phone_models_no_space">This needs %1$s and %3$s has %2$s free. Free some space, then try again.</string>
+    <string name="settings_phone_models_needs_wifi">Downloads wait for Wi-Fi. Turn Wi-Fi on, or say yes to mobile data.</string>
+    <string name="settings_phone_models_offline">There’s no internet right now. Check Wi-Fi or mobile data, then try again.</string>
+    <string name="settings_phone_models_gated">Hugging Face wants an account that accepted the maker’s terms before it hands this file over. Open the model’s page and accept them, then try again.</string>
+    <string name="settings_phone_models_gone">The maker took this file down. Nothing was saved. Remove it from the list.</string>
+    <string name="settings_phone_models_wrong_file">The file didn’t match its fingerprint, so it was thrown away. Nothing was kept. Try again.</string>
+    <string name="settings_phone_models_use_mobile">Use Mobile Data</string>
+    <string name="settings_phone_models_open_page">Open the Page</string>
+    <string name="settings_phone_models_remove">Remove</string>
+
+    <string name="settings_phone_models_mobile_title">Use Mobile Data?</string>
+    <string name="settings_phone_models_mobile_message">%1$s is %2$s. Getting it now uses your mobile data.</string>
+    <string name="settings_phone_models_wait_wifi">Wait for Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Delete This Model?</string>
+    <string name="settings_phone_models_delete_message">%1$s comes back. You can get it again later.</string>
+    <string name="settings_phone_models_delete_message_empty">This model leaves the list. You can get it again later.</string>
+    <string name="settings_phone_models_keep">Keep It</string>
+
+    <string name="settings_phone_models_search">Search Hugging Face</string>
+    <string name="settings_phone_models_search_more">Each file says how it would run here before you get it.</string>
+    <string name="settings_phone_models_search_field">Model name or maker</string>
+    <string name="settings_phone_models_search_hint">Type at least two letters.</string>
+    <string name="settings_phone_models_searching">Searching</string>
+    <string name="settings_phone_models_search_none">No models match “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Try the maker’s name, or fewer words.</string>
+    <string name="settings_phone_models_search_offline">Search needs the internet. Check Wi-Fi or mobile data, then try again.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face didn’t accept the key saved on %1$s. Paste a new one below.</string>
+    <string name="settings_phone_models_search_failed">Couldn’t search Hugging Face. Try again.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face wants an account that accepted the maker’s terms. Open the model’s page.</string>
+    <string name="settings_phone_models_needs_account">Needs an account</string>
+
+    <string name="settings_phone_models_files">Files</string>
+    <string name="settings_phone_models_files_more">Each file says how it would run on %1$s. Download the one you want.</string>
+    <string name="settings_phone_models_files_checking">Checking the files</string>
+    <string name="settings_phone_models_files_none">This model has no file %1$s can read.</string>
+    <string name="settings_phone_models_files_failed">Couldn’t show this model’s files. Try again.</string>
+    <string name="settings_phone_models_add_failed">Couldn’t add this model. Try again.</string>
+    <string name="settings_phone_models_no_check_value">The website gave this file no check value, so it can’t be checked.</string>
+    <string name="settings_phone_models_no_version">The website didn’t name a fixed version. Try again.</string>
+
+    <string name="settings_phone_models_own_key">Use My Own Key</string>
+    <string name="settings_phone_models_key_title">Your Hugging Face Key</string>
+    <string name="settings_phone_models_key_asked">This Model Asks for a Key</string>
+    <string name="settings_phone_models_key_field">Your Hugging Face key</string>
+    <string name="settings_phone_models_key_saved">A key is saved. Paste another to change it.</string>
+    <string name="settings_phone_models_key_more">Kept on %1$s only, and used only for models that ask for one.</string>
+    <string name="settings_phone_models_key_check">Check Key</string>
+    <string name="settings_phone_models_key_gated">Hugging Face wants an account that accepted the maker’s terms before it hands this file over.</string>
+    <string name="settings_phone_models_key_works">Hugging Face accepts this key.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face didn’t accept that key. Check it on the page, then paste it again.</string>
+    <string name="settings_phone_models_key_none">No key is saved yet. Paste your key first.</string>
+    <string name="settings_phone_models_key_offline">There’s no internet, so the key can’t be checked now. Try again when there is.</string>
+    <string name="settings_phone_models_key_failed">Couldn’t check the key. Try again.</string>
+    <string name="settings_phone_models_key_status">Hugging Face answered %1$d. Try again later.</string>
+
+    <string name="settings_phone_models_line_code">Writes and checks code.</string>
+    <string name="settings_phone_models_line_questions_code">Answers questions and helps with code.</string>
+    <string name="settings_phone_models_line_short_writing">Answers short questions and tidies your writing.</string>
+    <string name="settings_phone_models_line_questions_notes">Answers questions and sums up long notes.</string>
+    <string name="settings_phone_models_line_questions_writing">Answers questions and tidies your writing.</string>
+    <string name="settings_phone_models_line_short">Answers short questions.</string>
+    <string name="settings_phone_models_line_quick">Answers short questions, quickly.</string>
+    <string name="settings_phone_models_line_found">Answers questions.</string>
+</resources>

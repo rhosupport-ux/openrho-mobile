@@ -92,7 +92,9 @@ class ModelDownloadsTests {
         ModelDownloads.sessionFactory = { fake }
         ModelDownloads.pieceBytes = 16
         val library = PhoneLibrary(folder, fake, pieceBytes = 16, who = context.packageName)
+        assertEquals(null, ModelDownloads.downloading.value)
         ModelDownloads.start(context, card, library = library)
+        assertEquals(card.sha256, ModelDownloads.downloading.value)
         val service = Robolectric.buildService(ModelDownloadJobService::class.java).create().get()
         val params = ReflectionHelpers.callConstructor(JobParameters::class.java)
         assertTrue(service.onStartJob(params))
@@ -100,6 +102,7 @@ class ModelDownloadsTests {
         waitUntil { runBlocking { library.state(card) } == PhoneModelState.Loading(done = 48, of = 96) }
         assertFalse(service.onStopJob(params))
         waitUntil { runBlocking { library.state(card) } == PhoneModelState.Paused(done = 48, of = 96) }
+        waitUntil { ModelDownloads.downloading.value == null }
         library.close()
     }
 

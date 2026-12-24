@@ -82,6 +82,9 @@ object SharedKeys {
     /** Your own OpenAI project key for voice calls; never sent to the OpenCode server. Empty/null disables Voice. */
     val openAIAPIKey = SharedKey.keychain<String?>("openai-api-key", null)
 
+    /** Your own Hugging Face key, for a model behind the maker's terms. Kept on this phone only; never sent to a computer. */
+    val huggingFaceAPIKey = SharedKey.keychain<String?>("huggingface-api-key", null)
+
     /** Your own xAI key for Grok Voice calls; never sent to the OpenCode server. */
     val xaiAPIKey = SharedKey.keychain<String?>("xai-api-key", null)
 

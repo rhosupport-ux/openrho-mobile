@@ -16,6 +16,7 @@ import ai.opencode.phone.PhoneLibrary
 import ai.opencode.phone.PhoneLibraryFiles
 import ai.opencode.phone.PhoneLibraryLiveSession
 import ai.opencode.phone.PhoneModelCard
+import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
@@ -53,7 +54,7 @@ class ThisPhone(
     constructor(context: Context) : this(
         models = PhoneLibraryFiles.folder(context),
         chats = File(context.filesDir, "this-phone/chats"),
-        library = PhoneLibraryFiles.folder(context).let { PhoneLibrary(it, PhoneLibraryLiveSession(context, it)) },
+        library = PhoneLibraryFiles.folder(context).let { PhoneLibrary(it, PhoneLibraryLiveSession(context, it), who = context.packageName) },
         engine = PhoneEngine(context),
     )
 
@@ -129,6 +130,13 @@ class ThisPhone(
             "Answer in the language they write in, in short plain sentences. If you don’t know something, say so. " +
             "Today is ${LocalDate.now().format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL))}."
 
+    // MARK: Going on at a computer
+
+    /** [opened] gets the chat's identifier there. Goes on when its menu is gone; what went wrong is said in the chat. */
+    fun handOver(id: String, computer: OpenCodeServer, opened: (String) -> Unit) {
+        scope.launch { HandOver.run(id, computer, server, OpenCodeClient.liveValue)?.let(opened) }
+    }
+
     // MARK: The row in the server list
 
     private suspend fun canAnswer(): Boolean = canRun && library.ready().isNotEmpty()
@@ -182,7 +190,7 @@ class ThisPhone(
     companion object : DependencyKey<ThisPhone> {
         const val PROVIDER_ID = "this-phone"
         private const val KEEP_MILLISECONDS = 60_000L
-        private val modelInUse = SharedKey.appStorage<String?>("phone-model-in-use", null)
+        val modelInUse = SharedKey.appStorage<String?>("phone-model-in-use", null)
 
         override val liveValue: ThisPhone by lazy { ThisPhone(dependency(AppContext)) }
         override val testValue: ThisPhone get() = error("ThisPhone has no test value: make one over a temporary folder")

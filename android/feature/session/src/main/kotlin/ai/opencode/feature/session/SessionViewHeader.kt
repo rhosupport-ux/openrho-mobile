@@ -39,6 +39,7 @@ import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionContextGauge
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.server.model.OpenCodeExportFormat
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.GuardMode
 import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.isUntitled
@@ -433,6 +434,8 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
     val guardState by store.observe { state ->
         state.guardState.takeIf { state.guardStateSessionID == state.session?.id }
     }
+    val phoneSessionID by store.observe { state -> state.session?.id?.takeIf { state.server.isThisPhone } }
+    val isRunning by store.observe { it.isRunning }
     val value = model.contextTokens?.let { SessionContextText.accessibilityValue(it, model.contextLimit) } ?: ""
     var anchorBottom by remember { mutableIntStateOf(0) }
     val view = LocalView.current
@@ -485,6 +488,8 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
             renameTitle = model.renameTitle,
             listContext = listContext,
             guardState = guardState,
+            phoneSessionID = phoneSessionID,
+            isRunning = isRunning,
             more = more,
             send = {
                 expanded = false
@@ -509,6 +514,8 @@ private fun SessionMenu(
     renameTitle: String,
     listContext: SessionListContext,
     guardState: GuardState?,
+    phoneSessionID: String?,
+    isRunning: Boolean,
     more: AccessibilityFocusTarget,
     send: (Action) -> Unit,
 ) {
@@ -636,36 +643,39 @@ private fun SessionMenu(
                 }
             }
         }
-        MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
-        MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
-        val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
-        val exportCollapsedState = stringResource(R.string.session_menu_export_collapsed_description)
-        DropdownMenuItem(
-            text = { Text(stringResource(R.string.session_export)) },
-            leadingIcon = { OpenCodeIcon(SFSymbol.SquareAndArrowUp, contentDescription = null, size = OpenCodeIconSize.small) },
-            trailingIcon = {
-                OpenCodeIcon(if (exportOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small)
-            },
-            onClick = { exportOpen = !exportOpen },
-            modifier = Modifier.semantics { stateDescription = if (exportOpen) exportExpandedState else exportCollapsedState },
-        )
-        if (exportOpen) {
+        // The phone's own chats have no folder and no computer to compact or export them.
+        if (phoneSessionID != null) HandOverItems(phoneSessionID, enabled = !isRunning, onDone = onDismiss) else {
+            MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
+            MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
+            val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
+            val exportCollapsedState = stringResource(R.string.session_menu_export_collapsed_description)
             DropdownMenuItem(
-                text = { Text(stringResource(R.string.session_export_markdown)) },
-                onClick = { menu(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Markdown, title)) },
-                contentPadding = PaddingWithIndent,
+                text = { Text(stringResource(R.string.session_export)) },
+                leadingIcon = { OpenCodeIcon(SFSymbol.SquareAndArrowUp, contentDescription = null, size = OpenCodeIconSize.small) },
+                trailingIcon = {
+                    OpenCodeIcon(if (exportOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small)
+                },
+                onClick = { exportOpen = !exportOpen },
+                modifier = Modifier.semantics { stateDescription = if (exportOpen) exportExpandedState else exportCollapsedState },
             )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.session_export_json)) },
-                onClick = { menu(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Json, title)) },
-                contentPadding = PaddingWithIndent,
-            )
-        }
-        MenuItem(stringResource(R.string.session_files_title), SFSymbol.Folder, Modifier.testTag("session-menu-files")) {
-            send(Action.FilesPageTapped)
-        }
-        MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
-            send(Action.SessionMediaTapped)
+            if (exportOpen) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.session_export_markdown)) },
+                    onClick = { menu(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Markdown, title)) },
+                    contentPadding = PaddingWithIndent,
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.session_export_json)) },
+                    onClick = { menu(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Json, title)) },
+                    contentPadding = PaddingWithIndent,
+                )
+            }
+            MenuItem(stringResource(R.string.session_files_title), SFSymbol.Folder, Modifier.testTag("session-menu-files")) {
+                send(Action.FilesPageTapped)
+            }
+            MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
+                send(Action.SessionMediaTapped)
+            }
         }
         MenuItem(stringResource(R.string.session_info), SFSymbol.InfoCircle) { send(Action.SessionInfoTapped) }
         if (developerMode && DeveloperMode.reportsProblems) {
