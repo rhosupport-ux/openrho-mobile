@@ -56,7 +56,8 @@ struct KeyDoorFeatureTests {
     var opening = try #require(KeyDoor.Opening(keys: phone, name: "Phone"))
     let reveal = KeyDoor.Reveal(computerKey: computer, computerNonce: nonce)
     let commitment = try #require(KeyDoor.commit(computer, nonce))
-    let digits = try #require(opening.digits(.init(commitment: commitment), reveal))
+    let six = opening.digits(.init(commitment: commitment), reveal)
+    let digits = try #require(six)
     let answer = try #require(KeyDoor.answer(reveal, opening.hello))
     let wrong = answer == "0000" ? "0001" : "0000"
     return (KeyDoorClient.Meeting(opening: opening, digits: digits), answer, wrong)
