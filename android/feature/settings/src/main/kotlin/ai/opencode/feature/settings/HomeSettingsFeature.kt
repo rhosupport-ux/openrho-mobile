@@ -90,6 +90,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         /** Settings › Language: null follows the system. */
         data class AppLanguageChanged(val locale: Locale?) : Action
         data class ReturnKeySendsChanged(val on: Boolean) : Action
+        data class HidesNotificationWordsChanged(val on: Boolean) : Action
         data class SendVoiceAsAudioChanged(val on: Boolean) : Action
         data class ThinkingViewChanged(val view: ThinkingView) : Action
         /** Brings [SharedKeys.thinkingView] and the signed-in account together. */
@@ -243,6 +244,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
                 return Reduced(state, Effect.run { client.set(action.locale) })
             }
             is Action.ReturnKeySendsChanged -> setShared(SharedKeys.returnKeySends, action.on)
+            is Action.HidesNotificationWordsChanged -> setShared(SharedKeys.hidesNotificationWords, action.on)
             is Action.SendVoiceAsAudioChanged -> setShared(SharedKeys.sendVoiceAsAudio, action.on)
             is Action.ThinkingViewChanged -> {
                 if (!setShared(SharedKeys.thinkingView, action.view)) return Reduced(state)

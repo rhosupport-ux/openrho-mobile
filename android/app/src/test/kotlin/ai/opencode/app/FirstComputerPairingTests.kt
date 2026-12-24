@@ -173,6 +173,7 @@ class FirstComputerPairingTests {
         assertEquals("Downloads is there", true, detail?.draftProject?.isHomeFolder)
         assertEquals(true, detail?.isDraft)
         assertEquals(SessionFeature.State.firstSessionStarters(), detail?.starterPrompts)
+        assertEquals("The start says chat, not session", true, detail?.isFirstChat)
         assertNull(store.state.home?.drawerOpenRequest)
         // The scan answers the finger; the pairing landing is the handshake.
         assertEquals(listOf(Haptic.tap, Haptic.success), haptics.value)

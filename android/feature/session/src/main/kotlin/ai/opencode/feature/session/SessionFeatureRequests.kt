@@ -115,11 +115,12 @@ internal fun SessionFeature.reduceRequests(state: State, action: Action): Reduce
 private fun SessionFeature.pendingRequestsLoaded(fetched: OpenCodePendingRequests, state: State): Reduced<State, Action> {
     var requests = fetched
     var accepting: Effect<Action> = Effect.none()
-    if (fetched.permissions.isNotEmpty() && experimentalFeatures(ExperimentalFeature.autoAcceptPermissions)) {
-        requests = fetched.copy(permissions = emptyList())
+    val (bigThings, ordinary) = fetched.permissions.partition { it.isBigThing }
+    if (ordinary.isNotEmpty() && experimentalFeatures(ExperimentalFeature.autoAcceptPermissions)) {
+        requests = fetched.copy(permissions = bigThings)
         val server = state.server
         accepting = Effect.run {
-            for (permission in fetched.permissions) {
+            for (permission in ordinary) {
                 try {
                     openCodeClient.replyPermission(server, permission.sessionID, permission.id, OpenCodePermissionReply.Once, null)
                 } catch (error: OpenCodeClientError) {

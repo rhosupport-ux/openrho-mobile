@@ -933,7 +933,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val sessionID = when (val destination = action.destination) {
             is SystemAction.Destination.Session -> destination.id
             SystemAction.Destination.LastViewed -> next.lastViewedSessionIDs.value[server.persistenceID]
-            is SystemAction.Destination.Draft -> null
+            is SystemAction.Destination.Draft, is SystemAction.Destination.Words -> null
         }
         if (sessionID != null && home.sessions.none { it.id == sessionID }) {
             val client = dependency(OpenCodeClient)
