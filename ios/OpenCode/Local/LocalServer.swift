@@ -124,6 +124,18 @@ actor LocalServer {
     tell(.sessionDeleted(sessionID: id))
   }
 
+  /// Everything of one chat, for another computer.
+  func whole(_ id: String) throws(OpenCodeClientError) -> Chat { try chat(id) }
+
+  /// The app tells the person something in the chat. The model never reads it.
+  func note(_ id: String, _ text: String) throws(OpenCodeClientError) {
+    var chat = try chat(id)
+    chat.messages.append(Message(id: "msg_" + UUID().uuidString.lowercased(), body: .answer([]), failure: text))
+    chats[id] = chat
+    try save(id)
+    tell(.messageInvalidated(sessionID: id))
+  }
+
   func transcript(_ id: String, limit: Int) throws(OpenCodeClientError) -> [OpenCodeTranscriptItem] {
     try chat(id).messages.suffix(limit).flatMap(\.items)
   }
