@@ -142,6 +142,8 @@ struct DrawerListShortcuts: Equatable {
   /// The finish's identity (`CatchUpFeature.State.finishes`), played once.
   var catchUpFinish: Int?
   var canMarkAllRead = false
+  /// The row is For You, not Catch Up.
+  var isForYou = false
   var showsWhatsNew = false
   var catchUpMounted = false
   var whatsNewMounted = false
@@ -286,7 +288,10 @@ extension DrawerListModel {
     if state.catchUpState.justFinished, catchUpCount == 0 {
       shortcuts.catchUpFinish = state.catchUpState.finishes
     }
-    shortcuts.canMarkAllRead = catchUpSessions.contains { status.indicator(for: $0) == .unread }
+    // For You leaves unread sessions out; its menu still reads them all.
+    shortcuts.canMarkAllRead = (state.offersForYou ? state.sessions : catchUpSessions)
+      .contains { status.indicator(for: $0) == .unread }
+    shortcuts.isForYou = state.offersForYou
     shortcuts.showsWhatsNew = showsWhatsNew
     if state.search.isEmpty {
       shortcuts.catchUpMounted = catchUpMounted

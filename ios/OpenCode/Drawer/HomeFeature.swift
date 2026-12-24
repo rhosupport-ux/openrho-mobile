@@ -40,6 +40,8 @@ struct HomeFeature {
     var sessions: [OpenCodeSession] {
       didSet { syncObservedBusyTopIDs() }
     }
+    /// The server's agents put up For You cards, so Catch Up is the For You feed.
+    var offersForYou = false
     @ObservationStateIgnored var activeSessionIDs: Set<String> {
       didSet {
         syncObservedBusyTopIDs()
@@ -892,6 +894,7 @@ struct HomeFeature {
     case deleteSession(String)
     case bulkDelete
     case viewReceipt(String)
+    case forYou(String)
     case sessionSearch, olderSessions
   }
 

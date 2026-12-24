@@ -135,7 +135,8 @@ struct DrawerListShortcutRow: View {
             start: motion.finishStart,
             fromCount: count,
             reducedMotion: reducedMotion,
-            cornerRadius: style.cornerRadius
+            cornerRadius: style.cornerRadius,
+            isForYou: shortcuts.isForYou
           )
         } else {
           catchUpButton(count: count, canMarkAllRead: canMarkAllRead)
@@ -155,7 +156,7 @@ struct DrawerListShortcutRow: View {
 
   private func catchUpButton(count: Int, canMarkAllRead: Bool) -> some View {
     Button(action: openCatchUp) {
-      DrawerShortcutLabel(title: "Catch Up", systemImage: "rectangle.stack") {
+      DrawerShortcutLabel(title: shortcuts.isForYou ? "For You" : "Catch Up", systemImage: "rectangle.stack") {
         RollingNumber(
           count,
           font: .textStyle(DrawerTunables.countFont.value.uiTextStyle, monospacedDigits: true),
@@ -170,12 +171,12 @@ struct DrawerListShortcutRow: View {
     .modifier(RecentRowMenu(enabled: canMarkAllRead) {
       Button("Mark All as Read", systemImage: "envelope.open", action: markAllRead)
     })
-    .accessibilityLabel("Catch Up")
+    .accessibilityLabel(shortcuts.isForYou ? "For You" : "Catch Up")
     .accessibilityActions {
       if canMarkAllRead { Button("Mark All as Read", action: markAllRead) }
     }
     .accessibilityValue(count == 1 ? "1 session" : "\(count) sessions")
-    .accessibilityHint("Swipe through unread and waiting sessions")
+    .accessibilityHint(shortcuts.isForYou ? "See what your agents show you and ask you" : "Swipe through unread and waiting sessions")
     .accessibilityIdentifier("drawer-catch-up")
   }
 

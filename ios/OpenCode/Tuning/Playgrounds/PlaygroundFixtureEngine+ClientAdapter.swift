@@ -275,6 +275,7 @@ extension PlaygroundFixtureEngine {
       },
       moveSession: { _, _, _ in },
       setAlwaysNotify: { _, _, _ in },
+      updateForYou: { _, _, _, _ in },
       compactSession: { [weak self] _, sessionID in
         await MainActor.run {
           self?.itemsBySession[sessionID, default: []].append(

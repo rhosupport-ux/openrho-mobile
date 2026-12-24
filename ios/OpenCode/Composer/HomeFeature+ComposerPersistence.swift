@@ -152,6 +152,8 @@ extension HomeFeature.State {
     guard var detail = sessionDetail else { return }
     let wasCatchUpCard = !detail.readsOnView
     detail.readsOnView = true
+    detail.forYou = nil
+    detail.answeredForYouID = nil
     guard wasCatchUpCard else {
       sessionDetail = detail
       return

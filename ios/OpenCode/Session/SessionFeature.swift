@@ -62,6 +62,11 @@ struct SessionFeature {
     @ObservationStateIgnored var newMessagesFolded: NewMessagesFold?
     /// False for a catch-up card: the reader's swipe decides whether it was read.
     var readsOnView = true
+    /// What the agent chose to show, drawn in place of the transcript while
+    /// the session is a For You card.
+    var forYou: ForYouCard?
+    /// The card a message was just sent for: Home flies it away.
+    var answeredForYouID: String?
     /// Whether a pending-request snapshot has arrived for this screen yet.
     var hasLoadedPendingRequests = false
     var viewedIdle: [String: Int64] = [:]
@@ -800,6 +805,9 @@ struct SessionFeature {
     case composerSwipedUp
     /// Send a failed message again, with its ID and delivery.
     case failedSendRetryTapped(String)
+    /// One of the For You card's own answers: sent to its session as the
+    /// person's message.
+    case forYouChoiceTapped(ForYouCard.Choice)
     /// Put a failed message's text and attachments back in the composer.
     case failedSendEditTapped(String)
     case failedSendDeleteTapped(String)

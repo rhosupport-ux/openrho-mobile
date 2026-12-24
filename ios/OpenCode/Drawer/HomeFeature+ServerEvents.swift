@@ -246,6 +246,11 @@ extension HomeFeature {
     case let .sessionRenamed(sessionID, title):
       return applySessionRenamed(into: &state, sessionID: sessionID, title: title)
 
+    case let .forYouChanged(sessionID, card):
+      state.setForYou(card, for: sessionID)
+      state.reconcileCatchUp()
+      return .none
+
     case let .sessionDeleted(sessionID):
       // A pushed subagent that went away goes back to its parent, before the
       // purge, so popping can't save it again.
