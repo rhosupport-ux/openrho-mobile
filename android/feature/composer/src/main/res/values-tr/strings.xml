@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Komutun tamamını göster</string>
     <string name="composer_request_summary_show_details_action">Tüm ayrıntıları göster</string>
     <string name="composer_request_show_scope_action">Tekrar sorulmayacakları göster</string>
-    <string name="composer_request_allow_once">Bir kez izin ver</string>
     <string name="composer_request_sending_description">Gönderiliyor</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">İstek kapatılamadı</string>
     <string name="composer_request_answer_failed">Yanıt gönderilemedi</string>
     <string name="composer_request_reply_failed">Yanıt gönderilemedi</string>
-    <string name="composer_request_deny">Reddet</string>
     <string name="composer_request_decline_placeholder">Bunun yerine ne yapacağını söyleyin</string>
     <string name="composer_request_reason_description">Neden</string>
     <string name="composer_request_failed">İstek başarısız</string>

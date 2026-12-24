@@ -3,6 +3,7 @@ package ai.opencode.feature.settings.start
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.settings.AppearanceModeMenu
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.start.StartFeature.Action
 import ai.opencode.feature.settings.start.StartFeature.Request
@@ -33,9 +34,23 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import java.math.BigDecimal
+import java.math.RoundingMode
+import java.text.NumberFormat
+import java.util.Currency
+import java.util.Locale
 
-/** Who is signed in, as You shows it. */
-data class StartPerson(val name: String, val signedInWith: String?, val isLeaving: Boolean = false)
+/** Who is signed in, as You shows it. [credit] is null until the cloud has said, a failure when it couldn't be read. */
+data class StartPerson(val name: String, val signedInWith: String?, val isLeaving: Boolean = false, val credit: Result<Double>? = null)
+
+/** US dollars, rounded down: never more than there is. */
+internal fun creditText(dollars: Double, locale: Locale = Locale.getDefault()): String =
+    NumberFormat.getCurrencyInstance(locale).apply {
+        currency = Currency.getInstance("USD")
+        roundingMode = RoundingMode.DOWN
+        minimumFractionDigits = 2
+        maximumFractionDigits = 2
+    }.format(BigDecimal.valueOf(dollars))
 
 /** You: the account, what the AI knows about the person, and their computers. */
 @Composable
@@ -52,7 +67,10 @@ fun YouView(state: StartFeature.State, catalog: StartCatalog?, person: StartPers
                 if (catalog != null) About(state, catalog, send)
                 return@Column
             }
-            Text(stringResource(R.string.settings_start_tab_you), style = OpenCodeTextStyles.title1, color = colors.strongText, modifier = Modifier.semantics { heading() })
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.settings_start_tab_you), style = OpenCodeTextStyles.title1, color = colors.strongText, modifier = Modifier.weight(1f).semantics { heading() })
+                AppearanceModeMenu { send(Action.ModePicked(it)) }
+            }
             Row(
                 Modifier.fillMaxWidth().clip(CARD).background(startFill).padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -62,6 +80,10 @@ fun YouView(state: StartFeature.State, catalog: StartCatalog?, person: StartPers
                     Text(person?.name ?: stringResource(R.string.settings_start_you_signed_out), style = OpenCodeTextStyles.headline, color = colors.text)
                     val note = if (person == null) stringResource(R.string.settings_start_you_signed_out_note) else person.signedInWith?.let { stringResource(R.string.settings_start_you_signed_in, it) }
                     note?.let { Text(it, style = OpenCodeTextStyles.footnote, color = colors.secondaryText) }
+                    person?.credit?.let { credit ->
+                        val text = credit.fold({ stringResource(R.string.settings_start_you_credit, creditText(it)) }, { stringResource(R.string.settings_start_you_credit_unread) })
+                        Text(text, style = OpenCodeTextStyles.footnote, color = colors.secondaryText)
+                    }
                 }
                 Pill(
                     stringResource(if (person == null) R.string.settings_start_you_sign_in else R.string.settings_start_you_sign_out),

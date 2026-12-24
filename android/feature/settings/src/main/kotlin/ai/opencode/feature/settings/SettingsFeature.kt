@@ -48,6 +48,8 @@ sealed interface SettingsPage {
     data object Models : SettingsPage
     /** Settings › Models › one provider (`ModelVisibilityProviderView`). */
     data class ModelProvider(val providerID: String) : SettingsPage
+    /** Settings › What may it do ([WhatMayItDoFeature]). */
+    data object WhatMayItDo : SettingsPage
     data object Voice : SettingsPage
     /** Settings › Voice › Voice Provider; [opensAccount] pushes Your Account over it. */
     data class VoiceProvider(val opensAccount: Boolean = false) : SettingsPage
@@ -59,6 +61,10 @@ sealed interface SettingsPage {
     data object CallVoicePicker : SettingsPage
     /** Settings › Voice › Read Aloud: the voice Listen reads with. */
     data object ListenVoicePicker : SettingsPage
+    /** Settings › Voice › a maker: what it offers, live from its own list. */
+    data class VoiceMakerModels(val part: ai.opencode.feature.voice.VoiceMakerPart, val makerID: String) : SettingsPage
+    /** Settings › Voice › a maker's model: its voices. */
+    data class VoiceMakerVoices(val makerID: String, val modelID: String) : SettingsPage
     /** Settings › Voice › Call History (`VoiceCallLogList`, `:feature:voice`). */
     data object CallHistory : SettingsPage
     /** Settings › Voice › Call History › one call (`VoiceCallReplayView`, `:feature:voice`). */
@@ -108,6 +114,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val serverDetails: ServerDetailsFeature.State? = null,
         val connections: ConnectionsFeature.State? = null,
         val modelVisibility: ModelVisibilityFeature.State? = null,
+        val whatMayItDo: WhatMayItDoFeature.State? = null,
         /** Let This Phone Add Keys, over the page that needed it. */
         val keyDoor: KeyDoorFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
@@ -164,6 +171,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ServerDetails(val action: ServerDetailsFeature.Action) : Action
         data class Connections(val action: ConnectionsFeature.Action) : Action
         data class ModelVisibility(val action: ModelVisibilityFeature.Action) : Action
+        data class WhatMayItDo(val action: WhatMayItDoFeature.Action) : Action
         data class KeyDoor(val action: KeyDoorFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
 
@@ -222,7 +230,15 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             parent = ifLet(
                 parent = ifLet(
                     parent = ifLet(
-                        parent = core,
+                        parent = ifLet(
+                            parent = core,
+                            state = { it.whatMayItDo },
+                            setState = { s, c -> s.copy(whatMayItDo = c) },
+                            action = { (it as? Action.WhatMayItDo)?.action },
+                            embed = { Action.WhatMayItDo(it) },
+                            child = WhatMayItDoFeature(),
+                            childID = { it.server.persistenceID },
+                        ),
                         state = { it.keyDoor },
                         setState = { s, c -> s.copy(keyDoor = c) },
                         action = { (it as? Action.KeyDoor)?.action },
@@ -281,6 +297,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             if (serverChanged && next.modelVisibility != null) {
                 next = next.copy(modelVisibility = action.server?.let { ModelVisibilityFeature.State(it) })
             }
+            if (serverChanged && next.whatMayItDo != null) {
+                next = next.copy(whatMayItDo = action.server?.let { WhatMayItDoFeature.State(it) })
+            }
             if (serverChanged && next.connections != null) {
                 next = next.copy(connections = action.server?.let { ConnectionsFeature.State(it) })
             }
@@ -290,6 +309,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                     Effect.merge(
                         leaveServerDetails(state.serverDetails),
                         if (next.modelVisibility != null) Effect.send(Action.ModelVisibility(ModelVisibilityFeature.Action.Task)) else Effect.none(),
+                        if (next.whatMayItDo != null) Effect.send(Action.WhatMayItDo(WhatMayItDoFeature.Action.Task)) else Effect.none(),
                         if (next.connections != null) Effect.send(Action.Connections(ConnectionsFeature.Action.Task)) else Effect.none(),
                     )
                 } else {
@@ -307,7 +327,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
         is Action.ServerDetails -> if (action.action == ServerDetailsFeature.Action.DoorTapped) openDoor(state) else Reduced(state)
-        is Action.ModelVisibility, is Action.Voice -> Reduced(state)
+        is Action.ModelVisibility, is Action.WhatMayItDo, is Action.Voice -> Reduced(state)
         is Action.KeyDoor -> keyDoor(state, action.action)
         is Action.Connections -> {
             val child = action.action
@@ -372,6 +392,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 if (server != null && next.modelVisibility?.server?.persistenceID != server.persistenceID) {
                     next = next.copy(modelVisibility = ModelVisibilityFeature.State(server))
                 }
+            SettingsPage.WhatMayItDo ->
+                if (server != null && next.whatMayItDo?.server?.persistenceID != server.persistenceID) {
+                    next = next.copy(whatMayItDo = WhatMayItDoFeature.State(server))
+                }
             else -> Unit
         }
         return Reduced(next)
@@ -383,6 +407,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
         if (SettingsPage.Connections !in path) next = next.copy(connections = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
+        if (SettingsPage.WhatMayItDo !in path) next = next.copy(whatMayItDo = null)
         var effect: Effect<Action> = Effect.none()
         if (SettingsPage.ListenVoicePicker in state.path && SettingsPage.ListenVoicePicker !in path) {
             effect = Effect.merge(effect, Effect.send(Action.Voice(VoiceSettingsFeature.Action.ListenPickerDisappeared)))

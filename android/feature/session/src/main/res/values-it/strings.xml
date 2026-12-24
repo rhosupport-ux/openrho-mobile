@@ -141,7 +141,6 @@
     <string name="session_back_to_main_description">Torna alla sessione principale</string>
     <string name="session_header_open_from_catch_up_label">Apri la sessione ed esci da Mettiti in pari</string>
     <string name="session_header_show_details_label">Mostra dettagli della sessione</string>
-    <string name="session_header_idle_description">In attesa</string>
     <string name="session_header_syncing_description">Sincronizzazione</string>
     <string name="session_header_last_known_description">Ultimo stato noto</string>
     <string name="session_menu_more_description">Altro</string>
@@ -193,7 +192,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">In attesa</string>
     <string name="session_activity_starting_up">Avvio in corso</string>
     <string name="session_activity_thinking">Ragionamento</string>
     <string name="session_activity_long_work">Elaborazione prolungata</string>

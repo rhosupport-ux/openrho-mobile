@@ -85,8 +85,6 @@
     <string name="drawer_delete_sessions_message">Acestea vor fi șterse de pe server pentru toți clienții.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">E nevoie de tine</string>
-    <string name="drawer_inbox_working">De lucru</string>
     <string name="drawer_inbox_unread">Necitite</string>
 
     <!-- Drawer button -->
@@ -134,8 +132,6 @@
     <string name="drawer_row_pinned_state">Fixată</string>
     <string name="drawer_row_muted_state">Cu notificările oprite</string>
     <string name="drawer_row_hidden_state">Ascunsă</string>
-    <string name="drawer_row_needs_input_state">E nevoie de tine</string>
-    <string name="drawer_row_working_state">De lucru</string>
     <string name="drawer_row_unread_state">Necitită</string>
     <string name="drawer_row_unsent_failed_state">Trimiterea nu a reușit</string>
     <string name="drawer_row_unsent_sending_state">Se trimite</string>

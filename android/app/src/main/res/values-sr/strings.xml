@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">Ваша пријава на RHOBEAR је завршена. Поново се пријавите да видите своје сервере.</string>
     <string name="app_account_expired">Пријава је трајала предуго и истекла је. Покушајте поново.</string>
     <string name="app_account_failed">Пријава није завршена (%1$s). Покушајте поново.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">План</string>
+    <string name="app_plans_per_month">%1$s месечно</string>
+    <string name="app_plans_get">Узми %1$s</string>
+    <string name="app_plans_terms">Обнавља се сваког месеца по овој цени док не откажете у Google Play-у.</string>
+    <string name="app_plans_credits_left">Преостало %1$s од %2$s кредита</string>
+    <string name="app_plans_renews">Обнавља се %1$s</string>
+    <string name="app_plans_ends">Завршава се %1$s</string>
+    <string name="app_plans_manage">Управљај у Google Play-у</string>
+    <string name="app_plans_pending">Google Play још чека вашу уплату. План ће се отворити када стигне.</string>
+    <string name="app_plans_has_one">Овај налог већ има план.</string>
+    <string name="app_plans_other_account">План на овом Google налогу припада другом RHOBEAR налогу. Пријавите се њиме да бисте га користили.</string>
+    <string name="app_plans_paid_not_open">Платили сте, али још нисмо успели да отворимо ваш план. Нећете платити двапут.</string>
+    <string name="app_plans_failed">План није могуће преузети. Покушајте поново.</string>
+    <string name="app_plans_delete_first">Google Play још обнавља ваш план. Прво га откажите тамо, а затим избришите налог.</string>
     <string name="app_pairing_invalid_code">То није OpenRho код за упаривање. У OpenRho десктопу на вашем серверу отворите Подешавања → Упаривање, па скенирајте његов QR код или копирајте његову везу.</string>
     <string name="app_pairing_unusable_address">Није могуће користити „%1$s“ из овог кода за упаривање јер %2$s.</string>
     <string name="app_pairing_loopback">Тај сервер слуша само на localhost-у, тако да му овај %1$s не може да приступи. Упарите уместо тога из Подешавања → Упаривање у OpenRho десктопу — то ради са било које мреже.</string>

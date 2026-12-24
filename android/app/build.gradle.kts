@@ -50,7 +50,7 @@ android {
     buildFeatures {
         buildConfig = true
     }
-    // The first Google Play version has no voice calls (LaunchFeatures), so their system entries go too.
+    // Without voice calls (LaunchFeatures) their system entries go too.
     if (providers.environmentVariable("OC_FIRST_PLAY_RELEASE").orNull == "true") {
         sourceSets.getByName("release").manifest.srcFile("src/firstPlay/AndroidManifest.xml")
     }
@@ -84,6 +84,7 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
     implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.work.runtime)
+    implementation(libs.play.billing)
     debugImplementation(libs.compose.ui.tooling)
     // TestIsolationGuard, WireFixture and the network block (see AGENTS.md "Tests").
     testImplementation(testFixtures(project(":server")))

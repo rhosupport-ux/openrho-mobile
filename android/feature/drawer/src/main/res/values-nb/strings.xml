@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Dette fjerner dem fra serveren for alle klienter.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Trenger svar fra deg</string>
-    <string name="drawer_inbox_working">Arbeider</string>
     <string name="drawer_inbox_unread">Ulest</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Festet</string>
     <string name="drawer_row_muted_state">Dempet</string>
     <string name="drawer_row_hidden_state">Skjult</string>
-    <string name="drawer_row_needs_input_state">Trenger svar fra deg</string>
-    <string name="drawer_row_working_state">Arbeider</string>
     <string name="drawer_row_unread_state">Ulest</string>
     <string name="drawer_row_unsent_failed_state">Kunne ikke sende</string>
     <string name="drawer_row_unsent_sending_state">Sender</string>

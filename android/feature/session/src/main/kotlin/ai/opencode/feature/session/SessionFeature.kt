@@ -37,6 +37,7 @@ import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.media.LinkProbe
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.ModelVisibility
 import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.feature.media.OpenURLClient
@@ -84,6 +85,10 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
+import ai.opencode.server.model.GuardMode
+import ai.opencode.server.model.GuardState
+import ai.opencode.server.model.PushedBranch
+import ai.opencode.server.model.PushedWork
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeToolCall
@@ -144,6 +149,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val newMessagesWatched: Set<String> = emptySet(),
         /** What a Catch Up card's reader had seen as it opened: kept unread, it's what they've seen next time too. */
         val catchUpOpeningSeen: Set<String>? = null,
+        /** What the agent chose to show, drawn in place of the transcript while the session is a For You card. */
+        val forYou: ForYouCard? = null,
+        /** The card a message was just sent for: Home flies it away. */
+        val answeredForYouID: String? = null,
         /** The New divider: above the first row that arrived while they were away. */
         val newMessages: NewMessagesMark? = null,
         val newMessagesGeneration: Int = 0,
@@ -162,6 +171,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val projects: List<OpenCodeProject> = emptyList(),
         /** A new computer's first session offers these until composing retires them. */
         val starterPrompts: List<String> = emptyList(),
+        /** The first computer's own first session: until it has a title it reads New Chat, the start's word. */
+        val isFirstChat: Boolean = false,
         /** The first session's computer has nothing to think with yet: OpenRho there still asks. */
         val lacksModels: Boolean = false,
         val items: List<OpenCodeTranscriptItem> = emptyList(),
@@ -284,6 +295,12 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sharedMessageID: String? = null,
         val sharedSessionID: String? = null,
         val requestDock: RequestDockFeature.State<DraftState> = RequestDockFeature.State(),
+        val guardState: GuardState? = null,
+        val guardStateSessionID: String? = null,
+        /** What this chat's agent pushed, as the computer last said. */
+        val pushedWork: PushedWork? = null,
+        /** The newest item when the person closed the card. */
+        val closedPushed: PushedBranch? = null,
         val familySessions: List<OpenCodeSession> = emptyList(),
         val familyReadAt: Instant? = null,
         /** The family read in flight, and whether another waits behind it. */
@@ -352,6 +369,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionMediaNothingNew: Boolean = false,
         /** The server's folders, browsed from the Project sheet (`@Presents`). */
         val folderBrowser: FolderBrowserFeature.State? = null,
+        /** The session's own folder, read from the `…` menu's Files (`@Presents`). */
+        val filesPage: FilesPageFeature.State? = null,
         /** What the latest reply filled; null when unknown or nothing fills it. */
         val contextUsage: OpenCodeContextUsage? = null,
         /** A step ended since the last context read, so the next refresh reads it. */
@@ -721,6 +740,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class DraftProjectTapped(val project: OpenCodeProject) : Action
         /** A starter prompt was tapped: it's typed into the composer, not sent. */
         data class StarterPromptTapped(val text: String) : Action
+        /** One of the For You card's own answers: sent to its session as the person's message. */
+        data class ForYouChoiceTapped(val choice: ForYouCard.Choice) : Action
         /** Swaps the family member on screen in place. */
         data class FamilyPicked(val sessionID: String) : Action
         /** A subagent's card or row was tapped: Home pushes it over this screen. */
@@ -817,6 +838,14 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** The server staged an undo, redid it, or made it final (any client's). */
         data class RevertChanged(val sessionID: String, val messageID: String?, val committed: Boolean) : Action
         data class PendingRequestsResponse(val sessionID: String, val result: Result<OpenCodePendingRequests>) : Action
+        /** The chat opened, or its agent stopped. */
+        data object PushedWorkRequested : Action
+        data class PushedWorkLoaded(val sessionID: String, val work: PushedWork?) : Action
+        data class PushedLinkTapped(val url: String) : Action
+        data object PushedCardClosed : Action
+        data object GuardStateRequested : Action
+        data class GuardStateLoaded(val sessionID: String, val result: Result<GuardState?>) : Action
+        data class GuardModeTapped(val mode: GuardMode) : Action
         data class RequestsConnectionChanged(val isAvailable: Boolean) : Action
         data class PendingInputsResponse(val sessionID: String, val inputs: List<OpenCodePendingInput>) : Action
         data class PendingInputsRequested(val sessionID: String) : Action
@@ -853,6 +882,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class SessionMenu(val action: SessionSheetFeature.Action) : Action
         data class SessionSheet(val action: SessionSheetFeature.Action) : Action
         data class FolderBrowser(val action: PresentationAction<FolderBrowserFeature.Action>) : Action
+        data class FilesPage(val action: PresentationAction<FilesPageFeature.Action>) : Action
+        /** Files in the `…` menu: the session's own folder. */
+        data object FilesPageTapped : Action
         data class Autocomplete(val action: ComposerAutocompleteAction) : Action
         data class Delegate(val delegate: SessionFeature.Delegate) : Action
 
@@ -1017,6 +1049,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
 
     sealed interface CancelID {
         data object UniversalLink : CancelID
+        data object Pushed : CancelID
         data object Models : CancelID
         data object Requests : CancelID
         data object Inbox : CancelID
@@ -1088,9 +1121,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,
             SessionFeature::reduceGoal,
+            SessionFeature::reducePushed,
             SessionFeature::reduceSideQuestions,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
+            SessionFeature::reduceFilesPage,
             SessionFeature::reduceHistory,
         )
     }

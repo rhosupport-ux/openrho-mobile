@@ -146,7 +146,7 @@
     <string name="system_share_continue_notification_body">Tap to continue in OpenRho</string>
 
     <!-- Share sheet -->
-    <string name="system_share_your_server">your server</string>
+    <string name="system_share_your_server">your computer</string>
     <string name="system_share_new_session_in_project">New Session · %1$s</string>
     <string name="system_share_save_failed_message">Try again. If it keeps happening, free up some storage on this device.</string>
     <!-- The session's title, then its project. -->
@@ -176,7 +176,7 @@
     <string name="system_share_save_failed_title">Couldn’t Save for OpenRho</string>
     <string name="system_share_continue_description">Continue in OpenRho</string>
     <string name="system_share_no_server_title">Connect to a Server First</string>
-    <string name="system_share_no_server_message">Open OpenRho and connect to your server, then share again.</string>
+    <string name="system_share_no_server_message">Open OpenRho and connect to your computer, then share again.</string>
     <string name="system_share_send_later">Send Later</string>
     <string name="system_share_saved_continue">Saved. Open OpenRho to continue</string>
     <string name="system_share_loading_description">Loading shared items</string>

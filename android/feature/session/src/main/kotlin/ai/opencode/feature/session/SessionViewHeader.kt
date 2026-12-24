@@ -1,6 +1,10 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 package ai.opencode.feature.session
 
+import ai.opencode.core.ui.OpenCodeTextStyles
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.semantics.selected
 import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.strings.localized
@@ -35,6 +39,8 @@ import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionContextGauge
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.server.model.OpenCodeExportFormat
+import ai.opencode.server.model.GuardMode
+import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.isUntitled
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -91,6 +97,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -170,8 +177,9 @@ internal data class SessionHeaderModel(
          * first send changes nothing here; a real title replaces it in the same capsule.
          */
         fun headerTitleText(state: State): String? {
-            val session = state.session ?: return if (state.isDraft) localized(R.string.session_new_session_title) else null
-            if (readsNewSession(state)) return localized(R.string.session_new_session_title)
+            val untitled = if (state.isFirstChat) R.string.session_new_chat_title else R.string.session_new_session_title
+            val session = state.session ?: return if (state.isDraft) localized(untitled) else null
+            if (readsNewSession(state)) return localized(untitled)
             return session.title
         }
 
@@ -236,6 +244,7 @@ internal fun SessionHeaderControls(
             model.backToRootID?.let { rootID ->
                 FloatingControl(SFSymbol.ArrowUturnBackward, stringResource(R.string.session_back_to_main_description)) { store.send(Action.FamilyPicked(rootID)) }
             }
+            if (showsSessionMenu) JustGoSign(store)
             when {
                 // It fades into the slot a draft kept for it.
                 showsSessionMenu -> AnimatedVisibility(
@@ -324,9 +333,9 @@ private fun HeaderTitle(
         val value = if (model.isDraft) {
             ""
         } else {
-            val activity = if (model.isBusy) stringResource(R.string.session_activity_running_description) else stringResource(R.string.session_header_idle_description)
+            val activity = if (model.isBusy) stringResource(R.string.session_activity_running_description) else null
             val freshness = if (model.isResyncing) stringResource(R.string.session_header_syncing_description) else if (model.refreshFailed) stringResource(R.string.session_header_last_known_description) else null
-            if (freshness == null) activity else stringResource(R.string.session_list_two, activity, freshness)
+            if (activity != null && freshness != null) stringResource(R.string.session_list_two, activity, freshness) else activity ?: freshness.orEmpty()
         }
         // The title sits on the bar itself (no capsule); a press shows the ripple in a rounded
         // rectangle around it.
@@ -399,10 +408,31 @@ private fun HeaderTitle(
     }
 }
 
+/** Stands in the chat's header for as long as nothing is asked; a tap ends it (iOS `JustGoSign`). */
+@Composable
+private fun JustGoSign(store: StoreOf<State, Action>) {
+    val shown by store.observe { it.guardState?.now?.mode == GuardMode.Go && it.guardStateSessionID == it.session?.id }
+    if (!shown) return
+    val description = stringResource(R.string.session_guard_go_sign_description)
+    TextButton(
+        onClick = { store.send(Action.GuardModeTapped(GuardMode.Big)) },
+        contentPadding = PaddingValues(horizontal = 8.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = OpenCodeTheme.colors.warning),
+        modifier = Modifier.testTag("session-just-go").semantics { contentDescription = description },
+    ) {
+        Text(stringResource(R.string.session_guard_mode_go), style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
+        Spacer(Modifier.width(4.dp))
+        OpenCodeIcon(SFSymbol.Xmark, contentDescription = null, size = 12.dp, tint = OpenCodeTheme.colors.warning)
+    }
+}
+
 /** Session actions; the rim doubles as the context gauge. */
 @Composable
 private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeaderModel, listContext: SessionListContext) {
     var expanded by remember { mutableStateOf(false) }
+    val guardState by store.observe { state ->
+        state.guardState.takeIf { state.guardStateSessionID == state.session?.id }
+    }
     val value = model.contextTokens?.let { SessionContextText.accessibilityValue(it, model.contextLimit) } ?: ""
     var anchorBottom by remember { mutableIntStateOf(0) }
     val view = LocalView.current
@@ -424,6 +454,9 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
         if (showsInfo || !returnsFocusAfterInfo) return@LaunchedEffect
         returnsFocusAfterInfo = false
         view.focusMenuButtonForAccessibility(more)
+    }
+    LaunchedEffect(expanded) {
+        if (expanded) store.send(Action.GuardStateRequested)
     }
     Box(Modifier.onGloballyPositioned { anchorBottom = it.boundsInWindow().bottom.toInt() }) {
         OpenCodeIconButton(
@@ -451,6 +484,7 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
             title = model.sessionTitle ?: stringResource(R.string.session_untitled_title),
             renameTitle = model.renameTitle,
             listContext = listContext,
+            guardState = guardState,
             more = more,
             send = {
                 expanded = false
@@ -474,6 +508,7 @@ private fun SessionMenu(
     title: String,
     renameTitle: String,
     listContext: SessionListContext,
+    guardState: GuardState?,
     more: AccessibilityFocusTarget,
     send: (Action) -> Unit,
 ) {
@@ -568,6 +603,39 @@ private fun SessionMenu(
                 )
             }
         }
+        if (guardState != null) {
+            var guardOpen by remember(expanded) { mutableStateOf(false) }
+            val mode = guardState.now.mode
+            val modeLabel = stringResource(mode.titleRes)
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.session_guard_menu_title)) },
+                leadingIcon = { OpenCodeIcon(SFSymbol.LockFill, contentDescription = null, size = OpenCodeIconSize.small) },
+                trailingIcon = { OpenCodeIcon(if (guardOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small) },
+                onClick = { guardOpen = !guardOpen },
+                modifier = Modifier.testTag("session-menu-guard").semantics { stateDescription = modeLabel },
+            )
+            if (guardOpen) {
+                GuardMode.entries.forEach { choice ->
+                    DropdownMenuItem(
+                        text = {
+                            Column {
+                                Text(stringResource(choice.titleRes))
+                                if (choice == GuardMode.Go) {
+                                    Text(stringResource(R.string.session_guard_switch_on_computer), style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                        },
+                        trailingIcon = if (choice == mode) {
+                            { OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = OpenCodeIconSize.small) }
+                        } else null,
+                        enabled = choice != GuardMode.Go,
+                        onClick = { send(Action.GuardModeTapped(choice)) },
+                        contentPadding = PaddingWithIndent,
+                        modifier = Modifier.testTag("session-menu-guard-${choice.name.lowercase()}").semantics { selected = choice == mode },
+                    )
+                }
+            }
+        }
         MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
         MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
         val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
@@ -593,6 +661,9 @@ private fun SessionMenu(
                 contentPadding = PaddingWithIndent,
             )
         }
+        MenuItem(stringResource(R.string.session_files_title), SFSymbol.Folder, Modifier.testTag("session-menu-files")) {
+            send(Action.FilesPageTapped)
+        }
         MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
             send(Action.SessionMediaTapped)
         }
@@ -615,6 +686,13 @@ private fun SessionMenu(
 }
 
 private val PaddingWithIndent = PaddingValues(start = 48.dp, end = 12.dp)
+
+private val GuardMode.titleRes: Int
+    get() = when (this) {
+        GuardMode.Ask -> R.string.session_guard_mode_ask
+        GuardMode.Big -> R.string.session_guard_mode_big
+        GuardMode.Go -> R.string.session_guard_mode_go
+    }
 
 private val ThinkingView.titleRes: Int
     get() = when (this) {

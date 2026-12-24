@@ -79,7 +79,6 @@
     <string name="composer_request_summary_show_command_action">បង្ហាញពាក្យបញ្ជាពេញលេញ</string>
     <string name="composer_request_summary_show_details_action">បង្ហាញព័ត៌មានលម្អិតទាំងអស់</string>
     <string name="composer_request_show_scope_action">បង្ហាញអ្វីដែលនឹងមិនសួរម្តងទៀត</string>
-    <string name="composer_request_allow_once">អនុញ្ញាតម្តង</string>
     <string name="composer_request_sending_description">កំពុងផ្ញើ</string>
 
     <!-- Request review sheet -->
@@ -189,7 +188,6 @@
     <string name="composer_request_dismiss_failed">មិនអាចច្រានចោលសំណើបាន</string>
     <string name="composer_request_answer_failed">មិនអាចផ្ញើចម្លើយបាន</string>
     <string name="composer_request_reply_failed">មិនអាចផ្ញើសារឆ្លើយតបបាន</string>
-    <string name="composer_request_deny">បដិសេធ</string>
     <string name="composer_request_decline_placeholder">ប្រាប់វាថាត្រូវធ្វើអ្វីជំនួស</string>
     <string name="composer_request_reason_description">មូលហេតុ</string>
     <string name="composer_request_failed">សំណើបានបរាជ័យ</string>

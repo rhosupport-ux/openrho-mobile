@@ -85,7 +85,6 @@
     <string name="composer_request_summary_show_command_action">Pokaż całe polecenie</string>
     <string name="composer_request_summary_show_details_action">Pokaż wszystkie szczegóły</string>
     <string name="composer_request_show_scope_action">Pokaż, o co nie zapyta ponownie</string>
-    <string name="composer_request_allow_once">Zezwól raz</string>
     <string name="composer_request_sending_description">Wysyłanie</string>
 
     <!-- Request review sheet -->
@@ -198,7 +197,6 @@
     <string name="composer_request_dismiss_failed">Nie udało się odrzucić prośby</string>
     <string name="composer_request_answer_failed">Nie udało się wysłać odpowiedzi</string>
     <string name="composer_request_reply_failed">Nie udało się wysłać odpowiedzi</string>
-    <string name="composer_request_deny">Odmów</string>
     <string name="composer_request_decline_placeholder">Napisz, co zrobić zamiast tego</string>
     <string name="composer_request_reason_description">Powód</string>
     <string name="composer_request_failed">Żądanie nie powiodło się</string>

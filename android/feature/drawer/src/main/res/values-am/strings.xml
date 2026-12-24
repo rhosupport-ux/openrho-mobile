@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">እንደተነበበ\nምልክት አድርግ</string>
     <string name="drawer_catch_up_swipe_keep_unread">ሳይነበብ\nአቆይ</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">ለእርስዎ</string>
+    <string name="drawer_for_you_leave_description">ከ«ለእርስዎ» ውጣ</string>
+    <string name="drawer_for_you_later">በኋላ</string>
+    <string name="drawer_for_you_done">ተጠናቋል</string>
+    <string name="drawer_for_you_sent">ተልኳል</string>
+    <string name="drawer_for_you_open_action">ወኪሎችዎ ያዘጋጃሉን እና ያጠይቁዎትን አሳይ</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">የክፍለ ጊዜ ዝርዝሩን ዝጋ</string>
 
@@ -81,8 +89,6 @@
     <string name="drawer_delete_sessions_message">ይህ ከአገልጋዩ ለሁሉም መተግበሪያዎች ያስወግዳቸዋል።</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">የእርስዎን ግቤት ይፈልጋል</string>
-    <string name="drawer_inbox_working">በመስራት ላይ</string>
     <string name="drawer_inbox_unread">ያልተነበቡ</string>
 
     <!-- Drawer button -->
@@ -130,8 +136,6 @@
     <string name="drawer_row_pinned_state">የተሰኩ</string>
     <string name="drawer_row_muted_state">ድምፀ ከል የተደረገ</string>
     <string name="drawer_row_hidden_state">የተደበቁ</string>
-    <string name="drawer_row_needs_input_state">የእርስዎን ግቤት ይፈልጋል</string>
-    <string name="drawer_row_working_state">በመስራት ላይ</string>
     <string name="drawer_row_unread_state">ያልተነበቡ</string>
     <string name="drawer_row_unsent_failed_state">መላክ አልተቻለም</string>
     <string name="drawer_row_unsent_sending_state">በመላክ ላይ</string>

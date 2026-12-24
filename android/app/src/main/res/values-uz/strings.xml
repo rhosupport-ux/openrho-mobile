@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">RHOBEAR’dagi kirishingiz tugadi. Serverlaringizni ko‘rish uchun qaytadan kiring.</string>
     <string name="app_account_expired">Kirish juda uzoq cho‘zilib, muddati tugadi. Qayta urinib ko‘ring.</string>
     <string name="app_account_failed">Kirish yakunlanmadi (%1$s). Qayta urinib ko‘ring.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Tarif</string>
+    <string name="app_plans_per_month">Oyiga %1$s</string>
+    <string name="app_plans_get">%1$s olish</string>
+    <string name="app_plans_terms">Google Play’da bekor qilmaguningizcha har oy shu narxda yangilanadi.</string>
+    <string name="app_plans_credits_left">%2$s kreditdan %1$s qoldi</string>
+    <string name="app_plans_renews">%1$s kuni yangilanadi</string>
+    <string name="app_plans_ends">%1$s kuni tugaydi</string>
+    <string name="app_plans_manage">Google Play’da boshqarish</string>
+    <string name="app_plans_pending">Google Play hali to‘lovingizni kutmoqda. To‘lov kelganda tarifingiz ochiladi.</string>
+    <string name="app_plans_has_one">Bu hisobda allaqachon tarif bor.</string>
+    <string name="app_plans_other_account">Bu Google hisobidagi tarif boshqa RHOBEAR hisobiga tegishli. Foydalanish uchun o‘sha hisob bilan kiring.</string>
+    <string name="app_plans_paid_not_open">Siz to‘ladingiz, lekin tarifingizni hali ocha olmadik. Ikki marta to‘lamaysiz.</string>
+    <string name="app_plans_failed">Tarifni olib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="app_plans_delete_first">Google Play tarifingizni hali yangilayapti. Avval uni o‘sha yerda bekor qiling, keyin hisobingizni o‘chiring.</string>
     <string name="app_pairing_invalid_code">Bu OpenRho juftlash kodi emas. Serveringizdagi OpenRho desktop ilovasida Sozlamalar → Juftlash bo\'limini oching, so\'ng QR kodini skanerlang yoki havolasini nusxalang.</string>
     <string name="app_pairing_unusable_address">Bu juftlash kodidagi “%1$s” manzilidan foydalanib bo‘lmadi: u %2$s.</string>
     <string name="app_pairing_loopback">Bu server faqat localhost da ishlaydi, shuning uchun bu %1$s unga ulana olmaydi. Buning o\'rniga OpenRho desktop ilovasida Sozlamalar → Juftlash orqali juftlang — bu har qanday tarmoqda ishlaydi.</string>

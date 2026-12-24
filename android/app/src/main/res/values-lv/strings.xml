@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">Tava RHOBEAR pierakstīšanās ir beigusies. Pieraksties vēlreiz, lai redzētu savus serverus.</string>
     <string name="app_account_expired">Pierakstīšanās aizņēma pārāk ilgu laiku un beidzās. Mēģini vēlreiz.</string>
     <string name="app_account_failed">Pierakstīšanās netika pabeigta (%1$s). Mēģini vēlreiz.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plāns</string>
+    <string name="app_plans_per_month">%1$s mēnesī</string>
+    <string name="app_plans_get">Iegūt %1$s</string>
+    <string name="app_plans_terms">Atjaunojas katru mēnesi par šo cenu, līdz to atceļat pakalpojumā Google Play.</string>
+    <string name="app_plans_credits_left">Atlikuši %1$s no %2$s kredītiem</string>
+    <string name="app_plans_renews">Atjaunojas %1$s</string>
+    <string name="app_plans_ends">Beidzas %1$s</string>
+    <string name="app_plans_manage">Pārvaldīt pakalpojumā Google Play</string>
+    <string name="app_plans_pending">Google Play vēl gaida jūsu maksājumu. Plāns atvērsies, kad tas pienāks.</string>
+    <string name="app_plans_has_one">Šim kontam jau ir plāns.</string>
+    <string name="app_plans_other_account">Plāns šajā Google kontā pieder citam RHOBEAR kontam. Lai to lietotu, pierakstieties ar to.</string>
+    <string name="app_plans_paid_not_open">Jūs esat samaksājis, bet mēs vēl nevarējām atvērt jūsu plānu. Divreiz nebūs jāmaksā.</string>
+    <string name="app_plans_failed">Neizdevās iegūt plānu. Mēģiniet vēlreiz.</string>
+    <string name="app_plans_delete_first">Google Play joprojām atjauno jūsu plānu. Vispirms atceliet to tur, pēc tam dzēsiet kontu.</string>
     <string name="app_pairing_invalid_code">Tas nav OpenRho kods savienošanai pārī. Savā serverī atver OpenRho datora lietotnes sadaļu Iestatījumi → Savieno pārī, pēc tam skenē QR kodu vai kopē saiti savienošanai pārī.</string>
     <string name="app_pairing_unusable_address">Neizdevās izmantot adresi “%1$s” no šī pāra izveides koda: tā %2$s.</string>
     <string name="app_pairing_loopback">Šis serveris pieņem savienojumus tikai no localhost, tāpēc šis %1$s nevar tam piekļūt. Tā vietā savieno pārī OpenRho datora lietotnes sadaļā Iestatījumi → Savieno pārī; tas darbojas no jebkura tīkla.</string>

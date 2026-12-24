@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_mode_header">Mode</string>
+    <string name="settings_appearance_mode_menu">Light or Dark</string>
     <string name="settings_appearance_theme">Theme</string>
 
     <!-- Appearance › Themes -->
@@ -58,9 +59,11 @@
     <string name="settings_notifications_notify_about">Notify About</string>
     <string name="settings_notifications_level_all">Everything</string>
     <string name="settings_notifications_level_attention">Only When It Needs Me</string>
+    <string name="settings_notifications_hide_words">Hide words on the lock screen</string>
+    <string name="settings_notifications_hide_words_summary">With hidden words, a notification says only that your agent is done or needs you.</string>
     <string name="settings_notifications_off_footer">Get a notification when a session finishes, asks a question or needs permission.</string>
     <string name="settings_notifications_blocked_footer">Notifications are turned off for OpenRho in Android settings.</string>
-    <string name="settings_notifications_unsupported_footer">This server doesn’t support notifications. Update OpenRho on your server.</string>
+    <string name="settings_notifications_unsupported_footer">This computer doesn’t send notifications yet. Update OpenRho on it.</string>
     <string name="settings_notifications_open_android_settings">Open Android Settings</string>
 
     <!-- Sessions -->
@@ -131,12 +134,12 @@
     <string name="settings_keydoor_away_footer">Keys are saved on %1$s. From here you can add OpenAI and Google keys. Everything else is done on your computer.</string>
 
     <!-- Connections -->
-    <string name="settings_connections_title">Connections</string>
+    <string name="settings_connections_title">Keys</string>
     <string name="settings_connections_connected_header">Connected</string>
     <string name="settings_connections_none">No providers connected yet</string>
     <string name="settings_connections_add_provider">Add Provider</string>
     <string name="settings_connections_saved_footer">Keys and sign-ins are saved on %1$s.</string>
-    <string name="settings_connections_load_failed_title">Couldn’t Load Connections</string>
+    <string name="settings_connections_load_failed_title">Couldn’t Load Your Keys</string>
     <string name="settings_connections_search_placeholder">Search Providers</string>
     <string name="settings_connections_popular_header">Popular</string>
     <string name="settings_connections_all_header">All Providers</string>
@@ -219,7 +222,7 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">“%1$s” is on another server. Pick one on this server, or switch servers.</string>
-    <string name="settings_delegator_mode_footer">Built-in runs on OpenAI, without a session. OpenRho Session works in a session on your server.</string>
+    <string name="settings_delegator_mode_footer">Built-in runs on OpenAI, without a session. OpenRho Session works in a session on your computer.</string>
     <string name="settings_delegator_built_in">Built-in</string>
     <string name="settings_delegator_opencode_session">OpenRho Session</string>
     <string name="settings_delegator_target_header">Session Target</string>
@@ -275,6 +278,7 @@
     <string name="settings_voice_read_aloud_footer">Download more voices in Android’s text-to-speech settings.</string>
     <string name="settings_voice_read_aloud_sample">Hi, I’m Rho. This is how I read your answers.</string>
     <string name="settings_voice_read_aloud_failed">Couldn’t play this voice.</string>
+    <string name="settings_voice_key_signed_in">Signed In</string>
     <string name="settings_voice_calls_header">Calls</string>
     <string name="settings_voice_raise_to_talk_hint">Toggle starting a call through the earpiece when you raise your phone to your ear on a session</string>
     <string name="settings_voice_enable">Enable Voice</string>
@@ -340,11 +344,12 @@
 
 
     <!-- Servers section -->
-    <string name="settings_servers_header">Servers</string>
+    <string name="settings_servers_phones_footer">To see or remove the phones that can reach a computer, open Machines in OpenRho there.</string>
+    <string name="settings_servers_header">My Servers</string>
     <string name="settings_servers_edit_server">Edit %1$s…</string>
     <string name="settings_servers_rename_message">Only this %1$s uses the name. Leave it blank to use the server’s own.</string>
     <string name="settings_servers_remove_title">Remove %1$s?</string>
-    <string name="settings_servers_remove_message">This forgets the address and password on this %1$s. Sessions on the server are not affected.</string>
+    <string name="settings_servers_remove_message">This forgets the address and password on this %1$s. Your sessions stay on it.</string>
     <string name="settings_servers_remove_server">Remove Server</string>
     <string name="settings_servers_current_server_state">Current server, %1$s</string>
     <string name="settings_servers_switch_label">Switch to this server</string>

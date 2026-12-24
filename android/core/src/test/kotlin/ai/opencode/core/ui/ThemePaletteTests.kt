@@ -21,7 +21,7 @@ class ThemePaletteTests {
     fun allCuratedThemesResolveLightAndDarkPalettes() {
         assertEquals(
             listOf(
-                "system", "oc-2", "alabaster", "amoled", "aura", "ayu", "carbonfox", "catppuccin",
+                "system", "oc-2", "graphite", "pink", "clear", "alabaster", "amoled", "aura", "ayu", "carbonfox", "catppuccin",
                 "catppuccin-frappe", "catppuccin-macchiato", "cobalt2", "cursor", "cyberdream", "dracula",
                 "dune", "eink", "espresso", "everforest", "flexoki", "github", "gruvbox", "kanagawa",
                 "lucent-orng", "material", "matrix", "mercury", "modus", "monokai", "nightowl", "nord",
@@ -69,6 +69,27 @@ class ThemePaletteTests {
                 assertTrue("${theme.title} ($mode) code band text contrast $bandContrast is below 4.5:1", bandContrast >= 4.5)
             }
         }
+    }
+
+    /** Colour alone never says a state, but in the house skins it can be read. */
+    @Test
+    fun theHouseSkinsStateColoursStandOffEveryGround() {
+        for (theme in listOf(AppTheme.Graphite, AppTheme.Pink, AppTheme.Clear)) {
+            for (isDark in listOf(false, true)) {
+                val variant = ThemePalette.definition(theme).variant(isDark)
+                val states = checkNotNull(variant.states)
+                for (color in listOf(states.done, states.waiting, states.stopped, states.note)) {
+                    for (ground in listOf(variant.canvas, variant.canvasWeak)) {
+                        assertTrue("${theme.title} dark=$isDark $color", color.contrastRatio(ground) >= 4.5)
+                    }
+                }
+                val colors = OpenCodeColors.resolve(theme, isDark)
+                assertEquals(states.stopped.color, colors.danger)
+                assertEquals(states.waiting.color, colors.warning)
+                assertEquals(states.done.color, colors.done)
+            }
+        }
+        assertEquals(SystemColors.red(false).color, OpenCodeColors.resolve(AppTheme.OpenCode, isDark = false).destructive)
     }
 
     @Test

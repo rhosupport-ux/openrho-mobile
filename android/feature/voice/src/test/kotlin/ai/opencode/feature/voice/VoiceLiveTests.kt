@@ -517,7 +517,7 @@ class VoiceDelegatorRoundTests {
      * Runs a request whose model asks for a wait every round until
      * `answerOnLastRound` lets it answer, returning the outcome and every input.
      */
-    private suspend fun run(answerOnLastRound: Boolean): Pair<VoiceDelegator.Outcome, List<List<VoiceDelegator.InputItem>>> {
+    private suspend fun run(answerOnLastRound: Boolean, progressUntil: Int = 0): Pair<VoiceDelegator.Outcome, List<List<VoiceDelegator.InputItem>>> {
         val inputs = mutableListOf<List<VoiceDelegator.InputItem>>()
         val client = VoiceDelegatorClient(isEnabled = true) { _, input, _ ->
             inputs += input
@@ -529,7 +529,7 @@ class VoiceDelegatorRoundTests {
             }
         }
         val tools = VoiceDelegatorTools(
-            run = { """{"finished":false,"latest_reply":""}""" },
+            run = { if (inputs.size <= progressUntil) "step ${inputs.size}" else """{"finished":false,"latest_reply":""}""" },
             sent = { emptyList() },
             note = { },
         )
@@ -538,24 +538,23 @@ class VoiceDelegatorRoundTests {
     }
 
     /**
-     * Many waits on a long job fit, and the last round answers with where
-     * things stand rather than giving up.
+     * Any amount of work that keeps changing fits; a run that stops changing is
+     * asked to answer with where things stand rather than cut off.
      */
-    @Test fun longWorkGetsManyRoundsAndTheLastOneAnswers() = runTest {
-        val (outcome, inputs) = run(answerOnLastRound = true)
-        assertTrue(VoiceDelegator.maxRounds >= 30)
-        assertEquals(VoiceDelegator.maxRounds, inputs.size)
+    @Test fun workThatChangesHasNoRoundLimit() = runTest {
+        val (outcome, inputs) = run(answerOnLastRound = true, progressUntil = 80)
+        val rounds = 80 + VoiceDelegator.stuckRepeats + 1
+        assertEquals(rounds, inputs.size)
         assertEquals("The build is still running.", outcome.reply)
-        assertEquals("r${VoiceDelegator.maxRounds}", outcome.responseID)
+        assertEquals("r$rounds", outcome.responseID)
         // Only the last round is told to answer.
         assertTrue(inputs.dropLast(1).all { !it.contains(VoiceDelegator.InputItem.User(VoiceDelegator.lastRoundNote)) })
-        assertEquals(VoiceDelegator.InputItem.ToolOutput(callID = "c${VoiceDelegator.maxRounds - 1}", output = """{"finished":false,"latest_reply":""}"""), inputs.last().first())
         assertEquals(VoiceDelegator.InputItem.User(VoiceDelegator.lastRoundNote), inputs.last().last())
     }
 
-    @Test fun aRunThatNeverAnswersStopsAtTheCapSayingWorkContinues() = runTest {
+    @Test fun aStuckRunThatNeverAnswersStopsSayingWorkContinues() = runTest {
         val (outcome, inputs) = run(answerOnLastRound = false)
-        assertEquals(VoiceDelegator.maxRounds, inputs.size)
+        assertEquals(VoiceDelegator.stuckRepeats + 1, inputs.size)
         assertTrue("Never chain onto unanswered calls", outcome.reply == VoiceDelegator.outOfRoundsReply && outcome.responseID == null)
     }
 }

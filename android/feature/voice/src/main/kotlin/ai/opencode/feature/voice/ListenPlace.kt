@@ -5,7 +5,7 @@ package ai.opencode.feature.voice
  * Where a reading is in its [pieces], counted in letters: a phone's voice says how long a reply takes
  * only by reading it. Seconds are letters at the pace this voice reads.
  */
-class ListenPlace(private val pieces: List<String>) {
+class ListenPlace(val pieces: List<String>) {
     private val total = pieces.sumOf(String::length)
 
     /** The piece being read, and the letter of the word in it. */
@@ -25,6 +25,13 @@ class ListenPlace(private val pieces: List<String>) {
     fun reach(piece: Int, letter: Int) {
         this.piece = piece
         this.letter = letter
+    }
+
+    /** What is left of [at] from where the reading stands: all of it, or from its letter. */
+    fun rest(at: Int): String {
+        val text = pieces[at]
+        val from = if (at == piece) letter.coerceIn(0, text.length) else 0
+        return text.substring(from)
     }
 
     /** A sentence read from [from] to its end in [took] ms at [speed]: how fast this voice reads. */

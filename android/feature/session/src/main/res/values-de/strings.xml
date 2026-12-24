@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">Zurück zur Hauptsitzung</string>
     <string name="session_header_open_from_catch_up_label">Sitzung öffnen und Nachlesen beenden</string>
     <string name="session_header_show_details_label">Sitzungsdetails anzeigen</string>
-    <string name="session_header_idle_description">Inaktiv</string>
     <string name="session_header_syncing_description">Wird synchronisiert</string>
     <string name="session_header_last_known_description">Zuletzt bekannt</string>
     <string name="session_menu_more_description">Mehr</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Inaktiv</string>
     <string name="session_activity_starting_up">Wird gestartet</string>
     <string name="session_activity_thinking">Denkt nach</string>
     <string name="session_activity_long_work">Längere Arbeit</string>

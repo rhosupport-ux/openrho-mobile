@@ -203,7 +203,9 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             }
             AppLog.app.info { "first computer opens a ready session projects=${state.projects.size}" }
             val (s, draft) = state.makeDraft(directory = project?.directory, reason = "you paired your first computer")
-            return Reduced(s.copy(sessionDetail = draft.copy(starterPrompts = SessionFeature.State.firstSessionStarters(shared(ServerSharedKeys.startAnswers).value.hands))))
+            return Reduced(s.copy(sessionDetail = draft.copy(
+                starterPrompts = SessionFeature.State.firstSessionStarters(shared(ServerSharedKeys.startAnswers).value.hands), isFirstChat = true,
+            )))
         }
 
         Action.DrawerOpenRequestHandled -> return Reduced(state.copy(drawerOpenRequest = null))
@@ -475,7 +477,7 @@ private fun HomeFeature.sessionTapped(state: State, sessionID: String): HomeRedu
 internal fun State.promotingCatchUpDetail(): State {
     var detail = sessionDetail ?: return this
     val wasCatchUpCard = !detail.readsOnView
-    detail = detail.copy(readsOnView = true)
+    detail = detail.copy(readsOnView = true, forYou = null, answeredForYouID = null)
     if (!wasCatchUpCard) return copy(sessionDetail = detail)
     val cardComposer = detail.sessionComposer
     val persistence = dependency(ComposerPersistence)

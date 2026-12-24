@@ -63,6 +63,13 @@ environment secrets, each in the one step that needs it. Fork pull requests neve
   one from Play can't update each other.
 - `PLAY_SERVICE_ACCOUNT_JSON`: the Play publishing service account.
 
+## Plans in the app
+
+`OC_STORE_PLANS=true` builds an app that sells Lite, Pro and Max through Google Play. `android-release.yml` doesn't set
+it, so releases don't sell. Turn it on only when the three products (`ai.rhobear.openrho.lite|pro|max`) are active in
+Play Console and the cloud sells them (`RHOBEAR_STORE_PLANS=on`, rhobear-builds). The products need one base plan each:
+monthly, renewing by itself, no offer.
+
 ## Google Play
 
 - App **OpenRho** `ai.rhobear.openrho` (same ID as iOS).

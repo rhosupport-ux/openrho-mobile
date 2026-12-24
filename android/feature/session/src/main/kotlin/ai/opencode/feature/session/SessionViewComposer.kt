@@ -64,6 +64,7 @@ import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeQueuedInput
+import ai.opencode.server.model.PushedWork
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.PastedText
 import android.content.res.Configuration
@@ -469,6 +470,7 @@ internal data class ComposerSnapshot(
     val goal: OpenCodeGoal.Status?,
     val sideQuestions: SideQuestionSummary?,
     val queuedMessages: List<OpenCodeQueuedInput>,
+    val pushedWork: PushedWork?,
     val settledRequestLoadError: String?,
     val canChooseProject: Boolean,
     val recentProjects: List<OpenCodeProject>,
@@ -525,6 +527,7 @@ internal data class ComposerSnapshot(
                 goal = state.goal?.status,
                 sideQuestions = state.sideQuestions.summary,
                 queuedMessages = state.queuedInputRows.filter { it.waitsInQueuedPill },
+                pushedWork = state.shownPushedWork,
                 settledRequestLoadError = state.settledRequestLoadError,
                 canChooseProject = state.canChooseProject,
                 recentProjects = state.recentProjects,
@@ -1089,6 +1092,10 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
                 Modifier.onGloballyPositioned { belowPillsTop = it.boundsInWindow().top },
                 verticalArrangement = Arrangement.spacedBy(pillGap.dp),
             ) {
+                // What the agent pushed stands down while the person writes or answers.
+                OpenCodeNoticePresence(s.pushedWork.takeIf { !messageFieldFocused && !docksRequest && !host.isCatchUpCard }) { work ->
+                    HiddenUnderComposerPanel(host.composerPanelCovers) { PushedCard(work, store::send) }
+                }
                 OpenCodeNoticePresence(s.settledRequestLoadError) { error ->
                     HiddenUnderComposerPanel(host.composerPanelCovers) {
                         OpenCodeNotice(
@@ -1168,14 +1175,17 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                         if (showsStarterPrompts) {
                             StarterPromptList(s.starterPrompts, onPick = { store.send(Action.StarterPromptTapped(it)) })
                         } else {
-                            DraftProjectList(
-                                identity = s.taskIdentity,
-                                projects = s.recentProjects,
-                                chosen = s.draftProject,
-                                isComposing = isComposingDraft,
-                                onPick = { store.send(Action.DraftProjectTapped(it)) },
-                                onAll = { store.send(Action.ProjectButtonTapped) },
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                if (!isComposingDraft && !hasCall) EmptyChatOrb()
+                                DraftProjectList(
+                                    identity = s.taskIdentity,
+                                    projects = s.recentProjects,
+                                    chosen = s.draftProject,
+                                    isComposing = isComposingDraft,
+                                    onPick = { store.send(Action.DraftProjectTapped(it)) },
+                                    onAll = { store.send(Action.ProjectButtonTapped) },
+                                )
+                            }
                         }
                     }
                 },
@@ -2254,7 +2264,9 @@ private fun Modifier.composerCardHeight(
  */
 @Composable
 private fun SessionComposerEnv.ComposerInput(expanded: Boolean, recording: Boolean, bar: RequestBar?) {
-    val placeholder = bar?.placeholder ?: stringResource(R.string.session_message_placeholder)
+    val isForYou by store.observe { it.shownForYou != null }
+    val placeholder = bar?.placeholder
+        ?: stringResource(if (!isForYou) R.string.session_message_placeholder else R.string.session_for_you_placeholder)
     // iOS `ComposerFieldScope`: the text is read here alone, so a keystroke recomposes
     // the field and not the composer around it.
     val draft by store.observe { it.draft }

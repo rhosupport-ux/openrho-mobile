@@ -292,6 +292,7 @@ class OpenCodeClientDecodingTests {
             "GET /api/session/ses_deep" to "{\"data\":${sessionJSON("ses_deep", parentID = "ses_child")}}",
             "GET /api/session/ses_child" to "{\"data\":${sessionJSON("ses_child", parentID = "ses_root")}}",
             "GET /api/session/ses_sibling" to "{\"data\":${sessionJSON("ses_sibling", parentID = "ses_root")}}",
+            "GET /api/info" to """{"version":"2.6.0","pid":1}""",
         )
         val fixture = WireFixture { request -> responses[request.route]?.let { Reply.Json(200, it) } ?: Reply.status(404) }
         withFixture(fixture) {
@@ -299,19 +300,20 @@ class OpenCodeClientDecodingTests {
             assertEquals(listOf("ses_root"), snapshot.sessions.map { it.id })
             assertEquals(setOf("ses_deep", "ses_sibling"), snapshot.activeSessionIDs)
             assertNull("Snapshot publishes without blocking on unknown ancestry lookups", snapshot.activeSessionParents)
-            assertEquals(3, fixture.requests.size)
-            assertEquals(setOf("GET /api/project", "GET /api/session", "GET /api/session/active"), fixture.requests.map { it.route }.toSet())
+            // The first list brings the server's version along, once.
+            assertEquals(4, fixture.requests.size)
+            assertEquals(setOf("GET /api/project", "GET /api/session", "GET /api/session/active", "GET /api/info"), fixture.requests.map { it.route }.toSet())
 
             val parents = OpenCodeClient.liveValue.activeSessionParents(fixture.server, snapshot.activeSessionIDs, snapshot.sessions.map { it.id })
             assertEquals(mapOf("ses_deep" to "ses_child", "ses_child" to "ses_root", "ses_sibling" to "ses_root"), parents)
-            assertEquals(6, fixture.requests.size)
+            assertEquals(7, fixture.requests.size)
             assertEquals(responses.keys, fixture.requests.map { it.route }.toSet())
 
             // Parents never change: the next refresh is one wave, with no lookups.
             val again = OpenCodeClient.liveValue.homeSnapshot(fixture.server)
             assertEquals(parents, again.activeSessionParents)
-            assertEquals(9, fixture.requests.size)
-            assertEquals(setOf("GET /api/project", "GET /api/session", "GET /api/session/active"), fixture.requests.drop(6).map { it.route }.toSet())
+            assertEquals(10, fixture.requests.size)
+            assertEquals(setOf("GET /api/project", "GET /api/session", "GET /api/session/active"), fixture.requests.drop(7).map { it.route }.toSet())
         }
     }
 
@@ -1117,7 +1119,7 @@ class OpenCodeClientDecodingTests {
               {"id":"msg_dropped","type":"assistant","content":[],"error":{"type":"provider.transport","message":"Connection lost while reading the response: ECONNRESET"}},
               {"id":"msg_filter","type":"assistant","content":[],"error":{"type":"provider.content-filter","message":"Provider blocked the response"}},
               {"id":"msg_long","type":"assistant","content":[],"error":{"type":"provider.invalid-request","message":"prompt is too long: 214733 tokens > 200000 maximum","status":400}},
-              {"id":"msg_rate","type":"assistant","content":[],"error":{"type":"provider.rate-limit","message":"Rate limited {\"code\":429}","status":429}},
+              {"id":"msg_rate","type":"assistant","model":{"id":"claude-opus-5-5","providerID":"anthropic"},"content":[],"error":{"type":"provider.rate-limit","message":"Rate limited {\"code\":429}","status":429}},
               {"id":"msg_stopped","type":"assistant","content":[],"error":{"type":"aborted","message":"Step interrupted"}},
               {"id":"msg_ok","type":"idle","outcome":"succeeded"}
             ]}
@@ -1147,6 +1149,7 @@ class OpenCodeClientDecodingTests {
             ),
             errors.map { it.second.action },
         )
+        assertEquals(listOf(null, "Anthropic · 429", "400", null, null, null), errors.map { it.second.refusedBy })
         assertEquals("provider.rate-limit · 429\nRate limited {\"code\":429}", errors[1].second.details)
         assertTrue(errors[5].second.beforeReply)
         assertTrue(errors[0].second.isStop && errors[0].second.actions.isEmpty())

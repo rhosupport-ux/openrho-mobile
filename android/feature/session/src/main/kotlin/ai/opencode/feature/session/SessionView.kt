@@ -92,6 +92,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import ai.opencode.core.ui.OpenCodeAlertDialog
+import ai.opencode.feature.transcript.TranscriptAction
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -272,6 +273,7 @@ fun SessionView(
     val errorMessage by store.observe { it.errorMessage }
     val identity by store.observe { it.transcriptIdentity }
     val showsSessionMedia by store.observe { it.sessionMediaFilter != null }
+    val showsFilesPage by store.observe { it.filesPage != null }
     // Read in composition, not in the SideEffect: SideEffect reads aren't observed, so an import
     // finishing would leave the host's copy stale.
     val isImportingImages = importer.isLoadingImages
@@ -345,7 +347,7 @@ fun SessionView(
             // The screen leaves the accessibility tree while Session Media covers it.
             modifier = Modifier
                 .semantics { isTraversalGroup = true }
-                .then(if (showsSessionMedia) Modifier.clearAndSetSemantics {} else Modifier),
+                .then(if (showsSessionMedia || showsFilesPage) Modifier.clearAndSetSemantics {} else Modifier),
         ) {
             GoalPresentation(
                 anchor = goalAnchor,
@@ -397,7 +399,10 @@ fun SessionView(
                     } else {
                         // A draft's transcript carries on into the session it became, so the first
                         // send's bubble and Working never remount mid-flight.
-                        key(identity) {
+                        val forYou by store.observe { it.shownForYou }
+                        val card = forYou
+                        if (card != null) ForYouCardView(store, card, transcriptTop.contentTop.dp, scrollEdgeBridge)
+                        else key(identity) {
                             SessionTranscriptView(store, scrollEdgeBridge, transcriptTop, holdsWorking = listContext.connection != null, offersReport = !isInertPreview)
                         }
                     }
@@ -495,6 +500,14 @@ fun SessionView(
         if (!isInertPreview) {
             SessionAttachmentMenu(store, composerHost, importer, attachmentMenu)
             SessionMediaPage(store, Modifier.matchParentSize())
+            val filesContext = LocalContext.current
+            val filesPresenter = LocalMediaPresenter.current
+            val filesReducedMotion = rememberReduceMotion()
+            FilesPage(store, Modifier.matchParentSize()) { file ->
+                SessionTranscriptView.handle(
+                    TranscriptAction.OpenFile(file), store, filesContext, composerHost, filesPresenter, filesReducedMotion,
+                )
+            }
             val lacksModels by store.observe { it.lacksModels }
             val asksModels by store.observe { it.isLoadingModels }
             if (lacksModels) OneThingLeft(asksModels, onStart = { store.send(Action.ModelsChanged) }, Modifier.matchParentSize())
@@ -1103,7 +1116,7 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
                         needsInput = status == SessionSheetStatus.Waiting,
                     )
                     val statusDescription = stringResource(R.string.session_sheet_status_description)
-                    val statusText = stringResource(status.textRes)
+                    val statusText = details.state.words()
                     CompositionLocalProvider(
                         LocalAgentActivityScope provides "${sheet.state.server.persistenceID}|${details.session?.id ?: "draft"}|sheet",
                     ) {
@@ -1189,6 +1202,7 @@ private fun sessionSheetDetails(state: State) = SessionSheetDetails(
     contextFraction = state.contextFraction,
     contextLimit = state.contextLimit,
     sessionCost = state.sessionCost,
+    pushed = state.pushedWork?.items?.firstOrNull { it.sessionID == state.session?.id }?.sign,
 )
 
 /** iOS `.alert("Couldn’t Share Location", …)`: Open Settings when access is off. */

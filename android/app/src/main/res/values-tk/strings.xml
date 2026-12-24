@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">RHOBEAR girişiňiz tamamlandy. Serwerleriňizi görmek üçin täzeden giriň.</string>
     <string name="app_account_expired">Şu giriş köp wagt aldy we möhleti gutardy. Täzeden synanyşyň.</string>
     <string name="app_account_failed">Giriş tamamlanmady (%1$s). Täzeden synanyşyň.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Meýilnama</string>
+    <string name="app_plans_per_month">Aýda %1$s</string>
+    <string name="app_plans_get">%1$s al</string>
+    <string name="app_plans_terms">Google Play-de ýatyrýançaňyz her aý şu bahadan täzelenýär.</string>
+    <string name="app_plans_credits_left">%2$s kreditden %1$s galdy</string>
+    <string name="app_plans_renews">%1$s täzelenýär</string>
+    <string name="app_plans_ends">%1$s gutarýar</string>
+    <string name="app_plans_manage">Google Play-de dolandyr</string>
+    <string name="app_plans_pending">Google Play heniz tölegiňize garaşýar. Töleg gelende meýilnamaňyz açylar.</string>
+    <string name="app_plans_has_one">Bu hasabyň eýýäm meýilnamasy bar.</string>
+    <string name="app_plans_other_account">Bu Google hasabyndaky meýilnama başga RHOBEAR hasabyna degişli. Ulanmak üçin şol hasap bilen giriň.</string>
+    <string name="app_plans_paid_not_open">Siz tölediňiz, ýöne meýilnamaňyzy heniz açyp bilmedik. Iki gezek tölemersiňiz.</string>
+    <string name="app_plans_failed">Meýilnamany alyp bolmady. Gaýtadan synanyşyň.</string>
+    <string name="app_plans_delete_first">Google Play heniz meýilnamaňyzy täzeleýär. Ilki ony şol ýerde ýatyryň, soňra hasabyňyzy pozuň.</string>
     <string name="app_pairing_invalid_code">Bu OpenRho jübütleme kody däl. Serweriňizdäki OpenRho desktop programmasynda Sazlamalar → Jübütleşdirilýär bölümini açyň, soňra onuň QR koduny skanirläň ýa-da baglanyşygyny göçüriň.</string>
     <string name="app_pairing_unusable_address">Bu jübütleşdiriş kodundaky “%1$s” salgysyny ulanyp bolmady: ol %2$s.</string>
     <string name="app_pairing_loopback">Şu serwer diňe localhost-da işleýär, şonuň üçin bu %1$s oňa birikip bilmeýär. Munuň ýerine OpenRho desktop programmasyndaky Sazlamalar → Jübütleşdirilýär arkaly jübütleşdiriň — bu islendik tordan işleýär.</string>

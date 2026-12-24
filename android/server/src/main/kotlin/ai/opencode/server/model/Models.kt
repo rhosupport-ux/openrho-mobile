@@ -51,7 +51,11 @@ data class OpenCodeProject(
 }
 
 /** One folder on the server and the folders directly inside it, as absolute paths (`GET /api/fs/list`). */
-data class OpenCodeDirectoryListing(val directory: String, val folders: List<String>)
+data class OpenCodeDirectoryListing(
+    val directory: String,
+    val folders: List<String>,
+    val files: List<String> = emptyList(),
+)
 
 @Serializable
 data class OpenCodeModelRef(
@@ -255,6 +259,10 @@ data class OpenCodeSession(
     val firstPrompt: String? = null,
     /** When the session was archived (`time.archived`); null while it isn't. */
     val archivedMilliseconds: Long? = null,
+    /** What the session's agent put up for the person to see or answer (`metadata.forYou`). */
+    val forYou: ForYouCard? = null,
+    /** What it does and why it is quiet, by the computer's word; null from one that doesn't say. */
+    val reported: ReportedState? = null,
 ) {
     /** What every surface calls this session: the server's title, else its first prompt ([SessionTitle.display]). */
     val title: String get() = SessionTitle.display(serverTitle, firstPrompt)

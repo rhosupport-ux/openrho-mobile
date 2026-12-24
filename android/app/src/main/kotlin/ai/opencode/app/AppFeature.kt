@@ -149,6 +149,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
          */
         val pendingSignIn: Shared<RhobearPendingSignIn?> = shared(ServerSharedKeys.rhobearPendingSignIn),
         val account: AccountFlow = AccountFlow(),
+        val plans: PlansFlow = PlansFlow(),
     ) {
         sealed interface Connection {
             data object Idle : Connection
@@ -547,6 +548,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data class Start(val action: StartFeature.Action) : Action
         /** Signing in to RHOBEAR and "Your servers" (AppFeatureAccount.kt). */
         data class Account(val action: AccountAction) : Action
+        /** The account's plan, and buying one through Google Play (AppFeaturePlans.kt). */
+        data class Plans(val action: PlansAction) : Action
         data class ClientTools(val action: ClientToolsFeature.Action) : Action
         data class DelegatorClientTools(val action: ClientToolsFeature.Action) : Action
         data class VoiceDelegatorLocated(val location: ClientToolsLocation) : Action
@@ -750,6 +753,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         is Action.CopyTextTapped -> copyText(state, action.text)
         is Action.Account -> reduceAccount(state, action.action)
+        is Action.Plans -> reducePlans(state, action.action)
         Action.CopyErrorReportTapped -> {
             val report = state.errorReport(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toString(), dependency(DateClient).now())
             copyText(state, report.orEmpty())
@@ -933,7 +937,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val sessionID = when (val destination = action.destination) {
             is SystemAction.Destination.Session -> destination.id
             SystemAction.Destination.LastViewed -> next.lastViewedSessionIDs.value[server.persistenceID]
-            is SystemAction.Destination.Draft -> null
+            is SystemAction.Destination.Draft, is SystemAction.Destination.Words -> null
         }
         if (sessionID != null && home.sessions.none { it.id == sessionID }) {
             val client = dependency(OpenCodeClient)

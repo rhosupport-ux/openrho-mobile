@@ -33,6 +33,16 @@ class PushNotificationTests {
         assertEquals(listOf(PushShown.Action.Deny, PushShown.Action.AlwaysAllow, PushShown.Action.Allow), shown.actions)
     }
 
+    @Test fun aBigThingIsAllowedOnlyOnItsCard() {
+        val shown = shown(
+            """{"v":1,"type":"permission","id":"per_1","title":"Holiday","data":{"requestID":"per_1","replySessionID":"ses_a",
+            "action":"shell","resources":["rm -r summer"],"decisions":["once","always","reject"],
+            "message":"The agent wants to delete the whole folder summer.","guard":{"mode":"big","asked":1,"always":["folder"],"findings":[]}}}""",
+        )!!
+        assertEquals("The agent wants to delete the whole folder summer.", shown.text)
+        assertEquals(listOf(PushShown.Action.Deny, PushShown.Action.Open), shown.actions)
+    }
+
     @Test fun permissionWithoutAlwaysOffersOnlyDenyAndAllow() {
         val shown = shown(
             """{"v":1,"type":"permission","id":"per_1","title":"Edit","data":{"requestID":"per_1","replySessionID":"ses_a",

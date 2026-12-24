@@ -79,7 +79,6 @@
     <string name="composer_request_summary_show_command_action">བརྡ་བཀོད་ཆ་ཚང་སྟོན།</string>
     <string name="composer_request_summary_show_details_action">ཁ་གསལ་ཆ་ཚང་སྟོན།</string>
     <string name="composer_request_show_scope_action">ལོག་མི་འདྲི་མི་ཚུ་སྟོན།</string>
-    <string name="composer_request_allow_once">ཚར་གཅིག་འབད་བཅུག།</string>
     <string name="composer_request_sending_description">གཏང་དོ།</string>
 
     <!-- Request review sheet -->
@@ -189,7 +188,6 @@
     <string name="composer_request_dismiss_failed">ཞུ་བ་ཁུངས་མེད་བརྩི་མ་ཚུགས།</string>
     <string name="composer_request_answer_failed">ལན་གཏང་མ་ཚུགས།</string>
     <string name="composer_request_reply_failed">ལན་གཏང་མ་ཚུགས།</string>
-    <string name="composer_request_deny">ཁས༌མི༌ལེན</string>
     <string name="composer_request_decline_placeholder">དེའི་ཚབ་ལུ་ག་ཅི་འབད་དགོཔ་ཨིན་ན་སླབ།</string>
     <string name="composer_request_reason_description">རྒྱུ་མཚན།</string>
     <string name="composer_request_failed">ཞུ་བ་འཐུས་ཤོར་འབྱུང་ཡོདཔ།</string>

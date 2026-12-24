@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">သင့် RHOBEAR အကောင့်ဝင်မှု ပြီးဆုံးသွားပါပြီ။ ဆာဗာများကို ကြည့်ရန် အကောင့်ပြန်ဝင်ပါ။</string>
     <string name="app_account_expired">အကောင့်ဝင်မှုသည် ကြာလွန်းသဖြင့် သက်တမ်းကုန်သွားပါပြီ။ ပြန်ကြိုးစားပါ။</string>
     <string name="app_account_failed">အကောင့်ဝင်မှု မပြီးဆုံးပါ (%1$s)။ ပြန်ကြိုးစားပါ။</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">အစီအစဉ်</string>
+    <string name="app_plans_per_month">တစ်လ %1$s</string>
+    <string name="app_plans_get">%1$s ယူမည်</string>
+    <string name="app_plans_terms">Google Play တွင် မပယ်ဖျက်မချင်း ဤဈေးနှုန်းဖြင့် လစဉ် သက်တမ်းတိုးပါမည်။</string>
+    <string name="app_plans_credits_left">ခရက်ဒစ် %2$s တွင် %1$s ကျန်သည်</string>
+    <string name="app_plans_renews">%1$s တွင် သက်တမ်းတိုးမည်</string>
+    <string name="app_plans_ends">%1$s တွင် ကုန်ဆုံးမည်</string>
+    <string name="app_plans_manage">Google Play တွင် စီမံရန်</string>
+    <string name="app_plans_pending">Google Play သည် သင့်ငွေပေးချေမှုကို စောင့်နေဆဲဖြစ်သည်။ ရောက်လာသည့်အခါ သင့်အစီအစဉ် ပွင့်ပါမည်။</string>
+    <string name="app_plans_has_one">ဤအကောင့်တွင် အစီအစဉ် ရှိပြီးသားဖြစ်သည်။</string>
+    <string name="app_plans_other_account">ဤ Google အကောင့်ရှိ အစီအစဉ်သည် အခြား RHOBEAR အကောင့်၏ အစီအစဉ်ဖြစ်သည်။ အသုံးပြုရန် ထိုအကောင့်ဖြင့် ဝင်ပါ။</string>
+    <string name="app_plans_paid_not_open">သင် ငွေပေးပြီးပါပြီ၊ သို့သော် သင့်အစီအစဉ်ကို မဖွင့်နိုင်သေးပါ။ နှစ်ခါ ပေးရမည် မဟုတ်ပါ။</string>
+    <string name="app_plans_failed">အစီအစဉ်ကို မရယူနိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="app_plans_delete_first">Google Play သည် သင့်အစီအစဉ်ကို သက်တမ်းတိုးနေဆဲဖြစ်သည်။ ထိုနေရာတွင် အရင်ပယ်ဖျက်ပြီးမှ သင့်အကောင့်ကို ဖျက်ပါ။</string>
     <string name="app_pairing_invalid_code">ဒါက OpenRho တွဲချိတ်ကုဒ် မဟုတ်ပါ။ သင့်ဆာဗာရှိ OpenRho ဒက်စ်တော့တွင် ဆက်တင်များ → တွဲချိတ်ခြင်း ကိုဖွင့်ပြီး QR ကုဒ်ကို စကင်ဖတ်ပါ၊ ဒါမှမဟုတ် လင့်ခ်ကို ကူးယူပါ။</string>
     <string name="app_pairing_unusable_address">ဒီတွဲချိတ်ကုဒ်မှ “%1$s” ကို မသုံးနိုင်ပါ: %2$s။</string>
     <string name="app_pairing_loopback">အဲဒီဆာဗာက localhost ပေါ်မှာသာ နားထောင်နေတာမို့ ဒီ %1$s က ချိတ်ဆက်လို့မရပါ။ ဒါအစား OpenRho ဒက်စ်တော့ရဲ့ ဆက်တင်များ → တွဲချိတ်ခြင်း ကနေ တွဲချိတ်ပါ။ ဒီနည်းက ကွန်ရက်မရွေး အလုပ်လုပ်ပါတယ်။</string>

@@ -71,7 +71,7 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
                 Effect.none()
             }
             val refreshed = familyAndListRefresh(s)
-            return Reduced(refreshed.state, Effect.merge(refreshed.effect, voiceReconnect))
+            return Reduced(refreshed.state, Effect.merge(refreshed.effect, refreshPushedSigns(refreshed.state), voiceReconnect))
         }
 
         is OpenCodeServerEvent.SessionCreated -> {
@@ -259,11 +259,12 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             val refreshed = refreshSnapshot(s)
             s = refreshed.state
             val detail = s.sessionDetail
-            if (detail?.session == null) return Reduced(s, Effect.merge(refreshed.effect, notify))
+            if (detail?.session == null) return Reduced(s, Effect.merge(refreshed.effect, refreshPushedSigns(s), notify))
             return Reduced(
                 s,
                 Effect.merge(
                     refreshed.effect,
+                    refreshPushedSigns(s),
                     if (receivesRunState(detail)) sendToDetail(s, ended) else Effect.none(),
                     notify,
                 ),
@@ -290,6 +291,9 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             }
             return Reduced(s, Effect.merge(sendToDetail(s, renamed), pushed))
         }
+
+        is OpenCodeServerEvent.ForYouChanged ->
+            return Reduced(state.updatingSession(event.sessionID) { it.copy(forYou = event.card) }.reconcilingCatchUp())
 
         is OpenCodeServerEvent.SessionDeleted -> {
             val sessionID = event.sessionID
@@ -391,6 +395,11 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
                 forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CatalogChanged)),
                 reloadServerDetails(state),
             ),
+        )
+
+        is OpenCodeServerEvent.GuardChanged -> return Reduced(
+            state,
+            forwardToScreens(state, SessionFeature.Action.GuardStateRequested) { event.sessionID == null || it.session?.id == event.sessionID },
         )
 
         OpenCodeServerEvent.CapabilitiesChanged -> return Reduced(state, reloadServerDetails(state))

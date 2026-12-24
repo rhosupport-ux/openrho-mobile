@@ -8,6 +8,14 @@
       "license": "MIT",
       "source": "https://github.com/anomalyco/opencode-mobile",
       "license_snapshot": "provenance/opencode-mobile-LICENSE.txt"
+    },
+    {
+      "name": "com.android.billingclient:billing",
+      "supplier": "Google",
+      "version": "9.2.1",
+      "license": "Android Software Development Kit License",
+      "source": "https://developer.android.com/google/play/billing",
+      "scope": "Android app"
     }
   ],
   "note": "Expand this inventory for each added direct dependency or adopted asset; existing transitive lockfiles and bundled notices remain authoritative for their packages."

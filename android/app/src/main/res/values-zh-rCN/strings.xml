@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">你的 RHOBEAR 登录已结束。请重新登录以查看你的服务器。</string>
     <string name="app_account_expired">登录耗时过长，已过期。请再试一次。</string>
     <string name="app_account_failed">登录未完成（%1$s）。请再试一次。</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">套餐</string>
+    <string name="app_plans_per_month">每月 %1$s</string>
+    <string name="app_plans_get">购买 %1$s</string>
+    <string name="app_plans_terms">每月按此价格续订，直到你在 Google Play 中取消。</string>
+    <string name="app_plans_credits_left">剩余 %1$s / %2$s 额度</string>
+    <string name="app_plans_renews">%1$s 续订</string>
+    <string name="app_plans_ends">%1$s 结束</string>
+    <string name="app_plans_manage">在 Google Play 中管理</string>
+    <string name="app_plans_pending">Google Play 仍在等待你的付款。到账后套餐就会开通。</string>
+    <string name="app_plans_has_one">此账号已有套餐。</string>
+    <string name="app_plans_other_account">此 Google 账号上的套餐属于另一个 RHOBEAR 账号。请用那个账号登录后使用。</string>
+    <string name="app_plans_paid_not_open">你已付款，但我们还没能开通你的套餐。你不会被重复收费。</string>
+    <string name="app_plans_failed">无法获取套餐。请重试。</string>
+    <string name="app_plans_delete_first">Google Play 仍在续订你的套餐。请先在那里取消，再删除账号。</string>
     <string name="app_pairing_invalid_code">这不是 OpenRho 配对码。在你的服务器上打开 OpenRho 桌面端，进入设置 → 配对，然后扫码或复制其链接。</string>
     <string name="app_pairing_unusable_address">无法使用此配对码中的“%1$s”：它%2$s。</string>
     <string name="app_pairing_loopback">该服务器只监听 localhost，因此此 %1$s 无法连接它。请改为在 OpenRho 桌面端的设置 → 配对中配对，此方法在任何网络下都可用。</string>

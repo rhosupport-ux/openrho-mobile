@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Dette fjerner dem fra serveren for alle klienter.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Dit input er nødvendigt</string>
-    <string name="drawer_inbox_working">Arbejder</string>
     <string name="drawer_inbox_unread">Ulæst</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Fastgjort</string>
     <string name="drawer_row_muted_state">Lydløs</string>
     <string name="drawer_row_hidden_state">Skjult</string>
-    <string name="drawer_row_needs_input_state">Dit input er nødvendigt</string>
-    <string name="drawer_row_working_state">Arbejder</string>
     <string name="drawer_row_unread_state">Ulæst</string>
     <string name="drawer_row_unsent_failed_state">Kunne ikke sende</string>
     <string name="drawer_row_unsent_sending_state">Sender</string>

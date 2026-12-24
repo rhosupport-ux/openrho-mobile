@@ -129,6 +129,7 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     is Action.SnapshotRefreshed,
     is Action.ActiveAncestryResolved,
     is Action.AttentionRefreshed,
+    is Action.PushedSignsLoaded,
     -> reduceConnection(state, action)
 
     is Action.ServerEvent -> reduceServerEvent(state, action.event)

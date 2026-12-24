@@ -38,6 +38,7 @@ import ai.opencode.server.internal.WireJson
 import ai.opencode.server.internal.obj
 import ai.opencode.server.internal.opt
 import ai.opencode.server.internal.str
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeProjectIcon
 import ai.opencode.server.model.OpenCodeToolBounds
@@ -448,7 +449,7 @@ private val HANDLED_TYPES = setOf(
     "session.execution.succeeded", "session.execution.failed", "session.execution.interrupted",
     "session.created", "session.forked", "session.viewed",
     "session.revert.staged", "session.revert.cleared", "session.revert.committed",
-    "session.renamed", "session.deleted", "session.archived", "session.unarchived",
+    "session.renamed", "session.metadata.updated", "session.deleted", "session.archived", "session.unarchived",
     "session.inbox.cancelled", "session.inbox.enqueued", "session.inbox.delivery.changed", "session.inbox.delivered",
     "session.step.started", "session.step.streamed", "session.step.ended", "session.step.failed",
     "session.text.started", "session.text.delta", "session.text.ended",
@@ -461,7 +462,7 @@ private val HANDLED_TYPES = setOf(
     "session.compaction.ended", "session.compaction.failed", "session.shell.started", "session.shell.ended",
     "permission.asked", "form.created", "permission.replied", "form.replied", "form.cancelled",
     "shell.created", "shell.exited", "shell.deleted", "experimental.job.updated", "rpc.opencode.goal.changed",
-    "project.updated",
+    "project.updated", "guard.updated",
     "model.updated", "provider.updated", "agent.updated", "command.updated", "skill.updated",
     "mcp.status.changed", "integration.updated",
 )
@@ -558,6 +559,10 @@ private fun serverEvent(type: String, data: EventPayload?, at: Instant?): OpenCo
             val title = data.title ?: return null
             OpenCodeServerEvent.SessionRenamed(id, title)
         }
+        "session.metadata.updated" -> {
+            val id = data?.sessionID ?: return null
+            OpenCodeServerEvent.ForYouChanged(id, data.metadata?.let { ForYouCard.read(OpenCodeJSONValue.toElement(OpenCodeJSONValue.Object(it)), id) })
+        }
         "session.moved" -> {
             val id = data?.sessionID ?: return null
             // Home invalidates its messages too, as for the content-free events below.
@@ -572,6 +577,7 @@ private fun serverEvent(type: String, data: EventPayload?, at: Instant?): OpenCo
             val canonical = data.canonical ?: return null
             OpenCodeServerEvent.ProjectUpdated(ProjectPayload(id, canonical, data.name, data.repository, data.icon).project())
         }
+        "guard.updated" -> OpenCodeServerEvent.GuardChanged(data?.sessionID)
         "model.updated", "provider.updated" -> OpenCodeServerEvent.ModelsChanged
         "agent.updated" -> OpenCodeServerEvent.AgentsChanged
         "command.updated" -> OpenCodeServerEvent.CommandsChanged

@@ -202,9 +202,10 @@ fun DrawerListShortcutRow(
                         fromCount = count,
                         reducedMotion = reducedMotion,
                         cornerRadius = DrawerMetrics.rowCornerRadius,
+                        isForYou = shortcuts.isForYou,
                     )
                 } else {
-                    CatchUpButton(count, canMarkAllRead, openCatchUp, markAllRead, returnFocus)
+                    CatchUpButton(count, canMarkAllRead, shortcuts.isForYou, openCatchUp, markAllRead, returnFocus)
                 }
             }
         }
@@ -222,15 +223,16 @@ fun DrawerListShortcutRow(
 private fun CatchUpButton(
     count: Int,
     canMarkAllRead: Boolean,
+    isForYou: Boolean,
     openCatchUp: () -> Unit,
     markAllRead: () -> Unit,
     returnFocus: AccessibilityFocusRequest?,
 ) {
     val shape = RoundedCornerShape(DrawerMetrics.rowCornerRadius)
     val canvas = OpenCodeTheme.colors.drawerCanvas
-    val catchUpTitle = stringResource(R.string.drawer_catch_up_title)
+    val catchUpTitle = stringResource(if (isForYou) R.string.drawer_for_you_title else R.string.drawer_catch_up_title)
     val sessionCount = pluralStringResource(R.plurals.drawer_catch_up_session_count, count, count)
-    val openLabel = stringResource(R.string.drawer_catch_up_open_action)
+    val openLabel = stringResource(if (isForYou) R.string.drawer_for_you_open_action else R.string.drawer_catch_up_open_action)
     val markAllReadLabel = stringResource(R.string.drawer_mark_all_read)
     RecentRowMenu(
         enabled = canMarkAllRead,

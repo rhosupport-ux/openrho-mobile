@@ -757,7 +757,7 @@ object SessionTranscriptView {
             ListenNote.NoSound -> TranscriptR.string.transcript_listen_no_sound
             ListenNote.NoVoice -> TranscriptR.string.transcript_listen_no_voice
         }
-        return mapOf(replyID.orEmpty() to ReplyListen(state, words, speed))
+        return mapOf(replyID.orEmpty() to ReplyListen(state, words, speed, sentence))
     }
 
     /** A transcript row's subagent glyph as the activity orb reads it. */

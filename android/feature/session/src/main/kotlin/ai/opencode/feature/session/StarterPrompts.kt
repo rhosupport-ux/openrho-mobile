@@ -13,6 +13,8 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.rhobear.design.orb.RhoOrbAtWork
+import ai.rhobear.design.orb.RhoOrbWork
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.widthIn
@@ -38,9 +40,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -152,4 +156,18 @@ private fun Modifier.starterTextReveal(line: Int): Modifier {
         translationY = if (reduced) 0f else HouseMotion.distanceRise.dp.toPx() * (1f - progress.value)
     }
     return if (reduced) reveal else reveal.blur((HouseMotion.blurL * (1f - progress.value)).dp)
+}
+
+/** The house orb over a new chat's projects, waiting for the first words; a short window has no room for it. */
+@Composable
+internal fun EmptyChatOrb() {
+    if (LocalConfiguration.current.screenHeightDp < 600) return
+    RhoOrbAtWork(
+        RhoOrbWork.Waiting,
+        ink = OpenCodeTheme.colors.text,
+        ball = OpenCodeTheme.colors.accent,
+        size = 72.dp,
+        still = rememberReduceMotion(),
+        modifier = Modifier.padding(bottom = 24.dp).clearAndSetSemantics {},
+    )
 }

@@ -83,7 +83,6 @@
     <string name="composer_request_summary_show_command_action">Mostrar comando completo</string>
     <string name="composer_request_summary_show_details_action">Mostrar todos os detalhes</string>
     <string name="composer_request_show_scope_action">Mostrar o que não será perguntado de novo</string>
-    <string name="composer_request_allow_once">Permitir uma vez</string>
     <string name="composer_request_sending_description">Enviando</string>
 
     <!-- Request review sheet -->
@@ -195,7 +194,6 @@
     <string name="composer_request_dismiss_failed">Não foi possível descartar a solicitação</string>
     <string name="composer_request_answer_failed">Não foi possível enviar a resposta</string>
     <string name="composer_request_reply_failed">Não foi possível enviar a resposta</string>
-    <string name="composer_request_deny">Negar</string>
     <string name="composer_request_decline_placeholder">Diga o que fazer em vez disso</string>
     <string name="composer_request_reason_description">Motivo</string>
     <string name="composer_request_failed">A solicitação falhou</string>

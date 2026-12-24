@@ -35,10 +35,10 @@ class AudioSessionOwner(
      */
     fun <T> withIdleState(body: (isIdle: Boolean) -> T): T = synchronized(lock) { body(active.isEmpty()) }
 
-    /** Stops a borrowed sound as a holder activates, under the lock and before the holder touches the session. */
-    private var borrowerStop: (() -> Unit)? = null
+    /** What gives way as a holder activates (sounds, Listen), under the lock and before the holder touches the session. */
+    private val borrowers = mutableListOf<() -> Unit>()
 
-    fun onHolderActivating(stop: () -> Unit) = synchronized(lock) { borrowerStop = stop }
+    fun onHolderActivating(stop: () -> Unit) { synchronized(lock) { borrowers += stop } }
 
     fun holder(deactivate: () -> Unit): Holder = synchronized(lock) {
         Holder(++nextID, deactivate).also { live.add(nextID) }
@@ -67,7 +67,7 @@ class AudioSessionOwner(
     inner class Holder internal constructor(private val id: Int, private val deactivate: () -> Unit) : AutoCloseable {
         fun activate(body: () -> Unit) = synchronized(lock) {
             if (id !in live || Thread.currentThread().isInterrupted) throw CancellationException()
-            borrowerStop?.invoke()
+            borrowers.forEach { it() }
             active.add(id)
             ready.remove(id)
             epoch++

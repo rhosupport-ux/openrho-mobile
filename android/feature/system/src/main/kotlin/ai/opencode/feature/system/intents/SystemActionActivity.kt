@@ -125,6 +125,8 @@ class SystemActionActivity : Activity() {
                             putExtra(EXTRA_DESTINATION, "session").putExtra(EXTRA_SESSION, destination.id)
                         is SystemAction.Destination.Draft ->
                             putExtra(EXTRA_DESTINATION, "draft").putExtra(EXTRA_PROJECT, destination.projectID)
+                        // Only links carry words, and they don't pass through here.
+                        is SystemAction.Destination.Words -> putExtra(EXTRA_DESTINATION, "draft")
                     }
                     // Distinct data keeps PendingIntents for different actions apart.
                     data = Uri.parse("opencode-system://${action.hashCode()}")

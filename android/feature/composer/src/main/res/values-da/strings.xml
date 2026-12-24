@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Vis hele kommandoen</string>
     <string name="composer_request_summary_show_details_action">Vis alle detaljer</string>
     <string name="composer_request_show_scope_action">Vis, hvad der ikke spørges om igen</string>
-    <string name="composer_request_allow_once">Tillad én gang</string>
     <string name="composer_request_sending_description">Sender</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">Kunne ikke afvise forespørgslen</string>
     <string name="composer_request_answer_failed">Kunne ikke sende svaret</string>
     <string name="composer_request_reply_failed">Kunne ikke sende svaret</string>
-    <string name="composer_request_deny">Afvis</string>
     <string name="composer_request_decline_placeholder">Fortæl, hvad den skal gøre i stedet</string>
     <string name="composer_request_reason_description">Begrundelse</string>
     <string name="composer_request_failed">Forespørgslen mislykkedes</string>

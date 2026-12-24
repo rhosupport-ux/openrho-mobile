@@ -85,8 +85,6 @@
     <string name="drawer_delete_sessions_message">Això les suprimeix del servidor per a tots els clients.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Cal la teva resposta</string>
-    <string name="drawer_inbox_working">Treballant</string>
     <string name="drawer_inbox_unread">Sense llegir</string>
 
     <!-- Drawer button -->
@@ -134,8 +132,6 @@
     <string name="drawer_row_pinned_state">Fixada</string>
     <string name="drawer_row_muted_state">Silenciada</string>
     <string name="drawer_row_hidden_state">Amagada</string>
-    <string name="drawer_row_needs_input_state">Cal la teva resposta</string>
-    <string name="drawer_row_working_state">Treballant</string>
     <string name="drawer_row_unread_state">Sense llegir</string>
     <string name="drawer_row_unsent_failed_state">No s\'ha pogut enviar</string>
     <string name="drawer_row_unsent_sending_state">S\'està enviant</string>

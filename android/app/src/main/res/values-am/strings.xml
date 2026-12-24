@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">የRHOBEAR መግባትዎ ተጠናቋል። አገልጋዮችዎን ለማየት እንደገና ይግቡ።</string>
     <string name="app_account_expired">ያ መግባት ቆይቶ ጊዜው አልፏል። እንደገና ይሞክሩ።</string>
     <string name="app_account_failed">መግባት አልተጠናቀቀም (%1$s)። እንደገና ይሞክሩ።</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">ዕቅድ</string>
+    <string name="app_plans_per_month">በወር %1$s</string>
+    <string name="app_plans_get">%1$s ያግኙ</string>
+    <string name="app_plans_terms">በGoogle Play እስኪሰርዙ ድረስ በዚህ ዋጋ በየወሩ ይታደሳል።</string>
+    <string name="app_plans_credits_left">ከ%2$s ክሬዲቶች %1$s ቀርተዋል</string>
+    <string name="app_plans_renews">በ%1$s ይታደሳል</string>
+    <string name="app_plans_ends">በ%1$s ያበቃል</string>
+    <string name="app_plans_manage">በGoogle Play ያስተዳድሩ</string>
+    <string name="app_plans_pending">Google Play ክፍያዎን አሁንም እየጠበቀ ነው። ሲደርስ ዕቅድዎ ይከፈታል።</string>
+    <string name="app_plans_has_one">ይህ መለያ አስቀድሞ ዕቅድ አለው።</string>
+    <string name="app_plans_other_account">በዚህ Google መለያ ላይ ያለው ዕቅድ የሌላ RHOBEAR መለያ ነው። ለመጠቀም በዚያ መለያ ይግቡ።</string>
+    <string name="app_plans_paid_not_open">ከፍለዋል፣ ግን ዕቅድዎን እስካሁን መክፈት አልቻልንም። ሁለት ጊዜ አይከፍሉም።</string>
+    <string name="app_plans_failed">ዕቅዱን ማግኘት አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="app_plans_delete_first">Google Play ዕቅድዎን አሁንም ያድሳል። መጀመሪያ እዚያ ይሰርዙት፣ ከዚያ መለያዎን ይሰርዙ።</string>
     <string name="app_pairing_invalid_code">ያ የOpenRho ማጣመሪያ ኮድ አይደለም። በአገልጋይህ ላይ ባለው OpenRho ዴስክቶፕ ውስጥ ቅንብሮች → ማጣመር ክፈት፣ ከዚያ QR ኮዱን ቃኝ ወይም አገናኙን ኮፒ አድርግ።</string>
     <string name="app_pairing_unusable_address">ከዚህ የማጣመሪያ ኮድ “%1$s”ን መጠቀም አልተቻለም፦ %2$s።</string>
     <string name="app_pairing_loopback">ያ አገልጋይ በlocalhost ላይ ብቻ ስለሚያዳምጥ ይህ %1$s ሊደርስበት አይችልም። በምትክ በOpenRho ዴስክቶፕ ውስጥ ቅንብሮች → ማጣመር ከፍተህ አጣምር፤ ይህ ከማንኛውም አውታረ መረብ ይሰራል።</string>

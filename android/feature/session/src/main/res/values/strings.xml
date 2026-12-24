@@ -2,12 +2,60 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Running</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Done</string>
+    <string name="session_state_pull_request_open">Pull request open</string>
+    <string name="session_state_merged">Merged</string>
+    <string name="session_state_needs_you">Needs you</string>
+    <string name="session_state_needs_you_sign_in">Needs you: sign in</string>
+    <string name="session_state_working">Working</string>
+    <string name="session_state_waiting">Waiting</string>
+    <string name="session_state_waiting_timer">Waiting for a timer</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Waiting for a timer until %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Waiting for the limit</string>
+    <string name="session_state_waiting_limit_until">Waiting for the limit until %1$s</string>
+    <string name="session_state_waiting_agent">Waiting for an agent</string>
+    <string name="session_state_waiting_agent_until">Waiting for an agent until %1$s</string>
+    <string name="session_state_stopped">Stopped</string>
+    <string name="session_state_stopped_error">Stopped: an error</string>
+    <string name="session_state_stopped_credit">Stopped: no credit</string>
+    <string name="session_state_stopped_limit">Stopped: plan limit</string>
+    <string name="session_state_stopped_by_you">Stopped: by you</string>
+    <string name="session_state_unknown">Not known</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Live</string>
+    <string name="session_pushed_closed">Closed</string>
+    <string name="session_pushed_draft">Draft</string>
+    <string name="session_pushed_needs_work">Needs Work</string>
+    <string name="session_pushed_checks_running">Checks Running</string>
+    <string name="session_pushed_approved">Approved</string>
+    <string name="session_pushed_pushed">Pushed</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Pushed straight to %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d file, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d files, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d more</item>
+        <item quantity="other">%1$d more</item>
+    </plurals>
+    <string name="session_pushed_open_site">Open Site</string>
+    <string name="session_pushed_view_pull_request">View Pull Request</string>
+    <string name="session_pushed_open_pull_request">Open Pull Request</string>
+    <string name="session_pushed_sign_in">Sign in to GitHub on your computer to see checks here.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Show running subagents, scripts and shells</string>
     <string name="session_background_work_collapsed_description">Collapsed</string>
     <string name="session_background_work_expanded_description">Expanded</string>
     <string name="session_background_work_open_subagent_label">Open the subagent’s session</string>
     <string name="session_background_work_show_shell_label">Show the shell’s output</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Recommended</string>
+    <string name="session_for_you_placeholder">Say it in your own words</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Show the goal</string>
     <string name="session_goal_following">Following goal</string>
@@ -62,6 +110,15 @@
     <string name="session_folder_empty_title">No Folders</string>
     <string name="session_folder_search_empty_title">No Results for “%1$s”</string>
     <string name="session_folder_search_empty_message">Check the spelling or try a new search.</string>
+    <string name="session_files_title">Files</string>
+    <string name="session_files_search">Search Files</string>
+    <string name="session_files_menu">More</string>
+    <string name="session_files_show_hidden">Show Hidden Files</string>
+    <string name="session_files_empty">Nothing in this folder.</string>
+    <string name="session_files_no_match">No file with that name.</string>
+    <string name="session_files_open_failed">Couldn’t Open Folder</string>
+    <string name="session_files_search_failed">Couldn’t Search This Folder</string>
+    <string name="session_files_add_to_message">Add to Message</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Edit Server…</string>
     <!-- Starter prompts -->
@@ -85,6 +142,12 @@
     <string name="session_menu_thinking_open">Always Open</string>
     <string name="session_menu_thinking_folded">Folded</string>
     <string name="session_menu_thinking_hidden">Hidden</string>
+    <string name="session_guard_menu_title">How Freely May It Work?</string>
+    <string name="session_guard_mode_ask">Ask Me First</string>
+    <string name="session_guard_mode_big">Ask for Big Things</string>
+    <string name="session_guard_mode_go">Just Go</string>
+    <string name="session_guard_go_sign_description">Just Go is on. Nothing is asked. Tap to be asked about big things again.</string>
+    <string name="session_guard_switch_on_computer">Switch it on at your computer</string>
     <string name="session_read_answers_aloud">Read Answers Aloud</string>
     <string name="session_export">Export</string>
     <string name="session_export_markdown">Markdown</string>
@@ -145,7 +208,6 @@
     <string name="session_back_to_main_description">Back to main session</string>
     <string name="session_header_open_from_catch_up_label">Open the session and leave Catch Up</string>
     <string name="session_header_show_details_label">Show session details</string>
-    <string name="session_header_idle_description">Idle</string>
     <string name="session_header_syncing_description">Syncing</string>
     <string name="session_header_last_known_description">Last known</string>
     <string name="session_menu_more_description">More</string>
@@ -194,7 +256,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Idle</string>
     <string name="session_activity_starting_up">Starting Up</string>
     <string name="session_activity_thinking">Thinking</string>
     <string name="session_activity_long_work">Long Work</string>
@@ -325,14 +386,15 @@
         <item quantity="other">%1$d files couldn’t be added.</item>
     </plurals>
     <string name="session_large_upload_title">Upload %1$s?</string>
-    <string name="session_large_upload_message_one">“%1$s” is a large file. The message sends once the upload to your server finishes.</string>
+    <string name="session_large_upload_message_one">“%1$s” is a large file. The message sends once the upload to your computer finishes.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d file is large. The message sends once the upload to your server finishes.</item>
-        <item quantity="other">%1$d files are large. The message sends once the upload to your server finishes.</item>
+        <item quantity="one">%1$d file is large. The message sends once the upload to your computer finishes.</item>
+        <item quantity="other">%1$d files are large. The message sends once the upload to your computer finishes.</item>
     </plurals>
 
     <!-- Header and screens -->
     <string name="session_new_session_title">New Session</string>
+    <string name="session_new_chat_title">New Chat</string>
     <string name="session_pasted_text_screen_title">Pasted Text</string>
     <string name="session_pasted_text_viewer_screen_title">Pasted Text Viewer</string>
     <string name="session_context_summary">%1$d%% of %2$s</string>

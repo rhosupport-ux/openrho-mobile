@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">This Phone</string>
     <string name="voice_provider_place_tablet">This Tablet</string>
+    <string name="voice_provider_brand_computer_account">Your Computer’s Account</string>
     <string name="voice_provider_brand_openai_account">Your OpenAI Account</string>
     <string name="voice_provider_name">%1$s on %2$s</string>
     <string name="voice_provider_subtitle">On %1$s</string>
@@ -108,10 +109,10 @@
     <string name="voice_provider_key_placeholder">%1$s API key</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Key on Your Server</string>
+    <string name="voice_key_source_server_row_title">Key on Your Computer</string>
     <string name="voice_key_source_phone_footer">Calls use your own OpenAI or xAI key.</string>
-    <string name="voice_key_source_server_footer">Calls use your server’s %1$s key.</string>
-    <string name="voice_key_source_opencode_footer">Calls are billed to your OpenRho Console workspace.</string>
+    <string name="voice_key_source_server_footer">Calls use your computer’s %1$s key.</string>
+    <string name="voice_key_source_opencode_footer">Calls are billed to the account your computer is signed in to.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Set Up on This Phone</string>
@@ -119,13 +120,13 @@
     <string name="voice_fix_choose_provider">Choose Provider</string>
     <string name="voice_fix_update_opencode">Update OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s needs a newer OpenRho for voice calls.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Your server needs a newer OpenRho for voice calls.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Your computer needs a newer OpenRho for voice calls.</string>
     <string name="voice_diagnosis_no_key">%1$s doesn’t have a key for voice calls.</string>
-    <string name="voice_diagnosis_your_server_no_key">Your server doesn’t have a key for voice calls.</string>
+    <string name="voice_diagnosis_your_server_no_key">Your computer doesn’t have a key for voice calls.</string>
     <string name="voice_diagnosis_unreachable">Couldn’t reach %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Couldn’t reach Your server.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Couldn’t reach your computer.</string>
     <string name="voice_diagnosis_failed">%1$s couldn’t start the call.</string>
-    <string name="voice_diagnosis_your_server_failed">Your server couldn’t start the call.</string>
+    <string name="voice_diagnosis_your_server_failed">Your computer couldn’t start the call.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI didn’t accept the key on this %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Add your %1$s API key to call from this %2$s.</string>
 
@@ -192,4 +193,41 @@
     <string name="voice_replay_track_voice">Voice</string>
     <string name="voice_replay_track_delegator">Delegator</string>
     <string name="voice_replay_track_tools">Tools</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Check the key</string>
+    <string name="voice_maker_problem_add_key">Add a key on your computer</string>
+    <string name="voice_maker_problem_no_credit">Credit used up</string>
+    <string name="voice_maker_problem_busy">Busy. Try again in a moment</string>
+    <string name="voice_maker_problem_too_long">Too long for it</string>
+    <string name="voice_maker_problem_unsupported">Not possible with this model</string>
+    <string name="voice_maker_problem_maker_down">Not answering</string>
+    <string name="voice_maker_says_key_refused">%1$s didn’t accept the key on your computer.</string>
+    <string name="voice_maker_says_no_key">%1$s has no key on your computer.</string>
+    <string name="voice_maker_says_no_credit">%1$s has no credit left.</string>
+    <string name="voice_maker_says_busy">%1$s is busy right now.</string>
+    <string name="voice_maker_says_too_long">%1$s couldn’t read that much text.</string>
+    <string name="voice_maker_says_unsupported">%1$s can’t read with that voice.</string>
+    <string name="voice_maker_says_maker_down">%1$s isn’t answering.</string>
+    <string name="voice_maker_says_no_answer">%1$s didn’t answer.</string>
+    <string name="voice_maker_needs_newer_openrho">Your computer needs a newer OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Your %2$s reads this one.</string>
+    <string name="voice_maker_writes_instead">%1$s Your %2$s wrote this down.</string>
+    <string name="voice_maker_error_broken">Couldn’t finish the sound</string>
+    <string name="voice_maker_error_needs_update">Update OpenRho on your computer</string>
+    <string name="voice_maker_sample_text">Hi, I’m ready to read your answers.</string>
+    <string name="voice_maker_price_see">Price: see %1$s</string>
+    <string name="voice_maker_price_free">Free</string>
+    <string name="voice_maker_price_hour">an hour</string>
+    <string name="voice_maker_price_a_unit">a %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s in, %2$s out %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s credit a %2$s</item>
+        <item quantity="other">%1$s credits a %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d voice</item>
+        <item quantity="other">%1$d voices</item>
+    </plurals>
 </resources>

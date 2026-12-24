@@ -30,6 +30,8 @@ data class AccountFlow(
     /** Null until the first list arrives. */
     val machines: List<RhobearMachine>? = null,
     val isLoadingMachines: Boolean = false,
+    /** What is left of the account's credit; null until the cloud has said, a failure when it couldn't be read. */
+    val credit: Result<Double>? = null,
     val isDeleting: Boolean = false,
     /** Asked the cloud to end the session; until it says so the phone is signed in. */
     val isSigningOut: Boolean = false,
@@ -52,12 +54,16 @@ sealed interface AccountAction {
     data class SignInFinished(val result: Result<RhobearAccount>) : AccountAction
     data object MachinesRequested : AccountAction
     data class MachinesLoaded(val result: Result<List<RhobearMachine>>) : AccountAction
+    /** You opened: what is left of the credit is asked anew, never remembered. */
+    data object CreditRequested : AccountAction
+    data class CreditLoaded(val account: RhobearAccount, val result: Result<Double>) : AccountAction
     data class MachineTapped(val machine: RhobearMachine) : AccountAction
     data object SignOutTapped : AccountAction
     data class SignOutAnswered(val account: RhobearAccount, val result: Result<Unit>) : AccountAction
     /** The person confirmed deleting the account and wants no copy of their data. */
     data object DeleteConfirmed : AccountAction
-    data class Deleted(val account: RhobearAccount, val result: Result<Boolean>) : AccountAction
+    /** [billedBy]: the store that still renews the plan, when that is why the cloud refused. */
+    data class Deleted(val account: RhobearAccount, val result: Result<Boolean>, val billedBy: String? = null) : AccountAction
     data object ErrorDismissed : AccountAction
 }
 
@@ -137,7 +143,7 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             state.rhobearAccount.set(account)
             Reduced(
                 // A sign-out or deletion still out is the earlier account's: its answer changes nothing here.
-                with(flow.copy(isWorking = false, emailSentTo = null, isSigningOut = false, isDeleting = false, error = null)),
+                with(flow.copy(isWorking = false, emailSentTo = null, credit = null, isSigningOut = false, isDeleting = false, error = null)),
                 Effect.merge(Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)), syncThinking(state)),
             )
         }
@@ -159,6 +165,17 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
                 return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(loaded) else Reduced(loaded)
             }
             Reduced(with(flow.copy(isLoadingMachines = false, machines = machines, error = null)))
+        }
+        AccountAction.CreditRequested -> {
+            val account = state.rhobearAccount.value ?: return Reduced(state)
+            val client = dependency(RhobearAccountClient)
+            Reduced(state, Effect.run { send -> send(AppFeature.Action.Account(AccountAction.CreditLoaded(account, runCatching { client.credit(account) }))) })
+        }
+        is AccountAction.CreditLoaded -> {
+            // Signed out, or in as someone else, since: not this account's credit.
+            if (state.rhobearAccount.value != action.account) return Reduced(state)
+            val loaded = with(flow.copy(credit = action.result))
+            if ((action.result.exceptionOrNull() as? RhobearAccountError)?.isSignedOut == true) signedOutHere(loaded) else Reduced(loaded)
         }
         is AccountAction.MachineTapped -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)
@@ -189,14 +206,19 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             val client = dependency(RhobearAccountClient)
             Reduced(
                 with(flow.copy(isDeleting = true, notice = null, error = null)),
-                Effect.run { send -> send(AppFeature.Action.Account(AccountAction.Deleted(account, runCatching { client.delete(account) }))) },
+                Effect.run { send ->
+                    val result = runCatching { client.delete(account) }
+                    val renews = (result.exceptionOrNull() as? RhobearAccountError)?.code == "store_plan_still_renewing"
+                    val billedBy = if (renews) runCatching { client.plan(account).channel }.getOrNull() else null
+                    send(AppFeature.Action.Account(AccountAction.Deleted(account, result, billedBy)))
+                },
             )
         }
         is AccountAction.Deleted -> {
             // Signed out, or in as someone else, since: the answer isn't about the account on this phone now.
             if (state.rhobearAccount.value != action.account) return Reduced(state)
             val erased = action.result.getOrElse { error ->
-                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error)))
+                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error, action.billedBy)))
                 return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(failed) else Reduced(failed)
             }
             if (!erased) return Reduced(with(flow.copy(isDeleting = false, notice = localized(R.string.app_account_delete_pending))))
@@ -216,7 +238,10 @@ internal fun syncThinking(state: AppFeature.State): Effect<AppFeature.Action> =
 private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     state.rhobearAccount.set(null)
     state.pendingSignIn.set(null)
-    var next = state.copy(account = state.account.copy(machines = null, isLoadingMachines = false, isDeleting = false, isSigningOut = false))
+    var next = state.copy(
+        account = state.account.copy(machines = null, isLoadingMachines = false, credit = null, isDeleting = false, isSigningOut = false),
+        plans = PlansFlow(),
+    )
     val effects = mutableListOf<Effect<AppFeature.Action>>()
     for (server in next.knownServers.filter(RhobearAccountClient::isSignedInServer)) {
         val removed = serverDeleted(next, server)
@@ -237,9 +262,17 @@ private fun accountProblem(error: Throwable): String {
 }
 
 /** The refusals of `DELETE /v1/account` a person can act on (rhobear-builds cloud/src/account/delete.mjs). */
-private fun deletionProblem(error: Throwable): String = when ((error as? RhobearAccountError)?.code) {
+private fun deletionProblem(error: Throwable, billedBy: String?): String = when ((error as? RhobearAccountError)?.code) {
     "account_deletion_needs_a_sign_in_within_5_minutes" -> localized(R.string.app_account_delete_sign_in_again)
     "apple_subscription_still_active" -> localized(R.string.app_account_delete_apple_plan)
+    "store_plan_still_renewing" ->
+        localized(
+            when (billedBy) {
+                "apple" -> R.string.app_account_delete_apple_plan
+                "google" -> R.string.app_plans_delete_first
+                else -> R.string.app_account_delete_failed
+            },
+        )
     null, "network", "unauthorized" -> accountProblem(error)
     else -> localized(R.string.app_account_delete_failed)
 }

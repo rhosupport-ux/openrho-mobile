@@ -15,6 +15,9 @@ import android.os.SystemClock
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import java.util.Locale
 import kotlin.coroutines.resume
 import kotlinx.coroutines.channels.Channel
@@ -56,6 +59,9 @@ class SpeechClient(
 
         /** How much of the reply has been read, 0 to 1. */
         data class Reached(val progress: Float) : Event
+
+        /** A maker on the computer read nothing: one sentence to say, and this phone's own voice reads the rest. */
+        data class Note(val text: String) : Event
     }
 
     /** One reply being read. */
@@ -73,7 +79,23 @@ class SpeechClient(
         override val liveValue: SpeechClient by lazy {
             val context = dependency(AppContext)
             SpeechClient(
-                read = { pieces, voice, speed -> SystemReading(context, pieces, voice, speed).start() },
+                read = { pieces, voice, speed ->
+                    val picked = VoiceMakerChoices.pick(VoiceMakerPart.Speaks)
+                    if (picked == null) {
+                        SystemReading(context, pieces, voice, speed).start()
+                    } else {
+                        MakerReading(
+                            pieces = pieces,
+                            pick = picked.second,
+                            server = picked.first,
+                            speed = speed.toDouble(),
+                            client = dependency(ComputerSpeechClient),
+                            scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate),
+                            audio = MakerAudio.live(context),
+                            fallback = { rest, fallbackSpeed -> SystemReading(context, rest, voice, fallbackSpeed.toFloat()).start() },
+                        ).start()
+                    }
+                },
                 another = { if (it == null) installed(context).firstOrNull()?.id else null },
                 voices = { installed(context) },
                 isSilenced = { context.getSystemService(AudioManager::class.java).getStreamVolume(AudioManager.STREAM_MUSIC) == 0 },

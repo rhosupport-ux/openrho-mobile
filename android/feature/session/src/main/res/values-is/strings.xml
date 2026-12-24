@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">Til baka í aðalsetu</string>
     <string name="session_header_open_from_catch_up_label">Opna setuna og loka yfirferð</string>
     <string name="session_header_show_details_label">Sýna upplýsingar um setu</string>
-    <string name="session_header_idle_description">Aðgerðalaus</string>
     <string name="session_header_syncing_description">Samstillir</string>
     <string name="session_header_last_known_description">Síðast þekkt</string>
     <string name="session_menu_more_description">Meira</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Aðgerðalaus</string>
     <string name="session_activity_starting_up">Ræsir</string>
     <string name="session_activity_thinking">Að hugsa</string>
     <string name="session_activity_long_work">Langvinn vinna</string>

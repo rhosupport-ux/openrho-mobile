@@ -38,4 +38,41 @@
     <string name="settings_voice_page_key_google">That is a Google key. Google talks run through your computer: add the key there.</string>
     <string name="settings_voice_page_read_answers">Read Answers Aloud</string>
     <string name="settings_voice_page_read_answers_footer">Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it.</string>
+
+    <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_free_hears_note">Free. Your words are written down on this %1$s.</string>
+    <string name="settings_voice_page_maker_free_speaks_note">Free. Your %1$s already has the voices.</string>
+    <string name="settings_voice_page_maker_on_computer">On your computer</string>
+    <string name="settings_voice_page_maker_own_address">Your own address</string>
+    <string name="settings_voice_page_maker_add_another">Add Another</string>
+    <string name="settings_voice_page_maker_needs_key">Needs a key on your computer</string>
+    <string name="settings_voice_page_maker_make_key">Make a Key at %1$s</string>
+    <string name="settings_voice_page_maker_asking">Asking %1$s…</string>
+    <string name="settings_voice_page_maker_didnt_answer">%1$s didn’t answer.</string>
+    <string name="settings_voice_page_maker_try_again">Try Again</string>
+    <string name="settings_voice_page_maker_needs_update">Update OpenRho on your computer to see what %1$s offers.</string>
+    <string name="settings_voice_page_maker_speaks_footer">Picking a model, then a voice, is how %1$s reads your answers.</string>
+    <string name="settings_voice_page_maker_hears_footer">Picking a model is how %1$s writes your words down.</string>
+    <string name="settings_voice_page_maker_names_no_models">%1$s names no models. Type the one you want.</string>
+    <string name="settings_voice_page_maker_model">Model</string>
+    <string name="settings_voice_page_maker_use">Use</string>
+    <string name="settings_voice_page_maker_voice">Voice</string>
+    <string name="settings_voice_page_maker_whatever_it_picks">Whatever It Picks</string>
+    <string name="settings_voice_page_maker_whatever_note">The maker chooses the voice</string>
+    <string name="settings_voice_page_maker_voice_name">Voice Name</string>
+    <string name="settings_voice_page_maker_search_voices">Search Voices</string>
+    <string name="settings_voice_page_maker_paid_play_footer">A play button plays one sentence, about %1$d characters, on your credit at %2$s.</string>
+    <string name="settings_voice_page_maker_play">Play %1$s</string>
+    <string name="settings_voice_page_maker_stop">Stop %1$s</string>
+    <string name="settings_voice_page_maker_playing">Playing</string>
+    <string name="settings_voice_page_maker_play_hint">Plays one sentence on your credit at %1$s</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">When you stop talking, %1$s writes your words down, with the key on your computer. If it doesn’t answer, the words of this %2$s stay.</string>
+    <string name="settings_voice_page_maker_who_reads">Who Reads</string>
+    <string name="settings_voice_page_maker_reads_footer">Every finished answer in the session you look at is read by itself, with the key on your computer. If the maker doesn’t answer, your %1$s reads it and says so.</string>
+    <string name="settings_voice_page_maker_reads_tap_footer">Tap Listen under an answer to hear it read by the maker you pick here.</string>
+    <string name="settings_voice_page_maker_on_this_phone">On This Phone</string>
+    <string name="settings_voice_page_maker_on_this_tablet">On This Tablet</string>
+    <string name="settings_voice_page_maker_free_voice_footer">Free, and the voice that reads an answer a maker doesn’t.</string>
+    <string name="settings_voice_page_maker_expanded">Expanded</string>
+    <string name="settings_voice_page_maker_collapsed">Collapsed</string>
 </resources>

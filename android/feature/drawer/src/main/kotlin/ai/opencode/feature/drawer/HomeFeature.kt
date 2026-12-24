@@ -49,6 +49,7 @@ import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.PushedSign
 import ai.opencode.server.model.SessionActivity
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.learningFirstPrompt
@@ -129,6 +130,10 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val waitingPicks: Map<String, OpenCodeModelRef> = emptyMap(),
         val sessionSnapshotOrder: List<String> = emptyList(),
         val attentionSessionIDs: Set<String> = emptySet(),
+        /** The server's agents put up For You cards, so Catch Up is the For You feed. */
+        val offersForYou: Boolean = false,
+        /** What each session pushed, by its newest branch. */
+        val pushedSigns: Map<String, PushedSign> = emptyMap(),
         /** Runs that started (true) or ended (false) since the last snapshot landed, re-applied over the next one. */
         val runChangesDuringRefresh: Map<String, Boolean> = emptyMap(),
         /** Mirror of `SharedKeys.pinnedSessionKeys`. */
@@ -268,6 +273,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
             val mutedKeys: Set<String>,
             val manuallyUnreadKeys: Set<String>,
             val readDates: Map<String, Instant>,
+            /** For You: only a card an agent put up, or a session that waits, comes to the person. */
+            val offersForYou: Boolean = false,
         ) {
             fun key(id: String): String = "$serverID|$id"
 
@@ -295,6 +302,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
              */
             fun needsCatchUp(session: OpenCodeSession): Boolean {
                 if (session.parentID != null || session.isArchived || isMuted(session.id)) return false
+                if (offersForYou) return showsActivity && (session.forYou != null || session.id in attention)
                 return when (indicator(session)) {
                     Indicator.attention, Indicator.unread -> true
                     Indicator.running, Indicator.none -> false
@@ -728,6 +736,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class SnapshotRefreshed(val snapshot: OpenCodeHomeSnapshot) : Action
         data class ActiveAncestryResolved(val parents: Map<String, String>) : Action
         data class AttentionRefreshed(val sessionIDs: Set<String>) : Action
+        data class PushedSignsLoaded(val serverID: String, val signs: Map<String, PushedSign>) : Action
         /** The open session's own actions (`ifLet`); Home matches them after the screen has reduced them. */
         data class SessionDetail(val action: PresentationAction<SessionFeature.Action>) : Action
         /** A pushed subagent's own actions, by its `navigationID` (`forEach`). */
@@ -793,6 +802,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object Refresh : CancelID
         data object ActiveAncestry : CancelID
         data object Attention : CancelID
+        data object PushedSigns : CancelID
         data object Prefetch : CancelID
         data object SelectedTranscript : CancelID
         data object DeletionError : CancelID
@@ -810,6 +820,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object LinkedSessionOpen : CancelID
         data class DeleteSession(val sessionID: String) : CancelID
         data class ViewReceipt(val sessionID: String) : CancelID
+        data class ForYou(val sessionID: String) : CancelID
         data object SessionSearch : CancelID
         data object OlderSessions : CancelID
     }

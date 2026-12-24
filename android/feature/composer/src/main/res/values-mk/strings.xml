@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Прикажи ја целата наредба</string>
     <string name="composer_request_summary_show_details_action">Прикажи ги сите детали</string>
     <string name="composer_request_show_scope_action">Прикажи за што нема повторно да прашува</string>
-    <string name="composer_request_allow_once">Дозволете еднаш</string>
     <string name="composer_request_sending_description">Се испраќа</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">Не успеа отфрлањето на барањето</string>
     <string name="composer_request_answer_failed">Не успеа испраќањето на одговорот</string>
     <string name="composer_request_reply_failed">Не успеа испраќањето на одговорот</string>
-    <string name="composer_request_deny">Негирајте</string>
     <string name="composer_request_decline_placeholder">Кажи му што да направи наместо тоа</string>
     <string name="composer_request_reason_description">Причина</string>
     <string name="composer_request_failed">Барањето не успеа</string>

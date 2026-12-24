@@ -27,9 +27,20 @@ sealed interface ListenPlayback {
     /** What to say beside the reply's button. */
     val note: ListenNote? get() = null
 
+    /** A maker's own sentence, for as long as this phone's voice reads in its place. */
+    val sentence: String? get() = null
+
     data object Idle : ListenPlayback
-    data class Loading(override val replyID: String, override val note: ListenNote? = null) : ListenPlayback
-    data class Playing(override val replyID: String, override val note: ListenNote? = null) : ListenPlayback
+    data class Loading(
+        override val replyID: String,
+        override val note: ListenNote? = null,
+        override val sentence: String? = null,
+    ) : ListenPlayback
+    data class Playing(
+        override val replyID: String,
+        override val note: ListenNote? = null,
+        override val sentence: String? = null,
+    ) : ListenPlayback
     data class Paused(override val replyID: String) : ListenPlayback
     data class Failed(override val replyID: String, override val note: ListenNote) : ListenPlayback
 }
@@ -59,6 +70,8 @@ class ListenController(
     private var hearing: Job? = null
     private var silence: Job? = null
     private var hasSounded = false
+    /** Why this phone's own voice reads in place of the picked maker, for as long as it does. */
+    private var standInNote: String? = null
 
     /** The Listen press on [owner]'s screen: read, hold or go on with the same reply, or read another. */
     fun toggle(owner: String, replyID: String, texts: List<String>) {
@@ -79,6 +92,14 @@ class ListenController(
             is ListenPlayback.Loading -> stop()
             is ListenPlayback.Failed, ListenPlayback.Idle -> start(replyID, texts)
         }
+    }
+
+    /** Dictation or a talk starts: the reading waits at its word, and only a tap goes on. */
+    fun pause() {
+        val replyID = playback.value.replyID ?: return
+        val reading = reading ?: return
+        reading.pause()
+        hold(replyID)
     }
 
     /** The play bar's jumps: about so many seconds on, or back. */
@@ -113,6 +134,7 @@ class ListenController(
         silence?.cancel()
         reading = null
         hasSounded = false
+        standInNote = null
     }
 
     private fun hold(replyID: String) {
@@ -146,11 +168,16 @@ class ListenController(
                             if (!hasSounded) AppLog.voice.notice("Listen sounds after ${began.elapsedNow().inWholeMilliseconds} ms")
                             hasSounded = true
                             silence?.cancel()
-                            playback.value = ListenPlayback.Playing(replyID, if (speech.isSilenced()) ListenNote.VolumeDown else null)
+                            playback.value = if (speech.isSilenced()) {
+                                ListenPlayback.Playing(replyID, ListenNote.VolumeDown)
+                            } else {
+                                ListenPlayback.Playing(replyID, sentence = standInNote)
+                            }
                         }
                         SpeechClient.Event.Waiting -> watchSilence(replyID)
                         SpeechClient.Event.Paused -> hold(replyID)
                         is SpeechClient.Event.Reached -> read.value = event.progress
+                        is SpeechClient.Event.Note -> standInNote = event.text
                     }
                 }
             } catch (error: ListenError) {
@@ -204,12 +231,14 @@ class ListenClient(
     companion object Key : DependencyKey<ListenClient> {
         override val liveValue: ListenClient by lazy {
             val main = Dispatchers.Main.immediate
+            val scope = CoroutineScope(SupervisorJob() + main)
             val controller = ListenController(
                 dependency(SpeechClient),
-                CoroutineScope(SupervisorJob() + main),
+                scope,
                 picked = { shared(VoiceSharedKeys.listenVoice).value },
                 speed = { shared(VoiceSharedKeys.listenSpeed).value },
             )
+            dependency(AudioSessionOwner).onHolderActivating { scope.launch { controller.pause() } }
             ListenClient(
                 state = controller.state,
                 toggle = { owner, replyID, texts -> withContext(main) { controller.toggle(owner, replyID, texts) } },

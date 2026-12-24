@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Ez minden kliens számára eltávolítja őket a kiszolgálóról.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Beavatkozás szükséges</string>
-    <string name="drawer_inbox_working">Dolgozik</string>
     <string name="drawer_inbox_unread">Olvasatlan</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Rögzített</string>
     <string name="drawer_row_muted_state">Némított</string>
     <string name="drawer_row_hidden_state">Rejtett</string>
-    <string name="drawer_row_needs_input_state">Beavatkozás szükséges</string>
-    <string name="drawer_row_working_state">Dolgozik</string>
     <string name="drawer_row_unread_state">Olvasatlan</string>
     <string name="drawer_row_unsent_failed_state">Nem sikerült elküldeni</string>
     <string name="drawer_row_unsent_sending_state">Küldés</string>

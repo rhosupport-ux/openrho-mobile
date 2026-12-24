@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">ሙሉ ትዕዛዙን አሳይ</string>
     <string name="composer_request_summary_show_details_action">ሙሉ ዝርዝሮቹን አሳይ</string>
     <string name="composer_request_show_scope_action">ዳግም የማይጠይቅባቸውን አሳይ</string>
-    <string name="composer_request_allow_once">አንድ ጊዜ ፍቀድ</string>
     <string name="composer_request_sending_description">በመላክ ላይ</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">ጥያቄውን ማሰናበት አልተቻለም</string>
     <string name="composer_request_answer_failed">መልሱን መላክ አልተቻለም</string>
     <string name="composer_request_reply_failed">ምላሹን መላክ አልተቻለም</string>
-    <string name="composer_request_deny">ክድ</string>
     <string name="composer_request_decline_placeholder">በምትኩ ምን እንዲያደርግ እንደሚፈልጉ ይንገሩት</string>
     <string name="composer_request_reason_description">ምክንያት</string>
     <string name="composer_request_failed">ጥያቄው አልተሳካም</string>

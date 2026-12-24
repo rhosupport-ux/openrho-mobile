@@ -137,7 +137,6 @@
     <string name="session_back_to_main_description">ກັບໄປທີ່ເຊດຊັນຫຼັກ</string>
     <string name="session_header_open_from_catch_up_label">ເປີດເຊດຊັນແລະອອກຈາກການຕິດຕາມອັບເດດ</string>
     <string name="session_header_show_details_label">ສະແດງລາຍລະອຽດເຊດຊັນ</string>
-    <string name="session_header_idle_description">ວ່າງ</string>
     <string name="session_header_syncing_description">ກຳລັງຊິງຂໍ້ມູນ</string>
     <string name="session_header_last_known_description">ທີ່ຮູ້ຫຼ້າສຸດ</string>
     <string name="session_menu_more_description">ເພີ່ມເຕີມ</string>
@@ -183,7 +182,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">ວ່າງ</string>
     <string name="session_activity_starting_up">ກຳລັງເລີ່ມ</string>
     <string name="session_activity_thinking">ຄິດ</string>
     <string name="session_activity_long_work">ວຽກໃຊ້ເວລາດົນ</string>

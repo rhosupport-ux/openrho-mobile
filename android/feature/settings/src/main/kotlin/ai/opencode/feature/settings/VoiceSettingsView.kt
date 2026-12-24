@@ -109,6 +109,7 @@ internal fun rememberVoiceSharedRevision(): Any {
         remember { shared(ExperimentalFeature.voiceSessionDelegator.key).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.voiceDelegatorChoice).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.voiceModelsByServer).flow }.collectAsState().value,
+        remember { shared(VoiceSharedKeys.voiceMakersByServer).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.rhoVoiceModelsByServer).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.rhoVoicesByServer).flow }.collectAsState().value,
         remember { shared(VoiceSharedKeys.rhoVoiceSelectionByServer).flow }.collectAsState().value,

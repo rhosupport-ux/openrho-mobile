@@ -141,7 +141,6 @@
     <string name="session_back_to_main_description">Volver a la sesión principal</string>
     <string name="session_header_open_from_catch_up_label">Abrir la sesión y salir de «Ponerse al día»</string>
     <string name="session_header_show_details_label">Mostrar detalles de la sesión</string>
-    <string name="session_header_idle_description">En reposo</string>
     <string name="session_header_syncing_description">Sincronizando</string>
     <string name="session_header_last_known_description">Último estado conocido</string>
     <string name="session_menu_more_description">Más</string>
@@ -193,7 +192,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">En reposo</string>
     <string name="session_activity_starting_up">Iniciando</string>
     <string name="session_activity_thinking">Pensando</string>
     <string name="session_activity_long_work">Trabajo prolongado</string>

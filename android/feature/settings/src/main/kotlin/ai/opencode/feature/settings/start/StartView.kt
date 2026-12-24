@@ -485,7 +485,7 @@ private fun StartServer(catalog: StartCatalog, reduceMotion: Boolean) {
                 Modifier.alpha((shown.value - index).coerceIn(0f, 1f)),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 14.dp, tint = colors.accent)
+                OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 14.dp, tint = if (colors.isDark) Color(0xFF8DE4AB) else Color(0xFF13703B)) // the house look's green
                 Text(stringResource(line), style = OpenCodeTextStyles.subheadline, color = colors.text)
             }
         }

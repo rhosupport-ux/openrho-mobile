@@ -20,7 +20,7 @@
     <string name="app_crash_subject">OpenRho crash report</string>
 
     <!-- Connection screen -->
-    <string name="app_servers_title">Servers</string>
+    <string name="app_servers_title">My Servers</string>
     <string name="app_servers_back_description">Back to %1$s</string>
     <string name="app_server_fallback_name">server</string>
     <string name="app_connection_intro_returning">Pick up where you left off, or pair another server.</string>
@@ -107,7 +107,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connected to %1$s</string>
-    <string name="app_account_your_servers">Your servers</string>
+    <string name="app_account_your_servers">My Servers</string>
     <string name="app_account_sign_in_hint">Sign in to RHOBEAR to reach the servers on your account from anywhere, no address or password needed.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_sign_in_apple" translatable="false">Sign in with Apple</string>
@@ -132,7 +132,7 @@
     <string name="app_account_delete_sign_in_again">To delete your account, sign out, sign in again, then delete within 5 minutes. This makes sure it’s you.</string>
     <string name="app_account_delete_apple_plan">You have a plan with the App Store. Cancel it there first, then delete your account.</string>
     <string name="app_account_delete_failed">Couldn’t delete your account. Try again, or write to support@rhobear.ai.</string>
-    <string name="app_account_no_servers">No servers on your account yet. Open OpenRho desktop on your server and sign in there with the same account.</string>
+    <string name="app_account_no_servers">No servers on your account yet. Open OpenRho on your computer and sign in there with the same account.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>
     <string name="app_account_no_browser">There’s no browser on this phone to sign in with. Install or turn on a browser, then try again.</string>
@@ -141,6 +141,21 @@
     <string name="app_account_signed_out">Your RHOBEAR sign-in ended. Sign in again to see your servers.</string>
     <string name="app_account_expired">That sign-in took too long and expired. Try again.</string>
     <string name="app_account_failed">Sign-in didn’t finish (%1$s). Try again.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plan</string>
+    <string name="app_plans_per_month">%1$s a month</string>
+    <string name="app_plans_get">Get %1$s</string>
+    <string name="app_plans_terms">Renews every month at this price until you cancel in Google Play.</string>
+    <string name="app_plans_credits_left">%1$s of %2$s credits left</string>
+    <string name="app_plans_renews">Renews on %1$s</string>
+    <string name="app_plans_ends">Ends on %1$s</string>
+    <string name="app_plans_manage">Manage in Google Play</string>
+    <string name="app_plans_pending">Google Play is still waiting for your payment. Your plan opens when it arrives.</string>
+    <string name="app_plans_has_one">This account already has a plan.</string>
+    <string name="app_plans_other_account">The plan on this Google account belongs to another RHOBEAR account. Sign in with that one to use it.</string>
+    <string name="app_plans_paid_not_open">You’ve paid, but we couldn’t open your plan yet. You won’t pay twice.</string>
+    <string name="app_plans_failed">Couldn’t get the plan. Try again.</string>
+    <string name="app_plans_delete_first">Google Play still renews your plan. Cancel it there first, then delete your account.</string>
     <string name="app_pairing_invalid_code">That isn’t an OpenRho pairing code. In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), then scan its QR code or copy its link.</string>
     <string name="app_pairing_unusable_address">Couldn’t use “%1$s” from this pairing code: it %2$s.</string>
     <string name="app_pairing_loopback">That server only listens on localhost, so this %1$s can’t reach it. Pair from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing) instead, which works from any network.</string>

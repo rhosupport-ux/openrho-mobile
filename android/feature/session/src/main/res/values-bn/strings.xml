@@ -8,6 +8,9 @@
     <string name="session_background_work_expanded_description">প্রসারিত</string>
     <string name="session_background_work_open_subagent_label">সাবএজেন্টের সেশন খুলুন</string>
     <string name="session_background_work_show_shell_label">শেলের আউটপুট দেখান</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">প্রস্তাবিত</string>
+    <string name="session_for_you_placeholder">নিজের ভাষায় বলুন</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">লক্ষ্যটি দেখান</string>
     <string name="session_goal_following">লক্ষ্য অনুসরণ করা হচ্ছে</string>
@@ -65,6 +68,7 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">সার্ভার সম্পাদনা করুন…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">প্রথমে কী করি?</string>
     <string name="session_starter_prompt_pick_label">এটি বার্তায় লিখুন</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">নাম পরিবর্তন করা যায়নি</string>
@@ -80,6 +84,11 @@
     <string name="session_fork">ফর্ক</string>
     <string name="session_toggle_on_description">চালু</string>
     <string name="session_toggle_off_description">বন্ধ</string>
+    <string name="session_menu_thinking">চিন্তা</string>
+    <string name="session_menu_thinking_open">সবসময় খোলা</string>
+    <string name="session_menu_thinking_folded">ভাঁজ করা</string>
+    <string name="session_menu_thinking_hidden">লুকানো</string>
+    <string name="session_read_answers_aloud">উত্তর জোরে পড়ুন</string>
     <string name="session_export">রপ্তানি</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -139,7 +148,6 @@
     <string name="session_back_to_main_description">মূল সেশনে ফিরে যান</string>
     <string name="session_header_open_from_catch_up_label">সেশন খুলে আপডেট দেখা থেকে বের হন</string>
     <string name="session_header_show_details_label">সেশনের বিস্তারিত দেখান</string>
-    <string name="session_header_idle_description">নিষ্ক্রিয়</string>
     <string name="session_header_syncing_description">সিঙ্ক হচ্ছে</string>
     <string name="session_header_last_known_description">সর্বশেষ জানা</string>
     <string name="session_menu_more_description">আরও</string>
@@ -188,7 +196,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">নিষ্ক্রিয়</string>
     <string name="session_activity_starting_up">শুরু হচ্ছে</string>
     <string name="session_activity_thinking">ভাবছেন</string>
     <string name="session_activity_long_work">দীর্ঘ সময়ের কাজ</string>
@@ -327,12 +334,18 @@
 
     <!-- Header and screens -->
     <string name="session_new_session_title">নতুন সেশন</string>
+    <string name="session_new_chat_title">নতুন চ্যাট</string>
     <string name="session_pasted_text_screen_title">পেস্ট করা পাঠ্য</string>
     <string name="session_pasted_text_viewer_screen_title">পেস্ট করা পাঠ্যের ভিউয়ার</string>
     <string name="session_context_summary">%2$s-এর %1$d%%</string>
     <string name="session_context_accessibility_value">%2$s টোকেনের %1$d%% ব্যবহৃত</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">আমার ডাউনলোডগুলো দেখুন এবং বলুন কোনগুলো সরানো যাবে। এখন কিছু পরিবর্তন করবেন না।</string>
+    <string name="session_no_models_title">কম্পিউটারে একটা কাজ বাকি</string>
+    <string name="session_no_models_note">সেখানে OpenRho জিজ্ঞেস করবে কোন মডেল ব্যবহার করতে হবে। একটি বেছে নিন, তারপর এখান থেকে তার সাথে কথা বলতে পারবেন।</string>
+    <string name="session_no_models_done">হওয়া গেছে, শুরু করুন</string>
+    <string name="session_starter_set_up">আমাকে OpenRho-তে %1$s সেট আপ করতে সাহায্য করুন</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">আউটপুট রিফ্রেশ করা যায়নি</string>

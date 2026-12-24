@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">Бозгашт ба ҷаласаи асосӣ.</string>
     <string name="session_header_open_from_catch_up_label">Сессияро кушоед ва аз бохабаршавӣ бароед</string>
     <string name="session_header_show_details_label">Тафсилоти сессияро нишон диҳед</string>
-    <string name="session_header_idle_description">Бекор</string>
     <string name="session_header_syncing_description">Ҳамоҳангсозӣ</string>
     <string name="session_header_last_known_description">Охирин ҳолати маълум</string>
     <string name="session_menu_more_description">Бештар</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Бекор</string>
     <string name="session_activity_starting_up">Оғоз мешавад</string>
     <string name="session_activity_thinking">Андешаронӣ</string>
     <string name="session_activity_long_work">Кори тӯлонӣ</string>

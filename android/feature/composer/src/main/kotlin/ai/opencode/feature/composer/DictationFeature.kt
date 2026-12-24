@@ -303,12 +303,18 @@ object DictationFeature : Reducer<DictationFeature.State, DictationFeature.Actio
      * Starts a recording after [draft]'s typed text. The mic starts now, from the
      * touch (`DictationClient.begin`); the effect only adopts the press's recording.
      */
-    fun start(state: State, draft: String, dictation: DictationClient, capturesAudio: Boolean = false): Reduced<State, Action> {
+    fun start(
+        state: State,
+        draft: String,
+        dictation: DictationClient,
+        capturesAudio: Boolean = false,
+        maker: DictationMaker? = null,
+    ): Reduced<State, Action> {
         // The engine streams whole-session transcripts; they land after whatever
         // was already typed. The base lives in state: a session switch moves the
         // recording to a composer with other text.
         val recording = state.recording
-        val input = DictationInput(capturesAudio)
+        val input = DictationInput(capturesAudio, maker)
         val press = dictation.begin(input)
         val next = state.copy(error = null, phase = Phase.Preparing, base = State.base(after = draft), press = press)
         val effect = Effect.run<Action>(

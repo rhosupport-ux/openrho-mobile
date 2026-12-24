@@ -173,6 +173,8 @@ enum class SFSymbol(val sfName: String, @DrawableRes val drawable: Int) {
     MicSlashFill("mic.slash.fill", R.drawable.ms_mic_off_fill),
     MusicNote("music.note", R.drawable.ms_music_note),
     MinusCircleFill("minus.circle.fill", R.drawable.ms_do_not_disturb_on_fill),
+    MoonFill("moon.fill", R.drawable.ms_dark_mode_fill),
+    SunMaxFill("sun.max.fill", R.drawable.ms_light_mode_fill),
     MoonZzz("moon.zzz", R.drawable.ms_bedtime),
     Network("network", R.drawable.ms_public),
     NetworkSlash("network.slash", R.drawable.ms_public_off),
