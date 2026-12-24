@@ -272,6 +272,7 @@ fun SessionView(
     val errorMessage by store.observe { it.errorMessage }
     val identity by store.observe { it.transcriptIdentity }
     val showsSessionMedia by store.observe { it.sessionMediaFilter != null }
+    val showsFilesPage by store.observe { it.filesPage != null }
     // Read in composition, not in the SideEffect: SideEffect reads aren't observed, so an import
     // finishing would leave the host's copy stale.
     val isImportingImages = importer.isLoadingImages
@@ -345,7 +346,7 @@ fun SessionView(
             // The screen leaves the accessibility tree while Session Media covers it.
             modifier = Modifier
                 .semantics { isTraversalGroup = true }
-                .then(if (showsSessionMedia) Modifier.clearAndSetSemantics {} else Modifier),
+                .then(if (showsSessionMedia || showsFilesPage) Modifier.clearAndSetSemantics {} else Modifier),
         ) {
             GoalPresentation(
                 anchor = goalAnchor,
@@ -495,6 +496,14 @@ fun SessionView(
         if (!isInertPreview) {
             SessionAttachmentMenu(store, composerHost, importer, attachmentMenu)
             SessionMediaPage(store, Modifier.matchParentSize())
+            val filesContext = LocalContext.current
+            val filesPresenter = LocalMediaPresenter.current
+            val filesReducedMotion = rememberReduceMotion()
+            FilesPage(store, Modifier.matchParentSize()) { file ->
+                SessionTranscriptView.handle(
+                    TranscriptAction.OpenFile(file), store, filesContext, composerHost, filesPresenter, filesReducedMotion,
+                )
+            }
             val lacksModels by store.observe { it.lacksModels }
             val asksModels by store.observe { it.isLoadingModels }
             if (lacksModels) OneThingLeft(asksModels, onStart = { store.send(Action.ModelsChanged) }, Modifier.matchParentSize())

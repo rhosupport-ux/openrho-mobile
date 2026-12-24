@@ -382,7 +382,7 @@ private fun HomeSessionStack(
     val drawerOpen by store.observe { it.isDrawerOpen }
     val sheetPresented by store.observe {
         val top = it.topDetail
-        top?.activePicker != null || top?.shellOutput != null
+        top?.activePicker != null || top?.shellOutput != null || top?.filesPage != null
     }
     val listContext by remember(store) {
         store.states.map { it.sessionListContext(it.sessionDetail?.session) }.distinctUntilChanged()

@@ -661,6 +661,9 @@ private fun SessionMenu(
                 contentPadding = PaddingWithIndent,
             )
         }
+        MenuItem(stringResource(R.string.session_files_title), SFSymbol.Folder, Modifier.testTag("session-menu-files")) {
+            send(Action.FilesPageTapped)
+        }
         MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
             send(Action.SessionMediaTapped)
         }

@@ -364,6 +364,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionMediaNothingNew: Boolean = false,
         /** The server's folders, browsed from the Project sheet (`@Presents`). */
         val folderBrowser: FolderBrowserFeature.State? = null,
+        /** The session's own folder, read from the `…` menu's Files (`@Presents`). */
+        val filesPage: FilesPageFeature.State? = null,
         /** What the latest reply filled; null when unknown or nothing fills it. */
         val contextUsage: OpenCodeContextUsage? = null,
         /** A step ended since the last context read, so the next refresh reads it. */
@@ -873,6 +875,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class SessionMenu(val action: SessionSheetFeature.Action) : Action
         data class SessionSheet(val action: SessionSheetFeature.Action) : Action
         data class FolderBrowser(val action: PresentationAction<FolderBrowserFeature.Action>) : Action
+        data class FilesPage(val action: PresentationAction<FilesPageFeature.Action>) : Action
+        /** Files in the `…` menu: the session's own folder. */
+        data object FilesPageTapped : Action
         data class Autocomplete(val action: ComposerAutocompleteAction) : Action
         data class Delegate(val delegate: SessionFeature.Delegate) : Action
 
@@ -1113,6 +1118,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceSideQuestions,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
+            SessionFeature::reduceFilesPage,
             SessionFeature::reduceHistory,
         )
     }

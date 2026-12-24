@@ -51,7 +51,11 @@ data class OpenCodeProject(
 }
 
 /** One folder on the server and the folders directly inside it, as absolute paths (`GET /api/fs/list`). */
-data class OpenCodeDirectoryListing(val directory: String, val folders: List<String>)
+data class OpenCodeDirectoryListing(
+    val directory: String,
+    val folders: List<String>,
+    val files: List<String> = emptyList(),
+)
 
 @Serializable
 data class OpenCodeModelRef(
