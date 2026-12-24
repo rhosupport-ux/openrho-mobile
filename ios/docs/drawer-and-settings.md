@@ -163,7 +163,11 @@ an emailed link. Signed in: the account's computers (`GET /v1/machines`), Sign O
   in a log.
 - **Delete Account…** deletes the whole RHOBEAR account after the person says they need no copy of their
   data. The cloud asks for a sign-in within the last 5 minutes; the sheet says what to do.
-- Tests: `RhobearAccountTests`.
+- **Plan (`PlanFeature`, `PlanSection`), only in a build with `STORE_PLANS=1`:** the account's plan whoever bills it, or
+  Lite, Pro and Max through the App Store while it has none. The cloud is asked before the store's sheet opens and opens
+  the plan itself after asking Apple; the phone only hands the transaction in, and finishes it once the cloud has it.
+  Prices are the store's own. The app never mentions buying anywhere else.
+- Tests: `RhobearAccountTests`, `StorePlansTests`.
 
 ### First Run (Resonance)
 

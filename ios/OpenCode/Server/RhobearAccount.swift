@@ -39,6 +39,24 @@ nonisolated struct RhobearMachine: Equatable, Codable, Sendable, Identifiable {
   }
 }
 
+/// The account's plan (`GET /v1/plans/status`). `channel` says who bills it: web, apple or google.
+nonisolated struct RhobearPlan: Equatable, Codable, Sendable {
+  var active: Bool
+  var plan: String?
+  var label: String?
+  var channel: String?
+  var credits: Credits?
+
+  nonisolated struct Credits: Equatable, Codable, Sendable {
+    var granted: Double
+    var left: Double
+    var periodEnd: String?
+    var renews: Bool
+  }
+
+  static let none = Self(active: false)
+}
+
 /// A refused or failed account call: `code` is the cloud's `error` (or
 /// `network`), `status` its HTTP status (0 offline).
 nonisolated struct RhobearAccountError: Error, Equatable, Sendable {
@@ -181,6 +199,26 @@ nonisolated struct RhobearAccountClient: Sendable {
       "description": report.description, "good_faith": true, "accurate": true,
     ])
     return answer.reference
+  }
+
+  /// `GET /v1/plans/status`: the account's plan and what is left of it, whoever bills it.
+  func plan(_ account: RhobearAccount) async throws(RhobearAccountError) -> RhobearPlan {
+    try await call("GET", ["v1", "plans", "status"], account: account)
+  }
+
+  /// `POST /v1/plans/store/prepare`, before the App Store's sheet opens: refused (`pack_active`) while the account
+  /// has a plan anywhere. Returns the token that ties the purchase to this account.
+  func preparePlanPurchase(_ account: RhobearAccount) async throws(RhobearAccountError) -> UUID {
+    struct Answer: Decodable { var accountToken: UUID }
+    let answer: Answer = try await call("POST", ["v1", "plans", "store", "prepare"], account: account, body: ["store": "apple"])
+    return answer.accountToken
+  }
+
+  /// `POST /v1/plans/store/verify`: hands in a paid purchase. The cloud asks Apple itself; the plan is open when this returns.
+  func verifyPlanPurchase(_ account: RhobearAccount, transactionID: String) async throws(RhobearAccountError) {
+    let _: Ignored = try await call(
+      "POST", ["v1", "plans", "store", "verify"], account: account, body: ["store": "apple", "transactionId": transactionID]
+    )
   }
 
   /// The paired-server form of `machine`: the relay's address for it, authorized by the session.

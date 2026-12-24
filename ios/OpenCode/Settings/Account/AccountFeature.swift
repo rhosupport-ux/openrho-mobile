@@ -33,6 +33,8 @@ struct AccountFeature {
     /// How a deletion went, when that isn't an error.
     var notice: String?
     var error: String?
+    /// The account's plan, and buying one (`PlanFeature.swift`).
+    var plan = PlanFeature.State()
     @Shared(.rhobearAccount) var account: RhobearAccount?
   }
 
@@ -86,6 +88,7 @@ struct AccountFeature {
     /// The person confirmed deleting the account and wants no copy of their data.
     case deleteConfirmed
     case deleted(RhobearAccount, Result<Bool, RhobearAccountError>)
+    case plan(PlanFeature.Action)
     case delegate(Delegate)
   }
 
@@ -103,8 +106,10 @@ struct AccountFeature {
   @Dependency(\.webSignIn) var webSignIn
   @Dependency(\.haptics) var haptics
   @Dependency(\.continuousClock) var clock
+  @Dependency(\.storePlans) var storePlans
 
   var body: some Reducer<State, Action> {
+    Scope(state: \.plan, action: \.plan) { PlanFeature() }
     Reduce(core)
   }
 
@@ -321,7 +326,7 @@ struct AccountFeature {
         return signedOut(&state)
       }
 
-    case .delegate:
+    case .plan, .delegate:
       return .none
     }
   }
@@ -340,7 +345,7 @@ struct AccountFeature {
       }
     }
     state.isLoadingMachines = true
-    return .run { send in
+    let machines: Effect<Action> = .run { send in
       do throws(RhobearAccountError) {
         await send(.machinesLoaded(account, .success(try await client.machines(account))))
       } catch {
@@ -348,6 +353,7 @@ struct AccountFeature {
       }
     }
     .cancellable(id: CancelID.machines, cancelInFlight: true)
+    return storePlans.isOn ? .merge(machines, .send(.plan(.requested))) : machines
   }
 
   /// The browser or an emailed link came back with a sign-in's code, or why it failed.
@@ -394,6 +400,7 @@ struct AccountFeature {
     state.isLoadingMachines = false
     state.isDeleting = false
     state.isSigningOut = false
+    state.plan = PlanFeature.State()
     let options: Effect<Action> = state.methods == nil ? refresh(&state) : .none
     return .merge(.cancel(id: CancelID.machines), .cancel(id: CancelID.credit), .send(.delegate(.signedOut)), options)
   }
@@ -420,6 +427,8 @@ private func deletionProblem(_ error: RhobearAccountError) -> String {
     "To delete your account, sign out, sign in again, then delete within 5 minutes. This makes sure it’s you."
   case "apple_subscription_still_active":
     "You have a plan with the App Store. Cancel it there first, then delete your account."
+  case "store_plan_still_renewing":
+    "Your plan still renews. Cancel it where you got it first, then delete your account."
   case "network", "unauthorized":
     accountProblem(error)
   default:

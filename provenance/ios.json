@@ -363,7 +363,7 @@
       "upstream": "https://github.com/anomalyco/opencode-mobile",
       "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
       "license": "MIT",
-      "summary": "Sign in with RHOBEAR and the account's servers over the cloud relay; the first page says what OpenRho is and sends the download link; what to try when nothing answers; no row for notifications this build cannot send.",
+      "summary": "Sign in with RHOBEAR and the account's servers over the cloud relay; the first page says what OpenRho is and sends the download link; what to try when nothing answers; no row for notifications this build cannot send; the account's plan, and Lite, Pro and Max through the App Store, off unless built with STORE_PLANS=1.",
       "modified_upstream_files": [
         "ios/OpenCode/App/AppFeature+Resonance.swift",
         "ios/OpenCode/App/AppFeature.swift",
@@ -390,7 +390,8 @@
         "ios/OpenCodeTests/SessionLinkTests.swift",
         "ios/OpenCodeTests/SystemIntegrationTests.swift",
         "ios/OpenCodeTests/TestIsolationGuardTests.swift",
-        "ios/docs/drawer-and-settings.md"
+        "ios/docs/drawer-and-settings.md",
+        "ios/docs/releasing.md"
       ],
       "original_files": [
         "ios/OpenCode/App/AppFeature+Account.swift",
@@ -401,9 +402,13 @@
         "ios/OpenCode/Server/RhobearAccount.swift",
         "ios/OpenCode/Settings/Account/AccountFeature.swift",
         "ios/OpenCode/Settings/Account/AccountView.swift",
+        "ios/OpenCode/Settings/Account/PlanFeature.swift",
+        "ios/OpenCode/Settings/Account/PlanSection.swift",
+        "ios/OpenCode/Settings/Account/StorePlansClient.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-22-01-rhobear-sign-in.swift",
         "ios/OpenCode/System/WebSignIn.swift",
-        "ios/OpenCodeTests/RhobearAccountTests.swift"
+        "ios/OpenCodeTests/RhobearAccountTests.swift",
+        "ios/OpenCodeTests/StorePlansTests.swift"
       ]
     },
     {
