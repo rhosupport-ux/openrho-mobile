@@ -102,7 +102,7 @@ g = film("2-first-job", 100)
 tap("Look through my Downloads", exact=False); time.sleep(2); say("s10-typed"); sh("input", "keyevent", "4"); time.sleep(1)
 maybe("Send", exact=False); 
 for i in range(7): time.sleep(1); shot(f"s11-working-{i}")
-back(); time.sleep(1); shot("s11-list-while-working"); maybe("Close", 2); time.sleep(20); say("s12-answer"); time.sleep(20); say("s13-answer")
+back(); time.sleep(1); shot("s11-list-while-working"); sh("input", "tap", "1150", "1200"); time.sleep(20); say("s12-answer"); time.sleep(20); say("s13-answer")
 keep(g, "2-first-job")
 h = film("3-reads-itself", 90)
 maybe("More", 6); say("s14-menu"); maybe("Read Answers Aloud", 5, exact=False); time.sleep(2); say("s15-chosen"); maybe("More", 6); shot("s15-menu-on"); maybe("Thinking", 5); say("s15-thinking"); back()
