@@ -102,10 +102,13 @@ public final class PhoneLibraryLiveSession: NSObject, PhoneLibrarySession, URLSe
     return PhoneHTTPResult(status: http.statusCode, headers: headers, body: data, url: url)
   }
 
-  /// Cancels the downloads that are writing into this folder right now. Finished pieces stay on disk.
+  /// Cancels the downloads that are writing into this folder right now, and into every sub-folder of it. Finished
+  /// pieces stay on disk. Every task is named by its path from the models folder, which starts with the part
+  /// folder's name, so pieces of a model of several files are stopped too.
   public func cancelDownloads(in folder: URL) async {
     // Asked of iOS, not of our own list: an earlier run of the app may have started some of them.
-    let prefix = folder.lastPathComponent + "/"
+    let relative = Self.relativePath(of: folder, in: self.folder)
+    let prefix = relative.map { $0.isEmpty ? "" : $0 + "/" } ?? (folder.lastPathComponent + "/")
     for session in [wifiSession!, anySession!] {
       for task in await session.allTasks where task.taskDescription?.hasPrefix(prefix) == true {
         task.cancel()
@@ -167,9 +170,11 @@ public final class PhoneLibraryLiveSession: NSObject, PhoneLibrarySession, URLSe
     allowsCellular: Bool
   ) async throws -> PhoneHTTPResult {
     let session = allowsCellular ? anySession! : wifiSession!
-    let part = destination.deletingLastPathComponent()
-    // Folder and piece, not the whole path: iOS may move the app's folders between two runs.
-    let name = "\(part.lastPathComponent)/\(destination.lastPathComponent)"
+    // Path from the models folder, not the whole path: iOS may move the app's folders between two runs. It starts
+    // with the part folder's name, so a piece in a sub-folder (a model of several files) is found again by
+    // `cancelDownloads(in:)` and moved to the right place when it finishes.
+    let name = Self.relativePath(of: destination, in: folder).flatMap { $0.isEmpty ? nil : $0 }
+      ?? "\(destination.deletingLastPathComponent().lastPathComponent)/\(destination.lastPathComponent)"
     let stopped = Flag()
     return try await withTaskCancellationHandler {
       try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<PhoneHTTPResult, any Error>) in
@@ -200,6 +205,21 @@ public final class PhoneLibraryLiveSession: NSObject, PhoneLibrarySession, URLSe
 
   private static func key(_ session: URLSession, _ task: URLSessionTask) -> String {
     "\(session.configuration.identifier ?? "")#\(task.taskIdentifier)"
+  }
+
+  /// A file's path inside the models folder, or nil when it lies outside it. Empty for the folder itself.
+  private static func relativePath(of url: URL, in folder: URL) -> String? {
+    var base = folder.standardizedFileURL.path
+    while base.count > 1, base.hasSuffix("/") {
+      base.removeLast()
+    }
+    var path = url.standardizedFileURL.path
+    while path.count > 1, path.hasSuffix("/") {
+      path.removeLast()
+    }
+    if path == base { return "" }
+    guard path.hasPrefix(base + "/") else { return nil }
+    return String(path.dropFirst(base.count + 1))
   }
 
   /// Set once, from anywhere; what waits for it runs once.
