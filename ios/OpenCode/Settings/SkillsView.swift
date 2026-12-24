@@ -59,7 +59,7 @@ struct SkillsView: View {
           ForEach(skills) { skill in
             SkillRow(
               skill: skill,
-              isOn: store.skillIsOn(skill),
+              isOn: store.state.skillIsOn(skill),
               isChanging: store.changingSkills.contains(skill.id)
             ) { on in
               store.send(.skillToggled(id: skill.id, on: on))

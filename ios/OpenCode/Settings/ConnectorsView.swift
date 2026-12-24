@@ -79,8 +79,9 @@ struct ConnectorsView: View {
               mcp: mcp,
               computer: store.server.friendlyName,
               isChanging: store.changingMCP.contains(mcp.name),
-              signInOption: store.signInOption(mcp),
+              signInOption: store.state.signInOption(mcp),
               onToggle: { store.send(.connectorToggled(name: mcp.name, on: $0)) },
+              onChoose: { store.send(.connectorChosen(name: mcp.name, may: $0)) },
               onSignIn: { store.send(.signInTapped(mcp.name)) },
               onTryAgain: { store.send(.connectTapped(mcp.name)) },
               onShowReason: { reasonFor = mcp }
@@ -92,6 +93,8 @@ struct ConnectorsView: View {
           } else if let problem = store.loadProblem {
             Text(problem.sentence).foregroundStyle(.red)
             Button("Try Again") { store.send(.refreshPulled) }
+          } else if servers.contains(where: { $0.may != nil && $0.status != .disabled }) {
+            Text("Ask: agents ask every time before they use it. Allowed: they ask only before they send or delete. Never: no agent uses it. Reads, until you choose: agents read with it and ask before they change something.")
           }
         }
       }
@@ -155,6 +158,7 @@ private struct ConnectorRow: View {
   let isChanging: Bool
   let signInOption: ServerCapabilitiesFeature.SignInOption?
   let onToggle: (Bool) -> Void
+  let onChoose: (OpenCodeMCPServer.May) -> Void
   let onSignIn: () -> Void
   let onTryAgain: () -> Void
   let onShowReason: () -> Void
@@ -190,6 +194,7 @@ private struct ConnectorRow: View {
           .accessibilityValue(mcp.status.connectorWords)
           .accessibilityIdentifier("connectors-switch-\(mcp.name)")
       }
+      choice
       actions
     }
     .padding(.vertical, 2)
@@ -220,6 +225,21 @@ private struct ConnectorRow: View {
           .font(.subheadline)
           .foregroundStyle(mcp.status.tint)
       }
+    }
+  }
+
+  /// What agents may do with it, on a computer that offers the choice and while it is on.
+  @ViewBuilder
+  private var choice: some View {
+    if let may = mcp.may, mcp.status != .disabled {
+      Picker("Agents may use it", selection: Binding(get: { may }, set: onChoose)) {
+        ForEach(OpenCodeMCPServer.May.allCases.filter { $0 != .reads || may == .reads }, id: \.self) { Text($0.words).tag($0) }
+      }
+      .font(.subheadline)
+      .disabled(isChanging)
+      .frame(minHeight: 44)
+      .accessibilityLabel("What agents may do with \(displayName)")
+      .accessibilityIdentifier("connectors-may-\(mcp.name)")
     }
   }
 

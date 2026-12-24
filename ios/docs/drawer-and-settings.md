@@ -1200,7 +1200,10 @@ window and every path below is off there (`SceneWindows.isSupported`,
   one **Let This Phone In** row opening `KeyDoorFeature`, then the list loads by itself.
   Each page says its own words for a first load, a computer that is off, an empty list, and an
   old computer without the route, with **Try Again** where trying helps; an old list stays
-  while a new one loads. Nothing is added or removed from the phone. The overview page keeps
+  while a new one loads. Nothing is added or removed from the phone. A computer that sends `may` with a connector gets a
+  menu under it while it isn't Off: **Allowed**, **Ask**, **Never**, and **Reads** only until one is
+  chosen (`PUT /api/experimental/mcp/{server}/may`); the choice shows at once and is read back from
+  the computer when it refuses. Without `may` there is no menu. The overview page keeps
   its look and uses the same reducer.
 - **Experimental** page (`ExperimentalSettingsView`, `Settings › Experimental`): the
   experiments in open groups by `ExperimentalGroup` (Composer, Calls, Drawer, Transcript;

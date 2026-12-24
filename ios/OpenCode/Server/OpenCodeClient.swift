@@ -176,6 +176,10 @@ nonisolated struct OpenCodeClient: Sendable {
   var setMCPConnected: @Sendable (_ server: OpenCodeServer, _ name: String, _ connected: Bool) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
   /// The server's MCP servers and their status (`GET /api/mcp`), for Settings › Connectors.
   var mcpServers: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [OpenCodeMCPServer] = { _ in [] }
+  /// What agents may do with a connector (`PUT /api/experimental/mcp/{server}/may`).
+  var setConnectorMay: @Sendable (
+    _ server: OpenCodeServer, _ name: String, _ may: OpenCodeMCPServer.May
+  ) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
   /// Turns a skill on or off (`POST /api/experimental/skill/{id}/turn`).
   var setSkillEnabled: @Sendable (
     _ server: OpenCodeServer, _ id: String, _ on: Bool
@@ -318,6 +322,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     serverCapabilities: requestServerCapabilities,
     setMCPConnected: requestSetMCPConnected,
     mcpServers: requestMCPServers,
+    setConnectorMay: requestSetConnectorMay,
     setSkillEnabled: requestSetSkillEnabled,
     startIntegrationOAuth: requestStartIntegrationOAuth,
     integrationOAuthStatus: requestIntegrationOAuthStatus,
@@ -364,6 +369,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     client.serverCapabilities = { _ in OpenCodeServerCapabilities(location: nil, mcpServers: [], skills: [], accounts: []) }
     client.setMCPConnected = { _, _, _ in }
     client.mcpServers = { _ in [] }
+    client.setConnectorMay = { _, _, _ in }
     client.setSkillEnabled = { _, _, _ in }
     client.startIntegrationOAuth = { _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
     client.integrationOAuthStatus = { _, _, _ in .pending }
