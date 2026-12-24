@@ -165,6 +165,7 @@ struct ModelVisibilitySettingsView: View {
       }
 
       Section("Providers") {
+        if store.isLoading, store.models.isEmpty { LoadingRows(count: 6, label: "Loading models") }
         ForEach(store.providers) { provider in
           NavigationLink {
             ModelVisibilityProviderView(store: store, providerID: provider.id)
@@ -210,9 +211,7 @@ struct ModelVisibilitySettingsView: View {
       }
     }
     .overlay {
-      if store.isLoading, store.models.isEmpty {
-        LoadingPage(label: "Loading models")
-      } else if let error = store.loadError, store.models.isEmpty {
+      if !store.isLoading, let error = store.loadError, store.models.isEmpty {
         ContentUnavailableView {
           Label("Couldn’t Load Models", systemImage: "exclamationmark.triangle")
         } description: {
