@@ -263,7 +263,8 @@ extra attempts; the identity is observational only (network-resilience.md).
 ## Trailing control
 
 - OpenRho differs from upstream here: the same box in every one of our apps. The
-  empty composer's trailing control is Talk (a wave on Send's disc), two-way voice
+  empty composer's trailing control is Talk (a wave on Send's disc; `MessageButton.swift` draws
+  wave, arrow and square as five bars that move, the house's one message button), two-way voice
   with this chat's agent (`TalkSetup.swift`, `ComposerControls.Talk`):
   - Empty and idle: dictation · Talk. Any words, picture or file turn the wave into
     Send's arrow in place; emptied again, it turns back. An attachment that failed or

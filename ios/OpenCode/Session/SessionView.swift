@@ -74,6 +74,7 @@ struct SessionView: View {
   @State var isImageDropTargeted = false
   @State var largeUpload: LargeUpload?
   @State var messageFieldFocused = false
+  @State var messageButtonFace = MessageButtonFace()
   /// The last `composerFocusRequest` acted on, and on which screen.
   @State private var handledFocusRequest: ComposerFocusRequest?
   /// Counts the proximity sensor covered: each restarts the warm window.

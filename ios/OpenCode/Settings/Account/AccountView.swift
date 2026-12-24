@@ -170,7 +170,7 @@ private struct SignInWays: View {
       Button("Send the Link", action: send)
         .disabled(!isValid || store.isWorking)
     } else {
-      Button("Email Me a Sign-In Link Instead") { showsEmail = true }
+      Button("Email me a link") { showsEmail = true }
         .disabled(store.isWorking)
     }
   }
@@ -263,9 +263,9 @@ private struct SignInButton: View {
 
   private var title: String {
     switch provider {
-    case .apple: "Sign in with Apple"
-    case .google: "Sign in with Google"
-    case .github: "Sign in with GitHub"
+    case .apple: "Continue with Apple"
+    case .google: "Continue with Google"
+    case .github: "Continue with GitHub"
     }
   }
 

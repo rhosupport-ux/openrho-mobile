@@ -82,8 +82,12 @@ private nonisolated struct PlanDesk: Sendable {
   /// The plan now; without one, a paid purchase the cloud hasn't heard of is handed in before anything is offered.
   func look() async -> PlanFeature.Shown {
     do throws(RhobearAccountError) {
-      let plan = try await cloud.plan(account)
-      if plan.active { return .init(current: plan) }
+      var plan = try await cloud.plan(account)
+      if plan.active {
+        // Without the counts the plan still shows.
+        plan.usage = try? await cloud.planUsage(account)
+        return .init(current: plan)
+      }
       for paid in await store.owned() {
         if let answer = await handIn(paid) { return answer }
       }

@@ -66,6 +66,8 @@ struct DrawerListRow: Equatable {
   var state: AgentState? = nil
   /// The chat's model, after the state; nil when the computer hasn't said.
   var model: String? = nil
+  /// What became of the work it pushed; nil without any.
+  var sign: PushedSign? = nil
   var muted: Bool
   /// Hidden from the list; it shows only in search results.
   var hidden = false
@@ -78,10 +80,18 @@ struct DrawerListRow: Equatable {
   var increasedContrast: Bool
   var style: DrawerListStyle
 
-  /// The small line under the title. In a narrow row its end, the model, gives way first.
+  /// The small line under the title: what it does, its model, what became of its work, as on the desktop.
+  /// In a narrow row the end gives way first.
   var detail: String? {
-    let parts = [state?.words, model].compactMap(\.self)
+    let parts = [stateWords, model, sign?.title].compactMap(\.self)
     return parts.isEmpty ? nil : parts.joined(separator: " · ")
+  }
+
+  /// The sign says the same as "Merged" or "Pull request open", only more exactly, and more than "Not known".
+  private var stateWords: String? {
+    guard let state else { return nil }
+    let saidBySign = state.name == .merged || state.name == .pullRequestOpen || state.name == .unknown
+    return sign != nil && saidBySign ? nil : state.words
   }
 
   var accessibilityValue: String {
@@ -89,8 +99,9 @@ struct DrawerListRow: Equatable {
     if isPinnedSection { parts.append("Pinned") }
     if muted { parts.append("Muted") }
     if hidden { parts.append("Hidden") }
-    if let state { parts.append(state.words) }
+    if let stateWords { parts.append(stateWords) }
     if let model { parts.append(model) }
+    if let sign { parts.append(sign.title) }
     if indicator == .unread { parts.append("Unread") }
     if !time.isEmpty { parts.append(time) }
     return parts.joined(separator: ", ")
@@ -345,6 +356,7 @@ extension DrawerListModel {
         indicator: indicator,
         state: state.agentState(for: session, indicator: indicator, status: status),
         model: modelName(session),
+        sign: state.pushedSigns[session.id],
         muted: status.isMuted(session.id),
         hidden: !hiddenIDs.isEmpty && hiddenIDs.contains(session.id),
         unread: status.isUnread(session),

@@ -10,12 +10,13 @@ struct StartPerson: Equatable {
   var credit: String?
 }
 
-/// You: the account, what the AI knows about the person, and their computers.
+/// You: the account, what the AI knows about the person, their computers and their plan.
 struct YouView: View {
   let store: StoreOf<StartFeature>
   let catalog: StartCatalog?
   let person: StartPerson?
   let computers: Int
+  let plan: StoreOf<PlanFeature>
 
   var body: some View {
     ScrollView {
@@ -34,6 +35,7 @@ struct YouView: View {
           StartRow(title: "My Servers", note: connected, action: { store.send(.asked(.computers)) }) {
             StartPicture(file: catalog?.icons["machines"]).frame(width: 40, height: 40)
           }
+          if person != nil { YourPlan(store: plan, icon: catalog?.icons["core"]) }
         }
       }
       .padding(.horizontal, 20)

@@ -179,6 +179,7 @@ var openCode = AppTarget(
         .generated("OpenCode/Settings/WhatsNew/WhatsNewList.generated.swift"),
         .resources("AppIcon.icon"),
         .resources("Vendor/Mermaid"),
+        .resources("Vendor/StlViewer"),
         // The first start's pictures, clips and catalog: one folder for both phones.
         .resources("../shared/first-start"),
         // The hand-drawn state symbols, as strokes: one file for both phones.

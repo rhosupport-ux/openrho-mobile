@@ -191,4 +191,25 @@ struct StorePlansTests {
     #expect(store.state.shown == onSale)
     #expect(world.finished.withLock { $0 } == ["t8", "t9"])
   }
+
+  @Test
+  func youSaysWhenAPlanRenewsAndOnlyAfterTheStoreThatItEnds() throws {
+    func plan(_ channel: String, renews: Bool = true) -> RhobearPlan {
+      RhobearPlan(active: true, label: "Pro", channel: channel, credits: .init(granted: 1, left: 1, periodEnd: "2027-01-14T12:00:00.000Z", renews: renews))
+    }
+    let day = try #require(plan("apple").day)
+    #expect(plan("apple").note == "Apple holds this plan, so you cancel it on Apple’s own page.")
+    #expect(plan("web").note == nil)
+    #expect(plan("apple", renews: false).note == "Your plan ends on \(day). You keep everything until then.")
+    #expect(plan("apple").whatStays == "Your plan runs until \(day). You keep everything until then. After that the credits from this plan end. Credit you bought yourself stays yours.")
+  }
+
+  @Test
+  func whatWasDoneIsSaidInTheCloudsOwnCounts() throws {
+    let answer = #"{"line":"tokens","label":"Pro","since":"2026-12-14T12:00:00.000Z","used":[{"icon":"imagine","n":12,"what":"pictures"},{"icon":"builds","n":1,"what":"answer from a model"}],"after":""}"#
+    let usage = try JSONDecoder().decode(RhobearPlan.Usage.self, from: Data(answer.utf8))
+    #expect(usage.lines == ["12 pictures", "1 answer from a model"])
+    #expect(usage.day != nil)
+    #expect(RhobearPlan.Usage(used: []).lines.isEmpty)
+  }
 }

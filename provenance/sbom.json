@@ -8,6 +8,15 @@
       "license": "MIT",
       "source": "https://github.com/anomalyco/opencode-mobile",
       "license_snapshot": "provenance/opencode-mobile-LICENSE.txt"
+    },
+    {
+      "name": "three",
+      "supplier": "three.js authors",
+      "version": "0.160.0",
+      "license": "MIT",
+      "source": "https://github.com/mrdoob/three.js",
+      "license_snapshot": "provenance/three-LICENSE.txt",
+      "scope": "stl-viewer.html, the turning 3D view of both apps"
     }
   ],
   "note": "Expand this inventory for each added direct dependency or adopted asset; existing transitive lockfiles and bundled notices remain authoritative for their packages."
