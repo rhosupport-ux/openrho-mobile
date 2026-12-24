@@ -77,8 +77,6 @@
     <string name="drawer_delete_sessions_message">ຈະລຶບເຊດຊັນເຫຼົ່ານີ້ອອກຈາກເຊີບເວີສຳລັບທຸກແອັບທີ່ເຊື່ອມຕໍ່.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">ຕ້ອງການຄຳຕອບຈາກເຈົ້າ</string>
-    <string name="drawer_inbox_working">ເຮັດວຽກ</string>
     <string name="drawer_inbox_unread">ຍັງບໍ່ອ່ານ</string>
 
     <!-- Drawer button -->
@@ -126,8 +124,6 @@
     <string name="drawer_row_pinned_state">ປັກໝຸດໄວ້</string>
     <string name="drawer_row_muted_state">ປິດສຽງໄວ້</string>
     <string name="drawer_row_hidden_state">ຫລົບຊ່ອນແລ້ວ</string>
-    <string name="drawer_row_needs_input_state">ຕ້ອງການຄຳຕອບຈາກເຈົ້າ</string>
-    <string name="drawer_row_working_state">ເຮັດວຽກ</string>
     <string name="drawer_row_unread_state">ຍັງບໍ່ອ່ານ</string>
     <string name="drawer_row_unsent_failed_state">ສົ່ງບໍ່ໄດ້</string>
     <string name="drawer_row_unsent_sending_state">ກຳລັງສົ່ງ</string>

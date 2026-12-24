@@ -77,8 +77,6 @@
     <string name="drawer_delete_sessions_message">វានឹងលុបសម័យទាំងនេះចេញពីម៉ាស៊ីនមេសម្រាប់កម្មវិធីភ្ជាប់ទាំងអស់។</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">ត្រូវការការឆ្លើយតបពីអ្នក</string>
-    <string name="drawer_inbox_working">ធ្វើការ</string>
     <string name="drawer_inbox_unread">មិនទាន់អាន</string>
 
     <!-- Drawer button -->
@@ -126,8 +124,6 @@
     <string name="drawer_row_pinned_state">បានខ្ទាស់</string>
     <string name="drawer_row_muted_state">បានបិទការជូនដំណឹង</string>
     <string name="drawer_row_hidden_state">បានលាក់</string>
-    <string name="drawer_row_needs_input_state">ត្រូវការការឆ្លើយតបពីអ្នក</string>
-    <string name="drawer_row_working_state">ធ្វើការ</string>
     <string name="drawer_row_unread_state">មិនទាន់អាន</string>
     <string name="drawer_row_unsent_failed_state">មិនអាចផ្ញើបាន</string>
     <string name="drawer_row_unsent_sending_state">កំពុងផ្ញើ</string>

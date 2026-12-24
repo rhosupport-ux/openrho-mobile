@@ -85,8 +85,6 @@
     <string name="drawer_delete_sessions_message">Tās tiks dzēstas no servera visiem klientiem.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Vajadzīga tava ievade</string>
-    <string name="drawer_inbox_working">Darbojas</string>
     <string name="drawer_inbox_unread">Nelasītās</string>
 
     <!-- Drawer button -->
@@ -134,8 +132,6 @@
     <string name="drawer_row_pinned_state">Piesprausta</string>
     <string name="drawer_row_muted_state">Apklusināta</string>
     <string name="drawer_row_hidden_state">Paslēpta</string>
-    <string name="drawer_row_needs_input_state">Vajadzīga tava ievade</string>
-    <string name="drawer_row_working_state">Darbojas</string>
     <string name="drawer_row_unread_state">Nelasīta</string>
     <string name="drawer_row_unsent_failed_state">Neizdevās nosūtīt</string>
     <string name="drawer_row_unsent_sending_state">Notiek sūtīšana</string>

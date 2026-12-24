@@ -49,6 +49,7 @@ import ai.opencode.server.live.requestModelCatalog
 import ai.opencode.server.live.requestMoveSession
 import ai.opencode.server.live.requestMoveToBackground
 import ai.opencode.server.live.requestPendingInputs
+import ai.opencode.server.live.requestPushedWork
 import ai.opencode.server.live.requestPrimaryAgents
 import ai.opencode.server.live.requestRedeemPairing
 import ai.opencode.server.live.requestRenameSession
@@ -82,6 +83,12 @@ import ai.opencode.server.live.requestRunningJobs
 import ai.opencode.server.live.requestCancelJob
 import ai.opencode.server.live.requestGenerate
 import ai.opencode.server.live.requestGoal
+import ai.opencode.server.live.requestAllowGuarded
+import ai.opencode.server.live.requestGuardEverywhere
+import ai.opencode.server.live.requestGuardGrants
+import ai.opencode.server.live.requestGuardState
+import ai.opencode.server.live.requestRemoveGuardGrant
+import ai.opencode.server.live.requestSetGuardMode
 import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
 import ai.opencode.server.live.requestTranscript
@@ -113,6 +120,10 @@ import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionReply
+import ai.opencode.server.model.GuardAnswer
+import ai.opencode.server.model.GuardGrant
+import ai.opencode.server.model.GuardMode
+import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
@@ -157,6 +168,8 @@ data class OpenCodeClient(
      * reads that boot that location: pass a bounded hot set, never the whole history.
      */
     val homeAttention: suspend (server: OpenCodeServer, roots: List<OpenCodeSession>, directories: List<String>) -> Set<String>,
+    /** What agents pushed: one session's (asked now) or, with null, every session's as last seen. Null from a computer without it. */
+    val pushedWork: suspend (server: OpenCodeServer, sessionID: String?) -> ai.opencode.server.model.PushedWork? = { _, _ -> null },
     /** Root sessions whose title contains `query`, newest first (`GET /api/session?search=`). */
     val searchSessions: suspend (server: OpenCodeServer, query: String, limit: Int) -> List<OpenCodeSession>,
     /**
@@ -217,6 +230,12 @@ data class OpenCodeClient(
     val cancelPendingInput: suspend (server: OpenCodeServer, sessionID: String, inputID: String) -> Unit,
     /** `message` tells the agent what to do instead; with one, a denial lets it continue. */
     val replyPermission: suspend (server: OpenCodeServer, sessionID: String, requestID: String, reply: OpenCodePermissionReply, message: String?) -> Unit,
+    val allowGuarded: suspend (server: OpenCodeServer, sessionID: String, requestID: String, reply: OpenCodePermissionReply, answer: GuardAnswer) -> Unit,
+    val guardState: suspend (server: OpenCodeServer, sessionID: String) -> GuardState?,
+    val guardEverywhere: suspend (server: OpenCodeServer) -> GuardState?,
+    val setGuardMode: suspend (server: OpenCodeServer, sessionID: String, mode: GuardMode) -> Unit,
+    val guardGrants: suspend (server: OpenCodeServer) -> List<GuardGrant>,
+    val removeGuardGrant: suspend (server: OpenCodeServer, id: String) -> Unit,
     val replyForm: suspend (server: OpenCodeServer, sessionID: String, formID: String, answer: Map<String, OpenCodeFormValue>) -> Unit,
     val cancelForm: suspend (server: OpenCodeServer, sessionID: String, formID: String, message: String?) -> Unit,
     val getSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
@@ -362,6 +381,7 @@ data class OpenCodeClient(
             homeSnapshot = ::requestHomeSnapshotSharingWindows,
             activeSessionParents = ::requestActiveSessionParents,
             homeAttention = ::requestHomeAttentionSharingWindows,
+            pushedWork = ::requestPushedWork,
             searchSessions = ::requestSearchSessions,
             sessionPage = ::requestSessionPage,
             transcript = ::requestTranscript,
@@ -391,6 +411,12 @@ data class OpenCodeClient(
             setPendingInputDelivery = ::requestSetPendingInputDelivery,
             cancelPendingInput = ::requestCancelPendingInput,
             replyPermission = ::requestReplyPermission,
+            allowGuarded = ::requestAllowGuarded,
+            guardState = ::requestGuardState,
+            guardEverywhere = ::requestGuardEverywhere,
+            setGuardMode = ::requestSetGuardMode,
+            guardGrants = ::requestGuardGrants,
+            removeGuardGrant = ::requestRemoveGuardGrant,
             replyForm = ::requestReplyForm,
             cancelForm = ::requestCancelForm,
             getSession = ::requestGetSession,
@@ -494,6 +520,12 @@ data class OpenCodeClient(
                     setPendingInputDelivery = { _, _, _, _ -> unimplemented("setPendingInputDelivery") },
                     cancelPendingInput = { _, _, _ -> unimplemented("cancelPendingInput") },
                     replyPermission = { _, _, _, _, _ -> unimplemented("replyPermission") },
+                    allowGuarded = { _, _, _, _, _ -> unimplemented("allowGuarded") },
+                    guardState = { _, _ -> null },
+                    guardEverywhere = { _ -> null },
+                    setGuardMode = { _, _, _ -> unimplemented("setGuardMode") },
+                    guardGrants = { _ -> unimplemented("guardGrants") },
+                    removeGuardGrant = { _, _ -> unimplemented("removeGuardGrant") },
                     replyForm = { _, _, _, _ -> unimplemented("replyForm") },
                     cancelForm = { _, _, _, _ -> unimplemented("cancelForm") },
                     getSession = { _, _ -> unimplemented("getSession") },

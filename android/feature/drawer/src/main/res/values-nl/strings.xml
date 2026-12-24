@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Dit verwijdert ze van de server voor alle clients.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Je invoer is nodig</string>
-    <string name="drawer_inbox_working">Bezig</string>
     <string name="drawer_inbox_unread">Ongelezen</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Vastgezet</string>
     <string name="drawer_row_muted_state">Gedempt</string>
     <string name="drawer_row_hidden_state">Verborgen</string>
-    <string name="drawer_row_needs_input_state">Je invoer is nodig</string>
-    <string name="drawer_row_working_state">Bezig</string>
     <string name="drawer_row_unread_state">Ongelezen</string>
     <string name="drawer_row_unsent_failed_state">Verzenden mislukt</string>
     <string name="drawer_row_unsent_sending_state">Verzenden</string>

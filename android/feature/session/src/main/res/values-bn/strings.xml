@@ -9,8 +9,6 @@
     <string name="session_background_work_open_subagent_label">সাবএজেন্টের সেশন খুলুন</string>
     <string name="session_background_work_show_shell_label">শেলের আউটপুট দেখান</string>
     <!-- For You card: what an agent chose to show, or asks -->
-    <string name="session_for_you_asks">আপনার উত্তর দরকার</string>
-    <string name="session_for_you_shows">দেখার জন্য</string>
     <string name="session_for_you_recommended">প্রস্তাবিত</string>
     <string name="session_for_you_placeholder">নিজের ভাষায় বলুন</string>
     <!-- Goal capsule and panel -->

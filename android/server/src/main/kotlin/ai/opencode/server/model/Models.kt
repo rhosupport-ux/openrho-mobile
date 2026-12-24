@@ -257,6 +257,8 @@ data class OpenCodeSession(
     val archivedMilliseconds: Long? = null,
     /** What the session's agent put up for the person to see or answer (`metadata.forYou`). */
     val forYou: ForYouCard? = null,
+    /** What it does and why it is quiet, by the computer's word; null from one that doesn't say. */
+    val reported: ReportedState? = null,
 ) {
     /** What every surface calls this session: the server's title, else its first prompt ([SessionTitle.display]). */
     val title: String get() = SessionTitle.display(serverTitle, firstPrompt)

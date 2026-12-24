@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Die Sitzungen werden für alle Clients vom Server entfernt.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Deine Eingabe ist nötig</string>
-    <string name="drawer_inbox_working">In Arbeit</string>
     <string name="drawer_inbox_unread">Ungelesen</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Angeheftet</string>
     <string name="drawer_row_muted_state">Stummgeschaltet</string>
     <string name="drawer_row_hidden_state">Versteckt</string>
-    <string name="drawer_row_needs_input_state">Deine Eingabe ist nötig</string>
-    <string name="drawer_row_working_state">In Arbeit</string>
     <string name="drawer_row_unread_state">Ungelesen</string>
     <string name="drawer_row_unsent_failed_state">Senden fehlgeschlagen</string>
     <string name="drawer_row_unsent_sending_state">Wird gesendet</string>

@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Θα αφαιρεθούν από τον διακομιστή για όλες τις εφαρμογές-πελάτες.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Χρειάζεται η συμβολή σας</string>
-    <string name="drawer_inbox_working">Εργασία</string>
     <string name="drawer_inbox_unread">Αδιάβαστες</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Καρφιτσωμένη</string>
     <string name="drawer_row_muted_state">Σε σίγαση</string>
     <string name="drawer_row_hidden_state">Κρυφή</string>
-    <string name="drawer_row_needs_input_state">Χρειάζεται η συμβολή σας</string>
-    <string name="drawer_row_working_state">Εργασία</string>
     <string name="drawer_row_unread_state">Αδιάβαστη</string>
     <string name="drawer_row_unsent_failed_state">Αδυναμία αποστολής</string>
     <string name="drawer_row_unsent_sending_state">Αποστολή</string>

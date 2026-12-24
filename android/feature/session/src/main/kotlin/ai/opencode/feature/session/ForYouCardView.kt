@@ -10,6 +10,8 @@ import ai.opencode.feature.media.LocalMediaPresenter
 import ai.opencode.feature.media.MermaidTheme
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.State
+import ai.opencode.feature.session.state.AgentState
+import ai.opencode.feature.session.state.AgentStateLabel
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptDisclosureState
@@ -90,6 +92,10 @@ internal fun ForYouCardView(store: StoreOf<State, Action>, card: ForYouCard, top
     val server by store.observe { it.server }
     val directory by store.observe { it.session?.directory }
     val answered by store.observe { it.answeredForYouID == card.id }
+    // The session's state, drawn as everywhere else. A card that asks waits for its person whatever the run says.
+    val state by store.observe {
+        AgentState.of(waitsForYou = card.asks, isRunning = it.isRunning, reported = it.session?.reported, pushed = null, speaks = false)
+    }
     val theme = if (colors.isDark) MermaidTheme.Dark else MermaidTheme.Light
     val send: (TranscriptAction) -> Unit = remember(store, context, host, presenter, theme) {
         { SessionTranscriptView.handle(it, store, context, host, presenter, theme = theme) }
@@ -134,11 +140,7 @@ internal fun ForYouCardView(store: StoreOf<State, Action>, card: ForYouCard, top
                 .testTag("for-you-card"),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                stringResource(if (card.asks) R.string.session_for_you_asks else R.string.session_for_you_shows),
-                style = OpenCodeTextStyles.footnote,
-                color = colors.secondaryText,
-            )
+            state?.let { AgentStateLabel(it) }
             Text(
                 card.title,
                 style = OpenCodeTextStyles.title2.copy(fontWeight = FontWeight.Bold),

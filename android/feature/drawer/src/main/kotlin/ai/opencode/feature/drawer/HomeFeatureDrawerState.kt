@@ -13,6 +13,7 @@ import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.DrawerBadge
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.pruneRequests
+import ai.opencode.feature.session.state.AgentState
 import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.feature.drawer.catchup.CatchUpFeature
 import ai.opencode.server.ServerSharedKeys
@@ -674,6 +675,20 @@ fun HomeFeature.State.statusSnapshot(busy: Set<String>? = null): StatusSnapshot 
         manuallyUnreadKeys = manuallyUnreadSessionKeys,
         readDates = sessionReadDates,
         offersForYou = offersForYou,
+    )
+
+/** The computer says what its sessions do (OpenRho 2.6.0). */
+val HomeFeature.State.tellsStates: Boolean get() = sessions.any { it.reported != null }
+
+/** Null while nothing trustworthy is known, as the row's status is. */
+fun HomeFeature.State.agentState(session: OpenCodeSession, status: StatusSnapshot): AgentState? =
+    if (!status.showsActivity) null
+    else AgentState.of(
+        waitsForYou = session.id in status.attention,
+        isRunning = session.id in status.busy,
+        reported = session.reported,
+        pushed = pushedSigns[session.id],
+        speaks = tellsStates,
     )
 
 fun HomeFeature.State.indicator(session: OpenCodeSession): Indicator = statusSnapshot().indicator(session)

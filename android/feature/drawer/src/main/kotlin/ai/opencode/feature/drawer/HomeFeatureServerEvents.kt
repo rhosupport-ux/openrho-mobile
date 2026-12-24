@@ -71,7 +71,7 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
                 Effect.none()
             }
             val refreshed = familyAndListRefresh(s)
-            return Reduced(refreshed.state, Effect.merge(refreshed.effect, voiceReconnect))
+            return Reduced(refreshed.state, Effect.merge(refreshed.effect, refreshPushedSigns(refreshed.state), voiceReconnect))
         }
 
         is OpenCodeServerEvent.SessionCreated -> {
@@ -259,11 +259,12 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             val refreshed = refreshSnapshot(s)
             s = refreshed.state
             val detail = s.sessionDetail
-            if (detail?.session == null) return Reduced(s, Effect.merge(refreshed.effect, notify))
+            if (detail?.session == null) return Reduced(s, Effect.merge(refreshed.effect, refreshPushedSigns(s), notify))
             return Reduced(
                 s,
                 Effect.merge(
                     refreshed.effect,
+                    refreshPushedSigns(s),
                     if (receivesRunState(detail)) sendToDetail(s, ended) else Effect.none(),
                     notify,
                 ),

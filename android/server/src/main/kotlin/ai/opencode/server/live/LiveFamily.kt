@@ -4,11 +4,13 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.internal.WireJson
 import ai.opencode.server.R
 import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
+import ai.opencode.server.model.ReportedState
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.instantFromMillis
 import ai.opencode.server.model.nonEmpty
@@ -321,4 +323,6 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     revertMessageID = payload.revert?.messageID,
     archivedMilliseconds = payload.time.archived?.toLong(),
     forYou = payload.metadata?.let { ForYouCard.read(it, payload.id) },
+    // A shape this app can't read is not known, and never fails the session.
+    reported = payload.state?.let { runCatching { WireJson.decodeFromJsonElement(ReportedState.serializer(), it) }.getOrNull() },
 )

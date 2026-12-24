@@ -181,6 +181,9 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
 
     is Action.ActiveAncestryResolved -> activeAncestryResolved(state, action.parents)
 
+    is Action.PushedSignsLoaded ->
+        Reduced(if (state.server.persistenceID == action.serverID) state.copy(pushedSigns = action.signs) else state)
+
     is Action.AttentionRefreshed -> {
         val sessionIDs = action.sessionIDs
         var s = state.copy(attentionSessionIDs = sessionIDs)
@@ -500,6 +503,22 @@ internal fun HomeFeature.refreshAttention(state: State): Effect<Action> {
             board.attentionRead(server.persistenceID, false)
         }
     }.cancellable(HomeFeature.CancelID.Attention, cancelInFlight = true)
+}
+
+/** Asked when the stream connects and when a run ends, never on a timer. */
+internal fun HomeFeature.refreshPushedSigns(state: State): Effect<Action> {
+    val server = state.server
+    val client = dependency(OpenCodeClient)
+    return Effect.run<Action> { send ->
+        val work = try {
+            client.pushedWork(server, null)
+        } catch (cancellation: CancellationException) {
+            throw cancellation
+        } catch (_: Exception) {
+            null
+        }
+        if (work != null) send(Action.PushedSignsLoaded(server.persistenceID, work.signs))
+    }.cancellable(HomeFeature.CancelID.PushedSigns, cancelInFlight = true)
 }
 
 /** Leaving the app saves every composer on screen that keeps its draft, then writes at once. */

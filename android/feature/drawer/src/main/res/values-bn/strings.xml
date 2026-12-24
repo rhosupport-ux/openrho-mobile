@@ -89,8 +89,6 @@
     <string name="drawer_delete_sessions_message">এতে সেশনগুলো সব ক্লায়েন্টের জন্য সার্ভার থেকে মুছে যাবে।</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">আপনার ইনপুট প্রয়োজন</string>
-    <string name="drawer_inbox_working">কাজ চলছে</string>
     <string name="drawer_inbox_unread">অপঠিত</string>
 
     <!-- Drawer button -->
@@ -138,8 +136,6 @@
     <string name="drawer_row_pinned_state">পিন করা</string>
     <string name="drawer_row_muted_state">মিউট করা</string>
     <string name="drawer_row_hidden_state">লুকানো</string>
-    <string name="drawer_row_needs_input_state">আপনার ইনপুট প্রয়োজন</string>
-    <string name="drawer_row_working_state">কাজ চলছে</string>
     <string name="drawer_row_unread_state">অপঠিত</string>
     <string name="drawer_row_unsent_failed_state">পাঠানো যায়নি</string>
     <string name="drawer_row_unsent_sending_state">পাঠানো হচ্ছে</string>

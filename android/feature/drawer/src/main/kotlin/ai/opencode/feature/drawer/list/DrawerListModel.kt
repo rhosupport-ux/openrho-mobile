@@ -14,6 +14,7 @@ import ai.opencode.feature.drawer.hiddenSessionIDs
 import ai.opencode.feature.drawer.placeholderSession
 import ai.opencode.feature.drawer.statusSnapshot
 import ai.opencode.feature.drawer.style.DrawerSectionHeaderKind
+import ai.opencode.feature.session.state.AgentState
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
@@ -85,6 +86,8 @@ data class DrawerListRow(
     val server: OpenCodeServer,
     val reducedMotion: Boolean,
     val increasedContrast: Boolean,
+    /** Its symbol and words under the title; null when not known. */
+    val state: AgentState? = null,
     /** Whether the row is chosen while the drawer selects rows ([DrawerSelection]); null when it isn't. */
     val checked: Boolean? = null,
     /** A new session whose first message only this phone has; null for a session the server has. */
@@ -115,11 +118,10 @@ data class DrawerListRow(
             if (unsent == Unsent.Failed) parts += localized(R.string.drawer_row_unsent_failed_state)
             if (unsent == Unsent.Sending) parts += localized(R.string.drawer_row_unsent_sending_state)
             val status = when (indicator) {
-                Indicator.attention -> localized(R.string.drawer_row_needs_input_state)
-                Indicator.running -> if (unsent == null) localized(R.string.drawer_row_working_state) else ""
                 Indicator.unread -> localized(R.string.drawer_row_unread_state)
-                Indicator.none -> ""
+                Indicator.attention, Indicator.running, Indicator.none -> ""
             }
+            state?.let { parts += it.words() }
             if (status.isNotEmpty()) parts += status
             if (serverLabel != null) parts += serverLabel
             if (time.isNotEmpty()) parts += time
@@ -285,6 +287,7 @@ data class DrawerListModel(
                 isPinnedSection = pinned,
                 selected = inputs.selectedSessionID == session.id,
                 indicator = status.indicator(session),
+                state = state.agentState(session, status),
                 muted = status.isMuted(session.id),
                 hidden = session.id in hiddenIDs,
                 unread = status.isUnread(session),
@@ -323,6 +326,7 @@ data class DrawerListModel(
                             isPinnedSection = false,
                             selected = false,
                             indicator = if (session.id in other.snapshot.activeSessionIDs) Indicator.running else Indicator.none,
+                            state = AgentState.of(false, session.id in other.snapshot.activeSessionIDs, session.reported, pushed = null, speaks = false),
                             muted = false,
                             unread = false,
                             isLifted = false,

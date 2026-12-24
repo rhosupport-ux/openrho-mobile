@@ -77,8 +77,6 @@
     <string name="drawer_delete_sessions_message">ဒါတွေကို ဆာဗာမှ ဖယ်ရှားမည်ဖြစ်ပြီး ချိတ်ဆက်ထားသော အက်ပ်အားလုံးတွင်လည်း ပျောက်သွားပါမည်။</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">သင့်တုံ့ပြန်မှု လိုအပ်သည်</string>
-    <string name="drawer_inbox_working">အလုပ်လုပ်တယ်။</string>
     <string name="drawer_inbox_unread">မဖတ်ရသေး</string>
 
     <!-- Drawer button -->
@@ -126,8 +124,6 @@
     <string name="drawer_row_pinned_state">ထိပ်တွင် ချိတ်ထားသည်များ</string>
     <string name="drawer_row_muted_state">အကြောင်းကြားချက် ပိတ်ထားသည်</string>
     <string name="drawer_row_hidden_state">ဖျောက်ထားသည်</string>
-    <string name="drawer_row_needs_input_state">သင့်တုံ့ပြန်မှု လိုအပ်သည်</string>
-    <string name="drawer_row_working_state">အလုပ်လုပ်တယ်။</string>
     <string name="drawer_row_unread_state">မဖတ်ရသေး</string>
     <string name="drawer_row_unsent_failed_state">မပို့နိုင်ပါ</string>
     <string name="drawer_row_unsent_sending_state">ပို့နေသည်</string>

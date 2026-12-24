@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Bu olary ähli müşderiler üçin serwerden aýyrýar.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Jogabyňyz gerek</string>
-    <string name="drawer_inbox_working">Işleýär</string>
     <string name="drawer_inbox_unread">Okalmadyk</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Berkidilen</string>
     <string name="drawer_row_muted_state">Bildirişleri öçürilen</string>
     <string name="drawer_row_hidden_state">Gizlenen</string>
-    <string name="drawer_row_needs_input_state">Jogabyňyz gerek</string>
-    <string name="drawer_row_working_state">Işleýär</string>
     <string name="drawer_row_unread_state">Okalmadyk</string>
     <string name="drawer_row_unsent_failed_state">Iberip bolmady</string>
     <string name="drawer_row_unsent_sending_state">Iberilýär</string>

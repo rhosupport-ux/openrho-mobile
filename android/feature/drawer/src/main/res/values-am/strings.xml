@@ -89,8 +89,6 @@
     <string name="drawer_delete_sessions_message">ይህ ከአገልጋዩ ለሁሉም መተግበሪያዎች ያስወግዳቸዋል።</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">የእርስዎን ግቤት ይፈልጋል</string>
-    <string name="drawer_inbox_working">በመስራት ላይ</string>
     <string name="drawer_inbox_unread">ያልተነበቡ</string>
 
     <!-- Drawer button -->
@@ -138,8 +136,6 @@
     <string name="drawer_row_pinned_state">የተሰኩ</string>
     <string name="drawer_row_muted_state">ድምፀ ከል የተደረገ</string>
     <string name="drawer_row_hidden_state">የተደበቁ</string>
-    <string name="drawer_row_needs_input_state">የእርስዎን ግቤት ይፈልጋል</string>
-    <string name="drawer_row_working_state">በመስራት ላይ</string>
     <string name="drawer_row_unread_state">ያልተነበቡ</string>
     <string name="drawer_row_unsent_failed_state">መላክ አልተቻለም</string>
     <string name="drawer_row_unsent_sending_state">በመላክ ላይ</string>

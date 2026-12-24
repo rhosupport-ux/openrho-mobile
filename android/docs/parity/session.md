@@ -1,5 +1,7 @@
 # Parity: session
 
+The chat menu reads guard state when opened; a 404 leaves no menu entry. Ask and Ask for big things can be selected from the phone, while Just go stays visible but disabled with “Switch it on at your computer.”
+
 Module: `:feature:session`. iOS folders: `OpenCode/Session/`. 47 files, 24,329 lines.
 
 Status values: `todo`, `partial: <what is missing>`, `done`, `n/a: <reason and what it maps to>`. Fill in the Kotlin file(s) as you port; see [README.md](README.md).

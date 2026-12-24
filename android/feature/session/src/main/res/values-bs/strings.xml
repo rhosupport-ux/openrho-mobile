@@ -9,8 +9,6 @@
     <string name="session_background_work_open_subagent_label">Otvori sesiju podagenta</string>
     <string name="session_background_work_show_shell_label">Prikaži izlaz ljuske</string>
     <!-- For You card: what an agent chose to show, or asks -->
-    <string name="session_for_you_asks">Potreban je tvoj odgovor</string>
-    <string name="session_for_you_shows">Za pregled</string>
     <string name="session_for_you_recommended">Preporučeno</string>
     <string name="session_for_you_placeholder">Reci svojim riječima</string>
     <!-- Goal capsule and panel -->

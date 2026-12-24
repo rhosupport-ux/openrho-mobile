@@ -9,8 +9,6 @@
     <string name="session_background_work_open_subagent_label">Отворете сесията на субагента</string>
     <string name="session_background_work_show_shell_label">Показване на изхода на черупката</string>
     <!-- For You card: what an agent chose to show, or asks -->
-    <string name="session_for_you_asks">Нужен е вашият отговор</string>
-    <string name="session_for_you_shows">За преглед</string>
     <string name="session_for_you_recommended">Препоръчва се</string>
     <string name="session_for_you_placeholder">Кажете го с собствени думи</string>
     <!-- Goal capsule and panel -->

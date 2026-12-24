@@ -10,6 +10,8 @@ Status values: `todo`, `partial: <what is missing>`, `done`, `n/a: <reason and w
 
 ## OpenCode/Server
 
+Guarded permissions decode `metadata.guard` tolerantly; missing or empty findings keep the ordinary permission flow. Guarded replies send only the selected scope and level, both guard-state reads treat 404 as unsupported, and grant lists decode from `{data:[...]}`.
+
 | iOS file | Kotlin file(s) | Status | Notes |
 | --- | --- | --- | --- |
 | `AGENTS.md` | this file | n/a: docs | Its rules (one retry layer, V2-only routes, `location[directory]` fan-out, idempotency) hold in the port |
