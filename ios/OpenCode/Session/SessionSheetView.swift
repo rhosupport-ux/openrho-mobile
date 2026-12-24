@@ -74,6 +74,9 @@ private struct SessionSheetContent: View {
         hero
         tiles
         detailsCard
+        if !sheet.timers.isEmpty {
+          SessionTimersCard(timers: sheet.timers, fill: cardFill) { sheet.send(.timerPauseTapped($0)) } onDelete: { sheet.send(.timerDeleteTapped($0)) }
+        }
         mediaCard
         if isListRow {
           deleteRow
@@ -87,6 +90,7 @@ private struct SessionSheetContent: View {
     .scrollBounceBehavior(.basedOnSize)
     .modifier(SheetGlassBackground())
     .accessibilityIdentifier("session-sheet")
+    .task { sheet.send(.timersRequested) }
     // Inside the sheet's root, not around it: wrapping the scoped content
     // broke Fork's hand-off to the copy (OC-371).
     .screenName("Session Sheet")
