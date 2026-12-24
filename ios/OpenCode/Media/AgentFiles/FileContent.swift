@@ -197,6 +197,7 @@ private struct QuickLookPreview: UIViewControllerRepresentable {
   }
 
   final class Coordinator: NSObject, QLPreviewControllerDataSource {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var url: URL
 
     init(url: URL) { self.url = url }
@@ -317,6 +318,7 @@ private struct AgentLazyCodeView: UIViewRepresentable {
   }
 
   final class LazyCodeTextView: UITextView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var documentID: UUID?
     var focusRange: NSRange?
     var didScrollToFocus = false

@@ -175,6 +175,7 @@ private struct HapticTrigger<Trigger: Equatable>: ViewModifier {
 /// prepared again after each play, so the next one has no latency.
 @MainActor
 final class LiveHaptics {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = LiveHaptics()
   private let isActive: @MainActor () -> Bool
   private let sounds: VoiceCallSounds

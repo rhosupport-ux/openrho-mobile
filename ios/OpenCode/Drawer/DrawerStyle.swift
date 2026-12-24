@@ -424,6 +424,7 @@ nonisolated enum DrawerSectionHeaderKind: Hashable, Sendable {
 /// and shift section headers in lockstep with session rows.
 enum DrawerSectionHeaderTag {
   final class MarkerView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var kind: DrawerSectionHeaderKind = .recents
   }
 }

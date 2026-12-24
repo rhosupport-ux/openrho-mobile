@@ -296,6 +296,7 @@ private struct SystemPasteControl: UIViewRepresentable {
   }
 
   final class PasteTarget: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onPaste: ([NSItemProvider]) -> Void = { _ in }
     var onPress: (Bool) -> Void = { _ in }
 

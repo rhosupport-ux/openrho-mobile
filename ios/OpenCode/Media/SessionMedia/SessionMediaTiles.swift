@@ -405,6 +405,7 @@ struct SessionMediaGrid: UIViewRepresentable {
 
   @MainActor
   final class Coordinator: NSObject, UICollectionViewDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private var dataSource: UICollectionViewDiffableDataSource<String, String>?
     private var months: [SessionMediaMonth] = []
     private var itemsByID: [String: SessionMediaItem] = [:]

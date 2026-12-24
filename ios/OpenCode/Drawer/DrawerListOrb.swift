@@ -4,6 +4,7 @@ import UIKit
 /// session (`RhoOrbModel`), painted by the row itself, 15 times a second and
 /// only while the row is in a window. Under Reduce Motion it stands still.
 final class DrawerListOrb: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var orb = RhoOrbModel(state: .thinking)
   private var link: CADisplayLink?
   private var last: CFTimeInterval?

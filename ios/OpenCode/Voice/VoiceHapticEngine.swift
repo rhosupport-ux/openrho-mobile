@@ -32,6 +32,7 @@ extension VoiceHapticPlaying {
 
 @MainActor
 final class VoiceHapticEngine: VoiceHapticPlaying {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   enum Kind { case tick, other }
 
   static let isSupported = CHHapticEngine.capabilitiesForHardware().supportsHaptics

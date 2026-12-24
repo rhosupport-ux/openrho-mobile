@@ -193,6 +193,7 @@ nonisolated struct RequestCollapseClip: Shape {
 /// in a list that isn't at its top, fails it, and the list scrolls; lists
 /// wait only that long to start.
 final class RequestCollapsePanRecognizer: UIPanGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var isCollapsed = false
   /// Read as the drag starts: a fold mid-spring is caught either way.
   var isMidway: () -> Bool = { false }
@@ -259,6 +260,7 @@ struct RequestCollapseGesture: UIGestureRecognizerRepresentable {
   var onChange: (RequestCollapsePhase, CGFloat, CGFloat) -> Void
 
   final class Coordinator {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onChange: (RequestCollapsePhase, CGFloat, CGFloat) -> Void
     init(onChange: @escaping (RequestCollapsePhase, CGFloat, CGFloat) -> Void) { self.onChange = onChange }
   }

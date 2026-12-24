@@ -295,6 +295,7 @@ struct ShellOutputTextView: UIViewRepresentable {
   }
 
   final class OutputTextView: UITextView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onResize: (() -> Void)?
     private var lastSize: CGSize = .zero
 
@@ -307,6 +308,7 @@ struct ShellOutputTextView: UIViewRepresentable {
   }
 
   final class Coordinator: NSObject, UITextViewDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var isFollowing = true
     var jumpRequest = 0
     var onFollowingChanged: ((Bool) -> Void)?

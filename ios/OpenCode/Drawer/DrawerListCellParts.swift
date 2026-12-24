@@ -57,6 +57,7 @@ struct DrawerProjectTileStyle: Equatable {
 /// Increase Contrast widens the ring to 1 pt `palette.border`; Reduce
 /// Transparency drops the sheen. Loads through `ProjectIconClient`, cached first.
 final class DrawerListProjectTile: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let surface = UIView()
   private let initial = UILabel()
   private let image = UIImageView()
@@ -471,6 +472,7 @@ private struct ProjectIconTileRepresentable: UIViewRepresentable {
 /// time reveal is the whole row's (`DrawerListSessionCell`). Under Reduce
 /// Motion the reveal cross-fades the title into the session's time instead.
 final class DrawerListTitleView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let revealHost = UIView()
   private let clip = UIView()
   private let label = UILabel()

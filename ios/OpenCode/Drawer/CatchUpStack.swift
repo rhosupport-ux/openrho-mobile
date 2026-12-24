@@ -6,6 +6,7 @@ import UIKit
 /// from `0` to `1` as the drag approaches the commit threshold, and
 /// at the threshold the circle fills solid white with a quick pop.
 private final class CatchUpProgressCircleView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let diameter: CGFloat = 56
   private let tint: UIColor
   private let disc = CAShapeLayer()
@@ -110,6 +111,7 @@ private final class CatchUpProgressCircleView: UIView {
 /// circle and bold label in the top-leading (Mark as Read) or top-trailing
 /// (Keep Unread) corner that fills solid at the commit threshold.
 final class CatchUpSwipeOverlay: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let tint: UIColor
   private let wash = CAGradientLayer()
   private let circle: CatchUpProgressCircleView
@@ -268,9 +270,12 @@ final class CatchUpStackController {
     }
   }
 
-  isolated deinit {
-    settleLink?.invalidate()
-    finishClock?.stop()
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      settleLink?.invalidate()
+      finishClock?.stop()
+    }
   }
 
   /// Call once the hosted session views are installed: the dim covers the

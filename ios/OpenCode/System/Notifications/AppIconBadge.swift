@@ -34,6 +34,7 @@ nonisolated extension DependencyValues {
 /// session switch moves what's on screen but rarely the count.
 @MainActor
 final class AppIconBadge {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = AppIconBadge()
 
   private let defaults: UserDefaults?
@@ -135,6 +136,7 @@ extension AppBadgeLedger {
 /// have changed (a scene came back active, or a prompt was answered).
 @MainActor
 final class BadgeAuthorization {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var settings: @Sendable () async -> (status: UNAuthorizationStatus, badge: UNNotificationSetting)
   var request: @Sendable () async -> Void
   private var running: Task<Void, Never>?

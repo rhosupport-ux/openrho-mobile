@@ -163,6 +163,7 @@ nonisolated struct FieldSpring: Equatable, Sendable {
 #if !APP_STORE
 /// Springs the field's channels toward the scene and draws them.
 final class SignalFieldRenderer: NSObject, MTKViewDelegate, DotScopeMetalRenderer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private struct Uniforms {
     var grid: SIMD4<Float>      // pitch (px), scale (px per pt), width, height (pt)
     var ink: SIMD4<Float>       // dot colour, dark

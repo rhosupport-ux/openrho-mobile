@@ -5,6 +5,7 @@ import UIKit
 /// Samples a promotion on screen from presentation layers, as UIKit and
 /// SwiftUI draw it, and posts `[ms, bubbleY, bubbleAlpha, workingY, offset]` frames.
 final class PromotionTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let isEnabled = ProcessInfo.processInfo.arguments.contains("-lab-promotion-trace")
   typealias Point = (y: CGFloat, alpha: CGFloat)
   /// One frame: the promoted bubble, Working, the list's offset, the

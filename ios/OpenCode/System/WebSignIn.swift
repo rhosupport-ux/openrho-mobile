@@ -30,6 +30,7 @@ nonisolated extension DependencyValues {
 
 @MainActor
 private final class WebSignInSession: NSObject, ASWebAuthenticationPresentationContextProviding {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var session: ASWebAuthenticationSession?
   private var window: UIWindow?
   private var continuation: CheckedContinuation<WebSignInClient.Outcome, Never>?

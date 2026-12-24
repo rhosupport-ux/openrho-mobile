@@ -273,6 +273,7 @@ private struct SweepBar: UIViewRepresentable {
 /// A capsule track with a highlight sweeping across it, once per
 /// `Motion.sweepPeriod`, on the render server.
 final class SweepBarView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let highlight = CAGradientLayer()
   private lazy var loop = RenderServerLoop.sweep(
     layer: highlight,

@@ -5,6 +5,7 @@ import UIKit
 /// title's length with a slow sweep once per `Motion.sweepPeriod`, in step
 /// with every other sweep (held under Reduce Motion).
 final class DrawerListGhostCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let bar = UIView()
   private let sweep = CAGradientLayer()
   private var fraction: CGFloat = 0.6

@@ -657,6 +657,7 @@ nonisolated enum AgentActivityShowcase {
 @MainActor
 @Observable
 final class AgentActivityLab {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = AgentActivityLab()
 
   var override: AgentActivityOverride?

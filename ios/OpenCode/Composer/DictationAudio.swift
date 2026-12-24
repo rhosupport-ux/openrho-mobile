@@ -832,6 +832,7 @@ nonisolated enum LiveCapture {
   /// The engine and its observers, stopped once. The session stays as it
   /// is, sample rate and buffer included, until dictation releases it.
   final class Running: @unchecked Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let lock = NSLock()
     private var tearDown: (() -> Void)?
     private let observers: [any NSObjectProtocol]

@@ -82,6 +82,7 @@ extension ImagePasteTextView {
 /// without ever recognizing, so the text view's own gestures run untouched.
 /// Taps on inline controls (autocomplete chips) don't count.
 final class ComposerTapObserver: UIGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var start: (point: CGPoint, time: TimeInterval)?
 
   override init(target: Any? = nil, action: Selector? = nil) {
@@ -133,6 +134,7 @@ final class ComposerTapObserver: UIGestureRecognizer {
 /// was, so a control's action can tell a finger's tap from a pointer click
 /// or an accessibility activation (`ImagePasteTextView.takesDoubleTap`).
 final class ComposerWindowTouchObserver: UIGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private(set) var latest: (point: CGPoint, time: TimeInterval, type: UITouch.TouchType)?
 
   init() {
