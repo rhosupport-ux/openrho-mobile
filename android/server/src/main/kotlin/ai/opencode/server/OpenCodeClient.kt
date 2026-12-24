@@ -76,6 +76,7 @@ import ai.opencode.server.live.requestSessionFamily
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
 import ai.opencode.server.live.requestSetPushSessionMuted
+import ai.opencode.server.live.requestSetConnectorMay
 import ai.opencode.server.live.requestSetSkillEnabled
 import ai.opencode.server.live.requestShell
 import ai.opencode.server.live.requestShellOutput
@@ -297,6 +298,8 @@ data class OpenCodeClient(
     val setMCPConnected: suspend (server: OpenCodeServer, name: String, connected: Boolean) -> Unit,
     /** The server's MCP servers and their status (`GET /api/mcp`), for Settings › Connectors. */
     val mcpServers: suspend (server: OpenCodeServer) -> List<OpenCodeMCPServer>,
+    /** What agents may do with a connector (`PUT /api/experimental/mcp/{server}/may`). */
+    val setConnectorMay: suspend (server: OpenCodeServer, name: String, may: OpenCodeMCPServer.May) -> Unit,
     /** Turns a skill on or off (`POST /api/experimental/skill/{id}/turn`). */
     val setSkillEnabled: suspend (server: OpenCodeServer, id: String, on: Boolean) -> Unit,
     /** A resource an MCP App's view reads in a session, such as the view's own HTML: its contents. */
@@ -467,6 +470,7 @@ data class OpenCodeClient(
             serverCapabilities = ::requestServerCapabilities,
             setMCPConnected = ::requestSetMCPConnected,
             mcpServers = ::requestMCPServers,
+            setConnectorMay = ::requestSetConnectorMay,
             setSkillEnabled = ::requestSetSkillEnabled,
             mcpAppResource = ::requestMCPAppResource,
             callMCPAppTool = ::requestCallMCPAppTool,
@@ -581,6 +585,7 @@ data class OpenCodeClient(
                     serverCapabilities = { OpenCodeServerCapabilities.empty },
                     setMCPConnected = { _, _, _ -> },
                     mcpServers = { emptyList() },
+                    setConnectorMay = { _, _, _ -> },
                     setSkillEnabled = { _, _, _ -> },
                     mcpAppResource = { _, _, _, _, _ -> unimplemented("mcpAppResource") },
                     callMCPAppTool = { _, _, _, _, _, _ -> unimplemented("callMCPAppTool") },

@@ -45,14 +45,14 @@ class SessionTitleFallbackTests {
         assertEquals("Add a dark mode to the settings screen", accepted.session?.title)
         assertEquals("Add a dark mode to the settings screen", accepted.familySessions.single().title)
         val partial = SessionFeature().acceptWindow(items, SessionFeature.AuthoritativeRefresh.PageCursor("older"), start)
-        assertEquals("Untitled session", partial.session?.title)
+        assertEquals("New Chat", partial.session?.title)
     }
 
     @Test
     fun windowThatDoesNotReachTheStartLearnsNothing() = runTest {
         val store = TestStore(state(untitled, SessionFeature.State.EarlierHistory.Paging("cursor")), SessionFeature(), this)
         store.send(SessionFeature.Action.AcceptedTranscriptUpdated(untitled.id, items))
-        assertEquals("Untitled session", store.state.session?.title)
+        assertEquals("New Chat", store.state.session?.title)
         store.finish()
     }
 

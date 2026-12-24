@@ -265,6 +265,7 @@ private fun SessionSheetContent(
 ) {
     val state by sheet.collectState()
     val isListRow = context.isPinned != null
+    LaunchedEffect(sheet) { sheet.send(SessionSheetFeature.Action.TimersRequested) }
     Column(
         Modifier
             .verticalScroll(rememberScrollState())
@@ -277,6 +278,14 @@ private fun SessionSheetContent(
         Hero(state, details, context, statusOrb, onRename = { sheet.send(SessionSheetFeature.Action.RenameTapped(details.session?.let { if (it.isUntitled) "" else it.title }.orEmpty())) })
         Tiles(state, isListRow, context, details.session?.title, sheet::send)
         DetailsCard(details, onModelTapped, providerIcon)
+        if (state.timers.isNotEmpty()) {
+            SessionTimersCard(
+                state.timers,
+                Modifier.background(cardFill(), cardShape).openCodeHairline(cardShape),
+                onPause = { sheet.send(SessionSheetFeature.Action.TimerPauseTapped(it)) },
+                onDelete = { sheet.send(SessionSheetFeature.Action.TimerDeleteTapped(it)) },
+            )
+        }
         MediaCard(onMediaTapped)
         if (isListRow) {
             DeleteRow(enabled = state.operation == null) { sheet.send(SessionSheetFeature.Action.DeleteTapped) }

@@ -191,9 +191,25 @@ internal object VoiceFeatureTestSupport {
         updateDelegatorInstructions: suspend (String) -> Unit = this.updateDelegatorInstructions,
         retargetOmni: suspend (RhoOmniOptions) -> Unit = this.retargetOmni,
     ) = VoiceCallClient(
-        start, completeFunction, noteProgressActivity, stopProgressLine, announce, cancelPendingAnnouncements, closeDelegation,
-        retarget, setMuted, setAtEar, updateInstructions, end, delegatorRound, submitDelegatorInput, updateDelegatorInstructions,
+        start = start,
+        completeFunction = completeFunction,
+        noteProgressActivity = noteProgressActivity,
+        stopProgressLine = stopProgressLine,
+        announce = announce,
+        cancelPendingAnnouncements = cancelPendingAnnouncements,
+        closeDelegation = closeDelegation,
+        retarget = retarget,
+        setMuted = setMuted,
+        setAtEar = setAtEar,
+        updateInstructions = updateInstructions,
+        end = end,
+        delegatorRound = delegatorRound,
+        submitDelegatorInput = submitDelegatorInput,
+        updateDelegatorInstructions = updateDelegatorInstructions,
         retargetOmni = retargetOmni,
+        startFree = startFree,
+        hearSession = hearSession,
+        hush = hush,
     )
 
     /** A copy of the work client with some closures replaced. */

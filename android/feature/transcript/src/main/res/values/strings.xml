@@ -20,7 +20,7 @@
     <string name="transcript_history_loading_description">Loading earlier messages</string>
     <string name="transcript_empty_loading_description">Loading session</string>
     <string name="transcript_empty_title">No messages yet</string>
-    <string name="transcript_empty_subtitle">Start the session below</string>
+    <string name="transcript_empty_subtitle">Write below to start</string>
     <string name="transcript_compaction_queued">Compaction queued</string>
 
     <!-- Code blocks -->
