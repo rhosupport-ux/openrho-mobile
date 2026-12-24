@@ -9,7 +9,7 @@ extension HomeFeature {
       state.absorbSharedDrafts()
       switch action {
       case .snapshotRefreshed, .defaultDirectoryLoaded,
-           .serverEvent(.sessionRenamed), .serverEvent(.sessionDeleted), .serverEvent(.sessionArchiveChanged),
+           .serverEvent(.sessionRenamed), .serverEvent(.forYouChanged), .serverEvent(.sessionDeleted), .serverEvent(.sessionArchiveChanged),
            .serverEvent(.projectUpdated), .serverEvent(.sessionMoved),
            .sessionDetail(.presented(.missingFolderMoved)),
            .sessionDetail(.presented(.sessionCreated)), .deleteSessionConfirmed,
@@ -56,7 +56,7 @@ extension HomeFeature {
          .snapshotRefreshed,
          .defaultDirectoryLoaded,
          .activeAncestryResolved,
-         .attentionRefreshed:
+         .attentionRefreshed, .pushedSignsLoaded:
       return reduceConnection(into: &state, action: action)
 
     case let .serverEvent(event):

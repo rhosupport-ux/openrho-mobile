@@ -982,6 +982,57 @@
         "ios/OpenCode/Transcript/ToolSummary.swift",
         "ios/OpenCodeTests/ToolSummaryTests.swift"
       ]
+    },
+    {
+      "id": "ios-for-you",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "Catch Up becomes For You on a server that offers it (OpenRho 2.6): a session's agent puts up one card (metadata.forYou) that stands in place of the transcript, with its own answers, Later and Done, and the live session.metadata.updated event.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Composer/HomeFeature+ComposerPersistence.swift",
+        "ios/OpenCode/Drawer/CatchUpChrome.swift",
+        "ios/OpenCode/Drawer/CatchUpFeature.swift",
+        "ios/OpenCode/Drawer/CatchUpFinish.swift",
+        "ios/OpenCode/Drawer/CatchUpStack+Gestures.swift",
+        "ios/OpenCode/Drawer/CatchUpStack.swift",
+        "ios/OpenCode/Drawer/CatchUpStage.swift",
+        "ios/OpenCode/Drawer/DrawerListModel.swift",
+        "ios/OpenCode/Drawer/DrawerListSupportCells.swift",
+        "ios/OpenCode/Drawer/HomeFeature+CatchUp.swift",
+        "ios/OpenCode/Drawer/HomeFeature+Connection.swift",
+        "ios/OpenCode/Drawer/HomeFeature+Core.swift",
+        "ios/OpenCode/Drawer/HomeFeature+DrawerState.swift",
+        "ios/OpenCode/Drawer/HomeFeature+ServerEvents.swift",
+        "ios/OpenCode/Drawer/HomeFeature.swift",
+        "ios/OpenCode/Drawer/HomeView+Drawer.swift",
+        "ios/OpenCode/Drawer/HomeView.swift",
+        "ios/OpenCode/Drawer/InboxSidebarList.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Events.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Family.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Models.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Payloads.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Sessions.swift",
+        "ios/OpenCode/Server/OpenCodeClient.swift",
+        "ios/OpenCode/Session/ComposerViews.swift",
+        "ios/OpenCode/Session/SessionFeature+Bindings.swift",
+        "ios/OpenCode/Session/SessionFeature+Send.swift",
+        "ios/OpenCode/Session/SessionFeature+State.swift",
+        "ios/OpenCode/Session/SessionFeature.swift",
+        "ios/OpenCode/Session/SessionView+Composer.swift",
+        "ios/OpenCode/Session/SessionView+ComposerControls.swift",
+        "ios/OpenCode/Session/SessionView.swift",
+        "ios/OpenCode/Tuning/Playgrounds/PlaygroundFixtureEngine+ClientAdapter.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Server/ForYouCard.swift",
+        "ios/OpenCode/Session/ForYouCardView.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-24-03-for-you.swift",
+        "ios/OpenCodeTests/ForYouTests.swift",
+        "ios/OpenCodeUITests/ForYouUITests.swift",
+        "ios/scripts/for-you-fixture.py"
+      ]
     }
   ],
   "excluded_upstream_assets": [

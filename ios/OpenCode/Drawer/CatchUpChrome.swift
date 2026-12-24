@@ -8,15 +8,22 @@ import SwiftUI
 struct CatchUpChrome: View {
   let remaining: Int
   let canUndo: Bool
+  var kind = CatchUpFeature.CardKind.chat
+  var isForYou = false
   let onExit: () -> Void
   let onUndo: () -> Void
   let onDismiss: (HomeFeature.CatchUpDisposition) -> Void
   @Environment(\.accessibilityReduceMotion) var reducedMotion
   @State private var displayedRemaining = 1
+  @State private var displayedKind = CatchUpFeature.CardKind.chat
 
   var body: some View {
     CatchUpTunables.register()
     let shownRemaining = remaining > 0 ? remaining : displayedRemaining
+    let shownKind = remaining > 0 ? kind : displayedKind
+    let leaveTitle = isForYou ? "Leave For You" : "Leave Catch Up"
+    let laterTitle = isForYou ? "Later" : "Keep Unread"
+    let doneTitle = isForYou ? "Done" : "Mark as Read"
     return VStack(spacing: 0) {
       GlassEffectContainer {
         ZStack {
@@ -39,9 +46,9 @@ struct CatchUpChrome: View {
                 .openCodeGlassCircle()
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Leave Catch Up")
+            .accessibilityLabel(leaveTitle)
             .accessibilityShowsLargeContentViewer {
-              Label("Leave Catch Up", systemImage: "chevron.backward")
+              Label(leaveTitle, systemImage: "chevron.backward")
             }
             Spacer()
             Button(action: onUndo) {
@@ -70,7 +77,7 @@ struct CatchUpChrome: View {
 
       HStack(spacing: 12) {
         Button { onDismiss(.keepUnread) } label: {
-          Text("Keep Unread")
+          Text(laterTitle)
             .lineLimit(1)
             .minimumScaleFactor(0.75)
             .frame(maxWidth: .infinity)
@@ -78,19 +85,22 @@ struct CatchUpChrome: View {
         .openCodeSecondaryButton()
         .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         .accessibilityShowsLargeContentViewer {
-          Text("Keep Unread")
+          Text(laterTitle)
         }
-        Button { onDismiss(.markRead) } label: {
-          Text("Mark as Read")
-            .lineLimit(1)
-            .minimumScaleFactor(0.75)
-            .frame(maxWidth: .infinity)
-        }
-        .openCodePrimaryButton()
-        .tint(Color(uiColor: CatchUpMetrics.readControlColor))
-        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-        .accessibilityShowsLargeContentViewer {
-          Text("Mark as Read")
+        // The answer is on the card itself: nothing here settles a card that asks.
+        if shownKind != .asks {
+          Button { onDismiss(.markRead) } label: {
+            Text(doneTitle)
+              .lineLimit(1)
+              .minimumScaleFactor(0.75)
+              .frame(maxWidth: .infinity)
+          }
+          .openCodePrimaryButton()
+          .tint(Color(uiColor: CatchUpMetrics.readControlColor))
+          .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+          .accessibilityShowsLargeContentViewer {
+            Text(doneTitle)
+          }
         }
       }
       .padding(.horizontal, 16)
@@ -105,7 +115,13 @@ struct CatchUpChrome: View {
         .ignoresSafeArea()
     }
     .onAppear {
-      if remaining > 0 { displayedRemaining = remaining }
+      if remaining > 0 {
+        displayedRemaining = remaining
+        displayedKind = kind
+      }
+    }
+    .onChange(of: kind) { _, newValue in
+      if remaining > 0 { displayedKind = newValue }
     }
     .onChange(of: remaining) { _, newValue in
       if newValue > 0 { displayedRemaining = newValue }

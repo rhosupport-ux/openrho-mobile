@@ -175,6 +175,13 @@ nonisolated extension OpenCodeClient {
     var cost: Double?
     var metadata: SessionMetadataPayload?
     var revert: RevertPayload?
+    var state: Tolerant<ReportedState>?
+  }
+
+  /// A shape this app can't read is nothing, and never fails what holds it.
+  struct Tolerant<Value: Decodable & Sendable>: Decodable, Sendable {
+    var value: Value?
+    init(from decoder: any Decoder) throws { value = try? Value(from: decoder) }
   }
 
   struct RevertPayload: Decodable, Sendable { var messageID: String }
@@ -182,12 +189,15 @@ nonisolated extension OpenCodeClient {
   /// Only what the app reads from free-form session metadata; anything else,
   /// or another shape, decodes as off rather than failing the session.
   struct SessionMetadataPayload: Decodable, Sendable {
-    private enum Keys: String, CodingKey { case notification }
+    private enum Keys: String, CodingKey { case notification, forYou }
     private enum NotificationKeys: String, CodingKey { case always }
     var alwaysNotify: Bool
+    var forYou: ForYouCard?
 
     init(from decoder: any Decoder) throws {
-      let notification = try? decoder.container(keyedBy: Keys.self)
+      let metadata = try? decoder.container(keyedBy: Keys.self)
+      forYou = try? metadata?.decodeIfPresent(ForYouCard.self, forKey: .forYou)
+      let notification = try? metadata?
         .nestedContainer(keyedBy: NotificationKeys.self, forKey: .notification)
       alwaysNotify = (try? notification?.decodeIfPresent(Bool.self, forKey: .always)) == true
     }

@@ -106,6 +106,8 @@ nonisolated struct OpenCodeClient: Sendable {
   var setGuardMode: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ mode: GuardMode) async throws(OpenCodeClientError) -> Void
   var guardGrants: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [GuardGrant]
   var removeGuardGrant: @Sendable (_ server: OpenCodeServer, _ id: String) async throws(OpenCodeClientError) -> Void
+  /// What agents pushed: one chat, or with nil every chat; nil from a computer without it.
+  var pushedWork: @Sendable (_ server: OpenCodeServer, _ sessionID: String?) async throws(OpenCodeClientError) -> PushedWork? = { _, _ in nil }
   var replyForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ answer: [String: OpenCodeFormValue]) async throws(OpenCodeClientError) -> Void
   var cancelForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ message: String?) async throws(OpenCodeClientError) -> Void
   var getSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> OpenCodeSession
@@ -139,6 +141,8 @@ nonisolated struct OpenCodeClient: Sendable {
   /// Turns Always Notify on (with the phone's callback) or off (nil), keeping
   /// the session's other metadata.
   var setAlwaysNotify: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ callbackURL: URL?) async throws(OpenCodeClientError) -> Void
+  /// Takes the For You card `cardID` off the session, or puts `restored` back.
+  var updateForYou: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ cardID: String, _ restored: ForYouCard?) async throws(OpenCodeClientError) -> Void = { _, _, _, _ in }
   /// Queues a compaction; it runs after the session's current run.
   var compactSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   /// Undoes from a message on (V2's `revert/stage`, as the TUI's `/undo`):
@@ -255,6 +259,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     setGuardMode: requestSetGuardMode,
     guardGrants: requestGuardGrants,
     removeGuardGrant: requestRemoveGuardGrant,
+    pushedWork: requestPushedWork,
     replyForm: requestReplyForm,
     cancelForm: requestCancelForm,
     getSession: requestGetSession,
@@ -273,6 +278,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     archiveSession: requestArchiveSession,
     unarchiveSession: requestUnarchiveSession,
     setAlwaysNotify: requestSetAlwaysNotify,
+    updateForYou: requestUpdateForYou,
     compactSession: requestCompactSession,
     stageRevert: requestStageRevert,
     clearRevert: requestClearRevert,

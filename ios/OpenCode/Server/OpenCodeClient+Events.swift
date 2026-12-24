@@ -32,6 +32,8 @@ nonisolated enum OpenCodeServerEvent: Equatable, Sendable {
   /// `parentID` is set for a subagent: its family parent, which never changes.
   case sessionCreated(sessionID: String, parentID: String?)
   case sessionRenamed(sessionID: String, title: String)
+  /// The session's For You card was put up, replaced or taken down (nil).
+  case forYouChanged(sessionID: String, card: ForYouCard?)
   /// `session.moved`: the session now lives in `directory` (Move to, or the
   /// server reviving one whose folder is gone).
   case sessionMoved(sessionID: String, directory: String)
@@ -80,6 +82,7 @@ nonisolated enum OpenCodeServerEvent: Equatable, Sendable {
     case let .executionStarted(sessionID),
          let .executionEnded(sessionID),
          let .sessionRenamed(sessionID, _),
+         let .forYouChanged(sessionID, _),
          let .sessionMoved(sessionID, _),
          let .sessionViewChanged(sessionID, _),
          let .sessionDeleted(sessionID),
@@ -734,7 +737,7 @@ nonisolated extension OpenCodeClient {
       "session.execution.succeeded", "session.execution.failed", "session.execution.interrupted",
       "session.created", "session.forked", "session.viewed",
       "session.revert.staged", "session.revert.cleared", "session.revert.committed",
-      "session.renamed", "session.deleted", "session.archived", "session.unarchived",
+      "session.renamed", "session.metadata.updated", "session.deleted", "session.archived", "session.unarchived",
       "session.inbox.cancelled", "session.inbox.enqueued", "session.inbox.delivery.changed", "session.inbox.delivered",
       "session.step.started", "session.step.streamed", "session.step.ended", "session.step.failed",
       "session.text.started", "session.text.delta", "session.text.ended",
@@ -893,6 +896,9 @@ nonisolated extension OpenCodeClient {
     case "session.renamed":
       guard let id = envelope.data?.sessionID, let title = envelope.data?.title else { return nil }
       return .sessionRenamed(sessionID: id, title: title)
+    case "session.metadata.updated":
+      guard let id = envelope.data?.sessionID else { return nil }
+      return .forYouChanged(sessionID: id, card: ForYouCard.read(envelope.data?.metadata, sessionID: id))
     case "session.moved":
       guard let id = envelope.data?.sessionID else { return nil }
       // Home invalidates its messages too, as for the events below.

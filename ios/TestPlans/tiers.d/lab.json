@@ -2,6 +2,7 @@
   "lab": {
     "tests": [
       "LabCompareTests",
+      "ForYouUITests",
       "BackgroundWorkCompareTests",
       "SessionLoadingCompareTests",
       "LinkPreviewLabTests/testCompareLinkMetadataArrival",

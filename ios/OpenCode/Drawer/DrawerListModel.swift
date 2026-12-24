@@ -62,6 +62,8 @@ struct DrawerListRow: Equatable {
   var isPinnedSection: Bool
   var selected: Bool
   var indicator: HomeFeature.State.Indicator
+  /// Its symbol and words under the title; nil when not known.
+  var state: AgentState? = nil
   var muted: Bool
   /// Hidden from the list; it shows only in search results.
   var hidden = false
@@ -79,13 +81,8 @@ struct DrawerListRow: Equatable {
     if isPinnedSection { parts.append("Pinned") }
     if muted { parts.append("Muted") }
     if hidden { parts.append("Hidden") }
-    let status = switch indicator {
-    case .attention: "Needs your input"
-    case .running: "Working"
-    case .unread: "Unread"
-    case .none: ""
-    }
-    if !status.isEmpty { parts.append(status) }
+    if let state { parts.append(state.words) }
+    if indicator == .unread { parts.append("Unread") }
     if !time.isEmpty { parts.append(time) }
     return parts.joined(separator: ", ")
   }
@@ -142,6 +139,8 @@ struct DrawerListShortcuts: Equatable {
   /// The finish's identity (`CatchUpFeature.State.finishes`), played once.
   var catchUpFinish: Int?
   var canMarkAllRead = false
+  /// The row is For You, not Catch Up.
+  var isForYou = false
   var showsWhatsNew = false
   var catchUpMounted = false
   var whatsNewMounted = false
@@ -286,7 +285,10 @@ extension DrawerListModel {
     if state.catchUpState.justFinished, catchUpCount == 0 {
       shortcuts.catchUpFinish = state.catchUpState.finishes
     }
-    shortcuts.canMarkAllRead = catchUpSessions.contains { status.indicator(for: $0) == .unread }
+    // For You leaves unread sessions out; its menu still reads them all.
+    shortcuts.canMarkAllRead = (state.offersForYou ? state.sessions : catchUpSessions)
+      .contains { status.indicator(for: $0) == .unread }
+    shortcuts.isForYou = state.offersForYou
     shortcuts.showsWhatsNew = showsWhatsNew
     if state.search.isEmpty {
       shortcuts.catchUpMounted = catchUpMounted
@@ -312,11 +314,13 @@ extension DrawerListModel {
       // server's root gets one derived from its directory, so its tile is
       // stable from the first frame.
       let project = projects.resolved(for: session)
+      let indicator = status.indicator(for: session)
       return DrawerListRow(
         session: session,
         isPinnedSection: pinned,
         selected: inputs.selectedSessionID == session.id,
-        indicator: status.indicator(for: session),
+        indicator: indicator,
+        state: state.agentState(for: session, indicator: indicator, status: status),
         muted: status.isMuted(session.id),
         hidden: !hiddenIDs.isEmpty && hiddenIDs.contains(session.id),
         unread: status.isUnread(session),
