@@ -27,11 +27,37 @@ def listen(name, rate, mode, early):
 FLAG = sys.argv[1]
 subprocess.run(["adb", "root"]); time.sleep(4); subprocess.run(["adb", "wait-for-device"])
 print("TOOLS", sh("which tinycap; cat /proc/asound/cards /proc/asound/pcm; getenforce; dumpsys audio | grep -i 'mic mute'"))
-CAP = "tinycap"
-sh("setenforce 0"); R = "" 
-for card in ("0",):
-    def variant(n, r, m, e=False): listen(n, r, m, e)
-    CAP = "sh -c 'tinycap $0 -D 0 -d 0 -c 2 -r 48000 -b 16 -T 8'"
-    for n, r, m in (("plain44", 44100, None), ("real44", 44100, 1), ("real48", 48000, 1), ("plain16", 16000, None)): variant(n, r, m)
-print("HOST MIC ON", subprocess.run(["adb", "emu", "avd", "hostmicon"], capture_output=True, text=True).stdout.strip())
-listen("hostmic44", 44100, None, False)
+sh("setenforce 0")
+def card(name, ch, rate, inj, mode=None):
+    global CAP
+    CAP = f"sh -c 'tinycap $0 -D 0 -d 0 -c {ch} -r {rate} -b 16 -T 8'"; listen(name, inj, mode, False)
+def app(name, source, rate, inj, mode=None, first=False, ear=False, play=False):
+    """The way an app records: through Android's sound layer."""
+    out, hear = {}, stub.streamAudio(pb.AudioFormat(samplingRate=44100, channels=pb.AudioFormat.Mono, format=pb.AudioFormat.AUD_FMT_S16)) if ear else None
+    if hear: threading.Thread(target=lambda: [None for _ in quiet(hear)], daemon=True).start()
+    talk = threading.Thread(target=lambda: out.update(r=inject(inj, mode, 8)))
+    if first: talk.start(); time.sleep(1)
+    rec = subprocess.Popen(["adb", "shell", f"su 2000 sh -c 'CLASSPATH=/data/local/tmp/rec.jar app_process / Rec {source} {rate} 10' 2>&1"], stdout=subprocess.PIPE, text=True)
+    if not first: time.sleep(3); talk.start()
+    talk.join(); text = rec.communicate(timeout=30)[0].strip().replace("\n", " ")[-300:]
+    if hear: hear.cancel()
+    hal = [l.strip() for l in sh("dumpsys media.audio_flinger | grep -A4 'name AudioIn' | grep -E 'Sample rate|name AudioIn'").splitlines()][:4]
+    print("APP", FLAG, name, "|", text, "|", out.get("r"), "|", hal, flush=True)
+def quiet(it):
+    try:
+        for x in it: yield x
+    except grpc.RpcError: pass
+app("voice24-in44", 7, 24000, 44100)
+app("mic48-in44", 1, 48000, 44100)
+app("voice24-in44-again", 7, 24000, 44100)
+app("voice24-in32", 7, 24000, 32000)
+app("voice24-in16", 7, 24000, 16000)
+app("voice24-in48-real", 7, 24000, 48000, 1)
+app("voice48-in48", 7, 48000, 48000)
+app("voice24-talk-first", 7, 24000, 44100, None, True)
+app("voice24-ear", 7, 24000, 44100, None, False, True)
+card("card-1ch-32000", 1, 32000, 44100)
+card("card-2ch-48000", 2, 48000, 44100)
+card("card-1ch-48000", 1, 48000, 44100)
+print("HAL", sh("getprop | grep -iE 'audio|ranchu.*mic|hw.mic'")[:1500], flush=True)
+print("LOG", sh("logcat -d | grep -iE 'audio.*hal|pcm|tinyalsa|mic' | tail -40")[:6000], flush=True)

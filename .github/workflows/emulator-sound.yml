@@ -15,6 +15,7 @@ jobs:
         include:
           - { name: none, flag: "-audio none" }
           - { name: none-host, flag: "-audio none -allow-host-audio" }
+          - { name: plain, flag: "-allow-host-audio" }
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: |
@@ -30,6 +31,7 @@ jobs:
           sleep 15; timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 15
           set +e
           echo "== emulator on sound"; grep -iE "audio|pulse|alsa|grpc" emu.log | cut -c1-220 | head -40
-          P="$ANDROID_HOME/emulator/lib"; grep -n "injectAudio" -B40 "$P/emulator_controller.proto"; grep -n "message AudioFormat" -A40 "$P/emulator_controller.proto"
+          P="$ANDROID_HOME/emulator/lib"; BT=$(ls -d $ANDROID_HOME/build-tools/* | tail -1); PJ=$(ls -d $ANDROID_HOME/platforms/android-*/android.jar | tail -1)
+          javac -nowarn -source 8 -target 8 -cp "$PJ" Rec.java 2>&1 | grep -v warning; $BT/d8 --lib "$PJ" --output rec.jar Rec*.class; adb push rec.jar /data/local/tmp/rec.jar; adb shell chmod 644 /data/local/tmp/rec.jar
           python3 -m venv v; v/bin/pip -q install grpcio grpcio-tools; v/bin/python -m grpc_tools.protoc -I"$P" --python_out=. --grpc_python_out=. "$P/emulator_controller.proto"
           v/bin/python mic.py "${{ matrix.name }}"; exit 0
