@@ -11,10 +11,10 @@ concurrency:
 jobs:
   mac:
     runs-on: ${{ matrix.mac }}
-    # Whichever Mac comes first takes the work; the others find it taken and stop.
+    # One gives the hands for pictures, the other runs the unit tests.
     strategy:
       fail-fast: false
-      matrix: { mac: [macos-26, macos-26-intel] }
+      matrix: { include: [{ mac: macos-26, role: hands, who: sh }, { mac: macos-26-intel, role: unit, who: un }] }
     timeout-minutes: 300
     env:
       HANDS_URL: ${{ secrets.CALL_HANDS_URL }}
@@ -23,20 +23,18 @@ jobs:
       - name: Hands
         run: |
           set +e
-          curl -s -o /dev/null -w '%{http_code}' -A hands/1 -H "Authorization: Bearer $HANDS_TOKEN" "$HANDS_URL/file/claim" | grep -q 404 || { echo "another Mac has it"; exit 0; }
-          curl -sS -A hands/1 -H "Authorization: Bearer $HANDS_TOKEN" -X PUT --data "${{ matrix.mac }}" "$HANDS_URL/file/claim"; echo
           sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
           (umask 077; printf 'export HANDS_URL=%q HANDS_TOKEN=%q\n' "$HANDS_URL" "$HANDS_TOKEN" > /tmp/env.sh)
           echo "$(date +%H:%M:%S) ${{ matrix.mac }} $(xcodebuild -version | tr '\n' ' ')" > /tmp/state
-          curl -sf -A hands/1 -H "Authorization: Bearer $HANDS_TOKEN" -o /tmp/go4.sh "$HANDS_URL/file/go4.sh"
-          (cd /tmp; nohup bash /tmp/go4.sh > /tmp/go4.log 2>&1 < /dev/null &)
+          curl -sf -A hands/1 -H "Authorization: Bearer $HANDS_TOKEN" -o /tmp/go5.sh "$HANDS_URL/file/go5.sh"
+          (cd /tmp; nohup bash /tmp/go5.sh ${{ matrix.role }} > /tmp/go5.log 2>&1 < /dev/null &)
           python3 - <<'PY'
           import json, os, subprocess, time, urllib.request
           base, head = os.environ["HANDS_URL"], {"Authorization": "Bearer " + os.environ["HANDS_TOKEN"], "User-Agent": "hands/1"}
           end = time.time() + 60 * 290
           while time.time() < end and not os.path.exists("/tmp/stop"):
               try:
-                  with urllib.request.urlopen(urllib.request.Request(base + "/next?who=sh", headers=head), timeout=60) as r:
+                  with urllib.request.urlopen(urllib.request.Request(base + "/next?who=${{ matrix.who }}", headers=head), timeout=60) as r:
                       job = json.loads(r.read()) if r.status == 200 else None
               except Exception:
                   time.sleep(2); continue
