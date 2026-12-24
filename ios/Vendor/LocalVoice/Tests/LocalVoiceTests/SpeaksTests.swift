@@ -24,8 +24,9 @@ final class SpeaksTests: XCTestCase {
         print(
             "LocalVoice: load \(ms(started, loaded)) ms, first sound \(ms(loaded, first ?? done)) ms, "
                 + "all \(ms(loaded, done)) ms, \(speech.samples.count * 1000 / max(speech.sampleRate, 1)) ms of sound, "
-                + "\(pieces) pieces")
+                + "\(pieces) pieces, pace \(voice.pace ?? 0)")
         XCTAssertGreaterThan(pieces, 1, "sound as it is made")
+        XCTAssertNotNil(voice.pace)
         XCTAssertGreaterThan(speech.samples.count, speech.sampleRate, "more than a second")
         XCTAssertGreaterThan(speech.samples.map(abs).max() ?? 0, 0.1, "not silence")
         if let out = environment["LOCAL_VOICE_OUT"] { try wav(speech).write(to: URL(fileURLWithPath: out)) }
