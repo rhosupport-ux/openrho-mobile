@@ -3,6 +3,7 @@
     "tests": [
       "LabCompareTests",
       "ForYouUITests",
+      "PhoneModelsUITests",
       "BackgroundWorkCompareTests",
       "SessionLoadingCompareTests",
       "LinkPreviewLabTests/testCompareLinkMetadataArrival",

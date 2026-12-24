@@ -837,6 +837,12 @@ extension SharedKey where Self == KeychainKey<String?>.Default {
     Self[.keychain("openai-api-key"), default: nil]
   }
 
+  /// Your own Hugging Face key, for a model behind the maker's terms. Kept on
+  /// this iPhone only; never sent to the OpenCode server.
+  static var huggingFaceAPIKey: Self {
+    Self[.keychain("huggingface-api-key"), default: nil]
+  }
+
   /// Your own xAI key for Grok Voice calls; never sent to the OpenCode server.
   static var xaiAPIKey: Self {
 #if APP_STORE

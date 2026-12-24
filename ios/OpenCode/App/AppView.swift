@@ -401,7 +401,7 @@ struct AppView: View {
             store.send(.serverTapped(server))
           } label: {
             HStack(spacing: 14) {
-              Image(systemName: server.isSecure ? "lock.fill" : "server.rack")
+              Image(systemName: server.isThisPhone ? "iphone.gen3" : server.isSecure ? "lock.fill" : "server.rack")
                 .font(.subheadline)
                 .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
                 .foregroundStyle(.secondary)
@@ -486,6 +486,7 @@ struct AppView: View {
   /// The address when the name doesn't say it, a username other than the
   /// default, and whether it's the server in use.
   private func serverRowDetail(_ server: OpenCodeServer) -> String? {
+    if server.isThisPhone { return "Answers without internet" }
     var parts: [String] = []
     if server.displayName != server.host { parts.append(server.host) }
     if server.username != "opencode" { parts.append(server.username) }

@@ -845,6 +845,10 @@ struct AppFeature {
         return returnToPreviousServer(&state)
 
       case let .serverTapped(server):
+        if server.isThisPhone {
+          state.resonance.isFirstRun = false
+          state.resonance.isShowing = false
+        }
         return selectServer(server, &state)
 
       case let .serverDeleted(server):

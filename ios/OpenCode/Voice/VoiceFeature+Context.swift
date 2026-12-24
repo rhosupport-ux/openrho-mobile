@@ -80,7 +80,7 @@ extension VoiceFeature {
   static var savedServers: [OpenCodeServer] {
     @Shared(.savedServers) var servers
     @Shared(.savedServer) var current
-    return servers + [current].compactMap { $0 }
+    return (servers + [current].compactMap { $0 }).filter { !$0.isThisPhone }
   }
 
   /// How long optional context (a session's recent messages) may hold back

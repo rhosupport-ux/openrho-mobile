@@ -769,6 +769,12 @@ final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcur
     return configuration
   }
 
+  /// iOS woke the app because pieces of a model file arrived while it slept.
+  func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String, completionHandler: @escaping () -> Void) {
+    guard PhoneModelsClient.handlesBackgroundSession(identifier) else { return completionHandler() }
+    PhoneModelsClient.handleBackgroundEvents(completion: completionHandler)
+  }
+
   func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
     SessionNotifications.shared.didRegister(deviceToken: deviceToken)
   }

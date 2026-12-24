@@ -159,6 +159,22 @@ struct StartFeatureTests {
   // MARK: The app around it
 
   @Test
+  func aModelReadyOnTheIPhoneIsNoComputerUntilThePersonChatsWithIt() {
+    @Shared(.savedServers) var servers
+    @Shared(.savedServer) var current
+    $servers.withLock { $0 = [.thisPhone] }
+    $current.withLock { $0 = nil }
+    var state = AppFeature.State()
+    state.start.isLookingAround = true
+    #expect(state.looksAround, "the page of models stays open over the tabs")
+    state.connection = .loadingHome(.thisPhone)
+    #expect(!state.showsResonance, "nothing is paired on the way in")
+    state.connection = .idle
+    $current.withLock { $0 = .thisPhone }
+    #expect(!state.showsResonance)
+  }
+
+  @Test
   func theOpeningLeadsToTheScenesAndNotToPairing() async {
     let store = TestStore(initialState: AppFeature.State()) { AppFeature() }
     #expect(store.state.showsResonance)

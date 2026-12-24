@@ -45,6 +45,10 @@ def both():
 def ios():
     yield from both()
     yield "three.js, for 3D files", "https://threejs.org", file("ios/Vendor/StlViewer/LICENSE-three.txt")
+    yield "llama.cpp, for the models on this iPhone", "https://github.com/ggml-org/llama.cpp", github("ggml-org/llama.cpp", "master")
+    yield "llama.swift", "https://github.com/mattt/llama.swift", file("ios/Vendor/llama.swift/LICENSE.md")
+    yield "AnyLanguageModel, changed for this app", "https://github.com/mattt/AnyLanguageModel", file("ios/Vendor/AnyLanguageModel/LICENSE")
+    yield "Model Context Protocol Swift SDK, for connectors", "https://github.com/modelcontextprotocol/swift-sdk", github("modelcontextprotocol/swift-sdk", "1.0.0")
     yield "resvg, for SVG pictures", "https://github.com/linebender/resvg", github("linebender/resvg", "0.50.0")
     for pin in json.loads(file("ios/Package.resolved"))["pins"]:
         address = pin["location"].removesuffix(".git")

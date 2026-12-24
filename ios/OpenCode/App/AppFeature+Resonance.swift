@@ -11,7 +11,7 @@ import Foundation
 extension AppFeature {
   var resonanceRequests: some Reducer<State, Action> {
     Reduce { state, action in
-      if case .resonance(.appeared) = action, state.savedServers.isEmpty {
+      if case .resonance(.appeared) = action, state.hasNoComputer {
         // It leads until this pairing lands, though the server is saved before its sessions load.
         state.resonance.isFirstRun = true
       }
@@ -161,10 +161,20 @@ extension AppFeature {
 }
 
 extension AppFeature.State {
-  /// The onboarding leads the app: no server yet, or this launch's first
+  /// No computer saved yet. The phone's own entry stands in the list as soon
+  /// as a model is ready, and counts once the person chats with it.
+  var hasNoComputer: Bool {
+    savedServers.allSatisfy(\.isThisPhone) && savedServer?.isThisPhone != true
+  }
+
+  /// The phone's own chats are on their way in: nothing is paired, so the
+  /// onboarding has no beats for it.
+  private var isOpeningThisPhone: Bool { connectingServerID == OpenCodeServer.thisPhone.id }
+
+  /// The onboarding leads the app: no computer yet, or this launch's first
   /// pairing is still on its way in (its Pairing and Connected beats).
   var showsResonance: Bool {
-    resonance.landing != .none || (home == nil && (savedServers.isEmpty || resonance.isFirstRun))
+    resonance.landing != .none || (home == nil && ((hasNoComputer && !isOpeningThisPhone) || resonance.isFirstRun))
   }
 
   /// What the pairing flow is doing, as the onboarding mirrors it; nil while it isn't showing.

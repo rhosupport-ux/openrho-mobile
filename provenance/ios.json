@@ -1001,6 +1001,87 @@
       ]
     },
     {
+      "id": "ios-stl-view",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "ios/Vendor/StlViewer/, ios/OpenCode/Media/AgentFiles/StlPreview.swift, ios/OpenCodeTests/StlPreviewTests.swift",
+      "changes": "Original OpenRho work: a 3D print file (.stl) turns in the file viewer. The page is the desktop's own code (rho, packages/session-ui/src/model/turning.ts) with three.js 0.160.0 (MIT) inside.",
+      "imported_at": "2026-12-24"
+    },
+    {
+      "id": "ios-rhobear-account",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "Sign in with RHOBEAR and the account's servers over the cloud relay; the first page says what OpenRho is and sends the download link; what to try when nothing answers; no row for notifications this build cannot send; the account's plan, and Lite, Pro and Max through the App Store, off unless built with STORE_PLANS=1.",
+      "modified_upstream_files": [
+        "ios/OpenCode/App/AppFeature+Resonance.swift",
+        "ios/OpenCode/App/AppFeature.swift",
+        "ios/OpenCode/App/AppView.swift",
+        "ios/OpenCode/Core/SharedKeys.swift",
+        "ios/OpenCode/Drawer/HomeFeature+Core.swift",
+        "ios/OpenCode/Drawer/HomeFeature.swift",
+        "ios/OpenCode/Server/AGENTS.md",
+        "ios/OpenCode/Server/ConnectionDoctor.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Files.swift",
+        "ios/OpenCode/Server/OpenCodeServer.swift",
+        "ios/OpenCode/Settings/AGENTS.md",
+        "ios/OpenCode/Settings/AboutView.swift",
+        "ios/OpenCode/Settings/Onboarding/ResonanceParts.swift",
+        "ios/OpenCode/Settings/Onboarding/ResonanceView.swift",
+        "ios/OpenCode/Settings/SettingsServers.swift",
+        "ios/OpenCode/Settings/SettingsView.swift",
+        "ios/OpenCode/System/AGENTS.md",
+        "ios/OpenCode/Transcript/RunError.swift",
+        "ios/OpenCodeTests/HomeFeatureTests+Performance.swift",
+        "ios/OpenCodeTests/ListenSpeechAdapterTests.swift",
+        "ios/OpenCodeTests/NetworkRetryTests.swift",
+        "ios/OpenCodeTests/RealtimeSocketLifecycleTests.swift",
+        "ios/OpenCodeTests/SessionLinkTests.swift",
+        "ios/OpenCodeTests/SystemIntegrationTests.swift",
+        "ios/OpenCodeTests/TestIsolationGuardTests.swift",
+        "ios/docs/drawer-and-settings.md",
+        "ios/docs/releasing.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/App/AppFeature+Account.swift",
+        "ios/OpenCode/Assets.xcassets/SignInGitHub.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/SignInGitHub.imageset/github.svg",
+        "ios/OpenCode/Assets.xcassets/SignInGoogle.imageset/Contents.json",
+        "ios/OpenCode/Assets.xcassets/SignInGoogle.imageset/google.svg",
+        "ios/OpenCode/Server/RhobearAccount.swift",
+        "ios/OpenCode/Settings/Account/AccountFeature.swift",
+        "ios/OpenCode/Settings/Account/AccountView.swift",
+        "ios/OpenCode/Settings/Account/PlanFeature.swift",
+        "ios/OpenCode/Settings/Account/PlanSection.swift",
+        "ios/OpenCode/Settings/Account/StorePlansClient.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-22-01-rhobear-sign-in.swift",
+        "ios/OpenCode/System/WebSignIn.swift",
+        "ios/OpenCodeTests/RhobearAccountTests.swift",
+        "ios/OpenCodeTests/StorePlansTests.swift"
+      ]
+    },
+    {
+      "id": "ios-play-bar",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "summary": "While a reply is read aloud its row is a play bar: 15 seconds back or on, the speed (kept) and how far it is.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Transcript/TranscriptEntryView.swift",
+        "ios/docs/voice.md"
+      ],
+      "original_files": [
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-08-play-bar.swift",
+        "ios/OpenCode/Transcript/ReplyPlayBar.swift",
+        "ios/OpenCode/Voice/Listen/ListenPlace.swift"
+      ]
+    },
+    {
       "id": "ios-for-you",
       "kind": "licensed-derivative-change",
       "upstream": "https://github.com/anomalyco/opencode-mobile",
@@ -1048,18 +1129,46 @@
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-24-03-for-you.swift",
         "ios/OpenCodeTests/ForYouTests.swift",
         "ios/OpenCodeUITests/ForYouUITests.swift",
+        "ios/OpenCodeUITests/PhoneModelsUITests.swift",
         "ios/scripts/for-you-fixture.py"
       ]
     },
     {
-      "id": "ios-stl-view",
-      "kind": "original-work",
-      "upstream": "None",
-      "revision": "None",
+      "id": "ios-models-on-this-iphone",
+      "kind": "licensed-derivative-change",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "upstream_revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
       "license": "MIT",
-      "scope": "ios/Vendor/StlViewer/, ios/OpenCode/Media/AgentFiles/StlPreview.swift, ios/OpenCodeTests/StlPreviewTests.swift",
-      "changes": "Original OpenRho work: a 3D print file (.stl) turns in the file viewer. The page is the desktop's own code (rho, packages/session-ui/src/model/turning.ts) with three.js 0.160.0 (MIT) inside.",
-      "imported_at": "2026-12-24"
+      "summary": "Settings › Models on this iPhone: the page joined to PhoneLibrary, with one shared library and live download session, downloads that go on while the page is away, a Hugging Face search whose files each say how they would run and can be got, a found model’s card kept beside the models, and a gated model’s own key.",
+      "modified_upstream_files": [
+        "ios/OpenCode/Core/SharedKeys.swift",
+        "ios/OpenCode/Settings/AGENTS.md",
+        "ios/OpenCode/Settings/SettingsView.swift",
+        "ios/OpenCode/System/Notifications/SessionNotifications.swift",
+        "ios/Project.swift"
+      ],
+      "original_files": [
+        "ios/OpenCode/Local/AGENTS.md",
+        "ios/OpenCode/Local/PhoneConnectorBook.swift",
+        "ios/OpenCode/Local/PhoneConnectorsFeature.swift",
+        "ios/OpenCode/Local/PhoneConnectorsView.swift",
+        "ios/OpenCode/Local/HandOver.swift",
+        "ios/OpenCode/Local/LocalServer.swift",
+        "ios/OpenCode/Local/OpenCodeClient+Local.swift",
+        "ios/OpenCode/Local/SignInReturn.swift",
+        "ios/OpenCode/Local/ThisPhone.swift",
+        "ios/OpenCode/Local/PhoneModelsClient.swift",
+        "ios/OpenCode/Local/PhoneModelsFeature.swift",
+        "ios/OpenCode/Local/PhoneModelsLive.swift",
+        "ios/OpenCode/Local/PhoneModelsTypes.swift",
+        "ios/OpenCode/Local/PhoneModelsView.swift",
+        "ios/OpenCode/Local/PhoneModelsWords.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-24-01-models-on-this-iphone.swift",
+        "ios/OpenCodeTests/LocalServerTests.swift",
+        "ios/OpenCodeTests/PhoneConnectorsTests.swift",
+        "ios/OpenCodeTests/PhoneModelsLiveTests.swift",
+        "ios/OpenCodeTests/PhoneModelsTests.swift"
+      ]
     }
   ],
   "excluded_upstream_assets": [
