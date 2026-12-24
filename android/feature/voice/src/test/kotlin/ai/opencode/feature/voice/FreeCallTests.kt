@@ -2,7 +2,7 @@ package ai.opencode.feature.voice
 
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyValues
-import ai.opencode.server.OpenCodeJSONValue
+import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.OpenCodeLiveContentEvent
 import android.media.AudioFormat
 import kotlinx.coroutines.channels.Channel

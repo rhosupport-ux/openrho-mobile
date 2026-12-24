@@ -5,7 +5,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.asContextElement
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.server.OpenCodeJSONValue
+import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.OpenCodeLiveContentEvent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
