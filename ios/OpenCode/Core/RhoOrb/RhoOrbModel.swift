@@ -164,7 +164,7 @@ nonisolated struct RhoOrbModel {
     let breath = (still ? 0 : now.breath * sin(time * circle * 0.8)) + 0.8 * out1 - 1.3 * shrinks
     let radius = plain ? across * grid / 2 / sharp : s * big * (1 + 0.13 * breath), pitch = radius * 2 / across
     let falls = state == .done ? Self.ease(over / 0.5) : 0, gone = state == .done ? Self.ease((over - 0.3) / 0.3) : 0
-    let orbit = now.orbit + 0.12 * out1, wide = (middle - ball * (small ? 1.1 : 1.35)) * orbit * (1 - falls), deep = s * 0.17 * orbit * (1 - falls)
+    let orbit = now.orbit + 0.12 * out1, wide = (middle - ball * 1.35) * orbit * (1 - falls), deep = s * 0.17 * orbit * (1 - falls)
     func dot(_ x: Double, _ y: Double, _ r: Double, _ tone: RhoOrbTone, _ alpha: Double) {
       if r > 0 { out.append(.dot(x: x, y: y, radius: r, tone: tone, alpha: alpha)) }
     }
