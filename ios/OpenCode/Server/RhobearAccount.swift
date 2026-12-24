@@ -216,7 +216,8 @@ nonisolated struct RhobearAccountClient: Sendable {
 
   /// `POST /v1/plans/store/verify`: hands in a paid purchase. The cloud asks Apple itself; the plan is open when this returns.
   func verifyPlanPurchase(_ account: RhobearAccount, transactionID: String) async throws(RhobearAccountError) {
-    let _: Ignored = try await call(
+    struct Answer: Decodable {}
+    let _: Answer = try await call(
       "POST", ["v1", "plans", "store", "verify"], account: account, body: ["store": "apple", "transactionId": transactionID]
     )
   }
