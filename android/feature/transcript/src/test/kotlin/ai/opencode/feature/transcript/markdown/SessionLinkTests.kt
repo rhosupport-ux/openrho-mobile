@@ -148,7 +148,7 @@ class SessionLinkTests {
     @Test fun longTitlesAreShortened() {
         val title = "a".repeat(60)
         assertEquals(SESSION_LINK_MAXIMUM_TITLE, SessionLinkTarget.Session(title, null).label(ID).length)
-        assertEquals("New Session", SessionLinkTarget.Session(" ", null).label(ID))
+        assertEquals("New Chat", SessionLinkTarget.Session(" ", null).label(ID))
         assertEquals("ses_ea0c…KB2l", SessionLinkTarget.Missing.label(ID))
     }
 

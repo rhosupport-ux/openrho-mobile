@@ -52,9 +52,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">알림</string>
     <string name="settings_email_support">지원팀에 이메일 보내기</string>
-    <string name="settings_notifications_notify_about">알림 항목</string>
-    <string name="settings_notifications_level_all">모든 것</string>
-    <string name="settings_notifications_level_attention">확인이 필요할 때만</string>
     <string name="settings_notifications_off_footer">세션이 완료되거나, 질문이 있거나, 권한이 필요할 때 알림을 받아요.</string>
     <string name="settings_notifications_blocked_footer">Android 설정에서 OpenRho 알림이 꺼져 있어요.</string>
     <string name="settings_notifications_unsupported_footer">이 서버는 알림을 지원하지 않아요. 서버의 OpenRho를 업데이트하세요.</string>

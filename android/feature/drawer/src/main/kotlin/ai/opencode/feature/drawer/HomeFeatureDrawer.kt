@@ -151,7 +151,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
             val listsOwnProject = dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList) && state.drawerProjectServer == null
             val project = if (listsOwnProject) state.drawerProject else null
-            return Reduced(state.leavingCatchUp().openingDraft(directory = project?.directory, reason = "you tapped New Session"))
+            return Reduced(state.leavingCatchUp().openingDraft(directory = project?.directory, reason = "you tapped New Chat"))
         }
 
         is Action.NewSessionAsked -> {
@@ -162,7 +162,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
 
         is Action.NewSessionInProjectTapped -> {
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
-            return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Session"))
+            return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Chat"))
         }
 
         is Action.DrawerProjectChanged ->
@@ -207,7 +207,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             AppLog.app.info { "first computer opens a ready session projects=${state.projects.size}" }
             val (s, draft) = state.makeDraft(directory = project?.directory, reason = "you paired your first computer")
             return Reduced(s.copy(sessionDetail = draft.copy(
-                starterPrompts = SessionFeature.State.firstSessionStarters(shared(ServerSharedKeys.startAnswers).value.hands), isFirstChat = true,
+                starterPrompts = SessionFeature.State.firstSessionStarters(shared(ServerSharedKeys.startAnswers).value.hands),
             )))
         }
 

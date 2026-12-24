@@ -434,6 +434,14 @@ val State.voiceCompaction: VoiceFeature.State.CompactionMark?
         return completedCompactionMark
     }
 
+/** The pictures in the message box while a call is on this session or draft; null without one. */
+val State.voicePictures: List<OpenCodeOutgoingAttachment>?
+    get() {
+        val voice = voice ?: return null
+        if (voice.target.sessionID != session?.id) return null
+        return pendingAttachments.filter { it.mime.startsWith("image/") }
+    }
+
 /** Projects this screen's (or [targetScreen]'s) model pick, request state, and compaction onto the active call. */
 fun State.syncVoiceTarget(targetScreen: State? = null): State {
     val target = targetScreen ?: this

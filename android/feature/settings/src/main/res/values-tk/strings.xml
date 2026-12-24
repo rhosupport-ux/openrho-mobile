@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirişler</string>
     <string name="settings_email_support">Goldawa e-poçta iberiň</string>
-    <string name="settings_notifications_notify_about">Näme barada habar bermeli</string>
-    <string name="settings_notifications_level_all">Ählisi</string>
-    <string name="settings_notifications_level_attention">Diňe ünsüm gerek bolanda</string>
     <string name="settings_notifications_off_footer">Sessiýa tamamlananda, sorag berende ýa-da rugsat gerek bolanda bildiriş alyň.</string>
     <string name="settings_notifications_blocked_footer">Android sazlamalarynda OpenRho üçin bildirişler öçürilen.</string>
     <string name="settings_notifications_unsupported_footer">Bu serwer bildirişleri goldamaýar. OpenRho-y serweriňizde täzeläň.</string>

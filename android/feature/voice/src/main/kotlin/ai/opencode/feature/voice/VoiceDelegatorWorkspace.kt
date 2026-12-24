@@ -80,6 +80,8 @@ class VoiceDelegatorWorkspace(
          * send there, as a typed send would apply it.
          */
         val viewingModel: OpenCodeModelRef? = null,
+        /** The message box's pictures: they go with what this request sends. */
+        val pictures: List<OpenCodeOutgoingAttachment> = emptyList(),
         val transcriptDelta: List<String>,
         /** Sessions that already have the long handoff header this call. */
         val explained: Set<String>,
@@ -172,6 +174,8 @@ class VoiceDelegatorWorkspace(
         val switchedModel: suspend (sessionID: String?, model: OpenCodeModelRef) -> Unit = { _, _ -> },
         /** A session's waiting pick went to the server ahead of a prompt. */
         val appliedPick: suspend (sessionID: String, model: OpenCodeModelRef) -> Unit = { _, _ -> },
+        /** A message carried these pictures from the message box. */
+        val picturesSent: suspend (ids: Set<String>) -> Unit = {},
         /**
          * A session this request created couldn't take the draft's model: it
          * waits on the session's screen for the next send.
@@ -437,6 +441,7 @@ class VoiceDelegatorWorkspace(
                     to = session,
                     delivery = delivery,
                     attachCallLog = attachCallLog,
+                    attachments = start.pictures,
                     budget = budget,
                 )
                 val result = linkedMapOf<String, Any?>(
@@ -791,7 +796,7 @@ class VoiceDelegatorWorkspace(
             // The session exists and is on screen whatever happens to its first
             // message, so the delegator never creates it again.
             try {
-                send(text, to = session, delivery = OpenCodeDelivery.Steer, isNewSession = true, budget = budget)
+                send(text, to = session, delivery = OpenCodeDelivery.Steer, attachments = start.pictures, isNewSession = true, budget = budget)
             } catch (error: OpenCodeClientError) {
                 result["send_error"] = error.message
                 addUnconfirmed(error, result, key = "send_error")
@@ -1046,7 +1051,7 @@ class VoiceDelegatorWorkspace(
             callLogURL = callLogURL,
             inlineCallLog = inlineCallLog,
             appState = appState,
-            screenshotAttached = attachments.any { it.mime.startsWith("image/") },
+            screenshotAttached = attachments.any { file -> file.mime.startsWith("image/") && start.pictures.none { it.id == file.id } },
             appLogAttached = attachments.any { it.name == VoiceAppLog.fileName },
         )
         // Like a typed send: the session's waiting pick goes just before the
@@ -1068,6 +1073,8 @@ class VoiceDelegatorWorkspace(
             pendingPicks.remove(session.id)
             effects.appliedPick(session.id, pick)
         }
+        val carried = attachments.map { it.id }.toSet() intersect start.pictures.map { it.id }.toSet()
+        if (carried.isNotEmpty()) effects.picturesSent(carried)
         effects.sent(
             session.id,
             VoiceAdmittedPrompt(messageID = promptID, text = text, attachments = attachments, files = files.toList(), delivery = delivery),

@@ -334,7 +334,6 @@
 
     <!-- Header and screens -->
     <string name="session_new_session_title">Нова сесия</string>
-    <string name="session_new_chat_title">Нов чат</string>
     <string name="session_pasted_text_screen_title">Поставен текст</string>
     <string name="session_pasted_text_viewer_screen_title">Преглед на поставения текст</string>
     <string name="session_context_summary">%1$d%% от %2$s</string>

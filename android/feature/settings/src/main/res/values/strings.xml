@@ -56,9 +56,12 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notifications</string>
     <string name="settings_email_support">Email Support</string>
-    <string name="settings_notifications_notify_about">Notify About</string>
-    <string name="settings_notifications_level_all">Everything</string>
-    <string name="settings_notifications_level_attention">Only When It Needs Me</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_licenses_title">Open-Source Licenses</string>
+    <string name="settings_notifications_kind_needs_you">It Needs You</string>
+    <string name="settings_notifications_kind_finished">Finished</string>
+    <string name="settings_notifications_kind_failed">Something Went Wrong</string>
+    <string name="settings_notifications_kind_other_agents">Your Own Claude or Codex Asks</string>
     <string name="settings_notifications_hide_words">Hide words on the lock screen</string>
     <string name="settings_notifications_hide_words_summary">With hidden words, a notification says only that your agent is done or needs you.</string>
     <string name="settings_notifications_off_footer">Get a notification when a session finishes, asks a question or needs permission.</string>
@@ -85,7 +88,7 @@
     <string name="settings_sessions_thinking_open">Always Open</string>
     <string name="settings_sessions_thinking_folded">Folded</string>
     <string name="settings_sessions_thinking_hidden">Hidden</string>
-    <string name="settings_sessions_new_sessions_header">New Sessions</string>
+    <string name="settings_sessions_new_sessions_header">New Chats</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>
     <string name="settings_sessions_list_header">Session List</string>
@@ -102,6 +105,7 @@
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
     <string name="settings_keydoor_title">Let This Phone Add Keys</string>
+    <string name="settings_keydoor_let_in">Let This Phone In</string>
     <string name="settings_keydoor_unknown_phone_description">%1$s doesn’t know this phone yet. Let it in once, then you see its providers here and can add keys from anywhere.</string>
     <string name="settings_keydoor_start">Scan the Code</string>
     <string name="settings_keydoor_hint">On your computer, open Machines in OpenRho and choose Let a Phone Add Keys.</string>
@@ -209,6 +213,39 @@
     <string name="settings_connections_sign_out_title">Sign out of %1$s everywhere?</string>
     <string name="settings_connections_remove_description">%1$s stops using this account on %2$s.</string>
     <string name="settings_connections_needs_sign_in">Needs sign-in</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Skills</string>
+    <string name="settings_skills_empty">No skills on %1$s yet. Add them there in OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Couldn’t Load Skills</string>
+    <string name="settings_skills_loading">Loading Skills</string>
+    <string name="settings_skills_on">On</string>
+    <string name="settings_skills_gone">This skill is gone</string>
+    <string name="settings_skills_turn_failed_on">Couldn’t turn %1$s on</string>
+    <string name="settings_skills_turn_failed_off">Couldn’t turn %1$s off</string>
+    <string name="settings_connectors_title">Connectors</string>
+    <string name="settings_connectors_empty">No connectors on %1$s yet. Add them there in OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Couldn’t Load Connectors</string>
+    <string name="settings_connectors_loading">Loading Connectors</string>
+    <string name="settings_connectors_state_ready">Ready</string>
+    <string name="settings_connectors_state_connecting">Connecting</string>
+    <string name="settings_connectors_state_needs_sign_in">Needs Sign-In</string>
+    <string name="settings_connectors_state_off">Off</string>
+    <string name="settings_connectors_state_failed">Couldn’t Connect</string>
+    <string name="settings_connectors_sign_in">Sign In</string>
+    <string name="settings_connectors_sign_in_on_computer">Sign in on %1$s</string>
+    <string name="settings_connectors_change_at_computer">Change this at %1$s</string>
+    <string name="settings_connectors_try_again">Try Again</string>
+    <string name="settings_connectors_sign_in_failed">Couldn’t sign in to %1$s</string>
+    <string name="settings_connectors_change_failed">Couldn’t change %1$s</string>
+    <string name="settings_connectors_unknown_reason">The computer didn’t say what this connector is.</string>
+    <string name="settings_connectors_reason_title">Couldn’t Connect %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Couldn’t Reach %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Check that it’s on and OpenRho is open.</string>
+    <string name="settings_capabilities_unreachable">Couldn’t reach %1$s. Check that it’s on and OpenRho is open.</string>
+    <string name="settings_capabilities_update_title">Update OpenRho on %1$s</string>
+    <string name="settings_capabilities_update_description">Its version doesn’t have this list yet.</string>
+    <string name="settings_capabilities_too_old">OpenRho there is too old for this. Update it, then try again.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">On</string>
     <string name="settings_value_off">Off</string>
@@ -373,4 +410,40 @@
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
     <string name="settings_pairing_computer_hint">In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), or run rho pair in a terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">At Work Now</string>
+    <string name="settings_at_work_now_checking">Checking…</string>
+    <string name="settings_at_work_now_at_work">At Work</string>
+    <string name="settings_at_work_now_quiet">Quiet</string>
+    <string name="settings_at_work_now_off">Off or not reachable</string>
+    <string name="settings_at_work_now_sign_in_failed">Sign-in failed</string>
+    <string name="settings_at_work_now_processor">Processor</string>
+    <string name="settings_at_work_now_memory">Memory</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% busy</string>
+    <string name="settings_at_work_now_free">%1$s free</string>
+    <string name="settings_at_work_now_free_of">%1$s of %2$s free</string>
+    <string name="settings_at_work_now_not_known">Not known</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Low</string>
+    <string name="settings_at_work_now_update">Update OpenRho on this computer to see this</string>
+    <string name="settings_at_work_now_add_computer">Add a computer to see its agents.</string>
+    <string name="settings_at_work_now_last_seen">Last seen %1$s</string>
+    <string name="settings_at_work_now_just_now">just now</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d min ago</string>
+    <string name="settings_at_work_now_hours_ago">%1$d h ago</string>
+    <string name="settings_at_work_now_days_ago">%1$d d ago</string>
+    <string name="settings_at_work_now_helper_one">and 1 helper</string>
+    <string name="settings_at_work_now_helpers_many">and %1$d helpers</string>
+    <string name="settings_at_work_now_untitled">Untitled session</string>
+    <string name="settings_at_work_now_opens">Opens this session</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Low</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, and 1 helper</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, and %3$d helpers</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, and 1 helper</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, and %2$d helpers</string>
 </resources>

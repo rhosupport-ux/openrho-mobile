@@ -52,9 +52,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Thông báo</string>
     <string name="settings_email_support">Gửi email cho bộ phận hỗ trợ</string>
-    <string name="settings_notifications_notify_about">Thông báo về</string>
-    <string name="settings_notifications_level_all">Mọi thứ</string>
-    <string name="settings_notifications_level_attention">Chỉ khi cần tôi</string>
     <string name="settings_notifications_off_footer">Nhận thông báo khi phiên hoàn tất, đặt câu hỏi hoặc cần cấp quyền.</string>
     <string name="settings_notifications_blocked_footer">Thông báo cho OpenRho đang tắt trong cài đặt Android.</string>
     <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật OpenRho trên máy chủ của bạn.</string>

@@ -165,6 +165,7 @@ internal fun pathComponent(value: String): String = percentEncodePath(value, kee
 @Serializable private data class KeyBody(val key: String, val answer: OpenCodeFormAnswer? = null)
 @Serializable private data class MethodBody(val methodID: String, val answer: OpenCodeFormAnswer? = null)
 @Serializable private data class CodeBody(val code: String)
+@Serializable private data class SkillTurnBody(val on: Boolean)
 @Serializable private data class LabelBody(val label: String)
 
 /**
@@ -425,6 +426,24 @@ internal suspend fun requestServerCapabilities(server: OpenCodeServer): OpenCode
     } catch (error: Exception) {
         throw OpenCodeClientError(error.message ?: localized(R.string.server_error_load_server_details))
     }
+}
+
+/** The server's MCP servers and their connection status (`GET /api/mcp`). */
+internal suspend fun requestMCPServers(server: OpenCodeServer): List<OpenCodeMCPServer> {
+    val payload = request<LocatedPayload<List<MCPServerPayload>>>("/api/mcp", timeout = 20.seconds, server = server)
+    return payload.data.map { it.server() }
+}
+
+/** Turns a skill on or off (`POST /api/experimental/skill/{id}/turn`); 404 when it is gone. */
+internal suspend fun requestSetSkillEnabled(server: OpenCodeServer, id: String, on: Boolean) {
+    perform(
+        "/api/experimental/skill/${pathComponent(id)}/turn",
+        method = "POST",
+        body = encodedBody(SkillTurnBody(on)),
+        timeout = 30.seconds,
+        idempotency = RequestIdempotency.Idempotent,
+        server = server,
+    )
 }
 
 /** `POST /api/experimental/mcp/{server}/connect` or `/disconnect`. */

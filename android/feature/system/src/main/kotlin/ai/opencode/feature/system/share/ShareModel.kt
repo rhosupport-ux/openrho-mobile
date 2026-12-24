@@ -77,7 +77,7 @@ class ShareModel(
 
         val canContinue: Boolean get() = !isLoading && destination != null && hasStore && !isBusy && !isSaved
 
-        /** Chips: New Session, then pinned and recent sessions. */
+        /** Chips: New Chat, then pinned and recent sessions. */
         val sessions: List<ShareTargets.Session> get() = targets?.sessions ?: emptyList()
         val projects: List<ShareTargets.Project> get() = targets?.newSessionProjects ?: emptyList()
     }

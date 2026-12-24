@@ -55,9 +55,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Уведомления</string>
     <string name="settings_email_support">Написать в поддержку</string>
-    <string name="settings_notifications_notify_about">О чём уведомлять</string>
-    <string name="settings_notifications_level_all">Всё</string>
-    <string name="settings_notifications_level_attention">Только когда требуется внимание</string>
     <string name="settings_notifications_off_footer">Получайте уведомления, когда сессия завершится, задаст вопрос или запросит разрешение.</string>
     <string name="settings_notifications_blocked_footer">Уведомления для OpenRho отключены в настройках Android.</string>
     <string name="settings_notifications_unsupported_footer">Этот сервер не поддерживает уведомления. Обновите OpenRho на вашем сервере.</string>

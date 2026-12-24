@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_new_session">New Session</string>
+    <string name="system_new_session">New Chat</string>
     <string name="system_start_call">Start Call</string>
     <string name="system_open_session">Open Session</string>
 
@@ -147,7 +147,7 @@
 
     <!-- Share sheet -->
     <string name="system_share_your_server">your computer</string>
-    <string name="system_share_new_session_in_project">New Session · %1$s</string>
+    <string name="system_share_new_session_in_project">New Chat · %1$s</string>
     <string name="system_share_save_failed_message">Try again. If it keeps happening, free up some storage on this device.</string>
     <!-- The session's title, then its project. -->
     <string name="system_share_session_chip_description">%1$s, %2$s</string>
@@ -183,7 +183,7 @@
     <string name="system_share_image_description">Image</string>
     <string name="system_share_image_position_description">Image %1$d of %2$d</string>
     <string name="system_share_search_sessions_description">Search sessions</string>
-    <string name="system_share_new_session_in_project_description">New Session in %1$s</string>
+    <string name="system_share_new_session_in_project_description">New Chat in %1$s</string>
     <string name="system_share_choose_project_description">Choose its project</string>
     <string name="system_share_message_placeholder">Message</string>
     <string name="system_share_sent_to">Sent to %1$s</string>

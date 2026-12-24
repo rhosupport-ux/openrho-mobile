@@ -146,7 +146,7 @@ private fun HomeFeature.homeReducers(): Reducer<State, Action> = combine(
         if (detailAction?.action is SessionFeature.Action.FamilyPicked) Reduced(state.rememberingSession()) else Reduced(state)
     },
     detailReducer().homeChildrenObservers(this),
-    // Whatever replaced the detail an uncached tap's read belongs to (New Session, a voice draft,
+    // Whatever replaced the detail an uncached tap's read belongs to (New Chat, a voice draft,
     // Catch Up, a deletion, another tap) ends it.
     Reducer { state, _ ->
         val fetch = state.selectedTranscriptFetch
@@ -318,7 +318,7 @@ private fun HomeFeature.detailSessions(): Reducer<State, Action> =
             if (detail?.navigationID != id || detail.linkProbe == null) return@onChange Reduced(state)
             Reduced(state, Effect.send(Action.detail(SessionFeature.Action.VisibleScreenChanged)))
         }
-        // A session replaced on screen (the drawer, New Session, Catch Up, a delete) or one that
+        // A session replaced on screen (the drawer, New Chat, Catch Up, a delete) or one that
         // left takes its in-app browser page with it.
         .onChange({ it.sessionDetail?.browser?.pageID }) { old, new, state ->
             if (old == null || old == new) Reduced(state) else Reduced(state, discardPage(old))
@@ -422,7 +422,7 @@ private fun Reducer<State, Action>.homeChildrenObservers(feature: HomeFeature): 
             if (publication != null) feature.publishToWidgets(publication, state.server)
             Reduced(state)
         }
-        // Whoever moves a live call (the drawer, New Session, a draft's project) only edits its
+        // Whoever moves a live call (the drawer, New Chat, a draft's project) only edits its
         // target; the voice model hears about it here.
         .onChange({ it.sessionDetail?.voice?.placement }) { old, new, state ->
             // Releasing what was let go clears it; that alone isn't a move.

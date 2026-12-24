@@ -603,7 +603,7 @@ private class SharedLink(val host: String, val address: String) {
     }
 }
 
-/** New Session (in its project) first, then pinned and recent sessions, then search. The chosen one is filled. */
+/** New Chat (in its project) first, then pinned and recent sessions, then search. The chosen one is filled. */
 @Composable
 private fun ShareTargetChips(
     state: ShareModel.State,

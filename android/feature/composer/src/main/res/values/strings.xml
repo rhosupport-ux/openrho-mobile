@@ -159,7 +159,7 @@
     <string name="composer_attachment_menu_location">Location</string>
     <string name="composer_attachment_menu_paste">Paste</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">New Session</string>
+    <string name="composer_autocomplete_new_session">New Chat</string>
     <string name="composer_autocomplete_skill">Skill</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Command</string>

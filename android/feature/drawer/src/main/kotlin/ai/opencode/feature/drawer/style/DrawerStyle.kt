@@ -253,16 +253,16 @@ object DrawerTunables {
     val searchGap: Dp = 12.dp
     /** Title text. */
     val titleFont: DrawerTextStyle = DrawerTextStyle.Title
-    /** New Session button height. */
+    /** New Chat button height. */
     val footerHeight: Dp = 50.dp
-    /** New Session padding. */
+    /** New Chat padding. */
     val footerPadding: Dp = 18.dp
     /**
-     * New Session's symbol starts as far from the pill's end as it sits from the top:
+     * New Chat's symbol starts as far from the pill's end as it sits from the top:
      * `(height − glyph) / 2` less the symbol's own side bearing, both scaled with the text.
      */
     val footerGlyphBearing: Dp = 2.75.dp
-    /** New Session glyph lift. */
+    /** New Chat glyph lift. */
     val footerGlyphRise: Dp = 0.75.dp
 
     // The list's style beyond spacing (Sidebar Style). Each default is what shipped.

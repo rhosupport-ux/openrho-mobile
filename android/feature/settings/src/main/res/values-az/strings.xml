@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirişlər</string>
     <string name="settings_email_support">Dəstəyə e-poçt göndərin</string>
-    <string name="settings_notifications_notify_about">Nə haqqında bildirilsin</string>
-    <string name="settings_notifications_level_all">Hər şey</string>
-    <string name="settings_notifications_level_attention">Yalnız mənə ehtiyac olanda</string>
     <string name="settings_notifications_off_footer">Sessiya bitəndə, sual verəndə və ya icazə lazım olanda bildiriş alın.</string>
     <string name="settings_notifications_blocked_footer">Android tənzimləmələrində OpenRho üçün bildirişlər söndürülüb.</string>
     <string name="settings_notifications_unsupported_footer">Bu server bildirişləri dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>

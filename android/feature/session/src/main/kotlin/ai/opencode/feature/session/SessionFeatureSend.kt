@@ -651,7 +651,7 @@ internal fun SessionFeature.submit(
         next = claimed
         backgroundKey = key
     }
-    // A New Session the share sheet may already have made is the one this creates.
+    // A New Chat the share sheet may already have made is the one this creates.
     val newSessionID = next.sharedSessionID
     next = next.copy(sharedSessionID = null)
     return Reduced(

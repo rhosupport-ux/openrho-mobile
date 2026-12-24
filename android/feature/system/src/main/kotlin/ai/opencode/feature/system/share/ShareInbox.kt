@@ -102,8 +102,8 @@ fun ShareCredentials.Companion.publish(credentials: ShareCredentials, store: Sha
 }
 
 /**
- * Where a share lands in the app: its session, or, for a New Session or a session since deleted, a
- * New Session draft ([sessionID] null) in [projectID]. The session area maps it onto its
+ * Where a share lands in the app: its session, or, for a New Chat or a session since deleted, a
+ * New Chat draft ([sessionID] null) in [projectID]. The session area maps it onto its
  * `SharedDraftTarget`.
  */
 data class ResolvedShareTarget(val sessionID: String?, val projectID: String?)

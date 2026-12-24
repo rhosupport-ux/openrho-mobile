@@ -5,7 +5,10 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.live.MarkdownImageCache
 import ai.opencode.server.live.markdownImageCacheKey
+import ai.opencode.server.live.requestActiveSessionIDs
 import ai.opencode.server.live.requestActiveSessionParents
+import ai.opencode.server.live.requestAtWorkInfo
+import ai.opencode.server.live.requestAtWorkSession
 import ai.opencode.server.live.requestAgents
 import ai.opencode.server.live.requestArchiveSession
 import ai.opencode.server.live.requestArchivedSessions
@@ -42,6 +45,7 @@ import ai.opencode.server.live.takesThinkingAsks
 import ai.opencode.server.live.requestIsSessionActive
 import ai.opencode.server.live.requestListDirectory
 import ai.opencode.server.live.requestMCPAppResource
+import ai.opencode.server.live.requestMCPServers
 import ai.opencode.server.live.requestMarkdownImage
 import ai.opencode.server.live.requestMentionSessions
 import ai.opencode.server.live.requestMessage
@@ -72,6 +76,7 @@ import ai.opencode.server.live.requestSessionFamily
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
 import ai.opencode.server.live.requestSetPushSessionMuted
+import ai.opencode.server.live.requestSetSkillEnabled
 import ai.opencode.server.live.requestShell
 import ai.opencode.server.live.requestShellOutput
 import ai.opencode.server.live.requestSkills
@@ -112,6 +117,7 @@ import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeIntegration
+import ai.opencode.server.model.OpenCodeMCPServer
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOAuthAttempt
@@ -127,6 +133,7 @@ import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeAtWorkInfo
 import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
 import ai.opencode.server.model.OpenCodeSessionFamily
@@ -158,6 +165,12 @@ import ai.opencode.server.model.OpenCodeFormAnswer
  */
 data class OpenCodeClient(
     val health: suspend (server: OpenCodeServer) -> Unit,
+    /** `/api/info`'s health, from the address that answers first; a probe that never moves the address in use. */
+    val atWorkInfo: suspend (server: OpenCodeServer) -> OpenCodeAtWorkInfo,
+    /** Every chat whose agent runs on the computer right now (`GET /api/session/active`). */
+    val activeSessionIDs: suspend (server: OpenCodeServer) -> Set<String>,
+    /** One chat's title, folder and parent at the address a health probe found: a probe read. */
+    val atWorkSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
     /** Redeems a one-time `opencode pair` link for a token-authenticated server, with its other addresses. */
     val redeemPairing: suspend (link: OpenCodePairingLink) -> OpenCodeServer,
     val homeSnapshot: suspend (server: OpenCodeServer) -> OpenCodeHomeSnapshot,
@@ -282,6 +295,10 @@ data class OpenCodeClient(
     /** Settings › Developer › Server Details: MCP servers, skills, and sign-ins for the server's own location. */
     val serverCapabilities: suspend (server: OpenCodeServer) -> OpenCodeServerCapabilities,
     val setMCPConnected: suspend (server: OpenCodeServer, name: String, connected: Boolean) -> Unit,
+    /** The server's MCP servers and their status (`GET /api/mcp`), for Settings › Connectors. */
+    val mcpServers: suspend (server: OpenCodeServer) -> List<OpenCodeMCPServer>,
+    /** Turns a skill on or off (`POST /api/experimental/skill/{id}/turn`). */
+    val setSkillEnabled: suspend (server: OpenCodeServer, id: String, on: Boolean) -> Unit,
     /** A resource an MCP App's view reads in a session, such as the view's own HTML: its contents. */
     val mcpAppResource: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String) -> List<JsonObject>,
     /** A tool call from an MCP App's view, which asks permission as the model's call would: the tool's result. */
@@ -336,7 +353,8 @@ data class OpenCodeClient(
     /**
      * Registers this phone for the server's push notifications
      * (`PUT /api/experimental/push/device/:deviceID`) and returns the server's public key for it.
-     * `expiresAt` is the callback's expiry in milliseconds since the epoch; `level` is `all` or `attention`.
+     * `expiresAt` is the callback's expiry in milliseconds since the epoch; `level` is `all` or `attention`,
+     * `off` the kinds this phone leaves out.
      */
     val registerPushDevice: suspend (
         server: OpenCodeServer,
@@ -346,6 +364,7 @@ data class OpenCodeClient(
         publicKey: String,
         name: String,
         level: String,
+        off: List<String>,
     ) -> String,
     /** Stops the server's push notifications to this phone (`DELETE /api/experimental/push/device/:deviceID`). */
     val removePushDevice: suspend (server: OpenCodeServer, deviceID: String) -> Unit,
@@ -377,6 +396,9 @@ data class OpenCodeClient(
 
         override val liveValue: OpenCodeClient = OpenCodeClient(
             health = ::requestHealth,
+            atWorkInfo = ::requestAtWorkInfo,
+            activeSessionIDs = ::requestActiveSessionIDs,
+            atWorkSession = ::requestAtWorkSession,
             redeemPairing = ::requestRedeemPairing,
             homeSnapshot = ::requestHomeSnapshotSharingWindows,
             activeSessionParents = ::requestActiveSessionParents,
@@ -444,6 +466,8 @@ data class OpenCodeClient(
             historyPage = ::requestHistoryPage,
             serverCapabilities = ::requestServerCapabilities,
             setMCPConnected = ::requestSetMCPConnected,
+            mcpServers = ::requestMCPServers,
+            setSkillEnabled = ::requestSetSkillEnabled,
             mcpAppResource = ::requestMCPAppResource,
             callMCPAppTool = ::requestCallMCPAppTool,
             startIntegrationOAuth = ::requestStartIntegrationOAuth,
@@ -488,6 +512,9 @@ data class OpenCodeClient(
                 val images = MarkdownImageCache()
                 return OpenCodeClient(
                     health = { unimplemented("health") },
+                    atWorkInfo = { unimplemented("atWorkInfo") },
+                    activeSessionIDs = { unimplemented("activeSessionIDs") },
+                    atWorkSession = { _, _ -> unimplemented("atWorkSession") },
                     redeemPairing = { unimplemented("redeemPairing") },
                     homeSnapshot = { unimplemented("homeSnapshot") },
                     activeSessionParents = { _, _, _ -> emptyMap() },
@@ -553,6 +580,8 @@ data class OpenCodeClient(
                     historyPage = { _, _, _ -> unimplemented("historyPage") },
                     serverCapabilities = { OpenCodeServerCapabilities.empty },
                     setMCPConnected = { _, _, _ -> },
+                    mcpServers = { emptyList() },
+                    setSkillEnabled = { _, _, _ -> },
                     mcpAppResource = { _, _, _, _, _ -> unimplemented("mcpAppResource") },
                     callMCPAppTool = { _, _, _, _, _, _ -> unimplemented("callMCPAppTool") },
                     startIntegrationOAuth = { _, _ -> throw OpenCodeClientError("Unstubbed") },
@@ -580,7 +609,7 @@ data class OpenCodeClient(
                     cachedMarkdownImage = { images.image("markdown:$it") },
                     markdownImage = { server, directory, source, fallback -> requestMarkdownImage(server, directory, source, fallback, images) },
                     events = { unimplemented("events") },
-                    registerPushDevice = { _, _, _, _, _, _, _ -> unimplemented("registerPushDevice") },
+                    registerPushDevice = { _, _, _, _, _, _, _, _ -> unimplemented("registerPushDevice") },
                     removePushDevice = { _, _ -> unimplemented("removePushDevice") },
                     offersPush = { unimplemented("offersPush") },
                     mutedPushSessions = { _, _ -> unimplemented("mutedPushSessions") },
