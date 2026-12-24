@@ -119,6 +119,7 @@ struct OpenCodeClientDecodingTests {
 
   @Test func homeActivityResolvesOnlyActiveAncestorsIncludingNestedChildren() async throws {
     let responses: [String: String] = [
+      "GET /api/info": #"{"version":"2.6.0","pid":1}"#,
       "GET /api/project": "[]",
       "GET /api/session": "{\"data\":[\(sessionJSON("ses_root"))]}",
       "GET /api/session/active": #"{"data":{"ses_deep":{"type":"busy"},"ses_sibling":{"type":"busy"}}}"#,
@@ -134,8 +135,9 @@ struct OpenCodeClientDecodingTests {
     #expect(snapshot.sessions.map(\.id) == ["ses_root"])
     #expect(snapshot.activeSessionIDs == ["ses_deep", "ses_sibling"])
     #expect(snapshot.activeSessionParents == nil, "Snapshot publishes without blocking on unknown ancestry lookups")
-    #expect(fixture.requests.count == 3)
-    #expect(Set(fixture.requests.map(\.route)) == ["GET /api/project", "GET /api/session", "GET /api/session/active"])
+    // The first list also asks the version, once: it decides what the list offers.
+    #expect(fixture.requests.count == 4)
+    #expect(Set(fixture.requests.map(\.route)) == ["GET /api/info", "GET /api/project", "GET /api/session", "GET /api/session/active"])
 
     let parents = try await OpenCodeClient.liveValue.activeSessionParents(
       fixture.server,
@@ -143,14 +145,14 @@ struct OpenCodeClientDecodingTests {
       snapshot.sessions.map(\.id)
     )
     #expect(parents == ["ses_deep": "ses_child", "ses_child": "ses_root", "ses_sibling": "ses_root"])
-    #expect(fixture.requests.count == 6)
+    #expect(fixture.requests.count == 7)
     #expect(Set(fixture.requests.map(\.route)) == Set(responses.keys))
 
     // Parents never change: the next refresh is one wave, with no lookups.
     let again = try await OpenCodeClient.liveValue.homeSnapshot(fixture.server)
     #expect(again.activeSessionParents == parents)
-    #expect(fixture.requests.count == 9)
-    #expect(Set(fixture.requests.dropFirst(6).map(\.route)) == ["GET /api/project", "GET /api/session", "GET /api/session/active"])
+    #expect(fixture.requests.count == 10)
+    #expect(Set(fixture.requests.dropFirst(7).map(\.route)) == ["GET /api/project", "GET /api/session", "GET /api/session/active"])
   }
 
   @Test func completeHomeSnapshotResolvesActiveAncestryForOtherServersAndVoiceListing() async throws {

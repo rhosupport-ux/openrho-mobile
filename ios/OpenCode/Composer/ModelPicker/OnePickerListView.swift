@@ -145,11 +145,15 @@ struct OnePickerListView: UIViewRepresentable, Equatable {
   }
 
   func updateUIView(_ cv: OnePickerCollectionView, context: Context) {
+    let coordinator = context.coordinator
+    // iOS 26 calls this on every frame of the morph, `.equatable()` or not:
+    // the same data again is no work.
+    let isSame = coordinator.parent == self
+    coordinator.parent = self
+    guard !isSame else { return }
     #if DEBUG
     OnePickerPerfProbe.count(&OnePickerPerfProbe.listUpdates)
     #endif
-    let coordinator = context.coordinator
-    coordinator.parent = self
     cv.isScrollEnabled = !scrollDisabled
     coordinator.apply(sections: sections, footer: bottomFooterRow, openGeneration: openGeneration, animated: true)
   }

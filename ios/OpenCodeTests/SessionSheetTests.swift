@@ -65,7 +65,7 @@ struct SessionSheetTests {
   @Test(arguments: [(0.3, "neutral"), (0.79, "neutral"), (0.85, "orange"), (0.97, "red"), (1.2, "red")])
   func contextRingTintTracksTheThresholds(_ fraction: Double, _ expected: String) {
     let tint = SessionContextRing.tint(for: fraction)
-    let name = tint == .red ? "red" : tint == .orange ? "orange" : "neutral"
+    let name = tint == ThemePalette.stopped ? "red" : tint == ThemePalette.waiting ? "orange" : "neutral"
     #expect(name == expected)
   }
 

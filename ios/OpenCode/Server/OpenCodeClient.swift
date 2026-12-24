@@ -382,6 +382,17 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     client.contextUsage = { _, _ in .inconclusive }
     client.moveToBackground = { _, _ in }
     client.takesThinkingAsks = { _ in false }
+    client.askThinking = { _, _, _ in false }
+    client.tellAboutYou = { _, _ in }
+    // Read beside every page refresh, as the ones above: a test that means one of them says so.
+    client.guardState = { _, _ in nil }
+    client.guardEverywhere = { _ in nil }
+    client.pushedWork = { _, _ in nil }
+    client.offersPush = { _ in false }
+    client.mutedPushSessions = { _, _ in nil }
+    client.setPushSessionMuted = { _, _, _, _ in }
+    client.removePushDevice = { _, _ in }
+    client.updateForYou = { _, _, _, _ in }
     client.runningJobs = { _, _ in [] }
     client.cancelJob = { _, _ in }
     client.defaultDirectory = { _ in nil }

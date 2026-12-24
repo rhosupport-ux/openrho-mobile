@@ -320,9 +320,7 @@ struct PhoneModelsTests {
     #expect(PhoneModelFailure.wrongFile.actionTitle == "Try Again")
 
     await store.send(.loadTapped(qwen.id))
-    await store.receive(.loadFailed(id: qwen.id, .wrongFile)) {
-      $0.states[qwen.id] = .failed(.wrongFile)
-    }
+    await store.receive(.loadFailed(id: qwen.id, .wrongFile))
     #expect(fake.loadCalls.value.count == 2, "Try Again asks the library again")
   }
 

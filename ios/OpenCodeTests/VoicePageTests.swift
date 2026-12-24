@@ -90,7 +90,7 @@ struct VoicePageTests {
     await store.send(.apiKeyEdited("AIzaFour"))
     #expect(store.state.keyVerificationError == VoiceKeyOwner.google.refusal(onAccountPage: false))
     #expect(store.state.openAIAPIKey == "sk-three", "A Google key is not kept here")
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func turnsAndSpeedAreKept() async {

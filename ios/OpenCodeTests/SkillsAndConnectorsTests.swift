@@ -247,10 +247,11 @@ struct SkillsAndConnectorsTests {
     await store.send(.door(.presented(.finished))) {
       $0.door = nil
       $0.isLoading = true
+      $0.error = nil
+      $0.needsDoor = false
     }
     await store.receive(\.loaded) {
       $0.isLoading = false
-      $0.needsDoor = false
       $0.capabilities = OpenCodeServerCapabilities(
         location: nil,
         mcpServers: [],

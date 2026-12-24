@@ -192,9 +192,9 @@ struct ForYouTests {
     )
     let updates = LockIsolated<[Update]>([])
     let store = store(home(listing: [asking]), updates: updates)
-    #expect(store.state.catchUpCardKind == .asks)
 
     await store.send(.catchUpTapped)
+    #expect(store.state.catchUpCardKind == .asks)
     #expect(store.state.sessionDetail?.shownForYou?.id == "card_1")
     await store.send(.catchUpCardDismissed(sessionID: "asking", .markRead))
     await store.finish()
@@ -208,9 +208,9 @@ struct ForYouTests {
     let showing = session("showing", updated: 10, forYou: card("card_1", session: "showing"))
     let updates = LockIsolated<[Update]>([])
     let store = store(home(listing: [showing]), updates: updates)
-    #expect(store.state.catchUpCardKind == .shows)
 
     await store.send(.catchUpTapped)
+    #expect(store.state.catchUpCardKind == .shows)
     await store.send(.catchUpCardDismissed(sessionID: "showing", .markRead))
     await store.finish()
     #expect(updates.value.map(\.cardID) == ["card_1"])

@@ -28,6 +28,7 @@ struct PhoneModelsView: View {
       offeredSection(.well)
       offeredSection(.slowly)
       tooBigSection
+      voicesSection
       connectorsSection
       searchSection
       if store.showsKeyField { keySection }
@@ -224,6 +225,22 @@ struct PhoneModelsView: View {
     }
   }
 
+  @ViewBuilder
+  private var voicesSection: some View {
+    let voices = store.state.offeredVoices
+    if !voices.isEmpty {
+      Section {
+        ForEach(voices) { offer in
+          PhoneModelRow(store: store, offer: offer)
+        }
+      } header: {
+        Text("Voices")
+      } footer: {
+        Text("They read answers aloud on the phone itself, without internet.")
+      }
+    }
+  }
+
   private var connectorsSection: some View {
     Section {
       NavigationLink("Connectors") { PhoneConnectorsView() }
@@ -349,7 +366,8 @@ struct PhoneModelsView: View {
 
 /// "Alibaba · China · 2.7 GB", with an unknown country left out rather than guessed.
 private func modelLine(_ card: PhoneModelCard) -> String {
-  [card.maker, card.country, PhoneBytes.gigabytes(card.bytes)]
+  // A voice is a fifth of a gigabyte: megabytes say it better.
+  [card.maker, card.country, card.files == nil ? PhoneBytes.gigabytes(card.bytes) : PhoneBytes.text(card.bytes)]
     .filter { !$0.isEmpty }
     .joined(separator: " · ")
 }
@@ -553,7 +571,7 @@ private struct PhoneModelRow: View {
     case .checking:
       EmptyView()
     case .ready:
-      if !isInUse {
+      if !isInUse, !offer.isVoice {
         actionButton("Use") { store.send(.useTapped(offer.id)) }
           .accessibilityLabel("Use \(offer.card.name)")
       }

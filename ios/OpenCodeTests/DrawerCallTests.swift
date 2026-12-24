@@ -190,8 +190,8 @@ struct DrawerCallTests {
     #expect(state.drawerShowsCallButton)
   }
 
-  /// Never hidden: without a voice key the tap says what to do now, and no call starts.
-  @Test func withoutAVoiceTheButtonStaysAndSaysWhatToDo() async {
+  /// Known that nothing could answer a call: no button, until this phone can talk by itself.
+  @Test func theButtonGoesWhereNothingCouldAnswer() {
     voiceSetUp(false)
     let probe = SessionFeature.State(server: server, session: newer, cachedItems: [])
     probe.$voiceModelsByServer.withLock {
@@ -200,12 +200,10 @@ struct DrawerCallTests {
     defer { probe.$voiceModelsByServer.withLock { $0[server.persistenceID] = nil } }
     var state = home()
     state.sessionDetail = SessionFeature.State(server: server, session: newer, cachedItems: [])
-    #expect(state.drawerShowsCallButton)
-    let store = store(state, haptics: LockIsolated([]))
-    await store.send(.drawerCallTapped)
-    await store.receive(.sessionDetail(.presented(.talkTapped(.drawer))))
-    #expect(store.state.sessionDetail?.talkNeed == .key)
-    #expect(store.state.sessionDetail?.voice == nil)
+    #expect(!state.drawerShowsCallButton)
+    withDependencies { $0.freeTalk.isOffered = { true } } operation: {
+      #expect(state.drawerShowsCallButton)
+    }
   }
 
   @Test func itDoesNothingWhileDisconnected() async {

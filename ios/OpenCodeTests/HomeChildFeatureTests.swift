@@ -184,9 +184,9 @@ struct HomeChildFeatureTests {
       }
     }
     await store.send(.notificationOfferRequested)
-    await store.receive(.notificationOfferLoaded(isOffered)) {
-      $0.status.isOffered = isOffered
-    }
+    // No answer leaves what was known, which is nothing yet.
+    let isKnown: ((inout HomeNotificationsFeature.State) throws -> Void)? = isOffered.map { answer in { $0.status.isOffered = answer } }
+    await store.receive(.notificationOfferLoaded(isOffered), assert: isKnown)
     await store.finish()
   }
 

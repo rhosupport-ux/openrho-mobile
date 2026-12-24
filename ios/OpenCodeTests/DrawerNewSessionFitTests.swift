@@ -6,12 +6,12 @@ import UIKit
 
 /// New Chat keeps its words at accessibility sizes, beside the drawer's
 /// call button and Settings, wherever they fit at their smallest scale
-/// (0.7): on a phone about 414 pt wide or wider. Narrower, they can't, and it's a circle
-/// like its neighbours rather than “New S…”.
+/// (0.7): the two words fit from 393 pt on. Where they can't, it's a circle
+/// like its neighbours rather than “New C…”.
 @MainActor
 @Suite(.serialized)
 struct DrawerNewSessionFitTests {
-  @Test(arguments: [(393, false), (402, false), (420, true), (440, true)] as [(CGFloat, Bool)])
+  @Test(arguments: [(393, true), (402, true), (420, true), (440, true)] as [(CGFloat, Bool)])
   func newSessionKeepsItsWordsWhereverTheyFitBesideTheCallButton(screen: CGFloat, fits: Bool) async throws {
     let width = LockIsolated<CGFloat>(0)
     let height = DrawerTunables.footerHeight.value

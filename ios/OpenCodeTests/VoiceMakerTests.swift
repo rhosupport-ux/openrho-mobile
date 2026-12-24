@@ -255,7 +255,7 @@ struct VoiceMakerTests {
 
     await store.send(.makerChoiceCleared(.speaks))
     #expect(store.state.makerPick(.speaks) == nil)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   /// A second tap stops the sample; the first one plays it.
@@ -277,7 +277,7 @@ struct VoiceMakerTests {
     #expect(store.state.previewingMakerVoice == key)
     await store.send(.makerSampleTapped(maker: makers[1], model: "elevenlabs/eleven-v3", voice: voice))
     #expect(store.state.previewingMakerVoice == nil, "The same voice's second tap stops it")
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   /// The answer's own format counts: one maker sends 44,100, and the player

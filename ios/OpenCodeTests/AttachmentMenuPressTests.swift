@@ -155,10 +155,10 @@ struct AttachmentMenuPressTests {
     #expect(log.value == ["selection"])
   }
 
-  @Test func theMenuUsesItsTunedHoldAndThePanelRoles() {
+  @Test func theMenuUsesItsTunedHoldAndTheHouseMotion() {
     #expect(AttachmentPickerButton.holdDuration == .seconds(PlusMenuTunables.holdDuration.value))
-    #expect(AttachmentMenuMotion.open(reduceMotion: false) == Motion.panelOpen.animation(reduceMotion: false))
-    #expect(AttachmentMenuMotion.close(reduceMotion: false) == Motion.panelClose.animation(reduceMotion: false))
-    #expect(AttachmentMenuMotion.close(reduceMotion: true) == Motion.reduced.animation(reduceMotion: true))
+    #expect(AttachmentMenuMotion.open(reduceMotion: false) == HouseMotion.easeOut(HouseMotion.durationBase))
+    #expect(AttachmentMenuMotion.close(reduceMotion: false) == HouseMotion.easeIn(HouseMotion.durationQuick))
+    #expect(AttachmentMenuMotion.close(reduceMotion: true) == HouseMotion.easeInout(HouseMotion.reducedDuration))
   }
 }

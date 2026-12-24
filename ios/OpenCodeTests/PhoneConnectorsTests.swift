@@ -95,15 +95,18 @@ struct PhoneConnectorsTests {
   // MARK: The way back from a sign-in page
 
   @Test(.timeLimit(.minutes(1))) func theAnswerComesBackToThePhone() async throws {
-    let door = try await SignInReturn()
-    defer { door.close() }
-    #expect(door.address.host == "127.0.0.1")
-    let icon = try await URLSession.shared.data(from: door.address.deletingLastPathComponent().appending(path: "favicon.ico")).1
-    #expect((icon as? HTTPURLResponse)?.statusCode == 404)
-    async let answer = door.answer()
-    let page = try await URLSession.shared.data(from: #require(URL(string: door.address.absoluteString + "?code=abc&state=xyz"))).0
-    #expect(String(decoding: page, as: UTF8.self).contains("You can go back"))
-    #expect(try await answer.absoluteString == door.address.absoluteString + "?code=abc&state=xyz")
+    // The door is on this phone itself, so the block on real addresses steps aside.
+    try await TestNetworkBlock.withRealNetworkAllowed {
+      let door = try await SignInReturn()
+      defer { door.close() }
+      #expect(door.address.host == "127.0.0.1")
+      let icon = try await URLSession.shared.data(from: door.address.deletingLastPathComponent().appending(path: "favicon.ico")).1
+      #expect((icon as? HTTPURLResponse)?.statusCode == 404)
+      async let answer = door.answer()
+      let page = try await URLSession.shared.data(from: #require(URL(string: door.address.absoluteString + "?code=abc&state=xyz"))).0
+      #expect(String(decoding: page, as: UTF8.self).contains("You can go back"))
+      #expect(try await answer.absoluteString == door.address.absoluteString + "?code=abc&state=xyz")
+    }
   }
 
   @Test func onlyTheSignInsAnswerCounts() {

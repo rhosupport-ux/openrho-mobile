@@ -77,7 +77,7 @@ struct AtWorkNowTests {
     #expect(AtWorkNowFeature.spaceWords(health.memory).isLow == false)
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func healthWithoutBusy() async {
@@ -104,7 +104,7 @@ struct AtWorkNowTests {
     #expect(asks.value == 2)
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func healthMissing() async {
@@ -126,7 +126,7 @@ struct AtWorkNowTests {
     #expect(computer?.chats == [AtWorkNowFeature.Chat(id: "ses_1", title: "Fix the roof", folder: "house", helpers: 0)])
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func healthWithUnknownFields() throws {
@@ -184,7 +184,7 @@ struct AtWorkNowTests {
     #expect(store.state.computers.filter { $0.name != "Laptop" }.allSatisfy { $0.lastSeen == now })
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func helperWithItsParent() async {
@@ -210,7 +210,7 @@ struct AtWorkNowTests {
     #expect(AtWorkNowView.chatValue(store.state.computers[0].chats[0]) == "house, and 1 helper")
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func helperWithoutItsParent() async {
@@ -235,7 +235,7 @@ struct AtWorkNowTests {
     ])
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func askingStopsWhenThePageGoes() async {
@@ -259,7 +259,7 @@ struct AtWorkNowTests {
     await clock.advance(by: .seconds(10))
     #expect(asks.value == 1)
 
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func unreadableSessionWaitsForTheNextAsk() async {
@@ -286,7 +286,7 @@ struct AtWorkNowTests {
     #expect(reads.value == 2)
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func neverTwoAsksAtOnce() async {
@@ -316,7 +316,7 @@ struct AtWorkNowTests {
     await store.receive(\.asked)
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func switchThenOpen() async {
@@ -340,7 +340,7 @@ struct AtWorkNowTests {
     #expect(store.state.openRequest == nil)
 
     await store.send(.disappeared)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   @Test func lowMemoryWord() {

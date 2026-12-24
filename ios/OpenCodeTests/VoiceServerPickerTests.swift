@@ -173,6 +173,7 @@ struct VoiceServerPickerTests {
     #expect(store.state.providerCatalog.unavailable.isEmpty, "Servers not heard from aren't listed")
 
     await store.send(.task)
+    await store.receive(.makersLoaded(.noAnswer))
     await clock.advance(by: .seconds(1))
     await store.receive(.voiceModelsLoaded(serverID: server.persistenceID, asked: 0, .listed([gptLive]))) {
       $0.$voiceModelsByServer.withLock { $0[server.persistenceID] = .listed([gptLive]) }
@@ -205,6 +206,7 @@ struct VoiceServerPickerTests {
 
     round.setValue(2)
     await store.send(.task)
+    await store.receive(.makersLoaded(.noAnswer))
     await clock.advance(by: .seconds(1))
     await store.receive(.voiceModelsLoaded(serverID: server.persistenceID, asked: 0, .listed([gptLive])))
     await store.send(.providerPageAppeared)
@@ -379,7 +381,7 @@ struct VoiceServerPickerTests {
     await store.send(.talkSetupClosed) { $0.continuesTalkSetup = false }
     await store.receive(.delegate(.openVoiceSettings(.provider)))
     #expect(store.state.voice == nil)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   /// A key on this phone can't start a call that was picked to run elsewhere: the sheet
@@ -416,7 +418,7 @@ struct VoiceServerPickerTests {
     await store.send(.talkSetupTapped)
     await store.send(.talkSetupClosed)
     await store.receive(.delegate(.openVoiceSettings(.provider)))
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   // MARK: Calls

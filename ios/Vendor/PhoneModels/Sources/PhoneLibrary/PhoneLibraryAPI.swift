@@ -11,13 +11,18 @@ public struct PhoneModelFile: Codable, Hashable, Sendable {
   public var sha256: String
   public var repo: String?
   public var commit: String?
+  /// The file's name in its repo, only when the engine wants it under another one, as `path` says.
+  public var from: String?
 
-  public init(path: String, bytes: Int64, sha256: String, repo: String? = nil, commit: String? = nil) {
+  public init(
+    path: String, bytes: Int64, sha256: String, repo: String? = nil, commit: String? = nil, from: String? = nil
+  ) {
     self.path = path
     self.bytes = bytes
     self.sha256 = sha256
     self.repo = repo
     self.commit = commit
+    self.from = from
   }
 }
 
@@ -78,6 +83,9 @@ public struct PhoneModelCard: Codable, Hashable, Sendable, Identifiable {
       }
       if let commit = file.commit {
         line += " \(commit)"
+      }
+      if let from = file.from {
+        line += " \(from)"
       }
       return line
     }.joined(separator: "\n")

@@ -420,8 +420,10 @@ struct VoiceEnginePersistenceTests {
     #expect(defaults.object(forKey: "voice-engine-migrated-to-gpt-live") == nil)
 
     await store.send(.task)
-    #expect(defaults.object(forKey: "voice-engine") == nil)
-    #expect(defaults.object(forKey: "voice-engine-migrated-to-gpt-live") as? Bool == true)
+    // What is saved, not `object(forKey:)`: reading a preference registers its default.
+    let saved = defaults.persistentDomain(forName: suiteName) ?? [:]
+    #expect(saved["voice-engine"] == nil)
+    #expect(saved["voice-engine-migrated-to-gpt-live"] as? Bool == true)
   }
 
   @Test func newStoreWithMarkerAlreadySetDoesNothing() async {

@@ -76,7 +76,7 @@ struct PhoneModelsFeature {
     }
 
     var readyOffers: [PhoneModelOffer] {
-      onPhone.filter { stateOf($0.id) == .ready }
+      onPhone.filter { stateOf($0.id) == .ready && !$0.isVoice }
     }
 
     /// Nothing on the phone and no Apple model: the empty state.
@@ -86,7 +86,12 @@ struct PhoneModelsFeature {
 
     /// The catalog's offers for one verdict that nothing has started yet.
     func offered(_ verdict: PhoneModelVerdict) -> [PhoneModelOffer] {
-      catalog.filter { $0.verdict == verdict && stateOf($0.id) == .none }
+      catalog.filter { $0.verdict == verdict && stateOf($0.id) == .none && !$0.isVoice }
+    }
+
+    /// The voices that nothing has started yet.
+    var offeredVoices: [PhoneModelOffer] {
+      catalog.filter { $0.isVoice && stateOf($0.id) == .none }
     }
 
     /// The bytes this model has on the iPhone now: all of it when ready or
@@ -257,7 +262,7 @@ struct PhoneModelsFeature {
           state.readyNote = "\(offer.card.name) is ready."
         }
         // The first model is the one that answers, without another tap.
-        guard let becameReady, state.inUse == nil else { return .none }
+        guard let becameReady, state.offer(becameReady)?.isVoice != true, state.inUse == nil else { return .none }
         state.inUse = becameReady
         let client = client
         return .run { _ in await client.use(becameReady) }

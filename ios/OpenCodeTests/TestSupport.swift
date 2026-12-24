@@ -113,7 +113,28 @@ extension ArrivingText {
   }
 }
 
+@MainActor
+extension TestStore {
+  /// Takes answers that arrive in no fixed order, until `condition` holds or three seconds are over.
+  func takeAnswers(until condition: (State) -> Bool) async {
+    for _ in 0..<300 {
+      await skipReceivedActions(strict: false)
+      if condition(state) { return }
+      try? await Task.sleep(for: .milliseconds(10))
+    }
+  }
+}
+
 nonisolated extension OpenCodeClient {
+  /// What a chat reads beside its transcript when it opens: subagents, shells and waiting requests, all empty.
+  /// The reads answer at once and in no fixed order; set first, a test then says the ones it means.
+  mutating func answerOpeningReads() {
+    runningShells = { _, _ in [] }
+    sessionFamily = { _, root in .init(sessions: [root], activeSessionIDs: []) }
+    familyPendingRequests = { _, _, _ in .init(permissions: [], forms: []) }
+    pendingInputs = { _, _ in [] }
+  }
+
   static let idleNow: @Sendable (OpenCodeServer, String) async throws(OpenCodeClientError) -> Void = { _, _ in }
 
   static let neverIdle: @Sendable (OpenCodeServer, String) async throws(OpenCodeClientError) -> Void = { _, _ in
