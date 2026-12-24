@@ -328,22 +328,19 @@ struct HomeFeature {
       var sentAt: Date
     }
     @Shared(.initializedInboxServerIDs) var initializedInboxServerIDs: Set<String>
-    typealias NotifyPluginCheck = HomeNotificationsFeature.NotifyPluginCheck
     var notificationPermission: NotificationPermission? {
       get { notificationState.notificationPermission }
       set { notificationState.notificationPermission = newValue }
     }
-    var isRequestingNotifications: Bool {
-      get { notificationState.isRequestingNotifications }
-      set { notificationState.isRequestingNotifications = newValue }
-    }
-    var notificationSetupError: String? {
-      get { notificationState.notificationSetupError }
-      set { notificationState.notificationSetupError = newValue }
-    }
-    var notifyPlugin: NotifyPluginCheck? {
-      get { notificationState.notifyPlugin }
-      set { notificationState.notifyPlugin = newValue }
+    /// This phone's choice for the computer in use.
+    var pushSetting: PushSetting { notificationState.setting }
+    /// Whether the computer sends notifications at all; nil until it answers.
+    var isPushOffered: Bool? { notificationState.isOffered }
+    var isChangingPushSetting: Bool { notificationState.isChanging }
+    var notificationSetupError: String? { notificationState.error }
+    /// The switch: on only while this phone's choice, the permission and the computer agree.
+    var isNotificationsOn: Bool {
+      notificationState.setting.isOn && notificationPermission == .enabled && notificationState.isOffered != false
     }
     var pendingDeletion: OpenCodeSession?
     var pendingRename: SessionRenamePrompt?
@@ -766,13 +763,16 @@ struct HomeFeature {
     case openIOSSettingsRequested
     case notificationSettingsRequested
     case notificationPermissionLoaded(NotificationPermission)
-    case enableNotificationsTapped
-    case notificationPermissionRequested(NotificationPermission)
+    /// This phone's saved choice, read with the permission.
+    case pushSettingLoaded(PushSetting)
+    /// Asks the computer whether it sends notifications at all.
+    case notificationOfferRequested
+    case notificationOfferLoaded(Bool?)
+    case notificationsToggled(Bool)
+    case notifyAboutPicked(PushLevel)
+    case notificationsChanged(NotificationPermission, PushSetting, String?)
+    case openNotificationSettingsTapped
     case notificationSettingsOpened(Bool)
-    case notifyPluginCheckRequested
-    case notifyPluginChecked(OpenCodeNotifyPluginStatus?)
-    /// Opens a draft whose prompt asks OpenCode to install the plugin.
-    case notifyPluginSetUpTapped
     case settingsTapped
     /// A key was saved in Settings › Keys: the chats without models ask again.
     case settingsKeysSaved

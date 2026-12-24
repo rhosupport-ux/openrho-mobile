@@ -31,6 +31,8 @@ nonisolated final class WireFixture: @unchecked Sendable {
   struct Request: Sendable {
     var method: String?
     var path: String
+    /// The path as sent, percent-encoded (`%2F` stays one part).
+    var percentEncodedPath: String
     var query: String?
     var headers: [String: String]
     var body: Data
@@ -81,6 +83,7 @@ nonisolated final class WireFixture: @unchecked Sendable {
     let request = Request(
       method: urlRequest.httpMethod,
       path: url.path,
+      percentEncodedPath: url.path(percentEncoded: true),
       query: url.query,
       headers: urlRequest.allHTTPHeaderFields ?? [:],
       body: urlRequest.httpBody ?? urlRequest.httpBodyStream.map(Self.read) ?? Data(),

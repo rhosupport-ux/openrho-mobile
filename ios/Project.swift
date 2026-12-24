@@ -121,6 +121,9 @@ let openCodeNotifications = ExtensionTarget(
         "OpenCode/Core/AppGroup.swift",
         "OpenCode/Core/OpenRhoIdentity.swift",
         "OpenCode/System/Notifications/AppBadgeLedger.swift",
+        "OpenCode/System/Notifications/PushMessage.swift",
+        "OpenCode/System/Notifications/PushShown.swift",
+        "OpenCode/System/Notifications/PushLedger.swift",
         "OpenCode/System/Notifications/NotificationCrypto.swift",
         "OpenCode/System/Notifications/NotificationKeyStore.swift",
         "OpenCode/System/Notifications/NotificationContent.swift",
@@ -183,6 +186,8 @@ var openCode = AppTarget(
         .resources("../shared/first-start"),
         // The hand-drawn state symbols, as strokes: one file for both phones.
         .resources("../shared/state-symbols"),
+        // The notices of every package and font (tools/licenses.py).
+        .resources("Licenses"),
     ],
     packages: [
         tca.product(),

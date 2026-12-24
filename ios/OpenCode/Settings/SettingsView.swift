@@ -128,6 +128,18 @@ struct SessionSettingsView: View {
         }
         .accessibilityIdentifier("settings-what-may-it-do")
         NavigationLink {
+          SkillsView(server: home.server)
+        } label: {
+          SettingsRow("Skills", symbol: "book.closed", color: .purple)
+        }
+        .accessibilityIdentifier("settings-skills")
+        NavigationLink {
+          ConnectorsView(server: home.server)
+        } label: {
+          SettingsRow("Connectors", symbol: "server.rack", color: .teal)
+        }
+        .accessibilityIdentifier("settings-connectors")
+        NavigationLink {
           VoiceSettingsView(server: home.server, sessions: home.sessions) { home.send(.settings($0)) }
         } label: {
           SettingsRow("Voice", symbol: "waveform", color: .indigo, value: voiceModeEnabled ? "On" : "Off")
@@ -138,7 +150,7 @@ struct SessionSettingsView: View {
             NotificationSettingsView(store: notifications)
           } label: {
             SettingsRow("Notifications", symbol: "bell.badge.fill", color: .red,
-                        value: notifications.notificationPermission == .enabled ? "On" : "Off")
+                        value: notifications.isNotificationsOn ? "On" : "Off")
           }
           .accessibilityIdentifier("settings-notifications")
         }
@@ -169,6 +181,7 @@ struct SessionSettingsView: View {
         }
         .foregroundStyle(.primary)
         .accessibilityIdentifier("settings-privacy-policy")
+        LicensesRow()
       } footer: {
         Text(AppVersion.current.label)
           .font(.footnote.monospacedDigit())
@@ -199,6 +212,7 @@ struct SessionSettingsView: View {
           SettingsRow("What’s New", symbol: "sparkles", color: .orange)
         }
         .accessibilityIdentifier("settings-whats-new")
+        LicensesRow()
         ControlsAndShortcutsSettingsRow()
         if FeedbackConfiguration.isAvailable {
           Button {

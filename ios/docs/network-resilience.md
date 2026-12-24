@@ -588,7 +588,7 @@ take the request twice without a second effect.
 | --- | --- | --- | --- | --- | --- |
 | Address probe (`health`) | GET `/api/info` | yes | 3.5 s | once, all addresses raced | once (`.once`), all addresses raced at once, first verified answer wins (`ServerLinkClient.probe`); no redirects |
 | Pairing | GET `/auth/connect/{code}` | **no** (spends the code) | 15 s | once | once |
-| Home snapshot, ancestry, attention, family, models, inbox, shells, session, transcript, message, history, context, export, plugin, session search | GET | yes | 10–60 s | once | `.request` (a failed snapshot with a live stream is tried again on Home's own 1–30 s backoff) |
+| Home snapshot, ancestry, attention, family, models, inbox, shells, session, transcript, message, history, context, export, session search | GET | yes | 10–60 s | once | `.request` (a failed snapshot with a live stream is tried again on Home's own 1–30 s backoff) |
 | Send a prompt (outbox, composer) | POST `/prompt` with `id` | yes (server dedupes) | 30 s | outbox: 1, 2, 4, 8, 15 s, any 5xx and any status-less error | outbox owns retries on `.send`; client calls inside it `.once`; reconcile by ID before each retry unless no connection was made |
 | Create a session | POST `/api/session` with `id` | yes | 10 s | outbox: as above; voice/Siri/`create_session`: once, no ID | client-made ID everywhere; `.request` |
 | Voice `send_message`, `send_call_log`, Siri | POST `/prompt` with `id` | yes | 30 s | **once** | `.request`, same ID; a prompt that may have arrived (on any attempt) is read back by ID before it's called a failure, and otherwise reported as possibly arrived, with its ID (`sendPromptConfirming`, also Realtime's delegations); Siri's create and send share one 30 s budget |
@@ -596,8 +596,9 @@ take the request twice without a second effect.
 | Reply after settling (voice) | GET `/message` | yes | 10 s | 150/400 ms re-reads for any error | `.request` for drops; quick re-reads only for projection lag |
 | Read receipt | POST `/view` | yes (newest watermark) | 10 s | once | `.request` |
 | Switch model | POST `/model` | yes (sets a value) | 10 s | once | `.request` |
-| Enroll encrypted notification previews | POST `/api/rpc/mobile-notifications/pair` | yes (same callback and public key) | 3 s | once | `.once`, HTTPS only, no redirects; failure never blocks the prompt or sends a plaintext preview |
-| Rename to a typed title, notification metadata | PATCH | yes (sets a value) | 10 s | once | `.request` |
+| Sign this phone up for a computer's pushes | PUT `/api/experimental/push/device/{id}` | yes (same callback and public key) | 3 s | — | `.once`, no redirects; a refused sign-up leaves the phone's choice as it was, and never blocks a send |
+| Remove this phone, mute one chat | DELETE `/api/experimental/push/device/{id}`, DELETE `…/session/{id}` | yes (a repeat answers 404) | 3 s | — | `.once`, no redirects; a failed mute sync waits for the next change |
+| Rename to a typed title | PATCH | yes (sets a value) | 10 s | once | `.request` |
 | Auto Rename | PATCH `title: ""` | **no** (runs and bills the title model again) | 60 s | once | only if never sent or 408/429/503 |
 | Inbox delivery (Send Now, Move to Queue) | PATCH `/inbox/{id}` | **no** (a repeat answers 409) | 10 s | once | only if never sent or 408/429/503; after an ambiguous failure or a 409, the inbox read decides |
 | Stop (interrupt, `resume=true`) | POST | no | 10 s | own loop, 0.5–4 s | Stop's own loop on `.request`, client calls `.once`; after an ambiguous failure it reads the session (active, inbox) before trying again, and a failed read waits for the next retry |

@@ -147,6 +147,13 @@ struct KeyDoorTests {
     #expect(KeyDoor.Scanned(scanned: String(values.scan.link.dropLast())) == nil)
   }
 
+  /// The same words as the computer's `pushID` (rho key-door tests).
+  @Test func eachComputerHasItsOwnPushID() {
+    let a = String(repeating: "A", count: 43), b = String(repeating: "B", count: 43)
+    #expect(KeyDoor.pushID(phoneKey: a, computerKey: b) == "d3d961d1-66a6-e962-a998-75a790e57a58")
+    #expect(KeyDoor.pushID(phoneKey: a, computerKey: a) != KeyDoor.pushID(phoneKey: a, computerKey: b))
+  }
+
   @Test func theKeysNeverPrint() {
     #expect(!"\(phone) \(String(reflecting: phone))".contains(phone.privateKey))
   }

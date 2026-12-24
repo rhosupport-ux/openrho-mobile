@@ -405,6 +405,12 @@
         "ios/OpenCode/Settings/Account/PlanFeature.swift",
         "ios/OpenCode/Settings/Account/PlanSection.swift",
         "ios/OpenCode/Settings/Account/YourPlan.swift",
+        "ios/Licenses/licenses.txt",
+        "ios/OpenCode/Settings/LicensesView.swift",
+        "ios/OpenCode/Settings/ConnectorsView.swift",
+        "ios/OpenCode/Settings/ServerCapabilities.swift",
+        "ios/OpenCode/Settings/ServerCapabilitiesViews.swift",
+        "ios/OpenCode/Settings/SkillsView.swift",
         "ios/OpenCode/Settings/Account/StorePlansClient.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-22-01-rhobear-sign-in.swift",
         "ios/OpenCode/System/WebSignIn.swift",
@@ -552,6 +558,8 @@
       "original_files": [
         "ios/OpenCode/Server/KeyDoor.swift",
         "ios/OpenCode/Server/KeyDoorClient.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Push.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-24-13-notifications.swift",
         "ios/OpenCodeTests/KeyDoorTests.swift",
         "ios/OpenCodeTests/KeyDoorWireTests.swift",
         "ios/OpenCodeTests/key-door.json"

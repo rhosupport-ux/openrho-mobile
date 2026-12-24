@@ -187,7 +187,9 @@ extension HomeFeature {
       }
       // Muted cards leave the stack unless one is on screen.
       state.reconcileCatchUp()
-      return .none
+      let sessionNotifications = sessionNotifications
+      let server = state.server
+      return .run { _ in await sessionNotifications.syncMuted(server) }
 
     case .archiveTapped:
       let selected = state.inboxSidebarSelectedSessions()

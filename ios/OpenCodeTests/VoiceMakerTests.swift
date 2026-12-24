@@ -162,7 +162,7 @@ struct VoiceMakerTests {
       $0.audioSessionOwner = owner
       $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in }, deactivate: {})
     } operation: {
-      reading(["One is a longer sentence.", "Two."], sounds: sounds, asked: asked)
+      self.reading(["One is a longer sentence.", "Two."], sounds: sounds, asked: asked)
     }
     let isPaused = LockIsolated(false)
     let listening = Task {
