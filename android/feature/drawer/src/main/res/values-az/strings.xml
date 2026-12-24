@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Bu sessiyalar bütün müştərilər üçün serverdən silinəcək.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Müdaxiləniz lazımdır</string>
-    <string name="drawer_inbox_working">İşləyir</string>
     <string name="drawer_inbox_unread">Oxunmamış</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Bərkidilmiş</string>
     <string name="drawer_row_muted_state">Səssizə alınmış</string>
     <string name="drawer_row_hidden_state">Gizlədilib</string>
-    <string name="drawer_row_needs_input_state">Müdaxiləniz lazımdır</string>
-    <string name="drawer_row_working_state">İşləyir</string>
     <string name="drawer_row_unread_state">Oxunmamış</string>
     <string name="drawer_row_unsent_failed_state">Göndərmək mümkün olmadı</string>
     <string name="drawer_row_unsent_sending_state">Göndərilir</string>

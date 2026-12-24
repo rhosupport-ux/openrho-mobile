@@ -8,6 +8,7 @@ import ai.opencode.server.R
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
+import ai.opencode.server.model.ReportedState
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.instantFromMillis
 import ai.opencode.server.model.nonEmpty
@@ -315,4 +316,6 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     cost = payload.cost,
     revertMessageID = payload.revert?.messageID,
     archivedMilliseconds = payload.time.archived?.toLong(),
+    // A shape this app can't read is not known, and never fails the session.
+    reported = payload.state?.let { runCatching { WireJson.decodeFromJsonElement(ReportedState.serializer(), it) }.getOrNull() },
 )

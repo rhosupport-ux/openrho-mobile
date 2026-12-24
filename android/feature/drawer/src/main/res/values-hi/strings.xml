@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">इससे ये सभी क्लाइंट के लिए सर्वर से हट जाएँगे।</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">आपका इनपुट चाहिए</string>
-    <string name="drawer_inbox_working">कार्य जारी है</string>
     <string name="drawer_inbox_unread">न पढ़े गए</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">पिन किए गए</string>
     <string name="drawer_row_muted_state">म्यूट</string>
     <string name="drawer_row_hidden_state">छिपे हुए</string>
-    <string name="drawer_row_needs_input_state">आपका इनपुट चाहिए</string>
-    <string name="drawer_row_working_state">कार्य जारी है</string>
     <string name="drawer_row_unread_state">न पढ़े गए</string>
     <string name="drawer_row_unsent_failed_state">भेज नहीं सके</string>
     <string name="drawer_row_unsent_sending_state">भेजा जा रहा है</string>

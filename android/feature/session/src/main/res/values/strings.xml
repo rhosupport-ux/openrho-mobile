@@ -2,6 +2,28 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Running</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Done</string>
+    <string name="session_state_pull_request_open">Pull request open</string>
+    <string name="session_state_merged">Merged</string>
+    <string name="session_state_needs_you">Needs you</string>
+    <string name="session_state_needs_you_sign_in">Needs you: sign in</string>
+    <string name="session_state_working">Working</string>
+    <string name="session_state_waiting">Waiting</string>
+    <string name="session_state_waiting_timer">Waiting for a timer</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Waiting for a timer until %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Waiting for the limit</string>
+    <string name="session_state_waiting_limit_until">Waiting for the limit until %1$s</string>
+    <string name="session_state_waiting_agent">Waiting for an agent</string>
+    <string name="session_state_waiting_agent_until">Waiting for an agent until %1$s</string>
+    <string name="session_state_stopped">Stopped</string>
+    <string name="session_state_stopped_error">Stopped: an error</string>
+    <string name="session_state_stopped_credit">Stopped: no credit</string>
+    <string name="session_state_stopped_limit">Stopped: plan limit</string>
+    <string name="session_state_stopped_by_you">Stopped: by you</string>
+    <string name="session_state_unknown">Not known</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Show running subagents, scripts and shells</string>
     <string name="session_background_work_collapsed_description">Collapsed</string>
@@ -85,6 +107,11 @@
     <string name="session_menu_thinking_open">Always Open</string>
     <string name="session_menu_thinking_folded">Folded</string>
     <string name="session_menu_thinking_hidden">Hidden</string>
+    <string name="session_guard_menu_title">How freely may it work?</string>
+    <string name="session_guard_mode_ask">Ask me first</string>
+    <string name="session_guard_mode_big">Ask for big things</string>
+    <string name="session_guard_mode_go">Just go</string>
+    <string name="session_guard_switch_on_computer">Switch it on at your computer</string>
     <string name="session_read_answers_aloud">Read Answers Aloud</string>
     <string name="session_export">Export</string>
     <string name="session_export_markdown">Markdown</string>

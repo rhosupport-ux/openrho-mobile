@@ -211,6 +211,8 @@ class ComposerFeature : Reducer<ComposerFeature.State, ComposerFeature.Action> {
         val reply: Reduced<RequestDockFeature.State<DraftState>, RequestDockFeature.Action> = when (action) {
             is RequestDockFeature.Action.PermissionReplyTapped ->
                 RequestReplies.replyPermission(dock, action.id, action.reply, action.message, server)
+            is RequestDockFeature.Action.GuardAllowTapped ->
+                RequestReplies.allowGuarded(dock, action.id, action.reply, action.answer, server)
             is RequestDockFeature.Action.FormSubmitTapped -> RequestReplies.submitForm(dock, action.id, server, state.directory)
             is RequestDockFeature.Action.FormCancelTapped ->
                 RequestReplies.cancelForm(dock, action.id, action.message, server, state.directory)

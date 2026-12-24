@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Դրանք սերվերից կջնջվեն բոլոր հաճախորդների համար։</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Ձեր արձագանքն է պետք</string>
-    <string name="drawer_inbox_working">Աշխատում է</string>
     <string name="drawer_inbox_unread">Չընթերցված</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Ամրացված</string>
     <string name="drawer_row_muted_state">Լռեցված</string>
     <string name="drawer_row_hidden_state">Թաքցված</string>
-    <string name="drawer_row_needs_input_state">Ձեր արձագանքն է պետք</string>
-    <string name="drawer_row_working_state">Աշխատում է</string>
     <string name="drawer_row_unread_state">Չընթերցված</string>
     <string name="drawer_row_unsent_failed_state">Չհաջողվեց ուղարկել</string>
     <string name="drawer_row_unsent_sending_state">Ուղարկվում է</string>

@@ -89,8 +89,6 @@
     <string name="drawer_delete_sessions_message">Tyto relace se odstraní ze serveru pro všechny klienty.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Je potřeba vaše reakce</string>
-    <string name="drawer_inbox_working">Pracuje</string>
     <string name="drawer_inbox_unread">Nepřečtené</string>
 
     <!-- Drawer button -->
@@ -138,8 +136,6 @@
     <string name="drawer_row_pinned_state">Připnuté</string>
     <string name="drawer_row_muted_state">Ztlumené</string>
     <string name="drawer_row_hidden_state">Skryté</string>
-    <string name="drawer_row_needs_input_state">Je potřeba vaše reakce</string>
-    <string name="drawer_row_working_state">Pracuje</string>
     <string name="drawer_row_unread_state">Nepřečtené</string>
     <string name="drawer_row_unsent_failed_state">Nepodařilo se odeslat</string>
     <string name="drawer_row_unsent_sending_state">Odesílání</string>

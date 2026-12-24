@@ -35,6 +35,8 @@ import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionContextGauge
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.server.model.OpenCodeExportFormat
+import ai.opencode.server.model.GuardMode
+import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.isUntitled
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -404,6 +406,9 @@ private fun HeaderTitle(
 @Composable
 private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeaderModel, listContext: SessionListContext) {
     var expanded by remember { mutableStateOf(false) }
+    val guardState by store.observe { state ->
+        state.guardState.takeIf { state.guardStateSessionID == state.session?.id }
+    }
     val value = model.contextTokens?.let { SessionContextText.accessibilityValue(it, model.contextLimit) } ?: ""
     var anchorBottom by remember { mutableIntStateOf(0) }
     val view = LocalView.current
@@ -425,6 +430,9 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
         if (showsInfo || !returnsFocusAfterInfo) return@LaunchedEffect
         returnsFocusAfterInfo = false
         view.focusMenuButtonForAccessibility(more)
+    }
+    LaunchedEffect(expanded) {
+        if (expanded) store.send(Action.GuardStateRequested)
     }
     Box(Modifier.onGloballyPositioned { anchorBottom = it.boundsInWindow().bottom.toInt() }) {
         OpenCodeIconButton(
@@ -452,6 +460,7 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
             title = model.sessionTitle ?: stringResource(R.string.session_untitled_title),
             renameTitle = model.renameTitle,
             listContext = listContext,
+            guardState = guardState,
             more = more,
             send = {
                 expanded = false
@@ -475,6 +484,7 @@ private fun SessionMenu(
     title: String,
     renameTitle: String,
     listContext: SessionListContext,
+    guardState: GuardState?,
     more: AccessibilityFocusTarget,
     send: (Action) -> Unit,
 ) {
@@ -569,6 +579,39 @@ private fun SessionMenu(
                 )
             }
         }
+        if (guardState != null) {
+            var guardOpen by remember(expanded) { mutableStateOf(false) }
+            val mode = guardState.now.mode
+            val modeLabel = stringResource(mode.titleRes)
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.session_guard_menu_title)) },
+                leadingIcon = { OpenCodeIcon(SFSymbol.LockFill, contentDescription = null, size = OpenCodeIconSize.small) },
+                trailingIcon = { OpenCodeIcon(if (guardOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small) },
+                onClick = { guardOpen = !guardOpen },
+                modifier = Modifier.testTag("session-menu-guard").semantics { stateDescription = modeLabel },
+            )
+            if (guardOpen) {
+                GuardMode.entries.forEach { choice ->
+                    DropdownMenuItem(
+                        text = {
+                            Column {
+                                Text(stringResource(choice.titleRes))
+                                if (choice == GuardMode.Go) {
+                                    Text(stringResource(R.string.session_guard_switch_on_computer), style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                        },
+                        trailingIcon = if (choice == mode) {
+                            { OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = OpenCodeIconSize.small) }
+                        } else null,
+                        enabled = choice != GuardMode.Go,
+                        onClick = { send(Action.GuardModeTapped(choice)) },
+                        contentPadding = PaddingWithIndent,
+                        modifier = Modifier.testTag("session-menu-guard-${choice.name.lowercase()}").semantics { selected = choice == mode },
+                    )
+                }
+            }
+        }
         MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
         MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
         val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
@@ -616,6 +659,13 @@ private fun SessionMenu(
 }
 
 private val PaddingWithIndent = PaddingValues(start = 48.dp, end = 12.dp)
+
+private val GuardMode.titleRes: Int
+    get() = when (this) {
+        GuardMode.Ask -> R.string.session_guard_mode_ask
+        GuardMode.Big -> R.string.session_guard_mode_big
+        GuardMode.Go -> R.string.session_guard_mode_go
+    }
 
 private val ThinkingView.titleRes: Int
     get() = when (this) {

@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Hetta strikar tær av ambætaranum fyri øll forrit.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Tín luttøka krevst</string>
-    <string name="drawer_inbox_working">Arbeiða</string>
     <string name="drawer_inbox_unread">Ólisið</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Fest</string>
     <string name="drawer_row_muted_state">Fráboðanir sløktar</string>
     <string name="drawer_row_hidden_state">Goymd</string>
-    <string name="drawer_row_needs_input_state">Tín luttøka krevst</string>
-    <string name="drawer_row_working_state">Arbeiða</string>
     <string name="drawer_row_unread_state">Ólisið</string>
     <string name="drawer_row_unsent_failed_state">Kundi ikki senda</string>
     <string name="drawer_row_unsent_sending_state">Sendir</string>

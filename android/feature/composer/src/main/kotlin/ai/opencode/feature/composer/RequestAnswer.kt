@@ -20,6 +20,9 @@ import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodePermissionRequest
+import ai.opencode.server.model.GuardAnswer
+import ai.opencode.server.model.GuardScope
+import ai.opencode.server.model.question
 import ai.opencode.server.replyForm
 import androidx.annotation.StringRes
 import kotlinx.coroutines.CancellationException
@@ -376,6 +379,7 @@ class RequestDockFeature<Draft> : Reducer<RequestDockFeature.State<Draft>, Reque
 
     sealed interface Action {
         data class PermissionReplyTapped(val id: String, val reply: OpenCodePermissionReply, val message: String? = null) : Action
+        data class GuardAllowTapped(val id: String, val reply: OpenCodePermissionReply, val answer: GuardAnswer) : Action
         data class ResponseFinished(val sessionID: String, val requestID: String, val error: OpenCodeClientError?, val dismissal: Boolean = false) : Action
         data class ReviewRequestSelected(val id: String) : Action
         /** Opens the form in the review sheet instead of the dock. */
@@ -420,6 +424,7 @@ class RequestDockFeature<Draft> : Reducer<RequestDockFeature.State<Draft>, Reque
             else Reduced(state.setFormAnswer(action.formID, action.key, action.value))
 
         is Action.PermissionReplyTapped,
+        is Action.GuardAllowTapped,
         is Action.ResponseFinished,
         is Action.SheetTapped,
         Action.RefreshTapped,
@@ -548,6 +553,34 @@ object RequestReplies {
         val reason = if (reply == OpenCodePermissionReply.Reject) message?.trim()?.ifEmpty { null } else null
         return respond(state, id, request.sessionID, server) { client, srv ->
             client.replyPermission(srv, request.sessionID, id, reply, reason)
+        }
+    }
+
+    fun <D> allowGuarded(
+        state: RequestDockFeature.State<D>,
+        id: String,
+        reply: OpenCodePermissionReply,
+        answer: GuardAnswer,
+        server: OpenCodeServer,
+    ): Reduced<RequestDockFeature.State<D>, RequestDockFeature.Action> {
+        val request = state.permissionRequests.firstOrNull { it.id == id } ?: return Reduced(state)
+        val question = request.question ?: return Reduced(state)
+        if (reply == OpenCodePermissionReply.Reject || !canRespond(state, id) || state.requestFailures[id]?.isSettled == true) return Reduced(state)
+        val level = answer.level ?: question.askedLevel
+        val scope = answer.scope
+        val allowed = when {
+            reply == OpenCodePermissionReply.Once -> scope == null
+            scope == GuardScope.Chat -> reply == OpenCodePermissionReply.Always
+            reply == OpenCodePermissionReply.Always -> scope != null && scope in question.scopes(level)
+            else -> false
+        }
+        if (!allowed) return Reduced(state)
+        val sent = GuardAnswer(
+            scope = scope.takeIf { reply == OpenCodePermissionReply.Always },
+            level = level.takeIf { question.server != null },
+        )
+        return respond(state, id, request.sessionID, server) { client, srv ->
+            client.allowGuarded(srv, request.sessionID, id, reply, sent)
         }
     }
 

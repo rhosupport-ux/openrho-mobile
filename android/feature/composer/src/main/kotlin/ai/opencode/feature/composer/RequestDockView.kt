@@ -17,6 +17,10 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.core.ui.RollingNumberAlignment
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.appFormattingLocale
+import ai.opencode.server.model.GuardLevel
+import ai.opencode.server.model.GuardQuestion
+import ai.opencode.server.model.GuardScope
 import ai.opencode.server.model.OpenCodeFormField
 import ai.opencode.server.model.OpenCodeFormFieldType
 import ai.opencode.server.model.OpenCodeFormOption
@@ -28,6 +32,7 @@ import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.question
 import android.content.Context
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.animateContentSize
@@ -48,6 +53,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -126,6 +132,9 @@ import kotlin.math.min
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 /** The panel's measures. */
 object RequestDockMetrics {
@@ -434,7 +443,7 @@ private fun liveShown(dock: RequestDockFeature.State<*>, context: RequestDockCon
     return null
 }
 
-private enum class DockAction { Once, Always }
+private enum class DockAction { Once, Always, No }
 
 /** A question page as it was drawn: what [DockScope.LeavingPage] keeps on screen as it leaves. */
 private data class PageSnapshot(
@@ -485,7 +494,7 @@ private class DockScope(
         val permission = shown.permission
         val form = shown.form
         when {
-            permission != null -> PermissionPanel(permission, shown.call)
+            permission != null -> permission.question?.let { GuardPanel(permission, it, shown.call) } ?: PermissionPanel(permission, shown.call)
             form != null -> if (form.fitsDock) FormPanel(form, shown.answers, shown.page) else SheetPanel(form)
         }
     }
@@ -962,6 +971,245 @@ private class DockScope(
     }
 
     // Permissions
+
+    @Composable
+    fun GuardPanel(permission: OpenCodePermissionRequest, question: GuardQuestion, call: OpenCodeToolCall?) {
+        val colors = OpenCodeTheme.colors
+        var pick by remember(question) { mutableStateOf(GuardPick()) }
+        val name = OpenCodeToolCall.displayName(permission.action)
+        val caption = captionText(name, permission.sessionID)
+        val title = GuardWords.title(stringResource(R.string.composer_guard_agent_name), question)
+        val fontScale = LocalDensity.current.fontScale
+        val busy = responding(permission.id)
+        val actionsEnabled = enabled && !busy
+        RequestPanelFallback(
+            columnModifier = Modifier.animateContentSize(
+                Motion.layout.animation(if (pick.isChoosingAlways) MotionPhase.Enter else MotionPhase.Exit, reducedMotion),
+            ),
+            footer = {
+                val density = LocalDensity.current
+                CompositionLocalProvider(LocalDensity provides Density(density.density, min(density.fontScale, RequestDockMetrics.actionsMaxFontScale))) {
+                    GuardButtons(permission, question, pick, { pick = it })
+                }
+            },
+        ) {
+            Header(AnnotatedString(caption), caption, closes = false, busy = busy)
+            FadingScroll(
+                cap = RequestDockMetrics.rowsCap * min(fontScale, 1f) * (if (isKeyboardUp) 0.6f else 1f),
+                floor = RequestDockMetrics.scrollFloor,
+                priority = RequestPanelFit.Priority.question,
+                identifier = "guard-details",
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().padding(horizontal = RequestDockMetrics.edge),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Top) {
+                        OpenCodeIcon(GuardWords.symbol(question.first.kind), contentDescription = null, tint = colors.secondaryText)
+                        Text(
+                            title,
+                            style = OpenCodeTextStyles.body.copy(fontWeight = FontWeight.SemiBold),
+                            color = colors.text,
+                            modifier = Modifier.weight(1f).semantics { heading() },
+                        )
+                    }
+                    question.command?.let { command ->
+                        Surface(
+                            shape = OpenCodeShape.control,
+                            color = OpenCodeSurfaces.neutralFill,
+                            border = OpenCodeSurfaces.border,
+                        ) {
+                            SelectionContainer {
+                                Text(
+                                    command,
+                                    style = RequestTranscriptMetrics.toolFont,
+                                    color = colors.text,
+                                    modifier = Modifier.fillMaxWidth().padding(12.dp),
+                                )
+                            }
+                        }
+                    }
+                    question.asked?.let { asked ->
+                        val time = DateTimeFormatter.ofLocalizedTime(FormatStyle.SHORT)
+                            .withLocale(appFormattingLocale())
+                            .withZone(ZoneId.systemDefault())
+                            .format(asked)
+                        Text(
+                            stringResource(R.string.composer_guard_waits_since, time),
+                            style = OpenCodeTextStyles.footnote,
+                            color = colors.secondaryText,
+                        )
+                    }
+                    if (pick.isChoosingAlways) {
+                        GuardAlwaysDetails(question, pick, actionsEnabled, onPick = { pick = it })
+                    } else {
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            GuardWords.rows(question, call?.input).forEach { row ->
+                                Row(
+                                    Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    verticalAlignment = Alignment.Top,
+                                ) {
+                                    Text(row.name, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText)
+                                    Text(
+                                        row.text,
+                                        style = OpenCodeTextStyles.subheadline,
+                                        color = if (row.warns) colors.warning else colors.text,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    if (question.server != null) GuardLevelDetails(question, pick) { pick = it }
+                }
+            }
+            ErrorLines(permission.id, isForm = false)
+        }
+    }
+
+    @Composable
+    fun GuardAlwaysDetails(question: GuardQuestion, pick: GuardPick, actionsEnabled: Boolean, onPick: (GuardPick) -> Unit) {
+        val allows = GuardWords.allows(question, pick.level(question))
+        val selectedText = stringResource(R.string.composer_guard_scope_selected)
+        Text(
+            stringResource(R.string.composer_guard_allowed_from_now, allows),
+            style = OpenCodeTextStyles.subheadline,
+            color = OpenCodeTheme.colors.text,
+            modifier = Modifier.fillMaxWidth().testTag("guard-allows"),
+        )
+        pick.scopes(question).forEach { scope ->
+            val words = GuardWords.scope(scope, question)
+            val selected = pick.scope(question) == scope
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .clickable(enabled = actionsEnabled, role = Role.RadioButton) { onPick(pick.copy(scope = scope)) }
+                    .semantics {
+                        this.selected = selected
+                        if (selected) stateDescription = selectedText
+                    },
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OpenCodeIcon(
+                    if (selected) SFSymbol.CheckmarkCircleFill else SFSymbol.CheckmarkCircle,
+                    contentDescription = null,
+                    tint = if (selected) OpenCodeTheme.colors.accent else OpenCodeTheme.colors.secondaryText,
+                )
+                Column(Modifier.weight(1f)) {
+                    Text(words.title, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.text)
+                    words.detail?.let { detail -> Text(detail, style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText) }
+                }
+            }
+        }
+    }
+
+    @Composable
+    fun GuardLevelDetails(question: GuardQuestion, pick: GuardPick, onPick: (GuardPick) -> Unit) {
+        Text(
+            stringResource(R.string.composer_guard_level_choice_description),
+            style = OpenCodeTextStyles.footnote,
+            color = OpenCodeTheme.colors.secondaryText,
+        )
+        SideBySideOrStacked(spacing = 8.dp) {
+            GuardLevel.entries.forEach { level ->
+                val selected = pick.level(question) == level
+                RequestPermissionButton(
+                    primary = selected,
+                    onClick = { onPick(pick.copy(level = level)) },
+                    modifier = Modifier.semantics { this.selected = selected },
+                ) {
+                    Text(
+                        stringResource(if (level == GuardLevel.Look) R.string.composer_guard_look_only else R.string.composer_guard_may_change),
+                        style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold),
+                    )
+                }
+            }
+        }
+        Text(
+            GuardWords.levelText(pick.level(question), stringResource(R.string.composer_guard_agent_name), question),
+            style = OpenCodeTextStyles.footnote,
+            color = OpenCodeTheme.colors.secondaryText,
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+
+    @Composable
+    fun GuardButtons(permission: OpenCodePermissionRequest, question: GuardQuestion, pick: GuardPick, onPick: (GuardPick) -> Unit) {
+        val busy = responding(permission.id)
+        val actionsEnabled = enabled && !busy
+        val noDescription = stringResource(R.string.composer_guard_no_description)
+        fun answer(reply: OpenCodePermissionReply, scope: GuardScope?, progress: DockAction) {
+            if (!actionsEnabled) return
+            state.sentAction = progress
+            send(RequestDockFeature.Action.GuardAllowTapped(permission.id, reply, pick.answer(scope, question)))
+        }
+        @Composable
+        fun actionButton(title: String, primary: Boolean, progress: DockAction?, modifier: Modifier = Modifier, onClick: () -> Unit, isEnabled: Boolean = actionsEnabled) {
+            RequestPermissionButton(primary, onClick, modifier.fillMaxWidth(), enabled = isEnabled) {
+                val sending = progress != null && busy && state.sentAction == progress
+                Box(Modifier.fillMaxWidth().heightIn(min = RequestTunables.labelHeight), contentAlignment = Alignment.Center) {
+                    Text(title, style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.SemiBold), maxLines = 1, modifier = Modifier.graphicsLayer { alpha = if (sending) 0f else 1f })
+                    if (sending) CircularProgressIndicator(Modifier.size(18.dp), color = LocalContentColor.current, strokeWidth = 2.dp)
+                }
+            }
+        }
+        Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (pick.isChoosingAlways) {
+                SideBySideOrStacked(spacing = 8.dp) {
+                    actionButton(stringResource(R.string.composer_guard_back), primary = false, progress = null, onClick = { onPick(pick.copy(isChoosingAlways = false)) })
+                    actionButton(
+                        stringResource(R.string.composer_guard_always_allow),
+                        primary = true,
+                        progress = DockAction.Always,
+                        onClick = { pick.scope(question)?.let { answer(OpenCodePermissionReply.Always, it, DockAction.Always) } },
+                        isEnabled = actionsEnabled && pick.scope(question) != null,
+                    )
+                }
+            } else if (question.isAdding) {
+                SideBySideOrStacked(spacing = 8.dp) {
+                    actionButton(
+                        stringResource(R.string.composer_request_no),
+                        primary = false,
+                        progress = DockAction.No,
+                        modifier = Modifier.semantics { contentDescription = noDescription },
+                        onClick = {
+                            state.sentAction = DockAction.No
+                            send(RequestDockFeature.Action.DismissTapped)
+                        },
+                    )
+                    actionButton(stringResource(R.string.composer_guard_yes_add), primary = true, progress = DockAction.Once, onClick = { answer(OpenCodePermissionReply.Once, null, DockAction.Once) })
+                }
+            } else {
+                SideBySideOrStacked(spacing = 8.dp) {
+                    actionButton(stringResource(R.string.composer_guard_yes_once), primary = true, progress = DockAction.Once, onClick = { answer(OpenCodePermissionReply.Once, null, DockAction.Once) })
+                    actionButton(stringResource(R.string.composer_guard_yes_chat), primary = false, progress = DockAction.Always, onClick = { answer(OpenCodePermissionReply.Always, GuardScope.Chat, DockAction.Always) })
+                }
+                SideBySideOrStacked(spacing = 8.dp) {
+                    val mayAlways = pick.scopes(question).isNotEmpty()
+                    actionButton(
+                        stringResource(if (mayAlways) R.string.composer_guard_always else R.string.composer_guard_asked_each_time),
+                        primary = false,
+                        progress = null,
+                        onClick = { if (mayAlways) onPick(pick.copy(isChoosingAlways = true)) },
+                        isEnabled = actionsEnabled && mayAlways,
+                    )
+                    actionButton(
+                        stringResource(R.string.composer_request_no),
+                        primary = false,
+                        progress = DockAction.No,
+                        modifier = Modifier.semantics { contentDescription = noDescription },
+                        onClick = {
+                            state.sentAction = DockAction.No
+                            send(RequestDockFeature.Action.DismissTapped)
+                        },
+                    )
+                }
+            }
+        }
+    }
 
     @Composable
     fun PermissionPanel(permission: OpenCodePermissionRequest, call: OpenCodeToolCall?) {

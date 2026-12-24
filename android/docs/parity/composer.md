@@ -1,5 +1,7 @@
 # Parity: composer
 
+Guarded requests use `GuardPanel` and `GuardWords` in the same dock: command, findings, undo warning, server look/change and only the offered lasting scopes. “No” follows the existing dismissal path, so the message-field words go with it.
+
 Module: `:feature:composer`. iOS folders: `OpenCode/Composer/`. 48 files, 26,082 lines.
 
 Composer host: `ComposerFeature.kt` composes these ports into a working composer (draft, + menu with Photos/Files/Location, attachment chips and uploads, request dock answering permissions and forms, One Picker chip and its sheet (`OnePickerSheetHost`), Send under `RetryPolicy.send`), configured by its parent with `ComposerFeature.Action.Configure(server, sessionID, directory)`. iOS keeps that state on `SessionFeature` (`SessionFeature+Send/+Requests/+Models/+Attachments`, `SessionView+Composer`), which the session area ports; until it wires these pieces itself, the host keeps the composer usable. Pending requests follow iOS `SessionFeature+Refresh`: read on open, on SSE `permission.*`/`form.*` (`AttentionChanged`) and stream (re)connects, and otherwise on iOS's `pendingWorkPollSeconds` fallback (12 s with a healthy stream, 2 s without).

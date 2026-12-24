@@ -216,6 +216,7 @@ internal data class SessionPayload(
     val agent: String? = null,
     val cost: Double? = null,
     val revert: RevertPayload? = null,
+    val state: JsonElement? = null,
 )
 
 @Serializable

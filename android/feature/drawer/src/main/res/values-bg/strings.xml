@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Те ще бъдат премахнати от сървъра за всички клиенти.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Изисква се отговор</string>
-    <string name="drawer_inbox_working">Работи</string>
     <string name="drawer_inbox_unread">Непрочетени</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Закачена</string>
     <string name="drawer_row_muted_state">Заглушена</string>
     <string name="drawer_row_hidden_state">Скрити</string>
-    <string name="drawer_row_needs_input_state">Изисква се отговор</string>
-    <string name="drawer_row_working_state">Работи</string>
     <string name="drawer_row_unread_state">Непрочетена</string>
     <string name="drawer_row_unsent_failed_state">Неуспешно изпращане</string>
     <string name="drawer_row_unsent_sending_state">Изпращане</string>

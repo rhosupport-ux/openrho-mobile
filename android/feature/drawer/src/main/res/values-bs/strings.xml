@@ -85,8 +85,6 @@
     <string name="drawer_delete_sessions_message">Ovim se uklanjaju sa servera za sve klijente.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Potreban je tvoj unos</string>
-    <string name="drawer_inbox_working">U tijeku</string>
     <string name="drawer_inbox_unread">Nepročitano</string>
 
     <!-- Drawer button -->
@@ -134,8 +132,6 @@
     <string name="drawer_row_pinned_state">Prikačeno</string>
     <string name="drawer_row_muted_state">Utišano</string>
     <string name="drawer_row_hidden_state">Skriveni</string>
-    <string name="drawer_row_needs_input_state">Potreban je tvoj unos</string>
-    <string name="drawer_row_working_state">U tijeku</string>
     <string name="drawer_row_unread_state">Nepročitano</string>
     <string name="drawer_row_unsent_failed_state">Slanje nije uspjelo</string>
     <string name="drawer_row_unsent_sending_state">Slanje</string>

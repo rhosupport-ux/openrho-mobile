@@ -51,6 +51,7 @@ data class VoiceSessionName(
 
 /** Pending requests. Null: the action passes on. */
 internal fun SessionFeature.reduceRequests(state: State, action: Action): Reduced<State, Action>? {
+    reduceGuard(state, action)?.let { return it }
     when (action) {
         is Action.PendingRequestsResponse -> {
             if (state.session?.id != action.sessionID) return Reduced(state)
@@ -208,6 +209,9 @@ private fun SessionFeature.reduceRequestDock(action: RequestDockFeature.Action, 
 
     is RequestDockFeature.Action.PermissionReplyTapped ->
         dock(state, RequestReplies.replyPermission(state.requestDock, action.id, action.reply, action.message, state.server))
+
+    is RequestDockFeature.Action.GuardAllowTapped ->
+        dock(state, RequestReplies.allowGuarded(state.requestDock, action.id, action.reply, action.answer, state.server))
 
     is RequestDockFeature.Action.FormSubmitTapped ->
         dock(state, RequestReplies.submitForm(state.requestDock, action.id, state.server, state.effectiveDirectory))

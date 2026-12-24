@@ -89,8 +89,6 @@
     <string name="drawer_delete_sessions_message">Šie seansai bus pašalinti iš serverio visoms kliento programoms.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Reikia jūsų atsakymo</string>
-    <string name="drawer_inbox_working">Darbas</string>
     <string name="drawer_inbox_unread">Neperskaityti</string>
 
     <!-- Drawer button -->
@@ -138,8 +136,6 @@
     <string name="drawer_row_pinned_state">Prisegtas</string>
     <string name="drawer_row_muted_state">Nutildytas</string>
     <string name="drawer_row_hidden_state">Paslėpti</string>
-    <string name="drawer_row_needs_input_state">Reikia jūsų atsakymo</string>
-    <string name="drawer_row_working_state">Darbas</string>
     <string name="drawer_row_unread_state">Neperskaitytas</string>
     <string name="drawer_row_unsent_failed_state">Nepavyko išsiųsti</string>
     <string name="drawer_row_unsent_sending_state">Siunčiama</string>

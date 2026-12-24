@@ -77,8 +77,6 @@
     <string name="drawer_delete_sessions_message">Các phiên này sẽ bị xóa khỏi máy chủ trên mọi ứng dụng kết nối.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Cần bạn phản hồi</string>
-    <string name="drawer_inbox_working">Đang làm việc</string>
     <string name="drawer_inbox_unread">Chưa đọc</string>
 
     <!-- Drawer button -->
@@ -126,8 +124,6 @@
     <string name="drawer_row_pinned_state">Đã ghim</string>
     <string name="drawer_row_muted_state">Đã tắt thông báo</string>
     <string name="drawer_row_hidden_state">Đã ẩn</string>
-    <string name="drawer_row_needs_input_state">Cần bạn phản hồi</string>
-    <string name="drawer_row_working_state">Đang làm việc</string>
     <string name="drawer_row_unread_state">Chưa đọc</string>
     <string name="drawer_row_unsent_failed_state">Không thể gửi</string>
     <string name="drawer_row_unsent_sending_state">Đang gửi</string>

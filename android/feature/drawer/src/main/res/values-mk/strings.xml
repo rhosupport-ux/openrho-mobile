@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Ќе се отстранат од серверот за сите клиенти.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Се бара твој внес</string>
-    <string name="drawer_inbox_working">Работи</string>
     <string name="drawer_inbox_unread">Непрочитани</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Закачена</string>
     <string name="drawer_row_muted_state">Без известувања</string>
     <string name="drawer_row_hidden_state">Скриени</string>
-    <string name="drawer_row_needs_input_state">Се бара твој внес</string>
-    <string name="drawer_row_working_state">Работи</string>
     <string name="drawer_row_unread_state">Непрочитана</string>
     <string name="drawer_row_unsent_failed_state">Не успеа испраќањето</string>
     <string name="drawer_row_unsent_sending_state">Се испраќа</string>

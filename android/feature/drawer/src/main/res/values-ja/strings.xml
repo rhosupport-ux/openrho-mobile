@@ -77,8 +77,6 @@
     <string name="drawer_delete_sessions_message">サーバーからこれらのセッションが削除され、すべてのクライアントで利用できなくなります。</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">入力が必要です</string>
-    <string name="drawer_inbox_working">作業中</string>
     <string name="drawer_inbox_unread">未読</string>
 
     <!-- Drawer button -->
@@ -126,8 +124,6 @@
     <string name="drawer_row_pinned_state">ピン留め済み</string>
     <string name="drawer_row_muted_state">ミュート中</string>
     <string name="drawer_row_hidden_state">非表示</string>
-    <string name="drawer_row_needs_input_state">入力が必要です</string>
-    <string name="drawer_row_working_state">作業中</string>
     <string name="drawer_row_unread_state">未読</string>
     <string name="drawer_row_unsent_failed_state">送信できませんでした</string>
     <string name="drawer_row_unsent_sending_state">送信中</string>

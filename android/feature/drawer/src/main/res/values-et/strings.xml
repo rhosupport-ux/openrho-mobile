@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">See eemaldab need serverist kõigi klientide jaoks.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Vajab sinu sisendit</string>
-    <string name="drawer_inbox_working">Töötab</string>
     <string name="drawer_inbox_unread">Lugemata</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Kinnitatud</string>
     <string name="drawer_row_muted_state">Vaigistatud</string>
     <string name="drawer_row_hidden_state">Peidetud</string>
-    <string name="drawer_row_needs_input_state">Vajab sinu sisendit</string>
-    <string name="drawer_row_working_state">Töötab</string>
     <string name="drawer_row_unread_state">Lugemata</string>
     <string name="drawer_row_unsent_failed_state">Saatmine ebaõnnestus</string>
     <string name="drawer_row_unsent_sending_state">Saatmine</string>

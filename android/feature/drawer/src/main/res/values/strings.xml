@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">This removes them from the server for all clients.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Needs your input</string>
-    <string name="drawer_inbox_working">Working</string>
     <string name="drawer_inbox_unread">Unread</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Pinned</string>
     <string name="drawer_row_muted_state">Muted</string>
     <string name="drawer_row_hidden_state">Hidden</string>
-    <string name="drawer_row_needs_input_state">Needs your input</string>
-    <string name="drawer_row_working_state">Working</string>
     <string name="drawer_row_unread_state">Unread</string>
     <string name="drawer_row_unsent_failed_state">Couldn’t send</string>
     <string name="drawer_row_unsent_sending_state">Sending</string>
