@@ -10,7 +10,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   speak:
-    runs-on: macos-26
+    # macos-26 gave no machine on 24 Dec; macos-15 is the other free Apple-silicon one.
+    runs-on: macos-15
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
