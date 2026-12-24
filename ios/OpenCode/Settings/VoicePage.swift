@@ -266,9 +266,13 @@ struct VoiceSettingsView: View {
     } header: {
       Text("Calls")
     } footer: {
-      Text(store.offersFreeTalk || store.ownKeyIsReady
-        ? "Shows the wave in the message box. Tap it and talk."
-        : "The wave comes into the message box once a voice can answer: see Keys for Live Talking above.")
+      if !store.offersFreeTalk, !store.ownKeyIsReady {
+        Text("The wave comes into the message box once a voice can answer: see Keys for Live Talking above.")
+      } else if store.voiceModeEnabled {
+        Text("Tap the wave in the message box and talk.")
+      } else {
+        Text("Tapping the wave in the message box turns this on.")
+      }
     }
   }
 
