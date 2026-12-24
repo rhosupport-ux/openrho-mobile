@@ -340,9 +340,8 @@ actor LiveDictation {
       guard !recording.input.isDiscarded else { return deliver(recording) }
       AppLog.voice.error("Dictation by maker failed: \(DictationError.diagnosticSummary(for: error))")
       let name = maker.pick.makerName
-      deliver(recording, failure: DictationError.maker(
-        failure == nil ? VoiceMakerSay.dictation(error, maker: name) : VoiceMakerSay.why(error, maker: name)
-      ))
+      let why = failure == nil ? await VoiceMakerSay.dictation(error, maker: name) : VoiceMakerSay.why(error, maker: name)
+      deliver(recording, failure: DictationError.maker(why))
     }
   }
 
