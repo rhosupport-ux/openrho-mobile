@@ -463,7 +463,8 @@ struct HomeView: View {
       },
       onUndo: { [store] in store.send(.catchUpUndoTapped) },
       onExit: { leaveCatchUp() },
-      onFinish: { leaveCatchUp(finished: true) }
+      onFinish: { leaveCatchUp(finished: true) },
+      kind: store.state.catchUpCardKind
     )
   }
 
@@ -507,11 +508,21 @@ struct HomeView: View {
     if let catchUp = store.catchUp {
       CatchUpChrome(
         remaining: catchUp.queue.count,
-        canUndo: !catchUp.handled.isEmpty,
+        canUndo: catchUp.canUndo,
+        kind: store.state.catchUpCardKind,
+        isForYou: store.offersForYou,
         onExit: { leaveCatchUp() },
         onUndo: { catchUpProxy.undoCard() },
         onDismiss: { catchUpProxy.dismissCard($0) }
       )
+      // Answered: a moment to see the pick, then the card goes by itself.
+      .task(id: store.sessionDetail?.answeredForYouID) {
+        guard store.sessionDetail?.answeredForYouID != nil else { return }
+        // motion-allow: sleep-visual-timer -- how long the pick rests before its card flies
+        try? await Task.sleep(for: .milliseconds(450))
+        guard !Task.isCancelled else { return }
+        catchUpProxy.dismissCard(.answered)
+      }
     }
   }
 

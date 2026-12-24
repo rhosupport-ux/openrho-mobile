@@ -843,12 +843,12 @@ extension SessionView {
                 // Hidden without animation when the draft has text so a
                 // programmatic insert (Quote, Share, paste) never cross-fades
                 // "Message" over the new words while the composer expands.
-                Text(bar?.placeholder ?? "Message")
+                Text(bar?.placeholder ?? messagePlaceholder)
                   .font(ComposerTunables.textStyle.value.font)
                   .lineLimit(1)
                   .foregroundStyle(Color(.placeholderText))
                   .composerFocusProbe(.placeholder)
-                  .id(bar?.placeholder ?? "Message")
+                  .id(bar?.placeholder ?? messagePlaceholder)
                   .transition(RequestBarSwap.transition(reducedMotion: reducedMotion))
                   #if DEBUG
                   .background { if ComposerExpandTrace.isEnabled { ComposerExpandProbeView(role: .placeholder) } }
