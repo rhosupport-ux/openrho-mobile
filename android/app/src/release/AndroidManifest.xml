@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attaching a location is a one-time share. For apps targeting Android 17, Google Play wants precise
+     one-time fixes through the system's location button, which we don't have yet: approximate only until then. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove" />
+</manifest>
