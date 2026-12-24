@@ -67,6 +67,9 @@ struct FileContent: View {
         .onChange(of: playback.failure, initial: true) { _, error in
           if let error { onStreamFailed(error) }
         }
+    case let .ready(.quickLook(url), _) where StlPreview.canShow(url):
+      StlPreview(url: url)
+        .ignoresSafeArea(edges: .bottom)
     case let .ready(.quickLook(url), _):
       QuickLookPreview(url: url)
         .ignoresSafeArea(edges: .bottom)
@@ -179,7 +182,7 @@ struct AgentFilePlayer: UIViewControllerRepresentable {
   }
 }
 
-private struct QuickLookPreview: UIViewControllerRepresentable {
+struct QuickLookPreview: UIViewControllerRepresentable {
   let url: URL
 
   func makeCoordinator() -> Coordinator { Coordinator(url: url) }
