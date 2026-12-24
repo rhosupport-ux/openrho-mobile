@@ -56,7 +56,8 @@ nonisolated struct SignInReturn: Sendable {
 
   /// Opens the page in iOS’s own sign-in sheet, and closes the sheet once the answer is here.
   func show(_ page: URL) async throws -> URL {
-    @Dependency(\.webSignIn) var sheet
+    @Dependency(\.webSignIn) var webSignIn
+    let sheet = webSignIn
     return try await withThrowingTaskGroup(of: URL.self) { group in
       group.addTask { try await answer() }
       group.addTask {

@@ -170,7 +170,7 @@ struct AtWorkNowTests {
     )
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.task)
-    #expect(store.state.computers.allSatisfy(\.isAsking))
+    #expect(store.state.computers.allSatisfy { $0.isAsking })
     await store.receive(\.asked)
     await store.receive(\.asked)
     await store.receive(\.asked)
