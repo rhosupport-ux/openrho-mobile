@@ -1,83 +1,87 @@
 import Foundation
 
-/// What an agent is doing, and why it is quiet. Not known is nil, never a guess.
-nonisolated enum AgentState: Equatable, Sendable {
-  case done
-  case pullRequestOpen
-  case merged
-  case needsYou
-  case sleeps(waitingFor: String?)
-  case works
-  case brokeOff(why: String?)
-
-  /// The drawing's name in `shared/state-symbols/state-symbols.json`.
-  var symbol: String {
-    switch self {
-    case .done: "done"
-    case .pullRequestOpen: "pr-open"
-    case .merged: "merged"
-    case .needsYou: "needs-you"
-    case .sleeps: "sleeps"
-    case .works: "works"
-    case .brokeOff: "broke-off"
-    }
+/// What an agent is doing, and why it is quiet, in the computer's own words
+/// (`openrho.why.*` there). Never a guess: what nobody said is `unknown`.
+nonisolated struct AgentState: Equatable, Sendable {
+  enum Name: String, Sendable {
+    case done, merged, sleeps, works, unknown
+    case pullRequestOpen = "pr-open"
+    case needsYou = "needs-you"
+    case brokeOff = "broke-off"
   }
 
+  enum Reason: String, Sendable {
+    case question, permission, timer, limit, agent, credit, error, stopped
+    case signIn = "sign-in"
+  }
+
+  var name: Name
+  var reason: Reason? = nil
+  /// When a wait ends.
+  var until: Date? = nil
+
+  static let done = AgentState(name: .done)
+  static let works = AgentState(name: .works)
+  static let needsYou = AgentState(name: .needsYou)
+
+  /// The drawing's name in `shared/state-symbols/state-symbols.json`; what is not known has none.
+  var symbol: String? { name == .unknown ? nil : name.rawValue }
+
   var words: String {
-    switch self {
+    switch name {
     case .done: "Done"
     case .pullRequestOpen: "Pull request open"
     case .merged: "Merged"
-    case .needsYou: "Needs you"
-    case let .sleeps(what): what.map { "Waiting for \($0)" } ?? "Waiting"
+    case .needsYou: reason == .signIn ? "Needs you: sign in" : "Needs you"
     case .works: "Working"
-    case let .brokeOff(why): why.map { "Stopped: \($0)" } ?? "Stopped"
+    case .unknown: "Not known"
+    case .brokeOff:
+      switch reason {
+      case .error: "Stopped: an error"
+      case .credit: "Stopped: no credit"
+      case .limit: "Stopped: plan limit"
+      case .stopped: "Stopped: by you"
+      default: "Stopped"
+      }
+    case .sleeps:
+      switch reason {
+      case .timer: "Waiting for a timer\(untilWords)"
+      case .limit: "Waiting for the limit\(untilWords)"
+      case .agent: "Waiting for an agent\(untilWords)"
+      default: "Waiting"
+      }
     }
+  }
+
+  private var untilWords: String {
+    until.map { " until \($0.formatted(date: .omitted, time: .shortened))" } ?? ""
   }
 }
 
 extension AgentState {
   /// An open question or a run this phone sees comes first; then the
-  /// computer's own word, which a pushed branch makes more exact.
-  init?(waitsForYou: Bool, isRunning: Bool, reported: ReportedState?, pushed: PushedSign?, timeZone: TimeZone = .current) {
-    if waitsForYou { self = .needsYou; return }
-    if isRunning { self = .works; return }
-    guard let reported else { return nil }
-    switch reported.name {
-    case "needs-you": self = .needsYou
-    case "works": self = .works
-    case "broke-off": self = .brokeOff(why: Self.why(reported.reason))
-    case "sleeps": self = .sleeps(waitingFor: Self.wait(reported, timeZone: timeZone))
-    case "done":
-      self = switch pushed {
-      case .live, .merged: .merged
-      case .draft, .needsWork, .checksRunning, .approved, .open: .pullRequestOpen
-      case .closed, .pushed, nil: .done
+  /// computer's own word, which a pull request makes more exact. nil from a
+  /// computer that says nothing about any of its chats (`speaks`).
+  init?(waitsForYou: Bool, isRunning: Bool, reported: ReportedState?, pushed: PushedSign?, speaks: Bool, now: Date = .now) {
+    let said = reported.flatMap { reported in
+      Name(rawValue: reported.name).map {
+        AgentState(
+          name: $0, reason: reported.reason.flatMap(Reason.init(rawValue:)),
+          until: reported.until.map { Date(timeIntervalSince1970: $0 / 1000) }
+        )
       }
-    default: return nil
     }
-  }
-
-  private static func why(_ reason: String?) -> String? {
-    switch reason {
-    case "credit": "no credit"
-    case "limit": "limit reached"
-    case "error": "an error"
-    default: nil
+    if waitsForYou { self = .needsYou; return }
+    // A run that waits for its limit still counts as running.
+    if let said, said.name == .sleeps, said.reason == .limit, let until = said.until, until > now { self = said; return }
+    if isRunning { self = .works; return }
+    if let said, said.name != .done, said.name != .unknown { self = said; return }
+    switch pushed {
+    case .live, .merged: self.init(name: .merged)
+    case .draft, .needsWork, .checksRunning, .approved, .open: self.init(name: .pullRequestOpen)
+    case .closed, .pushed, nil:
+      guard said != nil || speaks else { return nil }
+      self = said ?? AgentState(name: .unknown)
     }
-  }
-
-  private static func wait(_ reported: ReportedState, timeZone: TimeZone) -> String? {
-    let what: String? = switch reported.reason {
-    case "timer": "a timer"
-    case "limit": "its limit"
-    case "agent": "another agent"
-    default: nil
-    }
-    guard let what else { return nil }
-    guard let until = reported.until.map({ Date(timeIntervalSince1970: $0 / 1000) }) else { return what }
-    var style = Date.FormatStyle(date: .omitted, time: .shortened)
-    style.timeZone = timeZone
-    return "\(what), until \(until.formatted(style))"
   }
 }

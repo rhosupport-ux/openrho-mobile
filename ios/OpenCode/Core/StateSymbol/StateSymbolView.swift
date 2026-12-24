@@ -195,9 +195,11 @@ struct StateSymbolView: View {
   }
 
   var body: some View {
-    Representable(name: state.symbol, isStill: reduceMotion)
-      .frame(width: size, height: size)
-      .accessibilityHidden(true)
+    if let symbol = state.symbol {
+      Representable(name: symbol, isStill: reduceMotion)
+        .frame(width: size, height: size)
+        .accessibilityHidden(true)
+    }
   }
 
   private struct Representable: UIViewRepresentable {
@@ -223,8 +225,8 @@ struct AgentStateLabel: View {
         .lineLimit(1)
     }
     .font(.subheadline)
-    .foregroundStyle(state == .needsYou ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
-    .tint(state == .needsYou ? .orange : .secondary)
+    .foregroundStyle(state.name == .needsYou ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
+    .tint(state.name == .needsYou ? .orange : .secondary)
     .accessibilityElement(children: .combine)
   }
 }

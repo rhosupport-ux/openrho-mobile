@@ -267,7 +267,10 @@ final class DrawerListSessionCell: UICollectionViewCell {
       sessionID: row.session.id,
       pinDrag: pinDrag,
       select: actions.select,
-      pressed: actions.pressed,
+      pressed: { [weak self] in
+        self?.symbol.press()
+        actions.pressed()
+      },
       menu: actions.menu,
       beginDrag: actions.beginDrag,
       windowTarget: row.style.row.opensWindows
@@ -286,7 +289,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
   }
 
   private func applyIndicator(_ row: DrawerListRow, animated: Bool) {
-    let urgent = row.state == .needsYou
+    let urgent = row.state?.name == .needsYou
     let ink: UIColor = row.selected && row.style.row.selection == .tint ? .white : urgent ? .systemOrange : .secondaryLabel
     words.font = Self.wordsFont(traitCollection)
     words.text = row.state?.words
@@ -457,7 +460,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     let side = wordsHeight
     let wordsY = lineMidY + lineHeight / 2
     place(symbol, CGRect(x: x, y: wordsY, width: side, height: side))
-    let wordsX = x + side + 4
+    let wordsX = row.state?.symbol == nil ? x : x + side + 4
     place(words, CGRect(x: wordsX, y: wordsY, width: max(0, titleMaxX - wordsX), height: wordsHeight))
 
     // Right-aligned in the gutter the slide opens, `spacing` before the row.
