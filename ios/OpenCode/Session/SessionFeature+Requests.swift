@@ -158,6 +158,9 @@ extension SessionFeature {
     case let .guardChoice(action):
       return guardChoice(action, in: &state)
 
+    case let .pushed(action):
+      return pushed(action, in: &state)
+
     case let .requestDock(.formSubmitTapped(id)):
       return submitForm(id: id, in: &state)
 

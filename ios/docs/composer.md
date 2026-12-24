@@ -1065,6 +1065,14 @@ extra attempts; the identity is observational only (network-resilience.md).
   heights, slots, and the highlight. `ComposerAutocompleteTests`, `ComposerAutocompleteMotionTests`, and
   `ComposerAutocompleteLabTests` pin the reducer, payload mapping, and per-frame glass trace.
 
+## Pushed work (the card above the composer)
+
+- When the open session is quiet and its agent pushed a branch, `PushedCard` stands in the
+  composer's pill stack: the branch or pull request, its checks, and one button to GitHub or
+  the live site. The computer answers `GET /api/vcs/pushed`; one without that call shows
+  nothing. Only https links open. Closing it hides that state of the branch; a later push or
+  a changed pull request shows again (`SessionFeature+Pushed.swift`, `OpenCodePushed.swift`).
+
 ## Pending requests (request dock, D-31 B)
 
 - A pending request grows out of the composer on its glass: `RequestDockView` above the

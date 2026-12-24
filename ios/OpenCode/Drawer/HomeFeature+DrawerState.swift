@@ -136,6 +136,7 @@ extension HomeFeature.State {
     var detail = makeDetail(for: session, cachedItems: cachedTranscriptItems(for: session), reason: "you opened it from Catch Up")
     detail.readsOnView = false
     detail.catchUpOpeningSeen = detail.newMessagesBaseline
+    detail.forYou = session.forYou
     sessionDetail = detail
     return changedSession
   }
@@ -154,9 +155,31 @@ extension HomeFeature.State {
       needsCatchUp: { !archiving.contains($0.id) && status.needsCatchUp($0) },
       needsAttention: { attention.contains($0) }
     )
+    // The open card follows its agent: replaced in place, or gone when it was
+    // answered elsewhere.
+    if let front = catchUp.queue.first, let detail = sessionDetail, !detail.readsOnView, detail.familyRootID == front,
+       detail.answeredForYouID == nil, detail.forYou != byID[front]?.forYou {
+      sessionDetail?.forYou = byID[front]?.forYou
+    }
     guard catchUp != self.catchUp else { return }
     self.catchUp = catchUp
     openCatchUpCard()
+  }
+
+  /// What the open card's buttons and swipes do.
+  var catchUpCardKind: CatchUpFeature.CardKind {
+    guard offersForYou, let id = catchUp?.queue.first else { return .chat }
+    let asks = attentionSessionIDs.contains(id) || sessions.first { $0.id == id }?.forYou?.asks == true
+    return asks ? .asks : .shows
+  }
+
+  mutating func setForYou(_ card: ForYouCard?, for sessionID: String) {
+    if let index = sessions.firstIndex(where: { $0.id == sessionID }), sessions[index].forYou != card {
+      sessions[index].forYou = card
+    }
+    if let index = sessionPages.search?.results.firstIndex(where: { $0.id == sessionID }) {
+      sessionPages.search?.results[index].forYou = card
+    }
   }
 
   mutating func cancelSelectedTranscriptFetch() {
@@ -532,6 +555,9 @@ extension HomeFeature.State {
     var mutedKeys: Set<String>
     var manuallyUnreadKeys: Set<String>
     var readDates: [String: Date]
+    /// For You: only a card an agent put up, or a session that waits, comes
+    /// to the person.
+    var offersForYou = false
 
     func key(_ id: String) -> String { "\(serverID)|\(id)" }
 
@@ -563,6 +589,7 @@ extension HomeFeature.State {
     /// holds family roots).
     func needsCatchUp(_ session: OpenCodeSession) -> Bool {
       guard session.parentID == nil, !session.isArchived, !isMuted(session.id) else { return false }
+      if offersForYou { return showsActivity && (session.forYou != nil || attention.contains(session.id)) }
       return switch indicator(for: session) {
       case .attention, .unread: true
       case .running, .none: false
@@ -582,12 +609,24 @@ extension HomeFeature.State {
       attention: attentionSessionIDs,
       mutedKeys: mutedSessionKeys,
       manuallyUnreadKeys: manuallyUnreadSessionKeys,
-      readDates: sessionReadDates
+      readDates: sessionReadDates,
+      offersForYou: offersForYou
     )
   }
 
   func indicator(for session: OpenCodeSession) -> Indicator {
     statusSnapshot().indicator(for: session)
+  }
+
+  /// The computer says what its chats do (OpenRho 2.6.0).
+  var tellsStates: Bool { sessions.contains { $0.reported != nil } }
+
+  func agentState(for session: OpenCodeSession, indicator: Indicator, status: StatusSnapshot) -> AgentState? {
+    guard status.showsActivity else { return nil }
+    return AgentState(
+      waitsForYou: indicator == .attention, isRunning: indicator == .running,
+      reported: session.reported, pushed: pushedSigns[session.id], speaks: tellsStates
+    )
   }
 
   var sessionIndicators: [String: Indicator] {

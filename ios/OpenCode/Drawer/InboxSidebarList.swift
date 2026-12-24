@@ -33,7 +33,7 @@ struct InboxSidebarList: View {
         if catchUpCount > 0 {
           Button(action: openCatchUp) {
             HStack {
-              Label("Catch Up", systemImage: "rectangle.stack")
+              Label(store.offersForYou ? "For You" : "Catch Up", systemImage: "rectangle.stack")
                 .foregroundStyle(.primary)
               Spacer()
               Text(catchUpCount, format: .number)
@@ -193,38 +193,20 @@ struct InboxSidebarRowView: View {
   }
 
   @ViewBuilder private var lastLine: some View {
-    switch row.line {
-    case .needsInput:
-      HStack(spacing: 4) {
-        Image(systemName: "exclamationmark.circle.fill")
-          .foregroundStyle(.orange)
-        Text("Needs your input")
-          .foregroundStyle(.primary)
-      }
-      .font(.subheadline.weight(.medium))
-    case .working:
-      Text("Working")
-        .font(.subheadline)
-        .foregroundStyle(.secondary)
-    case let .reply(text):
+    if let state = row.state { AgentStateLabel(state: state) }
+    if case let .reply(text) = row.line {
       Text(text)
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .lineLimit(2)
-    case .none:
-      EmptyView()
     }
   }
 
   private var accessibilityValue: String {
     var parts: [String] = []
     if let project = row.project { parts.append(project) }
-    switch row.line {
-    case .needsInput: parts.append("Needs your input")
-    case .working: parts.append("Working")
-    case let .reply(text): parts.append(text)
-    case .none: break
-    }
+    if let state = row.state { parts.append(state.words) }
+    if case let .reply(text) = row.line { parts.append(text) }
     if row.unread { parts.append("Unread") }
     parts.append(InboxSidebarRow.age(of: row.updatedAt, now: now))
     return parts.joined(separator: ", ")

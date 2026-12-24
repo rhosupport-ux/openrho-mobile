@@ -40,6 +40,8 @@ struct HomeFeature {
     var sessions: [OpenCodeSession] {
       didSet { syncObservedBusyTopIDs() }
     }
+    /// The server's agents put up For You cards, so Catch Up is the For You feed.
+    var offersForYou = false
     @ObservationStateIgnored var activeSessionIDs: Set<String> {
       didSet {
         syncObservedBusyTopIDs()
@@ -275,6 +277,8 @@ struct HomeFeature {
     @ObservationStateIgnored var sessionSnapshotOrder: [String] = []
     @Shared(.cachedTranscriptSnapshots) var cachedTranscriptSnapshots: CachedTranscriptSnapshots
     var attentionSessionIDs: Set<String> = []
+    /// What each chat pushed, by its newest branch.
+    var pushedSigns: [String: PushedSign] = [:]
     /// Runs that started (true) or ended (false) since the last snapshot
     /// landed, re-applied over the next one, whose `/api/session/active` may
     /// have been read before they happened. Like the desktop client's
@@ -812,6 +816,7 @@ struct HomeFeature {
     case defaultDirectoryLoaded(String)
     case activeAncestryResolved([String: String])
     case attentionRefreshed(Set<String>)
+    case pushedSignsLoaded(serverID: String, [String: PushedSign])
     case sessionDetail(PresentationAction<SessionFeature.Action>)
 #if !APP_STORE
     case onboardingPlayground(PresentationAction<OnboardingPlaygroundFeature.Action>)
@@ -880,7 +885,7 @@ struct HomeFeature {
   }
 
   nonisolated enum CancelID: Hashable {
-    case events, refresh, activeAncestry, attention, prefetch, selectedTranscript, deletionError, voiceCallCommands, dictationCommands
+    case events, refresh, activeAncestry, attention, pushedSigns, prefetch, selectedTranscript, deletionError, voiceCallCommands, dictationCommands
     case snapshotRetry, lastKnownActivity
     case networkPath, connectionGrace, absence
     case inAppNotice
@@ -892,6 +897,7 @@ struct HomeFeature {
     case deleteSession(String)
     case bulkDelete
     case viewReceipt(String)
+    case forYou(String)
     case sessionSearch, olderSessions
   }
 
