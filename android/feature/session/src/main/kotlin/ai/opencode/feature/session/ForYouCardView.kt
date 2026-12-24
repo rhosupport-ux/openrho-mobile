@@ -19,6 +19,7 @@ import ai.opencode.feature.media.LocalAgentImageRow
 import ai.opencode.feature.media.LocalAgentImageViewport
 import ai.opencode.feature.transcript.TranscriptRowContext
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
+import ai.opencode.feature.transcript.markdown.ui.LocalMarkdownImageMaxHeight
 import ai.opencode.feature.transcript.markdown.ui.MarkdownBlocksView
 import ai.opencode.server.model.ForYouCard
 import androidx.compose.foundation.background
@@ -144,7 +145,7 @@ internal fun ForYouCardView(store: StoreOf<State, Action>, card: ForYouCard, top
                 color = colors.strongText,
                 modifier = Modifier.semantics { heading() },
             )
-            CompositionLocalProvider(LocalTranscriptRowContext provides row, LocalAgentImageViewport provides viewport, LocalAgentImageRow provides card.id) {
+            CompositionLocalProvider(LocalTranscriptRowContext provides row, LocalAgentImageViewport provides viewport, LocalAgentImageRow provides card.id, LocalMarkdownImageMaxHeight provides if (card.choices.isEmpty()) 360.dp else 220.dp) {
                 MarkdownBlocksView(blocks, Modifier.fillMaxWidth(), rowID = "for-you-${card.id}", revealItem = null)
             }
         }
@@ -159,7 +160,7 @@ internal fun ForYouCardView(store: StoreOf<State, Action>, card: ForYouCard, top
                     .fillMaxWidth()
                     .onSizeChanged { choicesHeight = it.height }
                     .background(colors.canvas)
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                    .padding(start = 12.dp, top = 12.dp, end = 12.dp, bottom = 16.dp),
             )
         }
     }

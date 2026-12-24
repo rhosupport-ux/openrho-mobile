@@ -126,6 +126,20 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
+    fun aForYouCardComesAndGoesWithTheMetadata() {
+        val made = """{"type":"session.metadata.updated","data":{"sessionID":"ses_1","metadata":{"forYou":{"id":"card_1","sessionID":"ses_1","time":5,"title":"Look","text":"It is up.","asks":true,"choices":[{"label":"Ship it","detail":"Today"},{"label":"Wait"}],"files":[{"path":"/tmp/shot.png","mime":"image/png"}],"page":"https://example.com"}}}}"""
+        val card = (decodeStreamFrame(made) as OpenCodeServerEvent.ForYouChanged).card
+        assertEquals(listOf("Ship it", "Wait"), card?.choices?.map { it.label })
+        assertEquals("It is up.\n\n![shot.png](</tmp/shot.png>)\n\n<https://example.com>", card?.markdown)
+        val none = OpenCodeServerEvent.ForYouChanged("ses_1", null)
+        assertEquals(none, decodeStreamFrame("""{"type":"session.metadata.updated","data":{"sessionID":"ses_1","metadata":{}}}"""))
+        // A fork carries its parent's metadata; the card is still the parent's.
+        assertEquals(none, decodeStreamFrame(made.replace("\"card_1\",\"sessionID\":\"ses_1\"", "\"card_1\",\"sessionID\":\"ses_0\"")))
+        // One this app can't read is no card, never an error.
+        assertEquals(none, decodeStreamFrame("""{"type":"session.metadata.updated","data":{"sessionID":"ses_1","metadata":{"forYou":{"id":5}}}}"""))
+    }
+
+    @Test
     fun shellLifecycleFramesNameTheOwnerAndEnd() {
         val created = """{"type":"shell.created","location":{"directory":"/repo"},"data":{"info":{"id":"sh_1","status":"running","command":"bun dev\n--port 3000","cwd":"/repo","shell":"/bin/zsh","file":"/tmp/sh_1.out","pid":4,"metadata":{"sessionID":"ses_1"},"time":{"started":1}}}}"""
         val user = """{"type":"shell.created","data":{"info":{"id":"sh_2","status":"running","command":"ls","cwd":"/repo","shell":"/bin/zsh","file":"/tmp/sh_2.out","metadata":{"sessionID":"ses_1","background":true},"time":{"started":1}}}}"""

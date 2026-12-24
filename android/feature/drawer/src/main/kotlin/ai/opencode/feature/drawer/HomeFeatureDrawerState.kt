@@ -263,8 +263,8 @@ private fun HomeFeature.State.catchUpSessions(status: StatusSnapshot): List<Open
     return sessions.filter { session ->
         session.archivedMilliseconds == null && session.id !in archiving && status.needsCatchUp(session)
     }.sortedWith { a, b ->
-        val aWaiting = a.id in attention
-        val bWaiting = b.id in attention
+        val aWaiting = a.id in attention || offersForYou && a.forYou?.asks == true
+        val bWaiting = b.id in attention || offersForYou && b.forYou?.asks == true
         if (aWaiting != bWaiting) (if (aWaiting) -1 else 1) else b.updatedAt.compareTo(a.updatedAt)
     }
 }
