@@ -78,7 +78,7 @@ struct DrawerSpinnerTests {
     try withWindow { host in
       let style = DrawerListStyle()
       let cell = DrawerListGhostCell(frame: CGRect(x: 0, y: 0, width: 300, height: style.rowHeight + style.row.rowGap))
-      cell.configure(index: 0, style: style, reducedMotion: false)
+      cell.configure(index: 0, style: style, reducedMotion: false, waits: false)
       host.addSubview(cell)
       cell.layoutIfNeeded()
       let sweep = try #require(cell.contentView.subviews.first?.layer.sublayers?.first)

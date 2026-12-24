@@ -129,9 +129,6 @@ nonisolated extension OpenCodeClient {
     client.runningJobs = { server, id throws(OpenCodeClientError) in
       server.isThisPhone ? [] : try await computer.runningJobs(server, id)
     }
-    client.notifyPluginStatus = { server throws(OpenCodeClientError) in
-      server.isThisPhone ? .active : try await computer.notifyPluginStatus(server)
-    }
     client.serverCapabilities = { server throws(OpenCodeClientError) in
       guard server.isThisPhone else { return try await computer.serverCapabilities(server) }
       return OpenCodeServerCapabilities(location: nil, mcpServers: [], skills: [], accounts: [])

@@ -27,7 +27,7 @@ nonisolated struct PhoneModelOffer: Equatable, Sendable, Identifiable {
 }
 
 /// One file of a model on Hugging Face, with the size the person pays in space.
-nonisolated struct PhoneModelFile: Equatable, Sendable, Identifiable {
+nonisolated struct PhoneFoundFile: Equatable, Sendable, Identifiable {
   var id: String { name }
   var name: String
   var bytes: Int64
@@ -60,7 +60,7 @@ nonisolated struct PhoneModelDetails: Equatable, Sendable {
   /// The fixed version the files were listed at. Never "main".
   var commit: String
   var isGated: Bool
-  var files: [PhoneModelFile]
+  var files: [PhoneFoundFile]
   /// The licence the maker gives, when the page names one.
   var licence: String?
   /// What the model is good for, in one plain line, when the page says it.
@@ -70,7 +70,7 @@ nonisolated struct PhoneModelDetails: Equatable, Sendable {
     repo: String,
     commit: String,
     isGated: Bool,
-    files: [PhoneModelFile],
+    files: [PhoneFoundFile],
     licence: String? = nil,
     purpose: String? = nil
   ) {
@@ -84,7 +84,7 @@ nonisolated struct PhoneModelDetails: Equatable, Sendable {
 
   /// The files as the sheet shows them: one that runs well first, then one that
   /// runs slowly, then the ones too big, smaller first within each group.
-  var filesInOrder: [PhoneModelFile] {
+  var filesInOrder: [PhoneFoundFile] {
     files.sorted { left, right in
       if left.verdict.rank != right.verdict.rank { return left.verdict.rank < right.verdict.rank }
       if left.bytes != right.bytes { return left.bytes < right.bytes }

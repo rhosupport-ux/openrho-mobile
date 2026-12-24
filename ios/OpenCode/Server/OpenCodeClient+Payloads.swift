@@ -202,6 +202,7 @@ nonisolated extension OpenCodeClient {
     var cost: Double?
     var revert: RevertPayload?
     var state: Tolerant<ReportedState>?
+    var metadata: SessionMetadataPayload?
   }
 
   /// A shape this app can't read is nothing, and never fails what holds it.

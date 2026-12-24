@@ -325,7 +325,7 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
       let files = try await self.finder.files(repo: hit.repo, commit: commit)
       let memory = Self.phoneMemoryBytes()
       let rows = files.map { file in
-        PhoneModelFile(
+        PhoneFoundFile(
           name: file.file,
           bytes: file.bytes,
           sha256: file.sha256.lowercased(),
@@ -348,7 +348,7 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
   /// listed at, keeps the card, and answers the offer the page starts.
   func addFound(
     _ hit: PhoneModelSearchHit,
-    file: PhoneModelFile,
+    file: PhoneFoundFile,
     commit: String
   ) async -> Result<PhoneModelOffer, PhoneModelFailure> {
     let sha = file.sha256.lowercased()

@@ -29,7 +29,7 @@ nonisolated struct PhoneModelsClient: Sendable {
   /// Makes a found file into a model the page can get, keeps its card beside
   /// the models, and answers the offer to start. `commit` is the fixed version
   /// the files were listed at, never "main".
-  var addFound: @Sendable (PhoneModelSearchHit, PhoneModelFile, String) async -> Result<PhoneModelOffer, PhoneModelFailure> = {
+  var addFound: @Sendable (PhoneModelSearchHit, PhoneFoundFile, String) async -> Result<PhoneModelOffer, PhoneModelFailure> = {
     _, _, _ in .failure(.other("Couldn’t add this model. Try again."))
   }
   /// The iPhone's free and total space on disk, in bytes.
@@ -81,17 +81,17 @@ nonisolated extension PhoneModelsClient: DependencyKey {
       let isLlama = hit.repo.contains("Llama")
       let files = isLlama
         ? [
-            PhoneModelFile(
+            PhoneFoundFile(
               name: "Llama-3.3-8B-Instruct-Q4_K_M.gguf", bytes: 4_900_000_000,
               shape: "Q4_K_M", verdict: .slowly
             )
           ]
         : [
-            PhoneModelFile(
+            PhoneFoundFile(
               name: "Qwen3.5-4B-Q4_K_M.gguf", bytes: 2_700_000_000,
               shape: "Q4_K_M", verdict: .well
             ),
-            PhoneModelFile(
+            PhoneFoundFile(
               name: "Qwen3.5-4B-Q8_0.gguf", bytes: 4_300_000_000,
               shape: "Q8_0", verdict: .slowly
             ),
