@@ -4,6 +4,7 @@ import UIKit
 
 @MainActor
 final class ShareDictationEngine {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   init(hostView _: UIView? = nil) {}
   var client: ShareDictationClient { .noop }
 }
@@ -24,6 +25,7 @@ import Synchronization
 /// from iOS 26's on-device `SpeechAnalyzer`.
 @MainActor
 final class ShareDictationEngine {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// Minimum free headroom below the ~120 MB extension ceiling required to start:
   /// the speech model and capture, plus the bar's scope (one small `MTKView`,
   /// about 1.5 MB of drawables while recording, none once it's gone).
@@ -91,6 +93,7 @@ final class ShareDictationEngine {
 
 @MainActor
 private final class Run {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let id: Int
   private weak var hostView: UIView?
   private let levels: DictationLevels
