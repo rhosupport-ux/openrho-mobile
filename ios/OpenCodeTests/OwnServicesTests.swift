@@ -14,6 +14,16 @@ struct OwnServicesTests {
     #expect(AppLinks.support.absoluteString == "mailto:\(AppLinks.supportAddress)")
   }
 
+  /// The MIT license asks for its notice inside the app.
+  @Test func theAppCarriesItsLicenses() {
+    let parts = LicensesView.parts()
+    #expect(parts.first?.hasPrefix("OpenCode Mobile") == true)
+    #expect(parts.first?.contains("Copyright (c) 2026 Anomaly") == true)
+    for name in ["sherpa-onnx", "ONNX Runtime", "Alba MacKenna", "swift-composable-architecture", "WebRTC"] {
+      #expect(parts.contains { $0.contains(name) }, "\(name)")
+    }
+  }
+
   @Test func noUpstreamRelayOrFeedbackInbox() {
     #expect(SessionNotifications.relayURL == nil)
     #expect(!SessionNotifications.isAvailable)

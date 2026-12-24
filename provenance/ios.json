@@ -405,6 +405,8 @@
         "ios/OpenCode/Settings/Account/PlanFeature.swift",
         "ios/OpenCode/Settings/Account/PlanSection.swift",
         "ios/OpenCode/Settings/Account/YourPlan.swift",
+        "ios/Licenses/licenses.txt",
+        "ios/OpenCode/Settings/LicensesView.swift",
         "ios/OpenCode/Settings/Account/StorePlansClient.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-22-01-rhobear-sign-in.swift",
         "ios/OpenCode/System/WebSignIn.swift",
