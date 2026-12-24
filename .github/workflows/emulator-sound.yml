@@ -13,10 +13,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: env, env: "QEMU_AUDIO_DRV=pa", flag: "" }
-          - { name: flag, env: "A=1", flag: "-audio pa" }
-          - { name: both-qemu, env: "QEMU_AUDIO_DRV=pa QEMU_PA_SERVER=/run/user/1001/pulse/native", flag: "-audio pa" }
-          - { name: alsa, env: "QEMU_AUDIO_DRV=alsa", flag: "-audio alsa" }
+          - { name: pa, flag: "-audio pa", grpc: "" }
+          - { name: grpc, flag: "-audio pa", grpc: "-grpc 8554" }
+          - { name: grpc-none, flag: "-audio none", grpc: "-grpc 8554" }
     steps:
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
@@ -30,9 +29,33 @@ jobs:
           pactl info | grep -i "server string"; id -u
           emulator -version | head -1; emulator -help-audio 2>&1 | head -30; grep -i audio "$ANDROID_AVD_HOME/walk.avd/config.ini"
           grep -q "hw.audioInput=yes" "$ANDROID_AVD_HOME/walk.avd/config.ini" || printf 'hw.audioInput=yes\nhw.audioOutput=yes\n' >> "$ANDROID_AVD_HOME/walk.avd/config.ini"
-          env ${{ matrix.env }} nohup emulator -avd walk -allow-host-audio ${{ matrix.flag }} -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 -verbose > emu.log 2>&1 &
+          QEMU_AUDIO_DRV=pa nohup emulator -avd walk -allow-host-audio ${{ matrix.flag }} ${{ matrix.grpc }} -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 -verbose > emu.log 2>&1 &
           sleep 15; timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; sleep 15
-          timeout 12 parec -d dummy.monitor --file-format=wav out.wav & sleep 1
-          adb shell 'cmd media_session volume --stream 3 --set 15; f=$(ls /product/media/audio/ringtones/*.ogg | head -1); echo "$f"; am start -a android.intent.action.VIEW -d "file://$f" -t audio/ogg' ; adb shell cmd notification post -t hi tag text > /dev/null; sleep 8
-          echo "== clients"; pactl list short clients; echo "== plays"; pactl list short sink-inputs; echo "== listens"; pactl list short source-outputs; wait %2 2>/dev/null; ffmpeg -v info -i out.wav -af volumedetect -f null - 2>&1 | grep max_volume
-          echo "== emulator on sound"; grep -iE "audio|pulse|alsa| pa" emu.log | grep -v "^INFO.*feature" | head -30
+          set +e
+          echo "== emulator on sound"; grep -iE "audio|pulse|alsa|grpc" emu.log | cut -c1-220 | head -40
+          ldd "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless" 2>/dev/null | grep -iE "pulse|asound|not found"; strings -a "$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless" | grep -iE "libpulse|pa_simple|QEMU_AUDIO|paaudio" | head
+          ls "$ANDROID_HOME/emulator/lib" | grep -i proto
+          (timeout 14 parec -d dummy.monitor --file-format=wav out.wav) &
+          if [ -n "${{ matrix.grpc }}" ]; then
+            python3 -m venv v; v/bin/pip -q install grpcio grpcio-tools; P="$ANDROID_HOME/emulator/lib"; v/bin/python -m grpc_tools.protoc -I"$P" --python_out=. --grpc_python_out=. "$P/emulator_controller.proto"
+            cat > hear.py <<'PY'
+          import grpc, glob, os, sys, time, array
+          import emulator_controller_pb2 as pb, emulator_controller_pb2_grpc as rpc
+          meta = []
+          for f in glob.glob("/run/user/*/avd/running/*.ini") + glob.glob(os.path.expanduser("~/.android/avd/running/*.ini")):
+              for line in open(f):
+                  if line.startswith("grpc.token="): meta = [("authorization", "Bearer " + line.split("=", 1)[1].strip())]
+          stub = rpc.EmulatorControllerStub(grpc.insecure_channel("localhost:8554"))
+          fmt = pb.AudioFormat(samplingRate=44100, channels=pb.AudioFormat.Mono, format=pb.AudioFormat.AUD_FMT_S16)
+          loud, n, end = 0, 0, time.time() + 12
+          try:
+              for p in stub.streamAudio(fmt, metadata=meta, timeout=13):
+                  a = array.array("h"); a.frombytes(p.audio); n += len(a); loud = max(loud, max(map(abs, a), default=0))
+                  if time.time() > end: break
+          except grpc.RpcError as e: print("RPC", e.code(), e.details())
+          print("HEARD samples", n, "loudest", loud)
+          PY
+            sed -i 's/^          //' hear.py; v/bin/python hear.py & 
+          fi
+          sleep 2; adb shell 'cmd media_session volume --stream 3 --set 15; settings put system volume_ring 7; for i in 1 2 3; do cmd notification post -t hi "t$i" text > /dev/null; sleep 1; done; f=$(ls /product/media/audio/ringtones/*.ogg | head -1); am start -a android.intent.action.VIEW -d "file://$f" -t audio/ogg > /dev/null; input keyevent 24; sleep 6; dumpsys audio | grep -iE "player piid.*(started|active)" | tail -3'
+          echo "== clients"; pactl list short clients; echo "== plays"; pactl list short sink-inputs; echo "== listens"; pactl list short source-outputs; sleep 6; ffmpeg -v info -i out.wav -af volumedetect -f null - 2>&1 | grep max_volume; exit 0
