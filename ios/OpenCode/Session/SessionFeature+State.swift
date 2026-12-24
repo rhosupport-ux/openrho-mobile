@@ -252,7 +252,7 @@ extension SessionFeature.State {
     }
 
     enum ActivePicker: String, Identifiable, Equatable {
-      case model, project, requests, session, media
+      case model, project, requests, session, media, files
       var id: String { rawValue }
     }
 

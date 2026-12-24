@@ -189,6 +189,13 @@ extension SessionFeature {
       if state.activePicker != .project { state.folderBrowser = nil }
       // Session Media's history reads end with its sheet.
       if state.activePicker != .media { state.sessionMedia = nil }
+      if state.activePicker != .files, state.filesPage != nil {
+        state.filesPage = nil
+        if state.focusComposerAfterFilesPage {
+          state.focusComposerAfterFilesPage = false
+          state.composerFocusRequest += 1
+        }
+      }
       return .none
 
     case let .folderBrowser(.presented(.delegate(.selected(directory)))):
@@ -236,7 +243,7 @@ extension SessionFeature {
          .pendingInputsRequested, .inputQueueChanged, .pendingInputSendNowTapped,
          .pendingInputMoveToQueueTapped, .pendingInputCancelTapped, .pendingInputUpdateFailed,
          .inputEnqueued, .inputCancelled, .requestsChanged, .requestDock, .sessionInfoTapped, .reportProblemTapped, .sendFeedbackTapped, .sessionMenu,
-         .sessionSheet, .sessionMediaTapped, .sessionMedia, .delegate:
+         .sessionSheet, .sessionMediaTapped, .sessionMedia, .filesPageTapped, .filesPage, .delegate:
       passes = true
       return .none
     }
@@ -332,6 +339,19 @@ extension SessionFeature {
         cancelAutoRunID: CancelID.autocompleteAutoRun
       )
     )
+  }
+
+  /// Puts a file in the message the way choosing it from `@` does: its
+  /// chip on its own word, with the caret after it.
+  func addFileMention(_ file: OpenCodeAutocompleteFile, _ state: inout State) -> Effect<Action> {
+    let chip = ComposerAutocompleteChip(id: uuid(), item: .file(file))
+    let separator = state.draft.isEmpty || state.draft.last?.isWhitespace == true ? "" : " "
+    state.draft += separator + chip.token + " "
+    state.autocomplete.chips.append(chip)
+    state.autocomplete.setCaret(offset: nil, draftLength: (state.draft as NSString).length)
+    state.focusComposerAfterFilesPage = true
+    haptics.play(.tap)
+    return draftEdited(&state)
   }
 
   private func reduceAutocomplete(_ action: ComposerAutocompleteAction, _ state: inout State) -> Effect<Action> {

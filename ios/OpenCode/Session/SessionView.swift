@@ -422,6 +422,12 @@ struct SessionView: View {
       case .project: projectPicker
       case .requests: RequestReviewView(store: store)
       case .session: SessionSheetView(store: store, context: listContext)
+      case .files:
+        if let files = store.scope(state: \.filesPage, action: \.filesPage.presented) {
+          FilesPageView(store: files) { reference in
+            presentViewer(.init(file: reference, server: store.server, directory: store.session?.directory))
+          }
+        }
       case .media:
         if let media = store.scope(state: \.sessionMedia, action: \.sessionMedia.presented) {
           SessionMediaView(

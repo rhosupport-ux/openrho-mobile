@@ -427,7 +427,7 @@ final class SessionSheetTests: SessionLabUITestCase {
       XCTAssertTrue((cost.label + " " + (cost.value as? String ?? "")).contains("$1.42"), cost.debugDescription)
       let status = app.descendants(matching: .any)["session-sheet-status"]
       XCTAssertTrue(status.exists, "The status orb leads the title")
-      XCTAssertTrue(["Idle", "Working", "Needs your input"].contains(status.value as? String ?? ""), status.debugDescription)
+      XCTAssertTrue(["Done", "Working", "Needs you", "Not known"].contains(status.value as? String ?? ""), status.debugDescription)
       XCTAssertFalse(text(containing: "Updated").exists, "No status pill")
       for id in ["pin", "read", "mute", "compact", "fork", "export", "delete"] {
         XCTAssertTrue(tile(id).exists, "\(id) is offered")

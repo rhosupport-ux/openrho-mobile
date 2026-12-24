@@ -128,11 +128,11 @@ private struct SessionSheetContent: View {
   }
 
   private var statusText: String {
-    switch status {
-    case .working: "Working"
-    case .waiting: "Needs your input"
-    case .idle: "Idle"
-    }
+    // The list's own words; what nobody said is "Not known".
+    AgentState(
+      waitsForYou: status == .waiting, isRunning: status == .working, reported: session?.reported,
+      pushed: store.pushedWork?.items.first { $0.sessionID == session?.id }?.sign, speaks: true
+    )?.words ?? ""
   }
 
   /// The session's own activity, drawn like a subagent's elsewhere.

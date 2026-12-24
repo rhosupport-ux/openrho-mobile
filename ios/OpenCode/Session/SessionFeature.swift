@@ -288,6 +288,9 @@ struct SessionFeature {
     /// Bumped when something asks for the keyboard in this composer (a
     /// share continued in the app); the view focuses the field on a change.
     var composerFocusRequest = 0
+    /// Files put a file in the message: the field takes the keyboard once
+    /// the sheet has gone.
+    var focusComposerAfterFilesPage = false
     /// A Send Later share the composer took while empty: Home sends it
     /// (`sharedSendRequested`) once it lands here.
     var sharedSend: SharedComposerDraft.Send?
@@ -377,6 +380,8 @@ struct SessionFeature {
     var sessionSheet: SessionSheetFeature.State?
     /// The server's folders, browsed from the Project sheet; open with it.
     @Presents var folderBrowser: FolderBrowserFeature.State?
+    /// The session's own folder, read from the `…` menu's Files.
+    @Presents var filesPage: FilesPageFeature.State?
     /// Session Media: what the session shared, open with its sheet
     /// (`activePicker == .media`).
     @Presents var sessionMedia: SessionMediaFeature.State?
@@ -554,8 +559,8 @@ struct SessionFeature {
     /// (model, project, requests, session), a call, folders, a shell's
     /// output, the in-app browser, or an answer to a request.
     var presentsOverSession: Bool {
-      activePicker != nil || voice != nil || folderBrowser != nil || shellOutput != nil || replyReport != nil || talkNeed != nil
-        || browser.isOpen || requestDock.isAnswering
+      activePicker != nil || voice != nil || folderBrowser != nil || filesPage != nil || shellOutput != nil
+        || replyReport != nil || talkNeed != nil || browser.isOpen || requestDock.isAnswering
     }
 
     /// Only the transcript's tail can hold the run's current tool.
@@ -855,6 +860,9 @@ struct SessionFeature {
     case sessionMenu(SessionSheetFeature.Action)
     case sessionSheet(SessionSheetFeature.Action)
     case folderBrowser(PresentationAction<FolderBrowserFeature.Action>)
+    case filesPage(PresentationAction<FilesPageFeature.Action>)
+    /// Files in the `…` menu: the session's own folder.
+    case filesPageTapped
     /// Opens Session Media, from the Session sheet or the header's `…` menu.
     case sessionMediaTapped
     case sessionMedia(PresentationAction<SessionMediaFeature.Action>)
