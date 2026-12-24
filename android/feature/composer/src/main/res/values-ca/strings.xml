@@ -83,7 +83,6 @@
     <string name="composer_request_summary_show_command_action">Mostra l\'ordre completa</string>
     <string name="composer_request_summary_show_details_action">Mostra tots els detalls</string>
     <string name="composer_request_show_scope_action">Mostra per què no es tornarà a preguntar</string>
-    <string name="composer_request_allow_once">Permet una vegada</string>
     <string name="composer_request_sending_description">S\'està enviant</string>
 
     <!-- Request review sheet -->
@@ -195,7 +194,6 @@
     <string name="composer_request_dismiss_failed">No s\'ha pogut descartar la sol·licitud</string>
     <string name="composer_request_answer_failed">No s\'ha pogut enviar la resposta</string>
     <string name="composer_request_reply_failed">No s\'ha pogut enviar la resposta</string>
-    <string name="composer_request_deny">Negar</string>
     <string name="composer_request_decline_placeholder">Digues-li què ha de fer en lloc d\'això</string>
     <string name="composer_request_reason_description">Motiu</string>
     <string name="composer_request_failed">La sol·licitud ha fallat</string>

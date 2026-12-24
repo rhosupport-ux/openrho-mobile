@@ -274,7 +274,11 @@ private fun SettingsRootPage(store: SettingsStore) {
     }
 
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
-        SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
+        SettingsPageScaffold(
+            title = stringResource(CoreR.string.common_settings),
+            store = store,
+            actions = { AppearanceModeMenu { store.send(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.AppearanceColorSchemeChanged(it))) } },
+        ) {
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
                     store,

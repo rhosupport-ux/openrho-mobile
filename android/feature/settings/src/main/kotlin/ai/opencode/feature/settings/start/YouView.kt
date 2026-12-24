@@ -3,6 +3,7 @@ package ai.opencode.feature.settings.start
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.settings.AppearanceModeMenu
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.start.StartFeature.Action
 import ai.opencode.feature.settings.start.StartFeature.Request
@@ -66,7 +67,10 @@ fun YouView(state: StartFeature.State, catalog: StartCatalog?, person: StartPers
                 if (catalog != null) About(state, catalog, send)
                 return@Column
             }
-            Text(stringResource(R.string.settings_start_tab_you), style = OpenCodeTextStyles.title1, color = colors.strongText, modifier = Modifier.semantics { heading() })
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.settings_start_tab_you), style = OpenCodeTextStyles.title1, color = colors.strongText, modifier = Modifier.weight(1f).semantics { heading() })
+                AppearanceModeMenu { send(Action.ModePicked(it)) }
+            }
             Row(
                 Modifier.fillMaxWidth().clip(CARD).background(startFill).padding(14.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),

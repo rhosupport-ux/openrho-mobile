@@ -454,7 +454,7 @@ sealed interface RequestBar {
     }
 
     enum class Verb(@StringRes private val titleRes: Int) {
-        Deny(R.string.composer_request_deny),
+        Deny(R.string.composer_request_no),
         Dismiss(CoreR.string.common_dismiss),
         ;
 

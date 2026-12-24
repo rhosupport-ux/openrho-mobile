@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Teljes parancs megjelenítése</string>
     <string name="composer_request_summary_show_details_action">Összes részlet megjelenítése</string>
     <string name="composer_request_show_scope_action">Engedélykérés alóli kivételek megjelenítése</string>
-    <string name="composer_request_allow_once">Engedje meg egyszer</string>
     <string name="composer_request_sending_description">Küldés</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">Nem sikerült elvetni a kérést</string>
     <string name="composer_request_answer_failed">Nem sikerült elküldeni a választ</string>
     <string name="composer_request_reply_failed">Nem sikerült elküldeni a választ</string>
-    <string name="composer_request_deny">Megtagadás</string>
     <string name="composer_request_decline_placeholder">Írja le, mit tegyen helyette</string>
     <string name="composer_request_reason_description">Indok</string>
     <string name="composer_request_failed">A kérés sikertelen</string>

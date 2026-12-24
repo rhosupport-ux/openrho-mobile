@@ -83,7 +83,6 @@
     <string name="composer_request_summary_show_command_action">Prikaži cijelu naredbu</string>
     <string name="composer_request_summary_show_details_action">Prikaži sve pojedinosti</string>
     <string name="composer_request_show_scope_action">Prikaži za što više neće pitati</string>
-    <string name="composer_request_allow_once">Dopusti jednom</string>
     <string name="composer_request_sending_description">Slanje</string>
 
     <!-- Request review sheet -->
@@ -195,7 +194,6 @@
     <string name="composer_request_dismiss_failed">Nije moguće odbaciti zahtjev</string>
     <string name="composer_request_answer_failed">Nije moguće poslati odgovor</string>
     <string name="composer_request_reply_failed">Nije moguće poslati odgovor</string>
-    <string name="composer_request_deny">Odbij</string>
     <string name="composer_request_decline_placeholder">Recite mu što da učini umjesto toga</string>
     <string name="composer_request_reason_description">Razlog</string>
     <string name="composer_request_failed">Zahtjev nije uspio</string>

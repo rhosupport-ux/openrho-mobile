@@ -20,7 +20,7 @@
     <string name="app_crash_subject">OpenRho crash report</string>
 
     <!-- Connection screen -->
-    <string name="app_servers_title">Servers</string>
+    <string name="app_servers_title">My Servers</string>
     <string name="app_servers_back_description">Back to %1$s</string>
     <string name="app_server_fallback_name">server</string>
     <string name="app_connection_intro_returning">Pick up where you left off, or pair another server.</string>
@@ -107,7 +107,7 @@
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Connected to %1$s</string>
-    <string name="app_account_your_servers">Your servers</string>
+    <string name="app_account_your_servers">My Servers</string>
     <string name="app_account_sign_in_hint">Sign in to RHOBEAR to reach the servers on your account from anywhere, no address or password needed.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_sign_in_apple" translatable="false">Sign in with Apple</string>
@@ -132,7 +132,7 @@
     <string name="app_account_delete_sign_in_again">To delete your account, sign out, sign in again, then delete within 5 minutes. This makes sure it’s you.</string>
     <string name="app_account_delete_apple_plan">You have a plan with the App Store. Cancel it there first, then delete your account.</string>
     <string name="app_account_delete_failed">Couldn’t delete your account. Try again, or write to support@rhobear.ai.</string>
-    <string name="app_account_no_servers">No servers on your account yet. Open OpenRho desktop on your server and sign in there with the same account.</string>
+    <string name="app_account_no_servers">No servers on your account yet. Open OpenRho on your computer and sign in there with the same account.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>
     <string name="app_account_no_browser">There’s no browser on this phone to sign in with. Install or turn on a browser, then try again.</string>

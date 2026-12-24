@@ -1334,7 +1334,7 @@ private class DockScope(
                     send(RequestDockFeature.Action.PermissionReplyTapped(permission.id, OpenCodePermissionReply.Once))
                 },
                 modifier = Modifier.testTag("request-allow-once"),
-            ) { ButtonLabel(stringResource(R.string.composer_request_allow_once), sending = busy && state.sentAction == DockAction.Once) }
+            ) { ButtonLabel(stringResource(R.string.composer_guard_yes_once), sending = busy && state.sentAction == DockAction.Once) }
             if (save != null) {
                 val scope = save.joinToString(", ")
                 Box {
@@ -1354,7 +1354,7 @@ private class DockScope(
                                 }
                             }
                             .testTag("request-always"),
-                    ) { ButtonLabel(stringResource(R.string.composer_request_always_allow), sending = busy && state.sentAction == DockAction.Always) }
+                    ) { ButtonLabel(stringResource(R.string.composer_request_always), sending = busy && state.sentAction == DockAction.Always) }
                     if (state.scopeShownForID == permission.id) {
                         Popup(
                             popupPositionProvider = with(LocalDensity.current) { remember(density) { AbovePositionProvider(16.dp.roundToPx()) } },

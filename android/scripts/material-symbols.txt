@@ -69,6 +69,7 @@ construction fill                   # hammer.fill
 content_copy                        # doc.on.doc, square.on.square
 content_paste                       # clipboard, doc.on.clipboard
 create_new_folder                   # folder.badge.plus
+dark_mode fill                      # moon.fill
 delete                              # trash
 description                         # doc.richtext, doc.text
 desktop_mac                         # macmini, macstudio
@@ -132,6 +133,7 @@ language                            # globe
 laptop_mac                          # laptopcomputer
 layers                              # square.stack
 left_panel_open                     # sidebar.left
+light_mode fill                     # sun.max.fill
 link                                # link
 list_alt                            # list.bullet.rectangle
 location_on fill                    # mappin.circle.fill

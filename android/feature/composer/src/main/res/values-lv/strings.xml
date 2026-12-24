@@ -83,7 +83,6 @@
     <string name="composer_request_summary_show_command_action">Rādīt pilnu komandu</string>
     <string name="composer_request_summary_show_details_action">Rādīt visas detaļas</string>
     <string name="composer_request_show_scope_action">Rādīt, par ko vairs nejautās</string>
-    <string name="composer_request_allow_once">Atļaut vienreiz</string>
     <string name="composer_request_sending_description">Notiek sūtīšana</string>
 
     <!-- Request review sheet -->
@@ -195,7 +194,6 @@
     <string name="composer_request_dismiss_failed">Neizdevās aizvērt pieprasījumu</string>
     <string name="composer_request_answer_failed">Neizdevās nosūtīt atbildi</string>
     <string name="composer_request_reply_failed">Neizdevās nosūtīt atbildi</string>
-    <string name="composer_request_deny">Liegt</string>
     <string name="composer_request_decline_placeholder">Pasaki, ko darīt tā vietā</string>
     <string name="composer_request_reason_description">Iemesls</string>
     <string name="composer_request_failed">Pieprasījums neizdevās</string>

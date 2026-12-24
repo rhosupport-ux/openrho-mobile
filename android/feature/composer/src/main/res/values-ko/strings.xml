@@ -79,7 +79,6 @@
     <string name="composer_request_summary_show_command_action">전체 명령어 보기</string>
     <string name="composer_request_summary_show_details_action">전체 세부 정보 보기</string>
     <string name="composer_request_show_scope_action">다시 묻지 않을 항목 보기</string>
-    <string name="composer_request_allow_once">한 번만 허용</string>
     <string name="composer_request_sending_description">보내는 중</string>
 
     <!-- Request review sheet -->
@@ -189,7 +188,6 @@
     <string name="composer_request_dismiss_failed">요청을 닫을 수 없어요</string>
     <string name="composer_request_answer_failed">답변을 보낼 수 없어요</string>
     <string name="composer_request_reply_failed">응답을 보낼 수 없어요</string>
-    <string name="composer_request_deny">거부</string>
     <string name="composer_request_decline_placeholder">대신 할 일을 알려 주세요</string>
     <string name="composer_request_reason_description">이유</string>
     <string name="composer_request_failed">요청이 실패했어요</string>

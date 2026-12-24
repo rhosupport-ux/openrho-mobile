@@ -113,12 +113,12 @@ class CallVoiceTests {
         assertEquals(openAIFingerprint, shared.get(SharedKeys.verifiedVoiceKeyFingerprint))
         store.withDependencies { assertEquals(VoiceKeyStatus.Verified, store.state.keyStatus) }
 
-        // With the server holding the key, the row becomes "Key on Your Server".
+        // With the server holding the key, the row becomes "Key on Your Computer".
         shared.set(VoiceSharedKeys.voiceServerChoice, VoiceServerChoice.Automatic)
         shared.set(VoiceSharedKeys.serverVoiceProvider, ServerVoiceProvider.geminiLive)
         store.send(Action.RouteChanged) { it.copy(isEditingKey = false) }
         store.withDependencies {
-            assertEquals("Key on Your Server", store.state.keyRowTitle)
+            assertEquals("Key on Your Computer", store.state.keyRowTitle)
             assertEquals("Gemini Live", store.state.keyBadgeTitle)
         }
         store.send(Action.KeyRowTapped)

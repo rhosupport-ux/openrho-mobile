@@ -95,7 +95,11 @@ fun SettingsServersSection(
         switchableServers(current, savedServers).sortedWith { a, b -> localizedStandardCompare(a.friendlyName, b.friendlyName) }
     }
 
-    SettingsSection(modifier, header = stringResource(R.string.settings_servers_header)) {
+    SettingsSection(
+        modifier,
+        header = stringResource(R.string.settings_servers_header),
+        footer = footerText(stringResource(R.string.settings_servers_phones_footer)),
+    ) {
         servers.forEachIndexed { index, server ->
             if (index > 0) SettingsDivider()
             SettingsServerRow(

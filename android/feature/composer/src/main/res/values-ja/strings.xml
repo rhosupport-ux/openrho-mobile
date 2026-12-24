@@ -79,7 +79,6 @@
     <string name="composer_request_summary_show_command_action">コマンド全体を表示</string>
     <string name="composer_request_summary_show_details_action">詳細をすべて表示</string>
     <string name="composer_request_show_scope_action">今後確認しない対象を表示</string>
-    <string name="composer_request_allow_once">今回のみ許可</string>
     <string name="composer_request_sending_description">送信中</string>
 
     <!-- Request review sheet -->
@@ -189,7 +188,6 @@
     <string name="composer_request_dismiss_failed">リクエストを閉じられませんでした</string>
     <string name="composer_request_answer_failed">回答を送信できませんでした</string>
     <string name="composer_request_reply_failed">返信を送信できませんでした</string>
-    <string name="composer_request_deny">拒否</string>
     <string name="composer_request_decline_placeholder">代わりにしてほしいことを入力</string>
     <string name="composer_request_reason_description">理由</string>
     <string name="composer_request_failed">リクエストに失敗しました</string>

@@ -138,6 +138,21 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
         ),
     )
 
+    val hearsPick = state.makerPick(VoiceMakerPart.Hears)
+    val hearsWords = if (hearsPick == null) {
+        hearsFooter
+    } else {
+        stringResource(R.string.settings_voice_page_maker_hears_footer_with_pick, hearsPick.makerName, ThisDevice.name)
+    }
+    val showsMakers = state.showsVoiceMakers
+    val aloudFooter = when {
+        showsMakers && readsAloud -> stringResource(R.string.settings_voice_page_maker_reads_footer, ThisDevice.name)
+        showsMakers -> stringResource(R.string.settings_voice_page_maker_reads_tap_footer)
+        readsAloud -> readsFooter
+        else -> null
+    }
+    val freeVoiceFooter = stringResource(R.string.settings_voice_page_maker_free_voice_footer)
+
     SettingsPageScaffold(title = stringResource(R.string.settings_voice_title), store = store) {
         item(key = "parts") {
             VoiceParts(part, { part = it }) {
@@ -151,12 +166,6 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
         }
         when (part) {
             VoicePart.Hears -> {
-                val hearsPick = state.makerPick(VoiceMakerPart.Hears)
-                val hearsWords = if (hearsPick == null) {
-                    hearsFooter
-                } else {
-                    stringResource(R.string.settings_voice_page_maker_hears_footer_with_pick, hearsPick.makerName, ThisDevice.name)
-                }
                 settingsSection(key = "hears", footer = footerText(hearsWords)) {
                     if (state.showsVoiceMakers) {
                         VoiceMakerList(
@@ -174,13 +183,6 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
             VoicePart.Thinks -> settingsSection(key = "thinks", footer = footerText(keySource.footer)) { ThinksRows(state, engine, store, voice, settings) }
             VoicePart.Speaks -> {
                 if (callVoice != null) settingsSection(key = "speaks", header = words.talk) { TalkVoiceRows(state, engine, callVoice, store, voice) }
-                val showsMakers = state.showsVoiceMakers
-                val aloudFooter = when {
-                    showsMakers && readsAloud -> stringResource(R.string.settings_voice_page_maker_reads_footer, ThisDevice.name)
-                    showsMakers -> stringResource(R.string.settings_voice_page_maker_reads_tap_footer)
-                    readsAloud -> readsFooter
-                    else -> null
-                }
                 if (!showsMakers) {
                     settingsSection(key = "aloud", header = words.aloud, footer = if (readsAloud) footerText(readsFooter) else null) {
                         ReadsToggle(readsAloud, voice)
@@ -203,7 +205,7 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
                     settingsSection(
                         key = "this-phone",
                         header = words.thisDevice,
-                        footer = footerText(stringResource(R.string.settings_voice_page_maker_free_voice_footer)),
+                        footer = footerText(freeVoiceFooter),
                     ) {
                         VoiceAndSpeed(thisDevice, listenVoice, state, listenSpeed, store, voice)
                     }

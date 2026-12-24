@@ -115,7 +115,7 @@
     <string name="settings_start_you_about_note">What you do, how you want to see it, what to connect</string>
     <string name="settings_start_you_credit">RHOBEAR credit: %1$s left</string>
     <string name="settings_start_you_credit_unread">Couldn’t read your RHOBEAR credit just now.</string>
-    <string name="settings_start_you_computers">My computers</string>
+    <string name="settings_start_you_computers">My Servers</string>
     <string name="settings_start_you_computers_none">None connected yet</string>
     <string name="settings_start_you_computers_one">One connected</string>
     <string name="settings_start_you_computers_some">%1$d connected</string>

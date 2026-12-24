@@ -133,7 +133,7 @@ fun AttachmentPickerButton(
     )
     val circleAlpha by animateFloatAsState(if (isDictating) 1f else 0f, dictationSpec, label = "dictation-circle")
     val circleColor by animateColorAsState(
-        if (cancelArmed) SystemRed else MaterialTheme.colorScheme.surfaceContainerHighest,
+        if (cancelArmed) OpenCodeTheme.colors.destructive else MaterialTheme.colorScheme.surfaceContainerHighest,
         Motion.microIn.animation(armedPhase, reduceMotion),
         label = "dictation-circle-color",
     )
@@ -229,8 +229,6 @@ fun AttachmentPickerButton(
         menu()
     }
 }
-
-private val SystemRed = Color(0xFFFF3B30)
 
 /** True on an up, false on a cancel (the gesture moved away or was consumed). */
 private suspend fun AwaitPointerEventScope.waitForUpOrCancellationCompat(): Boolean =

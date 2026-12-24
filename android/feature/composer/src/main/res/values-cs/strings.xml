@@ -85,7 +85,6 @@
     <string name="composer_request_summary_show_command_action">Zobrazit celý příkaz</string>
     <string name="composer_request_summary_show_details_action">Zobrazit všechny podrobnosti</string>
     <string name="composer_request_show_scope_action">Zobrazit, na co se už nebude ptát</string>
-    <string name="composer_request_allow_once">Povolit jednou</string>
     <string name="composer_request_sending_description">Odesílání</string>
 
     <!-- Request review sheet -->
@@ -198,7 +197,6 @@
     <string name="composer_request_dismiss_failed">Nepodařilo se odmítnout požadavek</string>
     <string name="composer_request_answer_failed">Nepodařilo se odeslat odpověď</string>
     <string name="composer_request_reply_failed">Nepodařilo se odeslat odpověď</string>
-    <string name="composer_request_deny">Odmítnout</string>
     <string name="composer_request_decline_placeholder">Napište, co má udělat místo toho</string>
     <string name="composer_request_reason_description">Důvod</string>
     <string name="composer_request_failed">Požadavek se nezdařil</string>

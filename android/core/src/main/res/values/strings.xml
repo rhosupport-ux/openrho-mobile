@@ -35,6 +35,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">System</string>
+    <string name="core_theme_graphite_title">Graphite</string>
+    <string name="core_theme_pink_title">Pink</string>
+    <string name="core_theme_clear_title">Clear Colors</string>
     <string name="core_appearance_color_scheme_system_title">System</string>
     <string name="core_appearance_color_scheme_light_title">Light</string>
     <string name="core_appearance_color_scheme_dark_title">Dark</string>

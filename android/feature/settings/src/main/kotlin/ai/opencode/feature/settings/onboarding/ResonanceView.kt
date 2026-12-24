@@ -3,6 +3,7 @@ package ai.opencode.feature.settings.onboarding
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.tuning.TuningContext
 import ai.opencode.core.tuning.TuningContextEffect
+import ai.opencode.core.ui.ConfettiFall
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.rememberHighContrast
 import ai.opencode.feature.settings.R
@@ -211,7 +212,10 @@ fun ResonanceView(
                     }
                     ResonanceScreen.Page.Scan -> ResonanceScanPage(shown, shownPalette, layout, send, onPasteLink, onOverflow)
                     is ResonanceScreen.Page.Pairing -> ResonancePairingPage(shown, shownPalette, layout, send, onOverflow)
-                    ResonanceScreen.Page.Connected -> ResonanceConnectedPage(shown, shownPalette, layout, onOverflow)
+                    ResonanceScreen.Page.Connected -> Box {
+                        ResonanceConnectedPage(shown, shownPalette, layout, onOverflow)
+                        ConfettiFall()
+                    }
                     ResonanceScreen.Page.Failure -> ResonanceFailurePage(shown, shownPalette, layout, send, onCopyErrorReport, onOverflow)
                 }
             }
