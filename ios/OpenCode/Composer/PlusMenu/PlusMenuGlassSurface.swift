@@ -165,11 +165,13 @@ struct KeyboardBandBridge: UIViewRepresentable {
   }
 
   final class Anchor: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var moved: ((Anchor) -> Void)?
     override func didMoveToWindow() { super.didMoveToWindow(); moved?(self) }
   }
 
   final class Coordinator {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var latest: KeyboardBandBridge?
     private var host: UIHostingController<AnyView>?
     private weak var anchor: UIView?
@@ -328,16 +330,19 @@ struct PlusMenuWindowBridge: UIViewRepresentable {
   }
 
   final class Anchor: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var moved: ((Anchor) -> Void)?
     override func didMoveToWindow() { super.didMoveToWindow(); moved?(self) }
     override func layoutSubviews() { super.layoutSubviews(); moved?(self) }
   }
 
   final class Window: UIWindow {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     override var canBecomeKey: Bool { false }
   }
 
   final class Host: UIHostingController<AnyView> {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     override var childForStatusBarStyle: UIViewController? { nil }
     override var childForStatusBarHidden: UIViewController? { nil }
   }
@@ -383,8 +388,11 @@ struct PlusMenuWindowBridge: UIViewRepresentable {
       }
     }
 
-    isolated deinit {
-      if let keyboardHides { center.removeObserver(keyboardHides) }
+    // swiftlang/swift#88036; see ConnectionMonitor
+    nonisolated deinit {
+      cleanUpOnMain {
+        if let keyboardHides { center.removeObserver(keyboardHides) }
+      }
     }
 
     func leaveKeyboard() {

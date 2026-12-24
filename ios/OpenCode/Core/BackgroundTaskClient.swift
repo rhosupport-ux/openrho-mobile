@@ -26,6 +26,7 @@ nonisolated extension DependencyValues {
 
 @MainActor
 final class BackgroundTaskAssertion {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var id = UIBackgroundTaskIdentifier.invalid
 
   init(name: String) {

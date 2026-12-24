@@ -158,6 +158,7 @@ struct OnePickerListView: UIViewRepresentable, Equatable {
 
   @MainActor
   final class Coordinator: NSObject, UICollectionViewDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     nonisolated enum SectionID: Hashable, Sendable {
       case models(String)
       case footer
@@ -415,6 +416,7 @@ struct OnePickerListView: UIViewRepresentable, Equatable {
 // MARK: - Collection View Subclass (Cancels Button Highlight on Scroll)
 
 final class OnePickerCollectionView: UICollectionView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onLayoutBoundsChanged: (() -> Void)?
 
   override func layoutSubviews() {
@@ -431,6 +433,7 @@ final class OnePickerCollectionView: UICollectionView {
 // MARK: - Section Header Supplementary View (22 pt Spine)
 
 private final class OnePickerSectionHeaderView: UICollectionReusableView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let label = UILabel()
   private var topConstraint: NSLayoutConstraint?
 
@@ -468,6 +471,7 @@ private final class OnePickerSectionHeaderView: UICollectionReusableView {
 // MARK: - Native Model Row Cell (22 pt Icon Spine, 54 pt Text Spine, Bled Highlight, Inline Arc + Level)
 
 private final class OnePickerRowCell: UICollectionViewCell, UIGestureRecognizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let highlightView = UIView()
   private let rowTapButton = UIButton(type: .custom)
   private let iconView = UIImageView()
@@ -841,6 +845,7 @@ private final class OnePickerRowCell: UICollectionViewCell, UIGestureRecognizerD
 // MARK: - Neutral Show All Models Footer Cell (No Blue Text)
 
 private final class OnePickerShowAllCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let button = UIButton(type: .custom)
   private let titleLabel = UILabel()
   private let countLabel = UILabel()
@@ -914,6 +919,7 @@ private extension UIFont {
 /// leaves the list calling an older `SessionView`'s closures.
 @MainActor
 final class OnePickerListActions {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onPickModel: (OnePickerRowItem) -> Void = { _ in }
   var onPickLevel: (_ model: OpenCodeModel, _ nextLevel: String?) -> Void = { _, _ in }
   var onToggleFavorite: (OpenCodeModel) -> Void = { _ in }

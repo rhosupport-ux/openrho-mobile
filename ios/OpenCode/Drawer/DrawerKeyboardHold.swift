@@ -28,6 +28,7 @@ import UIKit
 /// go down out of sight.
 @MainActor
 final class DrawerKeyboardHold {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// The field that keeps its focus while the card is away.
   private weak var field: UIResponder? {
     didSet { Self.held = field }
@@ -593,6 +594,7 @@ final class DrawerKeyboardHold {
   /// Takes the keys' place with nothing. With any height the system draws
   /// the keyboard's backdrop behind it.
   private final class EmptyInputView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     init() {
       super.init(frame: .zero)
       isUserInteractionEnabled = false

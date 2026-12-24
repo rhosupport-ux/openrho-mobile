@@ -379,6 +379,7 @@ actor VoicePreviewCoordinator {
 
 @MainActor
 private final class VoicePreviewAudioPlayer: NSObject, AVAudioPlayerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = VoicePreviewAudioPlayer()
 
   private var player: AVAudioPlayer?

@@ -34,6 +34,7 @@ extension View {
 /// probe is a layer named `composer-focus-<role>` in it.
 @MainActor
 final class ComposerFocusTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   typealias Role = ComposerFocusRole
 
   static let isEnabled = ProcessInfo.processInfo.arguments.contains("-lab-focus-trace")
@@ -321,6 +322,7 @@ struct ComposerFocusProbe: UIViewRepresentable {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var role: ComposerFocusTrace.Role?
     override func didMoveToWindow() {
       super.didMoveToWindow()

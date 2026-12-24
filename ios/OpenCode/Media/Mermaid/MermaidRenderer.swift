@@ -26,6 +26,7 @@ nonisolated enum MermaidRenderError: Error, Equatable {
 /// the last render, and on a memory warning with the rasters.
 @MainActor
 final class MermaidRenderer: NSObject, WKNavigationDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = MermaidRenderer()
 
   /// How long the web view outlives the last render.

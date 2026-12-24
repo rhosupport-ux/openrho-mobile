@@ -256,6 +256,7 @@ nonisolated struct RhobearAccountClient: Sendable {
 nonisolated extension RhobearAccountClient: DependencyKey {
   /// A redirect is never followed: it would carry the session to wherever it points.
   private final class NoRedirect: NSObject, URLSessionTaskDelegate, Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     func urlSession(
       _: URLSession, task _: URLSessionTask, willPerformHTTPRedirection _: HTTPURLResponse,
       newRequest _: URLRequest, completionHandler: @escaping @Sendable (URLRequest?) -> Void

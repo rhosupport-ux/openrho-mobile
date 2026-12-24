@@ -348,6 +348,7 @@ struct SettingsNavigationReader: UIViewControllerRepresentable {
   func updateUIViewController(_ controller: Reader, context: Context) { controller.navigator = navigator }
 
   final class Reader: UIViewController {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var navigator: SettingsNavigator
 
     init(navigator: SettingsNavigator) {

@@ -4,6 +4,7 @@ import UIKit
 /// report only abnormal pressure, including the row kind in the phone journal.
 /// The lab can stop well before a recursive layout exhausts the main stack.
 final class TranscriptLayoutProbe {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var rowKind = "list"
   var sessionID: String?
   private var epoch: UInt = 0
@@ -47,6 +48,7 @@ final class TranscriptLayoutProbe {
 }
 
 final class TranscriptHostingCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let layoutProbe = TranscriptLayoutProbe()
   /// What this cell's loading row shows, while it hosts one: pausing its pulse
   /// re-hosts these inputs even after the row has left the snapshot.

@@ -27,6 +27,7 @@ protocol WindowRosterMember: AnyObject {
 ///   connected secondary, so that work always has a window.
 @MainActor
 final class WindowRoster {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   enum Role: Equatable, Sendable { case primary, secondary }
 
   private struct Entry {

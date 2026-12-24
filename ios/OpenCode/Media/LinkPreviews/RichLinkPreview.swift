@@ -205,6 +205,7 @@ nonisolated struct LinkPreviewBitmap: Equatable, Sendable {
   static func == (lhs: Self, rhs: Self) -> Bool { lhs.data == rhs.data }
 
   private final class Decoded: Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let value = Mutex<UIImage?>(nil)
 
     func image(_ decode: () -> UIImage?) -> UIImage {

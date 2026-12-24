@@ -131,6 +131,7 @@ final class TranscriptDisclosureState {
 /// update), so the band draws from this clock instead.
 struct BandMotion {
   final class Edge {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var layer: CALayer?
     let from: CGFloat
     let to: CGFloat

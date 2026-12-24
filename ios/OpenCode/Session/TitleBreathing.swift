@@ -58,6 +58,7 @@ nonisolated enum TitleLoadingTunables {
 /// The playground's Title Loading replay: titles load as if syncing while it runs.
 @MainActor @Observable
 final class TitleLoadingReplay {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = TitleLoadingReplay()
   private(set) var isLoading = false
   private var run = 0

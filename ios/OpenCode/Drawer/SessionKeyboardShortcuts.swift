@@ -261,6 +261,7 @@ struct SessionKeyboardShortcutsModifier: ViewModifier {
   /// when `Equatable` skips a `SessionNavigationCommands` rebuild.
   @MainActor
   private final class LiveBridge {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var window: UIWindow?
     var isBlockedByAppOverlay = false
     var onSelectSession: (String) -> Void = { _ in }
@@ -361,6 +362,7 @@ private struct ShortcutWindowProbe: UIViewRepresentable {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onWindow: ((UIWindow?) -> Void)?
 
     override func didMoveToWindow() {

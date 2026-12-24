@@ -4,6 +4,7 @@ import SwiftUI
 /// returning session resumes its held phase instead of drawing a new seed.
 @MainActor
 class GlyphModelCache<Model> {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let make: @MainActor () -> Model
   private var models: [String: Model] = [:]
   private var order: [String] = []
