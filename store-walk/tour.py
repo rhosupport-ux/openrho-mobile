@@ -11,6 +11,11 @@ def reach(label, exact=True, tries=5):
         if n and n["y"] < 2280: sh("input", "tap", str(n["x"]), str(n["y"])); time.sleep(2.5); return True
         swipe(600, 1800, 600, 900)
     print("NOT THERE", label, "| on screen:", seen()[:40], flush=True); return False
+def close(*open_things):
+    """Back, but only while the chat itself is not in front: there it would leave the app."""
+    for _ in range(3):
+        if find("Message") and not find("Close session list"): return
+        back()
 def night(on): sh("cmd", "uimode", "night", "yes" if on else "no"); time.sleep(3)
 def ask(words, wait=25):
     tap("Message", last=True); type_text(words); sh("input", "keyevent", "4"); time.sleep(1); maybe("Send", exact=False); time.sleep(wait)
@@ -32,21 +37,21 @@ g = film("question", 150)
 ask("Write one line about this shop, then look which files are here and count them.", 3)
 for i in range(6): shot(f"working-{i}"); time.sleep(2)
 time.sleep(20); say("answer"); maybe("Thought", 4, exact=False); shot("thoughts-open")
-if maybe("Listen to reply", 6): time.sleep(3); say("listen"); time.sleep(5); shot("listen-later"); maybe("Speed", 3, exact=False); say("listen-speed"); back()
+if maybe("Listen to reply", 6): time.sleep(3); say("listen"); time.sleep(5); shot("listen-later"); maybe("Speed", 3, exact=False); say("listen-speed"); close(); maybe("Pause", 3)
 keep(g, "question")
 
 # 3. What hangs on a chat.
 maybe("More", 5); say("chat-menu"); swipe(600, 1700, 600, 900); say("chat-menu-2")
-if maybe("How Freely May It Work?", 4, exact=False): say("chat-freely"); back()
-back()
-maybe("Files", 4) or (maybe("More", 5) and maybe("Files", 4)); say("files"); back()
-maybe("Add attachment", 4); say("plus"); back()
-maybe("Choose agent", 4); say("agents"); back()
+if maybe("How Freely May It Work?", 4, exact=False): say("chat-freely"); close()
+close()
+maybe("Files", 4) or (maybe("More", 5) and maybe("Files", 4)); say("files"); close()
+maybe("Add attachment", 4); say("plus"); close()
+maybe("Choose agent", 4); say("agents"); close()
 say("after-chat")
 
 # 4. A thing that wants an answer.
 ask("Run this shell command and nothing else: touch /tmp/made-by-the-walk", 20); say("asks-me"); maybe("Yes, Once", 5); time.sleep(8); say("asked-done")
-back(); time.sleep(2); say("chats")
+maybe("Open sessions", 4); say("chats"); close()
 
 # 5. Every page, by day and by night.
 def pages(tag):
