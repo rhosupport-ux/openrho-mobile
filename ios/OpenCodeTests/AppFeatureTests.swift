@@ -272,14 +272,16 @@ struct AppFeatureTests {
       snapshot: .init(projects: [], sessions: [], activeSessionIDs: [])
     ))
 
-    // A session cached before Always Notify has no `alwaysNotify`.
-    let beforeAlwaysNotify = Data(#"{"serverID":"kit|https://saved.example","snapshot":{"projects":[],"sessions":[{"id":"ses_1","title":"Release","projectID":"global","directory":"/tmp","updatedAt":800000000,"cost":0.5}],"activeSessionIDs":[]}}"#.utf8)
-    let session = try #require(try JSONDecoder().decode(CachedHomeSnapshot.self, from: beforeAlwaysNotify).snapshot.sessions.first)
+    // A session cached by a build that wrote `alwaysNotify` still decodes; the
+    // key it no longer reads is left out.
+    let withAlwaysNotify = Data(#"{"serverID":"kit|https://saved.example","snapshot":{"projects":[],"sessions":[{"id":"ses_1","title":"Release","projectID":"global","directory":"/tmp","updatedAt":800000000,"cost":0.5,"alwaysNotify":true}],"activeSessionIDs":[]}}"#.utf8)
+    let session = try #require(try JSONDecoder().decode(CachedHomeSnapshot.self, from: withAlwaysNotify).snapshot.sessions.first)
     #expect(session == OpenCodeSession(
       id: "ses_1", title: "Release", projectID: "global", directory: "/tmp",
       updatedAt: Date(timeIntervalSinceReferenceDate: 800000000), cost: 0.5
     ))
-    #expect(!session.alwaysNotify)
+    let plain = Data(#"{"serverID":"kit|https://saved.example","snapshot":{"projects":[],"sessions":[{"id":"ses_1","title":"Release","projectID":"global","directory":"/tmp","updatedAt":800000000,"cost":0.5}],"activeSessionIDs":[]}}"#.utf8)
+    #expect(try JSONDecoder().decode(CachedHomeSnapshot.self, from: plain).snapshot.sessions == [session])
   }
 
   @Test

@@ -194,7 +194,7 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   default changes without the copy.
 - **Send** (`ShareSender`): create a New Session with a client-made `ses_` ID, upload
   files up to 25 MB (`/api/experimental/fs/write`), post the prompt with a client-made
-  message ID and the notify callback in the app's wire format (`ShareSenderTests` vs
+  message ID in the app's wire format (`ShareSenderTests` vs
   `OpenCodeClient.promptBody`). Retry connection failures and busy answers on a 20 s
   budget; try other addresses once. On success: checkmark, `.sensoryFeedback(.success)`
   (the one exception to the haptics rule), donate, a local “sent” notification that
@@ -213,8 +213,8 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   queue in `ShareInboxClient.live`, never on the main thread. Home hands over
   `ShareTargetsPublication` on every change; the queue builds the targets from it and
   skips ones identical to the last written. `share-targets.json` never holds secrets. On upgrade the app and extension keep the
-  saved server but discard legacy plaintext-capable push callbacks. The share sheet uses
-  the app's encrypted callback; it does not receive the notification decryption key.
+  saved server but discard the push callback an earlier install kept. The share sheet
+  never sends one, and it does not receive the notification decryption key.
 - The extension's Info.plist mirrors the app's ATS exceptions
   (`ShareCredentialsTests.extensionTransportSecurityMatchesTheApp`), and its
   `NSExtensionActivationRule` predicate accepts up to 10 files or `public.json` items,

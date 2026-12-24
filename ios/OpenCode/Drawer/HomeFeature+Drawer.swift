@@ -276,7 +276,9 @@ extension HomeFeature {
       }
       // A muted card leaves the stack unless it is the one on screen.
       state.reconcileCatchUp()
-      return .none
+      let sessionNotifications = sessionNotifications
+      let server = state.server
+      return .run { _ in await sessionNotifications.syncMuted(server) }
 
     case let .unhideSession(sessionID):
       let key = state.sessionKey(sessionID)

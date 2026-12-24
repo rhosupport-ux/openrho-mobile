@@ -1,9 +1,12 @@
+import ComposableArchitecture
 import Foundation
+import Sharing
 import Testing
 @testable import OpenCode
 
 /// OpenRho's own privacy policy and support, and no upstream relay or feedback inbox
 /// (Project.swift NOTIFY_RELAY_URL and BELLHOP_REPORT_KEY; privacy policy #p-openrho).
+@MainActor
 struct OwnServicesTests {
   @Test func linksAreOpenRhos() {
     #expect(AppLinks.privacyPolicy.absoluteString == "https://rhobear.ai/privacy.html#p-openrho")
@@ -16,5 +19,92 @@ struct OwnServicesTests {
     #expect(!SessionNotifications.isAvailable)
     #expect(FeedbackConfiguration.reportKey == nil)
     #expect(!FeedbackConfiguration.isAvailable)
+  }
+
+  /// No relay and no APNs environment: no permission read, no token, no key,
+  /// no request, and the choice isn't saved either.
+  @Test func withoutASenderAddressNothingIsAskedOrSent() async {
+    let server = OpenCodeServer(url: "https://quiet.example", username: "", password: "")
+    let key = server.persistenceID
+    let signedUp = LockIsolated(false)
+    let keyMade = LockIsolated(false)
+    await withDependencies {
+      $0.openCodeClient.registerPushDevice = { _, _, _, _, _, _, _ throws(OpenCodeClientError) in
+        signedUp.setValue(true)
+        return "server-public"
+      }
+      $0.notificationKeys.prepare = { _ in
+        keyMade.setValue(true)
+        return "phone-public"
+      }
+    } operation: {
+      await SessionNotifications.shared.register(server: server)
+      #expect(await SessionNotifications.shared.setSetting(
+        server: server, setting: PushSetting(isOn: true, level: .attention)
+      ) == false)
+    }
+    #expect(!signedUp.value)
+    #expect(!keyMade.value)
+    #expect(SessionNotifications.shared.setting(key) == PushSetting(), "A computer that wasn't told keeps the choice as it was")
+  }
+
+  @Test func turningNotificationsOffRemovesThePhone() async {
+    let server = OpenCodeServer(url: "https://off.example", username: "", password: "")
+    let key = server.persistenceID
+    let ref = SessionNotifications.shared.ref(forServerKey: key)
+    let removed = LockIsolated<[String]>([])
+    await withDependencies {
+      $0.openCodeClient.removePushDevice = { _, ref in removed.withValue { $0.append(ref) } }
+    } operation: {
+      #expect(await SessionNotifications.shared.setSetting(
+        server: server, setting: PushSetting(isOn: false, level: .all)
+      ) == true)
+    }
+    #expect(removed.value == [ref])
+    #expect(SessionNotifications.shared.setting(key) == PushSetting(isOn: false, level: .all))
+    await withDependencies {
+      $0.openCodeClient.removePushDevice = { _, _ in }
+    } operation: {
+      await SessionNotifications.shared.forget(serverKey: key)
+    }
+    #expect(SessionNotifications.shared.savedRef(key) == nil)
+  }
+
+  /// Muting a chat tells the computer, and unmuting lifts it; chats on another
+  /// computer are not this one's to mute.
+  @Test func mutedChatsAreToldToTheComputerAndLiftedWhenUnmuted() async {
+    let server = OpenCodeServer(url: "https://mute.example", username: "", password: "")
+    let key = server.persistenceID
+    _ = SessionNotifications.shared.ref(forServerKey: key)
+    @Shared(.mutedSessionKeys) var muted: Set<String>
+    $muted.withLock { $0 = ["\(key)|ses_1", "\(key)|ses_2", "another|\(key)"] }
+    defer { $muted.withLock { $0 = [] } }
+    let told = LockIsolated<[String]>([])
+    await withDependencies {
+      $0.openCodeClient.mutedPushSessions = { _, _ in ["ses_2", "ses_3"] }
+      $0.openCodeClient.setPushSessionMuted = { _, _, sessionID, isMuted in
+        told.withValue { $0.append("\(sessionID)=\(isMuted)") }
+      }
+    } operation: {
+      await SessionNotifications.shared.syncMuted(server: server)
+    }
+    #expect(told.value.sorted() == ["ses_1=true", "ses_3=false"])
+    await withDependencies {
+      $0.openCodeClient.removePushDevice = { _, _ in }
+    } operation: {
+      await SessionNotifications.shared.forget(serverKey: key)
+    }
+  }
+
+  @Test func aPhoneSavedByAnEarlierBuildDecodesWithoutItsChoice() throws {
+    let earlier = Data(#"{"refs":{"kit|https://saved.example":"ref-1"},"callbacks":{}}"#.utf8)
+    let saved = try JSONDecoder().decode(SessionNotifications.Saved.self, from: earlier)
+    #expect(saved.refs["kit|https://saved.example"] == "ref-1")
+    #expect(saved.settings.isEmpty)
+
+    var current = SessionNotifications.Saved()
+    current.settings["kit|https://saved.example"] = PushSetting(isOn: false, level: .attention)
+    let roundTripped = try JSONDecoder().decode(SessionNotifications.Saved.self, from: JSONEncoder().encode(current))
+    #expect(roundTripped == current)
   }
 }

@@ -111,9 +111,6 @@ nonisolated struct OpenCodeClient: Sendable {
   var replyForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ answer: [String: OpenCodeFormValue]) async throws(OpenCodeClientError) -> Void
   var cancelForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ message: String?) async throws(OpenCodeClientError) -> Void
   var getSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> OpenCodeSession
-  /// Whether the server loaded the notify plugin, read from `GET /api/plugin`
-  /// at the server's default location (global plugins load in every location).
-  var notifyPluginStatus: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> OpenCodeNotifyPluginStatus
   /// Location-scoped: pass only the open session's directory.
   var runningShells: @Sendable (_ server: OpenCodeServer, _ directory: String) async throws(OpenCodeClientError) -> [OpenCodeShell]
   /// One shell's status, including exited ones the server still retains.
@@ -138,9 +135,25 @@ nonisolated struct OpenCodeClient: Sendable {
   var archiveSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void = { _, _ in }
   /// Restores an archived session (`PATCH {archived: false}`), as desktop's Unarchive does.
   var unarchiveSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void = { _, _ in }
-  /// Turns Always Notify on (with the phone's callback) or off (nil), keeping
-  /// the session's other metadata.
-  var setAlwaysNotify: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ callbackURL: URL?) async throws(OpenCodeClientError) -> Void
+  /// Signs this phone up at the computer's own push sender and answers the
+  /// computer's public key (`PUT /api/experimental/push/device/<id>`).
+  var registerPushDevice: @Sendable (
+    _ server: OpenCodeServer, _ ref: String, _ callbackURL: URL, _ expiresAt: Date,
+    _ publicKey: String, _ name: String, _ level: String
+  ) async throws(OpenCodeClientError) -> String
+  /// Stops the computer sending this phone notifications.
+  var removePushDevice: @Sendable (_ server: OpenCodeServer, _ ref: String) async throws(OpenCodeClientError) -> Void
+  /// Whether the computer sends notifications itself; false from one too old.
+  var offersPush: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> Bool
+  /// The sessions the computer sends no notifications for to this phone; nil
+  /// when it doesn't know the phone.
+  var mutedPushSessions: @Sendable (
+    _ server: OpenCodeServer, _ ref: String
+  ) async throws(OpenCodeClientError) -> Set<String>?
+  /// Silences one session for this phone, or lets it follow the phone's choice again.
+  var setPushSessionMuted: @Sendable (
+    _ server: OpenCodeServer, _ ref: String, _ sessionID: String, _ muted: Bool
+  ) async throws(OpenCodeClientError) -> Void
   /// Queues a compaction; it runs after the session's current run.
   var compactSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   /// Undoes from a message on (V2's `revert/stage`, as the TUI's `/undo`):
@@ -272,7 +285,6 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     replyForm: requestReplyForm,
     cancelForm: requestCancelForm,
     getSession: requestGetSession,
-    notifyPluginStatus: requestNotifyPluginStatus,
     runningShells: requestRunningShells,
     shell: requestShell,
     shellOutput: requestShellOutput,
@@ -286,7 +298,11 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     moveSession: requestMoveSession,
     archiveSession: requestArchiveSession,
     unarchiveSession: requestUnarchiveSession,
-    setAlwaysNotify: requestSetAlwaysNotify,
+    registerPushDevice: requestRegisterPushDevice,
+    removePushDevice: requestRemovePushDevice,
+    offersPush: requestOffersPush,
+    mutedPushSessions: requestMutedPushSessions,
+    setPushSessionMuted: requestSetPushSessionMuted,
     compactSession: requestCompactSession,
     stageRevert: requestStageRevert,
     clearRevert: requestClearRevert,

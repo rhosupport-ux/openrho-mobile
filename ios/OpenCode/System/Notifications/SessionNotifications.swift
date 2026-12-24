@@ -20,6 +20,26 @@ nonisolated enum NotificationPermission: Equatable, Sendable {
   case notDetermined, disabled, enabled
 }
 
+/// What the computer notifies this phone about; `wire` is the computer's push level.
+nonisolated enum PushLevel: String, Codable, Equatable, Sendable, CaseIterable, Identifiable {
+  case all, attention
+
+  var id: String { rawValue }
+
+  var title: String {
+    switch self {
+    case .all: "Everything"
+    case .attention: "Only When I’m Needed"
+    }
+  }
+}
+
+/// This phone's choice for one computer.
+nonisolated struct PushSetting: Codable, Equatable, Sendable {
+  var isOn = true
+  var level: PushLevel = .all
+}
+
 nonisolated struct NotificationPermissionClient: Sendable {
   var status: @Sendable () async -> NotificationPermission
   var request: @Sendable () async -> NotificationPermission
@@ -43,18 +63,28 @@ nonisolated extension NotificationPermissionClient: DependencyKey {
   static let testValue = Self(status: { .enabled }, request: { .enabled }, openSettings: { true })
 }
 
-/// The callback URL a send attaches so the server's notify plugin can tell this
-/// phone when the run ends. Nil means "send without one": notifications only
-/// ever enhance a send and never delay or fail it.
+/// This phone's notifications from a computer: its choice, and its sign-up for
+/// the computer's own pushes.
 nonisolated struct SessionNotificationsClient: Sendable {
   /// Whether this build has a relay and an APNs environment to offer at all.
   var isAvailable: Bool
-  var callbackURL: @Sendable (OpenCodeServer) async -> URL?
-  /// Mints ahead of the first send so Send rarely waits on the relay.
-  var prepare: @Sendable (OpenCodeServer) async -> Void
-  /// Drops a removed server's ref and callback (by persistence ID).
-  var forget: @Sendable (String) async -> Void
-  /// The random `ref` a server's pushes carry, made and saved the first time it's asked for.
+  /// This phone's choice for a computer (by persistence ID).
+  var setting: @MainActor @Sendable (String) -> PushSetting = { _ in PushSetting() }
+  /// Saves the choice and tells the computer. False when it couldn't be told;
+  /// the choice is then unchanged.
+  var setSetting: @Sendable (OpenCodeServer, PushSetting) async -> Bool = { _, _ in true }
+  /// Signs this phone up with a computer it's connected to, when notifications
+  /// are on and allowed.
+  var register: @Sendable (OpenCodeServer) async -> Void = { _ in }
+  /// Whether the computer sends notifications at all; nil when it couldn't be asked.
+  var isOffered: @Sendable (OpenCodeServer) async -> Bool? = { _ in true }
+  /// Tells a computer which sessions are muted on this phone, so it sends no
+  /// notifications for them.
+  var syncMuted: @Sendable (OpenCodeServer) async -> Void = { _ in }
+  /// Drops a removed computer's ref, callback and choice (by persistence ID),
+  /// and tells that computer this phone is gone.
+  var forget: @Sendable (String) async -> Void = { _ in }
+  /// The random `ref` a computer's pushes carry, made and saved the first time it's asked for.
   var ref: @MainActor @Sendable (String) -> String = { _ in "" }
   /// Adds the badge to a permission granted before the app asked for it.
   var includeBadges: @Sendable () async -> Void = {}
@@ -67,8 +97,11 @@ nonisolated struct SessionNotificationsClient: Sendable {
 nonisolated extension SessionNotificationsClient: DependencyKey {
   static let liveValue = Self(
     isAvailable: SessionNotifications.isAvailable,
-    callbackURL: { await SessionNotifications.shared.callbackURL(for: $0) },
-    prepare: { _ = await SessionNotifications.shared.callbackURL(for: $0) },
+    setting: { SessionNotifications.shared.setting($0) },
+    setSetting: { await SessionNotifications.shared.setSetting(server: $0, setting: $1) },
+    register: { await SessionNotifications.shared.register(server: $0) },
+    isOffered: { await SessionNotifications.shared.isOffered(server: $0) },
+    syncMuted: { await SessionNotifications.shared.syncMuted(server: $0) },
     forget: { await SessionNotifications.shared.forget(serverKey: $0) },
     ref: { SessionNotifications.shared.ref(forServerKey: $0) },
     includeBadges: { await SessionNotifications.shared.includeBadges() },
@@ -80,7 +113,7 @@ nonisolated extension SessionNotificationsClient: DependencyKey {
     },
     setShowsDrawerLabel: { SessionNotifications.shared.showsDrawerLabel = $0 }
   )
-  static let testValue = Self(isAvailable: true, callbackURL: { _ in nil }, prepare: { _ in }, forget: { _ in })
+  static let testValue = Self(isAvailable: true)
 }
 
 /// The device's notification keys (`NotificationKeyStore`). Keychain reads
@@ -132,19 +165,18 @@ nonisolated extension DependencyValues {
   }
 }
 
-/// Carries a send's callback URL down to the prompt body without widening
-/// every client signature. Only sends that start on this phone set it.
-nonisolated enum PromptNotification {
-  @TaskLocal static var callbackURL: URL?
-}
-
-/// APNs registration and relay callback URLs.
+/// APNs registration, and this phone's sign-up at each computer's own push sender.
 ///
 /// Privacy: the relay is stateless. It seals the APNs token, the build's APNs
-/// environment, and a random per-server `ref` into the callback URL itself, so
-/// the OpenCode server never sees the token and the relay keeps nothing. The
-/// `ref` exists only so a tap can find the saved server; it is random, never
-/// derived from the server's address or credentials.
+/// environment, and a random per-computer `ref` into the callback URL itself, so
+/// the computer never sees the token and the relay keeps nothing. The `ref` is
+/// this phone's device ID on that computer and how a push finds its saved
+/// computer; it is random, never derived from the computer's address or credentials.
+///
+/// Signing up (`OpenCodeClient.registerPushDevice`) gives the computer the
+/// callback, this phone's level and its P-256 public key, and returns the
+/// computer's. The computer seals each push with the derived key, so the relay
+/// and APNs only carry a `v2` envelope.
 @MainActor
 final class SessionNotifications {
   nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
@@ -158,11 +190,13 @@ final class SessionNotifications {
   var showsDrawerLabel = true
 
   @Dependency(\.notificationKeys) private var keys
+  @Dependency(\.openCodeClient) private var client
+  @Shared(.mutedSessionKeys) private var mutedSessionKeys
 
   /// How a notification arriving in the foreground shows.
   func presentation(for envelope: NotificationContent.Envelope?) async -> UNNotificationPresentationOptions {
     var sessionID: String?
-    if let envelope { sessionID = await keys.verify(envelope)?.payload.sessionID }
+    if let envelope { sessionID = await keys.verify(envelope)?.message.sessionID }
     return DeliveredNotifications.presentation(
       sessionID: sessionID,
       visibleSessionID: visibleSessionID,
@@ -199,11 +233,12 @@ final class SessionNotifications {
   private var pendingDestination: NotificationDestination?
   private var confirmedToken: String?
   private var authorizationTask: Task<Bool, Never>?
-  private var preparations: [String: Task<URL?, Never>] = [:]
-  /// Retry transient enrollment failures without holding up every send. Reconfirm
-  /// successful enrollment periodically and on each app launch (server storage can reset).
-  private var pairChecks: [String: (callback: URL, retryAt: Date)] = [:]
+  /// What each computer was last told, held under `gate`.
+  private var registered: [String: Registered] = [:]
+  /// The computers this run has talked to, so a removal can tell one this phone is gone.
+  private var knownServers: [String: OpenCodeServer] = [:]
   private var tokenWaiters: [UUID: CheckedContinuation<String?, Never>] = [:]
+  private let gate = RegistrationGate()
   @Shared(.keychain("session-notification-callbacks")) private var saved = Saved()
 
   nonisolated struct Saved: Codable, Equatable, Sendable {
@@ -211,6 +246,22 @@ final class SessionNotifications {
     var refs: [String: String] = [:]
     /// Server persistence ID → its current callback.
     var callbacks: [String: Callback] = [:]
+    /// Server persistence ID → this phone's choice, where it isn't the default.
+    var settings: [String: PushSetting] = [:]
+
+    init(refs: [String: String] = [:], callbacks: [String: Callback] = [:], settings: [String: PushSetting] = [:]) {
+      self.refs = refs
+      self.callbacks = callbacks
+      self.settings = settings
+    }
+
+    /// Saved by earlier builds before this phone had a choice per computer.
+    init(from decoder: any Decoder) throws {
+      let container = try decoder.container(keyedBy: CodingKeys.self)
+      refs = try container.decodeIfPresent([String: String].self, forKey: .refs) ?? [:]
+      callbacks = try container.decodeIfPresent([String: Callback].self, forKey: .callbacks) ?? [:]
+      settings = try container.decodeIfPresent([String: PushSetting].self, forKey: .settings) ?? [:]
+    }
 
     /// The server's ref, made now when it has none.
     mutating func ref(for key: String) -> String {
@@ -235,6 +286,19 @@ final class SessionNotifications {
         && (publicKey == nil || phonePublicKey == nil || phonePublicKey == publicKey)
         && SessionNotifications.isEncryptedCallback(url, relay: relay)
     }
+  }
+
+  private struct Registered {
+    var callbackURL: URL
+    var level: PushLevel
+    var checkAt: Date
+  }
+
+  private func withRegistration<T>(_ work: @MainActor () async -> T) async -> T {
+    await gate.enter()
+    let result = await work()
+    await gate.leave()
+    return result
   }
 
   private init() {
@@ -297,80 +361,167 @@ final class SessionNotifications {
     badgeAuthorization.refresh()
   }
 
-  /// The random `ref` a server's pushes carry, made and saved the first time
+  /// The random `ref` a computer's pushes carry, made and saved the first time
   /// it's asked for, so the badge ledger and the callback minted later seal
   /// the same one.
   func ref(forServerKey key: String) -> String {
     $saved.withLock { $0.ref(for: key) }
   }
 
-  /// A callback URL for `server`, minting one when the saved one is missing,
-  /// stale, or for an older token. Nil whenever notifications are unavailable.
-  func callbackURL(for server: OpenCodeServer) async -> URL? {
-    guard Self.isAvailable, let environment = Self.environment,
-          await permissionStatus() == .enabled, !Task.isCancelled else { return nil }
-    UIApplication.shared.registerForRemoteNotifications()
-    guard let token = await waitForToken(), !Task.isCancelled else { return nil }
+  /// The random `ref` a computer's pushes carry; nil until this phone signs up with it.
+  func savedRef(_ key: String) -> String? {
+    saved.refs[key]
+  }
+
+  /// This phone's choice for a computer; the default when it has none.
+  func setting(_ serverKey: String) -> PushSetting {
+    saved.settings[serverKey] ?? PushSetting()
+  }
+
+  /// Tells `server` the choice, then saves it; off removes this phone from it.
+  /// False when the computer couldn't be told, and the choice stays as it was.
+  func setSetting(server: OpenCodeServer, setting wanted: PushSetting) async -> Bool {
     let key = server.persistenceID
-    if let pending = preparations[key] { return await pending.value }
-    let ref = ref(forServerKey: key)
-    let task = Task { @MainActor () -> URL? in
-      let publicKey = try? await keys.prepare(ref)
-      // Forgotten while the key was made: don't leave it behind.
-      guard saved.refs[key] == ref else {
-        try? await keys.remove(ref)
-        return nil
+    remember(server)
+    return await withRegistration {
+      let told = await tell(server, key: key, setting: wanted, force: true)
+      if told { $saved.withLock { $0.settings[key] = wanted } }
+      return told
+    }
+  }
+
+  /// Signs this phone up with `server` at its saved level, when notifications
+  /// are on and allowed. A computer already told the same thing is asked again
+  /// a day later.
+  func register(server: OpenCodeServer) async {
+    let key = server.persistenceID
+    remember(server)
+    await withRegistration {
+      let setting = setting(key)
+      if setting.isOn { _ = await tell(server, key: key, setting: setting, force: false) }
+    }
+  }
+
+  private func tell(_ server: OpenCodeServer, key: String, setting: PushSetting, force: Bool) async -> Bool {
+    do {
+      if setting.isOn {
+        return await signUp(server, key: key, level: setting.level, force: force)
       }
-      return await prepareCallback(server: server, key: key, ref: ref, publicKey: publicKey, token: token, environment: environment)
+      if let ref = savedRef(key) {
+        try await client.removePushDevice(server, ref)
+      }
+      registered.removeValue(forKey: key)
+      return true
+    } catch {
+      AppLog.app.notice("Push device not updated: \((error as? OpenCodeClientError)?.logSummary ?? "client error")")
+      return false
     }
-    preparations[key] = task
-    let url = await task.value
-    if saved.refs[key] == ref { preparations.removeValue(forKey: key) }
-    return url
   }
 
-  private func prepareCallback(
-    server: OpenCodeServer, key: String, ref: String, publicKey: String?, token: String, environment: String
-  ) async -> URL? {
-    var callback: Callback
-    if let cached = saved.callbacks[key],
-       cached.isReusable(token: token, environment: environment, publicKey: publicKey, relay: Self.relayURL, now: Date()) {
-      callback = cached
-    } else {
+  private func signUp(_ server: OpenCodeServer, key: String, level: PushLevel, force: Bool) async -> Bool {
+    // No relay, no sign-up: no permission read, no push token, no key.
+    guard let relay = Self.relayURL, let environment = Self.environment else { return false }
+    guard await permissionStatus() == .enabled else { return false }
+    UIApplication.shared.registerForRemoteNotifications()
+    guard let token = await waitForToken(), !Task.isCancelled else { return false }
+    let ref = ref(forServerKey: key)
+    guard let publicKey = try? await keys.prepare(ref) else { return false }
+    // Forgotten while the key was made: don't leave it behind.
+    guard saved.refs[key] == ref else {
+      try? await keys.remove(ref)
+      return false
+    }
+    var callback = saved.callbacks[key]
+    if callback == nil || callback?.isReusable(
+      token: token, environment: environment, publicKey: publicKey, relay: relay, now: Date()
+    ) != true {
       guard let minted = await Self.mint(token: token, environment: environment, ref: ref),
-            !Task.isCancelled, confirmedToken == token, saved.refs[key] == ref else { return nil }
-      callback = Callback(url: minted.url, expiresAt: minted.expiresAt, token: token, environment: environment, phonePublicKey: publicKey ?? saved.callbacks[key]?.phonePublicKey)
+            !Task.isCancelled, saved.refs[key] == ref else { return false }
+      let made = Callback(
+        url: minted.url, expiresAt: minted.expiresAt, token: token, environment: environment, phonePublicKey: publicKey
+      )
+      $saved.withLock { $0.callbacks[key] = made }
+      callback = made
     }
-    guard !Task.isCancelled, confirmedToken == token, saved.refs[key] == ref else { return nil }
-    if let publicKey { callback.phonePublicKey = publicKey }
-    if saved.callbacks[key] != callback { $saved.withLock { $0.callbacks[key] = callback } }
-    if let check = pairChecks[key], check.callback == callback.url, check.retryAt > Date() { return callback.url }
-
-    // Only public keys cross the direct server connection. A missing plugin, locked
-    // keychain or failed handshake can yield a generic v2 alert, never a v1 callback.
-    var paired = false
-    if let publicKey,
-       let serverKey = try? await OpenCodeClient.pairNotificationPreview(
-         server: server, callbackURL: callback.url, ref: ref, publicKey: publicKey
-       ) {
-      guard !Task.isCancelled, confirmedToken == token, saved.refs[key] == ref else { return nil }
-      paired = (try? await keys.establish(ref, serverKey)) != nil
+    guard let callback else { return false }
+    let last = registered[key]
+    if !force, let last, last.callbackURL == callback.url, last.level == level, last.checkAt > Date() {
+      return true
     }
-    guard !Task.isCancelled, confirmedToken == token, saved.refs[key] == ref else { return nil }
-    pairChecks[key] = (callback.url, Date().addingTimeInterval(paired ? 86_400 : 60))
-    return callback.url
+    do {
+      let serverKey = try await client.registerPushDevice(
+        server, ref, callback.url, callback.expiresAt, publicKey, PairedDeviceName.current, level.rawValue
+      )
+      try await keys.establish(ref, serverKey)
+    } catch {
+      AppLog.app.notice("Push device not signed up: \((error as? OpenCodeClientError)?.logSummary ?? "key or client error")")
+      return false
+    }
+    // Only a computer that answered its public key and took ours counts as signed up.
+    registered[key] = Registered(callbackURL: callback.url, level: level, checkAt: Date().addingTimeInterval(86_400))
+    AppLog.app.info("Push device signed up")
+    await syncMuted(server, key: key, ref: ref)
+    return true
   }
 
-  /// Forgets a removed server's ref and callback.
-  func forget(serverKey: String) async {
-    preparations.removeValue(forKey: serverKey)?.cancel()
-    pairChecks.removeValue(forKey: serverKey)
-    let ref = saved.refs[serverKey]
-    $saved.withLock {
-      $0.refs[serverKey] = nil
-      $0.callbacks[serverKey] = nil
+  /// Makes this phone's muted sessions on `server` match `@Shared(.mutedSessionKeys)`.
+  func syncMuted(server: OpenCodeServer) async {
+    let key = server.persistenceID
+    remember(server)
+    guard let ref = savedRef(key), setting(key).isOn else { return }
+    await withRegistration {
+      await syncMuted(server, key: key, ref: ref)
     }
-    if let ref { try? await keys.remove(ref) }
+  }
+
+  private func syncMuted(_ server: OpenCodeServer, key: String, ref: String) async {
+    do {
+      guard let told = try await client.mutedPushSessions(server, ref) else { return }
+      let prefix = key + "|"
+      let muted = Set(mutedSessionKeys.compactMap { $0.hasPrefix(prefix) ? String($0.dropFirst(prefix.count)) : nil })
+      for sessionID in muted.subtracting(told) {
+        try await client.setPushSessionMuted(server, ref, sessionID, true)
+      }
+      for sessionID in told.subtracting(muted) {
+        try await client.setPushSessionMuted(server, ref, sessionID, false)
+      }
+    } catch {
+      AppLog.app.notice("Muted sessions not synced: \((error as? OpenCodeClientError)?.logSummary ?? "client error")")
+    }
+  }
+
+  /// Whether the computer sends notifications at all; nil when it couldn't be asked.
+  func isOffered(server: OpenCodeServer) async -> Bool? {
+    remember(server)
+    do {
+      return try await client.offersPush(server)
+    } catch {
+      return nil
+    }
+  }
+
+  /// Forgets a removed computer's ref, callback and choice, and tells it this
+  /// phone is gone. The telling is one try and never waited for.
+  func forget(serverKey key: String) async {
+    await withRegistration {
+      registered.removeValue(forKey: key)
+      let ref = savedRef(key)
+      let server = knownServers.removeValue(forKey: key)
+      if let ref, let server {
+        let client = self.client
+        Task { try? await client.removePushDevice(server, ref) }
+      }
+      $saved.withLock { saved in
+        saved.refs[key] = nil
+        saved.callbacks[key] = nil
+        saved.settings[key] = nil
+      }
+      if let ref { try? await keys.remove(ref) }
+    }
+  }
+
+  private func remember(_ server: OpenCodeServer) {
+    knownServers[server.persistenceID] = server
   }
 
   func didRegister(deviceToken: Data) {
@@ -383,7 +534,7 @@ final class SessionNotifications {
   func registrationFailed() {
     confirmedToken = nil
     finishTokenWaiters(with: nil)
-    AppLog.app.debug("Remote notification registration unavailable; sending without a callback.")
+    AppLog.app.debug("Remote notification registration unavailable.")
   }
 
   /// A push's authenticated payload, decrypted off the main actor.
@@ -391,7 +542,7 @@ final class SessionNotifications {
     await keys.verify(envelope)
   }
 
-  /// Routes a tapped notification's `ref` to the server it was minted for.
+  /// Routes a tapped notification's `ref` to the computer it was minted for.
   func open(ref: String, sessionID: String) {
     guard let serverKey = saved.refs.first(where: { $0.value == ref })?.key else { return }
     let destination = NotificationDestination(serverKey: serverKey, sessionID: sessionID)
@@ -471,7 +622,7 @@ final class SessionNotifications {
       return (output.callbackURL, output.expiresAt)
     } catch {
       // Never log the token, the callback URL, or the response.
-      AppLog.app.debug("Notification relay unavailable; sending without a callback.")
+      AppLog.app.debug("Notification relay unavailable.")
       return nil
     }
   }
@@ -483,6 +634,29 @@ final class SessionNotifications {
       completionHandler: @escaping (URLRequest?) -> Void
     ) {
       completionHandler(nil)
+    }
+  }
+}
+
+/// One sign-up, choice change or removal at a time, as a lock would: a change
+/// while a sign-up is in flight waits for it.
+private actor RegistrationGate {
+  private var busy = false
+  private var waiting: [CheckedContinuation<Void, Never>] = []
+
+  func enter() async {
+    if !busy {
+      busy = true
+      return
+    }
+    await withCheckedContinuation { waiting.append($0) }
+  }
+
+  func leave() {
+    if waiting.isEmpty {
+      busy = false
+    } else {
+      waiting.removeFirst().resume()
     }
   }
 }
@@ -536,6 +710,22 @@ final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcur
     SessionNotifications.shared.registrationFailed()
   }
 
+  /// A silent push: a `clear` takes its notifications away. The handler is
+  /// called whatever the box holds.
+  func application(
+    _ application: UIApplication,
+    didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+    fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
+  ) {
+    Task { @MainActor in
+      defer { completionHandler(.newData) }
+      guard let envelope = NotificationContent.Envelope(userInfo),
+            let verified = await SessionNotifications.shared.verify(envelope),
+            verified.message.type == "clear" else { return }
+      await DeliveredNotifications.clear(verified.message, ref: verified.ref)
+    }
+  }
+
   func userNotificationCenter(
     _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
     withCompletionHandler completionHandler: @escaping () -> Void
@@ -551,8 +741,10 @@ final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcur
     guard let envelope = NotificationContent.Envelope(request.content.userInfo) else { return completionHandler() }
     Task { @MainActor in
       defer { completionHandler() }
-      guard let verified = await SessionNotifications.shared.verify(envelope) else { return }
-      SessionNotifications.shared.open(ref: verified.ref, sessionID: verified.payload.sessionID)
+      // Without a session, or a box that doesn't open, the app just opens.
+      guard let verified = await SessionNotifications.shared.verify(envelope),
+            let sessionID = verified.message.sessionID else { return }
+      SessionNotifications.shared.open(ref: verified.ref, sessionID: sessionID)
     }
   }
 

@@ -301,8 +301,8 @@ session handling.
 - The page is read only at send (`PageReaderClient`, a private `WKContentWorld`): URL,
   title, selection (never from a form field), visible text capped at 4 KB, scroll. It
   travels in the message as a `<page url title selection>` block plus
-  `metadata.page` and `metadata.displayText` (`PromptPageContext`, a task-local like
-  `PromptNotification`). Clients strip the block when `metadata.page` is present.
+  `metadata.page` and `metadata.displayText` (`PromptPageContext`, a task-local).
+  Clients strip the block when `metadata.page` is present.
 - A call hears the open page ([voice.md](voice.md#browser-pages)).
 - Lab: the `browser` checkpoint links local `/lab/page/*` pages
   (`OPENCODE_LAB_BROWSER_LOOPBACK=1` allows loopback in DEBUG). `BrowserLabTests` covers
