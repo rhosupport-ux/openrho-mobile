@@ -52,7 +52,9 @@ struct SettingsServersSection: View {
       Button("RHOBEAR Account") { send(.accountRequested) }
         .accessibilityIdentifier("settings-rhobear-account")
     } header: {
-      Text("Servers")
+      Text("My Servers")
+    } footer: {
+      Text("To see or remove the phones that can reach a computer, open Machines in OpenRho there.")
     }
     .renameServerAlert($renaming) { send(.serverRenamed($0, $1)) }
     .confirmationDialog(
@@ -63,7 +65,7 @@ struct SettingsServersSection: View {
     ) { server in
       Button("Remove Server", role: .destructive) { send(.serverRemovalConfirmed(server)) }
     } message: { _ in
-      Text("This forgets the address and password on this iPhone. Sessions on the server are not affected.")
+      Text("This forgets the address and password on this iPhone. Your sessions stay on it.")
     }
   }
 

@@ -283,7 +283,7 @@ struct AppView: View {
         }
       }
       .background(Color(.systemBackground))
-      .navigationTitle("Servers")
+      .navigationTitle("My Servers")
       .screenName("Servers")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
@@ -348,7 +348,7 @@ struct AppView: View {
       Button {
         store.send(.account(.opened))
       } label: {
-        Text(store.account.account == nil ? "Sign in with RHOBEAR" : "Your RHOBEAR Servers")
+        Text(store.account.account == nil ? "Sign in with RHOBEAR" : "My Servers")
           .pairingActionLabel(prominent: false)
       }
       .buttonStyle(.plain)
@@ -667,7 +667,7 @@ struct AppView: View {
           Image(systemName: "minus.circle.fill")
             .font(.body)
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .frame(width: 44, height: 44)
             .contentShape(.rect)
         }
@@ -704,7 +704,7 @@ struct AppView: View {
       Group {
         if let problem = store.headerProblem {
           Text(problem)
-            .foregroundStyle(Color.red)
+            .foregroundStyle(ThemePalette.stopped)
             .modifier(HeaderErrorReveal())
         } else {
           Text("Sent with every request, for a proxy in front of the server such as Cloudflare Access.")

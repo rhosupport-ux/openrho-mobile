@@ -65,7 +65,7 @@ struct VoiceKeyEditor: View {
       if let error = store.keyVerificationError {
         Label(error, systemImage: "exclamationmark.circle.fill")
           .font(.footnote)
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
           .textSelection(.enabled)
           .accessibilityIdentifier("voice-key-error")
       }

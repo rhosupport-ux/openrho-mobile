@@ -99,8 +99,8 @@ struct VoiceProviderStatus: View {
 
   private var color: Color {
     switch state {
-    case .ready: .green
-    case .noKey: .orange
+    case .ready: ThemePalette.done
+    case .noKey: ThemePalette.waiting
     case .needsUpdate: .blue
     case .offline, .unknown: .secondary
     }

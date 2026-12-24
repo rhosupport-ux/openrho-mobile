@@ -9,12 +9,12 @@ struct MarkLoadingTests {
     let clock = TestClock()
     let start = clock.now
     let timing = MarkLoadingTiming(start: 0)
-    await clock.advance(by: .milliseconds(299))
+    await clock.advance(by: .milliseconds(249))
     let elapsed = start.duration(to: clock.now).seconds
     #expect(timing.opacity(at: elapsed) == 0)
     #expect(timing.handoffDelay(at: elapsed) == nil)
     // Ending before the delay removes the row outright: no leaving copy survives.
-    #expect(timing.handoffDelay(at: 0.3) == nil)
+    #expect(timing.handoffDelay(at: 0.25) == nil)
   }
 
   @Test func coldLoadNeverHoldsAvailableContent() {

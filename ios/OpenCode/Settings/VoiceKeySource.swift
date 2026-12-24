@@ -15,7 +15,7 @@ nonisolated enum VoiceKeySource: Equatable, Sendable {
   var rowTitle: String {
     switch self {
     case let .phone(provider): provider.keyRowTitle
-    case .server, .openCode: "Key on Your Server"
+    case .server, .openCode: "Key on Your Computer"
     }
   }
 
@@ -23,8 +23,8 @@ nonisolated enum VoiceKeySource: Equatable, Sendable {
   var footer: String {
     switch self {
     case let .phone(provider): "Calls use your own \(provider.name) key, kept on this iPhone."
-    case let .server(providerName): "Calls use your server’s \(providerName) key."
-    case .openCode: "Calls are billed to your server’s OpenCode Console workspace."
+    case let .server(providerName): "Calls use your computer’s \(providerName) key."
+    case .openCode: "Calls are billed to the account your computer is signed in to."
     }
   }
 

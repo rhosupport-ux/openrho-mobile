@@ -53,6 +53,9 @@ struct SessionSettingsView: View {
             Button("Back", systemImage: "chevron.backward", action: onClose)
               .accessibilityIdentifier("BackButton")
           }
+          ToolbarItem(placement: .topBarTrailing) {
+            AppearanceModeMenu { home.send(.settings(.appearanceColorSchemeChanged($0))) }
+          }
         }
         .background { SettingsNavigationReader(navigator: navigator).frame(width: 0, height: 0) }
     }

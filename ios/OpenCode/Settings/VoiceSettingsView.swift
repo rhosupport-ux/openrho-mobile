@@ -126,7 +126,7 @@ struct VoiceSettingsFeature {
       if case let .server(providerName) = keySource {
         return .onServer(providerName: providerName)
       }
-      if keySource == .openCode { return .onServer(providerName: "OpenCode") }
+      if keySource == .openCode { return .onServer(providerName: "Signed In") }
       guard !activeAPIKey.isEmpty else { return .missing }
       if isCheckingKey { return .checking }
       if keyVerificationError != nil { return .invalid }
@@ -655,7 +655,7 @@ struct CallVoicePicker: View {
         Section {
           Label(previewError, systemImage: "exclamationmark.circle.fill")
             .font(.subheadline)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .accessibilityIdentifier("voice-preview-error")
         }
       }

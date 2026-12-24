@@ -198,7 +198,7 @@ private struct InlineToolGroupHeaderLabel: View {
     if dynamicTypeSize.isAccessibilitySize {
       let title = Text(verbatim: header.title).foregroundStyle(.secondary)
       let fact: Text? = header.failed > 0
-        ? Text(verbatim: " · \(header.failed) failed").foregroundStyle(.red)
+        ? Text(verbatim: " · \(header.failed) failed").foregroundStyle(ThemePalette.stopped)
         : nil
       let cue = header.cue.map { Text(verbatim: " · \($0)").foregroundStyle(.secondary) }
       // No empty text: it would be an accessibility element with no frame.
@@ -226,7 +226,7 @@ private struct InlineToolGroupHeaderLabel: View {
             numericValue: Double(header.failed),
             font: rollingFont
           )
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
         }
         if let cue = header.cue {
           Text(verbatim: " · \(cue)")
@@ -326,8 +326,8 @@ struct TranscriptEntryView: View {
       info.outputTokens.map { "\(input.formatted()) in · \($0.formatted()) out" }
     }
     let rule = TranscriptRule(
-      lineStyle: failed ? AnyShapeStyle(.red.opacity(0.5)) : AnyShapeStyle(.quaternary),
-      labelStyle: failed ? AnyShapeStyle(.red) : AnyShapeStyle(.secondary)
+      lineStyle: failed ? AnyShapeStyle(ThemePalette.stopped.opacity(0.5)) : AnyShapeStyle(.quaternary),
+      labelStyle: failed ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(.secondary)
     ) {
       if info.status == .running {
         ProgressView().controlSize(.mini)
@@ -361,7 +361,7 @@ struct TranscriptEntryView: View {
       if failed, let message = info.errorMessage {
         Text(message)
           .font(.footnote)
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
           .textSelection(.enabled)
           .frame(maxWidth: .infinity, alignment: .leading)
       }
@@ -460,7 +460,7 @@ struct TranscriptEntryView: View {
         .frame(maxWidth: .infinity, alignment: .center)
     case let .notice(_, text, isError, _):
       Text(text).font(.footnote)
-        .foregroundStyle(isError ? Color.red : Color.secondary)
+        .foregroundStyle(isError ? ThemePalette.stopped : Color.secondary)
         .frame(maxWidth: .infinity, alignment: .leading)
 
     case let .runError(id, error):
@@ -524,7 +524,7 @@ struct TranscriptEntryView: View {
               .fixedSize(horizontal: false, vertical: true)
           }
           if call.status == .error {
-            Text("Failed").font(.caption.weight(.medium)).foregroundStyle(.red)
+            Text("Failed").font(.caption.weight(.medium)).foregroundStyle(ThemePalette.stopped)
           }
         }
         Spacer(minLength: 0)
@@ -687,20 +687,20 @@ struct TranscriptEntryView: View {
   private func inlineRowLabel(_ row: InlineToolRow, expanded: Bool) -> some View {
     HStack(alignment: .firstTextBaseline, spacing: 6) {
       Text(row.name)
-        .foregroundStyle(row.isFailed ? AnyShapeStyle(.red) : AnyShapeStyle(ThemePalette.text))
+        .foregroundStyle(row.isFailed ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(ThemePalette.text))
         .modifier(InlineRowPulse(isActive: row.isRunning))
         .layoutPriority(1)
       if let detail = row.detail {
         Text(detail)
           .font(row.detailIsCommand ? TranscriptMetrics.toolFont : .subheadline)
-          .foregroundStyle(row.isFailed ? AnyShapeStyle(.red) : AnyShapeStyle(ThemePalette.secondaryText))
+          .foregroundStyle(row.isFailed ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(ThemePalette.secondaryText))
           .lineLimit(expanded || dynamicTypeSize.isAccessibilitySize ? nil : 1)
       }
       if let count = row.repeatCount {
         // A script's loop: one row, counted.
         Text(verbatim: "×\(count)")
           .monospacedDigit()
-          .foregroundStyle(row.isFailed ? AnyShapeStyle(.red) : AnyShapeStyle(ThemePalette.tertiaryText))
+          .foregroundStyle(row.isFailed ? AnyShapeStyle(ThemePalette.stopped) : AnyShapeStyle(ThemePalette.tertiaryText))
           .fixedSize()
           .accessibilityLabel("\(count) times")
       }
@@ -856,7 +856,7 @@ struct TranscriptEntryView: View {
           } else if let error = call.error {
             Label(error, systemImage: "exclamationmark.circle.fill")
               .font(TranscriptMetrics.toolFont)
-              .foregroundStyle(.red)
+              .foregroundStyle(ThemePalette.stopped)
               .textSelection(.enabled)
               .fixedSize(horizontal: false, vertical: true)
           }

@@ -63,8 +63,12 @@ struct LaunchBloomTests {
                               reducedMotion: false, colorScheme: .dark)
     #expect(controller.isRunning)
     let cover = try #require(window.subviews.last)
-    // Nothing drawn over the colour: no logo, wireframe or hosted view.
-    #expect(cover.subviews.isEmpty)
+    // The launch screen's orb, in the middle as iOS draws it, and nothing else.
+    #expect(cover.subviews.count == 1)
+    let mark = try #require(cover.subviews.first as? UIImageView)
+    #expect(mark.image == UIImage(named: "LaunchMark"))
+    cover.layoutIfNeeded()
+    #expect(abs(mark.center.x - cover.bounds.midX) < 0.5 && abs(mark.center.y - cover.bounds.midY) < 0.5)
     #expect(cover.alpha == 1 && cover.transform == .identity)
     let launch = try #require(UIColor(named: "LaunchBackground"))
     #expect(cover.backgroundColor?.resolvedColor(with: cover.traitCollection)
@@ -121,10 +125,11 @@ struct LaunchBloomTests {
     }
   }
 
-  @Test func systemLaunchUsesTheSameBlankBackground() throws {
+  @Test func systemLaunchShowsTheOrbOnTheSameBackground() throws {
     let launch = try #require(Bundle.main.object(forInfoDictionaryKey: "UILaunchScreen") as? [String: Any])
     #expect(launch["UIColorName"] as? String == "LaunchBackground")
-    #expect(launch["UIImageName"] == nil)
+    #expect(launch["UIImageName"] as? String == "LaunchMark")
+    #expect(UIImage(named: "LaunchMark")?.size == CGSize(width: 56, height: 70))
     let color = try #require(UIColor(named: "LaunchBackground"))
     for (style, expected): (UIUserInterfaceStyle, CGFloat) in [(.dark, 0), (.light, 1)] {
       var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0

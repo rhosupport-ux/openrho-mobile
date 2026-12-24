@@ -65,6 +65,7 @@ struct StartFeature {
     case toolPicked(String)
     case samplePicked(tool: String, index: Int)
     case viewPicked(String)
+    case modePicked(AppearanceColorScheme)
     case aboutTapped(Bool)
     case brainPicked(String)
     case messageSent
@@ -107,6 +108,11 @@ struct StartFeature {
 
     case let .viewPicked(id):
       answer(&state) { $0.view = id }
+      haptics.play(.selection)
+
+    case let .modePicked(mode):
+      @Shared(.appearanceColorScheme) var appearanceColorScheme = .system
+      $appearanceColorScheme.withLock { $0 = mode }
       haptics.play(.selection)
 
     case let .aboutTapped(isOpen):

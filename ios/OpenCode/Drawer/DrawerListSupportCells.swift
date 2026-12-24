@@ -277,7 +277,7 @@ struct DrawerListDeletionErrorRow: View {
     }
     .padding(.leading, style.textInset)
     .font(.footnote)
-    .foregroundStyle(.red)
+    .foregroundStyle(ThemePalette.stopped)
     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
     .padding(.horizontal, style.rowEdge)
     .accessibilityIdentifier("drawer-deletion-error")

@@ -19,7 +19,7 @@ struct AccountSheet: View {
           SignInSection(store: store)
         }
       }
-      .navigationTitle(store.account == nil ? "Sign in with RHOBEAR" : "Your Servers")
+      .navigationTitle(store.account == nil ? "Sign in with RHOBEAR" : "My Servers")
       .screenName("RHOBEAR Account")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
@@ -42,11 +42,9 @@ struct AccountSheet: View {
             .accessibilityIdentifier("account-server-\(machine.id)")
         }
       } else if store.isLoadingMachines {
-        ProgressView()
-          .frame(maxWidth: .infinity)
-          .accessibilityLabel("Loading your servers")
+        LoadingRows(count: 2, label: "Loading your servers")
       } else if store.machines != nil {
-        Text("No servers on your account yet. Open OpenRho desktop on your server and sign in there with the same account.")
+        Text("No servers on your account yet. Open OpenRho on your computer and sign in there with the same account.")
           .foregroundStyle(.secondary)
       }
       if store.error != nil, !store.isLoadingMachines {
@@ -99,7 +97,7 @@ private struct AccountMessages: View {
       if let notice = store.notice { Text(notice) }
       if let error = store.error {
         Label(error, systemImage: "exclamationmark.triangle")
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
       }
     }
     .font(.footnote)
@@ -144,9 +142,7 @@ private struct SignInWays: View {
       .listRowBackground(Color.clear)
       if methods.contains("email") { emailRows }
     } else if store.isLoadingMethods {
-      ProgressView()
-        .frame(maxWidth: .infinity)
-        .accessibilityLabel("Loading")
+      LoadingRows(count: 3)
     } else {
       if store.methods != nil {
         Text("Sign-in isn’t available right now.")

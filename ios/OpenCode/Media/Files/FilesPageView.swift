@@ -89,7 +89,7 @@ private struct FilesPageFolder: View {
       case .idle:
         EmptyView()
       case .searching:
-        if rows.isEmpty { ProgressView().controlSize(.small) }
+        if rows.isEmpty { LoadingPage(label: "Searching") }
       case let .failed(message):
         unavailable("Couldn’t Search This Folder", message) { store.send(.searchRetryTapped) }
       case .results:
@@ -102,7 +102,7 @@ private struct FilesPageFolder: View {
       switch store.state.listings[path] {
       case nil, .loading?:
         if store.state.slowLoads.contains(path) {
-          ProgressView().controlSize(.small)
+          LoadingPage()
             .accessibilityIdentifier("files-page-loading")
         }
       case let .failed(message)?:

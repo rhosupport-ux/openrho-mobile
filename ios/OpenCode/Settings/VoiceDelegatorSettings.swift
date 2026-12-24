@@ -122,7 +122,7 @@ struct VoiceDelegatorSettingsPage: View {
             systemImage: "exclamationmark.triangle"
           )
           .font(.subheadline)
-          .foregroundStyle(.orange)
+          .foregroundStyle(ThemePalette.waiting)
           .accessibilityIdentifier("voice-delegator-other-server-note")
         }
       }

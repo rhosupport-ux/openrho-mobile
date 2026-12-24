@@ -449,7 +449,7 @@ struct RhobearAccountTests {
       return state.resonanceScreen.failureMessage
     }
     #expect(message(.init(message: "Down.", urlErrorCode: URLError.timedOut.rawValue))
-      == "Down.\nCheck that your server is on with OpenRho open, and that this device is on the same network.")
+      == "Down.\nCheck that your computer is on with OpenRho open, and that this device is on the same network.")
     #expect(message(.init(message: "Down.", statusCode: 500)) == "Down.")
   }
 }

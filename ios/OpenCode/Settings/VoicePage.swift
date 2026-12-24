@@ -143,7 +143,7 @@ struct VoiceSettingsView: View {
           .accessibilityIdentifier("dictate-model-row")
       }
     } footer: {
-      if let pick = store.makerPick(.hears) {
+      if let pick = store.state.makerPick(.hears) {
         Text("When you stop talking, \(pick.makerName) writes your words down, with the key on your computer. If it doesn’t answer, the words of this \(ThisDevice.name) stay.")
       } else {
         Text("That is the microphone in the message box. In a live talk the AI listens itself: \(store.thinksName).")
@@ -323,7 +323,7 @@ struct VoiceSettingsView: View {
       case .verified:
         Image(systemName: "checkmark.circle.fill")
           .font(.subheadline)
-          .foregroundStyle(.green)
+          .foregroundStyle(ThemePalette.done)
           .accessibilityHidden(true)
         Text("Verified")
           .foregroundStyle(.secondary)
@@ -338,7 +338,7 @@ struct VoiceSettingsView: View {
       case .invalid:
         Image(systemName: "exclamationmark.circle.fill")
           .font(.subheadline)
-          .foregroundStyle(.orange)
+          .foregroundStyle(ThemePalette.waiting)
           .accessibilityHidden(true)
         Text("Saved")
           .foregroundStyle(.secondary)

@@ -154,7 +154,7 @@ nonisolated struct VoiceMakerVoice: Equatable, Identifiable, Sendable {
   }
 }
 
-private extension String {
+private nonisolated extension String {
   func ifEmpty(_ other: String?) -> String? { isEmpty ? other : self }
 }
 
@@ -563,11 +563,11 @@ nonisolated enum VoiceMakerSay {
     }
   }
 
-  static func reading(_ error: any Error, maker: String) -> String {
+  @MainActor static func reading(_ error: any Error, maker: String) -> String {
     "\(why(error, maker: maker)) Your \(ThisDevice.name) reads this one."
   }
 
-  static func dictation(_ error: any Error, maker: String) -> String {
+  @MainActor static func dictation(_ error: any Error, maker: String) -> String {
     "\(why(error, maker: maker)) Your \(ThisDevice.name) wrote this down."
   }
 }

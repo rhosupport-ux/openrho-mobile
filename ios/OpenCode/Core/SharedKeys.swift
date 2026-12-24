@@ -603,7 +603,7 @@ nonisolated struct ProtectedFileStorage: Hashable, Sendable {
 
 extension SharedKey where Self == KeychainKey<OpenCodeServer?>.Default {
   /// The last successfully connected server, restored on launch.
-  static var savedServer: Self {
+  nonisolated static var savedServer: Self {
     Self[.keychain("saved-server"), default: nil]
   }
 }

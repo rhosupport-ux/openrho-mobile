@@ -80,7 +80,7 @@ struct ServerDetailsView: View {
         if let error = store.mcpError {
           Label(error, systemImage: "exclamationmark.circle.fill")
             .font(.footnote.weight(.medium))
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 4)
             .motionMicroTransition()
@@ -111,8 +111,8 @@ struct ServerDetailsView: View {
       }
       .padding(.top, 80)
     } else {
-      ProgressView()
-        .frame(maxWidth: .infinity, minHeight: 240)
+      LoadingPage()
+        .frame(minHeight: 240)
     }
   }
 

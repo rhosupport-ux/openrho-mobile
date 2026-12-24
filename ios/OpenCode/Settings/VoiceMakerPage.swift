@@ -7,7 +7,7 @@ struct VoiceMakerList: View {
   let part: VoiceMakerPart
   let store: StoreOf<VoiceSettingsFeature>
 
-  private var pick: VoiceMakerPick? { store.makerPick(part) }
+  private var pick: VoiceMakerPick? { store.state.makerPick(part) }
   private var makers: VoiceMakersAnswer { store.makersAnswer }
 
   var body: some View {
@@ -107,12 +107,7 @@ struct VoiceMakerModelsPage: View {
       Section {
         switch store.makerModels[maker.id] {
         case nil:
-          HStack {
-            ProgressView()
-              .controlSize(.small)
-            Text("Asking \(maker.name)…")
-              .foregroundStyle(.secondary)
-          }
+          LoadingRows(count: 4, label: "Asking \(maker.name)")
           .accessibilityIdentifier("voice-maker-models-asking")
         case .noAnswer?:
           VStack(alignment: .leading, spacing: 8) {
@@ -144,7 +139,7 @@ struct VoiceMakerModelsPage: View {
   /// It names none itself, as one's own address may: the person does.
   @ViewBuilder
   private var typedModel: some View {
-    let picked = store.makerPick(part).flatMap { $0.maker == maker.id ? $0 : nil }
+    let picked = store.state.makerPick(part).flatMap { $0.maker == maker.id ? $0 : nil }
     Text("\(maker.name) names no models. Type the one you want.")
       .foregroundStyle(.secondary)
     TypedNameRow(title: "Model", name: picked?.model ?? "") { name in
@@ -193,11 +188,11 @@ struct VoiceMakerModelsPage: View {
             VoiceChoiceRow(
               title: model.name,
               note: model.price?.text(maker: maker.name),
-              isPicked: store.makerPick(.hears)?.model == model.id
+              isPicked: store.state.makerPick(.hears)?.model == model.id
             )
           }
           .buttonStyle(.plain)
-          .accessibilityAddTraits(store.makerPick(.hears)?.model == model.id ? .isSelected : [])
+          .accessibilityAddTraits(store.state.makerPick(.hears)?.model == model.id ? .isSelected : [])
           .accessibilityIdentifier("voice-maker-model-\(model.id)")
         }
       }
@@ -253,7 +248,7 @@ struct VoiceMakerVoicesPage: View {
         Section {
           Label(error, systemImage: "exclamationmark.circle.fill")
             .font(.subheadline)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .accessibilityIdentifier("voice-maker-sample-error")
         }
       }
@@ -268,7 +263,7 @@ struct VoiceMakerVoicesPage: View {
         .accessibilityIdentifier("voice-maker-voice-any")
         if case let .listed(all)? = answer {
           if all.isEmpty {
-            TypedNameRow(title: "Voice Name", name: store.makerPick(.speaks)?.voice ?? "") { name in
+            TypedNameRow(title: "Voice Name", name: store.state.makerPick(.speaks)?.voice ?? "") { name in
               pick(VoiceMakerVoice(id: name, name: name))
             }
             .accessibilityIdentifier("voice-maker-type-voice")
@@ -277,12 +272,7 @@ struct VoiceMakerVoicesPage: View {
             row(voice)
           }
         } else if answer == nil {
-          HStack {
-            ProgressView()
-              .controlSize(.small)
-            Text("Asking \(maker.name)…")
-              .foregroundStyle(.secondary)
-          }
+          LoadingRows(count: 4, label: "Asking \(maker.name)")
         } else {
           Text("\(maker.name) didn’t answer.")
           Button("Try Again") {
@@ -308,7 +298,7 @@ struct VoiceMakerVoicesPage: View {
   }
 
   private func isPicked(_ voice: VoiceMakerVoice?) -> Bool {
-    guard let pick = store.makerPick(.speaks), pick.maker == maker.id, pick.model == model.id else { return false }
+    guard let pick = store.state.makerPick(.speaks), pick.maker == maker.id, pick.model == model.id else { return false }
     return pick.voice == voice?.id
   }
 

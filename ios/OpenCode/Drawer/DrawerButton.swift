@@ -148,7 +148,7 @@ struct DrawerNoticeLabel: View {
   var body: some View {
     HStack(spacing: 6) {
       Circle()
-        .fill(notice.needsInput ? Color.orange : Color.blue)
+        .fill(notice.needsInput ? ThemePalette.waiting : ThemePalette.note)
         .frame(width: 8, height: 8)
       Text(notice.title)
         .font(.subheadline.weight(.semibold))
@@ -159,7 +159,7 @@ struct DrawerNoticeLabel: View {
         .foregroundStyle(.tertiary)
       Text(notice.status)
         .font(.subheadline.weight(notice.needsInput ? .semibold : .regular))
-        .foregroundStyle(notice.needsInput ? AnyShapeStyle(Color.orange) : AnyShapeStyle(.secondary))
+        .foregroundStyle(notice.needsInput ? AnyShapeStyle(ThemePalette.waiting) : AnyShapeStyle(.secondary))
         .lineLimit(1)
         .layoutPriority(1)
     }
@@ -185,7 +185,7 @@ struct DrawerBadgeDot: View {
     ZStack {
       if let badge {
         Circle()
-          .fill(badge == .attention ? Color.orange : Color.blue)
+          .fill(badge == .attention ? ThemePalette.waiting : ThemePalette.note)
           .overlay {
             if colorSchemeContrast == .increased {
               Circle()

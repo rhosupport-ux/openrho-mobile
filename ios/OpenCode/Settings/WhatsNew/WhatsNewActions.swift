@@ -27,7 +27,7 @@ extension WhatsNewEntry.SettingsDestination {
     case .sessions: "Sessions"
     case .voice: "Voice"
     case .notifications: "Notifications"
-    case .servers: "Servers"
+    case .servers: "My Servers"
     case .experimental: "Experimental"
     case let .experiment(id): ExperimentalFeature(rawValue: id)?.title ?? "Experimental"
     case .developer: "Developer"

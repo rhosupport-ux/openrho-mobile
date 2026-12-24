@@ -20,9 +20,7 @@ struct PlanSection: View {
         } else {
           ForEach(store.shown.offers) { offer in row(offer) }
           if store.shown == .init() {
-            ProgressView()
-              .frame(maxWidth: .infinity)
-              .accessibilityLabel("Loading your plan")
+            LoadingRows(count: 3, label: "Loading your plan")
           } else {
             if store.shown.error != nil, store.shown.offers.isEmpty {
               Button("Try Again") { store.send(.requested) }.disabled(isBusy)
@@ -101,7 +99,7 @@ struct PlanSection: View {
       if let notice = store.shown.notice { Text(notice) }
       if let error = store.shown.error {
         Label(error, systemImage: "exclamationmark.triangle")
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
       }
     }
     .font(.footnote)

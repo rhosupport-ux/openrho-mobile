@@ -1024,7 +1024,7 @@ extension SessionView {
           .padding(.horizontal, 14)
           .composerFolds()
         } else if let dictationError = store.dictationError {
-          Text(dictationError).font(.footnote).foregroundStyle(.red)
+          Text(dictationError).font(.footnote).foregroundStyle(ThemePalette.stopped)
             .padding(.horizontal, 14)
             .composerFolds()
         }

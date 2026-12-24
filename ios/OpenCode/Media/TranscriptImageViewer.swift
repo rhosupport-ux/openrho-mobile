@@ -983,7 +983,7 @@ struct FullscreenViewer: View {
       if controlsVisible, store.allowsRemove {
         Button("Remove", systemImage: "trash", role: .destructive) { store.send(.removeTapped) }
           .labelStyle(.iconOnly)
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
           .buttonStyle(.glass)
           .buttonBorderShape(.circle)
           .controlSize(.large)

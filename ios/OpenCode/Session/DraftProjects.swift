@@ -408,7 +408,7 @@ struct FolderBrowserView: View {
   @ViewBuilder private var state: some View {
     switch store.listings[route] {
     case nil, .loading?:
-      ProgressView()
+      LoadingPage()
     case let .failed(message)?:
       ContentUnavailableView {
         Label("Couldn’t Open Folder", systemImage: "exclamationmark.triangle")

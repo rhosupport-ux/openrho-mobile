@@ -602,7 +602,7 @@ struct VoiceProviderTests {
     #expect(settings.providerCatalog.active.state == .unknown)
 
     know(models: [server.persistenceID: .listed([ServerVoiceModel(model: "gpt-live-1", provider: "opencode", available: true)])])
-    #expect(settings.providerCatalog.active.name == "OpenCode on My Mac")
+    #expect(settings.providerCatalog.active.name == "Your Computer’s Account on My Mac")
     #expect(settings.providerCatalog.active.state == .ready)
 
     know(models: [server.persistenceID: .noAnswer])

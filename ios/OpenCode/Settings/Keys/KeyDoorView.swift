@@ -243,7 +243,7 @@ private struct KeyDoorDigits: View {
           if let left = step.left {
             Text(KeyDoorWords.triesLeft(left))
               .font(.footnote)
-              .foregroundStyle(.red)
+              .foregroundStyle(ThemePalette.stopped)
           }
         }
 
