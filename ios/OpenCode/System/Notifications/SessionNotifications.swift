@@ -92,7 +92,7 @@ nonisolated struct SessionNotificationsClient: Sendable {
   var setting: @MainActor @Sendable (String) -> PushSetting = { _ in PushSetting() }
   /// Saves the choice and tells the computer. False when it couldn't be told;
   /// the choice is then unchanged.
-  var setSetting: @Sendable (OpenCodeServer, PushSetting) async -> Bool = { _, _ in true }
+  var setSetting: @Sendable (OpenCodeServer, PushSetting) async -> PushTold = { _, _ in .told }
   /// Signs this phone up with a computer it's connected to, when notifications
   /// are on and allowed.
   var register: @Sendable (OpenCodeServer) async -> Void = { _ in }
@@ -112,6 +112,19 @@ nonisolated struct SessionNotificationsClient: Sendable {
   var setVisibleSession: @MainActor @Sendable (_ shown: Bool, _ sessionID: String?) -> Void = { _, _ in }
   /// Whether the drawer button can show In-App Notices' label.
   var setShowsDrawerLabel: @MainActor @Sendable (Bool) -> Void = { _ in }
+}
+
+/// What came of telling a computer this phone's choice.
+nonisolated enum PushTold: Equatable, Sendable {
+  case told, failed
+  /// Its OpenRho doesn't know phones' notifications yet: trying again changes nothing.
+  case tooOld
+
+  /// From away an older one refuses what it doesn't know instead of a 404, which on the way out only means the phone is gone.
+  init(_ error: any Error, turningOn: Bool) {
+    let error = error as? OpenCodeClientError
+    self = error?.refusal == "machine_scope" || (turningOn && error?.statusCode == 404) ? .tooOld : .failed
+  }
 }
 
 nonisolated extension SessionNotificationsClient: DependencyKey {
@@ -422,13 +435,13 @@ final class SessionNotifications {
   }
 
   /// Tells `server` the choice, then saves it; off removes this phone from it.
-  /// False when the computer couldn't be told, and the choice stays as it was.
-  func setSetting(server: OpenCodeServer, setting wanted: PushSetting) async -> Bool {
+  /// Anything but `told` leaves the choice as it was.
+  func setSetting(server: OpenCodeServer, setting wanted: PushSetting) async -> PushTold {
     let key = server.persistenceID
     remember(server)
     return await withRegistration {
       let told = await tell(server, key: key, setting: wanted, force: true)
-      if told { $saved.withLock { $0.settings[key] = wanted } }
+      if told == .told { $saved.withLock { $0.settings[key] = wanted } }
       return told
     }
   }
@@ -445,7 +458,7 @@ final class SessionNotifications {
     }
   }
 
-  private func tell(_ server: OpenCodeServer, key: String, setting: PushSetting, force: Bool) async -> Bool {
+  private func tell(_ server: OpenCodeServer, key: String, setting: PushSetting, force: Bool) async -> PushTold {
     do {
       if setting.isOn {
         return await signUp(server, key: key, setting: setting, force: force)
@@ -454,42 +467,42 @@ final class SessionNotifications {
         try await client.removePushDevice(server, ref)
       }
       registered.removeValue(forKey: key)
-      return true
+      return .told
     } catch {
       AppLog.app.notice("Push device not updated: \((error as? OpenCodeClientError)?.logSummary ?? "client error")")
-      return false
+      return PushTold(error, turningOn: setting.isOn)
     }
   }
 
-  private func signUp(_ server: OpenCodeServer, key: String, setting: PushSetting, force: Bool) async -> Bool {
+  private func signUp(_ server: OpenCodeServer, key: String, setting: PushSetting, force: Bool) async -> PushTold {
     // No relay, no sign-up: no permission read, no push token, no key.
-    guard let relay = Self.relayURL, let environment = Self.environment else { return false }
-    guard await permissionStatus() == .enabled else { return false }
+    guard let relay = Self.relayURL, let environment = Self.environment else { return .failed }
+    guard await permissionStatus() == .enabled else { return .failed }
     UIApplication.shared.registerForRemoteNotifications()
-    guard let token = await waitForToken(), !Task.isCancelled else { return false }
+    guard let token = await waitForToken(), !Task.isCancelled else { return .failed }
     let ref = await currentRef(server, key: key)
-    guard let publicKey = try? await keys.prepare(ref) else { return false }
+    guard let publicKey = try? await keys.prepare(ref) else { return .failed }
     // Forgotten while the key was made: don't leave it behind.
     guard saved.refs[key] == ref else {
       try? await keys.remove(ref)
-      return false
+      return .failed
     }
     var callback = saved.callbacks[key]
     if callback == nil || callback?.isReusable(
       token: token, environment: environment, publicKey: publicKey, relay: relay, now: Date()
     ) != true {
       guard let minted = await Self.mint(token: token, environment: environment, ref: ref),
-            !Task.isCancelled, saved.refs[key] == ref else { return false }
+            !Task.isCancelled, saved.refs[key] == ref else { return .failed }
       let made = Callback(
         url: minted.url, expiresAt: minted.expiresAt, token: token, environment: environment, phonePublicKey: publicKey
       )
       $saved.withLock { $0.callbacks[key] = made }
       callback = made
     }
-    guard let callback else { return false }
+    guard let callback else { return .failed }
     let last = registered[key]
     if !force, let last, last.callbackURL == callback.url, last.setting == setting, last.checkAt > Date() {
-      return true
+      return .told
     }
     do {
       let serverKey = try await client.registerPushDevice(
@@ -499,14 +512,14 @@ final class SessionNotifications {
       try await keys.establish(ref, serverKey)
     } catch {
       AppLog.app.notice("Push device not signed up: \((error as? OpenCodeClientError)?.logSummary ?? "key or client error")")
-      return false
+      return PushTold(error, turningOn: true)
     }
     // Only a computer that answered its public key and took ours counts as signed up.
     registered[key] = Registered(callbackURL: callback.url, setting: setting, checkAt: Date().addingTimeInterval(86_400))
     AppLog.app.info("Push device signed up")
     await dropRetired(server, key: key)
     await syncMuted(server, key: key, ref: ref)
-    return true
+    return .told
   }
 
   /// This phone's ref at `server`: the one worked out from both keys once the computer let it in, else the saved one.

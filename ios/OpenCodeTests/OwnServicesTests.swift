@@ -51,7 +51,7 @@ struct OwnServicesTests {
       await SessionNotifications.shared.register(server: server)
       #expect(await SessionNotifications.shared.setSetting(
         server: server, setting: PushSetting(isOn: true, off: [.finished])
-      ) == false)
+      ) == .failed)
     }
     #expect(!signedUp.value)
     #expect(!keyMade.value)
@@ -68,7 +68,7 @@ struct OwnServicesTests {
     } operation: {
       #expect(await SessionNotifications.shared.setSetting(
         server: server, setting: PushSetting(isOn: false)
-      ) == true)
+      ) == .told)
     }
     #expect(removed.value == [ref])
     #expect(SessionNotifications.shared.setting(key) == PushSetting(isOn: false))
@@ -78,6 +78,14 @@ struct OwnServicesTests {
       await SessionNotifications.shared.forget(serverKey: key)
     }
     #expect(SessionNotifications.shared.savedRef(key) == nil)
+  }
+
+  @Test func onlyAComputerThatDoesNotKnowNotificationsIsTooOld() {
+    let refused = OpenCodeClientError(message: "Forbidden", statusCode: 403, refusal: "machine_scope")
+    let missing = OpenCodeClientError(message: "Not found", statusCode: 404)
+    #expect(PushTold(refused, turningOn: true) == .tooOld && PushTold(refused, turningOn: false) == .tooOld)
+    #expect(PushTold(missing, turningOn: true) == .tooOld && PushTold(missing, turningOn: false) == .failed)
+    #expect(PushTold(OpenCodeClientError(message: "No"), turningOn: true) == .failed)
   }
 
   /// Muting a chat tells the computer, and unmuting lifts it; chats on another
