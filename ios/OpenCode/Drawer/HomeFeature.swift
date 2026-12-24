@@ -767,7 +767,7 @@ struct HomeFeature {
     case notificationOfferRequested
     case notificationOfferLoaded(Bool?)
     case notificationsToggled(Bool)
-    case notifyAboutPicked(PushLevel)
+    case notificationKindToggled(PushKind, Bool)
     case notificationsChanged(NotificationPermission, PushSetting, String?)
     case openNotificationSettingsTapped
     case notificationSettingsOpened(Bool)
