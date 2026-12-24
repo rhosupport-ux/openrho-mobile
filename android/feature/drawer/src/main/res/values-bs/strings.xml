@@ -14,6 +14,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Označi kao\npročitano</string>
     <string name="drawer_catch_up_swipe_keep_unread">Ostavi\nnepročitano</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Za tebe</string>
+    <string name="drawer_for_you_leave_description">Napusti \'Za tebe\'</string>
+    <string name="drawer_for_you_later">Kasnije</string>
+    <string name="drawer_for_you_done">Gotovo</string>
+    <string name="drawer_for_you_sent">Poslano</string>
+    <string name="drawer_for_you_open_action">Prikaži što tvoji agenti pokazuju i pitaju te</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Zatvori listu sesija</string>
 

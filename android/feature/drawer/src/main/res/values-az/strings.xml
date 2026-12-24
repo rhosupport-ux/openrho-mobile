@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Oxunmuş\nkimi işarələ</string>
     <string name="drawer_catch_up_swipe_keep_unread">Oxunmamış\nsaxla</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Sizin üçün</string>
+    <string name="drawer_for_you_leave_description">Sizin üçündən çıx</string>
+    <string name="drawer_for_you_later">Sonra</string>
+    <string name="drawer_for_you_done">Hazırdır</string>
+    <string name="drawer_for_you_sent">Göndərildi</string>
+    <string name="drawer_for_you_open_action">Agentlərinizin göstərdikləri və soruşduqlarını görün</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Sessiya siyahısını bağla</string>
 
