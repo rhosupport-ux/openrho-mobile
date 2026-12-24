@@ -128,8 +128,12 @@ internal class PlayPlans(private val application: Application) {
         return withTimeoutOrNull(ANSWER_SECONDS.seconds) { done.await() }?.sortedBy { ids.indexOf(it.productId) }
     }
 
-    /** The plain monthly plan: no trial or discount is ours, so an offer that has one is not picked by accident. */
-    private fun monthly(product: ProductDetails) = product.subscriptionOfferDetails?.firstOrNull { it.offerId == null && it.pricingPhases.pricingPhaseList.size == 1 }
+    /** The plain monthly plan: no trial or discount is ours, and a base plan that doesn't renew monthly isn't sold with the app's copy. */
+    private fun monthly(product: ProductDetails): ProductDetails.SubscriptionOfferDetails? =
+        product.subscriptionOfferDetails?.firstOrNull { offer ->
+            val phase = offer.pricingPhases.pricingPhaseList.singleOrNull() ?: return@firstOrNull false
+            offer.offerId == null && phase.billingPeriod == "P1M" && phase.recurrenceMode == ProductDetails.RecurrenceMode.INFINITE_RECURRING
+        }
 
     private fun offer(product: ProductDetails): StoreOffer? = monthly(product)?.let {
         StoreOffer(product.productId, it.pricingPhases.pricingPhaseList.single().formattedPrice, product.description)
@@ -167,7 +171,7 @@ internal class PlayPlans(private val application: Application) {
 
     /** "You already have this": bought before, and the cloud may not have heard. */
     private suspend fun owns(result: BillingResult?): StoreAnswer? =
-        if (result?.responseCode != BillingResponseCode.ITEM_ALREADY_OWNED) null else owned()?.firstOrNull()?.let(StoreAnswer::Bought)
+        if (result?.responseCode != BillingResponseCode.ITEM_ALREADY_OWNED) null else owned()?.paidFirst()?.let(StoreAnswer::Bought)
 }
 
 /** A purchase of one of our plans, or null for anything else. */
@@ -178,12 +182,15 @@ internal fun ours(purchase: Purchase): StorePurchase? =
 /** The sheet's answer; when it failed or never came, what is [owned] decides, so a paid plan is handed in and not sold again. */
 internal suspend fun settled(sheet: Deferred<StoreAnswer>, limit: Duration, owned: suspend () -> List<StorePurchase>?): StoreAnswer {
     val said = withTimeoutOrNull(limit) { sheet.await() } ?: StoreAnswer.Failed
-    return if (said == StoreAnswer.Failed) owned()?.firstOrNull()?.let(StoreAnswer::Bought) ?: said else said
+    return if (said == StoreAnswer.Failed) owned()?.paidFirst()?.let(StoreAnswer::Bought) ?: said else said
 }
+
+/** The paid purchase before one still waiting: a paid plan is what opens now. */
+internal fun List<StorePurchase>.paidFirst(): StorePurchase? = firstOrNull { !it.isPending } ?: firstOrNull()
 
 /** What Google's sheet said when it closed. */
 internal fun answerTo(result: BillingResult, purchases: List<Purchase>?): StoreAnswer = when (result.responseCode) {
-    BillingResponseCode.OK -> purchases?.firstNotNullOfOrNull(::ours)?.let(StoreAnswer::Bought) ?: StoreAnswer.Failed
+    BillingResponseCode.OK -> purchases?.mapNotNull(::ours)?.paidFirst()?.let(StoreAnswer::Bought) ?: StoreAnswer.Failed
     BillingResponseCode.USER_CANCELED -> StoreAnswer.Cancelled
     else -> {
         AppLog.app.info { "Google Play purchase didn't finish code=${result.responseCode}" }
