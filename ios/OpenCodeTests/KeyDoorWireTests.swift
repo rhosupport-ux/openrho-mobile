@@ -140,14 +140,20 @@ struct KeyDoorWireTests {
     _ = try await OpenCodeClient.perform(path: "/api/vcs/pull-request", query: [URLQueryItem(name: "state", value: "all")], server: server)
     _ = try await OpenCodeClient.perform(path: "/api/experimental/push/device/an-id", method: "PUT", body: Data("{}".utf8), server: server)
     _ = try await OpenCodeClient.perform(path: "/api/experimental/push/device/an-id", method: "DELETE", server: server)
+    _ = try await OpenCodeClient.perform(path: "/api/vcs/pushed", server: server)
+    _ = try await OpenCodeClient.perform(path: "/api/experimental/mcp/search/may", method: "PUT", body: Data("{}".utf8), server: server)
+    _ = try await OpenCodeClient.perform(path: "/api/experimental/automation", server: server)
+    _ = try await OpenCodeClient.perform(path: "/api/experimental/automation/aut_1/pause", method: "POST", server: server)
+    _ = try await OpenCodeClient.perform(path: "/api/experimental/automation/aut_1/resume", method: "POST", server: server)
+    _ = try await OpenCodeClient.perform(path: "/api/experimental/automation/aut_1", method: "DELETE", server: server)
     _ = try await OpenCodeClient.perform(path: "/api/session", server: server)
     _ = try await OpenCodeClient.perform(path: "/api/vcs/status", server: server)
     // At home the computer knows the phone by its own password.
     _ = try await OpenCodeClient.perform(path: "/api/mcp", server: fixture.server)
     let proofs = fixture.requests.filter { !$0.path.hasSuffix("/lock") }.map { $0.headers[KeyDoor.askHeader] }
-    try #require(proofs.count == 10)
-    #expect(Set(proofs[..<7].compactMap { $0 }).count == 7, "each its own")
-    #expect(proofs[7...].allSatisfy { $0 == nil })
+    try #require(proofs.count == 16)
+    #expect(Set(proofs[..<13].compactMap { $0 }).count == 13, "each its own")
+    #expect(proofs[13...].allSatisfy { $0 == nil })
     #expect(steps(fixture).count { $0 == "lock" } == 1, "one lock for all of them")
   }
 

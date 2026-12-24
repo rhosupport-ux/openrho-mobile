@@ -6,6 +6,7 @@ struct SessionTimersCard<Fill: ShapeStyle>: View {
   let fill: Fill
   let onPause: (SessionTimer) -> Void
   let onDelete: (SessionTimer) -> Void
+  @State private var deleting: SessionTimer?
 
   var body: some View {
     VStack(alignment: .leading, spacing: 0) {
@@ -22,6 +23,12 @@ struct SessionTimersCard<Fill: ShapeStyle>: View {
     .padding(.horizontal, 16)
     .background(fill, in: .rect(cornerRadius: 20, style: .continuous))
     .accessibilityIdentifier("session-sheet-timers")
+    .alert("Delete this timer?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }), presenting: deleting) { timer in
+      Button("Delete", role: .destructive) { onDelete(timer) }
+      Button("Cancel", role: .cancel) {}
+    } message: { timer in
+      Text(timer.name)
+    }
   }
 
   private func row(_ timer: SessionTimer) -> some View {
@@ -37,7 +44,7 @@ struct SessionTimersCard<Fill: ShapeStyle>: View {
       Spacer(minLength: 8)
       Menu {
         Button(timer.isPaused ? "Resume" : "Pause", systemImage: timer.isPaused ? "play" : "pause") { onPause(timer) }
-        Button("Delete Timer", systemImage: "trash", role: .destructive) { onDelete(timer) }
+        Button("Delete Timer", systemImage: "trash", role: .destructive) { deleting = timer }
       } label: {
         Image(systemName: "ellipsis").frame(width: 44, height: 44).contentShape(.rect)
       }

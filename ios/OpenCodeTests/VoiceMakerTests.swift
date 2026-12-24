@@ -67,6 +67,11 @@ struct VoiceMakerTests {
     #expect(!answer.showsMakers)
     #expect(answer.ready(.speaks).isEmpty)
     #expect(!VoiceMakerWire.makersAnswer(statusCode: 500, data: Data()).showsMakers)
+    // From away an older one refuses what it doesn't know.
+    let refused = Data(#"{"error":"machine_scope"}"#.utf8)
+    #expect(VoiceMakerWire.makersAnswer(statusCode: 403, data: refused) == .noRoute)
+    #expect(VoiceMakerWire.error(statusCode: 403, data: refused) == .needsUpdate)
+    #expect(VoiceMakerWire.error(statusCode: 403, data: Data(#"{"code":"key_refused"}"#.utf8)) == .code(.keyRefused))
     var state = VoiceSettingsFeature.State(server: server(4110))
     #expect(!state.showsVoiceMakers)
     state.makersAnswer = answer

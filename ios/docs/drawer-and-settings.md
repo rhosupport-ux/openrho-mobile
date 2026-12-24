@@ -937,7 +937,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   includes its subagents), a **Media** row (Session Media, which replaces the sheet;
   [media.md](media.md#session-media)), above it the **Timers** this session set on its computer, when
   there are any (`SessionTimersCard`, `SessionTimersClient`, `/api/experimental/automation`): when each
-  runs next, Pause or Resume, Delete; a refused change is said and undone, then Compact, Fork, Export (Markdown or JSON),
+  runs next, Pause or Resume, Delete after “Delete this timer?”; a refused change is said and undone, then Compact, Fork, Export (Markdown or JSON),
   Pin, Mark as Read/Unread, Mute, Delete. The title's rename target grows downward over the location line to 44 pt
   or more as drawn: the sheet's grabber takes touches just above it.
 - The glass **…** button opens the same actions as a menu
@@ -1218,7 +1218,8 @@ window and every path below is off there (`SceneWindows.isSupported`,
   while a new one loads. Nothing is added or removed from the phone. A computer that sends `may` with a connector gets a
   menu under it while it isn't Off: **Allowed**, **Ask**, **Never**, and **Reads** only until one is
   chosen (`PUT /api/experimental/mcp/{server}/may`); the choice shows at once and is read back from
-  the computer when it refuses. Without `may` there is no menu. The overview page keeps
+  the computer when it refuses. From away **Allowed** says in one sentence what it means and then takes the
+  phone's own lock (`PhoneLock`); **Ask** and **Never** need neither. Without `may` there is no menu. The overview page keeps
   its look and uses the same reducer.
 - **Experimental** page (`ExperimentalSettingsView`, `Settings › Experimental`): the
   experiments in open groups by `ExperimentalGroup` (Composer, Calls, Drawer, Transcript;

@@ -65,6 +65,13 @@ struct WhatMayItDoTests {
     }
   }
 
+  @Test func anOlderComputerFromAwayRefusesAndCountsAsOlder() async throws {
+    let fixture = WireFixture { _ in .json(status: 403, body: #"{"error":"machine_scope"}"#) }
+    defer { fixture.close() }
+    #expect(try await OpenCodeClient.requestGuardEverywhere(fixture.server) == nil)
+    #expect(try await OpenCodeClient.requestGuardState(fixture.server, sessionID: "ses_1") == nil)
+  }
+
   @Test func theComputersOwnChangeIsHeard() throws {
     func event(_ frame: String) throws -> OpenCodeServerEvent? {
       try OpenCodeClient.decodeStreamFrame(Data(frame.utf8), decoder: JSONDecoder())
