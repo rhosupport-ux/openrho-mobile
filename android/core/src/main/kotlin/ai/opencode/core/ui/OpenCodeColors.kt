@@ -193,7 +193,7 @@ internal object DesktopAccent {
     val borderFocusLight = Color(0xFF5A46C8)
 
     /** `--rb-accent` night. */
-    val borderFocusDark = Color(0xFFB9ADFF)
+    val borderFocusDark = Color(0xFFA9A3FF)
 
     /** `--rb-border-border-base`: black at 10% (light), white at 10% (dark). */
     val borderBaseLight = Color(0x1A000000)

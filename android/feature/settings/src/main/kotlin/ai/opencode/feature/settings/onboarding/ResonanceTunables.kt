@@ -82,7 +82,7 @@ data class ResonancePalette(
             val lift = increasedContrast
             if (dark) {
                 return ResonancePalette(
-                    canvas = Color(0xFF10192E),
+                    canvas = Color(0xFF121212),
                     fg = Color(0xFFF7F7F8),
                     fg2 = Color(235, 235, 245).copy(alpha = if (lift) 0.8f else 0.62f),
                     fg3 = Color(235, 235, 245).copy(alpha = if (lift) 0.6f else 0.34f),
@@ -91,8 +91,8 @@ data class ResonancePalette(
                     track = Color(118, 118, 128).copy(alpha = 0.22f),
                     thumb = Color.White.copy(alpha = 0.15f),
                     well = Color.White.copy(alpha = 0.045f),
-                    ctaBackground = Color(0xFFB9ADFF),
-                    ctaForeground = Color(0xFF10192E),
+                    ctaBackground = Color(0xFFA9A3FF),
+                    ctaForeground = Color(0xFF121212),
                     sheet = Color(0xFF1C1C1E),
                     group = Color(118, 118, 128).copy(alpha = 0.18f),
                     scrim = Color.Black.copy(alpha = 0.5f),

@@ -1175,14 +1175,17 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                         if (showsStarterPrompts) {
                             StarterPromptList(s.starterPrompts, onPick = { store.send(Action.StarterPromptTapped(it)) })
                         } else {
-                            DraftProjectList(
-                                identity = s.taskIdentity,
-                                projects = s.recentProjects,
-                                chosen = s.draftProject,
-                                isComposing = isComposingDraft,
-                                onPick = { store.send(Action.DraftProjectTapped(it)) },
-                                onAll = { store.send(Action.ProjectButtonTapped) },
-                            )
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                if (!isComposingDraft && !hasCall) EmptyChatOrb()
+                                DraftProjectList(
+                                    identity = s.taskIdentity,
+                                    projects = s.recentProjects,
+                                    chosen = s.draftProject,
+                                    isComposing = isComposingDraft,
+                                    onPick = { store.send(Action.DraftProjectTapped(it)) },
+                                    onAll = { store.send(Action.ProjectButtonTapped) },
+                                )
+                            }
                         }
                     }
                 },
