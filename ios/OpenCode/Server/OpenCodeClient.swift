@@ -206,7 +206,10 @@ nonisolated struct OpenCodeClient: Sendable {
 
 nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
 
-  static let liveValue = Self(
+  /// The phone itself answers for its own row in the server list; every other server goes over the network.
+  static let liveValue = network.answering(for: ThisPhone.server, models: ThisPhone.catalog)
+
+  static let network = Self(
     health: requestHealth,
     redeemPairing: requestRedeemPairing,
     homeSnapshot: requestHomeSnapshotSharingWindows,
@@ -316,7 +319,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
   /// Context reads ride along with page refreshes; tests opt in to them.
   static var testValue: Self {
     let testImages = DecodedImageCache()
-    var client = liveValue
+    var client = network
     client.beginTranscript = { _, _, _, _ in nil }
     client.activeSessionParents = { _, _, _ in [:] }
     client.contextUsage = { _, _ in .inconclusive }

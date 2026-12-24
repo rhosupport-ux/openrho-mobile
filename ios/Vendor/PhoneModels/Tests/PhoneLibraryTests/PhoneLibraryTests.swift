@@ -101,6 +101,10 @@ final class PhoneLibraryTests: XCTestCase {
     XCTAssertGreaterThan(used, Int64(payload.count))
     let part = folder.appendingPathComponent(card.sha256 + ".part")
     XCTAssertFalse(FileManager.default.fileExists(atPath: part.path))
+
+    // A new start of the app knows it too, though it is none of the picked ones.
+    let ready = await makeLibrary(fake).ready()
+    XCTAssertEqual(ready, [card])
   }
 
   func testPauseAndResumeFetchesOnlyWhatIsMissing() async throws {

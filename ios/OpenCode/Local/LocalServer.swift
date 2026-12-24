@@ -40,20 +40,28 @@ actor LocalServer {
 
   private let folder: URL
   private let makeTalk: MakeTalk
-  private var chats: [String: Chat] = [:]
+  /// Read at the first question, not when the app starts.
+  private lazy var chats: [String: Chat] = Self.read(folder)
   private var live: [String: Talk] = [:]
   private var runs: [String: Task<Void, Never>] = [:]
+  /// Why the phone itself ended a run, for the chat to say.
+  private var reasons: [String: String] = [:]
   private var questions: [String: (request: OpenCodePermissionRequest, answer: CheckedContinuation<ToolAnswer, Never>)] = [:]
   private var listeners: [UUID: AsyncThrowingStream<OpenCodeServerEvent, any Error>.Continuation] = [:]
 
   init(folder: URL, makeTalk: @escaping MakeTalk) {
     self.folder = folder
     self.makeTalk = makeTalk
+  }
+
+  private static func read(_ folder: URL) -> [String: Chat] {
     let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+    var chats: [String: Chat] = [:]
     for file in files where file.pathExtension == "json" {
       guard let data = try? Data(contentsOf: file), let chat = try? JSONDecoder().decode(Chat.self, from: data) else { continue }
       chats[chat.session.id] = chat
     }
+    return chats
   }
 
   // MARK: Chats
@@ -138,6 +146,8 @@ actor LocalServer {
     var chat = try chat(id)
     guard !chat.messages.contains(where: { $0.id == messageID }) else { return }
     guard runs[id] == nil else { throw OpenCodeClientError(message: "Still answering. Stop it first, or wait.") }
+    // One model fits in a phone's memory, and one answer at a time.
+    guard runs.isEmpty else { throw OpenCodeClientError(message: "This iPhone is still answering in another chat. Stop that one first, or wait.") }
     let history = chat.messages.flatMap(\.history)
     if chat.messages.isEmpty { chat.session.title = String(text.prefix(60)) }
     chat.messages.append(Message(id: messageID, body: .person(text)))
@@ -161,6 +171,8 @@ actor LocalServer {
     do {
       let talk: Talk
       if let ready = live[id] { talk = ready } else {
+        // The model before this one leaves the memory first.
+        live = [:]
         talk = try await makeTalk(model, history, chats[id]?.always ?? []) { question in await self.ask(question, in: id, messageID: answerID) }
         live[id] = talk
       }
@@ -197,10 +209,13 @@ actor LocalServer {
       live[id] = nil
     } catch PhoneChatError.noAnswer {
       failure = "The model stopped before it answered. Say it in other words, or pick a bigger model."
+    } catch let error as OpenCodeClientError {
+      failure = error.message
     } catch {
       live[id] = nil
       failure = "The model on this iPhone stopped. Send the message again, or pick a smaller model."
     }
+    if let reason = reasons.removeValue(forKey: id) { failure = reason }
     closeText(&written, into: &parts, answerID, id)
     if case var .tool(call)? = parts.last, call.status == .running {
       call.status = .error
@@ -241,6 +256,17 @@ actor LocalServer {
     run.cancel()
     return true
   }
+
+  /// iOS takes the graphics chip away from an app that isn't on screen, so a running answer can't go on there.
+  func leftTheScreen() {
+    for id in runs.keys {
+      reasons[id] = "The answer stopped when you left the app. A model on the iPhone can only answer while the app is open."
+      _ = stop(id)
+    }
+  }
+
+  /// Lets go of the model in memory, before its file is deleted or another one is chosen.
+  func letGo() { live = [:] }
 
   // MARK: May this tool run?
 

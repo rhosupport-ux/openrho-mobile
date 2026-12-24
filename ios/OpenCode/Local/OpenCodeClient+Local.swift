@@ -22,7 +22,9 @@ nonisolated extension OpenCodeClient {
     client.searchSessions = { server, query, limit throws(OpenCodeClientError) in
       server.isThisPhone ? Array(await phone.sessions(matching: query).prefix(limit)) : try await computer.searchSessions(server, query, limit)
     }
-    client.mentionSessions = client.searchSessions
+    client.mentionSessions = { server, query, limit throws(OpenCodeClientError) in
+      server.isThisPhone ? Array(await phone.sessions(matching: query).prefix(limit)) : try await computer.mentionSessions(server, query, limit)
+    }
     client.sessionPage = { server, request, limit throws(OpenCodeClientError) in
       guard server.isThisPhone else { return try await computer.sessionPage(server, request, limit) }
       return OpenCodeSessionPage(sessions: await phone.sessions(matching: request.phoneQuery), next: nil)

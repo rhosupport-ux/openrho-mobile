@@ -77,7 +77,7 @@ struct SettingsServersSection: View {
             Text(server.friendlyName)
               .foregroundStyle(.primary)
               .lineLimit(1)
-            Text(server.host)
+            Text(server.isThisPhone ? "Answers without internet" : server.host)
               .font(.footnote)
               .foregroundStyle(.secondary)
               .lineLimit(1)
@@ -116,11 +116,13 @@ struct SettingsServersSection: View {
     Button("Rename…", systemImage: "pencil") {
       renaming = ServerRenamePrompt(server)
     }
-    Button("Edit…", systemImage: "slider.horizontal.3") {
-      send(.editServerRequested(server))
+    if !server.isThisPhone {
+      Button("Edit…", systemImage: "slider.horizontal.3") {
+        send(.editServerRequested(server))
+      }
     }
-    // The server in use can't be removed; switch away first.
-    if !isCurrent {
+    // The server in use can't be removed; switch away first. The phone leaves with its last model.
+    if !isCurrent, !server.isThisPhone {
       Button("Remove…", systemImage: "trash", role: .destructive) {
         removing = server
       }

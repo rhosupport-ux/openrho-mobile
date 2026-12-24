@@ -189,6 +189,7 @@ var openCode = AppTarget(
         runeKit.product("RuneMermaidKit"),
         runeKit.product("RuneSVGKit"),
         phoneModels.product("PhoneModels"),
+        phoneModels.product("PhoneLibrary"),
     ] + (appStore ? [] : [scrawlKit.product()]),
     embed: [openCodeShare, openCodeWidgets, openCodeNotifications],
     entitlements: .file(
