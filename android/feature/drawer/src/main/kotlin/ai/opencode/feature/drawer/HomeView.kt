@@ -583,7 +583,7 @@ internal class CatchUpPreviewStores {
         if (existing != null && inputs == next) return existing
         var state = SessionFeature.State.session(home.server, session, projects = home.projects, cachedItems = items, isRunning = isRunning)
         // Marked as the card will be once it's open, so it doesn't jump then.
-        state = home.applyingOpening(session, detail = home.seedingSessionSnapshot(state)).copy(readsOnView = false)
+        state = home.applyingOpening(session, detail = home.seedingSessionSnapshot(state)).copy(readsOnView = false, forYou = session.forYou)
         // Inert: its shell glyph doesn't probe the server either.
         state = state.withRequestsConnectionIsAvailable(false)
         if (existing != null && inputs?.session?.id == session.id && existing.state.hasRenderedFirstContentFrame) {

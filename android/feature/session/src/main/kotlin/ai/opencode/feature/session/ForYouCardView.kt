@@ -97,6 +97,8 @@ internal fun ForYouCardView(store: StoreOf<State, Action>, card: ForYouCard, top
         TranscriptRowContext(server = server, sessionID = card.sessionID, directory = directory, disclosure = TranscriptDisclosureState(), send = send)
     }
     val blocks = remember(card) { OpenCodeMarkdownBlock.blocks(card.markdown) }
+    // The card is this session's first content, as the transcript's first rows would be.
+    LaunchedEffect(store, card.id) { store.send(Action.FirstContentFrameRendered) }
     val safeTop = WindowInsets.statusBarsIgnoringVisibility.inContainer().asPaddingValues().calculateTopPadding()
     val bottom = WindowInsets.ime.union(WindowInsets.bottomSafeArea).inContainer().asPaddingValues().calculateBottomPadding()
     val scroll = rememberScrollState()
