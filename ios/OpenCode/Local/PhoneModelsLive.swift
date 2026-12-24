@@ -64,7 +64,7 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
   let folder: URL
   let session: any PhoneLibrarySession
   let library: PhoneLibrary
-  let search: PhoneModelSearch
+  let finder: PhoneModelSearch
 
   private struct State {
     var found: [PhoneFoundModel]
@@ -84,7 +84,7 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
     self.folder = folder
     self.session = session
     self.library = library ?? PhoneLibrary(folder: folder, session: session)
-    self.search = PhoneModelSearch(session: session)
+    self.finder = PhoneModelSearch(session: session)
     let found = Self.readFound(at: folder)
     self.state = Mutex(
       State(
@@ -309,7 +309,7 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
 
   func search(_ words: String) async -> Result<[PhoneModelSearchHit], PhoneSearchFailure> {
     do {
-      let hits = try await self.search.search(words)
+      let hits = try await self.finder.search(words)
       for hit in hits where hit.isGated { rememberGated(hit.repo) }
       return .success(hits.map { PhoneModelSearchHit(hit: $0, verdict: nil, title: nil) })
     } catch let failure as PhoneModelFailure {
@@ -321,8 +321,8 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
 
   func details(_ hit: PhoneModelHit) async -> Result<PhoneModelDetails, PhoneModelFailure> {
     do {
-      let commit = try await self.search.headCommit(repo: hit.repo)
-      let files = try await self.search.files(repo: hit.repo, commit: commit)
+      let commit = try await self.finder.headCommit(repo: hit.repo)
+      let files = try await self.finder.files(repo: hit.repo, commit: commit)
       let memory = Self.phoneMemoryBytes()
       let rows = files.map { file in
         PhoneModelFile(
@@ -362,7 +362,7 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
       return .success(existing)
     }
     if hit.hit.isGated { rememberGated(hit.hit.repo) }
-    let card = self.search.card(
+    let card = self.finder.card(
       repo: hit.hit.repo,
       commit: commit,
       file: PhoneGGUFFile(file: file.name, bytes: file.bytes, sha256: sha),

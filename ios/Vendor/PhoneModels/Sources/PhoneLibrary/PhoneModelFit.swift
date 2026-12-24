@@ -38,7 +38,7 @@ extension PhoneModelCard {
       file: "gemma-4-E2B-it-Q4_K_M.gguf",
       bytes: 3_106_738_272,
       sha256: "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
-      usesTools: false
+      usesTools: true
     ),
     PhoneModelCard(
       name: "Granite 4.2 3B",
