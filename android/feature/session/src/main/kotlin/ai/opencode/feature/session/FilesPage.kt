@@ -257,7 +257,7 @@ private fun FilesPageMenu(state: FilesPageFeature.State, onAction: (FilesPageFea
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.session_files_show_hidden)) },
-                leadingIcon = { OpenCodeIcon(if (state.showsHidden) SFSymbol.Eye : SFSymbol.EyeSlash, contentDescription = null, size = 20.dp) },
+                leadingIcon = { OpenCodeIcon(if (state.showsHidden) SFSymbol.Eye else SFSymbol.EyeSlash, contentDescription = null, size = 20.dp) },
                 trailingIcon = if (state.showsHidden) {
                     { OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = 20.dp) }
                 } else {
