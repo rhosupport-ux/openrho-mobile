@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Deine Zwischenablage ist leer</string>
     <string name="settings_resonance_link_problem">Gib den vollständigen Kopplungslink aus OpenRho Desktop unter „Einstellungen → Kopplung“ ein.</string>
     <string name="settings_resonance_scan_code">Code scannen</string>
+    <string name="settings_resonance_scan_hint">Auf den Code richten</string>
     <string name="settings_resonance_paste_link">Link einfügen</string>
     <string name="settings_resonance_no_camera_title">Keine Kamera verfügbar</string>
     <string name="settings_resonance_camera_off_title">Kamerazugriff ist aus</string>
     <string name="settings_resonance_camera_off_message">Erlaube den Kamerazugriff in den Einstellungen, um einen Kopplungscode zu scannen, oder füge stattdessen den Link ein.</string>
     <string name="settings_resonance_no_camera_message">Kopiere in OpenRho Desktop auf deinem Server den Kopplungslink aus „Einstellungen → Kopplung“ und füge ihn hier ein.</string>
+    <string name="settings_resonance_pairing">Verbindung wird hergestellt…</string>
+    <string name="settings_resonance_connected">Dein Server ist verbunden.</string>
     <string name="settings_resonance_failure_title">Kopplung fehlgeschlagen</string>
     <string name="settings_resonance_copy_error_report">Fehlerbericht kopieren</string>
     <string name="settings_resonance_add_server">Server hinzufügen</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Header hinzufügen</string>
     <string name="settings_resonance_headers_detail">Werden bei jeder Anfrage mitgesendet, für einen vorgeschalteten Proxy wie Cloudflare Access.</string>
     <string name="settings_resonance_pair">Koppeln</string>
+    <string name="settings_resonance_scan_where">In OpenRho auf deinem Server: Maschinen, dann Handy koppeln.</string>
+    <string name="settings_resonance_scan_older">Älteres OpenRho: Einstellungen, dann Kopplung.</string>
+    <string name="settings_resonance_pairing_note">Dein Handy und dein Server\nfinden zueinander.</string>
+    <string name="settings_resonance_connected_picked">Dafür ausgewählt: %1$s.</string>
 </resources>

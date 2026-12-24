@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Als gelesen\nmarkieren</string>
     <string name="drawer_catch_up_swipe_keep_unread">Ungelesen\nlassen</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Für dich</string>
+    <string name="drawer_for_you_leave_description">„Für dich“ verlassen</string>
+    <string name="drawer_for_you_later">Später</string>
+    <string name="drawer_for_you_done">Fertig</string>
+    <string name="drawer_for_you_sent">Gesendet</string>
+    <string name="drawer_for_you_open_action">Sieh, was deine Agenten dir zeigen und dich fragen</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Sitzungsliste schließen</string>
 
@@ -128,6 +136,8 @@
     <string name="drawer_row_pinned_state">Angeheftet</string>
     <string name="drawer_row_muted_state">Stummgeschaltet</string>
     <string name="drawer_row_hidden_state">Versteckt</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Gestartet von %1$s</string>
     <string name="drawer_row_unread_state">Ungelesen</string>
     <string name="drawer_row_unsent_failed_state">Senden fehlgeschlagen</string>
     <string name="drawer_row_unsent_sending_state">Wird gesendet</string>
@@ -176,4 +186,5 @@
     <string name="drawer_appearance_preview_change_scroll">Die Scrollposition beibehalten, während Text eintrifft.</string>
     <string name="drawer_appearance_preview_change_tools">Den **Tool-Fortschritt** übersichtlich gestalten.</string>
     <string name="drawer_notifications_change_error">Benachrichtigungen konnten nicht geändert werden. Versuche es erneut.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Dein Server braucht ein neueres OpenRho.</string>
 </resources>
