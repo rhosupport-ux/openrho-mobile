@@ -856,6 +856,8 @@ struct SessionFeature {
     case sessionInfoTapped
     case reportProblemTapped
     case sendFeedbackTapped
+    /// The empty chat's Add a Key: Settings at Keys, where a key can be added.
+    case addKeyTapped
     /// A header-menu item: the Session sheet's action without opening it.
     case sessionMenu(SessionSheetFeature.Action)
     case sessionSheet(SessionSheetFeature.Action)
@@ -883,6 +885,8 @@ struct SessionFeature {
       case callRequested
       /// Talk needs a key first: Settings, on that page.
       case openVoiceSettings(VoiceSettingsPage)
+      /// A chat with no models: Settings at Keys, where a key can be added.
+      case openKeysSettings
       case togglePin(String)
       /// From the voice agent: pin or unpin, not toggle.
       case setPinned(OpenCodeSession, Bool)

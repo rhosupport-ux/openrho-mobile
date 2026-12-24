@@ -23,12 +23,14 @@ nonisolated enum PairedDeviceName {
     "17,4": "16 Plus", "17,5": "16e", "18,1": "17 Pro", "18,2": "17 Pro Max", "18,3": "17", "18,4": "Air",
   ]
 
-  /// This device's model, percent-encoded for a header.
-  static let encoded: String = {
+  /// This device's model, as a person reads it ("iPhone 17 Pro").
+  static let current: String = {
     var system = utsname()
     uname(&system)
     let machine = withUnsafeBytes(of: system.machine) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
-    let name = title(model: ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? machine)
-    return name.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? name
+    return title(model: ProcessInfo.processInfo.environment["SIMULATOR_MODEL_IDENTIFIER"] ?? machine)
   }()
+
+  /// This device's model, percent-encoded for a header.
+  static let encoded: String = current.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? current
 }

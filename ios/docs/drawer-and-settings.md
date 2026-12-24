@@ -1050,7 +1050,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   `Motion.surface`; a swipe's release commits by `MotionRelease.shouldCommit` and settles
   from the finger's speed. Reduce Motion cross-fades, a swipe's release included. Every way
   in sets `HomeFeature.State.isSettingsShown`.
-- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, What May It Do (every lasting yes, taken back with a tap), Voice, and
+- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Keys, What May It Do (every lasting yes, taken back with a tap), Voice, and
   Notifications; What’s New, **Controls & Shortcuts** (`settings-controls-and-shortcuts`) and
   **Send Feedback** (`settings-feedback`); Server Details while
   that experiment is on; then
@@ -1059,6 +1059,12 @@ window and every path below is off there (`SceneWindows.isSupported`,
   Off for Developer Mode), footer “Unfinished features, diagnostics, and live tuning.”; then
   the version line. The old Advanced page is gone: every experiment is in Experimental and
   Developer holds only the developer tools.
+- **Keys** page (`KeysView`, `KeysFeature`, `OpenCode/Settings/Keys/`): the makers this
+  computer holds a key for (`GET /api/integration`; never the key), **Add a Key** (choose
+  the maker, paste, save) and a pick between several. From away the key door
+  (`KeyDoorFeature`, Let This Phone Add Keys) lets this phone in once; at home the ordinary
+  calls are used. It can add a key and pick one, never read one. Saving asks every chat with
+  no models for them again.
 - In the App Store build (`APP_STORE`, docs/releasing.md#app-store-build) the root is the
   connection card, **Server Details** under it, the preferences, then **Controls & Shortcuts**
   (`settings-controls-and-shortcuts`), **About**

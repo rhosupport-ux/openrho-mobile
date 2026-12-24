@@ -247,6 +247,9 @@ extension HomeFeature {
       case let .openVoiceSettings(page):
         state.showSettings(at: page)
         return .none
+      case .openKeysSettings:
+        state.showSettings(keys: true)
+        return .none
       case let .togglePin(sessionID):
         return .send(.togglePin(sessionID))
       case let .setPinned(session, pinned):

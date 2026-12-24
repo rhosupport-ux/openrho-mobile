@@ -167,6 +167,17 @@ nonisolated struct OpenCodeClient: Sendable {
   var integrationOAuthStatus: @Sendable (_ server: OpenCodeServer, _ integrationID: String, _ attemptID: String) async throws(OpenCodeClientError) -> OpenCodeOAuthStatus = { _, _, _ in .pending }
   var completeIntegrationOAuth: @Sendable (_ server: OpenCodeServer, _ integrationID: String, _ attemptID: String, _ code: String) async throws(OpenCodeClientError) -> Void = { _, _, _, _ in }
   var cancelIntegrationOAuth: @Sendable (_ server: OpenCodeServer, _ integrationID: String, _ attemptID: String) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
+  /// Every provider the computer can connect and the sign-ins it holds
+  /// (`GET /api/integration`), for Settings › Keys.
+  var integrations: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [OpenCodeIntegration] = { _ in [] }
+  /// Saves an API key on the computer (`POST /api/integration/{id}/connect/key`).
+  var connectIntegrationKey: @Sendable (
+    _ server: OpenCodeServer, _ integrationID: String, _ key: String
+  ) async throws(OpenCodeClientError) -> Void = { _, _, _ in }
+  /// Makes one saved credential the one in use.
+  var activateIntegrationCredential: @Sendable (
+    _ server: OpenCodeServer, _ credentialID: String
+  ) async throws(OpenCodeClientError) -> Void = { _, _ in }
   var skills: @Sendable (_ server: OpenCodeServer, _ directory: String?) async throws(OpenCodeClientError) -> [OpenCodeAutocompleteSkill] = { _, _ in [] }
   /// Agents available in `directory` (`GET /api/agent`).
   var agents: @Sendable (_ server: OpenCodeServer, _ directory: String?) async throws(OpenCodeClientError) -> [OpenCodeAutocompleteAgent] = { _, _ in [] }
@@ -288,6 +299,9 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     integrationOAuthStatus: requestIntegrationOAuthStatus,
     completeIntegrationOAuth: requestCompleteIntegrationOAuth,
     cancelIntegrationOAuth: requestCancelIntegrationOAuth,
+    integrations: requestIntegrations,
+    connectIntegrationKey: requestConnectIntegrationKey,
+    activateIntegrationCredential: requestActivateIntegrationCredential,
     skills: requestSkills,
     agents: requestAgents,
     primaryAgents: requestPrimaryAgents,
@@ -329,6 +343,13 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     client.integrationOAuthStatus = { _, _, _ in .pending }
     client.completeIntegrationOAuth = { _, _, _, _ in }
     client.cancelIntegrationOAuth = { _, _, _ in }
+    client.integrations = { _ in [] }
+    client.connectIntegrationKey = { _, _, _ throws(OpenCodeClientError) in
+      throw OpenCodeClientError(message: "Unstubbed")
+    }
+    client.activateIntegrationCredential = { _, _ throws(OpenCodeClientError) in
+      throw OpenCodeClientError(message: "Unstubbed")
+    }
     client.skills = { _, _ in [] }
     client.agents = { _, _ in [] }
     client.primaryAgents = { _, _ in [] }

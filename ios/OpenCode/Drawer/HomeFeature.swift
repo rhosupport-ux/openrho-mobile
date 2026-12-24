@@ -356,6 +356,8 @@ struct HomeFeature {
     var serversRequest = 0
     /// The Voice page Settings opens at, from a failed call's card.
     var settingsVoicePage: VoiceSettingsPage?
+    /// Keys is pushed at once: an empty chat's Add a Key asked for it.
+    var settingsKeys = false
     @Presents var sessionDetail: SessionFeature.State?
 #if !APP_STORE
     /// Settings → Experimental → Onboarding Playground, full screen over Settings.
@@ -430,9 +432,10 @@ struct HomeFeature {
     /// Settings pushed as Settings, never as What’s New (a call needing Voice
     /// set up, Check API Key, the cog): the push shows its Settings root even
     /// if What’s New was the page up (`SettingsPresentation` swaps to it).
-    mutating func showSettings(at voicePage: VoiceSettingsPage? = nil) {
+    mutating func showSettings(at voicePage: VoiceSettingsPage? = nil, keys: Bool = false) {
       whatsNew.isPresented = false
       settingsVoicePage = voicePage
+      settingsKeys = keys
       isSettingsShown = true
     }
 
@@ -769,6 +772,8 @@ struct HomeFeature {
     /// Opens a draft whose prompt asks OpenCode to install the plugin.
     case notifyPluginSetUpTapped
     case settingsTapped
+    /// A key was saved in Settings › Keys: the chats without models ask again.
+    case settingsKeysSaved
     /// The drawer visually reached the other edge: its haptic.
     case sessionDrawerArrived(isOpen: Bool)
     case newSessionTapped

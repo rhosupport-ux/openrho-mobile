@@ -426,6 +426,9 @@ extension SessionFeature {
     case .sendFeedbackTapped:
       return .send(.delegate(.sendFeedback))
 
+    case .addKeyTapped:
+      return .send(.delegate(.openKeysSettings))
+
     case let .sessionMenu(action):
       guard state.ensureSessionSheet() else { return .none }
       return .send(.sessionSheet(action))

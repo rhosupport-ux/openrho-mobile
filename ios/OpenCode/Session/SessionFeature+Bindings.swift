@@ -242,7 +242,7 @@ extension SessionFeature {
          .pendingRequestsResponse, .requestsConnectionChanged, .pendingInputsResponse,
          .pendingInputsRequested, .inputQueueChanged, .pendingInputSendNowTapped,
          .pendingInputMoveToQueueTapped, .pendingInputCancelTapped, .pendingInputUpdateFailed,
-         .inputEnqueued, .inputCancelled, .requestsChanged, .requestDock, .sessionInfoTapped, .reportProblemTapped, .sendFeedbackTapped, .sessionMenu,
+         .inputEnqueued, .inputCancelled, .requestsChanged, .requestDock, .sessionInfoTapped, .reportProblemTapped, .sendFeedbackTapped, .addKeyTapped, .sessionMenu,
          .sessionSheet, .sessionMediaTapped, .sessionMedia, .filesPageTapped, .filesPage, .delegate:
       passes = true
       return .none
