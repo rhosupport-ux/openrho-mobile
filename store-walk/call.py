@@ -42,7 +42,18 @@ def loud(name):
 def watch(tag, seconds, every=4):
     for i in range(seconds // every): shot(f"{tag}-{i}"); time.sleep(max(0, every - 1.5))
 
-start(); tap("Show me"); tap("Maker")
+def conversation():
+    """The emulator's microphone gives every app silence, so the debug build reads what is said from a file, from the moment the call connects."""
+    import wave
+    app = os.environ.get("STORE_PACKAGE", "ai.rhobear.openrho.debug"); rate, pcm = 24000, bytearray()
+    for name, second in (("hello", 3), ("cut", 20), ("tell", 34), ("where", 56), ("bye", 80)):
+        line = subprocess.run(["ffmpeg", "-v", "error", "-i", f"store-walk/said/{name}.wav", "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+        pcm += bytes(max(0, second * rate * 2 - len(pcm))) + line
+    with wave.open(f"{OUT}/said.wav", "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(bytes(pcm))
+    with open(f"{OUT}/said.wav", "rb") as w: subprocess.run(["adb", "shell", "-T", f"run-as {app} sh -c 'mkdir -p files; cat > files/said.wav'"], stdin=w, check=True)
+    sh("setprop", "debug.opencode.voice_input", f"/data/data/{app}/files/said.wav"); sh("setprop", "debug.opencode.voice_input_delay", "0")
+    print("SAID FILE", sh("run-as", app, "ls", "-l", "files/said.wav").strip(), "|", sh("getprop", "debug.opencode.voice_input").strip(), flush=True)
+conversation(); start(); tap("Show me"); tap("Maker")
 for _ in range(5): tap("Next"); time.sleep(1)
 tap("Next"); tap("Connect my computer"); code()
 tap("Scan the code on my computer"); maybe("While using the app", 8)
@@ -51,19 +62,18 @@ for _ in range(20):
     if find("Message"): break
 say("chat"); maybe("Open sessions", 4); say("chats"); maybe("total miles", 4, exact=False) or back(); time.sleep(3); say("before-call")
 
-f, r = film("call", 170), sound("call")
-time.sleep(2); tap("Talk"); say("call-0"); maybe("While using the app", 6); maybe("Allow", 6); time.sleep(2); say("call-1"); maybe("Start Call", 2)
-for _ in range(15):
+f, r = film("call", 175), sound("call")
+time.sleep(1); tap("Talk"); shot("call-0"); maybe("While using the app", 6); maybe("Allow", 6); maybe("Start Call", 2)
+for _ in range(20):
     if not find("Connecting", exact=False): break
-    time.sleep(2)
+    time.sleep(1)
 else: say("call-never-connected"); sys.exit("The call never connected")
-said("hello"); watch("turn-1", 20)
-said("tell"); watch("turn-2", 8); said("cut"); watch("turn-3", 20)
-say("call-later"); end_film(f, r, "call"); loud("call"); heard("call")
-
-f, r = film("behind", 100), sound("behind")
-time.sleep(1); sh("input", "keyevent", "3"); time.sleep(3); shot("behind-home"); sh("cmd", "statusbar", "expand-notifications"); time.sleep(2); say("behind-notice")
-said("where"); watch("behind-turn", 12); sh("cmd", "statusbar", "collapse"); time.sleep(1); shot("behind-home-2")
-sh("am", "start", "-n", os.environ["STORE_ACTIVITY"]); time.sleep(4); say("back-in"); said("bye"); watch("last", 8)
-maybe("End Call", 4) or maybe("End", 4) or maybe("Hang", 3, exact=False); time.sleep(3); say("ended"); end_film(f, r, "behind")
-loud("behind"); heard("behind")
+T0 = time.time(); print("CONNECTED about", round(T0 - r.phone.start, 1), "s into the sound", flush=True)
+def at(second): time.sleep(max(0, T0 + second - time.time()))
+for t in (5, 12, 18, 24, 30, 38, 44): at(t); shot(f"talk-{t}")
+at(48); sh("input", "keyevent", "3"); time.sleep(2); shot("behind-home"); sh("cmd", "statusbar", "expand-notifications"); at(53); say("behind-notice")
+at(60); sh("cmd", "statusbar", "collapse"); at(66); shot("behind-answers"); at(72)
+sh("am", "start", "-n", os.environ["STORE_ACTIVITY"]); at(76); shot("back-in"); at(94); say("after-goodbye")
+if find("Voice call"): tap("Voice call"); time.sleep(1); say("controls"); maybe("End voice call", 4); time.sleep(3); print("ENDED BY HAND", not find("Voice call"), flush=True)
+else: print("RHO ENDED THE CALL AFTER THE GOODBYE", flush=True)
+say("ended"); end_film(f, r, "call"); loud("call"); heard("call")

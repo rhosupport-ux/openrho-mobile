@@ -303,7 +303,7 @@ class VoiceFeatureTestsScreenSession {
         val picture = OpenCodeOutgoingAttachment(id = "photo", data = byteArrayOf(1), mime = "image/png")
         val note = OpenCodeOutgoingAttachment(id = "note", data = byteArrayOf(2), mime = "text/plain", name = "note.txt")
         val carried = LockIsolated(listOf<List<String>>())
-        val state = h.state { State.session(server = server, session = session, cachedItems = emptyList()).copy(voice = live(VoiceFeature.State(server, session)).copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.realtime), usesDelegator = false)) }
+        val state = h.state { State.session(server = server, session = session, cachedItems = emptyList()).copy(voice = live(VoiceFeature.State(server, session))) }
         val store = h.store(state) {
             this[Clock] = ImmediateClock()
             this[DateClient] = DateClient.constant(date(0))
@@ -316,6 +316,8 @@ class VoiceFeatureTestsScreenSession {
                 awaitReply = { _, _, _ -> "A cat." },
             )
             this[VoiceCallClient] = callClient()
+            draftSessionClient(session)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(message = { _, _, _ -> throw OpenCodeClientError("Offline") })
         }
         store.exhaustive = false
         store.send(Action.ComposerAttachments(ComposerAttachmentsFeature.Action.AttachmentAdded(note)))
@@ -323,11 +325,11 @@ class VoiceFeatureTestsScreenSession {
         store.receive(voice<VoiceFeature.Action.PicturesChanged>(), "voice.presented.picturesChanged")
         assertEquals(1, store.state.voice?.instructionsContext?.pictures)
 
-        store.send(delegate("c1", "What do you see?"))
+        store.send(delegate("c1", "Describe the animal"))
         store.receive(voice<VoiceFeature.Action.WorkFailed>(), "voice.presented.workFailed")
         assertEquals("Refused, it waits for the next request", listOf("note", "photo"), store.state.pendingAttachments.map { it.id })
 
-        store.send(delegate("c2", "What do you see now?"))
+        store.send(delegate("c2", "Describe the animal again"))
         store.receive(voiceDelegate<VoiceFeature.DelegateAction.PicturesSent>(), "voice.presented.delegate.picturesSent")
         assertEquals(listOf("note"), store.state.pendingAttachments.map { it.id })
         assertEquals(listOf(listOf("photo"), listOf("photo")), carried.value)

@@ -8,7 +8,7 @@ permissions:
   actions: read
 jobs:
   walk:
-    strategy: { fail-fast: false, matrix: { walk: "${{ fromJSON(github.ref_name == 'chore/android-call' && '[\"call\",\"call-deaf\"]' || '[\"tour\"]') }}" } }
+    strategy: { fail-fast: false, matrix: { walk: "${{ fromJSON(github.ref_name == 'chore/android-call' && '[\"call\"]' || '[\"tour\"]') }}" } }
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:

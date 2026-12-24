@@ -442,7 +442,7 @@
     <string name="settings_at_work_now_days_ago">%1$d d ago</string>
     <string name="settings_at_work_now_helper_one">and 1 helper</string>
     <string name="settings_at_work_now_helpers_many">and %1$d helpers</string>
-    <string name="settings_at_work_now_untitled">Untitled session</string>
+    <string name="settings_at_work_now_untitled">New Chat</string>
     <string name="settings_at_work_now_opens">Opens this session</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
