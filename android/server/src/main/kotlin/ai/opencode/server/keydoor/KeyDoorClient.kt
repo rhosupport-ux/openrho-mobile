@@ -44,11 +44,13 @@ class KeyDoorClient(
     val send: suspend (server: OpenCodeServer, request: KeyDoor.Request) -> Unit,
     /** Right after the keys are saved: the computer then shows that this phone is in. */
     val arrive: suspend (server: OpenCodeServer) -> Unit,
+    /** The id this phone's notices have at that computer ([KeyDoor.pushID]); null where it isn't let in, or no answer came. */
+    val pushID: suspend (server: OpenCodeServer) -> String? = { null },
 ) {
     class Meeting(val opening: KeyDoor.Opening, val digits: String)
 
     companion object Key : DependencyKey<KeyDoorClient> {
-        override val liveValue = KeyDoorClient(meet = ::meetComputer, scan = ::scanComputer, send = ::sendSealed, arrive = ::arriveAt)
+        override val liveValue = KeyDoorClient(meet = ::meetComputer, scan = ::scanComputer, send = ::sendSealed, arrive = ::arriveAt, pushID = ::pushIDAt)
         override val testValue: KeyDoorClient get() = liveValue
     }
 }
@@ -90,6 +92,13 @@ private suspend fun sendSealed(server: OpenCodeServer, request: KeyDoor.Request)
  */
 private suspend fun arriveAt(server: OpenCodeServer) = sendSealed(server, KeyDoor.Request.Ask("POST", "$DOOR/send", ByteArray(0)))
 
+/** Asked anew each time: a computer with a new password has a new key. */
+private suspend fun pushIDAt(server: OpenCodeServer): String? {
+    val keys = savedKeys ?: return null
+    val lock = try { KeyDoorLocks.read(server) } catch (_: OpenCodeClientError) { return null }
+    return if (lock.computerKey in keys.computers) KeyDoor.pushID(keys.publicKey, lock.computerKey) else null
+}
+
 private suspend fun <T> door(closed: KeyDoorError.Reason, work: suspend () -> T): T = try {
     work()
 } catch (error: OpenCodeClientError) {
@@ -123,6 +132,7 @@ private val LET_IN_ONLY = listOf(
     Regex("GET /api/(integration|skill|mcp|vcs/pull-request)"),
     Regex("POST /api/experimental/skill/[^/]+/turn"),
     Regex("POST /api/experimental/mcp/[^/]+/(connect|disconnect)"),
+    Regex("(PUT|DELETE) /api/experimental/push/device/[^/]+"),
 )
 
 /**

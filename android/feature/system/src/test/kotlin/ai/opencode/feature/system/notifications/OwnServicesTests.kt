@@ -6,10 +6,12 @@ import ai.opencode.core.sharing.SharedStore
 import ai.opencode.core.testing.TestIsolationRule
 import android.Manifest
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.keydoor.KeyDoorClient
 import kotlinx.coroutines.test.runTest
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
@@ -50,5 +52,33 @@ class OwnServicesTests {
             notifications.setSetting(server, PushSetting(isOn = true))
         }
         assertEquals("no push token is requested without a relay", 0, asked.get())
+    }
+
+    /** One phone, two computers, two ids. */
+    @Test
+    fun aPhoneThatIsLetInTakesItsWorkedOutID() = runTest {
+        val second = OpenCodeServer(url = "https://second.example", username = "kit", password = "test")
+        val door = KeyDoorClient.testValue
+        withDependenciesSuspending({
+            this[AppContext] = RuntimeEnvironment.getApplication()
+            this[SharedStore] = SharedStore.inMemory()
+            this[KeyDoorClient] = KeyDoorClient(door.meet, door.scan, door.send, door.arrive, pushID = { "id-of-${it.persistenceID}" })
+        }) {
+            val notifications = SessionNotifications(tokens = { _, onFailure -> onFailure() })
+            val one = notifications.currentRef(server, server.persistenceID)
+            assertEquals("id-of-${server.persistenceID}", one)
+            assertNotEquals(one, notifications.currentRef(second, second.persistenceID))
+        }
+    }
+
+    @Test
+    fun anIDThatWasRegisteredIsKeptUntilTheServerDroppedIt() {
+        val callback = SessionNotifications.Callback("https://relay.example/v2/notify/x", java.time.Instant.now(), "t", "fcm")
+        val saved = SessionNotifications.Saved(refs = mapOf("kit" to "old"), callbacks = mapOf("kit" to callback)).taking("worked-out", "kit")
+        assertEquals("worked-out", saved.refs["kit"])
+        assertNull("the relay's address carries the old id", saved.callbacks["kit"])
+        assertEquals("kit", saved.server("old"))
+        assertEquals("kit", saved.server("worked-out"))
+        assertEquals(saved, saved.taking("worked-out", "kit"))
     }
 }

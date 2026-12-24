@@ -145,4 +145,4 @@ private fun day(iso: String?): String? = runCatching {
 private val NAMES = mapOf("tokens_lite" to "Lite", "tokens_pro" to "Pro", "tokens_max" to "Max")
 
 /** Google Play's own page for one subscription. */
-private const val MANAGE = "https://play.google.com/store/account/subscriptions?package=ai.rhobear.openrho&sku="
+internal const val MANAGE = "https://play.google.com/store/account/subscriptions?package=ai.rhobear.openrho&sku="

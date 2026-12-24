@@ -60,7 +60,11 @@ private class PlanDesk(private val account: RhobearAccount, private val cloud: R
     /** The plan now; without one, a paid purchase the cloud hasn't heard of is handed in before anything is offered. */
     suspend fun look(): PlansFlow = answered {
         val plan = cloud.plan(account)
-        if (plan.active) return@answered PlansFlow(current = plan)
+        if (plan.active) {
+            // Without the counts the plan still shows.
+            val usage = try { cloud.planUsage(account) } catch (_: RhobearAccountError) { null }
+            return@answered PlansFlow(current = plan.copy(usage = usage?.takeIf { it.used.isNotEmpty() }))
+        }
         val owned = store.owned() ?: return@answered PlansFlow(current = plan, error = localized(R.string.app_plans_failed))
         for (paid in owned.filter { !it.isPending }) handIn(paid)?.let { return@answered it }
         if (owned.any { it.isPending }) return@answered PlansFlow(current = plan, notice = localized(R.string.app_plans_pending))

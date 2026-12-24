@@ -43,6 +43,9 @@ import java.util.Locale
 /** Who is signed in, as You shows it. [credit] is null until the cloud has said, a failure when it couldn't be read. */
 data class StartPerson(val name: String, val signedInWith: String?, val isLeaving: Boolean = false, val credit: Result<Double>? = null)
 
+/** The account's plan, as You shows it. [canCancel] only where this phone's store holds it. */
+data class StartPlan(val name: String, val line: String?, val note: String?, val canCancel: Boolean)
+
 /** US dollars, rounded down: never more than there is. */
 internal fun creditText(dollars: Double, locale: Locale = Locale.getDefault()): String =
     NumberFormat.getCurrencyInstance(locale).apply {
@@ -52,9 +55,18 @@ internal fun creditText(dollars: Double, locale: Locale = Locale.getDefault()): 
         maximumFractionDigits = 2
     }.format(BigDecimal.valueOf(dollars))
 
-/** You: the account, what the AI knows about the person, and their computers. */
+/** You: the account, what the AI knows about the person, their computers and their plan. */
 @Composable
-fun YouView(state: StartFeature.State, catalog: StartCatalog?, person: StartPerson?, computers: Int, send: (Action) -> Unit, modifier: Modifier = Modifier) {
+fun YouView(
+    state: StartFeature.State,
+    catalog: StartCatalog?,
+    person: StartPerson?,
+    computers: Int,
+    send: (Action) -> Unit,
+    modifier: Modifier = Modifier,
+    plan: StartPlan? = null,
+    onCancelPlan: () -> Unit = {},
+) {
     val colors = OpenCodeTheme.colors
     val said = state.said()
     BackHandler(enabled = state.isAboutOpen) { send(Action.AboutTapped(false)) }
@@ -104,8 +116,30 @@ fun YouView(state: StartFeature.State, catalog: StartCatalog?, person: StartPers
                 },
                 { send(Action.Asked(Request.Computers)) },
             )
+            if (person != null && plan != null) YourPlan(plan, catalog, onCancelPlan)
         }
     }
+}
+
+@Composable
+private fun YourPlan(plan: StartPlan, catalog: StartCatalog?, onCancel: () -> Unit) {
+    val colors = OpenCodeTheme.colors
+    Text(
+        stringResource(R.string.settings_start_you_plan), style = OpenCodeTextStyles.title3, color = colors.strongText,
+        modifier = Modifier.padding(top = 12.dp).semantics { heading() },
+    )
+    Row(
+        Modifier.fillMaxWidth().clip(CARD).background(startFill).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        StartPicture(catalog?.icons?.get("core"), null, Modifier.size(40.dp))
+        Column(Modifier.weight(1f)) {
+            Text(plan.name, style = OpenCodeTextStyles.headline, color = colors.text)
+            plan.line?.let { Text(it, style = OpenCodeTextStyles.footnote, color = colors.secondaryText) }
+        }
+        if (plan.canCancel) Pill(stringResource(R.string.settings_start_you_plan_cancel), enabled = true, onCancel)
+    }
+    plan.note?.let { Text(it, style = OpenCodeTextStyles.footnote, color = colors.secondaryText) }
 }
 
 @Composable
