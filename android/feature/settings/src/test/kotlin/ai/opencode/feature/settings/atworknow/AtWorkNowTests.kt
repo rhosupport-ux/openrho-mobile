@@ -369,6 +369,11 @@ class AtWorkNowTests {
         store.finish()
     }
 
+    @Test fun memoryCountsAsItIsSold() {
+        val space = OpenCodeServerHealth.Space(64L shl 30, 32L shl 30)
+        assertEquals("32 GB of 64 GB free", AtWorkNowFeature.spaceWords(space, memory = true).first)
+    }
+
     @Test fun lowMemoryWord() {
         val low = OpenCodeServerHealth.Space(64_000_000_000, 3_000_000_000)
         val plenty = OpenCodeServerHealth.Space(64_000_000_000, 30_000_000_000)

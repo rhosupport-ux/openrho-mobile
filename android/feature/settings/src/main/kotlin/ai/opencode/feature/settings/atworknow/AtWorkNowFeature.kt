@@ -376,13 +376,13 @@ class AtWorkNowFeature : Reducer<AtWorkNowFeature.State, AtWorkNowFeature.Action
             localized(R.string.settings_at_work_now_percent_busy, (minOf(1.0, maxOf(0.0, busy)) * 100).roundToInt())
 
         /** The words for a memory or disk reading, and whether it is under a tenth free. */
-        fun spaceWords(space: OpenCodeServerHealth.Space?): Pair<String, Boolean> {
+        fun spaceWords(space: OpenCodeServerHealth.Space?, memory: Boolean = false): Pair<String, Boolean> {
             val reading = space ?: return localized(R.string.settings_at_work_now_not_known) to false
             val free = reading.free ?: return localized(R.string.settings_at_work_now_not_known) to false
-            val freeText = bytes(free)
+            val freeText = bytes(free, memory)
             val total = reading.total ?: return localized(R.string.settings_at_work_now_free, freeText) to false
             if (total <= 0) return localized(R.string.settings_at_work_now_free, freeText) to false
-            return localized(R.string.settings_at_work_now_free_of, freeText, bytes(total)) to (free.toDouble() / total < 0.1)
+            return localized(R.string.settings_at_work_now_free_of, freeText, bytes(total, memory)) to (free.toDouble() / total < 0.1)
         }
 
         fun freeFraction(space: OpenCodeServerHealth.Space?): Double? {
@@ -392,9 +392,10 @@ class AtWorkNowFeature : Reducer<AtWorkNowFeature.State, AtWorkNowFeature.Action
             return (free.toDouble() / total).coerceIn(0.0, 1.0)
         }
 
-        fun bytes(count: Long): String {
+        /** Memory is sold in 1024s and disks in 1000s: a 64 GB computer says 64 GB. */
+        fun bytes(count: Long, memory: Boolean = false): String {
             val format = java.text.DecimalFormat("0.#", java.text.DecimalFormatSymbols(java.util.Locale.US))
-            return localized(R.string.settings_at_work_now_gigabytes, format.format(count / 1_000_000_000.0))
+            return localized(R.string.settings_at_work_now_gigabytes, format.format(count / if (memory) 1_073_741_824.0 else 1_000_000_000.0))
         }
 
         /** A computer that answered without `health`: it predates the field. */
