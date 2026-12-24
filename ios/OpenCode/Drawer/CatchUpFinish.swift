@@ -251,6 +251,7 @@ struct DrawerCatchUpFinishedLabel: View {
   let fromCount: Int
   let reducedMotion: Bool
   let cornerRadius: CGFloat
+  var isForYou = false
   @State private var isSettled = false
 
   var body: some View {
@@ -282,7 +283,7 @@ struct DrawerCatchUpFinishedLabel: View {
     rollStyle.bounce = 0
     return DrawerShortcutLabel(systemImage: "rectangle.stack") {
       ZStack(alignment: .leading) {
-        Text("Catch Up")
+        Text(isForYou ? "For You" : "Catch Up")
           .opacity(frame.oldTitleOpacity)
           .offset(y: frame.oldTitleOffset)
           .blur(radius: frame.oldTitleBlur)

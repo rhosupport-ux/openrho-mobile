@@ -33,7 +33,7 @@ struct InboxSidebarList: View {
         if catchUpCount > 0 {
           Button(action: openCatchUp) {
             HStack {
-              Label("Catch Up", systemImage: "rectangle.stack")
+              Label(store.offersForYou ? "For You" : "Catch Up", systemImage: "rectangle.stack")
                 .foregroundStyle(.primary)
               Spacer()
               Text(catchUpCount, format: .number)

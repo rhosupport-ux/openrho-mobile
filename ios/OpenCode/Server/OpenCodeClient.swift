@@ -141,6 +141,8 @@ nonisolated struct OpenCodeClient: Sendable {
   /// Turns Always Notify on (with the phone's callback) or off (nil), keeping
   /// the session's other metadata.
   var setAlwaysNotify: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ callbackURL: URL?) async throws(OpenCodeClientError) -> Void
+  /// Takes the For You card `cardID` off the session, or puts `restored` back.
+  var updateForYou: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ cardID: String, _ restored: ForYouCard?) async throws(OpenCodeClientError) -> Void = { _, _, _, _ in }
   /// Queues a compaction; it runs after the session's current run.
   var compactSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   /// Undoes from a message on (V2's `revert/stage`, as the TUI's `/undo`):
@@ -287,6 +289,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     archiveSession: requestArchiveSession,
     unarchiveSession: requestUnarchiveSession,
     setAlwaysNotify: requestSetAlwaysNotify,
+    updateForYou: requestUpdateForYou,
     compactSession: requestCompactSession,
     stageRevert: requestStageRevert,
     clearRevert: requestClearRevert,
