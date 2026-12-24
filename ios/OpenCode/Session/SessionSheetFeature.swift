@@ -102,7 +102,7 @@ struct SessionSheetFeature {
   @Dependency(\.continuousClock) var clock
   @Dependency(\.sessionExport) var sessionExport
   @Dependency(\.pasteboard) var pasteboard
-  @Dependency(\.sessionTimers) var sessionTimers
+  @Dependency(\.sessionTimersClient) var sessionTimers
 
   var body: some Reducer<State, Action> {
     BindingReducer()
