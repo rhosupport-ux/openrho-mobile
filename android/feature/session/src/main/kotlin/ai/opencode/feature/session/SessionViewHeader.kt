@@ -170,8 +170,9 @@ internal data class SessionHeaderModel(
          * first send changes nothing here; a real title replaces it in the same capsule.
          */
         fun headerTitleText(state: State): String? {
-            val session = state.session ?: return if (state.isDraft) localized(R.string.session_new_session_title) else null
-            if (readsNewSession(state)) return localized(R.string.session_new_session_title)
+            val untitled = if (state.isFirstChat) R.string.session_new_chat_title else R.string.session_new_session_title
+            val session = state.session ?: return if (state.isDraft) localized(untitled) else null
+            if (readsNewSession(state)) return localized(untitled)
             return session.title
         }
 

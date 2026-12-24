@@ -7,6 +7,7 @@ import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeProject
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
@@ -42,6 +43,12 @@ class FirstComputerPairingTests {
         // Erasing it doesn't bring them back.
         store.send(Action.Binding(BindingAction.Draft(""))) { it.copy(draft = "") }
         store.finish()
+    }
+
+    @Test fun theFirstChatIsCalledAChatAndLaterOnesSessions() = sessionTest { h ->
+        val state = h.state { SessionFeature.State.draft(server = testServer, draftProject = project("/web"), projects = listOf(project("/web"))) }
+        assertEquals("New Session", SessionHeaderModel.headerTitleText(state))
+        assertEquals("New Chat", SessionHeaderModel.headerTitleText(state.copy(isFirstChat = true)))
     }
 
     @Test fun aComputerWithNothingToThinkWithSaysSoUntilItHas() = sessionTest { h ->
