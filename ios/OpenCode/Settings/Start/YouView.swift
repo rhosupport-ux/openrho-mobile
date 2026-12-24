@@ -29,11 +29,16 @@ struct YouView: View {
             title: "About you", note: "What you do, how you want to see it, what to connect",
             action: { store.send(.aboutTapped(true)) }
           ) {
-            StartPicture(file: catalog?.jobs.first { $0.id == store.answers.job }?.icon ?? catalog?.icons["settings"])
+            StartPicture(file: catalog?.jobs.first { $0.id == store.answers.job }?.icon ?? catalog?.icons["cub"])
               .frame(width: 40, height: 40)
           }
           StartRow(title: "My Servers", note: connected, action: { store.send(.asked(.computers)) }) {
             StartPicture(file: catalog?.icons["machines"]).frame(width: 40, height: 40)
+          }
+          if computers > 0 {
+            StartRow(title: "Settings", note: "Look, language, keys, models and voice", action: { store.send(.asked(.settings)) }) {
+              StartPicture(file: catalog?.icons["settings"]).frame(width: 40, height: 40)
+            }
           }
           if person != nil { YourPlan(store: plan, icon: catalog?.icons["core"]) }
         }

@@ -53,6 +53,7 @@ struct StartFeature {
     case ask(String)
     /// The computers: the list, or how to connect the first one.
     case computers
+    case settings
     case signOut
     case signIn
   }
