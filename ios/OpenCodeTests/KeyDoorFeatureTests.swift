@@ -31,11 +31,11 @@ struct KeyDoorFeatureTests {
   }
 
   private func client(
-    meet: @escaping @Sendable (OpenCodeServer, String) async throws(KeyDoorError) -> KeyDoorClient.Meeting = { _, _ in
+    meet: @escaping @Sendable (OpenCodeServer, String) async throws(KeyDoorError) -> KeyDoorClient.Meeting = { _, _ throws(KeyDoorError) in
       throw .closed
     },
     scan: @escaping @Sendable (OpenCodeServer, KeyDoor.Scanned, String) async throws(KeyDoorError) -> KeyDoorKeys = {
-      _, _, _ in throw .closed
+      _, _, _ throws(KeyDoorError) in throw .closed
     },
     arrive: @escaping @Sendable (OpenCodeServer) async throws(KeyDoorError) -> Void = { _ in }
   ) -> KeyDoorClient {
@@ -124,7 +124,7 @@ struct KeyDoorFeatureTests {
   @Test func aComputerThatIsTooOldSaysSo() async {
     resetKeys()
     defer { resetKeys() }
-    let store = makeStore(client(scan: { _, _, _ in throw .unsupported }))
+    let store = makeStore(client(scan: { _, _, _ throws(KeyDoorError) in throw .unsupported }))
     await store.send(.codeRead(link)) { $0.step = .connecting(done: 0) }
     await store.receive(.refused(.unsupported)) { $0.step = .failed(.unsupported) }
     await store.finish()
@@ -133,7 +133,7 @@ struct KeyDoorFeatureTests {
   @Test func aComputerThatDoesNotAnswerSaysSo() async {
     resetKeys()
     defer { resetKeys() }
-    let store = makeStore(client(scan: { _, _, _ in
+    let store = makeStore(client(scan: { _, _, _ throws(KeyDoorError) in
       throw .request(OpenCodeClientError.unreachable(.timedOut))
     }))
     await store.send(.codeRead(link)) { $0.step = .connecting(done: 0) }
@@ -149,7 +149,7 @@ struct KeyDoorFeatureTests {
     let arrivals = LockIsolated(0)
     let store = makeStore(client(
       scan: { _, _, _ in keys },
-      arrive: { _ in
+      arrive: { _ throws(KeyDoorError) in
         if arrivals.withValue({ $0 += 1; return $0 }) == 1 {
           throw .request(OpenCodeClientError.unreachable(.timedOut))
         }
@@ -178,7 +178,7 @@ struct KeyDoorFeatureTests {
     keys.computers = [Self.computerKey]
     let store = makeStore(client(
       scan: { _, _, _ in keys },
-      arrive: { _ in throw .notLetIn }
+      arrive: { _ throws(KeyDoorError) in throw .notLetIn }
     ))
 
     await store.send(.codeRead(link)) { $0.step = .connecting(done: 0) }
@@ -288,7 +288,7 @@ struct KeyDoorFeatureTests {
     defer { resetKeys() }
     let phone = KeyDoorKeys.fresh()
     let computer = try meeting(phone: phone)
-    let store = makeStore(client(scan: { _, _, _ in throw .closed }))
+    let store = makeStore(client(scan: { _, _, _ throws(KeyDoorError) in throw .closed }))
     let code = link
 
     await store.send(.codeRead(code)) { $0.step = .connecting(done: 0) }

@@ -9,11 +9,11 @@ struct FilesPageTests {
   private let root = "/srv/code/app"
   private let sources = "/srv/code/app/Sources"
 
-  private func listing(_ directory: String, folders: [String] = [], files: [String] = []) -> OpenCodeDirectoryListing {
+  private nonisolated func listing(_ directory: String, folders: [String] = [], files: [String] = []) -> OpenCodeDirectoryListing {
     OpenCodeDirectoryListing(directory: directory, folders: folders, files: files)
   }
 
-  private func file(_ relativePath: String) -> OpenCodeAutocompleteFile {
+  private nonisolated func file(_ relativePath: String) -> OpenCodeAutocompleteFile {
     OpenCodeAutocompleteFile(relativePath: relativePath, absolutePath: root + "/" + relativePath, directory: root)
   }
 
@@ -111,7 +111,7 @@ struct FilesPageTests {
     } withDependencies: {
       $0.continuousClock = TestClock()
       $0.openCodeClient.listDirectory = { _, _ throws(OpenCodeClientError) in
-        if attempts.increment() == 1 {
+        if attempts.withValue({ $0 += 1; return $0 }) == 1 {
           throw OpenCodeClientError(message: OpenCodeClientError.unreachableMessage)
         }
         return self.listing(self.root)
@@ -166,7 +166,7 @@ struct FilesPageTests {
       FilesPageFeature()
     } withDependencies: {
       $0.continuousClock = clock
-      $0.openCodeClient.findFiles = { _, directory, query, _ in
+      $0.openCodeClient.findFiles = { _, directory, query, _ throws(OpenCodeClientError) in
         queries.withValue { $0.append(query) }
         if query == "read" {
           for await _ in gate.stream { break }
@@ -231,7 +231,7 @@ struct FilesPageTests {
     } withDependencies: {
       $0.continuousClock = ImmediateClock()
       $0.openCodeClient.findFiles = { _, _, _, _ throws(OpenCodeClientError) in
-        if attempts.increment() == 1 { throw OpenCodeClientError(message: OpenCodeClientError.unreachableMessage) }
+        if attempts.withValue({ $0 += 1; return $0 }) == 1 { throw OpenCodeClientError(message: OpenCodeClientError.unreachableMessage) }
         return []
       }
     }

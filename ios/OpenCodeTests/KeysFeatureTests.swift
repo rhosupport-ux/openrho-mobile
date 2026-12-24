@@ -16,10 +16,10 @@ struct KeysFeatureTests {
 
   private var noDoor: KeyDoorClient {
     KeyDoorClient(
-      meet: { _, _ in throw .closed },
-      scan: { _, _, _ in throw .closed },
-      send: { _, _ in throw .closed },
-      arrive: { _ in throw .closed }
+      meet: { _, _ throws(KeyDoorError) in throw .closed },
+      scan: { _, _, _ throws(KeyDoorError) in throw .closed },
+      send: { _, _ throws(KeyDoorError) in throw .closed },
+      arrive: { _ throws(KeyDoorError) in throw .closed }
     )
   }
 
@@ -126,7 +126,7 @@ struct KeysFeatureTests {
 
   @Test func theComputerCannotBeReachedSaysSo() async {
     let error = OpenCodeClientError.unreachable(.timedOut)
-    let store = makeStore(away, integrations: { _ in throw error })
+    let store = makeStore(away, integrations: { _ throws(OpenCodeClientError) in throw error })
     await store.send(.task) { $0.isLoading = true }
     await store.receive(.loadFailed(error)) {
       $0.isLoading = false
@@ -137,7 +137,7 @@ struct KeysFeatureTests {
 
   @Test func aComputerTooOldSaysWhatToUpdate() async {
     let error = OpenCodeClientError(message: "The server returned HTTP 404.", statusCode: 404)
-    let store = makeStore(away, integrations: { _ in throw error })
+    let store = makeStore(away, integrations: { _ throws(OpenCodeClientError) in throw error })
     await store.send(.task) { $0.isLoading = true }
     await store.receive(.loadFailed(error)) {
       $0.isLoading = false
@@ -148,7 +148,7 @@ struct KeysFeatureTests {
 
   @Test func fromAwayWithoutBeingLetInOffersTheDoor() async {
     let error = OpenCodeClientError(message: "Forbidden", statusCode: 403, refusal: "phone_not_let_in")
-    let store = makeStore(away, integrations: { _ in throw error })
+    let store = makeStore(away, integrations: { _ throws(OpenCodeClientError) in throw error })
     await store.send(.task) { $0.isLoading = true }
     await store.receive(.loadFailed(error)) {
       $0.isLoading = false
@@ -171,7 +171,7 @@ struct KeysFeatureTests {
     keys.computers = [KeyDoor.random32()]
     let added = LockIsolated<String?>(nil)
     let door = KeyDoorClient(
-      meet: { _, _ in throw .closed },
+      meet: { _, _ throws(KeyDoorError) in throw .closed },
       scan: { _, _, _ in keys },
       send: { _, request in
         if case let .add(provider, key) = request {
@@ -180,7 +180,7 @@ struct KeysFeatureTests {
       },
       arrive: { _ in }
     )
-    let store = makeStore(away, door: door, integrations: { _ in
+    let store = makeStore(away, door: door, integrations: { _ throws(OpenCodeClientError) in
       if loads.withValue({ $0 += 1; return $0 }) == 1 {
         throw OpenCodeClientError(message: "Forbidden", statusCode: 403, refusal: "phone_not_let_in")
       }
@@ -289,9 +289,9 @@ struct KeysFeatureTests {
     let list = [openAI(keys: [], active: nil)]
     let maker = KeysFeature.makers(from: list, away: true, previous: nil)[0]
     let door = KeyDoorClient(
-      meet: { _, _ in throw .closed },
-      scan: { _, _, _ in throw .closed },
-      send: { _, _ in throw .keyRefused },
+      meet: { _, _ throws(KeyDoorError) in throw .closed },
+      scan: { _, _, _ throws(KeyDoorError) in throw .closed },
+      send: { _, _ throws(KeyDoorError) in throw .keyRefused },
       arrive: { _ in }
     )
     let store = makeStore(away, door: door, integrations: { _ in list })
@@ -315,7 +315,7 @@ struct KeysFeatureTests {
     let store = makeStore(
       home,
       integrations: { _ in list },
-      connect: { _, _, _ in
+      connect: { _, _, _ throws(OpenCodeClientError) in
         throw OpenCodeClientError(message: "Bad", statusCode: 400, refusal: "key_format")
       }
     )
@@ -381,8 +381,8 @@ struct KeysFeatureTests {
     let second = openAI(keys: [("cred_1", "default"), ("cred_2", "Work")], active: "cred_2")
     let picks = LockIsolated<[String]>([])
     let door = KeyDoorClient(
-      meet: { _, _ in throw .closed },
-      scan: { _, _, _ in throw .closed },
+      meet: { _, _ throws(KeyDoorError) in throw .closed },
+      scan: { _, _, _ throws(KeyDoorError) in throw .closed },
       send: { _, request in
         if case let .pick(provider, credentialID) = request {
           picks.withValue { $0.append("\(provider.rawValue)|\(credentialID)") }
@@ -452,9 +452,9 @@ struct KeysFeatureTests {
     let list = [openAI(keys: [], active: nil)]
     let maker = KeysFeature.makers(from: list, away: true, previous: nil)[0]
     let door = KeyDoorClient(
-      meet: { _, _ in throw .closed },
-      scan: { _, _, _ in throw .closed },
-      send: { _, _ in throw .notLetIn },
+      meet: { _, _ throws(KeyDoorError) in throw .closed },
+      scan: { _, _, _ throws(KeyDoorError) in throw .closed },
+      send: { _, _ throws(KeyDoorError) in throw .notLetIn },
       arrive: { _ in }
     )
     let store = makeStore(away, door: door, integrations: { _ in list })
