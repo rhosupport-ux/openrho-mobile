@@ -23,15 +23,14 @@ struct ServerDetailsSettingsSection: View {
 /// action, then three tiles (MCP servers, Accounts, Skills) that each open a
 /// tray with the full list. Values on a 4 pt grid; radii 26 tiles, 22 banners.
 struct ServerDetailsView: View {
-  @State private var store: StoreOf<ServerDetailsFeature>
-  @State private var code = ""
+  @State private var store: StoreOf<ServerCapabilitiesFeature>
   @Namespace private var zoom
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   init(server: OpenCodeServer) {
-    _store = State(initialValue: Store(initialState: ServerDetailsFeature.State(server: server)) {
-      ServerDetailsFeature()
+    _store = State(initialValue: Store(initialState: ServerCapabilitiesFeature.State(server: server)) {
+      ServerCapabilitiesFeature()
     })
   }
 
@@ -54,28 +53,26 @@ struct ServerDetailsView: View {
       ServerDetailsTray(store: store, tray: tray)
         .navigationTransition(.zoom(sourceID: tray.id, in: zoom))
     }
-    .alert(
-      "Paste the Code",
-      isPresented: Binding(get: { store.awaitingCode }, set: { if !$0, store.awaitingCode { store.send(.codeCancelled) } })
-    ) {
-      TextField("Code", text: $code)
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-      Button("Cancel", role: .cancel) { store.send(.codeCancelled) }
-      Button("Sign In") {
-        store.send(.codeSubmitted(code))
-        code = ""
-      }
-    } message: {
-      Text(store.signIn?.attempt.instructions ?? "")
-    }
-    // The pasted authorization code shows in a plain field.
-    .hidesFromScreenshots(while: store.awaitingCode)
+    .capabilitiesCodeAlert(store)
+    .capabilitiesDoor(store)
   }
 
   @ViewBuilder
   private var content: some View {
-    if let capabilities = store.capabilities {
+    if store.needsDoor {
+      VStack(alignment: .leading, spacing: 12) {
+        Button { store.send(.doorTapped) } label: {
+          Label(KeyDoorWords.letIn, systemImage: "key.fill")
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("server-details-door")
+        Text(KeyDoorWords.unknownPhoneDescription(store.server.friendlyName))
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+      }
+      .padding(.top, 80)
+    } else if let capabilities = store.capabilities {
       VStack(spacing: 12) {
         if let error = store.mcpError {
           Label(error, systemImage: "exclamationmark.circle.fill")
@@ -87,9 +84,9 @@ struct ServerDetailsView: View {
         }
         ForEach(store.problems) { mcp in
           ProblemBanner(mcp: mcp) {
-            if let action = ServerDetailsFeature.Action.primaryAction(for: mcp) { store.send(action) }
+            if let action = ServerCapabilitiesFeature.Action.primaryAction(for: mcp) { store.send(action) }
           }
-            .matchedTransitionSource(id: ServerDetailsFeature.Tray.server(mcp.name).id, in: zoom)
+            .matchedTransitionSource(id: ServerCapabilitiesFeature.Tray.server(mcp.name).id, in: zoom)
             .onTapGesture { store.send(.trayChanged(.server(mcp.name))) }
             .motionSwapTransition()
         }
@@ -221,7 +218,7 @@ struct ServerDetailsView: View {
   }
 
   private func overviewTile<Content: View>(
-    tray: ServerDetailsFeature.Tray,
+    tray: ServerCapabilitiesFeature.Tray,
     title: String,
     value: String,
     id: String,

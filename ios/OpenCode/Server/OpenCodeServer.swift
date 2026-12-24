@@ -317,11 +317,21 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
           ["http", "https"].contains(components.scheme?.lowercased() ?? ""),
           components.host?.isEmpty == false
     else { return nil }
-    components.path = path
+    components.percentEncodedPath = Self.encodedPath(path)
     components.percentEncodedPath = relayPath + components.percentEncodedPath
     components.queryItems = query.isEmpty ? nil : query
     components.fragment = nil
     return components.url
+  }
+
+  /// Each part is decoded and encoded once, so a part already escaped as one
+  /// (`a%2Fb`) stays one part and a raw space becomes `%20`.
+  private static func encodedPath(_ path: String) -> String {
+    path.split(separator: "/", omittingEmptySubsequences: false).map { part in
+      let decoded = String(part).removingPercentEncoding ?? String(part)
+      return decoded.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed.subtracting(["/"])) ?? String(part)
+    }
+    .joined(separator: "/")
   }
 
   /// `/v1/machines/<id>/c` for one of the account's computers

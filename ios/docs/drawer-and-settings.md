@@ -1056,7 +1056,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   `Motion.surface`; a swipe's release commits by `MotionRelease.shouldCommit` and settles
   from the finger's speed. Reduce Motion cross-fades, a swipe's release included. Every way
   in sets `HomeFeature.State.isSettingsShown`.
-- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Keys, What May It Do (every lasting yes, taken back with a tap), Voice, and
+- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Keys, What May It Do (every lasting yes, taken back with a tap), Skills, Connectors, Voice, and
   Notifications; What’s New, **Controls & Shortcuts** (`settings-controls-and-shortcuts`) and
   **Send Feedback** (`settings-feedback`); Server Details while
   that experiment is on; then
@@ -1146,7 +1146,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   action use the same route availability. The full precedence table is in
   [voice.md](voice.md#engines-and-settings).
 - **Server Details** page (OC-513, D-125 Overview Tiles;
-  `ServerDetails.swift` reducer, `ServerDetailsView.swift`, `ServerDetailsTrays.swift`,
+  `ServerCapabilities.swift` reducer, `ServerDetailsView.swift`, `ServerDetailsTrays.swift`,
   `ServerBrand.swift`): the last row of Settings › Developer (p217), keyed by the server's
   `persistenceID` so a server switch opens a fresh page. One unscoped read each of
   `GET /api/mcp`, `/api/skill`, and `/api/integration` (no `location`, so it never fans out).
@@ -1166,6 +1166,24 @@ window and every path below is off there (`SceneWindows.isSupported`,
   server sends no logos: known services use bundled marks (`mcp-*`, `provider-*` in
   `ProviderIcons.xcassets`), others a monogram tile. The server has no plan or usage route.
   Pull to refresh.
+- **Skills** and **Connectors** pages (`SkillsView.swift`, `ConnectorsView.swift`, both on
+  `ServerCapabilitiesFeature` with `page` `.skills` / `.connectors`): two rows right after
+  What May It Do. Skills reads `GET /api/skill` and lists each skill's name, one line of what
+  it is for, and a switch; `on` missing on an older computer means no switch and the state
+  **On**. A switch moves at once, is locked while
+  `POST /api/experimental/skill/{id}/turn` runs, and goes back with one sentence when it
+  fails; 404 reads “This skill is gone” and rereads the list. Two quick presses: the last wish
+  wins, never two calls at once for one row. Connectors reads `GET /api/mcp` and lists each
+  server's name, its state in words (**Ready**, **Connecting**, **Needs Sign-In**, **Off**,
+  **Couldn’t Connect**) and a switch, on for Ready and Connecting. **Needs Sign-In** offers
+  **Sign In** where today's code can sign in; from away or without an integration it says
+  **Sign in on your computer** / **Change this at your computer**. **Couldn’t Connect** shows
+  its reason on a tap and **Try Again**. From away a phone the computer doesn't know yet gets
+  one **Let This Phone In** row opening `KeyDoorFeature`, then the list loads by itself.
+  Each page says its own words for a first load, a computer that is off, an empty list, and an
+  old computer without the route, with **Try Again** where trying helps; an old list stays
+  while a new one loads. Nothing is added or removed from the phone. The overview page keeps
+  its look and uses the same reducer.
 - **Experimental** page (`ExperimentalSettingsView`, `Settings › Experimental`): the
   experiments in open groups by `ExperimentalGroup` (Composer, Calls, Drawer, Transcript;
   [experiments.md](experiments.md#settings)), nothing else.

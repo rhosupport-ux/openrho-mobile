@@ -1,0 +1,254 @@
+import ComposableArchitecture
+import SwiftUI
+
+/// Settings › Connectors: the computer's MCP servers, each with its state in
+/// words and a switch. Nothing is added or removed here.
+struct ConnectorsView: View {
+  @State private var store: StoreOf<ServerCapabilitiesFeature>
+  @State private var reasonFor: OpenCodeMCPServer?
+
+  init(server: OpenCodeServer) {
+    _store = State(initialValue: Store(initialState: ServerCapabilitiesFeature.State(server: server, page: .connectors)) {
+      ServerCapabilitiesFeature()
+    })
+  }
+
+  var body: some View {
+    List {
+      content
+    }
+    .overlay { stateView }
+    .listSectionSpacing(.compact)
+    .navigationTitle("Connectors")
+    .screenName("Settings › Connectors")
+    .navigationBarTitleDisplayMode(.inline)
+    .task { store.send(.task) }
+    .onDisappear { store.send(.disappeared) }
+    .refreshable { await store.send(.refreshPulled).finish() }
+    .capabilitiesCodeAlert(store)
+    .capabilitiesDoor(store)
+    .capabilitiesReturnRefresh(store)
+    .alert(reasonTitle, isPresented: reasonShown, presenting: reasonFor) { mcp in
+      Button("Try Again") { store.send(.connectTapped(mcp.name)) }
+      Button("OK", role: .cancel) {}
+    } message: { mcp in
+      Text(mcp.connectorReason ?? "The computer didn’t say why.")
+    }
+    .accessibilityIdentifier("settings-connectors")
+  }
+
+  private var reasonTitle: String {
+    guard let reasonFor else { return "Couldn’t Connect" }
+    return "Couldn’t Connect \(ServerBrand.mcp(reasonFor.name).name)"
+  }
+
+  private var reasonShown: Binding<Bool> {
+    Binding(get: { reasonFor != nil }, set: { if !$0 { reasonFor = nil } })
+  }
+
+  @ViewBuilder
+  private var content: some View {
+    if store.needsDoor {
+      Section {
+        Button { store.send(.doorTapped) } label: {
+          Label(KeyDoorWords.letIn, systemImage: "key.fill")
+        }
+        .frame(minHeight: 44)
+        .accessibilityIdentifier("connectors-door")
+      } footer: {
+        Text(KeyDoorWords.unknownPhoneDescription(store.server.friendlyName))
+      }
+    } else if store.capabilities != nil {
+      let servers = store.mcpServers
+      if servers.isEmpty {
+        Section {
+          Text("No connectors on this computer yet. Add them in OpenRho on your computer.")
+            .foregroundStyle(.secondary)
+        } footer: {
+          if let error = store.mcpError {
+            Text(error).foregroundStyle(.red)
+          } else if let problem = store.loadProblem {
+            Text(problem.sentence).foregroundStyle(.red)
+            Button("Try Again") { store.send(.refreshPulled) }
+          }
+        }
+      } else {
+        Section {
+          ForEach(servers) { mcp in
+            ConnectorRow(
+              mcp: mcp,
+              isChanging: store.changingMCP.contains(mcp.name),
+              signInOption: store.signInOption(mcp),
+              onToggle: { store.send(.connectorToggled(name: mcp.name, on: $0)) },
+              onSignIn: { store.send(.signInTapped(mcp.name)) },
+              onTryAgain: { store.send(.connectTapped(mcp.name)) },
+              onShowReason: { reasonFor = mcp }
+            )
+          }
+        } footer: {
+          if let error = store.mcpError {
+            Text(error).foregroundStyle(.red)
+          } else if let problem = store.loadProblem {
+            Text(problem.sentence).foregroundStyle(.red)
+            Button("Try Again") { store.send(.refreshPulled) }
+          }
+        }
+      }
+    }
+  }
+
+  @ViewBuilder
+  private var stateView: some View {
+    if store.needsDoor {
+      EmptyView()
+    } else if store.capabilities == nil {
+      if let problem = store.loadProblem {
+        switch problem {
+        case let .unreachable(name):
+          ContentUnavailableView {
+            Label("Couldn’t Reach \(name)", systemImage: "wifi.exclamationmark")
+          } description: {
+            Text("Check that it’s on and OpenRho is open.")
+          } actions: {
+            Button("Try Again") { store.send(.refreshPulled) }
+              .openCodeSecondaryButton()
+          }
+        case .tooOld:
+          ContentUnavailableView {
+            Label("Update OpenRho on \(store.server.friendlyName)", systemImage: "desktopcomputer")
+          } description: {
+            Text("Its version doesn’t have this list yet.")
+          } actions: {
+            Button("Try Again") { store.send(.refreshPulled) }
+              .openCodeSecondaryButton()
+          }
+        case let .other(message):
+          ContentUnavailableView {
+            Label("Couldn’t Load Connectors", systemImage: "exclamationmark.triangle")
+          } description: {
+            Text(message)
+          } actions: {
+            Button("Try Again") { store.send(.refreshPulled) }
+              .openCodeSecondaryButton()
+          }
+        }
+      } else if let error = store.error {
+        ContentUnavailableView {
+          Label("Couldn’t Load Connectors", systemImage: "exclamationmark.triangle")
+        } description: {
+          Text(error)
+        } actions: {
+          Button("Try Again") { store.send(.refreshPulled) }
+            .openCodeSecondaryButton()
+        }
+      } else {
+        ProgressView("Loading Connectors")
+      }
+    }
+  }
+}
+
+private struct ConnectorRow: View {
+  let mcp: OpenCodeMCPServer
+  let isChanging: Bool
+  let signInOption: ServerCapabilitiesFeature.SignInOption?
+  let onToggle: (Bool) -> Void
+  let onSignIn: () -> Void
+  let onTryAgain: () -> Void
+  let onShowReason: () -> Void
+
+  private var displayName: String { ServerBrand.mcp(mcp.name).name }
+
+  private var canToggle: Bool {
+    switch mcp.status {
+    case .connected, .disabled, .unknown: true
+    default: false
+    }
+  }
+
+  private var showsReason: Bool {
+    switch mcp.status {
+    case .failed, .unknown: mcp.connectorReason != nil
+    default: false
+    }
+  }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 6) {
+      HStack(alignment: .center, spacing: 12) {
+        VStack(alignment: .leading, spacing: 2) {
+          Text(displayName)
+          statusLine
+        }
+        Spacer(minLength: 0)
+        Toggle("", isOn: Binding(get: { mcp.status.connectorSwitchOn }, set: onToggle))
+          .labelsHidden()
+          .disabled(!canToggle || isChanging)
+          .accessibilityLabel(displayName)
+          .accessibilityValue(mcp.status.connectorWords)
+          .accessibilityIdentifier("connectors-switch-\(mcp.name)")
+      }
+      actions
+    }
+    .padding(.vertical, 2)
+  }
+
+  @ViewBuilder
+  private var statusLine: some View {
+    HStack(spacing: 6) {
+      if isChanging {
+        ProgressView().controlSize(.mini)
+      }
+      if showsReason {
+        Button(action: onShowReason) {
+          HStack(spacing: 2) {
+            Text(mcp.status.connectorWords)
+            Image(systemName: "info.circle")
+              .font(.caption)
+          }
+          .font(.subheadline)
+          .foregroundStyle(mcp.status.tint)
+        }
+        .buttonStyle(.plain)
+        .frame(minHeight: 44, alignment: .leading)
+        .accessibilityHint("Shows why it couldn’t connect.")
+        .accessibilityIdentifier("connectors-reason-\(mcp.name)")
+      } else {
+        Text(mcp.status.connectorWords)
+          .font(.subheadline)
+          .foregroundStyle(mcp.status.tint)
+      }
+    }
+  }
+
+  @ViewBuilder
+  private var actions: some View {
+    switch mcp.status {
+    case .needsAuth:
+      switch signInOption {
+      case .button:
+        Button("Sign In", action: onSignIn)
+          .buttonStyle(CapsuleActionStyle(kind: .prominent))
+          .disabled(isChanging)
+          .accessibilityIdentifier("connectors-sign-in-\(mcp.name)")
+      case .signInOnComputer:
+        Text("Sign in on your computer")
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+      case .changeAtComputer:
+        Text("Change this at your computer")
+          .font(.footnote)
+          .foregroundStyle(.secondary)
+      case nil:
+        EmptyView()
+      }
+    case .failed, .unknown:
+      Button("Try Again", action: onTryAgain)
+        .buttonStyle(CapsuleActionStyle(kind: .inverse))
+        .disabled(isChanging)
+        .accessibilityIdentifier("connectors-try-again-\(mcp.name)")
+    default:
+      EmptyView()
+    }
+  }
+}

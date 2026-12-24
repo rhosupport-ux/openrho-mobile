@@ -125,6 +125,18 @@ struct SessionSettingsView: View {
         }
         .accessibilityIdentifier("settings-what-may-it-do")
         NavigationLink {
+          SkillsView(server: home.server)
+        } label: {
+          SettingsRow("Skills", symbol: "book.closed", color: .purple)
+        }
+        .accessibilityIdentifier("settings-skills")
+        NavigationLink {
+          ConnectorsView(server: home.server)
+        } label: {
+          SettingsRow("Connectors", symbol: "server.rack", color: .teal)
+        }
+        .accessibilityIdentifier("settings-connectors")
+        NavigationLink {
           VoiceSettingsView(server: home.server, sessions: home.sessions) { home.send(.settings($0)) }
         } label: {
           SettingsRow("Voice", symbol: "waveform", color: .indigo, value: voiceModeEnabled ? "On" : "Off")
