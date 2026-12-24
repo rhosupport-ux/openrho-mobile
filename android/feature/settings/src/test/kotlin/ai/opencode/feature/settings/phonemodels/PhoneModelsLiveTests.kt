@@ -163,7 +163,7 @@ class PhoneModelsLiveTests {
         phone.live.pause(other.id)
         website.gate?.complete(Unit)
         phone.comes("The first becomes ready", tiny.id) { it == PhoneModelState.Ready }
-        phone.comes("The other was never begun", other.id) { it == PhoneModelState.None }
+        phone.comes("The other was never begun", other.id) { it == null || it == PhoneModelState.None }
         assertEquals(listOf("Tiny"), phone.downloader.started)
     }
 

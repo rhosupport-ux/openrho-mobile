@@ -32,10 +32,13 @@ import ai.opencode.phone.PhoneModelFailure
 import ai.opencode.phone.PhoneModelHit
 import ai.opencode.phone.PhoneModelState
 import ai.opencode.phone.PhoneModelVerdict
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -76,8 +79,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.launch
@@ -86,12 +87,11 @@ import kotlinx.coroutines.launch
 @Composable
 fun PhoneModelsView(settings: SettingsStore) = PhoneModelsPage(onBack = { settings.send(SettingsFeature.Action.BackTapped) })
 
-/** The same page before there is a computer, over the start's tabs: with a model ready, [onChat] opens the first chat with it. */
+/** The same page before there is a computer, in place of the start's tabs: with a model ready, [onChat] opens the first chat with it. */
 @Composable
-fun PhoneModelsPresenter(onClose: () -> Unit, onChat: () -> Unit) {
-    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        PhoneModelsPage(onClose, onChat)
-    }
+fun FirstPhoneModelsView(onClose: () -> Unit, onChat: () -> Unit) {
+    BackHandler(onBack = onClose)
+    PhoneModelsPage(onClose, onChat)
 }
 
 /** Its store lives as long as the page. */
@@ -116,7 +116,7 @@ private fun PhoneModelsPage(onBack: () -> Unit, onChat: (() -> Unit)? = null) {
                 OpenCodePrimaryButton(
                     stringResource(R.string.settings_phone_models_chat),
                     onClick = onChat,
-                    modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.fillMaxWidth().background(OpenCodeTheme.colors.groupedCanvas).navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
                 )
             }
         },
@@ -573,6 +573,8 @@ private fun Press(text: String, about: String? = null, isDestructive: Boolean = 
     TextButton(
         onClick = onClick,
         enabled = enabled,
+        // The word stands on the text's own edge.
+        contentPadding = PaddingValues(end = 24.dp),
         modifier = Modifier.heightIn(min = 48.dp).then(if (spoken == null) Modifier else Modifier.semantics { contentDescription = spoken }),
     ) {
         val color = if (isDestructive) OpenCodeTheme.colors.destructive else MaterialTheme.colorScheme.primary

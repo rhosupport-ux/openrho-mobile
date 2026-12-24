@@ -127,17 +127,19 @@ val PushedSign.words: Int
         PushedSign.Merged -> R.string.session_state_merged
         PushedSign.Closed -> R.string.session_pushed_closed
         PushedSign.Draft -> R.string.session_pushed_draft
+        PushedSign.Conflict -> R.string.session_pushed_conflict
+        PushedSign.ChecksFailed -> R.string.session_pushed_checks_failed
         PushedSign.NeedsWork -> R.string.session_pushed_needs_work
         PushedSign.ChecksRunning -> R.string.session_pushed_checks_running
-        PushedSign.Approved -> R.string.session_pushed_approved
+        PushedSign.Reviewed -> R.string.session_pushed_reviewed
         PushedSign.Open -> R.string.session_state_pull_request_open
         PushedSign.Pushed -> R.string.session_pushed_pushed
     }
 
 private val PushedSign.tint: Color
     @Composable get() = when (this) {
-        PushedSign.Live, PushedSign.Merged, PushedSign.Approved -> OpenCodeTheme.colors.diffAddedText
-        PushedSign.NeedsWork -> OpenCodeTheme.colors.warning
+        PushedSign.Live, PushedSign.Merged, PushedSign.Reviewed -> OpenCodeTheme.colors.diffAddedText
+        PushedSign.Conflict, PushedSign.ChecksFailed, PushedSign.NeedsWork -> OpenCodeTheme.colors.warning
         PushedSign.Closed -> OpenCodeTheme.colors.danger
         PushedSign.Draft, PushedSign.ChecksRunning, PushedSign.Open, PushedSign.Pushed -> OpenCodeTheme.colors.secondaryText
     }

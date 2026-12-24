@@ -163,7 +163,11 @@ class PhoneModelsFeature : Reducer<PhoneModelsFeature.State, PhoneModelsFeature.
                     inUse = action.inUse,
                 ),
             )
-            is Action.StatesRead -> Reduced(statesRead(state, action.now))
+            is Action.StatesRead -> {
+                val next = statesRead(state, action.now)
+                val first = next.inUse.takeIf { it != state.inUse } ?: return Reduced(next)
+                Reduced(next, Effect.run { client.use(first) })
+            }
             Action.LinkAsked -> Reduced(
                 state,
                 Effect.run<Action> { send -> send(Action.LinkRead(client.link())) }.cancellable(CancelID.Link, cancelInFlight = true),
@@ -336,6 +340,8 @@ class PhoneModelsFeature : Reducer<PhoneModelsFeature.State, PhoneModelsFeature.
         return next.copy(
             usedBytes = next.catalog.sumOf { next.savedBytes(it.id) },
             note = if (ready == null) state.note else localized(R.string.settings_phone_models_note_ready, ready.card.name),
+            // The first model is the one that answers, without another tap.
+            inUse = state.inUse ?: ready?.id,
         )
     }
 

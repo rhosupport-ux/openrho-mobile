@@ -101,7 +101,8 @@ data class AgentState(
             if (said != null && said.name != Name.Done && said.name != Name.Unknown) return said
             return when (pushed) {
                 PushedSign.Live, PushedSign.Merged -> AgentState(Name.Merged)
-                PushedSign.Draft, PushedSign.NeedsWork, PushedSign.ChecksRunning, PushedSign.Approved, PushedSign.Open -> AgentState(Name.PullRequestOpen)
+                PushedSign.Conflict, PushedSign.Draft, PushedSign.ChecksFailed, PushedSign.NeedsWork,
+                PushedSign.ChecksRunning, PushedSign.Reviewed, PushedSign.Open -> AgentState(Name.PullRequestOpen)
                 PushedSign.Closed, PushedSign.Pushed, null -> said ?: AgentState(Name.Unknown).takeIf { speaks }
             }
         }

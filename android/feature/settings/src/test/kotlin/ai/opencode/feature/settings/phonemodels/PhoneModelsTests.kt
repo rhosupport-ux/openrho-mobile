@@ -120,6 +120,7 @@ class PhoneModelsTests {
         store.send(Action.Task)
         store.receive(Action.StatesRead(whole))
         assertEquals("Qwen3.5 4B is ready.", store.state.note)
+        assertEquals("the first model answers without another tap", qwen.id, store.state.inUse)
         store.after(Action.Disappeared)
     }
 

@@ -136,6 +136,8 @@
     <string name="drawer_row_pinned_state">Pinned</string>
     <string name="drawer_row_muted_state">Muted</string>
     <string name="drawer_row_hidden_state">Hidden</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Started by %1$s</string>
     <string name="drawer_row_unread_state">Unread</string>
     <string name="drawer_row_unsent_failed_state">Couldn’t send</string>
     <string name="drawer_row_unsent_sending_state">Sending</string>

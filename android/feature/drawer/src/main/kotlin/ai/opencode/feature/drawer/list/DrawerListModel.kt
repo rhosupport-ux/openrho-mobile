@@ -119,14 +119,15 @@ data class DrawerListRow(
     val groupID: String? get() = project?.let { if (remote) server.persistenceID + "|" + it.id else it.id }
 
     /**
-     * The small line under the title: what it does, its model, what became of its work, as on the desktop. In a
+     * The small line under the title: what it does, who started it, its model, what became of its work, as on the desktop. In a
      * narrow row the end gives way first. The sign says the same as "Merged" or "Pull request open", only more
      * exactly, and more than "Not known".
      */
     val detail: List<String>
         get() {
             val saidBySign = sign != null && state?.name in setOf(AgentState.Name.Merged, AgentState.Name.PullRequestOpen, AgentState.Name.Unknown)
-            return listOfNotNull(state?.takeUnless { saidBySign }?.words(), model, sign?.let { localized(it.words) })
+            val startedBy = session.startedBy?.let { localized(R.string.drawer_row_started_by, it) }
+            return listOfNotNull(state?.takeUnless { saidBySign }?.words(), startedBy, model, sign?.let { localized(it.words) })
         }
 
     /** TalkBack's state for the row. */

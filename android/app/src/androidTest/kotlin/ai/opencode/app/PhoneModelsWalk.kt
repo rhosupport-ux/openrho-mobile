@@ -96,7 +96,7 @@ class PhoneModelsWalk {
         SystemClock.sleep(6_000)
         shot("0-opening")
         // The opening, its scenes and the choice; the way on says Look around, Later, Skip or Next.
-        val ways = listOf("Look around", "Look around first", "Later", "Skip", "Next", "Get Started", "Start", "Continue")
+        val ways = listOf("Just look around", "Look around", "Later", "Skip", "Next", "Get Started", "Start", "Continue")
         val end = SystemClock.uptimeMillis() + 90_000
         while (find("Use a model on", exact = false) == null && SystemClock.uptimeMillis() < end) {
             val way = if (find("You", exact = true) != null) find("Chat", exact = true) else ways.firstNotNullOfOrNull { find(it, exact = true) }
@@ -128,7 +128,7 @@ class PhoneModelsWalk {
         SystemClock.sleep(800)
         shot("6-asked")
         val asked = SystemClock.uptimeMillis()
-        press(wait("Send"))
+        press(wait("Send message"))
         wait("Paris", 240, exact = false)
         say("answered after|${(SystemClock.uptimeMillis() - asked) / 1000} s")
         SystemClock.sleep(2_000)

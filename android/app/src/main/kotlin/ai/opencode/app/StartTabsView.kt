@@ -5,7 +5,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.feature.settings.phonemodels.PhoneModelsClient
-import ai.opencode.feature.settings.phonemodels.PhoneModelsPresenter
+import ai.opencode.feature.settings.phonemodels.FirstPhoneModelsView
 import ai.opencode.feature.settings.start.LookAroundView
 import ai.opencode.feature.settings.start.SampleChatView
 import ai.opencode.feature.settings.start.StartFeature
@@ -97,20 +97,19 @@ internal fun StartOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>) {
         val catalog = rememberStartCatalog()
         val canRunModels = remember { dependency(PhoneModelsClient).canRun() }
         var showsModels by rememberSaveable { mutableStateOf(false) }
-        StartTabs(store, hasComputer = false) {
-            SampleChatView(
-                catalog,
-                onConnect = { send(StartFeature.Action.Go(StartFeature.Page.Connect)) },
-                onPhoneModels = if (canRunModels) ({ showsModels = true }) else null,
-            )
-        }
         if (showsModels) {
-            PhoneModelsPresenter(
+            FirstPhoneModelsView(
                 onClose = { showsModels = false },
                 onChat = {
                     showsModels = false
                     store.send(AppFeature.Action.ServerTapped(thisPhoneServer()))
                 },
+            )
+        } else StartTabs(store, hasComputer = false) {
+            SampleChatView(
+                catalog,
+                onConnect = { send(StartFeature.Action.Go(StartFeature.Page.Connect)) },
+                onPhoneModels = if (canRunModels) ({ showsModels = true }) else null,
             )
         }
     } else if (showsStart) {
