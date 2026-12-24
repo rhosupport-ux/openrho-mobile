@@ -79,6 +79,14 @@ class OpenCodeClientGuardTests {
         }
     }
 
+    @Test
+    fun anOlderComputerFromAwayRefusesAndCountsAsOlder() = runTest {
+        withFixture(WireFixture { Reply.Json(403, """{"error":"machine_scope"}""") }) { fixture ->
+            assertNull(OpenCodeClient.liveValue.guardEverywhere(fixture.server))
+            assertNull(OpenCodeClient.liveValue.guardState(fixture.server, "ses_1"))
+        }
+    }
+
     private suspend fun <T> withFixture(fixture: WireFixture, block: suspend (WireFixture) -> T): T =
         try { block(fixture) } finally { fixture.close() }
 }

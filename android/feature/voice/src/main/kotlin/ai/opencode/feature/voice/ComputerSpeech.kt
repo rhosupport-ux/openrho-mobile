@@ -8,6 +8,7 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.core.ui.ThisDevice
+import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
 import ai.opencode.server.ServerLinkClient
@@ -408,7 +409,7 @@ object VoiceMakerWire {
      * isn't its list says nothing about makers.
      */
     fun makersAnswer(statusCode: Int, data: ByteArray): VoiceMakersAnswer {
-        if (statusCode == 404) return VoiceMakersAnswer.NoRoute
+        if (hasNoRoute(statusCode, data)) return VoiceMakersAnswer.NoRoute
         if (statusCode !in 200..299) return VoiceMakersAnswer.NoAnswer
         return makers(data)?.let { VoiceMakersAnswer.Listed(it) } ?: VoiceMakersAnswer.NoAnswer
     }
@@ -508,9 +509,13 @@ object VoiceMakerWire {
         return Result.success(VoiceSpeechClip(bytes, format, sampleRate, channels))
     }
 
+    /** An older computer answers 404; from away it refuses what it doesn't know. */
+    fun hasNoRoute(statusCode: Int, data: ByteArray): Boolean =
+        statusCode == 404 || OpenCodeClientError.refusal(data) == "machine_scope"
+
     /** A failure answer's code, before any sound. */
     fun error(statusCode: Int, data: ByteArray): VoiceSpeechError {
-        if (statusCode == 404) return VoiceSpeechError.NeedsUpdate
+        if (hasNoRoute(statusCode, data)) return VoiceSpeechError.NeedsUpdate
         val root = parse(data)
         val code = root?.stringOrNull("code") ?: root?.objectOrNull("data")?.stringOrNull("code")
         return VoiceSpeechError.Code(VoiceMakerProblem.of(code.orEmpty()))
@@ -660,7 +665,7 @@ data class ComputerSpeechClient(
                 },
                 models = models@{ server, maker ->
                     val answer = get(server, VoiceMakerWire.modelsPath(maker)) ?: return@models VoiceMakerModelsAnswer.NoAnswer
-                    if (answer.first == 404) return@models VoiceMakerModelsAnswer.NoRoute
+                    if (VoiceMakerWire.hasNoRoute(answer.first, answer.second)) return@models VoiceMakerModelsAnswer.NoRoute
                     if (answer.first !in 200..299) return@models VoiceMakerModelsAnswer.NoAnswer
                     VoiceMakerWire.models(answer.second)?.let { VoiceMakerModelsAnswer.Listed(it) } ?: VoiceMakerModelsAnswer.NoAnswer
                 },

@@ -151,15 +151,21 @@ class KeyDoorWireTests {
             perform("/api/vcs/pull-request", listOf("state" to "all"), server = away)
             perform("/api/experimental/push/device/an-id", method = "PUT", body = "{}".encodeToByteArray(), server = away)
             perform("/api/experimental/push/device/an-id", method = "DELETE", server = away)
+            perform("/api/vcs/pushed", server = away)
+            perform("/api/experimental/mcp/search/may", method = "PUT", body = "{}".encodeToByteArray(), server = away)
+            perform("/api/experimental/automation", server = away)
+            perform("/api/experimental/automation/aut_1/pause", method = "POST", server = away)
+            perform("/api/experimental/automation/aut_1/resume", method = "POST", server = away)
+            perform("/api/experimental/automation/aut_1", method = "DELETE", server = away)
             perform("/api/session", server = away)
             perform("/api/vcs/status", server = away)
             val asked = fixture.requests.filterNot { it.path.endsWith("/lock") }
-            val proofs = asked.take(7).map { it.header(KeyDoor.ASK_HEADER) }
-            for (request in asked.take(7)) {
+            val proofs = asked.take(13).map { it.header(KeyDoor.ASK_HEADER) }
+            for (request in asked.take(13)) {
                 assertEquals(request.path, "ask", request.proof()?.get("action")?.jsonPrimitive?.content)
             }
-            assertEquals("each its own", 7, proofs.toSet().size)
-            for (request in asked.drop(7)) assertNull("other requests need none", request.header(KeyDoor.ASK_HEADER))
+            assertEquals("each its own", 13, proofs.toSet().size)
+            for (request in asked.drop(13)) assertNull("other requests need none", request.header(KeyDoor.ASK_HEADER))
             assertEquals("one lock for all of them", 1, fixture.requests.count { it.path.endsWith("/lock") })
             // At home the computer knows the phone by its own password.
             perform("/api/mcp", server = fixture.server)
