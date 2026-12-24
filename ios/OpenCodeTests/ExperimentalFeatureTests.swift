@@ -52,7 +52,7 @@ struct ExperimentalFeatureTests {
     #expect(Set(ExperimentalGroup.allCases.flatMap(\.features)) == Set(ExperimentalFeature.allCases.filter { $0.group != nil }))
     #expect(ExperimentalGroup.composer.features == [.shareSheetDictation])
     #expect(ExperimentalGroup.calls.features == [.backgroundCallIntent, .voiceSessionDelegator, .shareScreenWithAgents, .voiceCallMemory])
-    #expect(ExperimentalGroup.drawer.features == [.inboxSidebar, .sessionLiveActivity])
+    #expect(ExperimentalGroup.drawer.features == [.inboxSidebar, .sessionList, .sessionLiveActivity])
     #expect(ExperimentalGroup.transcript.features == [.inAppBrowser, .nativeMermaid, .mediaCarousel])
     #expect(ExperimentalGroup.allCases.map(\.title) == ["Composer", "Calls", "Drawer", "Transcript"])
   }

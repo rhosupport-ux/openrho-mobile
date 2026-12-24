@@ -81,7 +81,7 @@ struct DrawerSpinnerTests {
       cell.configure(index: 0, style: style, reducedMotion: false, waits: false)
       host.addSubview(cell)
       cell.layoutIfNeeded()
-      let sweep = try #require(cell.contentView.subviews.first?.layer.sublayers?.first)
+      let sweep = try #require(cell.contentView.subviews.first?.subviews.first?.layer.sublayers?.first)
       let stalled = try #require(sweep.animation(forKey: "sweep") as? CABasicAnimation)
       #expect(stalled.isRemovedOnCompletion == false, "Suspension doesn't take it off")
       resumeScene()

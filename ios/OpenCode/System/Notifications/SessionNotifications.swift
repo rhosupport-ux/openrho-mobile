@@ -341,7 +341,8 @@ final class SessionNotifications {
     return result
   }
 
-  private init() {
+  /// The app uses `shared`; a test makes its own, with its own storage.
+  init() {
     @SharedReader(.savedServers) var servers
     for server in servers { knownServers[server.persistenceID] = server }
     // A scene coming back active is the one hint that the person changed the

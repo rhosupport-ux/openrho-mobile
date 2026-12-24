@@ -37,6 +37,7 @@ extension SessionFeatureTests {
       $0.openCodeClient.getSession = { _, _ in try? await Task.sleep(for: .seconds(3600)); return testSession() }
       $0.openCodeClient.transcript = { _, _, _ in try? await Task.sleep(for: .seconds(3600)); return [] }
       $0.openCodeClient.runningShells = { _, _ in [] }
+      $0.openCodeClient.sessionFamily = { _, root in .init(sessions: [root], activeSessionIDs: []) }
       $0.openCodeClient.familyPendingRequests = { _, _, _ throws(OpenCodeClientError) in
         throw OpenCodeClientError(message: "Offline")
       }

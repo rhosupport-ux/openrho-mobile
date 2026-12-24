@@ -85,7 +85,8 @@ struct OwnServicesTests {
   @Test func mutedChatsAreToldToTheComputerAndLiftedWhenUnmuted() async {
     let server = OpenCodeServer(url: "https://mute.example", username: "", password: "")
     let key = server.persistenceID
-    _ = SessionNotifications.shared.ref(forServerKey: key)
+    let notifications = SessionNotifications()
+    _ = notifications.ref(forServerKey: key)
     @Shared(.mutedSessionKeys) var muted: Set<String>
     $muted.withLock { $0 = ["\(key)|ses_1", "\(key)|ses_2", "another|\(key)"] }
     defer { $muted.withLock { $0 = [] } }
@@ -96,13 +97,13 @@ struct OwnServicesTests {
         told.withValue { $0.append("\(sessionID)=\(isMuted)") }
       }
     } operation: {
-      await SessionNotifications.shared.syncMuted(server: server)
+      await notifications.syncMuted(server: server)
     }
     #expect(told.value.sorted() == ["ses_1=true", "ses_3=false"])
     await withDependencies {
       $0.openCodeClient.removePushDevice = { _, _ in }
     } operation: {
-      await SessionNotifications.shared.forget(serverKey: key)
+      await notifications.forget(serverKey: key)
     }
   }
 

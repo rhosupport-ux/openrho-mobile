@@ -63,6 +63,7 @@ final class LoadingBarView: UIView {
     self.isTrailing = isTrailing
     self.reducedMotion = reducedMotion
     self.wait = wait
+    swept = (0, false)
     bar.layer.cornerRadius = cornerRadius
     setNeedsLayout()
   }

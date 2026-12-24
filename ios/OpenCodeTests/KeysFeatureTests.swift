@@ -208,6 +208,7 @@ struct KeysFeatureTests {
     await store.send(.door(.presented(.finished))) {
       $0.door = nil
       $0.isLoading = true
+      $0.needsDoor = false
     }
     await store.receive(.loaded(list)) {
       $0.isLoading = false

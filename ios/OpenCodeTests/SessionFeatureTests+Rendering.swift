@@ -236,43 +236,14 @@ extension SessionFeatureTests {
       }
       $0.restoredShellIDs = [staleShell.id]
     }
-    if reason == .resume {
-      await store.receive(.refreshResponse(
-        sessionID: root.id,
-        requestID: 1,
-        .success(.init(observed: root, items: initialItems, scope: .page, context: .inconclusive, observedIsRead: true))
-      )) {
-        $0.refresh = nil
-        $0.resync = nil
-      }
-      await store.receive(.acceptedTranscriptUpdated(sessionID: root.id, items: initialItems))
-      await store.receive(.jobsResponse(sessionID: root.id, .success([])))
-      await store.receive(.familyResponse(.success(.init(sessions: [root, child], activeSessionIDs: [])))) {
-        $0.familyReadAt = now
-        $0.activeFamilySessionIDs = []
-      }
-      await store.receive(.shellsResponse(sessionID: root.id, .success([]))) {
-        $0.shells = []
-        $0.restoredShellIDs = []
-      }
-    } else {
-      await store.receive(.familyResponse(.success(.init(sessions: [root, child], activeSessionIDs: [])))) {
-        $0.familyReadAt = now
-        $0.activeFamilySessionIDs = []
-      }
-      await store.receive(.shellsResponse(sessionID: root.id, .success([]))) {
-        $0.shells = []
-        $0.restoredShellIDs = []
-      }
-      await store.receive(.refreshResponse(
-        sessionID: root.id,
-        requestID: 1,
-        .success(.init(observed: root, items: initialItems, scope: .page, context: .inconclusive, observedIsRead: true))
-      )) {
-        $0.refresh = nil
-      }
-      await store.receive(.acceptedTranscriptUpdated(sessionID: root.id, items: initialItems))
+    // The transcript, the family, the shells and the jobs answer in no fixed order.
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.takeAnswers {
+      $0.refresh == nil && $0.familyReadAt == now && $0.activeFamilySessionIDs.isEmpty && $0.shells.isEmpty
     }
+    #expect(store.state.refresh == nil)
+    #expect(store.state.familyReadAt == now)
+    #expect(store.state.restoredShellIDs.isEmpty)
 
     #expect(store.state.activeSubagents.isEmpty)
     #expect(store.state.backgroundShells.isEmpty)

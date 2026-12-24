@@ -66,8 +66,8 @@ struct FilesPageTests {
     gate.continuation.finish()
     await store.receive(\.listed) {
       $0.listings[self.root] = .loaded(self.listing(self.root))
+      $0.slowLoads = []
     }
-    #expect(store.state.slowLoads.isEmpty)
   }
 
   // MARK: Folders
@@ -95,9 +95,7 @@ struct FilesPageTests {
     }
     #expect(store.state.path == self.root)
     // A path above the chat's folder never enters the stack.
-    await store.send(.routesChanged(["/etc"])) {
-      $0.routes = []
-    }
+    await store.send(.routesChanged(["/etc"]))
     // Nor can the root be opened as a folder under itself.
     await store.send(.folderTapped(self.root))
     #expect(store.state.routes.isEmpty)
@@ -189,9 +187,7 @@ struct FilesPageTests {
       $0.searchGeneration = 2
     }
     await clock.advance(by: .milliseconds(250))
-    await store.receive(\.searchBegan) {
-      $0.search = .searching([])
-    }
+    await store.receive(\.searchBegan)
     await store.receive(\.searched) {
       $0.search = .results([OpenCodeAutocompleteFile(relativePath: "Sources/readme.swift", absolutePath: "/srv/code/app/Sources/readme.swift", directory: self.root)])
     }

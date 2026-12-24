@@ -315,7 +315,7 @@ struct DiagnosticsRecorderTests {
       contentEncoding: "gzip"
     )
     #expect(DiagnosticsRecorder.exportText([event]) == """
-    OpenCode diagnostics
+    OpenRho diagnostics
     Events: 1
 
     +0.000s [requestEnd] request_end epoch=2 GET /api/session/ses_example/message?limit=<redacted> 125ms status=200 decoded=326000 encoding=gzip

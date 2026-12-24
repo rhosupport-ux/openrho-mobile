@@ -194,9 +194,8 @@ struct NewMessagesTests {
   @Test func whatFitsWhileAwayIsMeasuredAgainAsMoreArrives() async {
     var state = SessionFeature.State(server: server, session: session("ses_away"), cachedItems: [user("m1"), reply("m2"), reply("m3")])
     state.noteOpening(seen: ["m1", "m2"])
-    let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
-      $0.continuousClock = ImmediateClock()
-    }
+    let items = state.items
+    let store = TestStore(initialState: state) { SessionFeature() } withDependencies: { stub(&$0) { items } }
     store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.newMessagesFit(generation: store.state.newMessages?.generation ?? 0))
     #expect(store.state.newMessages == nil)
@@ -830,6 +829,8 @@ struct NewMessagesTests {
       var home = HomeFeature.State(server: server, snapshot: .init(projects: [], sessions: [current, unread], activeSessionIDs: []))
       home.markReadLocally(unread)
       let detailStore = TestStore(initialState: home.makeDetail(for: unread, externalTranscript: true)) { SessionFeature() } withDependencies: { stub(&$0) { items } }
+      // Showing the chat starts its opening reads; they are not what this is about.
+      detailStore.exhaustivity = .off(showSkippedAssertions: false)
       await detailStore.send(.transcriptResponse(sessionID: unread.id, .success(items), pageCursor: nil)) {
         $0.initialTranscriptRequestIsExternal = false; $0.initialTranscriptIsFresh = true; $0.isLoading = false
         $0.items = items; $0.newMessagesGeneration = 1

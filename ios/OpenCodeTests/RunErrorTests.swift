@@ -969,6 +969,7 @@ struct RunErrorTests {
       $0.composerPersistence = relaunchedPersistence
       $0.promptOutbox = PromptOutbox()
       $0.undeliveredPrompts = UndeliveredPrompts()
+      $0.openCodeClient.answerOpeningReads()
       $0.dictation.prepare = {}
       $0.openCodeClient.clearRevert = { _, _ in }
     }
@@ -986,6 +987,7 @@ struct RunErrorTests {
       ),
     ]
 
+    relaunchedStore.exhaustivity = .off(showSkippedAssertions: false)
     await relaunchedStore.send(.task) {
       $0.draft = "Earlier\n\nHi"
       $0.pendingAttachments = expectedAttachments
