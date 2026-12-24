@@ -35,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, macos-15] # Apple chips only: RuneKit has no Intel build
+        mac: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 150
     steps:
@@ -48,6 +48,24 @@ jobs:
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           command -v xcodegen > /dev/null || HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen > /dev/null
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+      - name: On an Intel Mac an empty stand-in for the diagram package, which has no Intel half
+        if: runner.arch == 'X64'
+        run: |
+          x=ios/Vendor/RuneKit/RuneKit.xcframework; l=$x/ios-arm64-simulator
+          cat > /tmp/stub.c <<'C'
+          #include "rune_mermaid.h"
+          #include "rune_svg.h"
+          uint8_t *rune_mermaid_render_json(const uint8_t *p, size_t n, bool d, float w, uint8_t m, uint64_t s, RuneMermaidMeasureFn f, void *c, size_t *o) { if (o) *o = 0; return 0; }
+          bool rune_mermaid_is_supported(const uint8_t *p, size_t n) { return false; }
+          void rune_mermaid_drop_stream(uint64_t s) {}
+          void rune_mermaid_free_string(uint8_t *p, size_t n) {}
+          RuneSVGRenderResult rune_svg_render(const uint8_t *p, size_t n, uint32_t m, bool d, RuneSVGRasterDecodeFn a, RuneSVGRasterFreeFn b, void *c) { RuneSVGRenderResult r = {0}; return r; }
+          void rune_svg_free_result(RuneSVGRenderResult r) {}
+          C
+          xcrun -sdk iphonesimulator clang -target x86_64-apple-ios26.0-simulator -I $l/Headers -c /tmp/stub.c -o /tmp/stub.o && xcrun libtool -static -o /tmp/stub.a /tmp/stub.o &&
+            lipo -create $l/librune_ios_ffi.a /tmp/stub.a -output /tmp/both.a && cp /tmp/both.a $l/librune_ios_ffi.a &&
+            for i in 0 1; do [ "$(plutil -extract AvailableLibraries.$i.LibraryIdentifier raw $x/Info.plist)" = ios-arm64-simulator ] && plutil -insert AvailableLibraries.$i.SupportedArchitectures.0 -string x86_64 $x/Info.plist; done
+          lipo -archs $l/librune_ios_ffi.a
       - name: The app with For You and the adapter, for the simulator
         if: ${{ !cancelled() }}
         run: |
