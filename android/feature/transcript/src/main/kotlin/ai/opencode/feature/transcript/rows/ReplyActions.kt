@@ -181,13 +181,14 @@ fun ReplyActions(
             ReplyPlayBarButton(R.string.transcript_listen_speed, Modifier.align(Alignment.CenterVertically), onListenSpeed, value = speed) {
                 Text(speed, color = OpenCodeTheme.colors.secondaryText, style = OpenCodeTextStyles.footnote, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
             }
-            if (listen.note == null) ReplyListenProgress(Modifier.align(Alignment.CenterVertically).weight(1f))
+            if (listen.note == null && listen.sentence == null) ReplyListenProgress(Modifier.align(Alignment.CenterVertically).weight(1f))
         }
         // The bar takes the row while it reads.
         if (onReport != null && !isReading) ReplyReportGlyph(onReport)
-        listen.note?.let { note ->
+        val said = listen.sentence ?: listen.note?.let { stringResource(it) }
+        said?.let { note ->
             Text(
-                stringResource(note),
+                note,
                 Modifier.align(Alignment.CenterVertically).weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
                 color = OpenCodeTheme.colors.secondaryText,
                 style = OpenCodeTextStyles.footnote,

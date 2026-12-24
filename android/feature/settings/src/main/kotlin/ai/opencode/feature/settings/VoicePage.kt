@@ -13,6 +13,7 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.ThisDevice
 import ai.opencode.feature.voice.ListenPlace
 import ai.opencode.feature.voice.VoiceCallSoundPack
+import ai.opencode.feature.voice.VoiceMakerPart
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceProvider
 import ai.opencode.feature.voice.VoiceRoute
@@ -98,6 +99,7 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
     LaunchedEffect(voice) {
         voice.send(VoiceSettingsFeature.Action.Task)
         voice.send(VoiceSettingsFeature.Action.ListenPickerAppeared)
+        voice.send(VoiceSettingsFeature.Action.MakersAsked)
     }
     // The server that brokers calls, asked again when it changes.
     val brokerID = state.broker.server?.persistenceID
@@ -130,6 +132,10 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
         talk = stringResource(R.string.settings_voice_page_speaks_talk), aloud = stringResource(R.string.settings_voice_page_speaks_aloud),
         key = stringResource(R.string.settings_voice_page_key_header), keyFooter = stringResource(R.string.settings_voice_page_key_footer),
         calls = stringResource(R.string.settings_voice_calls_header),
+        whoReads = stringResource(R.string.settings_voice_page_maker_who_reads),
+        thisDevice = stringResource(
+            if (ThisDevice.isTablet) R.string.settings_voice_page_maker_on_this_tablet else R.string.settings_voice_page_maker_on_this_phone,
+        ),
     )
 
     SettingsPageScaffold(title = stringResource(R.string.settings_voice_title), store = store) {
@@ -144,30 +150,62 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
             }
         }
         when (part) {
-            VoicePart.Hears -> settingsSection(key = "hears", footer = footerText(hearsFooter)) {
-                ChoiceRow(thisDevice, stringResource(R.string.settings_voice_page_hears_note), isPicked = true)
+            VoicePart.Hears -> {
+                val hearsPick = state.makerPick(VoiceMakerPart.Hears)
+                val hearsWords = if (hearsPick == null) {
+                    hearsFooter
+                } else {
+                    stringResource(R.string.settings_voice_page_maker_hears_footer_with_pick, hearsPick.makerName, ThisDevice.name)
+                }
+                settingsSection(key = "hears", footer = footerText(hearsWords)) {
+                    if (state.showsVoiceMakers) {
+                        VoiceMakerList(
+                            part = VoiceMakerPart.Hears,
+                            state = state,
+                            voice = voice,
+                            onOpenModels = { part, maker -> store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceMakerModels(part, maker))) },
+                            onOpenKeys = { store.send(SettingsFeature.Action.PagePushed(SettingsPage.Connections)) },
+                        )
+                    } else {
+                        ChoiceRow(thisDevice, stringResource(R.string.settings_voice_page_hears_note), isPicked = true)
+                    }
+                }
             }
             VoicePart.Thinks -> settingsSection(key = "thinks", footer = footerText(keySource.footer)) { ThinksRows(state, engine, store, voice, settings) }
             VoicePart.Speaks -> {
                 if (callVoice != null) settingsSection(key = "speaks", header = words.talk) { TalkVoiceRows(state, engine, callVoice, store, voice) }
-                settingsSection(key = "aloud", header = words.aloud, footer = if (readsAloud) footerText(readsFooter) else null) {
-                    SettingsToggleRow(
-                        stringResource(R.string.settings_voice_page_read_answers), readsAloud,
-                        { voice.send(VoiceSettingsFeature.Action.ReadsAnswersAloudChanged(it)) },
-                        Modifier.testTag("listen-reads-answers"),
-                    )
-                    SettingsDivider()
-                    SettingsChoiceRow(thisDevice, value = listenVoiceName(listenVoice, state.listenVoices)) {
-                        store.send(SettingsFeature.Action.PagePushed(SettingsPage.ListenVoicePicker))
+                val showsMakers = state.showsVoiceMakers
+                val aloudFooter = when {
+                    showsMakers && readsAloud -> stringResource(R.string.settings_voice_page_maker_reads_footer, ThisDevice.name)
+                    showsMakers -> stringResource(R.string.settings_voice_page_maker_reads_tap_footer)
+                    readsAloud -> readsFooter
+                    else -> null
+                }
+                if (!showsMakers) {
+                    settingsSection(key = "aloud", header = words.aloud, footer = if (readsAloud) footerText(readsFooter) else null) {
+                        ReadsToggle(readsAloud, voice)
+                        SettingsDivider()
+                        VoiceAndSpeed(thisDevice, listenVoice, state, listenSpeed, store, voice)
                     }
-                    SettingsDivider()
-                    Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
-                        Text(stringResource(R.string.settings_voice_page_speed), style = SettingsText.title, color = OpenCodeTheme.colors.text)
-                        val number = remember { NumberFormat.getNumberInstance() }
-                        SettingsSegmentedControl(
-                            ListenPlace.speeds, listenSpeed, { "${number.format(it)}×" },
-                            { voice.send(VoiceSettingsFeature.Action.ListenSpeedPicked(it)) },
+                } else {
+                    settingsSection(key = "aloud", header = words.aloud) {
+                        ReadsToggle(readsAloud, voice)
+                    }
+                    settingsSection(key = "who-reads", header = words.whoReads, footer = aloudFooter?.let { footerText(it) }) {
+                        VoiceMakerList(
+                            part = VoiceMakerPart.Speaks,
+                            state = state,
+                            voice = voice,
+                            onOpenModels = { part, maker -> store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceMakerModels(part, maker))) },
+                            onOpenKeys = { store.send(SettingsFeature.Action.PagePushed(SettingsPage.Connections)) },
                         )
+                    }
+                    settingsSection(
+                        key = "this-phone",
+                        header = words.thisDevice,
+                        footer = footerText(stringResource(R.string.settings_voice_page_maker_free_voice_footer)),
+                    ) {
+                        VoiceAndSpeed(thisDevice, listenVoice, state, listenSpeed, store, voice)
                     }
                 }
             }
@@ -196,7 +234,47 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
     }
 }
 
-private class VoicePageWords(val talk: String, val aloud: String, val key: String, val keyFooter: String, val calls: String)
+@Composable
+private fun ReadsToggle(readsAloud: Boolean, voice: VoiceStore) {
+    SettingsToggleRow(
+        stringResource(R.string.settings_voice_page_read_answers), readsAloud,
+        { voice.send(VoiceSettingsFeature.Action.ReadsAnswersAloudChanged(it)) },
+        Modifier.testTag("listen-reads-answers"),
+    )
+}
+
+@Composable
+private fun ColumnScope.VoiceAndSpeed(
+    thisDevice: String,
+    listenVoice: String?,
+    state: VoiceSettingsFeature.State,
+    listenSpeed: Float,
+    store: SettingsStore,
+    voice: VoiceStore,
+) {
+    SettingsChoiceRow(thisDevice, value = listenVoiceName(listenVoice, state.listenVoices)) {
+        store.send(SettingsFeature.Action.PagePushed(SettingsPage.ListenVoicePicker))
+    }
+    SettingsDivider()
+    Column(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Text(stringResource(R.string.settings_voice_page_speed), style = SettingsText.title, color = OpenCodeTheme.colors.text)
+        val number = remember { NumberFormat.getNumberInstance() }
+        SettingsSegmentedControl(
+            ListenPlace.speeds, listenSpeed, { "${number.format(it)}×" },
+            { voice.send(VoiceSettingsFeature.Action.ListenSpeedPicked(it)) },
+        )
+    }
+}
+
+private class VoicePageWords(
+    val talk: String,
+    val aloud: String,
+    val key: String,
+    val keyFooter: String,
+    val calls: String,
+    val whoReads: String,
+    val thisDevice: String,
+)
 
 private fun pickEngine(engine: VoiceEngine, voice: VoiceStore, settings: (HomeSettingsFeature.Action) -> Unit) {
     voice.send(VoiceSettingsFeature.Action.VoiceEngineChanged(engine))
@@ -242,7 +320,7 @@ private fun VoicePartTab(part: VoicePart, value: String, isPicked: Boolean, modi
 
 /** One of a list to pick from; [onPick] null when there is nothing else to pick. */
 @Composable
-private fun ChoiceRow(title: String, note: String?, isPicked: Boolean, onPick: (() -> Unit)? = null) {
+internal fun ChoiceRow(title: String, note: String?, isPicked: Boolean, onPick: (() -> Unit)? = null) {
     SettingsRowFrame(Modifier.semantics(mergeDescendants = true) { selected = isPicked }, onClick = onPick, role = Role.RadioButton) {
         SettingsRowText(title, note, Modifier.weight(1f), summaryLines = 3)
         Box(Modifier.size(20.dp)) {

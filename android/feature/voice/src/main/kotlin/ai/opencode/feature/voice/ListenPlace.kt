@@ -27,6 +27,13 @@ class ListenPlace(private val pieces: List<String>) {
         this.letter = letter
     }
 
+    /** What is left of [at] from where the reading stands: all of it, or from its letter. */
+    fun rest(at: Int): String {
+        val text = pieces[at]
+        val from = if (at == piece) letter.coerceIn(0, text.length) else 0
+        return text.substring(from)
+    }
+
     /** A sentence read from [from] to its end in [took] ms at [speed]: how fast this voice reads. */
     fun measure(piece: Int, from: Int, took: Long, speed: Float) {
         letters += pieces[piece].length - from

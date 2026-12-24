@@ -100,7 +100,13 @@ data class NewMessagesPlacement(val entryID: String, val generation: Int) {
 enum class ReplyListenState { Idle, Loading, Playing, Paused, Failed }
 
 /** The button, why there is no sound or not yet (the words beside it), and how fast it reads. */
-data class ReplyListen(val state: ReplyListenState = ReplyListenState.Idle, @param:StringRes val note: Int? = null, val speed: Float = 1f)
+data class ReplyListen(
+    val state: ReplyListenState = ReplyListenState.Idle,
+    @param:StringRes val note: Int? = null,
+    val speed: Float = 1f,
+    /** A maker's own sentence, while this phone's voice reads in its place. */
+    val sentence: String? = null,
+)
 
 /** How much of the reply being read aloud was read, 0 to 1. It moves with every word, so only the play bar collects it. */
 val LocalListenProgress = staticCompositionLocalOf<StateFlow<Float>> { MutableStateFlow(0f) }

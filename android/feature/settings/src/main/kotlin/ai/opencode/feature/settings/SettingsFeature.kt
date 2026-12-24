@@ -61,6 +61,10 @@ sealed interface SettingsPage {
     data object CallVoicePicker : SettingsPage
     /** Settings › Voice › Read Aloud: the voice Listen reads with. */
     data object ListenVoicePicker : SettingsPage
+    /** Settings › Voice › a maker: what it offers, live from its own list. */
+    data class VoiceMakerModels(val part: ai.opencode.feature.voice.VoiceMakerPart, val makerID: String) : SettingsPage
+    /** Settings › Voice › a maker's model: its voices. */
+    data class VoiceMakerVoices(val makerID: String, val modelID: String) : SettingsPage
     /** Settings › Voice › Call History (`VoiceCallLogList`, `:feature:voice`). */
     data object CallHistory : SettingsPage
     /** Settings › Voice › Call History › one call (`VoiceCallReplayView`, `:feature:voice`). */

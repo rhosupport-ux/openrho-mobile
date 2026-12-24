@@ -27,9 +27,20 @@ sealed interface ListenPlayback {
     /** What to say beside the reply's button. */
     val note: ListenNote? get() = null
 
+    /** A maker's own sentence, for as long as this phone's voice reads in its place. */
+    val sentence: String? get() = null
+
     data object Idle : ListenPlayback
-    data class Loading(override val replyID: String, override val note: ListenNote? = null) : ListenPlayback
-    data class Playing(override val replyID: String, override val note: ListenNote? = null) : ListenPlayback
+    data class Loading(
+        override val replyID: String,
+        override val note: ListenNote? = null,
+        override val sentence: String? = null,
+    ) : ListenPlayback
+    data class Playing(
+        override val replyID: String,
+        override val note: ListenNote? = null,
+        override val sentence: String? = null,
+    ) : ListenPlayback
     data class Paused(override val replyID: String) : ListenPlayback
     data class Failed(override val replyID: String, override val note: ListenNote) : ListenPlayback
 }
@@ -59,6 +70,8 @@ class ListenController(
     private var hearing: Job? = null
     private var silence: Job? = null
     private var hasSounded = false
+    /** Why this phone's own voice reads in place of the picked maker, for as long as it does. */
+    private var standInNote: String? = null
 
     /** The Listen press on [owner]'s screen: read, hold or go on with the same reply, or read another. */
     fun toggle(owner: String, replyID: String, texts: List<String>) {
@@ -121,6 +134,7 @@ class ListenController(
         silence?.cancel()
         reading = null
         hasSounded = false
+        standInNote = null
     }
 
     private fun hold(replyID: String) {
@@ -154,11 +168,16 @@ class ListenController(
                             if (!hasSounded) AppLog.voice.notice("Listen sounds after ${began.elapsedNow().inWholeMilliseconds} ms")
                             hasSounded = true
                             silence?.cancel()
-                            playback.value = ListenPlayback.Playing(replyID, if (speech.isSilenced()) ListenNote.VolumeDown else null)
+                            playback.value = if (speech.isSilenced()) {
+                                ListenPlayback.Playing(replyID, ListenNote.VolumeDown)
+                            } else {
+                                ListenPlayback.Playing(replyID, sentence = standInNote)
+                            }
                         }
                         SpeechClient.Event.Waiting -> watchSilence(replyID)
                         SpeechClient.Event.Paused -> hold(replyID)
                         is SpeechClient.Event.Reached -> read.value = event.progress
+                        is SpeechClient.Event.Note -> standInNote = event.text
                     }
                 }
             } catch (error: ListenError) {

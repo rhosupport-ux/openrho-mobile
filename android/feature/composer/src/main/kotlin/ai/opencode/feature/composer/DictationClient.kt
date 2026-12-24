@@ -7,6 +7,8 @@ import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.voice.AudioSessionGeneration
+import ai.opencode.feature.voice.VoiceMakerPick
+import ai.opencode.server.OpenCodeServer
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -216,6 +218,9 @@ sealed class DictationError(val errorDescription: String) : Exception(errorDescr
 
     /** The recognizer failed. */
     class Recognizer(val code: Int) : DictationError(localized(R.string.composer_dictation_recognizer_failed, code))
+
+    /** A maker that didn't write the press down; the sentence says why, and that this phone's words stay. */
+    class Maker(sentence: String) : DictationError(sentence)
 }
 
 /** A warm-up load found the on-device language not installed: the first press installs it. */
@@ -338,27 +343,31 @@ private class VoicePromptAudio {
 
 private const val SPEECH_RATE = 16_000
 
+/** The maker a press is written down by, and the computer it asks. */
+data class DictationMaker(val server: OpenCodeServer, val pick: VoiceMakerPick)
+
 /**
  * Microphone audio on its way to the recognizer. The mic starts before the
  * model is ready, so buffers wait here (bounded) until [connect]; from then on
  * each is converted and handed straight on. Used from the capture thread and
  * the dictation dispatcher.
  */
-class DictationInput(capturesAudio: Boolean = false) {
-    private var audio = if (capturesAudio) VoicePromptAudio() else null
+class DictationInput(capturesAudio: Boolean = false, val maker: DictationMaker? = null) {
+    private var audio = if (capturesAudio || maker != null) VoicePromptAudio() else null
     private val lock = Any()
     private val pending = ArrayList<DictationBuffer>()
     private var pendingFrames = 0L
     private var converter: BufferConverter? = null
     private var sink: DictationInputSink? = null
+    /** The WAV [takeAudio] made, so a second reader gets the same recording. */
+    private var built: ByteArray? = null
     private var ended = false
     private var discarded = false
 
     fun append(buffer: DictationBuffer) = synchronized(lock) {
         if (ended) return@synchronized
         val converter = converter
-        val sink = sink
-        if (converter != null && sink != null) {
+        if (converter != null) {
             feed(buffer, converter, sink)
         } else if (pendingFrames < MAX_PENDING_FRAMES) {
             pending += buffer
@@ -368,18 +377,35 @@ class DictationInput(capturesAudio: Boolean = false) {
         }
     }
 
-    private fun feed(buffer: DictationBuffer, converter: BufferConverter, sink: DictationInputSink) {
+    private fun feed(buffer: DictationBuffer, converter: BufferConverter, sink: DictationInputSink?) {
         val samples = converter.convert(buffer)
         if (samples == null || audio?.append(samples) == false) audio = null
-        if (samples != null) sink.yield(samples)
+        if (samples != null) sink?.yield(samples)
     }
 
+    /** The whole recording as a WAV, made once: the draft's audio and a maker's copy are the same bytes. */
     internal fun takeAudio(): ByteArray? {
         val recording = synchronized(lock) {
             if (!ended || discarded) return null
-            audio.also { audio = null }
+            built?.let { return it }
+            val captured = audio ?: return null
+            audio = null
+            captured.finish()?.also { built = it }
         }
-        return recording?.finish()
+        return recording
+    }
+
+    /**
+     * No recognizer takes this press: what was heard so far, and everything that follows, is kept
+     * only as the recording a maker writes down.
+     */
+    fun recordOnly(format: DictationAudioFormat) = synchronized(lock) {
+        if (discarded) return@synchronized
+        val converter = BufferConverter(format, DictationAudioFormat(SPEECH_RATE, 1))
+        this.converter = converter
+        for (buffer in pending) feed(buffer, converter, null)
+        pending.clear()
+        pendingFrames = 0
     }
 
     /** Hands over the audio heard so far, then everything that follows. */

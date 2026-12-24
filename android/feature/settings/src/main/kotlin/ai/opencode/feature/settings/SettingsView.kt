@@ -158,6 +158,8 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.VoiceDelegator -> VoiceDelegatorSettingsPage(store)
         SettingsPage.CallVoicePicker -> CallVoicePickerView(store)
         SettingsPage.ListenVoicePicker -> ListenVoicePickerView(store)
+        is SettingsPage.VoiceMakerModels -> VoiceMakerModelsPage(store, page.part, page.makerID)
+        is SettingsPage.VoiceMakerVoices -> VoiceMakerVoicesPage(store, page.makerID, page.modelID)
         SettingsPage.CallHistory -> CallHistoryView(store)
         is SettingsPage.CallReplay -> CallReplayView(store, page.log)
         SettingsPage.Notifications -> NotificationSettingsView(store)
