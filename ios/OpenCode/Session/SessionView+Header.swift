@@ -192,7 +192,7 @@ extension SessionView {
     let untitled = "New Chat"
     guard let session = store.session else { return store.isDraft ? untitled : nil }
     let title = session.title.trimmingCharacters(in: .whitespacesAndNewlines)
-    if title.isEmpty || title.caseInsensitiveCompare("New session") == .orderedSame { return untitled }
+    if ["", "new session", "untitled session"].contains(title.lowercased()) { return untitled }
     return session.title
   }
 
