@@ -663,6 +663,7 @@ nonisolated enum LinkPreviewLab {
 /// frame, independently of launch, navigation, and simulator scheduling time.
 @MainActor
 private final class LinkPreviewLabGate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = LinkPreviewLabGate()
   private var released = !UserDefaults.standard.bool(forKey: "lab-link-preview-held")
   private var waiters: [CheckedContinuation<Void, Never>] = []

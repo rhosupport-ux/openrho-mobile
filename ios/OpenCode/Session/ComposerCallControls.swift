@@ -23,6 +23,7 @@ nonisolated enum ComposerCallPress {
 /// without redrawing the button.
 @MainActor
 private final class PressStart {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var date: Date?
 
   /// Whether the press that just released was a tap; clears it for the next.

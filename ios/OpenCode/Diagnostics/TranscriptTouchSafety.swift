@@ -28,6 +28,7 @@ extension SessionDrawerViewController: TranscriptTouchContainer {
 /// each transcript's `TouchRecovery` watches, sampled only in armed windows.
 @MainActor
 final class TranscriptTouchSafety {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let controllers = NSHashTable<TranscriptListViewController>.weakObjects()
   private var throttle = TouchProbeThrottle(capacity: 3, perSecond: 0.2)
   var deadDragThrottle = TouchProbeThrottle(capacity: 3, perSecond: 0.2)

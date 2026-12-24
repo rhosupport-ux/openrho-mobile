@@ -26,6 +26,7 @@ struct DrawerListRowActions {
 /// view and coordinator: tap, hold menu, lift to pin or reorder) stays put
 /// over the row, where `DrawerPinDrag` finds and moves this cell.
 final class DrawerListSessionCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let slide = UIView()
   private let fill = UIView()
   private let outline = CAShapeLayer()
@@ -444,6 +445,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
 /// The session row as VoiceOver and UI tests see it: one Button over the
 /// row, with its state as the value and the menu's actions as custom actions.
 final class DrawerListRowAccessibilityView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var activate: (() -> Void)?
 
   override func accessibilityActivate() -> Bool {

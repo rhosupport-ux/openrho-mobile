@@ -96,6 +96,7 @@ private struct SessionHeaderAppBlur: UIViewRepresentable {
 /// a handful of filters across a reveal rather than one per frame. Every
 /// tunable radius is a multiple of the step, so a full reveal is exact.
 final class VariableBlurView: UIVisualEffectView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let radiusStep: CGFloat = 0.5
 #if DEBUG
   /// Filters attached, for `DrawerPerfGateTests`.
@@ -335,6 +336,7 @@ enum HeaderBlurProbe {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     override init(frame: CGRect) {
       super.init(frame: frame)
       isUserInteractionEnabled = false
@@ -393,6 +395,7 @@ struct ScrollEdgeElementContainer<Content: View>: UIViewControllerRepresentable 
   /// overlaid menu button. Within the rest of the header, the hosting view
   /// takes them: it is what SwiftUI's own controls hit-test to.
   final class PassthroughView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var interactiveHeight: CGFloat = .infinity
     var trailingPassthroughWidth: CGFloat = 0
 
@@ -406,6 +409,7 @@ struct ScrollEdgeElementContainer<Content: View>: UIViewControllerRepresentable 
   }
 
   final class Controller: UIViewController {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     let hosting: UIHostingController<Content>
     private let edgeInteraction = UIScrollEdgeElementContainerInteraction()
     var interactiveHeight: CGFloat = .infinity {

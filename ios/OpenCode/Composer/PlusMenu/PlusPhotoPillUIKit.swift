@@ -138,6 +138,7 @@ struct PlusPhotoPillUIKit: UIViewRepresentable {
 }
 
 final class PhotoPillView: UIView, UIContextMenuInteractionDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onTap: () -> Void = {}
   var menuItems: () -> [UIMenuElement] = { [] }
   var padding: CGFloat = 18 {
@@ -456,6 +457,7 @@ final class PhotoPillView: UIView, UIContextMenuInteractionDelegate {
 
 /// The capsule: one accessibility element, activated like a tap.
 final class PhotoPillGlassView: UIVisualEffectView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onActivate: () -> Void = {}
 
   override func accessibilityActivate() -> Bool {

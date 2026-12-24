@@ -78,6 +78,7 @@ nonisolated enum ListenError: Error, Equatable, Sendable {
 /// rendering the reply to a file first kept a long one silent until the end.
 @MainActor
 private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let synthesizer = AVSpeechSynthesizer()
   private let voice: AVSpeechSynthesisVoice?
   private var speed: Double

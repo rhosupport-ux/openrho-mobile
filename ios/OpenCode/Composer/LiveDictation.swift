@@ -10,6 +10,7 @@ actor LiveDictation {
   /// One press's resources. A stop or cancel only ever reaches its own
   /// recording; a newer press has a new one. Touched only on the actor.
   private final class Recording: @unchecked Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     let press: Int
     let input: DictationInput
     let output: AsyncThrowingStream<String, Error>.Continuation

@@ -11,6 +11,7 @@ import UIKit
 /// latest), the session opening, the keyboard, and Reduce Motion are exempt.
 /// The worst cases are published as the list's accessibility value.
 final class TranscriptScrollTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   struct Probe {
     var anchorID: String?
     /// Where a row is now, so a row followed from the previous frame is

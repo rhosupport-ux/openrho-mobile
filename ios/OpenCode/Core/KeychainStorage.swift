@@ -110,6 +110,7 @@ nonisolated struct KeychainStorage: Hashable, Sendable {
   func hash(into hasher: inout Hasher) { hasher.combine(identity) }
 
   final class Memory: Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let storage = Mutex<[String: Data]>([:])
     private let beforeWrite: (@Sendable () throws -> Void)?
 

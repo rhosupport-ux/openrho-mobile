@@ -35,6 +35,7 @@ nonisolated enum LaunchBloomPolicy {
 }
 
 private final class LaunchPassthroughView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onTouch: (() -> Void)?
   override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
     if event?.allTouches?.contains(where: { $0.phase == .began }) == true { onTouch?() }
@@ -44,6 +45,7 @@ private final class LaunchPassthroughView: UIView {
 
 @MainActor
 final class LaunchBloomController {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = LaunchBloomController()
   static var coldLaunchController: LaunchBloomController { shared }
   /// How long a Tuning replay holds the blank cover, standing in for a slow load.
@@ -208,6 +210,7 @@ struct LaunchBloomWindowInstaller: UIViewRepresentable {
   func updateUIView(_ view: InstallerView, context: Context) { view.configure(with: self) }
 
   final class InstallerView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private var latest: LaunchBloomWindowInstaller?
 
     func configure(with installer: LaunchBloomWindowInstaller) {

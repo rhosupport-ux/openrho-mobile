@@ -16,6 +16,7 @@ nonisolated extension OpenCodeClient {
     }
 
     private final class Box: Sendable {
+      nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
       struct State: Sendable {
         var outcome: Outcome?
         var adopted = false

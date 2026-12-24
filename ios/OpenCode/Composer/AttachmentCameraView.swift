@@ -559,6 +559,7 @@ private struct AttachmentCameraPreview: UIViewRepresentable {
   }
 
   final class PreviewView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var capture: AttachmentCaptureSession?
     var onPinch: ((Pinch) -> Void)?
     var onFocus: ((CGPoint, CGPoint, Bool) -> Void)?

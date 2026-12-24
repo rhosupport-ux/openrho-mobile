@@ -476,6 +476,7 @@ nonisolated enum ConnectionDoctorEngine {
   // MARK: - Non-Destructive HTTP Probe (GET /api/info, no redirects)
 
   private final class NoRedirect: NSObject, URLSessionTaskDelegate, Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     func urlSession(
       _ session: URLSession, task: URLSessionTask,
       willPerformHTTPRedirection response: HTTPURLResponse, newRequest request: URLRequest,

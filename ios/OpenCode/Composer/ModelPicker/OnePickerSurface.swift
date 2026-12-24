@@ -571,6 +571,7 @@ final class OnePickerPrewarmSchedule {
 /// still calls the latest `SessionView` closures.
 @MainActor
 final class OnePickerPanelCallbacks {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onHideKeyboard: () -> Void = {}
   var onDismiss: () -> Void = {}
   var onPickModelAndClose: (_ model: OpenCodeModel, _ level: String?) -> Void = { _, _ in }
@@ -942,6 +943,7 @@ private struct WindowSpaceProbe: UIViewRepresentable {
   }
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var onWindow: ((UIView, UIView?, UIWindow?) -> Void)?
     private var keyboardMarker: UIView?
 

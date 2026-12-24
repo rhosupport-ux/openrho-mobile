@@ -106,8 +106,11 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
 
   @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
 
-  isolated deinit {
-    release?.link.stop()
+  // swiftlang/swift#88036; see ConnectionMonitor
+  nonisolated deinit {
+    cleanUpOnMain {
+      release?.link.stop()
+    }
   }
 
   override func viewDidLoad() {
@@ -975,6 +978,7 @@ extension DrawerListController: UIGestureRecognizerDelegate {
 /// can't open the session beneath it, wherever the SwiftUI controls' own hit
 /// regions happen to end.
 final class DrawerListCollectionView: UICollectionView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var footerBand: CGFloat = 0
   var suppressesFooterHits: () -> Bool = { true }
   var onFocusUpdateSettled: (() -> Void)?
@@ -1081,5 +1085,6 @@ struct DrawerListView: UIViewControllerRepresentable {
 /// under the status bar would also pad itself by UIKit's and grow, pushing
 /// every row below it back down.
 final class DrawerListHostedCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   override var safeAreaInsets: UIEdgeInsets { .zero }
 }

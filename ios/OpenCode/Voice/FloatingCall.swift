@@ -76,6 +76,7 @@ enum FloatingCallTouchArea: Equatable {
 @MainActor
 @Observable
 final class FloatingCallCenter {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = FloatingCallCenter()
 
   /// Where the drawer's Call button was when it was tapped: the break-out

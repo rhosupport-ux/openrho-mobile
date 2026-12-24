@@ -17,6 +17,7 @@ struct ComposerKeyboardDismissal: UIViewRepresentable {
   static func dismantleUIView(_ view: Padding, coordinator: ()) { view.detach() }
 
   final class Padding: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var input: () -> UIView? = { nil }
     private weak var owner: UIView?
 

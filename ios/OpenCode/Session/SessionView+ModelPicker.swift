@@ -295,6 +295,7 @@ private struct SheetDragProbe: UIViewRepresentable {
   static func dismantleUIView(_ view: ProbeView, coordinator: ()) { view.detach() }
 
   final class ProbeView: UIView, UIGestureRecognizerDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let tracker: Tracker
     private lazy var pan = UIPanGestureRecognizer(target: self, action: #selector(panned(_:)))
 

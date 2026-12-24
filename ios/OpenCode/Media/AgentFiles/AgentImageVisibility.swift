@@ -34,6 +34,7 @@ extension AgentImageViewport {
 /// read and show pixels.
 @MainActor
 final class AgentImageVisibility {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = AgentImageVisibility()
   /// Screens beyond the visible part that still count as on screen.
   nonisolated static let margin: CGFloat = 0.5
@@ -188,6 +189,7 @@ final class AgentImageRowAnchor {
 @MainActor
 @Observable
 final class AgentImageRowGrowth {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// Growth still to come per image block, as drawn: the shares following
   /// the row's growth, plus changes it hasn't measured yet.
   private(set) var pending: [Int: CGFloat] = [:]
@@ -322,6 +324,7 @@ extension EnvironmentValues {
 /// Holds a preview's read while it's on screen. Lives behind the preview,
 /// invisible to touches and accessibility.
 final class AgentImageMarkerView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// Other inline media reuse the transcript's actual viewport test.
   var onVisibilityChange: ((Bool) -> Void)?
   private(set) var sighting: AgentImageSighting?

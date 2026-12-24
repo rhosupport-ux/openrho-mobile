@@ -9,6 +9,7 @@ import SwiftUI
 /// coding session — no delegation, no message, no agent.
 @MainActor @Observable
 final class ListenController {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// The app's controller, reached through `\.listen`; tests build their own
   /// with fakes.
   fileprivate static let shared = ListenController(speech: .liveValue)

@@ -237,6 +237,7 @@ struct ComposerTextInput: UIViewRepresentable {
   }
 
   final class Coordinator: NSObject, UITextViewDelegate {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var parent: ComposerTextInput
     var reduceMotion = false
 
@@ -357,6 +358,7 @@ struct ComposerTextInput: UIViewRepresentable {
 }
 
 private final class ComposerSwipeDownDelegate: NSObject, UIGestureRecognizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   func gestureRecognizer(
     _ gestureRecognizer: UIGestureRecognizer,
     shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
@@ -366,6 +368,7 @@ private final class ComposerSwipeDownDelegate: NSObject, UIGestureRecognizerDele
 }
 
 private final class ComposerSwipePanRecognizer: UIPanGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var touchDownTime: TimeInterval?
   private var touchDownPoint: CGPoint?
   private weak var trackedTouch: UITouch?
@@ -453,6 +456,7 @@ private final class ComposerSwipePanRecognizer: UIPanGestureRecognizer {
 }
 
 final class ImagePasteTextView: UITextView, UITextDropDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var imagePasteHandler: (([NSItemProvider]) -> Void)?
   var longTextPasteHandler: ((String) -> Void)?
   var fileDropHandler: (([NSItemProvider]) -> Void)?

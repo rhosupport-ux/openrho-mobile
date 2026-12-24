@@ -113,6 +113,7 @@ public struct RhoOrbAtWork: View {
 
   /// Holds the model between pictures. A class, so that a picture never redraws the view.
   private final class Clock {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private var model: RhoOrbModel?
     private var last: Double?
 

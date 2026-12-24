@@ -561,6 +561,7 @@ nonisolated struct ProtectedFileStorage: Hashable, Sendable {
   func hash(into hasher: inout Hasher) { hasher.combine(identity) }
 
   final class Memory: Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let storage = Mutex<Data?>(nil)
     private let refusing = Mutex(false)
     private let attempts = Mutex(0)

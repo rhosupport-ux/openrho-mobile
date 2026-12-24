@@ -90,6 +90,7 @@ nonisolated extension DependencyValues {
 /// still running never reads as stopped.
 @MainActor
 final class LiveDictationActivity {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   typealias Content = DictationActivityAttributes.ContentState
 
   fileprivate static let shared = LiveDictationActivity()
