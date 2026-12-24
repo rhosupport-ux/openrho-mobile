@@ -6,6 +6,14 @@ import UIKit
 
 nonisolated struct OpenCodeClient: Sendable {
   var health: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> Void
+  /// `/api/info`'s health, from the address that answers first; a probe that
+  /// never moves the address the app uses.
+  var atWorkInfo: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> OpenCodeAtWorkInfo
+  /// Every chat whose agent runs on the computer right now.
+  var activeSessionIDs: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> Set<String>
+  /// One chat's title, folder and parent at the address a health probe found:
+  /// a probe read that never moves the address the app uses.
+  var atWorkSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> OpenCodeSession
   /// Redeems a one-time `opencode pair` link for a token-authenticated server,
   /// including the other addresses the server reports it listens on.
   var redeemPairing: @Sendable (_ link: OpenCodePairingLink) async throws(OpenCodeClientError) -> OpenCodeServer
@@ -222,6 +230,9 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
 
   static let network = Self(
     health: requestHealth,
+    atWorkInfo: requestAtWorkInfo,
+    activeSessionIDs: requestActiveSessionIDs,
+    atWorkSession: requestAtWorkSession,
     redeemPairing: requestRedeemPairing,
     homeSnapshot: requestHomeSnapshotSharingWindows,
     activeSessionParents: requestActiveSessionParents,
@@ -333,7 +344,14 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
   /// Context reads ride along with page refreshes; tests opt in to them.
   static var testValue: Self {
     let testImages = DecodedImageCache()
+<<<<<<< HEAD
     var client = network
+=======
+    var client = liveValue
+    client.atWorkInfo = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
+    client.activeSessionIDs = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
+    client.atWorkSession = { _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Unstubbed") }
+>>>>>>> ios/gaps
     client.beginTranscript = { _, _, _, _ in nil }
     client.activeSessionParents = { _, _, _ in [:] }
     client.contextUsage = { _, _ in .inconclusive }

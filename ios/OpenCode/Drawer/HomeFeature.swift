@@ -750,6 +750,8 @@ struct HomeFeature {
     // Handled by AppFeature, from the drawer's server list and Settings:
     /// Connects to another saved server.
     case serverSwitchTapped(OpenCodeServer)
+    /// Opens a chat that runs on a saved computer: switching there first.
+    case sessionOnServerTapped(OpenCodeServer, String)
     /// Renames a saved server in place, without reconnecting.
     case serverRenamed(OpenCodeServer, String)
     /// Opens a saved server's address, credentials and headers for editing.

@@ -80,10 +80,36 @@ nonisolated extension OpenCodeClient {
     }
   }
 
+  /// `GET /api/info`'s `health`, from a computer that reports it. Each
+  /// part is optional: a field the computer can't measure is left out.
+  struct ServerHealthPayload: Decodable, Sendable {
+    struct CPU: Decodable, Sendable {
+      var cores: Int?
+      var busy: Double?
+    }
+
+    struct Space: Decodable, Sendable {
+      var total: Int64?
+      var free: Int64?
+    }
+
+    var cpu: CPU?
+    var memory: Space?
+    var disk: Space?
+
+    var health: OpenCodeServerHealth {
+      OpenCodeServerHealth(
+        cpu: cpu.map { OpenCodeServerHealth.CPU(cores: $0.cores, busy: $0.busy) },
+        memory: memory.map { OpenCodeServerHealth.Space(total: $0.total, free: $0.free) },
+        disk: disk.map { OpenCodeServerHealth.Space(total: $0.total, free: $0.free) }
+      )
+    }
+  }
+
   // Required fields that only OpenCode reports make decoding reject other
   // servers, even though the values themselves are never read.
-  /// V2 `GET /api/info`: the fields every V2 server sends, and the
-  /// addresses it listens on.
+  /// V2 `GET /api/info`: the fields every V2 server sends, the
+  /// addresses it listens on, and how it is doing.
   struct ServerInfoPayload: Decodable, Sendable {
     struct Paths: Decodable, Sendable { var tmp: String }
     var version: String
@@ -91,6 +117,7 @@ nonisolated extension OpenCodeClient {
     var urls: [String]?
     var hostname: String? = nil
     var paths: Paths? = nil
+    var health: ServerHealthPayload? = nil
 
     /// See `requestHealth`; `server.url` is the address that answered. A
     /// password, or a server with one address, needs nothing more. Without a

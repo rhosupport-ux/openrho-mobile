@@ -71,6 +71,40 @@ nonisolated extension OpenCodeClient {
     return active.data[sessionID] != nil
   }
 
+  /// Every chat whose agent runs right now (`GET /api/session/active`).
+  /// Sent at the address a health probe found, so it never moves the one in
+  /// use; its own answer is the one small read this page repeats.
+  @concurrent
+  static func requestActiveSessionIDs(
+    _ server: OpenCodeServer
+  ) async throws(OpenCodeClientError) -> Set<String> {
+    let active: DataPayload<[String: ActiveSessionPayload]> = try await request(
+      path: "/api/session/active",
+      timeout: ServerLinkStore.probeTimeout,
+      retry: .once,
+      isConnectionProbe: true,
+      server: server
+    )
+    return Set(active.data.keys)
+  }
+
+  /// One chat's title, folder and parent (`GET /api/session/{id}`) at the
+  /// address a health probe found, as a probe itself.
+  @concurrent
+  static func requestAtWorkSession(
+    _ server: OpenCodeServer,
+    sessionID: String
+  ) async throws(OpenCodeClientError) -> OpenCodeSession {
+    let payload: DataPayload<SessionPayload> = try await request(
+      path: "/api/session/\(sessionID)",
+      timeout: ServerLinkStore.probeTimeout,
+      retry: .once,
+      isConnectionProbe: true,
+      server: server
+    )
+    return session(from: payload.data)
+  }
+
   @concurrent
   static func requestInterrupt(
     _ server: OpenCodeServer,

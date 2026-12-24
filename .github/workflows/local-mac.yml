@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   library:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -31,7 +31,12 @@ jobs:
           path: ${{ runner.temp }}/log
           retention-days: 2
   models:
-    runs-on: macos-15
+    # Two kinds of free Mac: on 24 Dec either could be out of machines for hours.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-26-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -49,7 +54,7 @@ jobs:
           L="$RUNNER_TEMP/log/app.log"; c=0; ios/scripts/ensure-project.sh; : > "$L"
           for scheme in OpenCode OpenCodeApprovals; do
             xcodebuild build-for-testing -IDEBuildingContinueBuildingAfterErrors=YES -project ios/OpenCode.xcodeproj -scheme $scheme -destination "generic/platform=iOS Simulator" -derivedDataPath dd \
-              ARCHS=arm64 EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO >> "$L" 2>&1 || { c=$?; break; }
+              ARCHS=$(uname -m) EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO >> "$L" 2>&1 || { c=$?; break; }
           done
           grep -E "error:" "$L" | sort -u | head -60; tail -3 "$L"; ls dd/Build/Products/*.xctestrun; exit $c
       - name: The tests inside the app
@@ -64,7 +69,7 @@ jobs:
           xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" > /dev/null
           xcodebuild test-without-building -xctestrun "$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)" -destination "id=$sim" -parallel-testing-enabled NO \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests -only-testing:OpenCodeTests/PhoneConnectorsTests -only-testing:OpenCodeTests/PhoneModelsTests -only-testing:OpenCodeTests/PhoneModelsLiveTests \
-            -only-testing:OpenCodeTests/WhatsNewTests -only-testing:OpenCodeTests/LoadingShapesTests -only-testing:OpenCodeTests/MarkLoadingTests -only-testing:OpenCodeTests/ServerFlowTests -only-testing:OpenCodeTests/LaunchBloomTests -only-testing:OpenCodeTests/SessionRowMenuTests -only-testing:OpenCodeTests/DrawerSpinnerTests -only-testing:OpenCodeTests/DrawerListTransitionTests \
+            -only-testing:OpenCodeTests/WhatsNewTests -only-testing:OpenCodeTests/AtWorkNowTests -only-testing:OpenCodeTests/StlPreviewTests -only-testing:OpenCodeTests/ForYouTests -only-testing:OpenCodeTests/LoadingShapesTests -only-testing:OpenCodeTests/MarkLoadingTests -only-testing:OpenCodeTests/ServerFlowTests -only-testing:OpenCodeTests/LaunchBloomTests -only-testing:OpenCodeTests/SessionRowMenuTests -only-testing:OpenCodeTests/DrawerSpinnerTests -only-testing:OpenCodeTests/DrawerListTransitionTests \
             -only-testing:OpenCodeTests/OpenCodeClientDecodingTests -only-testing:OpenCodeTests/OpenCodeEventDecodingTests > "$L" 2>&1 || c=$?
           grep -E "✘|Test run with|crash|Restarting|✔ (Test|Suite)" "$L" | sort -u | head -90; tail -4 "$L"
           grep -qE "Test run with [1-9]" "$L" || { echo "no test ran"; exit 1; }
@@ -85,6 +90,6 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
-          name: log
+          name: log-${{ matrix.mac }}
           path: ${{ runner.temp }}/log
           retention-days: 2

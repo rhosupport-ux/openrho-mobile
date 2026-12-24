@@ -23,6 +23,54 @@ nonisolated extension OpenCodeClient {
     await OpenCodeReadCache.shared.storeServerVersion(info.version, for: server.persistenceID)
   }
 
+  /// `/api/info`'s health from the first address that answers as this
+  /// server. Every address is raced once, as a probe is, and nothing is
+  /// remembered: a page that watches computers never moves the one in use.
+  @concurrent
+  static func requestAtWorkInfo(_ server: OpenCodeServer) async throws(OpenCodeClientError) -> OpenCodeAtWorkInfo {
+    let candidates = server.candidateURLs
+    let outcome = await withTaskGroup(
+      of: Result<OpenCodeAtWorkInfo, OpenCodeClientError>.self,
+      returning: Result<OpenCodeAtWorkInfo, OpenCodeClientError>.self
+    ) { group in
+      for url in candidates {
+        let candidate = server.at(url: url)
+        group.addTask {
+          await NetworkRetry.$policy.withValue(.once) {
+            do throws(OpenCodeClientError) {
+              let info: ServerInfoPayload = try await request(
+                path: "/api/info", timeout: ServerLinkStore.probeTimeout, retry: .once,
+                followsRedirects: false, isConnectionProbe: true, server: candidate
+              )
+              guard info.identifies(candidate) else {
+                throw OpenCodeClientError(message: "A different OpenRho server answered at this address.")
+              }
+              return .success(OpenCodeAtWorkInfo(server: candidate, health: info.health?.health))
+            } catch {
+              return .failure(error)
+            }
+          }
+        }
+      }
+      var failures: [OpenCodeClientError] = []
+      while let result = await group.next() {
+        switch result {
+        case .success:
+          group.cancelAll()
+          return result
+        case let .failure(error):
+          failures.append(error)
+        }
+      }
+      let details = failures.flatMap(\.connectionFailures)
+      var failure = failures.first(where: { $0.statusCode == 401 }) ?? failures.last
+        ?? OpenCodeClientError(message: OpenCodeClientError.unreachableMessage)
+      failure.connectionFailures = details
+      return .failure(failure)
+    }
+    return try outcome.get()
+  }
+
   private struct DefaultLocationPayload: Decodable, Sendable { var directory: String }
 
   /// The server's default location (`GET /api/location` with no directory).
