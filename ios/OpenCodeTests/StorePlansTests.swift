@@ -27,6 +27,7 @@ struct StorePlansTests {
     let sent = Mutex<[String]>([])
     let bought = Mutex<[String]>([])
     let finished = Mutex<[String]>([])
+    let reasons = Mutex<[String]>([])
 
     init(
       prepare: (Int, String) = (200, #"{"accountToken":"6f9619ff-8b86-d011-b42d-00c04fc964ff","products":{}}"#),
@@ -47,6 +48,9 @@ struct StorePlansTests {
           self.sent.withLock { $0.append(String(decoding: request.httpBody ?? Data(), as: UTF8.self)) }
           if self.verify.0 == 200 { self.status.withLock { $0 = StorePlansTests.pro("apple") } }
           answer = self.verify
+        case "/v1/billing/plan/tokens/why":
+          self.reasons.withLock { $0.append(String(decoding: request.httpBody ?? Data(), as: UTF8.self)) }
+          answer = (404, #"{"error":"no_plan"}"#)
         default: throw URLError(.notConnectedToInternet)
         }
         return (Data(answer.1.utf8), HTTPURLResponse(url: request.url!, statusCode: answer.0, httpVersion: nil, headerFields: nil)!)
@@ -190,6 +194,17 @@ struct StorePlansTests {
     await store.receive(\.loaded)
     #expect(store.state.shown == onSale)
     #expect(world.finished.withLock { $0 } == ["t8", "t9"])
+  }
+
+  @Test
+  func aReasonIsHandedOnAndARefusalOfItIsNotTheirs() async {
+    let world = World()
+    let store = store(world, shown: onSale)
+    await store.send(.reasonGiven([]))
+    await store.send(.reasonGiven([.costs, .once]))
+    await store.finish()
+    #expect(world.reasons.withLock { $0 } == [#"{"why":["costs","once"]}"#])
+    #expect(store.state.shown == onSale)
   }
 
   @Test

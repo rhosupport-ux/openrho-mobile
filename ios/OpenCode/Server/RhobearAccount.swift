@@ -70,6 +70,21 @@ nonisolated struct RhobearPlan: Equatable, Codable, Sendable {
   static let none = Self(active: false)
 }
 
+/// Why somebody cancels, in the cloud's own words for it.
+nonisolated enum CancelReason: String, CaseIterable, Sendable {
+  case costs, unused, missing, broken, once
+
+  var title: String {
+    switch self {
+    case .costs: "Costs too much"
+    case .unused: "I don’t use it enough"
+    case .missing: "Something is missing"
+    case .broken: "Something didn’t work"
+    case .once: "Only needed it once"
+    }
+  }
+}
+
 /// A refused or failed account call: `code` is the cloud's `error` (or
 /// `network`), `status` its HTTP status (0 offline).
 nonisolated struct RhobearAccountError: Error, Equatable, Sendable {
@@ -222,6 +237,14 @@ nonisolated struct RhobearAccountClient: Sendable {
   /// `GET /v1/billing/plan/tokens`: what the account did with its plan since it began or last renewed.
   func planUsage(_ account: RhobearAccount) async throws(RhobearAccountError) -> RhobearPlan.Usage {
     try await call("GET", ["v1", "billing", "plan", "tokens"], account: account)
+  }
+
+  /// `POST /v1/billing/plan/tokens/why`: why a plan that a store bills is being cancelled. It changes nothing about the plan.
+  func giveReason(_ account: RhobearAccount, _ why: [CancelReason]) async throws(RhobearAccountError) {
+    struct Answer: Decodable {}
+    let _: Answer = try await call(
+      "POST", ["v1", "billing", "plan", "tokens", "why"], account: account, body: ["why": why.map(\.rawValue)]
+    )
   }
 
   /// `POST /v1/plans/store/prepare`, before the App Store's sheet opens: refused (`pack_active`) while the account
