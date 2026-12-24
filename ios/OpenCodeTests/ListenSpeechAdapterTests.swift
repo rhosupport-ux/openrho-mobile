@@ -50,20 +50,38 @@ struct ListenSpeechAdapterTests {
     withExtendedLifetime(reading) {}
   }
 
-  @Test func aCallThatTakesTheSoundEndsTheReading() async throws {
+  /// Dictation or a talk pauses the reading at its word. It never starts again
+  /// by itself, and a tap reads on from there.
+  @Test func aCallThatTakesTheSoundPausesTheReadingAndKeepsThePlace() async throws {
     let owner = AudioSessionOwner()
+    let asked = LockIsolated(0)
     let reading = withDependencies {
       $0.audioSessionOwner = owner
-      $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in }, deactivate: {})
+      $0.mediaPlaybackAudio = MediaPlaybackAudio(activate: { _ in asked.withValue { $0 += 1 } }, deactivate: {})
     } operation: {
-      SpeechClient.liveValue.read(["Hello there."], "", 1)
+      SpeechClient.liveValue.read(ListenText.pieces(of: Self.longReply), "", 1)
     }
-    let call = owner.holder(deactivate: {})
+    var events = reading.events.makeAsyncIterator()
+    var place = 0.0
+    while place == 0, let event = try await events.next() {
+      if case let .reached(part) = event { place = part }
+    }
+    let ended = LockIsolated(false)
+    let call = owner.holder(deactivate: { ended.setValue(true) })
     try call.activate {}
-    await #expect(throws: CancellationError.self) {
-      for try await _ in reading.events {}
+    while let event = try await events.next(), event != .paused {
+      if case let .reached(part) = event { place = part }
     }
     call.release()
+    #expect(ended.value, "The paused reading doesn’t keep the call’s audio session")
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(asked.value == 1, "It doesn’t start again by itself")
+
+    reading.resume()
+    while let event = try await events.next(), event != .sounding {
+      if case let .reached(part) = event { #expect(part >= place) }
+    }
+    #expect(asked.value == 2)
   }
 
   /// A phone call switches the session off, so going on asks for it again.

@@ -203,6 +203,10 @@ nonisolated struct VoicePreviewCache: Sendable {
 nonisolated struct VoicePreviewClient: Sendable {
   var play: @Sendable (_ voice: CallVoice, _ provider: VoiceProvider, _ apiKey: String) async throws -> Void
   var stop: @Sendable () async -> Void
+  /// A clip a computer made, played whole through the same player: a second
+  /// tap stops it.
+  var playClip: @Sendable (_ audio: Data) async throws -> Void = { _ in }
+  var stopClip: @Sendable () async -> Void = {}
 }
 
 nonisolated extension VoicePreviewClient: DependencyKey {
@@ -238,6 +242,12 @@ nonisolated extension VoicePreviewClient: DependencyKey {
         try await coordinator.play(voice: voice, provider: provider, apiKey: apiKey)
       },
       stop: {
+        await coordinator.stop()
+      },
+      playClip: { audio in
+        try await coordinator.play(clip: audio)
+      },
+      stopClip: {
         await coordinator.stop()
       }
     )
@@ -353,6 +363,24 @@ actor VoicePreviewCoordinator {
   func stop() async {
     activeID = nil
     await stopAudio()
+  }
+
+  /// A clip from the computer, played whole: a stop, a pause or a newer clip
+  /// ends it where it is.
+  func play(clip: Data) async throws {
+    let id = UUID()
+    activeID = id
+    await stopAudio()
+    do {
+      try await playAudio(clip)
+    } catch is CancellationError {
+      throw CancellationError()
+    } catch {
+      if Task.isCancelled || activeID != id { throw CancellationError() }
+      throw VoicePreviewError.failed
+    }
+    guard activeID == id else { throw CancellationError() }
+    activeID = nil
   }
 
   private func cancel(id: UUID) async {

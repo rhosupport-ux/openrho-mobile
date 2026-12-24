@@ -437,6 +437,12 @@ struct SessionView: View {
       case .project: projectPicker
       case .requests: RequestReviewView(store: store)
       case .session: SessionSheetView(store: store, context: listContext)
+      case .files:
+        if let files = store.scope(state: \.filesPage, action: \.filesPage.presented) {
+          FilesPageView(store: files) { reference in
+            presentViewer(.init(file: reference, server: store.server, directory: store.session?.directory))
+          }
+        }
       case .media:
         if let media = store.scope(state: \.sessionMedia, action: \.sessionMedia.presented) {
           SessionMediaView(
@@ -522,9 +528,13 @@ struct SessionView: View {
     }
     .overlay {
       if store.lacksModels {
-        OneThingLeft(isAsking: store.isLoadingModels) { store.send(.catalogChanged(.models)) }
-          .padding(.top, headerHeight)
-          .transition(.opacity)
+        OneThingLeft(
+          isAsking: store.isLoadingModels,
+          onStart: { store.send(.catalogChanged(.models)) },
+          onAddKey: { store.send(.addKeyTapped) }
+        )
+        .padding(.top, headerHeight)
+        .transition(.opacity)
       }
     }
     .onGeometryChange(for: CGFloat.self) { $0.size.height.rounded() } action: { room in

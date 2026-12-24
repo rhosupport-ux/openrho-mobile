@@ -25,13 +25,32 @@ struct AccountFeature {
     /// Nil until the first list arrives.
     var machines: [RhobearMachine]?
     var isLoadingMachines = false
+    /// What is left of the account's credit; nil until the cloud has said.
+    var credit: Credit?
     var isDeleting = false
     /// Asked the cloud to end the session; until it says so the phone is signed in.
     var isSigningOut = false
     /// How a deletion went, when that isn't an error.
     var notice: String?
     var error: String?
+    /// The account's plan, and buying one (`PlanFeature.swift`).
+    var plan = PlanFeature.State()
     @Shared(.rhobearAccount) var account: RhobearAccount?
+  }
+
+  nonisolated enum Credit: Equatable, Sendable {
+    /// US dollars.
+    case left(Double)
+    case unread
+
+    var text: String {
+      switch self {
+      // Rounded down: never more than there is.
+      case let .left(dollars):
+        "RHOBEAR credit: \(dollars.formatted(.currency(code: "USD").precision(.fractionLength(2)).rounded(rule: .down))) left"
+      case .unread: "Couldn’t read your RHOBEAR credit just now."
+      }
+    }
   }
 
   nonisolated struct PendingSignIn: Equatable, Codable, Sendable, CustomStringConvertible {
@@ -59,6 +78,9 @@ struct AccountFeature {
     case linkOpened(URL)
     case signInFinished(handoff: String, Result<RhobearAccount, RhobearAccountError>)
     case machinesLoaded(RhobearAccount, Result<[RhobearMachine], RhobearAccountError>)
+    /// You opened: what is left of the credit is asked anew, never remembered.
+    case creditRequested
+    case creditLoaded(RhobearAccount, Result<Double, RhobearAccountError>)
     case machineTapped(RhobearMachine)
     case signOutTapped
     /// Nil: the cloud ended the session.
@@ -66,6 +88,7 @@ struct AccountFeature {
     /// The person confirmed deleting the account and wants no copy of their data.
     case deleteConfirmed
     case deleted(RhobearAccount, Result<Bool, RhobearAccountError>)
+    case plan(PlanFeature.Action)
     case delegate(Delegate)
   }
 
@@ -77,14 +100,16 @@ struct AccountFeature {
     case signedOut
   }
 
-  nonisolated enum CancelID { case signIn, machines }
+  nonisolated enum CancelID { case signIn, machines, credit }
 
   @Dependency(\.rhobearAccount) var client
   @Dependency(\.webSignIn) var webSignIn
   @Dependency(\.haptics) var haptics
   @Dependency(\.continuousClock) var clock
+  @Dependency(\.storePlans) var storePlans
 
   var body: some Reducer<State, Action> {
+    Scope(state: \.plan, action: \.plan) { PlanFeature() }
     Reduce(core)
   }
 
@@ -191,6 +216,7 @@ struct AccountFeature {
         state.emailSentTo = nil
         state.error = nil
         state.machines = nil
+        state.credit = nil
         // A sign-out or deletion still out is the earlier account's: its answer changes nothing here.
         state.isSigningOut = false
         state.isDeleting = false
@@ -209,6 +235,30 @@ struct AccountFeature {
       case let .failure(error):
         state.error = accountProblem(error)
         // Signed out from another device or expired: the saved signed-in servers can't connect either.
+        return error.isSignedOut ? signedOut(&state) : .none
+      }
+
+    case .creditRequested:
+      guard let account = state.account else { return .none }
+      let client = client
+      return .run { send in
+        do throws(RhobearAccountError) {
+          await send(.creditLoaded(account, .success(try await client.credit(account))))
+        } catch {
+          await send(.creditLoaded(account, .failure(error)))
+        }
+      }
+      .cancellable(id: CancelID.credit, cancelInFlight: true)
+
+    case let .creditLoaded(account, result):
+      // Signed out, or in as someone else, since: not this account's credit.
+      guard state.account == account else { return .none }
+      switch result {
+      case let .success(dollars):
+        state.credit = .left(dollars)
+        return .none
+      case let .failure(error):
+        state.credit = .unread
         return error.isSignedOut ? signedOut(&state) : .none
       }
 
@@ -276,7 +326,7 @@ struct AccountFeature {
         return signedOut(&state)
       }
 
-    case .delegate:
+    case .plan, .delegate:
       return .none
     }
   }
@@ -295,7 +345,7 @@ struct AccountFeature {
       }
     }
     state.isLoadingMachines = true
-    return .run { send in
+    let machines: Effect<Action> = .run { send in
       do throws(RhobearAccountError) {
         await send(.machinesLoaded(account, .success(try await client.machines(account))))
       } catch {
@@ -303,6 +353,7 @@ struct AccountFeature {
       }
     }
     .cancellable(id: CancelID.machines, cancelInFlight: true)
+    return storePlans.isOn ? .merge(machines, .send(.plan(.requested))) : machines
   }
 
   /// The browser or an emailed link came back with a sign-in's code, or why it failed.
@@ -345,11 +396,13 @@ struct AccountFeature {
     state.$account.withLock { $0 = nil }
     state.$pending.withLock { $0 = nil }
     state.machines = nil
+    state.credit = nil
     state.isLoadingMachines = false
     state.isDeleting = false
     state.isSigningOut = false
+    state.plan = PlanFeature.State()
     let options: Effect<Action> = state.methods == nil ? refresh(&state) : .none
-    return .merge(.cancel(id: CancelID.machines), .send(.delegate(.signedOut)), options)
+    return .merge(.cancel(id: CancelID.machines), .cancel(id: CancelID.credit), .send(.delegate(.signedOut)), options)
   }
 }
 
@@ -374,6 +427,8 @@ private func deletionProblem(_ error: RhobearAccountError) -> String {
     "To delete your account, sign out, sign in again, then delete within 5 minutes. This makes sure it’s you."
   case "apple_subscription_still_active":
     "You have a plan with the App Store. Cancel it there first, then delete your account."
+  case "store_plan_still_renewing":
+    "Your plan still renews. Cancel it where you got it first, then delete your account."
   case "network", "unauthorized":
     accountProblem(error)
   default:

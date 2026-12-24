@@ -57,7 +57,7 @@ struct DrawerSpinnerTests {
       }
       host.addSubview(cell)
       show(row(.running, state: .works))
-      let symbol = try #require(symbol(in: cell))
+      let symbol = try #require(self.symbol(in: cell))
       #expect(symbol.name == "works" && symbol.isMoving)
       show(row(.none, state: .done))
       #expect(symbol.name == "done")

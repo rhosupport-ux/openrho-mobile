@@ -114,6 +114,7 @@ struct SettingsPresentation: ViewModifier {
       onServerAction: { store.send($0) },
       focusesServers: focusesServers,
       voicePage: store.settingsVoicePage,
+      keysPage: store.settingsKeys,
       notifications: store.notificationPermission == nil ? nil : store,
       home: store,
       navigator: navigator,

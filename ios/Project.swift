@@ -10,7 +10,9 @@ let hotReload = Env.flag("HOT_RELOAD")
 /// configuration, so Debug runs and tests see the same app), and no ScrawlKit. Unset on
 /// `main` and in the TestFlight workflow, where nothing changes.
 let appStore = Env.flag("APP_STORE")
-let appStoreConditions: Settings = appStore ? .compilationConditions(["APP_STORE"]) : Settings([])
+/// Lite, Pro and Max sold in the app (`StorePlansClient.isOn`): off unless a build asks with `STORE_PLANS=1`.
+let buildConditions = (appStore ? ["APP_STORE"] : []) + (Env.flag("STORE_PLANS") ? ["STORE_PLANS"] : [])
+let appStoreConditions: Settings = buildConditions.isEmpty ? Settings([]) : .compilationConditions(buildConditions)
 
 let platform = Platform.iOS("26.0")
 // OpenRho has no Apple Developer team yet: pass OPENRHO_TEAM=<id> once one

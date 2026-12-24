@@ -6,6 +6,8 @@ struct StartPerson: Equatable {
   var name: String
   var signedInWith: String?
   var isLeaving = false
+  /// What is left of the credit, or that it couldn't be read; nil until the cloud has said.
+  var credit: String?
 }
 
 /// You: the account, what the AI knows about the person, and their computers.
@@ -68,6 +70,12 @@ struct YouView: View {
           Text(note)
             .font(.footnote)
             .foregroundStyle(ThemePalette.secondaryText)
+        }
+        if let credit = person?.credit {
+          Text(credit)
+            .font(.footnote)
+            .foregroundStyle(ThemePalette.secondaryText)
+            .accessibilityIdentifier("you-credit")
         }
       }
       .fixedSize(horizontal: false, vertical: true)

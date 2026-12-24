@@ -1,0 +1,3 @@
+nonisolated extension WhatsNewShipped {
+  static let filesPage: WhatsNewEntry = .feature(id: "files-page", day: "2026-12-24", title: "Read Your Code on Your Phone", symbol: "folder", tint: .orange, summary: "A session’s … menu has Files: its own folder, folder by folder, on your phone.", details: ["Tap a file to read it in color, Markdown as a page, pictures and PDFs as they are.", "Search by name finds a file anywhere in the session’s folder and says which folder holds it.", "Hold a file and Add to Message puts it in your message, like an @ mention.", "Show Hidden Files in the … menu shows names that begin with a dot."], example: "Open a session, tap … then Files")
+}

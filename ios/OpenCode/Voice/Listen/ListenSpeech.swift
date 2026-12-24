@@ -15,6 +15,9 @@ nonisolated struct SpeechClient: Sendable {
     case paused
     /// How much of the reply was read, 0 to 1.
     case reached(Double)
+    /// A maker on the computer read nothing: one sentence to say, and this
+    /// phone's own voice reads the rest.
+    case note(String)
   }
 
   /// One reply being read.
@@ -45,7 +48,16 @@ nonisolated struct SpeechClient: Sendable {
 
 nonisolated extension SpeechClient: DependencyKey {
   static let liveValue = Self(
-    read: { SystemReading(pieces: $0, voice: $1, speed: $2).start() },
+    read: { pieces, voice, speed in
+      if let (server, pick) = VoiceMakerChoices.pick(.speaks) {
+        @Dependency(\.computerSpeech) var computerSpeech
+        return MakerReading(
+          pieces: pieces, pick: pick, server: server, speed: speed, client: computerSpeech,
+          fallback: { rest, speed in SystemReading(pieces: rest, voice: voice, speed: speed).start() }
+        ).start()
+      }
+      return SystemReading(pieces: pieces, voice: voice, speed: speed).start()
+    },
     another: { voice in
       if !voice.isEmpty { return "" }
       let automatic = AVSpeechSynthesisVoice(language: nil)?.identifier
@@ -95,7 +107,7 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
   private let events: AsyncThrowingStream<SpeechClient.Event, any Error>
   private let audio: MediaPlaybackAudio
   private let owner: AudioSessionOwner
-  private let holder: AudioSessionOwner.Holder
+  private var holder: AudioSessionOwner.Holder?
   private var interruptions: (any NSObjectProtocol)?
   private var isHeld = false
   /// It moved while held, so going on starts anew.
@@ -115,8 +127,6 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
     @Dependency(\.audioSessionOwner) var owner
     self.audio = audio
     self.owner = owner
-    // A call, dictation or an audio file that starts takes the sound over.
-    holder = owner.holder(deactivate: audio.deactivate) { continuation.finish(throwing: CancellationError()) }
     super.init()
     synthesizer.delegate = self
   }
@@ -157,6 +167,23 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
     }
   }
 
+  /// A call, dictation or an audio file started: the reading waits at its word, without
+  /// the audio session, and only the person's tap goes on.
+  private func soundTaken() {
+    guard !isOver else { return }
+    isHeld = true
+    wasInterrupted = false
+    anew { _ in }
+    giveSession()
+    continuation.yield(.paused)
+  }
+
+  private func giveSession() {
+    guard let holder else { return }
+    self.holder = nil
+    audio.perform { holder.release() }
+  }
+
   private func pause() {
     isHeld = true
     synthesizer.pauseSpeaking(at: .immediate)
@@ -188,14 +215,18 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
   /// Holds the audio session, then goes on. Its playback category also sounds with the
   /// ring switch on silent. A resume asks again: a phone call or Siri switched it off.
   private func withSession(_ body: @escaping @MainActor @Sendable (SystemReading) -> Void) {
-    audio.perform { [holder, owner, audio, continuation] in
+    let holder = holder ?? owner.holder(deactivate: audio.deactivate) { [weak self] in
+      Task { @MainActor in self?.soundTaken() }
+    }
+    self.holder = holder
+    audio.perform { [owner, audio, continuation] in
       do {
         try holder.activate { try audio.activate(owner.activeCount > 1) }
         Task { @MainActor in
-          if !self.isOver { body(self) }
+          if !self.isOver, self.holder === holder { body(self) }
         }
       } catch is CancellationError {
-        continuation.finish(throwing: CancellationError())
+        // Over, or something else took the sound meanwhile.
       } catch {
         AppLog.voice.error("Listen got no audio session: \((error as NSError).code)")
         continuation.finish(throwing: ListenError.audioBusy)
@@ -240,7 +271,7 @@ private final class SystemReading: NSObject, AVSpeechSynthesizerDelegate {
     if let interruptions { NotificationCenter.default.removeObserver(interruptions) }
     synthesizer.delegate = nil
     synthesizer.stopSpeaking(at: .immediate)
-    audio.perform { [holder] in holder.release() }
+    giveSession()
   }
 
   nonisolated func speechSynthesizer(_: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {

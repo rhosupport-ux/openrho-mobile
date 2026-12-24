@@ -22,7 +22,9 @@ struct StartTabs<Chat: View>: View {
         switch tab {
         case .chat: EmptyView()
         case .look: LookAroundView(store: start, catalog: .bundled, hasComputer: hasComputer)
-        case .you: YouView(store: start, catalog: .bundled, person: person, computers: savedServers.count)
+        case .you:
+          YouView(store: start, catalog: .bundled, person: person, computers: savedServers.count)
+            .task(id: store.account.account) { store.send(.account(.creditRequested)) }
         }
       }
       if !showsSettings, !isTyping { StartTabBar(tab: tab) { start.send(.tabPicked($0)) } }
@@ -36,7 +38,7 @@ struct StartTabs<Chat: View>: View {
     let ways = ["apple": "Apple", "google": "Google", "github": "GitHub"]
     return StartPerson(
       name: account.email ?? "RHOBEAR", signedInWith: account.signedInWith.flatMap { ways[$0] },
-      isLeaving: store.account.isSigningOut || store.account.isDeleting
+      isLeaving: store.account.isSigningOut || store.account.isDeleting, credit: store.account.credit?.text
     )
   }
 }

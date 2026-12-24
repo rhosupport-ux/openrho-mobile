@@ -68,3 +68,11 @@ extension HomeFeature {
     }
   }
 }
+
+extension HomeFeature {
+  /// Settings › Keys saved a key: every chat with no models asks for them
+  /// again, so the empty chat behind Settings fills by itself.
+  func keysSaved(_ state: State) -> Effect<Action> {
+    forwardToScreens(state, .catalogChanged(.models)) { $0.models.isEmpty }
+  }
+}

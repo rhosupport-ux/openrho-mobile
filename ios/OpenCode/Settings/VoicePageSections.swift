@@ -122,10 +122,29 @@ struct VoiceSpeaksSections: View {
     Section {
       Toggle("Read Answers Aloud", isOn: Binding($reads))
         .accessibilityIdentifier("listen-reads-answers")
+    } header: {
+      if store.showsVoiceMakers {
+        Text("Reading answers aloud")
+      }
+    } footer: {
+      if !store.showsVoiceMakers {
+        Text(readingFooter)
+      }
+    }
+    if store.showsVoiceMakers {
+      Section {
+        VoiceMakerList(part: .speaks, store: store)
+      } header: {
+        Text("Who Reads")
+      } footer: {
+        Text(reads ? "Every finished answer in the session you look at is read by itself, with the key on your computer. If the maker doesn’t answer, your \(ThisDevice.name) reads it and says so." : "Tap Listen under an answer to hear it read by the maker you pick here.")
+      }
+    }
+    Section {
       NavigationLink {
         ListenVoicePicker()
       } label: {
-        LabeledContent("This \(ThisDevice.name)", value: name ?? "Automatic")
+        LabeledContent(store.showsVoiceMakers ? "This \(ThisDevice.name)’s Voice" : "This \(ThisDevice.name)", value: name ?? "Automatic")
       }
       .accessibilityIdentifier("listen-voice-row")
       VStack(alignment: .leading, spacing: 8) {
@@ -138,13 +157,27 @@ struct VoiceSpeaksSections: View {
       }
       .padding(.vertical, 4)
     } header: {
-      Text("Reading answers aloud")
+      if store.showsVoiceMakers {
+        Text("On This \(ThisDevice.name)")
+      } else {
+        Text("Reading answers aloud")
+      }
     } footer: {
-      Text(reads ? "Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it. Free, your \(ThisDevice.name) already has the voices." : "Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices.")
+      if store.showsVoiceMakers {
+        Text("Free, and the voice that reads an answer a maker doesn’t.")
+      } else {
+        Text(readingFooter)
+      }
     }
     .task(id: saved) {
       name = saved.isEmpty ? nil : await ListenVoice.installed().first { $0.id == saved }?.name
     }
+  }
+
+  private var readingFooter: String {
+    reads
+      ? "Every finished answer in the session you look at is read by itself. A tap on the speaker under it stops it. Free, your \(ThisDevice.name) already has the voices."
+      : "Tap Listen under an answer to hear it. Free, your \(ThisDevice.name) already has the voices."
   }
 }
 

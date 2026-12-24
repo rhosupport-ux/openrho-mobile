@@ -187,6 +187,49 @@ hears and speaks, the session's own model answers. No key, no server of ours, no
 - `ListenText` says a web address as its site, a path as its file name and a table row as
   its cells.
 
+## Voices from every maker (2.6.0)
+
+Settings › Voice › Hears and Speaks each list every maker the computer names, live from its own
+answer (`GET /api/experimental/voice/makers`, `COMPUTER-SPEECH-API.md`). Nothing about makers is
+written in the app: no name, model or voice is in the code, so a maker the computer adds shows up
+without a release.
+
+- **Order.** Free on this phone, then the makers the computer
+  says are ready, then Add Another, closed, with the makers that need a key. Only `ready` makers
+  are pickable; a maker's `problem` is shown in its row in its own words.
+- **The key stays on the computer.** The phone never receives a key: it asks the computer, which
+  uses the key that lies there. Add Another leads to the existing Keys for Your Chats page, and a
+  maker that gives a `keyUrl` gets a row that opens it.
+- **A computer older than 2.6.0 answers 404** (`VoiceMakersAnswer.noRoute`): the page shows exactly
+  what it showed before, and nothing about makers.
+- **Models and voices** come from the maker's own list (`/models`, `/voices`), with its price as
+  it gives it, or "Price: see <maker>" when it gives none. A voice list has a search field; where a
+  maker names no models or voices, the person types the name.
+- **Play.** Each voice's play button plays the maker's own free recording (`sample`), or, without
+  one, speaks one sentence through `POST /api/experimental/voice/speech` on the person's key there
+  and says so. Nothing plays or is asked before a tap. A second tap stops it, and so does another voice. The clip is
+  played whole through `VoicePreviewClient.playClip`, the app's one preview player.
+- **The answer's own format counts.** `speech.start` says the format, the sample rate and the
+  channels; one maker sends 44,100. PCM is wrapped in a WAV header of that rate (`VoiceWAV`), so
+  the player never guesses. Only `speech.audio.done` makes a clip whole: a stream the relay ended
+  quietly is a failure, not silence.
+- **Kept per computer** (`voiceMakersByServer`, an AppStorage key by `persistenceID`): a restart,
+  a switch of computer or a relaunch keeps each part's maker, model and voice.
+- **Reading** (Read Answers Aloud, Listen) goes through `MakerReading`: one sentence a call, the next
+  one asked for ahead, every clip kept, so a jump back never costs twice. Pause, 15 seconds and speed
+  work inside the clip (`AVAudioPlayer`), never at the maker.
+- **A talk, dictation or an audio file pauses a reading** (`soundTaken` in `ListenSpeech.swift` and
+  `MakerReading`): it keeps its word and gives the audio session back, so the call's own ending still
+  releases it. It never goes on by itself; a tap reads on from that word. A phone call or Siri is
+  iOS's interruption, which goes on when iOS says so.
+- **Dictation** shows this device's own words while one talks; when the press ends, the picked maker
+  gets the whole recording (`audio/wav`) and its words take their place (`LiveDictation.settle`). A
+  press that goes out as sound asks no maker.
+- **Never silently.** A maker that doesn't answer (20 seconds, or an error) is named in one sentence,
+  "ElevenLabs has no credit left. Your iPhone reads this one.", which stands beside the play bar for
+  as long as this device's own voice reads (`SpeechClient.Event.note`). In dictation the device's own
+  words stay in the draft, unsent, with the sentence (`DictationError.maker`).
+
 ## Living Orb (OC-489)
 
 Every call floats in the Living Orb; it has no switch. It replaced the old Floating Call,
