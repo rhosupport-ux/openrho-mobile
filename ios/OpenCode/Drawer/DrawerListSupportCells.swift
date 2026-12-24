@@ -209,7 +209,7 @@ struct DrawerListEmptyRow: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 4) {
       if search.isEmpty {
-        Text("No Sessions")
+        Text("No Chats Yet")
           .font(.headline)
         Text("Start one with New Chat.")
           .foregroundStyle(.secondary)
