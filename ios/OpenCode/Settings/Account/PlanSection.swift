@@ -20,9 +20,7 @@ struct PlanSection: View {
         } else {
           ForEach(store.shown.offers) { offer in row(offer) }
           if store.shown == .init() {
-            ProgressView()
-              .frame(maxWidth: .infinity)
-              .accessibilityLabel("Loading your plan")
+            LoadingRows(count: 3, label: "Loading your plan")
           } else {
             if store.shown.error != nil, store.shown.offers.isEmpty {
               Button("Try Again") { store.send(.requested) }.disabled(isBusy)

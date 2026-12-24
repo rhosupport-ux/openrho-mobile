@@ -114,7 +114,8 @@ extension HomeView {
       footerReach: drawerControlsReach,
       style: DrawerListStyle(),
       catchUpFocusRequests: catchUpFocusRequests,
-      serverSwap: serverSwapTarget
+      serverSwap: serverSwapTarget,
+      modelNames: modelNamesByServer[store.server.persistenceID] ?? ModelDisplayNames()
     )
     let actions = DrawerListActions(
       select: { selectSession($0) },

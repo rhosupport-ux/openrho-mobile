@@ -64,6 +64,10 @@ struct DrawerListRow: Equatable {
   var indicator: HomeFeature.State.Indicator
   /// Its symbol and words under the title; nil when not known.
   var state: AgentState? = nil
+  /// The chat's model, after the state; nil when the computer hasn't said.
+  var model: String? = nil
+  /// What became of the work it pushed; nil without any.
+  var sign: PushedSign? = nil
   var muted: Bool
   /// Hidden from the list; it shows only in search results.
   var hidden = false
@@ -76,12 +80,28 @@ struct DrawerListRow: Equatable {
   var increasedContrast: Bool
   var style: DrawerListStyle
 
+  /// The small line under the title: what it does, its model, what became of its work, as on the desktop.
+  /// In a narrow row the end gives way first.
+  var detail: String? {
+    let parts = [stateWords, model, sign?.title].compactMap(\.self)
+    return parts.isEmpty ? nil : parts.joined(separator: " · ")
+  }
+
+  /// The sign says the same as "Merged" or "Pull request open", only more exactly, and more than "Not known".
+  private var stateWords: String? {
+    guard let state else { return nil }
+    let saidBySign = state.name == .merged || state.name == .pullRequestOpen || state.name == .unknown
+    return sign != nil && saidBySign ? nil : state.words
+  }
+
   var accessibilityValue: String {
     var parts: [String] = []
     if isPinnedSection { parts.append("Pinned") }
     if muted { parts.append("Muted") }
     if hidden { parts.append("Hidden") }
-    if let state { parts.append(state.words) }
+    if let stateWords { parts.append(stateWords) }
+    if let model { parts.append(model) }
+    if let sign { parts.append(sign.title) }
     if indicator == .unread { parts.append("Unread") }
     if !time.isEmpty { parts.append(time) }
     return parts.joined(separator: ", ")
@@ -167,6 +187,8 @@ struct DrawerListModel: Equatable {
 
   nonisolated static let order: [DrawerListSection] = [.top, .pinned, .recents]
   static let ghostCount = 5
+  /// Grey rows for a first read, which may be over before anyone sees them.
+  var ghostsWait = false
 
   var transitionStructure: DrawerListStructure {
     DrawerListStructure(sections: sections, serverID: serverID, search: search, footer: footer)
@@ -196,6 +218,8 @@ struct DrawerListInputs: Equatable {
   var catchUpFocusRequests = 0
   /// Server Flow: the server the drawer shows, which may still be connecting.
   var serverSwap: ServerSwapTarget?
+  /// The names of the server's models, remembered on this phone.
+  var modelNames = ModelDisplayNames()
 }
 
 /// What the list does that only `HomeView` can: its navigation and menus.
@@ -309,6 +333,16 @@ extension DrawerListModel {
     let projects = OpenCodeProject.Lookup(state.projects)
     let day = DrawerTimestamp.Day(now: .now)
     let hiddenIDs = state.hiddenSessionIDs
+    // Many chats, few models: each name is made once per build.
+    var shortNames: [OpenCodeModelRef: String] = [:]
+    func modelName(_ session: OpenCodeSession) -> String? {
+      guard var ref = session.model else { return nil }
+      ref.variant = nil
+      if let known = shortNames[ref] { return known }
+      let name = inputs.modelNames.shortName(for: ref)
+      shortNames[ref] = name
+      return name
+    }
     func row(_ session: OpenCodeSession, pinned: Bool) -> DrawerListRow {
       // Every row has a project: a session in the home folder or at the
       // server's root gets one derived from its directory, so its tile is
@@ -321,6 +355,8 @@ extension DrawerListModel {
         selected: inputs.selectedSessionID == session.id,
         indicator: indicator,
         state: state.agentState(for: session, indicator: indicator, status: status),
+        model: modelName(session),
+        sign: state.pushedSigns[session.id],
         muted: status.isMuted(session.id),
         hidden: !hiddenIDs.isEmpty && hiddenIDs.contains(session.id),
         unread: status.isUnread(session),
@@ -356,6 +392,10 @@ extension DrawerListModel {
       }
     } else if pinned.isEmpty && (!state.search.isEmpty || state.hasConnected || state.snapshotLoaded) && state.drawerListFooter == nil {
       recentItems = [.empty]
+    } else if pinned.isEmpty, state.search.isEmpty, state.drawerListFooter == nil, state.connection.displayedStatus == .connected {
+      // Nothing of this server was ever read, and nothing says yet that it is out of reach.
+      model.ghostsWait = true
+      recentItems = (0..<ghostCount).map(DrawerListItem.ghost)
     }
     if let footer = state.drawerListFooter {
       model.footer = footer

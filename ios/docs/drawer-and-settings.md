@@ -62,6 +62,21 @@ only retargeting a call reads it to timestamp the move.
   Account (below). While the
   current server won't connect, Edit is offered outright. Scanner and form present as
   overlays over Settings, not sheets.
+- **At Work Now** (`Settings/AtWorkNow/`): the Servers section's first row opens a page
+  with one block per saved computer, the one in use first then by name. Each block says
+  At Work, Quiet, Off or not reachable, or Sign-in failed; shows Processor, Memory and
+  Disk as a thin bar and words; then the sessions running there, their folder, and
+  “and N helpers” under their top session. Every computer is asked on its own
+  (`/api/info` with `health`, then `/api/session/active`) every 5 seconds while the
+  page is visible and the app is active; a health answer without `cpu.busy` is asked
+  again after 2 seconds, and no percent is guessed. Session titles are read once and
+  kept. A failed ask keeps what was seen, greyed with “Last seen …”. Both asks are
+  probes: they race the saved addresses with the probe timeout and never change the
+  server in use or its chosen address. A computer without `health` says “Update OpenRho
+  on this computer to see this” and still lists its sessions. Tapping a session opens
+  it; on another computer, `sessionOnServerTapped` switches there first and opens it
+  after the switch. A session's helpers count under the top session even when the top
+  session itself isn't running, in which case its title is read too.
 - Status shows only for a confirmed outage (`.disconnected`, see Grace before it shows): the title dims to
   secondary (chevron tertiary; secondary under Increase Contrast), accessibility value
   “Offline”. Retry lives in the title menu (Try Again); nothing sits beside the title.

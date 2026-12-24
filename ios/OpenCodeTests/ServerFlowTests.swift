@@ -348,6 +348,62 @@ struct ServerFlowTests {
   // MARK: Drawer list
 
   @Test
+  func aRowNamesItsModelAsTheComputerDoesOrFromItsID() {
+    func chat(_ id: String, _ model: OpenCodeModelRef?) -> OpenCodeSession {
+      OpenCodeSession(id: id, title: id, projectID: "p", directory: "/p", updatedAt: .distantPast, model: model)
+    }
+    var filled = snapshot
+    filled.sessions = [
+      chat("a", OpenCodeModelRef(id: "claude-opus-5-5", providerID: "anthropic", variant: "high")),
+      chat("b", OpenCodeModelRef(id: "gpt-5-6-luna", providerID: "openai")),
+      chat("c", nil),
+    ]
+    let inputs = DrawerListInputs(
+      selectedSessionID: nil, reducedMotion: false, increasedContrast: false,
+      isDrawerVisible: true, customBottom: false, hardBottomEdge: false, topGap: 0, bottomGap: 0,
+      style: DrawerListStyle(),
+      modelNames: ModelDisplayNames(models: [OpenCodeModel(modelID: "claude-opus-5-5", providerID: "anthropic", name: "Claude Opus 5.5")])
+    )
+    var rows = DrawerListModel.build(
+      state: HomeFeature.State(server: laptop, snapshot: filled), inputs: inputs,
+      liftedID: nil, catchUpMounted: false, whatsNewMounted: false
+    ).rows
+    #expect(rows["a"]?.model == "Opus 5.5")
+    #expect(rows["b"]?.model == "GPT 5.6 Luna")
+    #expect(rows["c"]?.model == nil)
+    rows["a"]?.state = .works
+    #expect(rows["a"]?.detail == "Working · Opus 5.5")
+    // What became of its work stands last, and takes the place of the words that say the same.
+    rows["a"]?.sign = .needsWork
+    #expect(rows["a"]?.detail == "Working · Opus 5.5 · Needs Work")
+    rows["a"]?.state = AgentState(name: .pullRequestOpen)
+    #expect(rows["a"]?.detail == "Opus 5.5 · Needs Work")
+    var home = HomeFeature.State(server: laptop, snapshot: filled)
+    home.pushedSigns = ["b": .merged]
+    let merged = DrawerListModel.build(state: home, inputs: inputs, liftedID: nil, catchUpMounted: false, whatsNewMounted: false).rows["b"]
+    #expect(merged?.detail == "GPT 5.6 Luna · Merged")
+  }
+
+  @Test
+  func aServerReadForTheFirstTimeShowsGreyRowsUntilItAnswersOrIsOutOfReach() {
+    var home = HomeFeature.State(server: laptop, snapshot: snapshot, loaded: false)
+    let inputs = DrawerListInputs(
+      selectedSessionID: nil, reducedMotion: false, increasedContrast: false,
+      isDrawerVisible: true, customBottom: false, hardBottomEdge: false, topGap: 0, bottomGap: 0,
+      style: DrawerListStyle()
+    )
+    func recents() -> [DrawerListItem]? {
+      DrawerListModel.build(state: home, inputs: inputs, liftedID: nil, catchUpMounted: false, whatsNewMounted: false).sections[.recents]
+    }
+    #expect(recents() == (0..<DrawerListModel.ghostCount).map(DrawerListItem.ghost))
+    home.connection.connectionStatus = .disconnected
+    #expect(recents()?.contains(where: \.isGhost) != true, "nothing is coming")
+    home.connection.connectionStatus = .connected
+    home.snapshotLoaded = true
+    #expect(recents()?.first == .empty)
+  }
+
+  @Test
   func ghostRowsHoldTheListUntilTheServerAnswers() {
     var home = HomeFeature.State(server: laptop, snapshot: snapshot)
     home.switchingTo = studio

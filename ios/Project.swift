@@ -59,6 +59,7 @@ let webRTC = PackageRef("WebRTC", url: "https://github.com/stasel/WebRTC", .exac
 let swiftMath = PackageRef("SwiftMath", url: "https://github.com/mgriebling/SwiftMath", .exact("1.7.3"))
 let runeKit = PackageRef("RuneKit", path: "Vendor/RuneKit")
 let scrawlKit = PackageRef("ScrawlKit", path: "Vendor/ScrawlKit")
+let localVoice = PackageRef("LocalVoice", path: "Vendor/LocalVoice")
 let hotReloadKit = PackageRef(
     "HotReloadKit",
     path: Env.string("HOT_RELOAD_KIT_PATH", default: "../hot-reload-kit")
@@ -181,6 +182,7 @@ var openCode = AppTarget(
         .generated("OpenCode/Settings/WhatsNew/WhatsNewList.generated.swift"),
         .resources("AppIcon.icon"),
         .resources("Vendor/Mermaid"),
+        .resources("Vendor/StlViewer"),
         // The first start's pictures, clips and catalog: one folder for both phones.
         .resources("../shared/first-start"),
         // The hand-drawn state symbols, as strokes: one file for both phones.
@@ -194,6 +196,7 @@ var openCode = AppTarget(
         swiftMath.product(),
         runeKit.product("RuneMermaidKit"),
         runeKit.product("RuneSVGKit"),
+        localVoice.product(),
     ] + (appStore ? [] : [scrawlKit.product()]),
     embed: [openCodeShare, openCodeWidgets, openCodeNotifications],
     entitlements: .file(

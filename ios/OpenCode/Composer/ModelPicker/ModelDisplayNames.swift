@@ -43,6 +43,14 @@ nonisolated struct ModelDisplayNames: Codable, Equatable, Sendable {
     return names.count == 1 ? names.first : nil
   }
 
+  /// A chat's model in a list, short ("Opus 5.5"): the computer's own name for it, else one made from its id.
+  func shortName(for ref: OpenCodeModelRef) -> String {
+    OpenCodeModel(
+      modelID: ref.id, providerID: ref.providerID,
+      name: name(for: ref) ?? unambiguousName(for: ref) ?? Self.prettify(ref.id)
+    ).shortName
+  }
+
   static func usable(_ name: String, key: String, modelID: String) -> Bool {
     !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && name != key && name != modelID
   }

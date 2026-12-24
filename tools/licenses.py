@@ -44,6 +44,7 @@ def both():
 
 def ios():
     yield from both()
+    yield "three.js, for 3D files", "https://threejs.org", file("ios/Vendor/StlViewer/LICENSE-three.txt")
     yield "resvg, for SVG pictures", "https://github.com/linebender/resvg", github("linebender/resvg", "0.50.0")
     for pin in json.loads(file("ios/Package.resolved"))["pins"]:
         address = pin["location"].removesuffix(".git")

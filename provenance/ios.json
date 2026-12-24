@@ -576,7 +576,9 @@
       "modified_upstream_files": [],
       "original_files": [
         "ios/OpenCode/Core/Motion/SuccessTimeline.swift",
+        "ios/OpenCode/Core/LoadingShapes.swift",
         "ios/OpenCode/Core/SuccessMoment.swift",
+        "ios/OpenCodeTests/LoadingShapesTests.swift",
         "ios/OpenCodeTests/SuccessTimelineTests.swift",
         "ios/OpenCodeTests/SuccessMomentTests.swift"
       ],
@@ -1048,6 +1050,16 @@
         "ios/OpenCodeUITests/ForYouUITests.swift",
         "ios/scripts/for-you-fixture.py"
       ]
+    },
+    {
+      "id": "ios-stl-view",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "ios/Vendor/StlViewer/, ios/OpenCode/Media/AgentFiles/StlPreview.swift, ios/OpenCodeTests/StlPreviewTests.swift",
+      "changes": "Original OpenRho work: a 3D print file (.stl) turns in the file viewer. The page is the desktop's own code (rho, packages/session-ui/src/model/turning.ts) with three.js 0.160.0 (MIT) inside.",
+      "imported_at": "2026-12-24"
     }
   ],
   "excluded_upstream_assets": [

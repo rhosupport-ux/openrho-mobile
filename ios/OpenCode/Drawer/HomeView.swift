@@ -61,6 +61,7 @@ struct HomeView: View {
   @State var catchUpFocusRequests = 0
   @State private var catchUpPreviews = CatchUpPreviewStores()
   @Shared(.savedServers) private var savedServers
+  @SharedReader(.modelDisplayNamesByServer) var modelNamesByServer
   /// Inbox Sidebar (experimental): the drawer lists sessions as an inbox.
   @Shared(.experimental(.inboxSidebar)) var inboxSidebarSwitch
   @State var serverSwap = ServerSwapMotion()

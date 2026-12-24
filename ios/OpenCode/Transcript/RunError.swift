@@ -16,6 +16,8 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
   var beforeReply = false
   var retryAfterMs: Int? = nil
   var resetAt: Date? = nil
+  /// The provider whose model was answering; none when the run failed before a model was asked.
+  var providerID: String? = nil
 
   /// What to do about it, by what went wrong.
   enum Action: String, Equatable, Codable, Sendable, CaseIterable {
@@ -78,6 +80,13 @@ nonisolated struct OpenCodeRunError: Equatable, Codable, Sendable {
   func displayLine(at now: Date = .now) -> String {
     guard !isStop, let remaining = remainingResetText(at: now) else { return line }
     return "\(line) · resets in \(remaining)"
+  }
+
+  /// Who refused, and their code: “Anthropic · 429”, under the line. A stop, or a tool that failed, is nobody's refusal.
+  var refusedBy: String? {
+    guard !isStop, type.hasPrefix("provider.") else { return nil }
+    let parts = [providerID.map(ModelProviderGroup.canonicalVendorTitle), status.map(String.init)].compactMap { $0 }
+    return parts.isEmpty ? nil : parts.joined(separator: " · ")
   }
 
   /// Human-readable countdown while `resetAt` is still in the future.

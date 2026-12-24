@@ -108,8 +108,8 @@ struct ServerDetailsView: View {
       }
       .padding(.top, 80)
     } else {
-      ProgressView()
-        .frame(maxWidth: .infinity, minHeight: 240)
+      LoadingPage()
+        .frame(minHeight: 240)
     }
   }
 

@@ -405,7 +405,7 @@ final class DrawerListController: UIViewController, UICollectionViewDelegate {
     }
     let ghostRegistration = UICollectionView.CellRegistration<DrawerListGhostCell, Int> { [weak self] cell, _, index in
       guard let self else { return }
-      cell.configure(index: index, style: self.model.style, reducedMotion: self.inputs.reducedMotion)
+      cell.configure(index: index, style: self.model.style, reducedMotion: self.inputs.reducedMotion, waits: self.model.ghostsWait)
     }
     let hostedRegistration = UICollectionView.CellRegistration<DrawerListHostedCell, DrawerListItem> { [weak self] cell, _, item in
       guard let self else { return }

@@ -204,16 +204,11 @@ change must keep, and the tests that pin them.
   the header and the composer (`fittedEmptyHeight` + `CenteredRow`), riding the
   keyboard's curve at half-travel so it stays centered when the keyboard shows or
   hides. Cached transcripts draw immediately and refresh quietly, without a loading row.
-  Cold loads remain blank for 300 ms, then the 48 pt `bubble.left.and.bubble.right` glyph
-  (Dynamic Type scaled, the settled empty state's glyph) fades in on `Motion.swap`. Once it appears,
-  it stays for at least 400 ms from the start of the entrance. Content lays out immediately
-  underneath; after any remaining hold, the transcript fades in on `Motion.swap` on the frame the
-  glyph starts leaving on its quicker exit,
-  without a wipe, glow, rocking, blur or layout movement (`MarkLoadingTiming`,
-  `TranscriptMarkHandoff`, OC-516). While waiting the glyph pulses as OC-430's did: a cosine
-  breath down to 0.45 opacity and 0.94 scale over one `AmbientClock` breath (`LoadingGlyphPulse`, Kit on build 538
-  preferred it to the wireframe).
-  Reduce Motion holds a steady 0.5 dim and uses the same fades. Loads ending within the delay skip the indicator
+  Cold loads remain blank for 250 ms, then grey shapes of a session (`LoadingSession`: a message at the
+  trailing edge, an answer below it, twice, with the light of every other loading bar) fade in. Once they
+  appear, content lays out immediately underneath, and the transcript fades in on `Motion.swap` on the frame
+  they start leaving on its quicker exit, without layout movement (`MarkLoadingTiming`,
+  `TranscriptMarkHandoff`, OC-516). Reduce Motion stands still. Loads ending within the delay skip the indicator
   and hand-off entirely. Empty results use the same hand-off to the settled empty state.
   The wait and hold use `mark.loading.*`; the pulse's depth uses `transcript.empty.breath*`
   Tunables and its period `Motion.breathPeriod`.
@@ -259,9 +254,9 @@ change must keep, and the tests that pin them.
   (drawer, Catch Up, call orb, sheets, zoom, browser, keyboard composer, Plus menu)
   releases its own stuck blocker the same way; see
   [transcript-touch-audit.md](transcript-touch-audit.md#november-5-safety-net-touchrecovery).
-  **Launch cover** (`LaunchBloomController`, OC-525): iOS's launch screen is plain
-  `LaunchBackground` (black in dark, white in light, no image). A cold launch still waiting
-  for content keeps exactly that colour over the window, with nothing drawn on it, so the
+  **Launch cover** (`LaunchBloomController`, OC-525): iOS's launch screen is Rho's orb
+  (`LaunchMark`) on `LaunchBackground` (black in dark, white in light). A cold launch still waiting
+  for content keeps exactly that picture over the window, so the
   system splash hands off invisibly; when content is ready (or on a touch) it cuts straight
   to it. If content isn't ready after `launch.timeout` (1.5 s, e.g. an unreachable server
   with no cached home) it cuts anyway, to the app's own loading or offline state. `launch.fade.duration` allows a crossfade of up to 120 ms (default 0, a hard cut);

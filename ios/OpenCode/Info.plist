@@ -124,6 +124,8 @@
 	<dict>
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LaunchMark</string>
 	</dict>
 	<!-- iPad runs natively in every orientation, so it can join Split View and Stage Manager. -->
 	<key>UISupportedInterfaceOrientations~ipad</key>

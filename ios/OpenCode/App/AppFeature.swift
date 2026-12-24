@@ -881,6 +881,12 @@ struct AppFeature {
       case let .home(.serverSwitchTapped(server)):
         return switchServer(to: server, &state)
 
+      case let .home(.sessionOnServerTapped(server, sessionID)):
+        state.home?.isSettingsShown = false
+        var pending = SystemAction(destination: .session(sessionID))
+        pending.serverKey = SessionDirectory.serverKey(for: server.persistenceID)
+        return .send(.systemActionReceived(pending))
+
       case let .serverSwitchTimedOut(attemptID):
         return serverSwitchTimedOut(attemptID, &state)
 

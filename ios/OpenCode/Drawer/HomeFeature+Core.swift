@@ -217,7 +217,7 @@ extension HomeFeature {
     case let .inboxSidebar(.selection(selectionAction)):
       return reduceInboxSelection(into: &state, action: selectionAction)
 
-    case .binding, .sessionDetail(.dismiss), .serverSwitchTapped,
+    case .binding, .sessionDetail(.dismiss), .serverSwitchTapped, .sessionOnServerTapped,
          .editServerRequested, .serverRemovalConfirmed, .pairServerRequested, .addServerRequested, .accountRequested,
          .openIOSSettingsRequested,
          .whatsNew, .feedback, .inboxSidebar:

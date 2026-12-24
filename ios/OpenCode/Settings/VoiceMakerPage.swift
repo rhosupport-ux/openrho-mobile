@@ -107,12 +107,7 @@ struct VoiceMakerModelsPage: View {
       Section {
         switch store.makerModels[maker.id] {
         case nil:
-          HStack {
-            ProgressView()
-              .controlSize(.small)
-            Text("Asking \(maker.name)…")
-              .foregroundStyle(.secondary)
-          }
+          LoadingRows(count: 4, label: "Asking \(maker.name)")
           .accessibilityIdentifier("voice-maker-models-asking")
         case .noAnswer?:
           VStack(alignment: .leading, spacing: 8) {
@@ -277,12 +272,7 @@ struct VoiceMakerVoicesPage: View {
             row(voice)
           }
         } else if answer == nil {
-          HStack {
-            ProgressView()
-              .controlSize(.small)
-            Text("Asking \(maker.name)…")
-              .foregroundStyle(.secondary)
-          }
+          LoadingRows(count: 4, label: "Asking \(maker.name)")
         } else {
           Text("\(maker.name) didn’t answer.")
           Button("Try Again") {
