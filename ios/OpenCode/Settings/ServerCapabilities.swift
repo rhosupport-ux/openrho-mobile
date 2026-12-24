@@ -91,6 +91,8 @@ struct ServerCapabilitiesFeature {
     /// The switch's wish while a skill's call runs.
     var wishedSkills: [String: Bool] = [:]
     var skillError: String?
+    /// The connector that waits for a yes and the phone's lock before it is Allowed.
+    var allowing: String?
     @Presents var door: KeyDoorFeature.State?
 
     init(server: OpenCodeServer, page: Page = .overview) {
@@ -157,6 +159,10 @@ struct ServerCapabilitiesFeature {
     case connectorToggled(name: String, on: Bool)
     /// What agents may do with a connector: shown at once, taken back if the computer refuses.
     case connectorChosen(name: String, may: OpenCodeMCPServer.May)
+    /// Allowed from away: the person said yes, now the phone's own lock.
+    case allowConfirmed(name: String)
+    case allowCancelled
+    case lockAnswered(name: String, PhoneLock.Answer)
     case signInTapped(String)
     case mcpChanged(name: String)
     case mcpChangeFailed(name: String, message: String)
@@ -198,6 +204,7 @@ struct ServerCapabilitiesFeature {
   @Dependency(\.openURL) private var openURL
   @Dependency(\.continuousClock) private var clock
   @Dependency(\.haptics) private var haptics
+  @Dependency(\.phoneLock) private var phoneLock
 
   var body: some Reducer<State, Action> {
     Reduce { state, action in
@@ -283,22 +290,34 @@ struct ServerCapabilitiesFeature {
 
       case let .connectorChosen(name, may):
         guard may != .reads, !state.changingMCP.contains(name),
-          let index = state.capabilities?.mcpServers.firstIndex(where: { $0.name == name }),
-          let now = state.capabilities?.mcpServers[index].may, now != may
+          let now = state.capabilities?.mcpServers.first(where: { $0.name == name })?.may, now != may
         else { return .none }
-        state.capabilities?.mcpServers[index].may = may
+        if state.isAway, may == .allow {
+          state.allowing = name
+          return .none
+        }
+        return choose(&state, name, may)
+
+      case .allowCancelled:
+        state.allowing = nil
+        return .none
+
+      case let .allowConfirmed(name):
+        state.allowing = nil
         state.mcpError = nil
-        let server = state.server
-        return .merge(
-          .run { _ in await haptics.play(.tap) },
-          .run { send in
-            do throws(OpenCodeClientError) {
-              try await client.setConnectorMay(server, name, may)
-            } catch {
-              await send(.mcpChangeFailed(name: name, message: error.message))
-            }
-          }
-        )
+        let reason = "Allow \(ServerBrand.mcp(name).name)"
+        return .run { send in
+          await send(.lockAnswered(name: name, phoneLock.open(reason)))
+        }
+
+      case let .lockAnswered(name, answer):
+        switch answer {
+        case .opened: return choose(&state, name, .allow)
+        case .stayedShut: return .none
+        case .noLock:
+          state.mcpError = "This phone has no passcode. Set one in iOS Settings, then choose Allowed again."
+          return .none
+        }
 
       case let .signInTapped(name):
         if state.isAway {
@@ -471,6 +490,24 @@ struct ServerCapabilitiesFeature {
     .ifLet(\.$door, action: \.door) {
       keyDoorFeature
     }
+  }
+
+  /// Shown at once, and taken back if the computer refuses.
+  private func choose(_ state: inout State, _ name: String, _ may: OpenCodeMCPServer.May) -> Effect<Action> {
+    guard let index = state.capabilities?.mcpServers.firstIndex(where: { $0.name == name }) else { return .none }
+    state.capabilities?.mcpServers[index].may = may
+    state.mcpError = nil
+    let server = state.server
+    return .merge(
+      .run { _ in await haptics.play(.tap) },
+      .run { send in
+        do throws(OpenCodeClientError) {
+          try await client.setConnectorMay(server, name, may)
+        } catch {
+          await send(.mcpChangeFailed(name: name, message: error.message))
+        }
+      }
+    )
   }
 
   private func setConnected(_ state: inout State, _ name: String, _ connected: Bool) -> Effect<Action> {

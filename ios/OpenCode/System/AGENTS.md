@@ -9,6 +9,7 @@ Specs: [docs/system-integrations.md](../../docs/system-integrations.md), [docs/d
 - **Share Extension handoff, dictation & sender (`Share/`):** `ShareComposition.swift`, `ShareConversation.swift`, `ShareCredentials.swift`, `ShareDictation.swift` (App Group dictation switch, PCM/RMS helpers and `@Observable` dictation controller), `ShareHandoff.swift` (models and the `Shares/` queue), `SharedImageEncoder.swift`, `ComposerFileStaging.swift`, `SharedItemLoader.swift`, `ShareInbox.swift`, `ShareSender.swift`, `ShareSuggestion.swift`.
 - **Push notifications & app badge (`Notifications/`):** `SessionNotifications.swift` (this phone's sign-up at each computer, the relay callback, taps and clears), `PushMessage.swift` (the one reader of the sealed message), `PushShown.swift` (its words), `PushLedger.swift` (order across the app and the extension), `AppBadgeLedger.swift`, `AppIconBadge.swift`.
 - **Web sign-in:** `WebSignIn.swift` (`@Dependency(\.webSignIn)`, iOS's sign-in sheet for a page that comes back on `openrho://`).
+- **The phone's own lock:** `PhoneLock.swift` (`@Dependency(\.phoneLock)`, Face ID, Touch ID or the passcode, asked for in the moment a choice needs it).
 - **Does not belong here:** Extension-only UI controllers/views (`OpenCodeShare/`, `OpenCodeWidgets/`, `OpenCodeNotifications/`).
 
 ## Cross-target compilation rules (`Project.swift`)

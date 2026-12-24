@@ -332,6 +332,40 @@ struct SkillsAndConnectorsTests {
     }
   }
 
+  @Test func allowedFromAwayTakesAYesAndThePhonesOwnLock() async {
+    let answer = LockIsolated(PhoneLock.Answer.stayedShut)
+    let chosen = LockIsolated<[String]>([])
+    let asks = OpenCodeMCPServer(name: "linear", status: .connected, may: .ask)
+    let store = TestStore(initialState: connectorState([asks], server: away)) { ServerCapabilitiesFeature() } withDependencies: {
+      $0.phoneLock.open = { _ in answer.value }
+      $0.openCodeClient.setConnectorMay = { _, name, may throws(OpenCodeClientError) in chosen.withValue { $0.append("\(name) \(may.rawValue)") } }
+    }
+    await store.send(.connectorChosen(name: "linear", may: .allow)) { $0.allowing = "linear" }
+    await store.send(.allowCancelled) { $0.allowing = nil }
+
+    await store.send(.connectorChosen(name: "linear", may: .allow)) { $0.allowing = "linear" }
+    await store.send(.allowConfirmed(name: "linear")) { $0.allowing = nil }
+    await store.receive(\.lockAnswered)
+
+    answer.setValue(.noLock)
+    await store.send(.allowConfirmed(name: "linear"))
+    await store.receive(\.lockAnswered) {
+      $0.mcpError = "This phone has no passcode. Set one in iOS Settings, then choose Allowed again."
+    }
+    #expect(chosen.value.isEmpty)
+
+    answer.setValue(.opened)
+    await store.send(.allowConfirmed(name: "linear")) { $0.mcpError = nil }
+    await store.receive(\.lockAnswered) { $0.capabilities?.mcpServers[0].may = .allow }
+    await store.finish()
+    #expect(chosen.value == ["linear allow"])
+
+    // Ask and Never need neither, from away too.
+    await store.send(.connectorChosen(name: "linear", may: .never)) { $0.capabilities?.mcpServers[0].may = .never }
+    await store.finish()
+    #expect(chosen.value == ["linear allow", "linear never"])
+  }
+
   @Test func theChoiceIsReadFromTheComputerAndSentToOneDoor() async throws {
     let fixture = WireFixture { request in
       request.method == "GET"

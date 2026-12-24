@@ -150,7 +150,8 @@ nonisolated extension OpenCodeClient {
     _ read: () async throws(OpenCodeClientError) -> Value
   ) async throws(OpenCodeClientError) -> Value? {
     do throws(OpenCodeClientError) { return try await read() } catch {
-      if error.statusCode == 404 { return nil }
+      // From away an older one refuses what it doesn’t know instead.
+      if error.statusCode == 404 || error.refusal == "machine_scope" { return nil }
       throw error
     }
   }
