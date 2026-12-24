@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
 import android.view.MotionEvent
+import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
 import android.webkit.WebResourceRequest
@@ -104,6 +105,8 @@ private class StlPage(context: Context, private val hear: (StlMessage, StlPage) 
     private var closed = false
 
     init {
+        // Without these the web view measures as its content, and the page's own full height is then nothing.
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         settings.javaScriptEnabled = true
         settings.blockNetworkLoads = true
         settings.allowFileAccess = false
