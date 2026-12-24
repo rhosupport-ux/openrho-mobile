@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.rememberScope
+import ai.opencode.core.ui.DialogSystemBars
 import ai.opencode.core.ui.OpenCodeLargeTopBar
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
@@ -77,6 +78,7 @@ fun AtWorkNowPresenter(parent: SettingsStore, onOpenSession: (OpenCodeServer, St
         onDismissRequest = { parent.send(SettingsFeature.Action.AtWorkNow(AtWorkNowFeature.Action.Closed)) },
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
+        DialogSystemBars()
         AtWorkNowPage(
             store = store,
             onOpenSession = onOpenSession,
@@ -163,6 +165,8 @@ private fun ComputerBlock(
     onSession: (AtWorkNowFeature.Session) -> Unit,
 ) {
     val stateWords = reachWords(computer.reach)
+    val hasMore = computer.health != null || AtWorkNowFeature.showsUpdateLine(computer) ||
+        (computer.lastSeen != null && computer.lastAskFailed)
     val header = stringResource(R.string.settings_at_work_now_header, computer.name, stateWords)
     Row(
         Modifier
@@ -214,6 +218,7 @@ private fun ComputerBlock(
         computer.sessionsAtWork.forEach { session -> SessionRow(session, onSession) }
     }
 
+    // A session row brings its own room; a line of words or a bar at the end needs some below it.
     val lastSeen = computer.lastSeen
     if (lastSeen != null && computer.lastAskFailed) {
         Text(
@@ -225,6 +230,9 @@ private fun ComputerBlock(
             color = OpenCodeTheme.colors.secondaryText,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
         )
+    }
+    if (hasMore && (computer.sessionsAtWork.isEmpty() || (lastSeen != null && computer.lastAskFailed))) {
+        Spacer(Modifier.height(8.dp))
     }
 }
 
@@ -364,7 +372,7 @@ private fun reachWords(reach: AtWorkNowFeature.Reach): String = stringResource(
 @Composable
 private fun reachColor(reach: AtWorkNowFeature.Reach): Color = when (reach) {
     AtWorkNowFeature.Reach.AtWork -> OpenCodeTheme.colors.done
-    AtWorkNowFeature.Reach.Quiet -> OpenCodeTheme.colors.note
+    AtWorkNowFeature.Reach.Quiet -> OpenCodeTheme.colors.secondaryText
     AtWorkNowFeature.Reach.Off -> OpenCodeTheme.colors.danger
     AtWorkNowFeature.Reach.SignInFailed -> OpenCodeTheme.colors.warning
     AtWorkNowFeature.Reach.Waiting -> OpenCodeTheme.colors.secondaryText

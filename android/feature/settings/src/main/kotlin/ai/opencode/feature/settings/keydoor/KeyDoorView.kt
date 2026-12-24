@@ -2,6 +2,7 @@ package ai.opencode.feature.settings.keydoor
 
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.diagnostics.HidesFromScreenshots
+import ai.opencode.core.ui.DialogSystemBars
 import ai.opencode.core.ui.OpenCodeButtonDefaults
 import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodePrimaryButton
@@ -68,6 +69,8 @@ internal fun KeyDoorPresenter(state: KeyDoorFeature.State, send: (Action) -> Uni
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
     ) {
         HidesFromScreenshots()
+        // The scanner stands on the camera picture, where white bar icons are right.
+        if (state.step != Step.Scan) DialogSystemBars()
         KeyDoorView(state, send, Modifier.fillMaxSize())
     }
 }
