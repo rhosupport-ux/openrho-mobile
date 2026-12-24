@@ -107,7 +107,7 @@ nonisolated extension ServerLinkClient {
 nonisolated extension ServerLinkClient: DependencyKey {
   static let liveValue: Self = {
     let store = ServerLinkStore(
-      health: { server throws(OpenCodeClientError) in try await OpenCodeClient.requestHealth(server) },
+      health: { server throws(OpenCodeClientError) in if !server.isThisPhone { try await OpenCodeClient.requestHealth(server) } },
       resetPools: { OpenCodeTransport.liveValue.reset() }
     )
     store.followAppPhases()

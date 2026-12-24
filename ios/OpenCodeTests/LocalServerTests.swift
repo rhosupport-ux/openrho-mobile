@@ -145,4 +145,40 @@ nonisolated struct LocalServerTests {
     try await after(phone, { try await phone.send("Hi", id: "m1", to: "one") }, until: ended)
     #expect(try await words(phone.transcript("one", limit: 10)).last?.hasPrefix("notice: The model stopped before it answered") == true)
   }
+
+  @Test func oneAnswerAtATimeAndLeavingTheAppSaysWhyItStopped() async throws {
+    let phone = server { _, _ in AsyncThrowingStream { $0.yield(.text("Once upon")) } }  // Never ends by itself.
+    _ = try await phone.create("one")
+    _ = try await phone.create("two")
+    try await after(phone, { try await phone.send("Tell me a story", id: "m1", to: "one") }) { event in
+      if case let .contentBatch(_, events) = event { events.contains { if case .textDelta = $0 { true } else { false } } } else { false }
+    }
+    await #expect(throws: OpenCodeClientError.self) { try await phone.send("Hi", id: "m2", to: "two") }
+    #expect(try await phone.transcript("two", limit: 10).isEmpty)
+    try await after(phone, { await phone.leftTheScreen() }, until: ended)
+    let said = try await words(phone.transcript("one", limit: 10))
+    #expect(said.count == 3)
+    #expect(said.last?.hasPrefix("notice: The answer stopped when you left the app") == true)
+  }
+
+  @Test func theAppsOwnReasonIsShownWhenNoModelCanAnswer() async throws {
+    let phone = LocalServer(folder: folder) { _, _, _, _ in throw OpenCodeClientError(message: "There is no model on this iPhone.") }
+    _ = try await phone.create("one")
+    try await after(phone, { try await phone.send("Hi", id: "m1", to: "one") }, until: ended)
+    #expect(try await words(phone.transcript("one", limit: 10)) == ["person: Hi", "notice: There is no model on this iPhone."])
+  }
+
+  /// The phone answers only for its own row; every other server is asked over the network, by the call that was meant.
+  @Test func anotherServerIsNeverAnsweredByThePhone() async throws {
+    var network = OpenCodeClient.testValue
+    network.health = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "network") }
+    network.searchSessions = { _, _, _ in [] }
+    network.mentionSessions = { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "mentions") }
+    let client = network.answering(for: server { _, _ in Self.says(.text("Yes")) }) { OpenCodeModelCatalog(models: []) }
+    let computer = OpenCodeServer(url: "http://one.test", username: "opencode", password: "")
+    try await client.health(.thisPhone)
+    await #expect(throws: OpenCodeClientError(message: "network")) { try await client.health(computer) }
+    await #expect(throws: OpenCodeClientError(message: "mentions")) { _ = try await client.mentionSessions(computer, "", 5) }
+    #expect(try await client.mentionSessions(.thisPhone, "", 5).isEmpty)
+  }
 }

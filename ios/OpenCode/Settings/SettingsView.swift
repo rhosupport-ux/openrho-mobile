@@ -83,7 +83,7 @@ struct SessionSettingsView: View {
       ServerDetailsSettingsSection(server: server)
 #endif
 
-      // Preferences: Appearance, Sessions, Voice, and Notifications; then What’s New.
+      // Preferences: Appearance, Sessions, Models, Voice, Models on this iPhone, and Notifications; then What’s New.
       Section {
         NavigationLink {
           AppearanceSettingsView { home.send(.settings($0)) }
@@ -119,6 +119,12 @@ struct SessionSettingsView: View {
           SettingsRow("Voice", symbol: "waveform", color: .indigo, value: voiceModeEnabled ? "On" : "Off")
         }
         .accessibilityIdentifier("settings-voice")
+        NavigationLink {
+          PhoneModelsView()
+        } label: {
+          SettingsRow("Models on this iPhone", symbol: "iphone.gen3", color: .mint)
+        }
+        .accessibilityIdentifier("settings-phone-models")
         if let notifications {
           NavigationLink {
             NotificationSettingsView(store: notifications)

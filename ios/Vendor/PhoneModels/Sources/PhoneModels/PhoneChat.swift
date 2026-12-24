@@ -23,6 +23,8 @@ public struct PhoneChatUsage: Sendable, Equatable {
 public enum PhoneChatError: Error, Equatable {
   /// The model ended without a word. Small models sometimes begin a tool call and stop before closing it; the library drops such a call silently.
   case noAnswer
+  /// This model can’t ask before it uses a tool, so it may not have any.
+  case noTools
 }
 
 /// One earlier step of a chat that goes on after the app was closed.
@@ -54,9 +56,29 @@ public final class LoadedPhoneModel: Sendable {
     case processor
   }
 
-  let model: LlamaLanguageModel
+  let model: any LanguageModel
   let window: UInt32
   let threads: Int32
+  /// Apple's model runs its own tool loop, so nobody could be asked first: it gets no tools.
+  public let takesTools: Bool
+
+  /// Apple's own model; nil where the phone has none, or has it turned off.
+  public static func apple() -> LoadedPhoneModel? {
+    #if canImport(FoundationModels)
+      if #available(iOS 26, macOS 26, *), SystemLanguageModel.default.isAvailable { return LoadedPhoneModel(apple: .default) }
+    #endif
+    return nil
+  }
+
+  #if canImport(FoundationModels)
+    @available(iOS 26, macOS 26, *)
+    private init(apple: SystemLanguageModel) {
+      model = apple
+      window = 4096
+      threads = 1
+      takesTools = false
+    }
+  #endif
 
   public init(file: URL, engine: Engine = .graphics, window: UInt32 = 8192, threads: Int32? = nil) {
     // Without this, quitting the app with a model in memory ends in a crash report (seen in our first phone app, 1.0 build 21).
@@ -68,11 +90,13 @@ public final class LoadedPhoneModel: Sendable {
     #endif
     model = LlamaLanguageModel(modelPath: file.path, gpuLayers: layers)
     self.window = window
+    takesTools = true
     self.threads = threads ?? Int32(max(2, min(4, ProcessInfo.processInfo.processorCount - 2)))
   }
 
   func options(temperature: Double, prefill: String?) -> GenerationOptions {
     // The library stops an answer after 100 tokens unless told otherwise. The window is the only end we accept.
+    guard takesTools else { return GenerationOptions(temperature: temperature) }
     var options = GenerationOptions(temperature: temperature, maximumResponseTokens: Int(window))
     // It also stops after 8 rounds of tools. The person has a stop button; we set no limit.
     options.maximumToolRounds = .max
@@ -93,6 +117,7 @@ public actor PhoneChat {
   /// - Parameter prefill: text the answer starts from; for models that think unless told not to, an empty thought.
   /// - Parameter history: what was said and what tools brought back before, oldest first.
   public init(model: LoadedPhoneModel, instructions: String, history: [PhoneMessage] = [], tools: [PhoneTool] = [], always: Set<String> = [], prefill: String? = nil, ask: @escaping Ask) throws {
+    guard tools.isEmpty || model.takesTools else { throw PhoneChatError.noTools }
     loaded = model
     self.prefill = prefill
     gatekeeper = Gatekeeper(tools: tools, gate: ToolGate(always: always, history: history), ask: ask)

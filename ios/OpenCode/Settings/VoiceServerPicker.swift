@@ -18,14 +18,14 @@ extension VoiceSettingsFeature.State {
   var broker: VoiceBroker {
     VoiceBroker(
       choice: voiceServer, provider: serverVoiceProvider, connected: connectedServer,
-      saved: savedServers + [savedServer].compactMap { $0 }, readiness: readiness
+      saved: (savedServers + [savedServer].compactMap { $0 }).filter { !$0.isThisPhone }, readiness: readiness
     )
   }
 
   /// Every saved server but the connected one, each once, the last used first.
   var otherSavedServers: [OpenCodeServer] {
     var seen = Set([connectedServer?.persistenceID].compactMap { $0 })
-    return (savedServers + [savedServer].compactMap { $0 }).filter { seen.insert($0.persistenceID).inserted }
+    return (savedServers + [savedServer].compactMap { $0 }).filter { !$0.isThisPhone && seen.insert($0.persistenceID).inserted }
   }
 
   /// The Voice Provider row and its page.

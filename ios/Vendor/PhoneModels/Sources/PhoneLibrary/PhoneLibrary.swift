@@ -97,6 +97,11 @@ public actor PhoneLibrary {
     return FileManager.default.fileExists(atPath: model.path) ? model : nil
   }
 
+  /// The models that can answer now.
+  public func ready() -> [PhoneModelCard] {
+    snapshot().filter { $0.state == .ready }.map(\.card)
+  }
+
   /// Everything the models take in the folder, in bytes.
   public func usedBytes() -> Int64 {
     Self.sizeOfItem(folder)
@@ -225,6 +230,8 @@ public actor PhoneLibrary {
     do {
       try prepare(part: part)
       try claim(part: part)
+      // The whole card, so a restart or our other app knows what this is, half fetched or ready.
+      try JSONEncoder().encode(card).write(to: part.appendingPathComponent("about.json"), options: .atomic)
       try await performLoad(card, part: part, allowsCellular: allowsCellular, token: token)
       releaseClaim(part: part)
     } catch is PhoneClaimRefused {
@@ -289,15 +296,6 @@ public actor PhoneLibrary {
       try? FileManager.default.removeItem(at: part)
       throw PhoneModelFailure.wrongFile
     }
-    let about = PhoneModelAbout(
-      name: card.name,
-      maker: card.maker,
-      licence: card.licence,
-      bytes: card.bytes,
-      sha256: card.sha256.lowercased()
-    )
-    let data = try JSONEncoder().encode(about)
-    try data.write(to: part.appendingPathComponent("about.json"), options: .atomic)
     try? FileManager.default.removeItem(at: part.appendingPathComponent("loading.json"))
     let ready = readyFolder(card.sha256)
     let manager = FileManager.default
@@ -521,11 +519,23 @@ public actor PhoneLibrary {
   private func snapshot() -> [PhoneModelUpdate] {
     var list = PhoneModelCard.picked
     var seen = Set(list.map(\.sha256))
-    for (sha, card) in cards where !seen.contains(sha) {
+    for card in cardsOnDisk() where cards[card.sha256.lowercased()] == nil { remember(card) }
+    for (sha, card) in cards.sorted(by: { $0.value.name < $1.value.name }) where !seen.contains(sha) {
       list.append(card)
       seen.insert(sha)
     }
     return list.map { PhoneModelUpdate(card: $0, state: state($0)) }
+  }
+
+  /// Models in the folder, by the `about.json` beside them. A folder whose name is not its card's hash is not ours.
+  private func cardsOnDisk() -> [PhoneModelCard] {
+    let names = (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
+    return names.compactMap { name in
+      let about = folder.appendingPathComponent(name).appendingPathComponent("about.json")
+      guard let data = try? Data(contentsOf: about), let card = try? JSONDecoder().decode(PhoneModelCard.self, from: data),
+            [card.sha256.lowercased(), card.sha256.lowercased() + ".part"].contains(name) else { return nil }
+      return card
+    }
   }
 
   private func remember(_ card: PhoneModelCard) {
@@ -622,15 +632,6 @@ private struct PieceJob: Sendable {
   let destination: URL
   let range: String
   let expected: Int64
-}
-
-/// What `about.json` says beside the model file.
-private struct PhoneModelAbout: Codable {
-  var name: String
-  var maker: String
-  var licence: String
-  var bytes: Int64
-  var sha256: String
 }
 
 /// The note in the part folder: who is fetching, and since when.
