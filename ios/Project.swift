@@ -91,6 +91,7 @@ let openCodeShare = ExtensionTarget(
         "OpenCode/Composer/DictationLevels.swift",
         "OpenCode/Composer/DictationHoldTracker.swift",
         "OpenCode/Composer/MicPressGesture.swift",
+        "OpenCode/Core/MainActorCleanup.swift",
         "OpenCode/Voice/DotScopeView.swift",
         "OpenCode/Voice/DotScopeSimulation.swift",
         "OpenCode/Voice/DotScopeBeamField.swift",
