@@ -25,8 +25,12 @@ for _ in range(20):
 say("chat"); maybe("Open sessions", 4); say("chats"); maybe("total miles", 4, exact=False) or back(); time.sleep(3); say("before-call")
 
 f, r = film("call", 170), sound("call")
-time.sleep(2); tap("Talk"); say("call-0"); maybe("While using the app", 6); time.sleep(3); say("call-1"); maybe("Start", 3); maybe("Start Call", 2)
-time.sleep(5); print(subprocess.run("pactl list short source-outputs; pactl list short sink-inputs", shell=True, capture_output=True, text=True).stdout, flush=True)
+time.sleep(2); tap("Talk"); say("call-0"); maybe("While using the app", 6); maybe("Allow", 6); time.sleep(2); say("call-1"); maybe("Start Call", 2)
+for _ in range(15):
+    if not find("Connecting", exact=False): break
+    time.sleep(2)
+else: say("call-never-connected"); sys.exit("The call never connected")
+print(subprocess.run("pactl list short source-outputs; pactl list short sink-inputs", shell=True, capture_output=True, text=True).stdout, flush=True)
 said("hello"); watch("turn-1", 20)
 said("tell"); watch("turn-2", 8); said("cut"); watch("turn-3", 20)
 say("call-later"); end_film(f, r, "call")
