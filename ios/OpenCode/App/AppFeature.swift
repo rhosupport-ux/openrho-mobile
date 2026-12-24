@@ -887,9 +887,10 @@ struct AppFeature {
 
       case let .home(.sessionOnServerTapped(server, sessionID)):
         state.home?.isSettingsShown = false
-        var pending = SystemAction(destination: .session(sessionID))
-        pending.serverKey = SessionDirectory.serverKey(for: server.persistenceID)
-        return .send(.systemActionReceived(pending))
+        return open(.session(sessionID), on: server, &state)
+
+      case let .home(.newSessionOnServerTapped(server)):
+        return open(.draft(projectID: nil), on: server, &state)
 
       case let .serverSwitchTimedOut(attemptID):
         return serverSwitchTimedOut(attemptID, &state)
