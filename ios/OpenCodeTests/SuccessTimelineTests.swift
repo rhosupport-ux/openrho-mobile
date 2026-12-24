@@ -79,6 +79,8 @@ struct SuccessTimelineTests {
     #expect(confetti.pieces.count == 70)
     #expect(Set(confetti.pieces.map(\.color)) == [0, 1, 2, 3, 4])
     #expect((1.8...2.1).contains(confetti.lasts))
+    // A phone that was just paired sees all of it before the app comes in.
+    #expect(confetti.lasts <= ResonanceTunables.connectedHold.defaultValue)
     for piece in confetti.pieces {
       #expect(piece.place(at: 0, width: 400, height: 800) == nil)
       #expect(piece.place(at: confetti.lasts + 0.01, width: 400, height: 800) == nil)

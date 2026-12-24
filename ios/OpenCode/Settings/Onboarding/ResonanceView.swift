@@ -196,6 +196,7 @@ struct ResonanceView: View {
       )
     case .connected:
       ResonanceConnectedPage(screen: screen, geometry: geometry, palette: palette)
+        .overlay { ConfettiFall().ignoresSafeArea() }
     case .failure:
       ResonanceFailurePage(
         screen: screen,

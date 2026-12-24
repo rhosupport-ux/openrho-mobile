@@ -119,7 +119,7 @@ struct FeedbackSheet: View {
       } footer: {
         Text(form.draft.isAnonymous
           ? "Without an email, this is sent anonymously and the team can’t reply. Your message, images, app version and device model are still sent."
-          : "The team can reply to this address. Your app version, device model, the screen you were on and your server’s name are sent with it.")
+          : "The team can reply to this address. Your app version, device model, the screen you were on and your computer’s name are sent with it.")
           .accessibilityIdentifier("feedback-email-footer")
       }
     }

@@ -109,7 +109,7 @@ nonisolated extension OpenCodeClient {
     }
     if failures.contains(where: { $0.statusCode == 404 }) {
       return OpenCodeClientError(
-        message: "Couldn’t pair because this server doesn’t support pairing links. Update OpenRho Desktop or CLI on your server, or enter the server manually.",
+        message: "Couldn’t pair because this computer doesn’t know pairing links yet. Update OpenRho on it, or enter the server manually.",
         statusCode: 404, connectionFailures: details
       )
     }

@@ -101,7 +101,7 @@ struct KeysFeature {
     case door(PresentationAction<KeyDoorFeature.Action>)
   }
 
-  private enum CancelID {
+  nonisolated private enum CancelID {
     case load, submit, pick
   }
 
@@ -322,7 +322,7 @@ struct KeysFeature {
       .run { [keyDoor, openCodeClient] send in
         if isAway, let provider {
           do throws(KeyDoorError) {
-            try await keyDoor.send(server, .pick(provider, credentialID))
+            try await keyDoor.send(server, .pick(provider, credentialID: credentialID))
             await send(.keyPickedDone(makerID: makerID, keyID: keyID))
           } catch {
             await send(.keyPickFailed(message: Self.doorWords(error, server), needsDoor: Self.needsDoor(error)))

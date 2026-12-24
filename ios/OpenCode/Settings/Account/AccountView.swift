@@ -19,7 +19,7 @@ struct AccountSheet: View {
           SignInSection(store: store)
         }
       }
-      .navigationTitle(store.account == nil ? "Sign in with RHOBEAR" : "Your Servers")
+      .navigationTitle(store.account == nil ? "Sign in with RHOBEAR" : "My Servers")
       .screenName("RHOBEAR Account")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
@@ -46,7 +46,7 @@ struct AccountSheet: View {
           .frame(maxWidth: .infinity)
           .accessibilityLabel("Loading your servers")
       } else if store.machines != nil {
-        Text("No servers on your account yet. Open OpenRho desktop on your server and sign in there with the same account.")
+        Text("No servers on your account yet. Open OpenRho on your computer and sign in there with the same account.")
           .foregroundStyle(.secondary)
       }
       if store.error != nil, !store.isLoadingMachines {

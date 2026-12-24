@@ -283,7 +283,7 @@ struct AppView: View {
         }
       }
       .background(Color(.systemBackground))
-      .navigationTitle("Servers")
+      .navigationTitle("My Servers")
       .screenName("Servers")
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
@@ -348,7 +348,7 @@ struct AppView: View {
       Button {
         store.send(.account(.opened))
       } label: {
-        Text(store.account.account == nil ? "Sign in with RHOBEAR" : "Your RHOBEAR Servers")
+        Text(store.account.account == nil ? "Sign in with RHOBEAR" : "My Servers")
           .pairingActionLabel(prominent: false)
       }
       .buttonStyle(.plain)

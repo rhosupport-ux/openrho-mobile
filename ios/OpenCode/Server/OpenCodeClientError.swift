@@ -91,7 +91,7 @@ nonisolated struct OpenCodeClientError: Error, Equatable, Sendable {
   }
 
   static let uploadsUnsupported = Self(
-    message: "This server doesn’t support file attachments. Update OpenRho on your server.",
+    message: "This computer doesn’t take files yet. Update OpenRho on it.",
     isUnsupported: true
   )
 }

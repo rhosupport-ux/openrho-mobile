@@ -266,9 +266,9 @@ struct VoiceServerPickerTests {
     let settings = VoiceSettingsFeature.State(server: server)
     settings.$voiceModelsByServer.withLock { $0 = [server.persistenceID: .listed([hosted]), studio.persistenceID: .listed([gptLive])] }
     #expect(settings.keySource == .openCode)
-    #expect(settings.keyRowTitle == "Key on Your Server")
-    #expect(settings.keyBadgeTitle == "OpenCode")
-    #expect(settings.keySource.footer == "Calls are billed to your server’s OpenCode Console workspace.")
+    #expect(settings.keyRowTitle == "Key on Your Computer")
+    #expect(settings.keyBadgeTitle == "Signed In")
+    #expect(settings.keySource.footer == "Calls are billed to the account your computer is signed in to.")
 
     settings.$voiceModelsByServer.withLock { $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "opencode", available: false)]) }
     #expect(settings.keySource == .server(providerName: "OpenAI"), "A listing without the connection")
@@ -276,7 +276,7 @@ struct VoiceServerPickerTests {
 
     settings.$voiceEngine.withLock { $0 = .realtime }
     #expect(settings.keySource == .server(providerName: "OpenAI"), "OpenCode hosts only GPT-Live there")
-    #expect(settings.keySource.footer == "Calls use your server’s OpenAI key.")
+    #expect(settings.keySource.footer == "Calls use your computer’s OpenAI key.")
     settings.$voiceEngine.withLock { $0 = .gptLive }
 
     settings.$voiceServer.withLock { $0 = VoiceServerChoice(studio) }

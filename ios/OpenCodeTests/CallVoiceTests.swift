@@ -239,7 +239,7 @@ struct CallVoiceTests {
     }
     #expect(store.state.keyStatus == .verified)
 
-    // With the server holding the key, the row becomes "Key on Your Server".
+    // With the server holding the key, the row becomes "Key on Your Computer".
     store.state.$voiceServer.withLock { $0 = .automatic }
     store.state.$serverVoiceProvider.withLock { $0 = .geminiLive }
     defer {
@@ -248,7 +248,7 @@ struct CallVoiceTests {
     await store.send(.routeChanged) {
       $0.isEditingKey = false
     }
-    #expect(store.state.keyRowTitle == "Key on Your Server")
+    #expect(store.state.keyRowTitle == "Key on Your Computer")
     #expect(store.state.keyBadgeTitle == "Gemini Live")
     await store.send(.keyRowTapped)
     await store.finish()

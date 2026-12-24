@@ -31,7 +31,7 @@ struct YouView: View {
             StartPicture(file: catalog?.jobs.first { $0.id == store.answers.job }?.icon ?? catalog?.icons["settings"])
               .frame(width: 40, height: 40)
           }
-          StartRow(title: "My computers", note: connected, action: { store.send(.asked(.computers)) }) {
+          StartRow(title: "My Servers", note: connected, action: { store.send(.asked(.computers)) }) {
             StartPicture(file: catalog?.icons["machines"]).frame(width: 40, height: 40)
           }
         }
