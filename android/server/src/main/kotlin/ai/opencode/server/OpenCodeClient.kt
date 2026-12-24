@@ -353,7 +353,8 @@ data class OpenCodeClient(
     /**
      * Registers this phone for the server's push notifications
      * (`PUT /api/experimental/push/device/:deviceID`) and returns the server's public key for it.
-     * `expiresAt` is the callback's expiry in milliseconds since the epoch; `level` is `all` or `attention`.
+     * `expiresAt` is the callback's expiry in milliseconds since the epoch; `level` is `all` or `attention`,
+     * `off` the kinds this phone leaves out.
      */
     val registerPushDevice: suspend (
         server: OpenCodeServer,
@@ -363,6 +364,7 @@ data class OpenCodeClient(
         publicKey: String,
         name: String,
         level: String,
+        off: List<String>,
     ) -> String,
     /** Stops the server's push notifications to this phone (`DELETE /api/experimental/push/device/:deviceID`). */
     val removePushDevice: suspend (server: OpenCodeServer, deviceID: String) -> Unit,
@@ -607,7 +609,7 @@ data class OpenCodeClient(
                     cachedMarkdownImage = { images.image("markdown:$it") },
                     markdownImage = { server, directory, source, fallback -> requestMarkdownImage(server, directory, source, fallback, images) },
                     events = { unimplemented("events") },
-                    registerPushDevice = { _, _, _, _, _, _, _ -> unimplemented("registerPushDevice") },
+                    registerPushDevice = { _, _, _, _, _, _, _, _ -> unimplemented("registerPushDevice") },
                     removePushDevice = { _, _ -> unimplemented("removePushDevice") },
                     offersPush = { unimplemented("offersPush") },
                     mutedPushSessions = { _, _ -> unimplemented("mutedPushSessions") },

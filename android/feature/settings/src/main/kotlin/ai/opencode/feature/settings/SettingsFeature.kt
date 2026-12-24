@@ -16,7 +16,7 @@ import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.feature.settings.whatsnew.canTryWhatsNew
 import ai.opencode.feature.settings.whatsnew.whatsNewVoiceAvailable
 import ai.opencode.core.sharing.shared
-import ai.opencode.feature.system.notifications.PushLevel
+import ai.opencode.feature.system.notifications.PushKind
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
@@ -206,7 +206,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         /** Notifications opened, or the app came back to it. */
         data object NotificationSettingsRequested : SettingsDelegate
         data class NotificationsToggled(val isOn: Boolean) : SettingsDelegate
-        data class NotifyAboutPicked(val level: PushLevel) : SettingsDelegate
+        data class NotificationKindToggled(val kind: PushKind, val isOn: Boolean) : SettingsDelegate
         data object AndroidNotificationSettingsTapped : SettingsDelegate
         /** A provider connected: the server's models changed. */
         data object ConnectionsChanged : SettingsDelegate

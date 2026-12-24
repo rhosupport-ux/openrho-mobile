@@ -54,9 +54,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Paziņojumi</string>
     <string name="settings_email_support">Rakstīt atbalstam</string>
-    <string name="settings_notifications_notify_about">Paziņot par</string>
-    <string name="settings_notifications_level_all">Viss</string>
-    <string name="settings_notifications_level_attention">Tikai tad, kad nepieciešama uzmanība</string>
     <string name="settings_notifications_off_footer">Saņem paziņojumu, kad sesija pabeidz darbu, uzdod jautājumu vai prasa atļauju.</string>
     <string name="settings_notifications_blocked_footer">OpenRho paziņojumi Android iestatījumos ir izslēgti.</string>
     <string name="settings_notifications_unsupported_footer">Šis serveris neatbalsta paziņojumus. Atjaunini OpenRho tavā serverī.</string>

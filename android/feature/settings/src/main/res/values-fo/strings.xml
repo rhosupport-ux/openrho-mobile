@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Fráboðanir</string>
     <string name="settings_email_support">Send teldupost til hjálp</string>
-    <string name="settings_notifications_notify_about">Boða frá um</string>
-    <string name="settings_notifications_level_all">Alt</string>
-    <string name="settings_notifications_level_attention">Bert tá ið brúk er fyri mær</string>
     <string name="settings_notifications_off_footer">Fá eina fráboðan, tá ið ein seta endar, setir ein spurning ella krevur loyvi.</string>
     <string name="settings_notifications_blocked_footer">Fráboðanir eru sløktar fyri OpenRho í Android-innstillingunum.</string>
     <string name="settings_notifications_unsupported_footer">Hesin ambætarin stuðlar ikki fráboðanir. Dagfør OpenRho á tínum ambætara.</string>

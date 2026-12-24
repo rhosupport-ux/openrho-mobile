@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Ειδοποιήσεις</string>
     <string name="settings_email_support">Email στην υποστήριξη</string>
-    <string name="settings_notifications_notify_about">Ειδοποίηση για</string>
-    <string name="settings_notifications_level_all">Τα πάντα</string>
-    <string name="settings_notifications_level_attention">Μόνο όταν με χρειάζεται</string>
     <string name="settings_notifications_off_footer">Λάβετε ειδοποίηση όταν μια συνεδρία ολοκληρωθεί, κάνει μια ερώτηση ή χρειαστεί άδεια.</string>
     <string name="settings_notifications_blocked_footer">Οι ειδοποιήσεις για το OpenRho είναι απενεργοποιημένες στις ρυθμίσεις του Android.</string>
     <string name="settings_notifications_unsupported_footer">Αυτός ο διακομιστής δεν υποστηρίζει ειδοποιήσεις. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
