@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -50,7 +51,9 @@ private fun You(store: StoreOf<AppFeature.State, AppFeature.Action>, state: Star
     val account by store.observe { it.rhobearAccount.value }
     val isLeaving by store.observe { it.account.isSigningOut || it.account.isDeleting }
     val computers by store.observe { it.savedServers.value.size }
-    val person = account?.let { StartPerson(it.email ?: "RHOBEAR", providerName(it.signedInWith), isLeaving) }
+    val credit by store.observe { it.account.credit }
+    LaunchedEffect(account) { if (account != null) store.send(AppFeature.Action.Account(AccountAction.CreditRequested)) }
+    val person = account?.let { StartPerson(it.email ?: "RHOBEAR", providerName(it.signedInWith), isLeaving, credit) }
     YouView(state, rememberStartCatalog(), person, computers, send)
 }
 

@@ -30,6 +30,8 @@ data class AccountFlow(
     /** Null until the first list arrives. */
     val machines: List<RhobearMachine>? = null,
     val isLoadingMachines: Boolean = false,
+    /** What is left of the account's credit; null until the cloud has said, a failure when it couldn't be read. */
+    val credit: Result<Double>? = null,
     val isDeleting: Boolean = false,
     /** Asked the cloud to end the session; until it says so the phone is signed in. */
     val isSigningOut: Boolean = false,
@@ -52,6 +54,9 @@ sealed interface AccountAction {
     data class SignInFinished(val result: Result<RhobearAccount>) : AccountAction
     data object MachinesRequested : AccountAction
     data class MachinesLoaded(val result: Result<List<RhobearMachine>>) : AccountAction
+    /** You opened: what is left of the credit is asked anew, never remembered. */
+    data object CreditRequested : AccountAction
+    data class CreditLoaded(val account: RhobearAccount, val result: Result<Double>) : AccountAction
     data class MachineTapped(val machine: RhobearMachine) : AccountAction
     data object SignOutTapped : AccountAction
     data class SignOutAnswered(val account: RhobearAccount, val result: Result<Unit>) : AccountAction
@@ -137,7 +142,7 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             state.rhobearAccount.set(account)
             Reduced(
                 // A sign-out or deletion still out is the earlier account's: its answer changes nothing here.
-                with(flow.copy(isWorking = false, emailSentTo = null, isSigningOut = false, isDeleting = false, error = null)),
+                with(flow.copy(isWorking = false, emailSentTo = null, credit = null, isSigningOut = false, isDeleting = false, error = null)),
                 Effect.merge(Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)), syncThinking(state)),
             )
         }
@@ -159,6 +164,17 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
                 return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(loaded) else Reduced(loaded)
             }
             Reduced(with(flow.copy(isLoadingMachines = false, machines = machines, error = null)))
+        }
+        AccountAction.CreditRequested -> {
+            val account = state.rhobearAccount.value ?: return Reduced(state)
+            val client = dependency(RhobearAccountClient)
+            Reduced(state, Effect.run { send -> send(AppFeature.Action.Account(AccountAction.CreditLoaded(account, runCatching { client.credit(account) }))) })
+        }
+        is AccountAction.CreditLoaded -> {
+            // Signed out, or in as someone else, since: not this account's credit.
+            if (state.rhobearAccount.value != action.account) return Reduced(state)
+            val loaded = with(flow.copy(credit = action.result))
+            if ((action.result.exceptionOrNull() as? RhobearAccountError)?.isSignedOut == true) signedOutHere(loaded) else Reduced(loaded)
         }
         is AccountAction.MachineTapped -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)
@@ -216,7 +232,7 @@ internal fun syncThinking(state: AppFeature.State): Effect<AppFeature.Action> =
 private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     state.rhobearAccount.set(null)
     state.pendingSignIn.set(null)
-    var next = state.copy(account = state.account.copy(machines = null, isLoadingMachines = false, isDeleting = false, isSigningOut = false))
+    var next = state.copy(account = state.account.copy(machines = null, isLoadingMachines = false, credit = null, isDeleting = false, isSigningOut = false))
     val effects = mutableListOf<Effect<AppFeature.Action>>()
     for (server in next.knownServers.filter(RhobearAccountClient::isSignedInServer)) {
         val removed = serverDeleted(next, server)

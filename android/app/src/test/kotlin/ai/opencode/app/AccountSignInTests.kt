@@ -42,6 +42,7 @@ class AccountSignInTests {
             "POST /v1/auth/rhobear/start" -> Reply.Json(200, """{"handoff":"rho_app_hand_openrho.h1","secret":"rho_app_secret_s1","method":"apple","url":"https://auth.example/apple"}""")
             "POST /v1/auth/rhobear/finish" -> Reply.Json(200, """{"accessToken":"rho_session_1","accountId":"acc_1","signedInWith":"apple","email":"me@example.com"}""")
             "GET /v1/machines" -> Reply.Json(200, machinesJson)
+            "GET /v1/inference/credit" -> Reply.Json(200, """{"balanceUsd":4.2}""")
             else -> Reply.Json(200, """{"ok":true}""")
         }
     }
@@ -83,6 +84,23 @@ class AccountSignInTests {
         assertEquals(listOf("Studio" to true, "Laptop" to false), store.state.account.machines?.map { it.name to it.online })
         assertNull(store.state.pendingSignIn.value)
         assertNull(store.state.account.error)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun creditBelongsToTheAccountThatAsked() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val me = RhobearAccount("rho_session_1", "me@example.com", "apple")
+        val store = store(shared.appState().apply { rhobearAccount.set(me) }, effects)
+        store.send(account(AccountAction.CreditRequested))
+        store.receiveCase<AppFeature.Action.Account>()
+        assertEquals(4.2, store.state.account.credit?.getOrNull())
+
+        store.send(account(AccountAction.CreditLoaded(me.copy(token = "someone_else"), Result.success(99.0))))
+        assertEquals("another account's answer changes nothing", 4.2, store.state.account.credit?.getOrNull())
+
+        store.send(account(AccountAction.CreditLoaded(me, Result.failure(RhobearAccountError("network", 0)))))
+        assertTrue("the old number doesn't stay", store.state.account.credit?.isFailure == true)
         effects.skipInFlightEffects()
     }
 

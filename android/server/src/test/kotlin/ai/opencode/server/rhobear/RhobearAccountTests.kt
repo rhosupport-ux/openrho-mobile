@@ -84,6 +84,23 @@ class RhobearAccountTests {
     }
 
     @Test
+    fun creditIsWhatTheCloudSaysAndNeverAGuess() = runTest {
+        var answer = Reply.Json(200, """{"balanceUsd":4.209,"voice":{"subscribed":false}}""")
+        val fixture = WireFixture { answer }
+        withFixture(fixture) { client ->
+            assertEquals(4.209, client.credit(account), 0.0)
+            assertEquals("GET /v1/inference/credit", fixture.requests.single().route)
+            assertEquals("Bearer rho_session_1", fixture.requests.single().header("Authorization"))
+            for (odd in listOf("""{}""", """{"balanceUsd":null}""", """{"balanceUsd":-1}""")) {
+                answer = Reply.Json(200, odd)
+                assertEquals(odd, "malformed_answer", expectError { client.credit(account) }.code)
+            }
+            answer = Reply.Json(401, """{"error":"unauthorized"}""")
+            assertTrue(expectError { client.credit(account) }.isSignedOut)
+        }
+    }
+
+    @Test
     fun anEmailedLinkSendsTheAddressAndOpensNothing() = runTest {
         val fixture = WireFixture { Reply.Json(200, """{"handoff":"rho_app_hand_openrho.h2","secret":"rho_app_secret_s2","method":"email","sent":true}""") }
         withFixture(fixture) { client ->

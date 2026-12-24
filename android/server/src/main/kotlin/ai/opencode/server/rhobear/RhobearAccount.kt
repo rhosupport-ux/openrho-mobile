@@ -116,6 +116,14 @@ class RhobearAccountClient(
         return decode { json.decodeFromJsonElement(MachineList.serializer(), answer).machines }
     }
 
+    /** `GET /v1/inference/credit`: what is left of the account's credit, in US dollars. Never a guess: no number is malformed. */
+    suspend fun credit(account: RhobearAccount): Double {
+        val answer = call(signed(account, url("v1/inference/credit")).get().build())
+        val left = decode { json.decodeFromJsonElement(Credit.serializer(), answer).balanceUsd }
+        if (!left.isFinite() || left < 0) throw malformed()
+        return left
+    }
+
     /**
      * `GET /v1/machines/:id` for a signed-in computer ([server]'s relay address), asked with the session that address
      * already carries.
@@ -224,6 +232,8 @@ class RhobearAccountClient(
     @Serializable private data class Options(val enabled: Boolean = false, val methods: List<String> = emptyList())
 
     @Serializable private data class MachineList(val machines: List<RhobearMachine>)
+
+    @Serializable private data class Credit(val balanceUsd: Double)
 
     @Serializable private data class OneMachine(val machine: RhobearMachine)
 
