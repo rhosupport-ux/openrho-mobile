@@ -136,7 +136,7 @@ nonisolated enum ComposerTunables {
   )
 
   /// How far the resting composer sits off the screen's bottom edge, and the
-  /// pills off it (p551). The drawer's New Session and Settings follow the
+  /// pills off it (p551). The drawer's New Chat and Settings follow the
   /// bottom gap (`drawerFooterBottom`); the keyboard gap stays.
   static let bottomSpacing = TuningPresets("composer.bottomSpacing", "Bottom Spacing", [
     // Snug: 20 pt off the edge, the same as the side margin.

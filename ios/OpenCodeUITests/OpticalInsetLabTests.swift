@@ -9,7 +9,7 @@ import XCTest
 /// the curve than the glyph sits to the top edge (a little slack for corners).
 /// Measured from screenshots of the composer's + and trailing Send at rest, the
 /// background-work capsule's glyph and count (shells, subagents, both), the
-/// queued pill, the drawer's New Session and the call's Call failed pill, in dark, light and a large text
+/// queued pill, the drawer's New Chat and the call's Call failed pill, in dark, light and a large text
 /// size. Each measurement writes an annotated crop (centroid dot, end-cap
 /// crosshair, the ink nearest the curve) to `$OPTICAL_INSETS_OUT` (or
 /// `.lab-output/optical-insets/`).
@@ -69,12 +69,12 @@ final class OpticalInsetLabTests: SessionLabUITestCase {
     XCTAssertTrue(failures.isEmpty, failures.joined(separator: "\n"))
   }
 
-  /// The drawer's New Session pill and the queued pill: each leading symbol
+  /// The drawer's New Chat pill and the queued pill: each leading symbol
   /// optically centred on its capsule's end-cap, clear of the curve.
   func testPillGlyphsSitEquallyInsetAtRest() async throws {
     var failures: [String] = []
     for (tag, arguments) in Self.appearances {
-      check(try await newSessionPillOptical(tag, arguments: arguments), "\(tag) New Session", into: &failures)
+      check(try await newSessionPillOptical(tag, arguments: arguments), "\(tag) New Chat", into: &failures)
       check(try await queuedPillOptical(tag, arguments: arguments), "\(tag) queued", into: &failures)
     }
     XCTAssertTrue(failures.isEmpty, failures.joined(separator: "\n"))
@@ -205,7 +205,7 @@ final class OpticalInsetLabTests: SessionLabUITestCase {
     try await openDrawer()
     let search = app.buttons["drawer-search"]
     let settings = button("Settings")
-    let newSession = button("New Session")
+    let newSession = button("New Chat")
     let row = drawerRow("ses_approval_root")
     try await waitUntilStill([settings, newSession])
     pixels = try snapshot()
@@ -275,7 +275,7 @@ final class OpticalInsetLabTests: SessionLabUITestCase {
   private func newSessionPillOptical(_ tag: String, arguments: [String]) async throws -> Optical {
     try await openBackgroundWork(arguments: arguments)
     try await openDrawer()
-    let newSession = button("New Session")
+    let newSession = button("New Chat")
     try await waitUntilStill([newSession])
     let pill = newSession.frame
     let result = try optical([try snapshot()], "\(tag)-gate-new-session", .capsule(pill), anchor: .leadingCap, search: pill.insetBy(dx: 1, dy: 1))

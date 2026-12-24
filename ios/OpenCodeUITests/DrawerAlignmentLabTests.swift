@@ -39,7 +39,7 @@ final class DrawerAlignmentLabTests: SessionLabUITestCase {
     try await markSyncPoint()
     tap(toggle)
     let search = app.buttons["drawer-search"]
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     let settings = app.buttons["Settings"]
     XCTAssertTrue(search.waitForExistence(timeout: 5))
     try await waitUntilStill([search, newSession, settings])

@@ -29,7 +29,7 @@ struct InboxSelectButton: View {
 }
 
 /// While the Inbox Sidebar selects, `content` (the drawer's title and
-/// search, or New Session and Settings) gives way to `replacement`: the new
+/// search, or New Chat and Settings) gives way to `replacement`: the new
 /// one enters on the frame the old one starts to leave (`motionSwap`). The
 /// old one leaves the hierarchy, so neither touches nor VoiceOver find it.
 struct InboxSelectionSwap<Replacement: View>: ViewModifier {
@@ -63,7 +63,7 @@ struct InboxSelectionSwap<Replacement: View>: ViewModifier {
 }
 
 /// Stops `content` taking touches while the Inbox Sidebar selects (the
-/// strip that raises New Session's and Settings' targets).
+/// strip that raises New Chat's and Settings' targets).
 struct InboxSelectionHitGate: ViewModifier {
   let store: StoreOf<HomeFeature>
   let isOn: Bool
@@ -112,7 +112,7 @@ struct InboxSelectionHeader: View {
   }
 }
 
-/// The footer while selecting, in New Session's and Settings' place: Mark as
+/// The footer while selecting, in New Chat's and Settings' place: Mark as
 /// Read (or Unread), Archive, Delete, and More (Select All, Mute) in one
 /// glass capsule. Nothing selected leaves only Select All.
 struct InboxSelectionActionBar: View {

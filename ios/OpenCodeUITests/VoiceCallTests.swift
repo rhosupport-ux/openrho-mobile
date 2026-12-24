@@ -239,11 +239,11 @@ final class VoiceCallTests: SessionLabUITestCase {
       grip.press(forDuration: 0.05, thenDragTo: grip.withOffset(CGVector(dx: 0, dy: 90)))
       try await waitUntil(timeout: 5) { !self.app.keyboards.firstMatch.exists }
 
-      // New Session keeps the call: it moves to the draft.
+      // New Chat keeps the call: it moves to the draft.
       tap(button("Open sessions"))
-      tap(button("New Session"))
+      tap(button("New Chat"))
       XCTAssertTrue(app.buttons["All Projects"].waitForExistence(timeout: 5))
-      XCTAssertTrue(callOrb.waitForExistence(timeout: 2), "New Session must not end the call")
+      XCTAssertTrue(callOrb.waitForExistence(timeout: 2), "New Chat must not end the call")
       try await Task.sleep(for: .seconds(1))
       capture("voice-draft-\(appearance)")
       endVoiceCall()
@@ -281,7 +281,7 @@ final class VoiceCallTests: SessionLabUITestCase {
   func testCallStartsFromANewSession() async throws {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments("dark"))
     tap(button("Open sessions"))
-    tap(button("New Session"))
+    tap(button("New Chat"))
     let allProjects = app.buttons["All Projects"]
     XCTAssertTrue(allProjects.waitForExistence(timeout: 5))
     let sessionsBefore = try await reportSessions().count

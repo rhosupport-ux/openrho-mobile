@@ -531,7 +531,7 @@ final class GauntletTests: GauntletUITestCase {
     let row = app.buttons["drawer-catch-up"]
     try await waitUntil(timeout: 5) { (row.value as? String)?.hasSuffix("sessions") == true }
     // Session rows may reorder as the fixture's runs finish; these don't.
-    let fixed = [row, app.buttons["New Session"].firstMatch, button("Settings")]
+    let fixed = [row, app.buttons["New Chat"].firstMatch, button("Settings")]
     try await waitUntilStill(fixed)
     let frames = fixed.map(\.frame)
     XCTAssertTrue(drawerRow(id(1)).isSelected)
@@ -1494,7 +1494,7 @@ final class GauntletTests: GauntletUITestCase {
     let last = (1...8).reversed().map { drawerRow(id($0)) }.first { $0.exists }
     XCTAssertNotNil(last)
     guard let last else { return }
-    XCTAssertLessThan(last.frame.maxY, button("New Session").frame.minY, "The final drawer row must clear the floating controls")
+    XCTAssertLessThan(last.frame.maxY, button("New Chat").frame.minY, "The final drawer row must clear the floating controls")
     capture("gauntlet-drawer-bottom-clear")
   }
 
@@ -1530,7 +1530,7 @@ final class GauntletTests: GauntletUITestCase {
   func testNewSessionCardConfiguresFolderAndModelThenSends() async throws {
     try await connectDrawer()
     try await link("tailscale")
-    tap(button("New Session"))
+    tap(button("New Chat"))
     let api = app.buttons["Gauntlet api"]
     XCTAssertTrue(api.waitForExistence(timeout: 5), "A new session lists its recent projects above the composer")
     XCTAssertTrue(app.buttons["All Projects"].exists)

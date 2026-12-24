@@ -1716,7 +1716,7 @@ def record_ratchets() -> int:
 
 def check_drawer_footer_hits(swift_sources: dict[str, list[str]], errors: list[str]) -> None:
     """Guard the two invariants that prevent drawer session rows from stealing
-    New Session / Call / Settings taps:
+    New Chat / Call / Settings taps:
     1. `drawerControlsRaisedTargets` stays inside (before) `.ignoresSafeArea()`
        in `drawerContent`, so `DrawerNavigation`'s `NavigationStack` never
        shifts the raised targets upward by the bottom safe area.
@@ -1753,7 +1753,7 @@ def check_drawer_footer_hits(swift_sources: dict[str, list[str]], errors: list[s
             errors.append(
                 f"{drawer_rel}:{overlay_line}: [drawer-footer-hits] `drawerControlsRaisedTargets` sits "
                 f"outside `.ignoresSafeArea()`; `DrawerNavigation`'s bottom safe area lifts it above "
-                f"New Session and Settings so rows beneath take their taps. Keep the overlay inside `.ignoresSafeArea()`."
+                f"New Chat and Settings so rows beneath take their taps. Keep the overlay inside `.ignoresSafeArea()`."
             )
 
     list_rel = "OpenCode/Drawer/DrawerListController.swift"
@@ -1762,7 +1762,7 @@ def check_drawer_footer_hits(swift_sources: dict[str, list[str]], errors: list[s
         if "DrawerListCollectionView(" not in joined or "footerBand" not in joined:
             errors.append(
                 f"{list_rel}:1: [drawer-footer-hits] `DrawerListController` must use "
-                f"`DrawerListCollectionView` with `footerBand` so rows scrolled beneath New Session, "
+                f"`DrawerListCollectionView` with `footerBand` so rows scrolled beneath New Chat, "
                 f"Call and Settings can never take touches."
             )
 

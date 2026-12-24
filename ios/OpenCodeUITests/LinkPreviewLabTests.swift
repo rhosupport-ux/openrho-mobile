@@ -355,9 +355,9 @@ final class LinkPreviewLabTests: SessionLabUITestCase {
     _ = try await fixture(path: "/lab/other-session", body: ["action": "done", "ms": 150])
     try await Task.sleep(for: .seconds(1.0))
 
-    // Start from a New Session draft so finishing Catch Up returns to a draft.
+    // Start from a New Chat draft so finishing Catch Up returns to a draft.
     try await openDrawer()
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     XCTAssertTrue(newSession.waitForExistence(timeout: 5))
     tap(newSession)
     XCTAssertTrue(app.buttons["draft-title"].waitForExistence(timeout: 5))

@@ -12,7 +12,7 @@ struct DrawerKeyboardTests {
     #expect(!DrawerKeyboard.restoresFocus(openedOn: "ses_a", closedOn: "ses_b", sheetPresented: false))
     // A sheet over the card (Settings from the drawer) keeps it down.
     #expect(!DrawerKeyboard.restoresFocus(openedOn: "ses_a", closedOn: "ses_a", sheetPresented: true))
-    // New Session's draft keeps its own focus behaviour.
+    // New Chat's draft keeps its own focus behaviour.
     #expect(DrawerKeyboard.restoresFocus(openedOn: "ses_a", closedOn: nil, sheetPresented: false))
     // A draft that became a session is another session.
     #expect(!DrawerKeyboard.restoresFocus(openedOn: nil, closedOn: "ses_b", sheetPresented: false))

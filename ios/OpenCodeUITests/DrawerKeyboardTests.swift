@@ -97,11 +97,11 @@ final class DrawerKeyboardTests: GauntletUITestCase {
     try await Task.sleep(for: .milliseconds(800))
 
     // The keys beside the open drawer leave its controls to it. (Accessibility
-    // still reports the keyboard where it was, so tap where New Session is.)
+    // still reports the keyboard where it was, so tap where New Chat is.)
     button("Open sessions").tap()
     try await waitUntil(timeout: 5) { self.drawerRow(self.id(2)).isHittable }
     try await Task.sleep(for: .milliseconds(600))
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     XCTAssertTrue(newSession.exists)
     newSession.tapDrawn()
     try await waitUntil(timeout: 5) { !self.app.buttons["Close session list"].exists }

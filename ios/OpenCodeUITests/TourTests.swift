@@ -147,7 +147,7 @@ final class TourTests: GauntletUITestCase {
 
     // A new session lists its recent projects above the composer.
     try await openDrawer()
-    tap(button("New Session"))
+    tap(button("New Chat"))
     XCTAssertTrue(app.buttons["All Projects"].waitForExistence(timeout: 5))
     try await beat(1.2)
     try await openDrawer()

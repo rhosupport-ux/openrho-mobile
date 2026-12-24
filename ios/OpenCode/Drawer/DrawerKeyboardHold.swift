@@ -20,7 +20,7 @@ import UIKit
 /// session gives the field back; anything else (another session, a new one,
 /// another field taking the keyboard) lets it go.
 ///
-/// A card the keyboard is leaving (another session or New Session chosen in
+/// A card the keyboard is leaving (another session or New Chat chosen in
 /// the drawer) lays out without it from that moment, so the incoming
 /// session's composer rests at the bottom and its transcript under the
 /// header from its first frame, while the keys leave past the screen's edge
@@ -422,7 +422,7 @@ final class DrawerKeyboardHold {
     end()
   }
 
-  /// A session or New Session was chosen in the drawer, outside any SwiftUI
+  /// A session or New Chat was chosen in the drawer, outside any SwiftUI
   /// update: the held card lets its keyboard go now, so the update that
   /// switches it already has the composer unfocused and collapsed.
   static func cardWillChange() {
@@ -1099,7 +1099,7 @@ enum DrawerKeyboard {
   }
 
   /// Only on the same session, with no sheet over it. A draft (`nil`) keeps
-  /// its own focus, so New Session behaves as it always has.
+  /// its own focus, so New Chat behaves as it always has.
   static func restoresFocus(openedOn: String?, closedOn: String?, sheetPresented: Bool) -> Bool {
     guard !sheetPresented else { return false }
     guard let closedOn else { return true }

@@ -4,7 +4,7 @@ import Testing
 import UIKit
 @testable import OpenCode
 
-/// New Session keeps its words at accessibility sizes, beside the drawer's
+/// New Chat keeps its words at accessibility sizes, beside the drawer's
 /// call button and Settings, wherever they fit at their smallest scale
 /// (0.7): on a phone about 414 pt wide or wider. Narrower, they can't, and it's a circle
 /// like its neighbours rather than “New S…”.
@@ -39,9 +39,9 @@ struct DrawerNewSessionFitTests {
       try await Task.sleep(for: .milliseconds(40))
     }
     if fits {
-      #expect(width.value >= 130, "\(screen) pt: New Session is \(width.value) pt wide")
+      #expect(width.value >= 130, "\(screen) pt: New Chat is \(width.value) pt wide")
     } else {
-      #expect(width.value == height, "\(screen) pt: New Session is \(width.value) pt wide")
+      #expect(width.value == height, "\(screen) pt: New Chat is \(width.value) pt wide")
     }
   }
 }

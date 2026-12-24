@@ -56,7 +56,7 @@ nonisolated enum ShareSendFailure: Error, Equatable, Sendable {
 }
 
 /// The share extension's whole conversation with the server, in the app's
-/// wire format: `POST /api/session` for New Session (client-made ID),
+/// wire format: `POST /api/session` for New Chat (client-made ID),
 /// uploads through `/api/experimental/fs/write`, then
 /// `POST /api/session/{id}/prompt` with a client-made message ID.
 ///

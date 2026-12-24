@@ -76,7 +76,7 @@ final class TapTargetAuditTests: SessionLabUITestCase {
     audit(app.buttons["Dictate message"], "mic", .action("micPressBegan"))
     // The menu stands over its ×: a tap away closes it.
     audit(app.buttons["attachment-menu-button"], "+", .shows(app.descendants(matching: .any)["attachment-menu"], undo: .tapTop))
-    audit(button("Open sessions"), "drawer", .shows(app.buttons["New Session"], undo: .closeDrawer))
+    audit(button("Open sessions"), "drawer", .shows(app.buttons["New Chat"], undo: .closeDrawer))
 
     let message = answerField(named: "Message")
     message.tap()
@@ -185,11 +185,11 @@ final class TapTargetAuditTests: SessionLabUITestCase {
     sweep("drawer")
     audit(drawerCallButton, "Call", .action("drawerCallTapped"))
     // It also closes the drawer.
-    audit(app.buttons["New Session"], "New Session", .action("newSessionTapped", then: .openDrawer))
+    audit(app.buttons["New Chat"], "New Chat", .action("newSessionTapped", then: .openDrawer))
     audit(app.buttons["drawer-search"], "search", .shows(app.textFields["Search sessions"], undo: .tap(app.buttons["drawer-search-cancel"])))
     audit(app.buttons["Settings"], "Settings", .shows(app.navigationBars["Settings"], undo: .tap(settingsBackButton)))
     // Its own session's row only closes the drawer.
-    audit(firstDrawerRow, "drawer row", .hides(app.buttons["New Session"], undo: .openDrawer))
+    audit(firstDrawerRow, "drawer row", .hides(app.buttons["New Chat"], undo: .openDrawer))
     report()
   }
 
@@ -355,7 +355,7 @@ final class TapTargetAuditTests: SessionLabUITestCase {
     case .closeDrawer:
       tap(at: CGPoint(x: app.frame.maxX - 16, y: app.frame.midY))
     case .openDrawer:
-      if !app.buttons["New Session"].exists { button("Open sessions").tapDrawn(at: .centre) }
+      if !app.buttons["New Chat"].exists { button("Open sessions").tapDrawn(at: .centre) }
     case let .focus(field):
       if !app.keyboards.firstMatch.exists { field.tapDrawn(at: .centre) }
       _ = poll(timeout: 3) { self.app.keyboards.firstMatch.exists }

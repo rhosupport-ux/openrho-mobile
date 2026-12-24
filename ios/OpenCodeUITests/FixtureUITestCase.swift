@@ -90,7 +90,7 @@ class FixtureUITestCase: XCTestCase {
     )).firstMatch
     // The list may still be loading behind a drawer that's already open; tap
     // again only if the drawer didn't open (its button is still on screen).
-    if !session.waitForExistence(timeout: 3), !app.buttons["New Session"].exists, openSessions.exists { openDrawer() }
+    if !session.waitForExistence(timeout: 3), !app.buttons["New Chat"].exists, openSessions.exists { openDrawer() }
     XCTAssertTrue(session.waitForExistence(timeout: 15))
     return session
   }
@@ -178,7 +178,7 @@ class FixtureUITestCase: XCTestCase {
     XCTAssertTrue(button("Open sessions").waitForExistence(timeout: 5), "The drawer closed", file: file, line: line)
   }
 
-  /// Taps New Session or Settings at the open drawer's foot. The composer's
+  /// Taps New Chat or Settings at the open drawer's foot. The composer's
   /// keyboard, held beside the drawer (`DrawerKeyboardHold`), is still
   /// reported where the system put it, over those controls, so XCTest calls
   /// them unhittable: with the keys up, tap where the control is drawn.

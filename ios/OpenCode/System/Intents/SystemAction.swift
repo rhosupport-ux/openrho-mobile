@@ -13,9 +13,9 @@ nonisolated struct SystemAction: Equatable, Sendable {
     /// The session you'd see on opening the app: the last viewed, else the newest.
     case lastViewed
     case session(String)
-    /// A New Session draft, in a project when one is named.
+    /// A New Chat draft, in a project when one is named.
     case draft(projectID: String?)
-    /// A New Session draft with words from a web page typed in, never sent.
+    /// A New Chat draft with words from a web page typed in, never sent.
     case words(String)
   }
 

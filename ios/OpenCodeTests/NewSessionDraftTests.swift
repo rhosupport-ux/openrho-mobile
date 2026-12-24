@@ -274,7 +274,7 @@ struct NewSessionDraftTests {
     #expect(store.state.sessionDetail?.currentModelName == "Cirrus 4")
     #expect(store.state.sessionDetail?.currentLevelScale != nil)
 
-    // 2. New Session from a draft gets a new taskIdentity and loads models when .task runs.
+    // 2. New Chat from a draft gets a new taskIdentity and loads models when .task runs.
     await store.send(.newSessionTapped) {
       $0.detailGeneration = 2
       $0.sessionDetail = SessionFeature.State(

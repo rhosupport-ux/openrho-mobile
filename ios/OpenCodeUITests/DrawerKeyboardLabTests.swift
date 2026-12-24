@@ -326,9 +326,9 @@ final class DrawerKeyboardCompareTests: SessionLabUITestCase {
     }
     try await Task.sleep(for: .seconds(1))
 
-    // Scroll the drawer slightly so rows sit behind and below New Session and Settings.
+    // Scroll the drawer slightly so rows sit behind and below New Chat and Settings.
     button("Open sessions").tap()
-    XCTAssertTrue(app.buttons["New Session"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["New Chat"].waitForExistence(timeout: 5))
     try await Task.sleep(for: .milliseconds(600))
     let scrollStart = app.coordinate(withNormalizedOffset: CGVector(dx: 0.3, dy: 0.7))
     scrollStart.press(forDuration: 0.05, thenDragTo: scrollStart.withOffset(CGVector(dx: 0, dy: -160)), withVelocity: .slow, thenHoldForDuration: 0.3)
@@ -345,7 +345,7 @@ final class DrawerKeyboardCompareTests: SessionLabUITestCase {
     // Open by button with the session keyboard up.
     try await markSyncPoint()
     button("Open sessions").tapDrawn()
-    XCTAssertTrue(app.buttons["New Session"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["New Chat"].waitForExistence(timeout: 5))
     try await Task.sleep(for: .seconds(1.4))
 
     // Close back onto the same session.
@@ -359,7 +359,7 @@ final class DrawerKeyboardCompareTests: SessionLabUITestCase {
     try await Task.sleep(for: .seconds(1.0))
     try await markSyncPoint()
     point(0.06).press(forDuration: 0.05, thenDragTo: point(0.86, 0.41), withVelocity: 300, thenHoldForDuration: 0.2)
-    XCTAssertTrue(app.buttons["New Session"].waitForExistence(timeout: 5))
+    XCTAssertTrue(app.buttons["New Chat"].waitForExistence(timeout: 5))
     try await Task.sleep(for: .seconds(1.4))
     try await markSyncEnd()
   }

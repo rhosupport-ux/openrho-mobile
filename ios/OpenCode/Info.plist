@@ -163,7 +163,7 @@
 			<key>UIApplicationShortcutItemType</key>
 			<string>ai.rhobear.openrho.new-session</string>
 			<key>UIApplicationShortcutItemTitle</key>
-			<string>New Session</string>
+			<string>New Chat</string>
 			<key>UIApplicationShortcutItemIconSymbolName</key>
 			<string>square.and.pencil</string>
 		</dict>

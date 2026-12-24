@@ -72,8 +72,6 @@ struct SessionFeature {
     var projects: [OpenCodeProject] = []
     /// Prompts offered above an empty draft (the first computer's session).
     var starterPrompts: [String] = []
-    /// The first computer's own first session: until it has a title it reads New Chat, the start's word.
-    var isFirstChat = false
     /// The first session's computer has nothing to think with yet: OpenRho there still asks.
     var lacksModels = false
     var items: [OpenCodeTranscriptItem] {
@@ -295,7 +293,7 @@ struct SessionFeature {
     /// (`sharedSendRequested`) once it lands here.
     var sharedSend: SharedComposerDraft.Send?
     /// The IDs the shared send goes under: the ones the share sheet already
-    /// tried (its message, and a New Session it may have created), so a try
+    /// tried (its message, and a New Chat it may have created), so a try
     /// that reached the server can't land twice. Only that send takes them:
     /// they're forgotten whenever it doesn't go (`forgetSharedSend`).
     var sharedMessageID: String?

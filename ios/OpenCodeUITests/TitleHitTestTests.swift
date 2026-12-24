@@ -63,7 +63,7 @@ final class TitleHitTestTests: GauntletUITestCase {
 
     try await openDrawer()
     XCTAssertTrue(button("Settings").isHittable, "Settings at the drawer's foot takes the hit test")
-    XCTAssertTrue(app.buttons["New Session"].firstMatch.isHittable)
+    XCTAssertTrue(app.buttons["New Chat"].firstMatch.isHittable)
     tap(button("Settings"))
     XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
   }

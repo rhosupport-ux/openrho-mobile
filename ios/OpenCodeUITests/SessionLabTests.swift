@@ -426,7 +426,7 @@ final class SessionLabTests: SessionLabUITestCase {
 
     let selected = app.buttons["drawer-session-row-ses_approval_root"]
     XCTAssertTrue(selected.waitForExistence(timeout: 5))
-    XCTAssertTrue(app.buttons["New Session"].exists)
+    XCTAssertTrue(app.buttons["New Chat"].exists)
     XCTAssertTrue(app.buttons["Settings"].exists, "Settings stays reachable from the drawer")
     XCTAssertTrue(selected.isSelected)
     XCTAssertEqual(app.collectionViews["drawer-list"].frame.width, app.frame.width * 0.75, accuracy: 4)
@@ -486,7 +486,7 @@ final class SessionLabTests: SessionLabUITestCase {
     return luminance[luminance.count / 2]
   }
 
-  /// New Session and Settings stay pinned to the drawer's bottom whatever
+  /// New Chat and Settings stay pinned to the drawer's bottom whatever
   /// the keyboard does: up in the session as the drawer is swiped open, going
   /// away while it opens from its button, and search's own keyboard. The
   /// trace keeps the highest they were ever laid out, so a single frame
@@ -543,7 +543,7 @@ final class SessionLabTests: SessionLabUITestCase {
     assertPinned("After search")
   }
 
-  /// New Session and Settings never move with the keyboard: search's keyboard
+  /// New Chat and Settings never move with the keyboard: search's keyboard
   /// rises over them (they fade out of its way) and goes again, and they
   /// stand exactly where they rested throughout, never laid out a point
   /// higher (`-lab-drawer-controls-trace` keeps the highest they ever were).
@@ -552,7 +552,7 @@ final class SessionLabTests: SessionLabUITestCase {
       try await startLab("markdown", launchArguments: interfaceStyleArguments(appearance) + ["-lab-drawer-controls-trace"])
       tap(app.buttons["Open sessions"])
       let settings = button("Settings")
-      let newSession = button("New Session")
+      let newSession = button("New Chat")
       let trace = app.descendants(matching: .any)["drawer-controls-trace"]
       let keyboard = app.keyboards.firstMatch
       XCTAssertTrue(settings.waitForExistence(timeout: 5))
@@ -579,7 +579,7 @@ final class SessionLabTests: SessionLabUITestCase {
       try await waitUntil(timeout: 3) { settings.isHittable }
       try await Task.sleep(for: .milliseconds(400))
       XCTAssertEqual(settings.frame, restingSettings, "The keyboard going never moves Settings")
-      XCTAssertEqual(newSession.frame, restingNewSession, "or New Session")
+      XCTAssertEqual(newSession.frame, restingNewSession, "or New Chat")
       XCTAssertEqual(trace.value as? String, restingTrace, "and they were never laid out anywhere else")
       app.terminate()
     }
@@ -613,7 +613,7 @@ final class SessionLabTests: SessionLabUITestCase {
     capture("settings")
     // Back returns to the open drawer.
     tap(settingsBackButton)
-    tap(button("New Session"))
+    tap(button("New Chat"))
     XCTAssertTrue(app.buttons["All Projects"].waitForExistence(timeout: 5))
     // No title yet: the drawer button keeps its leading place.
     XCTAssertLessThan(button("Open sessions").frame.minX, 40)
@@ -1780,7 +1780,7 @@ final class SettingsPushLabTests: SessionLabUITestCase {
     try await start(mode: "markdown")
     try await openDrawer()
     let row = firstDrawerRow
-    let newSession = button("New Session")
+    let newSession = button("New Chat")
     try await waitUntilStill([row, newSession])
     let rowFrame = row.frame, newSessionFrame = newSession.frame
     capture("settings-push-0-drawer")

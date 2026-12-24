@@ -483,12 +483,12 @@ final class LabCompareTests: SessionLabUITestCase {
     try await markSyncEnd()
   }
 
-  /// The drawer's footer at rest (OC-477): New Session's symbol against the
+  /// The drawer's footer at rest (OC-477): New Chat's symbol against the
   /// pill's leading end. One mark once the drawer has settled.
   func testOpticalInsetsDrawer() async throws {
     try await openLabSession("background-work")
     try await openDrawer()
-    let newSession = button("New Session")
+    let newSession = button("New Chat")
     try await waitUntilStill([newSession])
     try await Task.sleep(for: .seconds(0.6))
     try await markSyncPoint(.now)
