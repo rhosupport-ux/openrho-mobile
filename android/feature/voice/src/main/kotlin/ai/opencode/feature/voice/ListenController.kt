@@ -81,6 +81,14 @@ class ListenController(
         }
     }
 
+    /** Dictation or a talk starts: the reading waits at its word, and only a tap goes on. */
+    fun pause() {
+        val replyID = playback.value.replyID ?: return
+        val reading = reading ?: return
+        reading.pause()
+        hold(replyID)
+    }
+
     /** The play bar's jumps: about so many seconds on, or back. */
     fun move(seconds: Int) {
         reading?.move?.invoke(seconds)
@@ -204,12 +212,14 @@ class ListenClient(
     companion object Key : DependencyKey<ListenClient> {
         override val liveValue: ListenClient by lazy {
             val main = Dispatchers.Main.immediate
+            val scope = CoroutineScope(SupervisorJob() + main)
             val controller = ListenController(
                 dependency(SpeechClient),
-                CoroutineScope(SupervisorJob() + main),
+                scope,
                 picked = { shared(VoiceSharedKeys.listenVoice).value },
                 speed = { shared(VoiceSharedKeys.listenSpeed).value },
             )
+            dependency(AudioSessionOwner).onHolderActivating { scope.launch { controller.pause() } }
             ListenClient(
                 state = controller.state,
                 toggle = { owner, replyID, texts -> withContext(main) { controller.toggle(owner, replyID, texts) } },

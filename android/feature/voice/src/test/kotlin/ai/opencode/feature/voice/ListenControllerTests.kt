@@ -58,6 +58,45 @@ class ListenControllerTests {
 
     private fun ListenController.tap(replyID: String, text: String = "Hello there.") = toggle("screen", replyID, listOf(text))
 
+    /** Dictation or a talk holds a reading for good: nothing but a tap goes on, from the same place. */
+    @Test fun aTalkPausesTheReadingAndOnlyATapGoesOn() = listen { voice, listen ->
+        val owner = AudioSessionOwner(schedule = { _, _ -> })
+        var soundStops = 0
+        owner.onHolderActivating { soundStops += 1 }
+        owner.onHolderActivating { listen.pause() }
+        listen.tap("reply")
+        voice.say(Event.Sounding)
+        voice.say(Event.Reached(0.4f))
+        runCurrent()
+
+        val talk = owner.holder {}
+        talk.activate {}
+        assertEquals(ListenPlayback.Paused("reply"), listen.state.value)
+        assertEquals("Sound effects still give way too", 1, soundStops)
+        assertEquals(1, voice.pauses)
+        talk.release()
+        advanceTimeBy(ListenController.PATIENCE)
+        assertEquals(ListenPlayback.Paused("reply"), listen.state.value)
+        assertEquals(0.4f, listen.progress.value)
+        assertEquals(0, voice.resumes)
+
+        listen.tap("reply")
+        runCurrent()
+        assertEquals(ListenPlayback.Playing("reply"), listen.state.value)
+        assertEquals(1, voice.reads.size)
+    }
+
+    /** Android took the sound first: the reading must not come back by itself when the talk was short. */
+    @Test fun aReadingAndroidHoldsIsHeldForGood() = listen { voice, listen ->
+        listen.tap("reply")
+        voice.say(Event.Sounding)
+        voice.say(Event.Paused)
+        runCurrent()
+        listen.pause()
+        assertEquals(1, voice.pauses)
+        assertEquals(ListenPlayback.Paused("reply"), listen.state.value)
+    }
+
     // region Spoken text
 
     @Test fun spokenTextStripsMarkdownAndCollapsesCode() {

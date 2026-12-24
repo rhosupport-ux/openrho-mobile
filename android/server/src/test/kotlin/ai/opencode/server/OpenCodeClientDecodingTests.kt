@@ -292,6 +292,7 @@ class OpenCodeClientDecodingTests {
             "GET /api/session/ses_deep" to "{\"data\":${sessionJSON("ses_deep", parentID = "ses_child")}}",
             "GET /api/session/ses_child" to "{\"data\":${sessionJSON("ses_child", parentID = "ses_root")}}",
             "GET /api/session/ses_sibling" to "{\"data\":${sessionJSON("ses_sibling", parentID = "ses_root")}}",
+            "GET /api/info" to """{"version":"2.6.0","pid":1}""",
         )
         val fixture = WireFixture { request -> responses[request.route]?.let { Reply.Json(200, it) } ?: Reply.status(404) }
         withFixture(fixture) {
@@ -299,19 +300,20 @@ class OpenCodeClientDecodingTests {
             assertEquals(listOf("ses_root"), snapshot.sessions.map { it.id })
             assertEquals(setOf("ses_deep", "ses_sibling"), snapshot.activeSessionIDs)
             assertNull("Snapshot publishes without blocking on unknown ancestry lookups", snapshot.activeSessionParents)
-            assertEquals(3, fixture.requests.size)
-            assertEquals(setOf("GET /api/project", "GET /api/session", "GET /api/session/active"), fixture.requests.map { it.route }.toSet())
+            // The first list brings the server's version along, once.
+            assertEquals(4, fixture.requests.size)
+            assertEquals(setOf("GET /api/project", "GET /api/session", "GET /api/session/active", "GET /api/info"), fixture.requests.map { it.route }.toSet())
 
             val parents = OpenCodeClient.liveValue.activeSessionParents(fixture.server, snapshot.activeSessionIDs, snapshot.sessions.map { it.id })
             assertEquals(mapOf("ses_deep" to "ses_child", "ses_child" to "ses_root", "ses_sibling" to "ses_root"), parents)
-            assertEquals(6, fixture.requests.size)
+            assertEquals(7, fixture.requests.size)
             assertEquals(responses.keys, fixture.requests.map { it.route }.toSet())
 
             // Parents never change: the next refresh is one wave, with no lookups.
             val again = OpenCodeClient.liveValue.homeSnapshot(fixture.server)
             assertEquals(parents, again.activeSessionParents)
-            assertEquals(9, fixture.requests.size)
-            assertEquals(setOf("GET /api/project", "GET /api/session", "GET /api/session/active"), fixture.requests.drop(6).map { it.route }.toSet())
+            assertEquals(10, fixture.requests.size)
+            assertEquals(setOf("GET /api/project", "GET /api/session", "GET /api/session/active"), fixture.requests.drop(7).map { it.route }.toSet())
         }
     }
 
