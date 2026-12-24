@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import PhoneLibrary
 import SwiftUI
 
 /// Settings › Models on this iPhone: what answers on the phone itself, the
@@ -316,6 +317,13 @@ struct PhoneModelsView: View {
   }
 }
 
+/// "Alibaba · China · 2.7 GB", with an unknown country left out rather than guessed.
+private func modelLine(_ card: PhoneModelCard) -> String {
+  [card.maker, card.country, PhoneBytes.gigabytes(card.bytes)]
+    .filter { !$0.isEmpty }
+    .joined(separator: " · ")
+}
+
 /// Apple's own model: first on the page, ready at once, nothing to download.
 private struct AppleModelRow: View {
   let apple: AppleOnDeviceModel
@@ -387,7 +395,7 @@ private struct PhoneModelRow: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 6) {
       title
-      Text("\(offer.card.maker) · \(offer.card.country) · \(PhoneBytes.gigabytes(offer.card.bytes))")
+      Text(modelLine(offer.card))
         .font(.caption)
         .foregroundStyle(.secondary)
       Text(offer.purpose)
@@ -478,7 +486,7 @@ private struct PhoneModelRow: View {
       controls
 
     case let .failed(failure):
-      Text(failure.words)
+      Text(failure.pageWords)
         .font(.footnote)
         .foregroundStyle(.secondary)
         .accessibilityIdentifier("models-failure")
@@ -564,7 +572,7 @@ private struct TooBigRow: View {
     VStack(alignment: .leading, spacing: 4) {
       Text(offer.card.name)
         .font(.subheadline.weight(.semibold))
-      Text("\(offer.card.maker) · \(offer.card.country) · \(PhoneBytes.gigabytes(offer.card.bytes))")
+      Text(modelLine(offer.card))
         .font(.caption)
         .foregroundStyle(.secondary)
       Text(offer.purpose)
@@ -630,6 +638,14 @@ private struct PhoneModelFilesSheet: View {
           }
         } else if let details = store.details {
           filesSection(details)
+          if let error = store.prepareError {
+            Section {
+              Text(error)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .accessibilityIdentifier("models-file-error")
+            }
+          }
           if let purpose = details.purpose {
             Section {
               Text(purpose)
@@ -660,31 +676,21 @@ private struct PhoneModelFilesSheet: View {
   }
 
   private func filesSection(_ details: PhoneModelDetails) -> some View {
-    Section {
-      if details.files.isEmpty {
+    let files = details.filesInOrder
+    let fits = files.first { $0.verdict == .well }?.id
+    return Section {
+      if files.isEmpty {
         Text("This model has no file this iPhone can read.")
           .font(.subheadline)
           .foregroundStyle(.secondary)
       }
-      ForEach(details.files) { file in
-        VStack(alignment: .leading, spacing: 2) {
-          Text(file.name)
-            .font(.footnote.monospaced())
-          HStack(spacing: 6) {
-            Text(PhoneBytes.text(file.bytes))
-            if let shape = file.shape {
-              Text("· \(shape)")
-            }
-          }
-          .font(.caption)
-          .foregroundStyle(.secondary)
-        }
-        .accessibilityElement(children: .combine)
+      ForEach(files) { file in
+        FileRow(store: store, file: file, fits: file.id == fits)
       }
     } header: {
       Text("Files")
     } footer: {
-      Text("A model comes as one of these files. The one that fits this iPhone is picked for you.")
+      Text("Each file says how it would run on this iPhone. Download the one you want.")
     }
   }
 
@@ -723,5 +729,62 @@ private struct PhoneModelFilesSheet: View {
       get: { store.huggingFaceKey ?? "" },
       set: { store.send(.keyEdited($0)) }
     )
+  }
+}
+
+/// One file of a found model: the size, its technical name small under it, how
+/// it would run here, and the one control that gets it. A file too big for this
+/// iPhone says so and has no button.
+private struct FileRow: View {
+  let store: StoreOf<PhoneModelsFeature>
+  let file: PhoneModelFile
+  let fits: Bool
+
+  private var isPreparing: Bool { store.preparingFile == file.id }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 4) {
+      HStack(alignment: .firstTextBaseline, spacing: 8) {
+        Text(PhoneBytes.text(file.bytes))
+          .font(.subheadline)
+        if let shape = file.shape {
+          Text("· \(shape)")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+        }
+        Spacer(minLength: 8)
+        if file.verdict != .no {
+          if isPreparing {
+            ProgressView()
+          } else {
+            Button("Download") { store.send(.fileTapped(file)) }
+              .font(.subheadline.weight(.semibold))
+              .openCodeTapTarget()
+              .disabled(store.preparingFile != nil)
+              .accessibilityLabel("Download \(file.name)")
+          }
+        }
+      }
+      Text(file.name)
+        .font(.caption.monospaced())
+        .foregroundStyle(.secondary)
+      Text(verdictLine)
+        .font(.caption)
+        .foregroundStyle(.secondary)
+    }
+    .padding(.vertical, 2)
+    .buttonStyle(.borderless)
+    .accessibilityIdentifier("models-file-\(file.id)")
+  }
+
+  private var verdictLine: String {
+    switch file.verdict {
+    case .well:
+      fits ? "Fits this iPhone" : PhoneModelVerdict.well.shortTitle
+    case .slowly:
+      PhoneModelVerdict.slowly.shortTitle
+    case .no:
+      "Too big for this iPhone"
+    }
   }
 }
