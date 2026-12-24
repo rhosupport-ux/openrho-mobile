@@ -1,0 +1,52 @@
+# Temporary: the iPhone app's unit tests on the oldest iOS this Mac has (26.2), on one free standard Mac. No secrets. Never merged.
+name: iPhone unit tests (temporary)
+on:
+  push:
+    branches: [chore/ios-unit]
+permissions:
+  contents: read
+concurrency:
+  group: ios-unit
+  cancel-in-progress: true
+jobs:
+  unit:
+    runs-on: macos-26-intel
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"
+          xcodebuild -version
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+          ios/scripts/ensure-project.sh
+          set +e
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCode -destination "generic/platform=iOS Simulator" -derivedDataPath dd \
+            ARCHS="$(uname -m)" EXCLUDED_ARCHS= ONLY_ACTIVE_ARCH=NO CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > "$RUNNER_TEMP/build.log" 2>&1
+          c=$?; grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -60; tail -3 "$RUNNER_TEMP/build.log"; exit $c
+      - name: Test
+        run: |
+          sim=$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          rows = sorted((r, d["udid"]) for r, l in json.load(sys.stdin)["devices"].items() if "iOS-26" in r for d in l if d["name"].startswith("iPhone 17 Pro"))
+          print(rows[0][0], file=sys.stderr); print(rows[0][1])')
+          xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" > /dev/null
+          set +e
+          xcodebuild test-without-building -xctestrun "$(ls -t dd/Build/Products/OpenCode_*.xctestrun | head -1)" -destination "id=$sim" -parallel-testing-enabled NO \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests -resultBundlePath "$RUNNER_TEMP/unit.xcresult" > "$RUNNER_TEMP/unit.log" 2>&1
+          c=$?
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/unit.xcresult" | head -c 6000
+          grep -E "Test Case .*failed|✘|Restarting after unexpected exit" "$RUNNER_TEMP/unit.log" | sort -u | head -80
+          tail -5 "$RUNNER_TEMP/unit.log"; exit $c
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: unit
+          path: |
+            ${{ runner.temp }}/unit.log
+            ${{ runner.temp }}/build.log
+            ~/Library/Logs/DiagnosticReports/OpenCode*.ips
+          retention-days: 2
