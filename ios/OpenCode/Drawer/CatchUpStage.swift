@@ -202,6 +202,8 @@ struct CatchUpStage {
   var onExit: () -> Void
   /// The stack emptied: Catch Up closes itself (`CatchUpFinish.swift`).
   var onFinish: () -> Void = {}
+  /// What the open card's swipes do.
+  var kind = CatchUpFeature.CardKind.chat
 
   var cardID: String? { queue.first }
   var nextCardID: String? { queue.dropFirst().first }
@@ -254,6 +256,7 @@ final class CatchUpPreviewStores {
     // Marked as the card will be once it's open, so it doesn't jump then.
     home.applyOpening(for: session, to: &state)
     state.readsOnView = false
+    state.forYou = session.forYou
     // Inert: its shell glyph doesn't probe the server either.
     state.requestsConnectionIsAvailable = false
     if let entry = cached, entry.session.id == session.id, entry.store.hasRenderedFirstContentFrame {

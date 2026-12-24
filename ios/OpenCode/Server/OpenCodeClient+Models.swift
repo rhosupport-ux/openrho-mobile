@@ -288,6 +288,9 @@ nonisolated struct OpenCodeSession: Equatable, Codable, Identifiable, Sendable {
   var revertMessageID: String? = nil
   /// When the session was archived (`time.archived`); nil while it isn't.
   var archivedMilliseconds: Int64? = nil
+  /// What the session's agent put up for the person to see or answer
+  /// (`metadata.forYou`).
+  var forYou: ForYouCard? = nil
   /// What it does and why it is quiet, by the computer's word; nil from one that doesn't say.
   var reported: ReportedState? = nil
 }
@@ -325,6 +328,7 @@ nonisolated extension OpenCodeSession {
     alwaysNotify = try container.decodeIfPresent(Bool.self, forKey: .alwaysNotify) ?? false
     revertMessageID = try container.decodeIfPresent(String.self, forKey: .revertMessageID)
     archivedMilliseconds = try container.decodeIfPresent(Int64.self, forKey: .archivedMilliseconds)
+    forYou = try? container.decodeIfPresent(ForYouCard.self, forKey: .forYou)
     reported = try? container.decodeIfPresent(ReportedState.self, forKey: .reported)
   }
 }
@@ -433,6 +437,8 @@ nonisolated struct OpenCodeHomeSnapshot: Equatable, Codable, Sendable {
   /// The folder the server was started in (`GET /api/location`), kept with
   /// the saved snapshot; nil until the server has said.
   var defaultDirectory: String? = nil
+  /// The server's agents can put up For You cards; nil in older saved ones.
+  var offersForYou: Bool? = nil
 }
 
 /// One page of root, unarchived sessions, newest first (`GET /api/session`).
