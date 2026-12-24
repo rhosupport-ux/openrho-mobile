@@ -344,7 +344,6 @@
 
     <!-- Header and screens -->
     <string name="session_new_session_title">Nova sesija</string>
-    <string name="session_new_chat_title">Novi razgovor</string>
     <string name="session_pasted_text_screen_title">Zalijepljeni tekst</string>
     <string name="session_pasted_text_viewer_screen_title">Preglednik zalijepljenog teksta</string>
     <string name="session_context_summary">%1$d%% od %2$s</string>

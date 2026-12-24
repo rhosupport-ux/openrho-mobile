@@ -261,7 +261,7 @@ internal fun HomeFeature.openSystemDestination(
     }
 
     if (session == null) {
-        // A draft, as New Session makes one; one already open keeps its text.
+        // A draft, as New Chat makes one; one already open keeps its text.
         if (s.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(s)
         s = s.withCatchUp(null)
         val projectID = (destination as? SystemAction.Destination.Draft)?.projectID

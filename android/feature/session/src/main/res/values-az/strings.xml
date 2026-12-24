@@ -334,7 +334,6 @@
 
     <!-- Header and screens -->
     <string name="session_new_session_title">Yeni sessiya</string>
-    <string name="session_new_chat_title">Yeni söhbət</string>
     <string name="session_pasted_text_screen_title">Yapışdırılmış mətn</string>
     <string name="session_pasted_text_viewer_screen_title">Yapışdırılmış mətn baxıcısı</string>
     <string name="session_context_summary">%2$s limitinin %1$d%%-i</string>

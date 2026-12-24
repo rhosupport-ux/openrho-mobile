@@ -75,7 +75,7 @@ object SystemPromptSender {
         } else if (target != SessionEntity.NEW_SESSION_ID) {
             entry?.lastViewed?.let { session = it.id to it.title }
         }
-        // New Session, or Last Viewed with nothing viewed yet.
+        // New Chat, or Last Viewed with nothing viewed yet.
         val project = if (session == null) entry?.projects?.firstOrNull() else null
         if (session == null && project == null) throw Failure.noProject
         val title = project?.name ?: session?.second ?: ""

@@ -196,7 +196,7 @@ internal fun HomeFeature.tryWhatsNew(destination: WhatsNewEntry.Destination, ent
         WhatsNewEntry.Destination.NewSession -> reduceDrawer(s, Action.NewSessionTapped)
         is WhatsNewEntry.Destination.Prompt -> {
             // There's one new-session draft. Words already in it stay, and the prompt goes below
-            // them; New Session over a draft would clear it.
+            // them; New Chat over a draft would clear it.
             val detail = s.sessionDetail
             if (s.catchUp == null && s.subagentStack.isEmpty() && detail != null && detail.isDraft && detail.readsOnView &&
                 !detail.sessionComposer.isEmpty

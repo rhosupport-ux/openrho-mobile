@@ -146,7 +146,7 @@ internal data class SessionHeaderModel(
         fun from(state: State): SessionHeaderModel {
             val titleText = headerTitleText(state)
             val isDraft = state.isDraft
-            // A session just made from this draft reads New Session as the draft did, without a resync's breathing.
+            // A session just made from this draft reads New Chat as the draft did, without a resync's breathing.
             val isSyncing = !isDraft &&
                 !(state.session?.id == state.draftBecameSessionID && readsNewSession(state)) &&
                 (state.isResyncing || state.sessionSheet?.operation == SessionSheetFeature.Operation.AutoRenaming)
@@ -173,18 +173,18 @@ internal data class SessionHeaderModel(
         }
 
         /**
-         * What the header capsule reads: a draft's New Session, and once its session exists the
+         * What the header capsule reads: a draft's New Chat, and once its session exists the
          * session's title. The server's placeholder title reads the same as the draft's, so the
          * first send changes nothing here; a real title replaces it in the same capsule.
          */
         fun headerTitleText(state: State): String? {
-            val untitled = if (state.isFirstChat) R.string.session_new_chat_title else R.string.session_new_session_title
+            val untitled = R.string.session_new_session_title
             val session = state.session ?: return if (state.isDraft) localized(untitled) else null
             if (readsNewSession(state)) return localized(untitled)
             return session.title
         }
 
-        /** True when a session's title is empty or the server's “New session” placeholder, which the header reads as New Session. */
+        /** True when a session's title is empty or the server's “New session” placeholder, which the header reads as New Chat. */
         private fun readsNewSession(state: State): Boolean {
             val session = state.session ?: return state.isDraft
             val title = session.title.trim()
