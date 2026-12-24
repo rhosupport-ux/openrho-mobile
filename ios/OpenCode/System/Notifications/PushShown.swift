@@ -29,7 +29,12 @@ nonisolated struct PushShown: Equatable, Sendable {
     guard let body = message.body.flatMap(\.nonBlank) else {
       return PushShown(kind: .other, title: title, body: placeholderBody)
     }
-    return PushShown(kind: .other, title: title, body: body)
+    let kind: Kind = switch message.version == 1 ? message.agent?.reason : nil {
+    case "permission": .permission
+    case "question": .question
+    default: .other
+    }
+    return PushShown(kind: kind, title: title, body: body)
   }
 
   /// What a locked phone that hides notification words shows instead.

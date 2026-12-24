@@ -1134,8 +1134,9 @@ window and every path below is off there (`SceneWindows.isSupported`,
   kind of colour blindness. **Light or Dark** (`AppearanceModeMenu`) also stands at the top right of
   Settings and of You.
 - **Notifications** page (`NotificationSettingsView`, `HomeNotificationsFeature`): one
-  switch for this iPhone and the computer in use, then **Notify About**
-  (**Everything** or **Only When I’m Needed**) while it's on, and **Hide Words on the Lock
+  switch for this iPhone and the computer in use, while it's on, a
+  switch per kind (`PushKind`: **It Needs You**, **Finished**, **Something Went Wrong**,
+  **Your Own Claude or Codex Asks**; the computer is told the ones left out as `off`), and **Hide Words on the Lock
   Screen**. Turning it on asks for iOS's permission when it was never asked, and turning it
   off removes this phone from that computer (`DELETE /api/experimental/push/device/<ref>`).
   A computer too old for the route says **Update OpenRho on this computer to get

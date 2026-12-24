@@ -348,6 +348,9 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   type without its data, an unknown `type`, or an unknown `v` shows the message’s
   own `title` and `body`; without a `body` it shows “New activity”. Hidden words are
   “OpenRho” and one line by kind; no session title or command.
+- A message of type `agent` is the person’s own Claude or Codex asking in its own app. It never
+  has an answer here; a tap opens that app through its universal link (`PushMessage.Agent.appURL`,
+  `universalLinksOnly`), and without the app it opens OpenRho.
 - The thread is `<ref>:<sessionID>`, or only `<ref>` without a session. A tap
   authenticates the box again and opens the session; with no session it opens the app.
 - `PushLedger` (App Group defaults, beside `AppBadgeLedger`) keeps order: a later

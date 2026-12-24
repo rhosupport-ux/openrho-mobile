@@ -33,7 +33,7 @@ extension HomeFeature {
          .notificationOfferRequested,
          .notificationOfferLoaded,
          .notificationsToggled,
-         .notifyAboutPicked,
+         .notificationKindToggled,
          .notificationsChanged,
          .openNotificationSettingsTapped,
          .notificationSettingsOpened:

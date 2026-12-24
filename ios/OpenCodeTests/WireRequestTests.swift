@@ -26,7 +26,7 @@ struct WireRequestTests {
     let expiresAt = Date(timeIntervalSince1970: 1_795_644_290.72)
 
     let key = try await OpenCodeClient.liveValue.registerPushDevice(
-      fixture.server, "device-1", callback, expiresAt, "phone-public", "iPhone 17 Pro", "attention"
+      fixture.server, "device-1", callback, expiresAt, "phone-public", "iPhone 17 Pro", "attention", ["finished", "failed"]
     )
 
     #expect(key == "server-public")
@@ -40,7 +40,7 @@ struct WireRequestTests {
       "publicKey": "phone-public",
       "platform": "ios",
       "name": "iPhone 17 Pro",
-      "settings": ["default": "attention"],
+      "settings": ["default": "attention", "off": ["finished", "failed"]] as NSDictionary,
     ] as NSDictionary)
   }
 

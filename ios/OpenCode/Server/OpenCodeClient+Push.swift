@@ -11,9 +11,13 @@ nonisolated extension OpenCodeClient {
     expiresAt: Date,
     publicKey: String,
     name: String,
-    level: String
+    level: String,
+    off: [String]
   ) async throws(OpenCodeClientError) -> String {
-    struct Settings: Encodable { var `default`: String }
+    struct Settings: Encodable {
+      var `default`: String
+      var off: [String]?
+    }
     struct Body: Encodable {
       var callbackURL: URL
       var expiresAt: Int64
@@ -35,7 +39,7 @@ nonisolated extension OpenCodeClient {
           publicKey: publicKey,
           platform: "ios",
           name: name,
-          settings: Settings(default: level)
+          settings: Settings(default: level, off: off.isEmpty ? nil : off)
         ),
         describing: "device"
       ),

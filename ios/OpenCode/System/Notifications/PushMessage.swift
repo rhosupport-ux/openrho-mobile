@@ -50,6 +50,22 @@ nonisolated struct PushMessage: Equatable, Sendable {
     var background: [String: Int] = [:]
   }
 
+  /// The person's own agent in another app asks something there.
+  struct Agent: Equatable, Sendable {
+    var harness: String?
+    var reason: String?
+
+    /// A link the agent's own app takes, where one is known. Opened as a
+    /// universal link only: without the app, nothing opens but ours.
+    var appURL: URL? {
+      switch harness {
+      case "claude": URL(string: "https://claude.ai/code/")
+      case "codex": URL(string: "https://chatgpt.com/open-app")
+      default: nil
+      }
+    }
+  }
+
   var version: Int
   var type: String
   var id: String?
@@ -63,6 +79,7 @@ nonisolated struct PushMessage: Equatable, Sendable {
   var permission: Permission?
   var form: Form?
   var turn: Turn?
+  var agent: Agent?
 
   /// Nil when `text` isn't a push message at all.
   static func parse(_ text: String) -> PushMessage? {
@@ -85,7 +102,8 @@ nonisolated struct PushMessage: Equatable, Sendable {
       ids: object.strings("ids"),
       permission: type == "permission" ? data.flatMap(Permission.init(json:)) : nil,
       form: type == "form" ? data.flatMap(Form.init(json:)) : nil,
-      turn: type == "turn" ? data.flatMap(Turn.init(json:)) : nil
+      turn: type == "turn" ? data.flatMap(Turn.init(json:)) : nil,
+      agent: type == "agent" ? Agent(harness: data?.string("harness"), reason: data?.string("reason")) : nil
     )
   }
 }
