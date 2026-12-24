@@ -192,6 +192,7 @@ var openCode = AppTarget(
         runeKit.product("RuneSVGKit"),
         phoneModels.product("PhoneModels"),
         phoneModels.product("PhoneLibrary"),
+        phoneModels.product("PhoneConnectors"),
     ] + (appStore ? [] : [scrawlKit.product()]),
     embed: [openCodeShare, openCodeWidgets, openCodeNotifications],
     entitlements: .file(

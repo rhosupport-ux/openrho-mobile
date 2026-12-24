@@ -8,8 +8,14 @@
 - `PhoneModelsFeature.swift`: Settings › Models on this iPhone, its state, actions and tests' seam.
 - `PhoneModelsView.swift`: the page, its rows, the mobile data and delete questions, the Hugging Face search, the files sheet where each file says how it would run and has a Download, and the gated model's key field.
 - `PhoneModelsWords.swift`: the page's words, one sentence for every failure and the button that answers it.
+- `PhoneConnectorBook.swift`: the connectors the phone's own models may use: the file, the tools that are on (eight at most), and the live reach through `PhoneConnectors`. `PhoneConnectorsFeature.swift` and `PhoneConnectorsView.swift` are its page. The computer's connectors are another page and another list.
+- `SignInReturn.swift`: the address on the iPhone a connector's sign-in page comes back to. The sheet is the app's `WebSignInClient`.
+- `HandOver.swift`: "Continue on" a computer: a copy of the chat through `POST /api/experimental/session/import`.
 
 ## Invariants & traps
+
+- A connector's tool runs only for a model in `PhoneModelCard.picked` with `usesTools`, and asks each time until the person says "always" in that chat. Any change of tools takes every "always" back: it was said to a name, and the name can be another tool's.
+- A sign-in page opens only from the connectors page, never in the middle of an answer. In a chat a connector that needs one says so.
 
 - The files and the downloads belong to `PhoneLibrary`. The page never touches a file or the network; it asks `PhoneModelsClient` and draws the answer.
 - The models folder, the library and the one downloader belong to `ThisPhone`; `PhoneModelsLive` borrows them. The shared group `group.ai.rhobear.models` does not exist yet; when it does, `ThisPhone.models` is where the folder moves.

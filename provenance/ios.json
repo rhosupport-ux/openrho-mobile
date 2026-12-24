@@ -1036,6 +1036,7 @@
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-24-03-for-you.swift",
         "ios/OpenCodeTests/ForYouTests.swift",
         "ios/OpenCodeUITests/ForYouUITests.swift",
+        "ios/OpenCodeUITests/PhoneModelsUITests.swift",
         "ios/scripts/for-you-fixture.py"
       ]
     },
@@ -1055,6 +1056,14 @@
       ],
       "original_files": [
         "ios/OpenCode/Local/AGENTS.md",
+        "ios/OpenCode/Local/PhoneConnectorBook.swift",
+        "ios/OpenCode/Local/PhoneConnectorsFeature.swift",
+        "ios/OpenCode/Local/PhoneConnectorsView.swift",
+        "ios/OpenCode/Local/HandOver.swift",
+        "ios/OpenCode/Local/LocalServer.swift",
+        "ios/OpenCode/Local/OpenCodeClient+Local.swift",
+        "ios/OpenCode/Local/SignInReturn.swift",
+        "ios/OpenCode/Local/ThisPhone.swift",
         "ios/OpenCode/Local/PhoneModelsClient.swift",
         "ios/OpenCode/Local/PhoneModelsFeature.swift",
         "ios/OpenCode/Local/PhoneModelsLive.swift",
@@ -1062,6 +1071,8 @@
         "ios/OpenCode/Local/PhoneModelsView.swift",
         "ios/OpenCode/Local/PhoneModelsWords.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-24-01-models-on-this-iphone.swift",
+        "ios/OpenCodeTests/LocalServerTests.swift",
+        "ios/OpenCodeTests/PhoneConnectorsTests.swift",
         "ios/OpenCodeTests/PhoneModelsLiveTests.swift",
         "ios/OpenCodeTests/PhoneModelsTests.swift"
       ]

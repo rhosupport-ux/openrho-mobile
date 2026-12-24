@@ -26,6 +26,7 @@ struct PhoneModelsView: View {
       offeredSection(.well)
       offeredSection(.slowly)
       tooBigSection
+      connectorsSection
       searchSection
       if store.showsKeyField { keySection }
     }
@@ -200,6 +201,15 @@ struct PhoneModelsView: View {
           Text("These need more room than this iPhone has. They are here so you know what is out there.")
         }
       }
+    }
+  }
+
+  private var connectorsSection: some View {
+    Section {
+      NavigationLink("Connectors") { PhoneConnectorsView() }
+        .accessibilityIdentifier("models-connectors")
+    } footer: {
+      Text("Give the models on this iPhone something to work with, like a search. They ask you before they use it.")
     }
   }
 
