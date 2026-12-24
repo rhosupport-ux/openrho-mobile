@@ -101,6 +101,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.delay
+import ai.opencode.feature.drawer.catchup.CatchUpDisposition
 
 /**
  * One server's Home. A window at least [SidebarMetrics.minimumWindowWidth] wide and
@@ -204,10 +206,20 @@ private fun HomeLayout(
         }
     }
 
+    val cardKind by store.observe { it.catchUpCardKind }
+    val isForYou by store.observe { it.offersForYou }
+    // Answered: a moment to see the pick, then the card goes by itself.
+    val answered by store.observe { home -> home.sessionDetail?.answeredForYouID?.takeIf { home.catchUp != null } }
+    LaunchedEffect(answered) {
+        if (answered == null) return@LaunchedEffect
+        delay(ANSWERED_CARD_PAUSE)
+        catchUpProxy.dismissCard(CatchUpDisposition.answered)
+    }
     val stage = catchUp?.let { stack ->
         CatchUpStage(
             queue = stack.queue,
             undoDirection = stack.handled.lastOrNull()?.disposition,
+            cardKind = cardKind,
             onDismiss = { sessionID, disposition ->
                 store.send(HomeFeature.Action.catchUpCardDismissed(sessionID, disposition))
             },
@@ -264,7 +276,9 @@ private fun HomeLayout(
             if (shown != null) {
                 CatchUpChrome(
                     remaining = shown.queue.size,
-                    canUndo = shown.handled.isNotEmpty(),
+                    canUndo = shown.canUndo,
+                    kind = cardKind,
+                    isForYou = isForYou,
                     onExit = { leaveCatchUp(finished = false) },
                     onUndo = { catchUpProxy.undoCard() },
                     onDismiss = { catchUpProxy.dismissCard(it) },
@@ -274,6 +288,8 @@ private fun HomeLayout(
         preview = { sessionID, revision -> CatchUpPreviewCard(store, sessionID, revision) },
     )
 }
+
+private const val ANSWERED_CARD_PAUSE = 450L
 
 /**
  * The floating call's window: a floating call stays put above everything while the card slides,

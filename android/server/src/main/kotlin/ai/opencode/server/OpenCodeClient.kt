@@ -36,6 +36,8 @@ import ai.opencode.server.live.requestIntegrations
 import ai.opencode.server.live.requestAskThinking
 import ai.opencode.server.live.requestInterrupt
 import ai.opencode.server.live.requestTellAboutYou
+import ai.opencode.server.live.offersForYou
+import ai.opencode.server.live.requestUpdateForYou
 import ai.opencode.server.live.takesThinkingAsks
 import ai.opencode.server.live.requestIsSessionActive
 import ai.opencode.server.live.requestListDirectory
@@ -98,6 +100,7 @@ import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeFileReference
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -192,6 +195,10 @@ data class OpenCodeClient(
     val askThinking: suspend (server: OpenCodeServer, sessionID: String, ask: OpenCodeThinkingAsk) -> Boolean,
     /** Whether [askThinking] may be sent: a server that doesn't know it would just stop the run. */
     val takesThinkingAsks: (server: OpenCodeServer) -> Boolean,
+    /** Whether the server's agents can put up For You cards. */
+    val offersForYou: (server: OpenCodeServer) -> Boolean,
+    /** Takes [cardID] off the session, or with [restored] puts it back. A newer card stays. */
+    val updateForYou: suspend (server: OpenCodeServer, sessionID: String, cardID: String, restored: ForYouCard?) -> Unit,
     /** Tells the computer who its AI talks to (About you). Without `replaces`, answers it already has stay. */
     val tellAboutYou: suspend (server: OpenCodeServer, answers: ai.opencode.server.model.StartAnswers, replaces: Boolean) -> Unit,
     /** `id`, when given, names the session: creating it again returns the same one. */
@@ -370,6 +377,8 @@ data class OpenCodeClient(
             interrupt = ::requestInterrupt,
             askThinking = ::requestAskThinking,
             takesThinkingAsks = ::takesThinkingAsks,
+            offersForYou = ::offersForYou,
+            updateForYou = ::requestUpdateForYou,
             tellAboutYou = ::requestTellAboutYou,
             createSession = ::requestCreateSession,
             deleteSession = ::requestDeleteSession,
@@ -471,6 +480,8 @@ data class OpenCodeClient(
                     interrupt = { _, _ -> unimplemented("interrupt") },
                     askThinking = { _, _, _ -> unimplemented("askThinking") },
                     takesThinkingAsks = { unimplemented("takesThinkingAsks") },
+                    offersForYou = { false },
+                    updateForYou = { _, _, _, _ -> unimplemented("updateForYou") },
                     tellAboutYou = { _, _, _ -> unimplemented("tellAboutYou") },
                     createSession = { _, _, _ -> unimplemented("createSession") },
                     deleteSession = { _, _ -> unimplemented("deleteSession") },

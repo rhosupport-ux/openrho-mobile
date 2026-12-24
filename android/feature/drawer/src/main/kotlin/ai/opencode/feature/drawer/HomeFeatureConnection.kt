@@ -255,7 +255,7 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
             (keepsOlderPages || session.id == openRootID || s.isPinned(session.id) || session.id in adopted)
     }
     // Server copies don't carry the first prompt an unnamed session is shown by; keep what's known.
-    s = s.copy(sessions = snapshotSessions.keepingFirstPrompts(s.sessions) + carried, activeSessionIDs = snapshotActive)
+    s = s.copy(sessions = snapshotSessions.keepingFirstPrompts(s.sessions) + carried, activeSessionIDs = snapshotActive, offersForYou = dependency(OpenCodeClient).offersForYou(s.server))
     if (!keepsOlderPages && !s.sessionPages.older.isLoading) {
         s = s.copy(sessionPages = s.sessionPages.copy(older = s.sessionPages.older.copy(next = incoming.nextCursor, failed = false)))
     }

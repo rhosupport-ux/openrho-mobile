@@ -5,6 +5,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
@@ -315,4 +316,5 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     cost = payload.cost,
     revertMessageID = payload.revert?.messageID,
     archivedMilliseconds = payload.time.archived?.toLong(),
+    forYou = payload.metadata?.let { ForYouCard.read(it, payload.id) },
 )

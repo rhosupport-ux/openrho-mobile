@@ -71,6 +71,16 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
             return sendComposer(OpenCodeDelivery.Steer, next, isDeferred = true)
         }
 
+        is Action.ForYouChoiceTapped -> {
+            val card = state.forYou
+            if (card == null || action.choice !in card.choices || state.answeredForYouID == card.id || state.hasPendingRequests) return Reduced(state)
+            haptics.play(Haptic.tap)
+            return submit(
+                messageID = serverID.messageID(), text = action.choice.label, attachments = emptyList(),
+                files = emptyList(), delivery = OpenCodeDelivery.Steer, isRetry = false, state = state,
+            )
+        }
+
         Action.SendTapped, Action.QueueTapped -> {
             val delivery = if (action == Action.QueueTapped) OpenCodeDelivery.Queue else OpenCodeDelivery.Steer
             // Dictated into the draft, then sent: the audio held for another press isn't needed.
@@ -579,7 +589,7 @@ internal fun SessionFeature.submit(
     // too, rather than coming back with the next read.
     val (settled, cancelRevert) = next.settleRevertForNewPrompt()
     // Like a chat app, sending reads everything above it.
-    next = settled.noteOwnSend()
+    next = settled.noteOwnSend().copy(answeredForYouID = settled.forYou?.id)
     // The composer's model as it is now, even for a retry: a pick made since the send failed goes with it.
     val model = next.sendModel
     val agent = if (next.agentSelection.isEnabled.value) next.sendAgent else null

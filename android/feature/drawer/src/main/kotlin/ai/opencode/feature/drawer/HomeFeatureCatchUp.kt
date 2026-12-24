@@ -6,11 +6,15 @@ import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
+import ai.opencode.core.store.cancellable
 import ai.opencode.core.store.map
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.drawer.catchup.CatchUpFeature
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.model.ForYouCard
 
 /*
  * Home's half of Catch Up. `CatchUpFeature` owns the queue and its transient records; Home opens
@@ -49,14 +53,20 @@ internal fun HomeFeature.reduceCatchUp(state: State, action: CatchUpFeature.Acti
             if (observed != null && observed.id == action.sessionID && (observed.idleMilliseconds ?: -1) > (session.idleMilliseconds ?: -1)) {
                 session = session.copy(idleMilliseconds = observed.idleMilliseconds)
             }
+            // Nobody's answer: a card that asks only waits for later.
+            val disposition = if (action.disposition == CatchUpFeature.Disposition.markRead && state.catchUpCardKind == CatchUpFeature.CardKind.Asks) {
+                CatchUpFeature.Disposition.keepUnread
+            } else {
+                action.disposition
+            }
             val seenBeforeCard = if (state.sessionDetail?.session?.id == action.sessionID) state.sessionDetail?.catchUpOpeningSeen else null
             var s = state.withCatchUp(
-                stack.dismissFront(session, action.disposition, neededAttention = action.sessionID in state.attentionSessionIDs),
+                stack.dismissFront(session, disposition, neededAttention = action.sessionID in state.attentionSessionIDs),
             )
             val opened = openCatchUpCard(s)
             s = opened.state
             // The card's flight plays its own haptic (the stack controller).
-            if (action.disposition != CatchUpFeature.Disposition.markRead) {
+            if (disposition == CatchUpFeature.Disposition.keepUnread) {
                 // Kept unread: what the card showed is still new next time.
                 if (seenBeforeCard != null) {
                     s.sessionSnapshots[action.sessionID]?.let { snapshot ->
@@ -66,20 +76,28 @@ internal fun HomeFeature.reduceCatchUp(state: State, action: CatchUpFeature.Acti
                 }
                 return Reduced(s, opened.effect)
             }
-            s = s.markingReadLocally(session).clearingUnseenBaseline(session.id)
-            return Reduced(s, Effect.merge(opened.effect, acknowledgeView(session, s.server)))
+            s = s.markingReadLocally(session).clearingUnseenBaseline(session.id).updatingSession(session.id) { it.copy(forYou = null) }
+            // An answer takes the card down on the server by itself.
+            val card = session.forYou.takeIf { disposition == CatchUpFeature.Disposition.markRead }
+            val takesDown = card?.let { updateForYou(session.id, it.id, restored = null, s.server) } ?: Effect.none()
+            return Reduced(s, Effect.merge(opened.effect, acknowledgeView(session, s.server), takesDown))
         }
 
         CatchUpFeature.Action.UndoTapped -> {
             val (card, catchUpState) = state.catchUpState.consumeLastUndone()
             if (card == null) return Reduced(state)
             var s = state.copy(catchUpState = catchUpState)
+            var putsBack: Effect<Action> = Effect.none()
             if (card.disposition == CatchUpFeature.Disposition.markRead) {
+                card.forYou?.let { forYou ->
+                    s = s.updatingSession(card.sessionID) { it.copy(forYou = forYou) }
+                    putsBack = updateForYou(card.sessionID, forYou.id, restored = forYou, s.server)
+                }
                 s.sessions.firstOrNull { it.id == card.sessionID }?.let { s = s.markingUnreadLocally(it) }
             }
             // A receipt still in flight would otherwise clear the restored unread.
             val opened = openCatchUpCard(s)
-            return Reduced(opened.state, Effect.merge(opened.effect, Effect.cancel(HomeFeature.CancelID.ViewReceipt(card.sessionID))))
+            return Reduced(opened.state, Effect.merge(opened.effect, Effect.cancel(HomeFeature.CancelID.ViewReceipt(card.sessionID)), putsBack))
         }
 
         CatchUpFeature.Action.ExitTapped -> {
@@ -160,6 +178,18 @@ internal fun HomeFeature.reduceCatchUp(state: State, action: CatchUpFeature.Acti
 
         else -> return Reduced(state)
     }
+}
+
+/** Done and its Undo, for every client. What the server says next stands, so a failure needs no word. */
+private fun updateForYou(sessionID: String, cardID: String, restored: ForYouCard?, server: OpenCodeServer): Effect<Action> {
+    val client = dependency(OpenCodeClient)
+    return Effect.run<Action> {
+        try {
+            client.updateForYou(server, sessionID, cardID, restored)
+        } catch (_: OpenCodeClientError) {
+            // The next read of the list brings the card back.
+        }
+    }.cancellable(HomeFeature.CancelID.ForYou(sessionID), cancelInFlight = true)
 }
 
 /** Back to the drawer Catch Up was opened from (a sidebar returns on its own). */

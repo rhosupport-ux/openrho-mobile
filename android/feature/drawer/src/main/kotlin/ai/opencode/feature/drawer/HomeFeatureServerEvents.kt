@@ -291,6 +291,9 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             return Reduced(s, Effect.merge(sendToDetail(s, renamed), pushed))
         }
 
+        is OpenCodeServerEvent.ForYouChanged ->
+            return Reduced(state.updatingSession(event.sessionID) { it.copy(forYou = event.card) }.reconcilingCatchUp())
+
         is OpenCodeServerEvent.SessionDeleted -> {
             val sessionID = event.sessionID
             var s = state

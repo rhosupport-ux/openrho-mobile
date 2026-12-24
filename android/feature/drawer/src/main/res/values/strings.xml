@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Mark as\nRead</string>
     <string name="drawer_catch_up_swipe_keep_unread">Keep\nUnread</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">For You</string>
+    <string name="drawer_for_you_leave_description">Leave For You</string>
+    <string name="drawer_for_you_later">Later</string>
+    <string name="drawer_for_you_done">Done</string>
+    <string name="drawer_for_you_sent">Sent</string>
+    <string name="drawer_for_you_open_action">See what your agents show you and ask you</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Close session list</string>
 
