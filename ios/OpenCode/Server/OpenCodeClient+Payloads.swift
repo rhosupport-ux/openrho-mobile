@@ -215,12 +215,19 @@ nonisolated extension OpenCodeClient {
   /// Only what the app reads from free-form session metadata; anything else,
   /// or another shape, decodes as none rather than failing the session.
   struct SessionMetadataPayload: Decodable, Sendable {
-    private enum Keys: String, CodingKey { case forYou }
+    private enum Keys: String, CodingKey {
+      case forYou
+      case startedBy = "openrho/startedBy"
+    }
+    private struct OtherChat: Decodable { var title: String }
     var forYou: ForYouCard?
+    /// The title of the chat that opened this one.
+    var startedBy: String?
 
     init(from decoder: any Decoder) throws {
       let metadata = try? decoder.container(keyedBy: Keys.self)
       forYou = try? metadata?.decodeIfPresent(ForYouCard.self, forKey: .forYou)
+      startedBy = (try? metadata?.decodeIfPresent(OtherChat.self, forKey: .startedBy))?.title.nonEmpty
     }
   }
 

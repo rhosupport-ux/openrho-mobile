@@ -80,12 +80,14 @@ struct DrawerListRow: Equatable {
   var increasedContrast: Bool
   var style: DrawerListStyle
 
-  /// The small line under the title: what it does, its model, what became of its work, as on the desktop.
+  /// The small line under the title: what it does, who started it, its model, what became of its work, as on the desktop.
   /// In a narrow row the end gives way first.
   var detail: String? {
-    let parts = [stateWords, model, sign?.title].compactMap(\.self)
+    let parts = [stateWords, startedBy, model, sign?.title].compactMap(\.self)
     return parts.isEmpty ? nil : parts.joined(separator: " · ")
   }
+
+  private var startedBy: String? { session.startedBy.map { "Started by \($0)" } }
 
   /// The sign says the same as "Merged" or "Pull request open", only more exactly, and more than "Not known".
   private var stateWords: String? {
@@ -100,6 +102,7 @@ struct DrawerListRow: Equatable {
     if muted { parts.append("Muted") }
     if hidden { parts.append("Hidden") }
     if let stateWords { parts.append(stateWords) }
+    if let startedBy { parts.append(startedBy) }
     if let model { parts.append(model) }
     if let sign { parts.append(sign.title) }
     if indicator == .unread { parts.append("Unread") }

@@ -78,7 +78,7 @@ extension AgentState {
     if let said, said.name != .done, said.name != .unknown { self = said; return }
     switch pushed {
     case .live, .merged: self.init(name: .merged)
-    case .draft, .needsWork, .checksRunning, .approved, .open: self.init(name: .pullRequestOpen)
+    case .conflict, .draft, .checksFailed, .needsWork, .checksRunning, .reviewed, .open: self.init(name: .pullRequestOpen)
     case .closed, .pushed, nil:
       guard said != nil || speaks else { return nil }
       self = said ?? AgentState(name: .unknown)

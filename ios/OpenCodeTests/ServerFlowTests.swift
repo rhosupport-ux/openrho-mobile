@@ -378,6 +378,8 @@ struct ServerFlowTests {
     #expect(rows["a"]?.detail == "Working · Opus 5.5 · Needs Work")
     rows["a"]?.state = AgentState(name: .pullRequestOpen)
     #expect(rows["a"]?.detail == "Opus 5.5 · Needs Work")
+    rows["a"]?.session.startedBy = "Shop"
+    #expect(rows["a"]?.detail == "Started by Shop · Opus 5.5 · Needs Work")
     var home = HomeFeature.State(server: laptop, snapshot: filled)
     home.pushedSigns = ["b": .merged]
     let merged = DrawerListModel.build(state: home, inputs: inputs, liftedID: nil, catchUpMounted: false, whatsNewMounted: false).rows["b"]
