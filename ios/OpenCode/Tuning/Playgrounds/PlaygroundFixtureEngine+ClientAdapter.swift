@@ -14,6 +14,11 @@ extension PlaygroundFixtureEngine {
   var client: OpenCodeClient {
     OpenCodeClient(
       health: { _ in },
+      atWorkInfo: { server in OpenCodeAtWorkInfo(server: server, health: nil) },
+      activeSessionIDs: { _ in [] },
+      atWorkSession: { _, id in
+        OpenCodeSession(id: id, title: id, projectID: "playground", directory: "/playground", updatedAt: Date())
+      },
       redeemPairing: { _ in Self.server },
       homeSnapshot: { [weak self] _ in
         await MainActor.run {

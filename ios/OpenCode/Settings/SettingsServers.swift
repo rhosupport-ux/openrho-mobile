@@ -31,6 +31,14 @@ struct SettingsServersSection: View {
 
   var body: some View {
     Section {
+      NavigationLink {
+        AtWorkNowView(current: current, saved: savedServers) { server, sessionID in
+          send(.sessionOnServerTapped(server, sessionID))
+        }
+      } label: {
+        SettingsRow("At Work Now", symbol: "desktopcomputer", color: .indigo)
+      }
+      .accessibilityIdentifier("settings-at-work-now")
       ForEach(servers, id: \.persistenceID) { server in
         row(server, isCurrent: server.persistenceID == current.persistenceID)
       }
