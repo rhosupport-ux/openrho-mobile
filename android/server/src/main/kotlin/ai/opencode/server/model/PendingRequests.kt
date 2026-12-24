@@ -81,7 +81,16 @@ data class OpenCodeQueuedInput(val input: OpenCodePendingInput, val images: List
 }
 
 /** An MCP server from `GET /api/mcp` and its connection status. */
-data class OpenCodeMCPServer(val name: String, val status: Status, val integrationID: String?) {
+data class OpenCodeMCPServer(
+    val name: String,
+    val status: Status,
+    val integrationID: String?,
+    /** Null on a computer that doesn't offer the choice. */
+    val may: May? = null,
+) {
+    /** What agents may do with it. [reads] holds until the person chooses. */
+    enum class May { allow, ask, never, reads }
+
     sealed interface Status {
         data object Connected : Status
         data object Pending : Status

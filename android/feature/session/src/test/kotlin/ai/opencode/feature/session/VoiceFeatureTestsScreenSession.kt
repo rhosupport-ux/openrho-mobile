@@ -303,7 +303,7 @@ class VoiceFeatureTestsScreenSession {
         val picture = OpenCodeOutgoingAttachment(id = "photo", data = byteArrayOf(1), mime = "image/png")
         val note = OpenCodeOutgoingAttachment(id = "note", data = byteArrayOf(2), mime = "text/plain", name = "note.txt")
         val carried = LockIsolated(listOf<List<String>>())
-        val state = h.state { State.session(server = server, session = session, cachedItems = emptyList()).copy(voice = live(VoiceFeature.State(server, session))) }
+        val state = h.state { State.session(server = server, session = session, cachedItems = emptyList()).copy(voice = live(VoiceFeature.State(server, session)).copy(activeRoute = VoiceRoute.PhoneKey(VoiceEngine.realtime), usesDelegator = false)) }
         val store = h.store(state) {
             this[Clock] = ImmediateClock()
             this[DateClient] = DateClient.constant(date(0))

@@ -185,6 +185,8 @@ class ServerCapabilitiesFeature : Reducer<ServerCapabilitiesFeature.State, Serve
         data class DisconnectTapped(val name: String) : Action
         /** The Connectors page's switch: on connects, off disconnects. */
         data class ConnectorToggled(val name: String, val on: Boolean) : Action
+        /** What agents may do with a connector: shown at once, taken back if the computer refuses. */
+        data class ConnectorChosen(val name: String, val may: OpenCodeMCPServer.May) : Action
         data class SignInTapped(val name: String) : Action
         data class MCPChanged(val name: String) : Action
         data class MCPChangeFailed(val name: String, val message: String) : Action
@@ -301,6 +303,8 @@ class ServerCapabilitiesFeature : Reducer<ServerCapabilitiesFeature.State, Serve
         is Action.DisconnectTapped -> setConnected(state, action.name, false)
 
         is Action.ConnectorToggled -> connectorToggled(state, action.name, action.on)
+
+        is Action.ConnectorChosen -> connectorChosen(state, action.name, action.may)
 
         is Action.SignInTapped -> signInTapped(state, action.name)
 
@@ -423,6 +427,26 @@ class ServerCapabilitiesFeature : Reducer<ServerCapabilitiesFeature.State, Serve
         is Action.SkillChanged -> skillChanged(state, action.id, action.on)
 
         is Action.SkillChangeFailed -> skillChangeFailed(state, action.id, action.on, action.message, action.statusCode)
+    }
+
+    private fun connectorChosen(state: State, name: String, may: OpenCodeMCPServer.May): Reduced<State, Action> {
+        val now = state.capabilities?.mcpServers?.firstOrNull { it.name == name }?.may
+        if (now == null || now == may || may == OpenCodeMCPServer.May.reads || name in state.changingMCP) return Reduced(state)
+        val servers = state.capabilities.mcpServers.map { if (it.name == name) it.copy(may = may) else it }
+        val server = state.server
+        return Reduced(
+            state.copy(capabilities = state.capabilities.copy(mcpServers = servers), mcpError = null),
+            Effect.merge(
+                Effect.run { _ -> dependency(HapticsClient).play(Haptic.tap) },
+                Effect.run { send ->
+                    try {
+                        dependency(OpenCodeClient).setConnectorMay(server, name, may)
+                    } catch (error: OpenCodeClientError) {
+                        send(Action.MCPChangeFailed(name, error.message))
+                    }
+                },
+            ),
+        )
     }
 
     private fun connectorToggled(state: State, name: String, on: Boolean): Reduced<State, Action> {

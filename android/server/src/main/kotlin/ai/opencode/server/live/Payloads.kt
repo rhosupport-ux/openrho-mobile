@@ -715,7 +715,7 @@ internal data class LocatedPayload<T>(val location: Location? = null, val data: 
 }
 
 @Serializable
-internal data class MCPServerPayload(val name: String, val status: Status, val integrationID: String? = null) {
+internal data class MCPServerPayload(val name: String, val status: Status, val integrationID: String? = null, val may: String? = null) {
     @Serializable
     data class Status(val status: String, val error: String? = null)
 }

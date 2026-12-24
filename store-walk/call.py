@@ -7,7 +7,16 @@ def sound(name):
     """Records what the phone plays and what is said to it, from now on."""
     global ROOM; ROOM = Room(); return ROOM
 def said(name):
-    print("SAID", name, flush=True); ROOM.say(f"store-walk/said/{name}.wav")
+    import threading
+    print("SAID", name, flush=True); t = threading.Timer(2.5, ears, [name]); t.start(); ROOM.say(f"store-walk/said/{name}.wav"); t.join()
+def ears(name):
+    """Android's own word on its microphone while somebody speaks: who records, whether it is silenced, how loud it was."""
+    r = lambda c: subprocess.run(["adb", "shell", c], capture_output=True, text=True).stdout
+    for l in r("dumpsys audio | grep -iE 'silenced|mic mute|micMute|recording activity|src:|mode *[:=]' | tail -12").splitlines(): print("EARS", name, l.strip()[:220], flush=True)
+    keep, n = False, 0
+    for l in r("dumpsys media.audio_flinger").splitlines():
+        if "thread" in l and "tid" in l: keep, n = "Input" in l or "AudioIn" in l or "RECORD" in l, 0
+        if keep and n < 90: n += 1; print("EARS", name, l.rstrip()[:200], flush=True)
 def end_film(p, room, name):
     room.end(f"{OUT}/{name}-dummy.wav", f"{OUT}/{name}-mic.wav"); sh("pkill", "-INT", "screenrecord"); keep(p, name)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{OUT}/{name}.mp4", "-i", f"{OUT}/{name}-dummy.wav", "-i", f"{OUT}/{name}-mic.wav",

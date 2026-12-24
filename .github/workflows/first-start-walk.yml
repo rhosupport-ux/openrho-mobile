@@ -8,12 +8,13 @@ permissions:
   actions: read
 jobs:
   walk:
-    strategy: { fail-fast: false, matrix: { walk: "${{ fromJSON(github.ref_name == 'chore/android-call' && '[\"call\"]' || '[\"tour\"]') }}" } }
+    strategy: { fail-fast: false, matrix: { walk: "${{ fromJSON(github.ref_name == 'chore/android-call' && '[\"call\",\"call-deaf\"]' || '[\"tour\"]') }}" } }
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       MOTION: '1'
       WALK: ${{ matrix.walk }}
+      ROOM_DEAF: ${{ matrix.walk == 'call-deaf' && '1' || '' }}
       STORE_SERVER: ${{ secrets.WALK_BOX_URL }}
       STORE_PASSWORD: ${{ secrets.WALK_BOX_PASSWORD }}
       STORE_SESSION: total miles
@@ -59,7 +60,7 @@ jobs:
             adb shell am broadcast -a com.android.systemui.demo -e command $c > /dev/null; sleep 1; done
           for k in animator_duration_scale transition_animation_scale window_animation_scale; do adb shell settings put global $k $MOTION; done
           adb logcat -v time > phone.log 2>/dev/null & 
-          python3 store-walk/${WALK:-walk}.py; rc=$?; echo "== phone log, last graphics and crash lines"; grep -aiE "FATAL|hwui|RenderThread|OpenGLRenderer|SurfaceFlinger|gralloc|ranchu|skia|Watchdog|lowmemory|am_kill|tombstone| ANR " phone.log | grep -av "input text\|audio@7" | tail -40 | cut -c1-240; echo "== last lines"; grep -av "input text\|audio@7" phone.log | tail -15 | cut -c1-200; timeout 20 adb devices; tail -25 ../emu.log emu.log 2>/dev/null; timeout 60 adb logcat -d -t 80 -b crash || true; exit $rc
+          W=${WALK:-walk}; python3 store-walk/${W%-deaf}.py; rc=$?; echo "== phone log, last graphics and crash lines"; grep -aiE "FATAL|hwui|RenderThread|OpenGLRenderer|SurfaceFlinger|gralloc|ranchu|skia|Watchdog|lowmemory|am_kill|tombstone| ANR " phone.log | grep -av "input text\|audio@7" | tail -40 | cut -c1-240; echo "== last lines"; grep -av "input text\|audio@7" phone.log | tail -15 | cut -c1-200; timeout 20 adb devices; tail -25 ../emu.log emu.log 2>/dev/null; timeout 60 adb logcat -d -t 80 -b crash || true; exit $rc
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:

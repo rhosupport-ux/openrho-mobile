@@ -181,4 +181,6 @@
     <!-- 2026-12-24-16-picture-in-a-call -->
     <string name="settings_whatsnew_entry_picture_in_a_call_title">Show It a Picture While You Talk</string>
     <string name="settings_whatsnew_entry_picture_in_a_call_summary">Add a picture to the message box during a call and ask about it. It goes along with the next thing you say.</string>
+    <string name="settings_whatsnew_entry_timers_title">Timers in a Session’s Details</string>
+    <string name="settings_whatsnew_entry_timers_summary">See the timers a session has set and when each runs next. Pause one, or delete it.</string>
 </resources>

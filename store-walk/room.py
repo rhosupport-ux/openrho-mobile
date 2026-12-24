@@ -22,7 +22,8 @@ class Track:
 
 class Room:
     def __init__(self):
-        self.phone, self.mic = Track(), Track(); self.call = stub.streamAudio(FORMAT); threading.Thread(target=self.listen, daemon=True).start()
+        self.phone, self.mic, self.call = Track(), Track(), None
+        if not os.environ.get("ROOM_DEAF"): self.call = stub.streamAudio(FORMAT); threading.Thread(target=self.listen, daemon=True).start()
     def listen(self):
         try:
             for p in self.call: self.phone.add(p.audio)
@@ -37,4 +38,6 @@ class Room:
                 time.sleep(max(0, t + (i // size + 1) * 0.02 - time.time()))
         try: stub.injectAudio(pieces(), timeout=60)
         except grpc.RpcError as e: print("ROOM cannot speak", e.code(), e.details(), flush=True)
-    def end(self, phone, mic): self.call.cancel(); time.sleep(0.5); self.phone.save(phone); self.mic.save(mic)
+    def end(self, phone, mic):
+        if self.call: self.call.cancel()
+        time.sleep(0.5); self.phone.save(phone); self.mic.save(mic)

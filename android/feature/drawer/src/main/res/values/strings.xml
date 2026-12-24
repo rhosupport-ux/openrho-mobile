@@ -68,7 +68,7 @@
     <string name="drawer_mark_all_read">Mark All as Read</string>
     <string name="drawer_whats_new">What’s New</string>
     <string name="drawer_whats_new_hide">Hide</string>
-    <string name="drawer_empty_title">No Sessions</string>
+    <string name="drawer_empty_title">No Chats Yet</string>
     <string name="drawer_empty_message">Start one with New Chat.</string>
     <string name="drawer_search_no_results_title">No Results for “%1$s”</string>
     <string name="drawer_search_no_results_message">Check the spelling or try a new search.</string>
