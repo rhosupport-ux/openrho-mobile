@@ -244,6 +244,7 @@ extension HomeFeature {
           && (keepsOlderPages || session.id == openRootID || state.isPinned(session.id) || adopted.contains(session.id))
       }
       state.sessions = snapshot.sessions + carried
+      if let offersForYou = snapshot.offersForYou { state.offersForYou = offersForYou }
       if !keepsOlderPages, !state.sessionPages.older.isLoading,
          state.sessionPages.older.next != snapshot.nextCursor || state.sessionPages.older.failed {
         state.sessionPages.older.next = snapshot.nextCursor

@@ -154,6 +154,8 @@ nonisolated struct OpenCodeClient: Sendable {
   var setPushSessionMuted: @Sendable (
     _ server: OpenCodeServer, _ ref: String, _ sessionID: String, _ muted: Bool
   ) async throws(OpenCodeClientError) -> Void
+  /// Takes the For You card `cardID` off the session, or puts `restored` back.
+  var updateForYou: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ cardID: String, _ restored: ForYouCard?) async throws(OpenCodeClientError) -> Void = { _, _, _, _ in }
   /// Queues a compaction; it runs after the session's current run.
   var compactSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> Void
   /// Undoes from a message on (V2's `revert/stage`, as the TUI's `/undo`):
@@ -303,6 +305,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     offersPush: requestOffersPush,
     mutedPushSessions: requestMutedPushSessions,
     setPushSessionMuted: requestSetPushSessionMuted,
+    updateForYou: requestUpdateForYou,
     compactSession: requestCompactSession,
     stageRevert: requestStageRevert,
     clearRevert: requestClearRevert,

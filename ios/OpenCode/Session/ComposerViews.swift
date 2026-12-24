@@ -691,6 +691,8 @@ struct ComposerControlLabel: View {
   var visualOffsetX: CGFloat = 0
   /// Lifts the glyph, not its circle, in proportion to its size.
   var glyphRise: CGFloat = 0
+  /// The one button a screen is mostly used through.
+  var isLarge = false
   @ScaledMetric(relativeTo: .body) private var textScale: CGFloat = 1
   /// The circle grows with the glyph up to the 44 pt slot, so large text
   /// never clips it or spills it past the composer. The metric reads the
@@ -698,7 +700,7 @@ struct ComposerControlLabel: View {
   @ScaledMetric(relativeTo: .body) var diameter: CGFloat = 34
 
   private var tunedDiameter: CGFloat {
-    min(diameter * (ComposerTunables.buttonDiameter.value / 34), 44)
+    isLarge ? 48 : min(diameter * (ComposerTunables.buttonDiameter.value / 34), 44)
   }
 
   private var iconTransition: AnyTransition {

@@ -185,6 +185,18 @@ nonisolated extension OpenCodeClient {
 
   struct RevertPayload: Decodable, Sendable { var messageID: String }
 
+  /// Only what the app reads from free-form session metadata; anything else,
+  /// or another shape, decodes as none rather than failing the session.
+  struct SessionMetadataPayload: Decodable, Sendable {
+    private enum Keys: String, CodingKey { case forYou }
+    var forYou: ForYouCard?
+
+    init(from decoder: any Decoder) throws {
+      let metadata = try? decoder.container(keyedBy: Keys.self)
+      forYou = try? metadata?.decodeIfPresent(ForYouCard.self, forKey: .forYou)
+    }
+  }
+
   struct ProviderInfoPayload: Decodable, Sendable {
     var id: String
     var name: String?

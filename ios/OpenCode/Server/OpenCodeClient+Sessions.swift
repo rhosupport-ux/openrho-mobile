@@ -259,6 +259,38 @@ nonisolated extension OpenCodeClient {
     )
   }
 
+  /// Takes `cardID` off the session, or with `restored` puts it back. A newer
+  /// card stays.
+  @concurrent
+  static func requestUpdateForYou(
+    _ server: OpenCodeServer,
+    sessionID: String,
+    cardID: String,
+    restored: ForYouCard?
+  ) async throws(OpenCodeClientError) {
+    // PATCH replaces the whole metadata object, so change only the card in
+    // what's there.
+    let current = try await perform(path: "/api/session/\(sessionID)", server: server)
+    let info = (try? JSONSerialization.jsonObject(with: current.data) as? [String: Any])?["data"] as? [String: Any]
+    var metadata = info?["metadata"] as? [String: Any] ?? [:]
+    let shown = metadata[ForYouCard.metadataKey] as? [String: Any]
+    let shownID = shown?["sessionID"] as? String == sessionID ? shown?["id"] as? String : nil
+    if let restored {
+      guard shownID == nil, let data = try? JSONEncoder().encode(restored),
+            let object = try? JSONSerialization.jsonObject(with: data) else { return }
+      metadata[ForYouCard.metadataKey] = object
+    } else {
+      guard shownID == cardID else { return }
+      metadata.removeValue(forKey: ForYouCard.metadataKey)
+    }
+    guard let body = try? JSONSerialization.data(withJSONObject: ["metadata": metadata]) else {
+      throw OpenCodeClientError(message: "Couldn’t update the session")
+    }
+    _ = try await perform(
+      path: "/api/session/\(sessionID)", method: "PATCH", body: body, timeout: 10, idempotency: .idempotent, server: server
+    )
+  }
+
   @concurrent
   static func requestCompactSession(
     _ server: OpenCodeServer,

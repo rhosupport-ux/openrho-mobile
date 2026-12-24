@@ -54,7 +54,8 @@ extension CatchUpStackController {
       let width = max(container.bounds.width, 1)
       if let disposition = CatchUpSwipeMath.decision(translation: total, velocity: velocity, width: width),
          stage?.cardID != nil {
-        fling(disposition, velocity: velocity)
+        // A card that asks leaves for later to either side.
+        fling(stage?.kind == .asks ? .keepUnread : disposition, velocity: velocity, toTheRight: disposition != .keepUnread)
       } else {
         settleBack(velocity: velocity)
       }
@@ -171,7 +172,9 @@ extension CatchUpStackController {
 
   /// Flings the open card away along the finger's path and brings the next
   /// one forward. Buttons share the same flight.
-  func fling(_ disposition: HomeFeature.CatchUpDisposition, velocity: CGPoint = .zero) {
+  func fling(_ disposition: HomeFeature.CatchUpDisposition, velocity: CGPoint = .zero, toTheRight: Bool? = nil) {
+    let toTheRight = toTheRight ?? (disposition != .keepUnread)
+    let side: HomeFeature.CatchUpDisposition = toTheRight ? .markRead : .keepUnread
     if settleLink != nil {
       stopSettleSpring()
       isTransitioning = false
@@ -192,17 +195,18 @@ extension CatchUpStackController {
     if dragCard.isHidden {
       beginDragSurface(afterScreenUpdates: card.alpha < 0.01)
     }
-    let direction: CGFloat = disposition == .markRead ? 1 : -1
+    let direction: CGFloat = toTheRight ? 1 : -1
     let startOffset = dragOffset
     // A swipe that crossed the threshold already ticked; a fast short flick
     // or a button tap commits with one now, at the moment of commit.
-    if armedDisposition != disposition {
+    if armedDisposition != side {
       haptics.play(.threshold)
       LabMarks.mark("catch_up_ring_armed")
     }
     armedDisposition = nil
     let startBadgeDistance = abs(startOffset.x) > 1 ? abs(startOffset.x) : hapticDistance
-    let flyingPair = makeFlyingCard(disposition: disposition, initialDistance: startBadgeDistance)
+    let label: CatchUpSwipeLabel = toTheRight ? .right(stage.kind, isAnswering: disposition == .answered) : .left(stage.kind)
+    let flyingPair = makeFlyingCard(label, leading: toTheRight, initialDistance: startBadgeDistance)
     let snapshot = flyingPair?.view ?? cardSnapshot(from: dragCard, afterScreenUpdates: false, above: card)
     let flyingBadge = flyingPair?.badge
     activeSnapshot = snapshot
@@ -224,7 +228,7 @@ extension CatchUpStackController {
       if next == nil { stage.onFinish() }
     }
 
-    let target = offscreenTransform(disposition, from: startOffset, velocity: velocity)
+    let target = offscreenTransform(side, from: startOffset, velocity: velocity)
     let start = snapshot?.transform ?? .identity
     let distance = max(abs(target.tx - start.tx), 1)
     let vToward = velocity.x * direction
@@ -232,7 +236,7 @@ extension CatchUpStackController {
     #if DEBUG
     let projected = CatchUpSwipeMath.projectedLanding(translationX: startOffset.x, velocityX: velocity.x)
     CatchUpSwipeTrace.shared.beginRelease(
-      outcome: disposition == .markRead ? "markRead" : "keepUnread",
+      outcome: disposition == .keepUnread ? "keepUnread" : "markRead",
       releaseX: startOffset.x,
       velocityX: velocity.x,
       projectedX: projected,
@@ -395,7 +399,8 @@ extension CatchUpStackController {
   /// `dragContentSnapshot` out of `dragCard` instead of taking a second
   /// synchronous `snapshotView(afterScreenUpdates: true)` on the release frame.
   private func makeFlyingCard(
-    disposition: HomeFeature.CatchUpDisposition,
+    _ label: CatchUpSwipeLabel,
+    leading: Bool,
     initialDistance: CGFloat
   ) -> (view: UIView, badge: CatchUpSwipeOverlay)? {
     guard !dragCard.isHidden, dragCard.bounds.width > 1,
@@ -427,12 +432,7 @@ extension CatchUpStackController {
     contentSnap.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     surface.addSubview(contentSnap)
 
-    let isRead = disposition == .markRead
-    let badge = CatchUpSwipeOverlay(
-      title: isRead ? "Mark as\nRead" : "Keep\nUnread",
-      tint: isRead ? CatchUpMetrics.readColor : CatchUpMetrics.keepColor,
-      leading: isRead
-    )
+    let badge = CatchUpSwipeOverlay(label, leading: leading)
     badge.frame = surface.bounds
     badge.autoresizingMask = [.flexibleWidth, .flexibleHeight]
     badge.update(distance: initialDistance, threshold: hapticDistance, reducedMotion: reducedMotion, animatedPop: false)

@@ -51,6 +51,14 @@ extension SessionFeature {
       // press isn't needed.
       return .merge(releaseDictationHold(.sent), sendComposer(delivery: delivery, in: &state))
 
+    case let .forYouChoiceTapped(choice):
+      guard let card = state.shownForYou, card.choices.contains(choice), state.answeredForYouID != card.id else { return .none }
+      haptics.play(.tap)
+      return submit(
+        messageID: serverID.messageID(), text: choice.label, attachments: [], files: [],
+        delivery: .steer, isRetry: false, in: &state
+      )
+
     case let .failedSendRetryTapped(id):
       // A move on its way sends it again once the session has moved.
       guard state.movingFailedSendID == nil, let failed = state.failedSends[id: id],
@@ -519,6 +527,7 @@ extension SessionFeature {
     let cancelRevert = state.settleRevertForNewPrompt()
     // Like a chat app, sending reads everything above it.
     state.noteOwnSend()
+    if let card = state.shownForYou { state.answeredForYouID = card.id }
     // The composer's model as it is now, even for a retry: a pick made
     // since the send failed goes with it.
     let model = state.sendModel
