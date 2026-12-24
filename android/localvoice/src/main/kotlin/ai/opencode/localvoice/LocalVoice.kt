@@ -24,6 +24,14 @@ class LocalVoice(private val folder: File, threads: Int = 2, private val steps: 
     private val reference: WaveData
     private var closed = false
 
+    /**
+     * Seconds of sound for each second of making it, from the last [speak] on this phone. Under 1 the sound is made
+     * slower than it plays: make it ahead of a reading, and do not offer this voice for a talk.
+     */
+    @Volatile
+    var pace: Float? = null
+        private set
+
     init {
         val missing = missing(folder)
         require(missing.isEmpty()) { "Voice files missing: ${missing.joinToString()}" }
@@ -59,15 +67,21 @@ class LocalVoice(private val folder: File, threads: Int = 2, private val steps: 
         )
         val made = mutableListOf<FloatArray>()
         var wanted = true
+        var waited = 0L
+        val started = System.nanoTime()
         for (piece in pieces(text)) {
             val audio = engine.generateWithConfigAndCallback(piece, config) { samples ->
+                val handed = System.nanoTime()
                 wanted = wanted && onPiece(Speech(samples.copyOf(), rate))
+                waited += System.nanoTime() - handed
                 if (wanted) 1 else 0
             }
             made += audio.samples
             if (!wanted) break
         }
         val all = FloatArray(made.sumOf { it.size })
+        // The time the caller spent with a piece is not the phone's pace.
+        pace = pace(all.size, rate, System.nanoTime() - started - waited) ?: pace
         made.fold(0) { at, part -> part.copyInto(all, at); at + part.size }
         return Speech(all, rate)
     }

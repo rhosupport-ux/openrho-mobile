@@ -37,6 +37,13 @@ class PiecesTest {
         assertEquals(emptyList<String>(), pieces("  \n "))
     }
 
+    @Test
+    fun paceIsSecondsOfSoundForEachSecondOfMakingIt() {
+        assertEquals(2f, pace(samples = 48_000, rate = 24_000, nanos = 1_000_000_000)!!, 0.001f)
+        assertEquals(0.5f, pace(samples = 24_000, rate = 24_000, nanos = 2_000_000_000)!!, 0.001f)
+        assertEquals(null, pace(samples = 0, rate = 24_000, nanos = 5))
+    }
+
     private class Loaded(private val closed: MutableList<Int>, val number: Int) : AutoCloseable {
         override fun close() {
             closed += number

@@ -18,3 +18,6 @@ private const val LONG = 40
 
 /** A pause sooner than this leaves a scrap that sounds broken on its own. */
 private const val SHORT = 12
+
+internal fun pace(samples: Int, rate: Int, nanos: Long): Float? =
+    if (samples == 0 || nanos <= 0) null else (samples.toFloat() / rate) / (nanos / 1e9f)
