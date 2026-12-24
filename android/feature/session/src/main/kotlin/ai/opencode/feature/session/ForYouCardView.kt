@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeTextStyles
@@ -13,13 +14,18 @@ import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptDisclosureState
 import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.feature.media.AgentImageVisibility
+import ai.opencode.feature.media.LocalAgentImageRow
+import ai.opencode.feature.media.LocalAgentImageViewport
 import ai.opencode.feature.transcript.TranscriptRowContext
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.markdown.ui.MarkdownBlocksView
 import ai.opencode.server.model.ForYouCard
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -40,15 +46,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -85,43 +99,77 @@ internal fun ForYouCardView(store: StoreOf<State, Action>, card: ForYouCard, top
     val blocks = remember(card) { OpenCodeMarkdownBlock.blocks(card.markdown) }
     val safeTop = WindowInsets.statusBarsIgnoringVisibility.inContainer().asPaddingValues().calculateTopPadding()
     val bottom = WindowInsets.ime.union(WindowInsets.bottomSafeArea).inContainer().asPaddingValues().calculateBottomPadding()
-    Column(
-        Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(top = safeTop + top, bottom = bottom + scrollEdgeBridge.composerHeight.dp + 16.dp)
-            .wrapContentWidth()
-            .widthIn(max = TranscriptMetrics.readableColumnWidth)
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp)
-            .testTag("for-you-card"),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(
-            stringResource(if (card.asks) R.string.session_for_you_asks else R.string.session_for_you_shows),
-            style = OpenCodeTextStyles.footnote,
-            color = colors.secondaryText,
-        )
-        Text(
-            card.title,
-            style = OpenCodeTextStyles.title2.copy(fontWeight = FontWeight.Bold),
-            color = colors.strongText,
-            modifier = Modifier.semantics { heading() },
-        )
-        CompositionLocalProvider(LocalTranscriptRowContext provides row) {
-            MarkdownBlocksView(blocks, Modifier.fillMaxWidth(), rowID = "for-you-${card.id}", revealItem = null)
+    val scroll = rememberScrollState()
+    // The card's pictures are read as they come on screen, as the transcript's are.
+    val viewport = remember { SessionMediaImageViewport() }
+    val visibility = remember { dependency(AgentImageVisibility) }
+    DisposableEffect(viewport) {
+        visibility.register(viewport)
+        onDispose { visibility.unregister(viewport) }
+    }
+    LaunchedEffect(scroll) { snapshotFlow { scroll.value }.collect { visibility.setNeedsUpdate() } }
+    // The answers stand over the composer, always in sight, however tall the picture is. While the
+    // person types their own words the keyboard has their place.
+    val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
+    var choicesHeight by remember(card.id) { mutableIntStateOf(0) }
+    val choicesSpace = with(LocalDensity.current) { choicesHeight.toDp() }
+    val composerTop = bottom + scrollEdgeBridge.composerHeight.dp
+    Box(Modifier.fillMaxSize()) {
+        Column(
+            Modifier
+                .fillMaxSize()
+                .onGloballyPositioned {
+                    viewport.bounds = it.boundsInWindow()
+                    visibility.setNeedsUpdate()
+                }
+                .verticalScroll(scroll)
+                .padding(top = safeTop + top, bottom = composerTop + choicesSpace + 16.dp)
+                .wrapContentWidth()
+                .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .testTag("for-you-card"),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                stringResource(if (card.asks) R.string.session_for_you_asks else R.string.session_for_you_shows),
+                style = OpenCodeTextStyles.footnote,
+                color = colors.secondaryText,
+            )
+            Text(
+                card.title,
+                style = OpenCodeTextStyles.title2.copy(fontWeight = FontWeight.Bold),
+                color = colors.strongText,
+                modifier = Modifier.semantics { heading() },
+            )
+            CompositionLocalProvider(LocalTranscriptRowContext provides row, LocalAgentImageViewport provides viewport, LocalAgentImageRow provides card.id) {
+                MarkdownBlocksView(blocks, Modifier.fillMaxWidth(), rowID = "for-you-${card.id}", revealItem = null)
+            }
         }
-        ForYouChoices(card, answered, onPick = { store.send(Action.ForYouChoiceTapped(it)) })
+        if (card.choices.isNotEmpty() && !typing) {
+            ForYouChoices(
+                card, answered,
+                onPick = { store.send(Action.ForYouChoiceTapped(it)) },
+                Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = composerTop)
+                    .widthIn(max = TranscriptMetrics.readableColumnWidth)
+                    .fillMaxWidth()
+                    .onSizeChanged { choicesHeight = it.height }
+                    .background(colors.canvas)
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+            )
+        }
     }
 }
 
 @Composable
-private fun ForYouChoices(card: ForYouCard, answered: Boolean, onPick: (ForYouCard.Choice) -> Unit) {
+private fun ForYouChoices(card: ForYouCard, answered: Boolean, onPick: (ForYouCard.Choice) -> Unit, modifier: Modifier = Modifier) {
     val colors = OpenCodeTheme.colors
     val accent = MaterialTheme.colorScheme.primary
     val shape = RoundedCornerShape(18.dp)
     var picked by remember(card.id) { mutableStateOf<ForYouCard.Choice?>(null) }
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for ((index, choice) in card.choices.withIndex()) {
             val leads = if (picked == null) index == 0 else picked == choice
             Column(
@@ -134,8 +182,8 @@ private fun ForYouChoices(card: ForYouCard, answered: Boolean, onPick: (ForYouCa
                         picked = choice
                         onPick(choice)
                     }
-                    .heightIn(min = 56.dp)
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .heightIn(min = 52.dp)
+                    .padding(horizontal = 16.dp, vertical = 8.dp)
                     .testTag("for-you-choice"),
                 verticalArrangement = Arrangement.Center,
             ) {
