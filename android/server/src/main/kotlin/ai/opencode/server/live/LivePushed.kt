@@ -2,6 +2,7 @@ package ai.opencode.server.live
 
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.internal.WireJson
 import ai.opencode.server.model.PushedBranch
 import ai.opencode.server.model.PushedWork
 import kotlinx.serialization.Serializable

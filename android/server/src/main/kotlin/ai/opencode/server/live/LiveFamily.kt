@@ -4,6 +4,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.internal.WireJson
 import ai.opencode.server.R
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
