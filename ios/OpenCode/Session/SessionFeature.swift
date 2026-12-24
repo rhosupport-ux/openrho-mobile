@@ -72,6 +72,8 @@ struct SessionFeature {
     var projects: [OpenCodeProject] = []
     /// Prompts offered above an empty draft (the first computer's session).
     var starterPrompts: [String] = []
+    /// The first computer's own first session: until it has a title it reads New Chat, the start's word.
+    var isFirstChat = false
     /// The first session's computer has nothing to think with yet: OpenRho there still asks.
     var lacksModels = false
     var items: [OpenCodeTranscriptItem] {

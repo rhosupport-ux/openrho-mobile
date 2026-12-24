@@ -105,7 +105,7 @@ private struct StartChip: View {
       }
       .padding(.horizontal, 14)
       .frame(minHeight: 44)
-      .background(isChosen ? AnyShapeStyle(ThemePalette.accent.opacity(0.12)) : AnyShapeStyle(ThemePalette.userBubble), in: .capsule)
+      .background(isChosen ? AnyShapeStyle(ThemePalette.accent.opacity(0.12)) : AnyShapeStyle(ThemePalette.houseCard), in: .capsule)
       .openCodeTapTarget()
     }
     .openCodePressStyle()
@@ -134,7 +134,7 @@ private struct StartEverything: View {
     }
     .padding(.horizontal, 16)
     .frame(minHeight: 44)
-    .background(ThemePalette.userBubble, in: .capsule)
+    .background(ThemePalette.houseCard, in: .capsule)
     .padding(.horizontal, 20)
     .padding(.vertical, 10)
     ScrollView(.horizontal) {
@@ -288,7 +288,7 @@ private struct StartCardPage: View {
           .aspectRatio(1.3, contentMode: .fit)
           .clipShape(.rect(cornerRadius: 18, style: .continuous))
       } else if card.icon == nil {
-        StartLetter(letter: card.initial, size: 64, ground: ThemePalette.userBubble)
+        StartLetter(letter: card.initial, size: 64, ground: ThemePalette.houseCard)
       } else {
         StartMark(card: card)
       }
