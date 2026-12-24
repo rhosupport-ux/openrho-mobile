@@ -141,7 +141,8 @@ object SharedKeys {
     /** The drawer keeps opened sessions in an Open section. */
     val sessionListShowsOpen = SharedKey.appStorage("session-list-shows-open", true)
 
-    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.None)
+    /** By computer until the person picks another; with one computer that is the plain list. */
+    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.Computer)
 
     /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
@@ -164,6 +165,10 @@ enum class SessionListGrouping(@StringRes private val titleRes: Int) {
 
     val title: String get() = localized(titleRes)
 }
+
+/** What Settings shows as picked: with one computer, Computer is the plain list. */
+fun SessionListGrouping.shown(savedServers: Int): SessionListGrouping =
+    if (this == SessionListGrouping.Computer && savedServers < 2) SessionListGrouping.None else this
 
 /** The groupings Settings offers: Computer needs a second saved computer to say anything. */
 fun sessionListGroupingOptions(savedServers: Int): List<SessionListGrouping> =

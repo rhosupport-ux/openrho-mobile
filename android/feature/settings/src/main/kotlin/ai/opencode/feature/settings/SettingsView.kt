@@ -340,7 +340,7 @@ private fun SettingsRootPage(store: SettingsStore) {
                     }
                 }
                 SettingsDivider(inset = true)
-                SettingsRow(stringResource(R.string.settings_phone_models_title, ThisDevice.name), "platter.filled.top.iphone", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.PhoneModels)) {
+                SettingsRow(stringResource(R.string.settings_phone_models_title, ThisDevice.name), "iphone", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.PhoneModels)) {
                     push(SettingsPage.PhoneModels)
                 }
                 if (notificationPermission != null) {

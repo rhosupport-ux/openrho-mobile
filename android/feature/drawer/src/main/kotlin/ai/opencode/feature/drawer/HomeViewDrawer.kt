@@ -230,7 +230,8 @@ fun HomeDrawer(
     }
     val sessionListStored by remember { shared(ExperimentalFeature.sessionList.key).flow }.collectAsState()
     val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
-    val sessionListOn = sessionListOptionsOn(ExperimentalFeature.sessionList.isActive(sessionListStored), savedServers.size)
+    val sessionListExperiment = ExperimentalFeature.sessionList.isActive(sessionListStored)
+    val sessionListOn = sessionListOptionsOn(sessionListExperiment, savedServers.size)
     val listsOneProject by store.observe { it.drawerProject != null }
     BackHandler(enabled = sessionListOn && listsOneProject && isDrawerVisible) { store.send(HomeFeature.Action.DrawerProjectChanged(null)) }
     BackHandler(enabled = isDrawerVisible && viewState.search.isSearching) { viewState.endSearch() }
@@ -281,7 +282,7 @@ fun HomeDrawer(
     val modelNames by remember { shared(ModelDisplayNames.modelDisplayNamesByServer).flow }.collectAsState()
     val inputs = DrawerListInputs(
         modelNames = modelNames,
-        sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen, grouping, otherServers) else null,
+        sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen && sessionListExperiment, grouping, otherServers) else null,
         selectedSessionID = selectedSessionID,
         reducedMotion = reducedMotion,
         increasedContrast = highContrast,

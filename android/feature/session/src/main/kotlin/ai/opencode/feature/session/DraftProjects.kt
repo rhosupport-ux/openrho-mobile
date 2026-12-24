@@ -19,6 +19,7 @@ import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.feature.composer.OpenCodeBottomSheet
 import androidx.activity.compose.BackHandler
@@ -325,7 +326,7 @@ private fun DraftComputerRow(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Box(Modifier.width(iconWidth), contentAlignment = Alignment.Center) {
-                OpenCodeIcon(SFSymbol.Desktopcomputer, contentDescription = null, size = 22.dp, tint = OpenCodeTheme.colors.secondaryText)
+                OpenCodeIcon(if (current.isThisPhone) SFSymbol.Iphone else SFSymbol.Desktopcomputer, contentDescription = null, size = 22.dp, tint = OpenCodeTheme.colors.secondaryText)
             }
             Text(
                 name,

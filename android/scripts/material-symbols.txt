@@ -215,6 +215,7 @@ share                               # square.and.arrow.up
 signal_disconnected                 # antenna.radiowaves.left.and.right.slash
 signature                           # pencil.and.scribble
 slow_motion_video                   # tortoise.fill
+smartphone                          # iphone
 sms                                 # ellipsis.bubble
 splitscreen                         # rectangle.split.1x2
 square                              # app

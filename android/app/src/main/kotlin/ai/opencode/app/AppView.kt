@@ -481,7 +481,7 @@ private fun SavedServerList(store: StoreOf<AppFeature.State, AppFeature.Action>,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             OpenCodeIcon(
-                                if (server.isThisPhone) SFSymbol.PlatterFilledTopIphone else if (server.isSecure) SFSymbol.LockFill else SFSymbol.ServerRack,
+                                if (server.isThisPhone) SFSymbol.Iphone else if (server.isSecure) SFSymbol.LockFill else SFSymbol.ServerRack,
                                 contentDescription = null,
                                 tint = OpenCodeTheme.colors.secondaryText,
                                 size = 20.dp,

@@ -7,6 +7,7 @@ import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.sessionListGroupingOptions
 import ai.opencode.core.sharing.sessionListOptionsOn
+import ai.opencode.core.sharing.shown
 import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.shared
@@ -106,21 +107,28 @@ fun SessionsSettingsView(store: SettingsStore) {
                 SoundEffectsSettingsRows(send)
             }
         }
-        val sessionListOn = sessionListOptionsOn(ExperimentalFeature.sessionList.isActive(sessionList), savedServers.size)
-        if (sessionListOn) {
-            settingsSection(key = "session-list", header = sessionListHeader, footer = footerText(openSessionsFooter)) {
+        val sessionListExperiment = ExperimentalFeature.sessionList.isActive(sessionList)
+        if (sessionListOptionsOn(sessionListExperiment, savedServers.size)) {
+            val shownGrouping = grouping.shown(savedServers.size)
+            settingsSection(
+                key = "session-list",
+                header = sessionListHeader,
+                footer = if (sessionListExperiment) footerText(openSessionsFooter) else null,
+            ) {
                 SettingsMenuRow(
                     title = stringResource(R.string.settings_sessions_group_by),
-                    value = grouping.title,
-                    selection = grouping,
+                    value = shownGrouping.title,
+                    selection = shownGrouping,
                     options = sessionListGroupingOptions(savedServers.size).map { SettingsMenuOption(it, it.title) },
                     onSelect = { send(HomeSettingsFeature.Action.SessionListGroupingChanged(it)) },
                 )
-                SettingsToggleRow(
-                    stringResource(R.string.settings_sessions_open_sessions),
-                    checked = showsOpen,
-                    onCheckedChange = { send(HomeSettingsFeature.Action.SessionListShowsOpenChanged(it)) },
-                )
+                if (sessionListExperiment) {
+                    SettingsToggleRow(
+                        stringResource(R.string.settings_sessions_open_sessions),
+                        checked = showsOpen,
+                        onCheckedChange = { send(HomeSettingsFeature.Action.SessionListShowsOpenChanged(it)) },
+                    )
+                }
             }
             if (savedServers.size > 1) {
                 settingsSection(key = "session-list-servers", header = serversHeader, footer = footerText(serversFooter)) {
