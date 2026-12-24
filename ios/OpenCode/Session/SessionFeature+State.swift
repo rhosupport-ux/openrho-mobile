@@ -688,6 +688,10 @@ extension SessionFeature.State {
     /// Some request dock is (or should be) replacing the composer.
     var hasPendingRequests: Bool { requestDock.hasPendingRequests }
 
+    /// The card in place of the transcript. A request the session waits on
+    /// comes first: it's answered in the chat.
+    var shownForYou: ForYouCard? { readsOnView || hasPendingRequests ? nil : forYou }
+
     var reviewRequestIDs: [String] { requestDock.reviewRequestIDs }
 
     /// Sessions a pending request waits on: their activity glyphs show Waiting for Input.

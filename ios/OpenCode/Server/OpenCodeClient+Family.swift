@@ -17,6 +17,9 @@ nonisolated extension OpenCodeClient {
       server: server
     )
     async let active: DataPayload<[String: ActiveSessionPayload]> = request(path: "/api/session/active", server: server)
+    // What the server can do decides what the first list shows (For You),
+    // so its version comes with it.
+    async let version = knownServerVersion(server)
 
     do {
       let (projectPayloads, sessionPayload, activePayload) = try await (projects, sessions, active)
@@ -29,13 +32,21 @@ nonisolated extension OpenCodeClient {
         sessions: roots,
         activeSessionIDs: activeIDs,
         activeSessionParents: parents.isEmpty ? nil : parents,
-        nextCursor: sessionPayload.data.isEmpty ? nil : sessionPayload.cursor?.next
+        nextCursor: sessionPayload.data.isEmpty ? nil : sessionPayload.cursor?.next,
+        offersForYou: await OpenCodeThinkingAsk.isTaken(by: version)
       )
     } catch let error as OpenCodeClientError {
       throw error
     } catch {
       throw OpenCodeClientError(message: "Couldn’t load projects and sessions")
     }
+  }
+
+  private static func knownServerVersion(_ server: OpenCodeServer) async -> String? {
+    if let version = await OpenCodeReadCache.shared.serverVersion(server.persistenceID) { return version }
+    guard let info: ServerInfoPayload = try? await request(path: "/api/info", timeout: 3, server: server) else { return nil }
+    await OpenCodeReadCache.shared.storeServerVersion(info.version, for: server.persistenceID)
+    return info.version
   }
 
   /// Maximum concurrent `/api/session/{id}` metadata reads while walking
@@ -339,6 +350,8 @@ nonisolated extension OpenCodeClient {
       alwaysNotify: payload.metadata?.alwaysNotify == true,
       revertMessageID: payload.revert?.messageID,
       archivedMilliseconds: payload.time.archived.map { Int64($0) },
+      // A fork or subagent carries its parent's metadata, not its card.
+      forYou: payload.metadata?.forYou.flatMap { $0.sessionID == payload.id ? $0 : nil },
       reported: payload.state?.value
     )
   }

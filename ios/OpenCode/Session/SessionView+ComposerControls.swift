@@ -242,16 +242,25 @@ extension SessionView {
       || store.dictationHold != nil || store.isDictating || store.isFinishingDictation
       || attachmentMenu != .closed || onePicker.isShown
   }
+  var messagePlaceholder: String {
+    store.shownForYou == nil ? "Message" : "Say it in your own words"
+  }
+
+  /// A For You card is mostly answered by voice: until there are words, the
+  /// mic is the big button.
+  private var micLeads: Bool { store.shownForYou != nil && !canSend }
+
   var secondaryMicButton: some View {
     holdToDictateButton {
       ComposerControlLabel(
         systemImage: ComposerTunables.micSymbol,
         showsProgress: false,
-        font: ComposerTunables.micFont,
+        font: micLeads ? .title2.weight(.semibold) : ComposerTunables.micFont,
         imageScale: ComposerTunables.micImageScale,
-        foreground: .secondary,
-        background: AnyShapeStyle(Color.clear),
-        reducedMotion: reducedMotion
+        foreground: micLeads ? ThemePalette.sendButtonForeground : .secondary,
+        background: micLeads ? AnyShapeStyle(ThemePalette.sendButtonBackground) : AnyShapeStyle(Color.clear),
+        reducedMotion: reducedMotion,
+        isLarge: micLeads
       )
     }
     .accessibilityLabel("Dictate message")

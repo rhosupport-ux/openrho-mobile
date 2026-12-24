@@ -284,6 +284,21 @@ struct SessionView: View {
           Button("Try Again") { store.send(.task) }
             .openCodeSecondaryButton()
         }
+      } else if let card = store.shownForYou {
+        ForYouCardView(
+          store: store,
+          card: card,
+          top: resolvedHeader.transcriptTop.contentTop,
+          showsChoices: !messageFieldFocused,
+          onPreviewImage: { preview in
+            endTextFocus()
+            presentViewer(preview)
+          },
+          onOpenFile: { file in
+            endTextFocus()
+            presentViewer(.init(file: file, server: store.server, directory: store.session?.directory))
+          }
+        )
       } else {
         // Separate child view so composer keystrokes (draft changes) don't
         // re-evaluate the whole transcript render tree.
