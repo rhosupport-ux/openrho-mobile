@@ -6,11 +6,11 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: local-mac-2
+  group: local-mac-2-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   library:
-    runs-on: macos-26-intel
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -31,11 +31,11 @@ jobs:
           path: ${{ runner.temp }}/log
           retention-days: 2
   models:
-    # Two kinds of free Mac: on 24 Dec either could be out of machines for hours.
+    # macOS 15 has the same Xcode; on 24 Dec the others were out of machines for hours.
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, macos-26-intel]
+        mac: [macos-15]
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 150
     steps:
