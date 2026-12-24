@@ -64,7 +64,7 @@ jobs:
           xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" > /dev/null
           xcodebuild test-without-building -xctestrun "$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)" -destination "id=$sim" -parallel-testing-enabled NO \
             -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests -only-testing:OpenCodeTests/PhoneConnectorsTests -only-testing:OpenCodeTests/PhoneModelsTests -only-testing:OpenCodeTests/PhoneModelsLiveTests \
-            -only-testing:OpenCodeTests/WhatsNewTests \
+            -only-testing:OpenCodeTests/WhatsNewTests -only-testing:OpenCodeTests/LoadingShapesTests -only-testing:OpenCodeTests/MarkLoadingTests -only-testing:OpenCodeTests/ServerFlowTests -only-testing:OpenCodeTests/LaunchBloomTests \
             -only-testing:OpenCodeTests/OpenCodeClientDecodingTests -only-testing:OpenCodeTests/OpenCodeEventDecodingTests > "$L" 2>&1 || c=$?
           grep -E "✘|Test run with|crash|Restarting|✔ (Test|Suite)" "$L" | sort -u | head -90; tail -4 "$L"
           grep -qE "Test run with [1-9]" "$L" || { echo "no test ran"; exit 1; }
