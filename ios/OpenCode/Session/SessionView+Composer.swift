@@ -143,6 +143,7 @@ extension SessionView {
       .animation(composerColumnAnimation(opening: !queuedMessages.isEmpty), value: queuedMessages.map(\.id))
       .animation(composerColumnAnimation(opening: store.hasBackgroundWork), value: store.hasBackgroundWork)
       .animation(composerColumnAnimation(opening: callCapsuleStatus != nil), value: callCapsuleStatus)
+      .animation(composerColumnAnimation(opening: shownPushedWork != nil), value: shownPushedWork)
   }
 
   /// A row joining or leaving the composer's column (the pill row, the
@@ -210,7 +211,12 @@ extension SessionView {
   }
 
   var hasComposerPills: Bool {
-    store.hasBackgroundWork || !queuedMessages.isEmpty || callCapsuleStatus != nil
+    store.hasBackgroundWork || !queuedMessages.isEmpty || callCapsuleStatus != nil || shownPushedWork != nil
+  }
+
+  /// Makes way for typing and for a question that waits.
+  private var shownPushedWork: PushedWork? {
+    messageFieldFocused || docksRequest ? nil : store.shownPushedWork
   }
 
   /// The call's status pill: reconnecting, or a lost call.
@@ -221,6 +227,10 @@ extension SessionView {
 
   /// The pill rows' layout and where Jump to latest stands: `ComposerPillRows`.
   @ViewBuilder private var composerPillStack: some View {
+    if let work = shownPushedWork {
+      PushedCard(work: work) { store.send(.pushed($0)) }
+        .motionMicroTransition()
+    }
     let hasActivity = store.hasBackgroundWork
     let hasQueued = !queuedMessages.isEmpty
     let callStatus = callCapsuleStatus

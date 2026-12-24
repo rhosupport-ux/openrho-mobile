@@ -367,6 +367,10 @@ struct SessionFeature {
     /// How freely this chat's agent works, as the computer last said; nil where it has no such choice.
     var guardState: GuardState?
     var guardSessionID: String?
+    /// What this chat's agent pushed, as the computer last said.
+    var pushedWork: PushedWork?
+    /// The newest item when the person put the card away; a newer one shows it again.
+    var closedPushed: PushedBranch?
     @Shared(.sendVoiceAsAudio) var sendVoiceAsAudio = false
 
     /// Plain optional, not `@Presents`: the Session sheet's state outlives the sheet
@@ -678,6 +682,7 @@ struct SessionFeature {
     /// The session menu's Thinking.
     case thinkingViewChanged(ThinkingView)
     case guardChoice(GuardChoiceAction)
+    case pushed(PushedAction)
     /// One thought has gone on for `ThinkingOffer.after`.
     case thinkingRanLong(thoughtID: String)
     /// Nil is Keep Going.

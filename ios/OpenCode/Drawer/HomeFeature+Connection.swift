@@ -98,6 +98,10 @@ extension HomeFeature {
     case let .activeAncestryResolved(parents):
       return reduceActiveAncestryResolved(parents, into: &state)
 
+    case let .pushedSignsLoaded(serverID, signs):
+      if state.server.persistenceID == serverID { state.pushedSigns = signs }
+      return .none
+
     case let .attentionRefreshed(sessionIDs):
       return reduceAttentionRefreshed(sessionIDs, into: &state)
 
@@ -473,6 +477,16 @@ extension HomeFeature {
     return hot.compactMap { seen.insert($0.directory).inserted ? $0.directory : nil }
       .prefix(attentionDirectoryLimit)
       .map { $0 }
+  }
+
+  /// Asked when the stream connects and when a run ends, never on a timer.
+  func refreshPushedSigns(_ state: State) -> Effect<Action> {
+    let server = state.server
+    return .run { send in
+      guard let work = try? await openCodeClient.pushedWork(server, nil) else { return }
+      await send(.pushedSignsLoaded(serverID: server.persistenceID, work.signs))
+    }
+    .cancellable(id: CancelID.pushedSigns, cancelInFlight: true)
   }
 
   func refreshAttention(_ state: State) -> Effect<Action> {

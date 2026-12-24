@@ -290,6 +290,16 @@ nonisolated struct OpenCodeSession: Equatable, Codable, Identifiable, Sendable {
   /// What the session's agent put up for the person to see or answer
   /// (`metadata.forYou`).
   var forYou: ForYouCard? = nil
+  /// What it does and why it is quiet, by the computer's word; nil from one that doesn't say.
+  var reported: ReportedState? = nil
+}
+
+/// The chat's `state` on the computer. An unknown name or reason is kept, and shown as not known.
+nonisolated struct ReportedState: Codable, Equatable, Sendable {
+  var name: String
+  var reason: String? = nil
+  /// When a wait ends, in milliseconds since 1970.
+  var until: Double? = nil
 }
 
 nonisolated extension OpenCodeSession {
@@ -318,6 +328,7 @@ nonisolated extension OpenCodeSession {
     revertMessageID = try container.decodeIfPresent(String.self, forKey: .revertMessageID)
     archivedMilliseconds = try container.decodeIfPresent(Int64.self, forKey: .archivedMilliseconds)
     forYou = try? container.decodeIfPresent(ForYouCard.self, forKey: .forYou)
+    reported = try? container.decodeIfPresent(ReportedState.self, forKey: .reported)
   }
 }
 

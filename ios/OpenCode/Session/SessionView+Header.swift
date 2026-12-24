@@ -369,6 +369,7 @@ extension SessionView {
       Label("More", systemImage: "ellipsis")
     }
     .accessibilityIdentifier("session-menu")
+    .task(id: "\(store.session?.id ?? "") \(store.isBusy) \(store.isResyncing)") { store.send(.pushed(.asked)) }
     // Again after a lost connection: the computer may have changed the choice meanwhile.
     .task(id: "\(store.session?.id ?? "") \(store.isResyncing)") { store.send(.guardChoice(.shown)) }
   }

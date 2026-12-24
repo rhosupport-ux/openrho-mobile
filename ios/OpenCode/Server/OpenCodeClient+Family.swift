@@ -351,7 +351,8 @@ nonisolated extension OpenCodeClient {
       revertMessageID: payload.revert?.messageID,
       archivedMilliseconds: payload.time.archived.map { Int64($0) },
       // A fork or subagent carries its parent's metadata, not its card.
-      forYou: payload.metadata?.forYou.flatMap { $0.sessionID == payload.id ? $0 : nil }
+      forYou: payload.metadata?.forYou.flatMap { $0.sessionID == payload.id ? $0 : nil },
+      reported: payload.state?.value
     )
   }
 }

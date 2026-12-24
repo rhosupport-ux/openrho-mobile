@@ -17,12 +17,17 @@ struct ForYouCardView: View {
   let onOpenFile: (AgentFileReference) -> Void
   @State private var blocks: [OpenCodeMarkdownBlock] = []
 
+  /// The session's state, drawn as everywhere else. A card that asks waits for its person whatever the run says.
+  private var state: AgentState? {
+    AgentState(
+      waitsForYou: card.asks, isRunning: store.isRunning, reported: store.session?.reported, pushed: nil, speaks: false
+    )
+  }
+
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 12) {
-        Text(card.asks ? "Needs your answer" : "To look at")
-          .font(.footnote)
-          .foregroundStyle(.secondary)
+        if let state { AgentStateLabel(state: state) }
         Text(card.title)
           .font(.title2.weight(.bold))
           .fixedSize(horizontal: false, vertical: true)

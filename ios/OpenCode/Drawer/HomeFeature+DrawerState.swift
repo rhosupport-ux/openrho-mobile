@@ -618,6 +618,17 @@ extension HomeFeature.State {
     statusSnapshot().indicator(for: session)
   }
 
+  /// The computer says what its chats do (OpenRho 2.6.0).
+  var tellsStates: Bool { sessions.contains { $0.reported != nil } }
+
+  func agentState(for session: OpenCodeSession, indicator: Indicator, status: StatusSnapshot) -> AgentState? {
+    guard status.showsActivity else { return nil }
+    return AgentState(
+      waitsForYou: indicator == .attention, isRunning: indicator == .running,
+      reported: session.reported, pushed: pushedSigns[session.id], speaks: tellsStates
+    )
+  }
+
   var sessionIndicators: [String: Indicator] {
     let status = statusSnapshot()
     return Dictionary(uniqueKeysWithValues: sessions.map { ($0.id, status.indicator(for: $0)) })

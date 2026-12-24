@@ -56,7 +56,7 @@ extension HomeFeature {
          .snapshotRefreshed,
          .defaultDirectoryLoaded,
          .activeAncestryResolved,
-         .attentionRefreshed:
+         .attentionRefreshed, .pushedSignsLoaded:
       return reduceConnection(into: &state, action: action)
 
     case let .serverEvent(event):
