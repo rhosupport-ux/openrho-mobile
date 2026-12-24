@@ -9,7 +9,7 @@ phone's loopback address, so a model that runs out of memory never takes the app
 | `Local/LocalServer.swift` | `local/…/LocalServer.kt` | done |
 | `Local/OpenCodeClient+Local.swift` | `local/…/OpenCodeClientLocal.kt` | done |
 | `Vendor/PhoneModels/Sources/PhoneModels/` | `engine/…/PhoneEngine.kt`, `PhoneChat.kt`, `PhoneTool.kt` | done; no Apple model |
-| `Local/HandOver.swift` | | todo |
+| `Local/HandOver.swift` | `local/…/HandOver.kt` | partial: the row in the chat’s menu |
 | `Local/ThisPhone.swift` | | todo |
 | `Local/PhoneModels*.swift`, `Vendor/PhoneModels/Sources/PhoneLibrary/` | | todo |
 | `Local/PhoneConnectors*.swift`, `Vendor/PhoneModels/Sources/PhoneConnectors/` | | todo |

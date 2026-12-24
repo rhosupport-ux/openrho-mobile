@@ -12,6 +12,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.OpenCodeLiveContentEvent
+import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodePermissionReply
 import ai.opencode.server.model.OpenCodeTranscriptItem
@@ -29,7 +30,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Rule
@@ -235,5 +240,37 @@ class LocalServerTests {
         assertEquals("mentions", refuses { client.mentionSessions(computer, "", 5) }.message)
         assertTrue(client.mentionSessions(thisPhoneServer(), "", 5).isEmpty())
         assertEquals(OpenCodeServerEvent.Connected, client.events(thisPhoneServer()).first())
+    }
+
+    /** The form was tried on a real OpenRho with the iPhone's copy (24 December 2026): it took the chat and its model went on from it. */
+    @Test
+    fun aChatForAComputerHasEverythingSaidAndIdentifiersOfItsOwn() = runBlocking {
+        val phone = server { _, _ ->
+            flowOf(PhoneChatEvent.ToolStarted("search", """{"q":"zoo"}"""), PhoneChatEvent.ToolFinished("search", "Closed on Monday"), text("On Monday."))
+        }
+        phone.create("one")
+        after(phone, { phone.send("When is the zoo closed?", "m1", "one") }, ended)
+        phone.note("one", "Couldn’t hand this chat over.")
+        val body = HandOverCopy(phone.whole("one"), "/work").body
+        val messages = body.getValue("messages").jsonArray.map { it.jsonObject }
+        assertEquals("""{"directory":"/work"}""", body["location"].toString())
+        assertEquals(2, messages.size) // The app's own note stays on the phone.
+        assertEquals("When is the zoo closed?", messages[0].getValue("text").jsonPrimitive.content)
+        assertFalse(messages[0].getValue("id").jsonPrimitive.content == "m1")
+        val content = messages[1].getValue("content").jsonArray
+        assertEquals(2, content.size)
+        assertEquals("""{"q":"zoo"}""", content[0].jsonObject.getValue("state").jsonObject["input"].toString())
+        assertEquals("""{"type":"text","text":"On Monday."}""", content[1].toString())
+    }
+
+    @Test
+    fun aComputerThatCantTakeTheChatIsNamedInIt() = runBlocking {
+        val phone = server { _, _ -> flowOf(text("Yes")) }
+        phone.create("one")
+        val computer = OpenCodeServer(url = "http://one.test", username = "opencode", password = "", name = "Studio")
+        val network = OpenCodeClient.testValue.copy(listDirectory = { _, _ -> OpenCodeDirectoryListing("/work", emptyList()) })
+        assertNull(HandOver.run("one", computer, phone, network) { _, _ -> throw OpenCodeClientError("Not found", statusCode = 404) })
+        assertEquals("notice: Studio can’t take over a chat yet. Update OpenRho there.", words(phone.transcript("one", 10)).last())
+        assertTrue(HandOver.run("one", computer, phone, network) { _, _ -> }!!.startsWith("ses_"))
     }
 }

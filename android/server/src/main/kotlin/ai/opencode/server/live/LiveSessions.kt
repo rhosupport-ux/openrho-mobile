@@ -257,6 +257,17 @@ internal suspend fun requestForkSession(server: OpenCodeServer, sessionID: Strin
 internal suspend fun requestExportSession(server: OpenCodeServer, sessionID: String): ByteArray =
     perform("/api/experimental/session/$sessionID/export", timeout = 60.seconds, server = server).data
 
+/**
+ * Gives [server] a whole chat, in the form its export has (`POST /api/experimental/session/import`). It refuses
+ * an identifier it knows, so a repeat can't make a second copy.
+ */
+suspend fun requestImportSession(server: OpenCodeServer, body: JsonObject) {
+    perform(
+        "/api/experimental/session/import", method = "POST", body = body.toString().encodeToByteArray(), timeout = 60.seconds,
+        idempotency = RequestIdempotency.Unsafe, server = server,
+    )
+}
+
 internal suspend fun requestViewSession(server: OpenCodeServer, sessionID: String, idle: Long) {
     val receipts = dependency(SelfViewReceipts)
     val receiptID = receipts.begin(server.persistenceID, sessionID, idle)

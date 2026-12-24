@@ -14,4 +14,9 @@
     <string name="local_left_the_app">The answer stopped when you left the app. A model on %1$s can only answer while the app is open.</string>
     <string name="local_question_answered">This question was already answered</string>
     <string name="local_tool_stopped">Stopped</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s didn’t answer.</string>
+    <string name="local_hand_over_too_old">%1$s can’t take over a chat yet. Update OpenRho there.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Couldn’t hand this chat to %1$s. %2$s</string>
 </resources>
