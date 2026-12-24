@@ -8,6 +8,8 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
+import ai.opencode.core.ui.AppearanceColorScheme
+import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.StartAnswers
 
@@ -72,6 +74,7 @@ class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
         data class ToolPicked(val id: String) : Action
         data class SamplePicked(val tool: String, val index: Int) : Action
         data class ViewPicked(val id: String) : Action
+        data class ModePicked(val mode: AppearanceColorScheme) : Action
         data class AboutTapped(val isOpen: Boolean) : Action
         data class BrainPicked(val id: String) : Action
         data object MessageSent : Action
@@ -112,6 +115,10 @@ class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
         }
         is Action.ViewPicked -> {
             answer(state) { it.copy(view = action.id) }
+            selected(state)
+        }
+        is Action.ModePicked -> {
+            shared(ThemeSharedKeys.appearanceColorScheme).set(action.mode)
             selected(state)
         }
         is Action.AboutTapped -> Reduced(state.copy(isAboutOpen = action.isOpen))

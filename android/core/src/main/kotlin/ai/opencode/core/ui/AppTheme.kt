@@ -30,6 +30,9 @@ import kotlinx.serialization.Serializable
 enum class AppTheme(val rawValue: String, private val brandTitle: String?) {
     @SerialName("system") System("system", null),
     @SerialName("oc-2") OpenCode("oc-2", "OpenRho"),
+    @SerialName("graphite") Graphite("graphite", null),
+    @SerialName("pink") Pink("pink", null),
+    @SerialName("clear") Clear("clear", null),
     @SerialName("alabaster") Alabaster("alabaster", "Alabaster"),
     @SerialName("amoled") Amoled("amoled", "AMOLED"),
     @SerialName("aura") Aura("aura", "Aura"),
@@ -80,8 +83,15 @@ enum class AppTheme(val rawValue: String, private val brandTitle: String?) {
 
     val id: String get() = rawValue
 
-    /** Brand names stay as they are; only System is translated. */
-    val title: String get() = brandTitle ?: localized(R.string.core_theme_system_title)
+    /** Brand names stay as they are; System and the house skins are translated. */
+    val title: String get() = brandTitle ?: localized(
+        when (this) {
+            Graphite -> R.string.core_theme_graphite_title
+            Pink -> R.string.core_theme_pink_title
+            Clear -> R.string.core_theme_clear_title
+            else -> R.string.core_theme_system_title
+        },
+    )
 
     companion object {
         fun fromRawValue(rawValue: String): AppTheme? = entries.firstOrNull { it.rawValue == rawValue }
@@ -280,7 +290,12 @@ data class ThemeVariant(
     val swatchCanvas: ThemeRGBA,
     val swatchRing: ThemeRGBA,
     val swatchAccent: ThemeRGBA,
+    /** A theme that says its own; null keeps the system's green, orange and red. */
+    val states: ThemeStates? = null,
 )
+
+/** What a colour tells you: done, waiting for you, stopped or failed, and a note. */
+data class ThemeStates(val done: ThemeRGBA, val waiting: ThemeRGBA, val stopped: ThemeRGBA, val note: ThemeRGBA)
 
 /** Light and dark variants for one [AppTheme]. */
 data class ThemeDefinition(
@@ -415,6 +430,9 @@ object ThemePalette {
     fun definition(theme: AppTheme): ThemeDefinition = when (theme) {
         AppTheme.System -> system
         AppTheme.OpenCode -> BrandPalette.opencode
+        AppTheme.Graphite -> GeneratedThemePalettes.graphite
+        AppTheme.Pink -> GeneratedThemePalettes.pink
+        AppTheme.Clear -> GeneratedThemePalettes.clear
         AppTheme.Alabaster -> alabaster
         AppTheme.Amoled -> amoled
         AppTheme.Aura -> aura

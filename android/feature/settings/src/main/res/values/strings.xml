@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_mode_header">Mode</string>
+    <string name="settings_appearance_mode_menu">Light or Dark</string>
     <string name="settings_appearance_theme">Theme</string>
 
     <!-- Appearance › Themes -->
