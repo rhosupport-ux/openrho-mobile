@@ -38,7 +38,7 @@ final class MakerReading {
   private let events: AsyncThrowingStream<SpeechClient.Event, any Error>
   private let audio: MediaPlaybackAudio
   private let owner: AudioSessionOwner
-  private let holder: AudioSessionOwner.Holder
+  private var holder: AudioSessionOwner.Holder?
   private var interruptions: (any NSObjectProtocol)?
 
   private var place: ListenPlace
@@ -75,8 +75,6 @@ final class MakerReading {
     @Dependency(\.audioSessionOwner) var owner
     self.audio = audio
     self.owner = owner
-    // A call, dictation or an audio file that starts takes the sound over.
-    holder = owner.holder(deactivate: audio.deactivate) { continuation.finish(throwing: CancellationError()) }
   }
 
   /// The controls hold the reading for as long as somebody has them.
@@ -203,8 +201,8 @@ final class MakerReading {
     }
     AppLog.voice.error("Voice maker reading failed: \(VoiceCallUserMessage.diagnosticSummary(for: error))")
     quiet()
-    // Its session goes first, or the other voice would end this reading.
-    audio.perform { [holder] in holder.release() }
+    // Its session goes first, or the other voice would pause this reading.
+    giveSession()
     continuation.yield(.note(VoiceMakerSay.reading(error, maker: pick.makerName)))
     let read = place.progress
     let rest = (place.piece ..< place.pieces.count).map(place.rest(of:))
@@ -281,6 +279,22 @@ final class MakerReading {
     }
   }
 
+  /// A call, dictation or an audio file started: the reading waits at its word, without
+  /// the audio session, and only the person's tap goes on.
+  private func soundTaken() {
+    guard !isOver, standIn == nil else { return }
+    wasInterrupted = false
+    pause()
+    giveSession()
+    continuation.yield(.paused)
+  }
+
+  private func giveSession() {
+    guard let holder else { return }
+    self.holder = nil
+    audio.perform { holder.release() }
+  }
+
   private func quiet() {
     work?.cancel()
     ticks?.cancel()
@@ -289,14 +303,18 @@ final class MakerReading {
   }
 
   private func withSession(_ body: @escaping @MainActor @Sendable (MakerReading) -> Void) {
-    audio.perform { [holder, owner, audio, continuation] in
+    let holder = holder ?? owner.holder(deactivate: audio.deactivate) { [weak self] in
+      Task { @MainActor in self?.soundTaken() }
+    }
+    self.holder = holder
+    audio.perform { [owner, audio, continuation] in
       do {
         try holder.activate { try audio.activate(owner.activeCount > 1) }
         Task { @MainActor in
-          if !self.isOver { body(self) }
+          if !self.isOver, self.holder === holder { body(self) }
         }
       } catch is CancellationError {
-        continuation.finish(throwing: CancellationError())
+        // Over, or something else took the sound meanwhile.
       } catch {
         AppLog.voice.error("Listen got no audio session: \((error as NSError).code)")
         continuation.finish(throwing: ListenError.audioBusy)
@@ -311,7 +329,7 @@ final class MakerReading {
     clips.values.forEach { $0.cancel() }
     clips = [:]
     if let interruptions { NotificationCenter.default.removeObserver(interruptions) }
-    if standIn == nil { audio.perform { [holder] in holder.release() } }
+    giveSession()
   }
 }
 
