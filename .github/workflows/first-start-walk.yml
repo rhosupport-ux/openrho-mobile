@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 60
     env:
       MOTION: '1'
-      WALK: scan
+      WALK: tour
       STORE_SERVER: ${{ secrets.WALK_BOX_URL }}
       STORE_PASSWORD: ${{ secrets.WALK_BOX_PASSWORD }}
       STORE_SESSION: total miles
