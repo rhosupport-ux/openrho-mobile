@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Trego komandën e plotë</string>
     <string name="composer_request_summary_show_details_action">Trego të gjitha detajet</string>
     <string name="composer_request_show_scope_action">Trego për çfarë nuk do të pyesë më</string>
-    <string name="composer_request_allow_once">Lejo një herë</string>
     <string name="composer_request_sending_description">Po dërgohet</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">Nuk u largua dot kërkesa</string>
     <string name="composer_request_answer_failed">Nuk u dërgua dot përgjigjja</string>
     <string name="composer_request_reply_failed">Nuk u dërgua dot përgjigjja</string>
-    <string name="composer_request_deny">Moho</string>
     <string name="composer_request_decline_placeholder">Thuaji çfarë të bëjë në vend të kësaj</string>
     <string name="composer_request_reason_description">Arsyeja</string>
     <string name="composer_request_failed">Kërkesa dështoi</string>

@@ -83,7 +83,6 @@
     <string name="composer_request_summary_show_command_action">Arată comanda completă</string>
     <string name="composer_request_summary_show_details_action">Arată toate detaliile</string>
     <string name="composer_request_show_scope_action">Arată pentru ce nu se va mai cere permisiunea</string>
-    <string name="composer_request_allow_once">Permite o dată</string>
     <string name="composer_request_sending_description">Se trimite</string>
 
     <!-- Request review sheet -->
@@ -195,7 +194,6 @@
     <string name="composer_request_dismiss_failed">Nu s-a putut închide solicitarea</string>
     <string name="composer_request_answer_failed">Nu s-a putut trimite răspunsul</string>
     <string name="composer_request_reply_failed">Nu s-a putut trimite răspunsul</string>
-    <string name="composer_request_deny">Refuză</string>
     <string name="composer_request_decline_placeholder">Spune-i ce să facă în schimb</string>
     <string name="composer_request_reason_description">Motiv</string>
     <string name="composer_request_failed">Solicitarea a eșuat</string>

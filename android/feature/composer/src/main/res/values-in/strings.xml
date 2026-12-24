@@ -79,7 +79,6 @@
     <string name="composer_request_summary_show_command_action">Tampilkan perintah lengkap</string>
     <string name="composer_request_summary_show_details_action">Tampilkan detail lengkap</string>
     <string name="composer_request_show_scope_action">Tampilkan yang tidak akan ditanyakan lagi</string>
-    <string name="composer_request_allow_once">Izinkan sekali</string>
     <string name="composer_request_sending_description">Mengirim</string>
 
     <!-- Request review sheet -->
@@ -189,7 +188,6 @@
     <string name="composer_request_dismiss_failed">Gagal menutup permintaan</string>
     <string name="composer_request_answer_failed">Gagal mengirim jawaban</string>
     <string name="composer_request_reply_failed">Gagal mengirim balasan</string>
-    <string name="composer_request_deny">Tolak</string>
     <string name="composer_request_decline_placeholder">Beri tahu apa yang harus dilakukan sebagai gantinya</string>
     <string name="composer_request_reason_description">Alasan</string>
     <string name="composer_request_failed">Permintaan gagal</string>

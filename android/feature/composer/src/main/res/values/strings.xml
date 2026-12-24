@@ -81,7 +81,7 @@
     <string name="composer_request_summary_show_command_action">Show the full command</string>
     <string name="composer_request_summary_show_details_action">Show the full details</string>
     <string name="composer_request_show_scope_action">Show what won’t ask again</string>
-    <string name="composer_request_allow_once">Allow Once</string>
+    <string name="composer_request_always">Always</string>
     <string name="composer_request_sending_description">Sending</string>
 
     <!-- Request review sheet -->
@@ -192,7 +192,6 @@
     <string name="composer_request_dismiss_failed">Couldn’t dismiss request</string>
     <string name="composer_request_answer_failed">Couldn’t send answer</string>
     <string name="composer_request_reply_failed">Couldn’t send reply</string>
-    <string name="composer_request_deny">Deny</string>
     <string name="composer_request_decline_placeholder">Tell it what to do instead</string>
     <string name="composer_request_reason_description">Reason</string>
     <string name="composer_request_failed">The request failed</string>
@@ -261,12 +260,12 @@
     <string name="composer_guard_waits_since">Waits since %1$s</string>
     <string name="composer_guard_allowed_from_now">Allowed from now on: %1$s. Take it back in Settings, What May It Do.</string>
     <string name="composer_guard_scope_selected">Selected</string>
-    <string name="composer_guard_yes_once">Yes, once</string>
-    <string name="composer_guard_yes_chat">Yes, in this chat</string>
+    <string name="composer_guard_yes_once">Yes, Once</string>
+    <string name="composer_guard_yes_chat">Yes, in This Chat</string>
     <string name="composer_guard_always">Always…</string>
     <string name="composer_guard_asked_each_time">Asked each time</string>
-    <string name="composer_guard_always_allow">Always allow</string>
-    <string name="composer_guard_yes_add">Yes, add it</string>
+    <string name="composer_guard_always_allow">Always Allow</string>
+    <string name="composer_guard_yes_add">Yes, Add It</string>
     <string name="composer_guard_no_description">No. Sends what stands in the message field as what to do instead</string>
     <string name="composer_guard_undo_publish">Yes, with another change on top</string>
     <string name="composer_guard_undo_yes">Yes</string>

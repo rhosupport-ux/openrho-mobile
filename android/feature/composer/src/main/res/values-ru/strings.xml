@@ -85,7 +85,6 @@
     <string name="composer_request_summary_show_command_action">Показать команду целиком</string>
     <string name="composer_request_summary_show_details_action">Показать все подробности</string>
     <string name="composer_request_show_scope_action">Показать, для чего больше не спрашивать</string>
-    <string name="composer_request_allow_once">Разрешить один раз</string>
     <string name="composer_request_sending_description">Отправка</string>
 
     <!-- Request review sheet -->
@@ -198,7 +197,6 @@
     <string name="composer_request_dismiss_failed">Не удалось закрыть запрос</string>
     <string name="composer_request_answer_failed">Не удалось отправить ответ</string>
     <string name="composer_request_reply_failed">Не удалось отправить ответ</string>
-    <string name="composer_request_deny">Запретить</string>
     <string name="composer_request_decline_placeholder">Укажите, что сделать вместо этого</string>
     <string name="composer_request_reason_description">Причина</string>
     <string name="composer_request_failed">Запрос не выполнен</string>

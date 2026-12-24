@@ -85,7 +85,6 @@
     <string name="composer_request_summary_show_command_action">Rodyti visą komandą</string>
     <string name="composer_request_summary_show_details_action">Rodyti visą informaciją</string>
     <string name="composer_request_show_scope_action">Rodyti, dėl ko daugiau neklaus</string>
-    <string name="composer_request_allow_once">Leisti vieną kartą</string>
     <string name="composer_request_sending_description">Siunčiama</string>
 
     <!-- Request review sheet -->
@@ -198,7 +197,6 @@
     <string name="composer_request_dismiss_failed">Nepavyko atsisakyti užklausos</string>
     <string name="composer_request_answer_failed">Nepavyko išsiųsti atsakymo</string>
     <string name="composer_request_reply_failed">Nepavyko išsiųsti atsakymo</string>
-    <string name="composer_request_deny">Atmesti</string>
     <string name="composer_request_decline_placeholder">Nurodykite, ką daryti vietoj to</string>
     <string name="composer_request_reason_description">Priežastis</string>
     <string name="composer_request_failed">Užklausa nepavyko</string>

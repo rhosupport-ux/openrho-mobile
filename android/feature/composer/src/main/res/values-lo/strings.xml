@@ -79,7 +79,6 @@
     <string name="composer_request_summary_show_command_action">ສະແດງຄຳສັ່ງເຕັມ</string>
     <string name="composer_request_summary_show_details_action">ສະແດງລາຍລະອຽດທັງໝົດ</string>
     <string name="composer_request_show_scope_action">ສະແດງສິ່ງທີ່ຈະບໍ່ຖາມອີກ</string>
-    <string name="composer_request_allow_once">ອະນຸຍາດຄັ້ງດຽວ</string>
     <string name="composer_request_sending_description">ກຳລັງສົ່ງ</string>
 
     <!-- Request review sheet -->
@@ -189,7 +188,6 @@
     <string name="composer_request_dismiss_failed">ປິດຄຳຮ້ອງຂໍບໍ່ໄດ້</string>
     <string name="composer_request_answer_failed">ສົ່ງຄຳຕອບບໍ່ໄດ້</string>
     <string name="composer_request_reply_failed">ສົ່ງຂໍ້ຄວາມຕອບບໍ່ໄດ້</string>
-    <string name="composer_request_deny">ປະຕິເສດ</string>
     <string name="composer_request_decline_placeholder">ບອກໃຫ້ມັນເຮັດຫຍັງແທນ</string>
     <string name="composer_request_reason_description">ເຫດຜົນ</string>
     <string name="composer_request_failed">ການຮ້ອງຂໍລົ້ມເຫລວ</string>
