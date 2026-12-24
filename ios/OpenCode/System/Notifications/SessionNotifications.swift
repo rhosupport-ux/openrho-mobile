@@ -90,7 +90,7 @@ nonisolated struct NotificationKeysClient: Sendable {
   var prepare: @Sendable (_ ref: String) async throws -> String
   var establish: @Sendable (_ ref: String, _ serverPublicKey: String) async throws -> Void
   var remove: @Sendable (_ ref: String) async throws -> Void
-  /// The authenticated payload, or nil when the box or key doesn't hold.
+  /// The authenticated message, or nil when the box or key doesn't hold.
   var verify: @Sendable (NotificationContent.Envelope) async -> NotificationContent.Verified?
 }
 
@@ -162,7 +162,7 @@ final class SessionNotifications {
   /// How a notification arriving in the foreground shows.
   func presentation(for envelope: NotificationContent.Envelope?) async -> UNNotificationPresentationOptions {
     var sessionID: String?
-    if let envelope { sessionID = await keys.verify(envelope)?.payload.sessionID }
+    if let envelope { sessionID = await keys.verify(envelope)?.message.sessionID }
     return DeliveredNotifications.presentation(
       sessionID: sessionID,
       visibleSessionID: visibleSessionID,
@@ -551,8 +551,9 @@ final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcur
     guard let envelope = NotificationContent.Envelope(request.content.userInfo) else { return completionHandler() }
     Task { @MainActor in
       defer { completionHandler() }
-      guard let verified = await SessionNotifications.shared.verify(envelope) else { return }
-      SessionNotifications.shared.open(ref: verified.ref, sessionID: verified.payload.sessionID)
+      guard let verified = await SessionNotifications.shared.verify(envelope),
+            let sessionID = verified.message.sessionID else { return }
+      SessionNotifications.shared.open(ref: verified.ref, sessionID: sessionID)
     }
   }
 
