@@ -4,7 +4,7 @@ import XCTest
 /// OC-528: opening the drawer with the composer's keyboard up keeps the
 /// keyboard with the card (OC-244): the composer keeps its focus, the keys
 /// slide with the card and rest beside the drawer under the card's edge,
-/// never left over the drawer, and New Session and Settings stay at the
+/// never left over the drawer, and New Chat and Settings stay at the
 /// drawer's bottom. Opens the drawer two dozen times, by every way there is
 /// (back from the home screen too), and checks every time. The traces keep the worst frame they saw (the
 /// controls' highest, the keys' furthest from the card, the card's shortest),
@@ -28,7 +28,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
       !self.closeCard.exists && self.title.exists
     }
   }
-  private var newSession: XCUIElement { app.buttons["New Session"] }
+  private var newSession: XCUIElement { app.buttons["New Chat"] }
   private var controls: XCUIElement { app.descendants(matching: .any)["drawer-controls-trace"] }
   private var keyboardTrace: XCUIElement { app.descendants(matching: .any)["drawer-keyboard-trace"] }
 
@@ -173,7 +173,7 @@ final class DrawerKeyboardStuckLabTests: SessionLabUITestCase {
       let (top, highest) = controlsPosition()
       XCTAssertEqual(top, rest, accuracy: 1, "\(what): the controls sit at the drawer's bottom")
       XCTAssertGreaterThanOrEqual(highest, rest - 1, "\(what): the controls never rose above their rest (highest \(highest))")
-      XCTAssertEqual(newSession.frame.minY, restingNewSession.minY, accuracy: 1, "\(what): New Session sits at the bottom safe area")
+      XCTAssertEqual(newSession.frame.minY, restingNewSession.minY, accuracy: 1, "\(what): New Chat sits at the bottom safe area")
       let measured = trace()
       XCTAssertEqual(measured["opens"] ?? 0, opensBefore + CGFloat(cycle + 1), "\(what): the opening was traced: \(measured)")
       XCTAssertLessThanOrEqual(measured["keysStray"] ?? .infinity, 2, "\(what): resting open, the keys were drawn away from the card, over the drawer: \(measured)")

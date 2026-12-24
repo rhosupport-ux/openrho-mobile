@@ -30,7 +30,7 @@ nonisolated struct OpenCodeControlInfo: Identifiable, Sendable {
   let summary: LocalizedStringResource
 
   static let newSession = Self(
-    id: OpenCodeControlKind.newSession, title: "New Session", symbol: "square.and.pencil",
+    id: OpenCodeControlKind.newSession, title: "New Chat", symbol: "square.and.pencil",
     summary: "Opens a new OpenRho session."
   )
   static let openSession = Self(
@@ -111,7 +111,7 @@ struct OpenSessionControlIntent: AppIntent {
 }
 
 struct NewSessionControlIntent: AppIntent {
-  static let title: LocalizedStringResource = "New Session"
+  static let title: LocalizedStringResource = "New Chat"
   static let description = IntentDescription("Opens a new OpenRho session.")
   static let supportedModes: IntentModes = .foreground
   static let isDiscoverable = false
@@ -154,7 +154,7 @@ nonisolated struct SessionControlValue: Equatable, Sendable {
       title = "Last Viewed Session"
       detail = nil
     case SessionEntity.newSessionID:
-      title = "New Session"
+      title = "New Chat"
       detail = nil
     default:
       let title = current?.title ?? entity?.title ?? ""

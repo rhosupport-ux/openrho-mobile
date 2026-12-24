@@ -92,7 +92,7 @@ nonisolated struct OpenCodeAutocompleteSession: Equatable, Hashable, Codable, Se
   init(id: String, title: String, project: String, updatedAt: Date) {
     self.id = id
     let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
-    self.title = trimmed.isEmpty ? "New Session" : trimmed
+    self.title = trimmed.isEmpty ? "New Chat" : trimmed
     self.project = project
     self.updatedAt = updatedAt
   }

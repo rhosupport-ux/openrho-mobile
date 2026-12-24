@@ -25,7 +25,7 @@ struct OpenSessionIntent: OpenIntent {
 }
 
 struct NewSessionIntent: AppIntent {
-  static let title: LocalizedStringResource = "New Session"
+  static let title: LocalizedStringResource = "New Chat"
   static let description = IntentDescription("Starts a new session in OpenRho.")
   static let supportedModes: IntentModes = .foreground
 
@@ -33,7 +33,7 @@ struct NewSessionIntent: AppIntent {
   var project: ProjectEntity?
 
   static var parameterSummary: some ParameterSummary {
-    Summary("New Session in \(\.$project)")
+    Summary("New Chat in \(\.$project)")
   }
 
   init() {}
@@ -46,7 +46,7 @@ struct NewSessionIntent: AppIntent {
 }
 
 /// The Action button's default: a call in the session you were last looking
-/// at. Its Session can instead be New Session or any session.
+/// at. Its Session can instead be New Chat or any session.
 struct StartVoiceCallIntent: AppIntent {
   static let title: LocalizedStringResource = "Start Voice Call"
   static let description = IntentDescription("Starts a voice call with OpenRho in a session. Without a session, the call starts in the one you viewed last.")

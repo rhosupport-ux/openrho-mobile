@@ -584,7 +584,7 @@ struct HomeFeature {
       if awayLong, let chosen = openAtLaunchDetail(reason: "you came back after a while") {
         sessionDetail = chosen
       } else if awayLong, openAtLaunch == .newSession {
-        // Open at Launch's New Session; Last Session restores below.
+        // Open at Launch's New Chat; Last Session restores below.
         sessionDetail = makeDraft(reason: "you came back after a while")
       } else if let rememberedID = lastViewedSessionIDs[server.persistenceID],
          let session = sessions.first(where: { $0.id == rememberedID }) {

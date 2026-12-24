@@ -87,7 +87,7 @@ final class SystemIntegrationTests: SessionLabUITestCase {
       XCTFail("The recent session is a quick action")
       throw CancellationError()
     }
-    XCTAssertTrue(springboard.buttons["New Session"].exists, "The static New Session item leads")
+    XCTAssertTrue(springboard.buttons["New Chat"].exists, "The static New Chat item leads")
     return item
   }
 
@@ -161,7 +161,7 @@ final class SystemIntegrationTests: SessionLabUITestCase {
       captureScreen("open-session-picker")
     }
     XCTAssertTrue(session.waitForExistence(timeout: 8), "The configuration lists the server's sessions")
-    XCTAssertTrue(springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'New Session'")).firstMatch.exists)
+    XCTAssertTrue(springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'New Chat'")).firstMatch.exists)
     // Last Viewed Session's subtitle names the same session; its own row comes last.
     let titles = springboard.staticTexts.matching(NSPredicate(format: "label == %@", sessionTitle))
     titles.element(boundBy: titles.count - 1).tap()

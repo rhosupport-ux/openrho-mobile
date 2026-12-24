@@ -183,7 +183,7 @@ struct DrawerListInputs: Equatable {
   /// Hides the system's bottom soft edge (`DrawerFooterBackdrop` draws one).
   var customBottom: Bool
   var hardBottomEdge: Bool
-  /// Room under the title and above New Session and Settings, beyond the
+  /// Room under the title and above New Chat and Settings, beyond the
   /// safe area the header and controls take.
   var topGap: CGFloat
   var bottomGap: CGFloat

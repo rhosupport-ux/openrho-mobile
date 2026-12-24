@@ -127,7 +127,7 @@ final class ComposerTapZoneLabTests: SessionLabUITestCase {
   func testTapsBetweenTextAndModelFocusANewSession() async throws {
     try await start(mode: "markdown", launchArguments: interfaceStyleArguments("dark"), environment: environment())
     try await openDrawer()
-    tap(button("New Session"))
+    tap(button("New Chat"))
     XCTAssertTrue(app.buttons["All Projects"].waitForExistence(timeout: 8), "A new session's draft opened")
     let field = answerField(named: "Message")
     XCTAssertTrue(field.waitForExistence(timeout: 8))

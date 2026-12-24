@@ -29,7 +29,7 @@ extension HomeFeature {
       return reduceDrawer(into: &state, action: .newSessionTapped)
     case let .prompt(text):
       // There's one new-session draft. Words already in it stay, and the
-      // prompt goes below them; New Session over a draft would clear it.
+      // prompt goes below them; New Chat over a draft would clear it.
       if state.catchUp == nil, state.subagentStack.isEmpty,
          let detail = state.sessionDetail, detail.isDraft, detail.readsOnView,
          !detail.sessionComposer.isEmpty {

@@ -522,7 +522,7 @@ stream a failed snapshot marks Home disconnected.
 
 Opening an uncached session reads its transcript for the tap
 (`CancelID.selectedTranscript`), riding out drops on `.request`. Any other
-navigation (New Session, a voice draft, Catch Up, a deletion, another tap)
+navigation (New Chat, a voice draft, Catch Up, a deletion, another tap)
 cancels that read and its retries, and an answer that still arrives belongs
 only to the detail the tap opened (`selectedTranscriptFetch`, matched on
 `detailGeneration`, which counts every move, since a live call keeps

@@ -21,7 +21,7 @@ extension ComposerAutocompleteTests {
 
     #expect(OpenCodeAutocompleteSession.isMentionable(mentionID("DrawerPolish")))
     #expect(!OpenCodeAutocompleteSession.isMentionable("ses_short"))
-    #expect(OpenCodeAutocompleteSession(id: "ses_x", title: "  ", project: "", updatedAt: .distantPast).title == "New Session")
+    #expect(OpenCodeAutocompleteSession(id: "ses_x", title: "  ", project: "", updatedAt: .distantPast).title == "New Chat")
     #expect(drawerPolish.sentToken == "@session:\(mentionID("DrawerPolish"))")
 
     // Only the mention already open keeps single spaces in its query.

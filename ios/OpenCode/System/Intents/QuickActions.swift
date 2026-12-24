@@ -8,7 +8,7 @@ import UIKit
 /// recent sessions to fill the rest.
 nonisolated struct SystemQuickAction: Equatable, Sendable {
   static let limit = 4
-  /// New Session is declared in Info.plist, so it shows before first launch.
+  /// New Chat is declared in Info.plist, so it shows before first launch.
   static let staticCount = 1
 
   enum Kind: String, Sendable {

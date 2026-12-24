@@ -1,6 +1,6 @@
 import XCTest
 
-/// The drawer's list scrolls on beneath its title and its New Session and
+/// The drawer's list scrolls on beneath its title and its New Chat and
 /// Settings controls, against `scripts/gauntlet-fixture.py`: Pinned and
 /// Recents scroll away with their rows rather than sticking, rows are laid
 /// out under the title (no hard edge where the list used to stop), the last
@@ -72,13 +72,13 @@ final class DrawerEdgesTests: GauntletUITestCase {
     try await waitUntil(timeout: 10) { newest.exists }
     try await Task.sleep(for: .seconds(1.5))
     let search = app.buttons["drawer-search"]
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     XCTAssertTrue(search.waitForExistence(timeout: 5))
     XCTAssertTrue(newSession.exists)
     let headerBottom = search.frame.maxY
     XCTAssertTrue(
       rows.contains { $0.frame.maxY > newSession.frame.minY + 8 },
-      "Rows are laid out beneath New Session and Settings, not stopped above them"
+      "Rows are laid out beneath New Chat and Settings, not stopped above them"
     )
     capture("drawer-edges-top-\(appearance)")
 
@@ -96,7 +96,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
     XCTAssertFalse(recents.exists && recents.isHittable, "Recents scrolls away with its rows; it never sticks")
     capture("drawer-edges-mid-\(appearance)")
 
-    // At the end: the last row scrolls clear of New Session and Settings.
+    // At the end: the last row scrolls clear of New Chat and Settings.
     try await markSyncPoint()
     for _ in 0..<3 { try await scrollUp(700) }
     // The oldest session ends Recents.
@@ -159,24 +159,24 @@ final class DrawerEdgesTests: GauntletUITestCase {
     try await Task.sleep(for: .seconds(1))
     XCTAssertTrue(drawerRow(id(6)).isHittable, "The drawer stays open: the title band kept the tap")
 
-    // Rows lie beneath New Session: a tap in the leading margin beside it is
-    // swallowed (never opens the row beneath it), and a tap on New Session's
+    // Rows lie beneath New Chat: a tap in the leading margin beside it is
+    // swallowed (never opens the row beneath it), and a tap on New Chat's
     // upper edge opens a new session draft rather than the row beneath it.
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     XCTAssertTrue(
       rows.contains { $0.frame.minY < newSession.frame.minY + 4 && $0.frame.maxY > newSession.frame.minY + 4 },
-      "A row lies beneath New Session's top edge"
+      "A row lies beneath New Chat's top edge"
     )
     let marginPoint = CGPoint(x: max(newSession.frame.minX / 2, 4), y: newSession.frame.midY)
     app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: marginPoint.x, dy: marginPoint.y)).tap()
     try await Task.sleep(for: .milliseconds(600))
-    XCTAssertTrue(newSession.isHittable, "The drawer stays open: a tap beside New Session never opens the row beneath it")
+    XCTAssertTrue(newSession.isHittable, "The drawer stays open: a tap beside New Chat never opens the row beneath it")
 
     newSession.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
     try await waitUntil(timeout: 5) { self.button("Open sessions").isHittable }
     XCTAssertTrue(
       app.buttons["All Projects"].waitForExistence(timeout: 5),
-      "New Session's upper half opened a new session, not the row beneath it"
+      "New Chat's upper half opened a new session, not the row beneath it"
     )
   }
 
@@ -209,7 +209,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
       .map { String(format: "%02x", $0) }.joined()
     let hardValuesHex = Data(#"{"drawer.edge.bottom.mode":"custom","drawer.edge.bottomEdge":"hard"}"#.utf8)
       .map { String(format: "%02x", $0) }.joined()
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     for (style, hex, checkCustomBottom, checkSteps, tag) in [
       ("light", "", false, false, "light-system-default"),
       ("dark", customBottomHex, true, true, "dark-custom-bottom"),
@@ -343,7 +343,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
   }
 
   /// With the session's keyboard up, opening the drawer keeps the bottom edge
-  /// anchored at the drawer's bottom (covering rows below New Session and
+  /// anchored at the drawer's bottom (covering rows below New Chat and
   /// Settings) while rows mid-list at the keyboard's top edge stay sharp, in
   /// both dark and light appearances and both system and custom bottom modes.
   func testBottomEdgeStaysAtTheDrawerBottomWithTheSessionKeyboardUp() async throws {
@@ -365,7 +365,7 @@ final class DrawerEdgesTests: GauntletUITestCase {
     try await waitUntil(timeout: 10) { newest.exists }
     try await Task.sleep(for: .seconds(1))
 
-    let newSession = app.buttons["New Session"]
+    let newSession = app.buttons["New Chat"]
     let settings = app.buttons["Settings"]
     let bottomTrace = app.descendants(matching: .any)["drawer-bottom-edge-trace"]
 

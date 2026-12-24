@@ -380,7 +380,7 @@ struct SessionNavigationCommands: Commands {
 
   var body: some Commands {
     CommandMenu("Sessions") {
-      Button("New Session") {
+      Button("New Chat") {
         scene?.startNewSession()
       }
       .keyboardShortcut("n", modifiers: [.command, .shift])

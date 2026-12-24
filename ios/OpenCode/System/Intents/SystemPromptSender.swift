@@ -51,7 +51,7 @@ nonisolated enum SystemPromptSender {
     } else if target != SessionEntity.newSessionID, let last = entry?.lastViewed {
       session = (last.id, last.title)
     }
-    // New Session, or Last Viewed with nothing viewed yet.
+    // New Chat, or Last Viewed with nothing viewed yet.
     let project = session == nil ? entry?.projects.first : nil
     if session == nil, project == nil { throw Failure.noProject }
     let title = project?.name ?? session?.title ?? ""

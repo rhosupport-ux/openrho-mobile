@@ -148,7 +148,7 @@ extension SessionView {
           // Its label grows over the title.
           .zIndex(1)
       }
-      // One capsule from the draft on: New Session over its project, then
+      // One capsule from the draft on: New Chat over its project, then
       // the session's title, in place.
       headerTitle
       .background {
@@ -184,12 +184,12 @@ extension SessionView {
     }
   }
 
-  /// What the header capsule reads: a draft's New Session, and once its
+  /// What the header capsule reads: a draft's New Chat, and once its
   /// session exists the session's title. The server's placeholder title
   /// reads the same as the draft's, so the first send changes nothing here;
   /// a real title blur-replaces it in the same capsule.
   private var headerTitleText: String? {
-    let untitled = store.isFirstChat ? "New Chat" : "New Session"
+    let untitled = "New Chat"
     guard let session = store.session else { return store.isDraft ? untitled : nil }
     let title = session.title.trimmingCharacters(in: .whitespacesAndNewlines)
     if title.isEmpty || title.caseInsensitiveCompare("New session") == .orderedSame { return untitled }
@@ -214,9 +214,9 @@ extension SessionView {
       let project = headerProjectName
       let projectStyle = Self.headerProjectColor(for: colorSchemeContrast)
       let isDraft = store.isDraft
-      // A session just made from this draft reads New Session as the draft
+      // A session just made from this draft reads New Chat as the draft
       // did, without a resync's breathing.
-      let isSyncing = !isDraft && !(store.session?.id == store.draftBecameSessionID && (latestTitle == "New Session" || latestTitle == "New Chat"))
+      let isSyncing = !isDraft && !(store.session?.id == store.draftBecameSessionID && latestTitle == "New Chat")
         && (store.isResyncing || store.sessionSheet?.operation == .autoRenaming)
       // Auto Rename's new title waits for the breath to ease back to full;
       // another session switched in place shows its own title at once.

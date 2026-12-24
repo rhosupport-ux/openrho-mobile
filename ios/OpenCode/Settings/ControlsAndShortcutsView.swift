@@ -150,11 +150,11 @@ struct ControlsAndShortcutsView: View {
       // phrase each.
       FeatureRow("Ask OpenRho", symbol: "text.bubble", color: .blue, detail: "“Ask OpenRho”")
       FeatureRow("Start Voice Call", symbol: "waveform", color: .indigo, detail: "“Call OpenRho”")
-      FeatureRow("New Session", symbol: "square.and.pencil", color: .blue, detail: "“New OpenRho session”")
+      FeatureRow("New Chat", symbol: "square.and.pencil", color: .blue, detail: "“New OpenRho session”")
       FeatureRow("Open Session", symbol: "bubble.left", color: .teal, detail: "“Open <session> in OpenRho”")
       FeatureRow(
         "Home Screen", symbol: "apps.iphone", color: .gray,
-        detail: "Touch and hold the OpenRho icon for New Session and recent sessions."
+        detail: "Touch and hold the OpenRho icon for New Chat and recent sessions."
       )
       FeatureRow(
         "Spotlight", symbol: "magnifyingglass", color: .gray,

@@ -186,7 +186,7 @@ extension HomeFeature.State {
   var feedbackContext: FeedbackContext {
     let detail = topDetail
     return FeedbackContext(
-      screen: detail?.session == nil ? "New Session" : "Session",
+      screen: detail?.session == nil ? "New Chat" : "Session",
       instance: server.friendlyName,
       model: detail?.currentModel.map { "\($0.providerID)/\($0.id)" },
       agent: detail?.session?.agent ?? detail?.sendAgent

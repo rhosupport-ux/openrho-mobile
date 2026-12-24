@@ -22,7 +22,7 @@ final class ControlsAndShortcutsUITests: SessionLabUITestCase {
     let note = app.staticTexts["controls-widget-note"]
     XCTAssertTrue(note.waitForExistence(timeout: 3))
     XCTAssertTrue(note.label.contains("no Home Screen widgets"))
-    for control in ["New Session", "Open Session", "Start Call"] {
+    for control in ["New Chat", "Open Session", "Start Call"] {
       XCTAssertTrue(app.staticTexts[control].firstMatch.exists, "\(control) is listed")
     }
 

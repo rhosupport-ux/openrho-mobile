@@ -258,7 +258,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   first frame), else a draft; a newly connected server opens a draft. What a launch or
   a return after 60 minutes in the background (`HomeFeature.newSessionAfterAway`, timed
   from `appLeftAt`, which outlives the process) shows is **Open at Launch**'s choice
-  (below). Under **New Session**, coming back or launching after the hour opens a draft
+  (below). Under **New Chat**, coming back or launching after the hour opens a draft
   instead (`HomeFeature+NewSessionAfterAway.swift`); Last Viewed still names the old
   session. A warm return decides on the way in (`sceneWillEnterForeground`, the scene's
   background → inactive), before the app draws its first frame and before it's
@@ -277,9 +277,9 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   - **Last Session** (the default, `OpenAtLaunch.defaultBase`, one constant to flip
     back): never switches. A launch or a return after any absence stays on, or
     restores, the last viewed session; with nothing remembered, a draft.
-  - **New Session**: #349's rule above, a draft after the hour.
+  - **New Chat**: #349's rule above, a draft after the hour.
   - **A chosen session** (`.session(id, unchecked:)`, shown in the picker by its title,
-    and only while one is chosen): opens wherever New Session would open a draft (a
+    and only while one is chosen): opens wherever New Chat would open a draft (a
     launch with nothing remembered, a launch after the hour, and a warm return after
     the hour); a launch within the hour still restores Last Viewed. `returnedToApp`
     returns it and `returnToApp` opens it through `openViewedSession`, so it becomes
@@ -288,7 +288,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   - The ⋯ menu's **Open at Launch** (a checkmarked toggle under Mute;
     `HomeFeature.Action.toggleOpenAtLaunch`) chooses its session, moving it from any
     other; unchecking it returns to the choice it replaced (`unchecked`), as does
-    choosing New Session or Last Session in Settings
+    choosing New Chat or Last Session in Settings
     (`HomeSettingsFeature.Action.openAtLaunchChanged`). The footer reads “What the app
     shows when you open it, or come back after an hour away.”
   - The same exceptions win over every choice: a live call or recording, and anything
@@ -362,7 +362,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   whose baseline is now Sidebar Grey.
 - The drawer's controls line up with the session beside it (an iPad's sidebar, or the
   phone's drawer open over the card): search's centre sits on the session header
-  buttons' centre line, and New Session and Settings on the resting composer's, level
+  buttons' centre line, and New Chat and Settings on the resting composer's, level
   with its +. Their vertical room is derived from those metrics, not tuned.
 - A row runs while its session or any session in its family runs (each subagent
   runs its own); shells never count. Running state comes only from
@@ -513,9 +513,9 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
 - Header: a `safeAreaInset` with `DrawerHeaderBackdrop`. Scroll-under-header progress is
   clamped to `0...DrawerTunables.fade` and held in `DrawerHeaderScrollState`, which only
   `DrawerHeaderBackdrop` reads so scrolling never invalidates `HomeView` or the drawer
-  list. Footer (New Session pill and Settings cog) uses the system scroll edge
+  list. Footer (New Chat pill and Settings cog) uses the system scroll edge
   (`drawer.edge.bottom.mode = .system`).
-  New Session's symbol reads centred on the pill's round end at every text size: its
+  New Chat's symbol reads centred on the pill's round end at every text size: its
   blurred optical centre sits on the end-cap's centre (`DrawerNewSessionLabel`: leading
   `(footerHeight − glyph) / 2` less `drawer.footer.glyphBearing`, scaled; the symbol lifted
   `drawer.footer.glyphRise`, scaled; trailing `drawer.footer.padding`; OC-477,
@@ -524,7 +524,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   one call button and the drawer's voice action: the leading half of one glass capsule
   with Settings (`DrawerFooterTrailing`, `GlassEffectContainer` and
   `glassEffectUnion(id: "footer")`, each half a `footerHeight` square), one row with
-  New Session: `[ New Session ]   [ Call | Settings ]`. It replaced the session
+  New Chat: `[ New Chat ]   [ Call | Settings ]`. It replaced the session
   composer's call button (Ryan, Simon and Sebastian, #mooey: calling is a global action,
   not a composer one). A full-width bar above the row (#387) went back into the capsule;
   its live-call behaviour stayed. It shows, with or without a voice set up, while there is something to call (`drawerOffersCall`) or a
@@ -540,7 +540,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   (`openSystemDestination(.lastViewed, startsCall: true)`); with no session to fall back
   on either, the drawer offers no call rather than open a project picker behind itself.
   It plays no haptic of its own: the call's start (`callStarted`) does. The Delegator
-  setting applies as to any call. Disabled while disconnected, like New Session.
+  setting applies as to any call. Disabled while disconnected, like New Chat.
   During a call, and until an ended or failed call lets go of the screen (its exit, or its
   failure card closed: `drawerCallIsLive` is `sessionDetail.voice != nil`, as the
   composer's call button used to wait), it shows a green `phone.badge.waveform.fill` (VoiceOver
@@ -556,20 +556,20 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   ending with the drawer open flies into that circle fading, since the button is glass
   (`FloatingCallCenter.drawerCallButton`, `landingButton`). With the drawer shut the
   session screen has no call button, so a call ending fades where it rests.
-  At accessibility text sizes New Session becomes a circle like its neighbours when its
+  At accessibility text sizes New Chat becomes a circle like its neighbours when its
   words don't fit even at their 0.7 minimum scale (measured against a hidden copy of the
   label at that scale), named by the Large Content Viewer, not “New S…”. Beside the Call
   button and Settings they fit on a phone about 414 pt wide or wider; narrower phones get
   the circle (`DrawerNewSessionFitTests`).
   The footer's Spacer is its gap (`Spacer(minLength: 12)` in a zero-spacing row), so it
-  doesn't take a second spacing New Session's words need.
+  doesn't take a second spacing New Chat's words need.
   Rows scrolled under the footer never take a touch across its full height
   (`DrawerListCollectionView.footerBand = safeArea.bottom + footerReach`, active
   whenever search isn't focused): the list turns away touches behind both the bar and
-  the raised upper half of the buttons, so a tap aimed at New Session, Call or
+  the raised upper half of the buttons, so a tap aimed at New Chat, Call or
   Settings — or catching a margin, gap, corner or disabled button — can't open a
   session row behind it. A turned-away tap that reaches `DrawerListController.view`
-  instead of the SwiftUI controls is mapped back to New Session, Call or Settings by
+  instead of the SwiftUI controls is mapped back to New Chat, Call or Settings by
   `DrawerFooterHitTarget` (`DrawerListActions.footerTapped`, yielding to
   `DirectionalPanGestureRecognizer`), and margins/gaps are swallowed
   (`DrawerFooterTapTests`). `drawerControlsRaisedTargets` stays inside
@@ -581,7 +581,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   opening, while open and after closing, within 1 pt.
 - **List**: a `UICollectionView` (compositional list layout, diffable data source;
   `DrawerListController`, hosted by `DrawerListView`). Only the list is UIKit: the glass
-  title, search, New Session and Settings stay SwiftUI, and Catch Up, What’s New, the
+  title, search, New Chat and Settings stay SwiftUI, and Catch Up, What’s New, the
   deletion error and the empty state are SwiftUI in `UIHostingConfiguration` cells. The
   controller reads Home’s state itself with `withObservationTracking` and flushes on the
   layout pass, so a change and the reveal land in the same frame and a pin drop is laid
@@ -852,10 +852,10 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   be found, the keys stay and step down once the drawer rests open. Typing never reaches
   the composer while held (`isHeld`). Catch Up, the iPad sidebar, and a pushed subagent
   dismiss the keyboard instead. Known gap: the keys can lag the card by a frame; tests
-  record it as an expected failure. New Session and Settings take their bottom inset
+  record it as an expected failure. New Chat and Settings take their bottom inset
   from the window's safe area (`onWindowBottomInset`), never the keyboard's, so the
   controls never strand mid-screen above the keys (OC-528).
-  Accessibility still reports held keys at the system's frame, over New Session and
+  Accessibility still reports held keys at the system's frame, over New Chat and
   Settings, so UI tests tap them with `tapDrawerFooter` (OC-560).
   `DrawerKeyboardLabTests`, `DrawerKeyboardTests.testTheKeysSlideWithTheCard`,
   `DrawerKeyboardTests.keysReframedUnderTheSlideComeBackToTheScreen`,
@@ -870,7 +870,7 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   cached projects with no folder reads until **Choose Folder…** is opened. It uses
   inset-grouped action and project rows, secondary footnote paths truncated in the
   middle, and a reserved checkmark column (`projectPicker.rows.*`).
-- New Session's visible recent folders keep their slots for the current draft visit,
+- New Chat's visible recent folders keep their slots for the current draft visit,
   including recency refreshes. A new draft identity or server resets every slot to
   that draft's current recency order, even when the list stays on screen.
   A choice outside those five replaces the last slot;
@@ -1089,9 +1089,9 @@ window and every path below is off there (`SceneWindows.isSupported`,
   can find and try it. Spec: [system-integrations.md](system-integrations.md#controls--shortcuts-page).
 - **Sessions** page (`SessionsSettingsView`, `Settings › Sessions`, D-145 option 2):
   regular preferences for the session screen, grouped by where they act.
-  - **Open at Launch** (`settings-open-at-launch`): New Session, Last Session, or the
+  - **Open at Launch** (`settings-open-at-launch`): New Chat, Last Session, or the
     session chosen from its ⋯ menu (see Open at Launch above).
-  - **New Sessions:** **Start In** (`@Shared(.newSessionStart)`, `NewSessionStart`), as Rune
+  - **New Chats:** **Start In** (`@Shared(.newSessionStart)`, `NewSessionStart`), as Rune
     desktop's “New sessions start in”. **Default Directory** (the default) starts a draft
     that names no folder in the folder the server was started in (`GET /api/location`,
     read on every connect into `HomeFeature.Action.defaultDirectoryLoaded` and kept with
@@ -1304,7 +1304,7 @@ the contract is <https://blhp.app/docs/feedback.md>, which rejects unknown field
   the page's foot (`.safeAreaBar(edge: .bottom)`, so it stays in reach above the scroll
   edge), labelled by what it does: “Try It” for a prompt (VoiceOver hint “Opens a new
   session with the prompt typed in”), “Open Themes” for a Settings page, “Manage Servers”,
-  “Start a Call” or “Set Up Voice”, “Choose a Model”, “New Session”. Entries without one
+  “Start a Call” or “Set Up Voice”, “Choose a Model”, “New Chat”. Entries without one
   show no button. A smaller change with a `tryIt` opens a page too (the same
   `WhatsNewDetail`); the rest stay plain rows. The button sends
   `WhatsNewFeature.Action.tryTapped(_:from:)` with the entry's ID: a Settings page pushes

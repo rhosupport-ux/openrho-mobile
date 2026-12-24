@@ -8,7 +8,7 @@ import Foundation
 // network.
 
 /// A session, or one of two choices that aren't one yet: **Last Viewed
-/// Session** and **New Session**. Real sessions are server-scoped
+/// Session** and **New Chat**. Real sessions are server-scoped
 /// (`<serverKey>:<sessionID>`).
 nonisolated struct SessionEntity: AppEntity, IndexedEntity {
   static let typeDisplayRepresentation: TypeDisplayRepresentation = "Session"
@@ -54,9 +54,9 @@ nonisolated struct SessionEntity: AppEntity, IndexedEntity {
     Self(id: lastViewedID, title: "Last Viewed Session", detail: server?.lastViewed?.title)
   }
 
-  /// New Session, naming the project it starts in.
+  /// New Chat, naming the project it starts in.
   static func newSession(in server: SessionDirectory.Server?) -> Self {
-    Self(id: newSessionID, title: "New Session", detail: server?.projects.first?.name)
+    Self(id: newSessionID, title: "New Chat", detail: server?.projects.first?.name)
   }
 
   /// Where choosing this takes you.
@@ -145,7 +145,7 @@ nonisolated extension SessionDirectory {
     }
   }
 
-  /// Last Viewed Session and New Session, then the current server's pinned
+  /// Last Viewed Session and New Chat, then the current server's pinned
   /// and recent sessions in drawer order.
   func suggestedSessionEntities() -> [SessionEntity] {
     let choices: [SessionEntity] = [.lastViewed(in: current), .newSession(in: current)]

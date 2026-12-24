@@ -589,7 +589,7 @@ extension SessionFeature {
       state.queuedAgentPicks[messageID] = nil
     }
     let backgroundKey = delivery == .steer ? claimAutoBackground(for: messageID, in: &state) : nil
-    // A New Session the share sheet may already have made is the one this creates.
+    // A New Chat the share sheet may already have made is the one this creates.
     let newSessionID = state.sharedSessionID
     state.sharedSessionID = nil
     return .merge(

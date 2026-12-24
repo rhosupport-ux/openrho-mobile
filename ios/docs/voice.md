@@ -504,7 +504,7 @@ Working, Speaking, Both Speaking and Needs Your Input, silently.
   start it again.
 - The screen stays awake while connecting or connected in the foreground
   (`keepsScreenAwake` → `ScreenAwakeClient`, which re-enables only what it disabled).
-- The call follows the screen: the drawer retargets it, New Session moves it to the
+- The call follows the screen: the drawer retargets it, New Chat moves it to the
   draft, and every move sends the voice model new instructions. A call on a draft is
   covered in [composer.md](composer.md#new-session-draft).
 - Switches the user makes (orb, drawer, a tap) stay quiet: no “Now talking in …” tag on

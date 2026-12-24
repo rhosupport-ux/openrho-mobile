@@ -3,7 +3,7 @@
 import Sharing
 import SwiftUI
 
-/// Settings › Sessions: Open at Launch, New Sessions (where they start), Thinking and
+/// Settings › Sessions: Open at Launch, New Chats (where they start), Thinking and
 /// Composer (Return Key Sends and the default agent), and Sound Effects.
 struct SessionsSettingsView: View {
   /// The folder the connected server was started in, once it has said.
@@ -21,7 +21,7 @@ struct SessionsSettingsView: View {
     List {
       Section {
         Picker("Open at Launch", selection: Binding(get: { openAtLaunch }, set: { send(.openAtLaunchChanged($0)) })) {
-          Text("New Session").tag(OpenAtLaunch.newSession)
+          Text("New Chat").tag(OpenAtLaunch.newSession)
           Text("Last Session").tag(OpenAtLaunch.lastSession)
           if openAtLaunch.sessionID != nil {
             Text(openAtLaunchTitle ?? "Session").tag(openAtLaunch)
@@ -37,7 +37,7 @@ struct SessionsSettingsView: View {
         }
         .accessibilityIdentifier("settings-new-session-start")
       } header: {
-        Text("New Sessions")
+        Text("New Chats")
       } footer: {
         Text(startFooter)
       }
