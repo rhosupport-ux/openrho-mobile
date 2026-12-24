@@ -63,7 +63,7 @@ jobs:
           echo "SIM=$sim" >> "$GITHUB_ENV"
           xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" > /dev/null
           xcodebuild test-without-building -xctestrun "$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)" -destination "id=$sim" -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests -only-testing:OpenCodeTests/ForYouTests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests -only-testing:OpenCodeTests/ForYouTests -only-testing:OpenCodeTests/PhoneModelsTests \
             -only-testing:OpenCodeTests/CatchUpTests -only-testing:OpenCodeTests/CatchUpFinishTests -only-testing:OpenCodeTests/WhatsNewTests \
             -only-testing:OpenCodeTests/OpenCodeClientDecodingTests -only-testing:OpenCodeTests/OpenCodeEventDecodingTests > "$L" 2>&1 || c=$?
           grep -E "✘|Test run with|crash|Restarting|(LocalServer|ForYou)Tests.*✔" "$L" | sort -u | head -90; tail -4 "$L"
