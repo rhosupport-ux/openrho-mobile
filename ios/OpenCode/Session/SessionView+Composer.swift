@@ -389,7 +389,7 @@ extension SessionView {
   private var composerTalk: ComposerControls.Talk {
     if callOwnsAudio { return .onCall }
     let isEmpty = !store.hasPromptContent && !hasComposerAttachments
-    return isEmpty && !callLanding && callStore == nil ? .offered : .none
+    return isEmpty && !callLanding && callStore == nil && store.offersTalk ? .offered : .none
   }
 
   private var composerPinnedExpanded: Bool {

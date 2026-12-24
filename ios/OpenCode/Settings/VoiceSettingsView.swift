@@ -31,10 +31,7 @@ struct VoiceSettingsFeature {
     @Shared(.openAIAPIKey) var openAIAPIKey: String?
     @Shared(.xaiAPIKey) var xaiAPIKey: String?
     @Shared(.verifiedVoiceKeyFingerprint) var verifiedKeyFingerprint: String?
-    /// Rho Omni's configuration and last catalog answer, for its Settings row.
-    @Shared(.rhoVoiceCredential) var rhoVoiceCredential
-    @Shared(.rhoVoiceCatalogAnswer) var rhoVoiceCatalogAnswer: RhoVoiceCatalogAnswer?
-    @Shared(.rhoVoiceEntitlement) var rhoVoiceEntitlement: RhoVoiceEntitlement?
+    @Shared(.talkWay) var talkWay
     var isEditingKey = false
     var revealsKey = false
     var isCheckingKey = false
@@ -64,17 +61,19 @@ struct VoiceSettingsFeature {
     }
 
     /// The Voice Provider row stands in for the key row. Grok always uses
-    /// this iPhone's xAI key, so it keeps its key row; Rho Omni keeps its own
-    /// RHOBEAR Omni setup row (gateway, account, catalog) instead.
-    var showsProviderRow: Bool { voiceEngine != .grok && voiceEngine != .rhobearOmni }
+    /// this iPhone's xAI key, so it keeps its key row.
+    var showsProviderRow: Bool { voiceEngine != .grok }
 
-    /// Rho Omni's availability, from configuration and the catalog probe only.
-    var rhoVoiceAvailability: RhoVoiceAvailability {
-      RhoVoiceAvailability.resolve(
-        gateway: rhoVoiceCredential.gateway, token: rhoVoiceCredential.token,
-        answer: rhoVoiceCatalogAnswer, entitlement: rhoVoiceEntitlement
-      )
+    var offersFreeTalk: Bool {
+      @Dependency(\.freeTalk) var freeTalk
+      return freeTalk.isOffered()
     }
+
+    /// Calls run on this device alone; `route` is the way with a key.
+    var talksFree: Bool { TalkWay.isFree(talkWay, hasPhoneKey: hasOpenAIKey, voiceServer: voiceServer) }
+
+    /// A live voice model could take a call now.
+    var ownKeyIsReady: Bool { showsProviderRow ? providerCatalog.active.isReady : route.isAvailable }
 
     var serverVoiceSupport: ServerVoiceSupport {
       broker.support(in: serverVoiceSupportByServer)
@@ -83,8 +82,7 @@ struct VoiceSettingsFeature {
     var route: VoiceRoute {
       broker.route(
         engine: voiceEngine, support: serverVoiceSupport, hasOpenAIKey: hasOpenAIKey,
-        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-        rhoVoiceReady: rhoVoiceAvailability.isReady
+        hasXAIKey: !(xaiAPIKey ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
       )
     }
 
@@ -135,6 +133,7 @@ struct VoiceSettingsFeature {
     case task
     case voiceModeEnabledChanged(Bool)
     case voiceEngineChanged(VoiceEngine)
+    case talkWaySelected(TalkWay)
     case routeChanged
     case keyRowTapped
     case apiKeyEdited(String)
@@ -196,6 +195,10 @@ struct VoiceSettingsFeature {
         guard state.keySource.isPhoneKey else { return .none }
         return verifyCurrentKey(state: &state, debounce: true)
 
+      case let .talkWaySelected(way):
+        if state.talkWay != way { state.$talkWay.withLock { $0 = way } }
+        return .none
+
       case let .voiceEngineChanged(engine):
         return pick(engine, state: &state)
 
@@ -245,7 +248,7 @@ struct VoiceSettingsFeature {
           if state.xaiAPIKey != saved {
             state.$xaiAPIKey.withLock { $0 = saved }
           }
-        // Rho Omni has no phone key: its account lives in RHOBEAR Omni settings.
+        // RHOBEAR's own voice never takes a key.
         case .rhobear:
           break
         }

@@ -128,9 +128,39 @@ starting call to another provider, so the check runs again right before the call
 - Play GPT-Live audio through `PlaybackScheduler`'s growing pre-roll; never schedule it
   straight on arrival.
 
+## Free Talk
+
+Not shipped yet: `FreeTalkClient.ships` turns it on, `OPENCODE_LAB_FREE_TALK=1` in a debug build. Without it
+the wave and the drawer’s Call stay away while no voice could answer (`offersTalk`).
+
+What the wave does before anybody sets anything up (`Voice/Free/`, `TalkWay`): this device
+hears and speaks, the session's own model answers. No key, no server of ours, no voice model.
+
+- `FreeCallCoordinator` takes the place of a voice model behind the same `VoiceCallClient`
+  events, so the orb, the transcript, mute and End are the ones every call has. A turn goes
+  into the session through `delegate`; its reply is said sentence by sentence as the session's
+  live text arrives (`FreeCallFeed`), and `completeFunction` says only what was not said yet.
+- Hearing (`FreeCallEars`): `SpeechAnalyzer`, the one dictation uses; a language or device it
+  does not serve gets `SFSpeechRecognizer`, on this device when it supports that. When it does
+  not, the sheet before the first call says that Apple turns the speech into words.
+- Speaking (`FreeCallMouth`): `AVSpeechSynthesizer` written to PCM and played by the call's
+  own engine, so echo cancellation knows it. The voice is the one Listen uses.
+- A turn ends 1.2 s after the last new word; sound still coming in holds it, 4 s at most.
+  Words over the answer cut it off, unless seven in ten of them are the answer's own (echo) or
+  they are only listening sounds (“mhm”). “Stop” only silences. A tap on the orb does too.
+- While the session works: one short line after 6, 25 and then every 60 seconds, never over
+  anybody. Code, tables and links are named, not read (`FreeCallText`).
+- `TalkWay` is the pick in Settings › Voice. Automatic means free until a key or a provider
+  was set up. The sheet “Talk with Rho” shows once, with Start Talking.
+- Lab: `OPENCODE_LAB_VOICE_INPUT` speaks for the person. The demo call, the stand-in servers
+  and `OPENCODE_LAB_OPENAI_KEY` switch the free way off.
+
 ## RHOBEAR Omni and Listen
 
-- RHOBEAR Omni stores its gateway and account token as one `RhoVoiceCredential`
+- **Omni is not offered** (`VoiceEngine.offered`) until its server answers. No screen asks for
+  an address or a token: the RHOBEAR sign-in the app has will be the key.
+
+- Kept underneath, reached by no route: Omni stores its gateway and account token as one `RhoVoiceCredential`
   keychain record. Every probe and call captures one immutable configuration;
   a failed keychain read or save fails closed rather than combining origins and
   tokens from different records. Changing the origin requires re-entering the token.

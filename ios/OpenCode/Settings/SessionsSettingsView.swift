@@ -47,7 +47,7 @@ struct SessionsSettingsView: View {
         }
         .accessibilityIdentifier("settings-thinking")
       } footer: {
-        Text("What a model thinks before it answers. Folded shows how long it took; tap to read it.")
+        Text("What a model thinks before it answers. Folded shows its newest lines while it thinks, then how long it took; tap to read it.")
       }
       Section {
         Toggle("Return Key Sends", isOn: Binding(get: { returnKeySends }, set: { send(.returnKeySendsChanged($0)) }))

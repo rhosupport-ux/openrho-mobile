@@ -145,38 +145,44 @@ struct VoiceSettingsView: View {
 
   private var thinksSection: some View {
     Section {
+      if store.offersFreeTalk {
+        Button {
+          store.send(.talkWaySelected(.free))
+        } label: {
+          VoiceChoiceRow(
+            title: "Free, on This \(ThisDevice.name)", note: "Apple hears you and speaks; this session’s own model answers. No key.",
+            isPicked: store.talksFree
+          )
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(store.talksFree ? .isSelected : [])
+        .accessibilityIdentifier("talk-way-free")
+      }
       if store.showsProviderRow {
         VoiceProviderSettingsRow(store: store, send: send)
       }
       if let current = store.pageEngine {
         ForEach(VoiceProvider.callable.flatMap(\.engines)) { engine in
+          let isPicked = engine == current && !store.talksFree
           Button {
+            store.send(.talkWaySelected(.ownKey))
             store.send(.voiceEngineChanged(engine))
             send(.voiceEngineChanged(engine))
           } label: {
             VoiceChoiceRow(
-              title: engine.title, note: engine == .grok ? "With your own \(engine.provider.name) key" : engine.provider.name, isPicked: engine == current
+              title: engine.title, note: engine == .grok ? "With your own \(engine.provider.name) key" : engine.provider.name, isPicked: isPicked
             )
           }
           .buttonStyle(.plain)
-          .accessibilityAddTraits(engine == current ? .isSelected : [])
+          .accessibilityAddTraits(isPicked ? .isSelected : [])
           .accessibilityIdentifier("voice-engine-\(engine.rawValue)")
         }
-      }
-      if store.voiceEngine == .rhobearOmni {
-        // Rho Omni's gateway, account and catalog.
-        NavigationLink {
-          RhoVoiceSettingsView()
-        } label: {
-          LabeledContent("RHOBEAR Omni", value: store.rhoVoiceAvailability.label)
-        }
-        .accessibilityIdentifier("rho-omni-row")
       }
       if store.showsDelegatorRow {
         VoiceDelegatorSettingsRow(store: store, send: send)
       }
     } footer: {
-      Text(store.voiceEngine == .rhobearOmni ? "Calls use your RHOBEAR account on the configured voice gateway." : store.keySource.footer)
+      Text(store.talksFree ? "Rho talks with the voice you pick under Speaks." : store.keySource.footer)
     }
   }
 
@@ -196,17 +202,23 @@ struct VoiceSettingsView: View {
         }
         .accessibilityIdentifier("voice-keys-openai")
       }
-      LabeledContent("Google", value: store.googleKeyValue)
-        .accessibilityIdentifier("voice-keys-google")
+      NavigationLink {
+        ComputerKeyPage(kind: .google)
+      } label: {
+        LabeledContent("Google", value: store.googleKeyValue)
+      }
+      .accessibilityIdentifier("voice-keys-google")
+      NavigationLink("Keys for Your Chats") { ComputerKeyPage(kind: .chats) }
+        .accessibilityIdentifier("voice-keys-chats")
     } header: {
-      Text("Paste a key")
+      Text("Keys for Live Talking")
     } footer: {
-      Text("We see whose it is and test it. The key stays on this \(ThisDevice.name). A Google key goes on your computer.")
+      Text("Only a live voice model needs one of these two. For your chats any provider works. A key you paste here is tested and stays on this \(ThisDevice.name).")
     }
   }
 
   private var callsSection: some View {
-    Section("Calls") {
+    Section {
       Toggle(
         "Enable Voice",
         isOn: Binding(
@@ -251,6 +263,12 @@ struct VoiceSettingsView: View {
         Text("Call History")
       }
       .accessibilityIdentifier("diagnostics-history")
+    } header: {
+      Text("Calls")
+    } footer: {
+      Text(store.offersFreeTalk || store.ownKeyIsReady
+        ? "Shows the wave in the message box. Tap it and talk."
+        : "The wave comes into the message box once a voice can answer: see Keys for Live Talking above.")
     }
   }
 

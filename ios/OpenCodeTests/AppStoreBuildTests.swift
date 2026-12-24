@@ -62,14 +62,15 @@ struct AppStoreBuildTests {
               serverVoiceSupport: support, hasOpenAIKey: true, hasXAIKey: true
             )
             #expect(route.engine != .grok)
-            if !serverVoiceEnabled, engine != .rhobearOmni {
+            #expect(route.engine != .rhobearOmni)
+            if !serverVoiceEnabled {
               #expect(route == .phoneKey(engine == .realtime ? .realtime : .gptLive))
             }
           }
         }
       }
     }
-    #expect(!VoiceProvider.callable.contains(.xAI))
+    #expect(VoiceProvider.callable == [.openAI])
   }
 
   /// With that pick, a computer that offers GPT-Live is ready to call, not short of a key.

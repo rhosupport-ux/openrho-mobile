@@ -31,18 +31,19 @@ nonisolated enum VoiceEngine: String, CaseIterable, Codable, Equatable, Sendable
     case .realtime: RealtimeSessionConfig.defaultModel
     case .grok: RealtimeSessionConfig.grokModel
     // The gateway's catalog names real models; until a pick exists the server
-    // chooses for the tier. `RhoVoiceSettings` stores the pick.
+    // chooses for the tier. `rhoVoiceModel` stores the pick.
     case .rhobearOmni: RealtimeSessionConfig.rhoDefaultModel
     }
   }
 
-  /// The engine a call with this pick runs on. The App Store build doesn't
-  /// offer Grok: a pick an earlier build left runs as GPT-Live, on its key.
+  /// The engine a call with this pick runs on: a pick an earlier build left of one
+  /// this build doesn't offer runs as GPT-Live. RHOBEAR Omni waits for its server,
+  /// and the App Store build doesn't offer Grok.
   var offered: Self {
 #if APP_STORE
-    self == .grok ? .gptLive : self
+    self == .grok || self == .rhobearOmni ? .gptLive : self
 #else
-    self
+    self == .rhobearOmni ? .gptLive : self
 #endif
   }
 

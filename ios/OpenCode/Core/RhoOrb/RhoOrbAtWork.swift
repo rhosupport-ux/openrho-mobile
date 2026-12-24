@@ -16,9 +16,11 @@ public struct RhoOrbAtWork: View {
   private let level: (() -> Double)?
 
   @State private var clock = Clock()
-  @State private var isFinished = false
+  @State private var isFinished: Bool
+  @State private var hasShown = false
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
   @Environment(\.scenePhase) private var scenePhase
+  @Environment(\.transcriptTimelineGate) private var timelineGate
   @Environment(\.displayScale) private var displayScale
 
   /// - Parameters:
@@ -26,9 +28,10 @@ public struct RhoOrbAtWork: View {
   ///   - word: what is read out, and shown beside the orb when `showsWord`. Nil says the state.
   ///   - level: how loud the voice is now, 0 to 1. Asked once per picture, so a call does not redraw the view.
   ///   - isHidden: something covers it: it stops.
+  ///   - isSettled: its first state ended long ago: it shows how that ended, not how it got there.
   public init(
     _ state: RhoOrbState, size: CGFloat = 20, tools: Int = 0, isMuted: Bool = false, word: String? = nil, showsWord: Bool = true,
-    ink: Color = .primary, ball: Color = .accentColor, good: Color = .green, bad: Color = .red, isHidden: Bool = false,
+    ink: Color = .primary, ball: Color = .accentColor, good: Color = .green, bad: Color = .red, isHidden: Bool = false, isSettled: Bool = false,
     level: (() -> Double)? = nil
   ) {
     self.state = state
@@ -43,15 +46,19 @@ public struct RhoOrbAtWork: View {
     self.good = good
     self.bad = bad
     self.isHidden = isHidden
+    _isFinished = State(initialValue: isSettled)
     self.level = level
   }
 
   private struct Moment: Hashable { var state: RhoOrbState, isMuted: Bool }
 
+  /// A transcript row's own scene phase says nothing; its list's gate does.
+  private var isOffScreen: Bool { timelineGate?.isPaused ?? (scenePhase != .active) }
+
   public var body: some View {
     HStack(spacing: 8) {
       TimelineView(.animation(
-        minimumInterval: 1 / state.move.fps, paused: reduceMotion || isHidden || isFinished || scenePhase != .active
+        minimumInterval: 1 / state.move.fps, paused: reduceMotion || isHidden || isFinished || isOffScreen
       )) { timeline in
         Canvas { context, _ in
           let marks = clock.picture(
@@ -69,6 +76,9 @@ public struct RhoOrbAtWork: View {
     .accessibilityLabel(word)
     .accessibilityAddTraits(.updatesFrequently)
     .task(id: Moment(state: state, isMuted: isMuted)) {
+      let wasSettled = isFinished && !hasShown
+      hasShown = true
+      if wasSettled { return }
       isFinished = false
       let shown = isMuted && state == .listening ? .muted : state
       guard let lasts = shown.lasts, (try? await Task.sleep(for: .seconds(lasts + 0.2))) != nil else { return }

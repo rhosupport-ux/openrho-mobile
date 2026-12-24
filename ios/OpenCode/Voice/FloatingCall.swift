@@ -835,6 +835,10 @@ private struct FloatingCallSurface: View {
 
   private func expand() {
     guard !store.phase.isTerminal, float.position == nil, dragMode == nil else { return }
+    if store.activeRoute == .onDevice, store.isAssistantSpeaking {
+      store.send(.hushTapped)
+      return
+    }
     store.send(.floatingStage(.orbTapped))
   }
 

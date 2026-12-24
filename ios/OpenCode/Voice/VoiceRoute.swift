@@ -5,6 +5,8 @@ import Sharing
 
 /// The only precedence table for a new call. Never contains a phone key.
 nonisolated enum VoiceRoute: Equatable, Sendable {
+  /// This device hears and speaks, the session's own model answers (`FreeCallCoordinator`): no key, no voice model.
+  case onDevice
   case server(Server)
   case phoneKey(VoiceEngine)
   case unavailable(Reason)
@@ -17,23 +19,18 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
   enum Server: Equatable, Sendable {
     case openAI(OpenAI)
     case geminiLive
-    /// RHOBEAR Omni: brokered by the configured RHOBEAR voice gateway, not by
-    /// an OpenCode server. `RealtimeSocket` negotiates it via `RhoVoiceClient`.
+    /// RHOBEAR Omni. No route resolves to it until its server answers (`VoiceEngine.offered`).
     case rhobearOmni
   }
 
   enum Reason: Equatable, Sendable {
     case missingPhoneKey(VoiceEngine)
     case serverUnsupported
-    /// Rho Omni is selected but the gateway/account/catalog isn't ready. Never
-    /// falls back to another engine: the person picked Rho.
-    case rhoVoiceNotReady
 
     var message: String {
       switch self {
       case let .missingPhoneKey(engine): "Add your \(engine.provider.name) API key in Settings to use Voice."
       case .serverUnsupported: ServerVoiceError.unsupportedServerNotice
-      case .rhoVoiceNotReady: "RHOBEAR Omni isn’t ready. Check its setup in Settings › Voice."
       }
     }
   }
@@ -45,15 +42,8 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     serverVoiceSupport: ServerVoiceSupport,
     hasOpenAIKey: Bool,
     hasXAIKey: Bool,
-    fallsBackToPhoneKey: Bool = true,
-    rhoVoiceReady: Bool = false
+    fallsBackToPhoneKey: Bool = true
   ) -> Self {
-    // Rho Omni is its own route in every build: it never uses a phone key or
-    // an OpenCode server's broker, and it never silently becomes another
-    // engine. Unready is a straight answer, not a fallback.
-    if selectedEngine == .rhobearOmni {
-      return rhoVoiceReady ? .server(.rhobearOmni) : .unavailable(.rhoVoiceNotReady)
-    }
     let selectedEngine = selectedEngine.offered
     // Server Voice never owns Grok, including when Gemini is selected on the server.
     if selectedEngine == .grok {
@@ -91,15 +81,22 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     case let .phoneKey(engine): engine
     case let .server(.openAI(model)): model.engine
     case .server(.rhobearOmni): .rhobearOmni
-    case .server(.geminiLive), .unavailable: nil
+    case .onDevice, .server(.geminiLive), .unavailable: nil
     }
   }
 
-  var logEngine: String { engine?.rawValue ?? (self == .server(.geminiLive) ? "gemini-live" : "unavailable") }
+  var logEngine: String {
+    if let engine { return engine.rawValue }
+    return switch self {
+    case .onDevice: "on-device"
+    case .server(.geminiLive): "gemini-live"
+    default: "unavailable"
+    }
+  }
   var provider: ServerVoiceProvider {
     switch self {
     case .server(.geminiLive): .geminiLive
-    case .server(.rhobearOmni), .unavailable(.rhoVoiceNotReady): .rhobear
+    case .server(.rhobearOmni): .rhobear
     default: .openAI
     }
   }
@@ -109,7 +106,9 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     switch self {
     case .server(.openAI): .server(providerName: "OpenAI")
     case .server(.geminiLive), .unavailable(.serverUnsupported): .server(providerName: "Gemini Live")
-    case .server(.rhobearOmni), .unavailable(.rhoVoiceNotReady): .server(providerName: "RHOBEAR")
+    case .server(.rhobearOmni): .server(providerName: "RHOBEAR")
+    // Never asked for: a call on this device needs no key.
+    case .onDevice: .phone(.openAI)
     case let .phoneKey(engine), let .unavailable(.missingPhoneKey(engine)): .phone(engine.provider)
     }
   }
@@ -187,11 +186,11 @@ nonisolated struct VoiceBroker: Equatable, Sendable {
   }
 
   /// The route a new call on `engine` takes through this broker.
-  func route(engine: VoiceEngine, support: ServerVoiceSupport, hasOpenAIKey: Bool, hasXAIKey: Bool, rhoVoiceReady: Bool = false) -> VoiceRoute {
+  func route(engine: VoiceEngine, support: ServerVoiceSupport, hasOpenAIKey: Bool, hasXAIKey: Bool) -> VoiceRoute {
     VoiceRoute.resolve(
       selectedEngine: engine, serverVoiceEnabled: isEnabled, serverVoiceProvider: provider,
       serverVoiceSupport: support, hasOpenAIKey: hasOpenAIKey, hasXAIKey: hasXAIKey,
-      fallsBackToPhoneKey: !isEnabled || isAutomatic, rhoVoiceReady: rhoVoiceReady
+      fallsBackToPhoneKey: !isEnabled || isAutomatic
     )
   }
 }

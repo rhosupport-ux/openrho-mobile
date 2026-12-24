@@ -188,6 +188,18 @@ extension SessionFeature.State {
     return thinkingView == .open
   }
 
+  /// What runs under the Working line while the model thinks, when its thoughts are folded: their
+  /// newest words, a few lines' worth. A model that sends none shows none.
+  var thoughtPeek: String? {
+    guard let id = liveThought?.id, isRunning, thinkingView == .folded, !showsLiveThought,
+          let words = thoughtWords, words.id == id
+    else { return nil }
+    let text = words.text.trimmingCharacters(in: .whitespacesAndNewlines)
+    guard text.count > 400 else { return text.nonEmpty }
+    let tail = text.suffix(400)
+    return String(tail.firstIndex(where: \.isWhitespace).map { tail[$0...] } ?? tail).trimmingCharacters(in: .whitespacesAndNewlines)
+  }
+
   /// `items` as the Thinking setting has them, the running thought last while it is open.
   /// Its words are read only then: closed, they redraw nothing.
   func withThoughts(_ items: [OpenCodeTranscriptItem]) -> [OpenCodeTranscriptItem] {

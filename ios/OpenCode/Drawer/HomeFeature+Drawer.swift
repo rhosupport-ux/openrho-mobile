@@ -610,6 +610,7 @@ extension HomeFeature.State {
   /// than opening a project picker behind the drawer.
   var drawerOffersCall: Bool {
     guard let detail = sessionDetail else { return lastViewedOrNewestSession != nil }
+    guard detail.offersTalk else { return false }
     return detail.session != nil || detail.draftProject != nil || lastViewedOrNewestSession != nil
   }
 

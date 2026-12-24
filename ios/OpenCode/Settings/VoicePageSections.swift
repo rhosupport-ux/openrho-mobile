@@ -276,6 +276,55 @@ nonisolated enum VoiceKeyOwner: Equatable {
   }
 }
 
+/// How to add a provider's key on the computer, where OpenRho keeps the keys chats and Google's voice use.
+struct ComputerKeyPage: View {
+  enum Kind {
+    case chats, google
+  }
+
+  let kind: Kind
+
+  private var steps: [String] {
+    [
+      "On your computer, open OpenRho’s Settings, then Providers.",
+      kind == .google
+        ? "Choose Google and paste your key from aistudio.google.com."
+        : "Choose any provider, such as Anthropic, OpenRouter or DeepInfra, and paste its key.",
+      kind == .google
+        ? "Come back here: Google says On and your computer’s name."
+        : "Its models are in this \(ThisDevice.name)’s model list right away.",
+    ]
+  }
+
+  var body: some View {
+    List {
+      Section {
+        Image("ProvidersOnComputer")
+          .resizable()
+          .scaledToFit()
+          .clipShape(.rect(cornerRadius: 12, style: .continuous))
+          .listRowInsets(EdgeInsets())
+          .listRowBackground(Color.clear)
+          .accessibilityLabel("The Providers page in OpenRho’s Settings on a computer")
+      }
+      Section {
+        ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+          Label {
+            Text(step)
+          } icon: {
+            Image(systemName: "\(index + 1).circle.fill")
+              .foregroundStyle(.tint)
+          }
+        }
+      }
+    }
+    .listSectionSpacing(.compact)
+    .navigationTitle(kind == .google ? "Google’s Key" : "Keys for Your Chats")
+    .navigationBarTitleDisplayMode(.inline)
+    .screenName(kind == .google ? "Settings › Voice › Google’s Key" : "Settings › Voice › Keys for Your Chats")
+  }
+}
+
 /// Settings › Voice › Read Aloud › Voice: a tap picks a voice and plays it.
 struct ListenVoicePicker: View {
   @Shared(.listenVoice) private var saved
@@ -293,7 +342,7 @@ struct ListenVoicePicker: View {
         row(id: "", name: "Automatic", detail: "The voice iOS uses for your language")
         ForEach(voices) { row(id: $0.id, name: $0.name, detail: $0.detail()) }
       } footer: {
-        Text("Download more voices in the Settings app, under Accessibility.")
+        Text("For a more natural voice, open the Settings app, then Accessibility, Read & Speak, Voices, and download a Premium or Enhanced one. It is free and shows up here.")
       }
     }
     .listSectionSpacing(.compact)

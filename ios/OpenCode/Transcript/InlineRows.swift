@@ -222,15 +222,17 @@ nonisolated struct InlineToolRow: Equatable, Identifiable, Sendable {
   private nonisolated(unsafe) static let searchQuery = /\bquery\s*:\s*["'`]([^"'`]+)["'`]/
 }
 
-/// The collapsed Used N header: “Used 12 tools”, or “Used 12 tools · 1 failed”
+/// The collapsed header: “Searched the web, read 6 pages”, with “ · 1 failed”
 /// in red when a call failed.
 nonisolated struct InlineToolGroupHeader: Equatable, Sendable {
   var title: String
   var failed: Int
   /// The existing quiet cue: failed notices, or Denied.
   var cue: String?
+  private var calls: Int
 
   init(_ items: [OpenCodeTranscriptItem]) {
+    calls = items.count { if case .tool = $0 { true } else { false } }
     let (label, cue) = TranscriptEntryView.toolGroupLabel(items)
     title = label
     self.cue = cue
@@ -239,6 +241,9 @@ nonisolated struct InlineToolGroupHeader: Equatable, Sendable {
       return call.countsAsFailed
     }
   }
+
+  /// How many there were, for UI tests.
+  var identifier: String { "Used \(calls) \(calls == 1 ? "tool" : "tools")" }
 
   var spoken: String {
     [title, failed > 0 ? "\(failed) failed" : nil, cue].compactMap { $0 }.joined(separator: ", ")
