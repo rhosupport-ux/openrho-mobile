@@ -1,5 +1,8 @@
 package ai.opencode.feature.session
 
+import org.junit.Assert.assertNull
+import ai.opencode.feature.voice.VoiceRoute
+import ai.opencode.feature.voice.FreeTalkClient
 import ai.opencode.core.log.CallTrigger
 import ai.opencode.core.log.SystemActionOrigin
 import ai.opencode.core.sharing.SharedKeys
@@ -54,6 +57,22 @@ class CallTriggerTests {
         store.receive(Action.VoiceTapped)
         assertTrue(h.state { store.state.voiceModeEnabled.value })
         assertNotNull(store.state.voice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun theFirstFreeTapSaysWhatACallIsAndStartTalkingStartsIt() = sessionTest { h ->
+        val fresh = h.state { SessionFeature.State.session(server = server, session = session, cachedItems = emptyList()) }
+        val store = h.store(fresh) { this[FreeTalkClient] = FreeTalkClient(isOffered = { true }) }
+        store.exhaustive = false
+
+        store.send(Action.CallButtonTapped)
+        store.receive(Action.VoiceTapped)
+        assertEquals(TalkNeed.First, store.state.talkNeed)
+        assertNull(store.state.voice)
+        store.send(Action.TalkFreeTapped)
+        store.receive(Action.VoiceTapped)
+        assertNull(store.state.talkNeed)
+        assertEquals(VoiceRoute.OnDevice, store.state.voice?.activeRoute)
         h.skipInFlightEffects()
     }
 

@@ -9,6 +9,10 @@
     <string name="settings_voice_page_own_tablet">This tablet</string>
     <string name="settings_voice_page_hears_note">Free. In your phone’s language, nothing to download</string>
     <string name="settings_voice_page_hears_footer">That is the microphone in the message box. In a live talk the AI listens itself: %1$s.</string>
+    <string name="settings_voice_page_free_title">Free, on This %1$s</string>
+    <string name="settings_voice_page_free_note">Android hears you and speaks; this session’s own model answers. No key.</string>
+    <string name="settings_voice_page_free_footer">Rho talks with the voice you pick under Speaks.</string>
+    <string name="settings_voice_page_free_value">Your session’s model</string>
     <string name="settings_voice_page_own_key_note">With your own %1$s key</string>
     <string name="settings_voice_page_speaks_talk">In a live talk</string>
     <string name="settings_voice_page_speaks_aloud">Reading answers aloud</string>

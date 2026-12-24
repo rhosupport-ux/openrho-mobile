@@ -413,6 +413,7 @@ data class VoiceCallDiagnosis(
             if (reason is VoiceRoute.Reason.MissingPhoneKey) {
                 return VoiceCallDiagnosis(missingKey(reason.engine), VoiceCallFix.setUpOnIPhone, null)
             }
+            if (route == VoiceRoute.OnDevice) return VoiceCallDiagnosis(message, VoiceCallFix.chooseProvider, null)
             if (route is VoiceRoute.Server) {
                 val lowered = message.lowercase()
                 val sentence = when {

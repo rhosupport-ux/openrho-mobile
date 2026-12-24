@@ -131,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Add your %1$s API key to call from this %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">This phone can’t turn speech into words right now. Try again in a moment.</string>
     <string name="voice_error_microphone_denied">Allow microphone access in Settings to talk to your session.</string>
     <string name="voice_error_audio_format_unavailable">The audio hardware format is not supported.</string>
     <string name="voice_error_audio_engine_rejected">Couldn’t start call audio. Try again in a moment.</string>
