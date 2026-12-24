@@ -85,7 +85,7 @@ internal object PushNotifications {
         }
         val permission = message.permission
         val replyTo = SessionNotifications.shared.server(ref)
-        if (permission != null && permission.guard == null && replyTo != null && dependency(ExperimentalFeatures)(ExperimentalFeature.autoAcceptPermissions)) {
+        if (permission != null && !permission.isBigThing && !permission.truncated && replyTo != null && dependency(ExperimentalFeatures)(ExperimentalFeature.autoAcceptPermissions)) {
             val client = dependency(OpenCodeClient)
             // Blocks FCM's thread, which is what keeps the process alive until the reply is sent.
             val accepted = runBlocking {

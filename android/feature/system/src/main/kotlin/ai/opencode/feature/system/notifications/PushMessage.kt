@@ -43,7 +43,7 @@ data class PushMessage(
         val truncated: Boolean = false,
         /** A big thing (delete, send, publish, pay, another computer): the computer's words for it. */
         val message: String? = null,
-        val guard: JsonObject? = null,
+        val isBigThing: Boolean = false,
     )
 
     @Serializable
@@ -112,6 +112,8 @@ data class PushMessage(
                 resourceCount = data.int("resourceCount"),
                 decisions = data.strings("decisions"),
                 truncated = data.boolean("truncated"),
+                message = data.string("message"),
+                isBigThing = "guard" in data,
             )
         }
 
