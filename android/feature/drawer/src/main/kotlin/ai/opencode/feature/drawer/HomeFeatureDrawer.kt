@@ -477,7 +477,7 @@ private fun HomeFeature.sessionTapped(state: State, sessionID: String): HomeRedu
 internal fun State.promotingCatchUpDetail(): State {
     var detail = sessionDetail ?: return this
     val wasCatchUpCard = !detail.readsOnView
-    detail = detail.copy(readsOnView = true)
+    detail = detail.copy(readsOnView = true, forYou = null, answeredForYouID = null)
     if (!wasCatchUpCard) return copy(sessionDetail = detail)
     val cardComposer = detail.sessionComposer
     val persistence = dependency(ComposerPersistence)

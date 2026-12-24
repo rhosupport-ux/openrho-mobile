@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">পঠিত হিসেবে\nচিহ্নিত করুন</string>
     <string name="drawer_catch_up_swipe_keep_unread">অপঠিত\nরাখুন</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">আপনার জন্য</string>
+    <string name="drawer_for_you_leave_description">আপনার জন্য ছেড়ে যান</string>
+    <string name="drawer_for_you_later">পরে</string>
+    <string name="drawer_for_you_done">হয়ে গেছে</string>
+    <string name="drawer_for_you_sent">পাঠানো হয়েছে</string>
+    <string name="drawer_for_you_open_action">আপনার এজেন্টগুলো কী দেখায় ও কী জিজ্ঞেস করে দেখুন</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">সেশন তালিকা বন্ধ করুন</string>
 

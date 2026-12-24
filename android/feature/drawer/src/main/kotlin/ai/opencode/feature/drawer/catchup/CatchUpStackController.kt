@@ -32,6 +32,8 @@ data class CatchUpStage(
     val queue: List<String>,
     /** How the most recently handled card left, for Undo to reverse. */
     val undoDirection: CatchUpDisposition? = null,
+    /** What the open card's swipes do. */
+    val cardKind: CatchUpFeature.CardKind = CatchUpFeature.CardKind.Chat,
     val onDismiss: (String, CatchUpDisposition) -> Unit = { _, _ -> },
     val onUndo: () -> Unit = {},
     val onExit: () -> Unit = {},
@@ -98,6 +100,10 @@ class CatchUpStackController internal constructor() {
     val readBadge = CatchUpBadgeState(CatchUpDisposition.markRead)
     val keepBadge = CatchUpBadgeState(CatchUpDisposition.keepUnread)
     var isContentEnabled by mutableStateOf(false)
+        private set
+
+    /** The open card is leaving because the person answered it. */
+    var isAnswering by mutableStateOf(false)
         private set
 
     private var stage: CatchUpStage? = null
@@ -326,7 +332,9 @@ class CatchUpStackController internal constructor() {
         val releaseVelocity = if (rested) Offset.Zero else velocity
         val disposition = CatchUpSwipeMath.decision(total, releaseVelocity, max(containerWidth, 1f))
         if (disposition != null && stage?.cardID != null) {
-            fling(disposition, releaseVelocity)
+            // A card that asks leaves for later to either side.
+            val asks = stage?.cardKind == CatchUpFeature.CardKind.Asks
+            fling(if (asks) CatchUpDisposition.keepUnread else disposition, releaseVelocity, toTheRight = disposition != CatchUpDisposition.keepUnread)
         } else {
             settleBack(releaseVelocity)
         }
@@ -397,7 +405,11 @@ class CatchUpStackController internal constructor() {
     // Dismiss
 
     /** Flings the open card away along the finger's path and brings the next one forward. Buttons share the flight. */
-    fun fling(disposition: CatchUpDisposition, velocity: Offset = Offset.Zero) {
+    fun fling(
+        disposition: CatchUpDisposition,
+        velocity: Offset = Offset.Zero,
+        toTheRight: Boolean = disposition != CatchUpDisposition.keepUnread,
+    ) {
         if (isSettling) {
             stopJobs()
             isSettling = false
@@ -412,7 +424,8 @@ class CatchUpStackController internal constructor() {
         isDragging = false
         // A swipe that crossed the threshold already ticked; a fast short flick or a button tap
         // commits with one now, at the moment of commit.
-        if (armedDisposition != disposition) haptics.play(Haptic.threshold)
+        if (armedDisposition == null || (armedDisposition == CatchUpDisposition.markRead) != toTheRight) haptics.play(Haptic.threshold)
+        isAnswering = disposition == CatchUpDisposition.answered
         armedDisposition = null
         endEditing()
         isContentEnabled = false
@@ -428,7 +441,7 @@ class CatchUpStackController internal constructor() {
             if (stage.nextCardID == null) stage.onFinish()
         }
 
-        val direction = if (disposition == CatchUpDisposition.markRead) 1f else -1f
+        val direction = if (toTheRight) 1f else -1f
         val width = max(containerWidth, 1f)
         val startOffset = dragOffset
         val startPreview = previewProgress
@@ -464,6 +477,7 @@ class CatchUpStackController internal constructor() {
         moveCardQuietly(Offset.Zero)
         liveAlpha = 0f
         runPendingDismiss()
+        isAnswering = false
         if (stage?.cardID == null) {
             cardJob = null
             isTransitioning = false
@@ -509,7 +523,7 @@ class CatchUpStackController internal constructor() {
         }
         stage.onUndo()
         isContentEnabled = true
-        val sign = if (direction == CatchUpDisposition.markRead) 1f else -1f
+        val sign = if (direction == CatchUpDisposition.keepUnread) -1f else 1f
         val startOffset = Offset(sign * max(containerWidth, 1f) * 1.85f, 0f)
         if (reducedMotion) {
             liveAlpha = 0f

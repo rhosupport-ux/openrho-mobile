@@ -399,7 +399,10 @@ fun SessionView(
                     } else {
                         // A draft's transcript carries on into the session it became, so the first
                         // send's bubble and Working never remount mid-flight.
-                        key(identity) {
+                        val forYou by store.observe { it.shownForYou }
+                        val card = forYou
+                        if (card != null) ForYouCardView(store, card, transcriptTop.contentTop.dp, scrollEdgeBridge)
+                        else key(identity) {
                             SessionTranscriptView(store, scrollEdgeBridge, transcriptTop, holdsWorking = listContext.connection != null, offersReport = !isInertPreview)
                         }
                     }

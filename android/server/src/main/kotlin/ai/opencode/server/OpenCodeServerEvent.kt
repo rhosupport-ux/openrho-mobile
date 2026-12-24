@@ -1,5 +1,6 @@
 package ai.opencode.server
 
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodeProject
@@ -23,6 +24,9 @@ sealed interface OpenCodeServerEvent {
     /** [parentID] is set for a subagent: its family parent, which never changes. */
     data class SessionCreated(val sessionID: String, val parentID: String?) : OpenCodeServerEvent
     data class SessionRenamed(val sessionID: String, val title: String) : OpenCodeServerEvent
+
+    /** The session's For You card was put up, replaced or taken down. */
+    data class ForYouChanged(val sessionID: String, val card: ForYouCard?) : OpenCodeServerEvent
 
     /** `session.moved`: the session now lives in [directory] (Move to, or the server reviving one whose folder is gone). */
     data class SessionMoved(val sessionID: String, val directory: String) : OpenCodeServerEvent
@@ -90,6 +94,7 @@ sealed interface OpenCodeServerEvent {
             is ExecutionStarted -> sessionID
             is ExecutionEnded -> sessionID
             is SessionRenamed -> sessionID
+            is ForYouChanged -> sessionID
             is SessionMoved -> sessionID
             is SessionViewChanged -> sessionID
             is SessionDeleted -> sessionID

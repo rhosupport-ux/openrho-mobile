@@ -130,6 +130,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val waitingPicks: Map<String, OpenCodeModelRef> = emptyMap(),
         val sessionSnapshotOrder: List<String> = emptyList(),
         val attentionSessionIDs: Set<String> = emptySet(),
+        /** The server's agents put up For You cards, so Catch Up is the For You feed. */
+        val offersForYou: Boolean = false,
         /** What each session pushed, by its newest branch. */
         val pushedSigns: Map<String, PushedSign> = emptyMap(),
         /** Runs that started (true) or ended (false) since the last snapshot landed, re-applied over the next one. */
@@ -271,6 +273,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
             val mutedKeys: Set<String>,
             val manuallyUnreadKeys: Set<String>,
             val readDates: Map<String, Instant>,
+            /** For You: only a card an agent put up, or a session that waits, comes to the person. */
+            val offersForYou: Boolean = false,
         ) {
             fun key(id: String): String = "$serverID|$id"
 
@@ -298,6 +302,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
              */
             fun needsCatchUp(session: OpenCodeSession): Boolean {
                 if (session.parentID != null || session.isArchived || isMuted(session.id)) return false
+                if (offersForYou) return showsActivity && (session.forYou != null || session.id in attention)
                 return when (indicator(session)) {
                     Indicator.attention, Indicator.unread -> true
                     Indicator.running, Indicator.none -> false
@@ -815,6 +820,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object LinkedSessionOpen : CancelID
         data class DeleteSession(val sessionID: String) : CancelID
         data class ViewReceipt(val sessionID: String) : CancelID
+        data class ForYou(val sessionID: String) : CancelID
         data object SessionSearch : CancelID
         data object OlderSessions : CancelID
     }

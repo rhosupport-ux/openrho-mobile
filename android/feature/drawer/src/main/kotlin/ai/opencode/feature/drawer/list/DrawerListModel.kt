@@ -137,6 +137,8 @@ data class DrawerListShortcuts(
     val catchUpFinish: Int? = null,
     val canMarkAllRead: Boolean = false,
     val showsWhatsNew: Boolean = false,
+    /** The row is For You, not Catch Up. */
+    val isForYou: Boolean = false,
 ) {
     val catchUpFinished: Boolean get() = catchUpFinish != null
     val showsCatchUp: Boolean get() = catchUpCount > 0 || catchUpFinished
@@ -257,8 +259,9 @@ data class DrawerListModel(
             val shortcuts = DrawerListShortcuts(
                 catchUpCount = catchUpCount,
                 catchUpFinish = if (state.catchUpState.justFinished && catchUpCount == 0) state.catchUpState.finishes else null,
-                canMarkAllRead = catchUpSessions.any { status.indicator(it) == Indicator.unread },
+                canMarkAllRead = (if (state.offersForYou) state.sessions else catchUpSessions).any { status.indicator(it) == Indicator.unread },
                 showsWhatsNew = state.showsWhatsNewButton,
+                isForYou = state.offersForYou,
             )
             val archivedCount = if (state.search.isEmpty()) state.inboxSidebarStatus.archived.size else 0
             val showsShortcuts = state.search.isEmpty() && (shortcuts.showsCatchUp || shortcuts.showsWhatsNew) || archivedCount > 0

@@ -70,12 +70,16 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.compositionLocalOf
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.toBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+/** How tall a picture in an answer may stand. Smaller on a For You card, whose own answers want the room. */
+val LocalMarkdownImageMaxHeight = compositionLocalOf { 360.dp }
 
 /**
  * A Markdown image. A web image loads through Coil; a `data:` image loads through the server
@@ -94,6 +98,7 @@ fun MarkdownImage(
     /** The local file a failed load shows as a card instead. */
     fallbackFile: AgentFileReference? = null,
 ) {
+    val maxHeight = LocalMarkdownImageMaxHeight.current
     val send = LocalTranscriptRowContext.current.send
     val colors = OpenCodeTheme.colors
     val context = LocalContext.current
@@ -171,7 +176,7 @@ fun MarkdownImage(
             Box(
                 modifier
                     .fillMaxWidth()
-                    .heightIn(max = 360.dp)
+                    .heightIn(max = maxHeight)
                     .transcriptDragSource(
                         TranscriptDragPayload.Image(
                             load.image,
@@ -188,8 +193,8 @@ fun MarkdownImage(
                     .semantics { contentDescription = openDescription },
                 contentAlignment = Alignment.Center,
             ) {
-                MediaThumbnail(load.image.asAndroidBitmap(), listOf(cacheKey), Modifier.heightIn(max = 360.dp).graphicsLayer { alpha = pixels.value },
-                    fits = true, maxHeight = 360.dp, cornerRadius = TranscriptMetrics.cardCornerRadius)
+                MediaThumbnail(load.image.asAndroidBitmap(), listOf(cacheKey), Modifier.heightIn(max = maxHeight).graphicsLayer { alpha = pixels.value },
+                    fits = true, maxHeight = maxHeight, cornerRadius = TranscriptMetrics.cardCornerRadius)
             }
         }
         ImageLoad.Failed -> FailedImageCard(

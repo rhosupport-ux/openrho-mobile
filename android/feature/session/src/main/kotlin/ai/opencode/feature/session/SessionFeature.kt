@@ -37,6 +37,7 @@ import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.media.LinkProbe
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.ModelVisibility
 import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.feature.media.OpenURLClient
@@ -148,6 +149,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val newMessagesWatched: Set<String> = emptySet(),
         /** What a Catch Up card's reader had seen as it opened: kept unread, it's what they've seen next time too. */
         val catchUpOpeningSeen: Set<String>? = null,
+        /** What the agent chose to show, drawn in place of the transcript while the session is a For You card. */
+        val forYou: ForYouCard? = null,
+        /** The card a message was just sent for: Home flies it away. */
+        val answeredForYouID: String? = null,
         /** The New divider: above the first row that arrived while they were away. */
         val newMessages: NewMessagesMark? = null,
         val newMessagesGeneration: Int = 0,
@@ -735,6 +740,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class DraftProjectTapped(val project: OpenCodeProject) : Action
         /** A starter prompt was tapped: it's typed into the composer, not sent. */
         data class StarterPromptTapped(val text: String) : Action
+        /** One of the For You card's own answers: sent to its session as the person's message. */
+        data class ForYouChoiceTapped(val choice: ForYouCard.Choice) : Action
         /** Swaps the family member on screen in place. */
         data class FamilyPicked(val sessionID: String) : Action
         /** A subagent's card or row was tapped: Home pushes it over this screen. */

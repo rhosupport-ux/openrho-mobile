@@ -259,6 +259,8 @@ data class OpenCodeSession(
     val firstPrompt: String? = null,
     /** When the session was archived (`time.archived`); null while it isn't. */
     val archivedMilliseconds: Long? = null,
+    /** What the session's agent put up for the person to see or answer (`metadata.forYou`). */
+    val forYou: ForYouCard? = null,
     /** What it does and why it is quiet, by the computer's word; null from one that doesn't say. */
     val reported: ReportedState? = null,
 ) {

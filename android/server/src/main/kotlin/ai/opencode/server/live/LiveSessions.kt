@@ -3,6 +3,7 @@ package ai.opencode.server.live
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.strings.localized
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -20,6 +21,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
 
 internal val WAIT_POLL_TIMEOUT = 25.seconds
 
@@ -95,6 +97,23 @@ internal fun versionTakesThinkingAsks(version: String?): Boolean {
     val (major, minor) = version?.split(".")?.takeIf { it.size >= 3 }?.take(2)?.map { it.toIntOrNull() ?: return false } ?: return false
     return major > 2 || major == 2 && minor >= 6
 }
+
+/** Since OpenRho 2.6, as [takesThinkingAsks]. */
+internal fun offersForYou(server: OpenCodeServer): Boolean = takesThinkingAsks(server)
+
+internal suspend fun requestUpdateForYou(server: OpenCodeServer, sessionID: String, cardID: String, restored: ForYouCard?) {
+    // PATCH replaces the whole metadata object, so change only the card in what's there.
+    val current = request<DataPayload<SessionPayload>>("/api/session/$sessionID", server = server).data.metadata as? JsonObject ?: JsonObject(emptyMap())
+    val shown = ForYouCard.read(current, sessionID)?.id
+    if (if (restored == null) shown != cardID else shown != null) return
+    val metadata = if (restored == null) current - ForYouCard.metadataKey else current + (ForYouCard.metadataKey to ForYouCard.encoded(restored))
+    perform(
+        "/api/session/$sessionID", method = "PATCH", body = encodedBody(MetadataBody(JsonObject(metadata))),
+        timeout = 10.seconds, idempotency = RequestIdempotency.Idempotent, server = server,
+    )
+}
+
+@Serializable private data class MetadataBody(val metadata: JsonObject)
 
 internal suspend fun requestSearchSessions(server: OpenCodeServer, query: String, limit: Int): List<OpenCodeSession> =
     requestRootSessions(server, search = query, includeEmptySearch = true, limit = limit)

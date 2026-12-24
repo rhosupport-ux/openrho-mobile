@@ -466,7 +466,8 @@ private fun SessionMediaGrid(
     }
 }
 
-private class SessionMediaImageViewport : AgentImageViewport {
+/** A plain scrolling page with pictures: what lies inside its bounds is read. */
+internal class SessionMediaImageViewport : AgentImageViewport {
     var bounds: Rect = Rect.Zero
     override val imageViewportVisibleRect: Rect get() = bounds
     override val imageViewportIsSettling: Boolean get() = false

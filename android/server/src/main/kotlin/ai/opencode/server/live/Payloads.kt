@@ -216,6 +216,8 @@ internal data class SessionPayload(
     val agent: String? = null,
     val cost: Double? = null,
     val revert: RevertPayload? = null,
+    /** Free-form: only the For You card is read, and anything else never spoils the session. */
+    val metadata: JsonElement? = null,
     val state: JsonElement? = null,
 )
 

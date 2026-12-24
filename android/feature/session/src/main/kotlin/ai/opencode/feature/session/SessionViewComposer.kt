@@ -2264,7 +2264,9 @@ private fun Modifier.composerCardHeight(
  */
 @Composable
 private fun SessionComposerEnv.ComposerInput(expanded: Boolean, recording: Boolean, bar: RequestBar?) {
-    val placeholder = bar?.placeholder ?: stringResource(R.string.session_message_placeholder)
+    val isForYou by store.observe { it.shownForYou != null }
+    val placeholder = bar?.placeholder
+        ?: stringResource(if (!isForYou) R.string.session_message_placeholder else R.string.session_for_you_placeholder)
     // iOS `ComposerFieldScope`: the text is read here alone, so a keystroke recomposes
     // the field and not the composer around it.
     val draft by store.observe { it.draft }

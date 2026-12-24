@@ -8,6 +8,9 @@
     <string name="session_background_work_expanded_description">Genişləndirilib</string>
     <string name="session_background_work_open_subagent_label">Alt-agentin sessiyasını aç</string>
     <string name="session_background_work_show_shell_label">Shell çıxışını göstər</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Tövsiyə olunan</string>
+    <string name="session_for_you_placeholder">Öz sözlərinizlə deyin</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Hədəfi göstər</string>
     <string name="session_goal_following">Hədəf izlənilir</string>
@@ -65,6 +68,7 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Serveri redaktə et…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Əvvəlcə nə edək?</string>
     <string name="session_starter_prompt_pick_label">Mesaja əlavə et</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Adını dəyişmək mümkün olmadı</string>
@@ -80,6 +84,11 @@
     <string name="session_fork">Fork et</string>
     <string name="session_toggle_on_description">Aktivdir</string>
     <string name="session_toggle_off_description">Söndürülüb</string>
+    <string name="session_menu_thinking">Düşünür</string>
+    <string name="session_menu_thinking_open">Həmişə açıq</string>
+    <string name="session_menu_thinking_folded">Yığılmış</string>
+    <string name="session_menu_thinking_hidden">Gizli</string>
+    <string name="session_read_answers_aloud">Cavabları səsli oxu</string>
     <string name="session_export">İxrac et</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -325,12 +334,18 @@
 
     <!-- Header and screens -->
     <string name="session_new_session_title">Yeni sessiya</string>
+    <string name="session_new_chat_title">Yeni söhbət</string>
     <string name="session_pasted_text_screen_title">Yapışdırılmış mətn</string>
     <string name="session_pasted_text_viewer_screen_title">Yapışdırılmış mətn baxıcısı</string>
     <string name="session_context_summary">%2$s limitinin %1$d%%-i</string>
     <string name="session_context_accessibility_value">%2$s tokenin %1$d%%-i istifadə olunub</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Yüklənənlərə bax və nəyin silinə biləcəyini de. Hələlik heç nəyi dəyişmə.</string>
+    <string name="session_no_models_title">Kompüterinizdə bir şey qaldı</string>
+    <string name="session_no_models_note">Orada OpenRho nə ilə düşünməli olduğunu soruşur. Birini seçin, bundan sonra buradan onunla danışa bilərsiniz.</string>
+    <string name="session_no_models_done">Hazırdır, başla</string>
+    <string name="session_starter_set_up">%1$s xidmətini OpenRho-da quraşdırmağa kömək et.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Çıxışı yeniləmək mümkün olmadı</string>

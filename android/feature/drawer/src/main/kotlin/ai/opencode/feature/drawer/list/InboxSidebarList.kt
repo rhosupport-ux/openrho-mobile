@@ -98,6 +98,7 @@ internal fun InboxSidebarList(
     val rows by store.observe { it.inboxSidebarRows() }
     val archivedCount by store.observe { it.inboxSidebarStatus.archived.size }
     val catchUpCount by store.observe { it.catchUpSessions.size }
+    val isForYou by store.observe { it.offersForYou }
     val snapshotLoaded by store.observe { it.snapshotLoaded }
     val catchUpSessionCount = pluralStringResource(R.plurals.drawer_catch_up_session_count, catchUpCount, catchUpCount)
     // Ages tick over on the minute.
@@ -153,7 +154,7 @@ internal fun InboxSidebarList(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         OpenCodeIcon(SFSymbol.RectangleStack, contentDescription = null, tint = colors.signal)
-                        Text(stringResource(R.string.drawer_catch_up_title), style = OpenCodeTextStyles.body, color = colors.text, modifier = Modifier.weight(1f))
+                        Text(stringResource(if (isForYou) R.string.drawer_for_you_title else R.string.drawer_catch_up_title), style = OpenCodeTextStyles.body, color = colors.text, modifier = Modifier.weight(1f))
                         Text("$catchUpCount", style = OpenCodeTextStyles.body.copy(fontFeatureSettings = "tnum"), color = colors.secondaryText)
                     }
                 }
