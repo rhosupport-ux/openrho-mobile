@@ -18,6 +18,7 @@ import ai.opencode.feature.drawer.placeholderSession
 import ai.opencode.feature.drawer.statusSnapshot
 import ai.opencode.feature.drawer.style.DrawerSectionHeaderKind
 import ai.opencode.feature.session.state.AgentState
+import ai.opencode.feature.session.words
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
@@ -25,6 +26,7 @@ import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.PushedSign
 import java.time.Instant
 import java.time.ZoneId
 
@@ -94,6 +96,8 @@ data class DrawerListRow(
     val state: AgentState? = null,
     /** The chat's model, after the state; null when the computer hasn't said. */
     val model: String? = null,
+    /** What became of the work it pushed; null without any. */
+    val sign: PushedSign? = null,
     /** Whether the row is chosen while the drawer selects rows ([DrawerSelection]); null when it isn't. */
     val checked: Boolean? = null,
     /** A new session whose first message only this phone has; null for a session the server has. */
@@ -114,6 +118,17 @@ data class DrawerListRow(
     /** The row's project among every listed server's. */
     val groupID: String? get() = project?.let { if (remote) server.persistenceID + "|" + it.id else it.id }
 
+    /**
+     * The small line under the title: what it does, its model, what became of its work, as on the desktop. In a
+     * narrow row the end gives way first. The sign says the same as "Merged" or "Pull request open", only more
+     * exactly, and more than "Not known".
+     */
+    val detail: List<String>
+        get() {
+            val saidBySign = sign != null && state?.name in setOf(AgentState.Name.Merged, AgentState.Name.PullRequestOpen, AgentState.Name.Unknown)
+            return listOfNotNull(state?.takeUnless { saidBySign }?.words(), model, sign?.let { localized(it.words) })
+        }
+
     /** TalkBack's state for the row. */
     val accessibilityValue: String
         get() {
@@ -127,8 +142,7 @@ data class DrawerListRow(
                 Indicator.unread -> localized(R.string.drawer_row_unread_state)
                 Indicator.attention, Indicator.running, Indicator.none -> ""
             }
-            state?.let { parts += it.words() }
-            model?.let { parts += it }
+            parts += detail
             if (status.isNotEmpty()) parts += status
             if (serverLabel != null) parts += serverLabel
             if (time.isNotEmpty()) parts += time
@@ -306,6 +320,7 @@ data class DrawerListModel(
                 indicator = status.indicator(session),
                 state = state.agentState(session, status),
                 model = modelName(session, state.server.persistenceID),
+                sign = state.pushedSigns[session.id],
                 muted = status.isMuted(session.id),
                 hidden = session.id in hiddenIDs,
                 unread = status.isUnread(session),
