@@ -237,6 +237,8 @@ struct RequestDockFeature {
 
   enum Action: Equatable {
     case permissionReplyTapped(String, OpenCodePermissionReply, message: String? = nil)
+    /// A yes to a big thing (`GuardPanel`).
+    case guardAllowTapped(String, OpenCodePermissionReply, GuardAnswer)
     case responseFinished(sessionID: String, requestID: String, OpenCodeClientError?, dismissal: Bool = false)
     case reviewRequestSelected(String)
     /// Opens the form in the review sheet instead of the dock.
@@ -285,6 +287,7 @@ struct RequestDockFeature {
         return .none
 
       case .permissionReplyTapped,
+           .guardAllowTapped,
            .responseFinished,
            .sheetTapped,
            .refreshTapped,

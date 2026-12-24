@@ -204,6 +204,15 @@ extension PlaygroundFixtureEngine {
           self?.emit(.attentionChanged(askedSessionID: nil))
         }
       },
+      allowGuarded: { [weak self] _, sessionID, requestID, _, _ in
+        await MainActor.run {
+          self?.pendingRequestsBySession[sessionID]?.permissions.removeAll { $0.id == requestID }
+          self?.emit(.attentionChanged(askedSessionID: nil))
+        }
+      },
+      setGuardMode: { _, _, _ in },
+      guardGrants: { _ in [] },
+      removeGuardGrant: { _, _ in },
       replyForm: { [weak self] _, sessionID, formID, _ in
         await MainActor.run {
           self?.pendingRequestsBySession[sessionID]?.forms.removeAll { $0.id == formID }

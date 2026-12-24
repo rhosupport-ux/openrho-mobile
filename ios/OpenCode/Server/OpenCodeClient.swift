@@ -98,6 +98,14 @@ nonisolated struct OpenCodeClient: Sendable {
   /// `message` tells the agent what to do instead; with one, a denial
   /// lets it continue rather than ending its step.
   var replyPermission: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ requestID: String, _ reply: OpenCodePermissionReply, _ message: String?) async throws(OpenCodeClientError) -> Void
+  /// A yes to a big thing: where it holds, and on another computer how far it goes.
+  var allowGuarded: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ requestID: String, _ reply: OpenCodePermissionReply, _ answer: GuardAnswer) async throws(OpenCodeClientError) -> Void
+  /// How freely this chat's agent works; nil from a computer that has no such choice.
+  var guardState: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> GuardState? = { _, _ in nil }
+  var guardEverywhere: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> GuardState? = { _ in nil }
+  var setGuardMode: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ mode: GuardMode) async throws(OpenCodeClientError) -> Void
+  var guardGrants: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [GuardGrant]
+  var removeGuardGrant: @Sendable (_ server: OpenCodeServer, _ id: String) async throws(OpenCodeClientError) -> Void
   var replyForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ answer: [String: OpenCodeFormValue]) async throws(OpenCodeClientError) -> Void
   var cancelForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ message: String?) async throws(OpenCodeClientError) -> Void
   var getSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> OpenCodeSession
@@ -241,6 +249,12 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     setPendingInputDelivery: requestSetPendingInputDelivery,
     cancelPendingInput: requestCancelPendingInput,
     replyPermission: requestReplyPermission,
+    allowGuarded: requestAllowGuarded,
+    guardState: requestGuardState,
+    guardEverywhere: requestGuardEverywhere,
+    setGuardMode: requestSetGuardMode,
+    guardGrants: requestGuardGrants,
+    removeGuardGrant: requestRemoveGuardGrant,
     replyForm: requestReplyForm,
     cancelForm: requestCancelForm,
     getSession: requestGetSession,

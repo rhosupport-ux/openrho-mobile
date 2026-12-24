@@ -2,10 +2,12 @@ import ComposableArchitecture
 import SwiftUI
 
 /// Settings → Notifications: this iPhone's permission and whether the server
-/// runs the notify plugin, with a way to have OpenCode install it.
+/// runs the notify plugin, with a way to have OpenRho install it.
 struct NotificationSettingsView: View {
   let store: StoreOf<HomeFeature>
   @Shared(.inAppNoticeMode) private var noticeMode: InAppNoticeMode
+  @AppStorage(NotificationContent.hidesWordsKey, store: UserDefaults(suiteName: AppGroup.identifier))
+  private var hidesWords = false
 
   var body: some View {
     List {
@@ -25,13 +27,15 @@ struct NotificationSettingsView: View {
         if let error = store.notificationSetupError {
           Text(error).font(.footnote).foregroundStyle(.red)
         }
+        Toggle("Hide Words on the Lock Screen", isOn: $hidesWords)
+          .accessibilityIdentifier("notifications-hide-words")
       } header: {
         Text("This \(ThisDevice.name)")
       } footer: {
         if store.notificationPermission == .disabled {
           Text("Notifications are off. Turn on Allow Notifications in iOS Settings.")
         } else {
-          Text("Notifications pass through a relay that keeps nothing: no account, no history, no logs. Only sessions started on this \(ThisDevice.name) notify it.")
+          Text("A notification says what it is about: the session, the question, or how the answer begins. It travels locked, and only this \(ThisDevice.name) can open it. Only sessions started here notify it.")
         }
       }
 

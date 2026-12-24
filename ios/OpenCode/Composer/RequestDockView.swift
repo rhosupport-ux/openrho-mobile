@@ -29,6 +29,10 @@ struct RequestDockView: View {
   /// The permission whose full command or diff is shown (R-177: folded by
   /// default to a one- or two-line summary).
   @State private var expandedPermissionID: String?
+  /// What is picked on a big thing's card, and for which request.
+  @State private var guardPick = GuardPick()
+  @State private var guardPickFor: String?
+  @State private var guardSent: GuardButtons.Sent?
   /// VoiceOver lands on a request when it arrives.
   @AccessibilityFocusState private var arrivalFocused: Bool
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
@@ -229,7 +233,9 @@ struct RequestDockView: View {
 
   @ViewBuilder
   private func content(_ shown: Shown) -> some View {
-    if let permission = shown.permission {
+    if let permission = shown.permission, let question = permission.question {
+      guardPanel(permission, question)
+    } else if let permission = shown.permission {
       permissionPanel(permission, call: shown.call)
     } else if let form = shown.form {
       if form.fitsDock {
@@ -628,6 +634,59 @@ struct RequestDockView: View {
   }
 
   // MARK: Permissions
+
+  /// A big thing (delete, send, publish, pay, another computer): what, where,
+  /// why, whether it can be undone, and the four answers.
+  private func guardPanel(_ permission: OpenCodePermissionRequest, _ question: GuardQuestion) -> some View {
+    let agent = guardAgent(permission.sessionID)
+    let settled = store.requestDock.requestFailures[permission.id]?.isSettled == true
+    let owner = captionText("", sessionID: permission.sessionID).nonEmpty
+    let waits = question.asked.map { "Waits since \($0.formatted(date: .omitted, time: .shortened))" } ?? "Waits for you"
+    let caption = [owner, waits].compactMap(\.self).joined(separator: " · ")
+    // A pick made for one request never stands on the next one.
+    let pick = Binding(
+      get: { guardPickFor == permission.id ? guardPick : GuardPick() },
+      set: { guardPickFor = permission.id; guardPick = $0 }
+    )
+    return RequestPanelFallback {
+      VStack(alignment: .leading, spacing: 0) {
+        header(Text(verbatim: caption), spoken: GuardWords.title(agent: agent, question), closes: settled)
+        FadingScroll(
+          cap: isKeyboardUp ? commandCap * 0.6 : commandCap, floor: Self.scrollFloor,
+          priority: RequestPanelFit.Priority.command, identifier: "request-guard"
+        ) {
+          GuardDetails(question: question, input: permission.metadata?["input"], agent: agent, pick: pick)
+        }
+        errorLine(permission.id, isForm: false)
+      }
+    } footer: {
+      GuardButtons(
+        question: question,
+        pick: pick,
+        sending: responding(permission.id) ? guardSent : nil,
+        onAllow: { reply, answer, kind in
+          guardSent = kind
+          store.send(.requestDock(.guardAllowTapped(permission.id, reply, answer)), animation: motion)
+        },
+        onNo: {
+          guardSent = .no
+          store.send(.requestDismissTapped, animation: motion)
+        }
+      )
+      .padding(.vertical, 10)
+      .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+      .disabled(responding(permission.id) || settled)
+    }
+  }
+
+  /// The one that comes with OpenRho is Rho; any other goes by its own name.
+  private func guardAgent(_ sessionID: String) -> String {
+    let id = sessionID == store.session?.id
+      ? store.currentAgentID
+      : store.familySessions.first { $0.id == sessionID }?.agent
+    guard let id, id != "build" else { return "Rho" }
+    return AgentDisplayName.of(id) ?? "Rho"
+  }
 
   private func permissionPanel(_ permission: OpenCodePermissionRequest, call: OpenCodeToolCall?) -> some View {
     let name = OpenCodeToolCall.displayName(for: permission.action)
