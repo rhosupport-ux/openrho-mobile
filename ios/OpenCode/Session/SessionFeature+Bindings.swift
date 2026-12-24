@@ -133,6 +133,10 @@ extension SessionFeature {
       state.modelApplied(model, sessionID: sessionID)
       return .none
 
+    case let .voice(.presented(.delegate(.picturesSent(ids)))):
+      state.pendingAttachments.removeAll { ids.contains($0.id) }
+      return .none
+
     case let .modelApplied(sessionID, model):
       state.modelApplied(model, sessionID: sessionID)
       return .none

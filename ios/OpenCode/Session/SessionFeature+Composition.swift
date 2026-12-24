@@ -15,6 +15,7 @@ extension SessionFeature {
     var persistedSessionWatch: PersistedSessionWatch
     var voiceAdmittedPromptIDs: [String]
     var voiceTargetPendingRequests: Bool?
+    var voicePictures: [UUID]?
     var voiceCompaction: VoiceFeature.State.CompactionMark?
     var voiceViewing: VoiceViewingPage??
     var sendModel: OpenCodeModelRef?
@@ -27,6 +28,7 @@ extension SessionFeature {
       persistedSessionWatch = state.persistedSessionWatch
       voiceAdmittedPromptIDs = state.voice?.admittedPromptIDs ?? []
       voiceTargetPendingRequests = Self.makeVoiceTargetPendingRequests(&state)
+      voicePictures = state.voicePictures?.map(\.id)
       voiceCompaction = state.voiceCompaction
       voiceViewing = Self.makeVoiceViewing(&state)
       sendModel = state.sendModel
@@ -210,6 +212,12 @@ extension SessionFeature {
         effects.append(.send(.voice(.presented(.sessionNeedsInput))))
       }
       state.voice?.targetNeedsInput = needsInput
+    }
+
+    // Pictures in the message box go with the next thing said.
+    let pictures = state.voicePictures
+    if let pictures, old.voicePictures ?? [] != pictures.map(\.id) {
+      effects.append(.send(.voice(.presented(.picturesChanged(pictures)))))
     }
 
     // A compaction in the call's session drops the delegation header from its

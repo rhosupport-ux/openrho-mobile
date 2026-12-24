@@ -183,6 +183,9 @@ struct VoiceFeature {
     /// pick still waiting for the next send. Kept out of `target` so picking
     /// one isn't a move.
     var pendingModel: OpenCodeModelRef?
+    /// Pictures in the message box of the call's session (`VoiceFeature+Pictures`).
+    var pictures: [OpenCodeOutgoingAttachment] = []
+    var picturesOnTheirWay: Set<UUID> = []
     /// The route locked in when the call starts: its engine and provider are
     /// what the call runs on.
     var activeRoute: VoiceRoute = .phoneKey(.gptLive)
@@ -344,7 +347,8 @@ struct VoiceFeature {
         managesSessions: usesDelegator || usesSessionDelegator,
         viewing: viewing,
         userSeesScreen: screenVisibility.userSeesScreen,
-        memory: callMemory
+        memory: callMemory,
+        pictures: waitingPictures.count
       )
     }
     var isWorking: Bool { !pendingWork.isEmpty || !delegatorWork.isEmpty || sessionDelegator.hasActiveTurns }
@@ -393,8 +397,10 @@ struct VoiceFeature {
       sessionTitle = Self.usableTitle(session.title) ?? "New session"
       guard target.sessionID != session.id else { return }
       leave(title: leaving, reason: reason, at: endedAt)
-      // The new screen hands over its own pick, if any.
+      // The new screen hands over its own pick and pictures, if any.
       pendingModel = nil
+      pictures = []
+      picturesOnTheirWay = []
       target.sessionID = session.id
       target.directory = session.directory
       previousCallTail = []
@@ -410,6 +416,8 @@ struct VoiceFeature {
       previousEndedAt = nil
       callMemory?.lastCall = nil
       pendingModel = model
+      pictures = []
+      picturesOnTheirWay = []
       target.sessionID = nil
       target.directory = directory
       sessionTitle = "New session"
@@ -577,6 +585,10 @@ struct VoiceFeature {
     /// A request applied the screen's waiting pick to its session before
     /// its prompt.
     case pendingModelApplied(sessionID: String, OpenCodeModelRef)
+    /// The message box's pictures changed.
+    case picturesChanged([OpenCodeOutgoingAttachment])
+    /// A request that carried these pictures was taken, or refused.
+    case picturesSettled(Set<UUID>, sent: Bool)
     /// A session the delegator created couldn't take the draft's model: it
     /// waits there for the next send.
     case delegatorKeptPick(sessionID: String, OpenCodeModelRef)
@@ -653,6 +665,8 @@ struct VoiceFeature {
       case modelSwitched(sessionID: String?, OpenCodeModelRef)
       /// A request applied the screen's waiting pick (`pendingModel`).
       case pendingModelApplied(sessionID: String, OpenCodeModelRef)
+      /// A spoken request carried these pictures: they leave the message box.
+      case picturesSent(Set<UUID>)
       /// The session's model is picked but not set: it waits for the next send.
       case pickWaiting(sessionID: String, OpenCodeModelRef)
       case ended
@@ -1023,6 +1037,9 @@ struct VoiceFeature {
       case let .pendingModelApplied(sessionID, model):
         if sessionID == state.target.sessionID, state.pendingModel == model { state.pendingModel = nil }
         return .send(.delegate(.pendingModelApplied(sessionID: sessionID, model)))
+
+      case let .picturesChanged(pictures): return reducePicturesChanged(&state, to: pictures)
+      case let .picturesSettled(ids, sent): return reducePicturesSettled(&state, ids, sent: sent)
 
       case let .delegatorKeptPick(sessionID, model):
         if sessionID == state.target.sessionID { state.pendingModel = model }
