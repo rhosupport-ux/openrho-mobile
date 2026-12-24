@@ -568,7 +568,7 @@ struct LiveDictationTests {
       }
     } operation: {
       let dictation = LiveDictation(engine: fake.engine)
-      let press = dictation.begin(try makerInput())
+      let press = dictation.begin(input: try makerInput())
       let heard = heard(try await dictation.start(press))
       await until { fake.started.value.count == 1 }
       fake.say("Meat me at sicks", model: 1)
@@ -588,7 +588,7 @@ struct LiveDictationTests {
       $0.computerSpeech.transcribe = { _, _, _ in throw VoiceSpeechError.code(.noCredit) }
     } operation: {
       let dictation = LiveDictation(engine: fake.engine)
-      let press = dictation.begin(try makerInput())
+      let press = dictation.begin(input: try makerInput())
       let heard = heard(try await dictation.start(press))
       await until { fake.started.value.count == 1 }
       fake.say("Meet me at six", model: 1)
