@@ -1111,14 +1111,14 @@ extra attempts; the identity is observational only (network-resilience.md).
 - Permissions name the action from the tool call's `description` and fold what's asked
   to a one- or two-line summary (`PermissionSummary`: the command on one line, or the
   file and `+N −M`); tapping it (`request-summary`) shows the whole command or diff, which
-  resets with each request. Allow Once (secondary) and Always Allow (primary) sit side by
+  resets with each request. The words are the computer’s: Yes, Once (secondary) and Always (primary) sit side by
   side at one regular size with 14 pt corners (`RequestTunables`), stacking when they
-  don't fit. Tapping Always Allow sends `decision: "always"` immediately with no second
+  don't fit. Tapping Always sends `decision: "always"` immediately with no second
   confirmation popover; the scope remains the button's accessibility value
-  (`request-always`). Deny (`RequestBar.decline(.deny)`) sits
-  beside “Tell it what to do instead” and stays `Deny` when a reason is typed or
+  (`request-always`). No (`RequestBar.decline(.deny)`) sits
+  beside “Tell it what to do instead” and stays `No` when a reason is typed or
   dictated, sending `decision: "reject"` with the bar's text as `message` (since
-  `Allow Once` and `Always Allow` sit in the panel above and the V2 permission reply
+  `Yes, Once` and `Always` sit in the panel above and the V2 permission reply
   route only accepts a `message` on `"reject"`). `RequestReviewView` handles multi-field
   or external steps (Dismiss, not Cancel). Global and MCP elicitation forms
   (`sessionID == "global"`) pass the active session's `location[directory]` when replying
@@ -1143,7 +1143,7 @@ extra attempts; the identity is observational only (network-resilience.md).
   proposes it the cap, and its scrolling parts (`requestPanelPart`) give up the
   difference in priority order: the command, or the choices then the question, each down
   to a floor. Past the floors (a small phone at accessibility sizes) `RequestPanelFallback`
-  makes the rest one scroll view capped at the room, with Allow Once and Always Allow
+  makes the rest one scroll view capped at the room, with Yes, Once and Always
   pinned below it (capped at the first accessibility size so both fit). All in layout, so
   nothing is measured and fed back. The room the session keeps for the panel is its
   measured height clamped to the same cap in the same pass (`RequestPanelFit.room`), and a

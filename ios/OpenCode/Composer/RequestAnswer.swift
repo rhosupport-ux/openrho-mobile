@@ -310,12 +310,12 @@ enum RequestBar: Equatable {
   case answer(multiple: Bool, isLast: Bool, ready: Bool, isCustom: Bool)
   /// Only the choices answer; the bar's text goes with × as a reason.
   case choose(isLast: Bool, ready: Bool)
-  /// Deny (a permission) or Dismiss (a form for the sheet), carrying the
+  /// No (a permission) or Dismiss (a form for the sheet), carrying the
   /// bar's text as what to do instead.
   case decline(Verb)
 
   enum Verb: String, Equatable {
-    case deny = "Deny"
+    case deny = "No"
     case dismiss = "Dismiss"
   }
 
