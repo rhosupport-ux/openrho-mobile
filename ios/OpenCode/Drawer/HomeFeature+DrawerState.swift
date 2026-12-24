@@ -590,6 +590,14 @@ extension HomeFeature.State {
     statusSnapshot().indicator(for: session)
   }
 
+  func agentState(for session: OpenCodeSession, indicator: Indicator, status: StatusSnapshot) -> AgentState? {
+    guard status.showsActivity else { return nil }
+    return AgentState(
+      waitsForYou: indicator == .attention, isRunning: indicator == .running,
+      reported: session.reported, pushed: pushedSigns[session.id]
+    )
+  }
+
   var sessionIndicators: [String: Indicator] {
     let status = statusSnapshot()
     return Dictionary(uniqueKeysWithValues: sessions.map { ($0.id, status.indicator(for: $0)) })

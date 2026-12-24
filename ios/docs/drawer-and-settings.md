@@ -438,9 +438,15 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   (`drawer.projectIcon.size`, `drawer.projectIcon.cornerRadius = 5.5`, `drawer.projectIcon.gap = 9`;
   also shown via `ProjectIconTile` in `DraftProjectList`, `ProjectPickerSheet`, `InboxSidebarList`,
   and `ArchivedSessionsPage`)
-  followed by the one-line session title and the trailing status indicator (our dotted orb,
-  `DrawerListOrb`, when running: it moves only while its row is in a window, orange dot when waiting, blue dot when unread; running never replaces the
-  project tile). Display names resolve in priority order: `name`, then `repository`
+  followed by the one-line session title, its state under it when known, and a blue dot
+  when unread. The state is a hand-drawn symbol and one or two words (`AgentState`,
+  `StateSymbolUIView`; strokes and movements from `shared/state-symbols/state-symbols.json`,
+  the same file Android reads): Done, Pull request open, Merged, Needs you, Waiting for …,
+  Working, Stopped: …. An open request or a run comes first, then the computer's own word
+  (`state` on each session), which a pushed branch (`GET /api/vcs/pushed`, asked on connect
+  and when a run ends) turns into Pull request open or Merged. Not known shows nothing,
+  never a guess. A new state draws itself once; only Working keeps moving, and nothing moves
+  under Reduce Motion or off screen. The Inbox Sidebar shows the same line. Display names resolve in priority order: `name`, then `repository`
   (git-remote repo name), then the folder basename (`host:path` remotes without `user@`
   have no `repository` and fall back to the folder name). Icon precedence matches desktop:
   user `icon.override`, then a chosen `icon.color` tile, then the built-in OpenCode icon
@@ -1044,7 +1050,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   `Motion.surface`; a swipe's release commits by `MotionRelease.shouldCommit` and settles
   from the finger's speed. Reduce Motion cross-fades, a swipe's release included. Every way
   in sets `HomeFeature.State.isSettingsShown`.
-- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Voice, and
+- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, What May It Do (every lasting yes, taken back with a tap), Voice, and
   Notifications; What’s New, **Controls & Shortcuts** (`settings-controls-and-shortcuts`) and
   **Send Feedback** (`settings-feedback`); Server Details while
   that experiment is on; then

@@ -47,7 +47,7 @@ extension HomeFeature {
       let voiceReconnect: Effect<Action> = state.sessionDetail?.voice?.hasActiveSessionDelegatorTurn == true
         ? .send(.sessionDetail(.presented(.voice(.presented(.sessionDelegatorStreamReconnected)))))
         : .none
-      return .merge(familyAndListRefresh(&state), voiceReconnect)
+      return .merge(familyAndListRefresh(&state), refreshPushedSigns(state), voiceReconnect)
 
     case let .sessionCreated(sessionID, parentID):
       guard let parentID else { return familyAndListRefresh(&state) }
@@ -159,6 +159,9 @@ extension HomeFeature {
         forwardToScreens(state, .requestsChanged) { $0.session != nil }
       )
 
+    case let .guardChanged(sessionID):
+      return forwardToScreens(state, .guardChoice(.shown)) { sessionID == nil || $0.session?.id == sessionID }
+
     case let .shellStarted(shell):
       guard let sessionID = shell.sessionID else { return .none }
       return forwardToSession(state, sessionID: sessionID, .shellStarted(shell))
@@ -229,11 +232,12 @@ extension HomeFeature {
       // the open session, stop its working indicator and pull the reply.
       // Unlisted members too, as for a start.
       guard let detail = state.sessionDetail, detail.session != nil else {
-        return .merge(cancelStale, refreshSnapshot(&state), notifyVoice)
+        return .merge(cancelStale, refreshSnapshot(&state), refreshPushedSigns(state), notifyVoice)
       }
       return .merge(
         cancelStale,
         refreshSnapshot(&state),
+        refreshPushedSigns(state),
         receivesRunState(detail)
           ? .send(.sessionDetail(.presented(.familyRunStateChanged(sessionID: sessionID, isRunning: false))))
           : .none,

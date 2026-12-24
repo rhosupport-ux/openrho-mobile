@@ -65,6 +65,8 @@ nonisolated enum OpenCodeServerEvent: Equatable, Sendable {
   case jobUpdated(OpenCodeJob)
   /// A project's name, repository, or icon metadata changed on the server.
   case projectUpdated(OpenCodeProject)
+  /// How freely agents may work was changed: for one chat, or (nil) for every chat.
+  case guardChanged(sessionID: String?)
   /// `model.updated` or `provider.updated` (`.models`), `agent.updated`
   /// (`.agents`): that catalog changed in `directory` (nil: not scoped), as
   /// plugins finish loading on a cold location, or after a config edit,
@@ -91,7 +93,7 @@ nonisolated enum OpenCodeServerEvent: Equatable, Sendable {
       return sessionID
     case let .shellStarted(shell):
       return shell.sessionID
-    case .connected, .sessionCreated, .attentionChanged, .shellEnded, .jobUpdated, .projectUpdated, .catalogChanged:
+    case .connected, .sessionCreated, .attentionChanged, .shellEnded, .jobUpdated, .projectUpdated, .guardChanged, .catalogChanged:
       return nil
     }
   }
@@ -745,7 +747,7 @@ nonisolated extension OpenCodeClient {
       "session.compaction.ended", "session.compaction.failed", "session.shell.started", "session.shell.ended",
       "permission.asked", "form.created", "permission.replied", "form.replied", "form.cancelled",
       "shell.created", "shell.exited", "shell.deleted",
-      "project.updated",
+      "project.updated", "guard.updated",
     ]
 
     init(from decoder: Decoder) throws {
@@ -902,6 +904,8 @@ nonisolated extension OpenCodeClient {
     case "session.archived", "session.unarchived":
       guard let id = envelope.data?.sessionID else { return nil }
       return .sessionArchiveChanged(sessionID: id, isArchived: type == "session.archived")
+    case "guard.updated":
+      return .guardChanged(sessionID: envelope.data?.sessionID)
     case "project.updated":
       guard let id = envelope.data?.id, let canonical = envelope.data?.canonical else { return nil }
       return .projectUpdated(

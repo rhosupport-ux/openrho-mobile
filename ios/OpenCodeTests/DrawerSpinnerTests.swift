@@ -14,10 +14,10 @@ struct DrawerSpinnerTests {
     togglePin: {}, rename: {}, toggleRead: {}, archive: {}, delete: {}, movePinUp: {}, movePinDown: {}
   )
 
-  private func row(_ indicator: HomeFeature.State.Indicator, reducedMotion: Bool = false) -> DrawerListRow {
+  private func row(_ indicator: HomeFeature.State.Indicator, state: AgentState?, reducedMotion: Bool = false) -> DrawerListRow {
     DrawerListRow(
       session: OpenCodeSession(id: "ses_spinner", title: "Spinner", projectID: "project", directory: "/work", updatedAt: .now),
-      isPinnedSection: false, selected: false, indicator: indicator, muted: false, unread: false, isLifted: false,
+      isPinnedSection: false, selected: false, indicator: indicator, state: state, muted: false, unread: false, isLifted: false,
       time: "Now", project: nil,
       server: OpenCodeServer(url: "https://fixture.invalid", username: "", password: ""),
       reducedMotion: reducedMotion, increasedContrast: false, style: DrawerListStyle()
@@ -43,46 +43,34 @@ struct DrawerSpinnerTests {
     NotificationCenter.default.post(name: UIScene.willEnterForegroundNotification, object: scene)
   }
 
-  @Test func theOrbMovesOnlyInAWindow() throws {
-    try withWindow { host in
-      let orb = DrawerListOrb(frame: CGRect(x: 0, y: 0, width: 22, height: 22))
-      orb.isWorking = true
-      #expect(!orb.isMoving, "Nothing moves off screen")
-      host.addSubview(orb)
-      #expect(orb.isMoving)
-      orb.removeFromSuperview()
-      #expect(!orb.isMoving)
-      host.addSubview(orb)
-      #expect(orb.isMoving, "Back in a window, it moves again")
-      orb.isStill = true
-      #expect(!orb.isMoving, "Still under Reduce Motion")
-      orb.isStill = false
-      orb.isWorking = false
-      #expect(!orb.isMoving)
-    }
+  private func symbol(in view: UIView) -> StateSymbolUIView? {
+    view as? StateSymbolUIView ?? view.subviews.lazy.compactMap { self.symbol(in: $0) }.first
   }
 
-  @Test func aReusedRowKeepsItsOrbMoving() throws {
+  @Test func aRowShowsItsStateAndNothingWhenNotKnown() throws {
     try withWindow { host in
       let style = DrawerListStyle()
-      let cell = DrawerListSessionCell(frame: CGRect(x: 0, y: 0, width: 300, height: style.rowHeight + style.row.rowGap))
-      func show(_ row: DrawerListRow) { cell.configure(row, actions: actions, pinDrag: nil, iconClient: ProjectIconClient()) }
-      show(row(.running))
-      host.addSubview(cell)
-      var stack: [UIView] = [cell], found: DrawerListOrb?
-      while let view = stack.popLast() {
-        if let view = view as? DrawerListOrb { found = view }
-        stack += view.subviews
+      let cell = DrawerListSessionCell(frame: CGRect(x: 0, y: 0, width: 300, height: 64))
+      func show(_ row: DrawerListRow) {
+        cell.configure(row, actions: actions, pinDrag: nil, iconClient: ProjectIconClient())
+        cell.layoutIfNeeded()
       }
-      let orb = try #require(found)
-      #expect(orb.isMoving)
-      cell.prepareForReuse()
-      show(row(.running))
-      #expect(orb.isMoving, "Reused for another busy row, it still moves")
-      show(row(.unread))
-      #expect(!orb.isMoving)
-      show(row(.running, reducedMotion: true))
-      #expect(!orb.isMoving && orb.isWorking, "Under Reduce Motion it stands still")
+      host.addSubview(cell)
+      show(row(.running, state: .works))
+      let symbol = try #require(symbol(in: cell))
+      #expect(symbol.name == "works" && symbol.isMoving)
+      show(row(.none, state: .done))
+      #expect(symbol.name == "done")
+      show(row(.running, state: .works, reducedMotion: true))
+      #expect(symbol.name == "works" && !symbol.isMoving, "Under Reduce Motion it stands still")
+      show(row(.none, state: nil))
+      #expect(symbol.name == nil)
+
+      let traits = cell.traitCollection
+      #expect(
+        DrawerListSessionCell.height(for: row(.none, state: nil), traits: traits) == style.rowHeight + style.row.rowGap,
+        "Not known takes no room"
+      )
     }
   }
 

@@ -106,6 +106,8 @@ nonisolated struct OpenCodeClient: Sendable {
   var setGuardMode: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ mode: GuardMode) async throws(OpenCodeClientError) -> Void
   var guardGrants: @Sendable (_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [GuardGrant]
   var removeGuardGrant: @Sendable (_ server: OpenCodeServer, _ id: String) async throws(OpenCodeClientError) -> Void
+  /// What agents pushed: one chat, or with nil every chat; nil from a computer without it.
+  var pushedWork: @Sendable (_ server: OpenCodeServer, _ sessionID: String?) async throws(OpenCodeClientError) -> PushedWork? = { _, _ in nil }
   var replyForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ answer: [String: OpenCodeFormValue]) async throws(OpenCodeClientError) -> Void
   var cancelForm: @Sendable (_ server: OpenCodeServer, _ sessionID: String, _ formID: String, _ message: String?) async throws(OpenCodeClientError) -> Void
   var getSession: @Sendable (_ server: OpenCodeServer, _ sessionID: String) async throws(OpenCodeClientError) -> OpenCodeSession
@@ -255,6 +257,7 @@ nonisolated extension OpenCodeClient: DependencyKey, TestDependencyKey {
     setGuardMode: requestSetGuardMode,
     guardGrants: requestGuardGrants,
     removeGuardGrant: requestRemoveGuardGrant,
+    pushedWork: requestPushedWork,
     replyForm: requestReplyForm,
     cancelForm: requestCancelForm,
     getSession: requestGetSession,

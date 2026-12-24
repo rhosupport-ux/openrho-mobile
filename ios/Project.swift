@@ -178,6 +178,8 @@ var openCode = AppTarget(
         .resources("Vendor/Mermaid"),
         // The first start's pictures, clips and catalog: one folder for both phones.
         .resources("../shared/first-start"),
+        // The hand-drawn state symbols, as strokes: one file for both phones.
+        .resources("../shared/state-symbols"),
     ],
     packages: [
         tca.product(),

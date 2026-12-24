@@ -175,6 +175,13 @@ nonisolated extension OpenCodeClient {
     var cost: Double?
     var metadata: SessionMetadataPayload?
     var revert: RevertPayload?
+    var state: Tolerant<ReportedState>?
+  }
+
+  /// A shape this app can't read is nothing, and never fails what holds it.
+  struct Tolerant<Value: Decodable & Sendable>: Decodable, Sendable {
+    var value: Value?
+    init(from decoder: any Decoder) throws { value = try? Value(from: decoder) }
   }
 
   struct RevertPayload: Decodable, Sendable { var messageID: String }

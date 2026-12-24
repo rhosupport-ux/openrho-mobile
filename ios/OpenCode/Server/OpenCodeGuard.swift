@@ -84,6 +84,8 @@ nonisolated struct GuardQuestion: Equatable, Sendable {
 
 extension OpenCodePermissionRequest {
   nonisolated var question: GuardQuestion? { GuardQuestion(metadata?["guard"]) }
+  /// Delete, send, publish, pay, another computer: only a person's own tap allows it.
+  nonisolated var isBigThing: Bool { metadata?["guard"] != nil }
 }
 
 /// A chat's choice, and whether it is the chat's own.

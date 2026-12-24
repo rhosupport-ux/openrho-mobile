@@ -1065,6 +1065,14 @@ extra attempts; the identity is observational only (network-resilience.md).
   heights, slots, and the highlight. `ComposerAutocompleteTests`, `ComposerAutocompleteMotionTests`, and
   `ComposerAutocompleteLabTests` pin the reducer, payload mapping, and per-frame glass trace.
 
+## Pushed work (the card above the composer)
+
+- When the open session is quiet and its agent pushed a branch, `PushedCard` stands in the
+  composer's pill stack: the branch or pull request, its checks, and one button to GitHub or
+  the live site. The computer answers `GET /api/vcs/pushed`; one without that call shows
+  nothing. Only https links open. Closing it hides that state of the branch; a later push or
+  a changed pull request shows again (`SessionFeature+Pushed.swift`, `OpenCodePushed.swift`).
+
 ## Pending requests (request dock, D-31 B)
 
 - A pending request grows out of the composer on its glass: `RequestDockView` above the
@@ -1096,6 +1104,10 @@ extra attempts; the identity is observational only (network-resilience.md).
   second view with exactly what is allowed and where; the button reads Asked Each Time where the computer offers no
   Always); No, which sends the bar's text as what to do instead. `allowGuarded` sends only a scope the card offers.
   A pick belongs to one request ID: when a file changes while the question waits, the computer asks again under a new one.
+- How freely an agent works (`GuardMode`: ask, big, go) is picked in the session's menu (`GuardChoiceMenu`,
+  `SessionFeature+Guard.swift`), read when the session and its menu open and on `guard.updated`. While “Just Go” is on, `JustGoSign` stands in the
+  header; a tap ends it. The phone can end “Just Go”, never switch it on: the computer
+  refuses it from away. A computer without the choice answers 404 and the menu has no such row.
 - Permissions name the action from the tool call's `description` and fold what's asked
   to a one- or two-line summary (`PermissionSummary`: the command on one line, or the
   file and `+N −M`); tapping it (`request-summary`) shows the whole command or diff, which

@@ -126,11 +126,11 @@ LAB_ICON_ORBIT_SVG = (
     "</svg>"
 )
 # Real opencode-ios layer, wrapped exactly as V2 core's Icon Composer discovery.
-LAB_ICON_IOS_LAYER = (Path(__file__).resolve().parent.parent / "AppIcon.icon/Assets/logo.svg").read_bytes()
+LAB_ICON_IOS_LAYER = (Path(__file__).resolve().parent.parent / "AppIcon.icon/Assets/claw.png").read_bytes()
 LAB_ICON_IOS = "data:image/svg+xml;base64," + base64.b64encode((
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">'
     '<rect width="128" height="128" rx="28" fill="color(display-p3 0.075 0.063 0.063 / 1)"/>'
-    '<image width="128" height="128" href="data:image/svg+xml;base64,'
+    '<image width="128" height="128" href="data:image/png;base64,'
     + base64.b64encode(LAB_ICON_IOS_LAYER).decode() + '"/></svg>'
 ).encode()).decode()
 # A new session's recent projects (fictional) after the lab's own, and the

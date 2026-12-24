@@ -111,6 +111,10 @@ extension HomeFeature {
       session = state.lastViewedOrNewestSession
     case .draft:
       session = nil
+    case let .words(words):
+      // The same link tapped again doesn't type its words twice.
+      if let detail = state.sessionDetail, detail.isDraft, detail.draft.hasSuffix(words) { return .none }
+      return tryWhatsNew(.prompt(words), from: "link", &state)
     }
 
     guard let session else {

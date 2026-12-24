@@ -401,6 +401,16 @@ actor VoiceDelegatorWorkspace {
       guard let reply = OpenCodePermissionReply(rawValue: try Self.string(arguments, "decision")) else {
         throw OpenCodeClientError(message: "decision must be once, always, or reject.")
       }
+      // A misheard yes must not delete, send, publish or pay.
+      if reply != .reject {
+        let pending = try await client.familyPendingRequests(server, [session.id], session.directory)
+        guard let request = pending.permissions.first(where: { $0.id == requestID }) else {
+          throw OpenCodeClientError(message: "That request no longer waits. Call list_requests.")
+        }
+        guard !request.isBigThing else {
+          throw OpenCodeClientError(message: "This is a big thing: only the user's own tap on the card in the session allows it. Tell them what it is and that the card waits. You can still reject it.")
+        }
+      }
       try await client.replyPermission(server, session.id, requestID, reply, reply == .reject ? Self.note(arguments) : nil)
       await effects.settledRequest(session.id)
       await effects.note(reply == .reject ? "Denied a permission in “\(session.title)”." : "Approved a permission in “\(session.title)” (\(reply.rawValue)).")
@@ -1136,7 +1146,14 @@ actor VoiceDelegatorWorkspace {
   static func requests(_ pending: OpenCodePendingRequests, in session: OpenCodeSession) -> [String: Any] {
     [
       "session": session.title,
-      "permissions": pending.permissions.map { ["request_id": $0.id, "action": $0.action, "resources": $0.resources] as [String: Any] },
+      "permissions": pending.permissions.map { permission in
+        var item: [String: Any] = ["request_id": permission.id, "action": permission.action, "resources": permission.resources]
+        if let question = permission.question {
+          item["wants_to"] = GuardWords.wants(question.first)
+          item["allowed_only_by_tap"] = true
+        }
+        return item
+      },
       "questions": pending.forms.map { form in
         [
           "form_id": form.id,
