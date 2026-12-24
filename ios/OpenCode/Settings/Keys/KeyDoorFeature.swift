@@ -283,6 +283,7 @@ struct KeyDoorFeature {
 /// (`settings_keydoor_*`), in the app's own voice.
 nonisolated enum KeyDoorWords {
   static let title = "Let This Phone Add Keys"
+  static let letIn = "Let This Phone In"
   static let start = "Scan the Code"
   static let noCamera = "No Camera?"
   static let useDigits = "Use a Number Instead"
