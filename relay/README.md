@@ -1,4 +1,23 @@
-# opencode-notify-relay
+# OpenRho's notification sender
+
+Upstream's `opencode-notify-relay` (MIT), run as a small service of our own: `src/serve.ts` with `Dockerfile`.
+It serves only the v2 routes; every `/v1/` address answers 404.
+
+- **The web server in front** ends HTTPS and must do three things. Keep the public `Host`: the callback URL is made
+  from it (Caddy does; nginx needs `proxy_set_header Host $host`). Pass the caller's bare address, without a port, as
+  `X-Real-IP`, and never the one a caller sent. Write no access log: the path of a callback URL is a capability.
+- **Settings:** `SEAL_KEY`, `APNS_TOPIC`, `APNS_TEAM_ID`, `APNS_KEY_ID`, `APNS_PRIVATE_KEY`; while a seal key changes,
+  `SEAL_KEY_PREVIOUS`; for Android `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY`. A seal key or an Apple key
+  that cannot work stops the start. `PORT` is 8797. `HOST` is 127.0.0.1; in a container with a published port set
+  `HOST=0.0.0.0` and publish it on loopback only (`-p 127.0.0.1:8797:8797`).
+- **Limits a minute:** 10 registrations and 20 messages per phone; then, for registrations and for messages apart, 120
+  per caller (an IPv4 address or an IPv6 /56), 600 per IPv6 /48 and 6,000 for everyone. Only a valid registration and a
+  message to an address that opens count, so junk never costs a known phone its place. Counted in memory only: a
+  caller's address stays there until the first request after its minute.
+- `src/http2.ts` is there because APNs speaks only HTTP/2 and neither Bun's nor Node's `fetch` does.
+
+The rest of this file is upstream's description of the Worker. What it says about v1, Cloudflare, rate limiting,
+secrets, privacy and release holds for the Worker; for our service the list above does.
 
 A stateless Cloudflare Worker that turns OpenCode "session finished" callbacks
 (sent natively by OpenCode, `packages/core/src/push` in `anomalyco/opencode`) into APNs alerts for
@@ -39,7 +58,7 @@ the iOS app and FCM data messages for the Android app.
 
    Any other field (plaintext `title`, `body`, `sessionID`, `status`, a `ref`,
    or those mixed with `box`) is rejected with `400`.
-4. The relay sends APNs a fixed alert: title `OpenCode`, body `New activity`,
+4. The relay sends APNs a fixed alert: title `OpenRho`, body `New activity`,
    `mutable-content: 1`, no `thread-id`. With a box it adds
    `opencode: { v: 2, ref, box }`, where `ref` comes from the sealed URL, never
    from the request. The app's notification service extension decrypts the box
@@ -50,7 +69,7 @@ the iOS app and FCM data messages for the Android app.
    `priority: HIGH` (so it reaches a dozing phone promptly) and a one-hour TTL.
    With a box, `data.opencode` is the JSON string `{"v":2,"ref":…,"box":…}`;
    the generic message has no data. The app builds the notification itself and
-   falls back to "OpenCode: New activity" when there is no box or it can't open
+   falls back to "OpenRho: New activity" when there is no box or it can't open
    it. Android may deprioritize high-priority messages that don't lead to a
    visible notification, so the app always shows one.
 5. A silent box wakes the app instead of alerting, so the app can act on what
@@ -89,8 +108,8 @@ a relay misconfiguration never makes the plugin forget working URLs.
   `{ title, body, sessionID, status }` from an old plugin. The old fields are
   validated and then discarded: an upgraded relay only ever sends the generic
   alert for a v1 URL, never their text.
-- Older apps therefore get "OpenCode: New activity" with no session to open and
-  no badge count. The upgraded phone does not reuse v1 callbacks. An old plugin
+- Older apps therefore get "New activity" under the title their own build
+  carries, with no session to open and no badge count. The upgraded phone does not reuse v1 callbacks. An old plugin
   only recognizes v1 URLs, so newly requested v2 notifications need the updated
   plugin. Roll out the relay first, then the plugin, then the app; no re-pairing
   or separate notification setting is needed. On an HTTP-only server the updated
