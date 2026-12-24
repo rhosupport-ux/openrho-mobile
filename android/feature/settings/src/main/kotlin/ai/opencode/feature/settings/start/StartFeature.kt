@@ -62,6 +62,7 @@ class StartFeature : Reducer<StartFeature.State, StartFeature.Action> {
 
         /** The computers: the list, or how to connect the first one. */
         data object Computers : Request
+        data object Settings : Request
         data object SignOut : Request
         data object SignIn : Request
     }

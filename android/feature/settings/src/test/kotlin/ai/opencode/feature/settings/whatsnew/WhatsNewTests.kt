@@ -257,6 +257,7 @@ class WhatsNewTests {
         val chat = Regex("\\bchat\\b", RegexOption.IGNORE_CASE)
         for (entry in entries) {
             assertTrue(entry.title.isNotEmpty() && entry.summary.isNotEmpty())
+            assertNotNull("${entry.id}: ${entry.symbol} has no drawing", ai.opencode.core.ui.SFSymbol.fromName(entry.symbol))
             val text = (listOf(entry.title, entry.summary, entry.example ?: "") + entry.details).joinToString(" ")
             for (stale in listOf(
                 "Advanced settings", "Settings → Advanced", "Settings › Advanced", "Settings → Diagnostics",

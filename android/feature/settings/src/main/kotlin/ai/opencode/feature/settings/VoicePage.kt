@@ -14,6 +14,7 @@ import ai.opencode.core.ui.ThisDevice
 import ai.opencode.feature.voice.ListenPlace
 import ai.opencode.feature.voice.VoiceCallSoundPack
 import ai.opencode.feature.voice.VoiceMakerPart
+import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceProvider
 import ai.opencode.feature.voice.VoiceRoute
@@ -111,9 +112,10 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
 
     // Gemini runs on the computer and has no engine of its own here.
     val engine = if (state.route == VoiceRoute.serverGeminiLive) null else state.voiceEngine
-    val thinks = engine?.title ?: state.providerCatalog.active.name
+    val freeFooter = stringResource(R.string.settings_voice_page_free_footer)
+    val thinks = if (state.talksFree) stringResource(R.string.settings_voice_page_free_value) else engine?.title ?: state.providerCatalog.active.name
     val callVoice = when {
-        engine == null -> null
+        engine == null || state.talksFree -> null
         engine == VoiceEngine.rhobearOmni -> state.selectedRhoVoice?.let { it.name ?: it.id } ?: stringResource(R.string.settings_sessions_server_default)
         else -> CallVoicePicker.rowValue(state.callVoice, engine)
     }
@@ -180,7 +182,7 @@ internal fun VoicePage(store: SettingsStore, first: VoicePart) {
                     }
                 }
             }
-            VoicePart.Thinks -> settingsSection(key = "thinks", footer = footerText(keySource.footer)) { ThinksRows(state, engine, store, voice, settings) }
+            VoicePart.Thinks -> settingsSection(key = "thinks", footer = footerText(if (state.talksFree) freeFooter else keySource.footer)) { ThinksRows(state, engine, store, voice, settings) }
             VoicePart.Speaks -> {
                 if (callVoice != null) settingsSection(key = "speaks", header = words.talk) { TalkVoiceRows(state, engine, callVoice, store, voice) }
                 if (!showsMakers) {
@@ -279,6 +281,7 @@ private class VoicePageWords(
 )
 
 private fun pickEngine(engine: VoiceEngine, voice: VoiceStore, settings: (HomeSettingsFeature.Action) -> Unit) {
+    voice.send(VoiceSettingsFeature.Action.TalkWaySelected(TalkWay.ownKey))
     voice.send(VoiceSettingsFeature.Action.VoiceEngineChanged(engine))
     settings(HomeSettingsFeature.Action.VoiceEngineChanged(engine))
 }
@@ -336,6 +339,14 @@ internal fun ChoiceRow(title: String, note: String?, isPicked: Boolean, onPick: 
 private fun ColumnScope.ThinksRows(
     state: VoiceSettingsFeature.State, engine: VoiceEngine?, store: SettingsStore, voice: VoiceStore, settings: (HomeSettingsFeature.Action) -> Unit,
 ) {
+    if (state.offersFreeTalk) {
+        ChoiceRow(
+            stringResource(R.string.settings_voice_page_free_title, ThisDevice.name),
+            stringResource(R.string.settings_voice_page_free_note),
+            isPicked = state.talksFree,
+        ) { voice.send(VoiceSettingsFeature.Action.TalkWaySelected(TalkWay.free)) }
+        SettingsDivider()
+    }
     if (state.showsProviderRow) VoiceProviderSettingsRow(state) { store.send(SettingsFeature.Action.PagePushed(SettingsPage.VoiceProvider())) }
     if (engine != null) {
         // RHOBEAR's own shows only while the connected server's catalog offers it.
@@ -343,7 +354,7 @@ private fun ColumnScope.ThinksRows(
         providers.flatMap { it.engines }.forEachIndexed { index, option ->
             if (index > 0 || state.showsProviderRow) SettingsDivider()
             val note = if (option == VoiceEngine.grok) stringResource(R.string.settings_voice_page_own_key_note, option.provider.displayName) else option.provider.displayName
-            ChoiceRow(option.title, note, option == engine) { pickEngine(option, voice, settings) }
+            ChoiceRow(option.title, note, option == engine && !state.talksFree) { pickEngine(option, voice, settings) }
         }
     }
     val server = state.connectedServer?.persistenceID

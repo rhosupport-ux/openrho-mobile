@@ -20,6 +20,8 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeExportFormat
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.live.SessionTimersClient
+import ai.opencode.server.model.SessionTimer
 import ai.opencode.server.model.SessionTitle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -47,6 +49,8 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         val autoRenameFailed: Boolean = false,
         /** The composer's pick waiting for the next send: compaction applies it first, as the TUI does. */
         val pendingModel: OpenCodeModelRef? = null,
+        /** The timers this session set. Empty until the computer names some. */
+        val timers: List<SessionTimer> = emptyList(),
     )
 
     sealed interface Operation {
@@ -94,6 +98,12 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
         data object DeleteTapped : Action
         data object DeleteConfirmed : Action
         data object FailureDismissed : Action
+        data object TimersRequested : Action
+        /** Null when the computer didn't say: what is shown stays. */
+        data class TimersLoaded(val timers: List<SessionTimer>?) : Action
+        data class TimerPauseTapped(val timer: SessionTimer) : Action
+        data class TimerDeleteTapped(val timer: SessionTimer) : Action
+        data class TimerFailed(val error: OpenCodeClientError) : Action
         data class Delegate(val delegate: SessionSheetFeature.Delegate) : Action
     }
 
@@ -282,6 +292,34 @@ class SessionSheetFeature : Reducer<SessionSheetFeature.State, SessionSheetFeatu
             Action.DeleteTapped -> Reduced(state.copy(confirmsDeletion = true))
             Action.DeleteConfirmed -> Reduced(state.copy(confirmsDeletion = false), Effect.send(Action.Delegate(Delegate.DeleteSession)))
             Action.FailureDismissed -> Reduced(state.copy(failure = null))
+
+            Action.TimersRequested -> Reduced(state, changeTimers(state) {})
+            is Action.TimersLoaded -> Reduced(action.timers?.let { state.copy(timers = it) } ?: state)
+
+            is Action.TimerPauseTapped -> {
+                val timer = action.timer
+                if (state.timers.none { it.id == timer.id }) return Reduced(state)
+                haptics.play(Haptic.tap)
+                val next = state.timers.map { if (it.id == timer.id) it.copy(status = if (timer.isPaused) "active" else "paused") else it }
+                Reduced(state.copy(timers = next), changeTimers(state) { setPaused(state.server, timer.id, !timer.isPaused) })
+            }
+
+            is Action.TimerDeleteTapped -> {
+                if (state.timers.none { it.id == action.timer.id }) return Reduced(state)
+                haptics.play(Haptic.tap)
+                Reduced(state.copy(timers = state.timers.filterNot { it.id == action.timer.id }), changeTimers(state) { delete(state.server, action.timer.id) })
+            }
+
+            is Action.TimerFailed -> fail(state, localized(R.string.session_timers_failed), action.error, haptics)
+        }
+    }
+
+    /** Sends the change, then shows what the computer has: also when it refused. */
+    private fun changeTimers(state: State, work: suspend SessionTimersClient.() -> Unit): Effect<Action> {
+        val client = dependency(SessionTimersClient)
+        return Effect.run { send ->
+            try { client.work() } catch (error: OpenCodeClientError) { send(Action.TimerFailed(error)) }
+            send(Action.TimersLoaded(client.list(state.server, state.sessionID)))
         }
     }
 

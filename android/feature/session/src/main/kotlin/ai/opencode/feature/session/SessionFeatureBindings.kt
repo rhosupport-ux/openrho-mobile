@@ -23,11 +23,12 @@ import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.voice.DotScopeSimulation
 import ai.opencode.feature.voice.ListenPlace
 import ai.opencode.feature.voice.ListenPlayback
-import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.feature.transcript.markdown.MarkdownQuote
 import kotlinx.coroutines.flow.transformWhile
+import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceFeature
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeProject
 import kotlin.time.Duration.Companion.seconds
@@ -190,9 +191,27 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
         }
     }
 
-    Action.VoiceTapped ->
-        if (state.voice != null) Reduced(state, Effect.send(Action.voicePresented(VoiceFeature.Action.EndTapped)))
-        else callAfterDictation(state, atEar = false) ?: startCall(state)
+    Action.VoiceTapped -> {
+        val need = if (state.voice == null) state.neededBeforeTalk else null
+        when {
+            state.voice != null -> Reduced(state, Effect.send(Action.voicePresented(VoiceFeature.Action.EndTapped)))
+            need != null -> {
+                haptics.play(Haptic.tap)
+                Reduced(state.copy(talkNeed = need))
+            }
+            else -> callAfterDictation(state, atEar = false) ?: startCall(state)
+        }
+    }
+
+    Action.TalkFreeTapped -> {
+        haptics.play(Haptic.tap)
+        shared(VoiceSharedKeys.talkIntroduced).set(true)
+        if (!state.talksFree) state.talkWay.set(TalkWay.free)
+        state.voiceModeEnabled.set(true)
+        Reduced(state.copy(talkNeed = null), Effect.send(Action.VoiceTapped))
+    }
+
+    Action.TalkSheetClosed -> Reduced(state.copy(talkNeed = null))
 
     is Action.CallAudioYielded -> {
         if (state.voice != null) {

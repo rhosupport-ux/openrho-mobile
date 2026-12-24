@@ -680,6 +680,7 @@ private class FloatingCallSurfaceModel(
 
     fun expand() {
         if (store.state.phase.isTerminal || float.position != null || dragMode != null) return
+        if (store.state.activeRoute == VoiceRoute.OnDevice && store.state.isAssistantSpeaking) return store.send(VoiceFeature.Action.HushTapped)
         send(FloatingCallStageFeature.Action.OrbTapped)
     }
 

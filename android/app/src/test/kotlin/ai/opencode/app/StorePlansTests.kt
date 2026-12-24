@@ -6,6 +6,7 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.CancelReason
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearPlan
@@ -104,6 +105,17 @@ class StorePlansTests {
             repeat(answers) { store.receiveCase<AppFeature.Action.Plans>() }
         }
         then(store.state.plans)
+        effects.skipInFlightEffects()
+    }
+
+    @Test fun aReasonIsHandedOnAndARefusalOfItIsNotTheirs() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(effects)
+        store.send(plans(PlansAction.ReasonGiven(emptyList())))
+        store.send(plans(PlansAction.ReasonGiven(listOf(CancelReason.Costs, CancelReason.Once))))
+        store.finish()
+        assertEquals(listOf("""{"why":["costs","once"]}"""), calls("POST /v1/billing/plan/tokens/why").map { it.bodyText })
+        assertNull(store.state.plans.error)
         effects.skipInFlightEffects()
     }
 

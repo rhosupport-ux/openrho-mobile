@@ -6,6 +6,7 @@ import ai.opencode.core.features.LaunchFeatures
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.strings.localized
+import ai.opencode.server.rhobear.CancelReason
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearAccountError
@@ -32,6 +33,8 @@ sealed interface PlansAction {
     /** [account] asked; an answer for another one is dropped. */
     data class Loaded(val account: RhobearAccount, val flow: PlansFlow) : PlansAction
     data class BuyTapped(val plan: String) : PlansAction
+    /** On the way to Google's own page. Nobody waits for it, and a failure is nobody's concern but ours. */
+    data class ReasonGiven(val why: List<CancelReason>) : PlansAction
 }
 
 internal fun AppFeature.reducePlans(state: AppFeature.State, action: PlansAction): Reduced<AppFeature.State, AppFeature.Action> {
@@ -50,6 +53,11 @@ internal fun AppFeature.reducePlans(state: AppFeature.State, action: PlansAction
             val offer = flow.offers.firstOrNull { it.plan == action.plan }
             if (offer == null || flow.isLoading || flow.buying != null) Reduced(state)
             else Reduced(state.copy(plans = flow.copy(buying = action.plan, notice = null, error = null)), answer { desk.buy(offer) })
+        }
+        is PlansAction.ReasonGiven -> {
+            val cloud = dependency(RhobearAccountClient)
+            if (action.why.isEmpty()) Reduced(state)
+            else Reduced(state, Effect.run { try { cloud.giveReason(account, action.why) } catch (_: RhobearAccountError) { } })
         }
         is PlansAction.Loaded -> if (action.account != account) Reduced(state) else Reduced(state.copy(plans = action.flow))
     }
