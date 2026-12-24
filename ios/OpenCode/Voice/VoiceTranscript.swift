@@ -494,6 +494,8 @@ nonisolated enum VoiceInstructions {
     /// Call Memory: what the call knows of earlier calls, in place of
     /// `previousTail`; nil with the experiment off.
     var memory: VoiceCallMemory.Recall? = nil
+    /// Pictures in the message box that wait for the next request.
+    var pictures = 0
   }
 
   static let delegateTool = RealtimeFunctionTool(
@@ -528,8 +530,8 @@ nonisolated enum VoiceInstructions {
     } else {
       "You are attached to the coding session \"\(context.sessionTitle)\" in the project folder \"\(context.directoryName)\"."
     }
-    guard let page = context.viewing else { return session }
-    return session + " " + viewing(page)
+    return [session, context.viewing.map(viewing), context.pictures > 0 ? pictures(context.pictures) : nil]
+      .compactMap(\.self).joined(separator: " ")
   }
 
   /// What the user is looking at in the in-app browser.

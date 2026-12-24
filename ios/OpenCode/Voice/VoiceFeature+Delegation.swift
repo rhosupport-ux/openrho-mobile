@@ -57,6 +57,8 @@ extension VoiceFeature {
     var submission = state.target
     submission.model = state.pendingModel
     submission.newSessionID = state.isOnDraft ? state.draftSessionID : nil
+    submission.pictures = state.takePictures()
+    let pictureIDs = Set(submission.pictures.map(\.id))
     let target = submission
     let outbox = promptOutbox
     return .run { send in
@@ -65,12 +67,13 @@ extension VoiceFeature {
         admission = try await voiceWork.submit(target, text)
       } catch {
         guard !Task.isCancelled else { return }
+        if !pictureIDs.isEmpty { await send(.picturesSettled(pictureIDs, sent: false)) }
         await send(.workFailed(callID: callID, message: error.message))
         return
       }
       if let promptID = admission.promptID, let sessionID = admission.createdSession?.id ?? target.sessionID {
         await Self.recordAdmission(
-          SessionFeature.PendingPrompt(messageID: promptID, text: text, attachments: [], requestEpoch: 0),
+          SessionFeature.PendingPrompt(messageID: promptID, text: text, attachments: target.pictures, requestEpoch: 0),
           sessionID: sessionID,
           serverKey: target.server.persistenceID, outbox: outbox, send: send
         )
@@ -79,6 +82,7 @@ extension VoiceFeature {
       // the session; nothing is left to adopt, wait for, or speak.
       guard !Task.isCancelled else { return }
       if let created = admission.createdSession { await send(.sessionStarted(callID: callID, created)) }
+      if !pictureIDs.isEmpty { await send(.picturesSettled(pictureIDs, sent: admission.promptID != nil)) }
       // Refused, the model stays waiting on the session (a draft's, on the
       // one it just created) and nothing was sent.
       if let error = admission.modelError {
@@ -154,6 +158,7 @@ extension VoiceFeature {
       draftModel: state.isOnDraft ? state.pendingModel : nil,
       draftSessionID: state.isOnDraft ? state.draftSessionID : nil,
       viewingModel: state.isOnDraft ? nil : state.pendingModel,
+      pictures: state.waitingPictures,
       transcriptDelta: capture.lines,
       explained: explained,
       pinned: Set(pinnedOrder),
@@ -206,6 +211,7 @@ extension VoiceFeature {
         openDraft: { directory in await send(.delegatorOpenedDraft(directory)) },
         switchedModel: { sessionID, model in await send(.delegatorSwitchedModel(sessionID: sessionID, model)) },
         appliedPick: { sessionID, model in await send(.pendingModelApplied(sessionID: sessionID, model)) },
+        picturesSent: { ids in await send(.picturesSettled(ids, sent: true)) },
         keptPick: { sessionID, model in await send(.delegatorKeptPick(sessionID: sessionID, model)) },
         settledRequest: { sessionID in await send(.delegatorSettledRequest(sessionID: sessionID)) },
         endCall: { await send(.delegatorRequestedEnd) },

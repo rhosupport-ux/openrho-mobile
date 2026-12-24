@@ -18,6 +18,8 @@ actor VoiceDelegatorWorkspace {
     /// A model picked on the viewed session's screen that waits for the next
     /// send there, as a typed send would apply it.
     var viewingModel: OpenCodeModelRef? = nil
+    /// The message box's pictures: they go with what this request sends.
+    var pictures: [OpenCodeOutgoingAttachment] = []
     var transcriptDelta: [String]
     /// Sessions that already have the long handoff header this call.
     var explained: Set<String>
@@ -93,6 +95,8 @@ actor VoiceDelegatorWorkspace {
     var switchedModel: @Sendable (_ sessionID: String?, _ model: OpenCodeModelRef) async -> Void = { _, _ in }
     /// A session's waiting pick went to the server ahead of a prompt.
     var appliedPick: @Sendable (_ sessionID: String, _ model: OpenCodeModelRef) async -> Void = { _, _ in }
+    /// A message carried these pictures from the message box.
+    var picturesSent: @Sendable (Set<UUID>) async -> Void = { _ in }
     /// A session this request created couldn't take the draft's model: it
     /// waits on the session's screen for the next send.
     var keptPick: @Sendable (_ sessionID: String, _ model: OpenCodeModelRef) async -> Void = { _, _ in }
@@ -332,6 +336,7 @@ actor VoiceDelegatorWorkspace {
         to: session,
         delivery: delivery,
         attachCallLog: attachCallLog,
+        attachments: start.pictures,
         budget: budget
       )
       var result: [String: Any] = ["sent_to": session.title, "delivery": delivery.rawValue, "message_id": outcome.promptID]
@@ -557,7 +562,7 @@ actor VoiceDelegatorWorkspace {
         // The session exists and is on screen whatever happens to its first
         // message, so the delegator never creates it again.
         do throws(OpenCodeClientError) {
-          _ = try await send(text, to: session, delivery: .steer, isNewSession: true, budget: budget)
+          _ = try await send(text, to: session, delivery: .steer, attachments: start.pictures, isNewSession: true, budget: budget)
         } catch {
           result["send_error"] = error.message
           Self.addUnconfirmed(error, to: &result, key: "send_error")
@@ -909,7 +914,7 @@ actor VoiceDelegatorWorkspace {
       callLogURL: callLogURL,
       inlineCallLog: inlineCallLog,
       appState: appState,
-      screenshotAttached: attachments.contains { $0.mime.hasPrefix("image/") },
+      screenshotAttached: attachments.contains { file in file.mime.hasPrefix("image/") && !start.pictures.contains { $0.id == file.id } },
       appLogAttached: attachments.contains { $0.name == VoiceAppLog.fileName }
     )
     // Like a typed send: the session's waiting pick goes just before the
@@ -931,6 +936,8 @@ actor VoiceDelegatorWorkspace {
       pendingPicks[session.id] = nil
       await effects.appliedPick(session.id, pick)
     }
+    let carried = Set(attachments.map(\.id)).intersection(start.pictures.map(\.id))
+    if !carried.isEmpty { await effects.picturesSent(carried) }
     await effects.sent(session.id, SessionFeature.PendingPrompt(
       messageID: promptID,
       text: text,
