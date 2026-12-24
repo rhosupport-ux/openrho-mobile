@@ -22,6 +22,8 @@ include(
     ":app",
     ":core",
     ":server",
+    ":engine",
+    ":local",
     ":feature:session",
     ":feature:transcript",
     ":feature:composer",

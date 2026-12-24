@@ -10,4 +10,8 @@ The complete license text at the imported revision is preserved at `provenance/o
 
 OpenCode and Anomaly are not RHOBEAR product names and no affiliation or endorsement is implied.
 
+## llama.cpp
+
+The Android app contains the unmodified `llama-server` program of the llama.cpp project, release `b13368`, and the libraries it needs. Copyright (c) 2023-2026 The ggml authors. Licensed under the MIT License. It contains nlohmann/json and cpp-httplib, both MIT. The complete license texts are preserved at `provenance/llama.cpp-LICENSE.txt`.
+
 Additional bundled dependency and asset notices remain in their original locations. New copied or modified components must be added here and in `provenance/ledger.json`.

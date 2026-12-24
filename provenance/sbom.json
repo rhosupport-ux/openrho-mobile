@@ -16,6 +16,16 @@
       "license": "Android Software Development Kit License",
       "source": "https://developer.android.com/google/play/billing",
       "scope": "Android app"
+    },
+    {
+      "name": "llama.cpp (llama-server for Android, arm64)",
+      "supplier": "The ggml authors",
+      "version": "b13368",
+      "license": "MIT",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13368",
+      "sha256": "a0c7515f835dcc79ee53e67d4153fe90c7737539ef4d77ecacbe7ed3233f8c84",
+      "license_snapshot": "provenance/llama.cpp-LICENSE.txt",
+      "scope": "Android app"
     }
   ],
   "note": "Expand this inventory for each added direct dependency or adopted asset; existing transitive lockfiles and bundled notices remain authoritative for their packages."
