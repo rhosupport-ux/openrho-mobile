@@ -907,7 +907,7 @@ struct OpenCodeClientDecodingTests {
       {"id":"msg_dropped","type":"assistant","content":[],"error":{"type":"provider.transport","message":"Connection lost while reading the response: ECONNRESET"}},
       {"id":"msg_filter","type":"assistant","content":[],"error":{"type":"provider.content-filter","message":"Provider blocked the response"}},
       {"id":"msg_long","type":"assistant","content":[],"error":{"type":"provider.invalid-request","message":"prompt is too long: 214733 tokens > 200000 maximum","status":400}},
-      {"id":"msg_rate","type":"assistant","content":[],"error":{"type":"provider.rate-limit","message":"Rate limited {\"code\":429}","status":429}},
+      {"id":"msg_rate","type":"assistant","model":{"id":"claude-opus-5-5","providerID":"anthropic"},"content":[],"error":{"type":"provider.rate-limit","message":"Rate limited {\"code\":429}","status":429}},
       {"id":"msg_stopped","type":"assistant","content":[],"error":{"type":"aborted","message":"Step interrupted"}},
       {"id":"msg_ok","type":"idle","outcome":"succeeded"}
     ]}
@@ -928,6 +928,7 @@ struct OpenCodeClientDecodingTests {
     ])
     #expect(errors.map(\.1.action) == [nil, .tryAgain, .compact, .edit, .tryAgain, .switchModel])
     #expect(errors[1].1.details == "provider.rate-limit · 429\nRate limited {\"code\":429}")
+    #expect(errors.map(\.1.refusedBy) == [nil, "Anthropic · 429", "400", nil, nil, nil])
     #expect(errors[5].1.beforeReply)
     #expect(errors[0].1.isStop && errors[0].1.actions.isEmpty)
   }
