@@ -6,7 +6,7 @@ import Foundation
 
 nonisolated extension ThemePalette {
   /// The OpenRho house look: plain white ground with the claw's violet accent
-  /// by day, the deck's midnight ground with the accent lit up at night.
+  /// by day, a neutral near-black with the accent lit up at night.
   static let openrho = ThemeDefinition(
     id: .openrho,
     title: "OpenRho",
@@ -41,34 +41,34 @@ nonisolated extension ThemePalette {
       swatchAccent: ThemeRGBA(r: 0.3791, g: 0.3339, b: 0.7633) /* #6155c3 · oklch(0.52 0.165 284deg) */
     ),
     dark: ThemeVariant(
-      canvas: ThemeRGBA(r: 0.0627, g: 0.098, b: 0.1804) /* #10192e · oklch(0.2169 0.0436 265deg) */,
-      canvasWeak: ThemeRGBA(r: 0.0941, g: 0.1373, b: 0.2392) /* #18233d · oklch(0.2602 0.0515 266deg) */,
-      codeBand: ThemeRGBA(r: 0.0941, g: 0.1373, b: 0.2392) /* #18233d · oklch(0.2602 0.0515 266deg) */,
-      userBubble: ThemeRGBA(r: 0.1412, g: 0.1922, b: 0.3098) /* #24314f · oklch(0.3168 0.0568 265deg) */,
-      surfaceStrong: ThemeRGBA(r: 0.1725, g: 0.2275, b: 0.3608) /* #2c3a5c · oklch(0.3529 0.0624 266deg) */,
+      canvas: ThemeRGBA(r: 0.0706, g: 0.0706, b: 0.0706) /* #121212 · oklch(0.1822 0 0deg) */,
+      canvasWeak: ThemeRGBA(r: 0.1137, g: 0.1137, b: 0.1137) /* #1d1d1d · oklch(0.2308 0 0deg) */,
+      codeBand: ThemeRGBA(r: 0.1137, g: 0.1137, b: 0.1137) /* #1d1d1d · oklch(0.2308 0 0deg) */,
+      userBubble: ThemeRGBA(r: 0.1686, g: 0.1686, b: 0.1686) /* #2b2b2b · oklch(0.2891 0 0deg) */,
+      surfaceStrong: ThemeRGBA(r: 0.2275, g: 0.2275, b: 0.2275) /* #3a3a3a · oklch(0.3485 0 0deg) */,
       text: ThemeRGBA(r: 0.9608, g: 0.9608, b: 0.9686) /* #f5f5f7 · oklch(0.9707 0.0027 286deg) */,
-      bodyText: ThemeRGBA(r: 0.8783, g: 0.8828, b: 0.8993) /* #e0e1e5 · oklch(0.9104 0.0058 274deg) */,
+      bodyText: ThemeRGBA(r: 0.879, g: 0.879, b: 0.8861) /* #e0e0e2 · oklch(0.9076 0.0024 286deg) */,
       textStrong: ThemeRGBA(r: 1, g: 1, b: 1) /* #ffffff · oklch(1 0 0deg) */,
-      textWeak: ThemeRGBA(r: 0.6627, g: 0.6941, b: 0.7804) /* #a9b1c7 · oklch(0.7612 0.0327 270deg) */,
-      textTertiary: ThemeRGBA(r: 0.4257, g: 0.4614, b: 0.5499) /* #6d768c · oklch(0.5652 0.0366 268deg) */,
+      textWeak: ThemeRGBA(r: 0.7176, g: 0.7176, b: 0.7176) /* #b7b7b7 · oklch(0.7794 0 0deg) */,
+      textTertiary: ThemeRGBA(r: 0.4611, g: 0.4611, b: 0.4611) /* #767676 · oklch(0.5644 0 0deg) */,
       border: ThemeRGBA(r: 1, g: 1, b: 1, a: 0.1) /* #ffffff · oklch(1 0 0deg) */,
       borderStrong: ThemeRGBA(r: 1, g: 1, b: 1, a: 0.2) /* #ffffff · oklch(1 0 0deg) */,
-      accent: ThemeRGBA(r: 0.7255, g: 0.6784, b: 1) /* #b9adff · oklch(0.7881 0.1156 290deg) */,
-      link: ThemeRGBA(r: 0.7255, g: 0.6784, b: 1) /* #b9adff · oklch(0.7881 0.1156 290deg) */,
-      syntaxKeyword: ThemeRGBA(r: 0.7255, g: 0.6784, b: 1) /* #b9adff · oklch(0.7881 0.1156 290deg) */,
+      accent: ThemeRGBA(r: 0.6627, g: 0.6392, b: 1) /* #a9a3ff · oklch(0.7568 0.1306 286deg) */,
+      link: ThemeRGBA(r: 0.6627, g: 0.6392, b: 1) /* #a9a3ff · oklch(0.7568 0.1306 286deg) */,
+      syntaxKeyword: ThemeRGBA(r: 0.6627, g: 0.6392, b: 1) /* #a9a3ff · oklch(0.7568 0.1306 286deg) */,
       syntaxString: ThemeRGBA(r: 0.5529, g: 0.8941, b: 0.6706) /* #8de4ab · oklch(0.8486 0.1166 154deg) */,
       syntaxNumber: ThemeRGBA(r: 1, g: 0.8196, b: 0.5294) /* #ffd187 · oklch(0.8847 0.1055 79deg) */,
-      syntaxComment: ThemeRGBA(r: 0.498, g: 0.5373, b: 0.6392) /* #7f89a3 · oklch(0.6311 0.0409 269deg) */,
+      syntaxComment: ThemeRGBA(r: 0.549, g: 0.549, b: 0.549) /* #8c8c8c · oklch(0.6401 0 0deg) */,
       syntaxType: ThemeRGBA(r: 0.6039, g: 0.8471, b: 1) /* #9ad8ff · oklch(0.854 0.0834 237deg) */,
-      diffAddedFill: ThemeRGBA(r: 0.1009, g: 0.2126, b: 0.1414) /* #1a3624 · oklch(0.3052 0.048 154deg) */,
-      diffRemovedFill: ThemeRGBA(r: 0.2708, g: 0.1374, b: 0.1387) /* #452323 · oklch(0.3022 0.052 20deg) */,
+      diffAddedFill: ThemeRGBA(r: 0.0711, g: 0.183, b: 0.1136) /* #122f1d · oklch(0.2758 0.048 154deg) */,
+      diffRemovedFill: ThemeRGBA(r: 0.2388, g: 0.1088, b: 0.1111) /* #3d1c1c · oklch(0.2728 0.052 20deg) */,
       glassDiffAddedFill: ThemeRGBA(r: 0.3203, g: 0.7729, b: 0.5038, a: 0.16) /* #52c580 · oklch(0.74 0.145 154deg) */,
       glassDiffRemovedFill: ThemeRGBA(r: 0.91, g: 0.4209, b: 0.4382, a: 0.14) /* #e86b70 · oklch(0.68 0.155 20deg) */,
       diffAddedText: ThemeRGBA(r: 0.5529, g: 0.8941, b: 0.6706) /* #8de4ab · oklch(0.8486 0.1166 154deg) */,
       diffRemovedText: ThemeRGBA(r: 1, g: 0.6195, b: 0.6196) /* #ff9e9e · oklch(0.7977 0.1161 20deg) */,
-      swatchCanvas: ThemeRGBA(r: 0.0627, g: 0.098, b: 0.1804) /* #10192e · oklch(0.2169 0.0436 265deg) */,
-      swatchRing: ThemeRGBA(r: 0.2806, g: 0.3198, b: 0.4044) /* #485267 · oklch(0.4369 0.038 265deg) */,
-      swatchAccent: ThemeRGBA(r: 0.7157, g: 0.6655, b: 1) /* #b7aaff · oklch(0.78 0.1204 290deg) */
+      swatchCanvas: ThemeRGBA(r: 0.0706, g: 0.0706, b: 0.0706) /* #121212 · oklch(0.1822 0 0deg) */,
+      swatchRing: ThemeRGBA(r: 0.2829, g: 0.2829, b: 0.2829) /* #484848 · oklch(0.4022 0 0deg) */,
+      swatchAccent: ThemeRGBA(r: 0.6927, g: 0.6752, b: 1) /* #b1acff · oklch(0.78 0.117 286deg) */
     )
   )
 }

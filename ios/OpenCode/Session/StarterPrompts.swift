@@ -22,6 +22,22 @@ extension SessionFeature.State {
   }
 }
 
+/// The house orb over a new session's projects, waiting for the first words.
+/// Composing, it goes; a short window has no room for it.
+struct EmptySessionOrb: View {
+  @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+  var body: some View {
+    if verticalSizeClass != .compact {
+      RhoOrbAtWork(.waiting, size: 72, showsWord: false, ink: ThemePalette.text, ball: ThemePalette.accent)
+        .orbAlone(size: 72)
+        .padding(.bottom, 24)
+        .accessibilityHidden(true)
+        .allowsHitTesting(false)
+    }
+  }
+}
+
 /// The start's own moment: the question, and the first jobs as cards, in the
 /// place of a draft's recent projects. A tap types the prompt into the
 /// composer for the person to send; composing, they fade away.
