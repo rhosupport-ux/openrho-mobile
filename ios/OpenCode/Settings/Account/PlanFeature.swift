@@ -94,9 +94,14 @@ private nonisolated struct PlanDesk: Sendable {
         plan.usage = try? await cloud.planUsage(account)
         return .init(current: plan)
       }
+      // Every one is handed in: an old purchase the cloud can't find must not hide a good one.
+      var open: PlanFeature.Shown?
+      var waiting: PlanFeature.Shown?
       for paid in await store.owned() {
-        if let answer = await handIn(paid) { return answer }
+        guard let answer = await handIn(paid) else { continue }
+        if answer.current?.active == true { open = open ?? answer } else { waiting = waiting ?? answer }
       }
+      if let answer = open ?? waiting { return answer }
       guard let offers = await store.offers() else { return .init(current: plan, error: "Couldn’t reach the App Store. Try again.") }
       return .init(current: plan, offers: offers)
     } catch {
@@ -117,6 +122,7 @@ private nonisolated struct PlanDesk: Sendable {
       token = try await cloud.preparePlanPurchase(account)
     } catch {
       var shown = await look()
+      if error.code == "pack_active" { shown.offers = [] }
       shown.error = error.code == "pack_active" ? hasPlanMessage : planProblem(error)
       return shown
     }
@@ -156,12 +162,13 @@ private nonisolated struct PlanDesk: Sendable {
           error: "The plan on this Apple Account belongs to another RHOBEAR account. Sign in with that one to use it."
         )
       default:
-        return .init(current: RhobearPlan.none, error: "You’ve paid, but we couldn’t open your plan yet. You won’t pay twice.")
+        return .init(current: RhobearPlan.none, error: notOpenMessage)
       }
     }
     await store.finish(transaction)
     do throws(RhobearAccountError) {
-      return .init(current: try await cloud.plan(account))
+      let plan = try await cloud.plan(account)
+      return .init(current: plan, error: plan.active ? nil : notOpenMessage)
     } catch {
       return .init(error: planProblem(error))
     }
@@ -169,6 +176,7 @@ private nonisolated struct PlanDesk: Sendable {
 }
 
 private nonisolated let hasPlanMessage = "This account already has a plan."
+private nonisolated let notOpenMessage = "You’ve paid, but we couldn’t open your plan yet. You won’t pay twice."
 private nonisolated let pendingMessage = "The App Store is still waiting for this payment. Your plan opens when it arrives."
 
 private nonisolated func planProblem(_ error: RhobearAccountError) -> String {

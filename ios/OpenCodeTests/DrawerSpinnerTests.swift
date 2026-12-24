@@ -88,11 +88,11 @@ struct DrawerSpinnerTests {
       #expect(sweep.animation(forKey: "sweep") !== stalled)
 
       cell.prepareForReuse()
-      cell.configure(index: 1, style: style, reducedMotion: false)
+      cell.configure(index: 1, style: style, reducedMotion: false, waits: false)
       cell.layoutIfNeeded()
       #expect(sweep.animation(forKey: "sweep") != nil, "A reused placeholder sweeps again")
 
-      cell.configure(index: 0, style: style, reducedMotion: true)
+      cell.configure(index: 0, style: style, reducedMotion: true, waits: false)
       cell.layoutIfNeeded()
       #expect(sweep.animation(forKey: "sweep") == nil, "Held under Reduce Motion")
     }
