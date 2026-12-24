@@ -366,6 +366,7 @@ extension SessionView {
       Label("More", systemImage: "ellipsis")
     }
     .accessibilityIdentifier("session-menu")
+    .task(id: store.session?.id) { store.send(.guardChoice(.shown)) }
   }
 
   @ViewBuilder
@@ -380,6 +381,8 @@ extension SessionView {
       Button("Rename", systemImage: "pencil") {
         store.send(.sessionMenu(.renameTapped(currentTitle: title)))
       }
+      // Each time the menu opens: the computer may have changed the choice.
+      .onAppear { store.send(.guardChoice(.shown)) }
       Button("Copy Session ID", systemImage: "square.on.square") {
         store.send(.sessionMenu(.copySessionIDTapped))
       }
@@ -408,6 +411,9 @@ extension SessionView {
       }
       .pickerStyle(.menu)
       .accessibilityIdentifier("session-menu-thinking")
+      if let guardState = store.guardState {
+        GuardChoiceMenu(guardState: guardState) { store.send(.guardChoice(.picked($0))) }
+      }
     }
     Section {
       Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }

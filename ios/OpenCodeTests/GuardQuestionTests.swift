@@ -82,4 +82,40 @@ struct GuardQuestionTests {
     await store.receive(\.requestResponseFinished)
     #expect(sent.value == [GuardAnswer(scope: .folder)])
   }
+
+  private static func session(_ guardState: GuardState?) -> SessionFeature.State {
+    var state = SessionFeature.State(
+      server: .init(url: "http://127.0.0.1:4105", username: "", password: ""),
+      session: .init(id: "ses_1", title: "Holiday", projectID: "proj", directory: "/home/a/holiday", updatedAt: .now),
+      cachedItems: []
+    )
+    state.guardState = guardState
+    state.guardSessionID = "ses_1"
+    return state
+  }
+
+  @Test func justGoIsEndedFromThePhoneButNeverSwitchedOnThere() async {
+    let picked = LockIsolated<[GuardMode]>([])
+    let store = TestStore(initialState: Self.session(.init(now: .init(mode: .go), from: "chat"))) { SessionFeature() } withDependencies: {
+      $0.openCodeClient.setGuardMode = { _, _, mode in picked.withValue { $0.append(mode) } }
+    }
+    await store.send(.guardChoice(.picked(.big))) { $0.guardState = .init(now: .init(mode: .big), from: "chat") }
+    await store.finish()
+    await store.send(.guardChoice(.picked(.go)))
+    #expect(picked.value == [.big])
+  }
+
+  @Test func aChoiceTheComputerRefusesGoesBack() async {
+    let before = GuardState(now: .init(mode: .big), from: "everything")
+    let store = TestStore(initialState: Self.session(before)) { SessionFeature() } withDependencies: {
+      $0.openCodeClient.setGuardMode = { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "no") }
+    }
+    await store.send(.guardChoice(.picked(.ask))) { $0.guardState = .init(now: .init(mode: .ask), from: "chat") }
+    await store.receive(\.guardChoice) { $0.guardState = before }
+  }
+
+  @Test func anAnswerForAnotherSessionIsThrownAway() async {
+    let store = TestStore(initialState: Self.session(nil)) { SessionFeature() }
+    await store.send(.guardChoice(.loaded(sessionID: "ses_2", .init(now: .init(mode: .ask), from: "chat"))))
+  }
 }
