@@ -1,4 +1,4 @@
-# Temporary, never merged: the on-phone models on one free standard Mac. Package tests, the test app for a real iPhone, the adapter's tests inside the app. No secrets.
+# Temporary, never merged: the on-phone models on one free standard Mac. The app with the adapter and its tests (package tests and the iPhone test app passed on 24 Dec, run 51513529585). No secrets.
 name: On-phone models (temporary)
 on:
   push:
@@ -22,33 +22,6 @@ jobs:
           defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
           command -v xcodegen > /dev/null || HOMEBREW_NO_INSTALL_CLEANUP=1 HOMEBREW_NO_AUTO_UPDATE=1 brew install -q xcodegen > /dev/null
           xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
-      - name: Package tests, with the voice detector
-        if: ${{ !cancelled() }}
-        run: |
-          cd ios/Vendor/PhoneModels; L="$RUNNER_TEMP/log/package.log"; c=0
-          swift test > "$L" 2>&1 || c=$?
-          grep -E "error:|✘|Test run with" "$L" | sort -u | head -60; tail -3 "$L"
-          grep -qE "Test run with [1-9]" "$L" || { echo "no test ran"; exit 1; }
-          exit $c
-      - name: Test app for a real iPhone
-        if: ${{ !cancelled() }}
-        run: |
-          L="$RUNNER_TEMP/log/device.log"; cd ios/LocalSpike && xcodegen generate -q
-          xcodebuild build-for-testing -project LocalSpike.xcodeproj -scheme LocalSpike -destination generic/platform=iOS -derivedDataPath dd \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO > "$L" 2>&1 || { grep -E 'error:' "$L" | sort -u | head -60; tail -30 "$L"; exit 1; }
-          cd dd/Build/Products; APP=Release-iphoneos/LocalSpike.app
-          # Test Lab signs it again with its own certificate; it only wants to find a whole signature. Inside first, the app last.
-          find "$APP" -depth \( -name '*.framework' -o -name '*.dylib' -o -name '*.xctest' \) -print -exec codesign -f -s - {} \;
-          codesign -f -s - "$APP"; codesign --verify --deep --strict --verbose "$APP"
-          find "$APP" -name asks.json | grep -q . || { echo "asks.json is missing"; exit 1; }
-          find "$APP" -name llama.framework | grep -q . || { echo "the engine is missing"; exit 1; }
-          zip -qry "$RUNNER_TEMP/spike-iphone.zip" Release-iphoneos *.xctestrun && ls -la "$RUNNER_TEMP/spike-iphone.zip"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: ${{ !cancelled() }}
-        with:
-          name: spike-iphone
-          path: ${{ runner.temp }}/spike-iphone.zip
-          retention-days: 2
       - name: The app with the adapter, for the simulator
         if: ${{ !cancelled() }}
         run: |
