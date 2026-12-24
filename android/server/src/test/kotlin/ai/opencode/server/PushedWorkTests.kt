@@ -33,9 +33,11 @@ class PushedWorkTests {
         val cases = listOf(
             """"page":"https://github.com/x","pull":null,"live":null""" to PushedSign.Pushed,
             pull("open", review = "\"waiting\"") to PushedSign.Open,
-            pull("open", """{"passed":3,"failed":0,"running":0}""", "\"approved\"") to PushedSign.Approved,
+            pull("open", """{"passed":3,"failed":0,"running":0}""", "\"approved\"") to PushedSign.Reviewed,
             pull("open", """{"passed":3,"failed":0,"running":1}""", "\"approved\"") to PushedSign.ChecksRunning,
-            pull("open", """{"passed":3,"failed":1,"running":1}""") to PushedSign.NeedsWork,
+            pull("open", """{"passed":3,"failed":1,"running":1}""") to PushedSign.ChecksFailed,
+            pull("open", """{"passed":3,"failed":0,"running":1}""", "\"changes_requested\"") to PushedSign.NeedsWork,
+            pull("open", """{"passed":0,"failed":1,"running":0}""", "null,\"conflict\":true") to PushedSign.Conflict,
             pull("draft", """{"passed":0,"failed":1,"running":0}""") to PushedSign.Draft,
             pull("closed") to PushedSign.Closed,
             pull("merged") to PushedSign.Merged,

@@ -2,21 +2,21 @@
 name: First start walk (temporary)
 on:
   push:
-    branches: [chore/android-first-start, chore/android-call]
+    branches: [chore/android-first-start, chore/android-call, chore/android-away]
 permissions:
   contents: read
   actions: read
 jobs:
   walk:
-    strategy: { fail-fast: false, matrix: { walk: "${{ fromJSON(github.ref_name == 'chore/android-call' && '[\"call\"]' || '[\"tour\"]') }}" } }
+    strategy: { fail-fast: false, matrix: { walk: "${{ fromJSON(github.ref_name == 'chore/android-call' && '[\"call\"]' || github.ref_name == 'chore/android-away' && '[\"away\"]' || '[\"tour\"]') }}" } }
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       MOTION: '1'
       WALK: ${{ matrix.walk }}
       ROOM_DEAF: ${{ matrix.walk == 'call-deaf' && '1' || '' }}
-      STORE_SERVER: ${{ secrets.WALK_BOX_URL }}
-      STORE_PASSWORD: ${{ secrets.WALK_BOX_PASSWORD }}
+      STORE_SERVER: ${{ matrix.walk == 'away' && secrets.WALK_AWAY_URL || secrets.WALK_BOX_URL }}
+      STORE_PASSWORD: ${{ matrix.walk == 'away' && secrets.WALK_AWAY_PASSWORD || secrets.WALK_BOX_PASSWORD }}
       STORE_SESSION: total miles
       STORE_SHOTS: shots
       GH_TOKEN: ${{ github.token }}

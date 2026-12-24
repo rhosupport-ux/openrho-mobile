@@ -27,6 +27,12 @@ dependencies {
     implementation(libs.androidx.navigation3.ui)
 }
 
+// Settings › Models on this phone: the model files, and the phone as one more computer.
+dependencies {
+    implementation(project(":local"))
+    implementation(libs.androidx.lifecycle.process)
+}
+
 // Pairing scanner (servers/): CameraX frames decoded by ZXing; the camera permission launcher.
 dependencies {
     implementation(libs.androidx.activity.compose)

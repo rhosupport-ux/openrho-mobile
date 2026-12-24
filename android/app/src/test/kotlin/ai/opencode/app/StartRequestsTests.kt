@@ -3,9 +3,11 @@ package ai.opencode.app
 import ai.opencode.core.sharing.shared
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.settings.onboarding.ResonanceFeature
 import ai.opencode.feature.settings.start.StartFeature
 import ai.opencode.feature.settings.start.StartFeature.Page
 import ai.opencode.feature.settings.start.StartFeature.Tab
+import ai.opencode.local.thisPhoneServer
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -40,6 +42,30 @@ class StartRequestsTests {
         shared.run { shared(ServerSharedKeys.savedServers).set(listOf(computer)) }
         val state = shared.appState()
         assertFalse(state.copy(start = state.start.copy(page = Page.Choose)).showsStart)
+    }
+
+    @Test
+    fun aModelReadyOnThePhoneIsNoComputerUntilThePersonChatsWithIt() {
+        shared.run { shared(ServerSharedKeys.savedServers).set(listOf(thisPhoneServer())) }
+        val state = shared.appState().let { it.copy(start = it.start.copy(page = Page.Choose, isLookingAround = true)) }
+        assertTrue("the page of models stays open over the tabs", state.looksAround)
+        val opening = state.copy(connection = AppFeature.State.Connection.LoadingHome(thisPhoneServer()))
+        assertFalse("nothing is paired on the way in", opening.showsResonance)
+        shared.run { shared(ServerSharedKeys.savedServer).set(thisPhoneServer()) }
+        assertFalse(shared.appState().showsResonance)
+    }
+
+    @Test
+    fun openingThePhonesOwnChatsPlaysNoPairing() = runTest {
+        shared.run { shared(ServerSharedKeys.savedServers).set(listOf(thisPhoneServer())) }
+        val state = shared.appState().let { it.copy(resonance = it.resonance.copy(isFirstRun = true, isShowing = true)) }
+        val effects = detachedScope(coroutineContext)
+        val store = shared.appStore(state, effects)
+        store.exhaustive = false
+        store.send(AppFeature.Action.ServerTapped(thisPhoneServer()))
+        assertEquals(ResonanceFeature.Landing.None, store.state.resonance.landing)
+        assertFalse(store.state.showsResonance)
+        effects.skipInFlightEffects()
     }
 
     @Test

@@ -6,6 +6,7 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
+import ai.opencode.core.lock.PhoneLock
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -187,6 +188,8 @@ class ServerCapabilitiesFeature : Reducer<ServerCapabilitiesFeature.State, Serve
         data class ConnectorToggled(val name: String, val on: Boolean) : Action
         /** What agents may do with a connector: shown at once, taken back if the computer refuses. */
         data class ConnectorChosen(val name: String, val may: OpenCodeMCPServer.May) : Action
+        /** Allowed from away takes the phone's own lock. */
+        data class LockAnswered(val name: String, val answer: PhoneLock.Answer) : Action
         data class SignInTapped(val name: String) : Action
         data class MCPChanged(val name: String) : Action
         data class MCPChangeFailed(val name: String, val message: String) : Action
@@ -305,6 +308,12 @@ class ServerCapabilitiesFeature : Reducer<ServerCapabilitiesFeature.State, Serve
         is Action.ConnectorToggled -> connectorToggled(state, action.name, action.on)
 
         is Action.ConnectorChosen -> connectorChosen(state, action.name, action.may)
+
+        is Action.LockAnswered -> when (action.answer) {
+            PhoneLock.Answer.Opened -> choose(state, action.name, OpenCodeMCPServer.May.allow)
+            PhoneLock.Answer.StayedShut -> Reduced(state)
+            PhoneLock.Answer.NoLock -> Reduced(state.copy(mcpError = localized(R.string.settings_connectors_no_lock)))
+        }
 
         is Action.SignInTapped -> signInTapped(state, action.name)
 
@@ -432,10 +441,25 @@ class ServerCapabilitiesFeature : Reducer<ServerCapabilitiesFeature.State, Serve
     private fun connectorChosen(state: State, name: String, may: OpenCodeMCPServer.May): Reduced<State, Action> {
         val now = state.capabilities?.mcpServers?.firstOrNull { it.name == name }?.may
         if (now == null || now == may || may == OpenCodeMCPServer.May.reads || name in state.changingMCP) return Reduced(state)
-        val servers = state.capabilities.mcpServers.map { if (it.name == name) it.copy(may = may) else it }
+        if (!state.isAway || may != OpenCodeMCPServer.May.allow) return choose(state, name, may)
+        val brand = ServerBrand.mcp(name).name
+        return Reduced(
+            state.copy(mcpError = null),
+            Effect.run { send ->
+                val title = localized(R.string.settings_connectors_allow_title, brand)
+                val sentence = localized(R.string.settings_connectors_allow_away, brand)
+                send(Action.LockAnswered(name, dependency(PhoneLock).open(title, sentence)))
+            },
+        )
+    }
+
+    /** Shown at once, and taken back if the computer refuses. */
+    private fun choose(state: State, name: String, may: OpenCodeMCPServer.May): Reduced<State, Action> {
+        val capabilities = state.capabilities ?: return Reduced(state)
+        val servers = capabilities.mcpServers.map { if (it.name == name) it.copy(may = may) else it }
         val server = state.server
         return Reduced(
-            state.copy(capabilities = state.capabilities.copy(mcpServers = servers), mcpError = null),
+            state.copy(capabilities = capabilities.copy(mcpServers = servers), mcpError = null),
             Effect.merge(
                 Effect.run { _ -> dependency(HapticsClient).play(Haptic.tap) },
                 Effect.run { send ->

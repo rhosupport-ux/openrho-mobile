@@ -26,6 +26,8 @@ import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 /** Concurrent `/api/session/{id}` metadata reads while walking unknown active ancestry. */
 internal const val ACTIVE_ANCESTRY_CONCURRENCY = 2
@@ -323,6 +325,9 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     revertMessageID = payload.revert?.messageID,
     archivedMilliseconds = payload.time.archived?.toLong(),
     forYou = payload.metadata?.let { ForYouCard.read(it, payload.id) },
+    startedBy = payload.metadata?.let { metadata ->
+        runCatching { metadata.jsonObject.getValue("openrho/startedBy").jsonObject.getValue("title").jsonPrimitive.content }.getOrNull()?.nonEmpty
+    },
     // A shape this app can't read is not known, and never fails the session.
     reported = payload.state?.let { runCatching { WireJson.decodeFromJsonElement(ReportedState.serializer(), it) }.getOrNull() },
 )

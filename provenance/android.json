@@ -88,6 +88,19 @@
       "imported_at": "2026-12-20"
     },
     {
+<<<<<<< HEAD
+      "id": "android-this-phone",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "android/engine/, android/local/",
+      "changes": "Original OpenRho work: a model answering on the phone itself. :engine starts the unchanged llama-server that the llama.cpp project publishes (release b13368, MIT, pinned by its checksum, fetched at build time) as a child process on the phone's own loopback address, and talks to it (PhoneEngine, PhoneChat, PhoneTool). :local answers the app's client calls for the row \"This phone\" (LocalServer, OpenCodeClientLocal), a port of ios/OpenCode/Local.",
+      "imported_at": "2026-12-24"
+    },
+    {
+=======
+>>>>>>> android/gaps
       "id": "android-stl-view",
       "kind": "original-work",
       "upstream": "None",

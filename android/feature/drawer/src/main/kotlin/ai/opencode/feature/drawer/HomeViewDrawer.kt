@@ -5,6 +5,7 @@ import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.sessionListOptionsOn
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
@@ -228,7 +229,9 @@ fun HomeDrawer(
         }
     }
     val sessionListStored by remember { shared(ExperimentalFeature.sessionList.key).flow }.collectAsState()
-    val sessionListOn = ExperimentalFeature.sessionList.isActive(sessionListStored)
+    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val sessionListExperiment = ExperimentalFeature.sessionList.isActive(sessionListStored)
+    val sessionListOn = sessionListOptionsOn(sessionListExperiment, savedServers.size)
     val listsOneProject by store.observe { it.drawerProject != null }
     BackHandler(enabled = sessionListOn && listsOneProject && isDrawerVisible) { store.send(HomeFeature.Action.DrawerProjectChanged(null)) }
     BackHandler(enabled = isDrawerVisible && viewState.search.isSearching) { viewState.endSearch() }
@@ -271,7 +274,6 @@ fun HomeDrawer(
 
     val showsOpen by remember { shared(SharedKeys.sessionListShowsOpen).flow }.collectAsState()
     val grouping by remember { shared(SharedKeys.sessionListGrouping).flow }.collectAsState()
-    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
     val hiddenServerIDs by remember { shared(SharedKeys.sessionListHiddenServerIDs).flow }.collectAsState()
     val cachedSnapshots by remember { shared(ServerSharedKeys.cachedHomeSnapshots).flow }.collectAsState()
     val otherServers = remember(savedServers, hiddenServerIDs, cachedSnapshots, serverID) {
@@ -280,7 +282,7 @@ fun HomeDrawer(
     val modelNames by remember { shared(ModelDisplayNames.modelDisplayNamesByServer).flow }.collectAsState()
     val inputs = DrawerListInputs(
         modelNames = modelNames,
-        sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen, grouping, otherServers) else null,
+        sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen && sessionListExperiment, grouping, otherServers) else null,
         selectedSessionID = selectedSessionID,
         reducedMotion = reducedMotion,
         increasedContrast = highContrast,

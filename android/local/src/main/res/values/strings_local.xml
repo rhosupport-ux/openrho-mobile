@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">This phone</string>
+    <string name="local_this_tablet">This tablet</string>
+    <string name="local_chat_gone">This chat is gone</string>
+    <string name="local_chat_delete_failed">Couldn’t delete this chat</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Couldn’t save this chat on this %1$s</string>
+    <string name="local_still_answering">Still answering. Stop it first, or wait.</string>
+    <string name="local_answering_elsewhere">Still answering in another chat. Stop that one first, or wait.</string>
+    <string name="local_text_only">The model on this %1$s reads text only. Send this to your computer.</string>
+    <string name="local_no_words">The model stopped before it answered. Say it in other words, or pick a bigger model.</string>
+    <string name="local_model_stopped">The model on this %1$s stopped. Send the message again, or pick a smaller model.</string>
+    <string name="local_left_the_app">The answer stopped when you left the app. A model on this %1$s can only answer while the app is open.</string>
+    <string name="local_question_answered">This question was already answered</string>
+    <string name="local_tool_stopped">Stopped</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s didn’t answer.</string>
+    <string name="local_hand_over_too_old">%1$s can’t take over a chat yet. Update OpenRho there.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Couldn’t hand this chat to %1$s. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">There is no model on this %1$s. Get one in Settings, under Models.</string>
+    <string name="local_model_gone">This chat’s model is no longer on this %1$s. Pick another one.</string>
+</resources>

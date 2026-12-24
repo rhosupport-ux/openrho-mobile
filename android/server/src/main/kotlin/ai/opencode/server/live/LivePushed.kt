@@ -21,7 +21,7 @@ internal data class PushedPayload(val access: String? = null, val items: List<Js
     @Serializable
     data class Pull(
         val number: Int, val title: String? = null, val state: String? = null, val url: String? = null,
-        val checks: Checks? = null, val review: String? = null,
+        val checks: Checks? = null, val review: String? = null, val conflict: Boolean? = null,
     )
 
     @Serializable
@@ -40,6 +40,7 @@ internal data class PushedPayload(val access: String? = null, val items: List<Js
                     PushedBranch.Pull(
                         number = it.number, title = it.title.orEmpty(), state = it.state.orEmpty(), url = web(it.url),
                         failed = it.checks?.failed ?: 0, running = it.checks?.running ?: 0, review = it.review,
+                        conflict = it.conflict == true,
                     )
                 },
                 isLive = item.live != null, site = web(item.live), at = item.at ?: 0.0,

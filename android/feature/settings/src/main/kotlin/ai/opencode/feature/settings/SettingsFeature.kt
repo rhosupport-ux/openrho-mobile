@@ -20,6 +20,7 @@ import ai.opencode.feature.system.notifications.PushKind
 import ai.opencode.feature.voice.VoiceCallLog
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeOAuthStatus
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeModel
@@ -56,6 +57,8 @@ sealed interface SettingsPage {
     /** Settings › Connectors ([ServerCapabilitiesFeature], page Connectors). */
     data object Connectors : SettingsPage
     data object Voice : SettingsPage
+    /** Settings › Models on this phone ([ai.opencode.feature.settings.phonemodels.PhoneModelsFeature]). */
+    data object PhoneModels : SettingsPage
     /** Settings › Voice › Voice Provider; [opensAccount] pushes Your Account over it. */
     data class VoiceProvider(val opensAccount: Boolean = false) : SettingsPage
     /** Settings › Voice › Voice Provider › API Key. */
@@ -433,7 +436,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
 
     private fun openAtWorkNow(state: State): Reduced<State, Action> {
         val server = state.server ?: return Reduced(state)
-        return Reduced(state.copy(atWorkNow = AtWorkNowFeature.State.of(server, shared(ServerSharedKeys.savedServers).value)))
+        return Reduced(state.copy(atWorkNow = AtWorkNowFeature.State.of(server.takeUnless { it.isThisPhone }, shared(ServerSharedKeys.savedServers).value.filterNot { it.isThisPhone })))
     }
 
     private fun reduceAtWorkNow(state: State, action: AtWorkNowFeature.Action): Reduced<State, Action> {

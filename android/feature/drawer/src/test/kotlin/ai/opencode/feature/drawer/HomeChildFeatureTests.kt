@@ -11,6 +11,7 @@ import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
 import ai.opencode.feature.system.notifications.PushKind
 import ai.opencode.feature.system.notifications.PushSetting
+import ai.opencode.feature.system.notifications.PushTold
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.server.EventStreamOverflow
 import ai.opencode.server.OpenCodeClient
@@ -59,7 +60,7 @@ class HomeChildFeatureTests {
                     isAvailable = true,
                     setSetting = { _, setting ->
                         told += setting
-                        true
+                        PushTold.Told
                     },
                 )
             }
@@ -76,21 +77,27 @@ class HomeChildFeatureTests {
     }
 
     @Test fun aChangeTheServerDidntTakeIsUndone() = runTest {
-        val all = PushSetting(isOn = true)
-        val state = HomeNotificationsFeature.State(
-            server = server,
-            status = NotificationsStatus(permission = NotificationPermission.Enabled, setting = all),
+        val answers = mapOf(
+            PushTold.Failed to "Couldn’t change notifications. Try again.",
+            PushTold.TooOld to "Your computer needs a newer OpenRho.",
         )
-        val store = TestStore(state, HomeNotificationsFeature(), this) {
-            this[SessionNotificationsClient] = SessionNotificationsClient(isAvailable = true, setSetting = { _, _ -> false })
+        for ((answer, words) in answers) {
+            val all = PushSetting(isOn = true)
+            val state = HomeNotificationsFeature.State(
+                server = server,
+                status = NotificationsStatus(permission = NotificationPermission.Enabled, setting = all),
+            )
+            val store = TestStore(state, HomeNotificationsFeature(), this) {
+                this[SessionNotificationsClient] = SessionNotificationsClient(isAvailable = true, setSetting = { _, _ -> answer })
+            }
+            store.send(HomeNotificationsFeature.Action.KindToggled(PushKind.Finished, false)) {
+                it.copy(status = it.status.copy(setting = all.copy(off = setOf(PushKind.Finished)), isChanging = true))
+            }
+            store.receive(HomeNotificationsFeature.Action.Changed(NotificationPermission.Enabled, all, words)) {
+                it.copy(status = it.status.copy(setting = all, isChanging = false, error = words))
+            }
+            store.finish()
         }
-        store.send(HomeNotificationsFeature.Action.KindToggled(PushKind.Finished, false)) {
-            it.copy(status = it.status.copy(setting = all.copy(off = setOf(PushKind.Finished)), isChanging = true))
-        }
-        store.receive(HomeNotificationsFeature.Action.Changed(NotificationPermission.Enabled, all, "Couldn’t change notifications. Try again.")) {
-            it.copy(status = it.status.copy(setting = all, isChanging = false, error = "Couldn’t change notifications. Try again."))
-        }
-        store.finish()
     }
 
     @Test fun connectionRetriesReplaceThePreviousTimerWithoutDisconnecting() = runTest {

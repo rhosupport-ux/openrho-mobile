@@ -27,6 +27,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
+import ai.opencode.core.ui.ThisDevice
 import ai.opencode.core.ui.rememberOpenCodeLargeTopBarScrollBehavior
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.ui.AccessibilityFocusRequest
@@ -35,6 +36,7 @@ import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
 import ai.opencode.feature.settings.keydoor.KeyDoorPresenter
+import ai.opencode.feature.settings.phonemodels.PhoneModelsView
 import ai.opencode.feature.settings.serverdetails.ConnectorsSettingsView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
 import ai.opencode.feature.settings.serverdetails.SkillsSettingsView
@@ -158,6 +160,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Skills -> SkillsSettingsView(store)
         SettingsPage.Connectors -> ConnectorsSettingsView(store)
         SettingsPage.Voice -> VoiceSettingsView(store)
+        SettingsPage.PhoneModels -> PhoneModelsView(store)
         is SettingsPage.VoiceProvider -> VoiceProviderDetailPage(store, page.opensAccount)
         SettingsPage.VoiceAccount -> VoiceProviderAccountPage(store)
         SettingsPage.VoiceDelegator -> VoiceDelegatorSettingsPage(store)
@@ -190,11 +193,27 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
  * New's entry page does) keeps the small bar, its title fading in over 0.15 s once the page's title
  * scrolls under it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsPageScaffold(
     title: String,
     store: SettingsStore,
+    modifier: Modifier = Modifier,
+    titleVisible: Boolean = true,
+    drawsOwnTitle: Boolean = false,
+    listState: LazyListState = rememberLazyListState(),
+    actions: @Composable RowScope.() -> Unit = {},
+    bottomBar: @Composable () -> Unit = {},
+    content: LazyListScope.() -> Unit,
+) = SettingsPageScaffold(
+    title, { store.send(SettingsFeature.Action.BackTapped) }, modifier, titleVisible, drawsOwnTitle, listState, actions, bottomBar, content,
+)
+
+/** The same page outside Settings' own stack: [onBack] is what its Back control does. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsPageScaffold(
+    title: String,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     /** False hides the bar's title (fading on the swap role), as What's New's entry page does until its own title scrolls under the bar. */
     titleVisible: Boolean = true,
@@ -212,7 +231,7 @@ fun SettingsPageScaffold(
         rememberOpenCodeLargeTopBarScrollBehavior(listState)
     }
     val back: @Composable () -> Unit = {
-        OpenCodeTopBarBackButton(onClick = { store.send(SettingsFeature.Action.BackTapped) })
+        OpenCodeTopBarBackButton(onClick = onBack)
     }
     MaterialTheme(
         colorScheme = MaterialTheme.colorScheme,
@@ -319,6 +338,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                     SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
                         push(SettingsPage.Voice)
                     }
+                }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_phone_models_title, ThisDevice.name), "iphone", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.PhoneModels)) {
+                    push(SettingsPage.PhoneModels)
                 }
                 if (notificationPermission != null) {
                     SettingsDivider(inset = true)

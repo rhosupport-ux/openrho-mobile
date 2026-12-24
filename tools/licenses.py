@@ -53,6 +53,7 @@ def ios():
 def android():
     yield from both()
     yield "three.js, for 3D files", "https://threejs.org", file("android/feature/media/src/main/assets/stl/LICENSE-three.txt")
+    yield "llama.cpp, for the models on this phone", "https://github.com/ggml-org/llama.cpp", file("provenance/llama.cpp-LICENSE.txt")
     yield "Inter", "https://rsms.me/inter", file("android/core/src/main/assets/licenses/Inter-OFL.txt")
     yield "OpenMono", "", file("android/core/src/main/assets/licenses/OpenMono-OFL.txt")
     apache = web(APACHE)

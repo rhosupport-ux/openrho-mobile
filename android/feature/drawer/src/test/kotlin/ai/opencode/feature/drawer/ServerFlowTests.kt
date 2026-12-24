@@ -149,6 +149,8 @@ class ServerFlowTests {
         val row = rows.getValue("a").copy(state = AgentState(AgentState.Name.Works), sign = PushedSign.NeedsWork)
         assertEquals(listOf("Working", "Opus 5.5", "Needs Work"), row.detail)
         assertEquals(listOf("Opus 5.5", "Needs Work"), row.copy(state = AgentState(AgentState.Name.PullRequestOpen)).detail)
+        val opened = row.copy(session = row.session.copy(startedBy = "Shop"), sign = PushedSign.Reviewed)
+        assertEquals(listOf("Working", "Started by Shop", "Opus 5.5", "Reviewed"), opened.detail)
     }
 
     @Test

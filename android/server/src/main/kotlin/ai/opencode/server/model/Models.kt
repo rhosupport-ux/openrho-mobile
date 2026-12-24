@@ -261,6 +261,8 @@ data class OpenCodeSession(
     val archivedMilliseconds: Long? = null,
     /** What the session's agent put up for the person to see or answer (`metadata.forYou`). */
     val forYou: ForYouCard? = null,
+    /** The title of the chat that opened this one (`metadata["openrho/startedBy"]`). */
+    val startedBy: String? = null,
     /** What it does and why it is quiet, by the computer's word; null from one that doesn't say. */
     val reported: ReportedState? = null,
 ) {

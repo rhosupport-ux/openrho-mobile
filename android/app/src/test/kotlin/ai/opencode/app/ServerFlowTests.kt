@@ -12,6 +12,8 @@ import ai.opencode.feature.drawer.ServerReachability
 import ai.opencode.feature.drawer.ServerSwitchNote
 import ai.opencode.feature.session.ServerFlowTunables
 import ai.opencode.feature.system.NotificationDestination
+import ai.opencode.feature.system.SessionDirectory
+import ai.opencode.feature.system.SystemAction
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -153,6 +155,24 @@ class ServerFlowTests {
         clock.advance(ServerFlowTunables.timeout.seconds)
         store.receiveCase<AppFeature.Action.ServerSwitchTimedOut> {
             switchedBack(it, ServerSwitchNote.Reason.TimedOut(ServerFlowTunables.timeout)).copy(pendingNotification = null)
+        }
+        store.finish()
+    }
+
+    @Test
+    fun aNewChatOnAnotherComputerWaitsForTheSwitchAndIsForgottenWhenItGoesBack() = runTest {
+        val clock = TestClock()
+        val store = store(connectedState(), clock = clock) { it.copy(health = { awaitCancellation() }) }
+        val pending = SystemAction(
+            serverKey = SessionDirectory.serverKey(studio.persistenceID),
+            destination = SystemAction.Destination.Draft(projectID = null),
+        )
+        store.send(delegate(HomeFeature.DelegateAction.NewSessionOnServerTapped(studio))) {
+            switching(it).copy(pendingSystemAction = pending)
+        }
+        clock.advance(ServerFlowTunables.timeout.seconds)
+        store.receiveCase<AppFeature.Action.ServerSwitchTimedOut> {
+            switchedBack(it, ServerSwitchNote.Reason.TimedOut(ServerFlowTunables.timeout)).copy(pendingSystemAction = null)
         }
         store.finish()
     }

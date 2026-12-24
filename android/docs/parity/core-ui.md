@@ -289,6 +289,7 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `hand.wave` | `waving_hand` | `ms_waving_hand` | `SFSymbol.HandWave` | WelcomePreviewExperiment, WhatsNew/Entries |
 | `hourglass` | `hourglass` | `ms_hourglass` | `SFSymbol.Hourglass` | WhatsNewList |
 | `info.circle` | `info` | `ms_info` | `SFSymbol.InfoCircle` | ServerTitleView, SessionView+Header, SettingsView |
+| `iphone` | `smartphone` | `ms_smartphone` | `SFSymbol.Iphone` | SettingsView, ServerTitleView, DraftProjects |
 | `key` | `key` | `ms_key` | `SFSymbol.Key` | AgentFileReference, GeminiLiveClient, LinkPreview, ServerTitleView, TeamFeedback, VoiceDelegatorWorkspace, WhatsNewList |
 | `key.fill` | `key` (fill) | `ms_key_fill` | `SFSymbol.KeyFill` | ServerConnectionPill, DrawerServerNoteRow |
 | `keyboard` | `keyboard` | `ms_keyboard` | `SFSymbol.Keyboard` | MotionAudit, SettingsServers, TranscriptListViewController+ScrollFollow, TranscriptListViewController+Tracing, TranscriptScrollTrace, WhatsNewList |

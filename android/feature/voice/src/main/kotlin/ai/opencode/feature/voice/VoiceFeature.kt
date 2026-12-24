@@ -21,6 +21,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeRunMessage
@@ -1658,7 +1659,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             get() {
                 val servers = shared(ai.opencode.server.ServerSharedKeys.savedServers).value
                 val current = shared(ai.opencode.server.ServerSharedKeys.savedServer).value
-                return servers + listOfNotNull(current)
+                return (servers + listOfNotNull(current)).filterNot { it.isThisPhone }
             }
 
         /** How long an ended call's notification lingers. */

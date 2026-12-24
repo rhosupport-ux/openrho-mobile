@@ -17,7 +17,12 @@ import ai.opencode.feature.voice.VoiceCallLogUploadClient
 import ai.opencode.feature.voice.VoiceDiagnostics
 import ai.opencode.feature.voice.VoiceLogUploader
 import ai.opencode.feature.voice.VoiceScreenActivityRegistry
+import ai.opencode.local.ThisPhone
+import ai.opencode.local.answering
 import ai.opencode.server.DeveloperModeUploads
+import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.retry.AppPhase
+import ai.opencode.server.retry.AppPhases
 import ai.opencode.devtools.SavedVoiceLogUploads
 import ai.opencode.feature.voice.AudioSessionOwner
 import ai.opencode.feature.voice.VoiceCallLogClient
@@ -43,6 +48,7 @@ internal object AppDependencies {
     fun install(application: Application) {
         val registry = VoiceScreenActivityRegistry()
         val playPlans = PlayPlans(application)
+        val phone = ThisPhone(application)
         DependencyValues.installRoot {
             // Sound Effects borrow the idle audio session through voice's owner: none plays while a
             // call, dictation or media holds it.
@@ -106,7 +112,12 @@ internal object AppDependencies {
             )
             this[VoiceScreenActivityRegistry] = registry
             this[StorePlansClient] = playPlans.client
+            // The phone itself answers for its own row in the server list; every other server goes over the network.
+            this[ThisPhone] = phone
+            this[OpenCodeClient] = OpenCodeClient.liveValue.answering(phone.server, phone::catalog)
         }
+        phone.startIfUsed()
+        AppPhases.observe { if (it == AppPhase.Background) phone.leftTheScreen() else phone.cameBack() }
         // The call's screen hold, and Google Play's sheet, go to whichever activity is in front.
         application.registerActivityLifecycleCallbacks(
             object : Application.ActivityLifecycleCallbacks {

@@ -9,6 +9,7 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.ServerSwitchNote
 import ai.opencode.feature.session.ServerFlowTunables
+import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
@@ -76,6 +77,7 @@ internal fun switchBack(state: AppFeature.State, reason: ServerSwitchNote.Reason
         connection = AppFeature.State.Connection.Connected,
         returnServer = null,
         pendingNotification = state.pendingNotification?.takeIf { it.serverKey != target.persistenceID },
+        pendingSystemAction = state.pendingSystemAction?.takeIf { it.serverKey != SessionDirectory.serverKey(target.persistenceID) },
     ).load(home.server)
     // The target's health check remembered it as the server to reopen.
     if (next.savedServer.value?.persistenceID != home.server.persistenceID) next.savedServer.set(home.server)

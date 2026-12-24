@@ -7,6 +7,7 @@ package ai.opencode.app
  */
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.server.R as ServerR
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.coroutineScope
 import androidx.compose.ui.draw.blur
@@ -58,6 +59,7 @@ import ai.opencode.feature.transcript.TranscriptMediaProviders
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.clienttools.ClientTool
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -479,7 +481,7 @@ private fun SavedServerList(store: StoreOf<AppFeature.State, AppFeature.Action>,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             OpenCodeIcon(
-                                if (server.isSecure) SFSymbol.LockFill else SFSymbol.ServerRack,
+                                if (server.isThisPhone) SFSymbol.Iphone else if (server.isSecure) SFSymbol.LockFill else SFSymbol.ServerRack,
                                 contentDescription = null,
                                 tint = OpenCodeTheme.colors.secondaryText,
                                 size = 20.dp,
@@ -511,7 +513,7 @@ private fun SavedServerList(store: StoreOf<AppFeature.State, AppFeature.Action>,
                                     strokeWidth = 2.dp,
                                 )
                             }
-                        } else {
+                        } else if (!server.isThisPhone) {
                             OpenCodeIconButton(
                                 symbol = SFSymbol.Pencil,
                                 contentDescription = stringResource(R.string.app_servers_edit_description, server.displayName),
@@ -551,6 +553,7 @@ private fun SavedServerList(store: StoreOf<AppFeature.State, AppFeature.Action>,
 
 /** The address when the name doesn't say it, a username other than the default, and whether it's the last used. */
 private fun serverRowDetail(server: OpenCodeServer, lastUsedID: String?): String? {
+    if (server.isThisPhone) return localized(ServerR.string.server_answers_without_internet)
     val parts = mutableListOf<String>()
     if (server.displayName != server.host) parts += server.host
     if (server.username != "opencode") parts += server.username

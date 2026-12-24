@@ -150,6 +150,7 @@ enum class SFSymbol(val sfName: String, @DrawableRes val drawable: Int) {
     HandWave("hand.wave", R.drawable.ms_waving_hand),
     Hourglass("hourglass", R.drawable.ms_hourglass),
     InfoCircle("info.circle", R.drawable.ms_info),
+    Iphone("iphone", R.drawable.ms_smartphone),
     Key("key", R.drawable.ms_key),
     KeyFill("key.fill", R.drawable.ms_key_fill),
     Keyboard("keyboard", R.drawable.ms_keyboard),

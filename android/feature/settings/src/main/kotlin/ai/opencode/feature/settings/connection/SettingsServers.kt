@@ -5,6 +5,7 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.AlertTextFields
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.R as CoreR
+import ai.opencode.server.R as ServerR
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.settings.ConnectionStatus
@@ -21,6 +22,7 @@ import ai.opencode.feature.settings.footerText
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -193,7 +195,8 @@ private fun SettingsServerRow(
 ) {
     var menuShown by remember { mutableStateOf(false) }
     val name = server.friendlyName
-    val currentServerState = stringResource(R.string.settings_servers_current_server_state, server.host)
+    val detail = if (server.isThisPhone) stringResource(ServerR.string.server_answers_without_internet) else server.host
+    val currentServerState = stringResource(R.string.settings_servers_current_server_state, detail)
     val switchLabel = stringResource(R.string.settings_servers_switch_label)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp),
@@ -209,7 +212,7 @@ private fun SettingsServerRow(
                 )
                 .clearAndSetSemantics {
                     contentDescription = name
-                    stateDescription = if (isCurrent) currentServerState else server.host
+                    stateDescription = if (isCurrent) currentServerState else detail
                     if (!isCurrent) onClick(label = switchLabel) { onSwitch(server); true }
                 }
                 .heightIn(min = 52.dp)
@@ -225,7 +228,7 @@ private fun SettingsServerRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    server.host,
+                    detail,
                     style = SettingsText.summary,
                     color = OpenCodeTheme.colors.secondaryText,
                     maxLines = 1,
@@ -255,23 +258,26 @@ private fun SettingsServerRow(
                         onRename()
                     },
                 )
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.settings_servers_edit_menu)) },
-                    leadingIcon = { OpenCodeIcon(SFSymbol.SliderHorizontal3, contentDescription = null) },
-                    onClick = {
-                        menuShown = false
-                        onEdit()
-                    },
-                )
-                val red = OpenCodeTheme.colors.destructive
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.settings_servers_remove_menu), color = red) },
-                    leadingIcon = { OpenCodeIcon(SFSymbol.Trash, contentDescription = null, tint = red) },
-                    onClick = {
-                        menuShown = false
-                        onRemove()
-                    },
-                )
+                // Its address is the phone itself, and it leaves the list with its last model.
+                if (!server.isThisPhone) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.settings_servers_edit_menu)) },
+                        leadingIcon = { OpenCodeIcon(SFSymbol.SliderHorizontal3, contentDescription = null) },
+                        onClick = {
+                            menuShown = false
+                            onEdit()
+                        },
+                    )
+                    val red = OpenCodeTheme.colors.destructive
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.settings_servers_remove_menu), color = red) },
+                        leadingIcon = { OpenCodeIcon(SFSymbol.Trash, contentDescription = null, tint = red) },
+                        onClick = {
+                            menuShown = false
+                            onRemove()
+                        },
+                    )
+                }
             }
         }
     }

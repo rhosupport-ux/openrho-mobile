@@ -37,7 +37,7 @@ data class PushedBranch(
     val site: String?,
     val at: Double,
 ) {
-    data class Pull(val number: Int, val title: String, val state: String, val url: String?, val failed: Int, val running: Int, val review: String?)
+    data class Pull(val number: Int, val title: String, val state: String, val url: String?, val failed: Int, val running: Int, val review: String?, val conflict: Boolean = false)
 
     /** The work went to the main branch itself, so there is nothing to ask for. */
     val isStraight: Boolean get() = base == null || base == branch
@@ -48,13 +48,15 @@ data class PushedBranch(
             pull == null -> PushedSign.Pushed
             pull.state == "merged" -> PushedSign.Merged
             pull.state == "closed" -> PushedSign.Closed
+            pull.conflict -> PushedSign.Conflict
             pull.state == "draft" -> PushedSign.Draft
-            pull.failed > 0 || pull.review == "changes_requested" -> PushedSign.NeedsWork
+            pull.failed > 0 -> PushedSign.ChecksFailed
+            pull.review == "changes_requested" -> PushedSign.NeedsWork
             pull.running > 0 -> PushedSign.ChecksRunning
-            pull.review == "approved" -> PushedSign.Approved
+            pull.review == "approved" -> PushedSign.Reviewed
             pull.state == "open" -> PushedSign.Open
             else -> PushedSign.Pushed
         }
 }
 
-enum class PushedSign { Live, Merged, Closed, Draft, NeedsWork, ChecksRunning, Approved, Open, Pushed }
+enum class PushedSign { Live, Merged, Closed, Conflict, Draft, ChecksFailed, NeedsWork, ChecksRunning, Reviewed, Open, Pushed }

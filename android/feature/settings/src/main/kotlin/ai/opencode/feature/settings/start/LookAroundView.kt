@@ -3,6 +3,7 @@ package ai.opencode.feature.settings.start
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.ThisDevice
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.start.StartFeature.Action
@@ -350,9 +351,9 @@ private fun Shown(tool: String, sample: StartCatalog.Sample) {
 /** The model's own words without its markup. */
 internal fun plain(text: String): String = text.replace("**", "").replace(Regex("(?m)^\\s*\\*\\s+"), "• ")
 
-/** Chat before there is a computer: a sample to look at, and the way to an own one. */
+/** Chat before there is a computer: a sample to look at, the way to an own one, and to a model on this phone where one can run. */
 @Composable
-fun SampleChatView(catalog: StartCatalog?, onConnect: () -> Unit, modifier: Modifier = Modifier) {
+fun SampleChatView(catalog: StartCatalog?, onConnect: () -> Unit, modifier: Modifier = Modifier, onPhoneModels: (() -> Unit)? = null) {
     val colors = OpenCodeTheme.colors
     Column(modifier.fillMaxSize().background(colors.canvas).statusBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(
@@ -370,7 +371,10 @@ fun SampleChatView(catalog: StartCatalog?, onConnect: () -> Unit, modifier: Modi
             }
             Spacer(Modifier.height(4.dp))
         }
-        StartPrimary(stringResource(R.string.settings_start_choose_computer), onConnect, Modifier.widthIn(max = 560.dp).padding(horizontal = 20.dp, vertical = 10.dp))
+        Column(Modifier.widthIn(max = 560.dp).padding(horizontal = 20.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            StartPrimary(stringResource(R.string.settings_start_choose_computer), onConnect)
+            onPhoneModels?.let { StartQuiet(stringResource(R.string.settings_phone_models_without_computer, ThisDevice.name), it) }
+        }
     }
 }
 

@@ -28,9 +28,11 @@
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Closed</string>
     <string name="session_pushed_draft">Draft</string>
+    <string name="session_pushed_conflict">Conflict</string>
+    <string name="session_pushed_checks_failed">Checks Failed</string>
     <string name="session_pushed_needs_work">Needs Work</string>
     <string name="session_pushed_checks_running">Checks Running</string>
-    <string name="session_pushed_approved">Approved</string>
+    <string name="session_pushed_reviewed">Reviewed</string>
     <string name="session_pushed_pushed">Pushed</string>
     <!-- %1$s is the name of a branch -->
     <string name="session_pushed_straight">Pushed straight to %1$s</string>
@@ -97,6 +99,7 @@
     <string name="session_delivery_queue">Queue</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Choose where the session starts</string>
+    <string name="session_draft_computer_choose">Choose Computer</string>
     <string name="session_project_choose_folder">Choose Folder…</string>
     <string name="session_project_all_projects">All Projects</string>
     <string name="session_project_selected_description">Selected</string>
@@ -167,6 +170,7 @@
     <string name="session_timers_pause">Pause</string>
     <string name="session_timers_resume">Resume</string>
     <string name="session_timers_delete">Delete Timer</string>
+    <string name="session_timers_delete_title">Delete this timer?</string>
     <string name="session_timers_failed">Couldn’t Change the Timer</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Files and Links</string>
@@ -230,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Expanded</string>
     <string name="session_menu_export_collapsed_description">Collapsed</string>
     <string name="session_info">Session Info</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Continue on %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Couldn’t Load Session</string>
     <string name="session_location_share_failed_title">Couldn’t Share Location</string>

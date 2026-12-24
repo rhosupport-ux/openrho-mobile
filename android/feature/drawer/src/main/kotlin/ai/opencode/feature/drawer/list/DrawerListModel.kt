@@ -58,6 +58,8 @@ sealed interface DrawerListItem {
     data class ProjectHeader(val projectID: String, val isScope: Boolean = false) : DrawerListItem
     /** Session List Options: under a project's first sessions while it has more. */
     data class ShowAll(val projectID: String) : DrawerListItem
+    /** Session List Options: a computer's name over its chats, while the list groups by Computer. */
+    data class ComputerHeader(val serverID: String, val name: String) : DrawerListItem
 
     /** A stable `LazyColumn` key. */
     val key: String
@@ -73,6 +75,7 @@ sealed interface DrawerListItem {
             ServerNote -> "server-note"
             is ProjectHeader -> "project-$projectID"
             is ShowAll -> "show-all-$projectID"
+            is ComputerHeader -> "computer-$serverID"
         }
 }
 
@@ -119,14 +122,15 @@ data class DrawerListRow(
     val groupID: String? get() = project?.let { if (remote) server.persistenceID + "|" + it.id else it.id }
 
     /**
-     * The small line under the title: what it does, its model, what became of its work, as on the desktop. In a
+     * The small line under the title: what it does, who started it, its model, what became of its work, as on the desktop. In a
      * narrow row the end gives way first. The sign says the same as "Merged" or "Pull request open", only more
      * exactly, and more than "Not known".
      */
     val detail: List<String>
         get() {
             val saidBySign = sign != null && state?.name in setOf(AgentState.Name.Merged, AgentState.Name.PullRequestOpen, AgentState.Name.Unknown)
-            return listOfNotNull(state?.takeUnless { saidBySign }?.words(), model, sign?.let { localized(it.words) })
+            val startedBy = session.startedBy?.let { localized(R.string.drawer_row_started_by, it) }
+            return listOfNotNull(state?.takeUnless { saidBySign }?.words(), startedBy, model, sign?.let { localized(it.words) })
         }
 
     /** TalkBack's state for the row. */
@@ -175,7 +179,7 @@ data class DrawerListInputs(
     val serverSwap: ServerSwapTarget? = null,
     /** The rows chosen in selection mode ([DrawerSelection]). */
     val checkedIDs: Set<String> = emptySet(),
-    /** Session List Options, while the experiment is on. */
+    /** Session List Options, while the experiment is on or a second computer is saved. */
     val sessionList: DrawerSessionListOptions? = null,
     /** The names of each saved server's models, by its persistence ID. */
     val modelNames: Map<String, ModelDisplayNames> = emptyMap(),
@@ -448,7 +452,7 @@ data class DrawerListModel(
                     }
                     listed.sortByDescending { it.session.updatedAt }
                 } else {
-                    val labelled = options.grouping != SessionListGrouping.Project
+                    val labelled = options.grouping != SessionListGrouping.Project && options.grouping != SessionListGrouping.Computer
                     for (session in recents) {
                         if (session.id !in rows) listed += row(session, pinned = false).copy(serverLabel = if (labelled) serverLabel(state.server) else null)
                     }
@@ -464,7 +468,9 @@ data class DrawerListModel(
                     projects[scopeID] = DrawerProjectGroup(scope, server, remote = scopeServer != null, serverLabel = serverLabel(server))
                     recentItems += DrawerListItem.ProjectHeader(scopeID, isScope = true)
                 }
-                if (scope != null || options.grouping == SessionListGrouping.None) {
+                if (scope != null || options.grouping == SessionListGrouping.None ||
+                    options.grouping == SessionListGrouping.Computer && others.isEmpty()
+                ) {
                     if (scope == null && history.isNotEmpty()) recentItems += header(DrawerSectionHeaderKind.Recents, follows = true)
                     for (row in history) {
                         rows[row.session.id] = row
@@ -485,6 +491,31 @@ data class DrawerListModel(
                         shown = kind
                         rows[row.session.id] = row
                         recentItems += DrawerListItem.Session(row.session.id)
+                    }
+                } else if (options.grouping == SessionListGrouping.Computer && others.isNotEmpty()) {
+                    val computers = HashMap<String, OpenCodeServer>()
+                    val groups = LinkedHashMap<String, MutableList<DrawerListRow>>()
+                    fun group(row: DrawerListRow) {
+                        groups.getOrPut(row.server.persistenceID) {
+                            computers[row.server.persistenceID] = row.server
+                            mutableListOf()
+                        } += row
+                    }
+                    for (row in unsentRows) group(row)
+                    for (row in listed.sortedByDescending { it.session.updatedAt }) if (row.unsent == null) group(row)
+                    val currentID = state.server.persistenceID
+                    val ordered = groups.entries.sortedWith(
+                        compareBy<Map.Entry<String, List<DrawerListRow>>> { if (it.key == currentID) 0 else 1 }
+                            .thenByDescending { entry -> entry.value.maxOf { it.session.updatedAt } },
+                    )
+                    for ((serverID, computerRows) in ordered) {
+                        val computer = computers[serverID] ?: continue
+                        if (computerRows.isEmpty()) continue
+                        recentItems += DrawerListItem.ComputerHeader(serverID, computer.friendlyName)
+                        for (row in computerRows) {
+                            rows[row.session.id] = row
+                            recentItems += DrawerListItem.Session(row.session.id)
+                        }
                     }
                 } else {
                     val groups = LinkedHashMap<String, MutableList<DrawerListRow>>()

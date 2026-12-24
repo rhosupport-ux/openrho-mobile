@@ -63,6 +63,7 @@ import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearPendingSignIn
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.keepingFirstPrompts
@@ -721,7 +722,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                 else -> Reduced(next)
             }
         }
-        is Action.ServerTapped -> selectServer(action.server, state)
+        is Action.ServerTapped -> selectServer(
+            action.server,
+            if (action.server.isThisPhone) state.copy(resonance = state.resonance.copy(isFirstRun = false, isShowing = false)) else state,
+        )
         Action.ReturnToServerTapped -> state.returnServer?.let { selectServer(it, state) } ?: Reduced(state)
         is Action.ServerDeleted -> serverDeleted(state, action.server)
         Action.ScanPairingCodeTapped -> cancelConnection(beginScanningPairingCode(state.copy(pasteError = null)))
@@ -841,6 +845,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is HomeFeature.DelegateAction.SessionOnServerTapped -> {
             val pending = NotificationDestination(serverKey = action.server.persistenceID, sessionID = action.sessionID)
             switchServer(action.server, state.copy(pendingNotification = pending), preservingPending = true)
+        }
+        is HomeFeature.DelegateAction.NewSessionOnServerTapped -> {
+            val pending = SystemAction(
+                serverKey = SessionDirectory.serverKey(action.server.persistenceID),
+                destination = SystemAction.Destination.Draft(projectID = null),
+            )
+            switchServer(action.server, state.copy(pendingSystemAction = pending), preservingPending = true)
         }
         is HomeFeature.DelegateAction.ServerRenamed -> Reduced(renameServer(action.server, action.name, state))
         is HomeFeature.DelegateAction.EditServerRequested -> Reduced(editServer(action.server, state))

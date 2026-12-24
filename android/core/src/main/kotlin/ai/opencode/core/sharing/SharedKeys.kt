@@ -82,6 +82,9 @@ object SharedKeys {
     /** Your own OpenAI project key for voice calls; never sent to the OpenCode server. Empty/null disables Voice. */
     val openAIAPIKey = SharedKey.keychain<String?>("openai-api-key", null)
 
+    /** Your own Hugging Face key, for a model behind the maker's terms. Kept on this phone only; never sent to a computer. */
+    val huggingFaceAPIKey = SharedKey.keychain<String?>("huggingface-api-key", null)
+
     /** Your own xAI key for Grok Voice calls; never sent to the OpenCode server. */
     val xaiAPIKey = SharedKey.keychain<String?>("xai-api-key", null)
 
@@ -138,11 +141,18 @@ object SharedKeys {
     /** The drawer keeps opened sessions in an Open section. */
     val sessionListShowsOpen = SharedKey.appStorage("session-list-shows-open", true)
 
-    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.None)
+    /** By computer until the person picks another; with one computer that is the plain list. */
+    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.Computer)
 
     /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
 }
+
+/**
+ * Whether the drawer's Session List Options show: the experiment is on, or a second computer is saved.
+ * One answer for the list, its other computers' read and Settings.
+ */
+fun sessionListOptionsOn(experimentOn: Boolean, savedServers: Int): Boolean = experimentOn || savedServers > 1
 
 /** How the drawer groups the sessions under Pinned and Open. */
 @Serializable
@@ -150,10 +160,19 @@ enum class SessionListGrouping(@StringRes private val titleRes: Int) {
     @SerialName("none") None(R.string.core_session_list_grouping_none_title),
     @SerialName("date") Date(R.string.core_session_list_grouping_date_title),
     @SerialName("project") Project(R.string.core_session_list_grouping_project_title),
+    @SerialName("server") Computer(R.string.core_session_list_grouping_server_title),
     ;
 
     val title: String get() = localized(titleRes)
 }
+
+/** What Settings shows as picked: with one computer, Computer is the plain list. */
+fun SessionListGrouping.shown(savedServers: Int): SessionListGrouping =
+    if (this == SessionListGrouping.Computer && savedServers < 2) SessionListGrouping.None else this
+
+/** The groupings Settings offers: Computer needs a second saved computer to say anything. */
+fun sessionListGroupingOptions(savedServers: Int): List<SessionListGrouping> =
+    SessionListGrouping.entries.filter { it != SessionListGrouping.Computer || savedServers > 1 }
 
 /** ISO-8601 instants, for keys that store dates. */
 object InstantSerializer : KSerializer<Instant> {

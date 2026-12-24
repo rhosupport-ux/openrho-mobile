@@ -12,8 +12,11 @@ import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningStarted
 import ai.opencode.server.OpenCodeLiveContentEvent.TextDelta
 import ai.opencode.server.OpenCodeLiveContentEvent.TextEnded
 import ai.opencode.server.OpenCodeLiveContentEvent.ToolInputDelta
+import ai.opencode.server.internal.WireJson
+import ai.opencode.server.live.SessionPayload
 import ai.opencode.server.live.decodeStreamFrame
 import ai.opencode.server.live.decodeTranscriptPage
+import ai.opencode.server.live.session
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJSONValue
@@ -137,6 +140,19 @@ class OpenCodeEventDecodingTests {
         assertEquals(none, decodeStreamFrame(made.replace("\"card_1\",\"sessionID\":\"ses_1\"", "\"card_1\",\"sessionID\":\"ses_0\"")))
         // One this app can't read is no card, never an error.
         assertEquals(none, decodeStreamFrame("""{"type":"session.metadata.updated","data":{"sessionID":"ses_1","metadata":{"forYou":{"id":5}}}}"""))
+    }
+
+    @Test
+    fun aChatNamesTheOneThatOpenedIt() {
+        fun read(metadata: String) = session(
+            WireJson.decodeFromString(
+                SessionPayload.serializer(),
+                """{"id":"ses_1","projectID":"p","title":"T","location":{"directory":"/p"},"time":{"created":1,"updated":1},"metadata":$metadata}""",
+            ),
+        ).startedBy
+        assertEquals("Shop", read("""{"openrho/startedBy":{"sessionID":"ses_0","title":"Shop"}}"""))
+        assertNull(read("""{"openrho/startedBy":"odd"}"""))
+        assertNull(read("{}"))
     }
 
     @Test

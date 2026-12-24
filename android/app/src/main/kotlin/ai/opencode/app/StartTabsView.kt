@@ -1,8 +1,11 @@
 package ai.opencode.app
 
 import ai.opencode.core.features.LaunchFeatures
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
+import ai.opencode.feature.settings.phonemodels.PhoneModelsClient
+import ai.opencode.feature.settings.phonemodels.FirstPhoneModelsView
 import ai.opencode.feature.settings.start.LookAroundView
 import ai.opencode.feature.settings.start.SampleChatView
 import ai.opencode.feature.settings.start.StartFeature
@@ -11,6 +14,8 @@ import ai.opencode.feature.settings.start.StartTabBar
 import ai.opencode.feature.settings.start.StartView
 import ai.opencode.feature.settings.start.YouView
 import ai.opencode.feature.settings.start.rememberStartCatalog
+import ai.opencode.local.thisPhoneServer
+import ai.opencode.server.isThisPhone
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -23,6 +28,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -59,7 +65,7 @@ internal fun StartTabs(store: StoreOf<AppFeature.State, AppFeature.Action>, hasC
 private fun You(store: StoreOf<AppFeature.State, AppFeature.Action>, state: StartFeature.State, send: (StartFeature.Action) -> Unit) {
     val account by store.observe { it.rhobearAccount.value }
     val isLeaving by store.observe { it.account.isSigningOut || it.account.isDeleting }
-    val computers by store.observe { it.savedServers.value.size }
+    val computers by store.observe { it.savedServers.value.count { server -> !server.isThisPhone } }
     val credit by store.observe { it.account.credit }
     LaunchedEffect(account) { if (account != null) store.send(AppFeature.Action.Account(AccountAction.CreditRequested)) }
     val person = account?.let { StartPerson(it.email ?: "RHOBEAR", providerName(it.signedInWith), isLeaving, credit) }
@@ -89,7 +95,23 @@ internal fun StartOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val send = { action: StartFeature.Action -> store.send(AppFeature.Action.Start(action)); Unit }
     if (looksAround) {
         val catalog = rememberStartCatalog()
-        StartTabs(store, hasComputer = false) { SampleChatView(catalog, { send(StartFeature.Action.Go(StartFeature.Page.Connect)) }) }
+        val canRunModels = remember { dependency(PhoneModelsClient).canRun() }
+        var showsModels by rememberSaveable { mutableStateOf(false) }
+        if (showsModels) {
+            FirstPhoneModelsView(
+                onClose = { showsModels = false },
+                onChat = {
+                    showsModels = false
+                    store.send(AppFeature.Action.ServerTapped(thisPhoneServer()))
+                },
+            )
+        } else StartTabs(store, hasComputer = false) {
+            SampleChatView(
+                catalog,
+                onConnect = { send(StartFeature.Action.Go(StartFeature.Page.Connect)) },
+                onPhoneModels = if (canRunModels) ({ showsModels = true }) else null,
+            )
+        }
     } else if (showsStart) {
         StartView(state, rememberStartCatalog(), send, signIn = { StartSignIn(store) }, computers = if (signedIn) ({ StartComputers(store) }) else null)
     }

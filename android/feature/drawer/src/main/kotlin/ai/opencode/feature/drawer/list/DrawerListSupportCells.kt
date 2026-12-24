@@ -167,6 +167,29 @@ fun DrawerListHeaderCell(kind: DrawerSectionHeaderKind, pinDrag: DrawerPinDrag, 
     }
 }
 
+/**
+ * Session List Options: a computer's name over its chats, while the list groups by Computer. The name
+ * always shows, whatever the section break does: it is what tells the groups apart.
+ */
+@Composable
+fun DrawerListComputerHeaderCell(serverID: String, name: String, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .padding(top = DrawerTunables.sectionAbove, bottom = DrawerTunables.sectionBelow)
+            .heightIn(min = max(20f, DrawerTunables.sectionHeight.value).dp)
+            .padding(start = DrawerMetrics.leadingEdge, end = DrawerMetrics.rowEdge)
+            .testTag("drawer-computer-$serverID")
+            .clearAndSetSemantics {
+                contentDescription = name
+                heading()
+            },
+        contentAlignment = Alignment.BottomStart,
+    ) {
+        DrawerSectionTitle(name)
+    }
+}
+
 /** Which shortcut a [DrawerListShortcutRow] is. */
 enum class DrawerListShortcutKind { CatchUp, WhatsNew }
 

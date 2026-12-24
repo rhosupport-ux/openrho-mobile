@@ -744,6 +744,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ProjectPicked(val project: OpenCodeProject) : Action
         /** A recent project above a draft's composer was tapped. */
         data class DraftProjectTapped(val project: OpenCodeProject) : Action
+
+        /** A new chat's computer row: another saved computer, which takes this Home's place. */
+        data class ServerPicked(val server: OpenCodeServer) : Action
         /** A starter prompt was tapped: it's typed into the composer, not sent. */
         data class StarterPromptTapped(val text: String) : Action
         /** One of the For You card's own answers: sent to its session as the person's message. */
@@ -983,6 +986,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object ReportProblem : Delegate
         /** The composer's `/connect`: Home opens Settings › Connections. */
         data object OpenConnections : Delegate
+        /** A new chat's computer row: switch to that computer, keeping this draft. */
+        data class SwitchServer(val server: OpenCodeServer) : Delegate
     }
 
     /** One authoritative read's result. */

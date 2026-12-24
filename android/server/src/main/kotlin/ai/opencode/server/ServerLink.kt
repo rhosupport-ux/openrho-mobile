@@ -139,7 +139,7 @@ data class ServerLinkClient(
 
         override val liveValue: ServerLinkClient by lazy {
             val store = ServerLinkStore(
-                health = { requestHealth(it) },
+                health = { if (!it.isThisPhone) requestHealth(it) },
                 resetPools = { OpenCodeTransport.liveValue.reset() },
             )
             store.followAppPhases()

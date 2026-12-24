@@ -15,6 +15,10 @@ val appLanguages = listOf(
 
 android {
     namespace = "ai.opencode.app"
+    // The phone's own models run in a program of llama.cpp (`:engine`): it must lie on the disk as a file, and this
+    // version's tool takes its debug tables out.
+    ndkVersion = "28.2.13676358"
+    packaging.jniLibs.useLegacyPackaging = true
     defaultConfig {
         applicationId = "ai.rhobear.openrho"
         // CI stamps builds so testers can tell them apart: the version code (each build installs
@@ -66,6 +70,7 @@ android {
 dependencies {
     implementation(project(":core"))
     implementation(project(":server"))
+    implementation(project(":local"))
     implementation(project(":feature:session"))
     implementation(project(":feature:transcript"))
     implementation(project(":feature:composer"))
@@ -90,6 +95,9 @@ dependencies {
     testImplementation(testFixtures(project(":server")))
     // AppWideWorkTests: real window stores, whose sends need Android's main looper.
     testImplementation(libs.robolectric)
+    // PhoneModelsWalk: the real app on an ARM phone in Test Lab.
+    androidTestImplementation(libs.androidx.test.junit)
+    androidTestImplementation(libs.androidx.test.runner)
     constraints {
         implementation(libs.androidx.fragment) {
             because("Firebase Messaging's Play services pull in fragment 1.1.0, which Google Play flags as outdated")

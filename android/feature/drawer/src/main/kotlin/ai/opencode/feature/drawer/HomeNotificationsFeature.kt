@@ -10,6 +10,7 @@ import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
 import ai.opencode.feature.system.notifications.PushKind
 import ai.opencode.feature.system.notifications.PushSetting
+import ai.opencode.feature.system.notifications.PushTold
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.server.OpenCodeServer
 
@@ -111,10 +112,10 @@ class HomeNotificationsFeature : Reducer<HomeNotificationsFeature.State, HomeNot
                     send(Action.Changed(permission, previous, null))
                     return@run
                 }
-                if (sessionNotifications.setSetting(server, wanted)) {
-                    send(Action.Changed(permission, wanted, null))
-                } else {
-                    send(Action.Changed(permission, previous, localized(R.string.drawer_notifications_change_error)))
+                when (sessionNotifications.setSetting(server, wanted)) {
+                    PushTold.Told -> send(Action.Changed(permission, wanted, null))
+                    PushTold.Failed -> send(Action.Changed(permission, previous, localized(R.string.drawer_notifications_change_error)))
+                    PushTold.TooOld -> send(Action.Changed(permission, previous, localized(R.string.drawer_notifications_needs_newer_openrho)))
                 }
             },
         )

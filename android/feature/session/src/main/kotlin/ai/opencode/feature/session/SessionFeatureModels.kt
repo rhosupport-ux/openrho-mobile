@@ -125,6 +125,8 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
 
     is Action.DraftProjectTapped -> pickProject(action.project, byHand = true, state)
 
+    is Action.ServerPicked -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.SwitchServer(action.server))))
+
     is Action.StarterPromptTapped -> {
         // Typed in, not sent: the person sends it, as with What’s New’s Try It.
         if (!state.canChooseProject || action.text !in state.starterPrompts || state.hasPromptContent) {

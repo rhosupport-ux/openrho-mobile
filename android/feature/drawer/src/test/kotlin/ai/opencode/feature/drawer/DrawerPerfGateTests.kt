@@ -1,6 +1,8 @@
 package ai.opencode.feature.drawer
 
 import ai.opencode.core.sharing.SessionListGrouping
+import ai.opencode.feature.composer.UnsentDraft
+import ai.opencode.feature.session.draftComputers
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeFeature.State.Indicator
 import ai.opencode.feature.drawer.catchup.CatchUpDriftRenderer
@@ -12,8 +14,11 @@ import ai.opencode.feature.drawer.list.DrawerListModel
 import ai.opencode.feature.drawer.list.DrawerListModelHolder
 import ai.opencode.feature.drawer.list.DrawerListSection
 import ai.opencode.feature.drawer.list.DrawerOtherServer
+import ai.opencode.feature.drawer.list.drawerOtherServers
 import ai.opencode.feature.drawer.list.DrawerSessionListOptions
+import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
@@ -301,6 +306,164 @@ class DrawerPerfGateTests {
         assertFalse(narrowed.rows.getValue("a5").grouped)
     }
 
+    @Test fun sessionListGroupsByComputer() {
+        val other = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        val otherID = other.persistenceID
+        val state = home(listOf(session("a1", updated = 1), session("a3", updated = 3)))
+        val snapshot = OpenCodeHomeSnapshot(
+            projects = emptyList(),
+            sessions = listOf(session("r2", updated = 2), session("r4", updated = 4)),
+            activeSessionIDs = emptySet(),
+        )
+        val options = DrawerSessionListOptions(
+            showsOpen = true,
+            grouping = SessionListGrouping.Computer,
+            otherServers = listOf(DrawerOtherServer(other, snapshot)),
+        )
+        val model = build(state, options)
+        assertEquals(
+            "The computer in use first, each computer's chats newest first",
+            listOf(
+                "computer-${server.persistenceID}", "session-a3", "session-a1",
+                "computer-$otherID", "session-r4", "session-r2",
+            ),
+            sessionKeys(model),
+        )
+        assertTrue("Under a computer, no row names it again", model.rows.values.all { it.serverLabel == null })
+        assertEquals(
+            listOf(server.friendlyName, other.friendlyName),
+            model.items.filterIsInstance<DrawerListItem.ComputerHeader>().map { it.name },
+        )
+    }
+
+    @Test fun sessionListComputerGroupingOrdersTheOthersByTheirNewestChat() {
+        val second = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        val third = OpenCodeServer(url = "http://localhost:11", username = "", password = "")
+        val state = home(listOf(session("a1", updated = 1)))
+        val options = DrawerSessionListOptions(
+            showsOpen = true,
+            grouping = SessionListGrouping.Computer,
+            otherServers = listOf(
+                DrawerOtherServer(second, OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session("b1", updated = 2)), activeSessionIDs = emptySet())),
+                DrawerOtherServer(third, OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session("c1", updated = 9)), activeSessionIDs = emptySet())),
+            ),
+        )
+        assertEquals(
+            listOf(
+                "computer-${server.persistenceID}", "session-a1",
+                "computer-${third.persistenceID}", "session-c1",
+                "computer-${second.persistenceID}", "session-b1",
+            ),
+            sessionKeys(build(state, options)),
+        )
+    }
+
+    @Test fun sessionListComputerGroupingWithOneComputerLooksLikeNone() {
+        val state = home((1..3).map { session("s$it", updated = it.toLong()) })
+        val computer = build(state, DrawerSessionListOptions(showsOpen = true, grouping = SessionListGrouping.Computer))
+        val none = build(state, DrawerSessionListOptions(showsOpen = true, grouping = SessionListGrouping.None))
+        assertEquals(sessionKeys(none), sessionKeys(computer))
+        assertTrue(computer.items.none { it is DrawerListItem.ComputerHeader })
+        assertTrue(computer.rows.values.all { it.serverLabel == null })
+    }
+
+    @Test fun sessionListComputerGroupingSkipsAComputerWithNothingToShow() {
+        val other = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        val otherID = other.persistenceID
+        val snapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session("r1", updated = 5)), activeSessionIDs = emptySet())
+        val options = DrawerSessionListOptions(
+            showsOpen = true,
+            grouping = SessionListGrouping.Computer,
+            otherServers = listOf(DrawerOtherServer(other, snapshot)),
+        )
+        val state = home(listOf(session("a1", updated = 1)))
+        val pinned = build(state.copy(pinnedSessionKeys = listOf("$otherID|r1")), options)
+        assertEquals(
+            "Its only chat is pinned above: no empty header",
+            listOf("header-Pinned", "session-r1", "computer-${server.persistenceID}", "session-a1"),
+            sessionKeys(pinned),
+        )
+        val hidden = build(state.copy(hiddenSessionKeys = setOf("$otherID|r1")), options)
+        assertEquals(
+            "Its only chat is hidden: no empty header",
+            listOf("computer-${server.persistenceID}", "session-a1"),
+            sessionKeys(hidden),
+        )
+    }
+
+    @Test fun sessionListComputerGroupingShowsAChatSavedUnderTwoComputersOnce() {
+        val other = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        val state = home(listOf(session("a1", updated = 1)))
+        val options = DrawerSessionListOptions(
+            showsOpen = true,
+            grouping = SessionListGrouping.Computer,
+            otherServers = listOf(
+                DrawerOtherServer(other, OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session("a1", updated = 8)), activeSessionIDs = emptySet())),
+            ),
+        )
+        val model = build(state, options)
+        assertEquals(
+            listOf("computer-${server.persistenceID}", "session-a1"),
+            sessionKeys(model),
+        )
+        assertFalse("It is this computer's chat", model.rows.getValue("a1").remote)
+    }
+
+    @Test fun sessionListComputerGroupingLeadsWithUnsentChatsOfTheComputerInUse() {
+        val other = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        val state = home(listOf(session("a1", updated = 9))).copy(
+            unsentDrafts = listOf(
+                UnsentDraft(
+                    draftID = "d1",
+                    sessionID = "new-1",
+                    title = "Not sent yet",
+                    directory = "/project",
+                    updatedAt = Instant.ofEpochSecond(1),
+                    isFailed = false,
+                    messageIDs = setOf("m1"),
+                ),
+            ),
+        )
+        val options = DrawerSessionListOptions(
+            showsOpen = true,
+            grouping = SessionListGrouping.Computer,
+            otherServers = listOf(
+                DrawerOtherServer(other, OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session("r1", updated = 20)), activeSessionIDs = emptySet())),
+            ),
+        )
+        assertEquals(
+            listOf(
+                "computer-${server.persistenceID}", "session-new-1", "session-a1",
+                "computer-${other.persistenceID}", "session-r1",
+            ),
+            sessionKeys(build(state, options)),
+        )
+    }
+
+    @Test fun aNewChatOffersAComputerOnlyWhileASecondIsSaved() {
+        val other = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        assertTrue("One computer: no computer row", draftComputers(listOf(server), server).isEmpty())
+        assertEquals(
+            "The one in use first",
+            listOf(server, other),
+            draftComputers(listOf(other, server), server),
+        )
+        assertEquals(listOf(server, other), draftComputers(listOf(server, other), server))
+    }
+
+    @Test fun drawerOtherServersLeavesOutTheOneInUseAndTheHidden() {
+        val other = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        val third = OpenCodeServer(url = "http://localhost:11", username = "", password = "")
+        val cached = mapOf(
+            other.persistenceID to CachedHomeSnapshot(serverID = other.persistenceID, snapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = listOf(session("r1", updated = 2)), activeSessionIDs = emptySet())),
+            third.persistenceID to CachedHomeSnapshot(serverID = third.persistenceID, snapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet())),
+            server.persistenceID to CachedHomeSnapshot(serverID = server.persistenceID, snapshot = OpenCodeHomeSnapshot(projects = emptyList(), sessions = emptyList(), activeSessionIDs = emptySet())),
+        )
+        val listed = drawerOtherServers(listOf(server, other, third), setOf(third.persistenceID), cached, server.persistenceID)
+        assertEquals(listOf(other.persistenceID), listed.map { it.server.persistenceID })
+        assertEquals(listOf("r1"), listed.single().snapshot.sessions.map { it.id })
+        assertTrue("A computer never read has nothing to list", drawerOtherServers(listOf(server, other), emptySet(), emptyMap(), server.persistenceID).isEmpty())
+    }
     @Test fun driftFieldDrawsAtThreeQuartersDensityAndThirtyFPS() {
         assertEquals(30, CatchUpDriftRenderer.FRAMES_PER_SECOND)
     }

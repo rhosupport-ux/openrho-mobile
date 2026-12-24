@@ -17,6 +17,9 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.feature.composer.OpenCodeBottomSheet
 import androidx.activity.compose.BackHandler
@@ -194,6 +197,9 @@ fun DraftProjectList(
     onPick: (OpenCodeProject) -> Unit,
     onAll: () -> Unit,
     modifier: Modifier = Modifier,
+    /** The saved computers, the one in use first: with a second, the list leads with it. */
+    computers: List<OpenCodeServer> = emptyList(),
+    onPickComputer: (OpenCodeServer) -> Unit = {},
 ) {
     val reducedMotion = rememberReduceMotion()
     var order by remember { mutableStateOf(DraftProjectOrder()) }
@@ -227,11 +233,15 @@ fun DraftProjectList(
         animationSpec = if (isComposing) snap() else Motion.layout.animation(reduceMotion = reducedMotion),
         label = "draftProjectHighlightAlpha",
     )
+    Column(modifier.testTag("draft-projects")) {
+    // The computer the chat starts on, above the folders: another one's folders and models come with it.
+    if (computers.size > 1) {
+        DraftComputerRow(computers = computers, iconWidth = iconWidth, onPick = onPickComputer)
+    }
     AnimatedContent(
         targetState = reducedMotion && isComposing,
         transitionSpec = { fadeIn(Motion.reduced.animation(reduceMotion = true)) togetherWith fadeOut(Motion.reduced.animation(reduceMotion = true)) },
         label = "draftProjectsReduced",
-        modifier = modifier.testTag("draft-projects"),
     ) { onlyKept ->
         DraftProjectStack(
             folded = if (isComposing) kept else null,
@@ -285,7 +295,70 @@ fun DraftProjectList(
             }
         }
     }
+    }
 }
+
+/**
+ * A new chat's computer row, the list's first: the computer the chat starts on, and a menu of the
+ * others. Picking one switches to it; this chat's words and files wait on the computer they were
+ * written for.
+ */
+@Composable
+private fun DraftComputerRow(
+    computers: List<OpenCodeServer>,
+    iconWidth: androidx.compose.ui.unit.Dp,
+    onPick: (OpenCodeServer) -> Unit,
+) {
+    val current = computers.first()
+    val name = current.friendlyName(among = computers)
+    var open by remember { mutableStateOf(false) }
+    val chooseComputer = stringResource(R.string.session_draft_computer_choose)
+    Box {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .clickable(role = Role.Button, onClickLabel = chooseComputer) { open = true }
+                .padding(start = 17.dp, end = 16.dp)
+                .testTag("draft-computer-row")
+                .semantics(mergeDescendants = true) { contentDescription = name },
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Box(Modifier.width(iconWidth), contentAlignment = Alignment.Center) {
+                OpenCodeIcon(if (current.isThisPhone) SFSymbol.Iphone else SFSymbol.Desktopcomputer, contentDescription = null, size = 22.dp, tint = OpenCodeTheme.colors.secondaryText)
+            }
+            Text(
+                name,
+                style = OpenCodeTextStyles.body,
+                color = OpenCodeTheme.colors.text,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            OpenCodeIcon(SFSymbol.ChevronDown, contentDescription = null, size = 14.dp, tint = OpenCodeTheme.colors.tertiaryText)
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            for (server in computers.drop(1)) {
+                DropdownMenuItem(
+                    text = { Text(server.friendlyName(among = computers)) },
+                    onClick = {
+                        open = false
+                        onPick(server)
+                    },
+                )
+            }
+        }
+    }
+}
+
+/**
+ * The computers a new chat can start on: the one in use first, and only while a second is saved.
+ * Empty with one computer, so the list shows no computer row.
+ */
+fun draftComputers(savedServers: List<OpenCodeServer>, current: OpenCodeServer): List<OpenCodeServer> =
+    if (savedServers.size < 2) emptyList()
+    else listOf(current) + savedServers.filter { it.persistenceID != current.persistenceID }
 
 private fun isChosen(project: OpenCodeProject, chosen: OpenCodeProject?): Boolean =
     chosen != null && (project.id == chosen.id || project.directory == chosen.directory)
