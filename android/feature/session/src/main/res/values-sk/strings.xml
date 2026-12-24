@@ -143,7 +143,6 @@
     <string name="session_back_to_main_description">Späť na hlavnú reláciu</string>
     <string name="session_header_open_from_catch_up_label">Otvoriť reláciu a zavrieť prehľad noviniek</string>
     <string name="session_header_show_details_label">Zobraziť podrobnosti relácie</string>
-    <string name="session_header_idle_description">Nečinná</string>
     <string name="session_header_syncing_description">Synchronizuje sa</string>
     <string name="session_header_last_known_description">Posledný známy stav</string>
     <string name="session_menu_more_description">Viac</string>
@@ -198,7 +197,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Nečinný</string>
     <string name="session_activity_starting_up">Spúšťanie</string>
     <string name="session_activity_thinking">Premýšľanie</string>
     <string name="session_activity_long_work">Dlhšia práca</string>

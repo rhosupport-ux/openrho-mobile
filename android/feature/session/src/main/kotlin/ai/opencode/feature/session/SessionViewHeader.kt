@@ -1,6 +1,10 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 package ai.opencode.feature.session
 
+import ai.opencode.core.ui.OpenCodeTextStyles
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.TextButton
 import androidx.compose.ui.semantics.selected
 import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.strings.localized
@@ -93,6 +97,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -239,6 +244,7 @@ internal fun SessionHeaderControls(
             model.backToRootID?.let { rootID ->
                 FloatingControl(SFSymbol.ArrowUturnBackward, stringResource(R.string.session_back_to_main_description)) { store.send(Action.FamilyPicked(rootID)) }
             }
+            if (showsSessionMenu) JustGoSign(store)
             when {
                 // It fades into the slot a draft kept for it.
                 showsSessionMenu -> AnimatedVisibility(
@@ -327,9 +333,9 @@ private fun HeaderTitle(
         val value = if (model.isDraft) {
             ""
         } else {
-            val activity = if (model.isBusy) stringResource(R.string.session_activity_running_description) else stringResource(R.string.session_header_idle_description)
+            val activity = if (model.isBusy) stringResource(R.string.session_activity_running_description) else null
             val freshness = if (model.isResyncing) stringResource(R.string.session_header_syncing_description) else if (model.refreshFailed) stringResource(R.string.session_header_last_known_description) else null
-            if (freshness == null) activity else stringResource(R.string.session_list_two, activity, freshness)
+            if (activity != null && freshness != null) stringResource(R.string.session_list_two, activity, freshness) else activity ?: freshness.orEmpty()
         }
         // The title sits on the bar itself (no capsule); a press shows the ripple in a rounded
         // rectangle around it.
@@ -399,6 +405,24 @@ private fun HeaderTitle(
                 }
             }
         }
+    }
+}
+
+/** Stands in the chat's header for as long as nothing is asked; a tap ends it (iOS `JustGoSign`). */
+@Composable
+private fun JustGoSign(store: StoreOf<State, Action>) {
+    val shown by store.observe { it.guardState?.now?.mode == GuardMode.Go && it.guardStateSessionID == it.session?.id }
+    if (!shown) return
+    val description = stringResource(R.string.session_guard_go_sign_description)
+    TextButton(
+        onClick = { store.send(Action.GuardModeTapped(GuardMode.Big)) },
+        contentPadding = PaddingValues(horizontal = 8.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = OpenCodeTheme.colors.warning),
+        modifier = Modifier.testTag("session-just-go").semantics { contentDescription = description },
+    ) {
+        Text(stringResource(R.string.session_guard_mode_go), style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
+        Spacer(Modifier.width(4.dp))
+        OpenCodeIcon(SFSymbol.Xmark, contentDescription = null, size = 12.dp, tint = OpenCodeTheme.colors.warning)
     }
 }
 

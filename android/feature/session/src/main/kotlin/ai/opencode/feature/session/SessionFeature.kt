@@ -87,6 +87,8 @@ import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.GuardMode
 import ai.opencode.server.model.GuardState
+import ai.opencode.server.model.PushedBranch
+import ai.opencode.server.model.PushedWork
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeToolCall
@@ -295,6 +297,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val requestDock: RequestDockFeature.State<DraftState> = RequestDockFeature.State(),
         val guardState: GuardState? = null,
         val guardStateSessionID: String? = null,
+        /** What this chat's agent pushed, as the computer last said. */
+        val pushedWork: PushedWork? = null,
+        /** The newest item when the person closed the card. */
+        val closedPushed: PushedBranch? = null,
         val familySessions: List<OpenCodeSession> = emptyList(),
         val familyReadAt: Instant? = null,
         /** The family read in flight, and whether another waits behind it. */
@@ -830,6 +836,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** The server staged an undo, redid it, or made it final (any client's). */
         data class RevertChanged(val sessionID: String, val messageID: String?, val committed: Boolean) : Action
         data class PendingRequestsResponse(val sessionID: String, val result: Result<OpenCodePendingRequests>) : Action
+        /** The chat opened, or its agent stopped. */
+        data object PushedWorkRequested : Action
+        data class PushedWorkLoaded(val sessionID: String, val work: PushedWork?) : Action
+        data class PushedLinkTapped(val url: String) : Action
+        data object PushedCardClosed : Action
         data object GuardStateRequested : Action
         data class GuardStateLoaded(val sessionID: String, val result: Result<GuardState?>) : Action
         data class GuardModeTapped(val mode: GuardMode) : Action
@@ -1033,6 +1044,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
 
     sealed interface CancelID {
         data object UniversalLink : CancelID
+        data object Pushed : CancelID
         data object Models : CancelID
         data object Requests : CancelID
         data object Inbox : CancelID
@@ -1104,6 +1116,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,
             SessionFeature::reduceGoal,
+            SessionFeature::reducePushed,
             SessionFeature::reduceSideQuestions,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,

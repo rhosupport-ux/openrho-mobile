@@ -150,7 +150,6 @@
     <string name="session_back_to_main_description">Nazad na glavnu sesiju</string>
     <string name="session_header_open_from_catch_up_label">Otvori sesiju i napusti pregled novosti</string>
     <string name="session_header_show_details_label">Prikaži detalje sesije</string>
-    <string name="session_header_idle_description">U mirovanju</string>
     <string name="session_header_syncing_description">Sinhronizacija</string>
     <string name="session_header_last_known_description">Posljednje poznato</string>
     <string name="session_menu_more_description">Više</string>
@@ -202,7 +201,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">U mirovanju</string>
     <string name="session_activity_starting_up">Pokretanje</string>
     <string name="session_activity_thinking">Razmišljanje</string>
     <string name="session_activity_long_work">Dugotrajan rad</string>

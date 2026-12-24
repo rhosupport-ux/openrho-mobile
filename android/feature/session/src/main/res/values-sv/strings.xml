@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">Tillbaka till huvudsessionen</string>
     <string name="session_header_open_from_catch_up_label">Öppna sessionen och avsluta Läs ikapp</string>
     <string name="session_header_show_details_label">Visa sessionsdetaljer</string>
-    <string name="session_header_idle_description">Inaktiv</string>
     <string name="session_header_syncing_description">Synkroniserar</string>
     <string name="session_header_last_known_description">Senast kända</string>
     <string name="session_menu_more_description">Mer</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Inaktiv</string>
     <string name="session_activity_starting_up">Startar</string>
     <string name="session_activity_thinking">Tänker</string>
     <string name="session_activity_long_work">Långvarigt arbete</string>

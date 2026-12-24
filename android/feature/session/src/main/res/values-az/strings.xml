@@ -148,7 +148,6 @@
     <string name="session_back_to_main_description">Əsas sessiyaya qayıt</string>
     <string name="session_header_open_from_catch_up_label">Sessiyanı aç və yeniliklərə baxışdan çıx</string>
     <string name="session_header_show_details_label">Sessiya detallarını göstər</string>
-    <string name="session_header_idle_description">Boşda</string>
     <string name="session_header_syncing_description">Sinxronlaşdırılır</string>
     <string name="session_header_last_known_description">Son məlum vəziyyət</string>
     <string name="session_menu_more_description">Daha çox</string>
@@ -197,7 +196,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Boşda</string>
     <string name="session_activity_starting_up">Başlayır</string>
     <string name="session_activity_thinking">Düşünür</string>
     <string name="session_activity_long_work">Uzunmüddətli iş</string>

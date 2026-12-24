@@ -67,6 +67,9 @@ sealed interface OpenCodeServerEvent {
     /** `rpc.opencode.goal.changed`: the session's goal was set, changed, or cleared (null). Ephemeral; reconnects read it again. */
     data class GoalChanged(val sessionID: String, val goal: OpenCodeGoal?) : OpenCodeServerEvent
 
+    /** `guard.updated`: how freely agents may work changed, in one chat or (null) everywhere. */
+    data class GuardChanged(val sessionID: String?) : OpenCodeServerEvent
+
     /** A project's name, repository, or icon metadata changed on the server. */
     data class ProjectUpdated(val project: OpenCodeProject) : OpenCodeServerEvent
 
@@ -104,7 +107,7 @@ sealed interface OpenCodeServerEvent {
             is RevertChanged -> sessionID
             is ShellStarted -> shell.sessionID
             is GoalChanged -> sessionID
-            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated,
+            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated, is GuardChanged,
             ModelsChanged, AgentsChanged, CommandsChanged, SkillsChanged, CapabilitiesChanged -> null
         }
 }

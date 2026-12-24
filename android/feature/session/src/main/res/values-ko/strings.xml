@@ -137,7 +137,6 @@
     <string name="session_back_to_main_description">메인 세션으로 돌아가기</string>
     <string name="session_header_open_from_catch_up_label">세션을 열고 밀린 소식 나가기</string>
     <string name="session_header_show_details_label">세션 세부 정보 보기</string>
-    <string name="session_header_idle_description">대기 중</string>
     <string name="session_header_syncing_description">동기화 중</string>
     <string name="session_header_last_known_description">마지막 확인 상태</string>
     <string name="session_menu_more_description">더 보기</string>
@@ -183,7 +182,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">대기 중</string>
     <string name="session_activity_starting_up">시작 중</string>
     <string name="session_activity_thinking">생각 중</string>
     <string name="session_activity_long_work">장시간 작업</string>

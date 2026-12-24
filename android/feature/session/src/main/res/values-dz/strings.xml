@@ -137,7 +137,6 @@
     <string name="session_back_to_main_description">ལཱ་ཡུན་ངོ་མ་ལུ་ལོག་འགྱོ།</string>
     <string name="session_header_open_from_catch_up_label">ལཱ་ཡུན་ཁ་ཕྱེ་སྟེ་དུས་མཐུན་བལྟ་ནི་ལས་འཐོན།</string>
     <string name="session_header_show_details_label">ལཱ་ཡུན་གྱི་ཁ་གསལ་སྟོན།</string>
-    <string name="session_header_idle_description">ལཱ་མེདཔ།</string>
     <string name="session_header_syncing_description">མཉམ་མཐུན་འབད་དོ།</string>
     <string name="session_header_last_known_description">མཇུག་ཤེས་ཡོདཔ།</string>
     <string name="session_menu_more_description">མང་སུ།</string>
@@ -183,7 +182,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">ལཱ་མེདཔ།</string>
     <string name="session_activity_starting_up">འགོ་བཙུགས་དོ།</string>
     <string name="session_activity_thinking">བསམ་ཤེས།</string>
     <string name="session_activity_long_work">ཡུན་རིང་གི་ལཱ།</string>

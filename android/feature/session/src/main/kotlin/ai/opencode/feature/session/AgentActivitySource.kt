@@ -43,7 +43,7 @@ enum class AgentActivity(val rawValue: String) {
 
     val label: String
         get() = when (this) {
-            idle -> localized(R.string.session_activity_idle)
+            idle -> localized(R.string.session_activity_done)
             startup -> localized(R.string.session_activity_starting_up)
             thinking -> localized(R.string.session_activity_thinking)
             longWork -> localized(R.string.session_activity_long_work)

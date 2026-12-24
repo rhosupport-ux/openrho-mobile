@@ -143,7 +143,6 @@
     <string name="session_back_to_main_description">Wróć do głównej sesji</string>
     <string name="session_header_open_from_catch_up_label">Otwórz sesję i wyjdź z nadrabiania zaległości</string>
     <string name="session_header_show_details_label">Pokaż szczegóły sesji</string>
-    <string name="session_header_idle_description">Bezczynny</string>
     <string name="session_header_syncing_description">Synchronizacja</string>
     <string name="session_header_last_known_description">Ostatni znany stan</string>
     <string name="session_menu_more_description">Więcej</string>
@@ -198,7 +197,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Bezczynny</string>
     <string name="session_activity_starting_up">Uruchamianie</string>
     <string name="session_activity_thinking">Myślenie</string>
     <string name="session_activity_long_work">Długotrwała praca</string>

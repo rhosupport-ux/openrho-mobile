@@ -64,6 +64,7 @@ import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeQueuedInput
+import ai.opencode.server.model.PushedWork
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.PastedText
 import android.content.res.Configuration
@@ -469,6 +470,7 @@ internal data class ComposerSnapshot(
     val goal: OpenCodeGoal.Status?,
     val sideQuestions: SideQuestionSummary?,
     val queuedMessages: List<OpenCodeQueuedInput>,
+    val pushedWork: PushedWork?,
     val settledRequestLoadError: String?,
     val canChooseProject: Boolean,
     val recentProjects: List<OpenCodeProject>,
@@ -525,6 +527,7 @@ internal data class ComposerSnapshot(
                 goal = state.goal?.status,
                 sideQuestions = state.sideQuestions.summary,
                 queuedMessages = state.queuedInputRows.filter { it.waitsInQueuedPill },
+                pushedWork = state.shownPushedWork,
                 settledRequestLoadError = state.settledRequestLoadError,
                 canChooseProject = state.canChooseProject,
                 recentProjects = state.recentProjects,
@@ -1089,6 +1092,10 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
                 Modifier.onGloballyPositioned { belowPillsTop = it.boundsInWindow().top },
                 verticalArrangement = Arrangement.spacedBy(pillGap.dp),
             ) {
+                // What the agent pushed stands down while the person writes or answers.
+                OpenCodeNoticePresence(s.pushedWork.takeIf { !messageFieldFocused && !docksRequest && !host.isCatchUpCard }) { work ->
+                    HiddenUnderComposerPanel(host.composerPanelCovers) { PushedCard(work, store::send) }
+                }
                 OpenCodeNoticePresence(s.settledRequestLoadError) { error ->
                     HiddenUnderComposerPanel(host.composerPanelCovers) {
                         OpenCodeNotice(

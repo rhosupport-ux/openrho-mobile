@@ -1,6 +1,5 @@
 package ai.opencode.feature.session
 
-import androidx.annotation.StringRes
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeSheetHandle
@@ -26,6 +25,7 @@ import ai.opencode.feature.session.header.BreathingTitleHold
 import ai.opencode.feature.session.header.SessionContextRing
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.feature.session.header.titleBreathing
+import ai.opencode.feature.session.state.AgentState
 import ai.opencode.server.model.ModelVariant
 import ai.opencode.server.model.isUntitled
 import ai.opencode.server.model.OpenCodeContextUsage
@@ -34,6 +34,7 @@ import ai.opencode.server.model.OpenCodeModel
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.PushedSign
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -173,11 +174,7 @@ object SessionSheetFormat {
 }
 
 /** The sheet's status orb: the session's own activity. */
-enum class SessionSheetStatus(@StringRes val textRes: Int) {
-    Working(R.string.session_status_working),
-    Waiting(R.string.session_status_needs_input),
-    Idle(R.string.session_activity_idle),
-}
+enum class SessionSheetStatus { Working, Waiting, Idle }
 
 /**
  * What the Session sheet reads from `SessionFeature.State`. The SessionView group builds this from
@@ -203,7 +200,13 @@ data class SessionSheetDetails(
     val contextFraction: Double?,
     val contextLimit: Int?,
     val sessionCost: Double?,
+    /** What this session's agent pushed last, if anything. */
+    val pushed: PushedSign? = null,
 ) {
+    /** The state in the list's own words; what nobody said is "Not known". */
+    val state: AgentState
+        get() = AgentState.of(hasPendingRequests, isBusy, session?.reported, pushed, speaks = true) ?: AgentState(AgentState.Name.Unknown)
+
     val status: SessionSheetStatus
         get() = when {
             hasPendingRequests -> SessionSheetStatus.Waiting
@@ -395,7 +398,7 @@ private fun Hero(
     val isAutoRenaming = state.operation == SessionSheetFeature.Operation.AutoRenaming
     val renameFailed = stringResource(R.string.session_sheet_rename_failed)
     val statusDescription = stringResource(R.string.session_sheet_status_description)
-    val statusText = stringResource(details.status.textRes)
+    val statusText = details.state.words()
     val renameSessionLabel = stringResource(R.string.session_rename_title)
     val sessionTitle = session?.title
     val renameValue = when {

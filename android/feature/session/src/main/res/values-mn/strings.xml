@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">Үндсэн сесс рүү буцах</string>
     <string name="session_header_open_from_catch_up_label">Сессийг нээж, шинэ зүйлсийг үзэхээс гарах</string>
     <string name="session_header_show_details_label">Сессийн дэлгэрэнгүйг харуулах</string>
-    <string name="session_header_idle_description">Сул байна</string>
     <string name="session_header_syncing_description">Синк хийж байна</string>
     <string name="session_header_last_known_description">Сүүлд мэдэгдсэн</string>
     <string name="session_menu_more_description">Бусад</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Сул байна</string>
     <string name="session_activity_starting_up">Эхэлж байна</string>
     <string name="session_activity_thinking">Бодож байна</string>
     <string name="session_activity_long_work">Удаан ажиллаж байна</string>

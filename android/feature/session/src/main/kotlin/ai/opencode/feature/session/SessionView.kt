@@ -1106,7 +1106,7 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
                         needsInput = status == SessionSheetStatus.Waiting,
                     )
                     val statusDescription = stringResource(R.string.session_sheet_status_description)
-                    val statusText = stringResource(status.textRes)
+                    val statusText = details.state.words()
                     CompositionLocalProvider(
                         LocalAgentActivityScope provides "${sheet.state.server.persistenceID}|${details.session?.id ?: "draft"}|sheet",
                     ) {
@@ -1192,6 +1192,7 @@ private fun sessionSheetDetails(state: State) = SessionSheetDetails(
     contextFraction = state.contextFraction,
     contextLimit = state.contextLimit,
     sessionCost = state.sessionCost,
+    pushed = state.pushedWork?.items?.firstOrNull { it.sessionID == state.session?.id }?.sign,
 )
 
 /** iOS `.alert("Couldn’t Share Location", …)`: Open Settings when access is off. */
