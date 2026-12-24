@@ -404,6 +404,7 @@
         "ios/OpenCode/Settings/Account/AccountView.swift",
         "ios/OpenCode/Settings/Account/PlanFeature.swift",
         "ios/OpenCode/Settings/Account/PlanSection.swift",
+        "ios/OpenCode/Settings/Account/YourPlan.swift",
         "ios/OpenCode/Settings/Account/StorePlansClient.swift",
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-22-01-rhobear-sign-in.swift",
         "ios/OpenCode/System/WebSignIn.swift",
@@ -766,6 +767,7 @@
       "original_files": [
         "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-23-08-play-bar.swift",
         "ios/OpenCode/Transcript/ReplyPlayBar.swift",
+        "ios/OpenCode/Session/MessageButton.swift",
         "ios/OpenCode/Voice/Listen/ListenPlace.swift"
       ]
     },
