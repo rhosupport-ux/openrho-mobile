@@ -13,6 +13,9 @@ public struct BenchModel: Sendable {
   public static let other = BenchModel(
     name: "Ministral-3-3B", repo: "mistralai/Ministral-3-3B-Instruct-2512-GGUF", file: "Ministral-3-3B-Instruct-2512-Q4_K_M.gguf",
     sha256: "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8", prefill: nil)
+  public static let gemma = BenchModel(
+    name: "Gemma-4-E2B", repo: "unsloth/gemma-4-E2B-it-GGUF", file: "gemma-4-E2B-it-Q4_K_M.gguf",
+    sha256: "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8", prefill: nil)
   public static let small = BenchModel(
     name: "Qwen3.5-2B", repo: "unsloth/Qwen3.5-2B-GGUF", file: "Qwen3.5-2B-Q4_K_M.gguf",
     sha256: "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223", prefill: "<think>\n\n</think>\n\n")
