@@ -169,8 +169,9 @@ an emailed link. Signed in: the account's computers (`GET /v1/machines`), Sign O
   Prices are the store's own. The app never mentions buying anywhere else.
 - **Your plan (`YourPlan`), on You, same builds:** the plan's name and the day it renews. Cancel plan stands only
   where Apple bills it and opens Cancel Pro? (`KeepOrCancel`): what was done with it, in the cloud's own counts
-  (`GET /v1/billing/plan/tokens`; none, or no answer, and those lines aren't there), what stays, and two buttons that
-  weigh the same, Keep my plan and Cancel at Apple (Apple's own page). Your plan ends on a day is said only once the
+  (`GET /v1/billing/plan/tokens`; none, or no answer, and those lines aren't there), what stays, why (five answers, none
+  ticked beforehand, sent to `POST /v1/billing/plan/tokens/why` on the way out and never waited for), and two buttons
+  that weigh the same, Keep my plan and Cancel at Apple (Apple's own page). Your plan ends on a day is said only once the
   cloud says it no longer renews.
 - Tests: `RhobearAccountTests`, `StorePlansTests`.
 

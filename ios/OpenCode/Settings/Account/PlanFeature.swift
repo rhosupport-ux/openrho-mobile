@@ -30,6 +30,8 @@ struct PlanFeature {
     case requested
     case buyTapped(StoreOffer)
     case restoreTapped
+    /// On the way to Apple's own page. Nobody waits for it, and a failure is nobody's concern but ours.
+    case reasonGiven([CancelReason])
     /// The account that asked; an answer for another one is dropped.
     case loaded(RhobearAccount, Shown)
   }
@@ -53,6 +55,10 @@ struct PlanFeature {
         haptics.play(.tap)
         state.isLoading = true
         return .run { send in await send(.loaded(account, desk.restore())) }
+
+      case let .reasonGiven(why):
+        guard !why.isEmpty else { return .none }
+        return .run { _ in try? await client.giveReason(account, why) }
 
       case let .buyTapped(offer):
         guard !state.isLoading, state.buying == nil, state.shown.offers.contains(offer) else { return .none }
