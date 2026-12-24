@@ -8,6 +8,8 @@ export type APNSConfig = {
   APNS_PRIVATE_KEY?: string
   /** Local testing only: replaces the APNs origin, e.g. http://127.0.0.1:8788. */
   APNS_ORIGIN?: string
+  /** How to reach APNs, which speaks only HTTP/2. Absent on Cloudflare, whose fetch does; serve.ts brings its own. */
+  APNS_FETCH?: (url: string, init: { method: string; headers: Record<string, string>; body: string; signal: AbortSignal }) => Promise<Response>
 }
 
 export type Outcome = "sent" | "gone" | "failed"
@@ -29,7 +31,7 @@ export const MAX_PAYLOAD_BYTES = 4096
  * carries an alert, sound or badge.
  */
 export function payload(value: Payload): string {
-  const aps = { alert: { title: "OpenCode", body: "New activity" }, sound: "default", "mutable-content": 1 }
+  const aps = { alert: { title: "OpenRho", body: "New activity" }, sound: "default", "mutable-content": 1 }
   if (value.kind === "generic") return JSON.stringify({ aps })
   const opencode = { v: 2, ref: value.ref, box: value.box }
   if (value.silent) return JSON.stringify({ aps: { "content-available": 1 }, opencode })
@@ -76,7 +78,7 @@ export async function send(
   if (encoder.encode(body).byteLength > MAX_PAYLOAD_BYTES) return "failed"
   try {
     const authorization = await providerToken(config, now)
-    const response = await fetch(apnsURL(config, environment, token), {
+    const response = await (config.APNS_FETCH ?? fetch)(apnsURL(config, environment, token), {
       method: "POST",
       // Workers rejects redirect: "error"; never follow a redirect, treat it as a failure below.
       redirect: "manual",

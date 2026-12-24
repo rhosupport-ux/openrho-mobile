@@ -99,6 +99,24 @@
       ],
       "changes": "No upstream services in store builds: the notification relay URL and the Send Feedback report key are empty; Android registration returns before any permission check or push token while there is no relay, and the upstream Firebase configuration (firebase.xml) is removed; the share sheet keeps and sends no relay callback, including one an earlier install saved; Google Play installs upload no Developer Mode diagnostics to the upstream log server, and there Developer Mode offers no Report a Problem and no voice-log upload (DeveloperMode.uploads) and its copy says nothing leaves the phone; Settings shows Notifications as 'Not available yet' and an Email Support row (support@rhobear.ai, copy fallback) on both apps; Privacy Policy and Support links go to rhobear.ai and support@rhobear.ai; What's New copy for Send Feedback and the notification entries says what OpenRho offers; new Android strings translated into every supported language.",
       "modified_at": "2026-12-16"
+    },
+    {
+      "id": "own-notification-sender-2026-12-24",
+      "kind": "licensed-modification",
+      "upstream": "https://github.com/anomalyco/opencode-mobile",
+      "revision": "350bbfede47ba0e46a05ab77c1156fbc23cb4ef8",
+      "license": "MIT",
+      "files": [
+        "relay/README.md",
+        "relay/package.json",
+        "relay/bun.lock",
+        "relay/tsconfig.json",
+        "relay/src/apns.ts",
+        "relay/src/fcm.ts",
+        "relay/test/relay.test.ts"
+      ],
+      "changes": "The notification relay can run as a small service of our own (relay/src/serve.ts, http2.ts, limit.ts, Dockerfile, all new): only the v2 routes, limits counted in memory, APNs over node:http2. The fixed alert says OpenRho. The apps still carry no relay address.",
+      "modified_at": "2026-12-16"
     }
   ]
 }

@@ -1,4 +1,12 @@
-# opencode-notify-relay
+# OpenRho's notification sender
+
+Upstream's `opencode-notify-relay` (MIT), run as a small service of our own: `src/serve.ts` with `Dockerfile`.
+It serves only the v2 routes, on loopback behind the web server, which must pass the caller as `X-Real-IP` and must
+not log addresses (a callback URL is a capability). Limits: 10 registrations and 20 messages a minute per phone, 120
+requests a minute per caller, 6,000 for everyone, counted in memory only. `src/http2.ts` is there because APNs speaks
+only HTTP/2 and neither Bun's nor Node's `fetch` does. Settings: `SEAL_KEY`, `APNS_TOPIC`, `APNS_TEAM_ID`,
+`APNS_KEY_ID`, `APNS_PRIVATE_KEY`; Android's `FCM_*` later. The rest of this file is upstream's description.
+
 
 A stateless Cloudflare Worker that turns OpenCode "session finished" callbacks
 (sent natively by OpenCode, `packages/core/src/push` in `anomalyco/opencode`) into APNs alerts for
@@ -39,7 +47,7 @@ the iOS app and FCM data messages for the Android app.
 
    Any other field (plaintext `title`, `body`, `sessionID`, `status`, a `ref`,
    or those mixed with `box`) is rejected with `400`.
-4. The relay sends APNs a fixed alert: title `OpenCode`, body `New activity`,
+4. The relay sends APNs a fixed alert: title `OpenRho`, body `New activity`,
    `mutable-content: 1`, no `thread-id`. With a box it adds
    `opencode: { v: 2, ref, box }`, where `ref` comes from the sealed URL, never
    from the request. The app's notification service extension decrypts the box
@@ -50,7 +58,7 @@ the iOS app and FCM data messages for the Android app.
    `priority: HIGH` (so it reaches a dozing phone promptly) and a one-hour TTL.
    With a box, `data.opencode` is the JSON string `{"v":2,"ref":…,"box":…}`;
    the generic message has no data. The app builds the notification itself and
-   falls back to "OpenCode: New activity" when there is no box or it can't open
+   falls back to "OpenRho: New activity" when there is no box or it can't open
    it. Android may deprioritize high-priority messages that don't lead to a
    visible notification, so the app always shows one.
 5. A silent box wakes the app instead of alerting, so the app can act on what

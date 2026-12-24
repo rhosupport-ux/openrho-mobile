@@ -347,7 +347,7 @@ describe("silent notify", () => {
     const headers = calls[0]!.init.headers as Record<string, string>
     expect(headers["apns-push-type"]).toBe("alert")
     expect(headers["apns-priority"]).toBe("10")
-    expect(JSON.parse(String(calls[0]!.init.body)).aps.alert).toEqual({ title: "OpenCode", body: "New activity" })
+    expect(JSON.parse(String(calls[0]!.init.body)).aps.alert).toEqual({ title: "OpenRho", body: "New activity" })
   })
 
   test("silent needs a box and must be a boolean", async () => {
