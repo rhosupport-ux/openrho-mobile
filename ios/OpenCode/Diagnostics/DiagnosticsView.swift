@@ -189,12 +189,12 @@ nonisolated struct DiagnosticsExport: Transferable, Sendable {
       export.textData()
     }
     .exportingCondition { $0.format == .text }
-    .suggestedFileName("opencode-diagnostics.txt")
+    .suggestedFileName("openrho-diagnostics.txt")
     DataRepresentation(exportedContentType: .json) { export in
       export.jsonData()
     }
     .exportingCondition { $0.format == .json }
-    .suggestedFileName("opencode-diagnostics.json")
+    .suggestedFileName("openrho-diagnostics.json")
   }
 }
 
