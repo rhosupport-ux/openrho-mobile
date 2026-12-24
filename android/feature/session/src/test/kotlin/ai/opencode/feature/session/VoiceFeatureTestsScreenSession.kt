@@ -316,6 +316,8 @@ class VoiceFeatureTestsScreenSession {
                 awaitReply = { _, _, _ -> "A cat." },
             )
             this[VoiceCallClient] = callClient()
+            draftSessionClient(session)
+            this[OpenCodeClient] = this[OpenCodeClient].copy(message = { _, _, _ -> throw OpenCodeClientError("Offline") })
         }
         store.exhaustive = false
         store.send(Action.ComposerAttachments(ComposerAttachmentsFeature.Action.AttachmentAdded(note)))
