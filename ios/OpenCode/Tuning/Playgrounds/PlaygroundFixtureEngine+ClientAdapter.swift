@@ -273,6 +273,11 @@ extension PlaygroundFixtureEngine {
         }
       },
       moveSession: { _, _, _ in },
+      registerPushDevice: { _, _, _, _, _, _, _ in "" },
+      removePushDevice: { _, _ in },
+      offersPush: { _ in true },
+      mutedPushSessions: { _, _ in [] },
+      setPushSessionMuted: { _, _, _, _ in },
       compactSession: { [weak self] _, sessionID in
         await MainActor.run {
           self?.itemsBySession[sessionID, default: []].append(
