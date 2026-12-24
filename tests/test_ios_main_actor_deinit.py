@@ -1,4 +1,4 @@
-"""Every class the iPhone app isolates to the main actor says `nonisolated deinit`.
+"""Every class the iPhone app and its extensions isolate to the main actor says `nonisolated deinit`.
 
 An implicit or `isolated` deinit there runs through `swift_task_deinitOnExecutor`, which aborts before iOS 26.4
 when the last release happens inside a task-local scope, such as a store's dependency scope (swiftlang/swift#88036).
@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = ROOT / "ios" / "OpenCode"
+SOURCES = [ROOT / "ios" / name for name in ("OpenCode", "OpenCodeShare", "OpenCodeWidgets", "OpenCodeNotifications")]
 CLASS = re.compile(
     r"^(?P<indent>[ \t]*)(?P<before>(?:@[\w.]+(?:\([^)\n]*\))?[ \t]+|(?:public|private|fileprivate|internal|open|final|"
     r"nonisolated|package)[ \t]+)*)class[ \t]+(?P<name>(?!func\b|var\b|let\b|subscript\b)\w+)[^{\n]*(?:\n[^{\n]*){0,4}?\{",
@@ -59,7 +59,8 @@ class MainActorDeinit(unittest.TestCase):
     def test_every_class_has_one_nonisolated_deinit(self):
         found = [
             f"{path.relative_to(ROOT)}:{line} {name} {kinds or 'has none'}"
-            for path in sorted(SOURCES.rglob("*.swift"))
+            for source in SOURCES
+            for path in sorted(source.rglob("*.swift"))
             for line, name, kinds in unsafe_classes(path.read_text())
         ]
         self.assertEqual(found, [], "add `nonisolated deinit {}`; see ConnectionMonitor.swift")
