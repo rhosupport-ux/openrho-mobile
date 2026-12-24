@@ -12,6 +12,7 @@ import ai.opencode.feature.settings.serverdetails.ServerCapabilitiesFeature.Stat
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeMCPServer
 import ai.opencode.server.model.OpenCodeMCPServer.Status

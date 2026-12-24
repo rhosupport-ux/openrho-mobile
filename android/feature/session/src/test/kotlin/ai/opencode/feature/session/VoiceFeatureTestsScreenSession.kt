@@ -309,7 +309,7 @@ class VoiceFeatureTestsScreenSession {
             this[DateClient] = DateClient.constant(date(0))
             this[VoiceWorkClient] = workClient(
                 submit = { target, _ ->
-                    carried.withValue { it + listOf(target.pictures.map { picture -> picture.id }) }
+                    carried.update { it + listOf(target.pictures.map { picture -> picture.id }) }
                     if (carried.value.size == 1) throw OpenCodeClientError(message = "Offline")
                     VoiceWorkAdmission(promptID = "msg_${carried.value.size}", createdSession = null)
                 },
