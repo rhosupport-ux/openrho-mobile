@@ -200,7 +200,6 @@ nonisolated extension OpenCodeClient {
     var parentID: String?
     var agent: String?
     var cost: Double?
-    var metadata: SessionMetadataPayload?
     var revert: RevertPayload?
     var state: Tolerant<ReportedState>?
   }
@@ -214,19 +213,14 @@ nonisolated extension OpenCodeClient {
   struct RevertPayload: Decodable, Sendable { var messageID: String }
 
   /// Only what the app reads from free-form session metadata; anything else,
-  /// or another shape, decodes as off rather than failing the session.
+  /// or another shape, decodes as none rather than failing the session.
   struct SessionMetadataPayload: Decodable, Sendable {
-    private enum Keys: String, CodingKey { case notification, forYou }
-    private enum NotificationKeys: String, CodingKey { case always }
-    var alwaysNotify: Bool
+    private enum Keys: String, CodingKey { case forYou }
     var forYou: ForYouCard?
 
     init(from decoder: any Decoder) throws {
       let metadata = try? decoder.container(keyedBy: Keys.self)
       forYou = try? metadata?.decodeIfPresent(ForYouCard.self, forKey: .forYou)
-      let notification = try? metadata?
-        .nestedContainer(keyedBy: NotificationKeys.self, forKey: .notification)
-      alwaysNotify = (try? notification?.decodeIfPresent(Bool.self, forKey: .always)) == true
     }
   }
 

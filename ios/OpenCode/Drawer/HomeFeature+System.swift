@@ -4,16 +4,10 @@ import ComposableArchitecture
 import Foundation
 
 extension HomeFeature {
-  /// The share sheet's credentials, then its sends' "done" push: the
-  /// callback this phone's notifications use, or none while they're off.
+  /// The share sheet's credentials: the computer it sends to, as soon as it's connected.
   func publishShareCredentials(_ server: OpenCodeServer) -> Effect<Action> {
-    let shareInbox = shareInbox, sessionNotifications = sessionNotifications
-    return .run { _ in
-      shareInbox.publishCredentials(ShareCredentials(server: server), true)
-      let callbackURL = await sessionNotifications.callbackURL(server)
-      guard !Task.isCancelled else { return }
-      shareInbox.publishCredentials(ShareCredentials(server: server, callbackURL: callbackURL), false)
-    }
+    let shareInbox = shareInbox
+    return .run { _ in shareInbox.publishCredentials(ShareCredentials(server: server)) }
   }
 
   func reduceSystemAndShares(into state: inout State, action: Action) -> Effect<Action> {

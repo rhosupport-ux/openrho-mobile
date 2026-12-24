@@ -29,12 +29,14 @@ extension HomeFeature {
 
     case .notificationSettingsRequested,
          .notificationPermissionLoaded,
-         .enableNotificationsTapped,
-         .notificationPermissionRequested,
-         .notificationSettingsOpened,
-         .notifyPluginCheckRequested,
-         .notifyPluginChecked,
-         .notifyPluginSetUpTapped:
+         .pushSettingLoaded,
+         .notificationOfferRequested,
+         .notificationOfferLoaded,
+         .notificationsToggled,
+         .notifyAboutPicked,
+         .notificationsChanged,
+         .openNotificationSettingsTapped,
+         .notificationSettingsOpened:
       return reduceNotifications(into: &state, action: action)
 
     case .task,

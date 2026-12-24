@@ -317,6 +317,13 @@ nonisolated extension OpenCodeClient {
     )
   }
 
+  /// The server's MCP servers and their connection status (`GET /api/mcp`).
+  @concurrent
+  static func requestMCPServers(_ server: OpenCodeServer) async throws(OpenCodeClientError) -> [OpenCodeMCPServer] {
+    let payload: LocatedPayload<[MCPServerPayload]> = try await request(path: "/api/mcp", timeout: 20, server: server)
+    return payload.data.map(\.server)
+  }
+
   /// No `location`: the server answers for its own working directory, one
   /// location whatever the person has open, so this never fans out.
   @concurrent
@@ -362,5 +369,24 @@ nonisolated extension OpenCodeClient {
   /// server that may already be stopped and sets it Off, the same either way.
   static func mcpConnectionIdempotency(connected: Bool) -> RequestIdempotency {
     connected ? .unsafe : .idempotent
+  }
+
+  /// `POST /api/experimental/skill/{id}/turn`: `{"on": …}`, 204, and 404 when
+  /// the skill is gone. The id is one path part.
+  @concurrent
+  static func requestSetSkillEnabled(
+    _ server: OpenCodeServer,
+    id: String,
+    on: Bool
+  ) async throws(OpenCodeClientError) {
+    struct Body: Encodable { var on: Bool }
+    _ = try await perform(
+      path: "/api/experimental/skill/\(pathComponent(id))/turn",
+      method: "POST",
+      body: encodedBody(Body(on: on)),
+      timeout: 30,
+      idempotency: .idempotent,
+      server: server
+    )
   }
 }

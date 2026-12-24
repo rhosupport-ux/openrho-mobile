@@ -197,6 +197,15 @@ nonisolated enum KeyDoor {
     Data([box.door, String(box.at), box.action, box.provider, box.phoneKey].joined(separator: "\n").utf8)
   }
 
+  /// The one id under which a computer that let this phone in sends it notices: worked out from both keys, so a phone
+  /// from away can name no other phone's, and each computer has its own (the computer's: `pushID`).
+  static func pushID(phoneKey: String, computerKey: String) -> String {
+    let hex = SHA256.hash(data: Data("OpenRho push id v1\n\(phoneKey)\n\(computerKey)".utf8)).prefix(16)
+      .map { String(format: "%02x", $0) }.joined()
+    return [0..<8, 8..<12, 12..<16, 16..<20, 20..<32]
+      .map { hex.dropFirst($0.lowerBound).prefix($0.count) }.joined(separator: "-")
+  }
+
   static func asked(_ method: String, _ address: String, _ body: Data) -> String {
     "\(method) \(address)\n\(encode(Data(SHA256.hash(data: body))))"
   }

@@ -70,7 +70,7 @@ struct KeyDoorFeatureTests {
     keys.computers = [Self.computerKey]
     let savedWhenItArrived = LockIsolated<KeyDoorKeys?>(nil)
     let store = makeStore(client(
-      scan: { _, _, _ in keys },
+      scan: { [keys] _, _, _ in keys },
       arrive: { _ in savedWhenItArrived.setValue(Self.savedKeys) }
     ))
 
@@ -99,7 +99,7 @@ struct KeyDoorFeatureTests {
     $saved.withLock { $0 = first }
     var both = first
     both.computers.append(Self.computerKey)
-    let store = makeStore(client(scan: { _, _, _ in both }))
+    let store = makeStore(client(scan: { [both] _, _, _ in both }))
 
     await store.send(.codeRead(link)) { $0.step = .connecting(done: 0) }
     await store.receive(.proven(both)) {
@@ -149,7 +149,7 @@ struct KeyDoorFeatureTests {
     keys.computers = [Self.computerKey]
     let arrivals = LockIsolated(0)
     let store = makeStore(client(
-      scan: { _, _, _ in keys },
+      scan: { [keys] _, _, _ in keys },
       arrive: { _ throws(KeyDoorError) in
         if arrivals.withValue({ $0 += 1; return $0 }) == 1 {
           throw .request(OpenCodeClientError.unreachable(.timedOut))
@@ -178,7 +178,7 @@ struct KeyDoorFeatureTests {
     var keys = KeyDoorKeys.fresh()
     keys.computers = [Self.computerKey]
     let store = makeStore(client(
-      scan: { _, _, _ in keys },
+      scan: { [keys] _, _, _ in keys },
       arrive: { _ throws(KeyDoorError) in throw .notLetIn }
     ))
 

@@ -146,7 +146,7 @@ extension HomeFeature {
     // Leaving the app is when the share sheet becomes reachable: it
     // offers these sessions and sends with this server's credentials.
     shareInbox.publishTargets(state.shareTargetsPublication)
-    shareInbox.publishCredentials(ShareCredentials(server: state.server), true)
+    shareInbox.publishCredentials(ShareCredentials(server: state.server))
     return .merge(
       .run { _ in
         await transcriptCachePersistence.flush()
@@ -180,7 +180,9 @@ extension HomeFeature {
       },
       state.sessionDetail == nil ? .none : .send(.sessionDetail(.presented(.eventStreamConnected(server)))),
       forwardToSubagents(state, .eventStreamConnected(server)),
-      publishShareCredentials(server)
+      publishShareCredentials(server),
+      // A computer that was reinstalled, or forgot this phone, is signed up again.
+      registerForPush(server)
     )
   }
 

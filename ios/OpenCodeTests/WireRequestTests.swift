@@ -19,23 +19,80 @@ struct WireRequestTests {
     #expect(model.model(on: "2.5.1").inputs.contains("audio"))
   }
 
-  @Test func previewEnrollmentExchangesOnlyPublicKeysOnTheSavedHTTPSOrigin() async throws {
-    let fixture = WireFixture { _ in .json(status: 200, body: #"{"output":{"publicKey":"server-public"}}"#) }
+  @Test func signingUpTellsTheComputerTheCallbackThePhoneAndItsLevel() async throws {
+    let fixture = WireFixture { _ in .json(status: 200, body: #"{"data":{"publicKey":"server-public"}}"#) }
     defer { fixture.close() }
-    let url = try #require(URL(string: "https://relay.example/v2/notify/sealed"))
-    var server = fixture.server
-    server.alternateURLs = [server.url]
-    server.url = "http://local.example"
-    let key = try await OpenCodeClient.pairNotificationPreview(server: server, callbackURL: url, ref: "ref", publicKey: "phone-public")
+    let callback = try #require(URL(string: "https://relay.example/v2/notify/sealed"))
+    let expiresAt = Date(timeIntervalSince1970: 1_795_644_290.72)
+
+    let key = try await OpenCodeClient.liveValue.registerPushDevice(
+      fixture.server, "device-1", callback, expiresAt, "phone-public", "iPhone 17 Pro", "attention"
+    )
+
     #expect(key == "server-public")
     let request = try #require(fixture.requests.first)
-    #expect(request.route == "POST /api/rpc/mobile-notifications/pair")
-    #expect(try request.json() == ["input": ["ref": "ref", "publicKey": "phone-public", "callbackURL": url.absoluteString]] as NSDictionary)
-    server.alternateURLs = []
-    await #expect(throws: OpenCodeClientError.self) {
-      try await OpenCodeClient.pairNotificationPreview(server: server, callbackURL: url, ref: "ref", publicKey: "phone-public")
-    }
     #expect(fixture.requests.count == 1)
+    #expect(request.route == "PUT /api/experimental/push/device/device-1")
+    #expect(request.timeoutInterval == 3)
+    #expect(try request.json() == [
+      "callbackURL": callback.absoluteString,
+      "expiresAt": 1_795_644_290_720,
+      "publicKey": "phone-public",
+      "platform": "ios",
+      "name": "iPhone 17 Pro",
+      "settings": ["default": "attention"],
+    ] as NSDictionary)
+  }
+
+  @Test func removingThePhoneDeletesItsRegistration() async throws {
+    let fixture = WireFixture { _ in .status(204) }
+    defer { fixture.close() }
+
+    try await OpenCodeClient.liveValue.removePushDevice(fixture.server, "device-1")
+
+    let request = try #require(fixture.requests.first)
+    #expect(fixture.requests.count == 1)
+    #expect(request.route == "DELETE /api/experimental/push/device/device-1")
+    #expect(request.body.isEmpty)
+  }
+
+  @Test func anOlderComputerOffersNoPush() async throws {
+    let current = WireFixture { _ in .json(status: 200, body: #"{"data":{"devices":[]}}"#) }
+    defer { current.close() }
+    #expect(try await OpenCodeClient.liveValue.offersPush(current.server))
+    #expect(try #require(current.requests.first).route == "GET /api/experimental/push")
+
+    let older = WireFixture { _ in .status(404) }
+    defer { older.close() }
+    #expect(try await OpenCodeClient.liveValue.offersPush(older.server) == false)
+    #expect(older.requests.count == 1)
+  }
+
+  @Test func mutedSessionsAreThisPhonesBellsAtNone() async throws {
+    let body = #"{"data":{"devices":[{"id":"other","sessions":{"ses_9":{"level":"none"}}},{"id":"device-1","sessions":{"ses_1":{"level":"none"},"ses_2":{"level":"all"}}}]}}"#
+    let fixture = WireFixture { _ in .json(status: 200, body: body) }
+    defer { fixture.close() }
+
+    #expect(try await OpenCodeClient.liveValue.mutedPushSessions(fixture.server, "device-1") == ["ses_1"])
+
+    let unknown = WireFixture { _ in .json(status: 200, body: body) }
+    defer { unknown.close() }
+    #expect(try await OpenCodeClient.liveValue.mutedPushSessions(unknown.server, "gone") == nil)
+  }
+
+  @Test func mutingAndUnmutingASessionUsePutAndDelete() async throws {
+    let fixture = WireFixture { _ in .status(204) }
+    defer { fixture.close() }
+
+    try await OpenCodeClient.liveValue.setPushSessionMuted(fixture.server, "device-1", "ses_1", true)
+    try await OpenCodeClient.liveValue.setPushSessionMuted(fixture.server, "device-1", "ses_1", false)
+
+    #expect(fixture.requests.map(\.route) == [
+      "PUT /api/experimental/push/device/device-1/session/ses_1",
+      "DELETE /api/experimental/push/device/device-1/session/ses_1",
+    ])
+    #expect(try fixture.requests[0].json() == ["level": "none"] as NSDictionary)
+    #expect(fixture.requests[1].body.isEmpty)
   }
 
   @Test func restoringACallbackWithoutItsDeviceKeyMintsANewCapability() {
@@ -49,7 +106,7 @@ struct WireRequestTests {
     #expect(reuse(nil), "A temporarily locked keychain is not a new device identity")
   }
 
-  @Test func oldOrForeignNotificationCapabilitiesNeverReachAPrompt() {
+  @Test func oldOrForeignNotificationCallbacksNeverReachAComputer() {
     let relay = URL(string: "https://relay.example")!
     #expect(SessionNotifications.isEncryptedCallback(relay.appending(path: "v2/notify/a_B-3"), relay: relay))
     for address in ["https://relay.example/v1/notify/abc", "http://relay.example/v2/notify/abc",
@@ -58,22 +115,6 @@ struct WireRequestTests {
                     "https://relay.example/v2/notify/abc?extra=1", "https://relay.example/v2/notify/abc#extra"] {
       #expect(!SessionNotifications.isEncryptedCallback(URL(string: address)!, relay: relay))
     }
-  }
-
-  @Test func phoneSendCarriesItsNotificationCallback() async throws {
-    let fixture = WireFixture { _ in .json(status: 200, body: "{}") }
-    defer { fixture.close() }
-    let callback = URL(string: "https://relay.example/v2/notify/sealed")!
-
-    try await PromptNotification.$callbackURL.withValue(callback) {
-      try await OpenCodeClient.liveValue.sendPrompt(fixture.server, "ses_1", "hello", [], [], "msg_1", .steer)
-    }
-
-    let request = try #require(fixture.requests.first)
-    #expect(try request.json() == [
-      "id": "msg_1", "text": "hello", "delivery": "steer",
-      "metadata": ["notification": ["callbackURL": callback.absoluteString]],
-    ] as NSDictionary)
   }
 
   @Test func aSendToAFolderThatIsGoneSaysSo() async throws {
@@ -106,24 +147,6 @@ struct WireRequestTests {
     #expect(try request.json() == ["directory": "/work/repo"] as NSDictionary)
   }
 
-  @Test(arguments: [
-    (#"{"data":[{"id":"opencode.plan","state":{"status":"active"}},{"source":{"type":"x"}},{"id":"opencode-notify-callback","state":{"status":"active"}}]}"#, OpenCodeNotifyPluginStatus.active),
-    (#"{"data":[{"id":"opencode-notify-callback","state":{"status":"failed"}}]}"#, .inactive),
-    (#"{"data":[{"id":"opencode.plan","state":{"status":"active"}}]}"#, .missing),
-  ])
-  func notifyPluginStatusReadsThePluginList(body: String, expected: OpenCodeNotifyPluginStatus) async throws {
-    let fixture = WireFixture { _ in .json(status: 200, body: body) }
-    defer { fixture.close() }
-
-    let status = try await OpenCodeClient.liveValue.notifyPluginStatus(fixture.server)
-
-    #expect(status == expected)
-    let request = try #require(fixture.requests.first)
-    #expect(request.method == "GET")
-    #expect(request.path == "/api/plugin")
-    #expect(request.query == nil, "A location-scoped read would boot that location's services")
-  }
-
   /// Stop asks the server to resume steering messages, as the web app and
   /// the TUI do, and reads whether a run was going.
   @Test(arguments: [true, false])
@@ -150,7 +173,7 @@ struct WireRequestTests {
     }
   }
 
-  @Test func sendsWithoutACallbackCarryNoNotificationMetadata() async throws {
+  @Test func sendsCarryNoNotificationMetadata() async throws {
     let fixture = WireFixture { _ in .json(status: 200, body: "{}") }
     defer { fixture.close() }
 

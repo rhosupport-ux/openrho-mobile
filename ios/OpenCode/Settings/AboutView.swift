@@ -25,6 +25,7 @@ struct AboutView: View {
           SettingsRow("Privacy Policy", symbol: "hand.raised.fill", color: .blue)
         }
         .accessibilityIdentifier("about-privacy-policy")
+        LicensesRow()
         EmailSupportRow(title: "Support", symbol: "questionmark.bubble.fill")
           .accessibilityIdentifier("about-support")
       }

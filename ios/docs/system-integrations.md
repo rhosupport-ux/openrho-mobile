@@ -194,7 +194,7 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   default changes without the copy.
 - **Send** (`ShareSender`): create a New Session with a client-made `ses_` ID, upload
   files up to 25 MB (`/api/experimental/fs/write`), post the prompt with a client-made
-  message ID and the notify callback in the app's wire format (`ShareSenderTests` vs
+  message ID in the app's wire format (`ShareSenderTests` vs
   `OpenCodeClient.promptBody`). Retry connection failures and busy answers on a 20 s
   budget; try other addresses once. On success: checkmark, `.sensoryFeedback(.success)`
   (the one exception to the haptics rule), donate, a local “sent” notification that
@@ -213,8 +213,8 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   queue in `ShareInboxClient.live`, never on the main thread. Home hands over
   `ShareTargetsPublication` on every change; the queue builds the targets from it and
   skips ones identical to the last written. `share-targets.json` never holds secrets. On upgrade the app and extension keep the
-  saved server but discard legacy plaintext-capable push callbacks. The share sheet uses
-  the app's encrypted callback; it does not receive the notification decryption key.
+  saved server but discard the push callback an earlier install kept. The share sheet
+  never sends one, and it does not receive the notification decryption key.
 - The extension's Info.plist mirrors the app's ATS exceptions
   (`ShareCredentialsTests.extensionTransportSecurityMatchesTheApp`), and its
   `NSExtensionActivationRule` predicate accepts up to 10 files or `public.json` items,
@@ -336,6 +336,29 @@ feature”). It names nothing compiled out of the App Store build or behind Expe
   `tailscale serve` (`https://<mac>.<tailnet>.ts.net:<port>/file.mp3`; the phone is on the
   tailnet). A server route that streams a workspace file to the phone would remove that
   step; it isn't built.
+
+## Push notifications
+
+- The engine seals one JSON message for this phone (`rho/push.md`): `v`, `type`,
+  `id`, `time`, `sessionID`, `directory`, `attention`, `title`, `body`, `data`.
+  `NotificationCrypto.open` returns `PushMessage`, the one reader of that JSON; it
+  needs only `v` and `type` and leaves out a key of the wrong type.
+- `PushShown.from` turns a message into a title and one line by kind (permission,
+  question, finished, failed, other), using Android’s `system_push_*` words. A known
+  type without its data, an unknown `type`, or an unknown `v` shows the message’s
+  own `title` and `body`; without a `body` it shows “New activity”. Hidden words are
+  “OpenRho” and one line by kind; no session title or command.
+- The thread is `<ref>:<sessionID>`, or only `<ref>` without a session. A tap
+  authenticates the box again and opens the session; with no session it opens the app.
+- `PushLedger` (App Group defaults, beside `AppBadgeLedger`) keeps order: a later
+  `time` wins, and a clear is remembered for a day. The service extension makes a
+  message older than its clear silent, passive and “Already answered”, and removes a
+  notification Notification Center still holds under the same id by opening its box.
+  A clear arrives silently to the app, which removes what it names through
+  `DeliveredNotifications.clear(_:ref:)` and takes a session off the badge ledger when
+  none of its notifications is left.
+- The extension’s Info.plist needs no background mode; the app’s
+  `UIBackgroundModes` has `remote-notification` beside `audio` for the silent clear.
 
 ## Verifying
 

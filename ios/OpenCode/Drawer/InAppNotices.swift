@@ -206,7 +206,7 @@ nonisolated enum DeliveredNotifications {
     if let payload = content.userInfo["opencode"] as? [String: Any] {
       if payload["v"] != nil {
         return NotificationContent.threadSessionID(of: content)
-          ?? NotificationContent.verifiedPayload(in: content.userInfo)?.payload.sessionID
+          ?? NotificationContent.verifiedPayload(in: content.userInfo)?.message.sessionID
       }
       if let id = payload["sessionID"] as? String { return id }
     }
@@ -214,8 +214,13 @@ nonisolated enum DeliveredNotifications {
   }
 
   static func isNeedsInput(_ content: UNNotificationContent) -> Bool {
-    // Encrypted previews are run completions, not local pending-request notices.
-    guard let payload = content.userInfo["opencode"] as? [String: Any], payload["v"] == nil,
+    if let envelope = NotificationContent.Envelope(content.userInfo) {
+      guard let verified = NotificationContent.verify(envelope),
+            let shown = PushShown.from(verified.message) else { return false }
+      return shown.kind == .permission || shown.kind == .question
+    }
+    // Local notices from earlier builds carry `opencode.status` in clear.
+    guard let payload = content.userInfo["opencode"] as? [String: Any],
           let status = payload["status"] as? String else { return false }
     return needsInputStatuses.contains(status)
   }
@@ -233,6 +238,53 @@ nonisolated enum DeliveredNotifications {
     }
     guard !identifiers.isEmpty else { return }
     center.removeDeliveredNotifications(withIdentifiers: identifiers)
+  }
+
+  /// A silent `clear`: remember it, remove the notifications it names, and take
+  /// a session off the badge ledger once none of its notifications is left.
+  @concurrent
+  static func clear(_ message: PushMessage, ref: String) async {
+    guard message.type == "clear", message.version == 1, !message.ids.isEmpty else { return }
+    let now = Int64(Date().timeIntervalSince1970 * 1000)
+    PushLedger.update(in: AppBadgeLedger.groupDefaults) { ledger in
+      for id in message.ids {
+        _ = ledger.clear(key: "\(ref):\(id)", time: message.time, now: now)
+      }
+      return true
+    }
+    let center = UNUserNotificationCenter.current()
+    let delivered = await center.deliveredNotifications()
+    guard let key = try? NotificationKeyStore.live.sharedKey(ref: ref) else { return }
+    var remove: [String] = []
+    var clearedSessions: Set<String> = []
+    for notification in delivered {
+      guard let envelope = NotificationContent.Envelope(notification.request.content.userInfo),
+            envelope.ref == ref,
+            let older = try? NotificationCrypto.open(box: envelope.box, ref: envelope.ref, key: key),
+            let id = older.id, message.ids.contains(id), older.time <= message.time else { continue }
+      remove.append(notification.request.identifier)
+      if let sessionID = older.sessionID ?? NotificationContent.threadSessionID(of: notification.request.content) {
+        clearedSessions.insert(sessionID)
+      }
+    }
+    if !remove.isEmpty {
+      center.removeDeliveredNotifications(withIdentifiers: remove)
+    }
+    guard !clearedSessions.isEmpty else { return }
+    let remaining = delivered.filter { !remove.contains($0.request.identifier) }
+    var left: Set<String> = []
+    for notification in remaining {
+      guard let envelope = NotificationContent.Envelope(notification.request.content.userInfo),
+            envelope.ref == ref else { continue }
+      if let sessionID = NotificationContent.threadSessionID(of: notification.request.content)
+        ?? (try? NotificationCrypto.open(box: envelope.box, ref: envelope.ref, key: key))?.sessionID {
+        left.insert(sessionID)
+      }
+    }
+    guard var ledger = AppBadgeLedger.load(), ledger.ref == ref else { return }
+    let before = ledger.sessionIDs.count
+    ledger.sessionIDs.removeAll { clearedSessions.contains($0) && !left.contains($0) }
+    if ledger.sessionIDs.count != before { ledger.save() }
   }
 
   /// How a notification arriving in the foreground shows. The session on
