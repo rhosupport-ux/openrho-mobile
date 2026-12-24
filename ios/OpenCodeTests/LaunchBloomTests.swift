@@ -131,10 +131,11 @@ struct LaunchBloomTests {
     #expect(launch["UIImageName"] as? String == "LaunchMark")
     #expect(UIImage(named: "LaunchMark")?.size == CGSize(width: 56, height: 70))
     let color = try #require(UIColor(named: "LaunchBackground"))
-    for (style, expected): (UIUserInterfaceStyle, CGFloat) in [(.dark, 0), (.light, 1)] {
+    // The app's own ground (`ThemePalette.openrho`), so nothing flashes as it takes over.
+    for (style, expected): (UIUserInterfaceStyle, CGFloat) in [(.dark, 0.0706), (.light, 1)] {
       var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
       #expect(color.resolvedColor(with: UITraitCollection(userInterfaceStyle: style)).getRed(&r, green: &g, blue: &b, alpha: &a))
-      #expect(r == expected && g == expected && b == expected && a == 1)
+      #expect(abs(r - expected) < 0.001 && abs(g - expected) < 0.001 && abs(b - expected) < 0.001 && a == 1)
     }
   }
 

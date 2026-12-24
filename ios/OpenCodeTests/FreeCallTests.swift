@@ -122,6 +122,7 @@ struct FreeCallCoordinatorTests {
     #expect(await bench.requests == ["What is in my Downloads?"])
 
     await bench.write(.textDelta(messageID: "m", ordinal: 0, delta: "Mostly photos. And two"))
+    _ = await eventually { !bench.rendered.value.isEmpty }
     #expect(bench.rendered.value == ["Mostly photos."], "The first sentence is said before the second is written")
     await bench.write(.textEnded(messageID: "m", ordinal: 0, text: "Mostly photos. And two films."))
     await bench.call.completeFunction(callID: "free-1", output: "[COMPLETE] Mostly photos. And two films.")
@@ -268,6 +269,9 @@ struct FreeTalkTests {
       await store.send(.talkFreeTapped) { $0.talkNeed = nil }
       await store.send(.talkSetupClosed)
       await store.receive(\.voiceTapped)
+      // The call's page starts it once it is up.
+      await store.send(.voice(.presented(.startIfNeeded)))
+      await store.receive(\.voice.presented.start)
       #expect(store.state.voice?.activeRoute == .onDevice)
       #expect(store.state.talkIntroduced)
       #expect(store.state.voiceModeEnabled)
@@ -282,12 +286,18 @@ struct FreeTalkTests {
       state.$voiceModelsByServer.withLock {
         $0[server.persistenceID] = .listed([ServerVoiceModel(model: "gpt-live-1", provider: "openai", available: false)])
       }
-      let store = TestStore(initialState: state) { SessionFeature() } withDependencies: { $0.freeTalk.isOffered = { true } }
+      let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
+        $0.freeTalk.isOffered = { true }
+        $0.voiceCall.startFree = { _ in AsyncThrowingStream { _ in } }
+      }
       store.exhaustivity = .off(showSkippedAssertions: false)
       await store.send(.talkTapped(.composer)) { $0.talkNeed = .key }
       await store.send(.talkFreeTapped) { $0.talkNeed = nil }
       await store.send(.talkSetupClosed)
       await store.receive(\.voiceTapped)
+      // The call's page starts it once it is up.
+      await store.send(.voice(.presented(.startIfNeeded)))
+      await store.receive(\.voice.presented.start)
       #expect(store.state.voice?.activeRoute == .onDevice)
       await store.skipInFlightEffects(strict: false)
     }
@@ -299,6 +309,7 @@ struct FreeTalkTests {
     state.activeRoute = .onDevice
     let sent = LockIsolated<[String]>([])
     let store = TestStore(initialState: state) { VoiceFeature() } withDependencies: {
+      $0.date.now = Date(timeIntervalSince1970: 100)
       $0.voiceWork.submit = { _, text throws(OpenCodeClientError) in
         sent.withValue { $0.append(text) }
         throw OpenCodeClientError(message: "Enough for this test")

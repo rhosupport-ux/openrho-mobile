@@ -71,6 +71,8 @@ struct HomeFeatureTests {
           #expect(asked == other)
           throw OpenCodeClientError(message: "Offline")
         }
+        // The drawer reads its newest chats ahead; that is not what this is about.
+        $0.openCodeClient.transcript = { _, _, _ in [] }
       }
       store.exhaustivity = .off(showSkippedAssertions: false)
 
@@ -192,6 +194,8 @@ struct HomeFeatureTests {
       $0.notificationPermission.openSettings = { opened.setValue(true); return true }
       $0.notificationPermission.status = { .enabled }
     }
+    // The page also reads what the phone is told; the two answers come in no fixed order.
+    store.exhaustivity = .off(showSkippedAssertions: false)
     await store.send(.openNotificationSettingsTapped)
     await store.receive(.notificationSettingsOpened(true))
     #expect(opened.value)
@@ -894,6 +898,7 @@ struct HomeFeatureTests {
       HomeFeature()
     } withDependencies: {
       $0.continuousClock = ImmediateClock()
+      $0.date.now = Date(timeIntervalSince1970: 1_000)
       $0.openCodeClient.transcript = { _, _, _ in
         requests.withValue { $0 += 1 }
         for await _ in gate.stream { break }

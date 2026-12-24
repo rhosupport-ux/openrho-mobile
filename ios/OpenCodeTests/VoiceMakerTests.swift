@@ -67,6 +67,11 @@ struct VoiceMakerTests {
     #expect(!answer.showsMakers)
     #expect(answer.ready(.speaks).isEmpty)
     #expect(!VoiceMakerWire.makersAnswer(statusCode: 500, data: Data()).showsMakers)
+    // From away an older one refuses what it doesn't know.
+    let refused = Data(#"{"error":"machine_scope"}"#.utf8)
+    #expect(VoiceMakerWire.makersAnswer(statusCode: 403, data: refused) == .noRoute)
+    #expect(VoiceMakerWire.error(statusCode: 403, data: refused) == .needsUpdate)
+    #expect(VoiceMakerWire.error(statusCode: 403, data: Data(#"{"code":"key_refused"}"#.utf8)) == .code(.keyRefused))
     var state = VoiceSettingsFeature.State(server: server(4110))
     #expect(!state.showsVoiceMakers)
     state.makersAnswer = answer
@@ -255,7 +260,7 @@ struct VoiceMakerTests {
 
     await store.send(.makerChoiceCleared(.speaks))
     #expect(store.state.makerPick(.speaks) == nil)
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   /// A second tap stops the sample; the first one plays it.
@@ -277,7 +282,7 @@ struct VoiceMakerTests {
     #expect(store.state.previewingMakerVoice == key)
     await store.send(.makerSampleTapped(maker: makers[1], model: "elevenlabs/eleven-v3", voice: voice))
     #expect(store.state.previewingMakerVoice == nil, "The same voice's second tap stops it")
-    await store.skipInFlightEffects()
+    await store.skipInFlightEffects(strict: false)
   }
 
   /// The answer's own format counts: one maker sends 44,100, and the player

@@ -32,6 +32,8 @@
 	<false/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Checks that it’s you before a connector is used without asking you.</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<!--

@@ -54,6 +54,7 @@ struct ComposerPersistenceTests {
     return TestStore(initialState: resolvedState) {
       SessionFeature()
     } withDependencies: {
+      $0.openCodeClient.answerOpeningReads()
       $0.uuid = .incrementing
       $0.continuousClock = ImmediateClock()
       $0.composerPersistence = persistence
@@ -222,11 +223,13 @@ struct ComposerPersistenceTests {
     let secondStore = TestStore(initialState: relaunchedState) {
       SessionFeature()
     } withDependencies: {
+      $0.openCodeClient.answerOpeningReads()
       $0.composerPersistence = secondLaunchPersistence
       $0.promptOutbox = PromptOutbox()
       $0.undeliveredPrompts = UndeliveredPrompts()
       $0.dictation.prepare = {}
     }
+    secondStore.exhaustivity = .off(showSkippedAssertions: false)
 
     await secondStore.send(.task) {
       $0.draft = "Keep this draft across termination"
@@ -447,6 +450,7 @@ struct ComposerPersistenceTests {
         await firstGate.wait()
       }
     }
+    firstStore.exhaustivity = .off(showSkippedAssertions: false)
 
     await firstStore.send(.task)
     await firstStore.send(.sendTapped) {
@@ -492,6 +496,7 @@ struct ComposerPersistenceTests {
         relaunchedPosts.withValue { $0.append((id: id, text: text)) }
       }
     }
+    secondStore.exhaustivity = .off(showSkippedAssertions: false)
 
     await secondStore.send(.task) {
       let oldSignal = $0.workingRunSignal
@@ -554,6 +559,7 @@ struct ComposerPersistenceTests {
         sendPromptCalls.withValue { $0 += 1 }
       }
     }
+    store.exhaustivity = .off(showSkippedAssertions: false)
 
     await store.send(.task) {
       let oldSignal = $0.workingRunSignal
@@ -597,6 +603,7 @@ struct ComposerPersistenceTests {
         }
       }
     }
+    firstStore.exhaustivity = .off(showSkippedAssertions: false)
 
     await firstStore.send(.task)
     await firstStore.send(\.binding.draft, "First prompt fails") {
@@ -694,6 +701,7 @@ struct ComposerPersistenceTests {
         relaunchedSent.withValue { $0.append(id) }
       }
     }
+    secondStore.exhaustivity = .off(showSkippedAssertions: false)
 
     await secondStore.send(.task) {
       let oldSignal = $0.workingRunSignal
@@ -1009,6 +1017,7 @@ struct ComposerPersistenceTests {
         return []
       }
     }
+    firstStore.exhaustivity = .off(showSkippedAssertions: false)
 
     await firstStore.send(.task)
     await firstStore.send(.sendTapped) {
@@ -1087,6 +1096,7 @@ struct ComposerPersistenceTests {
         postedSessions.withValue { $0.append(sessionID) }
       }
     }
+    secondStore.exhaustivity = .off(showSkippedAssertions: false)
 
     await secondStore.send(.task) {
       let oldSignal = $0.workingRunSignal

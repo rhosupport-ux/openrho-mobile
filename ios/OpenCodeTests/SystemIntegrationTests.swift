@@ -266,10 +266,10 @@ struct SessionControlTests {
 struct SystemActionTests {
   @Test
   func linksOpenSessionsAndDrafts() throws {
-    let url = try #require(URL(string: "opencode://session/ses_newer?server=\(serverKey)"))
+    let url = try #require(URL(string: "\(SystemAction.urlScheme)://session/ses_newer?server=\(serverKey)"))
     #expect(SystemAction(url: url) == SystemAction(serverKey: serverKey, destination: .session("ses_newer")))
-    #expect(SystemAction(url: try #require(URL(string: "opencode://new-session?project=prj_app"))) == SystemAction(destination: .draft(projectID: "prj_app")))
-    #expect(SystemAction(url: try #require(URL(string: "opencode://last-session"))) == SystemAction(destination: .lastViewed))
+    #expect(SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://new-session?project=prj_app"))) == SystemAction(destination: .draft(projectID: "prj_app")))
+    #expect(SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://last-session"))) == SystemAction(destination: .lastViewed))
   }
 
   @Test
@@ -285,9 +285,9 @@ struct SystemActionTests {
 
   @Test
   func linksNeverStartCalls() throws {
-    #expect(SystemAction(url: try #require(URL(string: "opencode://call"))) == nil)
+    #expect(SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://call"))) == nil)
     #expect(SystemAction(url: try #require(URL(string: "https://session/ses_x"))) == nil)
-    #expect(SystemAction(url: try #require(URL(string: "opencode://session"))) == nil)
+    #expect(SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://session"))) == nil)
   }
 
   @Test

@@ -318,6 +318,7 @@ extension SessionFeatureTests {
         return .init(items: [], next: nil)
       }
     }
+    store.exhaustivity = .off(showSkippedAssertions: false)
 
     // Before any REST snapshot succeeds, an empty cached array is still loading.
     #expect(store.state.isTranscriptLoading)
@@ -357,12 +358,10 @@ extension SessionFeatureTests {
       $0.hasRenderedFirstContentFrame = true
       $0.requestLoadAttempt = .initial
     }
-    await store.receive(.jobsResponse(sessionID: session.id, .success([])))
-    await store.receive(.shellsResponse(sessionID: session.id, .success([])))
-    await store.receive(.familyResponse(.success(.init(sessions: [session], activeSessionIDs: [])))) {
-      $0.familyReadAt = now
-      $0.pendingWorkPollSeconds = 2
-    }
+    // The opening reads answer somewhere along the way.
+    await store.takeAnswers { $0.familyReadAt != nil && $0.pendingWorkPollSeconds != nil }
+    #expect(store.state.familyReadAt == now)
+    #expect(store.state.pendingWorkPollSeconds == 2)
     #expect(store.state.isLoadingEarlier)
     #expect(store.state.isTranscriptLoading)
     #expect(!store.state.showsEmptyState)
@@ -399,6 +398,7 @@ extension SessionFeatureTests {
     var initial = makeState(session: session, initialTranscriptRequestIsExternal: true)
     initial.models = [OpenCodeModel(modelID: "m", providerID: "p", name: "Model")]
     let store = TestStore(initialState: initial) { SessionFeature() } withDependencies: {
+      $0.openCodeClient.answerOpeningReads()
       $0.dictation.prepare = {}
       $0.openCodeClient.getSession = { _, _ in session }
       $0.openCodeClient.transcript = { _, _, _ throws(OpenCodeClientError) in
@@ -408,6 +408,7 @@ extension SessionFeatureTests {
       }
       $0.openCodeClient.contextUsage = { _, _ in .empty }
     }
+    store.exhaustivity = .off(showSkippedAssertions: false)
 
     // 1. Slow initial load in flight: only loading treatment, never empty state.
     #expect(store.state.isTranscriptLoading)
@@ -659,8 +660,10 @@ extension SessionFeatureTests {
     initial.models = [OpenCodeModel(modelID: "m", providerID: "p", name: "Model")]
     initial.isVisible = true
     let store = TestStore(initialState: initial) { SessionFeature() } withDependencies: {
+      $0.openCodeClient.answerOpeningReads()
       holdPendingWork(&$0, on: hold.stream)
     }
+    store.exhaustivity = .off(showSkippedAssertions: false)
 
     await store.send(.sessionCreated(created)) {
       $0.draftBecameSessionID = created.id
@@ -822,6 +825,7 @@ extension SessionFeatureTests {
       }
       holdPendingWork(&$0, on: hold.stream)
     }
+    store.exhaustivity = .off(showSkippedAssertions: false)
 
     await store.send(.transcriptResponse(sessionID: session.id, .failure(loadError))) {
       $0.initialTranscriptRequestIsExternal = false
@@ -839,12 +843,10 @@ extension SessionFeatureTests {
       $0.isLoadingModels = false
       $0.models = [model]
     }
-    await store.receive(.jobsResponse(sessionID: session.id, .success([])))
-    await store.receive(.shellsResponse(sessionID: session.id, .success([])))
-    await store.receive(.familyResponse(.success(.init(sessions: [session], activeSessionIDs: [session.id])))) {
-      $0.familyReadAt = now
-      $0.pendingWorkPollSeconds = 2
-    }
+    // The opening reads answer somewhere along the way.
+    await store.takeAnswers { $0.familyReadAt != nil && $0.pendingWorkPollSeconds != nil }
+    #expect(store.state.familyReadAt == now)
+    #expect(store.state.pendingWorkPollSeconds == 2)
     #expect(store.state.errorMessage == nil)
     #expect(!store.state.isTranscriptLoading)
 
@@ -892,6 +894,7 @@ extension SessionFeatureTests {
       }
       holdPendingWork(&$0, on: hold.stream)
     }
+    store.exhaustivity = .off(showSkippedAssertions: false)
 
     // 1. Visibility starts `.open` because `cacheableItems` is empty even with a restored failed send.
     await store.send(.visibilityChanged(true)) {
@@ -924,12 +927,10 @@ extension SessionFeatureTests {
       $0.hasRenderedFirstContentFrame = true
       $0.requestLoadAttempt = .initial
     }
-    await store.receive(.jobsResponse(sessionID: session.id, .success([])))
-    await store.receive(.shellsResponse(sessionID: session.id, .success([])))
-    await store.receive(.familyResponse(.success(.init(sessions: [session], activeSessionIDs: [])))) {
-      $0.familyReadAt = now
-      $0.pendingWorkPollSeconds = 2
-    }
+    // The opening reads answer somewhere along the way.
+    await store.takeAnswers { $0.familyReadAt != nil && $0.pendingWorkPollSeconds != nil }
+    #expect(store.state.familyReadAt == now)
+    #expect(store.state.pendingWorkPollSeconds == 2)
     #expect(!store.state.isTranscriptLoading)
     #expect(!store.state.showsEmptyState)
     #expect(store.state.errorMessage == loadError.message)

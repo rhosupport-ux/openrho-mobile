@@ -408,7 +408,7 @@ nonisolated enum VoiceMakerWire {
   /// What a makers answer means: a 404 is a computer older than 2.6.0, and
   /// anything else that isn't its list says nothing about makers.
   static func makersAnswer(statusCode: Int, data: Data) -> VoiceMakersAnswer {
-    if statusCode == 404 { return .noRoute }
+    if hasNoRoute(statusCode, data) { return .noRoute }
     guard (200..<300).contains(statusCode), let makers = makers(data) else { return .noAnswer }
     return .listed(makers)
   }
@@ -515,9 +515,14 @@ nonisolated enum VoiceMakerWire {
     return .success(VoiceSpeechClip(audio: audio, format: format, sampleRate: sampleRate, channels: channels))
   }
 
+  /// An older computer answers 404; from away it refuses what it doesn't know.
+  static func hasNoRoute(_ statusCode: Int, _ data: Data) -> Bool {
+    statusCode == 404 || OpenCodeClientError.refusal(in: data) == "machine_scope"
+  }
+
   /// A failure answer's code, before any sound.
   static func error(statusCode: Int, data: Data) -> VoiceSpeechError {
-    if statusCode == 404 { return .needsUpdate }
+    if hasNoRoute(statusCode, data) { return .needsUpdate }
     if let root = try? JSONDecoder().decode(RealtimeJSON.self, from: data),
        let code = root["code"]?.stringValue {
       return .code(VoiceMakerProblem(code: code))
@@ -666,7 +671,7 @@ nonisolated extension ComputerSpeechClient: DependencyKey {
       },
       models: { server, maker in
         guard let (status, data) = await get(server, path: VoiceMakerWire.modelsPath(maker)) else { return .noAnswer }
-        if status == 404 { return .noRoute }
+        if VoiceMakerWire.hasNoRoute(status, data) { return .noRoute }
         guard (200..<300).contains(status), let models = VoiceMakerWire.models(data) else { return .noAnswer }
         return .listed(models)
       },

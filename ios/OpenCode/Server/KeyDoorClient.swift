@@ -147,9 +147,10 @@ nonisolated enum KeyDoorRequests {
   /// in (OpenRho core/rho/remote-routes.ts).
   private static func needsProof(_ method: String, _ path: String) -> Bool {
     switch method {
-    case "GET": ["/api/integration", "/api/skill", "/api/mcp", "/api/vcs/pull-request"].contains(path)
-    case "POST": path.wholeMatch(of: /\/api\/experimental\/(mcp\/[^\/]+\/(dis)?connect|skill\/[^\/]+\/turn)/) != nil
-    case "PUT", "DELETE": path.wholeMatch(of: /\/api\/experimental\/push\/device\/[^\/]+/) != nil
+    case "GET": ["/api/integration", "/api/skill", "/api/mcp", "/api/vcs/pull-request", "/api/vcs/pushed", "/api/experimental/automation"].contains(path)
+    case "POST": path.wholeMatch(of: /\/api\/experimental\/(mcp\/[^\/]+\/(dis)?connect|skill\/[^\/]+\/turn|automation\/[^\/]+\/(pause|resume))/) != nil
+    case "PUT": path.wholeMatch(of: /\/api\/experimental\/(push\/device\/[^\/]+|mcp\/[^\/]+\/may)/) != nil
+    case "DELETE": path.wholeMatch(of: /\/api\/experimental\/(push\/device|automation)\/[^\/]+/) != nil
     default: false
     }
   }

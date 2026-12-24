@@ -166,6 +166,7 @@ struct WorkingOrderTests {
     let store = TestStore(initialState: SessionFeature.State(
       server: server, session: session, cachedItems: earlier, initialTranscriptRequestIsExternal: true, isRunning: true
     )) { SessionFeature() } withDependencies: {
+      $0.openCodeClient.answerOpeningReads()
       $0.promptOutbox = outbox
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
@@ -194,6 +195,7 @@ struct WorkingOrderTests {
     let store = TestStore(initialState: SessionFeature.State(
       server: server, session: session, cachedItems: earlier, initialTranscriptRequestIsExternal: true, isRunning: true
     )) { SessionFeature() } withDependencies: {
+      $0.openCodeClient.answerOpeningReads()
       $0.promptOutbox = outbox
     }
     store.exhaustivity = .off(showSkippedAssertions: false)

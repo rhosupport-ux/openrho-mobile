@@ -34,7 +34,21 @@ struct ConnectorsView: View {
     } message: { mcp in
       Text(mcp.connectorReason ?? "The computer didn’t say why.")
     }
+    .alert(allowTitle, isPresented: allowShown, presenting: store.allowing) { name in
+      Button("Allow") { store.send(.allowConfirmed(name: name)) }
+      Button("Cancel", role: .cancel) {}
+    } message: { name in
+      Text("It will use \(ServerBrand.mcp(name).name) without asking you, on your computer too.")
+    }
     .accessibilityIdentifier("settings-connectors")
+  }
+
+  private var allowTitle: String {
+    "Allow \(store.allowing.map { ServerBrand.mcp($0).name } ?? "It")?"
+  }
+
+  private var allowShown: Binding<Bool> {
+    Binding(get: { store.allowing != nil }, set: { if !$0 { store.send(.allowCancelled) } })
   }
 
   private var reasonTitle: String {

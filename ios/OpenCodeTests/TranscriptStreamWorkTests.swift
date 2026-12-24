@@ -182,14 +182,20 @@ struct TranscriptStreamWorkTests {
     store.send(.pendingRequestsResponse(sessionID: session.id, .success(.init(permissions: [], forms: []))))
     store.send(.viewAcknowledged(sessionID: session.id, idle: 50))
 
+    // Hidden, a thought's words redraw nothing. Folded, the newest run under
+    // the Working line; open, all of them stand in the transcript.
+    @Shared(.thinkingView) var view
+    let before = view
+    defer { $view.withLock { $0 = before } }
+    $view.withLock { $0 = .hidden }
     for _ in 0..<10 {
       #expect(!invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "more "))))
     }
-    // Opened, its words do redraw; closed again, they don't.
+    $view.withLock { $0 = .folded }
+    #expect(invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "peeked"))))
     store.send(.thoughtTapped)
     #expect(invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "seen"))))
-    store.send(.thoughtTapped)
-    #expect(!invalidates(store, batch(.reasoningDelta(messageID: live, ordinal: 0, delta: "unseen"))))
+    $view.withLock { $0 = .hidden }
     #expect(!invalidates(store, .pendingRequestsResponse(sessionID: session.id, .success(.init(permissions: [], forms: [])))))
     #expect(!invalidates(store, .viewAcknowledged(sessionID: session.id, idle: 50)))
     let tally = NewMessagesMark.Tally()

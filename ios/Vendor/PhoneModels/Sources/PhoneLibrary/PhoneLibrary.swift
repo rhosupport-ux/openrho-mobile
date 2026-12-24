@@ -714,7 +714,7 @@ public actor PhoneLibrary {
   private static func resolveURL(card: PhoneModelCard, file: PhoneModelFile) -> URL? {
     let repo = PhoneModelBan.escaped(file.repo ?? card.repo)
     let commit = file.commit ?? card.commit
-    let path = PhoneModelBan.escaped(file.path)
+    let path = PhoneModelBan.escaped(file.from ?? file.path)
     return URL(string: "https://huggingface.co/\(repo)/resolve/\(commit)/\(path)")
   }
 

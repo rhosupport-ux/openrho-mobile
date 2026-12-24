@@ -109,6 +109,23 @@ struct PhoneModelsLiveTests {
     #expect(PhoneModelsLiveLibrary.purposes.count == PhoneModelCard.picked.count)
   }
 
+  @Test func aVoiceStandsBesideTheModelsAndAnswersNoChat() throws {
+    let folder = makeFolder()
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let live = PhoneModelsLiveLibrary(folder: folder, session: FakePhoneSession(), voices: PhoneModelCard.voices)
+
+    let voice = try #require(live.catalog().last)
+    #expect(voice.isVoice)
+    var page = PhoneModelsFeature.State()
+    page.catalog = live.catalog()
+    #expect(page.offeredVoices == [voice])
+    #expect(!page.offered(.well).contains(voice), "It stands under Voices only")
+
+    page.states = [voice.id: .ready]
+    #expect(page.onPhone == [voice])
+    #expect(page.readyOffers.isEmpty, "No chat starts with a voice")
+  }
+
   // MARK: Search and details
 
   @Test func theDetailsGiveEachFileItsVerdictAndTheFixedVersion() async {

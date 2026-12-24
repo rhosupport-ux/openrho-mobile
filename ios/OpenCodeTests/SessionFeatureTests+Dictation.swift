@@ -691,6 +691,7 @@ extension SessionFeatureTests {
     let (gate, open) = AsyncStream<Void>.makeStream()
     defer { open.finish() }
     let store = TestStore(initialState: state) { SessionFeature() } withDependencies: {
+      $0.openCodeClient.answerOpeningReads()
       $0.openCodeClient.sessionFamily = { _, _ throws(OpenCodeClientError) in
         await withTaskCancellationHandler {
           for await _ in gate {}

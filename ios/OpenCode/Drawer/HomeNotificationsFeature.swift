@@ -132,10 +132,10 @@ struct HomeNotificationsFeature {
         await send(.notificationsChanged(permission, previous, nil))
         return
       }
-      if await sessionNotifications.setSetting(server, wanted) {
-        await send(.notificationsChanged(permission, wanted, nil))
-      } else {
-        await send(.notificationsChanged(permission, previous, "Couldn’t change notifications. Try again."))
+      switch await sessionNotifications.setSetting(server, wanted) {
+      case .told: await send(.notificationsChanged(permission, wanted, nil))
+      case .failed: await send(.notificationsChanged(permission, previous, "Couldn’t change notifications. Try again."))
+      case .tooOld: await send(.notificationsChanged(permission, previous, "Your computer needs a newer OpenRho."))
       }
     }
   }

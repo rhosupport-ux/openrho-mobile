@@ -89,7 +89,7 @@ struct HomeChildFeatureTests {
       $0.sessionNotifications.setSetting = { requested, setting in
         #expect(requested == server)
         told.withValue { $0.append(setting) }
-        return true
+        return .told
       }
     }
     await store.send(.notificationsToggled(true)) {
@@ -117,7 +117,7 @@ struct HomeChildFeatureTests {
       }
       $0.sessionNotifications.setSetting = { _, _ in
         Issue.record("Nothing is told while the permission is off")
-        return true
+        return .told
       }
     }
     await store.send(.notificationsToggled(true)) {
@@ -131,24 +131,27 @@ struct HomeChildFeatureTests {
     await store.finish()
   }
 
-  @Test func aRefusedChangeKeepsTheChoiceAndSaysSo() async {
+  @Test(arguments: [
+    (PushTold.failed, "Couldn’t change notifications. Try again."), (.tooOld, "Your computer needs a newer OpenRho."),
+  ])
+  func aRefusedChangeKeepsTheChoiceAndSaysWhy(_ answer: PushTold, _ words: String) async {
     var state = HomeNotificationsFeature.State(server: server)
     state.status.notificationPermission = .enabled
     state.status.setting = PushSetting(isOn: true)
     let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
       $0.notificationPermission.status = { .enabled }
-      $0.sessionNotifications.setSetting = { _, _ in false }
+      $0.sessionNotifications.setSetting = { _, _ in answer }
     }
     await store.send(.notificationKindToggled(.finished, false)) {
       $0.status.setting = PushSetting(isOn: true, off: [.finished])
       $0.status.isChanging = true
     }
     await store.receive(.notificationsChanged(
-      .enabled, PushSetting(isOn: true), "Couldn’t change notifications. Try again."
+      .enabled, PushSetting(isOn: true), words
     )) {
       $0.status.setting = PushSetting(isOn: true)
       $0.status.isChanging = false
-      $0.status.error = "Couldn’t change notifications. Try again."
+      $0.status.error = words
     }
     await store.finish()
   }
@@ -160,7 +163,7 @@ struct HomeChildFeatureTests {
     let wanted = PushSetting(isOn: true, off: [.finished])
     let store = TestStore(initialState: state) { HomeNotificationsFeature() } withDependencies: {
       $0.notificationPermission.status = { .enabled }
-      $0.sessionNotifications.setSetting = { _, setting in setting == wanted }
+      $0.sessionNotifications.setSetting = { _, setting in setting == wanted ? .told : .failed }
     }
     await store.send(.notificationKindToggled(.finished, false)) {
       $0.status.setting = wanted
@@ -184,9 +187,9 @@ struct HomeChildFeatureTests {
       }
     }
     await store.send(.notificationOfferRequested)
-    await store.receive(.notificationOfferLoaded(isOffered)) {
-      $0.status.isOffered = isOffered
-    }
+    // No answer leaves what was known, which is nothing yet.
+    let isKnown: ((inout HomeNotificationsFeature.State) throws -> Void)? = isOffered.map { answer in { $0.status.isOffered = answer } }
+    await store.receive(.notificationOfferLoaded(isOffered), assert: isKnown)
     await store.finish()
   }
 

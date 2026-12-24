@@ -489,7 +489,8 @@ struct SessionRowMenuTests {
       loaded: false
     )
     #expect(state.hasConnected == false)
-    #expect(list(state).sections[.recents] == [])
+    // Until the first read is over, grey shapes hold the rows' place.
+    #expect(list(state).sections[.recents]?.allSatisfy(\.isGhost) == true)
     state.snapshotLoaded = true
     #expect(list(state).sections[.recents] == [.empty])
   }

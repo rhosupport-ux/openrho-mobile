@@ -119,7 +119,7 @@ struct AtWorkNowView: View {
   }
 
   private func memoryLine(_ space: OpenCodeServerHealth.Space?) -> some View {
-    let words = AtWorkNowFeature.spaceWords(space)
+    let words = AtWorkNowFeature.spaceWords(space, memory: true)
     return healthLine(title: "Memory", fraction: AtWorkNowFeature.freeFraction(space), words: words.text, low: words.isLow)
   }
 
@@ -222,7 +222,7 @@ struct AtWorkNowView: View {
   private func stateColor(_ reach: AtWorkNowFeature.Reach) -> Color {
     switch reach {
     case .atWork: ThemePalette.done
-    case .quiet: ThemePalette.note
+    case .quiet: .gray
     case .off: ThemePalette.stopped
     case .signInFailed: ThemePalette.waiting
     case .waiting: .gray
