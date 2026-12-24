@@ -5,7 +5,10 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.live.MarkdownImageCache
 import ai.opencode.server.live.markdownImageCacheKey
+import ai.opencode.server.live.requestActiveSessionIDs
 import ai.opencode.server.live.requestActiveSessionParents
+import ai.opencode.server.live.requestAtWorkInfo
+import ai.opencode.server.live.requestAtWorkSession
 import ai.opencode.server.live.requestAgents
 import ai.opencode.server.live.requestArchiveSession
 import ai.opencode.server.live.requestArchivedSessions
@@ -127,6 +130,7 @@ import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeAtWorkInfo
 import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
 import ai.opencode.server.model.OpenCodeSessionFamily
@@ -158,6 +162,12 @@ import ai.opencode.server.model.OpenCodeFormAnswer
  */
 data class OpenCodeClient(
     val health: suspend (server: OpenCodeServer) -> Unit,
+    /** `/api/info`'s health, from the address that answers first; a probe that never moves the address in use. */
+    val atWorkInfo: suspend (server: OpenCodeServer) -> OpenCodeAtWorkInfo,
+    /** Every chat whose agent runs on the computer right now (`GET /api/session/active`). */
+    val activeSessionIDs: suspend (server: OpenCodeServer) -> Set<String>,
+    /** One chat's title, folder and parent at the address a health probe found: a probe read. */
+    val atWorkSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
     /** Redeems a one-time `opencode pair` link for a token-authenticated server, with its other addresses. */
     val redeemPairing: suspend (link: OpenCodePairingLink) -> OpenCodeServer,
     val homeSnapshot: suspend (server: OpenCodeServer) -> OpenCodeHomeSnapshot,
@@ -377,6 +387,9 @@ data class OpenCodeClient(
 
         override val liveValue: OpenCodeClient = OpenCodeClient(
             health = ::requestHealth,
+            atWorkInfo = ::requestAtWorkInfo,
+            activeSessionIDs = ::requestActiveSessionIDs,
+            atWorkSession = ::requestAtWorkSession,
             redeemPairing = ::requestRedeemPairing,
             homeSnapshot = ::requestHomeSnapshotSharingWindows,
             activeSessionParents = ::requestActiveSessionParents,
@@ -488,6 +501,9 @@ data class OpenCodeClient(
                 val images = MarkdownImageCache()
                 return OpenCodeClient(
                     health = { unimplemented("health") },
+                    atWorkInfo = { unimplemented("atWorkInfo") },
+                    activeSessionIDs = { unimplemented("activeSessionIDs") },
+                    atWorkSession = { _, _ -> unimplemented("atWorkSession") },
                     redeemPairing = { unimplemented("redeemPairing") },
                     homeSnapshot = { unimplemented("homeSnapshot") },
                     activeSessionParents = { _, _, _ -> emptyMap() },

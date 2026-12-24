@@ -8,6 +8,7 @@ import ai.opencode.core.store.combine
 import ai.opencode.core.store.ifLet
 import ai.opencode.core.store.map
 import ai.opencode.core.store.scope
+import ai.opencode.feature.settings.atworknow.AtWorkNowFeature
 import ai.opencode.feature.settings.keydoor.KeyDoorFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
@@ -118,6 +119,8 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         /** Let This Phone Add Keys, over the page that needed it. */
         val keyDoor: KeyDoorFeature.State? = null,
         val voice: VoiceSettingsFeature.State = VoiceSettingsFeature.State(),
+        /** The At Work Now page, over the server page. */
+        val atWorkNow: AtWorkNowFeature.State? = null,
     ) {
         enum class Root { settings, whatsNew }
 
@@ -174,6 +177,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class WhatMayItDo(val action: WhatMayItDoFeature.Action) : Action
         data class KeyDoor(val action: KeyDoorFeature.Action) : Action
         data class Voice(val action: VoiceSettingsFeature.Action) : Action
+        data class AtWorkNow(val action: AtWorkNowFeature.Action) : Action
 
         data class Delegate(val action: SettingsDelegate) : Action
     }
@@ -200,6 +204,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class ModelChosen(val model: OpenCodeModel) : SettingsDelegate
         /** What's New's action that leaves Settings for a session (`HomeFeature.tryWhatsNew`). */
         data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
+        /** The Servers section's At Work Now row. */
+        data object OpenAtWorkNow : SettingsDelegate
+        /** A session at work tapped: Settings closes and Home switches there, then opens it. */
+        data class OpenSessionOnServer(val server: OpenCodeServer, val sessionID: String) : SettingsDelegate
     }
 
     private val core = Reducer<State, Action> { state, action -> reduceCore(state, action) }
@@ -303,11 +311,13 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             if (serverChanged && next.connections != null) {
                 next = next.copy(connections = action.server?.let { ConnectionsFeature.State(it) })
             }
+            if (serverChanged) next = next.copy(atWorkNow = null)
             Reduced(
                 next,
                 if (serverChanged) {
                     Effect.merge(
                         leaveServerDetails(state.serverDetails),
+                        leaveAtWorkNow(state.atWorkNow),
                         if (next.modelVisibility != null) Effect.send(Action.ModelVisibility(ModelVisibilityFeature.Action.Task)) else Effect.none(),
                         if (next.whatMayItDo != null) Effect.send(Action.WhatMayItDo(WhatMayItDoFeature.Action.Task)) else Effect.none(),
                         if (next.connections != null) Effect.send(Action.Connections(ConnectionsFeature.Action.Task)) else Effect.none(),
@@ -322,13 +332,20 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         Action.BackTapped ->
             if (state.path.isEmpty()) close(state) else setPath(state, state.path.dropLast(1))
         Action.ShowSettingsRoot -> Reduced(
-            state.copy(root = State.Root.settings, path = emptyList(), whatsNew = state.whatsNew.copy(isPresented = false)),
+            state.copy(
+                root = State.Root.settings,
+                path = emptyList(),
+                atWorkNow = null,
+                whatsNew = state.whatsNew.copy(isPresented = false),
+            ),
+            leaveAtWorkNow(state.atWorkNow),
         )
         is Action.Settings -> Reduced(state)
         is Action.WhatsNew -> whatsNew(state, action.action)
         is Action.ServerDetails -> if (action.action == ServerDetailsFeature.Action.DoorTapped) openDoor(state) else Reduced(state)
         is Action.ModelVisibility, is Action.WhatMayItDo, is Action.Voice -> Reduced(state)
         is Action.KeyDoor -> keyDoor(state, action.action)
+        is Action.AtWorkNow -> reduceAtWorkNow(state, action.action)
         is Action.Connections -> {
             val child = action.action
             val connected = child is ConnectionsFeature.Action.ConnectFinished && child.status == OpenCodeOAuthStatus.Complete
@@ -341,6 +358,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             }
         }
         is Action.Delegate -> when (action.action) {
+            SettingsDelegate.OpenAtWorkNow -> openAtWorkNow(state)
             else -> Reduced(state)
         }
     }
@@ -364,7 +382,27 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     }
 
     private fun close(state: State): Reduced<State, Action> =
-        markWhatsNewRead(state, Effect.send(Action.Delegate(SettingsDelegate.Close)))
+        markWhatsNewRead(
+            state.copy(atWorkNow = null),
+            Effect.merge(leaveAtWorkNow(state.atWorkNow), Effect.send(Action.Delegate(SettingsDelegate.Close))),
+        )
+
+    private fun openAtWorkNow(state: State): Reduced<State, Action> {
+        val server = state.server ?: return Reduced(state)
+        return Reduced(state.copy(atWorkNow = AtWorkNowFeature.State.of(server, shared(ServerSharedKeys.savedServers).value)))
+    }
+
+    private fun reduceAtWorkNow(state: State, action: AtWorkNowFeature.Action): Reduced<State, Action> {
+        val child = state.atWorkNow ?: return Reduced(state)
+        val reduced = AtWorkNowFeature().reduce(child, action)
+        val effect = reduced.effect.map { Action.AtWorkNow(it) }
+        if (action == AtWorkNowFeature.Action.Closed) return Reduced(state.copy(atWorkNow = null), effect)
+        return Reduced(state.copy(atWorkNow = reduced.state), effect)
+    }
+
+    /** Ends the page's asks and reads when the page goes. */
+    private fun leaveAtWorkNow(old: AtWorkNowFeature.State?): Effect<Action> =
+        old?.let { AtWorkNowFeature().cancelAll(it).map { Action.AtWorkNow(it) } } ?: Effect.none()
 
     /**
      * Settings closing marks what was read in What's New as seen. Reduced inline, before the close
@@ -404,11 +442,15 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
     /** Leaving a page drops what only it owned, which cancels its reads. */
     private fun setPath(state: State, path: List<SettingsPage>): Reduced<State, Action> {
         var next = state.copy(path = path)
+        var effect: Effect<Action> = Effect.none()
+        if (SettingsPage.Server !in path && next.atWorkNow != null) {
+            effect = leaveAtWorkNow(next.atWorkNow)
+            next = next.copy(atWorkNow = null)
+        }
         if (SettingsPage.ServerDetails !in path) next = next.copy(serverDetails = null)
         if (SettingsPage.Connections !in path) next = next.copy(connections = null)
         if (path.none { it == SettingsPage.Models || it is SettingsPage.ModelProvider }) next = next.copy(modelVisibility = null)
         if (SettingsPage.WhatMayItDo !in path) next = next.copy(whatMayItDo = null)
-        var effect: Effect<Action> = Effect.none()
         if (SettingsPage.ListenVoicePicker in state.path && SettingsPage.ListenVoicePicker !in path) {
             effect = Effect.merge(effect, Effect.send(Action.Voice(VoiceSettingsFeature.Action.ListenPickerDisappeared)))
         }
