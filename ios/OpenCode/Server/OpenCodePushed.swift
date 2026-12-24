@@ -29,6 +29,7 @@ nonisolated struct PushedBranch: Equatable, Identifiable, Sendable {
     var failed: Int
     var running: Int
     var review: String?
+    var conflict = false
   }
 
   var sessionID: String
@@ -57,10 +58,12 @@ nonisolated struct PushedBranch: Equatable, Identifiable, Sendable {
     return switch pull.state {
     case "merged": .merged
     case "closed": .closed
+    case _ where pull.conflict: .conflict
     case "draft": .draft
-    case _ where pull.failed > 0 || pull.review == "changes_requested": .needsWork
+    case _ where pull.failed > 0: .checksFailed
+    case _ where pull.review == "changes_requested": .needsWork
     case _ where pull.running > 0: .checksRunning
-    case _ where pull.review == "approved": .approved
+    case _ where pull.review == "approved": .reviewed
     case "open": .open
     default: .pushed
     }
@@ -68,7 +71,7 @@ nonisolated struct PushedBranch: Equatable, Identifiable, Sendable {
 }
 
 nonisolated enum PushedSign: String, Equatable, Sendable {
-  case live, merged, closed, draft, needsWork, checksRunning, approved, open, pushed
+  case live, merged, closed, conflict, draft, checksFailed, needsWork, checksRunning, reviewed, open, pushed
 
   var title: String {
     switch self {
@@ -76,9 +79,11 @@ nonisolated enum PushedSign: String, Equatable, Sendable {
     case .merged: "Merged"
     case .closed: "Closed"
     case .draft: "Draft"
+    case .conflict: "Conflict"
+    case .checksFailed: "Checks Failed"
     case .needsWork: "Needs Work"
     case .checksRunning: "Checks Running"
-    case .approved: "Approved"
+    case .reviewed: "Reviewed"
     case .open: "Pull Request Open"
     case .pushed: "Pushed"
     }
@@ -115,6 +120,7 @@ nonisolated extension PushedBranch: Decodable {
       var url: String?
       var checks: Checks?
       var review: String?
+      var conflict: Bool?
     }
     var sessionID: String
     var repo: String
@@ -138,7 +144,8 @@ nonisolated extension PushedBranch: Decodable {
       pull: wire.pull.map {
         Pull(
           number: $0.number, title: $0.title ?? "", state: $0.state ?? "", url: Self.web($0.url),
-          failed: $0.checks?.failed ?? 0, running: $0.checks?.running ?? 0, review: $0.review
+          failed: $0.checks?.failed ?? 0, running: $0.checks?.running ?? 0, review: $0.review,
+          conflict: $0.conflict == true
         )
       },
       isLive: wire.live != nil, site: Self.web(wire.live), at: wire.at ?? 0

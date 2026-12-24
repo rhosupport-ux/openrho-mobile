@@ -16,9 +16,11 @@ struct PushedWorkTests {
   @Test(arguments: [
     (#""page":"https://github.com/x","pull":null,"live":null"#, PushedSign.pushed),
     (#""pull":{"number":1,"title":"Fix","state":"open","url":"https://github.com/x/1","checks":null,"review":"waiting"},"live":null"#, .open),
-    (#""pull":{"number":1,"title":"Fix","state":"open","url":"u","checks":{"passed":3,"failed":0,"running":0},"review":"approved"},"live":null"#, .approved),
+    (#""pull":{"number":1,"title":"Fix","state":"open","url":"u","checks":{"passed":3,"failed":0,"running":0},"review":"approved"},"live":null"#, .reviewed),
     (#""pull":{"number":1,"title":"Fix","state":"open","url":"u","checks":{"passed":3,"failed":0,"running":1},"review":"approved"},"live":null"#, .checksRunning),
-    (#""pull":{"number":1,"title":"Fix","state":"open","url":"u","checks":{"passed":3,"failed":1,"running":1},"review":null},"live":null"#, .needsWork),
+    (#""pull":{"number":1,"title":"Fix","state":"open","url":"u","checks":{"passed":3,"failed":1,"running":1},"review":null},"live":null"#, .checksFailed),
+    (#""pull":{"number":1,"title":"Fix","state":"open","url":"u","checks":{"passed":3,"failed":0,"running":1},"review":"changes_requested"},"live":null"#, .needsWork),
+    (#""pull":{"number":1,"title":"Fix","state":"open","url":"u","checks":{"passed":0,"failed":1,"running":0},"review":null,"conflict":true},"live":null"#, .conflict),
     (#""pull":{"number":1,"title":"Fix","state":"draft","url":"u","checks":{"passed":0,"failed":1,"running":0},"review":null},"live":null"#, .draft),
     (#""pull":{"number":1,"title":"Fix","state":"closed","url":"u","checks":null,"review":null},"live":null"#, .closed),
     (#""pull":{"number":1,"title":"Fix","state":"merged","url":"u","checks":null,"review":null},"live":null"#, .merged),

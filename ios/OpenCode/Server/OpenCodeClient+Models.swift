@@ -288,6 +288,8 @@ nonisolated struct OpenCodeSession: Equatable, Codable, Identifiable, Sendable {
   /// What the session's agent put up for the person to see or answer
   /// (`metadata.forYou`).
   var forYou: ForYouCard? = nil
+  /// The title of the chat that opened this one (`metadata["openrho/startedBy"]`).
+  var startedBy: String? = nil
   /// What it does and why it is quiet, by the computer's word; nil from one that doesn't say.
   var reported: ReportedState? = nil
 }
@@ -326,6 +328,7 @@ nonisolated extension OpenCodeSession {
     revertMessageID = try container.decodeIfPresent(String.self, forKey: .revertMessageID)
     archivedMilliseconds = try container.decodeIfPresent(Int64.self, forKey: .archivedMilliseconds)
     forYou = try? container.decodeIfPresent(ForYouCard.self, forKey: .forYou)
+    startedBy = try? container.decodeIfPresent(String.self, forKey: .startedBy)
     reported = try? container.decodeIfPresent(ReportedState.self, forKey: .reported)
   }
 }
