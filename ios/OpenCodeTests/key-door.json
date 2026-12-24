@@ -1,0 +1,66 @@
+{
+  "about": "Made by the computer's own code (OpenRho packages/core/src/rho/key-door.ts). SYNTHETIC keys: 32 equal bytes each.",
+  "computer": {
+    "privateKey": "ERERERERERERERERERERERERERERERERERERERERERE",
+    "publicKey": "e06Qm75__kTEZaIgA31gjuNYl9Me-XLwf3SJLLD3PxM"
+  },
+  "phone": {
+    "privateKey": "IiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiIiI",
+    "publicKey": "D6poTtKIZ7l_Smot7l34zpdOdrcBjj8iocTPJnhXDyA"
+  },
+  "once": {
+    "privateKey": "MzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzMzM",
+    "publicKey": "ew1H2TQn-DERYHgcfHM_2J-IlwrvSQ2KoO4ZpMuKGxQ"
+  },
+  "computerNonce": "REREREREREREREREREREREREREREREREREREREREREQ",
+  "phoneNonce": "VVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU",
+  "door": "ZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmY",
+  "at": 1800000000000,
+  "commitment": "Je-Uck10Nxvs3deXxvRsS-z4ZpiSLMW3qXb46xMQELg",
+  "digits": "434777",
+  "asked": [
+    {
+      "method": "GET",
+      "address": "/api/skill?location%5Bdirectory%5D=%2Fhome%2Fme",
+      "body": "",
+      "text": "GET /api/skill?location%5Bdirectory%5D=%2Fhome%2Fme\n47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU"
+    },
+    {
+      "method": "POST",
+      "address": "/api/experimental/mcp/search/connect",
+      "body": "{\"a\":1}",
+      "text": "POST /api/experimental/mcp/search/connect\nAVq9f1zFei3ZS3WQ8ErYCEJzkF7jPsXOvq5iJ2qX-GI"
+    }
+  ],
+  "boxes": [
+    {
+      "action": "add",
+      "provider": "openai",
+      "text": "sk-test-SYNTHETIC-ünï",
+      "enc": "ew1H2TQn-DERYHgcfHM_2J-IlwrvSQ2KoO4ZpMuKGxQ",
+      "data": "KSWtKcPoVSXuUAUeMct5MfqRHS9yFYC2BA7FLvmVY3X_vuwZMFSc"
+    },
+    {
+      "action": "pick",
+      "provider": "google",
+      "text": "crd_1",
+      "enc": "ew1H2TQn-DERYHgcfHM_2J-IlwrvSQ2KoO4ZpMuKGxQ",
+      "data": "OTzkApdk9OzSMXJiMllojAQg1Ch9"
+    },
+    {
+      "action": "ask",
+      "provider": "",
+      "text": "GET /api/skill?location%5Bdirectory%5D=%2Fhome%2Fme\n47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU",
+      "enc": "ew1H2TQn-DERYHgcfHM_2J-IlwrvSQ2KoO4ZpMuKGxQ",
+      "data": "HQvUfYn6UWGSeiAjFeISFNbfv-d1uUFChXA8tnPN6V8s3iTgS9aluAg8agJNf1AE7Q9gDp-2qbkWIln-2p5KBQemy68WTeklpbosb6Mx1Mlw8F9KaJhQOnZf8rDLYaWaFb3CtU9d2Layb551Arb4"
+    }
+  ],
+  "answer": "4193",
+  "scan": {
+    "link": "openrho://door?k=e06Qm75__kTEZaIgA31gjuNYl9Me-XLwf3SJLLD3PxM&s=d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3c",
+    "secret": "d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3d3c",
+    "name": "Robin’s Phone",
+    "proof": "YMk3_r1tvvB_4Xfai5005gnT-IJ6ilP-j5kIraJBhfs",
+    "answer": "oV6NDXIQzwrAQFkHsOCSJnFT-Dz6dU6wwLxrP2RomaI"
+  }
+}

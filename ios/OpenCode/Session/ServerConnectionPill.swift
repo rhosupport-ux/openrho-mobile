@@ -59,7 +59,7 @@ struct ServerConnectionPill: View {
     }
     .buttonStyle(.plain)
     .contextMenu {
-      if notice.kind == .signInFailed {
+      if notice.primary == .pairAgain {
         Button("Edit Server…", systemImage: "pencil") { onAction(.editServer) }
       }
     }
@@ -68,7 +68,7 @@ struct ServerConnectionPill: View {
     .accessibilityValue(notice.detail ?? "")
     .accessibilityHint(notice.action.map { "Double-tap to \($0.lowercased())" } ?? "")
     .accessibilityActions {
-      if notice.kind == .signInFailed {
+      if notice.primary == .pairAgain {
         Button("Edit Server…") { onAction(.editServer) }
       }
     }

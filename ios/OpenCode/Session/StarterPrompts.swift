@@ -1,27 +1,19 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
+import AppIntents
 import SwiftUI
 
 nonisolated enum StarterPromptTunables {
-  static let headerGap = Tunable<CGFloat>("starterPrompts.headerGap", "Header to prompts", default: 2, in: 0...12, step: 1)
-  static let listGap = Tunable<CGFloat>("starterPrompts.listGap", "Prompts to projects", default: 12, in: 0...32, step: 1)
+  static let headerGap = Tunable<CGFloat>("starterPrompts.headerGap", "Header to prompts", default: 20, in: 0...40, step: 1)
 }
 
 extension SessionFeature.State {
-  /// The first computer's ready session (t485): questions any project can
-  /// answer from its files alone, so the first send shows the agent reading
-  /// and replying.
-  static let firstSessionStarters = [
-    "What does this project do?",
-    "Give me a quick tour of the code",
-    "What changed here recently?",
-  ]
-
-  /// The first computer's ready session when no project folder exists yet
-  /// (a brand-new home-folder or 0-project server with no sessions).
-  static let firstHomeSessionStarters = [
-    "Help me get set up with OpenRho",
-    "What can you help me with?",
-    "Help me organize a list or plan",
-  ]
+  /// The first computer's ready session: one safe first job that shows the
+  /// agent reading and answering, then what was ticked under "Give it hands".
+  static func firstSessionStarters(hands: [String] = []) -> [String] {
+    ["Look through my Downloads and tell me what can go. Change nothing yet."]
+      + hands.prefix(3).map { "Help me set up \($0) in OpenRho." }
+  }
 
   /// Once there's something to send, the starter prompts retire for good:
   /// erasing it doesn't bring them back.
@@ -30,53 +22,85 @@ extension SessionFeature.State {
   }
 }
 
-/// Starter prompts above a draft's recent projects. A tap types the prompt
-/// into the composer for the person to send; composing, they fade away.
+/// The start's own moment: the question, and the first jobs as cards, in the
+/// place of a draft's recent projects. A tap types the prompt into the
+/// composer for the person to send; composing, they fade away.
 struct StarterPromptList: View {
   var prompts: [String]
   var onPick: (String) -> Void
-  @ScaledMetric(relativeTo: .body) private var iconWidth: CGFloat = 22
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+  @State private var showsSiriTip = true
 
   var body: some View {
-    VStack(alignment: .leading, spacing: StarterPromptTunables.headerGap.value) {
-      Text("Try Asking")
-        .font(.footnote.weight(.semibold))
-        .foregroundStyle(.secondary)
-        .padding(.leading, 17)
+    VStack(spacing: 0) {
+      StartTitle("What shall we do first?")
         .modifier(StarterTextReveal(line: 0))
-        .accessibilityAddTraits(.isHeader)
-      ForEach(Array(prompts.enumerated()), id: \.element) { index, prompt in
-        Button { onPick(prompt) } label: {
-          HStack(spacing: 12) {
-            Image(systemName: "text.bubble")
-              .font(.body)
-              .foregroundStyle(.secondary)
-              .frame(width: iconWidth)
-              .accessibilityHidden(true)
-            Text(prompt)
-              .font(.body)
-              .foregroundStyle(.primary)
-              .multilineTextAlignment(.leading)
-              .lineLimit(dynamicTypeSize.isAccessibilitySize ? 3 : 2)
-              .fixedSize(horizontal: false, vertical: true)
-              .modifier(StarterTextReveal(line: index + 1))
-            Spacer(minLength: 0)
+        .padding(.bottom, StarterPromptTunables.headerGap.value)
+      VStack(spacing: 8) {
+        ForEach(Array(prompts.enumerated()), id: \.element) { index, prompt in
+          StartCard(padding: 0, action: { onPick(prompt) }) {
+            HStack(spacing: 12) {
+              Text(prompt)
+                .font(.callout.weight(index == 0 ? .semibold : .medium))
+                .foregroundStyle(ThemePalette.text)
+                .multilineTextAlignment(.leading)
+                .lineLimit(dynamicTypeSize.isAccessibilitySize ? 6 : 4)
+                .fixedSize(horizontal: false, vertical: true)
+                .modifier(StarterTextReveal(line: index + 1))
+              Spacer(minLength: 0)
+              Image(systemName: "chevron.right")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(ThemePalette.secondaryText)
+                .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+            .frame(minHeight: index == 0 ? 72 : 52)
           }
-          // The bubble lines up with the project folders and the composer's +.
-          .padding(.leading, 17)
-          .padding(.trailing, 16)
-          .padding(.vertical, 6)
-          .frame(minHeight: 44)
-          .openCodeTapTarget()
+          .fixedSize(horizontal: false, vertical: true)
+          .accessibilityHint("Types it into the message")
+          .accessibilityIdentifier("starter-prompt")
         }
-        .buttonStyle(.plain)
-        .accessibilityHint("Types it into the message")
-        .accessibilityIdentifier("starter-prompt")
       }
+      .frame(maxWidth: 480)
+      // Apple's own tip: “Call OpenRho”, with Siri at your side. It shows the intent's first phrase.
+      SiriTipView(intent: StartVoiceCallIntent(), isVisible: $showsSiriTip)
+        .frame(maxWidth: 480)
+        .padding(.top, 12)
+        .accessibilityIdentifier("starter-siri-tip")
     }
+    .padding(.horizontal, 16)
     .accessibilityElement(children: .contain)
     .accessibilityIdentifier("starter-prompts")
+  }
+}
+
+/// Instead of the first session, until the computer has something to think with. It leaves by itself once it does.
+struct OneThingLeft: View {
+  let isAsking: Bool
+  let onStart: () -> Void
+
+  var body: some View {
+    VStack(spacing: 0) {
+      GeometryReader { room in
+        ScrollView {
+          VStack(spacing: 8) {
+            StartTitle("One thing left, on your computer")
+            StartLead("OpenRho there asks what it should think with. Pick one, and you can talk to it from here.")
+              .frame(maxWidth: 290)
+          }
+          .frame(maxWidth: .infinity, minHeight: room.size.height)
+        }
+        .scrollBounceBehavior(.basedOnSize)
+      }
+      StartButton("Done, start", action: onStart)
+        .disabled(isAsking)
+        .frame(maxWidth: 480)
+        .padding(.vertical, 20)
+    }
+    .padding(.horizontal, 20)
+    .background(ThemePalette.canvas)
+    .accessibilityIdentifier("one-thing-left")
   }
 }
 

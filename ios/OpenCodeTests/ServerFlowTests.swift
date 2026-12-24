@@ -325,6 +325,24 @@ struct ServerFlowTests {
     #expect(signIn?.detail == nil)
     #expect(signIn?.action == "Pair Again")
     #expect(signIn?.primary == .pairAgain)
+
+    let account = OpenCodeServer(
+      url: "https://cloud.test/v1/machines/m1/c",
+      username: "",
+      password: "",
+      headers: [.init(name: "Authorization", value: "Bearer rho_session_1")]
+    )
+    let refused = ServerConnectionNotice(
+      status: .disconnected,
+      credentialsRejected: true,
+      errorMessage: "Unauthorized",
+      server: account,
+      isSwitching: false
+    )
+    #expect(refused?.action == "Sign In", "a computer from the account has nothing to pair")
+    #expect(refused?.primary == .signIn)
+    #expect(ServerSwitchNote(server: account, returnedTo: "Laptop", reason: .signInFailed).action == "Sign In")
+    #expect(ServerSwitchNote(server: account, returnedTo: "Laptop", reason: .unreachable).action == "Try Again")
   }
 
   // MARK: Drawer list

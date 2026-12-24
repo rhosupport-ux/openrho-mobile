@@ -608,6 +608,13 @@ extension SharedKey where Self == KeychainKey<OpenCodeServer?>.Default {
   }
 }
 
+extension SharedKey where Self == KeychainKey<KeyDoorKeys?>.Default {
+  /// The phone's own key for the key door, and the computers that let it in. Nil until the first time.
+  nonisolated static var keyDoor: Self {
+    Self[.keychain("key-door"), default: nil]
+  }
+}
+
 extension SharedKey where Self == KeychainKey<RhobearAccount?>.Default {
   /// The RHOBEAR account this phone is signed in with (Your servers).
   static var rhobearAccount: Self {

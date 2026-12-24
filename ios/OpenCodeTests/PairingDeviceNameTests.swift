@@ -98,9 +98,9 @@ struct PairingDeviceNameTests {
 
   @Test
   func hostnameCleaningSkipsBlankIPsCloudIPsLocalhostAndOpenTunnel() {
-    #expect(OpenCodeServer.displayName(fromHostname: "olive-box") == "Olive Box")
-    #expect(OpenCodeServer.displayName(fromHostname: "MacBook-Pro.local.") == "MacBook Pro")
-    #expect(OpenCodeServer.displayName(fromHostname: "dev_server.tail1234.ts.net") == "Dev Server")
+    #expect(OpenCodeServer.displayName(fromHostname: "olive-box") == "olive-box")
+    #expect(OpenCodeServer.displayName(fromHostname: "MacBook-Pro.local.") == "MacBook-Pro")
+    #expect(OpenCodeServer.displayName(fromHostname: "dev_server.tail1234.ts.net") == "dev_server.tail1234.ts.net")
     #expect(OpenCodeServer.displayName(fromHostname: "   ") == nil)
     #expect(OpenCodeServer.displayName(fromHostname: "localhost") == nil)
     #expect(OpenCodeServer.displayName(fromHostname: "localhost.localdomain") == nil)

@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import ComposableArchitecture
 import CoreGraphics
 import Foundation
@@ -7,7 +9,7 @@ import Foundation
 /// actions; it decides nothing itself.
 nonisolated struct ResonanceScreen: Equatable, Sendable {
   nonisolated enum Page: Equatable, Sendable {
-    /// Pair with your server: Desktop or CLI steps, Scan Code, Add Server Manually.
+    /// The opening: what OpenRho is; the first start leads on from it (`StartView`).
     case onboarding
     /// The scanner: a live camera, or no camera (denied, restricted, or none).
     case scan
@@ -39,7 +41,8 @@ nonisolated struct ResonanceScreen: Equatable, Sendable {
   /// The Add Server sheet, over the onboarding page.
   var isManualOpen = false
   var deepLink: DeepLink?
-  var mode: ResonanceFeature.Mode = .desktop
+  /// Connected: what was ticked under "Give it hands".
+  var picked: [String] = []
   /// The camera, once the scanner asked; nil before.
   var camera: CameraAccess?
   /// A code was found: the viewfinder tightens before pairing starts.
@@ -112,8 +115,9 @@ nonisolated enum ResonanceFieldState: Int, Equatable, Sendable, CaseIterable {
 /// toward it, so a change mid-flight keeps its velocity (`apply()` in the design).
 nonisolated struct ResonanceFieldScene: Equatable, Sendable {
   var state: ResonanceFieldState = .idle
-  /// The mark's centre: the field's source.
+  /// The orb's centre, the field's source, and its radius.
   var mark = CGPoint(x: 195, y: 262)
+  var orb: CGFloat = ResonanceGeometry.markRadius
   /// Where the field may live: its radius around the mark, its top and bottom edges.
   var radius: CGFloat = 262
   var maskTop: CGFloat = 58
@@ -145,6 +149,7 @@ nonisolated struct ResonanceFieldScene: Equatable, Sendable {
     return Self(
       state: screen.fieldState,
       mark: CGPoint(x: geometry.midX, y: placement.markY),
+      orb: placement.orb,
       radius: placement.radius,
       maskTop: placement.maskTop,
       maskBottom: placement.maskBottom,

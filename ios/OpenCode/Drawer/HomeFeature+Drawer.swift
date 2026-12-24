@@ -70,6 +70,15 @@ extension HomeFeature {
       state.sessionDetail = state.makeDraft(reason: "you tapped New Session")
       return .none
 
+    case let .newSessionAsked(text):
+      let opened = tryWhatsNew(.prompt(text), from: "look-around", &state)
+      state.sessionDetail?.composerFocusRequest += 1
+      return opened
+
+    case .serversRequested:
+      state.serversRequest += 1
+      return reduceDrawer(into: &state, action: .settingsTapped)
+
     case .drawerCallTapped:
       guard state.drawerShowsCallButton else { return .none }
       // A live call: its orb, floating above the open drawer, grows into
@@ -106,32 +115,19 @@ extension HomeFeature {
       return .none
 
     case .firstComputerPaired:
-      // The install's first computer opens a new session in its latest
-      // project, with starter prompts, ready to send. On a brand-new server
-      // with only a home folder (or no projects) and no root sessions, open
-      // a ready home draft with general starter prompts; if sessions already
-      // exist, or something is already on screen, land as any new computer does.
+      // The install's first computer opens a new session in its home folder
+      // (where Downloads is), with starter prompts, ready to send. With
+      // something already on screen it lands as any new computer does.
       guard state.sessionDetail?.isDraft != false, state.catchUp == nil else {
         AppLog.app.info("first computer keeps active screen projects=\(state.projects.count)")
         return reduceDrawer(into: &state, action: .pairedComputerOpened)
       }
-      if let project = state.firstSessionProject {
-        AppLog.app.info("first computer opens a ready session projects=\(state.projects.count)")
-        state.sessionDetail = state.makeDraft(directory: project.directory, reason: "you paired your first computer")
-        state.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters
-        return .none
-      }
-      // Counts non-child (root) sessions currently loaded in state.sessions.
-      let roots = state.sessions.filter { $0.parentID == nil }.count
-      guard roots == 0 else {
-        AppLog.app.info("first computer has no project to open projects=\(state.projects.count)")
-        return reduceDrawer(into: &state, action: .pairedComputerOpened)
-      }
-      let homeProject = state.projectsByRecency.first
-      let directory = state.defaultDirectory ?? homeProject?.directory
-      AppLog.app.info("first computer opens a ready home session projects=\(state.projects.count)")
+      let directory = state.firstSessionProject?.directory ?? state.defaultDirectory
+      @Shared(.startAnswers) var answers
+      AppLog.app.info("first computer opens a ready session projects=\(state.projects.count)")
       state.sessionDetail = state.makeDraft(directory: directory, reason: "you paired your first computer")
-      state.sessionDetail?.starterPrompts = SessionFeature.State.firstHomeSessionStarters
+      state.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters(hands: answers.hands)
+      state.sessionDetail?.isFirstChat = true
       return .none
 
     case .drawerOpenRequestHandled:

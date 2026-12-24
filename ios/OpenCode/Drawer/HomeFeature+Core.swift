@@ -68,7 +68,8 @@ extension HomeFeature {
     case .serverSwitchNoteActionTapped:
       guard let note = state.serverSwitchNote else { return .none }
       state.serverSwitchNote = nil
-      return .send(note.reason == .signInFailed ? .pairServerRequested : .serverSwitchTapped(note.server))
+      guard note.reason == .signInFailed else { return .send(.serverSwitchTapped(note.server)) }
+      return .send(RhobearAccountClient.isSignedIn(note.server) ? .accountRequested : .pairServerRequested)
 
     case let .sessionActivitySettled(sessionID, items):
       noteSessionActivitySettled(&state, sessionID: sessionID, items: items)
@@ -118,6 +119,8 @@ extension HomeFeature {
     case .settingsTapped,
          .sessionDrawerArrived,
          .newSessionTapped,
+         .newSessionAsked,
+         .serversRequested,
          .drawerCallTapped,
          .selectedTranscriptResponse,
          .transcriptPrefetched,

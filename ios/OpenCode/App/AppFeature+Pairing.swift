@@ -21,6 +21,14 @@ extension AppFeature {
         self = server.isNewComputer(among: saved) ? .newComputer : .knownComputer
       }
     }
+
+    /// A typed address or a computer of the account: nil unless it is the
+    /// install's first, which lands as a paired one does.
+    @MainActor static func first(_ server: OpenCodeServer, among saved: [OpenCodeServer]) -> Self? {
+      @Shared(.installHistory) var history
+      let arrival = Self(server, among: saved, history: history)
+      return arrival == .firstComputer ? arrival : nil
+    }
   }
 
   /// The pairing's Home just loaded. Anything the person asked for on the
@@ -268,5 +276,5 @@ extension AppFeature.State {
   }
 }
 
-let invalidPairingCodeMessage = "That isn’t an OpenRho pairing code. Open Settings › Pairing in OpenRho desktop on your server, then scan the QR code or paste the link."
-let loopbackPairingMessage = "That server only listens on localhost, so this \(ThisDevice.casualName) can’t reach it. Open Settings › Pairing in OpenRho desktop to connect from any network."
+let invalidPairingCodeMessage = "That isn’t an OpenRho pairing code. Open Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), then scan the QR code or paste the link."
+let loopbackPairingMessage = "That server only listens on localhost, so this \(ThisDevice.casualName) can’t reach it. Open Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing) to connect from any network."

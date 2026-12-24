@@ -217,7 +217,8 @@ struct HomeView: View {
     return EdgeInsets(top: insets.top, leading: insets.leading, bottom: drawerWindowBottom, trailing: insets.trailing)
   }
 
-  private var homeLifecycle: some View {
+  // In two parts: as one chain it is past what the compiler type-checks in time.
+  private var homeSignals: some View {
     homeLayout
     // The drawer's insets never include the keyboard: its bottom inset pads
     // New Session and Settings, which raised them with the keyboard (and,
@@ -262,6 +263,11 @@ struct HomeView: View {
       pinDrag.cancelDrag(immediate: true)
       endSearch()
     }
+  }
+
+  private var homeLifecycle: some View {
+    homeSignals
+    .onChange(of: store.serversRequest) { settingsFocusesServers = true }
     .onChange(of: store.isSettingsShown) { _, shown in
       if shown { pinDrag.cancelDrag(immediate: true) }
       if !shown { settingsFocusesServers = false }
@@ -440,6 +446,7 @@ struct HomeView: View {
     switch action {
     case .retry: store.send(.retryConnectionTapped)
     case .pairAgain: store.send(.pairServerRequested)
+    case .signIn: store.send(.accountRequested)
     case .editServer: store.send(.editServerRequested(store.server))
     }
   }

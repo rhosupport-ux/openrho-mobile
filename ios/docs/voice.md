@@ -45,24 +45,27 @@ session: Continue starts the call, Not Now or a swipe ends it with `.cancel`). A
 starting call to another provider, so the check runs again right before the call connects.
 `AppStoreBuildTests` covers it.
 
-- Settings › Voice (`VoiceSettingsView`, `VoiceSettingsFeature`) orders sections below the
-  dot-scope preview and **Voice** toggle as: for GPT-Live and Realtime, the **Voice
-  Provider** row ([below](#voice-provider-server-voice-and-gemini-live-oc-440)), then
-  **Model** (`VoiceEngine`: **GPT-Live** by default via `LiveCallCoordinator`,
-  **Realtime**, or **Grok Voice** via `VoiceCallCoordinator`, grouped by
-  `VoiceProvider`); for Grok, **Model** and its **xAI Key** row (showing `Verified`,
-  `Saved`, or `Missing` and expanding inline to edit). Then **Voice**
-  (`CallVoicePicker`). These stand under **Talk** (a wave) whether or not Voice is on.
-  Then (`VoicePageSections.swift`) **Read Aloud** (a speaker): the device voice Listen reads
-  replies with (`ListenVoice`, `@Shared(.listenVoice)`; a tap picks it and plays a sample)
-  and **Read Answers Aloud** (`@Shared(.readsAnswersAloud)`, off; also in the session's menu):
-  the answer of a run seen in front is read once it is whole, never in a call, and ends
-  with the next question;
-  **Dictate** (a microphone): Apple's on-device model, the only one; **API Keys** (a key):
-  OpenAI's, kept on the phone, and Google's, which says whether the computer has it. Then
-  **Raise to Talk**, **Call Sounds** and **Call History**. The phone's OpenAI key is edited on
-  **Your OpenAI Account**, opened from API Keys and from Voice Provider; there the key is
-  always OpenAI's (`keyEngine`), whatever model calls use.
+- Settings › Voice (`VoicePage.swift`, `VoicePageSections.swift`, `VoiceSettingsFeature`) starts with
+  four signs in the order a talk goes, each with what it uses now; a tap shows its choices:
+  **Hears you** (the message box's microphone, Apple's on-device model; in a live talk the model
+  listens itself), **Thinks** (the **Voice Provider** row,
+  [below](#voice-provider-server-voice-and-gemini-live-oc-440), and the engines: **GPT-Live** by
+  default via `LiveCallCoordinator`, **Realtime**, or **Grok Voice** via `VoiceCallCoordinator`),
+  **Speaks** (the live talk's voice, `CallVoicePicker`; the device voice Listen reads replies with,
+  `ListenVoice`, `@Shared(.listenVoice)`; the reading speed; and **Read Answers Aloud**, `@Shared(.readsAnswersAloud)`, off, also in the session's menu: the
+  answer of a run seen in front is read once it is whole, never in a call, and ends with the next question) and **Takes turns**
+  (`VoiceTurns`, `@Shared(.voiceTurns)`). Turn taking is a Realtime setting: **Smart** is
+  `semantic_vad`, **Simple** is `server_vad` with the pause and the loudness from the sliders. The
+  other models decide it themselves, and the page says so.
+  While a reply is read its row is a play bar (`ReplyPlayBar.swift`): back 15 s, pause, on 15 s,
+  the speed (`@Shared(.listenSpeed)`: 1, 1.25, 1.5 or 2) and how far it is. A device's voice has
+  no clock, so `ListenPlace` counts letters at the pace heard so far; a jump lands on the start
+  of a word, and a new speed reads on from the word it stopped at.
+  Below them, **Paste a key**: one field; `VoiceKeyOwner` tells whose key it is by how it starts
+  and calls move to that maker's model. A Google key is refused, since Google's lives on the
+  computer; the Google row says whether it is there. While a server takes calls the row opens
+  **Your OpenAI Account** instead; there the key is always OpenAI's (`keyEngine`), whatever model
+  calls use. Then **Calls**: Enable Voice, Raise to Talk, Call Sounds and Call History.
 - Each engine's provider has its own key in the keychain: OpenAI for GPT-Live and
   Realtime, xAI for Grok Voice (`VoiceEngine.provider`). The key row, the preflight,
   and whether the call button shows follow the selected engine.

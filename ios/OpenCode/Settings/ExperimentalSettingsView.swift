@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import Sharing
 import SwiftUI
 
@@ -8,7 +10,6 @@ struct ExperimentalSettingsView: View {
   var send: (HomeFeature.SettingsAction) -> Void = { _ in }
   var focus: ExperimentalFeature? = nil
   @State private var highlighted: ExperimentalFeature?
-  @Shared(.experimental(.soundEffects)) private var soundEffects
   @Shared(.allExperiments) private var all
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -38,12 +39,7 @@ struct ExperimentalSettingsView: View {
       }
       section(.composer)
       section(.calls)
-      Section {
-        toggles(.drawer)
-        if ExperimentalFeature.soundEffects.isActive(soundEffects) { SoundEffectsSettingsRows(send: send) }
-      } header: {
-        header(.drawer)
-      }
+      section(.drawer)
       section(.transcript)
     }
     .listSectionSpacing(.compact)

@@ -6,7 +6,7 @@ default, so they can be tried on a phone before Kit decides.
 ## Adding an experiment
 
 - Add a case to `ExperimentalFeature` (`OpenCode/Settings/Experimental/ExperimentalFeature.swift`),
-  `case hideModels = "hide-models"`, and its line in `row`: title, group, symbol, and a
+  `case inAppBrowser = "in-app-browser"`, and its line in `row`: title, group, symbol, and a
   summary of at most six words only when it adds something the title doesn't say. The cases
   are the one list: Settings shows each group's experiments in case order.
   `correct-check.py` fails on a case nothing else reads.
@@ -34,7 +34,7 @@ Headers are the group's name alone. The Settings root row shows “N On”, or �
 Experiments is on.
 
 The App Store build (`APP_STORE`, docs/releasing.md#app-store-build) has no Experimental
-page: every experiment reads off there, and Background Call, Share Screen with Agents and
+page: every experiment still on it reads off there, and Background Call, Share Screen with Agents and
 the in-app browser's routing are compiled out, as is Call Memory's `recall_calls` tool.
 
 ### All Experiments (p217)
@@ -55,17 +55,14 @@ in the background.”
 - **Left out** (`joinsAll: false` in its `row`): experiments that ask for a permission
   or share data, so nobody gets a prompt just for trying everything. Today that's Background
   Action Button Call, which starts the microphone in the background, and Share Screen with
-  Agents, which sends the agent a picture of the app. Agent Selection is left out too (Ryan,
-  2026-11-22): its chip sits in every composer, so the composer row shows only the model
-  chip unless someone turns it on themselves. Switches outside the pane never join.
+  Agents, which sends the agent a picture of the app. Switches outside the pane never join.
 - **Agent Selection leaving All** (`removeAgentSelectionFromAllIfNeeded`, once per install,
   marker `agent-selection-left-all`): at launch with All Experiments on, a switch All
   turned on goes off; one saved on before All turned on stays, and with All off nothing
   changes (it was turned on by hand). Its saved switch and skip are cleared, since All no
   longer reads them. `AppFeatureTests` pins it.
 - **Side effects:** each switch it changes is sent as `HomeSettingsFeature`'s
-  `experimentalFeatureApplied`, which does what flipping it by hand does: Sound Effects
-  preloads, and Home ends a Session Live Activity switched off.
+  `experimentalFeatureApplied`, which does what flipping it by hand does: Home ends a Session Live Activity switched off.
 - **Conflicts:** none left. The exclusive menus are gone (below).
 - `AllExperimentsTests` pins on, skip, restore, new experiments, launch with it off, and the
   Live Activity ending.
@@ -83,13 +80,10 @@ There are no style menus: every experiment is one switch. Two menus were folded 
 | --- | --- | --- |
 | `inAppBrowser` | Opens public web links in a page pushed over the session | Below |
 | `nativeMermaid` | Streams and draws Mermaid diagrams natively with Rune’s engine (`RuneMermaidKit` + CoreGraphics `Canvas` + vector PDF viewer), replacing Pele/`WKWebView` while on | [transcript.md](transcript.md#mermaid-mermaidrenderer--experimental-nativemermaidcard) |
-| `agentSelection` | Not part of All Experiments. An agent chip beside the model chip lists the server's primary agents (`GET /api/agent`, primary or all, not hidden); a pick is remembered per session and applied with `POST /api/session/{id}/agent` just before the next send; Settings › Sessions › Default Agent picks what new sessions start with (OC-511) | [composer.md](composer.md#agent-selection-experimental-agentselection-oc-511) |
-| `hideModels` | Settings › Models chooses which of this server’s models One Picker lists, with Show All at its foot (OC-510) | [composer.md](composer.md#hide-unused-models-experimental-hidemodels-oc-510) |
 | `shareSheetDictation` | The composer's dictation in `OpenCodeShare`: the same mic (hold to talk and let go to send, slide up to lock, slide left or × to cancel, tap for hands-free), the warm-pearl `DotScopeView` bar, and on-device `SpeechAnalyzer` words kept out of the draft until Stop or Send; mirrored to the App Group defaults (`ShareDictationSettings`) | [system-integrations.md](system-integrations.md#share-extension-opencodeshare-d-38) |
 | `backgroundCallIntent` | The Background Call App Shortcut (Action button) starts the call with the app left in the background, in the Dynamic Island and Lock Screen; off, it opens the app like Start Voice Call | [system-integrations.md](system-integrations.md#intents-and-quick-actions) |
 | `inboxSidebar` | The drawer lists sessions as an inbox: one item per session with its project and Needs your input, Working, or the latest reply; Needs your input first, then unread, then newest; swipe to Mark as Read or Archive; Select ticks several sessions to Mark as Read or Unread, Archive, Delete, Mute or Select All at once; an Archived row under Catch Up opens the server's archived sessions to search, open, Unarchive or Delete (OC-598) | [Below](#inbox-sidebar-oc-598) |
 | `sessionLiveActivity` | A send from this phone starts a Live Activity for its run: Working with the agent's step and a timer, Needs your input, then Done with the reply's opening line or Failed, ending 4 minutes after it settles; tapping opens the session (OC-576) | [system-integrations.md](system-integrations.md#session-live-activity-experimental-oc-576) |
-| `soundEffects` | Soft Glass sounds (D-142, OC-588) beside the haptics: Reply Done, Needs Input, Catch Up Done, Error, and an optional Send; Volume and Send Sound beneath the switch | [Below](#sound-effects-oc-588-d-142) |
 | `voiceSessionDelegator` | Settings › Voice › Delegator lets GPT-Live calls (on the phone's key or a server's) steer delegations straight into an OpenCode session on the connected server (**Automatic** `"Voice"` session, **Viewed Session**, or a picked session) instead of the stateless `/v1/responses` delegator, with live tool captions and `ios_voice_*` phone-side tool effects | [voice-gpt-live.md](voice-gpt-live.md#opencode-session-delegator-experimental-voicesessiondelegator) |
 | `shareScreenWithAgents` | During a call, agents in its directory get `ios_voice_request_screen` on the phone's `ios` client MCP server: during a call it shows a Share / Not Now card, and Share returns a picture of the app's window as the tool's image | [system-integrations.md](system-integrations.md#client-tools-and-share-screen-with-agents-experimental) |
 | `voiceCallMemory` | Calls start from earlier calls on this phone: a call back within 30 minutes carries on from both sides of the last one and opens by saying where it left off, an older one names what the user said last, and other recently called sessions are listed; the delegator gets `recall_calls`, a keyword search over every saved call on the server. Off, calls start as before | [voice-resume.md](voice-resume.md#call-memory-experimental) |
@@ -101,6 +95,10 @@ gone; `ExperimentalFeature.retiredKeys` clears their saved keys at launch.
 
 - **Pickers:** One Picker is the model picker: the plain Model sheet, its Thinking menu
   and the Model Picker menu (including New and Custom Model Picker) are deleted.
+- **Agents, models and sounds** (2026-12-23): the [agent chip](composer.md#agent-selection-oc-511)
+  and [Settings › Models](composer.md#hide-unused-models-oc-510) are there for everyone;
+  [Sound Effects](#sound-effects-oc-588-d-142) moved to Settings › Sessions, still off by
+  default. The App Store build has all three.
   Composer Autocomplete, the New Plus Menu and Project Icons ship too.
 - **Transcript and media:** Logo Loading is the always-on delayed, still mark and
   crossfade; Drag from Transcript, Edit Messages, Image Previews, Image Link Previews,
@@ -240,7 +238,7 @@ changes with the experiment off. State and actions: `InboxSidebarFeature+Selecti
 
 ## Sound Effects (OC-588, D-142)
 
-`sound-effects`, **Sound Effects**, is off by default under Drawer. It plays OpenRho's
+`sound-effects`, **Sound Effects** (Settings › Sessions, in every build), is off by default. It plays OpenRho's
 own sounds: soft sines with a breath of air, in D minor, rendered
 offline by `scripts/render-openrho-sounds.py` into 24 kHz 16-bit WAVs in `OpenCode/Core/Sounds`
 (about −23 dBFS, under 0.8 s each). A sound never carries meaning alone; each plays on the

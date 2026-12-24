@@ -72,6 +72,7 @@ nonisolated struct RealtimeSessionConfig: Equatable, Sendable {
   /// Semantic turn detection waits for a finished thought instead of a fixed
   /// silence, so a pause mid-sentence doesn't end the user's turn.
   var turnEagerness = "low"
+  var turns = VoiceTurns()
   /// Raise to Talk: whether the call starts at the ear (receiver) rather than on the speaker.
   var isAtEar = false
   /// The server brokering the session through `POST /api/experimental/voice/session`.
@@ -137,12 +138,7 @@ nonisolated struct RealtimeSessionConfig: Equatable, Sendable {
         "model": .string(transcriptionModel),
         "languages": .array(transcriptionLanguages.map { .string($0) }),
       ]),
-      "turn_detection": .object([
-        "type": .string("semantic_vad"),
-        "eagerness": .string(turnEagerness),
-        "create_response": .bool(true),
-        "interrupt_response": .bool(true),
-      ]),
+      "turn_detection": turns.detection(eagerness: turnEagerness),
     ]
     // Rho automatic choices stay absent: the negotiated grant owns those
     // defaults. Explicit catalog selections are still sent on the wire.

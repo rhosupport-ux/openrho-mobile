@@ -952,8 +952,8 @@ extra attempts; the identity is observational only (network-resilience.md).
     (`openAndCloseRedrawOnlyLeavesNotSessionComposerOrCatalogPerFrame`, which also holds
     an open and a close to zero catalog builds). The perf harness measures the open and the
     close as `picker_open` and `picker_close` (`PerfTransitionWindow`).
-- **Hide Unused Models** experiment (`hideModels`, OC-510; testers asked to hide models
-  and providers they never use). See [below](#hide-unused-models-experimental-hidemodels-oc-510).
+- **Hide Unused Models** (OC-510; testers asked to hide models
+  and providers they never use). See [below](#hide-unused-models-oc-510).
 - **Applying picks**: each send and compaction applies the waiting pick
   (`pendingModel`) with `POST …/model` just before its request, until an admitted send
   carries it (`modelApplied`). A queued mid-run send applies nothing; its pick
@@ -963,12 +963,11 @@ extra attempts; the identity is observational only (network-resilience.md).
   (“Couldn’t switch model: …”). A call applies it inside its `RetryBudget`; a session
   it creates with a refused model gets nothing sent (`pickWaiting`).
 
-## Agent Selection (experimental `agentSelection`, OC-511)
+## Agent Selection (OC-511)
 
-- Only its own switch turns it on: All Experiments leaves it out
-  ([experiments.md](experiments.md#all-experiments-p217)), so the row shows only the model
-  chip unless someone asks for agents.
-- Off, the composer is unchanged. On, an agent chip (the agent's name and a chevron,
+- On for everyone. With one agent the chip still stands there and names it. The
+  `agentSelection` case stays for tests (`ExperimentalFeature.isShipped`).
+- An agent chip (the agent's name and a chevron,
   `ComposerAgentChip`, `Composer/AgentPicker.swift`) sits before the model chip in the
   accessory row. It's a stock `Menu`: one Agent section of checkmark toggles, the server's
   primary agents (`GET /api/agent` for the session's directory, `mode` primary or all, not
@@ -1442,9 +1441,9 @@ extra attempts; the identity is observational only (network-resilience.md).
   silent and not retried. Voice steers do the same via
   `OpenCodeClient.moveToBackgroundBeforeSteer`.
 
-## Hide Unused Models (experimental `hideModels`, OC-510)
+## Hide Unused Models (OC-510)
 
-- **Settings › Models** (shown only with the experiment on, after Composer) lists the
+- **Settings › Models** (after Sessions) lists the
   server's providers (`GET /api/model` with no directory) with a summary (“All”, “4 of
   12”, “Hidden”). A provider's page has **Show <Provider>** and a searchable switch per
   model. A segmented choice at the top picks **Hide** (switch off what you never use) or
@@ -1461,4 +1460,4 @@ extra attempts; the identity is observational only (network-resilience.md).
   (`OnePickerShowAllCell`), which lists everything until the picker closes
   (`showsAllModels`, then **Show Fewer Models**). While any model is hidden it shows that
   row instead of **No Models** or the search empty state, even with nothing left to list.
-  Voice still lists the whole catalog. Off, it reads `models` exactly as before.
+  Voice still lists the whole catalog. With nothing chosen it reads `models` as they are.

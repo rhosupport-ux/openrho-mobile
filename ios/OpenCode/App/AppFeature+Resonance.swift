@@ -186,7 +186,7 @@ extension AppFeature.State {
   /// What the onboarding shows, from the real flow.
   var resonanceScreen: ResonanceScreen {
     var screen = ResonanceScreen()
-    screen.mode = resonance.mode
+    screen.picked = start.answers.hands
     screen.camera = resonance.camera
     screen.isLocked = resonance.lockedCode != nil
     screen.isManualOpen = resonance.isManualOpen
@@ -207,7 +207,7 @@ extension AppFeature.State {
     switch resonance.landing {
     case .connected:
       screen.page = .connected
-      screen.computerName = home?.server.friendlyName
+      screen.computerName = home?.server.ownName
       screen.host = home?.server.host
       return screen
     case .pairing(_, homeReady: true):

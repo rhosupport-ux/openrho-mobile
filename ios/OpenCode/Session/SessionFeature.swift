@@ -72,6 +72,10 @@ struct SessionFeature {
     var projects: [OpenCodeProject] = []
     /// Prompts offered above an empty draft (the first computer's session).
     var starterPrompts: [String] = []
+    /// The first computer's own first session: until it has a title it reads New Chat, the start's word.
+    var isFirstChat = false
+    /// The first session's computer has nothing to think with yet: OpenRho there still asks.
+    var lacksModels = false
     var items: [OpenCodeTranscriptItem] {
       didSet { itemsRevision = TranscriptItemsRevision() }
     }
@@ -337,7 +341,6 @@ struct SessionFeature {
     var sessionLinks: [String: SessionLinkTarget] = [:]
     @Shared(.favoriteModelIDs) var favoriteModelIDs: Set<String>
     @Shared(.modelVisibilityByServer) var modelVisibilityByServer: [String: ModelVisibility]
-    @Shared(.experimental(.hideModels)) var hideModelsExperiment = false
     @Shared(.recentModelIDs) var recentModelIDs: [String] = []
     @Shared(.modelVariants) var modelVariants: [String: String] = [:]
     @Shared(.modelDisplayNamesByServer) var modelDisplayNamesByServer: [String: ModelDisplayNames] = [:]

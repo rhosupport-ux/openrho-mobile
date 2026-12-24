@@ -1,3 +1,5 @@
+// Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
+// The change record lives in provenance/ios.json.
 import AppIntents
 import Foundation
 
@@ -66,8 +68,8 @@ nonisolated struct OpenCodeShortcuts: AppShortcutsProvider {
     AppShortcut(
       intent: StartVoiceCallIntent(),
       phrases: [
-        "Start a voice call in \(.applicationName)",
         "Call \(.applicationName)",
+        "Start a voice call in \(.applicationName)",
         "Talk to \(.applicationName)",
         "Call \(.applicationName) about \(\.$session)",
       ],

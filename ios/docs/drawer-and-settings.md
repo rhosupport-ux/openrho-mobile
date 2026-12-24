@@ -104,7 +104,8 @@ everyone since p217.
 - **The pill.** A session whose server drops shows a glass pill above the composer
   (`ServerConnectionPill`, `ServerConnectionNotice`): “Reconnecting to <name>…”, then
   “Couldn’t connect to <name>” with Try Again, or “Couldn’t sign in to <name>” with
-  Pair Again. When it's known why, it says that instead (`ServerAbsence`): “You have no
+  Pair Again, or Sign In when the computer came from the RHOBEAR account: that opens the
+  account sheet, where there is nothing to pair. When it's known why, it says that instead (`ServerAbsence`): “You have no
   internet”, or, for a signed-in computer, what the relay answers at `GET /v1/machines/:id`:
   “OpenRho is closed on <name>”, “Phone access is off on <name>”, “<name> is off or has no
   internet”, or “<name> isn’t connected” from an OpenRho that never says; with when it was
@@ -180,14 +181,22 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   lifts, a wake along a drag. Under Reduce Motion time stops: states cross-fade and the display
   link stops once settled. `OPENCODE_LAB_FIELD_TIME=<s>` (DEBUG) renders each scene `s` seconds
   in and holds it, for stills against the design.
-- **The first page's words and ways in.** Under the title, two lines say what OpenRho is. The
-  ways in, in order: Scan Code, Sign in with RHOBEAR (Your Servers once signed in; see RHOBEAR
-  Account below), “No OpenRho there yet? Send the link” (the share sheet with
-  `AppLinks.download`), and Add Server Manually last. On a screen under 780 pt tall (iPhone SE)
-  or over xLarge text the page flows as at accessibility sizes, so the mark never meets the words
-  (`ResonanceOnboardingPage.flows`).
-- **Pages, from real state** (`AppFeature.State.resonanceScreen`): Pair with your computer
-  (Desktop or CLI steps; the CLI's `opencode pair --remote` copies), Scan Code (the live camera
+- **The opening** (`ResonanceOpeningPage`). “This is OpenRho.” over the field, Show me and Skip. On a
+  short screen or over xLarge text the page flows as at accessibility sizes, so the mark never meets
+  the words. Everything after it belongs to the first start.
+- **The first start** (`Settings/Start`, `StartFeature`, wired in `AppFeature+Start.swift`). Four
+  scenes, then two rows: Connect my computer (sign in, the code, its address, or the link to send)
+  and Look around first. Every page has a way past and a way back, and nobody lands in pairing.
+  Pages, samples and the catalog come from `shared/first-start/start.json`, the same file on both
+  phones; samples are marked as examples and nothing in it names a price. `StartOverlay` draws it
+  over the opening, whose field rests while covered.
+- **Chat, Look around, You** (`App/StartTabsView.swift`). The app's bar, with or without a computer
+  (then Chat is an example). Chat stays mounted under the other two; the bar leaves while somebody
+  types or Settings is open, and a session or computer opened from elsewhere brings Chat back.
+- **About you** (`StartAnswers`, kept on the phone as `start-answers.json`). Each computer is told
+  once when it opens (`OpenCodeClient.tellAboutYou`): only what it doesn't know, unless changed
+  under You; a no to remembering stays a no. A computer that can't be told is asked again next time.
+- **Pages, from real state** (`AppFeature.State.resonanceScreen`): the opening, Scan Code (the live camera
   behind the viewfinder; Camera Access Is Off with Open Settings and Paste Link; No Camera
   Available with Paste Link only, as on the simulator), Pairing… with Cancel, Connected to
   <name>, and a failure (Couldn’t Pair, Couldn’t Connect to <name>, Couldn’t Load Sessions) with
@@ -281,16 +290,13 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
   lands is `AppFeature.PairingArrival` (`AppFeature+Pairing.swift`), decided when the
   code is redeemed. The install's first computer ever (`InstallHistory` isn't
   `.paired`; removing every computer doesn't reset it) opens a ready session (t485): `HomeFeature.Action.firstComputerPaired` makes a new draft in
-  `firstSessionProject`, the most recently used project that isn't the home folder or
-  root (`OpenCodeProject.isHomeFolder`; servers file stray sessions there), with
-  `SessionFeature.State.firstSessionStarters` as starter prompts. They stand above the
-  draft's recent projects under “Try Asking” (`StarterPromptList`) until the person
-  composes; a tap types one in, unsent (`starterPromptTapped`). Once the composer has
-  anything to send, the reducer clears them for good. On a brand-new server with no
-  non-home project and no root sessions, it opens a ready home draft (named “Home”,
-  hydrating late when `defaultDirectoryLoaded` arrives) with
-  `SessionFeature.State.firstHomeSessionStarters`; when sessions already exist it lands
-  as any new computer does. Every pairing that lands plays the
+  `firstSessionProject`, the computer's home folder (where Downloads is), else the most recently
+  used project, with `SessionFeature.State.firstSessionStarters(hands:)` as starter prompts: one
+  safe first job, then what was ticked under “Give it hands”. They stand as cards under
+  “What shall we do first?” (`StarterPromptList`), in the middle of the page and in the place of the
+  draft's recent projects, until the person composes; a tap types one in, unsent (`starterPromptTapped`). Once the composer has anything to send, the reducer
+  clears them for good. While that computer has no model yet (`lacksModels`), `OneThingLeft` stands
+  there instead and leaves by itself once it has one. Every pairing that lands plays the
   handshake: `.success` (the scan itself only taps) and a VoiceOver announcement
   naming the computer; nothing else shows on screen. Any other computer paired
   for the first time (no saved server is it or shares one of its addresses) opens
@@ -1038,7 +1044,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   `Motion.surface`; a swipe's release commits by `MotionRelease.shouldCommit` and settles
   from the finger's speed. Reduce Motion cross-fades, a swipe's release included. Every way
   in sets `HomeFeature.State.isSettingsShown`.
-- Root (D-145 option 2): the connection card; then Appearance, Sessions, Voice, and
+- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Voice, and
   Notifications; What’s New, **Controls & Shortcuts** (`settings-controls-and-shortcuts`) and
   **Send Feedback** (`settings-feedback`); Server Details while
   that experiment is on; then
@@ -1077,7 +1083,9 @@ window and every path below is off there (`SceneWindows.isSupported`,
     `“⌘↩︎ always sends.”`). Return inserts a new line unless enabled. **Send Voice as Audio**
     (`@Shared(.sendVoiceAsAudio)`, off by default per device) sends the recording to
     compatible models on a direct [dictation](composer.md#dictation) send. **Default Agent**
-    follows while Agent Selection is on.
+    follows.
+  - **Sound Effects** (`settings-sound-effects`), off by default
+    ([experiments.md](experiments.md#sound-effects-oc-588-d-142)).
   - Graduated experiments join the section for where they act; a new area gets a section
     here before it gets its own page.
 - **Appearance** page (`AppearanceSettingsView`, `ThemesSettingsView`, `Theme.swift`,

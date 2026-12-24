@@ -315,11 +315,13 @@ nonisolated extension OpenCodeClient {
         let url = target.endpoint(path: path, query: query) ?? url
         let sentAt = ContinuousClock.now
         do throws(OpenCodeClientError) {
-          return try await performOnce(
-            url: url, path: path, method: method, body: body, timeout: timeout,
-            followsRedirects: followsRedirects, longPoll: longPoll, isConnectionProbe: isConnectionProbe,
-            interruptibleSince: interruptible ? epoch : nil, server: target
-          )
+          return try await KeyDoorRequests.provingPhone(target, method: method, path: path, url: url, body: body) { proof throws(OpenCodeClientError) in
+            try await performOnce(
+              url: url, path: path, method: method, body: body, timeout: timeout,
+              followsRedirects: followsRedirects, longPoll: longPoll, isConnectionProbe: isConnectionProbe,
+              interruptibleSince: interruptible ? epoch : nil, server: target, proof: proof
+            )
+          }
         } catch {
           // The address in use didn't answer: the next attempt races again.
           if !isConnectionProbe, let transport = error.transport {
@@ -353,7 +355,8 @@ nonisolated extension OpenCodeClient {
     longPoll: Bool = false,
     isConnectionProbe: Bool = false,
     interruptibleSince epoch: ServerLinkEpoch? = nil,
-    server: OpenCodeServer
+    server: OpenCodeServer,
+    proof: String?
   ) async throws(OpenCodeClientError) -> MeasuredResponse {
 
     let collectsMetrics = LabMarks.needsNetworkMetrics
@@ -384,6 +387,7 @@ nonisolated extension OpenCodeClient {
       server.authorize(&request)
       request.setValue(PairedDeviceName.encoded, forHTTPHeaderField: PairedDeviceName.modelHeader)
       Self.applyCapabilities(&request)
+      if let proof { request.setValue(proof, forHTTPHeaderField: KeyDoor.askHeader) }
 
       correlation.identify(&request, requestID: requestID)
 
@@ -435,7 +439,8 @@ nonisolated extension OpenCodeClient {
             : locationMissing ? OpenCodeClientError.folderGoneMessage
             : "The server returned HTTP \(status).",
           statusCode: status,
-          retryAfter: OpenCodeClientError.retryAfter(http?.value(forHTTPHeaderField: "Retry-After"))
+          retryAfter: OpenCodeClientError.retryAfter(http?.value(forHTTPHeaderField: "Retry-After")),
+          refusal: OpenCodeClientError.refusal(in: data)
         )
       }
       ServerContact.shared.heard(from: server.persistenceID, at: response.url)

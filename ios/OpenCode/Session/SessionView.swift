@@ -505,6 +505,13 @@ struct SessionView: View {
       }
       }
     }
+    .overlay {
+      if store.lacksModels {
+        OneThingLeft(isAsking: store.isLoadingModels) { store.send(.catalogChanged(.models)) }
+          .padding(.top, headerHeight)
+          .transition(.opacity)
+      }
+    }
     .onGeometryChange(for: CGFloat.self) { $0.size.height.rounded() } action: { room in
       requestPanelMeasures.inputs.room = room
       syncRequestPanelInputs()

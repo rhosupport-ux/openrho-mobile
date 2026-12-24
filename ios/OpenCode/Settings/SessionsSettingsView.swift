@@ -4,7 +4,7 @@ import Sharing
 import SwiftUI
 
 /// Settings › Sessions: Open at Launch, New Sessions (where they start), Thinking and
-/// Composer (Return Key Sends and the default agent).
+/// Composer (Return Key Sends and the default agent), and Sound Effects.
 struct SessionsSettingsView: View {
   /// The folder the connected server was started in, once it has said.
   var defaultDirectory: String?
@@ -64,6 +64,7 @@ struct SessionsSettingsView: View {
         Text("Compatible models hear your recording. Stop before sending to edit the text instead.")
       }
       DefaultAgentSection { send(.defaultAgentChanged($0)) }
+      SoundEffectsSection(send: send)
     }
     .listSectionSpacing(.compact)
     .navigationTitle("Sessions")

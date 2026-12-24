@@ -7,6 +7,11 @@ import Testing
 
 @MainActor
 struct AppFeatureTests {
+  /// An install that has paired before: its first computer is `FirstComputerPairingTests`.
+  init() {
+    @Shared(.installHistory) var history
+    $history.withLock { $0 = .paired }
+  }
 
   @Test
   func notificationForRemovedServerDoesNotConnect() async {
@@ -711,7 +716,7 @@ struct AppFeatureTests {
       try await OpenCodeClient.liveValue.redeemPairing(link)
     }
     #expect(error?.statusCode == 401)
-    #expect(error?.message == "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Settings › Pairing in OpenRho desktop to make a fresh code.")
+    #expect(error?.message == "Couldn’t pair because this code expired or was already used. Pairing links work once and expire quickly—link previews in Messages or Slack can use them up. Open Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing) to make a fresh code.")
     #expect(fixture.requests.filter { $0.path == "/auth/connect/synth_code_1" }.count == 2)
   }
 

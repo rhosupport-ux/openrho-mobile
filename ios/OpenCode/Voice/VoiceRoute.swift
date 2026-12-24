@@ -1,6 +1,7 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 // The change record lives in provenance/ios.json.
 import Foundation
+import Sharing
 
 /// The only precedence table for a new call. Never contains a phone key.
 nonisolated enum VoiceRoute: Equatable, Sendable {
@@ -121,11 +122,12 @@ nonisolated enum VoiceRoute: Equatable, Sendable {
     // the server's `/api/experimental/voice/session`, so `serverVoice` stays
     // nil; the attached server is recorded as the session's target instead.
     let isRho = self == .server(.rhobearOmni)
+    @Shared(.voiceTurns) var turns
     return RealtimeSessionConfig(
       engine: engine, model: modelID, voice: voice,
       instructions: VoiceInstructions.build(context, route: self),
       tools: engine == .gptLive ? [] : VoiceInstructions.tools,
-      isAtEar: isAtEar, serverVoice: isServer && !isRho ? server : nil,
+      turns: turns, isAtEar: isAtEar, serverVoice: isServer && !isRho ? server : nil,
       provider: provider, liveDelegation: usesBrokerDelegator ? delegation : .client,
       unboundSpeechUsesInstructions: unboundSpeechUsesInstructions,
       rhoTargetServerID: isRho ? VoiceDelegatorWorkspace.serverID(server) : nil,

@@ -663,7 +663,7 @@ struct OpenCodeClientDecodingTests {
   @Test(arguments: [
     ("GET /api/form", WireFixture.Reply.status(401), "The server rejected these credentials."),
     ("GET /api/form", .status(500), "The server returned HTTP 500."),
-    ("GET /api/form", .json(status: 200, body: #"{"data":[{"id":"frm_bad"}]}"#), "The server response does not match the current OpenCode V2 contract."),
+    ("GET /api/form", .json(status: 200, body: #"{"data":[{"id":"frm_bad"}]}"#), "The server response does not match the current OpenRho V2 contract."),
     ("GET /api/permission/request", .status(404), "The server returned HTTP 404."),
   ])
   func pendingSnapshotDoesNotTreatRealFailuresAsEmpty(route: String, reply: WireFixture.Reply, message: String) async {

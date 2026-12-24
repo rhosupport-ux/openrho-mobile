@@ -92,20 +92,24 @@ extension SessionView {
           .frame(height: 0)
           .overlay(alignment: .bottom) {
             if showsDraftProjects {
-              VStack(spacing: StarterPromptTunables.listGap.value) {
+              VStack(spacing: 0) {
                 if showsStarterPrompts {
+                  let under = headerHeight + 50
                   StarterPromptList(prompts: store.starterPrompts) { store.send(.starterPromptTapped($0)) }
+                    // In the middle of the page, as the question they are.
+                    .visualEffect { list, room in list.offset(y: -max(0, (room.frame(in: .global).minY - under) / 2)) }
                     .transition(.opacity)
+                } else {
+                  DraftProjectList(
+                    identity: store.taskIdentity,
+                    server: store.server,
+                    projects: store.recentProjects,
+                    chosen: store.draftProject,
+                    isComposing: isComposingDraft,
+                    onPick: { store.send(.draftProjectTapped($0)) },
+                    onAll: { store.send(.projectButtonTapped) }
+                  )
                 }
-                DraftProjectList(
-                  identity: store.taskIdentity,
-                  server: store.server,
-                  projects: store.recentProjects,
-                  chosen: store.draftProject,
-                  isComposing: isComposingDraft,
-                  onPick: { store.send(.draftProjectTapped($0)) },
-                  onAll: { store.send(.projectButtonTapped) }
-                )
               }
               .transition(.opacity)
                     .hiddenUnderComposerPanel(composerPanelCovers)
