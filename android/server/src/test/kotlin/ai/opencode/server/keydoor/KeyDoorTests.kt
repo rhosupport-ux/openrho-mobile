@@ -152,4 +152,13 @@ class KeyDoorTests {
     fun theKeysNeverPrint() {
         assertFalse(keys.copy(computers = listOf("c")).toString().contains(keys.privateKey))
     }
+
+    /** The same words as the computer's `pushID` (rho key-door tests). */
+    @Test
+    fun eachComputerHasItsOwnPushID() {
+        val a = "A".repeat(43)
+        val b = "B".repeat(43)
+        assertEquals("d3d961d1-66a6-e962-a998-75a790e57a58", KeyDoor.pushID(phoneKey = a, computerKey = b))
+        assertNotEquals(KeyDoor.pushID(a, a), KeyDoor.pushID(a, b))
+    }
 }

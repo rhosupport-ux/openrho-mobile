@@ -159,6 +159,15 @@ object KeyDoor {
         return Box(phoneKey, lock.door, lock.at, action, provider, encode(sealed.enc), encode(sealed.ciphertext))
     }
 
+    /**
+     * The one id under which a computer that let this phone in sends it notices: worked out from both keys, so a phone
+     * from away can name no other phone's, and each computer has its own (the computer's: `pushID`).
+     */
+    internal fun pushID(phoneKey: String, computerKey: String): String {
+        val hex = sha256("OpenRho push id v1\n$phoneKey\n$computerKey".toByteArray()).take(16).joinToString("") { "%02x".format(it) }
+        return listOf(0..7, 8..11, 12..15, 16..19, 20..31).joinToString("-") { hex.substring(it) }
+    }
+
     internal fun asked(method: String, address: String, body: ByteArray) = "$method $address\n${encode(sha256(body))}"
 
     internal fun commit(computerKey: String, computerNonce: String) =

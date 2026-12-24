@@ -12,7 +12,9 @@ import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.keydoor.KeyDoorClient
 import ai.opencode.server.ServerSharedKeys
 import android.Manifest
 import android.content.Context
@@ -161,7 +163,8 @@ class SessionNotificationsClient(
  * The relay is stateless. It seals the FCM token, the build's push environment and a random
  * per-server `ref` into a callback URL, so the OpenCode server never sees the token and the relay
  * keeps nothing. The `ref` is this phone's device ID on that server and how a push finds its saved
- * server; it is random, never derived from the server's address or credentials.
+ * server: worked out from the keys both have since the phone was let in ([KeyDoorClient.pushID]), else random;
+ * never from the server's address or credentials.
  *
  * Registering ([OpenCodeClient.registerPushDevice]) gives the server the callback, this phone's
  * level and its P-256 public key, and returns the server's. The server seals each push with the
@@ -184,6 +187,7 @@ class SessionNotifications internal constructor(
     private val registered = HashMap<String, Registered>()
     private val keys get() = dependency(NotificationKeysClient)
     private val client get() = dependency(OpenCodeClient)
+    private val keyDoor get() = dependency(KeyDoorClient)
     private val saved get() = shared(savedKey)
     private var permissionRequest: CompletableDeferred<Boolean>? = null
 
@@ -195,7 +199,21 @@ class SessionNotifications internal constructor(
         val callbacks: Map<String, Callback> = emptyMap(),
         /** Server persistence ID → this phone's choice, where it isn't the default. */
         val settings: Map<String, PushSetting> = emptyMap(),
-    )
+        /** Server persistence ID → refs this phone had there before, until that server has dropped them: it would tell the person twice. */
+        val retired: Map<String, List<String>> = emptyMap(),
+    ) {
+        /** Takes the ref worked out for a server. One it was registered with before is kept as retired. */
+        fun taking(ref: String, key: String): Saved {
+            val old = refs[key]
+            if (old == ref) return this
+            val before = (retired[key].orEmpty() + listOfNotNull(old.takeIf { key in callbacks })) - ref
+            return copy(refs = refs + (key to ref), callbacks = callbacks - key, retired = retired + (key to before))
+        }
+
+        /** The server a push's ref belongs to. */
+        fun server(ref: String): String? =
+            refs.entries.firstOrNull { it.value == ref }?.key ?: retired.entries.firstOrNull { ref in it.value }?.key
+    }
 
     @Serializable
     data class Callback(
@@ -300,6 +318,7 @@ class SessionNotifications internal constructor(
             } else {
                 val ref = savedRef(key)
                 if (ref != null) client.removePushDevice(server, ref)
+                dropRetired(server, key)
                 registered.remove(key)
                 true
             }
@@ -317,7 +336,7 @@ class SessionNotifications internal constructor(
         val environment = pushEnvironment() ?: return false
         if (permissionStatus() != NotificationPermission.Enabled) return false
         val token = token() ?: return false
-        val ref = ref(key)
+        val ref = currentRef(server, key)
         val publicKey = keys.prepare(ref)
         var callback = saved.value.callbacks[key]
         if (callback == null || !callback.isReusable(token, environment, publicKey, RELAY_URL.toHttpUrlOrNull(), Instant.now())) {
@@ -334,8 +353,34 @@ class SessionNotifications internal constructor(
         keys.establish(ref, serverKey)
         registered[key] = Registered(callback.url, level, Instant.now().plusSeconds(86_400))
         AppLog.app.info { "Push device registered" }
+        dropRetired(server, key)
         syncMuted(server, key, ref)
         return true
+    }
+
+    /** This phone's ref at [server]: the one worked out from both keys once the computer let it in, else the saved one. */
+    internal suspend fun currentRef(server: OpenCodeServer, key: String): String {
+        keyDoor.pushID(server)?.let { worked ->
+            if (saved.value.refs[key] != worked) registered.remove(key)
+            saved.update { it.taking(worked, key) }
+        }
+        return ref(key)
+    }
+
+    /**
+     * Has the server drop the refs this phone had there before. One it can't be told of now is tried again with the
+     * next registration; until then its notices still open.
+     */
+    internal suspend fun dropRetired(server: OpenCodeServer, key: String) {
+        for (ref in saved.value.retired[key].orEmpty()) {
+            try {
+                client.removePushDevice(server, ref)
+            } catch (error: OpenCodeClientError) {
+                if (error.statusCode != 404) continue
+            }
+            saved.update { it.copy(retired = it.retired + (key to it.retired[key].orEmpty() - ref)) }
+            runCatching { keys.remove(ref) }
+        }
     }
 
     /** Makes this phone's silenced sessions on [server] match `SharedKeys.mutedSessionKeys`. */
@@ -369,9 +414,11 @@ class SessionNotifications internal constructor(
     suspend fun forget(serverKey: String) {
         registering.withLock {
             registered.remove(serverKey)
-            val ref = savedRef(serverKey)
-            saved.update { it.copy(refs = it.refs - serverKey, callbacks = it.callbacks - serverKey, settings = it.settings - serverKey) }
-            if (ref != null) {
+            val refs = listOfNotNull(savedRef(serverKey)) + saved.value.retired[serverKey].orEmpty()
+            saved.update {
+                it.copy(refs = it.refs - serverKey, callbacks = it.callbacks - serverKey, settings = it.settings - serverKey, retired = it.retired - serverKey)
+            }
+            for (ref in refs) {
                 runCatching { keys.remove(ref) }
                 SessionPushNotifications.removeServer(dependency(AppContext), ref)
             }
@@ -384,13 +431,13 @@ class SessionNotifications internal constructor(
 
     /** The saved server a tapped notification's `ref` belongs to, with its session; null when unknown or invalid. */
     fun destination(ref: String, sessionID: String): NotificationDestination? {
-        val serverKey = saved.value.refs.entries.firstOrNull { it.value == ref }?.key ?: return null
+        val serverKey = saved.value.server(ref) ?: return null
         return NotificationDestination(serverKey, sessionID).takeIf { it.isValid }
     }
 
     /** The saved server a push's `ref` belongs to. */
     fun server(ref: String): OpenCodeServer? {
-        val key = saved.value.refs.entries.firstOrNull { it.value == ref }?.key ?: return null
+        val key = saved.value.server(ref) ?: return null
         val servers = shared(ServerSharedKeys.savedServers).value + listOfNotNull(shared(ServerSharedKeys.savedServer).value)
         return servers.firstOrNull { it.persistenceID == key }
     }
