@@ -438,12 +438,12 @@ private struct StartKeep: View {
     }
     .padding(8)
     .frame(width: 62)
-    .background(ThemePalette.userBubble)
+    .background(ThemePalette.houseCard)
   }
 
   private func line(_ width: CGFloat, isMine: Bool) -> some View {
     Capsule()
-      .fill(isMine ? ThemePalette.accent.opacity(0.18) : ThemePalette.userBubble)
+      .fill(isMine ? ThemePalette.accent.opacity(0.18) : ThemePalette.houseCard)
       .frame(width: 166 * width, height: 12)
       .frame(maxWidth: .infinity, alignment: isMine ? .trailing : .leading)
   }
@@ -555,7 +555,7 @@ private struct StartServer: View {
           HStack(spacing: 8) {
             Image(systemName: "checkmark")
               .font(.footnote.weight(.semibold))
-              .foregroundStyle(ThemePalette.accent)
+              .foregroundStyle(ThemePalette.syntaxString)
               .accessibilityHidden(true)
             Text(line)
               .font(.subheadline)

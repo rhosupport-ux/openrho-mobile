@@ -1044,7 +1044,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   `Motion.surface`; a swipe's release commits by `MotionRelease.shouldCommit` and settles
   from the finger's speed. Reduce Motion cross-fades, a swipe's release included. Every way
   in sets `HomeFeature.State.isSettingsShown`.
-- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Voice, and
+- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, What May It Do (every lasting yes, taken back with a tap), Voice, and
   Notifications; What’s New, **Controls & Shortcuts** (`settings-controls-and-shortcuts`) and
   **Send Feedback** (`settings-feedback`); Server Details while
   that experiment is on; then

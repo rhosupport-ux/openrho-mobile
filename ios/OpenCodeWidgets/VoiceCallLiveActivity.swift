@@ -22,12 +22,12 @@ struct VoiceCallLiveActivity: Widget {
         }
       } compactLeading: {
         // Centred on the capsule end's centre: at 3 pt its ink sat ~4 pt toward the curve.
-        OpenCodeMark(height: 15)
-          .padding(.leading, 6.25)
+        OpenRhoMark(height: 15)
+          .padding(.leading, 4.5)
       } compactTrailing: {
         CompactTrailing(call: call)
       } minimal: {
-        OpenCodeMark(height: 15)
+        OpenRhoMark(height: 15)
       }
       .keylineTint(call.state == .ended ? CallDisplay.red : .white)
     }
@@ -70,7 +70,7 @@ private struct CallRow: View {
 
   var body: some View {
     HStack(spacing: 12) {
-      OpenCodeMark(height: markHeight)
+      OpenRhoMark(height: markHeight)
         .padding(.trailing, 2)
       CallStatus(call: call)
         .font(.system(size: timerSize, weight: .semibold))
@@ -156,15 +156,15 @@ private struct CallControls: View {
   }
 }
 
-/// OpenCode's mark, drawn in the foreground color.
-private struct OpenCodeMark: View {
+/// OpenRho's claw, drawn in the foreground color.
+private struct OpenRhoMark: View {
   var height: CGFloat
 
   var body: some View {
-    Image("OpenCodeMark")
+    Image("OpenRhoMark")
       .resizable()
       .aspectRatio(contentMode: .fit)
-      .frame(width: height * 0.8, height: height)
+      .frame(height: height)
       .accessibilityHidden(true)
   }
 }

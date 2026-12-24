@@ -273,6 +273,17 @@ struct SystemActionTests {
   }
 
   @Test
+  func aPagesWordsAreTypedAndOnlyVisibleOnes() throws {
+    func words(_ query: String) throws -> SystemAction.Destination? {
+      SystemAction(url: try #require(URL(string: "\(SystemAction.urlScheme)://new-session?\(query)")))?.destination
+    }
+    #expect(try words("prompt=Make%20it%20blue%2C%20please&from=make") == .words("Make it blue, please"))
+    #expect(try words("prompt=Blue%E2%80%AE%00%F3%A0%81%81") == .words("Blue"))
+    #expect(try words("prompt=%20") == .draft(projectID: nil))
+    #expect(try words("prompt=" + String(repeating: "a", count: SystemAction.wordsLimit + 1)) == .draft(projectID: nil))
+  }
+
+  @Test
   func linksNeverStartCalls() throws {
     #expect(SystemAction(url: try #require(URL(string: "opencode://call"))) == nil)
     #expect(SystemAction(url: try #require(URL(string: "https://session/ses_x"))) == nil)
@@ -515,6 +526,19 @@ struct SystemRoutingTests {
     #expect(store.state.sessionDetail?.isDraft == true)
     #expect(store.state.sessionDetail?.draftProject == docs)
     #expect(store.state.isSettingsShown == false)
+  }
+
+  @Test
+  func aPagesWordsGoBelowWhatIsTypedOnceAndAreNotSent() async {
+    var state = home()
+    state.sessionDetail?.draft = "Half typed"
+    let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
+      $0.openCodeClient.sendPrompt = { _, _, _, _, _, _, _ in Issue.record("A link must not send") }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.systemActionOpened(.words("Make it blue"), startsCall: false))
+    await store.send(.systemActionOpened(.words("Make it blue"), startsCall: false))
+    #expect(store.state.sessionDetail?.draft == "Half typed\n\nMake it blue")
   }
 
   @Test

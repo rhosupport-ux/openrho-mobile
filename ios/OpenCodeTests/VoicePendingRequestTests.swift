@@ -161,6 +161,9 @@ struct VoicePendingRequestTests {
     client.getSession = { [abattoir] _, _ in abattoir }
     client.cancelForm = { _, _, _, message in cancelled.withValue { $0.append(message) } }
     client.replyPermission = { _, _, _, _, message in replies.withValue { $0.append(message) } }
+    client.familyPendingRequests = { [abattoir] _, _, _ in
+      .init(permissions: [.init(id: "perm_1", sessionID: abattoir.id, action: "shell", resources: ["make deploy"])])
+    }
     let tools = workspace(client)
 
     _ = await tools.run(.init(callID: "c", name: "dismiss_question", arguments: #"{"form_id":"form_icon","note":"  Show me more icon prototypes first "}"#))
@@ -170,5 +173,22 @@ struct VoicePendingRequestTests {
     _ = await tools.run(.init(callID: "c", name: "reply_permission", arguments: #"{"request_id":"perm_1","decision":"reject","note":"Use the staging bucket"}"#))
     _ = await tools.run(.init(callID: "c", name: "reply_permission", arguments: #"{"request_id":"perm_1","decision":"once","note":"ignored"}"#))
     #expect(replies.value == ["Use the staging bucket", nil])
+  }
+
+  @Test func aCallCanRefuseABigThingButNeverAllowIt() async throws {
+    let replies = LockIsolated<[OpenCodePermissionReply]>([])
+    var client = OpenCodeClient.testValue
+    client.getSession = { [abattoir] _, _ in abattoir }
+    client.replyPermission = { _, _, _, reply, _ in replies.withValue { $0.append(reply) } }
+    client.familyPendingRequests = { [abattoir] _, _, _ in
+      .init(permissions: [.init(
+        id: "perm_1", sessionID: abattoir.id, action: "shell", resources: ["rm -r summer"], metadata: ["guard": .object([:])]
+      )])
+    }
+    let tools = workspace(client)
+    for decision in ["once", "always", "reject"] {
+      _ = await tools.run(.init(callID: "c", name: "reply_permission", arguments: #"{"request_id":"perm_1","decision":"\#(decision)"}"#))
+    }
+    #expect(replies.value == [.reject])
   }
 }

@@ -127,6 +127,7 @@ extension HomeFeature {
       AppLog.app.info("first computer opens a ready session projects=\(state.projects.count)")
       state.sessionDetail = state.makeDraft(directory: directory, reason: "you paired your first computer")
       state.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters(hands: answers.hands)
+      state.sessionDetail?.isFirstChat = true
       return .none
 
     case .drawerOpenRequestHandled:

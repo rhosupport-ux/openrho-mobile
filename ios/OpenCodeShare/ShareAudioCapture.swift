@@ -224,6 +224,7 @@ nonisolated enum ShareDirectAudioCapture {
 
 @MainActor
 final class ShareWebAudioCapture: NSObject, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   enum Event {
     case pcm(AVAudioPCMBuffer)
     case failed(String)
@@ -511,6 +512,7 @@ final class ShareWebAudioCapture: NSObject, WKNavigationDelegate, WKUIDelegate, 
 }
 
 private final class WeakScriptMessageHandler: NSObject, WKScriptMessageHandler {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   weak var target: WKScriptMessageHandler?
 
   init(_ target: WKScriptMessageHandler) {

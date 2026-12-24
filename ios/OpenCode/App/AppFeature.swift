@@ -1104,7 +1104,7 @@ struct AppFeature {
     let sessionID: String? = switch action.destination {
     case let .session(id): id
     case .lastViewed: state.lastViewedSessionIDs[home.server.persistenceID]
-    case .draft: nil
+    case .draft, .words: nil
     }
     if let sessionID, !home.sessions.contains(where: { $0.id == sessionID }) {
       let server = home.server

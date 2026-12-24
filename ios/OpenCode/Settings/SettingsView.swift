@@ -108,6 +108,12 @@ struct SessionSettingsView: View {
         }
         .accessibilityIdentifier("settings-models")
         NavigationLink {
+          WhatMayItDoView(server: home.server)
+        } label: {
+          SettingsRow("What May It Do", symbol: "hand.raised.fill", color: .orange)
+        }
+        .accessibilityIdentifier("settings-what-may-it-do")
+        NavigationLink {
           VoiceSettingsView(server: home.server, sessions: home.sessions) { home.send(.settings($0)) }
         } label: {
           SettingsRow("Voice", symbol: "waveform", color: .indigo, value: voiceModeEnabled ? "On" : "Off")

@@ -108,18 +108,30 @@ struct StartButton: View {
   }
 
   var body: some View {
-    let button = Button(action: action) {
-      Text(title)
-        .font(.headline)
-        .multilineTextAlignment(.center)
-        .fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: .infinity)
-    }
     if isPrimary {
-      button.openCodePrimaryButton().tint(ThemePalette.accent)
+      Button(action: action) { label }
+        .openCodePrimaryButton()
+        .tint(ThemePalette.accent)
     } else {
-      button.openCodeSecondaryButton()
+      Button(action: action) {
+        label
+          .foregroundStyle(ThemePalette.text)
+          .padding(.horizontal, 16)
+          .padding(.vertical, 12)
+          .frame(minHeight: 50)
+          .background(ThemePalette.houseCard, in: .capsule)
+          .openCodeTapTarget()
+      }
+      .openCodePressStyle()
     }
+  }
+
+  private var label: some View {
+    Text(title)
+      .font(.headline)
+      .multilineTextAlignment(.center)
+      .fixedSize(horizontal: false, vertical: true)
+      .frame(maxWidth: .infinity)
   }
 }
 
@@ -182,7 +194,7 @@ extension View {
   func startCard(isChosen: Bool = false) -> some View {
     background {
       RoundedRectangle(cornerRadius: 20, style: .continuous)
-        .fill(isChosen ? AnyShapeStyle(ThemePalette.accent.opacity(0.18)) : AnyShapeStyle(ThemePalette.userBubble))
+        .fill(isChosen ? AnyShapeStyle(ThemePalette.accent.opacity(0.18)) : AnyShapeStyle(ThemePalette.houseCard))
     }
     .clipShape(.rect(cornerRadius: 20, style: .continuous))
   }

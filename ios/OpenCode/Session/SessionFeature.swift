@@ -72,6 +72,8 @@ struct SessionFeature {
     var projects: [OpenCodeProject] = []
     /// Prompts offered above an empty draft (the first computer's session).
     var starterPrompts: [String] = []
+    /// The first computer's own first session: until it has a title it reads New Chat, the start's word.
+    var isFirstChat = false
     /// The first session's computer has nothing to think with yet: OpenRho there still asks.
     var lacksModels = false
     var items: [OpenCodeTranscriptItem] {
@@ -357,6 +359,9 @@ struct SessionFeature {
     @Shared(.uploadUnsupportedServerIDs) var uploadUnsupportedServerIDs: Set<String>
     @Shared(.returnKeySends) var returnKeySends = false
     @Shared(.thinkingView) var thinkingView = .folded
+    /// How freely this chat's agent works, as the computer last said; nil where it has no such choice.
+    var guardState: GuardState?
+    var guardSessionID: String?
     @Shared(.sendVoiceAsAudio) var sendVoiceAsAudio = false
 
     /// Plain optional, not `@Presents`: the Session sheet's state outlives the sheet
@@ -667,6 +672,7 @@ struct SessionFeature {
     case thoughtTapped
     /// The session menu's Thinking.
     case thinkingViewChanged(ThinkingView)
+    case guardChoice(GuardChoiceAction)
     /// One thought has gone on for `ThinkingOffer.after`.
     case thinkingRanLong(thoughtID: String)
     /// Nil is Keep Going.

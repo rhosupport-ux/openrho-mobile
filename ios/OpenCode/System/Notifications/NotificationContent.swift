@@ -61,7 +61,16 @@ nonisolated enum NotificationContent {
     return NotificationCrypto.isValid(sessionID: sessionID) ? sessionID : nil
   }
 
-  static func content(_ original: UNNotificationContent, verified: Verified?) -> UNMutableNotificationContent {
+  /// "Hide Words on the Lock Screen", kept where the extension that writes the notification reads it.
+  static let hidesWordsKey = "notifications.hidesWords"
+  static var hidesWords: Bool {
+    guard AppGroup.containerURL != nil else { return false }
+    return UserDefaults(suiteName: AppGroup.identifier)?.bool(forKey: hidesWordsKey) ?? false
+  }
+
+  static func content(
+    _ original: UNNotificationContent, verified: Verified?, hidesWords: Bool = hidesWords
+  ) -> UNMutableNotificationContent {
     let content = placeholder(original)
     // Keep the encrypted envelope so the app authenticates independently on tap.
     // No clear siblings (including the separate local-share router) survive.
@@ -69,8 +78,12 @@ nonisolated enum NotificationContent {
       content.userInfo = ["opencode": envelope.filter { ["v", "ref", "box"].contains($0.key) }]
     }
     guard let verified else { return content }
-    content.title = verified.payload.title
-    content.body = verified.payload.body
+    if hidesWords {
+      content.body = "Your agent is done or needs you."
+    } else {
+      content.title = verified.payload.title
+      content.body = verified.payload.body
+    }
     content.userInfo = ["opencode": ["v": 2, "ref": verified.ref, "box": verified.box]]
     content.threadIdentifier = "\(verified.ref):\(verified.payload.sessionID)"
     return content

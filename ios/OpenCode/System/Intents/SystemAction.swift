@@ -15,6 +15,8 @@ nonisolated struct SystemAction: Equatable, Sendable {
     case session(String)
     /// A New Session draft, in a project when one is named.
     case draft(projectID: String?)
+    /// A New Session draft with words from a web page typed in, never sent.
+    case words(String)
   }
 
   /// Which surface made it, for the call trigger log line.
@@ -49,8 +51,9 @@ nonisolated extension SystemAction {
   static let urlScheme = OpenRhoIdentity.urlScheme
 
   /// `openrho://session/<id>?server=<key>` and
-  /// `openrho://new-session?server=<key>&project=<id>`. Links only open:
-  /// a web page must never be able to start a call.
+  /// `openrho://new-session?server=<key>&project=<id>` or `openrho://new-session?prompt=<words>`,
+  /// the words percent-encoded plain text. Links only open: a web page must
+  /// never be able to start a call or send a message.
   init?(url: URL) {
     guard url.scheme?.lowercased() == Self.urlScheme,
           let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return nil }
@@ -66,10 +69,29 @@ nonisolated extension SystemAction {
     case "last-session":
       self.init(serverKey: query["server"], destination: .lastViewed)
     case "new-session":
+      if let words = query["prompt"].flatMap(Self.words) {
+        self.init(serverKey: query["server"], destination: .words(words))
+        return
+      }
       self.init(serverKey: query["server"], destination: .draft(projectID: query["project"]))
     default:
       return nil
     }
+  }
+
+  static let wordsLimit = 2_000
+
+  /// What a page may type into the message box: visible text, up to `wordsLimit`.
+  private static func words(_ text: String) -> String? {
+    let visible = text.unicodeScalars.filter { scalar in
+      if scalar == "\n" || scalar == "\u{200C}" || scalar == "\u{200D}" { return true }
+      switch scalar.properties.generalCategory {
+      case .control, .format, .privateUse, .surrogate, .unassigned: return false
+      default: return true
+      }
+    }
+    let words = String(String.UnicodeScalarView(visible)).trimmingCharacters(in: .whitespacesAndNewlines)
+    return words.isEmpty || words.count > wordsLimit ? nil : words
   }
 }
 
