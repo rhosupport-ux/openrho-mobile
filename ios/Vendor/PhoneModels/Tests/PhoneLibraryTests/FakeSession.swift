@@ -12,7 +12,7 @@ final class FakeSession: PhoneLibrarySession, @unchecked Sendable {
 
   private let lock = NSLock()
   private var storedCalls: [Call] = []
-  private var generations: [String: Int] = [:]
+  private var cancelPrefixes: [String] = []
   private var holding = false
   private var held: [CheckedContinuation<Void, Never>] = []
 
@@ -25,6 +25,12 @@ final class FakeSession: PhoneLibrarySession, @unchecked Sendable {
   var gated = false
   /// Turns the first byte of the first piece, so the check value does not match.
   var corruptFirstByte = false
+  /// Turns the first byte of the first piece of this file only.
+  var corruptPath: String?
+  /// The whole file, by the path in its address. `payload` is used for a path with no entry here.
+  var payloads: [String: Data] = [:]
+  /// Pieces of these files are held until `releaseAll()`.
+  var holdPaths: Set<String> = []
   /// What the website's list and file calls answer.
   var apiBody: Data?
   /// Where the website points for the file itself. Not huggingface.co, so the secret must not go there.
@@ -115,9 +121,10 @@ final class FakeSession: PhoneLibrarySession, @unchecked Sendable {
     return try await servePiece(url: url, request: request, destination: destination)
   }
 
+  /// Stops the pieces writing into this folder and into every folder below it, as the real downloader does.
   func cancelDownloads(in folder: URL) async {
     let path = folderPath(folder)
-    lock.withLock { generations[path, default: 0] += 1 }
+    lock.withLock { cancelPrefixes.append(path) }
     releaseAll()
   }
 
@@ -142,20 +149,24 @@ final class FakeSession: PhoneLibrarySession, @unchecked Sendable {
   ) async throws -> PhoneHTTPResult {
     let range = Self.parseRange(request.value(forHTTPHeaderField: "Range"))
     let start = range?.lowerBound ?? 0
+    let name = Self.filePath(in: url)
+    let data = name.flatMap { payloads[$0] } ?? payload
     let folder = destination.map { folderPath($0.deletingLastPathComponent()) }
-    let before = folder.map { generation($0) } ?? 0
-    if let holdFromByte, start >= holdFromByte {
+    let before = folder.map { cancelCount($0) } ?? 0
+    let heldFrom = holdFromByte.map { start >= $0 } ?? false
+    let heldFile = name.map { holdPaths.contains($0) } ?? false
+    if heldFrom || heldFile {
       await waitIfHolding()
     }
-    if let folder, generation(folder) != before {
+    if let folder, cancelCount(folder) != before {
       throw URLError(.cancelled)
     }
-    guard start < payload.count else {
+    guard start < data.count else {
       return PhoneHTTPResult(status: 416, headers: [:], body: Data(), url: url)
     }
-    let end = min(range?.upperBound ?? payload.count - 1, payload.count - 1)
-    var piece = payload.subdata(in: start..<(end + 1))
-    if corruptFirstByte, start == 0, !piece.isEmpty {
+    let end = min(range?.upperBound ?? data.count - 1, data.count - 1)
+    var piece = data.subdata(in: start..<(end + 1))
+    if corruptFirstByte || (corruptPath != nil && corruptPath == name), start == 0, !piece.isEmpty {
       piece[piece.startIndex] = piece[piece.startIndex] &+ 1
     }
     if let destination {
@@ -169,10 +180,11 @@ final class FakeSession: PhoneLibrarySession, @unchecked Sendable {
     return PhoneHTTPResult(status: 206, headers: [:], body: piece, url: url)
   }
 
-  private func generation(_ path: String) -> Int {
+  /// How many times this folder or a folder above it was asked to stop. A piece that sees a change is cancelled.
+  private func cancelCount(_ path: String) -> Int {
     lock.lock()
     defer { lock.unlock() }
-    return generations[path] ?? 0
+    return cancelPrefixes.filter { path == $0 || path.hasPrefix($0 + "/") }.count
   }
 
   private func folderPath(_ url: URL) -> String {
@@ -195,6 +207,14 @@ final class FakeSession: PhoneLibrarySession, @unchecked Sendable {
         continuation.resume()
       }
     }
+  }
+
+  /// The path of the file in the address, after `/resolve/<commit>/`.
+  static func filePath(in url: URL) -> String? {
+    guard let range = url.path.range(of: "/resolve/") else { return nil }
+    let rest = url.path[range.upperBound...]
+    guard let slash = rest.firstIndex(of: "/") else { return nil }
+    return String(rest[rest.index(after: slash)...])
   }
 
   static func parseRange(_ text: String?) -> ClosedRange<Int>? {
