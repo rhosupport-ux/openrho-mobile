@@ -1601,7 +1601,7 @@ class VoiceFeature : Reducer<VoiceFeature.State, VoiceFeature.Action> {
             get() {
                 val servers = shared(ai.opencode.server.ServerSharedKeys.savedServers).value
                 val current = shared(ai.opencode.server.ServerSharedKeys.savedServer).value
-                return servers + listOfNotNull(current)
+                return (servers + listOfNotNull(current)).filterNot { it.isThisPhone }
             }
 
         /** How long an ended call's notification lingers. */

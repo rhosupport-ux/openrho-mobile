@@ -8,6 +8,7 @@ android {
 
 dependencies {
     api(project(":engine"))
+    api(project(":phone"))
     api(project(":server"))
     testImplementation(testFixtures(project(":server")))
 }

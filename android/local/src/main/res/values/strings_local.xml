@@ -19,4 +19,7 @@
     <string name="local_hand_over_too_old">%1$s can’t take over a chat yet. Update OpenRho there.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
     <string name="local_hand_over_failed">Couldn’t hand this chat to %1$s. %2$s</string>
+    <!-- %1$s is “this phone” or “this tablet”. -->
+    <string name="local_no_model">There is no model on %1$s. Get one in Settings, under Models.</string>
+    <string name="local_model_gone">This chat’s model is no longer on %1$s. Pick another one.</string>
 </resources>

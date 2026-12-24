@@ -10,6 +10,7 @@ import ai.opencode.engine.ToolQuestion
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
+import ai.opencode.server.THIS_PHONE_URL
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.OpenCodeLiveContentEvent
@@ -46,12 +47,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
-/** The phone itself, as one more server in the list. Nothing sent to it leaves the phone. */
-val OpenCodeServer.isThisPhone: Boolean get() = url == THIS_PHONE_URL
-
 fun thisPhoneServer(): OpenCodeServer = OpenCodeServer(url = THIS_PHONE_URL, username = "", password = "", name = thisPhoneName())
-
-internal const val THIS_PHONE_URL = "phone://local"
 
 internal fun thisPhoneName(): String = localized(if (ThisDevice.isTablet) R.string.local_this_tablet else R.string.local_this_phone)
 

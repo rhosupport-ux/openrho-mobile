@@ -28,6 +28,9 @@ class PhoneEngine(private val programs: File, private val folder: File) {
 
     class Failed(message: String) : Exception(message)
 
+    /** The engine is made for 64-bit ARM, which every phone we know has; an emulator on a PC hasn't. */
+    val isHere: Boolean get() = File(programs, PROGRAM).isFile
+
     /** Reads [model] into memory and returns once it can answer. Cancelling takes the child down again. */
     suspend fun start(model: File, window: Int = 8192, threads: Int = threads()): Running = withContext(Dispatchers.IO) {
         val port = ServerSocket(0, 1, InetAddress.getLoopbackAddress()).use { it.localPort }
