@@ -195,6 +195,15 @@ class SystemIntegrationTests {
     }
 
     @Test
+    fun aPagesWordsGoBelowWhatIsTypedOnce() = runTest {
+        val store = homeStore(this, { home().detail { it.withDraft("Half typed") } })
+        store.exhaustive = false
+        store.send(opened(SystemAction.Destination.Words("Make it blue"), startsCall = false))
+        store.send(opened(SystemAction.Destination.Words("Make it blue"), startsCall = false))
+        assertEquals("Half typed\n\nMake it blue", store.state.sessionDetail?.draft)
+    }
+
+    @Test
     fun anOpenDraftKeepsItsText() = runTest {
         val store = homeStore(this, { home().detail { it.withDraft("Half typed") } })
         store.exhaustive = false

@@ -3,6 +3,8 @@ package ai.opencode.feature.system.notifications
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.ExperimentalFeatures
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
@@ -83,7 +85,7 @@ internal object PushNotifications {
         }
         val permission = message.permission
         val replyTo = SessionNotifications.shared.server(ref)
-        if (permission != null && replyTo != null && dependency(ExperimentalFeatures)(ExperimentalFeature.autoAcceptPermissions)) {
+        if (permission != null && permission.guard == null && replyTo != null && dependency(ExperimentalFeatures)(ExperimentalFeature.autoAcceptPermissions)) {
             val client = dependency(OpenCodeClient)
             // Blocks FCM's thread, which is what keeps the process alive until the reply is sent.
             val accepted = runBlocking {
@@ -191,6 +193,19 @@ internal object PushNotifications {
             .setSmallIcon(R.drawable.ic_opencode_mark)
             .setContentTitle(NotificationContent.PLACEHOLDER_TITLE)
             .setContentText(hiddenText(shown.kind))
+        if (shared(SharedKeys.hidesNotificationWords).value) {
+            hidden.setAutoCancel(true)
+                .setGroup(group)
+                .setContentIntent(open)
+                .setDeleteIntent(broadcast(context, PushActionReceiver.ACTION_DISMISSED, target.copy(title = NotificationContent.PLACEHOLDER_TITLE)))
+            if (message.time > 0) hidden.setWhen(message.time)
+            hidden.extras.putString(SessionPushNotifications.EXTRA_SESSION, message.sessionID)
+            hidden.extras.putString(SessionPushNotifications.EXTRA_STATUS, message.type)
+            runCatching { NotificationManagerCompat.from(context).notify(key, SessionPushNotifications.NOTIFICATION_ID, hidden.build()) }
+                .onFailure { AppLog.app.error { "Push notification not posted: ${it::class.java.simpleName}" } }
+            postSummary(context, key, group, folder = null, channel)
+            return
+        }
         val builder = NotificationCompat.Builder(context, channel)
             .setSmallIcon(R.drawable.ic_opencode_mark)
             .setContentTitle(shown.title)

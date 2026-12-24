@@ -18,6 +18,9 @@ data class OpenCodePermissionRequest(
     @Serializable
     data class Source(val messageID: String, val id: String)
 
+    /** Delete, send, publish, pay, another computer: only a person's own yes answers it, never a switch. */
+    val isBigThing: Boolean get() = metadata?.containsKey("guard") == true
+
     /** An edit's unified diff (`metadata.files[0].patch`) and its file. */
     val filePreview: Pair<String, String>?
         get() {

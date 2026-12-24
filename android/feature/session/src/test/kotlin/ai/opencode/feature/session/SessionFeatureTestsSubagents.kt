@@ -248,6 +248,26 @@ class SessionFeatureTestsSubagents {
         assertFalse(store.state.hasPendingRequests)
     }
 
+    @Test fun autoAcceptNeverAnswersABigThing() = sessionTest { h ->
+        val root = testSession(id = "ses_root", title = "Root", directory = "/tmp/demo")
+        val permission = OpenCodePermissionRequest(
+            id = "per_big", sessionID = root.id, action = "shell", resources = listOf("rm -r summer"),
+            metadata = mapOf("guard" to json.decodeFromString<ai.opencode.server.model.OpenCodeJSONValue>("""{"mode":"big","findings":[]}""")),
+        )
+        val replies = LockIsolated(listOf<String>())
+        val store = h.store(h.makeState(session = root, hasRenderedFirstContentFrame = false)) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.autoAcceptPermissions))
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                replyPermission = { _, _, requestID, _, _ -> replies.append(requestID) },
+            )
+        }
+        store.exhaustive = false
+        store.send(Action.PendingRequestsResponse(sessionID = root.id, result = Result.success(OpenCodePendingRequests(permissions = listOf(permission), forms = emptyList()))))
+        store.finish()
+        assertEquals(emptyList<String>(), replies.value)
+        assertTrue(store.state.hasPendingRequests)
+    }
+
     @Test fun formsInitializeDefaultsAndSubmitActiveAnswers() = sessionTest { h ->
         val form = json.decodeFromString(
             OpenCodeFormRequest.serializer(),

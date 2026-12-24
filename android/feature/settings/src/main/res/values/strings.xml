@@ -58,6 +58,8 @@
     <string name="settings_notifications_notify_about">Notify About</string>
     <string name="settings_notifications_level_all">Everything</string>
     <string name="settings_notifications_level_attention">Only When It Needs Me</string>
+    <string name="settings_notifications_hide_words">Hide words on the lock screen</string>
+    <string name="settings_notifications_hide_words_summary">With hidden words, a notification says only that your agent is done or needs you.</string>
     <string name="settings_notifications_off_footer">Get a notification when a session finishes, asks a question or needs permission.</string>
     <string name="settings_notifications_blocked_footer">Notifications are turned off for OpenRho in Android settings.</string>
     <string name="settings_notifications_unsupported_footer">This server doesn’t support notifications. Update OpenRho on your server.</string>

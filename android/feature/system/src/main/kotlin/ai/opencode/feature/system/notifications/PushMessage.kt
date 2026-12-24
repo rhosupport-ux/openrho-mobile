@@ -41,6 +41,9 @@ data class PushMessage(
         val resourceCount: Int? = null,
         val decisions: List<String> = emptyList(),
         val truncated: Boolean = false,
+        /** A big thing (delete, send, publish, pay, another computer): the computer's words for it. */
+        val message: String? = null,
+        val guard: JsonObject? = null,
     )
 
     @Serializable
