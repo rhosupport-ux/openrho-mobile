@@ -563,7 +563,11 @@ struct ModelLevelBars: View {
 
   /// Each bar's height as a share of the tallest: from 5/13 up to the full height.
   static func heights(count: Int) -> [Double] {
-    (0..<count).map { i in (5 + 8 * Double(i) / Double(max(1, count - 1))) / 13 }
+    let last = Double(max(1, count - 1))
+    return (0..<count).map { (i: Int) -> Double in
+      let grown: Double = 8 * Double(i) / last
+      return (5 + grown) / 13
+    }
   }
 
   var body: some View {
