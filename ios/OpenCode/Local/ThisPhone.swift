@@ -14,8 +14,9 @@ nonisolated enum ThisPhone {
 
   /// The app's own folder. The folder shared with our other apps needs an App Group first.
   private static let home = URL.applicationSupportDirectory.appending(path: "ThisPhone", directoryHint: .isDirectory)
-  private static let models = home.appending(path: "Models", directoryHint: .isDirectory)
-  private static let downloads = PhoneLibraryLiveSession(folder: models)
+  static let models = home.appending(path: "Models", directoryHint: .isDirectory)
+  /// The only downloader of the app: iOS allows one for each background identifier.
+  static let downloads = PhoneLibraryLiveSession(folder: models)
 
   static let library = PhoneLibrary(folder: models, session: downloads)
   static let server = LocalServer(folder: home.appending(path: "Chats", directoryHint: .isDirectory)) { model, history, always, ask in
@@ -109,7 +110,4 @@ nonisolated enum ThisPhone {
     // The one in use stays until the person switches: its chats are still there to read.
     if !canAnswer, listed, current?.isThisPhone != true { $servers.withLock { $0.removeAll(where: \.isThisPhone) } }
   }
-
-  /// iOS woke the app for pieces that arrived while it slept.
-  static func takeBackgroundDownloads(_ done: @escaping () -> Void) { downloads.handleBackgroundEvents(completion: done) }
 }

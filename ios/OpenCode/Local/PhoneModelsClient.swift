@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import PhoneLibrary
 
 /// The iPhone's own models, as the page "Models on this iPhone" sees them: what
 /// can run here, how far each download is, and what Hugging Face has to offer.
@@ -23,9 +24,16 @@ nonisolated struct PhoneModelsClient: Sendable {
   var usedBytes: @Sendable () async -> Int64 = { 0 }
   var search: @Sendable (String) async -> Result<[PhoneModelSearchHit], PhoneSearchFailure> = { _ in .success([]) }
   var details: @Sendable (PhoneModelHit) async -> Result<PhoneModelDetails, PhoneModelFailure> = { hit in
-    .success(PhoneModelDetails(repo: hit.repo, isGated: hit.isGated, files: []))
+    .success(PhoneModelDetails(repo: hit.repo, commit: "", isGated: hit.isGated, files: []))
   }
-  var phoneMemory: @Sendable () async -> PhoneMemory = { PhoneMemory(freeBytes: 0, totalBytes: 0) }
+  /// Makes a found file into a model the page can get, keeps its card beside
+  /// the models, and answers the offer to start. `commit` is the fixed version
+  /// the files were listed at, never "main".
+  var addFound: @Sendable (PhoneModelSearchHit, PhoneModelFile, String) async -> Result<PhoneModelOffer, PhoneModelFailure> = {
+    _, _, _ in .failure(.other("Couldn’t add this model. Try again."))
+  }
+  /// The iPhone's free and total space on disk, in bytes.
+  var phoneMemory: @Sendable () async -> PhoneSpace = { PhoneSpace(freeBytes: 0, totalBytes: 0) }
   /// Apple's own model when this iPhone has it; nil when it does not.
   var appleOnDevice: @Sendable () async -> AppleOnDeviceModel? = { nil }
   var link: @Sendable () async -> PhoneLink = { .wifi }
@@ -39,36 +47,7 @@ nonisolated struct PhoneModelsClient: Sendable {
 }
 
 nonisolated extension PhoneModelsClient: DependencyKey {
-  /// TODO: join every member to `PhoneLibrary`, which fetches and keeps the
-  /// files (the other worker's side of `PhoneLibraryAPI.swift`), including
-  /// `keyCheck` and gated search reading `@Shared(.huggingFaceAPIKey)`. Until
-  /// then the page says plainly that this iPhone cannot show its models yet,
-  /// rather than failing on a promise it cannot keep.
-  static let liveValue = Self(
-    catalog: {
-      AppLog.app.notice("Phone models: catalog asked before PhoneLibrary is joined")
-      return []
-    },
-    states: {
-      AsyncStream { continuation in
-        continuation.yield([:])
-        continuation.finish()
-      }
-    },
-    load: { _, _ in .other("Couldn’t start this download. Try again.") },
-    pause: { _ in },
-    resume: { _ in },
-    delete: { _ in },
-    usedBytes: { 0 },
-    search: { _ in .failure(.other("Couldn’t search Hugging Face. Try again.")) },
-    details: { _ in .failure(.other("Couldn’t show this model’s files. Try again.")) },
-    phoneMemory: { PhoneMemory(freeBytes: 0, totalBytes: 0) },
-    appleOnDevice: { nil },
-    link: { .wifi },
-    keyCheck: { .other("Couldn’t check the key yet. Try again later.") },
-    inUse: { nil },
-    use: { _ in }
-  )
+  // The live client joins `PhoneLibrary` and lives in `PhoneModelsLive.swift`.
 
   /// Believable data for previews and for looking at the page without a phone
   /// full of models: one downloading, one ready, one paused, and the rest.
@@ -101,14 +80,28 @@ nonisolated extension PhoneModelsClient: DependencyKey {
     details: { hit in
       let isLlama = hit.repo.contains("Llama")
       let files = isLlama
-        ? [PhoneModelFile(name: "Llama-3.3-8B-Instruct-Q4_K_M.gguf", bytes: 4_900_000_000, shape: "Q4_K_M")]
+        ? [
+            PhoneModelFile(
+              name: "Llama-3.3-8B-Instruct-Q4_K_M.gguf", bytes: 4_900_000_000,
+              shape: "Q4_K_M", verdict: .slowly
+            )
+          ]
         : [
-            PhoneModelFile(name: "Qwen3.5-4B-Q4_K_M.gguf", bytes: 2_700_000_000, shape: "Q4_K_M"),
-            PhoneModelFile(name: "Qwen3.5-4B-Q8_0.gguf", bytes: 4_300_000_000, shape: "Q8_0"),
+            PhoneModelFile(
+              name: "Qwen3.5-4B-Q4_K_M.gguf", bytes: 2_700_000_000,
+              shape: "Q4_K_M", verdict: .well
+            ),
+            PhoneModelFile(
+              name: "Qwen3.5-4B-Q8_0.gguf", bytes: 4_300_000_000,
+              shape: "Q8_0", verdict: .slowly
+            ),
           ]
       return .success(
         PhoneModelDetails(
           repo: hit.repo,
+          commit: isLlama
+            ? "5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7081"
+            : "9f2c1ab4c0d1e5f60718293a4b5c6d7e8f901234",
           isGated: hit.isGated,
           files: files,
           licence: isLlama ? "Llama" : "Apache-2.0",
@@ -118,7 +111,8 @@ nonisolated extension PhoneModelsClient: DependencyKey {
         )
       )
     },
-    phoneMemory: { PhoneMemory(freeBytes: 41_000_000_000, totalBytes: 128_000_000_000) },
+    addFound: { _, _, _ in .success(PhoneModelsClient.previewCatalog[0]) },
+    phoneMemory: { PhoneSpace(freeBytes: 41_000_000_000, totalBytes: 128_000_000_000) },
     appleOnDevice: { AppleOnDeviceModel(name: "Apple Intelligence", isReady: true) },
     link: { .wifi },
     keyCheck: { .noKey },

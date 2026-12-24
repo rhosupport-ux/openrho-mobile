@@ -308,7 +308,7 @@ def resolve_variant(seeds, is_dark, indent):
 
 
 # The RHOBEAR house look (`tokens.css` in rhobear-design), as generate-themes
-# seed keys. Light is the plain ground; night is the deck's midnight ground.
+# seed keys. Light is the plain ground; night is a neutral near-black.
 LIGHT_SEEDS = {
     "background-base": "#ffffff",            # --rb-ground
     "background-weak": "#f5f5f7",            # --rb-ground-2
@@ -333,23 +333,23 @@ LIGHT_SEEDS = {
 }
 
 NIGHT_SEEDS = {
-    "background-base": "#10192e",            # --rb-ground
-    "background-weak": "#18233d",            # --rb-ground-2
-    "surface-base": "#18233d",               # --rb-card
-    "surface-raised-base": "#24314f",        # --rb-press
-    "surface-weak": "#24314f",               # --rb-press
-    "surface-weaker": "#2c3a5c",             # one step past --rb-press
+    "background-base": "#121212",            # --rb-ground
+    "background-weak": "#1d1d1d",            # --rb-ground-2
+    "surface-base": "#1d1d1d",               # --rb-card
+    "surface-raised-base": "#2b2b2b",        # --rb-press
+    "surface-weak": "#2b2b2b",               # --rb-press
+    "surface-weaker": "#3a3a3a",             # one step past --rb-press
     "text-base": "#f5f5f7",                  # --rb-ink
     "text-strong": "#ffffff",                # crisp extreme (generator clamps L >= 0.965)
-    "text-weak": "#a9b1c7",                  # --rb-muted
+    "text-weak": "#b7b7b7",                  # --rb-muted
     "border-base": "rgba(255, 255, 255, .1)",   # --rb-line
     "border-strong-base": "rgba(255, 255, 255, .2)",
-    "primary": "#b9adff",                    # --rb-accent
-    "markdown-link": "#b9adff",              # --rb-accent
-    "syntax-keyword": "#b9adff",             # the one accent
+    "primary": "#a9a3ff",                    # --rb-accent
+    "markdown-link": "#a9a3ff",              # --rb-accent
+    "syntax-keyword": "#a9a3ff",             # the one accent
     "syntax-string": "#8de4ab",              # --rb-green
     "syntax-primitive": "#ffd187",           # --rb-amber
-    "syntax-comment": "#7f89a3",             # --rb-soft
+    "syntax-comment": "#8c8c8c",             # --rb-soft
     "syntax-type": "#9ad8ff",                # --rb-blue
     "text-diff-add-base": "#8de4ab",         # --rb-green
     "text-diff-delete-base": "#ff9e9e",      # --rb-red
@@ -367,7 +367,7 @@ import Foundation
 
 nonisolated extension ThemePalette {{
   /// The OpenRho house look: plain white ground with the claw's violet accent
-  /// by day, the deck's midnight ground with the accent lit up at night.
+  /// by day, a neutral near-black with the accent lit up at night.
   static let openrho = ThemeDefinition(
     id: .openrho,
     title: "OpenRho",

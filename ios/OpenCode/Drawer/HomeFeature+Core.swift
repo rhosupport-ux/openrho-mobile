@@ -159,8 +159,12 @@ extension HomeFeature {
     case .whatsNew(.buttonTapped):
       // Pushed over the open drawer, like Settings.
       state.settingsVoicePage = nil
+      state.settingsKeys = false
       state.isSettingsShown = true
       return .none
+
+    case .settingsKeysSaved:
+      return keysSaved(state)
 
     case let .whatsNew(.tryTapped(destination, entryID)):
       return tryWhatsNew(destination, from: entryID, &state)

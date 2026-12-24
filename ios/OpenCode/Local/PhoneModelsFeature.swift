@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import PhoneLibrary
 import Sharing
 
 /// Settings › Models on this iPhone: what answers on the phone itself, how far
@@ -17,7 +18,7 @@ struct PhoneModelsFeature {
     /// Each model's state as the library last reported it, by `PhoneModelCard.id`.
     var states: [String: PhoneModelState] = [:]
     var usedBytes: Int64 = 0
-    var memory: PhoneMemory?
+    var memory: PhoneSpace?
     var apple: AppleOnDeviceModel?
     var link: PhoneLink = .wifi
     var inUse: String?
@@ -46,6 +47,10 @@ struct PhoneModelsFeature {
     var details: PhoneModelDetails?
     var isLoadingDetails = false
     var detailsError: String?
+    /// The found file whose card is being made, by `PhoneModelFile.id`.
+    var preparingFile: String?
+    /// Why that file could not be made into a model, in plain words.
+    var prepareError: String?
 
     /// The person's own Hugging Face key, for a model behind the maker's terms.
     /// Kept in the Keychain by the app's own helper, never on our server.
@@ -138,7 +143,7 @@ struct PhoneModelsFeature {
     case disappeared
     case refreshPulled
     case read(
-      catalog: [PhoneModelOffer], usedBytes: Int64, memory: PhoneMemory,
+      catalog: [PhoneModelOffer], usedBytes: Int64, memory: PhoneSpace,
       apple: AppleOnDeviceModel?, link: PhoneLink, inUse: String?
     )
     case statesRead([String: PhoneModelState])
@@ -164,6 +169,10 @@ struct PhoneModelsFeature {
     case hitTapped(PhoneModelSearchHit)
     case detailsFinished(Result<PhoneModelDetails, PhoneModelFailure>)
     case detailsDismissed
+    /// A file row's Download: make the card, keep it, and start the same load
+    /// as every other model.
+    case fileTapped(PhoneModelFile)
+    case filePrepared(Result<PhoneModelOffer, PhoneModelFailure>)
 
     case keyFieldToggled
     case keyEdited(String)
@@ -173,7 +182,7 @@ struct PhoneModelsFeature {
   }
 
   nonisolated private enum CancelID: Hashable, Sendable {
-    case states, refresh, search, details, key
+    case states, refresh, search, details, found, key
     case load(String), delete(String)
   }
 
@@ -206,11 +215,14 @@ struct PhoneModelsFeature {
         state.detailsFor = nil
         state.details = nil
         state.detailsError = nil
+        state.preparingFile = nil
+        state.prepareError = nil
         return .merge(
           .cancel(id: CancelID.states),
           .cancel(id: CancelID.refresh),
           .cancel(id: CancelID.search),
           .cancel(id: CancelID.details),
+          .cancel(id: CancelID.found),
           .cancel(id: CancelID.key)
         )
 
@@ -251,23 +263,7 @@ struct PhoneModelsFeature {
 
       case let .loadTapped(id):
         guard let offer = state.offer(id) else { return .none }
-        switch state.stateOf(id) {
-        case .none, .failed:
-          break
-        case .loading, .paused, .checking, .ready:
-          return .none
-        }
-        // No internet: the row says so at once, and the button can try again.
-        guard state.link != .offline else {
-          state.states[id] = .failed(.offline)
-          return .none
-        }
-        // On mobile data, one question with the size; on Wi-Fi, straight on.
-        if state.link == .mobile, !state.allowedMobile.contains(id) {
-          state.askingMobile = offer
-          return .none
-        }
-        return start(offer, allowMobile: state.allowedMobile.contains(id))
+        return beginLoad(offer, state: &state)
 
       case let .mobileDataAllowed(id):
         state.askingMobile = nil
@@ -336,7 +332,13 @@ struct PhoneModelsFeature {
         state.states[id] = .none
         state.usedBytes = max(0, state.usedBytes - bytes)
         if let memory = state.memory {
-          state.memory = PhoneMemory(freeBytes: memory.freeBytes + bytes, totalBytes: memory.totalBytes)
+          state.memory = PhoneSpace(freeBytes: memory.freeBytes + bytes, totalBytes: memory.totalBytes)
+        }
+        // A found model's card goes with its file. One of the eight keeps its
+        // card, so it can be got again.
+        if state.offer(id)?.isFound == true {
+          state.catalog.removeAll { $0.id == id }
+          state.states[id] = nil
         }
         let wasInUse = state.inUse == id
         if wasInUse { state.inUse = nil }
@@ -356,6 +358,10 @@ struct PhoneModelsFeature {
       case let .removed(id):
         state.states[id] = .none
         if state.inUse == id { state.inUse = nil }
+        if state.offer(id)?.isFound == true {
+          state.catalog.removeAll { $0.id == id }
+          state.states[id] = nil
+        }
         return .none
 
       case let .useTapped(id):
@@ -434,7 +440,7 @@ struct PhoneModelsFeature {
           state.detailsError = nil
         case let .failure(failure):
           state.details = nil
-          state.detailsError = failure.words
+          state.detailsError = failure.pageWords
         }
         return .none
 
@@ -443,7 +449,47 @@ struct PhoneModelsFeature {
         state.details = nil
         state.detailsError = nil
         state.isLoadingDetails = false
-        return .cancel(id: CancelID.details)
+        state.preparingFile = nil
+        state.prepareError = nil
+        return .merge(
+          .cancel(id: CancelID.details),
+          .cancel(id: CancelID.found)
+        )
+
+      case let .fileTapped(file):
+        guard state.preparingFile == nil,
+              file.verdict != .no,
+              let hit = state.detailsFor,
+              let details = state.details
+        else { return .none }
+        state.preparingFile = file.id
+        state.prepareError = nil
+        let client = client
+        return .run { send in
+          let result = await client.addFound(hit, file, details.commit)
+          await send(.filePrepared(result))
+        }
+        .cancellable(id: CancelID.found, cancelInFlight: true)
+
+      case let .filePrepared(result):
+        state.preparingFile = nil
+        switch result {
+        case let .success(offer):
+          state.prepareError = nil
+          // The files sheet closes so the new row, and the same mobile data
+          // question every model gets, are in view.
+          state.detailsFor = nil
+          state.details = nil
+          state.detailsError = nil
+          state.isLoadingDetails = false
+          if !state.catalog.contains(where: { $0.id == offer.id }) {
+            state.catalog.append(offer)
+          }
+          return beginLoad(offer, state: &state)
+        case let .failure(failure):
+          state.prepareError = failure.pageWords
+          return .none
+        }
 
       case .keyFieldToggled:
         state.showsKeyField.toggle()
@@ -511,6 +557,26 @@ struct PhoneModelsFeature {
       }
     }
     .cancellable(id: streaming ? CancelID.states : CancelID.refresh, cancelInFlight: !streaming)
+  }
+
+  /// The one way a model starts: no internet says so at once, mobile data asks
+  /// once with the size, and Wi-Fi goes straight on.
+  private func beginLoad(_ offer: PhoneModelOffer, state: inout State) -> Effect<Action> {
+    switch state.stateOf(offer.id) {
+    case .none, .failed:
+      break
+    case .loading, .paused, .checking, .ready:
+      return .none
+    }
+    guard state.link != .offline else {
+      state.states[offer.id] = .failed(.offline)
+      return .none
+    }
+    if state.link == .mobile, !state.allowedMobile.contains(offer.id) {
+      state.askingMobile = offer
+      return .none
+    }
+    return start(offer, allowMobile: state.allowedMobile.contains(offer.id))
   }
 
   private func start(_ offer: PhoneModelOffer, allowMobile: Bool) -> Effect<Action> {

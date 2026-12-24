@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import Foundation
+import PhoneLibrary
 import Sharing
 import Testing
 @testable import OpenCode
@@ -34,7 +35,7 @@ struct PhoneModelsTests {
     let catalog = LockIsolated<[PhoneModelOffer]>([])
     let states = LockIsolated<[String: PhoneModelState]>([:])
     let usedBytes = LockIsolated<Int64>(0)
-    let memory = LockIsolated(PhoneMemory(freeBytes: 0, totalBytes: 0))
+    let memory = LockIsolated(PhoneSpace(freeBytes: 0, totalBytes: 0))
     let apple = LockIsolated<AppleOnDeviceModel?>(nil)
     let link = LockIsolated<PhoneLink>(.wifi)
     let inUse = LockIsolated<String?>(nil)
@@ -47,9 +48,18 @@ struct PhoneModelsTests {
     let searchResult = LockIsolated<Result<[PhoneModelSearchHit], PhoneSearchFailure>>(.success([]))
     let searchCalls = LockIsolated<[String]>([])
     let detailsResult = LockIsolated<Result<PhoneModelDetails, PhoneModelFailure>>(
-      .success(PhoneModelDetails(repo: "", isGated: false, files: []))
+      .success(PhoneModelDetails(repo: "", commit: "", isGated: false, files: []))
     )
     let detailsCalls = LockIsolated<[String]>([])
+    let addFoundResult = LockIsolated<Result<PhoneModelOffer, PhoneModelFailure>>(
+      .failure(.other("No found file under test."))
+    )
+    nonisolated struct AddFoundCall: Sendable {
+      var repo: String
+      var file: String
+      var commit: String
+    }
+    let addFoundCalls = LockIsolated<[AddFoundCall]>([])
     let keyCheckResult = LockIsolated<PhoneKeyCheck>(.noKey)
     let keyCheckCalls = LockIsolated(0)
     let terminations = LockIsolated(0)
@@ -74,6 +84,12 @@ struct PhoneModelsTests {
         details: { hit in
           self.detailsCalls.withValue { $0.append(hit.repo) }
           return self.detailsResult.value
+        },
+        addFound: { hit, file, commit in
+          self.addFoundCalls.withValue {
+            $0.append(AddFoundCall(repo: hit.hit.repo, file: file.name, commit: commit))
+          }
+          return self.addFoundResult.value
         },
         phoneMemory: { self.memory.value },
         appleOnDevice: { self.apple.value },
@@ -136,7 +152,7 @@ struct PhoneModelsTests {
   @Test func openingThePageReadsEverythingAndFollowsTheStates() async {
     let fake = FakePhoneLibrary()
     let qwen = offer()
-    let memory = PhoneMemory(freeBytes: 41_000_000_000, totalBytes: 128_000_000_000)
+    let memory = PhoneSpace(freeBytes: 41_000_000_000, totalBytes: 128_000_000_000)
     fake.catalog.setValue([qwen])
     fake.usedBytes.setValue(qwen.card.bytes)
     fake.memory.setValue(memory)
@@ -190,12 +206,12 @@ struct PhoneModelsTests {
       $0.isReading = true
     }
     await store.receive(.read(
-      catalog: [qwen], usedBytes: 0, memory: PhoneMemory(freeBytes: 0, totalBytes: 0),
+      catalog: [qwen], usedBytes: 0, memory: PhoneSpace(freeBytes: 0, totalBytes: 0),
       apple: nil, link: .wifi, inUse: nil
     )) {
       $0.isReading = false
       $0.catalog = [qwen]
-      $0.memory = PhoneMemory(freeBytes: 0, totalBytes: 0)
+      $0.memory = PhoneSpace(freeBytes: 0, totalBytes: 0)
     }
     await store.receive(\.statesRead) {
       $0.states = [qwen.id: .loading(done: 1_200_000_000, of: qwen.card.bytes)]
@@ -214,7 +230,7 @@ struct PhoneModelsTests {
 
     await store.send(.task) { $0.isOpen = true }
     await store.receive(.read(
-      catalog: [qwen], usedBytes: 0, memory: PhoneMemory(freeBytes: 0, totalBytes: 0),
+      catalog: [qwen], usedBytes: 0, memory: PhoneSpace(freeBytes: 0, totalBytes: 0),
       apple: nil, link: .wifi, inUse: nil
     )) {
       $0.usedBytes = 0
@@ -237,7 +253,7 @@ struct PhoneModelsTests {
   @Test func pullingToRefreshReadsAgain() async {
     let fake = FakePhoneLibrary()
     let qwen = offer()
-    let memory = PhoneMemory(freeBytes: 10_000_000_000, totalBytes: 128_000_000_000)
+    let memory = PhoneSpace(freeBytes: 10_000_000_000, totalBytes: 128_000_000_000)
     fake.catalog.setValue([qwen])
     fake.memory.setValue(memory)
 
@@ -298,8 +314,8 @@ struct PhoneModelsTests {
       $0.states[qwen.id] = .failed(.wrongFile)
     }
     #expect(store.state.stateOf(qwen.id) == .failed(.wrongFile))
-    #expect(PhoneModelFailure.wrongFile.words.contains("fingerprint"))
-    #expect(PhoneModelFailure.wrongFile.words.contains("Try again"))
+    #expect(PhoneModelFailure.wrongFile.pageWords.contains("fingerprint"))
+    #expect(PhoneModelFailure.wrongFile.pageWords.contains("Try again"))
     #expect(PhoneModelFailure.wrongFile.actionTitle == "Try Again")
 
     await store.send(.loadTapped(qwen.id))
@@ -323,7 +339,7 @@ struct PhoneModelsTests {
       $0.states[qwen.id] = .failed(failure)
     }
     #expect(store.state.stateOf(qwen.id) == .failed(failure))
-    #expect(failure.words.contains("Free some space"))
+    #expect(failure.pageWords.contains("Free some space"))
     #expect(failure.actionTitle == "Try Again")
   }
 
@@ -380,7 +396,7 @@ struct PhoneModelsTests {
     state.catalog = [qwen]
     state.states = [qwen.id: .ready]
     state.usedBytes = qwen.card.bytes
-    state.memory = PhoneMemory(freeBytes: 1_000_000_000, totalBytes: 10_000_000_000)
+    state.memory = PhoneSpace(freeBytes: 1_000_000_000, totalBytes: 10_000_000_000)
     state.inUse = qwen.id
     let store = makeStore(state, fake: fake)
 
@@ -394,7 +410,7 @@ struct PhoneModelsTests {
       $0.freedNote = "Deleted Qwen3.5 4B. \(PhoneBytes.text(qwen.card.bytes)) is free again."
       $0.states[qwen.id] = .none
       $0.usedBytes = 0
-      $0.memory = PhoneMemory(
+      $0.memory = PhoneSpace(
         freeBytes: 1_000_000_000 + qwen.card.bytes,
         totalBytes: 10_000_000_000
       )
@@ -520,8 +536,13 @@ struct PhoneModelsTests {
       verdict: .slowly, title: "Llama 3.3 8B"
     )
     let details = PhoneModelDetails(
-      repo: hit.hit.repo, isGated: true,
-      files: [PhoneModelFile(name: "Llama-3.3-8B-Q4_K_M.gguf", bytes: 4_900_000_000, shape: "Q4_K_M")],
+      repo: hit.hit.repo, commit: "5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f7081", isGated: true,
+      files: [
+        PhoneModelFile(
+          name: "Llama-3.3-8B-Q4_K_M.gguf", bytes: 4_900_000_000,
+          shape: "Q4_K_M", verdict: .slowly
+        )
+      ],
       licence: "Llama", purpose: "Reads long notes and sums them up."
     )
     fake.detailsResult.setValue(.success(details))
@@ -553,8 +574,13 @@ struct PhoneModelsTests {
       hit: PhoneModelHit(repo: "unsloth/Qwen3.5-4B-GGUF", downloads: 1, isGated: false)
     )
     let details = PhoneModelDetails(
-      repo: hit.hit.repo, isGated: false,
-      files: [PhoneModelFile(name: "Qwen3.5-4B-Q4_K_M.gguf", bytes: 2_700_000_000, shape: "Q4_K_M")]
+      repo: hit.hit.repo, commit: "9f2c1ab4c0d1e5f60718293a4b5c6d7e8f901234", isGated: false,
+      files: [
+        PhoneModelFile(
+          name: "Qwen3.5-4B-Q4_K_M.gguf", bytes: 2_700_000_000,
+          shape: "Q4_K_M", verdict: .well
+        )
+      ]
     )
     var state = PhoneModelsFeature.State()
     state.detailsFor = hit
@@ -568,6 +594,203 @@ struct PhoneModelsTests {
       $0.detailsError = nil
       $0.isLoadingDetails = false
     }
+  }
+
+  // MARK: Found files
+
+  /// "Qwen3.5-4B-GGUF" style data, small enough that any Mac calls it well.
+  private func foundFile(
+    name: String = "tiny-Q4_K_M.gguf",
+    bytes: Int64 = 1_000_000,
+    sha: String = "abc123",
+    verdict: PhoneModelVerdict = .well
+  ) -> PhoneModelFile {
+    PhoneModelFile(name: name, bytes: bytes, sha256: sha, verdict: verdict)
+  }
+
+  private func foundOffer(
+    repo: String = "acme/Tiny-GGUF",
+    file: PhoneModelFile = PhoneModelFile(name: "tiny-Q4_K_M.gguf", bytes: 1_000_000, sha256: "abc123", verdict: .well)
+  ) -> PhoneModelOffer {
+    PhoneModelOffer(
+      card: PhoneModelCard(
+        name: "Tiny", maker: "acme", country: "", licence: "",
+        repo: repo, commit: "0123456789abcdef0123456789abcdef01234567",
+        file: file.name, bytes: file.bytes, sha256: file.sha256, usesTools: false
+      ),
+      verdict: file.verdict,
+      purpose: "Answers questions on this iPhone.",
+      isFound: true
+    )
+  }
+
+  private func foundHit(_ repo: String = "acme/Tiny-GGUF", isGated: Bool = false) -> PhoneModelSearchHit {
+    PhoneModelSearchHit(hit: PhoneModelHit(repo: repo, downloads: 7, isGated: isGated))
+  }
+
+  @Test func filesStandInOrderWithTheFirstFittingOneOnTop() {
+    let details = PhoneModelDetails(
+      repo: "acme/Tiny-GGUF",
+      commit: "0123456789abcdef0123456789abcdef01234567",
+      isGated: false,
+      files: [
+        foundFile(name: "big.gguf", bytes: 5_000_000_000, sha: "a", verdict: .no),
+        foundFile(name: "slow.gguf", bytes: 3_000_000_000, sha: "b", verdict: .slowly),
+        foundFile(name: "bigger-well.gguf", bytes: 2_000_000_000, sha: "c", verdict: .well),
+        foundFile(name: "small-well.gguf", bytes: 1_000_000_000, sha: "d", verdict: .well),
+      ]
+    )
+    #expect(
+      details.filesInOrder.map(\.name)
+        == ["small-well.gguf", "bigger-well.gguf", "slow.gguf", "big.gguf"],
+      "A file that runs well stands on top; smaller first within a group"
+    )
+  }
+
+  @Test func aFoundFileIsMadeKeptAndStartedLikeAnyOther() async {
+    let fake = FakePhoneLibrary()
+    let hit = foundHit()
+    let file = foundFile()
+    let details = PhoneModelDetails(
+      repo: hit.hit.repo, commit: "0123456789abcdef0123456789abcdef01234567",
+      isGated: false, files: [file]
+    )
+    let found = foundOffer(file: file)
+    fake.addFoundResult.setValue(.success(found))
+    var state = PhoneModelsFeature.State()
+    state.detailsFor = hit
+    state.details = details
+    let store = makeStore(state, fake: fake)
+
+    await store.send(.fileTapped(file)) {
+      $0.preparingFile = file.id
+      $0.prepareError = nil
+    }
+    await store.receive(.filePrepared(.success(found))) {
+      $0.preparingFile = nil
+      $0.detailsFor = nil
+      $0.details = nil
+      $0.detailsError = nil
+      $0.isLoadingDetails = false
+      $0.catalog = [found]
+    }
+    await store.finish()
+    #expect(fake.addFoundCalls.value.map(\.repo) == [hit.hit.repo])
+    #expect(fake.addFoundCalls.value.map(\.file) == [file.name])
+    #expect(
+      fake.addFoundCalls.value.map(\.commit) == [details.commit],
+      "The card is pinned to the commit the files were listed at, never main"
+    )
+    #expect(fake.loadCalls.value.map { $0.0 } == [found.id], "The same load as every other model")
+    #expect(fake.loadCalls.value.map { $0.1 } == [false], "Wi-Fi needs no question")
+    #expect(store.state.catalog == [found])
+  }
+
+  @Test func aFileTooBigForThisIPhoneHasNoDownload() async {
+    let fake = FakePhoneLibrary()
+    let hit = foundHit()
+    let big = foundFile(name: "huge.gguf", bytes: 9_000_000_000, sha: "e", verdict: .no)
+    var state = PhoneModelsFeature.State()
+    state.detailsFor = hit
+    state.details = PhoneModelDetails(
+      repo: hit.hit.repo, commit: "0123456789abcdef0123456789abcdef01234567",
+      isGated: false, files: [big]
+    )
+    let store = makeStore(state, fake: fake)
+
+    await store.send(.fileTapped(big))
+    await store.finish()
+    #expect(fake.addFoundCalls.value.isEmpty, "A file too big for this iPhone is never got")
+    #expect(store.state.preparingFile == nil)
+    #expect(store.state.prepareError == nil)
+  }
+
+  @Test func aFoundFileOnMobileDataAsksOnceWithTheSize() async {
+    let fake = FakePhoneLibrary()
+    let hit = foundHit()
+    let file = foundFile()
+    let found = foundOffer(file: file)
+    fake.addFoundResult.setValue(.success(found))
+    var state = PhoneModelsFeature.State()
+    state.link = .mobile
+    state.detailsFor = hit
+    state.details = PhoneModelDetails(
+      repo: hit.hit.repo, commit: "0123456789abcdef0123456789abcdef01234567",
+      isGated: false, files: [file]
+    )
+    let store = makeStore(state, fake: fake)
+
+    await store.send(.fileTapped(file)) {
+      $0.preparingFile = file.id
+      $0.prepareError = nil
+    }
+    await store.receive(.filePrepared(.success(found))) {
+      $0.preparingFile = nil
+      $0.detailsFor = nil
+      $0.details = nil
+      $0.detailsError = nil
+      $0.isLoadingDetails = false
+      $0.catalog = [found]
+      $0.askingMobile = found
+    }
+    await store.finish()
+    #expect(fake.loadCalls.value.isEmpty, "Nothing starts before the person says yes")
+    #expect(store.state.askingMobile == found)
+
+    await store.send(.mobileDataAllowed(found.id)) {
+      $0.askingMobile = nil
+      $0.allowedMobile = [found.id]
+    }
+    await store.finish()
+    #expect(fake.loadCalls.value.map { $0.0 } == [found.id])
+    #expect(fake.loadCalls.value.map { $0.1 } == [true])
+  }
+
+  @Test func deletingAFoundModelTakesItsCardAway() async {
+    let fake = FakePhoneLibrary()
+    let found = foundOffer()
+    var state = PhoneModelsFeature.State()
+    state.catalog = [found]
+    state.states = [found.id: .ready]
+    state.usedBytes = found.card.bytes
+    let store = makeStore(state, fake: fake)
+
+    await store.send(.deleteTapped(found.id)) {
+      $0.confirmingDelete = found
+    }
+    await store.send(.deleteConfirmed(found.id)) {
+      $0.confirmingDelete = nil
+    }
+    await store.receive(.freed(id: found.id, name: found.card.name, bytes: found.card.bytes)) {
+      $0.freedNote = "Deleted Tiny. \(PhoneBytes.text(found.card.bytes)) is free again."
+      $0.states[found.id] = nil
+      $0.catalog = []
+      $0.usedBytes = 0
+    }
+    await store.finish()
+    #expect(fake.deleteCalls.value == [found.id])
+    #expect(store.state.catalog.isEmpty, "A found model's card goes with its file")
+    #expect(store.state.stateOf(found.id) == .none)
+  }
+
+  @Test func anotherAppGettingThisModelReachesTheRow() async {
+    let fake = FakePhoneLibrary()
+    let qwen = offer()
+    let failure = PhoneModelFailure.other(PhoneModelsLiveLibrary.claimRefusal)
+    fake.loadFailure.setValue(failure)
+    var state = PhoneModelsFeature.State()
+    state.catalog = [qwen]
+    let store = makeStore(state, fake: fake)
+
+    await store.send(.loadTapped(qwen.id))
+    await store.receive(.loadFailed(id: qwen.id, failure: failure)) {
+      $0.states[qwen.id] = .failed(failure)
+    }
+    #expect(store.state.stateOf(qwen.id) == .failed(failure))
+    #expect(
+      failure.pageWords == PhoneModelsLiveLibrary.claimRefusal,
+      "The row says another app is getting the model"
+    )
   }
 
   // MARK: Keys
@@ -640,15 +863,15 @@ struct PhoneModelsTests {
       .other("Couldn’t start this download. Try again."),
     ]
     for failure in failures {
-      #expect(!failure.words.isEmpty)
+      #expect(!failure.pageWords.isEmpty)
       #expect(!failure.actionTitle.isEmpty)
       #expect(!failure.logName.isEmpty)
     }
     #expect(PhoneModelFailure.needsWiFi.action == .useMobileData)
     #expect(PhoneModelFailure.gone.action == .remove)
-    #expect(PhoneModelFailure.gone.words.contains("Remove"))
+    #expect(PhoneModelFailure.gone.pageWords.contains("Remove"))
     #expect(PhoneModelFailure.gated(repo: "a/b").action == .openPage(repo: "a/b"))
-    #expect(PhoneModelFailure.gated(repo: "a/b").words.contains("account"))
+    #expect(PhoneModelFailure.gated(repo: "a/b").pageWords.contains("account"))
     #expect(PhoneModelFailure.wrongFile.action == .tryAgain)
     #expect(PhoneModelFailure.noSpace(needed: 3, free: 1).action == .tryAgain)
     #expect(PhoneModelFailure.offline.action == .tryAgain)
@@ -673,7 +896,7 @@ struct PhoneModelsTests {
       $0.states[qwen.id] = .failed(.offline)
     }
     #expect(fake.loadCalls.value.isEmpty)
-    #expect(PhoneModelFailure.offline.words.contains("isn’t on the internet"))
+    #expect(PhoneModelFailure.offline.pageWords.contains("isn’t on the internet"))
 
     await store.send(.searchTextChanged("qwen")) { $0.searchText = "qwen" }
     await store.send(.searchSubmitted) {

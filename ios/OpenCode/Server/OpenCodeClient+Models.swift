@@ -62,11 +62,12 @@ nonisolated struct OpenCodeProject: Equatable, Codable, Identifiable, Sendable {
   }
 }
 
-/// One folder on the server and the folders directly inside it, as
+/// One folder on the server, its folders and files directly inside it, as
 /// absolute paths (`GET /api/fs/list`).
 nonisolated struct OpenCodeDirectoryListing: Equatable, Sendable {
   var directory: String
   var folders: [String]
+  var files: [String] = []
 }
 
 /// One entry in a folder on a paired machine, as a full machine path

@@ -121,6 +121,32 @@ struct RhobearAccountTests {
   }
 
   @Test
+  func creditIsWhatTheCloudSaysAndNeverAGuess() async throws {
+    let requests = Requests()
+    let route = "GET /v1/inference/credit"
+    #expect(try await client([route: (200, #"{"balanceUsd":4.209,"voice":{}}"#)], recording: requests).credit(account) == 4.209)
+    #expect(requests.all.withLock { $0.first?.value(forHTTPHeaderField: "Authorization") } == "Bearer session")
+    for odd in ["{}", #"{"balanceUsd":null}"#, #"{"balanceUsd":-1}"#] {
+      await #expect(throws: RhobearAccountError.malformed) { try await client([route: (200, odd)]).credit(account) }
+    }
+    #expect(AccountFeature.Credit.left(4.209).text.contains("4.20"))
+  }
+
+  @Test
+  func creditBelongsToTheAccountThatAsked() async {
+    var signedIn = AccountFeature.State()
+    signedIn.$account.withLock { $0 = account }
+    let store = store(client(["GET /v1/inference/credit": (200, #"{"balanceUsd":4.2}"#)]), from: signedIn)
+    await store.send(.creditRequested)
+    await store.receive(\.creditLoaded) { $0.credit = .left(4.2) }
+    var other = account
+    other.token = "someone else"
+    await store.send(.creditLoaded(other, .success(99)))
+    // The old number doesn't stay.
+    await store.send(.creditLoaded(account, .failure(RhobearAccountError(code: "network", status: 0)))) { $0.credit = .unread }
+  }
+
+  @Test
   func refusalsKeepTheCloudsReason() async {
     let refusing = client(["GET /v1/machines": (401, #"{"error":"unauthorized"}"#)])
     await #expect(throws: RhobearAccountError(code: "unauthorized", status: 401)) { try await refusing.machines(account) }

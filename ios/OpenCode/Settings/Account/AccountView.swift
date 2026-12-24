@@ -13,6 +13,7 @@ struct AccountSheet: View {
       List {
         if let account = store.account {
           machines(account)
+          PlanSection(store: store.scope(state: \.plan, action: \.plan))
           signOut
         } else {
           SignInSection(store: store)

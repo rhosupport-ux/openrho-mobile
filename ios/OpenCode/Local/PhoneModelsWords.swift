@@ -1,4 +1,5 @@
 import Foundation
+import PhoneLibrary
 
 /// The page's words: one plain sentence for every way a download can fail, the
 /// button that answers it, and the sizes as a person reads them. Nothing here
@@ -42,8 +43,9 @@ nonisolated enum PhoneFailureAction: Equatable, Sendable {
 }
 
 nonisolated extension PhoneModelFailure {
-  /// What happened and what to do, in words a grandparent understands.
-  var words: String {
+  /// What happened and what to do, in words a grandparent understands. Named
+  /// apart from `PhoneLibrary`'s own `words`, which the page does not show.
+  var pageWords: String {
     switch self {
     case let .noSpace(needed, free):
       "This needs \(PhoneBytes.text(needed)) and the iPhone has \(PhoneBytes.text(free)) free. "
