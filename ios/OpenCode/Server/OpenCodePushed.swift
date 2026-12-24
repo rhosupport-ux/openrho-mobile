@@ -85,7 +85,7 @@ nonisolated enum PushedSign: String, Equatable, Sendable {
   }
 }
 
-extension PushedWork: Decodable {
+nonisolated extension PushedWork: Decodable {
   private enum CodingKeys: String, CodingKey { case access, items }
 
   nonisolated init(from decoder: any Decoder) throws {
@@ -102,7 +102,7 @@ extension PushedWork: Decodable {
   }
 }
 
-extension PushedBranch: Decodable {
+nonisolated extension PushedBranch: Decodable {
   private nonisolated struct Wire: Decodable {
     struct Pull: Decodable {
       struct Checks: Decodable {
