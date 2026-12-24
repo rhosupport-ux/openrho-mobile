@@ -4,7 +4,7 @@ import PhoneModels
 import PhoneModelsBench
 
 // phone-bench small|big asks|speed|search|call|connect <address> <question> : on a Mac, on its processor (a rented Mac's graphics chip is shared and proves nothing).
-let model: BenchModel = CommandLine.arguments.contains("big") ? .big : CommandLine.arguments.contains("tiny") ? .tiny : CommandLine.arguments.contains("other") ? .other : .small
+let model: BenchModel = CommandLine.arguments.contains("big") ? .big : CommandLine.arguments.contains("tiny") ? .tiny : CommandLine.arguments.contains("other") ? .other : CommandLine.arguments.contains("gemma") ? .gemma : .small
 if CommandLine.arguments.contains("asks") { try await twentyAsks(model, .processor) }
 if CommandLine.arguments.contains("speed") { try await speed(model, .processor) }
 if CommandLine.arguments.contains("search") { try await oneSearch(model, .processor) }

@@ -1,31 +1,6 @@
 import Foundation
 
 extension PhoneModelCard {
-  /// The memberwise init of a public struct is hidden. Apps and tests need this.
-  public init(
-    name: String,
-    maker: String,
-    country: String,
-    licence: String,
-    repo: String,
-    commit: String,
-    file: String,
-    bytes: Int64,
-    sha256: String,
-    usesTools: Bool
-  ) {
-    self.name = name
-    self.maker = maker
-    self.country = country
-    self.licence = licence
-    self.repo = repo
-    self.commit = commit
-    self.file = file
-    self.bytes = bytes
-    self.sha256 = sha256
-    self.usesTools = usesTools
-  }
-
   /// The list we offer, in this order. Checked against the website on 24 Dec 2026.
   /// The website writes the same licences in lower case. These rows keep the spelling below.
   public static let picked: [PhoneModelCard] = [
@@ -130,14 +105,6 @@ extension PhoneModelCard {
   /// Will this file run well, slowly, or not at all on a phone with this much memory, in bytes.
   public func verdict(phoneMemory bytes: Int64) -> PhoneModelVerdict {
     PhoneModelFit.verdict(fileBytes: self.bytes, phoneMemory: bytes)
-  }
-}
-
-extension PhoneModelHit {
-  public init(repo: String, downloads: Int, isGated: Bool) {
-    self.repo = repo
-    self.downloads = downloads
-    self.isGated = isGated
   }
 }
 
