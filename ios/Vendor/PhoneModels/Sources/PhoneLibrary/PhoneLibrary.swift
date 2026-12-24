@@ -119,9 +119,14 @@ public actor PhoneLibrary {
     return FileManager.default.fileExists(atPath: model.path) ? ready : nil
   }
 
-  /// The models that can answer now.
+  /// Every model whose files are all here and checked.
   public func ready() -> [PhoneModelCard] {
     snapshot().filter { $0.state == .ready }.map(\.card)
+  }
+
+  /// The models that can answer in a chat now. A model of several files is a voice or an ear: it is no chat model.
+  public func chatModels() -> [PhoneModelCard] {
+    ready().filter { $0.files?.isEmpty != false }
   }
 
   /// Everything the models take in the folder, in bytes.
@@ -245,11 +250,9 @@ public actor PhoneLibrary {
       throw failure
     }
     let free = (try? await session.freeBytes(in: folder)) ?? 0
-    // What is already here takes no more room. Joining one file writes a second copy beside its pieces, so the
-    // biggest single file is counted once more while it is joined.
-    let missing = max(0, card.bytes - doneBytes(card))
-    let joining = card.files?.map(\.bytes).max() ?? 0
-    let needed = Self.added(Self.added(missing, joining), Self.spareBytes)
+    // What is already here takes no more room. Joining needs no second copy: each piece goes as soon as it is
+    // written, so there is only ever one piece twice, and the spare room holds that.
+    let needed = Self.added(max(0, card.bytes - doneBytes(card)), Self.spareBytes)
     if free < needed {
       let failure = PhoneModelFailure.noSpace(needed: needed, free: free)
       setState(.failed(failure), for: card)
