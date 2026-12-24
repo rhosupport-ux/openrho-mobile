@@ -86,6 +86,16 @@
       "scope": "android/app/src/main/res/drawable-xxxhdpi/{ic_launcher_claw.png,ic_launcher_claw_monochrome.png,splash_rho.png}, android/scripts/render-openrho-marks.py",
       "changes": "Launcher icon rendered from rhobear-design marks/rhobear-claw-key.png (the claw tile, OpenRho's approved app icon) and marks/claw-mask.png (themed-icon claw); splash shows a still of the Rho orb (rho1, the orb the PC Rho app loads, rhobear-north-star tools/sprintboard/web/rho1) rendered headless with three.js 0.160.0; the first screen's mark is cut from the same still. Replaces the earlier hand-drawn vector orb (drawable/ic_launcher_foreground.xml, ic_launcher_monochrome.xml), now removed.",
       "imported_at": "2026-12-20"
+    },
+    {
+      "id": "android-stl-view",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "android/feature/media/src/main/assets/stl/, android/feature/media/src/main/kotlin/ai/opencode/feature/media/agentfiles/StlPreview.kt, android/feature/media/src/test/kotlin/ai/opencode/feature/media/StlPreviewTests.kt",
+      "changes": "Original OpenRho work: a 3D print file (.stl) turns in the file viewer. The page is the desktop's own code (rho, packages/session-ui/src/model/turning.ts) with three.js 0.160.0 (MIT) inside.",
+      "imported_at": "2026-12-24"
     }
   ]
 }

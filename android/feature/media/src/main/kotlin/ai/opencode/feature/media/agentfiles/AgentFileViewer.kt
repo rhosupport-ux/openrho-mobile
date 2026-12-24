@@ -135,10 +135,13 @@ internal fun AgentFilePage(
             )
             is AgentFileViewerModel.Content.QuickLook -> {
                 val pdf = content.pdf
-                if (pdf != null) {
-                    AgentPdfView(pdf, Modifier.testTag("agent-file-quick-look"))
-                } else {
+                val document = @Composable {
                     ExternalDocumentView(reference, noAppOpens, { onExternalOpen(content.file) }, Modifier.testTag("agent-file-quick-look"))
+                }
+                when {
+                    pdf != null -> AgentPdfView(pdf, Modifier.testTag("agent-file-quick-look"))
+                    StlFile.canShow(content.file) -> StlPreview(content.file, document)
+                    else -> document()
                 }
             }
             is AgentFileViewerModel.Content.Text -> AgentCodeView(content.document, wrapsLines)

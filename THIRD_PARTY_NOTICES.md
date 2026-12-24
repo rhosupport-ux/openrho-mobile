@@ -10,4 +10,8 @@ The complete license text at the imported revision is preserved at `provenance/o
 
 OpenCode and Anomaly are not RHOBEAR product names and no affiliation or endorsement is implied.
 
+## three.js
+
+The turning 3D view (`stl-viewer.html`) contains three.js 0.160.0. Copyright (c) 2010-2023 three.js authors. Licensed under the MIT License; the text is preserved at `provenance/three-LICENSE.txt`.
+
 Additional bundled dependency and asset notices remain in their original locations. New copied or modified components must be added here and in `provenance/ledger.json`.
