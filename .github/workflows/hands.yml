@@ -14,7 +14,7 @@ jobs:
     # One gives the hands for pictures, the other runs the unit tests.
     strategy:
       fail-fast: false
-      matrix: { include: [{ mac: macos-26-intel, role: hands, who: sh }] }
+      matrix: { include: [{ mac: macos-26, role: hands, who: sh }] }
     timeout-minutes: 300
     env:
       HANDS_URL: ${{ secrets.CALL_HANDS_URL }}
