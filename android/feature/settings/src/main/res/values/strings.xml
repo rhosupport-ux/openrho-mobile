@@ -56,6 +56,8 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notifications</string>
     <string name="settings_email_support">Email Support</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_licenses_title">Open-Source Licenses</string>
     <string name="settings_notifications_notify_about">Notify About</string>
     <string name="settings_notifications_level_all">Everything</string>
     <string name="settings_notifications_level_attention">Only When It Needs Me</string>

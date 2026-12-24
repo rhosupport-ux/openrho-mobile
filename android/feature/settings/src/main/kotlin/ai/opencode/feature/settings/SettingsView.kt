@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.MotionPhase
@@ -166,6 +167,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.WhatsNew -> WhatsNewListPage(store)
         is SettingsPage.WhatsNewDetail -> WhatsNewDetailPage(store, page.entryID)
         SettingsPage.WhatsNewSmallerChanges -> WhatsNewSmallerListPage(store)
+        SettingsPage.Licenses -> LicensesSettingsView(store)
         SettingsPage.ServerDetails -> ServerDetailsPage(store)
         is SettingsPage.Experimental -> ExperimentalSettingsView(store, focus = page.focus?.let(ExperimentalFeature::fromRawValue))
         SettingsPage.Developer -> DeveloperSettingsView(store)
@@ -321,6 +323,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatsNew)) { push(SettingsPage.WhatsNew) }
                 SettingsDivider(inset = true)
                 EmailSupportRow()
+                SettingsDivider(inset = true)
+                PrivacyPolicyRow()
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_licenses_title), "doc.text", SettingsTint.Gray, modifier = returnFocus.on(SettingsPage.Licenses)) { push(SettingsPage.Licenses) }
             }
             settingsSection(
                 key = "experimental",
@@ -354,6 +360,16 @@ private fun EmailSupportRow() {
         SupportEmail.open(context)
     }
 }
+
+@Composable
+private fun PrivacyPolicyRow() {
+    val links = LocalUriHandler.current
+    SettingsRow(stringResource(R.string.settings_privacy_policy), "hand.raised.fill", SettingsTint.Blue, showsChevron = false) {
+        runCatching { links.openUri(PRIVACY_POLICY) }
+    }
+}
+
+internal const val PRIVACY_POLICY = "https://rhobear.ai/privacy.html#p-openrho"
 
 object SupportEmail {
     const val ADDRESS = "support@rhobear.ai"
