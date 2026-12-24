@@ -3,11 +3,11 @@ import SwiftUI
 import UIKit
 
 // The controller name stays stable for deep-link cancellation and tuning replay.
-// Cold launch keeps iOS's launch screen (plain `LaunchBackground`) until content
-// is ready, then cuts to it: no logo, snapshot, shader, scale or blur.
+// Cold launch keeps iOS's launch screen (Rho on `LaunchBackground`) until content
+// is ready, then cuts to it: no snapshot, shader, scale or blur.
 nonisolated enum LaunchTunables {
   static let fade = Tunable<Double>("launch.fade.duration", "Content crossfade", default: 0, in: 0...0.12, step: 0.01)
-  /// Longest the blank cover waits for content before showing the app's own
+  /// Longest the cover waits for content before showing the app's own
   /// loading or offline state (an unreachable server never sends a snapshot).
   static let timeout = Tunable<Double>("launch.timeout", "Cover timeout", default: 1.5, in: 0.5...4, step: 0.1)
 
@@ -48,7 +48,7 @@ final class LaunchBloomController {
   nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = LaunchBloomController()
   static var coldLaunchController: LaunchBloomController { shared }
-  /// How long a Tuning replay holds the blank cover, standing in for a slow load.
+  /// How long a Tuning replay holds the cover, standing in for a slow load.
   static let replayHold: Double = 1
 
   static func completeColdLaunch() { shared.complete() }
@@ -96,7 +96,7 @@ final class LaunchBloomController {
     mount(in: window, reducedMotion: reducedMotion, colorScheme: colorScheme)
   }
 
-  /// A blank `LaunchBackground` cover, identical to iOS's launch screen, so the
+  /// Rho on `LaunchBackground`, identical to iOS's launch screen, so the
   /// hand-off from the system splash is invisible.
   private func mount(in window: UIWindow, reducedMotion: Bool, colorScheme: ColorScheme) {
     LaunchTunables.register()
@@ -105,6 +105,10 @@ final class LaunchBloomController {
     cover.overrideUserInterfaceStyle = colorScheme == .dark ? .dark : .light
     cover.backgroundColor = UIColor(named: "LaunchBackground")
     cover.layer.zPosition = 100
+    let mark = UIImageView(image: UIImage(named: "LaunchMark"))
+    mark.center = CGPoint(x: cover.bounds.midX, y: cover.bounds.midY)
+    mark.autoresizingMask = [.flexibleTopMargin, .flexibleBottomMargin, .flexibleLeftMargin, .flexibleRightMargin]
+    cover.addSubview(mark)
     cover.isAccessibilityElement = false
     cover.onTouch = { [weak self] in self?.reveal() }
     window.addSubview(cover)

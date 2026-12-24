@@ -318,9 +318,8 @@ Off by default in **Settings › Experimental › Transcript** (`ExperimentalFea
 ## Cold Launch (OC-525; replaces Launch Bloom, OC-427)
 
 The launch treatment is shipped, not experimental. Cached sessions and ready home
-screens appear in the first app frame. A genuine wait starts on the same blank
-`LaunchBackground` as `UILaunchScreen.UIColorName` and stays exactly that, with no
-logo, until content is ready (or `launch.timeout`, 1.5 s, passes), then cuts to it (`launch.fade.duration`, at most 120 ms,
+screens appear in the first app frame. A genuine wait starts on the same Rho
+(`LaunchMark`) and `LaunchBackground` as `UILaunchScreen` and stays exactly that until content is ready (or `launch.timeout`, 1.5 s, passes), then cuts to it (`launch.fade.duration`, at most 120 ms,
 default 0). No snapshot, zoom, blur, glow or wireframe; Reduce Motion is the same cut.
 Background launches, foreground returns, playgrounds and deep-link handoffs skip
 it. Backgrounding or detaching a scene removes its cover immediately. The old

@@ -259,9 +259,9 @@ change must keep, and the tests that pin them.
   (drawer, Catch Up, call orb, sheets, zoom, browser, keyboard composer, Plus menu)
   releases its own stuck blocker the same way; see
   [transcript-touch-audit.md](transcript-touch-audit.md#november-5-safety-net-touchrecovery).
-  **Launch cover** (`LaunchBloomController`, OC-525): iOS's launch screen is plain
-  `LaunchBackground` (black in dark, white in light, no image). A cold launch still waiting
-  for content keeps exactly that colour over the window, with nothing drawn on it, so the
+  **Launch cover** (`LaunchBloomController`, OC-525): iOS's launch screen is Rho
+  (`LaunchMark`) in the middle of `LaunchBackground` (black in dark, white in light). A cold launch still waiting
+  for content keeps exactly that over the window, so the
   system splash hands off invisibly; when content is ready (or on a touch) it cuts straight
   to it. If content isn't ready after `launch.timeout` (1.5 s, e.g. an unreachable server
   with no cached home) it cuts anyway, to the app's own loading or offline state. `launch.fade.duration` allows a crossfade of up to 120 ms (default 0, a hard cut);

@@ -53,7 +53,7 @@ struct LaunchBloomTests {
     #expect(!controller.isRunning)
   }
 
-  @Test func coverIsTheBlankLaunchBackgroundAndReadinessCutsStraightToContent() throws {
+  @Test func coverIsTheLaunchScreenAndReadinessCutsStraightToContent() throws {
     let window = try makeWindow()
     defer { window.isHidden = true; window.windowScene = nil }
     let controller = makeController()
@@ -63,8 +63,10 @@ struct LaunchBloomTests {
                               reducedMotion: false, colorScheme: .dark)
     #expect(controller.isRunning)
     let cover = try #require(window.subviews.last)
-    // Nothing drawn over the colour: no logo, wireframe or hosted view.
-    #expect(cover.subviews.isEmpty)
+    // Rho in the middle, as on the launch screen, and nothing else.
+    let mark = try #require(cover.subviews.first as? UIImageView)
+    #expect(cover.subviews.count == 1 && mark.image != nil)
+    #expect(mark.center == CGPoint(x: cover.bounds.midX, y: cover.bounds.midY))
     #expect(cover.alpha == 1 && cover.transform == .identity)
     let launch = try #require(UIColor(named: "LaunchBackground"))
     #expect(cover.backgroundColor?.resolvedColor(with: cover.traitCollection)
@@ -121,10 +123,11 @@ struct LaunchBloomTests {
     }
   }
 
-  @Test func systemLaunchUsesTheSameBlankBackground() throws {
+  @Test func systemLaunchShowsRhoOnTheSameBackground() throws {
     let launch = try #require(Bundle.main.object(forInfoDictionaryKey: "UILaunchScreen") as? [String: Any])
     #expect(launch["UIColorName"] as? String == "LaunchBackground")
-    #expect(launch["UIImageName"] == nil)
+    #expect(launch["UIImageName"] as? String == "LaunchMark")
+    #expect(UIImage(named: "LaunchMark") != nil)
     let color = try #require(UIColor(named: "LaunchBackground"))
     for (style, expected): (UIUserInterfaceStyle, CGFloat) in [(.dark, 0), (.light, 1)] {
       var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
