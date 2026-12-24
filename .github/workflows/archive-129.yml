@@ -1,5 +1,5 @@
-# Temporary: the unsigned App Store archive of build 129, on one free standard Mac. No secrets. Never merged.
-name: iPhone 129 archive (temporary)
+# Temporary: the unsigned App Store archive of build 130, on one free standard Mac. No secrets. Never merged.
+name: iPhone 130 archive (temporary)
 on:
   push:
     branches: [chore/ios-129-archive]
@@ -29,16 +29,16 @@ jobs:
           ios/scripts/ensure-project.sh
           set +e
           xcodebuild archive -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Release -destination generic/platform=iOS -derivedDataPath dd \
-            -archivePath "$RUNNER_TEMP/OpenRho.xcarchive" CURRENT_PROJECT_VERSION=129 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= > "$RUNNER_TEMP/archive.log" 2>&1
+            -archivePath "$RUNNER_TEMP/OpenRho.xcarchive" CURRENT_PROJECT_VERSION=130 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY= > "$RUNNER_TEMP/archive.log" 2>&1
           c=$?
           grep -E "error:" "$RUNNER_TEMP/archive.log" | sort -u | head -40
           tail -5 "$RUNNER_TEMP/archive.log"
           [ $c = 0 ] || exit $c
-          tar czf "$RUNNER_TEMP/archive129.tgz" -C "$RUNNER_TEMP" OpenRho.xcarchive
-          shasum -a 256 "$RUNNER_TEMP/archive129.tgz"; ls -la "$RUNNER_TEMP/archive129.tgz"
+          tar czf "$RUNNER_TEMP/archive130.tgz" -C "$RUNNER_TEMP" OpenRho.xcarchive
+          shasum -a 256 "$RUNNER_TEMP/archive130.tgz"; ls -la "$RUNNER_TEMP/archive130.tgz"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: archive129
-          path: ${{ runner.temp }}/archive129.tgz
+          name: archive130
+          path: ${{ runner.temp }}/archive130.tgz
           retention-days: 1
           compression-level: 0
