@@ -15,6 +15,7 @@ import ai.opencode.feature.settings.SettingsFeature.SettingsDelegate
 import ai.opencode.feature.settings.SettingsRowFrame
 import ai.opencode.feature.settings.SettingsSection
 import ai.opencode.feature.settings.SettingsText
+import ai.opencode.feature.settings.footerText
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName

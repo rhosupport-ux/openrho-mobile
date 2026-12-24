@@ -8,6 +8,7 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
 import ai.opencode.feature.drawer.list.DrawerSessionListOptions
 import ai.opencode.feature.drawer.list.drawerOtherServers
 import ai.opencode.server.ServerSharedKeys
@@ -276,7 +277,9 @@ fun HomeDrawer(
     val otherServers = remember(savedServers, hiddenServerIDs, cachedSnapshots, serverID) {
         drawerOtherServers(savedServers, hiddenServerIDs, cachedSnapshots, serverID)
     }
+    val modelNames by remember { shared(ModelDisplayNames.modelDisplayNamesByServer).flow }.collectAsState()
     val inputs = DrawerListInputs(
+        modelNames = modelNames,
         sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen, grouping, otherServers) else null,
         selectedSessionID = selectedSessionID,
         reducedMotion = reducedMotion,

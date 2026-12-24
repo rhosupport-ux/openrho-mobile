@@ -2,6 +2,7 @@ package ai.opencode.feature.drawer.list
 
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.strings.localized
+import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
 import ai.opencode.feature.drawer.DrawerListFooter
 import ai.opencode.feature.drawer.HomeConnectionFeature
 import ai.opencode.feature.drawer.HomeFeature
@@ -21,6 +22,7 @@ import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
 import ai.opencode.server.model.OpenCodeHomeSnapshot
+import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import java.time.Instant
@@ -90,6 +92,8 @@ data class DrawerListRow(
     val increasedContrast: Boolean,
     /** Its symbol and words under the title; null when not known. */
     val state: AgentState? = null,
+    /** The chat's model, after the state; null when the computer hasn't said. */
+    val model: String? = null,
     /** Whether the row is chosen while the drawer selects rows ([DrawerSelection]); null when it isn't. */
     val checked: Boolean? = null,
     /** A new session whose first message only this phone has; null for a session the server has. */
@@ -124,6 +128,7 @@ data class DrawerListRow(
                 Indicator.attention, Indicator.running, Indicator.none -> ""
             }
             state?.let { parts += it.words() }
+            model?.let { parts += it }
             if (status.isNotEmpty()) parts += status
             if (serverLabel != null) parts += serverLabel
             if (time.isNotEmpty()) parts += time
@@ -158,6 +163,8 @@ data class DrawerListInputs(
     val checkedIDs: Set<String> = emptySet(),
     /** Session List Options, while the experiment is on. */
     val sessionList: DrawerSessionListOptions? = null,
+    /** The names of each saved server's models, by its persistence ID. */
+    val modelNames: Map<String, ModelDisplayNames> = emptyMap(),
 )
 
 data class DrawerSessionListOptions(
@@ -286,12 +293,19 @@ data class DrawerListModel(
             val headerFollows = HashMap<DrawerSectionHeaderKind, Boolean>()
             val hiddenIDs = state.hiddenSessionIDs
 
+            // Many chats, few models: each name is made once per build.
+            val shortNames = HashMap<Pair<String, OpenCodeModelRef>, String>()
+            fun modelName(session: OpenCodeSession, serverID: String): String? = session.model?.let { ref ->
+                shortNames.getOrPut(serverID to ref.copy(variant = null)) { (inputs.modelNames[serverID] ?: ModelDisplayNames()).shortName(ref) }
+            }
+
             fun row(session: OpenCodeSession, pinned: Boolean) = DrawerListRow(
                 session = session,
                 isPinnedSection = pinned,
                 selected = inputs.selectedSessionID == session.id,
                 indicator = status.indicator(session),
                 state = state.agentState(session, status),
+                model = modelName(session, state.server.persistenceID),
                 muted = status.isMuted(session.id),
                 hidden = session.id in hiddenIDs,
                 unread = status.isUnread(session),
@@ -331,6 +345,7 @@ data class DrawerListModel(
                             selected = false,
                             indicator = if (session.id in other.snapshot.activeSessionIDs) Indicator.running else Indicator.none,
                             state = AgentState.of(false, session.id in other.snapshot.activeSessionIDs, session.reported, pushed = null, speaks = false),
+                            model = modelName(session, other.server.persistenceID),
                             muted = false,
                             unread = false,
                             isLifted = false,

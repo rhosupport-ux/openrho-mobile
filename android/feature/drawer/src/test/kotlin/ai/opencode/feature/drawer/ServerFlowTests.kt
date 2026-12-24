@@ -2,6 +2,7 @@ package ai.opencode.feature.drawer
 
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
 import ai.opencode.feature.drawer.HomeConnectionFeature.State.ConnectionStatus
 import ai.opencode.feature.drawer.list.DrawerListInputs
 import ai.opencode.feature.drawer.list.DrawerListItem
@@ -11,6 +12,9 @@ import ai.opencode.feature.drawer.style.DrawerSectionHeaderKind
 import ai.opencode.feature.session.ServerConnectionNotice
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeHomeSnapshot
+import ai.opencode.server.model.OpenCodeModel
+import ai.opencode.server.model.OpenCodeModelRef
+import ai.opencode.server.model.OpenCodeSession
 import java.time.Instant
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -118,6 +122,28 @@ class ServerFlowTests {
     }
 
     // Drawer list
+
+    @Test
+    fun aRowNamesItsModelAsTheComputerDoesOrFromItsID() {
+        val named = OpenCodeModelRef(id = "claude-opus-5-5", providerID = "anthropic")
+        val unseen = OpenCodeModelRef(id = "gpt-5-6-luna", providerID = "openai")
+        fun chat(id: String, model: OpenCodeModelRef?) =
+            OpenCodeSession(id = id, serverTitle = id, projectID = "p", directory = "/p", updatedAt = Instant.EPOCH, model = model)
+        val home = HomeFeature.State(laptop, snapshot.copy(sessions = listOf(chat("a", named), chat("b", unseen), chat("c", null))))
+        val rows = DrawerListModel.build(
+            state = home,
+            inputs = DrawerListInputs(
+                selectedSessionID = null, reducedMotion = false, increasedContrast = false,
+                modelNames = mapOf(
+                    laptop.persistenceID to ModelDisplayNames(listOf(OpenCodeModel(modelID = "claude-opus-5-5", providerID = "anthropic", name = "Claude Opus 5.5"))),
+                ),
+            ),
+            liftedID = null, now = Instant.ofEpochSecond(100), timestamp = { _, _ -> "" }, project = { _, _ -> null },
+        ).rows
+        assertEquals("Opus 5.5", rows["a"]?.model)
+        assertEquals("GPT 5.6 Luna", rows["b"]?.model)
+        assertNull(rows["c"]?.model)
+    }
 
     @Test
     fun aServerReadForTheFirstTimeShowsGreyRowsUntilItAnswersOrIsOutOfReach() {
