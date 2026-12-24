@@ -87,7 +87,7 @@
     <string name="settings_sessions_thinking_open">Always Open</string>
     <string name="settings_sessions_thinking_folded">Folded</string>
     <string name="settings_sessions_thinking_hidden">Hidden</string>
-    <string name="settings_sessions_new_sessions_header">New Sessions</string>
+    <string name="settings_sessions_new_sessions_header">New Chats</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>
     <string name="settings_sessions_list_header">Session List</string>

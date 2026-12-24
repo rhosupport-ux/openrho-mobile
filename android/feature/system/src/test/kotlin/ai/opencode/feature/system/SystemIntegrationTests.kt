@@ -141,7 +141,7 @@ class SystemEntityQueryTests {
             ),
         )
         val resolved = directory.sessionEntities(listOf("$serverKey:ses_newer", "$otherKey:ses_remote", "$serverKey:ses_gone", SessionEntity.NEW_SESSION_ID))
-        assertEquals(listOf("Fix login", "Remote", "New Session"), resolved.map { it.title })
+        assertEquals(listOf("Fix login", "Remote", "New Chat"), resolved.map { it.title })
     }
 
     @Test
@@ -247,7 +247,7 @@ class SessionControlTests {
         assertTrue(server.projects.all { it.directory.isEmpty() })
         assertTrue(server.name.isEmpty())
         // The configuration's suggestions and stored choices still resolve.
-        assertEquals(listOf("Last Viewed Session", "New Session", "Scratch"), copy.suggestedSessionEntities().take(3).map { it.title })
+        assertEquals(listOf("Last Viewed Session", "New Chat", "Scratch"), copy.suggestedSessionEntities().take(3).map { it.title })
         assertEquals(listOf("Older work"), copy.sessionEntities(listOf("$serverKey:ses_older")).map { it.title })
         assertEquals("app", SessionEntity.newSession(server).detail)
     }
@@ -276,7 +276,7 @@ class SessionControlTests {
         assertNull(SessionControlValue.of(null, directory()).targetID)
         assertEquals("Last Viewed Session", SessionControlValue.of(SessionEntity.lastViewed(null), SessionDirectory()).title)
         val new = SessionControlValue.of(SessionEntity.newSession(null), SessionDirectory())
-        assertEquals("New Session", new.title)
+        assertEquals("New Chat", new.title)
         assertTrue(new.isNewSession)
     }
 
@@ -397,7 +397,7 @@ class QuickActionTests {
             SystemAction(serverKey, SystemAction.Destination.LastViewed, startsCall = true, origin = SystemActionOrigin.quickAction),
             SystemQuickAction.action("ai.opencode.mobilecode.start-call", mapOf("server" to serverKey)),
         )
-        // The static New Session item carries no user info.
+        // The static New Chat item carries no user info.
         assertEquals(SystemAction(destination = SystemAction.Destination.Draft(null)), SystemQuickAction.action("ai.opencode.mobilecode.new-session", null))
         assertNull(SystemQuickAction.action("ai.opencode.mobilecode.open-session", null))
         assertNull(SystemQuickAction.action("com.example.other", null))

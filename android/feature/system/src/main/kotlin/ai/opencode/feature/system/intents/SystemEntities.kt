@@ -44,7 +44,7 @@ data class SessionEntity(
         fun lastViewed(server: SessionDirectory.Server?) =
             SessionEntity(LAST_VIEWED_ID, localized(R.string.system_last_viewed_session), server?.lastViewed?.title)
 
-        /** New Session, naming the project it starts in. */
+        /** New Chat, naming the project it starts in. */
         fun newSession(server: SessionDirectory.Server?) =
             SessionEntity(NEW_SESSION_ID, localized(R.string.system_new_session), server?.projects?.firstOrNull()?.name)
     }
@@ -95,7 +95,7 @@ fun SessionDirectory.sessionEntities(identifiers: List<String>): List<SessionEnt
     }
 }
 
-/** Last Viewed Session and New Session, then the current server's pinned and recent sessions in drawer order. */
+/** Last Viewed Session and New Chat, then the current server's pinned and recent sessions in drawer order. */
 fun SessionDirectory.suggestedSessionEntities(): List<SessionEntity> {
     val choices = listOf(SessionEntity.lastViewed(current), SessionEntity.newSession(current))
     val current = current ?: return choices

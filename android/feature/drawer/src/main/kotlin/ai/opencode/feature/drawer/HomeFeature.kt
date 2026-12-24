@@ -1170,7 +1170,7 @@ private fun HomeFeature.State.carryingDictation(detail: SessionFeature.State): S
 }
 
 /**
- * The outgoing screen's composer waits for its session. New Session over a draft starts empty: the
+ * The outgoing screen's composer waits for its session. New Chat over a draft starts empty: the
  * old draft's words go. A screen carrying a recording leaves its composer to [carryingDictation].
  */
 private fun HomeFeature.State.syncingOutgoingDetailDraft(targetIsDraft: Boolean = false): HomeFeature.State {
@@ -1419,7 +1419,7 @@ fun HomeFeature.State.seedingSessionSnapshot(detail: SessionFeature.State): Sess
 
 /**
  * Parks [composer] for [sessionID] (or the draft) until its screen comes back:
- * `:feature:composer`'s persistence keeps it, a New Session draft with its project.
+ * `:feature:composer`'s persistence keeps it, a New Chat draft with its project.
  */
 fun HomeFeature.State.parkingDraft(composer: DraftState?, sessionID: String?): HomeFeature.State {
     if (composer == null) return this

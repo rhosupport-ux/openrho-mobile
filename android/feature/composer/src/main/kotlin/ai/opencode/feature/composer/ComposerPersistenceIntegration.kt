@@ -361,7 +361,7 @@ class SharedDrafts(
     fun removeValue(target: SharedDraftTarget): SharedComposerDraft? = persistence.takeSharedDraft(serverID, target.sessionID)
 }
 
-/** A New Session draft keeps its project. */
+/** A New Chat draft keeps its project. */
 fun ComposerPersistence.parkPersistedDraft(serverID: String, composer: DraftState, sessionID: String?, draftProject: OpenCodeProject?) =
     parkDraft(serverID, sessionID, if (sessionID == null) draftProject else null, composer)
 

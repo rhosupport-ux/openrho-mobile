@@ -334,7 +334,6 @@
 
     <!-- Header and screens -->
     <string name="session_new_session_title">নতুন সেশন</string>
-    <string name="session_new_chat_title">নতুন চ্যাট</string>
     <string name="session_pasted_text_screen_title">পেস্ট করা পাঠ্য</string>
     <string name="session_pasted_text_viewer_screen_title">পেস্ট করা পাঠ্যের ভিউয়ার</string>
     <string name="session_context_summary">%2$s-এর %1$d%%</string>

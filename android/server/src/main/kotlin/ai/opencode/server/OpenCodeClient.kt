@@ -45,6 +45,7 @@ import ai.opencode.server.live.takesThinkingAsks
 import ai.opencode.server.live.requestIsSessionActive
 import ai.opencode.server.live.requestListDirectory
 import ai.opencode.server.live.requestMCPAppResource
+import ai.opencode.server.live.requestMCPServers
 import ai.opencode.server.live.requestMarkdownImage
 import ai.opencode.server.live.requestMentionSessions
 import ai.opencode.server.live.requestMessage
@@ -75,6 +76,7 @@ import ai.opencode.server.live.requestSessionFamily
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
 import ai.opencode.server.live.requestSetPushSessionMuted
+import ai.opencode.server.live.requestSetSkillEnabled
 import ai.opencode.server.live.requestShell
 import ai.opencode.server.live.requestShellOutput
 import ai.opencode.server.live.requestSkills

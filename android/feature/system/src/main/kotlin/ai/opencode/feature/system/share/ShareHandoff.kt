@@ -35,11 +35,11 @@ data class ShareTargets(
     val serverID: String,
     val serverName: String,
     val lastViewedSessionID: String? = null,
-    /** Where New Session drafts start: the most recently used project. */
+    /** Where New Chat drafts start: the most recently used project. */
     val newSessionProject: Project? = null,
     val pinned: List<Session>,
     val recents: List<Session>,
-    /** Projects a New Session can start in, most recently used first. */
+    /** Projects a New Chat can start in, most recently used first. */
     val projects: List<Project>? = null,
 ) {
     @Serializable
@@ -62,7 +62,7 @@ data class ShareTargets(
     /** Every session offered, pinned first. */
     val sessions: List<Session> get() = pinned + recents
 
-    /** Where a New Session can start: [projects], else the one remembered. */
+    /** Where a New Chat can start: [projects], else the one remembered. */
     val newSessionProjects: List<Project>
         get() {
             if (!projects.isNullOrEmpty()) return projects
@@ -113,12 +113,12 @@ data class ShareHandoff(
     val delivery: Delivery? = null,
     /** The ID the share sheet tried to send it under, so the app's send can't land twice. */
     val messageID: String? = null,
-    /** The New Session the share sheet may have created trying, so the app's send finds it. */
+    /** The New Chat the share sheet may have created trying, so the app's send finds it. */
     val newSessionID: String? = null,
 ) {
     @Serializable
     sealed interface Target {
-        /** The project travels along so a deleted session can fall back to a New Session draft in the same place. */
+        /** The project travels along so a deleted session can fall back to a New Chat draft in the same place. */
         @Serializable @SerialName("session")
         data class Session(val id: String, val projectID: String) : Target
 

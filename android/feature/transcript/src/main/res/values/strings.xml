@@ -223,7 +223,7 @@
     <string name="transcript_failed_send_move_to">Move to %1$s</string>
 
     <!-- Links -->
-    <string name="transcript_session_link_new_session">New Session</string>
+    <string name="transcript_session_link_new_session">New Chat</string>
     <string name="transcript_links_to_description">Links to %1$s</string>
     <string name="transcript_link_preview_video">Video</string>
     <string name="transcript_link_preview_post">Post</string>
