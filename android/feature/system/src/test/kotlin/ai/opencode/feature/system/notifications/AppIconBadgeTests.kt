@@ -51,7 +51,7 @@ class AppIconBadgeTests {
         // The inert OpenCodeClient fails the test if a request is sent.
         withDependenciesSuspending({ this[SharedStore] = SharedStore.inMemory() }) {
             val notifications = SessionNotifications { _, _ -> }
-            assertTrue(notifications.setSetting(server, PushSetting(isOn = false)))
+            assertEquals(PushTold.Told, notifications.setSetting(server, PushSetting(isOn = false)))
             assertEquals(PushSetting(isOn = false), notifications.setting(server.persistenceID))
             assertNull(notifications.savedRef(server.persistenceID))
         }
@@ -65,9 +65,18 @@ class AppIconBadgeTests {
         }) {
             val notifications = SessionNotifications { _, _ -> }
             notifications.ref(server.persistenceID)
-            assertFalse(notifications.setSetting(server, PushSetting(isOn = false)))
+            assertEquals(PushTold.Failed, notifications.setSetting(server, PushSetting(isOn = false)))
             assertEquals(PushSetting(), notifications.setting(server.persistenceID))
         }
+    }
+
+    @Test
+    fun onlyAServerThatDoesNotKnowNotificationsIsTooOld() {
+        val refused = OpenCodeClientError("Forbidden", statusCode = 403, refusal = "machine_scope")
+        val missing = OpenCodeClientError("Not found", statusCode = 404)
+        assertEquals(listOf(PushTold.TooOld, PushTold.TooOld), listOf(true, false).map { PushTold.of(refused, turningOn = it) })
+        assertEquals(listOf(PushTold.TooOld, PushTold.Failed), listOf(true, false).map { PushTold.of(missing, turningOn = it) })
+        assertEquals(PushTold.Failed, PushTold.of(OpenCodeClientError("No"), turningOn = true))
     }
 
     @Test

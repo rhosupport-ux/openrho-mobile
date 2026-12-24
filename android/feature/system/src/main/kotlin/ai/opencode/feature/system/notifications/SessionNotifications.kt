@@ -124,14 +124,30 @@ class NotificationKeysClient(
     }
 }
 
+/** What came of telling a server this phone's choice. */
+enum class PushTold {
+    Told, Failed,
+
+    /** Its OpenRho doesn't know phones' notifications yet: trying again changes nothing. */
+    TooOld;
+
+    companion object {
+        /** From away an older one refuses what it doesn't know instead of a 404, which on the way out only means the phone is gone. */
+        fun of(error: Exception, turningOn: Boolean): PushTold {
+            val refused = error as? OpenCodeClientError
+            return if (refused?.refusal == "machine_scope" || (turningOn && refused?.statusCode == 404)) TooOld else Failed
+        }
+    }
+}
+
 /** This phone's notifications from a server: its choice, and its registration for the server's pushes. */
 class SessionNotificationsClient(
     /** Whether this build has a relay and a push channel to offer at all. */
     val isAvailable: Boolean,
     /** This phone's choice for a server (by persistence ID). */
     val setting: (String) -> PushSetting = { PushSetting() },
-    /** Saves the choice and tells the server. False when the server couldn't be told; the choice is then unchanged. */
-    val setSetting: suspend (OpenCodeServer, PushSetting) -> Boolean = { _, _ -> true },
+    /** Tells the server the choice, then saves it; anything but [PushTold.Told] leaves it unchanged. */
+    val setSetting: suspend (OpenCodeServer, PushSetting) -> PushTold = { _, _ -> PushTold.Told },
     /** Registers this phone with a server it's connected to, when notifications are on and allowed. */
     val register: suspend (OpenCodeServer) -> Unit = {},
     /** Whether the server sends notifications at all; null when it couldn't be asked. */
@@ -297,12 +313,12 @@ class SessionNotifications internal constructor(
 
     fun setting(serverKey: String): PushSetting = saved.value.settings[serverKey] ?: PushSetting()
 
-    /** Tells [server] the choice, then saves it; off removes this phone from it. False when the server couldn't be told. */
-    suspend fun setSetting(server: OpenCodeServer, setting: PushSetting): Boolean {
+    /** Tells [server] the choice, then saves it; off removes this phone from it. Anything but told leaves the choice as it was. */
+    suspend fun setSetting(server: OpenCodeServer, setting: PushSetting): PushTold {
         val key = server.persistenceID
         return registering.withLock {
             val told = tell(server, key, setting, force = true)
-            if (told) saved.update { it.copy(settings = it.settings + (key to setting)) }
+            if (told == PushTold.Told) saved.update { it.copy(settings = it.settings + (key to setting)) }
             told
         }
     }
@@ -319,7 +335,7 @@ class SessionNotifications internal constructor(
         }
     }
 
-    private suspend fun tell(server: OpenCodeServer, key: String, setting: PushSetting, force: Boolean): Boolean = try {
+    private suspend fun tell(server: OpenCodeServer, key: String, setting: PushSetting, force: Boolean): PushTold = try {
         withContext(Dispatchers.IO) {
             if (setting.isOn) {
                 register(server, key, setting, force)
@@ -328,33 +344,33 @@ class SessionNotifications internal constructor(
                 if (ref != null) client.removePushDevice(server, ref)
                 dropRetired(server, key)
                 registered.remove(key)
-                true
+                PushTold.Told
             }
         }
     } catch (cancellation: CancellationException) {
         throw cancellation
     } catch (error: Exception) {
         AppLog.app.info { "Push device not updated: ${error::class.java.simpleName}" }
-        false
+        PushTold.of(error, turningOn = setting.isOn)
     }
 
-    private suspend fun register(server: OpenCodeServer, key: String, setting: PushSetting, force: Boolean): Boolean {
+    private suspend fun register(server: OpenCodeServer, key: String, setting: PushSetting, force: Boolean): PushTold {
         // No relay, no registration: no permission check, no push token, no key (OpenRho runs no relay yet).
-        if (RELAY_URL.toHttpUrlOrNull() == null) return false
-        val environment = pushEnvironment() ?: return false
-        if (permissionStatus() != NotificationPermission.Enabled) return false
-        val token = token() ?: return false
+        if (RELAY_URL.toHttpUrlOrNull() == null) return PushTold.Failed
+        val environment = pushEnvironment() ?: return PushTold.Failed
+        if (permissionStatus() != NotificationPermission.Enabled) return PushTold.Failed
+        val token = token() ?: return PushTold.Failed
         val ref = currentRef(server, key)
         val publicKey = keys.prepare(ref)
         var callback = saved.value.callbacks[key]
         if (callback == null || !callback.isReusable(token, environment, publicKey, RELAY_URL.toHttpUrlOrNull(), Instant.now())) {
-            val minted = mint(token, environment, ref) ?: return false
+            val minted = mint(token, environment, ref) ?: return PushTold.Failed
             val made = Callback(minted.url, minted.expiresAt, token, environment, publicKey)
             saved.update { it.copy(callbacks = it.callbacks + (key to made)) }
             callback = made
         }
         val last = registered[key]
-        if (!force && last != null && last.callbackURL == callback.url && last.setting == setting && last.checkAt.isAfter(Instant.now())) return true
+        if (!force && last != null && last.callbackURL == callback.url && last.setting == setting && last.checkAt.isAfter(Instant.now())) return PushTold.Told
         val serverKey = client.registerPushDevice(
             server, ref, callback.url, callback.expiresAt.toEpochMilli(), publicKey, Build.MODEL ?: "Android", setting.level, setting.offKinds,
         )
@@ -363,7 +379,7 @@ class SessionNotifications internal constructor(
         AppLog.app.info { "Push device registered" }
         dropRetired(server, key)
         syncMuted(server, key, ref)
-        return true
+        return PushTold.Told
     }
 
     /** This phone's ref at [server]: the one worked out from both keys once the computer let it in, else the saved one. */

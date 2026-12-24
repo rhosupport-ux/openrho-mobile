@@ -76,5 +76,6 @@ internal suspend fun requestRemoveGuardGrant(server: OpenCodeServer, id: String)
 private suspend fun <T> guardRead(read: suspend () -> T): T? = try {
     read()
 } catch (error: OpenCodeClientError) {
-    if (error.statusCode == 404) null else throw error
+    // From away an older one refuses what it doesn't know instead.
+    if (error.statusCode == 404 || error.refusal == "machine_scope") null else throw error
 }

@@ -1,6 +1,7 @@
 package ai.opencode.feature.settings.serverdetails
 
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.lock.PhoneLock
 import ai.opencode.core.strings.localized
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.settings.Locked
@@ -302,6 +303,36 @@ class SkillsAndConnectorsTests {
         }
         store.receive(Action.Loaded(asks)) { it.copy(isLoading = false, capabilities = asks) }
         store.finish()
+    }
+
+    @Test fun allowedFromAwayTakesThePhonesOwnLock() = runTest {
+        var answer = PhoneLock.Answer.StayedShut
+        val asked = Locked(listOf<String>())
+        val chosen = Locked(listOf<String>())
+        fun linear(may: OpenCodeMCPServer.May) = connectorCapabilities(OpenCodeMCPServer("linear", Status.Connected, null, may))
+        val state = State(away, page = Page.Connectors, capabilities = linear(OpenCodeMCPServer.May.ask))
+        val store = TestStore(state, ServerCapabilitiesFeature(), this) {
+            this[PhoneLock] = PhoneLock { title, sentence -> asked.update { it + title + sentence }; answer }
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(setConnectorMay = { _, name, may -> chosen.update { it + "$name $may" } })
+        }
+        val allowed = Action.ConnectorChosen("linear", OpenCodeMCPServer.May.allow)
+        store.send(allowed)
+        store.receive(Action.LockAnswered("linear", answer))
+        assertEquals(listOf("Allow Linear?", "It will use Linear without asking you, on your computer too."), asked.value)
+
+        answer = PhoneLock.Answer.NoLock
+        store.send(allowed)
+        store.receive(Action.LockAnswered("linear", answer)) { it.copy(mcpError = localized(R.string.settings_connectors_no_lock)) }
+        assertEquals(emptyList<String>(), chosen.value)
+
+        answer = PhoneLock.Answer.Opened
+        store.send(allowed) { it.copy(mcpError = null) }
+        store.receive(Action.LockAnswered("linear", answer)) { it.copy(capabilities = linear(OpenCodeMCPServer.May.allow)) }
+        // Never needs no lock, from away too.
+        store.send(Action.ConnectorChosen("linear", OpenCodeMCPServer.May.never)) { it.copy(capabilities = linear(OpenCodeMCPServer.May.never)) }
+        store.finish()
+        assertEquals(listOf("linear allow", "linear never"), chosen.value)
+        assertEquals(6, asked.value.size)
     }
 
     @Test fun theChoiceIsReadFromTheComputerAndSentToOneDoor() = runTest {

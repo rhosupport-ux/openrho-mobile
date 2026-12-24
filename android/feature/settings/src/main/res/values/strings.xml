@@ -241,6 +241,9 @@
     <string name="settings_connectors_may_ask">Ask</string>
     <string name="settings_connectors_may_never">Never</string>
     <string name="settings_connectors_may_reads">Reads</string>
+    <string name="settings_connectors_allow_title">Allow %1$s?</string>
+    <string name="settings_connectors_allow_away">It will use %1$s without asking you, on your computer too.</string>
+    <string name="settings_connectors_no_lock">This phone has no screen lock. Set one in Android’s settings, then choose Allowed again.</string>
     <string name="settings_connectors_may_note">Ask: agents ask every time before they use it. Allowed: they ask only before they send or delete. Never: no agent uses it. Reads, until you choose: agents read with it and ask before they change something.</string>
     <string name="settings_connectors_change_failed">Couldn’t change %1$s</string>
     <string name="settings_connectors_unknown_reason">The computer didn’t say what this connector is.</string>

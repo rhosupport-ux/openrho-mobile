@@ -1,6 +1,8 @@
 // OpenRho origin: new file, iOS `SessionTimersCard.swift`.
 package ai.opencode.feature.session
 
+import ai.opencode.core.R as CoreR
+import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -19,6 +21,7 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -64,6 +67,7 @@ internal fun SessionTimersCard(timers: List<SessionTimer>, modifier: Modifier, o
 @Composable
 private fun TimerMenu(timer: SessionTimer, onPause: (SessionTimer) -> Unit, onDelete: (SessionTimer) -> Unit) {
     var isOpen by remember { mutableStateOf(false) }
+    var isDeleting by remember { mutableStateOf(false) }
     Box {
         IconButton({ isOpen = true }, Modifier.testTag("session-timer-${timer.id}")) {
             OpenCodeIcon(SFSymbol.Ellipsis, contentDescription = stringResource(R.string.session_timers_options, timer.name), size = 20.dp, tint = OpenCodeTheme.colors.secondaryText)
@@ -75,9 +79,22 @@ private fun TimerMenu(timer: SessionTimer, onPause: (SessionTimer) -> Unit, onDe
             )
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.session_timers_delete), color = OpenCodeTheme.colors.destructive) },
-                onClick = { isOpen = false; onDelete(timer) },
+                onClick = { isOpen = false; isDeleting = true },
             )
         }
+    }
+    if (isDeleting) {
+        OpenCodeAlertDialog(
+            onDismissRequest = { isDeleting = false },
+            title = { Text(stringResource(R.string.session_timers_delete_title)) },
+            text = { Text(timer.name) },
+            confirmButton = {
+                TextButton({ isDeleting = false; onDelete(timer) }, Modifier.testTag("session-timer-delete")) {
+                    Text(stringResource(CoreR.string.common_delete), color = OpenCodeTheme.colors.destructive)
+                }
+            },
+            dismissButton = { TextButton({ isDeleting = false }) { Text(stringResource(CoreR.string.common_cancel)) } },
+        )
     }
 }
 

@@ -170,6 +170,7 @@
     <string name="session_timers_pause">Pause</string>
     <string name="session_timers_resume">Resume</string>
     <string name="session_timers_delete">Delete Timer</string>
+    <string name="session_timers_delete_title">Delete this timer?</string>
     <string name="session_timers_failed">Couldn’t Change the Timer</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Files and Links</string>

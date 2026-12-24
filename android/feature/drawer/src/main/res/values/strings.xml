@@ -186,4 +186,5 @@
     <string name="drawer_appearance_preview_change_scroll">Hold the scroll position as text arrives.</string>
     <string name="drawer_appearance_preview_change_tools">Make **tool progress** easy to scan.</string>
     <string name="drawer_notifications_change_error">Couldn’t change notifications. Try again.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Your computer needs a newer OpenRho.</string>
 </resources>

@@ -21,6 +21,7 @@ import ai.opencode.feature.voice.VoiceMakerSay
 import ai.opencode.feature.voice.VoiceMakerVoice
 import ai.opencode.feature.voice.VoiceMakerWire
 import ai.opencode.feature.voice.VoiceMakersAnswer
+import ai.opencode.feature.voice.VoiceSpeechError
 import ai.opencode.feature.voice.VoicePrice
 import ai.opencode.feature.voice.VoiceSpeechClip
 import ai.opencode.feature.voice.VoiceSpeechError
@@ -102,6 +103,10 @@ class VoiceMakerTests {
         assertFalse(answer.showsMakers)
         assertTrue(answer.ready(VoiceMakerPart.Speaks).isEmpty())
         assertFalse(VoiceMakerWire.makersAnswer(500, ByteArray(0)).showsMakers)
+        // From away an older one refuses what it doesn't know.
+        val refused = """{"error":"machine_scope"}""".encodeToByteArray()
+        assertEquals(VoiceMakersAnswer.NoRoute, VoiceMakerWire.makersAnswer(403, refused))
+        assertEquals(VoiceSpeechError.NeedsUpdate, VoiceMakerWire.error(403, refused))
         var state = VoiceSettingsFeature.State(server = server(4110))
         assertFalse(state.showsVoiceMakers)
         state = state.copy(makersAnswer = answer)
