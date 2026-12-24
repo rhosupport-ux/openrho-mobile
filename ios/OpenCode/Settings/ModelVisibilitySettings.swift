@@ -211,7 +211,7 @@ struct ModelVisibilitySettingsView: View {
     }
     .overlay {
       if store.isLoading, store.models.isEmpty {
-        ProgressView()
+        LoadingPage(label: "Loading models")
       } else if let error = store.loadError, store.models.isEmpty {
         ContentUnavailableView {
           Label("Couldn’t Load Models", systemImage: "exclamationmark.triangle")

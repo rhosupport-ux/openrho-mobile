@@ -168,7 +168,7 @@ struct WhatMayItDoView: View {
             description: Text("Its version doesn’t have this list yet.")
           )
         } else {
-          ProgressView()
+          LoadingPage()
         }
       }
     }

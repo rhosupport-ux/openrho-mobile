@@ -348,6 +348,25 @@ struct ServerFlowTests {
   // MARK: Drawer list
 
   @Test
+  func aServerReadForTheFirstTimeShowsGreyRowsUntilItAnswersOrIsOutOfReach() {
+    var home = HomeFeature.State(server: laptop, snapshot: snapshot, loaded: false)
+    let inputs = DrawerListInputs(
+      selectedSessionID: nil, reducedMotion: false, increasedContrast: false,
+      isDrawerVisible: true, customBottom: false, hardBottomEdge: false, topGap: 0, bottomGap: 0,
+      style: DrawerListStyle()
+    )
+    func recents() -> [DrawerListItem]? {
+      DrawerListModel.build(state: home, inputs: inputs, liftedID: nil, catchUpMounted: false, whatsNewMounted: false).sections[.recents]
+    }
+    #expect(recents() == (0..<DrawerListModel.ghostCount).map(DrawerListItem.ghost))
+    home.connection.connectionStatus = .disconnected
+    #expect(recents()?.contains(where: \.isGhost) != true, "nothing is coming")
+    home.connection.connectionStatus = .connected
+    home.snapshotLoaded = true
+    #expect(recents()?.first == .empty)
+  }
+
+  @Test
   func ghostRowsHoldTheListUntilTheServerAnswers() {
     var home = HomeFeature.State(server: laptop, snapshot: snapshot)
     home.switchingTo = studio

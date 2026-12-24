@@ -165,6 +165,8 @@ struct DrawerListModel: Equatable {
 
   nonisolated static let order: [DrawerListSection] = [.top, .pinned, .recents]
   static let ghostCount = 5
+  /// Grey rows for a first read, which may be over before anyone sees them.
+  var ghostsWait = false
 
   var transitionStructure: DrawerListStructure {
     DrawerListStructure(sections: sections, serverID: serverID, search: search, footer: footer)
@@ -351,6 +353,10 @@ extension DrawerListModel {
       }
     } else if pinned.isEmpty && (!state.search.isEmpty || state.hasConnected || state.snapshotLoaded) && state.drawerListFooter == nil {
       recentItems = [.empty]
+    } else if pinned.isEmpty, state.search.isEmpty, state.drawerListFooter == nil, state.connection.displayedStatus == .connected {
+      // Nothing of this server was ever read, and nothing says yet that it is out of reach.
+      model.ghostsWait = true
+      recentItems = (0..<ghostCount).map(DrawerListItem.ghost)
     }
     if let footer = state.drawerListFooter {
       model.footer = footer
