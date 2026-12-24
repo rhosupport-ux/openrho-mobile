@@ -506,32 +506,30 @@ enum ComposerTrailingControl: Equatable {
 }
 
 extension ComposerTrailingControl {
-  var symbolName: String {
+  /// The message button's shape; the mic is a control of its own.
+  var glyph: MessageButtonGlyph? {
     switch self {
-    case .send: "arrow.up"
-    case .stop: "stop.fill"
-    case .mic: "mic"
-    case .talk: "waveform"
-    case .endCall: "phone.down.fill"
+    case .send: .send
+    case .stop, .endCall: .stop
+    case .talk: .voice
+    case .mic: nil
     }
   }
 
   var foreground: Color {
     switch self {
     case .mic: .secondary
-    case .send(enabled: false): Color(.secondaryLabel)
-    case .send(enabled: true), .talk: ThemePalette.sendButtonForeground
-    case .endCall: .white
-    case .stop: Color(.systemBackground)
+    case .send, .talk: ThemePalette.sendButtonForeground
+    case .stop, .endCall: Color(.label)
     }
   }
 
   var background: AnyShapeStyle {
     switch self {
-    case .send(enabled: true), .talk: AnyShapeStyle(ThemePalette.sendButtonBackground)
-    case .endCall: AnyShapeStyle(Color.red)
-    case .stop: AnyShapeStyle(Color(.label))
-    case .send, .mic: AnyShapeStyle(Color.clear)
+    case .send, .talk: AnyShapeStyle(ThemePalette.sendButtonBackground)
+    // Neutral, so stopping never looks like the next step.
+    case .stop, .endCall: AnyShapeStyle(Color(.secondarySystemFill))
+    case .mic: AnyShapeStyle(Color.clear)
     }
   }
 
@@ -739,30 +737,6 @@ struct ComposerControlLabel: View {
     // Its buttons pin their own VoiceOver frames.
     .openCodeTapTarget(accessibility: false)
     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
-  }
-}
-
-/// One fixed control: composite the enabled disc and arrow before dimming it,
-/// so the black arrow stays black as the empty button fades to 30%. Talk wears
-/// the same disc, so its wave turns into the arrow in place.
-struct ComposerSendLabel: View {
-  var systemImage = "arrow.up"
-  let enabled: Bool
-  let showsProgress: Bool
-  let reducedMotion: Bool
-  let visualOffsetX: CGFloat
-
-  var body: some View {
-    ComposerControlLabel(
-      systemImage: systemImage, showsProgress: showsProgress,
-      font: .body.weight(.medium), foreground: ThemePalette.sendButtonForeground,
-      background: AnyShapeStyle(ThemePalette.sendButtonBackground), reducedMotion: reducedMotion,
-      visualOffsetX: visualOffsetX
-    )
-    .compositingGroup()
-    .opacity(enabled ? 1 : ComposerTunables.emptySendOpacity.value)
-    .accessibilityElement(children: .ignore)
-    .animation(Motion.swap.animation(enabled ? .enter : .exit, reduceMotion: reducedMotion), value: enabled)
   }
 }
 

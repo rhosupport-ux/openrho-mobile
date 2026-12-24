@@ -46,6 +46,19 @@ nonisolated struct RhobearPlan: Equatable, Codable, Sendable {
   var label: String?
   var channel: String?
   var credits: Credits?
+  /// What was done with it, from `planUsage`; the status doesn't carry it.
+  var usage: Usage?
+
+  /// The cloud's own counts, in its words: only finished things, only above zero.
+  nonisolated struct Usage: Equatable, Codable, Sendable {
+    var since: String?
+    var used: [Item]
+
+    nonisolated struct Item: Equatable, Codable, Sendable {
+      var n: Int
+      var what: String
+    }
+  }
 
   nonisolated struct Credits: Equatable, Codable, Sendable {
     var granted: Double
@@ -204,6 +217,11 @@ nonisolated struct RhobearAccountClient: Sendable {
   /// `GET /v1/plans/status`: the account's plan and what is left of it, whoever bills it.
   func plan(_ account: RhobearAccount) async throws(RhobearAccountError) -> RhobearPlan {
     try await call("GET", ["v1", "plans", "status"], account: account)
+  }
+
+  /// `GET /v1/billing/plan/tokens`: what the account did with its plan since it began or last renewed.
+  func planUsage(_ account: RhobearAccount) async throws(RhobearAccountError) -> RhobearPlan.Usage {
+    try await call("GET", ["v1", "billing", "plan", "tokens"], account: account)
   }
 
   /// `POST /v1/plans/store/prepare`, before the App Store's sheet opens: refused (`pack_active`) while the account

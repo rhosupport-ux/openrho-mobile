@@ -329,27 +329,27 @@ extension SessionView {
     let visualOffset = (ComposerTunables.innerHorizontal.value + (44 - ComposerTunables.buttonDiameter.value) / 2)
       - ComposerTunables.trailingGap.value
     let label = Group {
-      if persistentSend {
-        ComposerSendLabel(
-          systemImage: control.symbolName,
-          enabled: control != .send(enabled: false),
-          showsProgress: store.isWaitingForUploads || (control == .talk && store.isCheckingTalk),
-          reducedMotion: reducedMotion, visualOffsetX: visualOffset
+      if let glyph = control.glyph {
+        MessageButtonLabel(
+          control: control, glyph: glyph,
+          showsProgress: store.isWaitingForUploads || (control == .talk && store.isCheckingTalk)
+            || (control == .stop && store.isInterrupting),
+          reducedMotion: reducedMotion, visualOffsetX: visualOffset, face: messageButtonFace
         )
       } else {
-      ComposerControlLabel(
-      systemImage: control.symbolName,
-      showsProgress: store.isWaitingForUploads || (control == .stop && store.isInterrupting),
-      font: control == .stop ? .caption.weight(.bold) : .body.weight(.medium),
-      imageScale: control == .mic ? .large : .medium,
-      foreground: control.foreground,
-      background: control.background,
-      reducedMotion: reducedMotion,
-      visualOffsetX: visualOffset,
-      // The mic's stand and base weigh its mass low: lifted, its blurred
-      // optical centre sits on the end-cap's centre (OC-477).
-      glyphRise: control == .mic ? ComposerTunables.micInkRise.value : 0
-    )
+        ComposerControlLabel(
+          systemImage: "mic",
+          showsProgress: store.isWaitingForUploads,
+          font: .body.weight(.medium),
+          imageScale: .large,
+          foreground: control.foreground,
+          background: control.background,
+          reducedMotion: reducedMotion,
+          visualOffsetX: visualOffset,
+          // The mic's stand and base weigh its mass low: lifted, its blurred
+          // optical centre sits on the end-cap's centre (OC-477).
+          glyphRise: ComposerTunables.micInkRise.value
+        )
       }
     }
     return Group {

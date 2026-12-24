@@ -23,8 +23,14 @@ struct StartTabs<Chat: View>: View {
         case .chat: EmptyView()
         case .look: LookAroundView(store: start, catalog: .bundled, hasComputer: hasComputer)
         case .you:
-          YouView(store: start, catalog: .bundled, person: person, computers: savedServers.count)
-            .task(id: store.account.account) { store.send(.account(.creditRequested)) }
+          YouView(
+            store: start, catalog: .bundled, person: person, computers: savedServers.count,
+            plan: store.scope(state: \.account.plan, action: \.account.plan)
+          )
+          .task(id: store.account.account) {
+            store.send(.account(.creditRequested))
+            store.send(.account(.plan(.requested)))
+          }
         }
       }
       if !showsSettings, !isTyping { StartTabBar(tab: tab) { start.send(.tabPicked($0)) } }
