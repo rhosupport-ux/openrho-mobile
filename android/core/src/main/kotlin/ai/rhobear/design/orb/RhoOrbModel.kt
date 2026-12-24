@@ -160,7 +160,7 @@ internal class RhoOrbModel(state: RhoOrbWork = RhoOrbWork.Thinking, private var 
         val falls = if (state == RhoOrbWork.Done) ease(over / .5) else 0.0
         val gone = if (state == RhoOrbWork.Done) ease((over - .3) / .3) else 0.0
         val orbit = now.orbit + .12 * out1
-        val wide = (middle - ball * (if (small) 1.1 else 1.35)) * orbit * (1 - falls)
+        val wide = (middle - ball * 1.35) * orbit * (1 - falls)
         val deep = s * .17 * orbit * (1 - falls)
         fun dot(x: Double, y: Double, r: Double, tone: RhoOrbTone, alpha: Double) {
             if (r > 0) out += RhoOrbMark.Dot(x, y, r, tone, alpha)
