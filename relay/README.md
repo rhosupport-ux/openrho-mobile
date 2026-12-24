@@ -3,9 +3,11 @@
 Upstream's `opencode-notify-relay` (MIT), run as a small service of our own: `src/serve.ts` with `Dockerfile`.
 It serves only the v2 routes, on loopback behind the web server, which must pass the caller as `X-Real-IP` and must
 not log addresses (a callback URL is a capability). Limits: 10 registrations and 20 messages a minute per phone, 120
-requests a minute per caller, 6,000 for everyone, counted in memory only. `src/http2.ts` is there because APNs speaks
+requests a minute per caller (an IPv4 address or an IPv6 /64), 6,000 for everyone, counted in memory only. `src/http2.ts` is there because APNs speaks
 only HTTP/2 and neither Bun's nor Node's `fetch` does. Settings: `SEAL_KEY`, `APNS_TOPIC`, `APNS_TEAM_ID`,
-`APNS_KEY_ID`, `APNS_PRIVATE_KEY`; Android's `FCM_*` later. The rest of this file is upstream's description.
+`APNS_KEY_ID`, `APNS_PRIVATE_KEY`; Android's `FCM_*` later. The rest of this file is upstream's
+description; where it says a limiter key is never an address and 429 means the device's limit, here a caller's address
+is also a key, kept for at most a minute, and 429 can mean the caller's or everyone's limit.
 
 
 A stateless Cloudflare Worker that turns OpenCode "session finished" callbacks

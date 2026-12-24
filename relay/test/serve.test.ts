@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net"
 import { post } from "../src/http2"
 import type { Env } from "../src/index"
 import { Limiter } from "../src/limit"
-import { EVERYONE, handler, PER_CALLER, PER_DEVICE } from "../src/serve"
+import { callerKey, EVERYONE, handler, PER_CALLER, PER_DEVICE, proveSettings } from "../src/serve"
 
 const REF = "0f8fad5b-d9cb-469f-a165-70867728950e"
 const BOX = btoa("x".repeat(64))
@@ -104,9 +104,39 @@ describe("our own service", () => {
     expect((await register(serve, 6, "192.0.2.2")).status).toBe(200)
     now = 60_000
     expect((await register(serve, 5)).status).toBe(200)
-    const everyone = new Limiter(EVERYONE, () => 0)
-    for (let i = 0; i < EVERYONE; i++) await everyone.limit({ key: "all" })
-    expect((await everyone.limit({ key: "all" })).success).toBe(false)
+  })
+
+  test("everyone together has a limit, which only real routes count towards", async () => {
+    const serve = handler(env(), () => 0)
+    const from = (i: number) => `198.51.${i >> 8}.${i & 255}`
+    for (let i = 0; i < EVERYONE; i++) expect((await serve(call("/x", {}, from(i % 200)))).status).toBeOneOf([404, 429])
+    expect((await register(serve, 1, "192.0.2.1")).status).toBe(200)
+    for (let i = 1; i < EVERYONE; i++) await serve(call("/v2/notify/x", {}, from(1000 + (i % 100))))
+    expect((await register(serve, 2, "192.0.2.9")).status).toBe(429)
+  })
+
+  test("one home's IPv6 addresses count as one caller", async () => {
+    const serve = handler(env(), () => 0)
+    for (let i = 0; i < PER_CALLER; i++)
+      expect((await register(serve, 2000 + i, `2001:db8:0:7::${i.toString(16)}`)).status).toBe(200)
+    expect((await register(serve, 1, "2001:db8::7:a:b:c:d")).status).toBe(429)
+    expect((await register(serve, 1, "2001:db8:0:8::1")).status).toBe(200)
+  })
+
+  test("a caller is an IPv4 address or an IPv6 network", () => {
+    expect(callerKey("192.0.2.1")).toBe("192.0.2.1")
+    expect(callerKey("::ffff:192.0.2.1")).toBe("192.0.2.1")
+    expect(callerKey("2001:DB8::1")).toBe("2001:db8:0:0")
+    expect(callerKey("1::")).toBe("1:0:0:0")
+    expect(callerKey("::1")).toBe("0:0:0:0")
+    expect(callerKey(null)).toBe("unknown")
+    expect(callerKey("not:an address")).toBe("unknown")
+  })
+
+  test("settings that cannot work stop the start", async () => {
+    await expect(proveSettings(env())).resolves.toBeUndefined()
+    await expect(proveSettings({ ...env(), SEAL_KEY: "short" })).rejects.toThrow()
+    await expect(proveSettings({ ...env(), APNS_TOPIC: "" })).rejects.toThrow("APNS_TOPIC is not set")
   })
 
   test("a flood of new names does not fill the memory", async () => {
@@ -134,5 +164,38 @@ describe("our own service", () => {
     const url = `http://127.0.0.1:${(slow.address() as AddressInfo).port}/x`
     await expect(post(url, { method: "POST", headers: {}, body: "{}", signal: AbortSignal.timeout(50) })).rejects.toThrow()
     slow.close()
+  })
+
+  const send = (url: string, ms: number) =>
+    post(url, { method: "POST", headers: {}, body: "{}", signal: AbortSignal.timeout(ms) })
+
+  test("a connection that went silent is replaced, so only the first push is lost", async () => {
+    let connections = 0
+    const silent = createServer()
+    silent.on("session", () => connections++)
+    silent.on("stream", (stream) => {
+      if (connections === 1) return
+      stream.respond({ ":status": 200 })
+      stream.end()
+    })
+    await new Promise<void>((done) => silent.listen(0, "127.0.0.1", done))
+    const url = `http://127.0.0.1:${(silent.address() as AddressInfo).port}/x`
+    await expect(send(url, 50)).rejects.toThrow()
+    for (let i = 0; i < 3; i++) expect((await send(url, 1_000)).status).toBe(200)
+    expect(connections).toBe(2)
+    silent.close()
+  })
+
+  test("a burst on a new connection that takes one request at a time all arrives", async () => {
+    const narrow = createServer({ settings: { maxConcurrentStreams: 1 } })
+    narrow.on("stream", (stream) => {
+      stream.respond({ ":status": 200 })
+      stream.end()
+    })
+    await new Promise<void>((done) => narrow.listen(0, "127.0.0.1", done))
+    const url = `http://127.0.0.1:${(narrow.address() as AddressInfo).port}/x`
+    const answers = await Promise.all(Array.from({ length: 20 }, () => send(url, 2_000)))
+    expect(answers.map((answer) => answer.status)).toEqual(Array(20).fill(200))
+    narrow.close()
   })
 })
