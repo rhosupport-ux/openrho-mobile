@@ -163,7 +163,11 @@ an emailed link. Signed in: the account's computers (`GET /v1/machines`), Sign O
   in a log.
 - **Delete Account…** deletes the whole RHOBEAR account after the person says they need no copy of their
   data. The cloud asks for a sign-in within the last 5 minutes; the sheet says what to do.
-- Tests: `RhobearAccountTests`.
+- **Plan (`PlanFeature`, `PlanSection`), only in a build with `STORE_PLANS=1`:** the account's plan whoever bills it, or
+  Lite, Pro and Max through the App Store while it has none. The cloud is asked before the store's sheet opens and opens
+  the plan itself after asking Apple; the phone only hands the transaction in, and finishes it once the cloud has it.
+  Prices are the store's own. The app never mentions buying anywhere else.
+- Tests: `RhobearAccountTests`, `StorePlansTests`.
 
 ### First Run (Resonance)
 
@@ -193,6 +197,8 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
 - **Chat, Look around, You** (`App/StartTabsView.swift`). The app's bar, with or without a computer
   (then Chat is an example). Chat stays mounted under the other two; the bar leaves while somebody
   types or Settings is open, and a session or computer opened from elsewhere brings Chat back.
+  You asks `GET /v1/inference/credit` each time it opens and shows what is left (rounded down), or that it
+  couldn’t be read; nothing is remembered and nothing is sold there.
 - **About you** (`StartAnswers`, kept on the phone as `start-answers.json`). Each computer is told
   once when it opens (`OpenCodeClient.tellAboutYou`): only what it doesn't know, unless changed
   under You; a no to remembering stays a no. A computer that can't be told is asked again next time.
@@ -1050,7 +1056,7 @@ window and every path below is off there (`SceneWindows.isSupported`,
   `Motion.surface`; a swipe's release commits by `MotionRelease.shouldCommit` and settles
   from the finger's speed. Reduce Motion cross-fades, a swipe's release included. Every way
   in sets `HomeFeature.State.isSettingsShown`.
-- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, What May It Do (every lasting yes, taken back with a tap), Voice, and
+- Root (D-145 option 2): the connection card; then Appearance, Sessions, Models, Keys, What May It Do (every lasting yes, taken back with a tap), Voice, and
   Notifications; What’s New, **Controls & Shortcuts** (`settings-controls-and-shortcuts`) and
   **Send Feedback** (`settings-feedback`); Server Details while
   that experiment is on; then
@@ -1059,6 +1065,12 @@ window and every path below is off there (`SceneWindows.isSupported`,
   Off for Developer Mode), footer “Unfinished features, diagnostics, and live tuning.”; then
   the version line. The old Advanced page is gone: every experiment is in Experimental and
   Developer holds only the developer tools.
+- **Keys** page (`KeysView`, `KeysFeature`, `OpenCode/Settings/Keys/`): the makers this
+  computer holds a key for (`GET /api/integration`; never the key), **Add a Key** (choose
+  the maker, paste, save) and a pick between several. From away the key door
+  (`KeyDoorFeature`, Let This Phone Add Keys) lets this phone in once; at home the ordinary
+  calls are used. It can add a key and pick one, never read one. Saving asks every chat with
+  no models for them again.
 - In the App Store build (`APP_STORE`, docs/releasing.md#app-store-build) the root is the
   connection card, **Server Details** under it, the preferences, then **Controls & Shortcuts**
   (`settings-controls-and-shortcuts`), **About**

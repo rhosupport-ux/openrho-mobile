@@ -846,7 +846,7 @@ struct RealtimeRTCTests {
 struct VoiceDelegatorRoundTests {
   /// Runs a request whose model asks for a wait every round until
   /// `answerOnLastRound` lets it answer, returning the outcome and every input.
-  private func run(answerOnLastRound: Bool) async throws -> (VoiceDelegator.Outcome, [[VoiceDelegator.InputItem]]) {
+  private func run(answerOnLastRound: Bool, progressUntil: Int = 0) async throws -> (VoiceDelegator.Outcome, [[VoiceDelegator.InputItem]]) {
     let inputs = LockIsolated<[[VoiceDelegator.InputItem]]>([])
     let client = VoiceDelegatorClient(isEnabled: true) { _, input, _ in
       let round = inputs.withValue { $0.append(input); return $0.count }
@@ -856,7 +856,7 @@ struct VoiceDelegatorRoundTests {
       return .init(id: "r\(round)", calls: [.init(callID: "c\(round)", name: "wait_for_session", arguments: "{}")], text: "")
     }
     let tools = VoiceDelegatorTools(
-      run: { _ in #"{"finished":false,"latest_reply":""}"# },
+      run: { _ in inputs.value.count <= progressUntil ? "step \(inputs.value.count)" : #"{"finished":false,"latest_reply":""}"# },
       sent: { [] },
       note: { _ in }
     )
@@ -864,23 +864,22 @@ struct VoiceDelegatorRoundTests {
     return (outcome, inputs.value)
   }
 
-  /// Many waits on a long job fit, and the last round answers with where
-  /// things stand rather than giving up.
-  @Test func longWorkGetsManyRoundsAndTheLastOneAnswers() async throws {
-    let (outcome, inputs) = try await run(answerOnLastRound: true)
-    #expect(VoiceDelegator.maxRounds >= 30)
-    #expect(inputs.count == VoiceDelegator.maxRounds)
+  /// Any amount of work that keeps changing fits; a run that stops changing is
+  /// asked to answer with where things stand rather than cut off.
+  @Test func workThatChangesHasNoRoundLimit() async throws {
+    let (outcome, inputs) = try await run(answerOnLastRound: true, progressUntil: 80)
+    let rounds = 80 + VoiceDelegator.stuckRepeats + 1
+    #expect(inputs.count == rounds)
     #expect(outcome.reply == "The build is still running.")
-    #expect(outcome.responseID == "r\(VoiceDelegator.maxRounds)")
+    #expect(outcome.responseID == "r\(rounds)")
     // Only the last round is told to answer.
     #expect(inputs.dropLast().allSatisfy { !$0.contains(.user(VoiceDelegator.lastRoundNote)) })
-    #expect(inputs.last?.first == .toolOutput(callID: "c\(VoiceDelegator.maxRounds - 1)", output: #"{"finished":false,"latest_reply":""}"#))
     #expect(inputs.last?.last == .user(VoiceDelegator.lastRoundNote))
   }
 
-  @Test func aRunThatNeverAnswersStopsAtTheCapSayingWorkContinues() async throws {
+  @Test func aStuckRunThatNeverAnswersStopsSayingWorkContinues() async throws {
     let (outcome, inputs) = try await run(answerOnLastRound: false)
-    #expect(inputs.count == VoiceDelegator.maxRounds)
+    #expect(inputs.count == VoiceDelegator.stuckRepeats + 1)
     #expect(outcome.reply == VoiceDelegator.outOfRoundsReply && outcome.responseID == nil, "Never chain onto unanswered calls")
   }
 }

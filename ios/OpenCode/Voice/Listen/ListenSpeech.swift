@@ -15,6 +15,9 @@ nonisolated struct SpeechClient: Sendable {
     case paused
     /// How much of the reply was read, 0 to 1.
     case reached(Double)
+    /// A maker on the computer read nothing: one sentence to say, and this
+    /// phone's own voice reads the rest.
+    case note(String)
   }
 
   /// One reply being read.
@@ -45,7 +48,16 @@ nonisolated struct SpeechClient: Sendable {
 
 nonisolated extension SpeechClient: DependencyKey {
   static let liveValue = Self(
-    read: { SystemReading(pieces: $0, voice: $1, speed: $2).start() },
+    read: { pieces, voice, speed in
+      if let (server, pick) = VoiceMakerChoices.pick(.speaks) {
+        @Dependency(\.computerSpeech) var computerSpeech
+        return MakerReading(
+          pieces: pieces, pick: pick, server: server, speed: speed, client: computerSpeech,
+          fallback: { rest, speed in SystemReading(pieces: rest, voice: voice, speed: speed).start() }
+        ).start()
+      }
+      return SystemReading(pieces: pieces, voice: voice, speed: speed).start()
+    },
     another: { voice in
       if !voice.isEmpty { return "" }
       let automatic = AVSpeechSynthesisVoice(language: nil)?.identifier

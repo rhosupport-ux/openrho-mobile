@@ -294,7 +294,7 @@ extension SessionView {
         }
         .accessibilityIdentifier(isDraft ? "draft-title" : "session-title")
         .accessibilityValue(
-          isDraft ? "" : [store.isBusy ? "Running" : "Idle", store.isResyncing ? "Syncing" : store.refreshFailed ? "Last known" : nil]
+          isDraft ? "" : [store.isBusy ? "Running" : nil, store.isResyncing ? "Syncing" : store.refreshFailed ? "Last known" : nil]
             .compactMap { $0 }.joined(separator: ", ")
         )
       }
@@ -430,6 +430,8 @@ extension SessionView {
           Button("Markdown") { store.send(.sessionMenu(.exportTapped(.markdown, title: title))) }
           Button("JSON") { store.send(.sessionMenu(.exportTapped(.json, title: title))) }
         }
+        Button("Files", systemImage: "folder") { store.send(.filesPageTapped) }
+          .accessibilityIdentifier("session-menu-files")
         Button("Media", systemImage: "photo.on.rectangle") { store.send(.sessionMediaTapped) }
           .accessibilityIdentifier("session-menu-media")
       }

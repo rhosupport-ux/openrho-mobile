@@ -258,3 +258,13 @@ nonisolated enum KeyDoor {
     return one.count == other.count && zip(one, other).reduce(UInt8(0)) { $0 | ($1.0 ^ $1.1) } == 0
   }
 }
+
+/// A scanned link's secret never prints: not in a log, an error, or a state dump.
+extension KeyDoor.Scanned: CustomStringConvertible {
+  var description: String { "KeyDoor.Scanned" }
+}
+
+/// The meeting's keys and answer never print: not in a log, an error, or a state dump.
+extension KeyDoor.Opening: CustomStringConvertible {
+  var description: String { "KeyDoor.Opening" }
+}

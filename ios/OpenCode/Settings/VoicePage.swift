@@ -36,9 +36,9 @@ extension VoiceSettingsFeature.State {
   /// What a part uses now, under its sign.
   func value(of part: VoicePart) -> String {
     switch part {
-    case .hears: "This \(ThisDevice.name)"
+    case .hears: makerPick(.hears)?.title ?? "This \(ThisDevice.name)"
     case .thinks: thinksName
-    case .speaks: talkVoice ?? "This \(ThisDevice.name)"
+    case .speaks: makerPick(.speaks)?.title ?? talkVoice ?? "This \(ThisDevice.name)"
     case .turns: pageEngine != .realtime ? "By itself" : voiceTurns.mode == .smart ? "Smart" : "Simple"
     }
   }
@@ -136,10 +136,18 @@ struct VoiceSettingsView: View {
 
   private var hearsSection: some View {
     Section {
-      VoiceChoiceRow(title: "This \(ThisDevice.name)", note: "Free. Your words are written down on this \(ThisDevice.name).", isPicked: true)
-        .accessibilityIdentifier("dictate-model-row")
+      if store.showsVoiceMakers {
+        VoiceMakerList(part: .hears, store: store)
+      } else {
+        VoiceChoiceRow(title: "This \(ThisDevice.name)", note: "Free. Your words are written down on this \(ThisDevice.name).", isPicked: true)
+          .accessibilityIdentifier("dictate-model-row")
+      }
     } footer: {
-      Text("That is the microphone in the message box. In a live talk the AI listens itself: \(store.thinksName).")
+      if let pick = store.makerPick(.hears) {
+        Text("When you stop talking, \(pick.makerName) writes your words down, with the key on your computer. If it doesn’t answer, the words of this \(ThisDevice.name) stay.")
+      } else {
+        Text("That is the microphone in the message box. In a live talk the AI listens itself: \(store.thinksName).")
+      }
     }
   }
 

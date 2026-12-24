@@ -100,6 +100,7 @@ extension SessionView {
                     .visualEffect { list, room in list.offset(y: -max(0, (room.frame(in: .global).minY - under) / 2)) }
                     .transition(.opacity)
                 } else {
+                  if !isComposingDraft, store.voice == nil { EmptySessionOrb().transition(.opacity) }
                   DraftProjectList(
                     identity: store.taskIdentity,
                     server: store.server,

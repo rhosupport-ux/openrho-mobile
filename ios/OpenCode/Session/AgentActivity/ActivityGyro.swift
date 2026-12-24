@@ -22,7 +22,7 @@ nonisolated enum AgentActivity: String, CaseIterable, Sendable {
 
   var label: String {
     switch self {
-    case .idle: "Idle"
+    case .idle: "Done"
     case .startup: "Starting Up"
     case .thinking: "Thinking"
     case .longWork: "Long Work"

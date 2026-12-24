@@ -22,6 +22,8 @@ struct SessionSettingsView: View {
   /// Opened from a failed call's card: Voice, and the page under it, are
   /// pushed at once.
   var voicePage: VoiceSettingsPage? = nil
+  /// Opened from an empty chat's Add a Key: Keys is pushed at once.
+  var keysPage = false
   /// Nil when this build offers no notifications.
   var notifications: StoreOf<HomeFeature>? = nil
   /// Home, for What’s New and the pages its features try.
@@ -39,6 +41,9 @@ struct SessionSettingsView: View {
   /// A failed call's card opens Settings at Voice.
   @State private var showsVoice = false
   @State private var openedVoicePage = false
+  /// An empty chat's Add a Key opens Settings at Keys.
+  @State private var showsKeys = false
+  @State private var openedKeysPage = false
 
   var body: some View {
     NavigationStack {
@@ -107,6 +112,12 @@ struct SessionSettingsView: View {
           SettingsRow("Models", symbol: "cpu", color: .teal)
         }
         .accessibilityIdentifier("settings-models")
+        NavigationLink {
+          KeysView(server: home.server) { home.send(.settingsKeysSaved) }
+        } label: {
+          SettingsRow("Keys", symbol: "key.fill", color: .brown)
+        }
+        .accessibilityIdentifier("settings-keys")
         NavigationLink {
           WhatMayItDoView(server: home.server)
         } label: {
@@ -238,10 +249,18 @@ struct SessionSettingsView: View {
     .navigationDestination(isPresented: $showsVoice) {
       VoiceSettingsView(server: home.server, sessions: home.sessions, opensPage: voicePage) { home.send(.settings($0)) }
     }
+    .navigationDestination(isPresented: $showsKeys) {
+      KeysView(server: home.server) { home.send(.settingsKeysSaved) }
+    }
     .onAppear {
       guard voicePage != nil, !openedVoicePage else { return }
       openedVoicePage = true
       showsVoice = true
+    }
+    .onChange(of: keysPage, initial: true) { _, keys in
+      guard keys, !openedKeysPage else { return }
+      openedKeysPage = true
+      showsKeys = true
     }
   }
 }

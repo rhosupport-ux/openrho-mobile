@@ -1,4 +1,5 @@
 import AVFoundation
+import Dependencies
 import Foundation
 import Synchronization
 
@@ -23,6 +24,8 @@ actor LiveDictation {
     var load: Task<DictationModel, Error>?
     var results: Task<Void, Never>?
     var isReleased = false
+    /// Why this device writes nothing down itself, while a maker still can.
+    var unheard: (any Error)?
     /// Interrupted, or the recognizer failed: never held after.
     var failed = false
     /// Its stream has finished: nothing left to discard.
@@ -304,14 +307,42 @@ actor LiveDictation {
               recording.output.yield(finalized + result.text)
             }
           }
-          self.deliver(recording)
+          await self.settle(recording)
         } catch {
-          self.deliver(recording, failure: error)
+          await self.settle(recording, failure: error)
         }
       }
     } catch {
       if recording.load == load { recording.load = nil }
-      deliver(recording, failure: error)
+      guard recording.input.maker != nil, let format = recording.capture?.format else {
+        return deliver(recording, failure: error)
+      }
+      recording.input.recordOnly(from: format)
+      recording.unheard = error
+    }
+  }
+
+  /// The last step of a press: the picked maker's words take the place of this
+  /// device's own, or those stay and one sentence says why.
+  private func settle(_ recording: Recording, failure: (any Error)? = nil) async {
+    guard let maker = recording.input.maker, let audio = recording.input.takeAudio() else {
+      return deliver(recording, failure: failure)
+    }
+    @Dependency(\.computerSpeech) var computerSpeech
+    do {
+      let text = try await computerSpeech.transcribe(
+        maker.server, VoiceTranscriptRequest(maker: maker.pick.maker, model: maker.pick.model, contentType: "audio/wav"), audio
+      )
+      guard !recording.input.isDiscarded else { return deliver(recording) }
+      if !text.isEmpty { recording.output.yield(text) }
+      deliver(recording)
+    } catch {
+      guard !recording.input.isDiscarded else { return deliver(recording) }
+      AppLog.voice.error("Dictation by maker failed: \(DictationError.diagnosticSummary(for: error))")
+      let name = maker.pick.makerName
+      deliver(recording, failure: DictationError.maker(
+        failure == nil ? VoiceMakerSay.dictation(error, maker: name) : VoiceMakerSay.why(error, maker: name)
+      ))
     }
   }
 
@@ -391,6 +422,7 @@ actor LiveDictation {
     // Finishing ends the results; drain rather than cancel so a routine stop
     // can't inject a CancellationError into the transcript.
     await recording.results?.value
+    if let unheard = recording.unheard { await settle(recording, failure: unheard) }
     release(recording)
   }
 

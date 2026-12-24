@@ -26,7 +26,7 @@ nonisolated enum KeyDoorError: Error, Equatable, Sendable {
     case "key_gone": .keyGone
     case "key_format": .keyFormat
     case "key_refused", "provider_unknown": .keyRefused
-    case "ForbiddenError": closed
+    case "phone_not_let_in", "ForbiddenError": closed
     case "machine_scope": .unsupported
     default: error.statusCode == 404 ? .unsupported : .request(error)
     }
@@ -171,4 +171,10 @@ nonisolated enum KeyDoorRequests {
       return try await send(proof(again: true))
     }
   }
+}
+
+
+/// The digits may be shown; the opening's keys never print.
+extension KeyDoorClient.Meeting: CustomStringConvertible {
+  var description: String { "Meeting(digits: \(digits.count))" }
 }

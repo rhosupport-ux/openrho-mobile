@@ -10,10 +10,10 @@ import Foundation
 /// app; only its effects do (navigation, Voice messages in sessions).
 nonisolated enum VoiceDelegator {
   static let model = "gpt-6.1-sol"
-  /// Model rounds per request: a backstop for a run stuck in a loop, set well
-  /// above what real work takes (a few waits on a long job used up 8). The
-  /// last round asks for an answer instead of giving up.
-  static let maxRounds = 50
+  /// There is no round limit. A run is stuck when one call has come back with
+  /// the same result this many times; real work changes what it sees. The
+  /// round after that asks for an answer instead of giving up.
+  static let stuckRepeats = 50
   /// Sent with the last round's tool results.
   static let lastRoundNote = "That was your last tool round for this request. Answer now without tools: say what you did and where the work stands."
   /// The answer when even the last round asked for more tools.
@@ -414,7 +414,10 @@ nonisolated struct VoiceDelegatorClient: Sendable {
   ) async throws(OpenCodeClientError) -> VoiceDelegator.Outcome {
     var previous = previousResponseID
     var input = first
-    for round in 0..<VoiceDelegator.maxRounds {
+    var seen: [[String]: Int] = [:]
+    var lastRound = false
+    var round = 0
+    while true {
       try Task.checkCancellation(or: OpenCodeClientError(message: "Cancelled"))
       await tools.trace(.roundStarted(round))
       let response: VoiceDelegator.Response
@@ -451,9 +454,15 @@ nonisolated struct VoiceDelegatorClient: Sendable {
         let output = await tools.run(call)
         await tools.trace(.toolEnded(id: call.callID, result: output))
         outputs.append(.toolOutput(callID: call.callID, output: output))
+        seen[[call.name, call.arguments, output], default: 0] += 1
       }
-      if round == VoiceDelegator.maxRounds - 2 { outputs.append(.user(VoiceDelegator.lastRoundNote)) }
+      if lastRound { break }
+      if seen.values.contains(where: { $0 >= VoiceDelegator.stuckRepeats }) {
+        lastRound = true
+        outputs.append(.user(VoiceDelegator.lastRoundNote))
+      }
       input = outputs
+      round += 1
     }
     // The last round's tool outputs were never sent: chain onto the last finished response.
     return VoiceDelegator.Outcome(reply: VoiceDelegator.outOfRoundsReply, responseID: previousResponseID, unanswered: await tools.sent())

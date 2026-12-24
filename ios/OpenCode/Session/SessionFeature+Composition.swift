@@ -106,11 +106,12 @@ extension SessionFeature {
          .replyReport where state.replyReport == nil,
          .sessionSheet where state.sessionSheet == nil,
          .folderBrowser where state.folderBrowser == nil,
+         .filesPage where state.filesPage == nil,
          .sessionMedia where state.sessionMedia == nil,
          .voice where state.voice == nil:
       .drop
     // Composer keystrokes and caret updates never present or dismiss child
-    // sheets/calls, so they skip `coreChain`'s six nested `.ifLet` frames.
+    // sheets/calls, so they skip `coreChain`'s seven nested `.ifLet` frames.
     case .autocomplete, .binding(\.draft):
       .stream
     default:
@@ -264,7 +265,7 @@ extension SessionFeature {
   static let coreSteps: [(SessionFeature) -> (inout State, Action, inout Bool) -> Effect<Action>] = [
     reduceCallAndBindings, reduceStream, reducePendingInputs, reduceSending, reduceDictation,
     reduceRunLifecycle, reduceModelsAndFamily, reduceBrowserAndBackgroundWork, reduceAttachments,
-    reduceRequests, reduceSessionMedia, reduceHistory,
+    reduceRequests, reduceSessionMedia, reduceFilesPage, reduceHistory,
   ]
 
   func reduceCore(_ state: inout State, _ action: Action) -> Effect<Action> {
@@ -352,6 +353,7 @@ extension SessionFeature {
     let replyReport = ReplyReportFeature()
     let sessionSheet = SessionSheetFeature()
     let folderBrowser = FolderBrowserFeature()
+    let filesPage = FilesPageFeature()
     let sessionMedia = SessionMediaFeature()
     let voice = VoiceFeature()
     return stream
@@ -372,6 +374,10 @@ extension SessionFeature {
     .boxed()
     .ifLet(\.$folderBrowser, action: \.folderBrowser) {
       folderBrowser.boxed()
+    }
+    .boxed()
+    .ifLet(\.$filesPage, action: \.filesPage) {
+      filesPage.boxed()
     }
     .boxed()
     .ifLet(\.$sessionMedia, action: \.sessionMedia) {
