@@ -107,6 +107,14 @@ nonisolated struct RhobearAccountClient: Sendable {
     return answer.machines
   }
 
+  /// `GET /v1/inference/credit`: what is left of the account's credit, in US dollars. Never a guess: no number is malformed.
+  func credit(_ account: RhobearAccount) async throws(RhobearAccountError) -> Double {
+    struct Answer: Decodable { var balanceUsd: Double }
+    let answer: Answer = try await call("GET", ["v1", "inference", "credit"], account: account)
+    guard answer.balanceUsd.isFinite, answer.balanceUsd >= 0 else { throw .malformed }
+    return answer.balanceUsd
+  }
+
   /// `GET /v1/machines/:id` for a signed-in computer (`server`'s relay
   /// address), asked with the session that address already carries.
   func machine(_ server: OpenCodeServer) async throws(RhobearAccountError) -> RhobearMachine {

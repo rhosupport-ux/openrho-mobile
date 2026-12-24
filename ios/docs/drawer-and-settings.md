@@ -193,6 +193,8 @@ OpenCode yet? and Or run this in a terminal with Paste); the saved-server list i
 - **Chat, Look around, You** (`App/StartTabsView.swift`). The app's bar, with or without a computer
   (then Chat is an example). Chat stays mounted under the other two; the bar leaves while somebody
   types or Settings is open, and a session or computer opened from elsewhere brings Chat back.
+  You asks `GET /v1/inference/credit` each time it opens and shows what is left (rounded down), or that it
+  couldn’t be read; nothing is remembered and nothing is sold there.
 - **About you** (`StartAnswers`, kept on the phone as `start-answers.json`). Each computer is told
   once when it opens (`OpenCodeClient.tellAboutYou`): only what it doesn't know, unless changed
   under You; a no to remembering stays a no. A computer that can't be told is asked again next time.
