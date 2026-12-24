@@ -290,7 +290,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
 
   private func applyIndicator(_ row: DrawerListRow, animated: Bool) {
     let urgent = row.state?.name == .needsYou
-    let ink: UIColor = row.selected && row.style.row.selection == .tint ? .white : urgent ? .systemOrange : .secondaryLabel
+    let ink: UIColor = row.selected && row.style.row.selection == .tint ? .white : urgent ? .label : .secondaryLabel
     words.font = Self.wordsFont(traitCollection)
     words.text = row.state?.words
     words.textColor = ink

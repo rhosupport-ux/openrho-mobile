@@ -6,14 +6,15 @@ import UIKit
 /// system runs the movements, so a long list costs nothing per frame.
 final class StateSymbolUIView: UIView {
   nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
-  private var parts: [(holder: CALayer, line: CAShapeLayer, ms: Double)] = []
+  private var parts: [(holder: CALayer, ink: CAShapeLayer, pen: CAShapeLayer, ms: Double)] = []
+  private static var paths: [String: CGPath] = [:]
   private var drawnSize: CGFloat = 0
 
   var name: String? { didSet { if name != oldValue { build(arrives: oldValue != nil && window != nil) } } }
   var isStill = false { didSet { if isStill != oldValue { build(arrives: false) } } }
 
   var isMoving: Bool {
-    parts.contains { $0.holder.animationKeys()?.isEmpty == false || $0.line.animationKeys()?.isEmpty == false }
+    parts.contains { $0.holder.animationKeys()?.isEmpty == false || $0.pen.animationKeys()?.isEmpty == false }
   }
 
   override init(frame: CGRect) {
@@ -56,28 +57,44 @@ final class StateSymbolUIView: UIView {
     guard let all = StateSymbolDrawings.shared, let drawing, bounds.width > 0 else { return }
     let scale = bounds.width / all.box
     var toSize = CGAffineTransform(scaleX: scale, y: scale)
-    for stroke in drawing.strokes {
-      let holder = CALayer(), line = CAShapeLayer()
+    let cut = all.cut(size: bounds.width).rawValue
+    for (index, stroke) in drawing.strokes.enumerated() {
+      let holder = CALayer(), ink = CAShapeLayer(), pen = CAShapeLayer()
       holder.frame = bounds
-      line.frame = holder.bounds
-      line.path = StateSymbolDrawings.path(stroke.d).copy(using: &toSize)
-      line.fillColor = nil
-      line.lineWidth = all.penWidth(size: bounds.width) * scale
-      line.lineCap = .round
-      line.lineJoin = .round
-      holder.addSublayer(line)
+      ink.frame = holder.bounds
+      ink.path = Self.path("\(name ?? "") \(cut) \(index) ink", stroke.ink).copy(using: &toSize)
+      pen.frame = holder.bounds
+      pen.path = Self.path("\(name ?? "") \(cut) \(index) line", stroke.d).copy(using: &toSize)
+      pen.fillColor = nil
+      pen.strokeColor = UIColor.black.cgColor
+      pen.lineWidth = (all.reveal[cut] ?? 4) * scale
+      pen.lineCap = .round
+      pen.lineJoin = .round
+      holder.addSublayer(ink)
       layer.addSublayer(holder)
-      parts.append((holder, line, stroke.ms))
+      parts.append((holder, ink, pen, stroke.ms))
     }
     paint()
     if arrives { play() } else { keepMoving(after: 0) }
   }
 
+  private static func path(_ key: String, _ d: String) -> CGPath {
+    if let known = paths[key] { return known }
+    let made = StateSymbolDrawings.path(d)
+    paths[key] = made
+    return made
+  }
+
   private func paint() {
-    let ink = tintColor.resolvedColor(with: traitCollection).cgColor
+    let own: UIColor? = switch name.flatMap({ StateSymbolDrawings.shared?.colour[$0] }) {
+    case "--rb-amber": .systemOrange
+    case "--rb-red": .systemRed
+    default: nil
+    }
+    let ink = (own ?? tintColor).resolvedColor(with: traitCollection).cgColor
     CATransaction.begin()
     CATransaction.setDisableActions(true)
-    for part in parts { part.line.strokeColor = ink }
+    for part in parts { part.ink.fillColor = ink }
     CATransaction.commit()
   }
 
@@ -95,7 +112,8 @@ final class StateSymbolUIView: UIView {
       ink.toValue = 1
       ink.duration = 0.001
       // Hidden until its turn, or a round cap leaves a dot.
-      add([pen, ink], to: part.line, ms: part.ms, delay: at, key: "draw")
+      part.ink.mask = part.pen
+      add([pen, ink], to: part.pen, ms: part.ms, delay: at, key: "draw")
       at += part.ms + all.draw.gap
     }
     for move in drawing.hover { run(move, delay: at, times: move.times ?? 1, key: "move") }
@@ -116,7 +134,7 @@ final class StateSymbolUIView: UIView {
   private func stop() {
     for part in parts {
       part.holder.removeAllAnimations()
-      part.line.removeAllAnimations()
+      part.pen.removeAllAnimations()
     }
   }
 
@@ -138,7 +156,8 @@ final class StateSymbolUIView: UIView {
         let ink = CAKeyframeAnimation(keyPath: "opacity")
         ink.values = [1, 1, times.isInfinite ? 0 : 1]
         ink.keyTimes = [0, 0.92, 1]
-        add([pen, ink], to: part.line, ms: move.ms, delay: delay + (move.after ?? 0), times: times, key: key)
+        part.ink.mask = part.pen
+        add([pen, ink], to: part.pen, ms: move.ms, delay: delay + (move.after ?? 0), times: times, key: key)
         continue
       }
       guard let poses = all.poses[move.kind] else { continue }
@@ -225,8 +244,8 @@ struct AgentStateLabel: View {
         .lineLimit(1)
     }
     .font(.subheadline)
-    .foregroundStyle(state.name == .needsYou ? AnyShapeStyle(.orange) : AnyShapeStyle(.secondary))
-    .tint(state.name == .needsYou ? .orange : .secondary)
+    .foregroundStyle(state.name == .needsYou ? AnyShapeStyle(.primary) : AnyShapeStyle(.secondary))
+    .tint(Color(uiColor: .secondaryLabel))
     .accessibilityElement(children: .combine)
   }
 }

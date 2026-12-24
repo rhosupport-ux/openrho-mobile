@@ -1,11 +1,14 @@
 import CoreGraphics
 import Foundation
 
-/// The hand-drawn state symbols as data: pen strokes in drawing order, and
+/// The hand-drawn state symbols as data: strokes of ink in drawing order, and
 /// their movements in numbers. One file for the web, the iPhone and Android.
 nonisolated struct StateSymbolDrawings: Decodable, Sendable {
   struct Stroke: Decodable, Sendable {
+    /// The pen's line, along which the ink appears.
     var d: String
+    /// The finished ink, a filled outline.
+    var ink: String
     var ms: Double
   }
 
@@ -29,9 +32,9 @@ nonisolated struct StateSymbolDrawings: Decodable, Sendable {
     var always: [Move]?
   }
 
-  struct Symbol: Decodable, Sendable {
-    var big: Drawing
-    var small: Drawing?
+  /// Three cuts, like a typeface.
+  enum Cut: String, Sendable {
+    case small, middle, big
   }
 
   /// One place in a movement: when, then the share of x, y and turn, and the opacity.
@@ -43,14 +46,17 @@ nonisolated struct StateSymbolDrawings: Decodable, Sendable {
   struct Press: Decodable, Sendable { var scale: Double; var ms: Double }
 
   var box: Double
-  var pen: [String: Double]
-  var small: Double
+  /// How wide the pen's line uncovers the ink, in the box's units.
+  var reveal: [String: Double]
+  var sizes: [String: Double]
+  /// The house colour a symbol brings of its own; the others take the words'.
+  var colour: [String: String]
   var draw: Draw
   var press: Press
   var poses: [String: [Pose]]
-  var symbols: [String: Symbol]
+  var symbols: [String: [String: Drawing]]
 
-  private enum CodingKeys: String, CodingKey { case box, pen, small, draw, press, kinds, symbols }
+  private enum CodingKeys: String, CodingKey { case box, reveal, sizes, colour, draw, press, kinds, symbols }
 
   /// `redraw` stands in the same table as a sentence.
   private struct Kind: Decodable {
@@ -64,28 +70,26 @@ nonisolated struct StateSymbolDrawings: Decodable, Sendable {
   init(from decoder: any Decoder) throws {
     let values = try decoder.container(keyedBy: CodingKeys.self)
     box = try values.decode(Double.self, forKey: .box)
-    pen = try values.decode([String: Double].self, forKey: .pen)
-    small = try values.decode(Double.self, forKey: .small)
+    reveal = try values.decode([String: Double].self, forKey: .reveal)
+    sizes = try values.decode([String: Double].self, forKey: .sizes)
+    colour = try values.decode([String: String].self, forKey: .colour)
     draw = try values.decode(Draw.self, forKey: .draw)
     press = try values.decode(Press.self, forKey: .press)
     poses = try values.decode([String: Kind].self, forKey: .kinds).compactMapValues(\.poses)
-    symbols = try values.decode([String: Symbol].self, forKey: .symbols)
+    symbols = try values.decode([String: [String: Drawing]].self, forKey: .symbols)
   }
 
   static let shared: StateSymbolDrawings? = Bundle.main.url(forResource: "state-symbols", withExtension: "json")
     .flatMap { try? Data(contentsOf: $0) }
     .flatMap { try? JSONDecoder().decode(StateSymbolDrawings.self, from: $0) }
 
-  func drawing(_ name: String, size: Double) -> Drawing? {
-    symbols[name].map { size <= small ? $0.small ?? $0.big : $0.big }
+  func cut(size: Double) -> Cut {
+    size >= sizes["big"] ?? 40 ? .big : size >= sizes["middle"] ?? 20 ? .middle : .small
   }
 
-  /// In the box's own units, as the strokes are.
-  func penWidth(size: Double) -> Double {
-    pen[size <= small ? "16" : size < 40 ? "24" : "64"] ?? 1.7
-  }
+  func drawing(_ name: String, size: Double) -> Drawing? { symbols[name]?[cut(size: size).rawValue] }
 
-  /// The strokes use only M, L and C, with absolute numbers.
+  /// The lines use only M, L, C and Z, with absolute numbers.
   static func path(_ d: String) -> CGPath {
     let path = CGMutablePath()
     let scanner = Scanner(string: d)
@@ -96,8 +100,12 @@ nonisolated struct StateSymbolDrawings: Decodable, Sendable {
     }
     var command: Character = "M"
     while !scanner.isAtEnd {
-      if let next = scanner.scanCharacters(from: CharacterSet(charactersIn: "MLC"))?.last { command = next }
+      if let next = scanner.scanCharacters(from: CharacterSet(charactersIn: "MLCZ")) {
+        if next.contains("Z") { path.closeSubpath() }
+        command = next.last ?? command
+      }
       switch command {
+      case "Z": continue
       case "M":
         guard let to = point() else { return path }
         path.move(to: to)
