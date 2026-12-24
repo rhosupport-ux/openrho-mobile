@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">Seu login no RHOBEAR foi encerrado. Entre novamente para ver seus servidores.</string>
     <string name="app_account_expired">O login demorou demais e expirou. Tente novamente.</string>
     <string name="app_account_failed">O login não foi concluído (%1$s). Tente novamente.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plano</string>
+    <string name="app_plans_per_month">%1$s por mês</string>
+    <string name="app_plans_get">Assinar %1$s</string>
+    <string name="app_plans_terms">Renova todo mês por este preço até você cancelar no Google Play.</string>
+    <string name="app_plans_credits_left">Restam %1$s de %2$s créditos</string>
+    <string name="app_plans_renews">Renova em %1$s</string>
+    <string name="app_plans_ends">Termina em %1$s</string>
+    <string name="app_plans_manage">Gerenciar no Google Play</string>
+    <string name="app_plans_pending">O Google Play ainda espera o seu pagamento. Seu plano será aberto quando ele chegar.</string>
+    <string name="app_plans_has_one">Esta conta já tem um plano.</string>
+    <string name="app_plans_other_account">O plano desta Conta do Google é de outra conta RHOBEAR. Entre com ela para usar o plano.</string>
+    <string name="app_plans_paid_not_open">Você pagou, mas ainda não conseguimos abrir seu plano. Você não vai pagar duas vezes.</string>
+    <string name="app_plans_failed">Não foi possível obter o plano. Tente de novo.</string>
+    <string name="app_plans_delete_first">O Google Play ainda renova seu plano. Cancele lá primeiro e depois exclua sua conta.</string>
     <string name="app_pairing_invalid_code">Esse não é um código de emparelhamento do OpenRho. No OpenRho desktop do seu servidor, abra Configurações → Emparelhando, depois escaneie o código QR ou copie o link.</string>
     <string name="app_pairing_unusable_address">Não foi possível usar “%1$s” deste código de emparelhamento: ele %2$s.</string>
     <string name="app_pairing_loopback">Esse servidor só escuta no localhost, então este %1$s não consegue acessá-lo. Em vez disso, emparelhe em Configurações → Emparelhando no OpenRho desktop, que funciona em qualquer rede.</string>

@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">Je aanmelding bij RHOBEAR is beëindigd. Meld je opnieuw aan om je servers te zien.</string>
     <string name="app_account_expired">Die aanmelding duurde te lang en is verlopen. Probeer het opnieuw.</string>
     <string name="app_account_failed">De aanmelding is niet afgerond (%1$s). Probeer het opnieuw.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Abonnement</string>
+    <string name="app_plans_per_month">%1$s per maand</string>
+    <string name="app_plans_get">%1$s nemen</string>
+    <string name="app_plans_terms">Wordt elke maand voor deze prijs verlengd tot je opzegt in Google Play.</string>
+    <string name="app_plans_credits_left">Nog %1$s van %2$s credits</string>
+    <string name="app_plans_renews">Wordt verlengd op %1$s</string>
+    <string name="app_plans_ends">Eindigt op %1$s</string>
+    <string name="app_plans_manage">Beheren in Google Play</string>
+    <string name="app_plans_pending">Google Play wacht nog op je betaling. Je abonnement gaat open zodra die binnen is.</string>
+    <string name="app_plans_has_one">Dit account heeft al een abonnement.</string>
+    <string name="app_plans_other_account">Het abonnement op dit Google-account hoort bij een ander RHOBEAR-account. Log daarmee in om het te gebruiken.</string>
+    <string name="app_plans_paid_not_open">Je hebt betaald, maar we konden je abonnement nog niet openen. Je betaalt niet dubbel.</string>
+    <string name="app_plans_failed">Kon het abonnement niet ophalen. Probeer het opnieuw.</string>
+    <string name="app_plans_delete_first">Google Play verlengt je abonnement nog. Zeg het daar eerst op en verwijder dan je account.</string>
     <string name="app_pairing_invalid_code">Dat is geen OpenRho-koppelingscode. Open in OpenRho desktop op je server Instellingen → Koppelen en scan de QR-code of kopieer de link.</string>
     <string name="app_pairing_unusable_address">‘%1$s’ uit deze koppelcode kan niet worden gebruikt: het %2$s.</string>
     <string name="app_pairing_loopback">Die server luistert alleen op localhost, dus deze %1$s kan hem niet bereiken. Koppel in plaats daarvan via Instellingen → Koppelen in OpenRho desktop; dat werkt vanaf elk netwerk.</string>

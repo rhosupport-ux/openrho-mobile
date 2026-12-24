@@ -30,6 +30,7 @@ import ai.opencode.core.sound.AudioSessionIdleState
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import java.lang.ref.WeakReference
 import java.util.Locale
 
 /**
@@ -41,6 +42,7 @@ internal object AppDependencies {
 
     fun install(application: Application) {
         val registry = VoiceScreenActivityRegistry()
+        val playPlans = PlayPlans(application)
         DependencyValues.installRoot {
             // Sound Effects borrow the idle audio session through voice's owner: none plays while a
             // call, dictation or media holds it.
@@ -103,11 +105,15 @@ internal object AppDependencies {
                 },
             )
             this[VoiceScreenActivityRegistry] = registry
+            this[StorePlansClient] = playPlans.client
         }
-        // The call's screen hold goes to whichever activity is in front.
+        // The call's screen hold, and Google Play's sheet, go to whichever activity is in front.
         application.registerActivityLifecycleCallbacks(
             object : Application.ActivityLifecycleCallbacks {
-                override fun onActivityResumed(activity: Activity) = registry.attach(activity)
+                override fun onActivityResumed(activity: Activity) {
+                    registry.attach(activity)
+                    playPlans.front = WeakReference(activity)
+                }
                 override fun onActivityPaused(activity: Activity) = registry.detach(activity)
                 override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
                 override fun onActivityStarted(activity: Activity) = Unit

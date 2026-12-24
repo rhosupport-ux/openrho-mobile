@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">RHOBEARのサインインが終了しました。サーバーを表示するには、もう一度サインインしてください。</string>
     <string name="app_account_expired">サインインに時間がかかりすぎて、期限切れになりました。もう一度試してください。</string>
     <string name="app_account_failed">サインインが完了しませんでした（%1$s）。もう一度試してください。</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">プラン</string>
+    <string name="app_plans_per_month">月額 %1$s</string>
+    <string name="app_plans_get">%1$s を購入</string>
+    <string name="app_plans_terms">Google Play で解約するまで、毎月この価格で更新されます。</string>
+    <string name="app_plans_credits_left">残り %1$s / %2$s クレジット</string>
+    <string name="app_plans_renews">%1$s に更新</string>
+    <string name="app_plans_ends">%1$s に終了</string>
+    <string name="app_plans_manage">Google Play で管理</string>
+    <string name="app_plans_pending">Google Play がお支払いを待っています。確認が取れるとプランが使えるようになります。</string>
+    <string name="app_plans_has_one">このアカウントにはすでにプランがあります。</string>
+    <string name="app_plans_other_account">この Google アカウントのプランは、別の RHOBEAR アカウントのものです。使うにはそのアカウントでサインインしてください。</string>
+    <string name="app_plans_paid_not_open">お支払いは済んでいますが、まだプランを有効にできていません。二重に請求されることはありません。</string>
+    <string name="app_plans_failed">プランを取得できませんでした。もう一度お試しください。</string>
+    <string name="app_plans_delete_first">Google Play でプランがまだ更新される設定です。先にそちらで解約してから、アカウントを削除してください。</string>
     <string name="app_pairing_invalid_code">これはOpenRhoのペアリングコードではありません。サーバー上のOpenRhoデスクトップで設定 → ペアリングを開き、QRコードをスキャンするか、リンクをコピーしてください。</string>
     <string name="app_pairing_unusable_address">このペアリングコードの「%1$s」は使えませんでした。理由: %2$s。</string>
     <string name="app_pairing_loopback">そのサーバーはlocalhostでのみ待ち受けているため、この%1$sからは接続できません。代わりに、OpenRhoデスクトップの設定 → ペアリングからペアリングしてください。この方法なら、どのネットワークからでも接続できます。</string>

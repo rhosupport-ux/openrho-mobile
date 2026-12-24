@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">Tín RHOBEAR innritan endaði. Rita inn aftur fyri at síggja tínar ambætarar.</string>
     <string name="app_account_expired">Hendan innritan tók ov langa tíð og rann út. Royn aftur.</string>
     <string name="app_account_failed">Innritan bleiv ikki liðug (%1$s). Royn aftur.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Hald</string>
+    <string name="app_plans_per_month">%1$s um mánaðin</string>
+    <string name="app_plans_get">Fá %1$s</string>
+    <string name="app_plans_terms">Verður endurnýggjað hvønn mánað til henda prísin, til tú sigur tað upp í Google Play.</string>
+    <string name="app_plans_credits_left">%1$s av %2$s kredittum eftir</string>
+    <string name="app_plans_renews">Verður endurnýggjað %1$s</string>
+    <string name="app_plans_ends">Endar %1$s</string>
+    <string name="app_plans_manage">Umsit í Google Play</string>
+    <string name="app_plans_pending">Google Play bíðar enn eftir gjaldinum. Haldið letur upp, tá ið tað kemur.</string>
+    <string name="app_plans_has_one">Henda kontan hevur longu eitt hald.</string>
+    <string name="app_plans_other_account">Haldið á hesi Google-kontuni hoyrir til eina aðra RHOBEAR-kontu. Rita inn við henni fyri at brúka tað.</string>
+    <string name="app_plans_paid_not_open">Tú hevur goldið, men vit kundu ikki lata haldið upp enn. Tú kemur ikki at gjalda tvær ferðir.</string>
+    <string name="app_plans_failed">Fekk ikki heintað haldið. Royn aftur.</string>
+    <string name="app_plans_delete_first">Google Play endurnýggjar enn haldið hjá tær. Sig tað upp har fyrst, og strika síðani kontuna.</string>
     <string name="app_pairing_invalid_code">Tað er ikki ein OpenRho-paringarkota. Opna Innstillingar → Parar í OpenRho á skriviborðinum á tínum ambætara, og skanna so QR-kotuna ella avrita leinkjuna.</string>
     <string name="app_pairing_unusable_address">Kundi ikki brúka „%1$s“ úr hesi paringarkotuni: hon %2$s.</string>
     <string name="app_pairing_loopback">Ambætarin lurar bert á localhost, so %1$s fær ikki samband við hann. Opna í staðin Innstillingar → Parar í OpenRho á skriviborðinum og para har; tað virkar frá øllum netum.</string>

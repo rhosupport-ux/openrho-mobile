@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">Votre connexion à RHOBEAR a pris fin. Reconnectez-vous pour voir vos serveurs.</string>
     <string name="app_account_expired">Cette connexion a duré trop longtemps et a expiré. Réessayez.</string>
     <string name="app_account_failed">La connexion n’a pas abouti (%1$s). Réessayez.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Forfait</string>
+    <string name="app_plans_per_month">%1$s par mois</string>
+    <string name="app_plans_get">Prendre %1$s</string>
+    <string name="app_plans_terms">Renouvelé chaque mois à ce prix jusqu’à ce que vous l’annuliez dans Google Play.</string>
+    <string name="app_plans_credits_left">%1$s crédits restants sur %2$s</string>
+    <string name="app_plans_renews">Renouvelé le %1$s</string>
+    <string name="app_plans_ends">Se termine le %1$s</string>
+    <string name="app_plans_manage">Gérer dans Google Play</string>
+    <string name="app_plans_pending">Google Play attend encore votre paiement. Votre forfait s’ouvrira à son arrivée.</string>
+    <string name="app_plans_has_one">Ce compte a déjà un forfait.</string>
+    <string name="app_plans_other_account">Le forfait de ce compte Google appartient à un autre compte RHOBEAR. Connectez-vous avec celui-ci pour l’utiliser.</string>
+    <string name="app_plans_paid_not_open">Vous avez payé, mais nous n’avons pas encore pu ouvrir votre forfait. Vous ne paierez pas deux fois.</string>
+    <string name="app_plans_failed">Impossible d’obtenir le forfait. Réessayez.</string>
+    <string name="app_plans_delete_first">Google Play renouvelle encore votre forfait. Annulez-le d’abord là-bas, puis supprimez votre compte.</string>
     <string name="app_pairing_invalid_code">Ce n’est pas un code de couplage OpenRho. Dans OpenRho pour ordinateur sur votre serveur, ouvrez Paramètres → Couplage, puis scannez son code QR ou copiez son lien.</string>
     <string name="app_pairing_unusable_address">Impossible d’utiliser « %1$s » dans ce code de couplage : l’adresse %2$s.</string>
     <string name="app_pairing_loopback">Ce serveur n’écoute que sur localhost. Votre %1$s ne peut donc pas l’atteindre. Effectuez plutôt le couplage depuis Paramètres → Couplage dans OpenRho pour ordinateur : cela fonctionne depuis n’importe quel réseau.</string>

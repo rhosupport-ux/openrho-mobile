@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">La sessió a RHOBEAR ha finalitzat. Torna a iniciar la sessió per veure els teus servidors.</string>
     <string name="app_account_expired">L\'inici de sessió ha trigat massa i ha caducat. Torna-ho a provar.</string>
     <string name="app_account_failed">L\'inici de sessió no s\'ha completat (%1$s). Torna-ho a provar.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Pla</string>
+    <string name="app_plans_per_month">%1$s al mes</string>
+    <string name="app_plans_get">Obtén %1$s</string>
+    <string name="app_plans_terms">Es renova cada mes a aquest preu fins que el cancel·lis a Google Play.</string>
+    <string name="app_plans_credits_left">Queden %1$s de %2$s crèdits</string>
+    <string name="app_plans_renews">Es renova el %1$s</string>
+    <string name="app_plans_ends">Acaba el %1$s</string>
+    <string name="app_plans_manage">Gestiona a Google Play</string>
+    <string name="app_plans_pending">Google Play encara espera el teu pagament. El pla s’obrirà quan arribi.</string>
+    <string name="app_plans_has_one">Aquest compte ja té un pla.</string>
+    <string name="app_plans_other_account">El pla d’aquest compte de Google és d’un altre compte de RHOBEAR. Inicia-hi la sessió per fer-lo servir.</string>
+    <string name="app_plans_paid_not_open">Has pagat, però encara no hem pogut obrir el teu pla. No pagaràs dues vegades.</string>
+    <string name="app_plans_failed">No s’ha pogut obtenir el pla. Torna-ho a provar.</string>
+    <string name="app_plans_delete_first">Google Play encara renova el teu pla. Primer cancel·la’l allà i després suprimeix el compte.</string>
     <string name="app_pairing_invalid_code">Aquest no és un codi d\'aparellament d\'OpenRho. A l\'OpenRho d\'escriptori del teu servidor, obre Configuració → Aparellament i escaneja\'n el codi QR o copia\'n l\'enllaç.</string>
     <string name="app_pairing_unusable_address">No s\'ha pogut fer servir «%1$s» d\'aquest codi d\'aparellament: %2$s.</string>
     <string name="app_pairing_loopback">Aquest servidor només escolta a localhost, així que aquest %1$s no s\'hi pot connectar. En lloc d\'això, aparella des de Configuració → Aparellament a l\'OpenRho d\'escriptori, que funciona des de qualsevol xarxa.</string>

@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">Ձեր RHOBEAR մուտքն ավարտվել է։ Նորից մուտք գործեք՝ ձեր սերվերները տեսնելու համար։</string>
     <string name="app_account_expired">Մուտքը չափազանց երկար տևեց և ժամանակը սպառվեց։ Կրկին փորձեք։</string>
     <string name="app_account_failed">Մուտքը չավարտվեց (%1$s)։ Կրկին փորձեք։</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Պլան</string>
+    <string name="app_plans_per_month">Ամսական %1$s</string>
+    <string name="app_plans_get">Ստանալ %1$s</string>
+    <string name="app_plans_terms">Ամեն ամիս երկարաձգվում է այս գնով, մինչև չեղարկեք Google Play-ում։</string>
+    <string name="app_plans_credits_left">Մնացել է %1$s կրեդիտ %2$s-ից</string>
+    <string name="app_plans_renews">Երկարաձգվում է՝ %1$s</string>
+    <string name="app_plans_ends">Ավարտվում է՝ %1$s</string>
+    <string name="app_plans_manage">Կառավարել Google Play-ում</string>
+    <string name="app_plans_pending">Google Play-ը դեռ սպասում է ձեր վճարմանը։ Պլանը կբացվի, երբ այն ստացվի։</string>
+    <string name="app_plans_has_one">Այս հաշիվն արդեն պլան ունի։</string>
+    <string name="app_plans_other_account">Այս Google հաշվի պլանը պատկանում է մեկ այլ RHOBEAR հաշվի։ Օգտագործելու համար մուտք գործեք դրանով։</string>
+    <string name="app_plans_paid_not_open">Դուք վճարել եք, բայց մենք դեռ չկարողացանք բացել ձեր պլանը։ Երկու անգամ չեք վճարի։</string>
+    <string name="app_plans_failed">Չհաջողվեց ստանալ պլանը։ Փորձեք կրկին։</string>
+    <string name="app_plans_delete_first">Google Play-ը դեռ երկարաձգում է ձեր պլանը։ Նախ չեղարկեք այն այնտեղ, հետո ջնջեք ձեր հաշիվը։</string>
     <string name="app_pairing_invalid_code">Սա OpenRho-ի զուգակցման կոդ չէ։ Ձեր սերվերում բացեք OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժինը, ապա սկանավորեք QR կոդը կամ պատճենեք հղումը։</string>
     <string name="app_pairing_unusable_address">Չհաջողվեց օգտագործել այս զուգակցման կոդի «%1$s» հասցեն․ այն %2$s։</string>
     <string name="app_pairing_loopback">Այդ սերվերը մատչելի է միայն localhost-ում, ուստի այս %1$s-ը չի կարող կապվել դրան։ Փոխարենը զուգակցեք OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժնից։ Այս եղանակը աշխատում է ցանկացած ցանցից։</string>

@@ -137,6 +137,21 @@
     <string name="app_account_signed_out">Jūsų RHOBEAR prisijungimas baigėsi. Prisijunkite dar kartą, kad matytumėte savo serverius.</string>
     <string name="app_account_expired">Prisijungimas per ilgai užtruko ir baigė galioti. Bandykite dar kartą.</string>
     <string name="app_account_failed">Prisijungimas nebaigtas (%1$s). Bandykite dar kartą.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Planas</string>
+    <string name="app_plans_per_month">%1$s per mėnesį</string>
+    <string name="app_plans_get">Gauti %1$s</string>
+    <string name="app_plans_terms">Kas mėnesį atnaujinamas už šią kainą, kol atšauksite „Google Play“.</string>
+    <string name="app_plans_credits_left">Liko %1$s iš %2$s kreditų</string>
+    <string name="app_plans_renews">Atnaujinamas %1$s</string>
+    <string name="app_plans_ends">Baigiasi %1$s</string>
+    <string name="app_plans_manage">Tvarkyti „Google Play“</string>
+    <string name="app_plans_pending">„Google Play“ dar laukia jūsų mokėjimo. Planas atsidarys, kai jis ateis.</string>
+    <string name="app_plans_has_one">Ši paskyra jau turi planą.</string>
+    <string name="app_plans_other_account">Šios „Google“ paskyros planas priklauso kitai RHOBEAR paskyrai. Norėdami jį naudoti, prisijunkite su ja.</string>
+    <string name="app_plans_paid_not_open">Sumokėjote, bet jūsų plano dar nepavyko atidaryti. Du kartus nemokėsite.</string>
+    <string name="app_plans_failed">Plano gauti nepavyko. Bandykite dar kartą.</string>
+    <string name="app_plans_delete_first">„Google Play“ vis dar atnaujina jūsų planą. Pirmiausia atšaukite jį ten, tada ištrinkite paskyrą.</string>
     <string name="app_pairing_invalid_code">Tai nėra OpenRho susiejimo kodas. Savo serverio OpenRho darbalaukio programoje atidarykite Nustatymai → Susiejimas, tada nuskaitykite QR kodą arba nukopijuokite nuorodą.</string>
     <string name="app_pairing_unusable_address">Nepavyko naudoti „%1$s“ iš šio susiejimo kodo: %2$s.</string>
     <string name="app_pairing_loopback">Šis serveris klauso tik per localhost, todėl %1$s jo pasiekti negali. Vietoj to susiekite per OpenRho darbalaukio programos Nustatymai → Susiejimas – tai veikia iš bet kurio tinklo.</string>
