@@ -43,7 +43,7 @@ nonisolated extension SessionTimersClient: DependencyKey {
 }
 
 nonisolated extension DependencyValues {
-  var sessionTimers: SessionTimersClient {
+  var sessionTimersClient: SessionTimersClient {
     get { self[SessionTimersClient.self] }
     set { self[SessionTimersClient.self] = newValue }
   }

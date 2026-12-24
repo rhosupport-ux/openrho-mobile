@@ -17,7 +17,7 @@ struct SessionTimersTests {
     var state = SessionSheetFeature.State(server: server, sessionID: "ses_1")
     state.timers = timers
     return TestStore(initialState: state) { SessionSheetFeature() } withDependencies: {
-      $0.sessionTimers = SessionTimersClient(
+      $0.sessionTimersClient = SessionTimersClient(
         list: { _, sessionID in sent.withValue { $0.append("list \(sessionID)") }; return now },
         setPaused: { _, id, paused throws(OpenCodeClientError) in
           sent.withValue { $0.append("\(paused ? "pause" : "resume") \(id)") }
