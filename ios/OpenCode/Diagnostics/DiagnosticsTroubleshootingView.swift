@@ -157,7 +157,7 @@ struct DiagnosticsTroubleshootingView: View {
             .foregroundStyle(.secondary)
         }
         if let category = event.errorCategory {
-          Text(category.description).font(.caption).foregroundStyle(.red)
+          Text(category.description).font(.caption).foregroundStyle(ThemePalette.stopped)
         }
       }
       .accessibilityElement(children: .combine)

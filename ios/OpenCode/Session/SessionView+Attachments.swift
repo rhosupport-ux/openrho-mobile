@@ -517,7 +517,7 @@ extension SessionView {
     var message: String {
       let large = files.filter { $0.size > SessionView.largeUploadBytes }
       let subject = large.count == 1 ? "“\(large[0].name)” is a large file" : "\(large.count) files are large"
-      return "\(subject). The message sends once the upload to your server finishes."
+      return "\(subject). The message sends once the upload to your computer finishes."
     }
   }
 

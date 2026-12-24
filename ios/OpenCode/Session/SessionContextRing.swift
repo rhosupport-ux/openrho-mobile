@@ -12,8 +12,8 @@ struct SessionContextRing: View {
   static func percent(_ fraction: Double) -> Int { Int((fraction * 100).rounded()) }
 
   static func tint(for fraction: Double) -> Color {
-    if fraction >= 0.95 { return .red }
-    if fraction >= 0.8 { return .orange }
+    if fraction >= 0.95 { return ThemePalette.stopped }
+    if fraction >= 0.8 { return ThemePalette.waiting }
     return .primary
   }
 

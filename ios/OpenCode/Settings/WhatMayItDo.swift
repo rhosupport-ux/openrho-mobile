@@ -144,7 +144,7 @@ struct WhatMayItDoView: View {
           Text("Always Allowed")
         } footer: {
           if let error = store.error {
-            Text(error).foregroundStyle(.red)
+            Text(error).foregroundStyle(ThemePalette.stopped)
           } else if !store.grants.isEmpty {
             Text("Take one back, and it asks you again.")
           }

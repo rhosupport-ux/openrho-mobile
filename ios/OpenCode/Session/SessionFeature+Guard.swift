@@ -121,7 +121,7 @@ struct JustGoSign: View {
       }
       .font(.footnote.weight(.semibold))
       .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
-      .foregroundStyle(.orange)
+      .foregroundStyle(ThemePalette.waiting)
       .lineLimit(1)
       .fixedSize()
       .padding(.horizontal, 12)

@@ -185,7 +185,7 @@ nonisolated struct VoiceProviderOption: Equatable, Identifiable, Sendable {
   var title: String {
     switch brand {
     case .openAI: "OpenAI"
-    case .openCode: "OpenCode"
+    case .openCode: "Your Computer’s Account"
     case .gemini: "Gemini Live"
     case .openAIAccount: "Your OpenAI Account"
     case .rhobear: "RHOBEAR"
@@ -384,7 +384,7 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
     if [VoiceAudioError.formatUnavailable.errorDescription, VoiceCallUserMessage.audioStartFallback].contains(message) {
       return VoiceCallDiagnosis(sentence: message, fix: .tryAgain, place: nil)
     }
-    let server = place ?? "Your server"
+    let server = place ?? "Your computer"
     if message == ServerVoiceError.unsupportedServerNotice || route == .unavailable(.serverUnsupported) {
       return VoiceCallDiagnosis(sentence: "\(server) needs a newer OpenRho for voice calls.", fix: .updateOpenCode, place: place)
     }
@@ -407,7 +407,7 @@ nonisolated struct VoiceCallDiagnosis: Equatable, Sendable {
       } else if message == RealtimePreflightError.noConnection.errorDescription || lowered.contains("no connection")
         || lowered.contains("offline") || lowered.contains("could not connect") || lowered.contains("couldn’t connect")
         || lowered.contains("timed out") {
-        "Couldn’t reach \(server)."
+        "Couldn’t reach \(place ?? "your computer")."
       } else {
         "\(server) couldn’t start the call."
       }

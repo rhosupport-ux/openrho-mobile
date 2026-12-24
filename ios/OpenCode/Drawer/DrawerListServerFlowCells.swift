@@ -56,8 +56,8 @@ struct DrawerServerNoteRow: View {
   private var tint: Color {
     switch note.reason {
     case .timedOut: .secondary
-    case .unreachable: .red
-    case .signInFailed: .orange
+    case .unreachable: ThemePalette.stopped
+    case .signInFailed: ThemePalette.waiting
     }
   }
 

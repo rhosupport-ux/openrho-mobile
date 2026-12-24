@@ -99,7 +99,7 @@ struct PlanSection: View {
       if let notice = store.shown.notice { Text(notice) }
       if let error = store.shown.error {
         Label(error, systemImage: "exclamationmark.triangle")
-          .foregroundStyle(.red)
+          .foregroundStyle(ThemePalette.stopped)
       }
     }
     .font(.footnote)

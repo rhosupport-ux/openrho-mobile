@@ -144,7 +144,7 @@ nonisolated struct ConnectionDiagnosis: Equatable, Codable, Sendable {
   var advice: String? {
     switch cause {
     case .unreachableNeedsTest:
-      "Check that your server is on with OpenRho open, and that this device is on the same network."
+      "Check that your computer is on with OpenRho open, and that this device is on the same network."
     case .serverReachableNow, .unknown: nil
     default: steps.first
     }
@@ -560,6 +560,9 @@ nonisolated enum ConnectionDoctorEngine {
   ) -> ConnectionDiagnosis {
     let isPairing = input.phase.lowercased().contains("pair")
     let deviceName = input.deviceName
+    // By its own name; nobody knows whether it is a laptop or a server.
+    let machine = input.server?.friendlyName ?? "your computer"
+    let machineFirst = input.server?.friendlyName ?? "Your computer"
     let priorStatuses = Set(input.priorDetails.compactMap(\.statusCode))
     let primary = probes.first(where: { $0.tcp == .connected }) ?? probes.first
     let onlyLAN = !probes.isEmpty && probes.allSatisfy { $0.route == ConnectionRoute.localNetwork.rawValue }
@@ -598,7 +601,7 @@ nonisolated enum ConnectionDoctorEngine {
 
     if isPairing && (priorStatuses.contains(401) || input.errorMessage.lowercased().contains("expired")) {
       let note = primary?.tcp == .connected
-        ? "Your server is reachable on \(primary?.endpoint ?? "the network") — only the one-time QR code expired or was already used."
+        ? "\(machineFirst) is reachable on \(primary?.endpoint ?? "the network") — only the one-time QR code expired or was already used."
         : "Pairing codes are single-use and expire quickly."
       return make(.pairingCodeExpired, "Pairing code expired", note,
         steps: ["Make a fresh QR code in OpenRho desktop (Machines › Pair a Phone).", "Scan the new code right away."],
@@ -606,14 +609,14 @@ nonisolated enum ConnectionDoctorEngine {
     }
 
     if priorStatuses.contains(404) || probes.contains(where: { $0.http == .notFound }) {
-      return make(.serverOutdated, "OpenRho on your server needs an update",
-        "A server answered on \(primary?.endpoint ?? "that port"), but it doesn’t support V2 pairing.",
+      return make(.serverOutdated, "OpenRho on \(machine) needs an update",
+        "OpenRho answered on \(primary?.endpoint ?? "that port"), but it doesn’t support V2 pairing.",
         steps: ["Update OpenRho from rhobear.ai/openrho, then scan a new QR code."],
         action: .scanNewQR)
     }
 
     if !probes.isEmpty && probes.allSatisfy({ $0.route == ConnectionRoute.loopback.rawValue }) {
-      return make(.loopbackAddress, "Server is only listening locally",
+      return make(.loopbackAddress, "\(machineFirst) only listens to itself",
         "The address is loopback (127.0.0.1), which another device can’t reach.",
         steps: ["Pair from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing), which makes a link that works from anywhere."],
         action: .scanNewQR)
@@ -636,43 +639,43 @@ nonisolated enum ConnectionDoctorEngine {
     if let ats = probes.first(where: { $0.http == .atsBlocked }) {
       return make(.atsBlocked, "iOS requires HTTPS for this address",
         "App Transport Security blocked plain HTTP on \(ats.host).",
-        steps: ["Change the server address to `https://`, or use a LAN or Tailscale address."],
+        steps: ["Change the address to `https://`, or use a LAN or Tailscale address."],
         action: .editServer)
     }
 
     if let serverErr = probes.first(where: { $0.http == .httpError && ($0.httpStatus ?? 0) >= 500 }) {
       let status = serverErr.httpStatus ?? 500
-      return make(.serverError, "Server returned HTTP \(status)",
-        "Your \(deviceName) reached \(serverErr.host), but the server answered HTTP \(status).",
-        steps: ["Wait a moment and tap Retry, or check OpenRho’s logs on your server."],
+      return make(.serverError, "\(machineFirst) returned HTTP \(status)",
+        "Your \(deviceName) reached \(serverErr.host), but \(machine) answered HTTP \(status).",
+        steps: ["Wait a moment and tap Retry, or check OpenRho’s logs on \(machine)."],
         action: .retry)
     }
 
     if !isPairing && (priorStatuses.contains(401) || priorStatuses.contains(403)
       || (hasSavedAuth && probes.contains(where: { $0.http == .authRequired }))) {
-      return make(.authRejected, "Server rejected the saved credentials",
-        "Your \(deviceName) reached \(primary?.host ?? "the server"), so the network is fine — the password or header was refused.",
+      return make(.authRejected, "\(machineFirst) rejected the saved credentials",
+        "Your \(deviceName) reached \(primary?.host ?? machine), so the network is fine — the password or header was refused.",
         steps: ["Update the password or headers in Edit Server, or scan a fresh pairing code."],
         action: .editServer)
     }
 
     if probes.contains(where: { $0.tcp == .localNetworkDenied }) && device.isWiFi {
       return make(.localNetworkDenied, "Local Network access is off",
-        "iOS blocked OpenRho from reaching local Wi-Fi devices like \(primary?.host ?? "your server").",
+        "iOS blocked OpenRho from reaching local Wi-Fi devices like \(primary?.host ?? machine).",
         steps: ["Open iOS Settings and enable Local Network for OpenRho, then try again."],
         action: .openIOSSettings)
     }
 
     if device.isCellular && onlyLAN {
       return make(.cellularVsLAN, "Connected to cellular, not Wi-Fi",
-        "This server only has a local Wi-Fi address (\(primary?.host ?? "LAN")), which isn’t reachable over 5G or LTE.",
-        steps: ["Join the same Wi-Fi network as your server, or pair from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing) to connect from anywhere."],
+        "\(machineFirst) only has a local Wi-Fi address (\(primary?.host ?? "LAN")), which isn’t reachable over 5G or LTE.",
+        steps: ["Join the same Wi-Fi network as \(machine), or pair from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing) to connect from anywhere."],
         action: .scanNewQR)
     }
 
     if device.isWiFi && onlyLAN, let lan = primary, device.isOnSameWiFiSubnet(lan.host) == false {
-      return make(.differentWiFiSubnet, "Different Wi-Fi network than your server",
-        "This \(deviceName) is on \(device.wifiIPv4 ?? "another subnet"), while your server is on \(lan.host) (such as Guest Wi-Fi).",
+      return make(.differentWiFiSubnet, "Different Wi-Fi network than \(machine)",
+        "This \(deviceName) is on \(device.wifiIPv4 ?? "another subnet"), while \(machine) is on \(lan.host) (such as Guest Wi-Fi).",
         steps: ["Switch both devices to the same Wi-Fi network, or pair from Machines › Pair a Phone in OpenRho on your computer (older versions: Settings › Pairing)."],
         action: .scanNewQR)
     }
@@ -700,14 +703,14 @@ nonisolated enum ConnectionDoctorEngine {
 
     if let refused = probes.first(where: { $0.tcp == .refused }) {
       return make(.portNotListening, "Nothing is listening on port \(refused.port)",
-        "Your server (\(refused.host)) answered on the network, but refused port \(refused.port).",
-        steps: ["Make sure OpenRho desktop is running on your server, or pair it again from Machines › Pair a Phone."],
+        "\(machineFirst) (\(refused.host)) answered on the network, but refused port \(refused.port).",
+        steps: ["Make sure OpenRho desktop is running on \(machine), or pair it again from Machines › Pair a Phone."],
         action: isPairing ? .scanNewQR : .retry)
     }
 
     if let ok = probes.first(where: { $0.http == .ok }) {
       let ms = ok.tcpLatencyMs.map { " (\($0) ms)" } ?? ""
-      return make(.serverReachableNow, "Server is reachable now\(ms)",
+      return make(.serverReachableNow, "\(machineFirst) is reachable now\(ms)",
         "\(ok.endpoint) answered cleanly\(ok.serverVersion.map { " (v\($0))" } ?? "").",
         steps: [isPairing ? "Scan a fresh QR code to finish pairing." : "Tap Retry to reconnect."],
         action: isPairing ? .scanNewQR : .retry)
@@ -715,7 +718,7 @@ nonisolated enum ConnectionDoctorEngine {
 
     // Passive-only path couldn't tell firewall vs. Local Network permission vs. port refused -> invite user to run active test!
     if !isActiveTest {
-      return make(.unreachableNeedsTest, "Couldn’t reach \(primary?.host ?? "the server")",
+      return make(.unreachableNeedsTest, "Couldn’t reach \(primary?.host ?? machine)",
         input.errorMessage,
         steps: ["Run a quick connection test to check DNS, Local Network permission, and port \(primary.map { String($0.port) } ?? "reachability")."],
         action: .runActiveTest)
@@ -725,9 +728,9 @@ nonisolated enum ConnectionDoctorEngine {
       let isLAN = blocked.route == ConnectionRoute.localNetwork.rawValue
       let isUnreachable = blocked.tcp == .unreachable
       let headline = if isLAN {
-        isUnreachable ? "Server isn’t reachable on Wi-Fi" : "Firewall or Wi-Fi is blocking port \(blocked.port)"
+        isUnreachable ? "\(machineFirst) isn’t reachable on Wi-Fi" : "Firewall or Wi-Fi is blocking port \(blocked.port)"
       } else {
-        "Server timed out on port \(blocked.port)"
+        "\(machineFirst) timed out on port \(blocked.port)"
       }
       let explanation = if isLAN {
         "\(blocked.host):\(blocked.port) didn’t answer. On a Mac, this is usually sleep, macOS Firewall, or Wi-Fi client isolation."
@@ -736,14 +739,14 @@ nonisolated enum ConnectionDoctorEngine {
       }
       return make(.firewallOrAsleep, headline, explanation,
         steps: isLAN
-          ? ["Allow OpenRho in macOS System Settings → Network → Firewall.", "Make sure your server is awake and OpenRho desktop is running."]
-          : ["Make sure your server is awake and running OpenRho desktop."],
+          ? ["Allow OpenRho in macOS System Settings → Network → Firewall.", "Make sure \(machine) is awake and OpenRho desktop is running."]
+          : ["Make sure \(machine) is awake and running OpenRho desktop."],
         action: .retry)
     }
 
-    return make(.unknown, "Couldn’t reach \(primary?.host ?? "the server")",
+    return make(.unknown, "Couldn’t reach \(primary?.host ?? machine)",
       input.errorMessage,
-      steps: ["Make sure OpenRho desktop is running on your server, or pair it again from Machines › Pair a Phone."],
+      steps: ["Make sure OpenRho desktop is running on \(machine), or pair it again from Machines › Pair a Phone."],
       action: .retry)
   }
 
@@ -803,23 +806,23 @@ nonisolated enum ConnectionDoctorEngine {
       case .ok:
         let expired = priorStatuses.contains(401)
         let detail = expired ? "Reachable · pairing code expired" : (probe.serverVersion.map { "OpenRho v\($0)" } ?? "OpenRho answered")
-        checks.append(.init(title: "Server", detail: detail, status: expired ? .warn : .pass))
+        checks.append(.init(title: "OpenRho", detail: detail, status: expired ? .warn : .pass))
       case .authRequired:
         if isPairing {
-          checks.append(.init(title: "Server", detail: "Pairing code expired or already used (HTTP \(probe.httpStatus ?? 401))", status: .warn))
+          checks.append(.init(title: "OpenRho", detail: "Pairing code expired or already used (HTTP \(probe.httpStatus ?? 401))", status: .warn))
         } else {
-          checks.append(.init(title: "Server", detail: "Authentication required (HTTP \(probe.httpStatus ?? 401))", status: .fail))
+          checks.append(.init(title: "OpenRho", detail: "Authentication required (HTTP \(probe.httpStatus ?? 401))", status: .fail))
         }
       case .notFound:
-        checks.append(.init(title: "Server", detail: "HTTP 404 on /api/info (update needed)", status: .fail))
+        checks.append(.init(title: "OpenRho", detail: "HTTP 404 on /api/info (update needed)", status: .fail))
       case .redirected:
-        checks.append(.init(title: "Server", detail: "Redirected to \(probe.redirectHost ?? "login page")", status: .fail))
+        checks.append(.init(title: "OpenRho", detail: "Redirected to \(probe.redirectHost ?? "login page")", status: .fail))
       case .tlsError:
-        checks.append(.init(title: "Server", detail: "Untrusted TLS certificate", status: .fail))
+        checks.append(.init(title: "OpenRho", detail: "Untrusted TLS certificate", status: .fail))
       case .atsBlocked:
-        checks.append(.init(title: "Server", detail: "Plain HTTP blocked by iOS", status: .fail))
+        checks.append(.init(title: "OpenRho", detail: "Plain HTTP blocked by iOS", status: .fail))
       case .httpError, .networkError:
-        checks.append(.init(title: "Server", detail: probe.httpStatus.map { "HTTP \($0)" } ?? "No response", status: .fail))
+        checks.append(.init(title: "OpenRho", detail: probe.httpStatus.map { "HTTP \($0)" } ?? "No response", status: .fail))
       }
     }
 

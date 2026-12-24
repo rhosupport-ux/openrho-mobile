@@ -220,6 +220,31 @@ struct SuccessMark: View {
   }
 }
 
+/// The big confetti once, over whatever it is laid on, where a screen of its own says "it worked"
+/// (the phone paired). Not under Reduce Motion, and it stops drawing when the last piece is out.
+struct ConfettiFall: View {
+  @State private var start = Date.now
+  @State private var isOver = false
+  @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+  private static let confetti = Confetti.fall(colors: SuccessMoment.pieces.count, seed: 7)
+
+  var body: some View {
+    if !reduceMotion, !isOver {
+      TimelineView(.animation) { context in
+        ConfettiView(confetti: Self.confetti, time: context.date.timeIntervalSince(start), colors: SuccessMoment.pieces)
+      }
+      .allowsHitTesting(false)
+      .accessibilityHidden(true)
+      .task {
+        // motion-allow: sleep-visual-timer -- the last piece is out of the window at the confetti's own time
+        try? await Task.sleep(for: .seconds(Self.confetti.lasts))
+        isOver = true
+      }
+    }
+  }
+}
+
 struct ConfettiView: View {
   let confetti: Confetti
   let time: Double

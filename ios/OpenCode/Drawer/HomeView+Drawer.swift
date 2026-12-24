@@ -530,7 +530,7 @@ struct DrawerCallButton: View {
       store.send(.drawerCallTapped)
     } label: {
       Image(systemName: live ? "phone.badge.waveform.fill" : "phone.fill")
-        .foregroundStyle(live ? AnyShapeStyle(.green) : AnyShapeStyle(disconnected ? .tertiary : .primary))
+        .foregroundStyle(live ? AnyShapeStyle(ThemePalette.done) : AnyShapeStyle(disconnected ? .tertiary : .primary))
         .contentTransition(.symbolEffect(.replace))
         .font(.body.weight(.semibold))
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)

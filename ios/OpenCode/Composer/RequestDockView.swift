@@ -7,7 +7,7 @@ import SwiftUI
 /// holds the header (with × for questions), the question, which scrolls on
 /// its own, and the choices, which stay in reach; or a permission's action,
 /// a one- or two-line summary that expands to the whole command or diff, and
-/// Allow Once beside Always Allow (R-177, `RequestTunables`). Deny sits
+/// Yes, Once beside Always (R-177, `RequestTunables`). No sits
 /// in the bar beside “Tell it what to do instead”, so a reason costs no step.
 struct RequestDockView: View {
   @Bindable var store: StoreOf<SessionFeature>
@@ -774,7 +774,7 @@ struct RequestDockView: View {
       sentAction = .once
       store.send(.permissionReplyTapped(permission.id, .once), animation: motion)
     } label: {
-      buttonLabel("Allow Once", sending: responding(permission.id) && sentAction == .once)
+      buttonLabel("Yes, Once", sending: responding(permission.id) && sentAction == .once)
     }
     .requestPermissionButtonShape()
     .openCodeSecondaryButton()
@@ -785,11 +785,11 @@ struct RequestDockView: View {
         sentAction = .always
         store.send(.permissionReplyTapped(permission.id, .always), animation: motion)
       } label: {
-        buttonLabel("Always Allow", sending: responding(permission.id) && sentAction == .always)
+        buttonLabel("Always", sending: responding(permission.id) && sentAction == .always)
       }
       .requestPermissionButtonShape()
       .openCodePrimaryButton()
-      .accessibilityLabel("Always Allow")
+      .accessibilityLabel("Always")
       .accessibilityValue(scope)
       .accessibilityIdentifier("request-always")
     }

@@ -58,7 +58,7 @@ struct KeysView: View {
         if let error = store.pickError {
           Section {
             Text(error)
-              .foregroundStyle(.red)
+              .foregroundStyle(ThemePalette.stopped)
           }
         }
       }
@@ -274,7 +274,7 @@ private struct AddKeySheet: View {
       if let error {
         Section {
           Text(error)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
         }
       }
 
@@ -299,7 +299,7 @@ private struct AddKeySheet: View {
     List {
       Section {
         Label("Saved on \(store.server.friendlyName)", systemImage: "checkmark.circle.fill")
-          .foregroundStyle(.green)
+          .foregroundStyle(ThemePalette.done)
         Button("Done") { store.send(.sheetClosed) }
           .frame(minHeight: 44)
           .accessibilityIdentifier("keys-done")

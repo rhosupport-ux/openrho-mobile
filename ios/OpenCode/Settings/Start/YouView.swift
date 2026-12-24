@@ -31,7 +31,7 @@ struct YouView: View {
             StartPicture(file: catalog?.jobs.first { $0.id == store.answers.job }?.icon ?? catalog?.icons["settings"])
               .frame(width: 40, height: 40)
           }
-          StartRow(title: "My computers", note: connected, action: { store.send(.asked(.computers)) }) {
+          StartRow(title: "My Servers", note: connected, action: { store.send(.asked(.computers)) }) {
             StartPicture(file: catalog?.icons["machines"]).frame(width: 40, height: 40)
           }
         }
@@ -55,11 +55,15 @@ struct YouView: View {
   }
 
   @ViewBuilder private var account: some View {
-    Text("You")
-      .font(.title.weight(.bold))
-      .foregroundStyle(ThemePalette.strongText)
-      .accessibilityAddTraits(.isHeader)
-      .frame(maxWidth: .infinity, alignment: .leading)
+    HStack {
+      Text("You")
+        .font(.title.weight(.bold))
+        .foregroundStyle(ThemePalette.strongText)
+        .accessibilityAddTraits(.isHeader)
+      Spacer(minLength: 0)
+      AppearanceModeMenu { store.send(.modePicked($0)) }
+        .foregroundStyle(ThemePalette.secondaryText)
+    }
     HStack(spacing: 12) {
       if let person { StartLetter(letter: person.name.prefix(1).uppercased(), size: 40) }
       VStack(alignment: .leading, spacing: 2) {

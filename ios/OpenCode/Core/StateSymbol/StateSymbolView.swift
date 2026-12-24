@@ -87,8 +87,8 @@ final class StateSymbolUIView: UIView {
 
   private func paint() {
     let own: UIColor? = switch name.flatMap({ StateSymbolDrawings.shared?.colour[$0] }) {
-    case "--rb-amber": .systemOrange
-    case "--rb-red": .systemRed
+    case "--rb-amber": ThemePalette.uiWaiting
+    case "--rb-red": ThemePalette.uiStopped
     default: nil
     }
     let ink = (own ?? tintColor).resolvedColor(with: traitCollection).cgColor

@@ -171,7 +171,7 @@ struct StartFeatureTests {
       $0.start.tab = .look
     }
     #expect(store.state.looksAround)
-    // With no computer, a card's button and My computers both lead to connecting one.
+    // With no computer, a card's button and My Servers both lead to connecting one.
     await store.send(.start(.asked(.computers)))
     await store.receive(\.start.go) {
       $0.start.page = .connect

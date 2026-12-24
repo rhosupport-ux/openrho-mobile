@@ -80,7 +80,7 @@ struct ArchivedSessionsPage: View {
         if let error {
           Text(error)
             .font(.footnote)
-            .foregroundStyle(.red)
+            .foregroundStyle(ThemePalette.stopped)
             .listRowBackground(Color.clear)
         }
         ForEach(rows) { row in
@@ -99,7 +99,7 @@ struct ArchivedSessionsPage: View {
             Button("Delete", systemImage: "trash") {
               store.send(.inboxSidebar(.archived(.deleteSwiped(sessionID: row.id))))
             }
-            .tint(.red)
+            .tint(ThemePalette.stopped)
           }
           .accessibilityIdentifier("archived-row-\(row.id)")
         }

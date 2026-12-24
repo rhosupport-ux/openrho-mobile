@@ -25,7 +25,7 @@ struct NotificationSettingsView: View {
           .disabled(store.isRequestingNotifications)
         }
         if let error = store.notificationSetupError {
-          Text(error).font(.footnote).foregroundStyle(.red)
+          Text(error).font(.footnote).foregroundStyle(ThemePalette.stopped)
         }
         Toggle("Hide Words on the Lock Screen", isOn: $hidesWords)
           .accessibilityIdentifier("notifications-hide-words")

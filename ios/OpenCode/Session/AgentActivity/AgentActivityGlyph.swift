@@ -21,7 +21,7 @@ struct AgentActivityGlyph: View {
       let activity = source.activity(at: now, lab: lab)
       RhoOrbAtWork(
         activity.orb, size: size, tools: source.counts(at: now, lab: lab).tool, showsWord: false,
-        ink: ThemePalette.text, ball: ThemePalette.accent, good: ThemePalette.syntaxString, bad: .red,
+        ink: ThemePalette.text, ball: ThemePalette.accent, good: ThemePalette.syntaxString, bad: ThemePalette.stopped,
         isHidden: isPaused || activity == .idle, isSettled: activity.isFinal
       )
       .orbAlone(size: size)

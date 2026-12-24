@@ -12,8 +12,8 @@ struct ServerConnectionPill: View {
   private var tint: Color {
     switch notice.kind {
     case .reconnecting, .away: .secondary
-    case .failed: .red
-    case .signInFailed: .orange
+    case .failed: ThemePalette.stopped
+    case .signInFailed: ThemePalette.waiting
     }
   }
 

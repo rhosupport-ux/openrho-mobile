@@ -295,7 +295,7 @@ struct ConnectionDoctorTests {
     )
     #expect(diag503.cause == .serverError)
     #expect(diag503.cause != .authRejected)
-    #expect(diag503.headline == "Server returned HTTP 503")
+    #expect(diag503.headline == "\(server.friendlyName) returned HTTP 503", "The machine goes by its own name")
   }
 
   @Test func lanHostUnreachableDoesNotMisclassifyAsLocalNetworkDenied() {
