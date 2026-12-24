@@ -45,7 +45,7 @@ nonisolated enum ThisPhone {
   }
 
   @Sendable static func catalog() async -> OpenCodeModelCatalog {
-    var models = await library.ready().map {
+    var models = await library.chatModels().map {
       OpenCodeModel(modelID: $0.sha256, providerID: providerID, name: $0.name, providerName: "This iPhone")
     }
     if LoadedPhoneModel.apple() != nil {
@@ -58,7 +58,7 @@ nonisolated enum ThisPhone {
   private static func talk(
     _ model: OpenCodeModelRef?, _ history: [PhoneMessage], _ always: Set<String>, _ ask: @escaping PhoneChat.Ask
   ) async throws -> LocalServer.Talk {
-    let files = await library.ready()
+    let files = await library.chatModels()
     let wanted = model?.id ?? inUse
     let loaded: LoadedPhoneModel
     var prefill: String?
@@ -90,7 +90,7 @@ nonisolated enum ThisPhone {
 
   private static var canAnswer: Bool {
     get async {
-      if await !library.ready().isEmpty { return true }
+      if await !library.chatModels().isEmpty { return true }
       return inUse == appleID && LoadedPhoneModel.apple() != nil
     }
   }

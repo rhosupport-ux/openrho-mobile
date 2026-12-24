@@ -168,6 +168,9 @@ final class PhoneModelFilesTests: XCTestCase {
     // The card comes back from its about.json alone, so a model the page did not know about is listed too.
     let freshReady = await fresh.ready()
     XCTAssertEqual(freshReady, [card])
+    // A voice of several files answers no chat, so no chat offers it.
+    let chatModels = await fresh.chatModels()
+    XCTAssertEqual(chatModels, [])
   }
 
   /// The progress of the whole card is one sum, and every missing piece of every file is handed to the session in
@@ -482,13 +485,14 @@ final class PhoneModelFilesTests: XCTestCase {
     }
   }
 
-  func testFreeRoomCountsMissingAndTheBiggestFile() async throws {
+  /// Each piece goes as soon as it is written into its file, so no file is ever here twice.
+  func testFreeRoomCountsOnlyWhatIsMissing() async throws {
     let parts = threeParts()
     let card = makeCard(parts)
     let fake = fake(for: parts)
     fake.free = 1024
     let library = makeLibrary(fake)
-    let needed = card.bytes + 32 + PhoneLibrary.spareBytes
+    let needed = card.bytes + PhoneLibrary.spareBytes
 
     do {
       try await library.load(card)
