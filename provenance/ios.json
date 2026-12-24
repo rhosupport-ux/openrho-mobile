@@ -552,6 +552,8 @@
       "original_files": [
         "ios/OpenCode/Server/KeyDoor.swift",
         "ios/OpenCode/Server/KeyDoorClient.swift",
+        "ios/OpenCode/Server/OpenCodeClient+Push.swift",
+        "ios/OpenCode/Settings/WhatsNew/Entries/2026-12-24-13-notifications.swift",
         "ios/OpenCodeTests/KeyDoorTests.swift",
         "ios/OpenCodeTests/KeyDoorWireTests.swift",
         "ios/OpenCodeTests/key-door.json"

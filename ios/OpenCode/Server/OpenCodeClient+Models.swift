@@ -280,9 +280,6 @@ nonisolated struct OpenCodeSession: Equatable, Codable, Identifiable, Sendable {
   var agent: String? = nil
   /// Spend in USD for this session alone (`Session.Info.cost`).
   var cost: Double? = nil
-  /// Always Notify: the notify plugin notifies when any of its runs ends, not
-  /// only ones prompted from this phone (`metadata.notification.always`).
-  var alwaysNotify = false
   /// A staged undo (V2's `Session.Revert`): this message and everything after
   /// it are hidden until a new prompt drops them or Redo brings them back.
   var revertMessageID: String? = nil
@@ -308,7 +305,8 @@ nonisolated extension OpenCodeSession {
 
 // In an extension, so the memberwise initializer stays synthesized.
 nonisolated extension OpenCodeSession {
-  /// Home snapshots cached by earlier builds have no `alwaysNotify`.
+  /// Home snapshots cached by earlier builds carry keys this one doesn't read
+  /// (an old session's Always Notify flag), which decode as nothing.
   init(from decoder: any Decoder) throws {
     let container = try decoder.container(keyedBy: CodingKeys.self)
     id = try container.decode(String.self, forKey: .id)
@@ -322,7 +320,6 @@ nonisolated extension OpenCodeSession {
     parentID = try container.decodeIfPresent(String.self, forKey: .parentID)
     agent = try container.decodeIfPresent(String.self, forKey: .agent)
     cost = try container.decodeIfPresent(Double.self, forKey: .cost)
-    alwaysNotify = try container.decodeIfPresent(Bool.self, forKey: .alwaysNotify) ?? false
     revertMessageID = try container.decodeIfPresent(String.self, forKey: .revertMessageID)
     archivedMilliseconds = try container.decodeIfPresent(Int64.self, forKey: .archivedMilliseconds)
     reported = try? container.decodeIfPresent(ReportedState.self, forKey: .reported)

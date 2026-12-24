@@ -48,6 +48,8 @@ nonisolated struct KeyDoorClient: Sendable {
   var send: @Sendable (_ server: OpenCodeServer, _ request: KeyDoor.Request) async throws(KeyDoorError) -> Void
   /// Right after the keys are saved: the computer then shows that this phone is in.
   var arrive: @Sendable (_ server: OpenCodeServer) async throws(KeyDoorError) -> Void
+  /// The id this phone's notices have at that computer (`KeyDoor.pushID`); nil where it isn't let in, or no answer came.
+  var pushID: @Sendable (_ server: OpenCodeServer) async -> String? = { _ in nil }
 }
 
 nonisolated extension KeyDoorClient: DependencyKey {
@@ -59,7 +61,8 @@ nonisolated extension KeyDoorClient: DependencyKey {
     // was. That was settled before, by the computer's proof or its four digits.
     arrive: { server throws(KeyDoorError) in
       try await KeyDoorRequests.send(server, .ask(method: "POST", address: "\(KeyDoorRequests.door)/send", body: Data()))
-    }
+    },
+    pushID: { await KeyDoorRequests.pushID($0) }
   )
   static var testValue: Self { liveValue }
 }
@@ -104,6 +107,13 @@ nonisolated enum KeyDoorRequests {
     } catch { throw KeyDoorError(error, closed: .closed) }
   }
 
+  /// Asked anew each time: a computer with a new password has a new key.
+  static func pushID(_ server: OpenCodeServer) async -> String? {
+    guard let keys = savedKeys, let phone = keys.key, let known = try? await lock(server), keys.computers.contains(known.computerKey)
+    else { return nil }
+    return KeyDoor.pushID(phoneKey: KeyDoor.encode(phone.publicKey.rawRepresentation), computerKey: known.computerKey)
+  }
+
   static func send(_ server: OpenCodeServer, _ request: KeyDoor.Request) async throws(KeyDoorError) {
     guard let keys = savedKeys else { throw .notLetIn }
     do throws(OpenCodeClientError) {
@@ -139,6 +149,7 @@ nonisolated enum KeyDoorRequests {
     switch method {
     case "GET": ["/api/integration", "/api/skill", "/api/mcp", "/api/vcs/pull-request"].contains(path)
     case "POST": path.wholeMatch(of: /\/api\/experimental\/(mcp\/[^\/]+\/(dis)?connect|skill\/[^\/]+\/turn)/) != nil
+    case "PUT", "DELETE": path.wholeMatch(of: /\/api\/experimental\/push\/device\/[^\/]+/) != nil
     default: false
     }
   }

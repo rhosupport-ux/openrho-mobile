@@ -1132,13 +1132,17 @@ window and every path below is off there (`SceneWindows.isSupported`,
   system's green, orange, red and blue, or a skin's own, so Clear Colors keeps them apart for every
   kind of colour blindness. **Light or Dark** (`AppearanceModeMenu`) also stands at the top right of
   Settings and of You.
-- **Notifications** page: this iPhone's notification permission; **Server**, whether the
-  server runs the notify plugin (`GET /api/plugin`, read each time the page opens) with
-  **Set Up with OpenCode** while it's missing or not running and **Check Again**; and the
-  **In-App Notices** picker (`Off`, `Needs Input`, `All Activity`). Set Up takes What's
-  New's Try It path: the new-session draft, keeping anything typed, gets
-  `HomeFeature.notifyPluginSetUpPrompt` (`opencode plugin add opencode-mobile-notifications`,
-  dropping the old private-repo entry) for the user to review and send.
+- **Notifications** page (`NotificationSettingsView`, `HomeNotificationsFeature`): one
+  switch for this iPhone and the computer in use, then **Notify About**
+  (**Everything** or **Only When I’m Needed**) while it's on, and **Hide Words on the Lock
+  Screen**. Turning it on asks for iOS's permission when it was never asked, and turning it
+  off removes this phone from that computer (`DELETE /api/experimental/push/device/<ref>`).
+  A computer too old for the route says **Update OpenRho on this computer to get
+  notifications.**; a permission denied in iOS Settings shows **Open iOS Settings**. The
+  **In-App Notices** picker (`Off`, `Needs Input`, `All Activity`) follows. The page's
+  choice is per computer (`SessionNotifications.Saved.settings`, by `persistenceID`) and
+  is only saved once the computer has taken it. The row is hidden while the build has no
+  relay or APNs environment (`SessionNotifications.isAvailable`).
 - **Voice** page (`VoiceSettingsView`, `VoiceSettingsFeature`): the dot scope plays a
   simulated exchange while Voice is on, above the **Voice** switch. For GPT-Live and
   Realtime, one **Voice Provider** row (`VoiceProviderPage.swift`) comes first: who runs
@@ -1313,32 +1317,39 @@ the contract is <https://blhp.app/docs/feedback.md>, which rejects unknown field
 
 ## Notifications and the app badge
 
-- Notifications are opt-in and anonymous. Composer sends (never voice delegations)
-  attach `metadata.notification.callbackURL` (`PromptNotification`); the server's notify
-  plugin (`packages/notify-plugin`) seals one push message (`v`, `type`, `id`, `time`,
-  `sessionID`, `title`, `body`, `data`) on the user's server, for this phone. The app
-  automatically exchanges P-256 public keys directly with the plugin over the saved
-  server's HTTPS connection (never via the relay);
-  it uses a saved HTTPS alternate if the current address is HTTP. No additional setting
-  or pairing code. With no secure enrollment, the updated plugin sends only a generic alert.
+- Notifications are opt-in and anonymous. The computer sends them by itself, for every
+  chat: this phone signs up at `PUT /api/experimental/push/device/<ref>` with its sealed
+  relay callback, the callback's expiry, its model name, its level (`all` or `attention`)
+  and its P-256 public key, and the computer answers its own key. `SessionNotifications`
+  signs up after a connection is there and the permission stands (`register`), when the
+  permission is granted, and when the choice changes; a change of the APNs token signs up
+  anew. Only a computer that answered its public key and took ours is counted as signed
+  up; a refused sign-up leaves the phone's choice as it was and is tried again on the
+  next connection. Removing a computer tells it this phone is gone, once, without waiting
+  (`forget`).
 - The stateless relay (`anomalyco/opencode-notify-relay`) receives a sealed callback on `/v2/notify`
-  and forwards only ciphertext and a random ref under “OpenRho” / “New activity”. The
+  and forwards only ciphertext and a ref under “OpenRho” / “New activity”. The
   notification extension authenticates and decrypts locally before showing a preview or
   counting it (`NotificationCrypto.open` → `PushMessage` → `PushShown`). A failed or
   unavailable key leaves the placeholder; a tap routes only from verified content.
   Removing the server forgets the ref, key and cached callback.
   The app reads keys off the main actor (`NotificationKeysClient`) and caches each
-  ref's derived key until it is paired again or removed. Clearing delivered
-  notifications reads the session from the `<ref>:<sessionID>` thread the extension
-  wrote after verifying, decrypting only when it isn't there. `PushLedger` (the App
-  Group's defaults) keeps a later `time` and remembers a clear for a day; a message older
-  than its clear shows silent and passive as “Already answered”, and a clear removes the
-  notifications it names through `DeliveredNotifications.clear(_:ref:)`, taking the
-  session off the badge ledger once none of its notifications is left.
+  ref's derived key until it is signed up again or removed. A silent push
+  (`didReceiveRemoteNotification`) opens the box; a `clear` removes the notifications it
+  names (`DeliveredNotifications.clear`) and the handler is always called. A tap opens
+  `message.sessionID`; without one, or with a box that cannot be opened, the app just
+  opens. Clearing delivered notifications reads the session from the `<ref>:<sessionID>`
+  thread the extension wrote after verifying, decrypting only when it isn't there. `PushLedger` (the App
+  Group's defaults) keeps a later `time` and remembers a clear for a day: a message older
+  than its clear shows silent and passive as “Already answered”, and a cleared session leaves
+  the badge ledger once none of its notifications is left.
   Empty `NOTIFY_RELAY_URL` hides notifications, and their row in Settings. OpenRho ships it empty until it
-  runs its own relay. The share sheet keeps and sends no relay callback either
-  (`ShareCredentials.keepsRelayCallbacks`), including one an earlier install saved. Older plugins do not understand v2 URLs;
-  deploy the relay first, then update the plugin and app. See the relay's README for its protocol.
+  runs its own relay. The share sheet keeps and sends no relay callback, including one an
+  earlier install saved. See the relay's README for its protocol.
+  The ref is this phone's ID at that computer: once the computer let the phone in, both work it
+  out from their two public keys (`KeyDoor.pushID`), so from away a phone can only sign itself up
+  or off; before that it is random and works at home only. When the ID changes, the old one is
+  dropped at the computer at the next sign-up (`dropRetired`).
 - The app badge (`AppIconBadge.swift`) is Catch Up's count for the server in use.
   Publish `appBadgeLedger` only once list and attention reads have settled on a live
   connection, so outages hold the last count. Permission requests include `.badge`, and

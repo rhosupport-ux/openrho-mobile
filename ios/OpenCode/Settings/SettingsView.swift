@@ -138,7 +138,7 @@ struct SessionSettingsView: View {
             NotificationSettingsView(store: notifications)
           } label: {
             SettingsRow("Notifications", symbol: "bell.badge.fill", color: .red,
-                        value: notifications.notificationPermission == .enabled ? "On" : "Off")
+                        value: notifications.isNotificationsOn ? "On" : "Off")
           }
           .accessibilityIdentifier("settings-notifications")
         }
