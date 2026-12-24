@@ -47,12 +47,16 @@ internal suspend fun requestHomeSnapshot(server: OpenCodeServer): OpenCodeHomeSn
                 )
             }
             val active = async { capturedRequest<ActivePayload>("/api/session/active", server = server) }
+            // What the server can do decides what the first list shows (For You), so its version comes with it.
+            val info = if (OpenCodeReadCache.shared.serverVersion(server.persistenceID) != null) null
+                else async { capturedRequest<ServerInfoPayload>("/api/info", server = server) }
             val projectPayloads = projects.await().getOrThrow()
             val sessionPayload = sessions.await().getOrThrow()
             // A server that ignores `archived=false` still lists them.
             val roots = sessionPayload.data.map(::session).filterNot { it.isArchived }
             val activeIDs = active.await().getOrThrow().data.keys
             val parents = cachedActiveSessionParents(server, activeIDs, roots.map { it.id })
+            info?.await()?.getOrNull()?.let { OpenCodeReadCache.shared.storeServerVersion(it.version, server.persistenceID) }
             OpenCodeHomeSnapshot(
                 projects = projectPayloads.map { it.project() },
                 sessions = roots,
