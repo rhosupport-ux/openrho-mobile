@@ -137,7 +137,6 @@
     <string name="session_back_to_main_description">Quay lại phiên chính</string>
     <string name="session_header_open_from_catch_up_label">Mở phiên và thoát xem cập nhật</string>
     <string name="session_header_show_details_label">Hiện chi tiết phiên</string>
-    <string name="session_header_idle_description">Đang rảnh</string>
     <string name="session_header_syncing_description">Đang đồng bộ</string>
     <string name="session_header_last_known_description">Trạng thái gần nhất</string>
     <string name="session_menu_more_description">Nhiều lựa chọn hơn</string>
@@ -183,7 +182,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Đang rảnh</string>
     <string name="session_activity_starting_up">Đang khởi động</string>
     <string name="session_activity_thinking">Đang suy nghĩ</string>
     <string name="session_activity_long_work">Làm việc kéo dài</string>

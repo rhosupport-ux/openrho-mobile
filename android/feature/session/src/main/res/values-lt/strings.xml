@@ -143,7 +143,6 @@
     <string name="session_back_to_main_description">Grįžti į pagrindinį seansą</string>
     <string name="session_header_open_from_catch_up_label">Atidaryti seansą ir baigti naujienų peržiūrą</string>
     <string name="session_header_show_details_label">Rodyti seanso informaciją</string>
-    <string name="session_header_idle_description">Neaktyvus</string>
     <string name="session_header_syncing_description">Sinchronizuojama</string>
     <string name="session_header_last_known_description">Paskutinė žinoma būsena</string>
     <string name="session_menu_more_description">Daugiau</string>
@@ -198,7 +197,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Neaktyvus</string>
     <string name="session_activity_starting_up">Paleidžiama</string>
     <string name="session_activity_thinking">Mąstymas</string>
     <string name="session_activity_long_work">Ilgas darbas</string>

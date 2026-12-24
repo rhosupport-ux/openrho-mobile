@@ -461,7 +461,7 @@ private val HANDLED_TYPES = setOf(
     "session.compaction.ended", "session.compaction.failed", "session.shell.started", "session.shell.ended",
     "permission.asked", "form.created", "permission.replied", "form.replied", "form.cancelled",
     "shell.created", "shell.exited", "shell.deleted", "experimental.job.updated", "rpc.opencode.goal.changed",
-    "project.updated",
+    "project.updated", "guard.updated",
     "model.updated", "provider.updated", "agent.updated", "command.updated", "skill.updated",
     "mcp.status.changed", "integration.updated",
 )
@@ -572,6 +572,7 @@ private fun serverEvent(type: String, data: EventPayload?, at: Instant?): OpenCo
             val canonical = data.canonical ?: return null
             OpenCodeServerEvent.ProjectUpdated(ProjectPayload(id, canonical, data.name, data.repository, data.icon).project())
         }
+        "guard.updated" -> OpenCodeServerEvent.GuardChanged(data?.sessionID)
         "model.updated", "provider.updated" -> OpenCodeServerEvent.ModelsChanged
         "agent.updated" -> OpenCodeServerEvent.AgentsChanged
         "command.updated" -> OpenCodeServerEvent.CommandsChanged

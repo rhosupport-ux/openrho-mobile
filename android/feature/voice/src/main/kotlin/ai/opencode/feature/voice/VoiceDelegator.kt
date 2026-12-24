@@ -29,11 +29,11 @@ object VoiceDelegator {
     const val model = "gpt-6.1-sol"
 
     /**
-     * Model rounds per request: a backstop for a run stuck in a loop, set well
-     * above what real work takes (a few waits on a long job used up 8). The
-     * last round asks for an answer instead of giving up.
+     * There is no round limit. A run is stuck when one call has come back with
+     * the same result this many times; real work changes what it sees. The
+     * round after that asks for an answer instead of giving up.
      */
-    const val maxRounds = 50
+    const val stuckRepeats = 50
 
     /** Sent with the last round's tool results. */
     const val lastRoundNote = "That was your last tool round for this request. Answer now without tools: say what you did and where the work stands."
@@ -402,7 +402,10 @@ class VoiceDelegatorClient(
         ): VoiceDelegator.Outcome {
             var previous = previousResponseID
             var input = first
-            for (round in 0 until VoiceDelegator.maxRounds) {
+            val seen = mutableMapOf<Triple<String, String, String>, Int>()
+            var lastRound = false
+            var round = 0
+            while (true) {
                 if (!currentCoroutineContext().isActive) throw OpenCodeClientError("Cancelled")
                 tools.trace(VoiceDelegator.Trace.RoundStarted(round))
                 val response = try {
@@ -445,9 +448,15 @@ class VoiceDelegatorClient(
                     val output = tools.run(call)
                     tools.trace(VoiceDelegator.Trace.ToolEnded(id = call.callID, result = output))
                     outputs += VoiceDelegator.InputItem.ToolOutput(callID = call.callID, output = output)
+                    seen.merge(Triple(call.name, call.arguments, output), 1, Int::plus)
                 }
-                if (round == VoiceDelegator.maxRounds - 2) outputs += VoiceDelegator.InputItem.User(VoiceDelegator.lastRoundNote)
+                if (lastRound) break
+                if (seen.values.any { it >= VoiceDelegator.stuckRepeats }) {
+                    lastRound = true
+                    outputs += VoiceDelegator.InputItem.User(VoiceDelegator.lastRoundNote)
+                }
                 input = outputs
+                round++
             }
             // The last round's tool outputs were never sent: chain onto the last finished response.
             return VoiceDelegator.Outcome(reply = VoiceDelegator.outOfRoundsReply, responseID = previousResponseID, unanswered = tools.sent())

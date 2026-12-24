@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">Επιστροφή στην κύρια συνεδρία</string>
     <string name="session_header_open_from_catch_up_label">Άνοιγμα συνεδρίας και έξοδος από την ενημέρωση</string>
     <string name="session_header_show_details_label">Εμφάνιση λεπτομερειών συνεδρίας</string>
-    <string name="session_header_idle_description">Σε αδράνεια</string>
     <string name="session_header_syncing_description">Συγχρονισμός</string>
     <string name="session_header_last_known_description">Τελευταία γνωστή κατάσταση</string>
     <string name="session_menu_more_description">Περισσότερα</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Σε αδράνεια</string>
     <string name="session_activity_starting_up">Εκκίνηση</string>
     <string name="session_activity_thinking">Σκέψη</string>
     <string name="session_activity_long_work">Παρατεταμένη εργασία</string>

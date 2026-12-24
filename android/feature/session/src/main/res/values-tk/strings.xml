@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">Esasy sessiýa dolan</string>
     <string name="session_header_open_from_catch_up_label">Sessiýany açyň we «Habarly bol» bölüminden çykyň</string>
     <string name="session_header_show_details_label">Sessiýanyň maglumatlaryny görkez</string>
-    <string name="session_header_idle_description">Boş</string>
     <string name="session_header_syncing_description">Sinhronlanýar</string>
     <string name="session_header_last_known_description">Soňky belli ýagdaý</string>
     <string name="session_menu_more_description">Has köp</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Boş</string>
     <string name="session_activity_starting_up">Başlanýar</string>
     <string name="session_activity_thinking">Pikir ýöretme</string>
     <string name="session_activity_long_work">Uzak iş</string>

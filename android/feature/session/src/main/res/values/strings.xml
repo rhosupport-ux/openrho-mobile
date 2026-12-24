@@ -24,6 +24,29 @@
     <string name="session_state_stopped_limit">Stopped: plan limit</string>
     <string name="session_state_stopped_by_you">Stopped: by you</string>
     <string name="session_state_unknown">Not known</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Live</string>
+    <string name="session_pushed_closed">Closed</string>
+    <string name="session_pushed_draft">Draft</string>
+    <string name="session_pushed_needs_work">Needs work</string>
+    <string name="session_pushed_checks_running">Checks running</string>
+    <string name="session_pushed_approved">Approved</string>
+    <string name="session_pushed_pushed">Pushed</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Pushed straight to %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d file, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d files, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d more</item>
+        <item quantity="other">%1$d more</item>
+    </plurals>
+    <string name="session_pushed_open_site">Open site</string>
+    <string name="session_pushed_view_pull_request">View pull request</string>
+    <string name="session_pushed_open_pull_request">Open pull request</string>
+    <string name="session_pushed_sign_in">Sign in to GitHub on your computer to see checks here.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Show running subagents, scripts and shells</string>
     <string name="session_background_work_collapsed_description">Collapsed</string>
@@ -111,6 +134,7 @@
     <string name="session_guard_mode_ask">Ask me first</string>
     <string name="session_guard_mode_big">Ask for big things</string>
     <string name="session_guard_mode_go">Just go</string>
+    <string name="session_guard_go_sign_description">Just go is on. Nothing is asked. Tap to be asked about big things again.</string>
     <string name="session_guard_switch_on_computer">Switch it on at your computer</string>
     <string name="session_read_answers_aloud">Read Answers Aloud</string>
     <string name="session_export">Export</string>
@@ -172,7 +196,6 @@
     <string name="session_back_to_main_description">Back to main session</string>
     <string name="session_header_open_from_catch_up_label">Open the session and leave Catch Up</string>
     <string name="session_header_show_details_label">Show session details</string>
-    <string name="session_header_idle_description">Idle</string>
     <string name="session_header_syncing_description">Syncing</string>
     <string name="session_header_last_known_description">Last known</string>
     <string name="session_menu_more_description">More</string>
@@ -221,7 +244,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Idle</string>
     <string name="session_activity_starting_up">Starting Up</string>
     <string name="session_activity_thinking">Thinking</string>
     <string name="session_activity_long_work">Long Work</string>

@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">मुख्य सेशन पर वापस जाएँ</string>
     <string name="session_header_open_from_catch_up_label">सेशन खोलें और अपडेट देखना बंद करें</string>
     <string name="session_header_show_details_label">सेशन का विवरण दिखाएँ</string>
-    <string name="session_header_idle_description">निष्क्रिय</string>
     <string name="session_header_syncing_description">सिंक हो रहा है</string>
     <string name="session_header_last_known_description">पिछली ज्ञात स्थिति</string>
     <string name="session_menu_more_description">और</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">निष्क्रिय</string>
     <string name="session_activity_starting_up">शुरू हो रहा है</string>
     <string name="session_activity_thinking">सोच रहा है</string>
     <string name="session_activity_long_work">लंबा काम जारी है</string>

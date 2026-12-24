@@ -8,6 +8,7 @@ import ai.opencode.feature.drawer.HomeFeature.State.Indicator
 import ai.opencode.feature.drawer.R
 import ai.opencode.feature.drawer.ServerSwapTarget
 import ai.opencode.feature.drawer.ServerSwitchNote
+import ai.opencode.feature.drawer.agentState
 import ai.opencode.feature.drawer.drawerListFooter
 import ai.opencode.feature.drawer.drawerSessions
 import ai.opencode.feature.drawer.hiddenSessionIDs

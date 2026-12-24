@@ -137,7 +137,6 @@
     <string name="session_back_to_main_description">ပင်မစက်ရှင်သို့ ပြန်သွားရန်</string>
     <string name="session_header_open_from_catch_up_label">စက်ရှင်ကို ဖွင့်ပြီး အမီလိုက်ကြည့်ခြင်းမှ ထွက်ပါ</string>
     <string name="session_header_show_details_label">စက်ရှင် အသေးစိတ်ကို ပြပါ</string>
-    <string name="session_header_idle_description">အားနေသည်</string>
     <string name="session_header_syncing_description">ထပ်တူပြုနေသည်</string>
     <string name="session_header_last_known_description">နောက်ဆုံးသိထားသည့် အခြေအနေ</string>
     <string name="session_menu_more_description">နောက်ထပ်</string>
@@ -183,7 +182,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">အားနေသည်</string>
     <string name="session_activity_starting_up">စတင်နေသည်</string>
     <string name="session_activity_thinking">စဉ်းစားနေသည်။</string>
     <string name="session_activity_long_work">ကြာရှည် လုပ်ဆောင်နေသည်</string>

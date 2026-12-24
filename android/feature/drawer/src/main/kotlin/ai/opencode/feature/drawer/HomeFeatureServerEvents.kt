@@ -394,6 +394,11 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             ),
         )
 
+        is OpenCodeServerEvent.GuardChanged -> return Reduced(
+            state,
+            forwardToScreens(state, SessionFeature.Action.GuardStateRequested) { event.sessionID == null || it.session?.id == event.sessionID },
+        )
+
         OpenCodeServerEvent.CapabilitiesChanged -> return Reduced(state, reloadServerDetails(state))
 
         OpenCodeServerEvent.CommandsChanged ->

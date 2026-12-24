@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">Terug naar de hoofdsessie</string>
     <string name="session_header_open_from_catch_up_label">Sessie openen en Bijlezen verlaten</string>
     <string name="session_header_show_details_label">Sessiedetails tonen</string>
-    <string name="session_header_idle_description">Inactief</string>
     <string name="session_header_syncing_description">Synchroniseren</string>
     <string name="session_header_last_known_description">Laatst bekend</string>
     <string name="session_menu_more_description">Meer</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Inactief</string>
     <string name="session_activity_starting_up">Opstarten</string>
     <string name="session_activity_thinking">Denken</string>
     <string name="session_activity_long_work">Langdurig bezig</string>

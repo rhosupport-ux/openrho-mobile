@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">მთავარ სესიაზე დაბრუნება</string>
     <string name="session_header_open_from_catch_up_label">სესიის გახსნა და სიახლეების გაცნობიდან გასვლა</string>
     <string name="session_header_show_details_label">სესიის დეტალების ჩვენება</string>
-    <string name="session_header_idle_description">უმოქმედოა</string>
     <string name="session_header_syncing_description">სინქრონდება</string>
     <string name="session_header_last_known_description">ბოლო ცნობილი</string>
     <string name="session_menu_more_description">მეტი</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">უმოქმედოა</string>
     <string name="session_activity_starting_up">იწყება</string>
     <string name="session_activity_thinking">ფიქრი</string>
     <string name="session_activity_long_work">ხანგრძლივი მუშაობა</string>

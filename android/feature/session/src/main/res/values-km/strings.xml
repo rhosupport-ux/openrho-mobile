@@ -137,7 +137,6 @@
     <string name="session_back_to_main_description">ត្រឡប់ទៅសម័យមេ។</string>
     <string name="session_header_open_from_catch_up_label">បើកសម័យ ហើយចាកចេញពីការមើលព័ត៌មានថ្មីៗ</string>
     <string name="session_header_show_details_label">បង្ហាញព័ត៌មានលម្អិតសម័យ</string>
-    <string name="session_header_idle_description">ទំនេរ</string>
     <string name="session_header_syncing_description">កំពុងធ្វើសមកាលកម្ម</string>
     <string name="session_header_last_known_description">ដែលបានដឹងចុងក្រោយ</string>
     <string name="session_menu_more_description">ច្រើនទៀត</string>
@@ -183,7 +182,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">ទំនេរ</string>
     <string name="session_activity_starting_up">កំពុងចាប់ផ្តើម</string>
     <string name="session_activity_thinking">ការគិត</string>
     <string name="session_activity_long_work">ការងារយូរ</string>

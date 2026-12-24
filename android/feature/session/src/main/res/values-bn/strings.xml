@@ -139,7 +139,6 @@
     <string name="session_back_to_main_description">মূল সেশনে ফিরে যান</string>
     <string name="session_header_open_from_catch_up_label">সেশন খুলে আপডেট দেখা থেকে বের হন</string>
     <string name="session_header_show_details_label">সেশনের বিস্তারিত দেখান</string>
-    <string name="session_header_idle_description">নিষ্ক্রিয়</string>
     <string name="session_header_syncing_description">সিঙ্ক হচ্ছে</string>
     <string name="session_header_last_known_description">সর্বশেষ জানা</string>
     <string name="session_menu_more_description">আরও</string>
@@ -188,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">নিষ্ক্রিয়</string>
     <string name="session_activity_starting_up">শুরু হচ্ছে</string>
     <string name="session_activity_thinking">ভাবছেন</string>
     <string name="session_activity_long_work">দীর্ঘ সময়ের কাজ</string>
