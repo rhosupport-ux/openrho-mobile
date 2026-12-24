@@ -5,6 +5,11 @@ nonisolated struct OpenCodeAutocompleteSkill: Equatable, Hashable, Codable, Send
   var id: String
   var name: String
   var description: String?
+  /// Whether the skill is on; missing on a computer from before it.
+  var on: Bool? = nil
+
+  /// The switch's state; a computer that doesn't say is On.
+  var isOn: Bool { on ?? true }
 }
 
 /// A subagent returned by `GET /api/agent` (`!hidden && mode != "primary"`).

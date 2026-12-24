@@ -172,7 +172,7 @@ struct KeysFeatureTests {
     let added = LockIsolated<String?>(nil)
     let door = KeyDoorClient(
       meet: { _, _ throws(KeyDoorError) in throw .closed },
-      scan: { _, _, _ in keys },
+      scan: { [keys] _, _, _ in keys },
       send: { _, request in
         if case let .add(provider, key) = request {
           added.setValue("add \(provider.rawValue) \(key)")
