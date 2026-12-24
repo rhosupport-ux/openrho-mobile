@@ -5,6 +5,8 @@ import SwiftUI
 /// Settings › Models on this iPhone: what answers on the phone itself, the
 /// space it takes, what else would fit, and a search of Hugging Face.
 struct PhoneModelsView: View {
+  /// Before there is a computer: with a model ready, opens the first chat with it.
+  var onChat: (() -> Void)?
   @State private var storeSlot = MadeOnce<StoreOf<PhoneModelsFeature>>()
   @State private var showsTooBig = false
 
@@ -31,6 +33,18 @@ struct PhoneModelsView: View {
       if store.showsKeyField { keySection }
     }
     .listSectionSpacing(.compact)
+    .safeAreaInset(edge: .bottom) {
+      if let onChat, store.apple?.isReady == true || !store.readyOffers.isEmpty {
+        Button(action: onChat) {
+          Text("Start a Chat")
+            .frame(maxWidth: .infinity)
+        }
+        .openCodePrimaryButton()
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .accessibilityIdentifier("models-start-chat")
+      }
+    }
     .navigationTitle("Models on this iPhone")
     .navigationBarTitleDisplayMode(.inline)
     .screenName("Settings › Models on this iPhone")

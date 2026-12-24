@@ -461,6 +461,8 @@ private struct StartShelfPage: View {
 /// Chat before there is a computer: a sample to look at, and the way to an own one.
 struct SampleChatView: View {
   let catalog: StartCatalog?
+  /// To a model on this iPhone, for somebody without a computer.
+  let onPhoneModels: () -> Void
   let onConnect: () -> Void
 
   var body: some View {
@@ -488,7 +490,11 @@ struct SampleChatView: View {
         .frame(maxWidth: 560)
         .frame(maxWidth: .infinity)
       }
-      StartButton("Connect my computer", action: onConnect)
+      VStack(spacing: 8) {
+        StartButton("Connect my computer", action: onConnect)
+        StartButton("Use a model on this iPhone", isPrimary: false, action: onPhoneModels)
+          .accessibilityIdentifier("start-phone-models")
+      }
         .frame(maxWidth: 560)
         .padding(.horizontal, 20)
         .padding(.vertical, 10)

@@ -24,7 +24,7 @@ struct StartTabs<Chat: View>: View {
         case .look: LookAroundView(store: start, catalog: .bundled, hasComputer: hasComputer)
         case .you:
           YouView(
-            store: start, catalog: .bundled, person: person, computers: savedServers.count,
+            store: start, catalog: .bundled, person: person, computers: savedServers.count { !$0.isThisPhone },
             plan: store.scope(state: \.account.plan, action: \.account.plan)
           )
           .task(id: store.account.account) {
@@ -97,11 +97,25 @@ private struct StartTabBar: View {
 /// Over the onboarding's opening: the first start's pages, or the tabs of somebody who only looks around.
 struct StartOverlay: View {
   let store: StoreOf<AppFeature>
+  @State private var showsModels = false
 
   var body: some View {
     if store.looksAround {
       StartTabs(store: store, hasComputer: false) {
-        SampleChatView(catalog: .bundled) { store.send(.start(.go(.connect))) }
+        SampleChatView(catalog: .bundled, onPhoneModels: { showsModels = true }) { store.send(.start(.go(.connect))) }
+      }
+      .sheet(isPresented: $showsModels) {
+        NavigationStack {
+          PhoneModelsView {
+            showsModels = false
+            store.send(.serverTapped(.thisPhone))
+          }
+          .toolbar {
+            ToolbarItem(placement: .cancellationAction) {
+              Button("Close") { showsModels = false }
+            }
+          }
+        }
       }
     } else if store.showsStart {
       let account = store.scope(state: \.account, action: \.account)
