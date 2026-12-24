@@ -8,7 +8,7 @@ import Foundation
 /// are rendered into the system prompt, past tool turns are replayed in the
 /// model's native markup, and calls are parsed back out of generated text.
 enum LlamaToolCallFormat: Sendable, Equatable {
-    /// Hermes-style JSON calls, used by Qwen 2.5/3 and many community fine-tunes:
+    /// JSON calls between tool_call tags, used by Qwen 2.5/3 and many community fine-tunes:
     /// `<tool_call>{"name": ..., "arguments": {...}}</tool_call>`.
     case hermesJSON
 
@@ -21,7 +21,7 @@ enum LlamaToolCallFormat: Sendable, Equatable {
     case gemma
 
     /// Detects the format from a model's embedded chat template text.
-    /// Unrecognized templates fall back to the Hermes JSON convention.
+    /// Unrecognized templates fall back to JSON calls between tool_call tags.
     static func detect(template: String?) -> LlamaToolCallFormat {
         guard let template else { return .hermesJSON }
         if template.contains("<|turn>") { return .gemma }
@@ -469,7 +469,7 @@ extension LlamaToolCallFormat {
     }
 
     /// Renders one tool output as the message that carries it back to the model.
-    /// Hermes and Qwen XML formats deliver results inside a user turn; Gemma 4
+    /// The tagged JSON and Qwen XML formats deliver results inside a user turn; Gemma 4
     /// continues the open model turn with a `<|tool_response>` block.
     /// Gemma preserves segment types, wrapping non-object values in `value`
     /// and collecting multiple segments into an array in their original order.
