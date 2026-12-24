@@ -134,11 +134,35 @@ nonisolated extension OpenCodeClient {
     reply: OpenCodePermissionReply,
     message: String?
   ) async throws(OpenCodeClientError) {
+    try await sendPermissionReply(server, sessionID: sessionID, requestID: requestID, reply: reply, message: message, answer: GuardAnswer())
+  }
+
+  static func requestAllowGuarded(
+    _ server: OpenCodeServer,
+    sessionID: String,
+    requestID: String,
+    reply: OpenCodePermissionReply,
+    answer: GuardAnswer
+  ) async throws(OpenCodeClientError) {
+    try await sendPermissionReply(server, sessionID: sessionID, requestID: requestID, reply: reply, message: nil, answer: answer)
+  }
+
+  private static func sendPermissionReply(
+    _ server: OpenCodeServer,
+    sessionID: String,
+    requestID: String,
+    reply: OpenCodePermissionReply,
+    message: String?,
+    answer: GuardAnswer
+  ) async throws(OpenCodeClientError) {
     struct Body: Encodable {
       var decision: OpenCodePermissionReply
       var message: String?
+      var scope: GuardScope?
+      var level: GuardLevel?
     }
-    let body = try encodedBody(Body(decision: reply, message: message?.nonEmpty), describing: "permission response")
+    let reply = Body(decision: reply, message: message?.nonEmpty, scope: answer.scope, level: answer.level)
+    let body = try encodedBody(reply, describing: "permission response")
     try await settlePermission(server, sessionID: sessionID, requestID: requestID) { () throws(OpenCodeClientError) in
       _ = try await perform(
         path: "/api/session/\(sessionID)/permission/\(requestID)/reply",

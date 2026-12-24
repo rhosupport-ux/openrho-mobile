@@ -513,6 +513,12 @@ nonisolated enum ThemePalette {
   )
   static let userBubble = Color(uiColor: uiUserBubble)
 
+  /// The house card (`--rb-card`): what the first start, Look around and You lay on the canvas.
+  static let houseCard = Color(uiColor: dynamicColor(
+    system: { UIColor.secondarySystemBackground.resolvedColor(with: $0) },
+    themed: { variant, traits in traits.accessibilityContrast == .high ? variant.surfaceStrong : variant.canvasWeak }
+  ))
+
   static let uiInlineCodeFill = dynamicColor(
     system: { UIColor.tertiarySystemFill.resolvedColor(with: $0) },
     themed: { variant, _ in variant.surfaceStrong }

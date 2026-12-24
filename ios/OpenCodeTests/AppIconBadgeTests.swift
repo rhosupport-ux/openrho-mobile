@@ -325,6 +325,18 @@ struct AppIconBadgeTests {
     #expect(NotificationContent.verifiedPayload(in: content.userInfo, sharedKey: { _ in key })?.payload == verified.payload)
   }
 
+  @Test func hiddenWordsLeaveNeitherTheTitleNorTheAnswer() throws {
+    let original = UNMutableNotificationContent()
+    original.userInfo = ["opencode": ["v": 2, "ref": encryptedRef, "box": encryptedBox]]
+    let key = try notificationKey()
+    let verified = try #require(NotificationContent.verifiedPayload(in: original.userInfo, sharedKey: { _ in key }))
+    let content = NotificationContent.content(original, verified: verified, hidesWords: true)
+    #expect(content.title == "OpenRho")
+    #expect(content.body == "Your agent is done or needs you.")
+    // It still opens the right session.
+    #expect(content.threadIdentifier == "\(encryptedRef):ses_interop")
+  }
+
   @Test func unavailableKeysMissingBoxesAndTimeoutStayGeneric() throws {
     let original = UNMutableNotificationContent()
     original.title = "Unverified title"

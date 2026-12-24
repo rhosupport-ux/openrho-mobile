@@ -116,6 +116,7 @@ struct FirstComputerPairingTests {
       let draft = $0.home?.makeDraft(directory: "/Users/kit", reason: "you paired your first computer")
       $0.home?.sessionDetail = draft
       $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters()
+      $0.home?.sessionDetail?.isFirstChat = true
     }
     #expect(store.state.home?.sessionDetail?.draftProject?.directory == "/Users/kit", "The first ask is about Downloads")
     #expect(store.state.home?.sessionDetail?.isDraft == true)
@@ -173,6 +174,7 @@ struct FirstComputerPairingTests {
       let draft = $0.home?.makeDraft(directory: "/Users/kit", reason: "you paired your first computer")
       $0.home?.sessionDetail = draft
       $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters()
+      $0.home?.sessionDetail?.isFirstChat = true
     }
     #expect(store.state.home?.drawerOpenRequest == nil)
   }
@@ -188,6 +190,7 @@ struct FirstComputerPairingTests {
       let draft = $0.home?.makeDraft(directory: "/home/exedev", reason: "you paired your first computer")
       $0.home?.sessionDetail = draft
       $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters()
+      $0.home?.sessionDetail?.isFirstChat = true
     }
     #expect(store.state.home?.sessionDetail?.draftProject?.name == "Home")
     #expect(store.state.home?.sessionDetail?.draftProject?.directory == "/home/exedev")
@@ -208,6 +211,7 @@ struct FirstComputerPairingTests {
       let draft = $0.home?.makeDraft(directory: nil, reason: "you paired your first computer")
       $0.home?.sessionDetail = draft
       $0.home?.sessionDetail?.starterPrompts = SessionFeature.State.firstSessionStarters()
+      $0.home?.sessionDetail?.isFirstChat = true
     }
     #expect(store.state.home?.sessionDetail?.draftProject == nil)
 

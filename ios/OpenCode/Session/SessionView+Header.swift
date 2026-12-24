@@ -189,9 +189,10 @@ extension SessionView {
   /// reads the same as the draft's, so the first send changes nothing here;
   /// a real title blur-replaces it in the same capsule.
   private var headerTitleText: String? {
-    guard let session = store.session else { return store.isDraft ? "New Session" : nil }
+    let untitled = store.isFirstChat ? "New Chat" : "New Session"
+    guard let session = store.session else { return store.isDraft ? untitled : nil }
     let title = session.title.trimmingCharacters(in: .whitespacesAndNewlines)
-    if title.isEmpty || title.caseInsensitiveCompare("New session") == .orderedSame { return "New Session" }
+    if title.isEmpty || title.caseInsensitiveCompare("New session") == .orderedSame { return untitled }
     return session.title
   }
 
@@ -215,7 +216,7 @@ extension SessionView {
       let isDraft = store.isDraft
       // A session just made from this draft reads New Session as the draft
       // did, without a resync's breathing.
-      let isSyncing = !isDraft && !(store.session?.id == store.draftBecameSessionID && latestTitle == "New Session")
+      let isSyncing = !isDraft && !(store.session?.id == store.draftBecameSessionID && (latestTitle == "New Session" || latestTitle == "New Chat"))
         && (store.isResyncing || store.sessionSheet?.operation == .autoRenaming)
       // Auto Rename's new title waits for the breath to ease back to full;
       // another session switched in place shows its own title at once.
@@ -324,6 +325,9 @@ extension SessionView {
           store.send(.familyPicked(rootID))
         }
       }
+      if showsSessionMenu, let guardState = store.guardState, guardState.now.mode == .go {
+        JustGoSign(ends: guardState.ends) { store.send(.guardChoice(.picked(.big))) }
+      }
       if showsSessionMenu {
         if hostsSessionMenu {
           sessionMenuButton
@@ -365,6 +369,8 @@ extension SessionView {
       Label("More", systemImage: "ellipsis")
     }
     .accessibilityIdentifier("session-menu")
+    // Again after a lost connection: the computer may have changed the choice meanwhile.
+    .task(id: "\(store.session?.id ?? "") \(store.isResyncing)") { store.send(.guardChoice(.shown)) }
   }
 
   @ViewBuilder
@@ -379,6 +385,8 @@ extension SessionView {
       Button("Rename", systemImage: "pencil") {
         store.send(.sessionMenu(.renameTapped(currentTitle: title)))
       }
+      // Each time the menu opens: the computer may have changed the choice.
+      .onAppear { store.send(.guardChoice(.shown)) }
       Button("Copy Session ID", systemImage: "square.on.square") {
         store.send(.sessionMenu(.copySessionIDTapped))
       }
@@ -407,6 +415,9 @@ extension SessionView {
       }
       .pickerStyle(.menu)
       .accessibilityIdentifier("session-menu-thinking")
+      if let guardState = store.guardState {
+        GuardChoiceMenu(guardState: guardState) { store.send(.guardChoice(.picked($0))) }
+      }
     }
     Section {
       Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }

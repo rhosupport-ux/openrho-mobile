@@ -5,6 +5,7 @@ import UIKit
 /// The share sheet's principal class: hosts `ShareView`, sends from here
 /// (`ShareSender`), and hands the rest to the app (ShareHandoff.swift).
 final class ShareViewController: UIViewController {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var model: ShareModel?
   private var dictationEngine: ShareDictationEngine?
   private var loading: Task<Void, Never>?

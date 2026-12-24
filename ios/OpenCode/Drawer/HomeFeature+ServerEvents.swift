@@ -159,6 +159,9 @@ extension HomeFeature {
         forwardToScreens(state, .requestsChanged) { $0.session != nil }
       )
 
+    case let .guardChanged(sessionID):
+      return forwardToScreens(state, .guardChoice(.shown)) { sessionID == nil || $0.session?.id == sessionID }
+
     case let .shellStarted(shell):
       guard let sessionID = shell.sessionID else { return .none }
       return forwardToSession(state, sessionID: sessionID, .shellStarted(shell))
