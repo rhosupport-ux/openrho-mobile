@@ -82,6 +82,7 @@ extension UIApplicationShortcutItem {
 /// Receives quick actions while the app is running; a cold launch's arrives
 /// in `NotificationAppDelegate.application(_:configurationForConnecting:options:)`.
 final class SystemSceneDelegate: UIResponder, UIWindowSceneDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   func windowScene(
     _ windowScene: UIWindowScene,
     performActionFor shortcutItem: UIApplicationShortcutItem,

@@ -680,6 +680,7 @@ nonisolated private final class SharedLocationSnapshots: @unchecked Sendable {
 /// resolution, and removal (`location-attachment-trace`).
 @MainActor @Observable
 final class LocationAttachmentTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   nonisolated struct Sample: Equatable, Sendable {
     var scale: CGFloat
     var opacity: CGFloat

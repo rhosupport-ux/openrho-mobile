@@ -183,6 +183,7 @@ enum TouchProbe {
 
 @MainActor
 private final class TouchProbeRuntime: NSObject, UIGestureRecognizerDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = TouchProbeRuntime()
 
   private var recognizers: [ObjectIdentifier: TouchProbeRecognizer] = [:]
@@ -385,6 +386,7 @@ private final class TouchProbeRuntime: NSObject, UIGestureRecognizerDelegate {
 /// Never recognizes and never delays or cancels touches; it only watches.
 @MainActor
 private final class TouchProbeRecognizer: UIGestureRecognizer {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private weak var runtime: TouchProbeRuntime?
   private var following = false
   /// Recognizer states are sampled on the first few moves only.

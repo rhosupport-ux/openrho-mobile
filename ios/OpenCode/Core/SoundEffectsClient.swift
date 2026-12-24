@@ -99,6 +99,7 @@ nonisolated protocol SoundEffectOutput: Sendable {
 /// starts (`SoundEffectsPlayback`). Silent-switch and mixing are `.ambient`'s.
 @MainActor
 final class LiveSoundEffects {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = LiveSoundEffects()
 
   private let now: @MainActor () -> ContinuousClock.Instant

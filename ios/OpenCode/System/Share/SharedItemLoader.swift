@@ -35,6 +35,7 @@ nonisolated enum SharedItemLoader {
   }
 
   private final class CancellationGate<Value: Sendable>: @unchecked Sendable {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     private let lock = NSLock()
     private var cancelled = false
     private var progress: Progress?

@@ -7,6 +7,7 @@ import SwiftUI
 import UIKit
 
 final class TranscriptListViewController: UIViewController, UICollectionViewDelegate, TranscriptMotionTraceSource {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let layoutProbe = TranscriptLayoutProbe()
 #if DEBUG
   var snapshotTrace = TranscriptSnapshotTrace()
@@ -933,6 +934,7 @@ final class TranscriptListViewController: UIViewController, UICollectionViewDele
 /// Posted as one `working_trace` lab mark.
 @MainActor
 final class WorkingHandoffTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = WorkingHandoffTrace()
   static let isEnabled = ProcessInfo.processInfo.arguments.contains("-lab-working-trace")
   private var pose: WorkingHandoffPose?

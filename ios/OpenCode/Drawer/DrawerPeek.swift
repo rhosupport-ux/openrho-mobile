@@ -170,6 +170,7 @@ enum DrawerRevealPhase: Equatable {
 /// on screen.
 @MainActor @Observable
 final class DrawerKeyboardMonitor {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   static let shared = DrawerKeyboardMonitor()
 
   private var isKeyboardVisible = false
@@ -300,6 +301,7 @@ private struct DrawerBottomEdgeTraceInspector: UIViewRepresentable {
   }
 
   final class InspectorView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var trace: DrawerControlsTrace?
 
     override var accessibilityValue: String? {

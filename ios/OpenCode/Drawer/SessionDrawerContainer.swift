@@ -141,6 +141,7 @@ protocol CatchUpControllable: AnyObject {
 final class SessionDrawerViewController<Content: View, Drawer: View, Chrome: View, Behind: View>: UIViewController,
   UIGestureRecognizerDelegate, CatchUpControllable
 {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var onPresentationChanged: (Bool) -> Void = { _ in }
   /// Fires once each time the drawer reaches the other side, the frame it
   /// first lands within a point of the edge. A drag that falls back, or a

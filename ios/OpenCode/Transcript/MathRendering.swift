@@ -13,6 +13,7 @@ enum MathRenderer {
   }
 
   private final class Entry {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     let rendered: Rendered?
     init(_ rendered: Rendered?) { self.rendered = rendered }
   }

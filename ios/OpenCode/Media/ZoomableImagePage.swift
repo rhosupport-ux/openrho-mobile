@@ -134,6 +134,7 @@ private struct MediaZoomView: UIViewRepresentable {
 }
 
 final class MediaZoomScrollView: UIScrollView, UIScrollViewDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let imageView = UIImageView()
   var isSelected = false
   var onSingleTap: () -> Void = {}

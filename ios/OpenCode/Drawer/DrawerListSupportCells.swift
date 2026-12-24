@@ -6,6 +6,7 @@ import UIKit
 /// sections. Carries `DrawerSectionHeaderTag`'s marker so `DrawerPinDrag`
 /// moves it with the rows.
 final class DrawerListHeaderCell: UICollectionViewCell {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let label = UILabel()
   private let hairline = UIView()
   private let marker = DrawerSectionHeaderTag.MarkerView()

@@ -254,6 +254,7 @@ private struct InkCanvas: UIViewRepresentable {
   }
 
   final class Surface: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     var pixels: CGSize = .zero
     var drawing = ImageDrawing()
     var commit: ((ImageDrawing.Stroke) -> Void)?

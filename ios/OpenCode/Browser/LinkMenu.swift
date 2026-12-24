@@ -317,6 +317,7 @@ nonisolated enum LinkMenuText {
 /// Text's typesetter) to find which link, if any, is under a point.
 @MainActor
 final class LinkHitLayout {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let storage = NSTextStorage()
   private let layoutManager = NSLayoutManager()
   private let container = NSTextContainer()
@@ -486,6 +487,7 @@ private struct LinkMenuOverlay: UIViewRepresentable {
 
 @MainActor
 final class LinkMenuView: UIView, UIContextMenuInteractionDelegate, UIDragInteractionDelegate {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var text = AttributedString()
   var textStyle: UIFont.TextStyle = .body
   var font: UIFont?
@@ -663,6 +665,7 @@ enum LinkMenuConfiguration {
 /// The menu's preview: the site and the address, like Safari's link preview
 /// without loading the page.
 final class LinkPreviewCardController: UIHostingController<LinkPreviewCardContent> {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   init(url: URL) {
     super.init(rootView: LinkPreviewCardContent(url: url))
     let size = sizeThatFits(in: CGSize(width: 320, height: 200))

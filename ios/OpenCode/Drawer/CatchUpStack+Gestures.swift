@@ -522,6 +522,7 @@ extension CatchUpStackController {
 /// snap-back outcomes, mid-flight catches, and zero reversal frames.
 @MainActor
 final class CatchUpSwipeTrace {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = CatchUpSwipeTrace()
   static let isEnabled = ProcessInfo.processInfo.arguments.contains("-lab-catch-up-trace")
 

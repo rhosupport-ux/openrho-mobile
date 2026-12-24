@@ -6,6 +6,7 @@ import UIKit
 @MainActor
 @Observable
 final class FloatingCallWindowContent {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   var call: StoreOf<VoiceFeature>? {
     didSet { if let call { last = call } }
   }
@@ -53,6 +54,7 @@ struct FloatingCallWindowAnchor: UIViewRepresentable {
 /// Puts the window up while there's a call and takes it down once the call
 /// has gone (after the orb's fade), so a scene without a call has none.
 final class FloatingCallAnchorView: UIView {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let content = FloatingCallWindowContent()
   private(set) var floating: FloatingCallWindow?
   private var teardown: Task<Void, Never>?
@@ -180,6 +182,7 @@ private struct FloatingCallWindowRoot: View {
 /// (its own `content.touchArea`); everything else reaches the app beneath.
 /// Never becomes key, so the app keeps the keyboard.
 final class FloatingCallWindow: UIWindow {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   let content: FloatingCallWindowContent
 
   init(windowScene: UIWindowScene, content: FloatingCallWindowContent) {
@@ -204,6 +207,7 @@ final class FloatingCallWindow: UIWindow {
 
 /// Leaves the status bar to the app's window.
 private final class FloatingCallHostingController: UIHostingController<FloatingCallWindowRoot> {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var appController: UIViewController? {
     var controller = view.window?.windowScene?.windows
       .first(where: { !($0 is FloatingCallWindow) && !$0.isHidden && $0.windowLevel == .normal && $0.rootViewController != nil })?

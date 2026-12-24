@@ -228,6 +228,7 @@ struct ComposerTopEdge: UIViewRepresentable {
   let bridge: SessionScrollEdgeBridge
 
   final class ProbeView: UIView {
+    nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
     weak var bridge: SessionScrollEdgeBridge?
     private var centerObservation: NSKeyValueObservation?
 

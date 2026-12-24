@@ -89,6 +89,7 @@ nonisolated struct ScreenFlashStyle: Equatable, Sendable {
 /// session it stays quiet.
 @MainActor
 final class LiveScreenCaptureFeedback {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   fileprivate static let shared = LiveScreenCaptureFeedback()
 
   private let flash = ScreenFlash()
@@ -142,6 +143,7 @@ final class LiveScreenCaptureFeedback {
 /// model value is 0 and window-walking captures skip it.
 @MainActor
 private final class ScreenFlash {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private var window: UIWindow?
   private var generation = 0
 
@@ -187,6 +189,7 @@ private final class ScreenFlash {
 }
 
 private final class PassthroughFlashWindow: UIWindow {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   override var canBecomeKey: Bool { false }
   override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? { nil }
 }
@@ -198,6 +201,7 @@ private final class PassthroughFlashWindow: UIWindow {
 /// unlike the system camera shutter, which some regions force on.
 @MainActor
 final class ShutterSystemSound {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   /// Louder than the call's cue (0.05), which sits under speech; this plays
   /// alone at the system volume.
   static let peak: Float = 0.4
