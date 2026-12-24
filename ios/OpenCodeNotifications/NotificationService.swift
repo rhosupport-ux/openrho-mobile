@@ -3,6 +3,7 @@ import UserNotifications
 
 /// Decrypt locally before routing or counting a push. Failure stays generic.
 final class NotificationService: UNNotificationServiceExtension {
+  nonisolated deinit {}  // swiftlang/swift#88036; see ConnectionMonitor
   private let lock = NSLock()
   private var handler: ((UNNotificationContent) -> Void)?
   private var fallback: UNNotificationContent?
