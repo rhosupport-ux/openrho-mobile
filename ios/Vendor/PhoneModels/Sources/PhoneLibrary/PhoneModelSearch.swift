@@ -141,7 +141,7 @@ enum PhoneModelBan {
     }.joined(separator: "/")
   }
 
-  static func keep(_ item: TreeItem) -> PhoneGGUFFile? {
+  fileprivate static func keep(_ item: TreeItem) -> PhoneGGUFFile? {
     guard item.type == nil || item.type == "file" else { return nil }
     let name = item.path
     guard name.lowercased().hasSuffix(".gguf") else { return nil }

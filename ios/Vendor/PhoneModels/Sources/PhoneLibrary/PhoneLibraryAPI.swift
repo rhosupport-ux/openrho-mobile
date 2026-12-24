@@ -15,6 +15,31 @@ public struct PhoneModelCard: Codable, Hashable, Sendable, Identifiable {
   public var sha256: String        // lower case hex
   /// Asked 20 real tool questions and passed. Only such a model is ever offered connectors.
   public var usesTools: Bool
+
+  /// The memberwise init of a public struct is hidden. Apps and tests need this.
+  public init(
+    name: String,
+    maker: String,
+    country: String,
+    licence: String,
+    repo: String,
+    commit: String,
+    file: String,
+    bytes: Int64,
+    sha256: String,
+    usesTools: Bool
+  ) {
+    self.name = name
+    self.maker = maker
+    self.country = country
+    self.licence = licence
+    self.repo = repo
+    self.commit = commit
+    self.file = file
+    self.bytes = bytes
+    self.sha256 = sha256
+    self.usesTools = usesTools
+  }
 }
 
 public enum PhoneModelVerdict: String, Codable, Sendable { case well, slowly, no }
@@ -43,4 +68,10 @@ public struct PhoneModelHit: Equatable, Sendable, Identifiable {
   public var repo: String
   public var downloads: Int
   public var isGated: Bool
+
+  public init(repo: String, downloads: Int, isGated: Bool) {
+    self.repo = repo
+    self.downloads = downloads
+    self.isGated = isGated
+  }
 }
