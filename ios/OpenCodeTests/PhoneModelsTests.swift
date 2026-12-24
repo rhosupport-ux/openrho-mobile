@@ -239,6 +239,7 @@ struct PhoneModelsTests {
       $0.states = [qwen.id: .ready]
       $0.usedBytes = qwen.card.bytes
       $0.readyNote = "Qwen3.5 4B is ready."
+      $0.inUse = qwen.id
     }
     #expect(store.state.stateOf(qwen.id) == .ready)
     #expect(store.state.readyNote == "Qwen3.5 4B is ready.")
@@ -918,6 +919,17 @@ struct PhoneModelsTests {
       $0.readyNote = nil
       $0.freedNote = nil
     }
+  }
+
+  @Test func theFirstChatTakesApplesModelWhenNothingWasChosen() async {
+    let fake = FakePhoneLibrary()
+    var state = PhoneModelsFeature.State()
+    state.apple = AppleOnDeviceModel(name: "Apple Intelligence", isReady: true)
+    let store = makeStore(state, fake: fake)
+    await store.send(.chatTapped) { $0.inUse = PhoneModelsFeature.appleID }
+    await store.finish()
+    #expect(fake.useCalls.value == [PhoneModelsFeature.appleID])
+    await store.send(.chatTapped)
   }
 
   @Test func aReadyModelOrApplesOwnCanBeTheOneInUse() async {

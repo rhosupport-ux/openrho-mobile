@@ -35,13 +35,19 @@ struct PhoneModelsView: View {
     .listSectionSpacing(.compact)
     .safeAreaInset(edge: .bottom) {
       if let onChat, store.apple?.isReady == true || !store.readyOffers.isEmpty {
-        Button(action: onChat) {
+        Button {
+          Task {
+            await store.send(.chatTapped).finish()
+            onChat()
+          }
+        } label: {
           Text("Start a Chat")
             .frame(maxWidth: .infinity)
         }
         .openCodePrimaryButton()
         .padding(.horizontal, 20)
         .padding(.vertical, 10)
+        .background(.bar)
         .accessibilityIdentifier("models-start-chat")
       }
     }
