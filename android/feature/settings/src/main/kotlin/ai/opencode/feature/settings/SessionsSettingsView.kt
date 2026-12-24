@@ -5,6 +5,8 @@ import ai.opencode.core.experiments.key
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.sessionListGroupingOptions
+import ai.opencode.core.sharing.sessionListOptionsOn
 import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.shared
@@ -104,13 +106,14 @@ fun SessionsSettingsView(store: SettingsStore) {
                 SoundEffectsSettingsRows(send)
             }
         }
-        if (ExperimentalFeature.sessionList.isActive(sessionList)) {
+        val sessionListOn = sessionListOptionsOn(ExperimentalFeature.sessionList.isActive(sessionList), savedServers.size)
+        if (sessionListOn) {
             settingsSection(key = "session-list", header = sessionListHeader, footer = footerText(openSessionsFooter)) {
                 SettingsMenuRow(
                     title = stringResource(R.string.settings_sessions_group_by),
                     value = grouping.title,
                     selection = grouping,
-                    options = SessionListGrouping.entries.map { SettingsMenuOption(it, it.title) },
+                    options = sessionListGroupingOptions(savedServers.size).map { SettingsMenuOption(it, it.title) },
                     onSelect = { send(HomeSettingsFeature.Action.SessionListGroupingChanged(it)) },
                 )
                 SettingsToggleRow(

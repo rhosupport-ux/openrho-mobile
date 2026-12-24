@@ -461,6 +461,7 @@ fun DrawerListView(
                     )
                     DrawerListItem.Archived -> ArchivedEntryRow(current.archivedCount, regularList = true, onClick = { currentActions.openArchived() })
                     is DrawerListItem.Header -> DrawerListHeaderCell(item.kind, pinDrag)
+                    is DrawerListItem.ComputerHeader -> DrawerListComputerHeaderCell(item.serverID, item.name)
                     DrawerListItem.Empty -> DrawerListEmptyRow(current.search)
                     DrawerListItem.Footer -> DrawerListFooterRow(
                         footer = current.footer ?: DrawerListFooter.loading,
@@ -612,6 +613,7 @@ private fun contentType(item: DrawerListItem): Int = when (item) {
     DrawerListItem.Footer -> 7
     is DrawerListItem.ProjectHeader -> 8
     is DrawerListItem.ShowAll -> 9
+    is DrawerListItem.ComputerHeader -> 10
 }
 
 /** What the list showed of its pins, to tell a Pin, Unpin or Move outside a drag. */

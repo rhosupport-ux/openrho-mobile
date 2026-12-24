@@ -8,6 +8,7 @@ import ai.opencode.core.sharing.SharedKey
 import ai.opencode.feature.composer.ComposerPersistence
 import ai.opencode.feature.composer.UnsentDraft
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.sessionListOptionsOn
 import ai.opencode.core.sharing.shared
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.DrawerBadge
@@ -64,7 +65,8 @@ internal fun HomeFeature.State.updatingOpenSessionKeys(transform: (List<String>)
 
 /** Session List Options: an opened session joins the top of Open; one already there keeps its place. */
 internal fun HomeFeature.State.notingSessionOpened(session: OpenCodeSession): HomeFeature.State {
-    if (session.parentID != null || !dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList)) return this
+    val experiment = dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList)
+    if (session.parentID != null || !sessionListOptionsOn(experiment, shared(ServerSharedKeys.savedServers).value.size)) return this
     if (!shared(SharedKeys.sessionListShowsOpen).value) return this
     val key = sessionKey(session.id)
     return updatingOpenSessionKeys { if (key in it) it else listOf(key) + it }

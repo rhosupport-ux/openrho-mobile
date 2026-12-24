@@ -60,6 +60,7 @@ import ai.opencode.feature.voice.ComposerSurface as VoiceComposerSurface
 import ai.opencode.feature.voice.VoiceStoreOf
 import ai.opencode.feature.voice.hiddenUnderFloatingCall
 import ai.opencode.feature.voice.holdsClientToolCard
+import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeProject
@@ -1148,6 +1149,9 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
     // It leaves that way only when a draft's own first send creates its session; switching to another
     // existing session or Catch Up card swaps at once so the draft list never ghosts over it.
     val state = store.state
+    // The computers a new chat can start on: the one in use first, only while a second is saved.
+    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val computers = remember(savedServers, state.server) { draftComputers(savedServers, state.server) }
     val animatesExit = !host.isCatchUpCard && (state.session == null || state.session.id == state.draftBecameSessionID)
     val enter = fadeIn(composerColumnAnimation(opening = true))
     val exit = if (!animatesExit) ExitTransition.None else fadeOut(composerColumnAnimation(opening = false))
@@ -1186,6 +1190,8 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
                                     isComposing = isComposingDraft,
                                     onPick = { store.send(Action.DraftProjectTapped(it)) },
                                     onAll = { store.send(Action.ProjectButtonTapped) },
+                                    computers = computers,
+                                    onPickComputer = { store.send(Action.ServerPicked(it)) },
                                 )
                             }
                         }

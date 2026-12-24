@@ -147,16 +147,27 @@ object SharedKeys {
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
 }
 
+/**
+ * Whether the drawer's Session List Options show: the experiment is on, or a second computer is saved.
+ * One answer for the list, its other computers' read and Settings.
+ */
+fun sessionListOptionsOn(experimentOn: Boolean, savedServers: Int): Boolean = experimentOn || savedServers > 1
+
 /** How the drawer groups the sessions under Pinned and Open. */
 @Serializable
 enum class SessionListGrouping(@StringRes private val titleRes: Int) {
     @SerialName("none") None(R.string.core_session_list_grouping_none_title),
     @SerialName("date") Date(R.string.core_session_list_grouping_date_title),
     @SerialName("project") Project(R.string.core_session_list_grouping_project_title),
+    @SerialName("server") Computer(R.string.core_session_list_grouping_server_title),
     ;
 
     val title: String get() = localized(titleRes)
 }
+
+/** The groupings Settings offers: Computer needs a second saved computer to say anything. */
+fun sessionListGroupingOptions(savedServers: Int): List<SessionListGrouping> =
+    SessionListGrouping.entries.filter { it != SessionListGrouping.Computer || savedServers > 1 }
 
 /** ISO-8601 instants, for keys that store dates. */
 object InstantSerializer : KSerializer<Instant> {

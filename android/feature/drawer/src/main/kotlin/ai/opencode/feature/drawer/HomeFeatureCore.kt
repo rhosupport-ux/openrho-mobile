@@ -6,6 +6,7 @@ import ai.opencode.core.experiments.ExperimentalFeatures
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.sessionListOptionsOn
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
@@ -61,11 +62,12 @@ internal fun HomeFeature.core(state: State, action: Action): Reduced<State, Acti
 
 /** Session List Options: the other saved servers the list shows whose sessions weren't just read or asked for. */
 private fun otherServersToRead(state: State): List<OpenCodeServer> {
-    if (!dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList)) return emptyList()
+    val saved = shared(ServerSharedKeys.savedServers).value
+    if (!sessionListOptionsOn(dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList), saved.size)) return emptyList()
     val hidden = shared(SharedKeys.sessionListHiddenServerIDs).value
     val cached = shared(ServerSharedKeys.cachedHomeSnapshots).value
     val now = dependency(HomeSnapshotDate).now()
-    return shared(ServerSharedKeys.savedServers).value.filter { server ->
+    return saved.filter { server ->
         val id = server.persistenceID
         val last = listOfNotNull(cached[id]?.capturedAt, state.otherServerReads[id]).maxOrNull()
         id != state.server.persistenceID && id !in hidden &&

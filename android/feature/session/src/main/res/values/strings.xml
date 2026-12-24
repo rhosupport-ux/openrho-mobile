@@ -99,6 +99,7 @@
     <string name="session_delivery_queue">Queue</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Choose where the session starts</string>
+    <string name="session_draft_computer_choose">Choose Computer</string>
     <string name="session_project_choose_folder">Choose Folder…</string>
     <string name="session_project_all_projects">All Projects</string>
     <string name="session_project_selected_description">Selected</string>
