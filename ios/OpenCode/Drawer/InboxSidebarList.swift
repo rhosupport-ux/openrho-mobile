@@ -83,7 +83,7 @@ struct InboxSidebarList: View {
       .environment(\.editMode, editMode)
       .overlay {
         if rows.isEmpty, store.snapshotLoaded {
-          ContentUnavailableView("No Sessions", systemImage: "tray")
+          ContentUnavailableView("No Chats Yet", systemImage: "tray")
         }
       }
     }

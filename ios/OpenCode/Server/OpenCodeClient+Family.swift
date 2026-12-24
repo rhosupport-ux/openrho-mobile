@@ -337,7 +337,7 @@ nonisolated extension OpenCodeClient {
   static func session(from payload: SessionPayload) -> OpenCodeSession {
     OpenCodeSession(
       id: payload.id,
-      title: payload.title?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty ?? "Untitled session",
+      title: payload.title?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty ?? "New Chat",
       projectID: payload.projectID,
       directory: payload.location.directory,
       updatedAt: Date(timeIntervalSince1970: payload.time.updated / 1_000),

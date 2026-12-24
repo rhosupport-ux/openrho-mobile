@@ -448,7 +448,7 @@ struct TranscriptEmptyView: View {
                 rise: Motion.entranceRise.value
               )
 
-            Text("Start the session below")
+            Text("Write below to start")
               .font(.subheadline)
               .foregroundStyle(.secondary)
               .multilineTextAlignment(.center)

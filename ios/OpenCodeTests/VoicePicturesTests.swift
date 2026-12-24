@@ -39,11 +39,11 @@ struct VoicePicturesTests {
     await store.receive(\.voice.presented.picturesChanged)
     #expect(store.state.voice?.instructionsContext.pictures == 1)
 
-    await store.send(.voice(.presented(.callEvent(.functionCall(callID: "c1", name: "delegate", arguments: .object(["text": .string("What do you see?")]))))))
+    await store.send(.voice(.presented(.callEvent(.functionCall(callID: "c1", name: "delegate", arguments: .object(["text": .string("Describe the animal")]))))))
     await store.receive(\.voice.presented.workFailed)
     #expect(store.state.pendingAttachments.map(\.id) == [note.id, picture.id], "Refused, it waits for the next request")
 
-    await store.send(.voice(.presented(.callEvent(.functionCall(callID: "c2", name: "delegate", arguments: .object(["text": .string("What do you see now?")]))))))
+    await store.send(.voice(.presented(.callEvent(.functionCall(callID: "c2", name: "delegate", arguments: .object(["text": .string("Describe the animal again")]))))))
     await store.receive(\.voice.presented.delegate.picturesSent)
     #expect(store.state.pendingAttachments.map(\.id) == [note.id])
     #expect(carried.value == [[picture.id], [picture.id]])
