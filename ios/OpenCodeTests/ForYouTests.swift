@@ -177,6 +177,9 @@ struct ForYouTests {
     let read = session("read", updated: 40, idle: 1_000, viewed: 1_000)
     let state = home(listing: [showing, waiting, read], attention: ["waiting"])
     #expect(state.catchUpSessions.map(\.id) == ["waiting", "showing"])
+    // A question comes before something to look at, however new that is.
+    let asking = session("asking", updated: 5, forYou: card("card_2", session: "asking", asks: true))
+    #expect(home(listing: [showing, asking]).catchUpSessions.map(\.id) == ["asking", "showing"])
   }
 
   @Test
