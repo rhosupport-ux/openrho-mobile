@@ -169,6 +169,7 @@ struct SessionSettingsView: View {
         }
         .foregroundStyle(.primary)
         .accessibilityIdentifier("settings-privacy-policy")
+        LicensesRow()
       } footer: {
         Text(AppVersion.current.label)
           .font(.footnote.monospacedDigit())
@@ -199,6 +200,7 @@ struct SessionSettingsView: View {
           SettingsRow("What’s New", symbol: "sparkles", color: .orange)
         }
         .accessibilityIdentifier("settings-whats-new")
+        LicensesRow()
         ControlsAndShortcutsSettingsRow()
         if FeedbackConfiguration.isAvailable {
           Button {

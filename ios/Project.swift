@@ -185,6 +185,8 @@ var openCode = AppTarget(
         .resources("../shared/first-start"),
         // The hand-drawn state symbols, as strokes: one file for both phones.
         .resources("../shared/state-symbols"),
+        // The notices of every package and font (tools/licenses.py).
+        .resources("Licenses"),
     ],
     packages: [
         tca.product(),

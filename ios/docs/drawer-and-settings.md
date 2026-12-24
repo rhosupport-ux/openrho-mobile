@@ -1079,7 +1079,8 @@ window and every path below is off there (`SceneWindows.isSupported`,
 - In the App Store build (`APP_STORE`, docs/releasing.md#app-store-build) the root is the
   connection card, **Server Details** under it, the preferences, then **Controls & Shortcuts**
   (`settings-controls-and-shortcuts`), **About**
-  (`settings-about`, `AboutView`: version, build, Privacy Policy, Support, Record
+  (`settings-about`, `AboutView`: version, build, Privacy Policy, Open-Source Licenses (`LicensesView`, written by
+  `tools/licenses.py`), Support, Record
   Diagnostics and Troubleshooting), **Send Feedback** (`settings-feedback`) and **Privacy
   Policy** (`settings-privacy-policy`,
   `AppLinks.privacyPolicy`), and the version line. No What’s New, Experimental or Developer.
