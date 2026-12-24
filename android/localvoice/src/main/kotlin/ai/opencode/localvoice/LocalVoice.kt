@@ -16,9 +16,10 @@ class Speech(val samples: FloatArray, val sampleRate: Int)
  * A voice that speaks on the phone itself, with no network: Kyutai Pocket TTS on sherpa-onnx, read from the files the
  * person downloaded into [folder]. The same model and voice files the desktop app uses.
  *
- * Loading takes a moment and speaking takes longer, so neither belongs on the main thread. One caller at a time.
+ * Loading takes seconds and speaking takes longer, so neither belongs on the main thread. Load it once and keep it
+ * ([Kept]) while a reading or a talk is open.
  */
-class LocalVoice(private val folder: File, threads: Int = 2) : AutoCloseable {
+class LocalVoice(private val folder: File, threads: Int = 2, private val steps: Int = STEPS) : AutoCloseable {
     private val engine: OfflineTts
     private val reference: WaveData
     private var closed = false
@@ -43,17 +44,35 @@ class LocalVoice(private val folder: File, threads: Int = 2) : AutoCloseable {
         reference = WaveReader.readWave(path(VOICE))
     }
 
-    /** Speaks [text]; [onPiece] gets the sound as it is made and returns false to stop. */
+    /**
+     * Speaks [text] piece by piece; [onPiece] gets the sound as it is made and returns false to stop. Returns all of
+     * the sound that was made.
+     */
+    @Synchronized
     fun speak(text: String, onPiece: (Speech) -> Boolean = { true }): Speech {
         check(!closed) { "This voice is closed." }
         val rate = engine.sampleRate()
-        val audio = engine.generateWithConfigAndCallback(
-            text,
-            GenerationConfig(referenceAudio = reference.samples, referenceSampleRate = reference.sampleRate),
-        ) { samples -> if (onPiece(Speech(samples.copyOf(), rate))) 1 else 0 }
-        return Speech(audio.samples, audio.sampleRate)
+        val config = GenerationConfig(
+            referenceAudio = reference.samples,
+            referenceSampleRate = reference.sampleRate,
+            numSteps = steps,
+        )
+        val made = mutableListOf<FloatArray>()
+        var wanted = true
+        for (piece in pieces(text)) {
+            val audio = engine.generateWithConfigAndCallback(piece, config) { samples ->
+                wanted = wanted && onPiece(Speech(samples.copyOf(), rate))
+                if (wanted) 1 else 0
+            }
+            made += audio.samples
+            if (!wanted) break
+        }
+        val all = FloatArray(made.sumOf { it.size })
+        made.fold(0) { at, part -> part.copyInto(all, at); at + part.size }
+        return Speech(all, rate)
     }
 
+    @Synchronized
     override fun close() {
         if (closed) return
         closed = true
@@ -61,6 +80,12 @@ class LocalVoice(private val folder: File, threads: Int = 2) : AutoCloseable {
     }
 
     companion object {
+        /**
+         * How finely each moment of sound is worked out. The engine's own default is 5; with 2 the first sound came
+         * about three times sooner on an emulator and two transcribers still read the words back.
+         */
+        const val STEPS = 2
+
         /** The reference recording that gives the voice its sound. */
         const val VOICE = "alba.wav"
 

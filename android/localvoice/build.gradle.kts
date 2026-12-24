@@ -8,6 +8,15 @@ android {
     defaultConfig.testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 }
 
+// For a phone nobody can copy files to (a test lab): -PvoiceFiles=<folder> puts them inside the test app.
+androidComponents {
+    onVariants { variant ->
+        providers.gradleProperty("voiceFiles").orNull?.let { folder ->
+            variant.androidTest?.sources?.assets?.addStaticSourceDirectory(folder)
+        }
+    }
+}
+
 // The speech engine exactly as its project published it: sherpa-onnx (Apache-2.0), with ONNX Runtime (MIT) linked in.
 val engine = "com.k2fsa.sherpa.onnx:sherpa-onnx-static-link-onnxruntime:2.0.4@aar"
 val engineSum = "0a8a733aeec4da28f0a22375606ee1c7d8b9c7125babd707a9a0d4e3a3975087"
