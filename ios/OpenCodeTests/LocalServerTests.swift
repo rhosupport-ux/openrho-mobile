@@ -181,4 +181,25 @@ nonisolated struct LocalServerTests {
     await #expect(throws: OpenCodeClientError(message: "mentions")) { _ = try await client.mentionSessions(computer, "", 5) }
     #expect(try await client.mentionSessions(.thisPhone, "", 5).isEmpty)
   }
+
+  /// The form was tried on a real OpenRho (24 December 2026): it took the chat and its model went on from it.
+  @Test func aChatForAComputerHasEverythingSaidAndIdentifiersOfItsOwn() async throws {
+    let phone = server { _, _ in
+      Self.says(.toolStarted(name: "search", argumentsJSON: #"{"q":"zoo"}"#), .toolFinished(name: "search", output: "Closed on Monday"), .text("On Monday."))
+    }
+    _ = try await phone.create("one")
+    try await after(phone, { try await phone.send("When is the zoo closed?", id: "m1", to: "one") }, until: ended)
+    try await phone.note("one", "Couldn’t hand this chat over.")
+    let copy = HandOverCopy(try await phone.whole("one"), directory: "/work")
+    #expect(NotificationDestination(serverKey: "key", sessionID: copy.id).isValid)
+    guard case let .object(body) = copy.body, case let .array(messages)? = body["messages"], case let .object(asked)? = messages.first,
+          case let .object(answered)? = messages.last, case let .array(content)? = answered["content"]
+    else { Issue.record("Not the form the computer takes"); return }
+    #expect(body["location"] == .object(["directory": .string("/work")]))
+    #expect(messages.count == 2)  // The app's own note stays on the phone.
+    #expect(asked["text"] == .string("When is the zoo closed?"))
+    #expect(asked["id"] != .string("m1"))
+    #expect(content.count == 2)
+    #expect(content.last == .object(["type": .string("text"), "text": .string("On Monday.")]))
+  }
 }

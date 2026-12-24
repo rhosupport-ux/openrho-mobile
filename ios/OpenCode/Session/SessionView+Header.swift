@@ -421,14 +421,18 @@ extension SessionView {
       }
     }
     Section {
-      Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }
-      Button("Fork", systemImage: "arrow.triangle.branch") { store.send(.sessionMenu(.forkTapped)) }
-      Menu("Export", systemImage: "square.and.arrow.up") {
-        Button("Markdown") { store.send(.sessionMenu(.exportTapped(.markdown, title: title))) }
-        Button("JSON") { store.send(.sessionMenu(.exportTapped(.json, title: title))) }
+      if store.server.isThisPhone {
+        if let id = store.session?.id { HandOverMenu(sessionID: id).disabled(store.isRunning) }
+      } else {
+        Button("Compact", systemImage: "rectangle.compress.vertical") { store.send(.sessionMenu(.compactTapped)) }
+        Button("Fork", systemImage: "arrow.triangle.branch") { store.send(.sessionMenu(.forkTapped)) }
+        Menu("Export", systemImage: "square.and.arrow.up") {
+          Button("Markdown") { store.send(.sessionMenu(.exportTapped(.markdown, title: title))) }
+          Button("JSON") { store.send(.sessionMenu(.exportTapped(.json, title: title))) }
+        }
+        Button("Media", systemImage: "photo.on.rectangle") { store.send(.sessionMediaTapped) }
+          .accessibilityIdentifier("session-menu-media")
       }
-      Button("Media", systemImage: "photo.on.rectangle") { store.send(.sessionMediaTapped) }
-        .accessibilityIdentifier("session-menu-media")
       Button("Session Info", systemImage: "info.circle") { showSessionInfo() }
       if FeedbackConfiguration.isAvailable {
         Button("Send Feedback", systemImage: "text.bubble") { store.send(.sendFeedbackTapped) }
