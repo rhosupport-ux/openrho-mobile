@@ -31,6 +31,10 @@ struct VoicePicturesTests {
       $0.voiceWork.awaitReply = { _, _, _ in "A cat." }
       $0.voiceCall.completeFunction = { _, _ in }
       $0.voiceCall.updateInstructions = { _, _ in }
+      $0.openCodeClient.getSession = { [session] _, _ in session }
+      $0.openCodeClient.pendingInputs = { _, _ in [] }
+      $0.openCodeClient.message = { _, _, _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "Offline") }
+      $0.openCodeClient.transcript = { _, _, _ in [] }
     }
     store.exhaustivity = .off(showSkippedAssertions: false)
 
