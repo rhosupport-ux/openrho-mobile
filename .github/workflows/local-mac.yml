@@ -1,5 +1,5 @@
 # Temporary, never merged: the on-phone models on free standard Macs. The app with the adapter and its tests (package tests and the iPhone test app passed on 24 Dec, run 51513529585; this time with For You and the model library). No secrets.
-name: For You on iPhone, model library (temporary)
+name: Models on this iPhone (temporary)
 on:
   push:
     branches: [chore/local-mac-2]
@@ -20,9 +20,9 @@ jobs:
       - name: The model library's tests, with one real piece from the website
         run: |
           L="$RUNNER_TEMP/log/library.log"; c=0; cd ios/Vendor/PhoneModels
-          PHONE_LIBRARY_LIVE=1 swift test --filter PhoneLibraryTests > "$L" 2>&1 || c=$?
+          PHONE_LIBRARY_LIVE=1 PHONE_CONNECTOR_LIVE=1 swift test --filter 'PhoneLibraryTests|PhoneConnector|ToolGate' > "$L" 2>&1 || c=$?
           grep -E "error:|failed|Executed" "$L" | sort -u | head -60; tail -3 "$L"
-          grep -qE "Executed [1-9]" "$L" || { echo "no test ran"; exit 1; }
+          grep -qE "(Executed|Test run with) [1-9]" "$L" || { echo "no test ran"; exit 1; }
           exit $c
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
@@ -63,22 +63,22 @@ jobs:
           echo "SIM=$sim" >> "$GITHUB_ENV"
           xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" > /dev/null
           xcodebuild test-without-building -xctestrun "$(ls dd/Build/Products/OpenCode_*.xctestrun | head -1)" -destination "id=$sim" -parallel-testing-enabled NO \
-            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests -only-testing:OpenCodeTests/ForYouTests -only-testing:OpenCodeTests/PhoneModelsTests -only-testing:OpenCodeTests/PhoneModelsLiveTests \
-            -only-testing:OpenCodeTests/CatchUpTests -only-testing:OpenCodeTests/CatchUpFinishTests -only-testing:OpenCodeTests/WhatsNewTests \
+            -test-timeouts-enabled YES -default-test-execution-time-allowance 300 -only-testing:OpenCodeTests/LocalServerTests -only-testing:OpenCodeTests/PhoneConnectorsTests -only-testing:OpenCodeTests/PhoneModelsTests -only-testing:OpenCodeTests/PhoneModelsLiveTests \
+            -only-testing:OpenCodeTests/WhatsNewTests \
             -only-testing:OpenCodeTests/OpenCodeClientDecodingTests -only-testing:OpenCodeTests/OpenCodeEventDecodingTests > "$L" 2>&1 || c=$?
-          grep -E "✘|Test run with|crash|Restarting|(LocalServer|ForYou|PhoneModels|PhoneModelsLive)Tests.*✔" "$L" | sort -u | head -90; tail -4 "$L"
+          grep -E "✘|Test run with|crash|Restarting|✔ (Test|Suite)" "$L" | sort -u | head -90; tail -4 "$L"
           grep -qE "Test run with [1-9]" "$L" || { echo "no test ran"; exit 1; }
           exit $c
-      - name: The card on the screen, filmed
+      - name: A model downloaded and answering on the screen, filmed
         if: ${{ !cancelled() && env.SIM != '' }}
         run: |
           L="$RUNNER_TEMP/log/screen.log"; c=0
           python3 ios/scripts/for-you-fixture.py > "$RUNNER_TEMP/log/computer.log" 2>&1 &
-          xcrun simctl io "$SIM" recordVideo --codec h264 --force "$RUNNER_TEMP/log/for-you.mp4" > /dev/null 2>&1 & film=$!
+          xcrun simctl io "$SIM" recordVideo --codec h264 --force "$RUNNER_TEMP/log/models.mp4" > /dev/null 2>&1 & film=$!
           xcodebuild test-without-building -xctestrun "$(ls dd/Build/Products/OpenCodeApprovals_All*.xctestrun | head -1)" -destination "id=$SIM" -parallel-testing-enabled NO \
-            -only-testing:OpenCodeUITests/ForYouUITests > "$L" 2>&1 || c=$?
+            -only-testing:OpenCodeUITests/PhoneModelsUITests > "$L" 2>&1 || c=$?
           kill -INT $film; wait $film || true
-          cp ios/.lab-output/for-you/*.png "$RUNNER_TEMP/log/" || true
+          cp ios/.lab-output/phone-models/*.png "$RUNNER_TEMP/log/" || true
           grep -E "error:|Test Case.*(passed|failed|skipped)|Executed" "$L" | sort -u | head -40; tail -3 "$L"
           grep -qE "Executed [1-9]" "$L" || { echo "no test ran"; exit 1; }
           exit $c
