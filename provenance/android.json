@@ -96,6 +96,16 @@
       "scope": "android/engine/, android/local/",
       "changes": "Original OpenRho work: a model answering on the phone itself. :engine starts the unchanged llama-server that the llama.cpp project publishes (release b13368, MIT, pinned by its checksum, fetched at build time) as a child process on the phone's own loopback address, and talks to it (PhoneEngine, PhoneChat, PhoneTool). :local answers the app's client calls for the row \"This phone\" (LocalServer, OpenCodeClientLocal), a port of ios/OpenCode/Local.",
       "imported_at": "2026-12-24"
+    },
+    {
+      "id": "android-stl-view",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "android/feature/media/src/main/assets/stl/, android/feature/media/src/main/kotlin/ai/opencode/feature/media/agentfiles/StlPreview.kt, android/feature/media/src/test/kotlin/ai/opencode/feature/media/StlPreviewTests.kt",
+      "changes": "Original OpenRho work: a 3D print file (.stl) turns in the file viewer. The page is the desktop's own code (rho, packages/session-ui/src/model/turning.ts) with three.js 0.160.0 (MIT) inside.",
+      "imported_at": "2026-12-24"
     }
   ]
 }
