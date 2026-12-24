@@ -22,6 +22,7 @@ Status values: `todo`, `partial: <what is missing>`, `done`, `n/a: <reason and w
 | `OpenCode/Local/LocalServer.swift`, `OpenCodeClient+Local.swift`, `HandOver.swift` | `local/...` same names | done | |
 | `Vendor/AnyLanguageModel` with `llama.swift` | `engine/...` (`PhoneEngine`, `PhoneChat`) | done | llama.cpp's own server as a child process on 127.0.0.1 behind a random key. No model of the system itself, as Apple's. |
 | `OpenCode/Local/PhoneModels{Types,Words,Client,Live,Feature,View}.swift` | `feature/settings/.../phonemodels/` same names | done | One download at a time (`ModelDownloads`), so a second model waits for its turn. The key stands only in the keychain, never in the state. A search row carries no verdict: the size is known when its files are open. Left out of the tests: Apple's model, the background sessions, another app's claim. |
+| `StartOverlay`, `SampleChatView` in `App/StartTabsView.swift`, `Settings/Start/LookAroundView.swift` | same names | done | The way in without a computer. The phone's own entry does not end the first start until the person chats with it (`hasNoComputer`). Shown only where a model can run at all. |
 | `OpenCode/Local/PhoneConnectors*.swift` | — | todo | The row and "Can use your connectors" come with it. |
 
 ## Tests

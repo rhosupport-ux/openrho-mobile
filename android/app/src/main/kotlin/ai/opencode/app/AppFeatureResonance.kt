@@ -12,6 +12,8 @@ import ai.opencode.feature.settings.onboarding.ResonanceFeature
 import ai.opencode.feature.settings.onboarding.ResonanceScreen
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.friendlyName
+import ai.opencode.local.thisPhoneServer
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.ownName
 import java.net.URI
 import ai.opencode.feature.settings.R as SettingsR
@@ -25,7 +27,7 @@ import ai.opencode.feature.settings.R as SettingsR
 internal val AppFeature.resonanceRequests: Reducer<AppFeature.State, AppFeature.Action>
     get() = Reducer { state, action ->
         val resonance = (action as? AppFeature.Action.Resonance)?.action ?: return@Reducer Reduced(state)
-        if (resonance == ResonanceFeature.Action.Appeared && state.savedServers.value.isEmpty()) {
+        if (resonance == ResonanceFeature.Action.Appeared && state.hasNoComputer) {
             // It leads until this pairing lands, though the server is saved before its sessions load.
             return@Reducer Reduced(state.copy(resonance = state.resonance.copy(isFirstRun = true)))
         }
@@ -200,13 +202,21 @@ internal data class ResonanceFlow(
     val hasHome: Boolean,
 )
 
+/** No computer saved yet. The phone's own entry stands in the list as soon as a model is ready, and counts once the person chats with it. */
+internal val AppFeature.State.hasNoComputer: Boolean
+    get() = savedServers.value.all { it.isThisPhone } && savedServer.value?.isThisPhone != true
+
 /**
- * The onboarding leads the app: no server yet, or this launch's first pairing is still on its way
+ * The onboarding leads the app: no computer yet, or this launch's first pairing is still on its way
  * in (its Pairing and Connected beats).
  */
 internal val AppFeature.State.showsResonance: Boolean
     get() = resonance.landing != ResonanceFeature.Landing.None ||
-        (home == null && (savedServers.value.isEmpty() || resonance.isFirstRun))
+        (home == null && ((hasNoComputer && !isOpeningThisPhone) || resonance.isFirstRun))
+
+/** The phone's own chats are on their way in: nothing is paired, so the onboarding has no beats for it. */
+private val AppFeature.State.isOpeningThisPhone: Boolean
+    get() = connectingServerID == thisPhoneServer().id
 
 /** The flow as the onboarding mirrors it; null while it isn't showing. */
 internal val AppFeature.State.resonanceFlow: ResonanceFlow?

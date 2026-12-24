@@ -63,6 +63,7 @@ import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearPendingSignIn
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.keepingFirstPrompts
@@ -721,7 +722,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                 else -> Reduced(next)
             }
         }
-        is Action.ServerTapped -> selectServer(action.server, state)
+        is Action.ServerTapped -> selectServer(
+            action.server,
+            if (action.server.isThisPhone) state.copy(resonance = state.resonance.copy(isFirstRun = false, isShowing = false)) else state,
+        )
         Action.ReturnToServerTapped -> state.returnServer?.let { selectServer(it, state) } ?: Reduced(state)
         is Action.ServerDeleted -> serverDeleted(state, action.server)
         Action.ScanPairingCodeTapped -> cancelConnection(beginScanningPairingCode(state.copy(pasteError = null)))

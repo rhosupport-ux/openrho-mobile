@@ -2,6 +2,9 @@
 <!-- Settings › Models on this phone (iOS PhoneModelsView, PhoneModelsWords). %1$s after "on" is "this phone" or "this tablet". -->
 <resources>
     <string name="settings_phone_models_title">Models on %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Use a model on %1$s</string>
+    <string name="settings_phone_models_chat">Start a Chat</string>
     <string name="settings_phone_models_intro">They answer without a computer. Free, without internet, and nothing you write leaves %1$s.</string>
     <string name="settings_phone_models_cannot_run">Models can’t run on %1$s. They need a newer kind of processor.</string>
     <string name="settings_phone_models_reading">Checking what is on %1$s</string>

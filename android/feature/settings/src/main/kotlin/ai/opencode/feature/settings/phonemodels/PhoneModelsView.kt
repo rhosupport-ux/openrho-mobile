@@ -6,6 +6,7 @@ import ai.opencode.core.store.Store
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodePrimaryButton
 import ai.opencode.core.ui.OpenCodeSheetHandle
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextField
@@ -14,6 +15,7 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.ThisDevice
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.SettingsDivider
+import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsFooterText
 import ai.opencode.feature.settings.SettingsPageScaffold
 import ai.opencode.feature.settings.SettingsRowFrame
@@ -36,6 +38,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
@@ -73,13 +76,27 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.launch
 
-/** Settings › Models on this phone (iOS `PhoneModelsView`). Its store lives as long as the page. */
+/** Settings › Models on this phone (iOS `PhoneModelsView`). */
 @Composable
-fun PhoneModelsView(settings: SettingsStore) {
+fun PhoneModelsView(settings: SettingsStore) = PhoneModelsPage(onBack = { settings.send(SettingsFeature.Action.BackTapped) })
+
+/** The same page before there is a computer, over the start's tabs: with a model ready, [onChat] opens the first chat with it. */
+@Composable
+fun PhoneModelsPresenter(onClose: () -> Unit, onChat: () -> Unit) {
+    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        PhoneModelsPage(onClose, onChat)
+    }
+}
+
+/** Its store lives as long as the page. */
+@Composable
+private fun PhoneModelsPage(onBack: () -> Unit, onChat: (() -> Unit)? = null) {
     val store = remember { Store(State(), PhoneModelsFeature()) }
     val state by store.observe { it }
     LaunchedEffect(store) { store.send(Action.Task) }
@@ -91,7 +108,19 @@ fun PhoneModelsView(settings: SettingsStore) {
         }
     }
 
-    SettingsPageScaffold(title = stringResource(R.string.settings_phone_models_title, ThisDevice.name), store = settings) {
+    SettingsPageScaffold(
+        title = stringResource(R.string.settings_phone_models_title, ThisDevice.name),
+        onBack = onBack,
+        bottomBar = {
+            if (onChat != null && state.onPhone.any { state.stateOf(it.id) == PhoneModelState.Ready }) {
+                OpenCodePrimaryButton(
+                    stringResource(R.string.settings_phone_models_chat),
+                    onClick = onChat,
+                    modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
+        },
+    ) {
         phoneModels(state, store::send)
     }
     Questions(state, store::send)

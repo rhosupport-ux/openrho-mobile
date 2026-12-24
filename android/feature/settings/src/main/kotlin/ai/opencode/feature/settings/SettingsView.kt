@@ -193,11 +193,27 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
  * New's entry page does) keeps the small bar, its title fading in over 0.15 s once the page's title
  * scrolls under it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsPageScaffold(
     title: String,
     store: SettingsStore,
+    modifier: Modifier = Modifier,
+    titleVisible: Boolean = true,
+    drawsOwnTitle: Boolean = false,
+    listState: LazyListState = rememberLazyListState(),
+    actions: @Composable RowScope.() -> Unit = {},
+    bottomBar: @Composable () -> Unit = {},
+    content: LazyListScope.() -> Unit,
+) = SettingsPageScaffold(
+    title, { store.send(SettingsFeature.Action.BackTapped) }, modifier, titleVisible, drawsOwnTitle, listState, actions, bottomBar, content,
+)
+
+/** The same page outside Settings' own stack: [onBack] is what its Back control does. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsPageScaffold(
+    title: String,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     /** False hides the bar's title (fading on the swap role), as What's New's entry page does until its own title scrolls under the bar. */
     titleVisible: Boolean = true,
@@ -215,7 +231,7 @@ fun SettingsPageScaffold(
         rememberOpenCodeLargeTopBarScrollBehavior(listState)
     }
     val back: @Composable () -> Unit = {
-        OpenCodeTopBarBackButton(onClick = { store.send(SettingsFeature.Action.BackTapped) })
+        OpenCodeTopBarBackButton(onClick = onBack)
     }
     MaterialTheme(
         colorScheme = MaterialTheme.colorScheme,
