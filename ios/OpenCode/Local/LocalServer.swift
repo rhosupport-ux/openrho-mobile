@@ -10,8 +10,10 @@ nonisolated extension OpenCodeServer {
 /// Answers for the phone what a computer's server answers over the network: chats, history, runs, tool questions.
 /// Chats are kept as one JSON file each in the app's own folder.
 actor LocalServer {
+  /// A running chat: takes the next message, answers in events. `PhoneChat.send` in the app.
+  typealias Talk = @Sendable (_ text: String) -> AsyncThrowingStream<PhoneChatEvent, any Error>
   /// Makes the running chat for a session. The app decides the model, the tools and the opening words.
-  typealias MakeChat = @Sendable (_ model: OpenCodeModelRef?, _ history: [PhoneMessage], _ always: Set<String>, _ ask: @escaping PhoneChat.Ask) async throws -> PhoneChat
+  typealias MakeTalk = @Sendable (_ model: OpenCodeModelRef?, _ history: [PhoneMessage], _ always: Set<String>, _ ask: @escaping PhoneChat.Ask) async throws -> Talk
 
   nonisolated struct Message: Codable, Sendable {
     nonisolated enum Body: Codable, Sendable {
@@ -37,16 +39,16 @@ actor LocalServer {
   static let project = OpenCodeProject(id: "this-phone", name: "This iPhone", directory: "/this-phone")
 
   private let folder: URL
-  private let makeChat: MakeChat
+  private let makeTalk: MakeTalk
   private var chats: [String: Chat] = [:]
-  private var live: [String: PhoneChat] = [:]
+  private var live: [String: Talk] = [:]
   private var runs: [String: Task<Void, Never>] = [:]
   private var questions: [String: (request: OpenCodePermissionRequest, answer: CheckedContinuation<ToolAnswer, Never>)] = [:]
   private var listeners: [UUID: AsyncThrowingStream<OpenCodeServerEvent, any Error>.Continuation] = [:]
 
-  init(folder: URL, makeChat: @escaping MakeChat) {
+  init(folder: URL, makeTalk: @escaping MakeTalk) {
     self.folder = folder
-    self.makeChat = makeChat
+    self.makeTalk = makeTalk
     let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
     for file in files where file.pathExtension == "json" {
       guard let data = try? Data(contentsOf: file), let chat = try? JSONDecoder().decode(Chat.self, from: data) else { continue }
@@ -152,18 +154,17 @@ actor LocalServer {
     let answerID = "msg_" + UUID().uuidString.lowercased()
     var parts: [Message.Part] = []
     var failure: String?
+    // The package reports the whole answer each time; after a tool, the text of a new part starts where the last one ended.
+    var written = "", closed = 0
     tell(.executionStarted(sessionID: id))
     show([.stepStarted(messageID: answerID)], in: id)
     do {
-      let chat: PhoneChat
-      if let ready = live[id] { chat = ready } else {
-        chat = try await makeChat(model, history, chats[id]?.always ?? []) { question in await self.ask(question, in: id, messageID: answerID) }
-        live[id] = chat
+      let talk: Talk
+      if let ready = live[id] { talk = ready } else {
+        talk = try await makeTalk(model, history, chats[id]?.always ?? []) { question in await self.ask(question, in: id, messageID: answerID) }
+        live[id] = talk
       }
-      // The package reports the whole answer each time; after a tool, the text of a new part starts where the last one ended.
-      var written = "", closed = 0
-      for try await event in chat.send(text) {
-        try Task.checkCancellation()
+      for try await event in talk(text) {
         switch event {
         case let .text(all):
           let ordinal = parts.count { if case .text = $0 { true } else { false } }
@@ -190,7 +191,8 @@ actor LocalServer {
           break
         }
       }
-      closeText(&written, into: &parts, answerID, id)
+      // A stopped stream ends like a finished one. The model then holds half an answer: start it from the written history next time.
+      try Task.checkCancellation()
     } catch is CancellationError {
       live[id] = nil
     } catch PhoneChatError.noAnswer {
@@ -198,6 +200,14 @@ actor LocalServer {
     } catch {
       live[id] = nil
       failure = "The model on this iPhone stopped. Send the message again, or pick a smaller model."
+    }
+    closeText(&written, into: &parts, answerID, id)
+    if case var .tool(call)? = parts.last, call.status == .running {
+      call.status = .error
+      call.error = "Stopped"
+      call.completedAt = Date()
+      parts[parts.count - 1] = .tool(call)
+      show([.toolFailed(messageID: answerID, toolID: call.callID, error: "Stopped", errorType: nil, output: [], metadata: [:])], in: id)
     }
     finish(id, Message(id: answerID, body: .answer(parts), failure: failure))
   }

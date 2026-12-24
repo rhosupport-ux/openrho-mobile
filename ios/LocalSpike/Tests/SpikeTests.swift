@@ -1,16 +1,14 @@
 import PhoneModelsBench
 import XCTest
 
-/// One test per question, so a run that iOS ends for memory costs only its own answer. In order, small model first.
+/// One test per question, so a run that iOS ends for memory costs only its own answer. The most wanted answer first.
+/// The first run (23 Dec, iPhone 16 Pro) measured speed, asks and staying alive for the 2B and the 4B: SPIKE.md.
 final class SpikeTests: XCTestCase {
   override func setUp() { continueAfterFailure = true; executionTimeAllowance = 1500 }
 
-  func test1SmallSpeed() async throws { try await speed(.small, .graphics) }
-  func test2SmallMailOnProcessor() async throws { try await oneMail(.small) }
-  func test3SmallAsks() async throws { try await twentyAsks(.small, .graphics) }
-  func test4SmallKeepsGoing() async throws { try await keepGoing(.small, minutes: 5) }
-  func test5BigSpeed() async throws { try await speed(.big, .graphics) }
-  func test5BigSpeedThenSearch() async throws { try await oneSearch(.big, .graphics) }
-  func test6BigAsks() async throws { try await twentyAsks(.big, .graphics) }
-  func test7BigKeepsGoing() async throws { try await keepGoing(.big, minutes: 4) }
+  func test1BigLongChat() async throws { try await longChat(.big, .graphics) }
+  func test2OtherSpeed() async throws { try await speed(.other, .graphics) }
+  func test3OtherLongChat() async throws { try await longChat(.other, .graphics) }
+  func test4BigCall() async throws { try await call(.big, .graphics, .plain) }
+  func test5OtherCall() async throws { try await call(.other, .graphics, .examples) }
 }

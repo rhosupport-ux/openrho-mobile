@@ -30,6 +30,13 @@ public struct ToolQuestion: Sendable, Equatable {
   public let argumentsJSON: String
   /// True while text written by a stranger (a mail, a web page) is in this chat.
   public let strangersTextInChat: Bool
+
+  public init(tool: String, effect: PhoneTool.Effect, argumentsJSON: String, strangersTextInChat: Bool) {
+    self.tool = tool
+    self.effect = effect
+    self.argumentsJSON = argumentsJSON
+    self.strangersTextInChat = strangersTextInChat
+  }
 }
 
 /// The rule for asking, kept apart from any model so it can be tested by itself.
