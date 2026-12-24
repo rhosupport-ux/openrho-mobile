@@ -55,9 +55,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Pranešimai</string>
     <string name="settings_email_support">Rašyti pagalbai</string>
-    <string name="settings_notifications_notify_about">Pranešti apie</string>
-    <string name="settings_notifications_level_all">Viskas</string>
-    <string name="settings_notifications_level_attention">Tik kai manęs reikia</string>
     <string name="settings_notifications_off_footer">Gaukite pranešimą, kai seansas baigia darbą, užduoda klausimą arba jam reikia leidimo.</string>
     <string name="settings_notifications_blocked_footer">OpenRho pranešimai išjungti Android nustatymuose.</string>
     <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite OpenRho savo serveryje.</string>

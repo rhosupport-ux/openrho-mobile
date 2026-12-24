@@ -52,9 +52,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">အကြောင်းကြားချက်များ</string>
     <string name="settings_email_support">အကူအညီသို့ အီးမေးလ်ပို့ရန်</string>
-    <string name="settings_notifications_notify_about">အကြောင်းကြားမည့်အရာ</string>
-    <string name="settings_notifications_level_all">အရာအားလုံး</string>
-    <string name="settings_notifications_level_attention">မိမိကို လိုအပ်သည့်အခါမှသာ</string>
     <string name="settings_notifications_off_footer">စက်ရှင်တစ်ခု ပြီးဆုံးသည့်အခါ၊ မေးခွန်းမေးသည့်အခါ သို့မဟုတ် ခွင့်ပြုချက် လိုအပ်သည့်အခါ အကြောင်းကြားချက် ရယူပါ။</string>
     <string name="settings_notifications_blocked_footer">Android ဆက်တင်များတွင် OpenRho အတွက် အကြောင်းကြားချက်များကို ပိတ်ထားသည်။</string>
     <string name="settings_notifications_unsupported_footer">ဤဆာဗာသည် အကြောင်းကြားချက်များကို ပံ့ပိုးမထားပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>

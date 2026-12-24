@@ -13,6 +13,7 @@ import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.ExperimentalFeature
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -57,6 +58,8 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         Action.DrawerCallTapped -> {
             if (!state.drawerShowsCallButton) return Reduced(state)
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            // The tap is the choice: Voice needs no switch first.
+            shared(SharedKeys.voiceModeEnabled).set(true)
             // The screen on top's own call button: dictation yields first, and a pushed subagent
             // asks the root, which owns the call. No haptic here: the call's start plays it. The
             // drawer stays open under the orb.
@@ -148,7 +151,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
             val listsOwnProject = dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList) && state.drawerProjectServer == null
             val project = if (listsOwnProject) state.drawerProject else null
-            return Reduced(state.leavingCatchUp().openingDraft(directory = project?.directory, reason = "you tapped New Session"))
+            return Reduced(state.leavingCatchUp().openingDraft(directory = project?.directory, reason = "you tapped New Chat"))
         }
 
         is Action.NewSessionAsked -> {
@@ -159,7 +162,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
 
         is Action.NewSessionInProjectTapped -> {
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
-            return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Session"))
+            return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Chat"))
         }
 
         is Action.DrawerProjectChanged ->
@@ -204,7 +207,7 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             AppLog.app.info { "first computer opens a ready session projects=${state.projects.size}" }
             val (s, draft) = state.makeDraft(directory = project?.directory, reason = "you paired your first computer")
             return Reduced(s.copy(sessionDetail = draft.copy(
-                starterPrompts = SessionFeature.State.firstSessionStarters(shared(ServerSharedKeys.startAnswers).value.hands), isFirstChat = true,
+                starterPrompts = SessionFeature.State.firstSessionStarters(shared(ServerSharedKeys.startAnswers).value.hands),
             )))
         }
 
@@ -634,7 +637,7 @@ internal fun dropPin(state: State, id: String, pinnedIndex: Int?): State {
 }
 
 /**
- * The drawer offers a call: with Voice set up, and with something to call: the session or project
+ * The drawer offers a call: when something could answer, and with something to call: the session or project
  * draft behind the drawer, or the session Start Voice Call's Last Viewed path would open. A draft
  * with no project and no session to fall back on offers none, rather than opening a project picker
  * behind the drawer.
@@ -643,7 +646,7 @@ val HomeFeature.State.drawerOffersCall: Boolean
     get() {
         if (!LaunchFeatures.voiceCalls) return false
         val detail = sessionDetail ?: return lastViewedOrNewestSession != null
-        if (!detail.isVoiceAvailable) return false
+        if (!detail.offersTalk) return false
         return detail.session != null || detail.draftProject != null || lastViewedOrNewestSession != null
     }
 

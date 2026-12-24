@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.MotionPhase
@@ -34,7 +35,9 @@ import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
 import ai.opencode.feature.settings.keydoor.KeyDoorPresenter
+import ai.opencode.feature.settings.serverdetails.ConnectorsSettingsView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
+import ai.opencode.feature.settings.serverdetails.SkillsSettingsView
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
@@ -152,6 +155,8 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Models -> ModelVisibilitySettingsView(store)
         is SettingsPage.ModelProvider -> ModelVisibilityProviderView(store, page.providerID)
         SettingsPage.WhatMayItDo -> WhatMayItDoView(store)
+        SettingsPage.Skills -> SkillsSettingsView(store)
+        SettingsPage.Connectors -> ConnectorsSettingsView(store)
         SettingsPage.Voice -> VoiceSettingsView(store)
         is SettingsPage.VoiceProvider -> VoiceProviderDetailPage(store, page.opensAccount)
         SettingsPage.VoiceAccount -> VoiceProviderAccountPage(store)
@@ -166,6 +171,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.WhatsNew -> WhatsNewListPage(store)
         is SettingsPage.WhatsNewDetail -> WhatsNewDetailPage(store, page.entryID)
         SettingsPage.WhatsNewSmallerChanges -> WhatsNewSmallerListPage(store)
+        SettingsPage.Licenses -> LicensesSettingsView(store)
         SettingsPage.ServerDetails -> ServerDetailsPage(store)
         is SettingsPage.Experimental -> ExperimentalSettingsView(store, focus = page.focus?.let(ExperimentalFeature::fromRawValue))
         SettingsPage.Developer -> DeveloperSettingsView(store)
@@ -304,6 +310,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }
                 SettingsDivider(inset = true)
                 SettingsRow(stringResource(R.string.settings_may_do_title), "hand.raised.fill", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatMayItDo)) { push(SettingsPage.WhatMayItDo) }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_skills_title), "book.closed", SettingsTint.Purple, modifier = returnFocus.on(SettingsPage.Skills)) { push(SettingsPage.Skills) }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_connectors_title), "server.rack", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Connectors)) { push(SettingsPage.Connectors) }
                 if (LaunchFeatures.voiceCalls) {
                     SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
@@ -321,6 +331,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatsNew)) { push(SettingsPage.WhatsNew) }
                 SettingsDivider(inset = true)
                 EmailSupportRow()
+                SettingsDivider(inset = true)
+                PrivacyPolicyRow()
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_licenses_title), "doc.text", SettingsTint.Gray, modifier = returnFocus.on(SettingsPage.Licenses)) { push(SettingsPage.Licenses) }
             }
             settingsSection(
                 key = "experimental",
@@ -354,6 +368,16 @@ private fun EmailSupportRow() {
         SupportEmail.open(context)
     }
 }
+
+@Composable
+private fun PrivacyPolicyRow() {
+    val links = LocalUriHandler.current
+    SettingsRow(stringResource(R.string.settings_privacy_policy), "hand.raised.fill", SettingsTint.Blue, showsChevron = false) {
+        runCatching { links.openUri(PRIVACY_POLICY) }
+    }
+}
+
+internal const val PRIVACY_POLICY = "https://rhobear.ai/privacy.html#p-openrho"
 
 object SupportEmail {
     const val ADDRESS = "support@rhobear.ai"

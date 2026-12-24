@@ -3,7 +3,6 @@ package ai.opencode.feature.settings.serverdetails
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.LoadingPage
 import ai.opencode.core.ui.OpenCodeContentUnavailable
-import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.diagnostics.HidesFromScreenshots
 import ai.opencode.core.motion.MotionPhase
@@ -12,7 +11,6 @@ import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.collectState
 import ai.opencode.core.store.scope
-import ai.opencode.core.ui.AlertTextFields
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -48,10 +46,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import ai.opencode.core.ui.OpenCodeAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.pullToRefresh
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -62,7 +58,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -83,15 +78,14 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import ai.opencode.core.ui.OpenCodeFonts
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.foundation.text.KeyboardOptions
+
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.ui.unit.sp
 
 /** The page's store: Settings scoped to its Server Details child (null while the page leaves). */
-internal typealias ServerDetailsStore = StoreOf<ServerDetailsFeature.State?, ServerDetailsFeature.Action>
+internal typealias ServerDetailsStore = StoreOf<ServerCapabilitiesFeature.State?, ServerCapabilitiesFeature.Action>
 
 /**
  * Problems as banners with their action, then three tiles (MCP servers, Accounts, Skills) that each
@@ -103,14 +97,14 @@ fun ServerDetailsPage(store: SettingsStore) {
     val details: ServerDetailsStore = remember(store) {
         store.scope(
             state = { it.serverDetails },
-            action = { action: ServerDetailsFeature.Action -> SettingsFeature.Action.ServerDetails(action) },
+            action = { action: ServerCapabilitiesFeature.Action -> SettingsFeature.Action.ServerDetails(action) },
         )
     }
     val stateOrNull by details.collectState()
     // A switch gets a fresh page and read.
     val serverID = stateOrNull?.server?.persistenceID
-    LaunchedEffect(details, serverID) { if (serverID != null) details.send(ServerDetailsFeature.Action.Task) }
-    DisposableEffect(details) { onDispose { details.send(ServerDetailsFeature.Action.Disappeared) } }
+    LaunchedEffect(details, serverID) { if (serverID != null) details.send(ServerCapabilitiesFeature.Action.Task) }
+    DisposableEffect(details) { onDispose { details.send(ServerCapabilitiesFeature.Action.Disappeared) } }
     val send = details::send
 
     val refresh = rememberPullToRefreshState()
@@ -128,7 +122,7 @@ fun ServerDetailsPage(store: SettingsStore) {
             enabled = stateOrNull != null,
             onRefresh = {
                 pulled = true
-                send(ServerDetailsFeature.Action.RefreshPulled)
+                send(ServerCapabilitiesFeature.Action.RefreshPulled)
             },
         ),
     ) {
@@ -136,7 +130,7 @@ fun ServerDetailsPage(store: SettingsStore) {
             val state = stateOrNull ?: return@SettingsPageScaffold
             val capabilities = state.capabilities
             when {
-                state.needsDoor -> item(key = "door") { LetThisPhoneAddKeys(state.server.friendlyName) { send(ServerDetailsFeature.Action.DoorTapped) } }
+                state.needsDoor -> item(key = "door") { LetThisPhoneAddKeys(state.server.friendlyName) { send(ServerCapabilitiesFeature.Action.DoorTapped) } }
                 capabilities != null -> {
                     state.mcpError?.let { error ->
                         item(key = "mcp-error") {
@@ -154,19 +148,19 @@ fun ServerDetailsPage(store: SettingsStore) {
                         item(key = "problem-${mcp.name}") {
                             ProblemBanner(
                                 mcp = mcp,
-                                onTap = { send(ServerDetailsFeature.Action.TrayChanged(ServerDetailsFeature.Tray.Server(mcp.name))) },
-                                action = { ServerDetailsFeature.Action.primaryAction(mcp)?.let(send) },
+                                onTap = { send(ServerCapabilitiesFeature.Action.TrayChanged(ServerCapabilitiesFeature.Tray.Server(mcp.name))) },
+                                action = { ServerCapabilitiesFeature.Action.primaryAction(mcp)?.let(send) },
                                 modifier = Modifier.animateItem(listFade(reduceMotion), listPlacement(reduceMotion), listFade(reduceMotion)).tileRow(),
                             )
                         }
                     }
                     item(key = "mcp-tile") {
-                        McpTile(state.mcpServers, { send(ServerDetailsFeature.Action.TrayChanged(ServerDetailsFeature.Tray.Mcp)) }, Modifier.animateItem(listFade(reduceMotion), listPlacement(reduceMotion), listFade(reduceMotion)).tileRow())
+                        McpTile(state.mcpServers, { send(ServerCapabilitiesFeature.Action.TrayChanged(ServerCapabilitiesFeature.Tray.Mcp)) }, Modifier.animateItem(listFade(reduceMotion), listPlacement(reduceMotion), listFade(reduceMotion)).tileRow())
                     }
                     item(key = "accounts-skills") {
                         Row(Modifier.animateItem(listFade(reduceMotion), listPlacement(reduceMotion), listFade(reduceMotion)).tileRow(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
-                            AccountsTile(capabilities.accounts, { send(ServerDetailsFeature.Action.TrayChanged(ServerDetailsFeature.Tray.Accounts)) }, Modifier.weight(1f))
-                            SkillsTile(capabilities.skills, { send(ServerDetailsFeature.Action.TrayChanged(ServerDetailsFeature.Tray.Skills)) }, Modifier.weight(1f))
+                            AccountsTile(capabilities.accounts, { send(ServerCapabilitiesFeature.Action.TrayChanged(ServerCapabilitiesFeature.Tray.Accounts)) }, Modifier.weight(1f))
+                            SkillsTile(capabilities.skills, { send(ServerCapabilitiesFeature.Action.TrayChanged(ServerCapabilitiesFeature.Tray.Skills)) }, Modifier.weight(1f))
                         }
                     }
                 }
@@ -177,7 +171,7 @@ fun ServerDetailsPage(store: SettingsStore) {
                         modifier = Modifier.fillMaxWidth().padding(top = 48.dp),
                         description = state.error,
                         action = "Try Again",
-                        onAction = { send(ServerDetailsFeature.Action.RefreshPulled) },
+                        onAction = { send(ServerCapabilitiesFeature.Action.RefreshPulled) },
                     )
                 }
                 else -> item(key = "loading") { LoadingPage(stringResource(CoreR.string.common_loading)) }
@@ -192,40 +186,8 @@ fun ServerDetailsPage(store: SettingsStore) {
 
     val state = stateOrNull ?: return
     state.tray?.let { tray -> ServerDetailsTray(state, tray, send) }
-    if (state.awaitingCode) CodeAlert(instructions = state.signIn?.attempt?.instructions ?: "", send = send)
+    if (state.awaitingCode) CapabilitiesCodeAlert(state, send)
     HidesFromScreenshots(shown = state.awaitingCode)
-}
-
-/** The “Paste the Code” alert for a `code` mode sign-in. */
-@Composable
-private fun CodeAlert(instructions: String, send: (ServerDetailsFeature.Action) -> Unit) {
-    var code by rememberSaveable { mutableStateOf("") }
-    OpenCodeAlertDialog(
-        onDismissRequest = { send(ServerDetailsFeature.Action.CodeCancelled) },
-        title = { Text("Paste the Code") },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (instructions.isNotEmpty()) Text(instructions)
-                OpenCodeTextField(
-                    value = code,
-                    onValueChange = { code = it },
-                    label = "Code",
-                    trailingIcon = AlertTextFields.clearButton(code) { code = "" },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false),
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = {
-                send(ServerDetailsFeature.Action.CodeSubmitted(code))
-                code = ""
-            }) { Text("Sign In") }
-        },
-        dismissButton = {
-            TextButton(onClick = { send(ServerDetailsFeature.Action.CodeCancelled) }) { Text("Cancel") }
-        },
-    )
 }
 
 private fun listPlacement(reduceMotion: Boolean) =

@@ -15,7 +15,7 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 
 /**
- * One launcher shortcut (Home Screen quick action). Shown at most four: the static New Session
+ * One launcher shortcut (Home Screen quick action). Shown at most four: the static New Chat
  * (`res/xml/shortcuts.xml`), then Start Call while Voice is set up, then the most recent sessions
  * to fill the rest.
  */
@@ -80,7 +80,7 @@ data class SystemQuickAction(
 
     companion object {
         const val LIMIT = 4
-        /** New Session is declared in `shortcuts.xml`, so it shows before first launch. */
+        /** New Chat is declared in `shortcuts.xml`, so it shows before first launch. */
         const val STATIC_COUNT = 1
         /** Quick actions' dynamic shortcut IDs. The session entries also serve Direct Share. */
         const val SHORTCUT_PREFIX = "qa:"

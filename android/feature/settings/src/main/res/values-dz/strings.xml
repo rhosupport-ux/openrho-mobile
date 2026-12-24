@@ -52,9 +52,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">བརྡ་བསྐུལ་ཚུ།</string>
     <string name="settings_email_support">རྒྱབ་སྐྱོར་ལུ་གློག་འཕྲིན་གཏང་།</string>
-    <string name="settings_notifications_notify_about">བརྡ་བསྐུལ་འབད་ནི།</string>
-    <string name="settings_notifications_level_all">ག་ར།</string>
-    <string name="settings_notifications_level_attention">ང་དགོཔ་ད་རྐྱངམ་ཅིག</string>
     <string name="settings_notifications_off_footer">ལཱ་ཡུན་མཇུག་བསྡུཝ་ད་ དྲི་བ་འདྲིཝ་ད་ ཡང་ན་གནང་བ་དགོཔ་ད་ བརྡ་བསྐུལ་ཐོབ་ཨིན།</string>
     <string name="settings_notifications_blocked_footer">Android སྒྲིག་སྟངས་ནང་ OpenRho གི་བརྡ་བསྐུལ་ཚུ་ཁ་བསྡམས་ཡོདཔ་ཨིན།</string>
     <string name="settings_notifications_unsupported_footer">སར་བར་འདི་ལུ་བརྡ་བསྐུལ་ཚུ་ཀྱི་རྒྱབ་སྐྱོར་མེད། ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho དུས་མཐུན་བཟོ།</string>

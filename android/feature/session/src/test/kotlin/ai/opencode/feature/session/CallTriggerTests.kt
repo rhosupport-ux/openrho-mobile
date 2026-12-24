@@ -6,6 +6,8 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
+import ai.opencode.feature.voice.ServerVoiceModel
+import ai.opencode.feature.voice.ServerVoiceModelsAnswer
 import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.intents.SessionEntity
 import ai.opencode.feature.system.intents.SystemQuickAction
@@ -39,6 +41,33 @@ class CallTriggerTests {
         store.receive(Action.VoiceTapped)
         assertNotNull(store.state.voice)
         h.skipInFlightEffects()
+    }
+
+    @Test fun theFirstTapOnTheWaveTurnsVoiceOnAndCalls() = sessionTest { h ->
+        val fresh = h.state { SessionFeature.State.session(server = server, session = session, cachedItems = emptyList()) }
+        assertFalse(h.state { fresh.voiceModeEnabled.value })
+        assertTrue("A computer that has not said yet is asked by the call", h.state { fresh.offersTalk })
+        val store = h.store(fresh)
+        store.exhaustive = false
+
+        store.send(Action.CallButtonTapped)
+        store.receive(Action.VoiceTapped)
+        assertTrue(h.state { store.state.voiceModeEnabled.value })
+        assertNotNull(store.state.voice)
+        h.skipInFlightEffects()
+    }
+
+    @Test fun theWaveStaysAwayWhileNothingCouldAnswer() = sessionTest { h ->
+        val fresh = h.state { SessionFeature.State.session(server = server, session = session, cachedItems = emptyList()) }
+        fun says(available: Boolean) = h.state {
+            fresh.voiceModelsByServer.set(
+                mapOf(server.persistenceID to ServerVoiceModelsAnswer.Listed(listOf(ServerVoiceModel(model = "gpt-live-1", provider = "openai", available = available)))),
+            )
+        }
+        says(false)
+        assertFalse(h.state { fresh.offersTalk })
+        says(true)
+        assertTrue(h.state { fresh.offersTalk })
     }
 
     @Test fun eachTriggerHasItsOwnLogLine() {

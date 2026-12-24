@@ -158,7 +158,7 @@ class NewSessionDraftTests {
         // 1. Initial draft runs .task and loads models.
         runTaskAndLoadModels()
 
-        // 2. New Session from a draft gets a new taskIdentity and loads models when .task runs.
+        // 2. New Chat from a draft gets a new taskIdentity and loads models when .task runs.
         store.send(HomeFeature.Action.NewSessionTapped) {
             it.copy(detailGeneration = 2, sessionDetail = draft(projects[0], listOf(projects[0], projects[1]), 2))
         }

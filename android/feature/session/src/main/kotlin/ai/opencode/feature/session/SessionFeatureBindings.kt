@@ -87,6 +87,8 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
 
     Action.CallButtonTapped -> {
         CallTrigger.CallButton.log()
+        // The tap is the choice: Voice needs no switch first.
+        state.voiceModeEnabled.set(true)
         Reduced(state, Effect.send(Action.VoiceTapped))
     }
 
