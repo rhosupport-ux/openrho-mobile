@@ -43,7 +43,7 @@ const JWT_LIFETIME_MS = 50 * 60_000
 // Isolate memory only; refreshed well before APNs' one-hour limit.
 let jwt: { identity: string; value: string; refreshAt: number } | undefined
 
-async function providerToken(config: APNSConfig, now: number): Promise<string> {
+export async function providerToken(config: APNSConfig, now: number): Promise<string> {
   const { APNS_KEY_ID: keyID, APNS_PRIVATE_KEY: pem, APNS_TEAM_ID: teamID } = config
   if (!keyID || !pem || !teamID) throw new Error("APNs is not configured")
   const identity = `${teamID}:${keyID}:${pem}`

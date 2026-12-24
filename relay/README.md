@@ -1,14 +1,21 @@
 # OpenRho's notification sender
 
 Upstream's `opencode-notify-relay` (MIT), run as a small service of our own: `src/serve.ts` with `Dockerfile`.
-It serves only the v2 routes, on loopback behind the web server, which must pass the caller as `X-Real-IP` and must
-not log addresses (a callback URL is a capability). Limits: 10 registrations and 20 messages a minute per phone, 120
-requests a minute per caller (an IPv4 address or an IPv6 /64), 6,000 for everyone, counted in memory only. `src/http2.ts` is there because APNs speaks
-only HTTP/2 and neither Bun's nor Node's `fetch` does. Settings: `SEAL_KEY`, `APNS_TOPIC`, `APNS_TEAM_ID`,
-`APNS_KEY_ID`, `APNS_PRIVATE_KEY`; Android's `FCM_*` later. The rest of this file is upstream's
-description; where it says a limiter key is never an address and 429 means the device's limit, here a caller's address
-is also a key, kept for at most a minute, and 429 can mean the caller's or everyone's limit.
+It serves only the v2 routes; every `/v1/` address answers 404.
 
+- **The web server in front** ends HTTPS and must do three things. Keep the public `Host`: the callback URL is made
+  from it (Caddy does; nginx needs `proxy_set_header Host $host`). Pass the caller's bare address, without a port, as
+  `X-Real-IP`, and never the one a caller sent. Write no access log: the path of a callback URL is a capability.
+- **Settings:** `SEAL_KEY`, `APNS_TOPIC`, `APNS_TEAM_ID`, `APNS_KEY_ID`, `APNS_PRIVATE_KEY`; while a seal key changes,
+  `SEAL_KEY_PREVIOUS`; for Android `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY`. A seal key or an Apple key
+  that cannot work stops the start. `PORT` is 8797. `HOST` is 127.0.0.1; in a container with a published port set
+  `HOST=0.0.0.0` and publish it on loopback only (`-p 127.0.0.1:8797:8797`).
+- **Limits a minute:** 10 registrations and 20 messages per phone, 120 requests per caller (an IPv4 address or an IPv6
+  /56), 6,000 for everyone. They are counted in memory: a caller's address is kept for at most a minute, nowhere else.
+- `src/http2.ts` is there because APNs speaks only HTTP/2 and neither Bun's nor Node's `fetch` does.
+
+The rest of this file is upstream's description of the Worker. What it says about v1, Cloudflare, rate limiting,
+secrets, privacy and release holds for the Worker; for our service the list above does.
 
 A stateless Cloudflare Worker that turns OpenCode "session finished" callbacks
 (sent natively by OpenCode, `packages/core/src/push` in `anomalyco/opencode`) into APNs alerts for
@@ -99,7 +106,7 @@ a relay misconfiguration never makes the plugin forget working URLs.
   `{ title, body, sessionID, status }` from an old plugin. The old fields are
   validated and then discarded: an upgraded relay only ever sends the generic
   alert for a v1 URL, never their text.
-- Older apps therefore get "OpenCode: New activity" with no session to open and
+- Older apps therefore get "OpenRho: New activity" with no session to open and
   no badge count. The upgraded phone does not reuse v1 callbacks. An old plugin
   only recognizes v1 URLs, so newly requested v2 notifications need the updated
   plugin. Roll out the relay first, then the plugin, then the app; no re-pairing

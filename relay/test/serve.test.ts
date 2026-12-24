@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, spyOn, test } from "bun:test"
 import { createServer, type Http2Server } from "node:http2"
-import type { AddressInfo } from "node:net"
+import { createServer as createTCPServer, type AddressInfo } from "node:net"
 import { post } from "../src/http2"
 import type { Env } from "../src/index"
 import { Limiter } from "../src/limit"
@@ -120,13 +120,23 @@ describe("our own service", () => {
     for (let i = 0; i < PER_CALLER; i++)
       expect((await register(serve, 2000 + i, `2001:db8:0:7::${i.toString(16)}`)).status).toBe(200)
     expect((await register(serve, 1, "2001:db8::7:a:b:c:d")).status).toBe(429)
-    expect((await register(serve, 1, "2001:db8:0:8::1")).status).toBe(200)
+    expect((await register(serve, 1, "2001:db8:0:100::1")).status).toBe(200)
+  })
+
+  test("a home with 256 networks cannot use up what is there for everyone", async () => {
+    const serve = handler(env(), () => 0)
+    for (let i = 0; i < EVERYONE; i++) await serve(call("/v2/register", {}, `2001:db8:0:${(i % 50).toString(16)}::1`))
+    expect((await register(serve, 1, "192.0.2.1")).status).toBe(200)
   })
 
   test("a caller is an IPv4 address or an IPv6 network", () => {
     expect(callerKey("192.0.2.1")).toBe("192.0.2.1")
     expect(callerKey("::ffff:192.0.2.1")).toBe("192.0.2.1")
+    expect(callerKey("192.0.2.1:5678")).toBe("192.0.2.1")
     expect(callerKey("2001:DB8::1")).toBe("2001:db8:0:0")
+    expect(callerKey("[2001:db8::1]:443")).toBe("2001:db8:0:0")
+    expect(callerKey("[2001:db8::1]")).toBe("2001:db8:0:0")
+    expect(callerKey("2001:db8:1:12ff::1")).toBe("2001:db8:1:1200")
     expect(callerKey("1::")).toBe("1:0:0:0")
     expect(callerKey("::1")).toBe("0:0:0:0")
     expect(callerKey(null)).toBe("unknown")
@@ -137,6 +147,10 @@ describe("our own service", () => {
     await expect(proveSettings(env())).resolves.toBeUndefined()
     await expect(proveSettings({ ...env(), SEAL_KEY: "short" })).rejects.toThrow()
     await expect(proveSettings({ ...env(), APNS_TOPIC: "" })).rejects.toThrow("APNS_TOPIC is not set")
+    await expect(proveSettings({ ...env(), SEAL_KEY_PREVIOUS: btoa("p".repeat(32)) })).resolves.toBeUndefined()
+    await expect(proveSettings({ ...env(), SEAL_KEY_PREVIOUS: "short" })).rejects.toThrow("SEAL_KEY_PREVIOUS")
+    for (const broken of ["nonsense", key.slice(0, 90), key.replace(/[A-Za-z0-9]{8}/, "AAAAAAAA")])
+      await expect(proveSettings({ ...env(), APNS_PRIVATE_KEY: broken })).rejects.toThrow("APNS_PRIVATE_KEY cannot sign")
   })
 
   test("a flood of new names does not fill the memory", async () => {
@@ -197,5 +211,41 @@ describe("our own service", () => {
     const answers = await Promise.all(Array.from({ length: 20 }, () => send(url, 2_000)))
     expect(answers.map((answer) => answer.status)).toEqual(Array(20).fill(200))
     narrow.close()
+  })
+
+  // node:http2 cannot say "I looked at none of it" (its 0 means "up to the last one"), so these frames are by hand.
+  const frame = (type: number, flags: number, stream: number, body: number[] = []) => {
+    const head = Buffer.alloc(9)
+    head.writeUIntBE(body.length, 0, 3)
+    head[3] = type
+    head[4] = flags
+    head.writeUInt32BE(stream, 5)
+    return Buffer.concat([head, Buffer.from(body)])
+  }
+
+  test("what a closing connection never looked at goes again on a new one", async () => {
+    let connections = 0
+    const server = createTCPServer((socket) => {
+      const first = ++connections === 1
+      let left = Buffer.alloc(0)
+      let skip = "PRI * HTTP/2.0\r\n\r\nSM\r\n\r\n".length
+      socket.on("error", () => {})
+      socket.write(frame(4, 0, 0))
+      socket.on("data", (part) => {
+        left = Buffer.concat([left, part])
+        while (left.length >= skip + 9 && left.length >= skip + 9 + left.readUIntBE(skip, 3)) {
+          const [size, type, flags, stream] = [left.readUIntBE(skip, 3), left[skip + 3], left[skip + 4]!, left.readUInt32BE(skip + 5)]
+          left = left.subarray(skip + 9 + size)
+          skip = 0
+          if (type === 4 && !(flags & 1)) socket.write(frame(4, 1, 0))
+          // GOAWAY with last stream 0, and the connection stays open; the second one answers :status 200.
+          if (type === 1) socket.write(first ? frame(7, 0, 0, Array(8).fill(0)) : frame(1, 5, stream, [0x88]))
+        }
+      })
+    })
+    await new Promise<void>((done) => server.listen(0, "127.0.0.1", done))
+    expect((await send(`http://127.0.0.1:${(server.address() as AddressInfo).port}/x`, 1_000)).status).toBe(200)
+    expect(connections).toBe(2)
+    server.close()
   })
 })

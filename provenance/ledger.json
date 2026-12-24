@@ -113,9 +113,14 @@
         "relay/tsconfig.json",
         "relay/src/apns.ts",
         "relay/src/fcm.ts",
-        "relay/test/relay.test.ts"
+        "relay/src/http2.ts",
+        "relay/src/limit.ts",
+        "relay/src/serve.ts",
+        "relay/Dockerfile",
+        "relay/test/relay.test.ts",
+        "relay/test/serve.test.ts"
       ],
-      "changes": "The notification relay can run as a small service of our own (relay/src/serve.ts, http2.ts, limit.ts, Dockerfile, all new): only the v2 routes, limits counted in memory, APNs over node:http2. The fixed alert says OpenRho. The apps still carry no relay address.",
+      "changes": "The notification relay can run as a small service of our own (relay/src/serve.ts, http2.ts, limit.ts, Dockerfile and test/serve.test.ts, all new): only the v2 routes, limits counted in memory, APNs over node:http2. The fixed alert says OpenRho. The apps still carry no relay address.",
       "modified_at": "2026-12-24"
     }
   ]
