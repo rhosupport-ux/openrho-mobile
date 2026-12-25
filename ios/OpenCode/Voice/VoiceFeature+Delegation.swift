@@ -276,7 +276,7 @@ extension VoiceFeature {
       let result: Result<VoiceDelegator.Outcome, OpenCodeClientError>
       do throws(OpenCodeClientError) {
         if let chats {
-          let tools = workspace.tools
+          let tools = await workspace.tools
           let output = await Self.chatsAnswer(chats, callID: callID, directory: start.draftDirectory, tools: tools)
           guard !Task.isCancelled else { return }
           await voiceCall.completeFunction(callID, output)
