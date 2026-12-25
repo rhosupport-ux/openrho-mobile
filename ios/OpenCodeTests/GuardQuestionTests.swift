@@ -41,6 +41,12 @@ struct GuardQuestionTests {
     #expect(GuardWords.title(agent: "Rho", question) == "Rho wants to delete a whole folder")
   }
 
+  @Test func moneyOffersNoYesThatLasts() throws {
+    let money = #"{"mode":"big","asked":1,"folder":"/w","always":[],"findings":[{"kind":"money","say":"money","title":"spend money","undo":"no","key":"k","allows":"stripe: create_refund","always":[]}]}"#
+    #expect(try #require(try Self.request(money).question).spends)
+    #expect(try !#require(try Self.request(Self.wholeFolder).question).spends)
+  }
+
   @Test func anOrdinaryPermissionIsNoBigThing() throws {
     let plain = OpenCodePermissionRequest(id: "p", sessionID: "s", action: "bash", resources: [])
     #expect(plain.question == nil)

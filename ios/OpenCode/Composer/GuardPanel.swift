@@ -158,11 +158,13 @@ struct GuardButtons: View {
       .accessibilityIdentifier("guard-once")
   }
 
-  private var chat: some View {
-    Button { onAllow(.always, pick.answer(.chat, for: question), .chat) } label: { label("Yes, in This Chat", .chat) }
-      .requestPermissionButtonShape()
-      .openCodeSecondaryButton()
-      .accessibilityIdentifier("guard-chat")
+  @ViewBuilder private var chat: some View {
+    if !question.spends {
+      Button { onAllow(.always, pick.answer(.chat, for: question), .chat) } label: { label("Yes, in This Chat", .chat) }
+        .requestPermissionButtonShape()
+        .openCodeSecondaryButton()
+        .accessibilityIdentifier("guard-chat")
+    }
   }
 
   private var always: some View {

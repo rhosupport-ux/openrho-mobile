@@ -70,6 +70,8 @@ nonisolated struct GuardQuestion: Equatable, Sendable {
   var server: Finding? { findings.first { $0.kind == "server" } }
   /// Added once is added: only yes and no make sense.
   var isAdding: Bool { first.say == "install.connector" }
+  /// Money is asked each time: the computer keeps no yes for it, so the card offers none that lasts.
+  var spends: Bool { findings.contains { $0.kind == "money" } }
   /// How far it goes on another computer unless the person says otherwise.
   var askedLevel: GuardLevel { server?.level == GuardLevel.change.rawValue ? .change : .look }
 
