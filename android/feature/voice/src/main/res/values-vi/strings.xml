@@ -129,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">Thêm khóa API %1$s của bạn để gọi từ %2$s này.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Điện thoại này hiện không thể chuyển giọng nói thành chữ. Hãy thử lại sau giây lát.</string>
     <string name="voice_error_microphone_denied">Cho phép truy cập micro trong Cài đặt để nói với tác nhân của bạn.</string>
     <string name="voice_error_audio_format_unavailable">Định dạng âm thanh của phần cứng không được hỗ trợ.</string>
     <string name="voice_error_audio_engine_rejected">Không thể bật âm thanh cuộc gọi. Hãy thử lại sau giây lát.</string>
@@ -196,15 +197,34 @@
     <string name="voice_maker_problem_check_key">Kiểm tra khóa</string>
     <string name="voice_maker_problem_add_key">Thêm khóa trên máy chủ của bạn</string>
     <string name="voice_maker_problem_no_credit">Hết tín dụng</string>
+    <string name="voice_maker_problem_busy">Đang bận. Hãy thử lại sau giây lát</string>
+    <string name="voice_maker_problem_too_long">Quá dài với nó</string>
+    <string name="voice_maker_problem_unsupported">Không thể với mô hình này</string>
+    <string name="voice_maker_problem_maker_down">Không trả lời</string>
     <string name="voice_maker_says_key_refused">%1$s không chấp nhận khóa trên máy chủ của bạn.</string>
     <string name="voice_maker_says_no_key">%1$s không có khóa trên máy chủ của bạn.</string>
     <string name="voice_maker_says_no_credit">%1$s không còn tín dụng.</string>
+    <string name="voice_maker_says_busy">%1$s đang bận.</string>
     <string name="voice_maker_says_too_long">%1$s không đọc được nhiều văn bản đến vậy.</string>
     <string name="voice_maker_says_unsupported">%1$s không đọc được với giọng đó.</string>
+    <string name="voice_maker_says_maker_down">%1$s không trả lời.</string>
+    <string name="voice_maker_says_no_answer">%1$s không trả lời.</string>
     <string name="voice_maker_needs_newer_openrho">Máy tính của bạn cần OpenRho mới hơn.</string>
     <string name="voice_maker_reads_instead">%1$s %2$s của bạn sẽ đọc mục này.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s của bạn đã ghi lại điều này.</string>
+    <string name="voice_maker_error_broken">Không hoàn tất được âm thanh</string>
     <string name="voice_maker_error_needs_update">Cập nhật OpenRho trên máy tính của bạn</string>
+    <string name="voice_maker_sample_text">Xin chào, tôi sẵn sàng đọc câu trả lời cho bạn.</string>
+    <string name="voice_maker_price_see">Giá: xem %1$s</string>
+    <string name="voice_maker_price_free">Miễn phí</string>
+    <string name="voice_maker_price_hour">một giờ</string>
+    <string name="voice_maker_price_a_unit">mỗi %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s vào, %2$s ra %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%1$s tín dụng cho mỗi %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">%1$d giọng</item>
     </plurals>
 </resources>

@@ -21,11 +21,13 @@
     <string name="settings_resonance_clipboard_empty">Bảng tạm đang trống</string>
     <string name="settings_resonance_link_problem">Nhập đầy đủ liên kết ghép cặp từ Machines → Pair a Phone trong OpenRho trên máy tính của bạn (bản cũ: Settings → Pairing).</string>
     <string name="settings_resonance_scan_code">Quét mã</string>
+    <string name="settings_resonance_scan_hint">Hướng vào mã</string>
     <string name="settings_resonance_paste_link">Dán liên kết</string>
     <string name="settings_resonance_no_camera_title">Không có camera khả dụng</string>
     <string name="settings_resonance_camera_off_title">Quyền truy cập camera đang tắt</string>
     <string name="settings_resonance_camera_off_message">Cho phép quyền truy cập camera trong Cài đặt để quét mã ghép cặp, hoặc dán liên kết thay thế.</string>
     <string name="settings_resonance_no_camera_message">Sao chép liên kết ghép cặp từ Machines → Pair a Phone trong OpenRho trên máy tính của bạn (bản cũ: Settings → Pairing), rồi dán vào đây.</string>
+    <string name="settings_resonance_pairing">Đang kết nối…</string>
     <string name="settings_resonance_connected">Máy tính của bạn đã kết nối.</string>
     <string name="settings_resonance_failure_title">Không thể ghép cặp</string>
     <string name="settings_resonance_copy_error_report">Sao chép báo cáo lỗi</string>
@@ -57,5 +59,7 @@
     <string name="settings_resonance_headers_detail">Được gửi kèm mọi yêu cầu, dành cho proxy đứng trước máy chủ như Cloudflare Access.</string>
     <string name="settings_resonance_pair">Ghép cặp</string>
     <string name="settings_resonance_scan_where">Trong OpenRho trên máy tính của bạn: Machines, rồi Pair a Phone.</string>
+    <string name="settings_resonance_scan_older">OpenRho cũ hơn: Cài đặt, rồi Ghép nối.</string>
     <string name="settings_resonance_pairing_note">Điện thoại và máy tính của bạn\nđang tìm thấy nhau.</string>
+    <string name="settings_resonance_connected_picked">Được chọn cho nó: %1$s.</string>
 </resources>
