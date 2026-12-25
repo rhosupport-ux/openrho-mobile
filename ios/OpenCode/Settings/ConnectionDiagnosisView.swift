@@ -154,7 +154,7 @@ struct ConnectionDiagnosisCard: View {
       .foregroundStyle(Color(.systemBackground))
       .frame(maxWidth: .infinity)
     }
-    .openCodePrimaryButton()
+    .openCodePrimaryButton(ownTint: true)
     .tint(Color(.label))
     .disabled(isDiagnosing && action == .runActiveTest)
     .accessibilityIdentifier("connection-diagnosis-primary-fix")

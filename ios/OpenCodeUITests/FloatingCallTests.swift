@@ -104,15 +104,22 @@ final class FloatingCallTests: SessionLabUITestCase {
       XCTAssertTrue(end.waitForExistence(timeout: 3))
       try await waitUntilStill([end])
       XCTAssertTrue(app.staticTexts["Talking in"].exists, "The panel names the session it's talking to")
-      // The controls are one row of equal circles on one line.
-      let controls = ["Mute", "Pause", "Camera", "Add", "End voice call"].map { button($0) }
+      // Mute and End are two equal capsules across one row.
+      let controls = ["Mute", "End voice call"].map { button($0) }
       for control in controls { XCTAssertTrue(control.exists, control.label) }
       let rows = Set(controls.map { Int($0.frame.midY.rounded()) })
       XCTAssertLessThanOrEqual((rows.max() ?? 0) - (rows.min() ?? 0), 1, "The panel's controls share one baseline")
       let widths = Set(controls.map { Int($0.frame.width.rounded()) })
       XCTAssertLessThanOrEqual((widths.max() ?? 0) - (widths.min() ?? 0), 1, "The panel's controls are the same size")
       for control in controls { XCTAssertGreaterThanOrEqual(control.frame.height, 44) }
-      XCTAssertFalse(app.staticTexts["Camera"].exists, "The controls carry no text labels")
+      XCTAssertGreaterThan(controls[1].frame.minX, controls[0].frame.maxX, "Mute leads, End trails")
+      XCTAssertGreaterThan(controls[0].frame.width + controls[1].frame.width, app.frame.width * 0.75, "The capsules span the card")
+      for dead in ["Pause", "Camera", "Add"] { XCTAssertFalse(button(dead).exists, "Only buttons that do something: \(dead)") }
+      // Pressed, Mute mutes, and pressed again it doesn't.
+      tap(button("Mute"))
+      XCTAssertTrue(button("Unmute").waitForExistence(timeout: 3), "Mute mutes")
+      tap(button("Unmute"))
+      XCTAssertTrue(button("Mute").waitForExistence(timeout: 3), "And back")
       capture("floating-call-panel-\(appearance)")
       // Dragged up by its status, the card grows into the sheet.
       let status = app.descendants(matching: .any)["floating-call-status"]

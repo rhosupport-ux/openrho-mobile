@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">System</string>
+    <string name="core_theme_violet_title">Violett</string>
     <string name="core_theme_graphite_title">Grafit</string>
     <string name="core_theme_pink_title">Rosa</string>
     <string name="core_theme_clear_title">Tydliga färger</string>

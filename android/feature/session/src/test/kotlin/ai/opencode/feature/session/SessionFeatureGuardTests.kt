@@ -116,4 +116,12 @@ class SessionFeatureGuardTests {
         assertEquals(listOf(request), store.state.permissionRequests)
         assertTrue(accepted.value.isEmpty())
     }
+
+    @Test
+    fun aChatLetInAloneOnlyGoesBackToAsking() {
+        assertEquals(GuardMode.entries, guardChoices(GuardMode.Ask, onlyChats = false))
+        assertEquals(emptyList<GuardMode>(), guardChoices(GuardMode.Ask, onlyChats = true))
+        assertEquals(listOf(GuardMode.Ask, GuardMode.Big), guardChoices(GuardMode.Big, onlyChats = true))
+        assertEquals(listOf(GuardMode.Ask, GuardMode.Go), guardChoices(GuardMode.Go, onlyChats = true))
+    }
 }

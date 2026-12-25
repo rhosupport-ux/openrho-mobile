@@ -106,7 +106,6 @@ extension SessionView {
                     .visualEffect { list, room in list.offset(y: -max(0, (room.frame(in: .global).minY - under) / 2)) }
                     .transition(.opacity)
                 } else {
-                  if !isComposingDraft, store.voice == nil { EmptySessionOrb().transition(.opacity) }
                   DraftProjectList(
                     identity: store.taskIdentity,
                     server: store.server,
@@ -669,7 +668,7 @@ extension SessionView {
   /// in place (`RequestDockView.lastShown`).
   private func requestPanel(isShown: Bool) -> some View {
     RequestPanelCap(cap: requestPanelMaxHeight, gesture: requestPanelGesture) {
-      RequestDockView(store: store, isKeyboardUp: messageFieldFocused, gesture: requestPanelGesture, cap: requestPanelMaxHeight)
+      RequestDockView(store: store, isKeyboardUp: messageFieldFocused, gesture: requestPanelGesture, cap: requestPanelMaxHeight, onlyChats: listContext.onlyChats)
     }
       // The glass's shape, for controls concentric with its corners.
       .containerShape(.rect(cornerRadius: RequestDockView.cornerRadius))

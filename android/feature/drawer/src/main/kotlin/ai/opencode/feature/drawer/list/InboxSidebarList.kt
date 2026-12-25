@@ -153,7 +153,7 @@ internal fun InboxSidebarList(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        OpenCodeIcon(SFSymbol.RectangleStack, contentDescription = null, tint = colors.signal)
+                        OpenCodeIcon(SFSymbol.RectangleStack, contentDescription = null, tint = colors.accent)
                         Text(stringResource(if (isForYou) R.string.drawer_for_you_title else R.string.drawer_catch_up_title), style = OpenCodeTextStyles.body, color = colors.text, modifier = Modifier.weight(1f))
                         Text("$catchUpCount", style = OpenCodeTextStyles.body.copy(fontFeatureSettings = "tnum"), color = colors.secondaryText)
                     }

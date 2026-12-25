@@ -278,7 +278,13 @@ struct HomeView: View {
     .onChange(of: store.serversRequest) { settingsFocusesServers = true }
     .onChange(of: store.isSettingsShown) { _, shown in
       if shown { pinDrag.cancelDrag(immediate: true) }
-      if !shown { settingsFocusesServers = false }
+      if !shown {
+        settingsFocusesServers = false
+        // However Settings closed, a call whose gear opened it stands where it stood.
+        if store.sessionDetail?.voice?.stageBeforeSettings != nil {
+          store.send(.sessionDetail(.presented(.voice(.presented(.settingsClosed)))))
+        }
+      }
     }
     .onChange(of: store.drawerCloseRequests) { closeSessionDrawer() }
 #if !APP_STORE
@@ -404,7 +410,8 @@ struct HomeView: View {
               store: child,
               listContext: SessionListContext(
                 project: SessionListContext.project(for: session, in: store.projects),
-                defaultDirectory: store.defaultDirectory
+                defaultDirectory: store.defaultDirectory,
+                onlyChats: store.onlyChats
               ),
               sidebarShown: sidebarShown,
               onBack: { store.send(.subagentsPopped(toDepth: index)) },
@@ -434,7 +441,8 @@ struct HomeView: View {
       elsewhere: isCatchUp ? nil : store.state.drawerBadge(excluding: session?.id),
       notice: isCatchUp ? nil : store.inAppNotice,
       connection: isCatchUp ? nil : serverConnectionNotice,
-      defaultDirectory: store.defaultDirectory
+      defaultDirectory: store.defaultDirectory,
+      onlyChats: store.onlyChats
     )
   }
 

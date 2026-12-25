@@ -423,9 +423,9 @@ struct CapsuleActionStyle: ButtonStyle {
 
   func makeBody(configuration: Configuration) -> some View {
     let (fill, text): (Color, Color) = switch kind {
-    case .prominent: (.blue, .white)
+    case .prominent: (ThemePalette.accent, ThemePalette.onAccent)
     case .inverse: (Color(.label), Color(.systemBackground))
-    case .tinted: (.blue.opacity(0.15), .blue)
+    case .tinted: (ThemePalette.accent.opacity(0.15), ThemePalette.accent)
     case .neutral: (Color(.tertiarySystemFill), .primary)
     }
     configuration.label

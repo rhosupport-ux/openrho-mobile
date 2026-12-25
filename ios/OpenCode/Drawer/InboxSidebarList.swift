@@ -156,7 +156,7 @@ struct InboxSidebarRowView: View {
   var body: some View {
     HStack(alignment: .firstTextBaseline, spacing: 8) {
       Circle()
-        .fill(row.unread ? Color.accentColor : .clear)
+        .fill(row.unread ? ThemePalette.signal : .clear)
         .frame(width: 8, height: 8)
         .accessibilityHidden(true)
       VStack(alignment: .leading, spacing: 2) {

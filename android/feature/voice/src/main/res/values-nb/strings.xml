@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Talesamtale</string>
     <string name="voice_floating_orb_show_controls">Vis samtalekontroller</string>
     <string name="voice_floating_end_description">Avslutt talesamtale</string>
-    <string name="voice_floating_control_placeholder_state">Ikke tilgjengelig i denne prototypen</string>
     <string name="voice_floating_duration_description">Samtalevarighet</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimer</string>
     <string name="voice_mute">Demp</string>
     <string name="voice_unmute">Opphev demping</string>
-    <string name="voice_stage_pause">Pause</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Si noe til agenten din.</string>
     <string name="voice_transcript_you">Du</string>
     <string name="voice_transcript_user_line_description">Du: %1$s</string>

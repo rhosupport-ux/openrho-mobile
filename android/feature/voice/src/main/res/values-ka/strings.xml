@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">ხმოვანი ზარი</string>
     <string name="voice_floating_orb_show_controls">ზარის მართვის ღილაკების ჩვენება</string>
     <string name="voice_floating_end_description">ხმოვანი ზარის დასრულება</string>
-    <string name="voice_floating_control_placeholder_state">ამ პროტოტიპში მიუწვდომელია</string>
     <string name="voice_floating_duration_description">ზარის ხანგრძლივობა</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">მინიმიზაცია</string>
     <string name="voice_mute">დადუმება</string>
     <string name="voice_unmute">დადუმების გაუქმება</string>
-    <string name="voice_stage_pause">პაუზა</string>
-    <string name="voice_stage_camera">კამერა</string>
     <string name="voice_transcript_empty">უთხარით რამე თქვენს სესიას.</string>
     <string name="voice_transcript_you">თქვენ</string>
     <string name="voice_transcript_user_line_description">თქვენ: %1$s</string>

@@ -165,9 +165,11 @@ struct VoiceSettingsView: View {
         .buttonStyle(.plain)
         .accessibilityAddTraits(store.talksFree ? .isSelected : [])
         .accessibilityIdentifier("talk-way-free")
+        if store.talksFree { CallWaitsNote(.talk) { send(.restartCall) } }
       }
       if store.showsProviderRow {
         VoiceProviderSettingsRow(store: store, send: send)
+        CallWaitsNote(.provider) { send(.restartCall) }
       }
       if let current = store.pageEngine {
         ForEach(VoiceProvider.callable.flatMap(\.engines)) { engine in
@@ -184,10 +186,12 @@ struct VoiceSettingsView: View {
           .buttonStyle(.plain)
           .accessibilityAddTraits(isPicked ? .isSelected : [])
           .accessibilityIdentifier("voice-engine-\(engine.rawValue)")
+          if isPicked { CallWaitsNote(.talk) { send(.restartCall) } }
         }
       }
       if store.showsDelegatorRow {
         VoiceDelegatorSettingsRow(store: store, send: send)
+        CallWaitsNote(.delegator) { send(.restartCall) }
       }
     } footer: {
       Text(store.talksFree ? "Rho talks with the voice you pick under Speaks." : store.keySource.footer)

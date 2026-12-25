@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Trucada de veu</string>
     <string name="voice_floating_orb_show_controls">Mostra els controls de la trucada</string>
     <string name="voice_floating_end_description">Finalitza la trucada de veu</string>
-    <string name="voice_floating_control_placeholder_state">No disponible en aquest prototip</string>
     <string name="voice_floating_duration_description">Durada de la trucada</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimitza</string>
     <string name="voice_mute">Silencia</string>
     <string name="voice_unmute">Deixa de silenciar</string>
-    <string name="voice_stage_pause">Pausa</string>
-    <string name="voice_stage_camera">Càmera</string>
     <string name="voice_transcript_empty">Digues alguna cosa al teu agent.</string>
     <string name="voice_transcript_you">Tu</string>
     <string name="voice_transcript_user_line_description">Tu: %1$s</string>

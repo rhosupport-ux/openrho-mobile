@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Бучна соба</string>
     <string name="settings_voice_page_normal">Назад на уобичајено</string>
     <string name="settings_voice_page_turns_footer">Можете да упадате у реч у било ком тренутку. Ваш следећи разговор почиње са овим.</string>
+    <string name="settings_voice_waits_for_call">Сачувано. Поново покрените позив да би се применило.</string>
+    <string name="settings_voice_restart_call">Поново покрени позив</string>
     <string name="settings_voice_page_turns_itself">Аутоматски</string>
     <string name="settings_voice_page_turns_itself_note">%1$s сам чује када завршите. Ништа не треба подешавати.</string>
     <string name="settings_voice_page_turns_realtime">Подесићу сам, са Realtime</string>

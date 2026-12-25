@@ -119,8 +119,10 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         val switchingTo: OpenCodeServer? = null,
         val connectionErrorMessage: String? = null,
         val credentialsRejected: Boolean = false,
+        /** The computer lets in only single chats: its keys, skills, connectors and notices stay out of sight. */
+        val onlyChats: Boolean = false,
         val notifications: NotificationsStatus = NotificationsStatus(),
-        /** What the push shows, fixed as it opens: Settings, or What's New from the drawer's row. */
+        /** What the push shows, fixed as it opens: Settings, What's New from the drawer's row, or Voice from a call's gear. */
         val root: Root = Root.settings,
         /** Pages pushed above the root, innermost last. */
         val path: List<SettingsPage> = emptyList(),
@@ -137,7 +139,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         /** The At Work Now page, over the server page. */
         val atWorkNow: AtWorkNowFeature.State? = null,
     ) {
-        enum class Root { settings, whatsNew }
+        enum class Root { settings, whatsNew, voice }
 
         val displayName: String get() = server?.friendlyName ?: serverName
 
@@ -169,6 +171,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
             val switchingTo: OpenCodeServer?,
             val connectionErrorMessage: String?,
             val credentialsRejected: Boolean,
+            val onlyChats: Boolean = false,
         ) : Action
 
         /** Home's notification state changed. */
@@ -223,6 +226,9 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
         data class TryWhatsNew(val destination: WhatsNewEntry.Destination, val entryID: String) : SettingsDelegate
         /** The Servers section's At Work Now row. */
         data object OpenAtWorkNow : SettingsDelegate
+
+        /** A saved choice waits for the next call: hang up and call again in the same chat. */
+        data object RestartCall : SettingsDelegate
         /** A session at work tapped: Settings closes and Home switches there, then opens it. */
         data class OpenSessionOnServer(val server: OpenCodeServer, val sessionID: String) : SettingsDelegate
     }
@@ -327,6 +333,7 @@ class SettingsFeature : Reducer<SettingsFeature.State, SettingsFeature.Action> {
                 switchingTo = action.switchingTo,
                 connectionErrorMessage = action.connectionErrorMessage,
                 credentialsRejected = action.credentialsRejected,
+                onlyChats = action.onlyChats,
                 voice = state.voice.copy(server = action.server),
             )
             // Another computer than the one it was opened for.

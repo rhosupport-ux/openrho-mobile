@@ -17,6 +17,8 @@ sealed interface CallTrigger {
     data object WhatsNew : CallTrigger
     /** A dropped call's Rejoin. */
     data object Rejoin : CallTrigger
+    /** Settings › Voice, after a change that waits for the next call: Restart Call. */
+    data object Restart : CallTrigger
     /** A failed call's Try Again. */
     data object TryAgain : CallTrigger
     /** App shortcuts, Assistant, Quick Settings tiles, widgets or launcher quick actions. */
@@ -30,6 +32,7 @@ sealed interface CallTrigger {
             Drawer -> "drawer call button"
             WhatsNew -> "What’s New Try It"
             Rejoin -> "rejoin"
+            Restart -> "restart call"
             TryAgain -> "try again"
             is System -> origin.logName
         }

@@ -26,6 +26,7 @@ import ai.opencode.feature.settings.SettingsFeature.SettingsDelegate
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.feature.voice.VoiceRoutePreferences
+import ai.opencode.feature.voice.VoiceFeature
 
 /*
  * And the Settings half of `HomeFeature` and `SettingsPresentation`: Home presents
@@ -65,6 +66,7 @@ private val State.settingsHome: SettingsFeature.Action.HomeChanged
         switchingTo = switchingTo,
         connectionErrorMessage = connectionErrorMessage,
         credentialsRejected = credentialsRejected,
+        onlyChats = onlyChats,
     )
 
 /** What Settings shows of Home's connection while it's up (null while it isn't). */
@@ -169,6 +171,12 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
             is SettingsDelegate.OpenSessionOnServer ->
                 Reduced(state.copy(settings = null), Effect.send(Action.Delegate(DelegateAction.SessionOnServerTapped(delegate.server, delegate.sessionID))))
             SettingsDelegate.OpenAtWorkNow -> Reduced(state)
+            SettingsDelegate.RestartCall ->
+                if (state.sessionDetail?.voice == null) {
+                    Reduced(state)
+                } else {
+                    Reduced(state, Effect.send(Action.detail(SessionFeature.Action.Voice(PresentationAction.Presented(VoiceFeature.Action.RestartTapped)))))
+                }
         }
         else -> Reduced(state)
     }
@@ -186,7 +194,7 @@ internal fun HomeFeature.tryWhatsNew(destination: WhatsNewEntry.Destination, ent
         // Settings pages push on What's New's own stack (WhatsNewFeature).
         is WhatsNewEntry.Destination.Open -> return Reduced(state)
         WhatsNewEntry.Destination.NewSession, is WhatsNewEntry.Destination.Prompt ->
-            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            if (state.onlyChats || state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
         // Before Voice is set up, Settings pushes Voice's page over the entry instead and never
         // asks (`SettingsFeature`); checked again here.
         WhatsNewEntry.Destination.Call -> if (!VoiceRoutePreferences().isAvailable(state.server)) return Reduced(state)

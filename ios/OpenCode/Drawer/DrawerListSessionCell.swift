@@ -213,10 +213,12 @@ final class DrawerListSessionCell: UICollectionViewCell {
       if row.hidden, let unhide = actions.unhide {
         custom.append(UIAccessibilityCustomAction(name: "Unhide") { _ in unhide(); return true })
       }
-      custom += [
-        UIAccessibilityCustomAction(name: "Archive") { _ in actions.archive(); return true },
-        UIAccessibilityCustomAction(name: "Delete") { _ in actions.delete(); return true },
-      ]
+      if !row.onlyChats {
+        custom += [
+          UIAccessibilityCustomAction(name: "Archive") { _ in actions.archive(); return true },
+          UIAccessibilityCustomAction(name: "Delete") { _ in actions.delete(); return true },
+        ]
+      }
       if row.isPinnedSection {
         custom.append(UIAccessibilityCustomAction(name: "Move Up") { _ in actions.movePinUp(); return true })
         custom.append(UIAccessibilityCustomAction(name: "Move Down") { _ in actions.movePinDown(); return true })
@@ -315,7 +317,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
 
     let config = UIImage.SymbolConfiguration(textStyle: .caption2)
     dot.image = UIImage(systemName: "circle.fill", withConfiguration: config)?.withRenderingMode(.alwaysTemplate)
-    dot.tintColor = tintColor
+    dot.tintColor = ThemePalette.uiSignal
     let change = { self.dot.alpha = row.indicator == .unread ? 1 : 0 }
     // The dot arrives on `Motion.microIn` and leaves on `microOut`,
     // cross-fading (`Motion.reduced`) under Reduce Motion.

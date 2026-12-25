@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Häälkõne</string>
     <string name="voice_floating_orb_show_controls">Näita kõne juhtnuppe</string>
     <string name="voice_floating_end_description">Lõpeta häälkõne</string>
-    <string name="voice_floating_control_placeholder_state">Selles prototüübis pole saadaval</string>
     <string name="voice_floating_duration_description">Kõne kestus</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimeeri</string>
     <string name="voice_mute">Vaigista</string>
     <string name="voice_unmute">Tühista vaigistus</string>
-    <string name="voice_stage_pause">Peata</string>
-    <string name="voice_stage_camera">Kaamera</string>
     <string name="voice_transcript_empty">Ütle oma seansile midagi.</string>
     <string name="voice_transcript_you">Sina</string>
     <string name="voice_transcript_user_line_description">Sina: %1$s</string>

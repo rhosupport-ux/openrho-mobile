@@ -192,7 +192,7 @@ struct RequestReviewView: View {
           } label: {
             if responding { ProgressView() } else { Text("Send") }
           }
-          .openCodePrimaryButton()
+          .openCodePrimaryButton(ownTint: true)
           .tint(Color(.label))
           .foregroundStyle(Color(.systemBackground))
           .disabled(responding || settled)

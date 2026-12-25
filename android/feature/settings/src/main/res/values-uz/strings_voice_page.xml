@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Shovqinli xona</string>
     <string name="settings_voice_page_normal">Odatiyga qaytish</string>
     <string name="settings_voice_page_turns_footer">Istalgan vaqt gapingizni bo‘lishingiz mumkin. Keyingi suhbatingiz shu bilan boshlanadi.</string>
+    <string name="settings_voice_waits_for_call">Saqlandi. Ishlatish uchun qo‘ng‘iroqni qayta boshlang.</string>
+    <string name="settings_voice_restart_call">Qo‘ng‘iroqni qayta boshlash</string>
     <string name="settings_voice_page_turns_itself">Avtomatik</string>
     <string name="settings_voice_page_turns_itself_note">%1$s siz tugatganingizni o‘zi eshitadi. Hech narsa sozlash shart emas.</string>
     <string name="settings_voice_page_turns_realtime">O‘zim sozlayman, Realtime bilan</string>

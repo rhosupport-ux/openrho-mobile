@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Laute Umgebung</string>
     <string name="settings_voice_page_normal">Zurück auf Standard</string>
     <string name="settings_voice_page_turns_footer">Du kannst jederzeit unterbrechen. Dein nächstes Gespräch startet damit.</string>
+    <string name="settings_voice_waits_for_call">Gespeichert. Starte den Anruf neu, um es zu nutzen.</string>
+    <string name="settings_voice_restart_call">Anruf neu starten</string>
     <string name="settings_voice_page_turns_itself">Von selbst</string>
     <string name="settings_voice_page_turns_itself_note">%1$s hört von selbst, wenn du fertig bist. Es gibt nichts einzustellen.</string>
     <string name="settings_voice_page_turns_realtime">Selbst einstellen, mit Realtime</string>

@@ -56,6 +56,7 @@ struct VoiceProviderDetailPage: View {
           tile: VoiceProviderTile(option: active, size: VoiceProviderTunables.headerTile.value),
           title: active.title, subtitle: active.brand == nil ? nil : "On \(active.placeName)", state: active.state
         )
+        CallWaitsNote(.provider) { send(.restartCall) }
       }
       if active.place == .phone {
         Section {
@@ -187,6 +188,7 @@ struct VoiceProviderAccountPage: View {
       } footer: {
         Text("Make a key at platform.openai.com. It stays in this iPhone’s keychain and goes only to OpenAI, which bills you for calls.")
       }
+      if isPicked { CallWaitsNote(.provider, .talk) { send(.restartCall) } }
       if store.hasOpenAIKey, !isPicked {
         Section {
           Button("Use for Calls") {

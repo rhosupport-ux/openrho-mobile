@@ -73,7 +73,7 @@ extension HomeFeature {
       // reports failure in the transcript. The event stream drops often on
       // a phone, so a retrying connection must not dead-end the button.
       // Only a confirmed outage blocks it.
-      guard state.connectionStatus != .disconnected else { return .none }
+      guard state.connectionStatus != .disconnected, !state.onlyChats else { return .none }
       state.leaveCatchUp()
       let draft = state.openNewChat(reason: "you tapped New Chat")
       state.sessionDetail = draft
@@ -127,7 +127,7 @@ extension HomeFeature {
       // The install's first computer opens a new session in its home folder
       // (where Downloads is), with starter prompts, ready to send. With
       // something already on screen it lands as any new computer does.
-      guard state.sessionDetail?.isDraft != false, state.catchUp == nil else {
+      guard state.sessionDetail?.isDraft != false, state.catchUp == nil, !state.onlyChats else {
         AppLog.app.info("first computer keeps active screen projects=\(state.projects.count)")
         return reduceDrawer(into: &state, action: .pairedComputerOpened)
       }
@@ -393,6 +393,7 @@ extension HomeFeature {
       .cancellable(id: CancelID.deletionError, cancelInFlight: true)
 
     case let .deleteSessionTapped(sessionID):
+      guard !state.onlyChats else { return .none }
       state.pendingDeletion = state.sessions.first { $0.id == sessionID }
       state.deletionError = nil
       return .none

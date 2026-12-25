@@ -381,7 +381,8 @@
     <string name="session_delivery_waiting_to_send">Waiting to send</string>
     <string name="session_create_failed">Couldn’t create the chat.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
-    <string name="session_chat_needs_newer">Update OpenRho on this computer to start something here.</string>
+    <string name="session_chat_needs_newer">This computer doesn’t take new chats from away. Start it there, or update OpenRho on it.</string>
+    <string name="session_chat_not_on_this_device">This chat is no longer on your %1$s.</string>
     <!-- %1$s is the connector's name. -->
     <string name="session_chat_connector_failed">Couldn’t turn on %1$s. The message waits.</string>
     <string name="session_chat_connectors_title">Connectors</string>

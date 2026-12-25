@@ -162,7 +162,7 @@ private struct PasteButtonStyle: ViewModifier {
     if prominent {
       content
         .foregroundStyle(.black)
-        .openCodePrimaryButton()
+        .openCodePrimaryButton(ownTint: true)
         .tint(.white)
     } else {
       content.openCodeSecondaryButton()

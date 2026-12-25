@@ -76,6 +76,7 @@ struct DrawerServerNoteRow: View {
         .foregroundStyle(.secondary)
         .padding(.leading, 28)
       Button(note.action, action: onAction)
+        .openCodeAccentLabel()
         .buttonStyle(.glassProminent)
         .padding(.leading, 28)
         .padding(.top, 10)

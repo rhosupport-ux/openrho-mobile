@@ -36,6 +36,8 @@ struct HomeSettingsFeature {
     case serverVoiceProviderChanged(ServerVoiceProvider)
     /// Settings › Voice › Voice Provider.
     case voiceServerChanged(VoiceServerChoice)
+    /// A saved choice waits for the next call: hang up and call again in the same chat.
+    case restartCall
     /// Settings › Voice › Delegator.
     case voiceDelegatorChoiceChanged(VoiceDelegatorChoice)
     /// Asks the server that brokers calls whether it offers the voice routes.
@@ -184,6 +186,10 @@ struct HomeSettingsFeature {
 
       case let .voiceDelegatorChoiceChanged(choice):
         setShared(.voiceDelegatorChoice, to: choice)
+        return .none
+
+      case .restartCall:
+        // Home's: the call is the session's.
         return .none
 
       case .checkServerVoiceSupport:

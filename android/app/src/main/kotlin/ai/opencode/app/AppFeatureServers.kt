@@ -8,6 +8,7 @@ import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.composer.ComposerPersistence
+import ai.opencode.feature.system.SystemAction
 import ai.opencode.feature.system.SystemIntegrationClient
 import ai.opencode.feature.system.notifications.PushSetting
 import ai.opencode.feature.system.notifications.SessionNotificationsClient
@@ -89,6 +90,7 @@ internal fun pastePairingCode(state: AppFeature.State): Reduced<AppFeature.State
 /** Why pasted text can't pair, or null when it can. */
 internal fun pasteProblem(text: String): String? {
     if (text.isBlank()) return AppFeature.EMPTY_CLIPBOARD_MESSAGE
+    if (SystemAction.fromChatLink(text) != null) return null
     val error = validatePairing(text).exceptionOrNull() ?: return null
     return pairingProblem(error.message.orEmpty())
 }

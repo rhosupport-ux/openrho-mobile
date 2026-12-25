@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Hệ thống</string>
+    <string name="core_theme_violet_title">Tím</string>
     <string name="core_theme_graphite_title">Than chì</string>
     <string name="core_theme_pink_title">Hồng</string>
     <string name="core_theme_clear_title">Màu dễ phân biệt</string>

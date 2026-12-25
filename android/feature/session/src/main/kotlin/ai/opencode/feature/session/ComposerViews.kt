@@ -454,7 +454,7 @@ sealed interface ComposerTrailingControl {
             is Send -> MessageButtonGlyph.Send
             Stop -> MessageButtonGlyph.Stop
             Mic -> null
-            Call -> MessageButtonGlyph.Voice
+            Call -> MessageButtonGlyph.Call
         }
 
     val accessibilityLabel: String

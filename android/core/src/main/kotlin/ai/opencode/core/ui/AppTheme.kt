@@ -30,6 +30,7 @@ import kotlinx.serialization.Serializable
 enum class AppTheme(val rawValue: String, private val brandTitle: String?) {
     @SerialName("system") System("system", null),
     @SerialName("oc-2") OpenCode("oc-2", "OpenRho"),
+    @SerialName("violet") Violet("violet", null),
     @SerialName("graphite") Graphite("graphite", null),
     @SerialName("pink") Pink("pink", null),
     @SerialName("clear") Clear("clear", null),
@@ -86,6 +87,7 @@ enum class AppTheme(val rawValue: String, private val brandTitle: String?) {
     /** Brand names stay as they are; System and the house skins are translated. */
     val title: String get() = brandTitle ?: localized(
         when (this) {
+            Violet -> R.string.core_theme_violet_title
             Graphite -> R.string.core_theme_graphite_title
             Pink -> R.string.core_theme_pink_title
             Clear -> R.string.core_theme_clear_title
@@ -292,6 +294,8 @@ data class ThemeVariant(
     val swatchAccent: ThemeRGBA,
     /** A theme that says its own; null keeps the system's green, orange and red. */
     val states: ThemeStates? = null,
+    /** The orb's own colour; null takes [accent]. */
+    val orb: ThemeRGBA? = null,
 )
 
 /** What a colour tells you: done, waiting for you, stopped or failed, and a note. */
@@ -430,6 +434,7 @@ object ThemePalette {
     fun definition(theme: AppTheme): ThemeDefinition = when (theme) {
         AppTheme.System -> system
         AppTheme.OpenCode -> BrandPalette.opencode
+        AppTheme.Violet -> BrandPalette.violet
         AppTheme.Graphite -> GeneratedThemePalettes.graphite
         AppTheme.Pink -> GeneratedThemePalettes.pink
         AppTheme.Clear -> GeneratedThemePalettes.clear

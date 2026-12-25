@@ -50,6 +50,7 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.accessibilityFocusTarget
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.drawer.HomeFeature
+import ai.opencode.feature.drawer.HomeFloatingCallWindow
 import ai.opencode.feature.drawer.HomeView
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
 import ai.opencode.feature.media.MediaView
@@ -204,9 +205,13 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 // Composed as soon as it loads, under the onboarding's Pairing and Connected beats,
                 // so the onboarding fades off a Home that is already drawn.
                 val covered = if (showsResonance) Modifier.clearAndSetSemantics {} else Modifier
-                StartTabs(store, hasComputer = true, covered) {
-                    // The app's one media root: the fullscreen viewer covers the whole Home.
-                    MediaView { HomeView(home) }
+                Box(covered) {
+                    StartTabs(store, hasComputer = true) {
+                        // The app's one media root: the fullscreen viewer covers the whole Home.
+                        MediaView { HomeView(home, floatsCall = false) }
+                    }
+                    // Over the tabs' bar too, as on the iPhone: the call's full screen is the whole screen.
+                    HomeFloatingCallWindow(home)
                 }
             } else if (!showsResonance) {
                 ConnectionView(store)

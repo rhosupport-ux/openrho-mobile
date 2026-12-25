@@ -101,6 +101,7 @@ object DynamicSystemTheme {
             defaultBodyText = bodyResolver(0.92),
             border = border,
             accent = scheme.primary,
+            orb = scheme.primary,
             sendButtonBackground = scheme.primary,
             sendButtonForeground = scheme.onPrimary,
             link = scheme.primary,

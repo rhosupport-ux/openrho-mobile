@@ -18,6 +18,7 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.ThisDevice
 import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.feature.voice.CallSetting
 import ai.opencode.feature.voice.CallVoice
 import ai.opencode.feature.voice.ListenClient
 import ai.opencode.feature.voice.ListenPlayback
@@ -263,6 +264,7 @@ fun CallVoicePickerView(store: SettingsStore) {
                     },
                     onPreview = { voice.send(VoiceSettingsFeature.Action.PreviewVoiceTapped(option)) },
                 )
+                if (option == selected) CallWaitsNote(store, CallSetting.Voice)
             }
         }
     }

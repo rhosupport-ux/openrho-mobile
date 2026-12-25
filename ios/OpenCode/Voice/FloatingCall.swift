@@ -94,6 +94,8 @@ final class FloatingCallCenter {
   var landingButton: CGRect? {
     (isDrawerOpen ? drawerCallButton : nil).flatMap { $0.width > 0 ? $0 : nil }
   }
+  /// Settings › Voice as the floating call read it when it started; nil with no call.
+  var callSettings: CallSettings?
   /// The floating call's screen, safe area and resting size while its
   /// window shows one, for `restingOrb(composerTop:)`.
   var orbLayout: FloatingCallOrbLayout?
@@ -317,6 +319,7 @@ private struct FloatingCallSurface: View {
     .onDisappear {
       window?.touchArea = .none
       if center.orbLayout != nil { center.orbLayout = nil }
+      if center.callSettings != nil { center.callSettings = nil }
       if center.isLanding { center.isLanding = false }
       motion.stop()
       connect.stop()
@@ -326,6 +329,7 @@ private struct FloatingCallSurface: View {
     }
     // The keyboard raises the composer in one layout pass: glide after it.
     .animation(Motion.layout.animation(reduceMotion: reduceMotion), value: composerTop)
+    .onChange(of: store.phase.isTerminal ? nil : store.startedSettings, initial: true) { _, started in center.callSettings = started }
     .onChange(of: store.phase.isTerminal) { _, ended in if ended { leave() } }
     .onChange(of: motion.hasLanded) { _, landed in if landed, center.isLanding { center.isLanding = false } }
     .onChange(of: store.connectedAt != nil) { _, connected in
@@ -517,7 +521,7 @@ private struct FloatingCallSurface: View {
   private static let fieldAbove: CGFloat = 220
   private static let fieldHeight: CGFloat = 720
 
-  /// The orb grown with the shape: centred near the card's top, then smaller
+  /// The orb grown with the shape: centred near the card's top, then larger
   /// and higher as the sheet fills, fading out above the transcript. The view
   /// keeps one size while the shape grows and moves with the bloom.
   private func bloomField(frame: CGRect, geometry: FloatingCallStageGeometry, grown: CGFloat, full: CGFloat, isHidden: Bool) -> some View {
@@ -556,6 +560,7 @@ private struct FloatingCallSurface: View {
     let shown = (asCard ? FloatingCallMath.smooth(0.35, 0.92, grown) : 1) * motion.content
     return FloatingCallStageContent(
       store: store, size: box.size, fullness: layout, bloom: bloom, status: statusText,
+      statusShown: asCard ? FloatingCallMath.smooth(0.9, 1, grown) : 1,
       onMinimize: { store.send(.floatingStage(.minimizeTapped)) }
     )
     .frame(width: box.width, height: box.height)
@@ -573,7 +578,7 @@ private struct FloatingCallSurface: View {
       ),
       // Alone it fills the glass; the capsule's face keeps clear of its edge.
       bloom: style == .orb
-        ? RhoOrbBloom(center: CGPoint(x: size.width / 2, y: size.height / 2), radius: min(size.width, size.height) / 2)
+        ? RhoOrbBloom(center: CGPoint(x: size.width / 2, y: size.height / 2), radius: min(size.width, size.height) / 2, across: 27)
         : nil,
       isHidden: isHidden)
     }
@@ -969,41 +974,53 @@ private struct FloatingCallTag: View {
   }
 }
 
-/// One of the card's controls: an equal circle, centred in an equal share
-/// of the row, so every glyph sits on one line.
+/// One of the card's two controls: a capsule taking an equal share of the
+/// row, its glyph and name side by side.
 struct FloatingCallControl: View {
   let name: String
   let systemImage: String
-  let diameter: CGFloat
+  let height: CGFloat
+  /// What VoiceOver calls it, when that says more than its name.
+  var accessibilityName: String?
   var isOn = false
   var isEnabled = true
   var isDestructive = false
-  /// Shown so the layout can be judged; needs plumbing that isn't built yet.
-  var isPlaceholder = false
   let action: () -> Void
   @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
   var body: some View {
-    Button(action: action) {
-      Image(systemName: systemImage)
-        .font(.system(size: diameter * 0.38, weight: .semibold))
-        .symbolRenderingMode(.monochrome)
-        .foregroundStyle(isDestructive ? Color.white : isOn ? Color(.systemBackground) : Color.primary)
-        .frame(width: diameter, height: diameter)
-        .background(isDestructive ? AnyShapeStyle(Color.red) : isOn ? AnyShapeStyle(Color(.label)) : AnyShapeStyle(Color(.tertiarySystemFill)), in: .circle)
-        .frame(maxWidth: .infinity, minHeight: max(44, diameter))
-        .contentShape(.rect)
-        .opacity(isPlaceholder || !isEnabled ? 0.35 : 1)
-        // Mute turning on, or every control dimming as the call ends, eases
-        // rather than flipping.
-        .contentTransition(.symbolEffect(.replace))
-        .animation(Motion.swap.animation(reduceMotion: reduceMotion), value: isOn)
-        .animation(Motion.swap.animation(reduceMotion: reduceMotion), value: isEnabled)
+    Button(role: isDestructive ? .destructive : nil, action: action) {
+      HStack(spacing: 6) {
+        Image(systemName: systemImage)
+          .symbolRenderingMode(.monochrome)
+          .contentTransition(.symbolEffect(.replace))
+        Text(name)
+      }
+      .font(.body.weight(.semibold))
+      .lineLimit(1)
+      .minimumScaleFactor(0.8)
+      .foregroundStyle(foreground)
+      .padding(.horizontal, 12)
+      .frame(maxWidth: .infinity, minHeight: max(44, height))
+      .background(fill, in: .capsule)
+      .openCodeTapTarget()
+      .opacity(isEnabled ? 1 : 0.35)
+      // Mute turning on, or Mute dimming as the call ends, eases rather
+      // than flipping.
+      .animation(Motion.swap.animation(reduceMotion: reduceMotion), value: isOn)
+      .animation(Motion.swap.animation(reduceMotion: reduceMotion), value: isEnabled)
     }
     .buttonStyle(.plain)
-    .disabled(isPlaceholder || !isEnabled)
-    .accessibilityLabel(name)
-    .accessibilityHint(isPlaceholder ? "Not available in this prototype" : "")
+    .disabled(!isEnabled)
+    .accessibilityLabel(accessibilityName ?? name)
+  }
+
+  private var foreground: Color {
+    isDestructive ? .white : isOn ? Color(.systemBackground) : .primary
+  }
+
+  private var fill: Color {
+    isDestructive ? .red : isOn ? Color(.label) : Color(.tertiarySystemFill)
   }
 }
 

@@ -40,15 +40,17 @@ The design source of truth is `rhobear75/rhobear-design` `tokens.css` (pinned
 | `--rb-muted` | `textWeak` | `#6E6E73` / `#A9B1C7` |
 | `--rb-soft` | `textTertiary` | `#86868B` / `#7F89A3` |
 | `--rb-line` | `border` | black 8 % / white 10 % |
-| `--rb-accent` | `accent`, `link` | `#5A46C8` / `#B9ADFF` |
+| `--rb-fill` | `accent` (buttons, chips, tabs, switches) | `#1D1D1F` ink / `#C6C8CD` silver; the Violet theme: `#5A46C8` / `#A9A3FF` |
+| `--rb-blue` | `link`, `signal` (unread dot), `syntaxType` | `#1F6FAE` / `#9AD8FF` |
+| the orb | `orb` | `#5A46C8` / `#A9A3FF` in both house looks |
 | `--rb-green`, `--rb-green-soft` | `diffAddedText`, `diffAddedFill` | `#13703B` at 14–18 % / night tints |
 | `--rb-red`, `--rb-red-soft` | `diffRemovedText`, `diffRemovedFill` | `#BD3D3D` at 12–20 % / night tints |
-| `--rb-blue` | `syntaxNumber` | `#1F6FAE` / `#9AD8FF` |
+| `--rb-amber` | `syntaxNumber` | `#8B6213` / `#FFD187` |
 | `--rb-radius-xs/s/m/l` (8/12/18/26) | `OpenCodeRadius` xs·control·card·sheet | 8 / 12 / 18 / 26 dp |
 
 House rules kept, per tokens.css: plain grounds inside the app (no pastel wallpaper —
-that is RHOBEAR OS home/lock-screen only), colour lives in icons and pictures, one
-violet accent, state colours never decoration, glass only for surfaces floating over
+that is RHOBEAR OS home/lock-screen only), colour lives in the orb, icons and pictures, not in
+buttons or chips (black first, 25 Dec 2026), state colours never decoration, glass only for surfaces floating over
 content (which on Android is the existing `OpenCodeSurfaces` floating fill + hairline,
 no blur imitation). Typography is unchanged from the import: Inter for UI text and
 OpenMono for code (OFL, texts shipped), the desktop type scale.
@@ -62,8 +64,8 @@ Since 1.1 the replacement is the house's own dotted orb, `RhoOrbAtWork` (`androi
 `ai.rhobear.design.orb`): a dithered ball with three smaller balls in orbit, copied unchanged
 from rhobear-design `parts/orb-at-work` (tag orb-at-work-v1). It is the call's orb and the sign
 on the Working line. `RhoOrbView.kt` keeps the same call-moment semantics as upstream
-(`RhoOrbConfig`, `RhoOrbState`) and says what the orb does for each. The RHOBEAR provider tile is a violet
-gradient `#6D5BD0 → #4C3FA8` with a `waveform.circle` symbol (`VoiceProviderViews.kt`).
+(`RhoOrbConfig`, `RhoOrbState`) and says what the orb does for each. The RHOBEAR provider tile is black
+(`#2F2F33 → #0C0C0E`) with a `waveform.circle` symbol (`VoiceProviderViews.kt`).
 
 ## Copy and labels
 

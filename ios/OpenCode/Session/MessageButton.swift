@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// What the message button draws: a wave to talk, an arrow to send, a square to
+/// What the message button draws: a phone to talk, an arrow to send, a square to
 /// stop. The house's one shape that changes (rhobear-design parts/message-button):
-/// five bars are the wave, the arrow (the middle one is its stem, two on each side
-/// its head) and the square (the middle one grows, the others go under it).
+/// five bars are the arrow (the middle one is its stem, two on each side its head)
+/// and the square (the middle one grows, the others go under it); for the phone
+/// they shrink into the middle. The floating call lifts off this button as the same phone.
 nonisolated enum MessageButtonGlyph: Equatable, CaseIterable {
-  case voice, send, stop
+  case call, send, stop
 
   /// In a box 24 wide.
   nonisolated struct Bar: Equatable {
@@ -15,11 +16,7 @@ nonisolated enum MessageButtonGlyph: Equatable, CaseIterable {
 
   var bars: [Bar] {
     switch self {
-    case .voice: [
-        Bar(x: 4, y: 12, width: 2, height: 4, angle: 0), Bar(x: 8, y: 12, width: 2, height: 10, angle: 0),
-        Bar(x: 12, y: 12, width: 2, height: 16, angle: 0), Bar(x: 16, y: 12, width: 2, height: 8, angle: 0),
-        Bar(x: 20, y: 12, width: 2, height: 4, angle: 0),
-      ]
+    case .call: Array(repeating: Bar(x: 12, y: 12, width: 0, height: 0, angle: 0), count: 5)
     case .send: [
         Bar(x: 8.6, y: 8.4, width: 2, height: 9.6, angle: 45), Bar(x: 8.6, y: 8.4, width: 2, height: 9.6, angle: 45),
         Bar(x: 12, y: 12, width: 2, height: 15, angle: 0),
@@ -47,6 +44,10 @@ struct MessageButtonBars: View {
           .rotationEffect(.degrees(bar.angle))
           .position(x: bar.x * unit, y: bar.y * unit)
       }
+      Image(systemName: "phone.fill")
+        .font(.system(size: side, weight: .medium))
+        .scaleEffect(glyph == .call ? 1 : 0.01)
+        .opacity(glyph == .call ? 1 : 0)
     }
     .frame(width: side, height: side)
   }
@@ -94,7 +95,7 @@ struct MessageButtonLabel: View {
       } else {
         // Reduce Motion: one shape fades into the next, nothing travels.
         MessageButtonBars(glyph: shown, side: diameter / 2)
-          .id(reducedMotion ? shown : .voice)
+          .id(reducedMotion ? shown : .call)
           .transition(.opacity)
       }
     }

@@ -83,15 +83,15 @@ nonisolated struct ResonancePalette: Equatable, Sendable {
     let lift = increasedContrast
     if dark {
       return Self(
-        canvas: Color(red: 0x10 / 255, green: 0x19 / 255, blue: 0x2e / 255),
+        canvas: Color(red: 0x12 / 255, green: 0x12 / 255, blue: 0x12 / 255),
         fg: Color(red: 0xf7 / 255, green: 0xf7 / 255, blue: 0xf8 / 255),
         fg2: Color(red: 235 / 255, green: 235 / 255, blue: 245 / 255, opacity: lift ? 0.8 : 0.62),
         fg3: Color(red: 235 / 255, green: 235 / 255, blue: 245 / 255, opacity: lift ? 0.6 : 0.34),
         hair: Color(white: 1, opacity: lift ? 0.3 : 0.14),
         sep: Color(white: 1, opacity: lift ? 0.2 : 0.08),
         track: Color(red: 118 / 255, green: 118 / 255, blue: 128 / 255, opacity: 0.22),
-        ctaBackground: Color(red: 0xb9 / 255, green: 0xad / 255, blue: 0xff / 255),
-        ctaForeground: Color(red: 0x10 / 255, green: 0x19 / 255, blue: 0x2e / 255),
+        ctaBackground: Color(red: 0xc6 / 255, green: 0xc8 / 255, blue: 0xcd / 255),
+        ctaForeground: Color(red: 0x12 / 255, green: 0x12 / 255, blue: 0x12 / 255),
         sheet: Color(red: 0x1c / 255, green: 0x1c / 255, blue: 0x1e / 255),
         group: Color(red: 118 / 255, green: 118 / 255, blue: 128 / 255, opacity: 0.18),
         scrim: Color(white: 0, opacity: 0.5),
@@ -108,7 +108,7 @@ nonisolated struct ResonancePalette: Equatable, Sendable {
       hair: Color(white: 0, opacity: lift ? 0.32 : 0.16),
       sep: Color(white: 0, opacity: lift ? 0.2 : 0.08),
       track: Color(red: 118 / 255, green: 118 / 255, blue: 128 / 255, opacity: 0.14),
-      ctaBackground: Color(red: 0x5a / 255, green: 0x46 / 255, blue: 0xc8 / 255),
+      ctaBackground: Color(red: 0x1d / 255, green: 0x1d / 255, blue: 0x1f / 255),
       ctaForeground: .white,
       sheet: Color(red: 0xf2 / 255, green: 0xf2 / 255, blue: 0xf4 / 255),
       group: .white,

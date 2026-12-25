@@ -214,6 +214,7 @@ struct ServerVoiceTests {
       $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeVoice = .marin
       $0.usesDelegator = false
     }
@@ -268,6 +269,7 @@ struct ServerVoiceTests {
       $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .gemini)
       $0.activeRoute = .server(.geminiLive)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeVoice = .marin
       $0.usesDelegator = false
     }
@@ -329,6 +331,7 @@ struct ServerVoiceTests {
       $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeVoice = .marin
       $0.usesDelegator = false
     }
@@ -404,6 +407,7 @@ struct ServerVoiceTests {
       $0.diagnosesFailure = true
       $0.activeRoute = .unavailable(.serverUnsupported)
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeVoice = .marin
       $0.usesDelegator = false
     }
@@ -497,6 +501,7 @@ struct ServerVoiceTests {
       $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeVoice = .marin
       $0.usesDelegator = false
     }
@@ -930,6 +935,7 @@ struct ServerVoiceTests {
       $0.callPlace = VoiceCallPlace(name: "Computer 1", brand: .openAI)
       $0.activeRoute = .server(.openAI(.gptLive))
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeVoice = .marin
       $0.usesDelegator = true
     }
@@ -1023,6 +1029,7 @@ struct ServerVoiceTests {
 
     await store.send(.start) {
       $0.startedTarget = VoiceWorkTarget(server: server, sessionID: session.id, directory: session.directory)
+      $0.startedSettings = .now
       $0.activeVoice = .marin
       $0.usesDelegator = true
       $0.diagnosesFailure = true

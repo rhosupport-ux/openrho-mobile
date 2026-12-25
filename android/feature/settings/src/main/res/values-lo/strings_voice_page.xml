@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">ຫ້ອງທີ່ມີສຽງດັງ</string>
     <string name="settings_voice_page_normal">ກັບຄືນຄ່າປົກກະຕິ</string>
     <string name="settings_voice_page_turns_footer">ເຈົ້າແຊກໄດ້ທຸກເວລາ. ການສົນທະນາຕໍ່ໄປຂອງເຈົ້າເລີ່ມຈາກນີ້.</string>
+    <string name="settings_voice_waits_for_call">ບັນທຶກແລ້ວ. ເລີ່ມການໂທໃໝ່ເພື່ອໃຊ້ມັນ.</string>
+    <string name="settings_voice_restart_call">ເລີ່ມການໂທໃໝ່</string>
     <string name="settings_voice_page_turns_itself">ອັດຕະໂນມັດ</string>
     <string name="settings_voice_page_turns_itself_note">%1$s ໄດ້ຍິນເອງເມື່ອເຈົ້າເວົ້າຈົບ. ບໍ່ມີຫຍັງຕ້ອງຕັ້ງ.</string>
     <string name="settings_voice_page_turns_realtime">ຂ້ອຍຕັ້ງເອງ, ດ້ວຍ Realtime</string>

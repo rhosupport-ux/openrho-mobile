@@ -15,6 +15,8 @@ nonisolated enum CallTrigger: Equatable, Sendable {
   case whatsNew
   /// A dropped call's Rejoin.
   case rejoin
+  /// Settings › Voice, after a change that waits for the next call: Restart call.
+  case restart
   /// A failed call's Try Again.
   case tryAgain
   /// Siri, Shortcuts, the Action button, Back Tap, controls or quick actions.
@@ -27,6 +29,7 @@ nonisolated enum CallTrigger: Equatable, Sendable {
     case .composer: "composer wave"
     case .whatsNew: "What’s New Try It"
     case .rejoin: "rejoin"
+    case .restart: "restart call"
     case .tryAgain: "try again"
     case let .system(origin): origin.logName
     }

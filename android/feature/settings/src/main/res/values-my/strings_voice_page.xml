@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">ဆူညံသောအခန်း</string>
     <string name="settings_voice_page_normal">ပုံမှန်သို့ ပြန်ပါ</string>
     <string name="settings_voice_page_turns_footer">အချိန်မရွေး ဝင်ပြောနိုင်သည်။ သင့်နောက်စကားပြောဆိုမှုသည် ဤအရာဖြင့် စမည်။</string>
+    <string name="settings_voice_waits_for_call">သိမ်းပြီးပါပြီ။ အသုံးပြုရန် ခေါ်ဆိုမှုကို ပြန်စပါ။</string>
+    <string name="settings_voice_restart_call">ခေါ်ဆိုမှုကို ပြန်စပါ</string>
     <string name="settings_voice_page_turns_itself">အလိုအလျောက်</string>
     <string name="settings_voice_page_turns_itself_note">သင်ပြီးသောအခါ %1$s ကိုယ်တိုင်ကြားသည်။ သတ်မှတ်စရာ မလို။</string>
     <string name="settings_voice_page_turns_realtime">ကိုယ်တိုင်သတ်မှတ်မည်၊ Realtime ဖြင့်</string>

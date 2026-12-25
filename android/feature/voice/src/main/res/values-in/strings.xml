@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Panggilan suara</string>
     <string name="voice_floating_orb_show_controls">Tampilkan kontrol panggilan</string>
     <string name="voice_floating_end_description">Akhiri panggilan suara</string>
-    <string name="voice_floating_control_placeholder_state">Tidak tersedia di prototipe ini</string>
     <string name="voice_floating_duration_description">Durasi panggilan</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimalkan</string>
     <string name="voice_mute">Bisukan</string>
     <string name="voice_unmute">Bunyikan</string>
-    <string name="voice_stage_pause">Jeda</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Katakan sesuatu pada agen Anda.</string>
     <string name="voice_transcript_you">Anda</string>
     <string name="voice_transcript_user_line_description">Anda: %1$s</string>

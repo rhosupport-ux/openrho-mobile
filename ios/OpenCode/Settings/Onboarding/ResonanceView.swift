@@ -286,7 +286,7 @@ private struct ResonanceOrb: View {
 
   var body: some View {
     RhoOrbAtWork(
-      state, size: Self.side, word: "", showsWord: false, ink: palette.fg, ball: palette.ctaBackground,
+      state, size: Self.side, word: "", showsWord: false, ink: palette.fg, ball: ThemePalette.orb,
       isHidden: isCovered || scene.isLive
     )
     // With Reduce Motion the component sets its word beside it; there is none here.

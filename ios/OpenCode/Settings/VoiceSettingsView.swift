@@ -664,6 +664,7 @@ struct CallVoicePicker: View {
       Section {
         ForEach(CallVoice.supported(by: engine)) { voice in
           voiceRow(voice, isSelected: voice == selected)
+          if voice == selected { CallWaitsNote(.voice) { send(.restartCall) } }
         }
       } footer: {
         Text(footerText(selected: selected, engine: engine))

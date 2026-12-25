@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">システム</string>
+    <string name="core_theme_violet_title">バイオレット</string>
     <string name="core_theme_graphite_title">グラファイト</string>
     <string name="core_theme_pink_title">ピンク</string>
     <string name="core_theme_clear_title">クリアカラー</string>

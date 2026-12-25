@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">音声通話</string>
     <string name="voice_floating_orb_show_controls">通話の操作ボタンを表示</string>
     <string name="voice_floating_end_description">音声通話を終了</string>
-    <string name="voice_floating_control_placeholder_state">この試作版では利用できません</string>
     <string name="voice_floating_duration_description">通話時間</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">最小化</string>
     <string name="voice_mute">ミュート</string>
     <string name="voice_unmute">ミュートを解除</string>
-    <string name="voice_stage_pause">一時停止</string>
-    <string name="voice_stage_camera">カメラ</string>
     <string name="voice_transcript_empty">エージェントに話しかけてみてください。</string>
     <string name="voice_transcript_you">あなた</string>
     <string name="voice_transcript_user_line_description">あなた：%1$s</string>

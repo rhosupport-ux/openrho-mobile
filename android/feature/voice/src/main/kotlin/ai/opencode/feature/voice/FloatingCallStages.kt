@@ -52,8 +52,8 @@ object FloatingCallStageTunables {
     val fullRadius = Tunable("call.stage.fullRadius", "Sheet corner radius", default = OpenCodeRadius.sheet.value.toDouble(), range = 12.0..56.0, step = 1.0)
     val cardBloomY = Tunable("call.stage.cardBloomY", "Card bloom centre", default = 166.0, range = 100.0..260.0, step = 1.0)
     val cardBloomRadius = Tunable("call.stage.cardBloomRadius", "Card bloom radius", default = 96.0, range = 40.0..160.0, step = 1.0)
-    val fullBloomY = Tunable("call.stage.fullBloomY", "Sheet bloom centre", default = 150.0, range = 80.0..260.0, step = 1.0)
-    val fullBloomRadius = Tunable("call.stage.fullBloomRadius", "Sheet bloom radius", default = 76.0, range = 30.0..160.0, step = 1.0)
+    val fullBloomY = Tunable("call.stage.fullBloomY", "Sheet bloom centre", default = 184.0, range = 80.0..260.0, step = 1.0)
+    val fullBloomRadius = Tunable("call.stage.fullBloomRadius", "Sheet bloom radius", default = 112.0, range = 30.0..160.0, step = 1.0)
     val cardFill = Tunable("call.stage.cardFill", "Card backing", default = 0.35, range = 0.0..1.0, step = 0.05)
     val sheetFill = Tunable("call.stage.sheetFill", "Sheet backing", default = 0.55, range = 0.0..1.0, step = 0.05)
     val dim = Tunable("call.stage.dim", "Dim behind the sheet", default = 0.4, range = 0.0..0.8, step = 0.05)
@@ -524,7 +524,7 @@ data class FloatingCallStageGeometry(
         return Bloom(y = max(headerBottom + radius, room - radius), radius = radius)
     }
 
-    /** The dot field's bloom in the shape: filling the orb, centred near the card's top, then smaller and higher as the sheet fills. */
+    /** The dot field's bloom in the shape: filling the orb, centred near the card's top, then larger and higher as the sheet fills. */
     fun bloom(frame: Rect): BloomCircle {
         val card = cardness(frame)
         val full = fullness(frame)

@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Apel vocal</string>
     <string name="voice_floating_orb_show_controls">Arată comenzile apelului</string>
     <string name="voice_floating_end_description">Încheie apelul vocal</string>
-    <string name="voice_floating_control_placeholder_state">Indisponibil în acest prototip</string>
     <string name="voice_floating_duration_description">Durata apelului</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimizează</string>
     <string name="voice_mute">Dezactivează microfonul</string>
     <string name="voice_unmute">Activează microfonul</string>
-    <string name="voice_stage_pause">Pauză</string>
-    <string name="voice_stage_camera">Cameră</string>
     <string name="voice_transcript_empty">Spune ceva agentului tău.</string>
     <string name="voice_transcript_you">Tu</string>
     <string name="voice_transcript_user_line_description">Tu: %1$s</string>

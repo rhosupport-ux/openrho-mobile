@@ -950,7 +950,7 @@ fun WorkingIndicator(
             RhoOrbAtWork(
                 activity.orb,
                 ink = OpenCodeTheme.colors.text,
-                ball = OpenCodeTheme.colors.accent,
+                ball = OpenCodeTheme.colors.orb,
                 size = orbSize,
                 good = if (OpenCodeTheme.colors.isDark) Color(0xFF8DE4AB) else Color(0xFF13703B), // the house look's green
                 bad = OpenCodeTheme.colors.danger,

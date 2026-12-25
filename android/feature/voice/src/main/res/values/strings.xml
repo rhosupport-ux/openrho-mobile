@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Voice call</string>
     <string name="voice_floating_orb_show_controls">Show the call’s controls</string>
     <string name="voice_floating_end_description">End voice call</string>
-    <string name="voice_floating_control_placeholder_state">Not available in this prototype</string>
     <string name="voice_floating_duration_description">Call duration</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Minimize</string>
     <string name="voice_mute">Mute</string>
     <string name="voice_unmute">Unmute</string>
-    <string name="voice_stage_pause">Pause</string>
-    <string name="voice_stage_camera">Camera</string>
     <string name="voice_transcript_empty">Say something to your agent.</string>
     <string name="voice_transcript_you">You</string>
     <string name="voice_transcript_user_line_description">You: %1$s</string>

@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Gürültülü oda</string>
     <string name="settings_voice_page_normal">Normale dön</string>
     <string name="settings_voice_page_turns_footer">İstediğiniz an araya girebilirsiniz. Bir sonraki konuşmanız buradan başlar.</string>
+    <string name="settings_voice_waits_for_call">Kaydedildi. Kullanmak için aramayı yeniden başlatın.</string>
+    <string name="settings_voice_restart_call">Aramayı yeniden başlat</string>
     <string name="settings_voice_page_turns_itself">Kendiliğinden</string>
     <string name="settings_voice_page_turns_itself_note">%1$s işiniz bittiğinde kendiliğinden duyar. Ayarlanacak bir şey yok.</string>
     <string name="settings_voice_page_turns_realtime">Kendim ayarlarım, Realtime ile</string>

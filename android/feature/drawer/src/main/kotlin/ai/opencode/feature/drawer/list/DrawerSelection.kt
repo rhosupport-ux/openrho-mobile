@@ -96,7 +96,7 @@ internal val LocalDrawerSelection = staticCompositionLocalOf<DrawerSelection?> {
 @Composable
 internal fun checkedRowTint(): Color {
     val colors = OpenCodeTheme.colors
-    return colors.signal.copy(alpha = if (colors.isDark) 0.18f else 0.10f)
+    return colors.selection.copy(alpha = if (colors.isDark) 0.18f else 0.10f)
 }
 
 /** The circle each row shows while the drawer selects: filled with a check when chosen, a ring when not. */
@@ -120,10 +120,10 @@ internal fun SelectionCheck(checked: Boolean, modifier: Modifier = Modifier, siz
                     scaleX = MotionReduce.scale(fill.value, reduce)
                     scaleY = scaleX
                 }
-                .background(colors.signal, CircleShape),
+                .background(colors.selection, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = size * 0.65f, tint = Color.White)
+            OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = size * 0.65f, tint = colors.onSelection)
         }
     }
 }
@@ -208,7 +208,7 @@ internal fun selectionActions(
         if (!state.isHidden(session.id)) allHidden = false
     }
 
-    val main = listOf(
+    val main = listOfNotNull(
         DrawerRowMenuItem(
             if (anyUnread) localized(R.string.drawer_mark_as_read) else localized(R.string.drawer_mark_as_unread),
             if (anyUnread) SFSymbol.EnvelopeOpen else SFSymbol.EnvelopeBadge,
@@ -222,13 +222,13 @@ internal fun selectionActions(
             }
             selection.clear()
         },
-        DrawerRowMenuItem(localized(R.string.drawer_archive), SFSymbol.Archivebox) {
+        if (state.onlyChats) null else DrawerRowMenuItem(localized(R.string.drawer_archive), SFSymbol.Archivebox) {
             for (session in sessions) {
                 store.send(HomeFeature.Action.InboxSidebar(InboxSidebarFeature.Action.ArchiveTapped(session.id, session.title)))
             }
             selection.clear()
         },
-        DrawerRowMenuItem(localized(CoreR.string.common_delete), SFSymbol.Trash) {
+        if (state.onlyChats) null else DrawerRowMenuItem(localized(CoreR.string.common_delete), SFSymbol.Trash) {
             if (ids.size == 1) {
                 // One session asks in the existing words ([ai.opencode.feature.drawer.HomeDeleteConfirmation]).
                 store.send(HomeFeature.Action.DeleteSessionTapped(ids[0]))

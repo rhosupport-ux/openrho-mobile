@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Bilik bising</string>
     <string name="settings_voice_page_normal">Kembali seperti biasa</string>
     <string name="settings_voice_page_turns_footer">Anda boleh masuk cakap pada bila-bila masa. Bualan seterusnya anda bermula dengan ini.</string>
+    <string name="settings_voice_waits_for_call">Disimpan. Mulakan semula panggilan untuk menggunakannya.</string>
+    <string name="settings_voice_restart_call">Mulakan semula panggilan</string>
     <string name="settings_voice_page_turns_itself">Secara automatik</string>
     <string name="settings_voice_page_turns_itself_note">%1$s sendiri yang mendengar apabila anda selesai. Tiada yang perlu diatur.</string>
     <string name="settings_voice_page_turns_realtime">Saya atur sendiri, dengan Realtime</string>

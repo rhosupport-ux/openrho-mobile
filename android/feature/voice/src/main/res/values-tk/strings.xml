@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Sesli jaň</string>
     <string name="voice_floating_orb_show_controls">Jaňyň dolandyryşlaryny görkez</string>
     <string name="voice_floating_end_description">Sesli jaňy tamamla</string>
-    <string name="voice_floating_control_placeholder_state">Bu prototipde elýeterli däl</string>
     <string name="voice_floating_duration_description">Jaňyň dowamlylygy</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Kiçelt</string>
     <string name="voice_mute">Sesi öçür</string>
     <string name="voice_unmute">Sesi aç</string>
-    <string name="voice_stage_pause">Sägin</string>
-    <string name="voice_stage_camera">Kamera</string>
     <string name="voice_transcript_empty">Sessiýaňyza bir zat aýdyň.</string>
     <string name="voice_transcript_you">Siz</string>
     <string name="voice_transcript_user_line_description">Siz: %1$s</string>

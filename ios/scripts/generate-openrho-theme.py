@@ -201,7 +201,7 @@ def swift_rgba(c):
     return f"ThemeRGBA(r: {fmt(c['r'])}, g: {fmt(c['g'])}, b: {fmt(c['b'])}, a: {fmt(c['a'])}) /* {comment} */"
 
 
-def resolve_variant(seeds, is_dark, indent, skin=None):
+def resolve_variant(seeds, is_dark, indent, skin=None, orb=None):
     canvas = parse_color(seeds["background-base"])
     canvas_weak = parse_color(seeds["background-weak"])
     canvas_lch = rgb_to_oklch(canvas)
@@ -303,6 +303,10 @@ def resolve_variant(seeds, is_dark, indent, skin=None):
         # A grey accent keeps a grey dot.
         swatch_accent = adjust_oklch(accent, L=0.78 if is_dark else 0.52)
 
+    if orb:
+        # Ink and silver are their own dot, not a grey made from them.
+        swatch_accent = accent
+
     fields = [
         ("canvas", canvas), ("canvasWeak", canvas_weak), ("codeBand", code_band),
         ("userBubble", user_bubble), ("surfaceStrong", surface_strong),
@@ -329,6 +333,9 @@ def resolve_variant(seeds, is_dark, indent, skin=None):
             comma = "," if i < len(states) - 1 else ""
             lines.append(f"{indent}    {name}: {swift_rgba(said[key])}{comma}")
         lines.append(f"{indent}  )")
+    if orb:
+        lines[-1] += ","
+        lines.append(f"{indent}  orb: {swift_rgba(parse_color(orb))}")
     lines.append(f"{indent})")
     return "\n".join(lines)
 
@@ -336,6 +343,54 @@ def resolve_variant(seeds, is_dark, indent, skin=None):
 # The RHOBEAR house look (`tokens.css` in rhobear-design), as generate-themes
 # seed keys. Light is the plain ground; night is a neutral near-black.
 LIGHT_SEEDS = {
+    "background-base": "#ffffff",            # --rb-ground
+    "background-weak": "#f5f5f7",            # --rb-ground-2
+    "surface-base": "#f5f5f7",               # --rb-card
+    "surface-raised-base": "#ffffff",        # --rb-field
+    "surface-weak": "#e8e8ed",               # --rb-press
+    "surface-weaker": "#e2e2e8",             # one step past --rb-press
+    "text-base": "#1d1d1f",                  # --rb-ink
+    "text-strong": "#000000",                # crisp extreme (generator clamps L <= 0.14)
+    "text-weak": "#6e6e73",                  # --rb-muted
+    "border-base": "rgba(0, 0, 0, .08)",     # --rb-line
+    "border-strong-base": "rgba(0, 0, 0, .18)",
+    "primary": "#1d1d1f",                    # --rb-fill: ink
+    "markdown-link": "#1f6fae",              # --rb-blue: a link in a text, something new
+    "syntax-keyword": "#8a38c8",             # as on Android
+    "syntax-string": "#13703b",              # --rb-green
+    "syntax-primitive": "#8b6213",           # --rb-amber
+    "syntax-comment": "#86868b",             # --rb-soft
+    "syntax-type": "#1f6fae",                # --rb-blue
+    "text-diff-add-base": "#13703b",         # --rb-green
+    "text-diff-delete-base": "#bd3d3d",      # --rb-red
+}
+
+NIGHT_SEEDS = {
+    "background-base": "#121212",            # --rb-ground
+    "background-weak": "#1d1d1d",            # --rb-ground-2
+    "surface-base": "#1d1d1d",               # --rb-card
+    "surface-raised-base": "#2b2b2b",        # --rb-press
+    "surface-weak": "#2b2b2b",               # --rb-press
+    "surface-weaker": "#3a3a3a",             # one step past --rb-press
+    "text-base": "#f5f5f7",                  # --rb-ink
+    "text-strong": "#ffffff",                # crisp extreme (generator clamps L >= 0.965)
+    "text-weak": "#b7b7b7",                  # --rb-muted
+    "border-base": "rgba(255, 255, 255, .1)",   # --rb-line
+    "border-strong-base": "rgba(255, 255, 255, .2)",
+    "primary": "#c6c8cd",                    # --rb-fill: silver, never a white slab
+    "markdown-link": "#9ad8ff",              # --rb-blue
+    "syntax-keyword": "#d3a6f2",             # as on Android
+    "syntax-string": "#8de4ab",              # --rb-green
+    "syntax-primitive": "#ffd187",           # --rb-amber
+    "syntax-comment": "#8c8c8c",             # --rb-soft
+    "syntax-type": "#9ad8ff",                # --rb-blue
+    "text-diff-add-base": "#8de4ab",         # --rb-green
+    "text-diff-delete-base": "#ff9e9e",      # --rb-red
+}
+
+
+# The same look with violet buttons and chips: a choice in Settings › Appearance.
+VIOLET_LIGHT_SEEDS = {
     "background-base": "#ffffff",            # --rb-ground
     "background-weak": "#f5f5f7",            # --rb-ground-2
     "surface-base": "#f5f5f7",               # --rb-card
@@ -358,7 +413,7 @@ LIGHT_SEEDS = {
     "text-diff-delete-base": "#bd3d3d",      # --rb-red
 }
 
-NIGHT_SEEDS = {
+VIOLET_NIGHT_SEEDS = {
     "background-base": "#121212",            # --rb-ground
     "background-weak": "#1d1d1d",            # --rb-ground-2
     "surface-base": "#1d1d1d",               # --rb-card
@@ -427,8 +482,11 @@ nonisolated extension ThemePalette {
 
 
 def main():
-    light = resolve_variant(LIGHT_SEEDS, is_dark=False, indent="    ").lstrip()
-    dark = resolve_variant(NIGHT_SEEDS, is_dark=True, indent="    ").lstrip()
+    # The orb keeps its violet: colour comes from it, not from the buttons.
+    light = resolve_variant(LIGHT_SEEDS, is_dark=False, indent="    ", orb="#5a46c8").lstrip()
+    dark = resolve_variant(NIGHT_SEEDS, is_dark=True, indent="    ", orb="#a9a3ff").lstrip()
+    violet_light = resolve_variant(VIOLET_LIGHT_SEEDS, is_dark=False, indent="    ").lstrip()
+    violet_dark = resolve_variant(VIOLET_NIGHT_SEEDS, is_dark=True, indent="    ").lstrip()
     source = f"""// Generated by scripts/generate-openrho-theme.py from the RHOBEAR design tokens
 // (`tokens.css` in rhobear-design), through the same OKLab/OKLCH pipeline as
 // scripts/generate-themes.ts. Do not edit by hand; run the script to regenerate.
@@ -436,13 +494,22 @@ def main():
 import Foundation
 
 nonisolated extension ThemePalette {{
-  /// The OpenRho house look: plain white ground with the claw's violet accent
-  /// by day, a neutral near-black with the accent lit up at night.
+  /// The OpenRho house look: ink buttons on a plain white ground by day,
+  /// silver ones on a neutral near-black at night. Colour comes from the orb,
+  /// links and what is new.
   static let openrho = ThemeDefinition(
     id: .openrho,
     title: "OpenRho",
     light: {light},
     dark: {dark}
+  )
+
+  /// The house look with violet buttons and chips: a choice in Settings › Appearance.
+  static let violet = ThemeDefinition(
+    id: .violet,
+    title: "Violet",
+    light: {violet_light},
+    dark: {violet_dark}
   )
 }}
 """

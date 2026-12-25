@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Hávært herbergi</string>
     <string name="settings_voice_page_normal">Aftur í venjulegt</string>
     <string name="settings_voice_page_turns_footer">Þú getur gripið fram í hvenær sem er. Næsta samtal þitt byrjar á þessu.</string>
+    <string name="settings_voice_waits_for_call">Vistað. Byrjaðu símtalið aftur til að nota það.</string>
+    <string name="settings_voice_restart_call">Byrja símtalið aftur</string>
     <string name="settings_voice_page_turns_itself">Sjálfkrafa</string>
     <string name="settings_voice_page_turns_itself_note">%1$s heyrir sjálft þegar þú ert búin(n). Ekkert þarf að stilla.</string>
     <string name="settings_voice_page_turns_realtime">Stilla sjálf(ur), með Realtime</string>

@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">Sala sorollosa</string>
     <string name="settings_voice_page_normal">Torna al normal</string>
     <string name="settings_voice_page_turns_footer">El pots interrompre quan vulguis. La teva propera trucada comença amb això.</string>
+    <string name="settings_voice_waits_for_call">Desat. Reinicia la trucada per fer-ho servir.</string>
+    <string name="settings_voice_restart_call">Reinicia la trucada</string>
     <string name="settings_voice_page_turns_itself">Per si sol</string>
     <string name="settings_voice_page_turns_itself_note">%1$s escolta per si sol quan has acabat. No hi ha res a configurar.</string>
     <string name="settings_voice_page_turns_realtime">Ho configuro jo, amb Realtime</string>

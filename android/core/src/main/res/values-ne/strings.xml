@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">प्रणाली</string>
+    <string name="core_theme_violet_title">बैजनी</string>
     <string name="core_theme_graphite_title">ग्रेफाइट</string>
     <string name="core_theme_pink_title">गुलाबी</string>
     <string name="core_theme_clear_title">सफा रंग</string>

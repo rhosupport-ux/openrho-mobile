@@ -1,9 +1,9 @@
 package ai.opencode.feature.voice
 
-import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
@@ -77,6 +77,7 @@ import kotlinx.coroutines.delay
  * @param fullness 0 laid out as the card, 1 as the full sheet.
  * @param lineWidth the card's width: the transcript keeps it on the sheet too, so its lines never
  * re-wrap as the shape grows or shrinks.
+ * @param statusShown the status waits until the ball, still shrinking to its place, is clear of it.
  */
 data class FloatingCallStageContentLayout(
     val width: Float,
@@ -84,12 +85,13 @@ data class FloatingCallStageContentLayout(
     val fullness: Float,
     val bloom: FloatingCallStageGeometry.Bloom,
     val lineWidth: Float = width,
+    val statusShown: Float = 1f,
 )
 
 /**
  * What the card and the full sheet show, laid out at the size it's given: the session and duration
  * above the bloom, the call's details (full sheet only) and status below it, the live transcript,
- * and the controls. The shape's surface and dot field are drawn by the floating call's surface.
+ * and Mute and End. The shape's surface and dot field are drawn by the floating call's surface.
  * Sizes in dp.
  *
  * [layout] is read while measuring and drawing, not composing: a drag between the card and the
@@ -135,18 +137,20 @@ fun FloatingCallStageContent(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.testTag("floating-call-status"),
+                modifier = Modifier.graphicsLayer { alpha = currentLayout().statusShown }.testTag("floating-call-status"),
             )
             FloatingCallTranscript(store)
-            FloatingCallStageControls(store = store, scale = { floatingCallControlDiameter(currentLayout().fullness) / CONTROL_DIAMETER })
+            FloatingCallStageControls(store = store)
         },
         modifier = modifier,
     ) { measurables, _ ->
         val now = currentLayout()
         val full = now.fullness
         val below = (now.bloom.y + now.bloom.radius).toFloat()
-        val controlsBottom = lerp(14f, 40f, full)
-        val row = max(44f, floatingCallControlDiameter(full))
+        val row = lerp(52f, 56f, full)
+        // The buttons' corners are concentric with the card's.
+        val inset = max(8f, (OpenCodeRadius.sheet - OpenCodeRadius.panel).value)
+        val controlsBottom = lerp(inset, 40f, full)
         val lineWidth = max(0f, min(now.width, now.lineWidth) - 48)
         val width = now.width.dp.roundToPx().coerceAtLeast(0)
         val height = now.height.dp.roundToPx().coerceAtLeast(0)
@@ -164,30 +168,24 @@ fun FloatingCallStageContent(
         val transcriptY = max(statusY + px(26f), statusY + statusText.height + px(6f))
         val transcriptHeight = max(0, px(now.height - controlsBottom - row - 12) - transcriptY)
         val transcript = measurables[4].measure(Constraints.fixed(px(lineWidth), transcriptHeight))
-        val controlsWidth = max(0, width - px(20f))
-        val controls = measurables[5].measure(Constraints.fixed(controlsWidth, px(CONTROL_DIAMETER)))
+        val controls = measurables[5].measure(Constraints.fixed(max(0, width - px(inset) * 2), px(row)))
         layout(width, height) {
             grabber.place((width - grabber.width) / 2, px(6f))
             header.place(0, px(lerp(14f, 16f, full)))
             detailsText.place(0, detailsY)
             statusText.place(0, statusY)
             transcript.place((width - transcript.width) / 2, transcriptY)
-            // The controls grow toward the sheet's size about their centre line.
-            controls.place(px(10f), px(now.height - controlsBottom - row / 2) - controls.height / 2)
+            controls.place(px(inset), px(now.height - controlsBottom - row))
         }
     }
 }
-
-/** The card's control circles, and the sheet's, a little bigger. */
-private const val CONTROL_DIAMETER = 54f
-
-private fun floatingCallControlDiameter(fullness: Float): Float = lerp(CONTROL_DIAMETER, 62f, fullness)
 
 @Composable
 private fun FloatingCallStageHeader(store: VoiceStoreOf, status: String, onMinimize: () -> Unit, modifier: Modifier = Modifier) {
     val title by store.observe { it.sessionTitle }
     val connectedAt by store.observe { it.connectedAt }
     val minimizeDescription = stringResource(R.string.voice_stage_minimize_description)
+    val settingsDescription = stringResource(ai.opencode.core.R.string.common_settings)
     Row(
         modifier.padding(start = 18.dp, end = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -212,6 +210,16 @@ private fun FloatingCallStageHeader(store: VoiceStoreOf, status: String, onMinim
         Box(
             Modifier
                 .size(48.dp)
+                .clickable(role = Role.Button) { store.send(VoiceFeature.Action.SettingsTapped) }
+                .openCodeTapTarget()
+                .semantics { contentDescription = settingsDescription },
+            contentAlignment = Alignment.Center,
+        ) {
+            OpenCodeIcon(SFSymbol.Gearshape, null, tint = OpenCodeTheme.colors.secondaryText, size = 20.dp)
+        }
+        Box(
+            Modifier
+                .size(48.dp)
                 .clickable(role = Role.Button, onClick = onMinimize)
                 .openCodeTapTarget()
                 .semantics { contentDescription = minimizeDescription },
@@ -222,27 +230,24 @@ private fun FloatingCallStageHeader(store: VoiceStoreOf, status: String, onMinim
     }
 }
 
-/** One row of equal circles on one baseline; names only for TalkBack. */
+/** Mute and End, two equal capsules across the row. */
 @Composable
-private fun FloatingCallStageControls(store: VoiceStoreOf, scale: () -> Float, modifier: Modifier = Modifier) {
-    val diameter = CONTROL_DIAMETER
+private fun FloatingCallStageControls(store: VoiceStoreOf, modifier: Modifier = Modifier) {
     val isMuted by store.observe { it.isMuted }
     val isLive by store.observe { it.phase == VoiceFeature.State.Phase.Live }
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         FloatingCallControl(
             name = if (isMuted) stringResource(R.string.voice_unmute) else stringResource(R.string.voice_mute),
             symbol = if (isMuted) SFSymbol.MicSlashFill else SFSymbol.MicFill,
-            diameter = diameter,
-            scale = scale,
             isOn = isMuted,
             isEnabled = isLive,
         ) { store.send(VoiceFeature.Action.MuteTapped) }
-        FloatingCallControl(name = stringResource(R.string.voice_stage_pause), symbol = SFSymbol.PauseFill, diameter = diameter, scale = scale, isPlaceholder = true) {}
-        FloatingCallControl(name = stringResource(R.string.voice_stage_camera), symbol = SFSymbol.VideoFill, diameter = diameter, scale = scale, isPlaceholder = true) {}
-        FloatingCallControl(name = stringResource(CoreR.string.common_add), symbol = SFSymbol.Plus, diameter = diameter, scale = scale, isPlaceholder = true) {}
-        FloatingCallControl(name = stringResource(R.string.voice_floating_end_description), symbol = SFSymbol.PhoneDownFill, diameter = diameter, scale = scale, isDestructive = true) {
-            store.send(VoiceFeature.Action.EndPressed)
-        }
+        FloatingCallControl(
+            name = stringResource(R.string.voice_notification_end),
+            spokenName = stringResource(R.string.voice_floating_end_description),
+            symbol = SFSymbol.PhoneDownFill,
+            isDestructive = true,
+        ) { store.send(VoiceFeature.Action.EndPressed) }
     }
 }
 

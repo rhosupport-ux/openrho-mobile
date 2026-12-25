@@ -10,11 +10,15 @@ import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.settings.SettingsFeature
+import ai.opencode.feature.settings.SettingsPage
 import ai.opencode.feature.voice.ServerVoiceSupport
 import ai.opencode.feature.voice.VoiceFeature
+import ai.opencode.feature.voice.VoiceSettingsPage
 import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
@@ -109,6 +113,30 @@ class DrawerCallTests {
         assertEquals("ses_newer", store.state.sessionDetail?.voice?.target?.sessionID)
         assertTrue(store.state.isDrawerOpen)
         assertTrue("No haptic of its own: the call's start plays it", haptics.isEmpty())
+    }
+
+    /** The call card's gear: Voice is the page Settings shows, so one Back is back at the call. */
+    @Test
+    fun theCallsGearOpensVoiceAndOneBackClosesIt() = runTest {
+        voiceSetUp(true)
+        val store = store(backgroundScope) {
+            val home = home().showing(newer)
+            home.copy(sessionDetail = home.sessionDetail?.copy(voice = VoiceFeature.State(server, newer).withPhase(VoiceFeature.State.Phase.Live)))
+        }
+        fun call(action: VoiceFeature.Action) = HomeFeature.Action.detail(SessionFeature.Action.Voice(PresentationAction.Presented(action)))
+        fun settings(action: SettingsFeature.Action) = HomeFeature.Action.SettingsScreen(PresentationAction.Presented(action))
+        store.send(call(VoiceFeature.Action.SettingsTapped))
+        store.receive(call(VoiceFeature.Action.Delegate(VoiceFeature.DelegateAction.OpenVoiceSettings(VoiceSettingsPage.voice))))
+        assertEquals(SettingsFeature.State.Root.voice, store.state.settings?.root)
+        assertEquals(emptyList<SettingsPage>(), store.state.settings?.path)
+
+        store.send(settings(SettingsFeature.Action.Delegate(SettingsFeature.SettingsDelegate.RestartCall)))
+        store.receive(call(VoiceFeature.Action.RestartTapped))
+        assertTrue("Settings stays open", store.state.isSettingsShown)
+
+        store.send(settings(SettingsFeature.Action.BackTapped))
+        store.receive(settings(SettingsFeature.Action.Delegate(SettingsFeature.SettingsDelegate.Close)))
+        assertFalse(store.state.isSettingsShown)
     }
 
     @Test

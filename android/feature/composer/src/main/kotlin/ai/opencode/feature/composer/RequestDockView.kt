@@ -185,7 +185,22 @@ data class RequestDockContext(
     val isVisible: Boolean = true,
     /** Something is being dictated (`hasLiveDictation || dictationHold != nil`): a pick never auto-advances then. */
     val isDictating: Boolean = false,
+    /** The computer lets in only single chats. */
+    val onlyChats: Boolean = false,
 )
+
+/** How far a yes may reach. A computer that lets in only single chats takes one for this chat at most, and none for good. */
+internal enum class YesReach {
+    Once, Chat, Always;
+
+    companion object {
+        operator fun invoke(onlyChats: Boolean, save: List<String>?) = when {
+            !onlyChats -> Always
+            save.isNullOrEmpty() -> Chat
+            else -> Once
+        }
+    }
+}
 
 /**
  * A pending request's panel, grown up out of the composer on its surface. The composer's own row
@@ -1159,8 +1174,9 @@ private class DockScope(
                 }
             }
         }
+        val reach = YesReach(context.onlyChats, permission.save)
         Column(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (pick.isChoosingAlways) {
+            if (pick.isChoosingAlways && reach == YesReach.Always) {
                 SideBySideOrStacked(spacing = 8.dp) {
                     actionButton(stringResource(R.string.composer_guard_back), primary = false, progress = null, onClick = { onPick(pick.copy(isChoosingAlways = false)) })
                     actionButton(
@@ -1188,11 +1204,11 @@ private class DockScope(
             } else {
                 SideBySideOrStacked(spacing = 8.dp) {
                     actionButton(stringResource(R.string.composer_guard_yes_once), primary = true, progress = DockAction.Once, onClick = { answer(OpenCodePermissionReply.Once, null, DockAction.Once) })
-                    actionButton(stringResource(R.string.composer_guard_yes_chat), primary = false, progress = DockAction.Always, onClick = { answer(OpenCodePermissionReply.Always, GuardScope.Chat, DockAction.Always) })
+                    if (reach != YesReach.Once) actionButton(stringResource(R.string.composer_guard_yes_chat), primary = false, progress = DockAction.Always, onClick = { answer(OpenCodePermissionReply.Always, GuardScope.Chat, DockAction.Always) })
                 }
                 SideBySideOrStacked(spacing = 8.dp) {
                     val mayAlways = pick.scopes(question).isNotEmpty()
-                    actionButton(
+                    if (reach == YesReach.Always) actionButton(
                         stringResource(if (mayAlways) R.string.composer_guard_always else R.string.composer_guard_asked_each_time),
                         primary = false,
                         progress = null,
@@ -1337,7 +1353,7 @@ private class DockScope(
     fun PermissionButtons(permission: OpenCodePermissionRequest) {
         val busy = responding(permission.id)
         val actionsEnabled = enabled && !busy
-        val save = permission.save?.takeIf { it.isNotEmpty() }
+        val save = permission.save?.takeIf { it.isNotEmpty() && YesReach(context.onlyChats, it) == YesReach.Always }
         val showScopeText = stringResource(R.string.composer_request_show_scope_action)
         // Side by side, one size, while the titles fit; stacked at larger sizes.
         SideBySideOrStacked(spacing = 8.dp) {

@@ -31,8 +31,9 @@ struct SettingsPresentation: ViewModifier {
   /// What the push shows, fixed as it opens so closing never swaps it.
   @State private var root = Root.settings
 
-  /// Settings, or What’s New opened from the drawer’s row, pushed the same way.
-  enum Root { case settings, whatsNew }
+  /// Settings, What’s New opened from the drawer’s row, or Voice from a
+  /// call's gear, pushed the same way.
+  enum Root { case settings, whatsNew, voice }
 
   /// How far Home moves left, and how much it dims, under open Settings.
   static let parallax: CGFloat = 0.3
@@ -80,7 +81,12 @@ struct SettingsPresentation: ViewModifier {
       // the push itself staying shown) cross-fades to Settings' root.
       .onChange(of: store.whatsNew.isPresented) { _, presented in
         guard !presented, store.isSettingsShown, isMounted, root == .whatsNew else { return }
-        withAnimation(Motion.swap.animation(reduceMotion: reducedMotion)) { root = .settings }
+        withAnimation(Motion.swap.animation(reduceMotion: reducedMotion)) { root = store.settingsForCall ? .voice : .settings }
+      }
+      // A call's gear, tapped over another page of Settings.
+      .onChange(of: store.settingsForCall) { _, forCall in
+        guard forCall, store.isSettingsShown, isMounted, root != .voice else { return }
+        withAnimation(Motion.swap.animation(reduceMotion: reducedMotion)) { root = .voice }
       }
 #if DEBUG
       .onAppear { SettingsLabTrigger.bridge }
@@ -97,7 +103,22 @@ struct SettingsPresentation: ViewModifier {
     case .whatsNew:
       WhatsNewStack(store: store, navigator: navigator, onClose: { store.isSettingsShown = false })
         .hidesFromProblemReports()
+    case .voice: voiceRoot
     }
+  }
+
+  private var voiceRoot: some View {
+    NavigationStack {
+      VoiceSettingsView(server: store.server, sessions: store.sessions) { store.send(.settings($0)) }
+        .toolbar {
+          ToolbarItem(placement: .topBarLeading) {
+            Button("Back", systemImage: "chevron.backward") { store.isSettingsShown = false }
+              .accessibilityIdentifier("BackButton")
+          }
+        }
+        .background { SettingsNavigationReader(navigator: navigator).frame(width: 0, height: 0) }
+    }
+    .accessibilityAction(.escape) { navigator.escape() }
   }
 
   private var settingsRoot: some View {
@@ -140,7 +161,7 @@ struct SettingsPresentation: ViewModifier {
     navigator.onSwipeChange = swipeChanged
     navigator.onSwipeEnd = swipeEnded
     UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-    let opening: Root = store.whatsNew.isPresented ? .whatsNew : .settings
+    let opening: Root = store.whatsNew.isPresented ? .whatsNew : store.settingsForCall ? .voice : .settings
     if isMounted {
       // Reopened while still sliding out: it shows what was asked for now.
       root = opening

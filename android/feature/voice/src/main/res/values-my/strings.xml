@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">အသံခေါ်ဆိုမှု</string>
     <string name="voice_floating_orb_show_controls">ခေါ်ဆိုမှု ထိန်းချုပ်ခလုတ်များကို ပြပါ</string>
     <string name="voice_floating_end_description">အသံခေါ်ဆိုမှုကို အဆုံးသတ်ပါ</string>
-    <string name="voice_floating_control_placeholder_state">ဤစမ်းသပ်ဗားရှင်းတွင် မရနိုင်ပါ</string>
     <string name="voice_floating_duration_description">ခေါ်ဆိုမှုကြာချိန်</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">ချုံ့ပါ</string>
     <string name="voice_mute">အသံပိတ်ပါ</string>
     <string name="voice_unmute">အသံဖွင့်ပါ</string>
-    <string name="voice_stage_pause">ခဏရပ်ပါ</string>
-    <string name="voice_stage_camera">ကင်မရာ</string>
     <string name="voice_transcript_empty">သင့်စက်ရှင်ကို တစ်ခုခု ပြောပါ။</string>
     <string name="voice_transcript_you">သင်</string>
     <string name="voice_transcript_user_line_description">သင်: %1$s</string>

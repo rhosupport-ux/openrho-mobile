@@ -32,6 +32,8 @@
     <string name="settings_voice_page_loudness_high">ጫጫታ ያለው ክፍል</string>
     <string name="settings_voice_page_normal">ወደ መደበኛው ተመለስ</string>
     <string name="settings_voice_page_turns_footer">በማንኛውም ጊዜ መግለጥ ይችላሉ። የሚቀጥለው ጥሪ በዚህ ይጀምራል።</string>
+    <string name="settings_voice_waits_for_call">ተቀምጧል። ለመጠቀም ጥሪውን እንደገና ይጀምሩ።</string>
+    <string name="settings_voice_restart_call">ጥሪውን እንደገና ጀምር</string>
     <string name="settings_voice_page_turns_itself">ራሱ በራሱ</string>
     <string name="settings_voice_page_turns_itself_note">%1$s እንደተጠናቀቁ ራሱ ይሰማል። ምንም ማስተካከያ የለም።</string>
     <string name="settings_voice_page_turns_realtime">በራሴ አስተካክል፣ ከRealtime ጋር</string>

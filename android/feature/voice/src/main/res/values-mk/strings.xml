@@ -12,7 +12,6 @@
     <string name="voice_floating_orb_description">Гласовен повик</string>
     <string name="voice_floating_orb_show_controls">Прикажи ги контролите за повикот</string>
     <string name="voice_floating_end_description">Заврши гласовен повик</string>
-    <string name="voice_floating_control_placeholder_state">Не е достапно во овој прототип</string>
     <string name="voice_floating_duration_description">Траење на повикот</string>
 
     <!-- Floating call stage -->
@@ -20,8 +19,6 @@
     <string name="voice_stage_minimize_description">Минимизирај</string>
     <string name="voice_mute">Исклучи микрофон</string>
     <string name="voice_unmute">Вклучи микрофон</string>
-    <string name="voice_stage_pause">Паузирај</string>
-    <string name="voice_stage_camera">Камера</string>
     <string name="voice_transcript_empty">Кажи нешто во твојата сесија.</string>
     <string name="voice_transcript_you">Ти</string>
     <string name="voice_transcript_user_line_description">Ти: %1$s</string>

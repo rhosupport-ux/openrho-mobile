@@ -36,6 +36,7 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Süsteem</string>
+    <string name="core_theme_violet_title">Violetne</string>
     <string name="core_theme_graphite_title">Grafiit</string>
     <string name="core_theme_pink_title">Roosa</string>
     <string name="core_theme_clear_title">Läbipaistvad värvid</string>
