@@ -21,6 +21,7 @@ import ai.opencode.feature.session.state.AgentState
 import ai.opencode.feature.session.words
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.chat.CHAT_AGENT
 import ai.opencode.server.friendlyName
 import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -118,6 +119,9 @@ data class DrawerListRow(
     val serverLabel: String? = null,
 ) {
     enum class Unsent { Sending, Failed }
+
+    /** The project its square shows. A Chat chat has a folder of its own that says nothing: no square. */
+    val shownProject: OpenCodeProject? get() = project.takeUnless { session.agent == CHAT_AGENT }
 
     /** The row's project among every listed server's. */
     val groupID: String? get() = project?.let { if (remote) server.persistenceID + "|" + it.id else it.id }

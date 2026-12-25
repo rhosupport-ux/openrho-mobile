@@ -87,8 +87,8 @@ class PairingLinkNameTests {
         } finally {
             fixture.close()
         }
-        assertEquals("Server", friendlyServerName("https://violet-otter-lamp.opentunnel.xyz"))
-        assertEquals("Server", friendlyServerName("https://decreased-metal.trycloudflare.com"))
+        assertEquals("Your Computer", friendlyServerName("https://violet-otter-lamp.opentunnel.xyz"))
+        assertEquals("Your Computer", friendlyServerName("https://decreased-metal.trycloudflare.com"))
         for (nothing in listOf(null, "", "localhost", "10.0.0.5", "localhost.localdomain")) assertNull(computerName(nothing))
     }
 }

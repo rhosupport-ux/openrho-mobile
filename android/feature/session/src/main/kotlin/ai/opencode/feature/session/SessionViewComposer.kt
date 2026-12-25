@@ -566,6 +566,7 @@ fun SessionComposer(
     val snapshot by store.observe { ComposerSnapshot.of(it) }
     val returnKeySends by remember(store) { store.state.returnKeySends.flow }.collectAsState(store.state.returnKeySends.value)
     val agentSelection by remember(store) { store.state.agentSelection.isEnabled.flow }.collectAsState(store.state.agentSelection.isEnabled.value)
+    val isChatSide by store.observe { it.isChatSide }
     val showsMic by remember { shared(SharedKeys.dictation).flow }.collectAsState(shared(SharedKeys.dictation).value)
     val autocomplete by store.observe { it.autocomplete }
     val reducedMotion = rememberReduceMotion()
@@ -584,7 +585,8 @@ fun SessionComposer(
         s = snapshot,
         reducedMotion = reducedMotion,
         returnKeySends = returnKeySends,
-        agentSelection = agentSelection,
+        // A Chat chat runs with the chat agent: there is no agent to pick.
+        agentSelection = agentSelection && !isChatSide,
         showsMic = showsMic,
         autocomplete = autocomplete,
         focus = {

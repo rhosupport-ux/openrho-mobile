@@ -24,13 +24,13 @@ class ServerSwitchingTests {
         assertEquals("My Mac", server("http://192.168.1.20:4096", listOf("http://my-mac.local:4096")))
         assertEquals("Devbox", server("https://devbox.example.com", emptyList()))
         // IPv4, with and without a port.
-        assertEquals("Server 20", server("http://192.168.1.20:4096", emptyList()))
-        assertEquals("Server 4", server("http://10.0.0.4", emptyList()))
+        assertEquals("Computer 20", server("http://192.168.1.20:4096", emptyList()))
+        assertEquals("Computer 4", server("http://10.0.0.4", emptyList()))
         // IPv6, bracketed with a port, bracketed without, and with a zone.
-        assertEquals("Server 1", server("http://[fd7a:115c:a1e0::1]:4096", emptyList()))
-        assertEquals("Server 1", server("http://[::1]", emptyList()))
-        assertEquals("Server 1c2d", friendlyServerName("fe80::1c2d%en0"))
-        assertEquals("Server 5", friendlyServerName("[fd7a:115c::5]:4096"))
+        assertEquals("Computer 1", server("http://[fd7a:115c:a1e0::1]:4096", emptyList()))
+        assertEquals("Computer 1", server("http://[::1]", emptyList()))
+        assertEquals("Computer 1c2d", friendlyServerName("fe80::1c2d%en0"))
+        assertEquals("Computer 5", friendlyServerName("[fd7a:115c::5]:4096"))
         assertEquals("Studio", friendlyServerName("studio:4096"))
         // The user's own name always wins.
         val named = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "").copy(name = "Kit’s Studio")
@@ -43,17 +43,17 @@ class ServerSwitchingTests {
         val first = server("http://10.0.2.2:4196")
         val second = server("http://10.0.2.2:4197")
         val saved = listOf(first, second, server("http://192.168.1.20:4096"))
-        assertEquals("Server 2 · 4196", first.friendlyName(among = saved))
-        assertEquals("Server 2 · 4197", second.friendlyName(among = saved))
+        assertEquals("Computer 2 · 4196", first.friendlyName(among = saved))
+        assertEquals("Computer 2 · 4197", second.friendlyName(among = saved))
         // No collision: the name is unchanged.
-        assertEquals("Server 20", saved[2].friendlyName(among = saved))
-        assertEquals("Server 2", first.friendlyName(among = listOf(first)))
+        assertEquals("Computer 20", saved[2].friendlyName(among = saved))
+        assertEquals("Computer 2", first.friendlyName(among = listOf(first)))
         // The same address and port (another user) has nothing to add.
-        assertEquals("Server 2", first.friendlyName(among = listOf(first, first.copy(username = "kit"))))
+        assertEquals("Computer 2", first.friendlyName(among = listOf(first, first.copy(username = "kit"))))
         // A chosen name stays as given; the unnamed one still says which it is.
         val named = server("http://10.0.2.2:4197", name = "Server 2")
         assertEquals("Server 2", named.friendlyName(among = listOf(first, named)))
-        assertEquals("Server 2 · 4196", first.friendlyName(among = listOf(first, named)))
+        assertEquals("Computer 2 · 4196", first.friendlyName(among = listOf(first, named)))
         // A port the address leaves out is its scheme's.
         assertEquals("Devbox · 443", server("https://devbox.example.com").friendlyName(among = listOf(server("https://devbox.example.com"), server("http://devbox.example.com:4096"))))
     }

@@ -388,12 +388,12 @@
     <string name="session_chat_connectors_loading">Loading…</string>
     <string name="session_chat_connectors_empty">This computer offers no connectors.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_each">Uses a little more: %1$s</string>
+    <string name="session_chat_connectors_each">Reads a little more: %1$s tokens</string>
     <string name="session_chat_connectors_not_ready">Not connected</string>
     <string name="session_chat_connectors_connect_hint">Connect it on your computer.</string>
     <!-- %1$s is a rounded number, such as 290. -->
-    <string name="session_chat_connectors_cost">Uses a little more in all: %1$s</string>
-    <string name="session_chat_connectors_free">Adds nothing to an answer.</string>
+    <string name="session_chat_connectors_cost">What is on adds a little to every answer: about %1$s tokens.</string>
+    <string name="session_chat_connectors_free">All off. Turn on what this chat needs. Each one adds a little to every answer.</string>
     <string name="session_switch_agent_failed">Couldn’t switch agent: %1$s</string>
     <string name="session_switch_model_failed">Couldn’t switch model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Couldn’t send the pending message now: %1$s</string>

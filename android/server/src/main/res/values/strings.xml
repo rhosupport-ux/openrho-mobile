@@ -103,8 +103,8 @@
     <string name="server_pairing_origin_path">has a path, and the server must be at the root of its address</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Your Computer</string>
+    <string name="server_friendly_name_numbered">Computer %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">The connection dropped after the message was sent, so it may have arrived.</string>
