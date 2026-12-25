@@ -22,9 +22,9 @@ final class TwoComputersUITests: FixtureUITestCase {
     let request = URLRequest(url: try XCTUnwrap(URL(string: "\(serverURL)/api/info")), timeoutInterval: 5)
     do { _ = try await URLSession.shared.data(for: request) } catch { throw XCTSkip("Start scripts/two-computers-fixture.py first") }
     launch(arguments: interfaceStyleArguments(appearance))
-    let openSessions = button("Open sessions")
-    XCTAssertTrue(openSessions.waitForExistence(timeout: 60))
-    tap(openSessions)
+    let openChats = button("Open chats")
+    XCTAssertTrue(openChats.waitForExistence(timeout: 60))
+    tap(openChats)
     XCTAssertTrue(row("pawn").waitForExistence(timeout: 30))
   }
 
