@@ -20,9 +20,9 @@ struct TerminalsFeature: Reducer {
     var isOnScreen = false
     var isSceneActive = true
 
-    init(current: OpenCodeServer?, saved: [OpenCodeServer]) {
+    init(current: OpenCodeServer?, saved: [OpenCodeServer], machines: [OwnMachine] = []) {
       let inUse = saved.filter { $0.persistenceID == current?.persistenceID }
-      let others = saved.filter { $0.persistenceID != current?.persistenceID }
+      let others = (saved.filter { $0.persistenceID != current?.persistenceID } + machines.map(\.server))
         .sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
       computers = (inUse + others).map { Computer(server: $0) }
     }
@@ -37,6 +37,9 @@ struct TerminalsFeature: Reducer {
     var server: OpenCodeServer
     var reach: Reach = .waiting
     var terminals: [Terminal] = []
+    var hasTmux = true
+    /// A fingerprint, or the line for this iPhone’s key: what the words of an ssh `reach` speak of.
+    var detail: String?
 
     var id: String { server.persistenceID }
     /// As a notification and the Shortcuts app name it.
@@ -47,7 +50,13 @@ struct TerminalsFeature: Reducer {
       case let .success(list):
         reach = .here
         terminals = list.terminals
+        hasTmux = list.tmux != "missing"
+        detail = nil
       case let .failure(error):
+        if let atTheDoor = Reach(atTheDoor: error) {
+          (reach, detail, terminals) = (atTheDoor, error.message, [])
+          return
+        }
         reach = switch error.statusCode {
         case 401: .signInFailed
         case 403: .notAllowed
@@ -62,6 +71,24 @@ struct TerminalsFeature: Reducer {
 
   enum Reach: Equatable, Sendable {
     case waiting, here, off, notAllowed, unsupported, signInFailed
+    /// By ssh, never seen before: nothing goes there until the person said yes to its fingerprint.
+    case newServer
+    /// By ssh, and not the one the person said yes to. There is no way past it.
+    case changedServer
+    /// By ssh, and it doesn’t know this iPhone’s key yet.
+    case keyNotThere
+
+    init?(atTheDoor error: OpenCodeClientError) {
+      switch error.refusal {
+      case SshTerminals.Refusal.newServer: self = .newServer
+      case SshTerminals.Refusal.changedServer: self = .changedServer
+      case SshTerminals.Refusal.keyNotThere: self = .keyNotThere
+      default: return nil
+      }
+    }
+
+    /// Asked again only when the person says so: a server shuts out whoever keeps failing at its door.
+    var waitsForPerson: Bool { self == .newServer || self == .changedServer || self == .keyNotThere }
 
     /// Nil while it is waited for and when it is there.
     var words: String? {
@@ -71,6 +98,12 @@ struct TerminalsFeature: Reducer {
       case .notAllowed: "Terminals are off for this iPhone. Turn them on in OpenRho on the computer."
       case .unsupported: "Update OpenRho on this computer to open its terminals here."
       case .signInFailed: "The sign-in for this computer no longer works. Connect it again."
+      case .newServer:
+        "First time here. Whoever answers at this address shows the fingerprint below. If you can, compare it with the one your computer or provider gives. From then on only this one is let in."
+      case .changedServer:
+        "Stopped: another computer answers at this address than the one you trusted. Nothing was sent to it. It may have been set up anew, or someone stands in between. If you know why, remove it here and add it again. It shows this fingerprint now:"
+      case .keyNotThere:
+        "This computer doesn’t know your iPhone yet. Run this line once in a terminal on it, signed in as the same user. It adds this iPhone’s key and changes nothing else."
       }
     }
   }
@@ -104,6 +137,11 @@ struct TerminalsFeature: Reducer {
     case shellClosed
     case troubleSeen
     case asksForLockChanged(Bool)
+    case machineAdded(OwnMachine)
+    /// Yes to the fingerprint that was on the screen.
+    case machineTrusted(computerID: String, fingerprint: String)
+    case machineRemoved(computerID: String)
+    case askAgainTapped(computerID: String)
   }
 
   nonisolated private enum CancelID: Hashable, Sendable { case watch, open }
@@ -210,8 +248,40 @@ struct TerminalsFeature: Reducer {
         guard state.lock == .open else { return .none }
         state.$asksForLock.withLock { $0 = asks }
         return .none
+
+      case let .machineAdded(machine):
+        guard state.lock == .open else { return .none }
+        @Shared(.ownMachines) var machines
+        if !machines.contains(where: { $0.id == machine.id }) { $machines.withLock { $0.append(machine) } }
+        if !state.computers.contains(where: { $0.id == machine.id }) { state.computers.append(Computer(server: machine.server)) }
+        return watch(state)
+
+      case let .machineTrusted(id, fingerprint):
+        guard let index = state.computers.firstIndex(where: { $0.id == id }),
+          state.computers[index].reach == .newServer, state.computers[index].detail == fingerprint
+        else { return .none }
+        @Shared(.ownMachines) var machines
+        $machines.withLock { all in all.indices.filter { all[$0].id == id }.forEach { all[$0].trusted = fingerprint } }
+        return again(&state, id)
+
+      case let .machineRemoved(id):
+        @Shared(.ownMachines) var machines
+        $machines.withLock { $0.removeAll { $0.id == id } }
+        state.computers.removeAll { $0.id == id && $0.server.isOwnMachine }
+        forgetComputersTakenAway(state)
+        return watch(state)
+
+      case let .askAgainTapped(id):
+        return again(&state, id)
       }
     }
+  }
+
+  private func again(_ state: inout State, _ id: String) -> Effect<Action> {
+    guard let index = state.computers.firstIndex(where: { $0.id == id }) else { return .none }
+    state.computers[index].reach = .waiting
+    state.computers[index].detail = nil
+    return watch(state)
   }
 
   private var isFresh: Bool {
@@ -238,12 +308,13 @@ struct TerminalsFeature: Reducer {
   /// Asks each computer by itself, so a sleeping one holds up nobody.
   private func watch(_ state: State) -> Effect<Action> {
     guard state.isWatching else { return .cancel(id: CancelID.watch) }
-    return .merge(state.computers.map { computer in
+    return .merge(state.computers.filter { !$0.reach.waitsForPerson }.map { computer in
       .run { [client, clock] send in
         while !Task.isCancelled {
           let listing: Result<TerminalList, OpenCodeClientError>
           do throws(OpenCodeClientError) { listing = .success(try await client.list(computer.server)) } catch { listing = .failure(error) }
           await send(.listed(computerID: computer.id, listing))
+          if case let .failure(error) = listing, Reach(atTheDoor: error) != nil { return }
           try await clock.sleep(for: .seconds(3))
         }
       }

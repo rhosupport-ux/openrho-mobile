@@ -223,4 +223,57 @@ struct TerminalsFeatureTests {
     await store.send(.disappeared)
     await store.finish()
   }
+
+  private static func atTheDoor(_ refusal: String, _ said: String) -> Result<[Terminal], OpenCodeClientError> {
+    .failure(OpenCodeClientError(message: said, statusCode: 403, refusal: refusal))
+  }
+
+  @Test func aNewMachineWaitsForAYesToItsFingerprintAndThenForItsKey() async throws {
+    let machine = try #require(OwnMachine(name: "Shop", address: "shop", user: "me"))
+    @Shared(.ownMachines) var machines
+    let clock = TestClock()
+    let store = store(clock: clock)
+    lists.setValue([machine.id: Self.atTheDoor(SshTerminals.Refusal.newServer, "SHA256:one")])
+    await store.send(.task)
+    await store.receive(\.listed)
+    await store.send(.machineAdded(machine))
+    await store.receive { $0[case: \.listed]?.computerID == machine.id }
+    #expect(store.state.computers.last?.reach == .newServer)
+    #expect(store.state.computers.last?.detail == "SHA256:one")
+    await store.send(.machineTrusted(computerID: machine.id, fingerprint: "SHA256:other"))
+    #expect(machines.map(\.trusted) == [nil])
+
+    lists.setValue([machine.id: Self.atTheDoor(SshTerminals.Refusal.keyNotThere, "ecdsa-sha2-nistp256 AAAA openrho-iphone")])
+    await store.send(.machineTrusted(computerID: machine.id, fingerprint: "SHA256:one"))
+    #expect(machines.map(\.trusted) == ["SHA256:one"])
+    await store.receive { $0[case: \.listed]?.computerID == machine.id }
+    #expect(store.state.computers.last?.reach == .keyNotThere)
+
+    lists.setValue([:])
+    await store.send(.askAgainTapped(computerID: machine.id))
+    await store.receive { $0[case: \.listed]?.computerID == machine.id }
+    #expect(store.state.computers.last?.reach == .here)
+    await store.send(.machineRemoved(computerID: machine.id))
+    #expect(machines.isEmpty)
+    #expect(store.state.computers.count == 1)
+    await store.send(.disappeared)
+    await store.finish()
+  }
+
+  @Test func thereIsNoWayPastAChangedMachine() async throws {
+    var machine = try #require(OwnMachine(name: "Shop", address: "shop", user: "me"))
+    machine.trusted = "SHA256:one"
+    @Shared(.ownMachines) var machines
+    let store = store()
+    lists.setValue([machine.id: Self.atTheDoor(SshTerminals.Refusal.changedServer, "SHA256:two")])
+    await store.send(.task)
+    await store.receive(\.listed)
+    await store.send(.machineAdded(machine))
+    await store.receive { $0[case: \.listed]?.computerID == machine.id }
+    #expect(store.state.computers.last?.reach == .changedServer)
+    await store.send(.machineTrusted(computerID: machine.id, fingerprint: "SHA256:two"))
+    #expect(machines.map(\.trusted) == ["SHA256:one"])
+    await store.send(.disappeared)
+    await store.finish()
+  }
 }

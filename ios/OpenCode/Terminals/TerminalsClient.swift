@@ -108,15 +108,22 @@ nonisolated struct TerminalsClient: Sendable {
 
 nonisolated extension TerminalsClient: DependencyKey {
   static let liveValue = Self(
-    list: { server throws(OpenCodeClientError) in try await OpenCodeClient.requestTerminals(server) },
-    open: { server, opening throws(OpenCodeClientError) in try await OpenCodeClient.requestOpenTerminal(server, opening) },
+    list: { server throws(OpenCodeClientError) in
+      server.isOwnMachine ? try await SshTerminals.shared.list(server) : try await OpenCodeClient.requestTerminals(server)
+    },
+    open: { server, opening throws(OpenCodeClientError) in
+      server.isOwnMachine ? try await SshTerminals.shared.open(server) : try await OpenCodeClient.requestOpenTerminal(server, opening)
+    },
     stream: { server, id, viewer, after, hear throws(OpenCodeClientError) in
+      if server.isOwnMachine { return try await SshTerminals.shared.stream(server, id, viewer, after, hear) }
       try await OpenCodeClient.streamTerminal(server, id: id, viewer: viewer, after: after, hear: hear)
     },
     type: { server, id, viewer, n, data, size throws(OpenCodeClientError) in
+      if server.isOwnMachine { return try await SshTerminals.shared.type(viewer, data) }
       try await OpenCodeClient.requestType(server, id: id, viewer: viewer, n: n, data: data, size: size)
     },
     resize: { server, id, viewer, size throws(OpenCodeClientError) in
+      if server.isOwnMachine { return try await SshTerminals.shared.resize(viewer, size) }
       try await OpenCodeClient.requestResizeTerminal(server, id: id, viewer: viewer, size: size)
     }
   )

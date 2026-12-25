@@ -7,10 +7,13 @@ struct TerminalsView: View {
   @Environment(\.scenePhase) private var scenePhase
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
   @Shared(.terminalsDoor) private var door
+  @State private var addsMachine = false
   private let onClose: () -> Void
 
   init(current: OpenCodeServer?, saved: [OpenCodeServer], onClose: @escaping () -> Void) {
-    _store = State(initialValue: Store(initialState: TerminalsFeature.State(current: current, saved: saved)) { TerminalsFeature() })
+    @Shared(.ownMachines) var machines
+    let state = TerminalsFeature.State(current: current, saved: saved, machines: machines)
+    _store = State(initialValue: Store(initialState: state) { TerminalsFeature() })
     self.onClose = onClose
   }
 
@@ -49,10 +52,6 @@ struct TerminalsView: View {
   private var page: some View {
     if store.lock != .open {
       locked
-    } else if store.computers.isEmpty {
-      ContentUnavailableView(
-        "No Computer Yet", systemImage: "terminal", description: Text("Connect a computer first. Its terminals then stand here.")
-      )
     } else {
       ScrollView {
         LazyVStack(alignment: .leading, spacing: 12) {
@@ -61,7 +60,15 @@ struct TerminalsView: View {
               .foregroundStyle(ThemePalette.stopped)
               .onTapGesture { store.send(.troubleSeen) }
           }
+          if store.computers.isEmpty {
+            Text("No computer is connected for terminals yet. Pair one with OpenRho, or add one you reach by ssh.")
+              .foregroundStyle(ThemePalette.secondaryText)
+          }
           ForEach(store.computers) { computer($0) }
+          Button("Add a Computer by ssh", systemImage: "plus") { addsMachine = true }
+            .openCodeTapTarget()
+            .padding(.top, 12)
+            .accessibilityIdentifier("terminals-add-machine")
           Toggle("Ask for Face ID or Passcode Every Hour", isOn: Binding(get: { store.asksForLock }, set: { store.send(.asksForLockChanged($0)) }))
             .padding(.top, 24)
             .accessibilityIdentifier("terminals-ask-for-lock")
@@ -70,6 +77,7 @@ struct TerminalsView: View {
         .padding(.bottom, 24)
       }
       .background(ThemePalette.canvas)
+      .sheet(isPresented: $addsMachine) { AddMachineView { store.send(.machineAdded($0)) } }
       .accessibilityIdentifier("terminals")
     }
   }
@@ -107,11 +115,20 @@ struct TerminalsView: View {
           .labelStyle(.iconOnly)
           .openCodeTapTarget()
       }
+      if computer.server.isOwnMachine {
+        Menu("Options", systemImage: "ellipsis") {
+          Button("Remove This Computer", systemImage: "trash", role: .destructive) { store.send(.machineRemoved(computerID: computer.id)) }
+        }
+        .labelStyle(.iconOnly)
+        .openCodeTapTarget()
+      }
     }
     .frame(minHeight: 44)
     .padding(.top, 12)
     if computer.reach == .waiting { ProgressView() }
-    if let words = computer.reach.words ?? (computer.reach == .here && computer.terminals.isEmpty ? "Nothing is open on this computer." : nil) {
+    if computer.reach.waitsForPerson {
+      MachineAtTheDoor(computer: computer) { store.send($0) }
+    } else if let words = computer.words {
       Text(words)
         .foregroundStyle(ThemePalette.secondaryText)
     }
@@ -122,6 +139,18 @@ struct TerminalsView: View {
         }
       }
     }
+  }
+}
+
+private extension TerminalsFeature.Computer {
+  var words: String? {
+    if let words = reach.words { return words }
+    guard reach == .here else { return nil }
+    if server.isOwnMachine, !hasTmux {
+      return
+        "tmux isn’t installed here. You can open a terminal, but it ends when your iPhone sleeps or loses the connection. With tmux it keeps running."
+    }
+    return terminals.isEmpty ? "Nothing is open on this computer." : nil
   }
 }
 

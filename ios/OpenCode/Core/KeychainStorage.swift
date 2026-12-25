@@ -75,8 +75,9 @@ nonisolated struct KeychainStorage: Hashable, Sendable {
   }
 
   /// Keys that belong to this iPhone alone: a backup never brings them to
-  /// another one. The key door's own key, a sign-in and the Hugging Face key.
-  static let staysOnThisDevice: Set = ["key-door", "rhobear-account", "rhobear-pending-sign-in", "huggingface-api-key"]
+  /// another one. The key door's own key, a sign-in, the Hugging Face key and
+  /// the key for ssh.
+  static let staysOnThisDevice: Set = ["key-door", "rhobear-account", "rhobear-pending-sign-in", "huggingface-api-key", "terminals-phone-key"]
 
   func isThisDeviceOnly(_ key: String) -> Bool { thisDeviceOnly || Self.staysOnThisDevice.contains(key) }
 

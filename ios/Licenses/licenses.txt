@@ -17,6 +17,14 @@ sherpa-onnx, the voice on this phone
 https://github.com/k2-fsa/sherpa-onnx
 Material Symbols
 https://github.com/google/material-design-icons
+swift-asn1
+https://github.com/apple/swift-asn1
+swift-crypto
+https://github.com/apple/swift-crypto
+swift-nio
+https://github.com/apple/swift-nio
+swift-nio-ssh
+https://github.com/apple/swift-nio-ssh
 
 Apache License
 Version 2.0, January 2004
@@ -447,6 +455,8 @@ Unless required by applicable law or agreed to in writing, software distributed 
 
 swift-argument-parser
 https://github.com/apple/swift-argument-parser
+swift-atomics
+https://github.com/apple/swift-atomics
 swift-collections
 https://github.com/apple/swift-collections
 swift-docc-plugin
@@ -455,6 +465,8 @@ swift-docc-symbolkit
 https://github.com/swiftlang/swift-docc-symbolkit
 swift-syntax
 https://github.com/swiftlang/swift-syntax
+swift-system
+https://github.com/apple/swift-system
 
 Apache License
 Version 2.0, January 2004

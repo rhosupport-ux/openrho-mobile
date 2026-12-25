@@ -577,9 +577,7 @@ struct HomeView: View {
         .padding(.top, 8)
         .padding(.horizontal, DrawerMetrics.textInset)
       }
-      DrawerTerminalsRow(
-        hasComputers: savedServers.contains { !$0.isThisPhone && !(store.onlyChats && $0.persistenceID == store.server.persistenceID) }
-      )
+      DrawerTerminalsRow()
     }
     .windowControlsClearance()
   }
