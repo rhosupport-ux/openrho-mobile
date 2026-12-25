@@ -35,4 +35,16 @@
     <string name="local_connector_full">Ieslēgti %1$d rīki, un modelis tālrunī nespēj atšķirt vairāk. Vispirms izslēdz vienu.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Šī ierīce (%1$s) to nevarēja saglabāt. Pārbaudi, vai vēl ir vieta.</string>
+    <string name="local_mail_already_here">Šī pastkaste jau ir šeit.</string>
+    <string name="local_mail_save_failed">Šo pastkasti neizdevās saglabāt šajā ierīcē (%1$s). Vai vēl ir vieta?</string>
+    <string name="local_mail_refused_app_password">%1$s to nepieņēma. Tas prasa lietotnes paroli, nevis to, ar ko pierakstāties.</string>
+    <string name="local_mail_refused_usual_password">%1$s to nepieņēma. Pārbaudiet paroli un vai tā pasta iestatījumi ļauj citām programmām lasīt jūsu pastu.</string>
+    <string name="local_mail_refused">Serveris nepieņēma šo adresi un paroli. Daži uzņēmumi prasa lietotnes paroli.</string>
+    <string name="local_mail_no_passwords">%1$s ielaiž lietotnes tikai caur savu pieteikšanās lapu. Tas šeit vēl nedarbojas.</string>
+    <string name="local_mail_not_mail">%1$s neatbildēja kā pasta serveris. Pārbaudiet servera nosaukumu.</string>
+    <string name="local_mail_not_safe">%1$s nespēja pierādīt, kas tas ir, tāpēc jūsu parole netika nosūtīta.</string>
+    <string name="local_mail_offline">Šai ierīcei (%1$s) pašlaik nav interneta.</string>
+    <string name="local_mail_no_server">Servera ar nosaukumu %1$s nav. Pārbaudiet tā nosaukumu un savu internetu.</string>
+    <string name="local_mail_silent">%1$s neatbildēja. Mēģiniet vēlreiz pēc brīža.</string>
+    <string name="local_mail_broke_off">Savienojums ar %1$s pārtrūka. Mēģiniet vēlreiz.</string>
 </resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Thư trên %1$s này</string>
+    <string name="settings_phone_mail_intro">%1$s này tự lấy thư của bạn, và một mô hình trên đó cho bạn biết điều gì cần đến bạn. Không có gì được gửi cho chúng tôi hay máy tính của bạn.</string>
+    <string name="settings_phone_mail_no_model">Tải một mô hình và nó sẽ cho bạn biết điều gì quan trọng.</string>
+    <string name="settings_phone_mail_check">Kiểm tra ngay</string>
+    <string name="settings_phone_mail_checking">Đang kiểm tra…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Lần xem gần nhất: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Tự kiểm tra</string>
+    <string name="settings_phone_mail_by_itself_footer">Khoảng 15 phút một lần, thưa hơn khi điện thoại nằm yên. Bạn nhận được thông báo khi có gì cần đến bạn.</string>
+    <string name="settings_phone_mail_no_notices">Thông báo đang tắt cho ứng dụng này, nên bạn sẽ không nhận được. Hãy bật trong cài đặt của Android.</string>
+    <string name="settings_phone_mail_matters">Cần đến bạn</string>
+    <string name="settings_phone_mail_unsorted">Chưa được sắp xếp</string>
+    <string name="settings_phone_mail_rest">Không có gì gấp (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Mô hình nói: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Không có người gửi</string>
+    <string name="settings_phone_mail_no_subject">Không có chủ đề</string>
+    <string name="settings_phone_mail_boxes">Hộp thư</string>
+    <string name="settings_phone_mail_add">Thêm hộp thư</string>
+    <string name="settings_phone_mail_address">Địa chỉ thư</string>
+    <string name="settings_phone_mail_app_password">Mật khẩu ứng dụng</string>
+    <string name="settings_phone_mail_server">Máy chủ, ví dụ imap.example.com</string>
+    <string name="settings_phone_mail_port">Cổng</string>
+    <string name="settings_phone_mail_reads_only">Nó chỉ đọc: không có gì trong hộp thư của bạn thay đổi, và thư vẫn chưa đọc. Mật khẩu ở lại trên %1$s này.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Mật khẩu ứng dụng là mật khẩu mà %1$s tạo riêng cho ứng dụng này. Bạn có thể thu hồi nó ở đó bất cứ lúc nào. Nó ở lại trên %2$s này.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s nhận mật khẩu thường dùng của bạn, khi cài đặt thư của họ cho phép chương trình khác đọc thư của bạn. Nó ở lại trên %2$s này.</string>
+    <string name="settings_phone_mail_allow_how">Cách cho phép ở %1$s</string>
+    <string name="settings_phone_mail_make_password">Cách tạo ở %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s chỉ cho ứng dụng vào qua trang đăng nhập riêng của họ. Điều đó chưa dùng được ở đây.</string>
+    <string name="settings_phone_mail_opens">Mở %1$s</string>
+    <string name="settings_phone_mail_read_why">Đọc lý do ở %1$s</string>
+    <string name="settings_phone_mail_server_more">Trang trợ giúp của công ty thư của bạn nêu máy chủ IMAP của họ. Cổng hầu như luôn là 993.</string>
+    <string name="settings_phone_mail_remove">Xóa</string>
+    <string name="settings_phone_mail_remove_title">Xóa hộp thư này?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Mật khẩu của %1$s và mọi thứ đã đọc từ đó rời khỏi %2$s này. Thư của bạn vẫn ở nguyên chỗ cũ.</string>
+    <string name="settings_phone_mail_keep">Giữ lại</string>
+</resources>

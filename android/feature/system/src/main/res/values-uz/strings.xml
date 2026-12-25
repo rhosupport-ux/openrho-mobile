@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Seanslar</string>
     <string name="system_share_pinned_header">Mahkamlangan</string>
     <string name="system_share_recents_header">Oxirgilar</string>
+    <string name="system_channel_mail">Pochta</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d ta xat sizni kutmoqda</item>
+        <item quantity="other">%1$d ta xat sizni kutmoqda</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d ta yangi xat</item>
+        <item quantity="other">%1$d ta yangi xat</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Hali saralanmagan. Nima muhimligini ko‘rish uchun sahifani oching.</string>
 </resources>

@@ -179,4 +179,12 @@
     <string name="system_share_sessions_title">ເຊດຊັນ</string>
     <string name="system_share_pinned_header">ປັກໝຸດໄວ້</string>
     <string name="system_share_recents_header">ຫຼ້າສຸດ</string>
+    <string name="system_channel_mail">ເມລ</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d ເມລຕ້ອງການທ່ານ</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d ເມລໃໝ່</item>
+    </plurals>
+    <string name="system_mail_not_sorted">ຍັງບໍ່ໄດ້ຈັດລຽງ. ເປີດໜ້ານີ້ເພື່ອເບິ່ງວ່າສິ່ງໃດສຳຄັນ.</string>
 </resources>

@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d Tools sind an, und ein Modell auf einem Handy kann nicht mehr alles auseinanderhalten. Schalte zuerst eines davon aus.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Dieses %1$s konnte das nicht speichern. Prüfe, ob noch Platz frei ist.</string>
+    <string name="local_mail_already_here">Dieses Postfach ist schon da.</string>
+    <string name="local_mail_save_failed">Dieses Postfach konnte auf diesem %1$s nicht gespeichert werden. Ist noch Platz?</string>
+    <string name="local_mail_refused_app_password">%1$s hat es nicht angenommen. Dort wird ein App-Passwort verlangt, nicht das, mit dem du dich anmeldest.</string>
+    <string name="local_mail_refused_usual_password">%1$s hat es nicht angenommen. Prüfe dein Passwort und ob die Mail-Einstellungen andere Programme deine Mail lesen lassen.</string>
+    <string name="local_mail_refused">Der Server hat diese Adresse und dieses Passwort nicht angenommen. Manche Anbieter wollen ein App-Passwort.</string>
+    <string name="local_mail_no_passwords">%1$s lässt Apps nur über die eigene Anmeldeseite hinein. Das geht hier noch nicht.</string>
+    <string name="local_mail_not_mail">%1$s hat nicht wie ein Mailserver geantwortet. Prüfe den Namen des Servers.</string>
+    <string name="local_mail_not_safe">%1$s konnte nicht beweisen, wer es ist, deshalb wurde dein Passwort nicht gesendet.</string>
+    <string name="local_mail_offline">Dieses %1$s hat gerade kein Internet.</string>
+    <string name="local_mail_no_server">Einen Server namens %1$s gibt es nicht. Prüfe den Namen und dein Internet.</string>
+    <string name="local_mail_silent">%1$s hat nicht geantwortet. Versuch es in einer Weile noch einmal.</string>
+    <string name="local_mail_broke_off">Die Verbindung zu %1$s ist abgebrochen. Versuch es noch einmal.</string>
 </resources>

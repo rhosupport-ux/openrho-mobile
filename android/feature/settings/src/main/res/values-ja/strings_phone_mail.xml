@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">この%1$sのメール</string>
+    <string name="settings_phone_mail_intro">この%1$sがメールを自分で取得し、中のモデルがあなたの対応が必要なものを教えます。私たちにも、あなたのパソコンにも、何も送られません。</string>
+    <string name="settings_phone_mail_no_model">モデルを入手すると、大事なものを教えてくれます。</string>
+    <string name="settings_phone_mail_check">今すぐ確認</string>
+    <string name="settings_phone_mail_checking">確認中…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">最後に確認: %1$s</string>
+    <string name="settings_phone_mail_by_itself">自動で確認</string>
+    <string name="settings_phone_mail_by_itself_footer">約15分おきに確認します。スマホが動かないときは間隔が長くなります。対応が必要なものがあれば通知します。</string>
+    <string name="settings_phone_mail_no_notices">このアプリの通知がオフなので、通知は届きません。Android の設定でオンにしてください。</string>
+    <string name="settings_phone_mail_matters">対応が必要</string>
+    <string name="settings_phone_mail_unsorted">未仕分け</string>
+    <string name="settings_phone_mail_rest">急ぎなし (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">モデルの判断: %1$s</string>
+    <string name="settings_phone_mail_no_sender">差出人なし</string>
+    <string name="settings_phone_mail_no_subject">件名なし</string>
+    <string name="settings_phone_mail_boxes">メールボックス</string>
+    <string name="settings_phone_mail_add">メールボックスを追加</string>
+    <string name="settings_phone_mail_address">メールアドレス</string>
+    <string name="settings_phone_mail_app_password">アプリパスワード</string>
+    <string name="settings_phone_mail_server">サーバー（例: imap.example.com）</string>
+    <string name="settings_phone_mail_port">ポート</string>
+    <string name="settings_phone_mail_reads_only">読むだけです。メールボックスは何も変わらず、メールは未読のままです。パスワードはこの%1$sの中にとどまります。</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">アプリパスワードは、%1$sがこのアプリ専用に作るパスワードです。いつでもそちらで取り消せます。この%2$sの中にとどまります。</string>
+    <string name="settings_phone_mail_usual_password_more">%1$sのメール設定で他のプログラムによるメールの読み取りを許可すると、いつものパスワードが使えます。パスワードはこの%2$sの中にとどまります。</string>
+    <string name="settings_phone_mail_allow_how">%1$sでの許可のしかた</string>
+    <string name="settings_phone_mail_make_password">%1$sでの作り方</string>
+    <string name="settings_phone_mail_no_password_here">%1$sは、アプリを自社のサインインページからしか受け付けません。ここではまだ使えません。</string>
+    <string name="settings_phone_mail_opens">%1$sを開きます</string>
+    <string name="settings_phone_mail_read_why">%1$sで理由を読む</string>
+    <string name="settings_phone_mail_server_more">お使いのメール会社のヘルプページに IMAP サーバー名が載っています。ポートはほぼ必ず 993 です。</string>
+    <string name="settings_phone_mail_remove">削除</string>
+    <string name="settings_phone_mail_remove_title">このメールボックスを削除しますか？</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$sのパスワードと、それで読み取った内容はすべてこの%2$sから消えます。メール自体は元の場所に残ります。</string>
+    <string name="settings_phone_mail_keep">残す</string>
+</resources>

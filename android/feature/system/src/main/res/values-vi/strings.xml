@@ -179,4 +179,12 @@
     <string name="system_share_sessions_title">Các cuộc trò chuyện</string>
     <string name="system_share_pinned_header">Đã ghim</string>
     <string name="system_share_recents_header">Gần đây</string>
+    <string name="system_channel_mail">Thư</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d thư cần đến bạn</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d thư mới</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Chưa được sắp xếp. Mở trang để xem điều gì quan trọng.</string>
 </resources>

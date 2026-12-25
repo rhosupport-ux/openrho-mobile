@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d գործիք միացված է, և հեռախոսի մոդելը չի կարող ավելիին զանազանել։ Սկզբում անջատեք մեկը։</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Այս սարքը (%1$s) չկարողացավ պահել սա։ Ստուգեք՝ տեղ մնացե՞լ է։</string>
+    <string name="local_mail_already_here">Այս փոստարկղն արդեն այստեղ է։</string>
+    <string name="local_mail_save_failed">Այս փոստարկղը չհաջողվեց պահել այս սարքում (%1$s)։ Տեղ կա՞։</string>
+    <string name="local_mail_refused_app_password">%1$s-ը չընդունեց այն։ Նա ուզում է հավելվածի գաղտնաբառ, ոչ թե այն, որով մտնում եք։</string>
+    <string name="local_mail_refused_usual_password">%1$s-ը չընդունեց այն։ Ստուգեք ձեր գաղտնաբառը և արդյոք նրա փոստի կարգավորումները թույլ են տալիս այլ ծրագրերին կարդալ ձեր փոստը։</string>
+    <string name="local_mail_refused">Սերվերը չընդունեց այս հասցեն և գաղտնաբառը։ Որոշ ընկերություններ պահանջում են հավելվածի գաղտնաբառ։</string>
+    <string name="local_mail_no_passwords">%1$s-ը հավելվածներին թույլ է տալիս մտնել միայն իր մուտքի էջով։ Սա այստեղ դեռ չի աշխատում։</string>
+    <string name="local_mail_not_mail">%1$s-ը չպատասխանեց որպես փոստի սերվեր։ Ստուգեք սերվերի անունը։</string>
+    <string name="local_mail_not_safe">%1$s-ը չկարողացավ ապացուցել, թե ով է, ուստի ձեր գաղտնաբառը չուղարկվեց։</string>
+    <string name="local_mail_offline">Այս սարքը (%1$s) հիմա ինտերնետ չունի։</string>
+    <string name="local_mail_no_server">%1$s անունով սերվեր չկա։ Ստուգեք նրա անունը և ձեր ինտերնետը։</string>
+    <string name="local_mail_silent">%1$s-ը չպատասխանեց։ Փորձեք կրկին մի փոքր անց։</string>
+    <string name="local_mail_broke_off">%1$s-ի հետ կապը խզվեց։ Փորձեք կրկին։</string>
 </resources>

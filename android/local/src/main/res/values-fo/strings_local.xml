@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d amboð eru tendrað, og ein fyrimynd á einari telefon kann ikki halda fleiri frá hvørjum øðrum. Sløkk eitt fyrst.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Tøkið (%1$s) fekk ikki goymt hetta. Kanna, um tað hevur pláss eftir.</string>
+    <string name="local_mail_already_here">Hendan postkassin er longu her.</string>
+    <string name="local_mail_save_failed">Hendan postkassin kundi ikki goymast á hesum tóli (%1$s). Er pláss eftir?</string>
+    <string name="local_mail_refused_app_password">%1$s tók ikki ímóti honum. Hann vil hava eitt app-loyniorð, ikki tað, tú ritar inn við.</string>
+    <string name="local_mail_refused_usual_password">%1$s tók ikki við tí. Kanna loyniorðið hjá tær, og um postuppsetingin hjá teimum loyvir øðrum forritum at lesa postin hjá tær.</string>
+    <string name="local_mail_refused">Ambætarin tók ikki ímóti hesi adressu og hesum loyniorði. Summar fyritøkur vilja hava eitt app-loyniorð.</string>
+    <string name="local_mail_no_passwords">%1$s sleppir bert appum inn gjøgnum sína egnu innritanarsíðu. Tað riggar ikki her enn.</string>
+    <string name="local_mail_not_mail">%1$s svaraði ikki sum ein postambætari. Kanna navnið á ambætaranum.</string>
+    <string name="local_mail_not_safe">%1$s kundi ikki prógva, hvør tað er, so loyniorðið hjá tær varð ikki sent.</string>
+    <string name="local_mail_offline">Hetta tólið (%1$s) hevur ikki net júst nú.</string>
+    <string name="local_mail_no_server">Eingin ambætari eitur %1$s. Kanna navnið á honum og netið hjá tær.</string>
+    <string name="local_mail_silent">%1$s svaraði ikki. Royn aftur um eina løtu.</string>
+    <string name="local_mail_broke_off">Sambandið við %1$s slitnaði. Royn aftur.</string>
 </resources>

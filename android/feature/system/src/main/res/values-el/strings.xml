@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Συνομιλίες</string>
     <string name="system_share_pinned_header">Καρφιτσωμένες</string>
     <string name="system_share_recents_header">Πρόσφατα</string>
+    <string name="system_channel_mail">Αλληλογραφία</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d μήνυμα σας χρειάζεται</item>
+        <item quantity="other">%1$d μηνύματα σας χρειάζονται</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d νέο μήνυμα</item>
+        <item quantity="other">%1$d νέα μηνύματα</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Δεν έχει ταξινομηθεί ακόμα. Ανοίξτε τη σελίδα για να δείτε τι έχει σημασία.</string>
 </resources>

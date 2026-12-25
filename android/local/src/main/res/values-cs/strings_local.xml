@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d nástrojů je zapnuto. Model v telefonu víc nezvládne. Nejprve jeden vypněte.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Tento %1$s to nemohl uložit. Zkontrolujte, zda má volné místo.</string>
+    <string name="local_mail_already_here">Tato schránka už tu je.</string>
+    <string name="local_mail_save_failed">Tuto schránku se nepodařilo uložit v tomto zařízení (%1$s). Zbývá místo?</string>
+    <string name="local_mail_refused_app_password">%1$s ho nepřijal. Chce heslo aplikace, ne to, kterým se přihlašujete.</string>
+    <string name="local_mail_refused_usual_password">%1$s ho nepřijal. Zkontrolujte heslo a zda nastavení pošty dovoluje jiným programům číst vaši poštu.</string>
+    <string name="local_mail_refused">Server nepřijal tuto adresu a heslo. Některé firmy chtějí heslo aplikace.</string>
+    <string name="local_mail_no_passwords">%1$s pouští aplikace jen přes vlastní přihlašovací stránku. To zde zatím nefunguje.</string>
+    <string name="local_mail_not_mail">%1$s neodpověděl jako poštovní server. Zkontrolujte název serveru.</string>
+    <string name="local_mail_not_safe">%1$s nedokázal prokázat, kdo je, takže vaše heslo nebylo odesláno.</string>
+    <string name="local_mail_offline">Toto zařízení (%1$s) nemá právě teď internet.</string>
+    <string name="local_mail_no_server">Server s názvem %1$s neexistuje. Zkontrolujte jeho název a svůj internet.</string>
+    <string name="local_mail_silent">%1$s neodpověděl. Zkuste to znovu za chvíli.</string>
+    <string name="local_mail_broke_off">Spojení s %1$s se přerušilo. Zkuste to znovu.</string>
 </resources>

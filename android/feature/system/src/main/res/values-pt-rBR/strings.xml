@@ -205,4 +205,16 @@
     <string name="system_share_sessions_title">Conversas</string>
     <string name="system_share_pinned_header">Fixada</string>
     <string name="system_share_recents_header">Recentes</string>
+    <string name="system_channel_mail">E-mail</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d e-mail precisa de você</item>
+        <item quantity="many">%1$d e-mails precisam de você</item>
+        <item quantity="other">%1$d e-mails precisam de você</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d novo e-mail</item>
+        <item quantity="many">%1$d novos e-mails</item>
+        <item quantity="other">%1$d novos e-mails</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ainda não organizado. Abra a página para ver o que importa.</string>
 </resources>

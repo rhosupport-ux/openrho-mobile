@@ -35,4 +35,16 @@
     <string name="local_connector_full">Увімкнено %1$d інструментів, а модель на телефоні більше не зможе їх розрізняти. Спершу вимкніть один.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Цей %1$s не зміг це зберегти. Перевірте, чи лишилося вільне місце.</string>
+    <string name="local_mail_already_here">Ця скринька вже додана.</string>
+    <string name="local_mail_save_failed">Не вдалося зберегти цю скриньку на цьому пристрої (%1$s). Чи лишилося місце?</string>
+    <string name="local_mail_refused_app_password">%1$s її не прийняв. Йому потрібен пароль застосунку, а не той, яким ви входите.</string>
+    <string name="local_mail_refused_usual_password">%1$s не прийняв його. Перевірте пароль і те, що в налаштуваннях пошти іншим програмам дозволено читати вашу пошту.</string>
+    <string name="local_mail_refused">Сервер не прийняв цю адресу й пароль. Деякі компанії вимагають пароль застосунку.</string>
+    <string name="local_mail_no_passwords">%1$s пускає застосунки лише через власну сторінку входу. Тут це поки не працює.</string>
+    <string name="local_mail_not_mail">%1$s відповів не як поштовий сервер. Перевірте назву сервера.</string>
+    <string name="local_mail_not_safe">%1$s не зміг підтвердити, хто він, тож ваш пароль не надіслано.</string>
+    <string name="local_mail_offline">Цей пристрій (%1$s) зараз без інтернету.</string>
+    <string name="local_mail_no_server">Сервера з назвою %1$s немає. Перевірте назву та ваш інтернет.</string>
+    <string name="local_mail_silent">%1$s не відповів. Спробуйте ще раз за якийсь час.</string>
+    <string name="local_mail_broke_off">Зв’язок із %1$s обірвався. Спробуйте ще раз.</string>
 </resources>
