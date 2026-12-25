@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">エージェントを読み込み中…</string>
     <string name="composer_agent_server_default">サーバーのデフォルト</string>
     <string name="composer_agent_default_title">デフォルトのエージェント</string>
-    <string name="composer_agent_default_footer">新しいセッションはこのエージェントで始まります。選んだエージェントはセッションごとに記憶されます。</string>
+    <string name="composer_agent_default_footer">新しいチャットはこのエージェントで始まります。各チャットは選んだエージェントを記憶します。</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">ファインダー</string>
@@ -106,7 +106,7 @@
     <string name="composer_model_no_results_message">入力を確認するか、別の言葉で検索してください。</string>
     <string name="composer_model_load_failed_title">モデルを読み込めませんでした</string>
     <string name="composer_model_empty_title">モデルがありません</string>
-    <string name="composer_model_empty_message">サーバー上のOpenRhoでプロバイダーを接続してから、もう一度試してください。</string>
+    <string name="composer_model_empty_message">手元のパソコンでOpenRhoにプロバイダーを接続してから、もう一度試してください。</string>
     <string name="composer_model_unfavorite">お気に入りを解除</string>
     <string name="composer_model_favorite">お気に入りに登録</string>
     <string name="composer_model_choose_description">モデルを選択</string>
@@ -157,7 +157,7 @@
     <string name="composer_attachment_menu_paste">貼り付け</string>
     <string name="composer_attachment_menu_connectors">コネクタ</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">新しいセッション</string>
+    <string name="composer_autocomplete_new_session">新しいチャット</string>
     <string name="composer_autocomplete_skill">スキル</string>
     <string name="composer_autocomplete_subagent">サブエージェント</string>
     <string name="composer_autocomplete_command">コマンド</string>
@@ -167,7 +167,7 @@
     <string name="composer_autocomplete_skill_description">スキル、%1$s</string>
     <string name="composer_autocomplete_subagent_description">サブエージェント、%1$s</string>
     <string name="composer_autocomplete_file_description">ファイル、%1$s、%2$s</string>
-    <string name="composer_autocomplete_session_description">セッション、%1$s、%2$s</string>
+    <string name="composer_autocomplete_session_description">チャット、%1$s、%2$s</string>
     <string name="composer_autocomplete_command_description">コマンド、%1$s</string>
     <string name="composer_autocomplete_command_with_label_description">コマンド、%1$s、%2$s</string>
     <!-- Send and upload failures -->

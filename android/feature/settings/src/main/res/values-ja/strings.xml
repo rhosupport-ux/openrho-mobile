@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">テーマを検索</string>
     <string name="settings_themes_no_matches">一致するテーマがありません</string>
     <string name="settings_themes_preview_description">会話履歴のプレビュー</string>
-    <string name="settings_themes_preview_user_message">セッション画面を改善したいです。気づいた点を教えて、変更内容を説明してください。</string>
+    <string name="settings_themes_preview_user_message">チャット画面の改善を手伝って。見つかったことを見せて、変更点も説明して。</string>
     <string name="settings_themes_preview_reply">%1$sにレイアウトの問題が見つかりました。会話履歴と入力欄が表示領域の高さを分け合うので、キーボードを表示すると動作を確認しやすくなります。</string>
 
     <!-- Language -->
@@ -61,13 +61,13 @@
     <string name="settings_notifications_kind_other_agents">自分のClaudeやCodexからの質問</string>
     <string name="settings_notifications_hide_words">ロック画面で本文を非表示</string>
     <string name="settings_notifications_hide_words_summary">本文を非表示にすると、通知にはエージェントの完了や要対応だけが表示されます。</string>
-    <string name="settings_notifications_off_footer">セッションが完了したときや、質問・許可が必要なときに通知を受け取ります。</string>
+    <string name="settings_notifications_off_footer">チャットが終了したとき、質問したとき、許可が必要なときに通知を受け取ります。</string>
     <string name="settings_notifications_blocked_footer">Androidの設定でOpenRhoの通知がオフになっています。</string>
-    <string name="settings_notifications_unsupported_footer">このサーバーは通知に対応していません。サーバー上のOpenRhoを更新してください。</string>
+    <string name="settings_notifications_unsupported_footer">このパソコンはまだ通知を送りません。OpenRho を更新してください。</string>
     <string name="settings_notifications_open_android_settings">Androidの設定を開く</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">セッション</string>
+    <string name="settings_sessions_title">チャット</string>
     <string name="settings_sessions_composer_header">入力欄</string>
     <string name="settings_sessions_return_key_sends">改行キーで送信</string>
     <string name="settings_sessions_dictation">音声入力</string>
@@ -85,15 +85,15 @@
     <string name="settings_sessions_thinking_open">常に開く</string>
     <string name="settings_sessions_thinking_folded">折りたたむ</string>
     <string name="settings_sessions_thinking_hidden">非表示</string>
-    <string name="settings_sessions_new_sessions_header">新しいセッション</string>
+    <string name="settings_sessions_new_sessions_header">新しいチャット</string>
     <string name="settings_sessions_server_default">サーバーのデフォルト</string>
     <string name="settings_sessions_default_agent">デフォルトのエージェント</string>
-    <string name="settings_sessions_list_header">セッション一覧</string>
+    <string name="settings_sessions_list_header">チャット一覧</string>
     <string name="settings_sessions_group_by">グループ化</string>
-    <string name="settings_sessions_open_sessions">開いているセッション</string>
-    <string name="settings_sessions_open_sessions_footer">「開いているセッション」は、開いたセッションを閉じるまで一覧の上部に表示し続けます。</string>
-    <string name="settings_sessions_servers_header">セッションの表示元</string>
-    <string name="settings_sessions_servers_footer">他のサーバーのセッションもセッション一覧に表示されます。開くとそのサーバーに切り替わります。</string>
+    <string name="settings_sessions_open_sessions">開いているチャット</string>
+    <string name="settings_sessions_open_sessions_footer">「開いているチャット」は、開いたチャットを閉じるまで一覧の上部に残します。</string>
+    <string name="settings_sessions_servers_header">チャットを表示するサーバー</string>
+    <string name="settings_sessions_servers_footer">チャット一覧には、他のサーバーのチャットも表示されます。開くと、そのサーバーに切り替わります。</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">%1$d台のサーバーをすべて表示</item>
     </plurals>
@@ -239,7 +239,7 @@
     <string name="settings_connectors_no_lock">このスマホに画面ロックがありません。Androidの設定で設定し、もう一度「許可」を選んでください。</string>
     <string name="settings_connectors_may_note">尋ねる：使うたびに尋ねます。許可：送信・削除の前だけ尋ねます。使用しない：どのエージェントも使いません。読み取り：読み取りは行い、変更前に尋ねます。</string>
     <string name="settings_connectors_change_failed">%1$sを変更できませんでした</string>
-    <string name="settings_connectors_unknown_reason">サーバーがこのコネクタについて教えてくれませんでした。</string>
+    <string name="settings_connectors_unknown_reason">パソコンがこのコネクタの説明を教えていません。</string>
     <string name="settings_connectors_reason_title">%1$sに接続できませんでした</string>
     <string name="settings_capabilities_unreachable_title">%1$sに接続できませんでした</string>
     <string name="settings_capabilities_unreachable_description">電源が入っていて、OpenRhoが開いているか確認してください。</string>
@@ -260,21 +260,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">デリゲーター</string>
     <string name="settings_delegator_other_server_note">「%1$s」は別のサーバーにあります。このサーバーから選ぶか、サーバーを切り替えてください。</string>
-    <string name="settings_delegator_mode_footer">内蔵機能はセッションを使わずOpenAIで動作します。OpenRhoセッションはサーバー上のセッションで動作します。</string>
+    <string name="settings_delegator_mode_footer">内蔵は OpenAI で動き、チャットは必要ありません。OpenRho Chat は、パソコン上のチャットで動きます。</string>
     <string name="settings_delegator_built_in">内蔵</string>
-    <string name="settings_delegator_opencode_session">OpenRhoセッション</string>
-    <string name="settings_delegator_target_header">対象セッション</string>
-    <string name="settings_delegator_target_footer">「自動」ではこのサーバーの「Voice」セッションを使います。「表示中のセッション」では画面上のセッションを使います。</string>
+    <string name="settings_delegator_opencode_session">OpenRhoチャット</string>
+    <string name="settings_delegator_target_header">チャットの対象</string>
+    <string name="settings_delegator_target_footer">自動はこのサーバーの「Voice」チャットを使用します。「表示中のチャット」は画面に表示されているチャットを使用します。</string>
     <string name="settings_delegator_automatic">自動</string>
-    <string name="settings_delegator_viewed_session">表示中のセッション</string>
-    <string name="settings_delegator_search_placeholder">セッションを検索</string>
-    <string name="settings_delegator_sessions_header">セッションを選択</string>
-    <string name="settings_delegator_sessions_footer">選んだセッションのモデルはそのまま使われます。</string>
-    <string name="settings_delegator_no_sessions">このサーバーにセッションがありません</string>
-    <string name="settings_delegator_no_matching_sessions">一致するセッションがありません</string>
-    <string name="settings_delegator_new_session">新しいセッション</string>
+    <string name="settings_delegator_viewed_session">表示中のチャット</string>
+    <string name="settings_delegator_search_placeholder">チャットを検索</string>
+    <string name="settings_delegator_sessions_header">チャットを選択</string>
+    <string name="settings_delegator_sessions_footer">選んだチャットは、そのモデルのままです。</string>
+    <string name="settings_delegator_no_sessions">このサーバーにチャットがありません</string>
+    <string name="settings_delegator_no_matching_sessions">一致するチャットがありません</string>
+    <string name="settings_delegator_new_session">新しいチャット</string>
     <string name="settings_delegator_direct">直接</string>
-    <string name="settings_delegator_direct_session_unavailable">直接 · セッションを利用できません</string>
+    <string name="settings_delegator_direct_session_unavailable">直接 · チャットは利用できません</string>
     <string name="settings_delegator_another_server">%1$s · 別のサーバー</string>
 
     <!-- Voice › Key Editor -->
@@ -317,7 +317,7 @@
     <string name="settings_voice_read_aloud_failed">この音声を再生できませんでした。</string>
     <string name="settings_voice_key_signed_in">サインイン済み</string>
     <string name="settings_voice_calls_header">通話</string>
-    <string name="settings_voice_raise_to_talk_hint">セッション画面でスマホを耳に近づけたとき、受話口での通話を開始するかを切り替えます</string>
+    <string name="settings_voice_raise_to_talk_hint">チャット中にスマホを耳に当てたとき、受話口から通話を始めるかを切り替えます</string>
     <string name="settings_voice_enable">音声を有効にする</string>
     <string name="settings_voice_model">モデル</string>
     <string name="settings_voice_model_description">音声モデル</string>
@@ -382,7 +382,7 @@
     <string name="settings_servers_edit_server">%1$sを編集…</string>
     <string name="settings_servers_rename_message">この名前はこの%1$sでのみ使用されます。空欄にすると、サーバー側の名前を使用します。</string>
     <string name="settings_servers_remove_title">%1$sを削除しますか？</string>
-    <string name="settings_servers_remove_message">この%1$sに保存されたアドレスとパスワードを削除します。サーバー上のセッションには影響しません。</string>
+    <string name="settings_servers_remove_message">この%1$sからアドレスとパスワードを消去します。チャットはそのまま残ります。</string>
     <string name="settings_servers_remove_server">サーバーを削除</string>
     <string name="settings_servers_current_server_state">現在のサーバー、%1$s</string>
     <string name="settings_servers_switch_label">このサーバーに切り替え</string>
@@ -397,14 +397,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">貼り付け</string>
     <string name="settings_pairing_no_camera_title">利用可能なカメラがありません</string>
-    <string name="settings_pairing_no_camera_message">サーバー上のOpenRhoデスクトップの「設定 → ペアリング」でペアリングリンクをコピーし、ここに貼り付けてください。</string>
+    <string name="settings_pairing_no_camera_message">パソコンの OpenRho で「Machines → Pair a Phone」（古いバージョンでは「Settings → Pairing」）からペアリング用リンクをコピーし、ここに貼り付けてください。</string>
     <string name="settings_pairing_camera_off_title">カメラへのアクセスがオフです</string>
     <string name="settings_pairing_camera_off_message">QRコードをスキャンするには、設定でカメラへのアクセスを許可してください。または、OpenRhoデスクトップのペアリングリンクを貼り付けてください。</string>
     <string name="settings_pairing_nothing_to_paste_title">貼り付けるものがありません</string>
-    <string name="settings_pairing_nothing_to_paste_message">クリップボードにペアリングリンクがありません。OpenRhoデスクトップの「設定 → ペアリング」でリンクをコピーしてから、もう一度試してください。</string>
+    <string name="settings_pairing_nothing_to_paste_message">クリップボードにペアリング用リンクがありません。パソコンの OpenRho で「Machines → Pair a Phone」（古いバージョンでは「Settings → Pairing」）からコピーしてから、もう一度試してください。</string>
     <string name="settings_pairing_point_camera">カメラをQRコードに向けてください</string>
     <string name="settings_pairing_paste_link">ペアリングリンクを貼り付け</string>
-    <string name="settings_pairing_computer_hint">あなたのサーバー上で、OpenRhoデスクトップの「設定 → ペアリング」を開くか、ターミナルでrho pairを実行してください。</string>
+    <string name="settings_pairing_computer_hint">パソコンの OpenRho で「Machines → Pair a Phone」（古いバージョンでは「Settings → Pairing」）を開くか、ターミナルで rho pair を実行してください。</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">現在の作業状況</string>
@@ -422,8 +422,8 @@
     <string name="settings_at_work_now_not_known">不明</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">低</string>
-    <string name="settings_at_work_now_update">このサーバーのOpenRhoをアップデートすると表示されます</string>
-    <string name="settings_at_work_now_add_computer">サーバーを追加すると、そのエージェントが表示されます</string>
+    <string name="settings_at_work_now_update">これを表示するには、このパソコンの OpenRho を更新してください</string>
+    <string name="settings_at_work_now_add_computer">パソコンを追加すると、そのエージェントを見られます。</string>
     <string name="settings_at_work_now_last_seen">最終確認：%1$s</string>
     <string name="settings_at_work_now_just_now">つい先ほど</string>
     <string name="settings_at_work_now_minutes_ago">%1$d分前</string>
@@ -431,8 +431,8 @@
     <string name="settings_at_work_now_days_ago">%1$d日前</string>
     <string name="settings_at_work_now_helper_one">1人のヘルパー</string>
     <string name="settings_at_work_now_helpers_many">%1$d人のヘルパーと共に</string>
-    <string name="settings_at_work_now_untitled">無題のセッション</string>
-    <string name="settings_at_work_now_opens">このセッションを開く</string>
+    <string name="settings_at_work_now_untitled">新しいチャット</string>
+    <string name="settings_at_work_now_opens">このチャットを開きます</string>
     <string name="settings_at_work_now_header">%1$s、%2$s</string>
     <string name="settings_at_work_now_health_line">%1$s、%2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s、%2$s、低</string>

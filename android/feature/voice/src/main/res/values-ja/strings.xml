@@ -22,7 +22,7 @@
     <string name="voice_unmute">ミュートを解除</string>
     <string name="voice_stage_pause">一時停止</string>
     <string name="voice_stage_camera">カメラ</string>
-    <string name="voice_transcript_empty">セッションに話しかけてみましょう。</string>
+    <string name="voice_transcript_empty">エージェントに話しかけてみてください。</string>
     <string name="voice_transcript_you">あなた</string>
     <string name="voice_transcript_user_line_description">あなた：%1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">聞き取り中</string>
     <string name="voice_status_ending">終了中…</string>
     <string name="voice_status_ended">終了</string>
-    <string name="voice_session_new_title">新しいセッション</string>
+    <string name="voice_session_new_title">新しいチャット</string>
     <string name="voice_call_note_builtin_fallback">この通話では内蔵デリゲーターを使用中</string>
 
     <!-- Floating call tag and spoken length -->
@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">オフライン</string>
     <string name="voice_provider_place_phone">このスマホ</string>
     <string name="voice_provider_place_tablet">このタブレット</string>
+    <string name="voice_provider_brand_computer_account">パソコンのアカウント</string>
     <string name="voice_provider_brand_openai_account">あなたのOpenAIアカウント</string>
     <string name="voice_provider_name">%2$sの%1$s</string>
     <string name="voice_provider_subtitle">%1$s上</string>
@@ -106,10 +107,10 @@
     <string name="voice_provider_key_placeholder">%1$sのAPIキー</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">あなたのサーバー上のキー</string>
+    <string name="voice_key_source_server_row_title">パソコン内のキー</string>
     <string name="voice_key_source_phone_footer">通話には自分のOpenAIまたはxAIのキーを使用します。</string>
-    <string name="voice_key_source_server_footer">通話にはサーバー上の%1$sのキーを使用します。</string>
-    <string name="voice_key_source_opencode_footer">通話料金はOpenRho Consoleのワークスペースに請求されます。</string>
+    <string name="voice_key_source_server_footer">通話はパソコンの%1$sキーを使用します。</string>
+    <string name="voice_key_source_opencode_footer">通話は、パソコンがサインインしているアカウントに請求されます。</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">このスマホで設定</string>
@@ -117,18 +118,18 @@
     <string name="voice_fix_choose_provider">プロバイダーを選択</string>
     <string name="voice_fix_update_opencode">OpenRhoを更新</string>
     <string name="voice_diagnosis_needs_update">%1$sで音声通話を使うにはOpenRhoの更新が必要です。</string>
-    <string name="voice_diagnosis_your_server_needs_update">音声通話を使うには、あなたのサーバーのOpenRhoを更新してください。</string>
+    <string name="voice_diagnosis_your_server_needs_update">音声通話には、パソコンのOpenRhoを新しいバージョンにする必要があります。</string>
     <string name="voice_diagnosis_no_key">%1$sに音声通話用のキーがありません。</string>
-    <string name="voice_diagnosis_your_server_no_key">あなたのサーバーに音声通話用のキーがありません。</string>
+    <string name="voice_diagnosis_your_server_no_key">パソコンに音声通話用のキーがありません。</string>
     <string name="voice_diagnosis_unreachable">%1$sに接続できませんでした。</string>
-    <string name="voice_diagnosis_your_server_unreachable">あなたのサーバーに接続できませんでした。</string>
+    <string name="voice_diagnosis_your_server_unreachable">パソコンに接続できませんでした。</string>
     <string name="voice_diagnosis_failed">%1$sで通話を開始できませんでした。</string>
-    <string name="voice_diagnosis_your_server_failed">あなたのサーバーで通話を開始できませんでした。</string>
+    <string name="voice_diagnosis_your_server_failed">パソコンで通話を開始できませんでした。</string>
     <string name="voice_diagnosis_key_rejected">OpenAIがこの%1$sのキーを受け付けませんでした。</string>
     <string name="voice_diagnosis_missing_phone_key">この%2$sから通話するには、%1$sのAPIキーを追加してください。</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">セッションと通話するには、設定でマイクへのアクセスを許可してください。</string>
+    <string name="voice_error_microphone_denied">エージェントと話すには、設定でマイクの使用を許可してください。</string>
     <string name="voice_error_audio_format_unavailable">音声機器の形式に対応していません。</string>
     <string name="voice_error_audio_engine_rejected">通話音声を開始できませんでした。少し待ってからもう一度試してください。</string>
     <string name="voice_error_server_unsupported">このサーバーで音声通話を使うにはOpenRhoの更新が必要です</string>
@@ -176,9 +177,9 @@
     <string name="voice_open_link_card_title">%1$sを開きますか？</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">セッション</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Liveは表示中のセッションに直接委任します。OpenRhoセッションを使うには、OpenAIの音声プロバイダーを選択してください。</string>
-    <string name="voice_delegator_unavailable_engine">%1$sは表示中のセッションに直接委任します。OpenRhoセッションを使うには、音声モデルをGPT-Liveに切り替えてください。</string>
+    <string name="voice_delegator_session_fallback">チャット</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Liveは、そのまま画面のチャットに任されます。OpenRhoのチャットを使うには、OpenAIの音声プロバイダーを選択してください。</string>
+    <string name="voice_delegator_unavailable_engine">%1$sは、そのまま画面のチャットに任されます。OpenRhoのチャットを使うには、音声モデルをGPT-Liveに切り替えてください。</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d秒</string>
@@ -200,7 +201,9 @@
     <string name="voice_maker_says_no_credit">%1$sのクレジットが残っていません。</string>
     <string name="voice_maker_says_too_long">%1$sはこの長さのテキストを読み上げられませんでした。</string>
     <string name="voice_maker_says_unsupported">%1$sはその声で読み上げられません。</string>
+    <string name="voice_maker_needs_newer_openrho">パソコンのOpenRhoを新しいバージョンにする必要があります。</string>
     <string name="voice_maker_reads_instead">%1$s 代わりに%2$sが読み上げます。</string>
+    <string name="voice_maker_error_needs_update">パソコンのOpenRhoを更新</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%2$sあたり%1$sクレジット</item>
     </plurals>
