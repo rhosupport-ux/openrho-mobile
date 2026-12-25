@@ -4,8 +4,8 @@
     <string name="system_home_widget_needs_you_description">Handel machtigingen en vragen af vanaf je startscherm.</string>
     <string name="system_home_widget_needs_you_caught_up">Helemaal bij</string>
     <plurals name="system_home_widget_needs_you_working">
-        <item quantity="one">%1$d sessie bezig</item>
-        <item quantity="other">%1$d sessies bezig</item>
+        <item quantity="one">%1$d chat bezig</item>
+        <item quantity="other">%1$d chats bezig</item>
     </plurals>
     <string name="system_home_widget_needs_you_position">%1$d van %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Eén keer toestaan</string>

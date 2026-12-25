@@ -22,22 +22,22 @@
     <string name="drawer_for_you_open_action">Bekijk wat je agenten je tonen en vragen</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Sessielijst sluiten</string>
+    <string name="drawer_close_description">Chatlijst sluiten</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">“%1$s” verwijderen?</string>
-    <string name="drawer_delete_session_message">Dit verwijdert de sessie van de server voor alle clients.</string>
-    <string name="drawer_new_session">Nieuwe sessie</string>
+    <string name="drawer_delete_session_message">Hierdoor wordt de chat voor alle cliënten van de server verwijderd.</string>
+    <string name="drawer_new_session">Nieuwe chat</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Sessie</string>
+    <string name="drawer_side_chat">Chat</string>
     <string name="drawer_side_code">Code</string>
-    <string name="drawer_side_label">Sessie of Code</string>
+    <string name="drawer_side_label">Chat of Code</string>
     <string name="drawer_start_voice_call_description">Spraakoproep starten</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Gearchiveerd</string>
     <string name="drawer_archived_search_placeholder">Zoek in archief</string>
-    <string name="drawer_archived_empty">Geen gearchiveerde sessies</string>
+    <string name="drawer_archived_empty">Geen gearchiveerde chats</string>
     <string name="drawer_no_results">Geen resultaten</string>
 
     <!-- Session row actions -->
@@ -63,21 +63,21 @@
     <string name="drawer_section_older">Ouder</string>
     <string name="drawer_show_all">Toon alles</string>
     <string name="drawer_all_projects">Alle projecten</string>
-    <string name="drawer_new_session_in_project">Nieuwe sessie in %1$s</string>
+    <string name="drawer_new_session_in_project">Nieuwe chat in %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d sessie</item>
-        <item quantity="other">%1$d sessies</item>
+        <item quantity="one">%1$d chat</item>
+        <item quantity="other">%1$d chats</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Veeg door ongelezen en wachtende sessies</string>
+    <string name="drawer_catch_up_open_action">Veeg door ongelezen en wachtende chats</string>
     <string name="drawer_mark_all_read">Alles markeren als gelezen</string>
     <string name="drawer_whats_new">Wat is er nieuw</string>
     <string name="drawer_whats_new_hide">Verbergen</string>
-    <string name="drawer_empty_title">Geen sessies</string>
-    <string name="drawer_empty_message">Begin met Nieuwe sessie.</string>
+    <string name="drawer_empty_title">Nog geen chats</string>
+    <string name="drawer_empty_message">Start er één met Nieuwe chat.</string>
     <string name="drawer_search_no_results_title">Geen resultaten voor “%1$s”</string>
     <string name="drawer_search_no_results_message">Controleer de spelling of probeer een andere zoekopdracht.</string>
-    <string name="drawer_load_more_description">Meer sessies laden</string>
-    <string name="drawer_load_more_failed">Meer sessies laden mislukt</string>
+    <string name="drawer_load_more_description">Meer chats laden</string>
+    <string name="drawer_load_more_failed">Meer chats laden mislukt</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Selectie annuleren</string>
@@ -87,23 +87,23 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Meer opties</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">%1$d sessie verwijderen?</item>
-        <item quantity="other">%1$d sessies verwijderen?</item>
+        <item quantity="one">%1$d chat verwijderen?</item>
+        <item quantity="other">%1$d chats verwijderen?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Dit verwijdert ze van de server voor alle clients.</string>
+    <string name="drawer_delete_sessions_message">Hierdoor worden ze voor alle cliënten van de server verwijderd.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Ongelezen</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Sessies openen</string>
+    <string name="drawer_button_open_sessions_description">Chats openen</string>
     <string name="drawer_button_hide_sidebar_description">Zijbalk verbergen</string>
     <string name="drawer_button_show_sidebar_description">Zijbalk tonen</string>
-    <string name="drawer_button_attention_state">Een sessie heeft je invoer nodig</string>
-    <string name="drawer_button_unread_state">Ongelezen sessies</string>
+    <string name="drawer_button_attention_state">Een chat heeft je invoer nodig</string>
+    <string name="drawer_button_unread_state">Ongelezen chats</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Zoek sessies</string>
+    <string name="drawer_search_description">Chats zoeken</string>
     <string name="drawer_search_cancel_description">Zoeken annuleren</string>
 
     <!-- Pin drop zone -->
@@ -149,22 +149,22 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">“%1$s” verwijderen mislukt</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">%1$d sessie verwijderen mislukt</item>
-        <item quantity="other">%1$d sessies verwijderen mislukt</item>
+        <item quantity="one">Kan %1$d chat niet verwijderen</item>
+        <item quantity="other">Kan %1$d chats niet verwijderen</item>
     </plurals>
     <string name="drawer_archive_error">“%1$s” archiveren mislukt</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">%1$d sessie archiveren mislukt</item>
-        <item quantity="other">%1$d sessies archiveren mislukt</item>
+        <item quantity="one">Kan %1$d chat niet archiveren</item>
+        <item quantity="other">Kan %1$d chats niet archiveren</item>
     </plurals>
     <string name="drawer_unarchive_error">“%1$s” uit het archief halen mislukt</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">%1$d sessie uit het archief halen mislukt</item>
-        <item quantity="other">%1$d sessies uit het archief halen mislukt</item>
+        <item quantity="one">Kan %1$d chat niet uit het archief halen</item>
+        <item quantity="other">Kan %1$d chats niet uit het archief halen</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Nieuwe sessie</string>
+    <string name="drawer_session_activity_new_session">Nieuwe chat</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">nu</string>
@@ -183,12 +183,12 @@
     <string name="drawer_date_yesterday">Gisteren</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Help me het sessiescherm te verbeteren. Laat zien wat je vindt en leg de wijzigingen uit.</string>
+    <string name="drawer_appearance_preview_user_text">Help me het chatscherm te verbeteren. Laat zien wat je vindt en leg de wijzigingen uit.</string>
     <string name="drawer_appearance_preview_assistant_text">Ik heb het indelingsprobleem gevonden in `SessionView.swift`. De transcriptie en berichtinvoer delen de beschikbare hoogte, dus het toetsenbord is een goede stresstest.</string>
     <string name="drawer_appearance_preview_changes_heading">Wat ik zou veranderen</string>
     <string name="drawer_appearance_preview_change_composer">Houd de berichtinvoer boven het toetsenbord.</string>
     <string name="drawer_appearance_preview_change_scroll">Behoud de scrollpositie terwijl tekst binnenkomt.</string>
     <string name="drawer_appearance_preview_change_tools">Maak de **voortgang van hulpmiddelen** overzichtelijk.</string>
     <string name="drawer_notifications_change_error">Meldingen wijzigen mislukt. Probeer het opnieuw.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Je server heeft een nieuwere OpenRho nodig.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Je computer heeft een nieuwe OpenRho nodig.</string>
 </resources>

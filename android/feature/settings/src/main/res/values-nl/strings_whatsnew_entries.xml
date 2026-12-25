@@ -4,9 +4,213 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">De sessies op je server, nu op je telefoon. Lees mee terwijl ze werken en verstuur de volgende stap.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Koppel een server met een code of via het adres en wissel vanuit de sessielijst tussen servers.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">De chats op je server, op je telefoon. Lees mee hoe ze werken en stuur de volgende stap.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Koppel een server met een code of het adres, en wissel van server via de chatlijst.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Verstuur tekst, foto\'s en bestanden, of dicteer in plaats van te typen.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Deel vanuit elke app rechtstreeks in een sessie.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Open de sessielijst en ga verder waar je gebleven was</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Deel uit elke app direct in een chat.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Open de chatlijst en ga verder waar je was</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Aanmelden met RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Overal bereik je de servers op je account, zonder adres of wachtwoord.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Meld je aan met Apple, Google, GitHub of een link per e-mail.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Je servers verschijnen zodra OpenRho desktop is aangemeld met hetzelfde account.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Als een server niet reageert, zegt het eerste scherm nu wat je kunt proberen.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Instellingen › Servers › RHOBEAR-account</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Een antwoord melden</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Laat RHOBEAR weten als een antwoord schadelijk of fout is, zonder de app te verlaten.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Je ziet eerst precies wat er wordt verstuurd: het antwoord en het model dat het schreef.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Dit werkt zonder account.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Tik op de laatste knop onder een afgerond antwoord</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Bellen via het berichtvak</string>
+    <string name="settings_whatsnew_entry_talk_summary">Met een stemsleutel heeft het lege berichtvak een golf: tik erop om te praten met de agent van deze chat.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Schrijf iets en hij wordt Verzenden.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">De microfoon hiernaast zet gewoon wat je zegt om in tekst.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Instellingen › Stem gebruikt je eigen OpenAI-sleutel, direct op je telefoon. Een Google-sleutel hoort op je computer.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">In Instellingen › Stem kies je de stem die antwoorden voorleest.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Luisteren begint meteen, ook bij lange antwoorden en als je telefoon op stil staat.</string>
+    <string name="settings_whatsnew_entry_talk_example">Tik op de golf in een leeg berichtvak</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Weet waarom je offline bent</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Je telefoon zegt wanneer OpenRho op je computer is gesloten, wanneer de computer er voor het laatst was, of je geen internet hebt. Hij verbindt zelf weer als de computer er weer is.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Zie wat hij doet</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Terwijl de agent werkt, zegt de laatste regel van de chat wat er nu gebeurt.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Bij Denken en lange opdrachten tellen de seconden.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Hij noemt het bestand dat hij leest of schrijft, de site die hij opent en de opdracht die hij uitvoert.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Als er even geen tekst komt of de verbinding wegvalt, zegt hij dat.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Denken, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Oproepen met een Google-sleutel</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Een Google-sleutel op je computer is genoeg om te bellen: de golf start het gesprek vanzelf.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Meer over elk model</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">De modellijst toont hoeveel elk model tegelijk leest, een merkteken voor modellen die plaatjes zien, en het denkniveau dat hij gebruikt tot je zelf kiest.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Antwoorden voorlezen</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Eén schakelaar in Instellingen › Stem, of in het menu van een chat, en dan wordt elk afgerond antwoord voor je voorgelezen.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Zie wat hij denkt</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Tik op de regel met Denken en lees de gedachten van het model terwijl ze komen.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Wanneer het antwoordt, klappen ze dicht tot één regel die je weer open kunt maken, ook in oude chats.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Instellingen › Chats › Denken houdt ze altijd open, ingeklapt of verborgen, op al je apparaten.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Na drie minuten denken kun je Nu antwoorden, Minder denken of Doorgaan kiezen.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Als de maker van een model alleen een samenvatting stuurt of niets, zegt hij dat.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">43 s nagedacht</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Kies je agent</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">De naam naast het model is de agent die antwoordt. Tik erop om een andere te kiezen.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">In Instellingen › Modellen verberg je modellen die je nooit gebruikt.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Instellingen › Chats heeft zachte geluiden bij een afgewerkt antwoord of een vraag. Ze staan uit tot je ze aanzet.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Overslaan en versnellen</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Terwijl een antwoord wordt voorgelezen spring je 15 seconden terug of vooruit en maak je de stem sneller.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Tik op de snelheid voor 1,25, 1,5 of 2 keer zo snel. Zo blijft het voor het volgende antwoord.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">De balk toont hoeveel er al is gelezen.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Tik op Luisteren en dan op 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Weer inloggen met één tik</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Vraagt een computer uit je RHOBEAR-account om opnieuw aan te melden, dan zegt de melding Aanmelden en opent het account, niet de koppelscanner.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Vragen bij grote dingen</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Voordat een agent verwijdert, verzendt, publiceert, betaalt of naar een andere computer gaat, toont een kaart wat, waar en of je het ongedaan kunt maken.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Een ja telt één keer, of voor deze hele chat.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Altijd toont precies wat je toestaat, en waar.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Bij Nee kun je iets bijschrijven: zet erbij wat hij dan wel moet doen.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">In Instellingen › Wat mag hij doen staan alle blijvende ja\'s. Haal er één met een tik weg.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Heeft OpenRho 2.6 op je computer nodig.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Vraag de agent een map te verwijderen en zie de kaart</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Openen in OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Op rhobear.ai zet Openen in OpenRho de tekst in je berichtvak. Je leest hem, past hem aan en verstuurt hem zelf.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Wat elke chat doet</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Elke chat in je lijst zegt hoe het ervoor staat, met een kleine tekening: bezig, wachtend en tot wanneer, heeft je nodig, klaar, of gestopt en waarom.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Gepusht werk</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Als een agent een branch pusht of een pull request opent, toont een kaart boven het berichtvak dat, met de checks en een link naar GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Stemmen van elke maker</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">De pagina Stem toont elke maker waar je computer een sleutel voor heeft, om antwoorden voor te lezen en wat je zegt op te schrijven.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">De sleutel van een maker blijft op je computer: je telefoon ziet hem nooit.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Speel een stem af voordat je hem kiest.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Als een maker niet reageert, neemt de stem van je telefoon het over en zegt hij dat.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Open Instellingen, Stem, dan Spreekt, kies een maker, kies een stem en tik op Afspelen.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Sleutels toevoegen vanaf je telefoon</string>
+    <string name="settings_whatsnew_entry_keys_summary">Instellingen › Verbindingen toont welke modelmakers je computer een sleutel voor heeft, en voegt hier een toe. Sleutels blijven op je computer staan, niet op deze telefoon.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Kies een maker, plak de sleutel en sla op.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Meerdere sleutels voor één maker? Kies degene die je gebruikt.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Vanaf buiten moet je deze telefoon eerst één keer toestaan op je computer.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Hij kan een sleutel toevoegen en kiezen. Hij kan nooit een sleutel lezen.</string>
+    <string name="settings_whatsnew_entry_keys_example">Voeg een OpenAI-sleutel toe en start een chat</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Lees je code op je telefoon</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Het …-menu van een chat heeft Bestanden: de eigen map, map voor map, op je telefoon.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Tik op een bestand om het in kleur te lezen, Markdown als een pagina, en plaatjes en PDF\'s zoals ze zijn.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Zoeken op naam vindt een bestand overal in de map van de chat en zegt in welke map het zit.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Houd een bestand ingedrukt en tik op Toevoegen aan bericht: het komt dan in je bericht, zoals een @-vermelding.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Verborgen bestanden tonen in het …-menu toont namen die met een punt beginnen.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Open een chat, tik op … en kies Bestanden</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Jouw tegoed</string>
+    <string name="settings_whatsnew_entry_credit_summary">Jij toont hoeveel RHOBEAR-tegoed je nog hebt zolang je bent aangemeld.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Graphiet, Roze en Duidelijke kleuren</string>
+    <string name="settings_whatsnew_entry_skins_summary">Drie nieuwe looks, elk met hun eigen dag en nacht.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Duidelijke kleuren houdt klaar, wachtend en gestopt uit elkaar voor mensen die rood en groen hetzelfde zien.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Licht of Donker is nu met één tik beschikbaar, rechtsboven in Instellingen en Jij.</string>
+    <string name="settings_whatsnew_entry_skins_example">Instellingen › Weergave › Thema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Mijn servers</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Elke computer die je verbindt heeft één plek en één naam, en een bericht over zo\'n computer zegt welke het is.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Jouw abonnement bij Jij</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Jij toont welk abonnement je hebt en wanneer het vernieuwd wordt. Abonnement opzeggen zegt wat je houdt, en opent dan de eigen pagina van Google Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Eén knop, drie vormen</string>
+    <string name="settings_whatsnew_entry_message_button_summary">De knop in het berichtvak is een golf om te praten, een pijl om te verzenden en een vierkant om te stoppen, en verandert telkens in de volgende.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Meldingen van je computer</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Je computer vertelt deze telefoon wanneer een chat klaar is, een vraag stelt of permissie nodig heeft, voor elke chat die hij draait.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Instellingen › Meldingen: kies waarvoor. Wanneer hij je nodig heeft, wanneer hij klaar is, wanneer er iets misging.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Vraagt je eigen Claude of Codex iets op de computer? Eén tik opent de app ervan.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Werk OpenRho op je computer bij naar een build die ze verstuurt.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Tekst verbergen op het vergrendelscherm houdt de tekst uit de meldingsbalk.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Zet meldingen aan en draai daarna een chat op je computer</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Opensource-licenties</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Instellingen toont nu de licenties van alles waar OpenRho voor Android uit is opgebouwd.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Vaardigheden en connectoren: aan of uit</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Instellingen heeft nu een pagina Vaardigheden en een pagina Connectors. Zie wat je computer aanbiedt en zet elk apart aan of uit.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Elke regel zegt wat hij doet: Klaar, Bezig met verbinden, Moet aanmelden, Uit, of Kan niet verbinden.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Een connector die moet aanmelden zegt hier Aanmelden, of waar je dat moet doen.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Er wordt niets toegevoegd of verwijderd op deze telefoon.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Open Instellingen › Connectoren en zet er één uit</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Laat hem een plaatje zien terwijl je praat</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Voeg tijdens een gesprek een plaatje toe aan het berichtvak en vraag ernaar. Het gaat mee met wat je daarna zegt.</string>
+    <string name="settings_whatsnew_entry_timers_title">Timers in de details van een chat</string>
+    <string name="settings_whatsnew_entry_timers_summary">Zie welke timers een chat heeft gezet en wanneer elk de volgende keer afgaat. Pauzeer er één of verwijder hem.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Een stem die op je telefoon woont</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Download Alba één keer en ze leest antwoorden voor in het Engels, zonder internet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Niets wat je hoort verlaat je telefoon.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Kies haar in Instellingen, Stem, Spreekt, naast de stemmen die Android heeft.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Open Instellingen, Modellen op deze telefoon, en download Alba bij Stemmen</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Chat en Code</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">De lijst heeft nu twee tabbladen: Chat om te praten, met timers en je agent, en Code om dingen te bouwen.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Chat begint met weinig hulpmiddelen. Open + om een connector aan te zetten voor één chat, en alleen die ene.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Code werkt zoals eerder, met alle hulpmiddelen.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Een computer die de tab Chat nog niet heeft, houdt de lijst precies zoals die was.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Tik boven de lijst op Chat en daarna op Nieuwe chat</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Voor jou</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Bijlezen is nu Voor jou: een chat toont je het ene ding dat het bekijken waard is, en stelt je de ene vraag die hij nodig heeft.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Tik op een keuze, of schrijf het in je eigen woorden. Je antwoord gaat als gewoon bericht naar die chat.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Later bewaart de kaart voor de volgende keer dat je kijkt. Klaar wist hem, en Ongedaan maken haalt hem terug.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Open Voor jou boven je chats en antwoord op de eerste kaart</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modellen op deze telefoon</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modellen kunnen op de telefoon zelf antwoorden, gratis en zonder internet. Je woorden blijven op de telefoon, tenzij je een connector toestaat ze te gebruiken.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Kies een passend model, zie hoeveel ruimte het kost, en pauzeer of hervat de download.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Ga verder met de chat op je computer: in het menu van de chat staat Doorgaan op, met de naam van de computer.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Open Instellingen, daarna Modellen op deze telefoon</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Nu bezig</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Mijn servers heeft een pagina voor elke computer die je hebt opgeslagen: hoe het gaat, en de chats die er nu op werken.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Tik op een chat om hem te openen, zelfs op een andere computer: de telefoon schakelt daar eerst naar.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Open Jij, Mijn servers, daarna Nu bezig</string>
 </resources>

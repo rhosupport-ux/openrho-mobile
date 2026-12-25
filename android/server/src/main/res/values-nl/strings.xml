@@ -66,21 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">De OpenRho-server kon niet worden bereikt</string>
     <string name="server_error_folder_gone">De map bestaat niet meer</string>
-    <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk OpenRho op je server bij.</string>
-    <string name="server_error_chat_connectors_unsupported">Deze server heeft geen sessiekoppelingen. Werk OpenRho daar bij.</string>
-    <string name="server_error_archiving_unsupported">Deze server ondersteunt geen archiveren. Werk OpenRho op je server bij.</string>
+    <string name="server_error_uploads_unsupported">Deze computer kan nog geen bestanden ontvangen. Werk OpenRho daar bij.</string>
+    <string name="server_error_chat_connectors_unsupported">Deze computer heeft geen chat-connectors. Werk OpenRho daar bij.</string>
+    <string name="server_error_archiving_unsupported">Deze computer kan nog niet archiveren. Werk OpenRho daar bij.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho mag geen verbinding maken met apparaten op je lokale netwerk. Schakel Apparaten in de buurt in voor OpenRho in Instellingen en probeer het opnieuw.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Naamloze sessie</string>
+    <string name="server_session_title_untitled">Nieuwe chat</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell is geforceerd gestopt</string>
     <string name="server_tool_shell_exit_code">Opdracht beëindigd met code %1$d</string>
-    <string name="server_notice_session_update">Sessie-update</string>
+    <string name="server_notice_session_update">Chatupdate</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Verbinding mislukt</string>
@@ -103,8 +103,8 @@
     <string name="server_pairing_origin_path">bevat een pad, maar de server moet op het basisadres staan</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Jouw computer</string>
+    <string name="server_friendly_name_numbered">Computer %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">De verbinding viel weg nadat het bericht was verstuurd. Het is mogelijk wel aangekomen.</string>
@@ -115,8 +115,8 @@
     <string name="server_error_load_server_details">Servergegevens laden mislukt</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Deze koppelcode is verlopen of is al gebruikt. Maak een nieuwe aan in OpenRho desktop (Instellingen → Koppelen).</string>
-    <string name="server_error_pairing_unsupported">Deze server ondersteunt geen koppelingslinks. Werk OpenRho op je server bij of voeg de server handmatig toe.</string>
+    <string name="server_error_pairing_expired">Deze koppelingscode is verlopen of al gebruikt. Maak een nieuwe in OpenRho op je computer: Machines → Koppel een telefoon (oudere versies: Instellingen → Koppelen).</string>
+    <string name="server_error_pairing_unsupported">Deze computer kent nog geen koppelingslinks. Werk OpenRho daar bij, of voer het adres zelf in.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Voer een geldige HTTP- of HTTPS-server-URL in.</string>
@@ -131,9 +131,9 @@
     <string name="server_error_list_folder">De server kon de inhoud van deze map niet tonen</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Projecten en sessies laden mislukt</string>
-    <string name="server_error_load_session_family">Sessiefamilie laden mislukt</string>
-    <string name="server_error_load_session_ancestry">Bovenliggende sessies van de actieve sessie laden mislukt</string>
+    <string name="server_error_load_projects_and_sessions">Kan projecten en chats niet laden</string>
+    <string name="server_error_load_session_family">Kan de helpers van de chat niet laden</string>
+    <string name="server_error_load_session_ancestry">Kan de actieve chat niet laden</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Al elders beantwoord</string>
