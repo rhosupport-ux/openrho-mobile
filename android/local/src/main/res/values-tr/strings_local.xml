@@ -35,4 +35,19 @@
     <string name="local_connector_full">%1$d araç açık ve telefondaki bir model bundan fazlasını ayırt edemez. Önce birini kapatın.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Bu %1$s bunu kaydedemedi. Yer kalıp kalmadığını kontrol edin.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Bu posta kutusu zaten burada.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Bu posta kutusu bu cihaza (%1$s) kaydedilemedi. Yer kaldı mı?</string>
+    <string name="local_mail_refused_app_password">%1$s kabul etmedi. Oturum açtığınız parolayı değil, bir uygulama parolası istiyor.</string>
+    <string name="local_mail_refused">Sunucu bu adresi ve parolayı kabul etmedi. Bazı şirketler uygulama parolası ister.</string>
+    <string name="local_mail_no_passwords">%1$s uygulamaları yalnızca kendi oturum açma sayfasından içeri alır. Bu burada henüz çalışmıyor.</string>
+    <string name="local_mail_not_mail">%1$s bir posta sunucusu gibi yanıt vermedi. Sunucunun adını kontrol edin.</string>
+    <string name="local_mail_not_safe">%1$s kim olduğunu kanıtlayamadı, bu yüzden parolanız gönderilmedi.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Bu cihazda (%1$s) şu an internet yok.</string>
+    <string name="local_mail_no_server">%1$s adında bir sunucu yok. Adını ve internetinizi kontrol edin.</string>
+    <string name="local_mail_silent">%1$s yanıt vermedi. Biraz sonra tekrar deneyin.</string>
+    <string name="local_mail_broke_off">%1$s ile bağlantı koptu. Tekrar deneyin.</string>
 </resources>

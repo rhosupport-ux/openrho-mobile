@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Sohbet çalıştırmaları</string>
     <string name="system_channel_session_updates">Sohbet güncellemeleri</string>
     <string name="system_channel_shared_items">Paylaşılan öğeler</string>
+    <string name="system_channel_mail">Posta</string>
     <string name="system_channel_push_attention">Sizi bekliyor</string>
     <string name="system_channel_push_finished">Tamamlandı</string>
     <string name="system_channel_push_failed">Başarısız</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Sohbetler</string>
     <string name="system_share_pinned_header">Sabitlenenler</string>
     <string name="system_share_recents_header">Son kullanılanlar</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d posta size ihtiyaç duyuyor</item>
+        <item quantity="other">%1$d posta size ihtiyaç duyuyor</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d yeni posta</item>
+        <item quantity="other">%1$d yeni posta</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Henüz sıralanmadı. Neyin önemli olduğunu görmek için sayfayı açın.</string>
 </resources>
