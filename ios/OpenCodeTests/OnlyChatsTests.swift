@@ -63,11 +63,17 @@ struct OnlyChatsTests {
   func anUntouchedDraftGivesWayWhenTheComputerSaysOnlyChats() async {
     let state = HomeFeature.State(server: studio, snapshot: snapshot([], onlyChats: nil))
     #expect(state.sessionDetail?.isDraft == true)
+    let opened = chat("ses_a")
     let store = TestStore(initialState: state) { HomeFeature() } withDependencies: {
       $0.date.now = Date(timeIntervalSince1970: 100)
       $0.uuid = .incrementing
       $0.continuousClock = TestClock()
-      $0.openCodeClient.transcript = { _, _, _ in [] }
+      $0.openCodeClient.getSession = { _, _ in opened }
+      // The chat's further reads start after its messages: not what is tested here.
+      $0.openCodeClient.transcript = { _, _, _ in
+        try? await Task.sleep(for: .seconds(3600))
+        return []
+      }
       $0.openCodeClient.events = { _ in AsyncThrowingStream { $0.finish() } }
       $0.openCodeClient.homeSnapshot = { _ throws(OpenCodeClientError) in throw OpenCodeClientError(message: "offline") }
       $0.openCodeClient.homeAttention = { _, _, _ in [] }
