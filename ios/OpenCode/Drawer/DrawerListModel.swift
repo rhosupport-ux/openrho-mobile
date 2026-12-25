@@ -110,7 +110,7 @@ struct DrawerListRow: Equatable {
 
   private var startedBy: String? { session.startedBy.map { "Started by \($0)" } }
 
-  /// The sign says the same as "Merged" or "Pull request open", only more exactly, and more than "Not known".
+  /// The sign says the same as "Merged" or "Pull request open", only more exactly, and more than "Unknown".
   private var stateWords: String? {
     guard let state else { return nil }
     let saidBySign = state.name == .merged || state.name == .pullRequestOpen || state.name == .unknown

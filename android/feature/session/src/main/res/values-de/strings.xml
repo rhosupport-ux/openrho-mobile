@@ -147,9 +147,9 @@
     <string name="session_menu_thinking_hidden">Verborgen</string>
     <string name="session_guard_menu_title">Wie frei darf er arbeiten?</string>
     <string name="session_guard_mode_ask">Erst nachfragen</string>
-    <string name="session_guard_mode_big">Bei Wichtigem fragen</string>
-    <string name="session_guard_mode_go">Einfach loslegen</string>
-    <string name="session_guard_go_sign_description">„Einfach loslegen“ ist aktiv. Keine Nachfragen. Tippen, um wieder bei Wichtigem gefragt zu werden.</string>
+    <string name="session_guard_mode_big">Vor großen Änderungen fragen</string>
+    <string name="session_guard_mode_go">Voller Zugriff</string>
+    <string name="session_guard_go_sign_description">„Voller Zugriff“ ist aktiv. Keine Nachfragen. Tippen, um wieder vor großen Änderungen gefragt zu werden.</string>
     <string name="session_guard_switch_on_computer">Auf deinem Computer einschalten</string>
     <string name="session_read_answers_aloud">Antworten vorlesen</string>
     <string name="session_export">Exportieren</string>

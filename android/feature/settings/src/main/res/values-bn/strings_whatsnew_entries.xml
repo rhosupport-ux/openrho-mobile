@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">\'হ্যাঁ\' একবারের জন্য ধরা হয়, নাকি পুরো সেশনটার জন্য।</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">\'সবসময়\' বাছলে ঠিক কী অনুমতি দিলেন, আর কোথায়, তা দেখা যায়।</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">\'না\' বললেও একটা কথা দিতে হয়: বদলে সে কী করবে, লিখে দিন।</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">সেটিংস › \'সে কী করতে পারবে\'-তে সব টেকা \'হ্যাঁ\'-এর তালিকা থাকে। এক চাপে একটা তুলে নিন।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">সেটিংস › অনুমতি-তে সব স্থায়ী অনুমতির তালিকা থাকে। এক ট্যাপে যেকোনোটি ফিরিয়ে নিন।</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">আপনার সার্ভারে OpenRho 2.6 লাগবে।</string>
     <string name="settings_whatsnew_entry_big_things_example">এজেন্টকে একটি ফোল্ডার মুছে দিতে বলুন, আর কার্ডটা দেখুন</string>
 
