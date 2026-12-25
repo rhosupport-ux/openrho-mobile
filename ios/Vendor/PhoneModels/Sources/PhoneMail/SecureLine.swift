@@ -16,20 +16,26 @@
 
     private init(_ host: String, _ port: Int) throws {
       guard let port = NWEndpoint.Port(rawValue: UInt16(clamping: port)) else { throw MailError.noServer }
-      let tcp = NWProtocolTCP.Options()
-      tcp.connectionTimeout = 15
-      connection = NWConnection(host: NWEndpoint.Host(host), port: port, using: NWParameters(tls: NWProtocolTLS.Options(), tcp: tcp))
+      connection = NWConnection(host: NWEndpoint.Host(host), port: port, using: .tls)
     }
 
     private func start() async throws {
-      defer { connection.stateUpdateHandler = nil }
+      let bell = DispatchWorkItem { [weak self] in self?.end(.failure(MailError.silent)) }
+      DispatchQueue.global().asyncAfter(deadline: .now() + 15, execute: bell)
+      defer {
+        bell.cancel()
+        connection.stateUpdateHandler = nil
+      }
       try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
         waiting.withLock { $0 = continuation }
         connection.stateUpdateHandler = { [weak self] state in
           switch state {
           case .ready: self?.end(.success(()))
-          // Network.framework would wait for better times; the person wants to know now.
-          case let .waiting(error), let .failed(error): self?.end(.failure(Self.said(error)))
+          // Network.framework tries again by itself. That helps with a busy way, not with a certificate or a name.
+          case let .waiting(error):
+            let said = Self.said(error)
+            if said != .silent { self?.end(.failure(said)) }
+          case let .failed(error): self?.end(.failure(Self.said(error)))
           case .cancelled: self?.end(.failure(CancellationError()))
           default: break
           }
