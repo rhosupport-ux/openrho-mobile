@@ -225,7 +225,6 @@
         <item quantity="other">%1$s kredit setiap %2$s</item>
     </plurals>
     <plurals name="voice_maker_voices_count">
-        <item quantity="one">%1$d suara</item>
         <item quantity="other">%1$d suara</item>
     </plurals>
 </resources>
