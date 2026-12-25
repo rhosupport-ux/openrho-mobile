@@ -22,7 +22,7 @@
     <string name="voice_unmute">Slå på ljudet</string>
     <string name="voice_stage_pause">Pausa</string>
     <string name="voice_stage_camera">Kamera</string>
-    <string name="voice_transcript_empty">Säg något till din session.</string>
+    <string name="voice_transcript_empty">Säg något till din agent.</string>
     <string name="voice_transcript_you">Du</string>
     <string name="voice_transcript_user_line_description">Du: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Lyssnar</string>
     <string name="voice_status_ending">Avslutar…</string>
     <string name="voice_status_ended">Avslutat</string>
-    <string name="voice_session_new_title">Ny session</string>
+    <string name="voice_session_new_title">Ny chatt</string>
     <string name="voice_call_note_builtin_fallback">Använder inbyggd delegerare för det här samtalet</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">Den här telefonen</string>
     <string name="voice_provider_place_tablet">Den här surfplattan</string>
+    <string name="voice_provider_brand_computer_account">Kontot på din dator</string>
     <string name="voice_provider_brand_openai_account">Ditt OpenAI-konto</string>
     <string name="voice_provider_name">%1$s på %2$s</string>
     <string name="voice_provider_subtitle">På %1$s</string>
@@ -108,10 +109,10 @@
     <string name="voice_provider_key_placeholder">API-nyckel för %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Nyckel på din server</string>
+    <string name="voice_key_source_server_row_title">Nyckel på din dator</string>
     <string name="voice_key_source_phone_footer">Samtal använder din egen OpenAI- eller xAI-nyckel.</string>
-    <string name="voice_key_source_server_footer">Samtal använder din servers %1$s-nyckel.</string>
-    <string name="voice_key_source_opencode_footer">Samtal debiteras din arbetsyta i OpenRho Console.</string>
+    <string name="voice_key_source_server_footer">Samtalen använder din dators %1$s-nyckel.</string>
+    <string name="voice_key_source_opencode_footer">Samtalen debiteras på det konto som din dator är inloggad på.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Konfigurera på den här telefonen</string>
@@ -119,18 +120,18 @@
     <string name="voice_fix_choose_provider">Välj leverantör</string>
     <string name="voice_fix_update_opencode">Uppdatera OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s behöver en nyare version av OpenRho för röstsamtal.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Din server behöver en nyare version av OpenRho för röstsamtal.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Din dator behöver en nyare OpenRho för röstsamtal.</string>
     <string name="voice_diagnosis_no_key">%1$s saknar en nyckel för röstsamtal.</string>
-    <string name="voice_diagnosis_your_server_no_key">Din server saknar en nyckel för röstsamtal.</string>
+    <string name="voice_diagnosis_your_server_no_key">Din dator har ingen nyckel för röstsamtal.</string>
     <string name="voice_diagnosis_unreachable">Kunde inte nå %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Kunde inte nå din server.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Kunde inte nå din dator.</string>
     <string name="voice_diagnosis_failed">%1$s kunde inte starta samtalet.</string>
-    <string name="voice_diagnosis_your_server_failed">Din server kunde inte starta samtalet.</string>
+    <string name="voice_diagnosis_your_server_failed">Din dator kunde inte starta samtalet.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI godkände inte nyckeln på denna %1$s.</string>
     <string name="voice_diagnosis_missing_phone_key">Lägg till din API-nyckel för %1$s om du vill ringa från denna %2$s.</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">Tillåt mikrofonåtkomst i inställningarna för att prata med din session.</string>
+    <string name="voice_error_microphone_denied">Tillåt mikrofonåtkomst i Inställningar för att prata med din agent.</string>
     <string name="voice_error_audio_format_unavailable">Ljudenhetens format stöds inte.</string>
     <string name="voice_error_audio_engine_rejected">Kunde inte starta samtalsljudet. Försök igen om en stund.</string>
     <string name="voice_error_server_unsupported">Den här servern behöver en nyare version av OpenRho för röstsamtal</string>
@@ -178,9 +179,9 @@
     <string name="voice_open_link_card_title">Öppna %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Session</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegerar direkt till sessionen på skärmen. Välj OpenAI som röstleverantör för att använda en OpenRho-session.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegerar direkt till sessionen på skärmen. Byt röstmodell till GPT-Live för att använda en OpenRho-session.</string>
+    <string name="voice_delegator_session_fallback">Chatt</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live skickar vidare direkt till chatten på skärmen. Välj en OpenAI-röstleverantör för att använda en OpenRho-chatt.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s skickar vidare direkt till chatten på skärmen. Byt röstmodell till GPT-Live för att använda en OpenRho-chatt.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d s</string>
@@ -202,7 +203,9 @@
     <string name="voice_maker_says_no_credit">%1$s har inget saldo kvar.</string>
     <string name="voice_maker_says_too_long">%1$s kunde inte läsa upp så mycket text.</string>
     <string name="voice_maker_says_unsupported">%1$s kan inte läsa upp med den rösten.</string>
+    <string name="voice_maker_needs_newer_openrho">Din dator behöver en nyare OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Din %2$s läser upp det här.</string>
+    <string name="voice_maker_error_needs_update">Uppdatera OpenRho på din dator</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kredit per %2$s</item>
         <item quantity="other">%1$s krediter per %2$s</item>

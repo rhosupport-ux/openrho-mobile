@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Sessioner</string>
-    <string name="system_home_widget_sessions_description">Dina sessioner, med de som behöver dig först</string>
+    <string name="system_home_widget_sessions_title">Chattar</string>
+    <string name="system_home_widget_sessions_description">Dina chattar, med de som behöver dig först</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d behöver dig</item>
         <item quantity="other">%d behöver dig</item>
@@ -16,7 +16,7 @@
     <string name="system_home_widget_sessions_offline">Offline · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Offline</string>
     <string name="system_home_widget_sessions_refresh">Uppdatera</string>
-    <string name="system_home_widget_sessions_empty">Inga sessioner än</string>
+    <string name="system_home_widget_sessions_empty">Inga chattar än</string>
     <string name="system_home_widget_sessions_needs_input">Väntar på ditt svar</string>
     <string name="system_home_widget_sessions_working_now">Arbetar</string>
     <string name="system_home_widget_sessions_last_seen_working">Arbetade vid senaste kontrollen</string>
