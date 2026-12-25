@@ -4,9 +4,213 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sesje z twojego serwera na twoim telefonie. Śledź pracę na bieżąco i wysyłaj kolejny krok.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Sparuj serwer kodem lub adresem i przełączaj się między serwerami z listy sesji.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Czaty z Twojego serwera na Twoim telefonie. Śledź, jak pracują, i wysyłaj kolejny krok.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Sparuj serwer kodem lub jego adresem i przełączaj się między serwerami z listy czatów.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Wysyłaj tekst, zdjęcia i pliki albo dyktuj zamiast pisać.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Udostępniaj treści z dowolnej aplikacji prosto do sesji.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Otwórz listę sesji i kontynuuj od miejsca, w którym przerwałeś</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Udostępniaj z dowolnej aplikacji prosto do czatu.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Otwórz listę czatów i wróć do miejsca, w którym skończyłeś</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Zaloguj się przez RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Dostęp do serwerów z twojego konta z dowolnego miejsca, bez adresu i hasła.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Zaloguj się przez Apple, Google, GitHub lub link wysłany e-mailem.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Twoje serwery pojawią się na liście, gdy OpenRho na komputerze zostanie zalogowane na to samo konto.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Gdy serwer nie odpowiada, pierwszy ekran teraz mówi, co wypróbować.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Ustawienia › Serwery › Konto RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Zgłoś odpowiedź</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Daj znać RHOBEAR, gdy odpowiedź jest szkodliwa lub błędna, bez wychodzenia z aplikacji.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Widzisz dokładnie, co zostanie wysłane: odpowiedź i model, który ją napisał.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Działa bez konta.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Kliknij ostatni przycisk pod zakończoną odpowiedzią</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Rozmawiaj z pola wiadomości</string>
+    <string name="settings_whatsnew_entry_talk_summary">Gdy masz klucz głosowy, puste pole wiadomości pokazuje falę: dotknij jej, żeby mówić z agentem tego czatu.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Wpisz coś, a pojawi się Wyślij.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofon obok wciąż zapisuje to, co mówisz.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Ustawienia › Głos przyjmuje Twój własny klucz OpenAI bezpośrednio w telefonie. Klucz Google trafia na komputer.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Ustawienia › Głos dobiera też głos, który czyta Ci odpowiedzi.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Odtwarzanie zaczyna się od razu, też przy długich odpowiedziach i przy wyciszonym dzwonku.</string>
+    <string name="settings_whatsnew_entry_talk_example">Kliknij falę w pustym polu wiadomości</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Wiedz, dlaczego jesteś offline</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Twój telefon mówi, kiedy OpenRho jest zamknięte na Twoim komputerze, kiedy komputer był ostatnio dostępny, albo że nie masz internetu. Łączy się samo, gdy wraca.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Zobacz, co robi</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Gdy agent pracuje, ostatnia linia czatu mówi, co dzieje się teraz.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Myślenie i długie polecenia odlicz sekundy.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Podaje nazwę pliku, który czyta lub zapisuje, stronę, którą otwiera, i polecenie, które uruchamia.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Gdy przez jakiś czas nie nadchodzą żadne słowa albo połączenie jest utracone, o tym informuje.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Myślenie, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Połączenia z kluczem Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Klucz Google na Twoim komputerze wystarczy do rozmowy: fala zaczyna rozmowę sama.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Więcej o każdym modelu</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Lista modeli pokazuje, ile każdy model czyta na raz, które z nich widzą obrazy, oraz jaki poziom myślenia używa, dopóki nie wybierzesz.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Czytaj odpowiedzi na głos</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Jeden przełącznik w Ustawieniach › Głos albo w menu czatu i każda gotowa odpowiedź zostanie Ci przeczytana.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Zobacz, o czym myśli</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Kliknij wiersz z napisem Myślenie i czytaj myśli modelu, gdy pojawiają się one po kolei.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Gdy odpowie, schowają się do jednej linii, którą możesz znów otworzyć, także w starych czatach.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Ustawienia › Czaty › Myślenie trzyma je zawsze otwarte, zwinięte albo ukryte, na wszystkich urządzeniach.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Po trzech minutach myślenia możesz powiedzieć: Odpowiedz teraz, Mniej myślenia lub Kontynuuj.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Gdy twórca modelu wysyła tylko streszczenie, albo nic, o tym informuje.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Myślenie przez 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Wybierz agenta</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Nazwa obok modelu to agent, który odpowiada. Kliknij go, by wybrać innego.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Ustawienia › Modele ukrywają modele, których nigdy nie używasz.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Ustawienia › Czaty mają ciche dźwięki dla gotowej odpowiedzi i dla pytania. Są wyłączone, dopóki ich nie włączysz.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Pomiń i przyspiesz</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Podczas czytania odpowiedzi na głos możesz cofnąć się o 15 sekund lub przeskoczyć do przodu i przyspieszyć głos.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Kliknij prędkość, by wybrać 1,25, 1,5 lub 2 razy szybciej. Ustawienie zachowuje się dla kolejnej odpowiedzi.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Linia pokazuje, ile zostało przeczytane.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Posłuchaj, następnie kliknij 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Powrót jednym kliknięciem</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Gdy komputer z Twojego konta RHOBEAR prosi o nowe zalogowanie, jego nota mówi Zaloguj się i otwiera konto, a nie skaner parowania.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Pytanie przed dużymi działaniami</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Zanim agent usunie, wyśle, opublikuje, opłaci lub wejdzie na inny komputer, karta mówi co, gdzie i czy można to cofnąć.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Tak liczy się raz albo dla całego czatu.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Zawsze pokazuje dokładnie, co zezwalasz i gdzie.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Nie z komentarzem: napisz, co ma zrobić zamiast tego.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Ustawienia › Czego może dokonać listuje każdą trwałą zgodę. Cofnij jedną kliknięciem.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Wymaga OpenRho 2.6 na Twoim komputerze.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Poproś agenta o usunięcie folderu i zobacz kartę</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Otwórz w OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Na rhobear.ai Otwórz w OpenRho wkłada słowa do Twojego pola wiadomości. Czytasz je, zmieniasz i wysyłasz sam.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Co robi każdy czat</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Każdy czat na liście mówi, jak wygląda jego stan, z małą grafiką: pracuje, czeka — i do kiedy, wymaga uwagi, zakończone, albo zatrzymane — i dlaczego.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Wysłane prace</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Gdy agent wypycha gałąź lub otwiera pull request, karta nad polem wiadomości to pokazuje, wraz z sprawdzeniami i linkiem do GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Głosy od każdego twórcy</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Strona Głos pokazuje wszystkich dostawców, których klucz masz na komputerze: czytają Ci odpowiedzi i zapisują to, co powiesz.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Klucz dostawcy zostaje na Twoim komputerze: telefon nigdy go nie widzi.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Odtwórz głos przed wybraniem.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Gdy twórca nie odpowiada, głos samego telefonu przejmuje i o tym informuje.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Otwórz Ustawienia, Głos, a następnie Mówi, wybierz twórcę, wybierz głos i kliknij Odtwórz.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Dodaj klucze z telefonu</string>
+    <string name="settings_whatsnew_entry_keys_summary">Ustawienia › Połączenia pokazują, których dostawców modeli masz na komputerze, i dodają klucz stąd. Klucze zapisują się na komputerze, nie na tym telefonie.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Wybierz producenta, wklej jego klucz i zapisz.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Kilka kluczy dla jednego producenta? Wybierz ten do użycia.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Gdy jesteś zdalnie, najpierw raz zatwierdź ten telefon na swoim komputerze.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Może dodać klucz i wybrać jeden. Nigdy nie odczytuje klucza.</string>
+    <string name="settings_whatsnew_entry_keys_example">Dodaj klucz OpenAI, potem zacznij czat</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Czytaj swój kod na telefonie</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Menu czatu … ma Pliki: własny folder, folder po folderze, na Twoim telefonie.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Dotknij pliku, aby przeczytać go w kolorze, Markdown jako stronę, a obrazy i PDFy tak, jak są.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Szukanie po nazwie znajdzie plik w każdym miejscu folderze czatu i powie, w którym folderze leży.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Przytrzymaj plik, a opcja Dodaj do wiadomości wstawi go do twojej wiadomości, jak wzmianka @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">W menu … opcja Pokaż ukryte pliki pokazuje nazwy zaczynające się od kropki.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Otwórz czat, dotknij … potem Pliki</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Twój kredyt</string>
+    <string name="settings_whatsnew_entry_credit_summary">Ty pokazuje, ile kredytu RHOBEAR zostało, dopóki jesteś zalogowany.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, różowy i przejrzyste</string>
+    <string name="settings_whatsnew_entry_skins_summary">Trzy nowe wyglądy, każdy z trybem dziennym i nocnym.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Tryb Przejrzyste rozróżnia zakończone, oczekujące i zatrzymane dla osób, które nie odróżniają czerwieni od zieleni.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Jasny lub ciemny jest teraz o jedno dotknięcie dalej w Ustawieniach i w Ty.</string>
+    <string name="settings_whatsnew_entry_skins_example">Ustawienia › Wygląd › Motyw</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Moje serwery</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Każdy komputer, który łączysz, ma jeden adres i jedną nazwę, a wiadomość o nim mówi, która to.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Twój plan w Ty</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Ty pokazuje Twój plan i kiedy się odnawia. Anuluj plan mówi, co zachowasz, a następnie otwiera własną stronę Google Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Jeden przycisk, trzy kształty</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Przycisk w polu wiadomości to fala do rozmowy, strzałka do wysłania i kwadrat do zatrzymania, a zmienia się z jednego w następny.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Powiadomienia z Twojego komputera</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Komputer informuje ten telefon, gdy czat się zakończy, zada pytanie albo poprosi o zgodę — i to dla każdego czatu, który uruchamia.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Ustawienia › Powiadomienia: wybierz, do czego. Gdy potrzebuje Ciebie, gdy się zakończyło, gdy coś poszło nie tak.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Twój Claude albo Codex pyta o coś na komputerze? Dotknięcie otworzy jego aplikację.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Zaktualizuj OpenRho na komputerze do wersji, która je wysyła.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Opcja Ukryj słowa na ekranie blokady ukrywa słowa w banerze.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Włącz powiadomienia, potem uruchom czat na komputerze</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Licencje open source</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Ustawienia teraz pokazuje licencje wszystkiego, z czego OpenRho dla Androida jest zbudowane.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Umiejętności i konektory, włączone lub wyłączone</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Ustawienia mają teraz stronę Umiejętności i stronę Konnektorów. Zobacz, co oferuje komputer, i włączaj albo wyłączaj każdy z nich.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Każdy wiersz mówi, co robi: Gotowy, Łączenie, Wymaga logowania, Wyłączone lub Nie można połączyć.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Konektor, który wymaga logowania, mówi Zaloguj się tutaj lub gdzie to zrobić.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Nic nie jest dodawane ani usuwane z tego telefonu.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Otwórz Ustawienia › Konektory i wyłącz jeden</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Pokaż mu obrazek podczas rozmowy</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Dodaj obrazek do pola wiadomości podczas rozmowy i zapytaj o niego. Pójdzie razem z tym, co powiesz dalej.</string>
+    <string name="settings_whatsnew_entry_timers_title">Minutniki w szczegółach czatu</string>
+    <string name="settings_whatsnew_entry_timers_summary">Zobacz minutniki, które ustawił czat, i kiedy każdy uruchomi się następnym razem. Wstrzymaj jeden albo go usuń.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Głos, który żyje na twoim telefonie</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Pobierz Albe raz, a ona będzie czytać odpowiedzi po angielsku, bez internetu.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Nic, co słyszysz, nie opuszcza twojego telefonu.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Wybierz ją w Ustawienia, Głos, Mówi, obok głosów, które ma Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Otwórz Ustawienia, Modele na tym telefonie, a następnie pobierz Albe w sekcji Głosy</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Czat i kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Lista ma teraz dwie zakładki: Czat do rozmowy, minutników i agenta oraz Kod do budowania rzeczy.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Czat startuje z małą liczbą narzędzi. Otwórz +, żeby włączyć konnektor dla jednego czatu — i tylko dla niego.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod działa tak jak dawniej, z każdym narzędziem.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Komputer, który nie ma jeszcze zakładki Czat, zostawia listę dokładnie tak, jak była.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Dotknij Czat nad listą, potem Nowy czat</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Dla ciebie</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Nadrób zaległości to teraz Dla ciebie: czat pokazuje jedną rzecz warta zobaczenia i zadaje jedno pytanie, którego potrzebuje.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Stuknij w wybór, albo napisz własnymi słowami. Twoja odpowiedź trafia do tego czatu jako zwykła wiadomość.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Później zachowuje kartkę na kolejny raz. Gotowe ją schowuje, a Cofnij przywraca.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Otwórz Dla ciebie nad swoimi czatami i odpowiedz na pierwszą kartkę</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modele na tym telefonie</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modele mogą odpowiadać na samym telefonie, za darmo i bez internetu. Twoje słowa pozostają na nim, chyba że pozwolisz konektorowi ich użyć.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Wybierz model, który pasuje, zobacz, ile miejsca zajmuje, i wstrzymaj lub wznów jego pobieranie.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Kontynuuj czat na komputerze: menu czatu ma opcję Kontynuuj na z nazwą komputera.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Otwórz Ustawienia, a następnie Modele na tym telefonie</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">W pracy teraz</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Moje serwery ma stronę dla każdego komputera, który zapisałeś: jak sobie radzi i które czaty na nim pracują teraz.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Stuknij w czat, by go otworzyć, nawet na innym komputerze: telefon najpierw się tam przełącza.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Otwórz Ty, Moje serwery, a następnie W pracy teraz</string>
 </resources>

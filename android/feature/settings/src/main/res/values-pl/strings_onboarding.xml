@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Nowość</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Nowa sesja</string>
+    <string name="settings_whatsnew_action_new_session">Nowy czat</string>
     <string name="settings_whatsnew_action_try_it">Wypróbuj</string>
-    <string name="settings_whatsnew_action_try_it_hint">Otwórz nową sesję z wpisanym monitem</string>
+    <string name="settings_whatsnew_action_try_it_hint">Otwórz nowy czat z wpisanym monitem</string>
     <string name="settings_whatsnew_action_choose_model">Wybierz model</string>
     <string name="settings_whatsnew_action_start_call">Rozpocznij rozmowę</string>
     <string name="settings_whatsnew_action_set_up_voice">Skonfiguruj głos</string>
@@ -19,18 +19,21 @@
     <string name="settings_whatsnew_action_open_page">Otwórz %1$s</string>
     <string name="settings_whatsnew_page_servers">Serwery</string>
     <string name="settings_resonance_clipboard_empty">Schowek jest pusty</string>
-    <string name="settings_resonance_link_problem">Wpisz pełny link parowania z Ustawienia → Parowanie w OpenRho desktop.</string>
+    <string name="settings_resonance_link_problem">Wpisz pełny link parowania z Maszyny → Sparuj telefon w OpenRho na swoim komputerze (starsze wersje: Ustawienia → Parowanie).</string>
     <string name="settings_resonance_scan_code">Zeskanuj kod</string>
+    <string name="settings_resonance_scan_hint">Skieruj na kod</string>
     <string name="settings_resonance_paste_link">Wklej link</string>
     <string name="settings_resonance_no_camera_title">Brak dostępnego aparatu</string>
     <string name="settings_resonance_camera_off_title">Dostęp do aparatu wyłączony</string>
     <string name="settings_resonance_camera_off_message">Zezwól na dostęp do aparatu w Ustawieniach, aby zeskanować kod parowania, albo wklej link.</string>
-    <string name="settings_resonance_no_camera_message">Skopiuj link parowania z Ustawienia → Parowanie w OpenRho desktop na swoim serwerze, a następnie wklej go tutaj.</string>
+    <string name="settings_resonance_no_camera_message">Skopiuj link parowania z Maszyny → Sparuj telefon w OpenRho na swoim komputerze (starsze wersje: Ustawienia → Parowanie), a potem wklej go tutaj.</string>
+    <string name="settings_resonance_pairing">Łączenie…</string>
+    <string name="settings_resonance_connected">Twój komputer jest połączony.</string>
     <string name="settings_resonance_failure_title">Nie udało się sparować</string>
     <string name="settings_resonance_copy_error_report">Kopiuj raport błędu</string>
     <string name="settings_resonance_add_server">Dodaj serwer</string>
     <string name="settings_resonance_link_header">Link parowania</string>
-    <string name="settings_resonance_link_hint">Skopiuj go z **Ustawienia → Parowanie** w OpenRho desktop.</string>
+    <string name="settings_resonance_link_hint">Skopiuj go z **Maszyny → Sparuj telefon** w OpenRho na swoim komputerze.</string>
     <string name="settings_resonance_name_header">Nazwa serwera (opcjonalnie)</string>
     <string name="settings_resonance_name_label">Nazwa serwera</string>
     <string name="settings_resonance_paste">Wklej</string>
@@ -40,7 +43,7 @@
     <string name="settings_resonance_password_header">Hasło (opcjonalnie)</string>
     <string name="settings_resonance_hide_password">Ukryj hasło</string>
     <string name="settings_resonance_show_password">Pokaż hasło</string>
-    <string name="settings_resonance_password_hint">Użyj hasła, które ustawiono dla twojego serwera OpenRho. Aby je zobaczyć, uruchom polecenie rho service get password na tym komputerze.</string>
+    <string name="settings_resonance_password_hint">Użyj hasła, z którym skonfigurowano serwer OpenRho. Aby je zobaczyć, uruchom rho service get password na tym komputerze.</string>
     <string name="settings_resonance_address_problem">Wpisz prawidłowy adres serwera HTTP lub HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Nie masz linku parowania?</string>
     <string name="settings_resonance_enter_address">Wpisz adres serwera</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Dodaj nagłówek</string>
     <string name="settings_resonance_headers_detail">Wysyłane z każdym żądaniem do serwera proxy, np. Cloudflare Access, pośredniczącego w połączeniu.</string>
     <string name="settings_resonance_pair">Sparuj</string>
+    <string name="settings_resonance_scan_where">W OpenRho na komputerze: Maszyny, a potem Sparuj telefon.</string>
+    <string name="settings_resonance_scan_older">W starszym OpenRho: Ustawienia, a potem Parowanie.</string>
+    <string name="settings_resonance_pairing_note">Twój telefon i komputer\nszukają się nawzajem.</string>
+    <string name="settings_resonance_connected_picked">Wybrano dla niego: %1$s.</string>
 </resources>
