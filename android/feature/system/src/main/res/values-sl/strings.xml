@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Izvajanja sej</string>
     <string name="system_channel_session_updates">Posodobitve sej</string>
     <string name="system_channel_shared_items">Deljeni elementi</string>
+    <string name="system_channel_mail">Pošta</string>
     <string name="system_channel_push_attention">Potrebuje vas</string>
     <string name="system_channel_push_finished">Končano</string>
     <string name="system_channel_push_failed">Ni uspelo</string>
@@ -218,4 +219,21 @@
     <string name="system_share_sessions_title">Seje</string>
     <string name="system_share_pinned_header">Pripete</string>
     <string name="system_share_recents_header">Nedavne</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d sporočilo vas potrebuje</item>
+        <item quantity="two">%1$d sporočili vas potrebujeta</item>
+        <item quantity="few">%1$d sporočila vas potrebujejo</item>
+        <item quantity="other">%1$d sporočil vas potrebuje</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d novo sporočilo</item>
+        <item quantity="two">%1$d novi sporočili</item>
+        <item quantity="few">%1$d nova sporočila</item>
+        <item quantity="other">%1$d novih sporočil</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Še ni razvrščeno. Odprite stran, da vidite, kaj je pomembno.</string>
 </resources>

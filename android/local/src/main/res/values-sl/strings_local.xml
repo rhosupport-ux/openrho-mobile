@@ -35,4 +35,19 @@
     <string name="local_connector_full">Vklopljenih je %1$d orodij in model v telefonu ne more razlikovati več. Najprej izklopite eno.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Ta naprava (%1$s) tega ni mogla shraniti. Preverite, ali ima še prostor.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Ta predal je že tu.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Tega predala ni bilo mogoče shraniti v tej napravi (%1$s). Je še prostor?</string>
+    <string name="local_mail_refused_app_password">%1$s ga ni sprejel. Želi geslo aplikacije, ne tistega, s katerim se prijavljate.</string>
+    <string name="local_mail_refused">Strežnik ni sprejel tega naslova in gesla. Nekatera podjetja želijo geslo aplikacije.</string>
+    <string name="local_mail_no_passwords">%1$s spusti aplikacije noter samo prek svoje strani za prijavo. To tu še ne deluje.</string>
+    <string name="local_mail_not_mail">%1$s ni odgovoril kot poštni strežnik. Preverite ime strežnika.</string>
+    <string name="local_mail_not_safe">%1$s ni mogel dokazati, kdo je, zato vaše geslo ni bilo poslano.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Ta naprava (%1$s) trenutno nima interneta.</string>
+    <string name="local_mail_no_server">Strežnika z imenom %1$s ni. Preverite njegovo ime in svoj internet.</string>
+    <string name="local_mail_silent">%1$s ni odgovoril. Poskusite znova čez nekaj časa.</string>
+    <string name="local_mail_broke_off">Povezava z %1$s se je prekinila. Poskusite znova.</string>
 </resources>
