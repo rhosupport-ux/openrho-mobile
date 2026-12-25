@@ -427,7 +427,7 @@ internal fun SessionFeature.sendComposer(
         val chatHome = next.chatHome.takeIf { next.isChatSide }
         val draftDirectory = if (chatHome == null) next.draftProject?.directory else null
         val clientSessionID: String? = if (existingSessionID == null) next.sharedSessionID ?: next.callSessionID ?: serverID.sessionID() else null
-        val chatDay = java.time.LocalDate.ofInstant(date.now(), java.time.ZoneId.systemDefault())
+        val chatDay = date.now().atZone(java.time.ZoneId.systemDefault()).toLocalDate()
         val connectors = next.chatConnectors.draft
         next = next.copy(sharedSessionID = null)
         val (settled, cancelRevert) = next.settleRevertForNewPrompt()
@@ -607,7 +607,7 @@ internal fun SessionFeature.submit(
     } else if (next.isChatSide && next.chatHome != null) {
         // A Chat chat's folder is made by the computer when it creates the session, named for its ID.
         val home = next.chatHome!!
-        val day = java.time.LocalDate.ofInstant(date.now(), java.time.ZoneId.systemDefault())
+        val day = date.now().atZone(java.time.ZoneId.systemDefault()).toLocalDate()
         target = SessionFeature.SendTarget.NewSession(directory = home, chatHome = home, chatDay = day)
     } else {
         val directory = persistedDraftDirectory(messageID, isRetry, next) ?: next.draftProject?.directory ?: return Reduced(next)

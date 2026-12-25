@@ -136,7 +136,7 @@ private fun SessionFeature.restoredDeliveryJob(
     val target = when {
         sessionID != null -> SessionFeature.SendTarget.Existing(sessionID)
         // A Chat chat's first message still makes a Chat chat, in the folder of the day it was written.
-        home != null -> SessionFeature.SendTarget.NewSession(home, home, LocalDate.ofInstant(entry.updatedAt, ZoneId.systemDefault()))
+        home != null -> SessionFeature.SendTarget.NewSession(home, home, entry.updatedAt.atZone(ZoneId.systemDefault()).toLocalDate())
         else -> SessionFeature.SendTarget.NewSession(newSessionDirectory)
     }
     return SessionFeature.deliveryJob(
