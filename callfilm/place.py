@@ -21,7 +21,7 @@ sh("am", "start", "-W", "-n", ACT, "--es", "lab-server-url", "http://10.0.2.2:41
 time.sleep(14)
 press(want("Open chats", "the list opens")); pic("1-list")
 press(want("New Chat", "a new chat")); time.sleep(3); pic("2-new-chat")
-chip = find("Your home folder") or find("harbor-api") or find("tidepool-web") or find("home")
+chip = find("This folder is gone. Pick another.") or find("Your home folder") or find("harbor-api") or find("tidepool-web") or find("home")
 if not chip: bad.append("the chip"); print("NOT AS WANTED the chip", flush=True)
 press(chip); time.sleep(2); pic("3-list-of-folders")
 press(want("Search, or paste a path", "the search field", exact=False)); sh("input", "text", "/fixture/home/code/lantern-ios"); time.sleep(3); pic("4-a-pasted-path")
