@@ -1,28 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_models_title">Bu enjamdaky (%1$s) modeller</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Bu enjamda (%1$s) modeli ulan</string>
+    <string name="settings_phone_models_chat">Söhbete başla</string>
+    <string name="settings_phone_models_intro">Olar kompýutersiz jogap berýär. Mugt, internetsiz. Birikdirijä ulanmaga rugsat bermeseňiz, sözleriňiz şu enjamda (%1$s) galýar.</string>
+    <string name="settings_phone_models_cannot_run">Söhbet modelleri bu enjamda (%1$s) işlemeýär. Olara has täze görnüşli prosessor gerek. Seslər işleýär.</string>
+    <string name="settings_phone_models_reading">Bu enjamda (%1$s) näme barlygy barlanylýar</string>
+    <string name="settings_phone_models_no_internet">Häzir internet ýok.</string>
+    <string name="settings_phone_models_no_internet_more">Eýýäm bar bolan modeller jogap bermegini dowam etdirýär. Ýüklemeler we gözleg Wi-Fi ýa-da mobil maglumaty garaşýar.</string>
+    <string name="settings_phone_models_note_ready">%1$s taýýar.</string>
     <string name="settings_phone_models_note_freed">%1$s pozuldy. %2$s ýene boşady.</string>
     <string name="settings_phone_models_note_deleted">%1$s pozuldy.</string>
+    <string name="settings_phone_models_on_phone">Bu enjamda (%1$s)</string>
     <string name="settings_phone_models_empty">Bu %1$s-de entek hiç zat ýok.</string>
     <string name="settings_phone_models_empty_offered">Bu %1$s-de entek hiç zat ýok. «Şu ýerde gowy işleýär» bölümindäki modeller oňa laýyk gelýär.</string>
+    <string name="settings_phone_models_space_none">Orun entek ulanylmady.</string>
+    <string name="settings_phone_models_space_used">Ulanyldy: %1$s.</string>
+    <string name="settings_phone_models_space">Ulanyldy: %1$s, boş: %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Bu ýerde gowy işleýär</string>
+    <string name="settings_phone_models_runs_slowly">Işleýär, ýöne haýal</string>
+    <string name="settings_phone_models_runs_slowly_more">Bular bu ýerde jogap berýär, ýöne her birini has uzak garaşarsyňyz.</string>
+    <string name="settings_phone_models_too_big">Bu enjam (%1$s) üçin gaty uly</string>
+    <string name="settings_phone_models_too_big_more">Bulara bardan has köp ýat gerek. Näme barlygyny bilmegiňiz üçin şu ýerde.</string>
+    <string name="settings_phone_models_fits">Bu enjama (%1$s) laýyk</string>
+    <string name="settings_phone_models_runs_well">Gowy işleýär</string>
+
+    <string name="settings_phone_models_in_use">Ulanylýar</string>
+    <string name="settings_phone_models_ready">Taýýar</string>
+    <string name="settings_phone_models_paused">Duruzylan</string>
+    <string name="settings_phone_models_checking">Barlanylýar</string>
+    <string name="settings_phone_models_checking_file">Faýl barlanylýar</string>
+    <string name="settings_phone_models_waits_for">%1$s garaşýar</string>
+    <string name="settings_phone_models_paused_at">%1$s-de duruzylan</string>
+    <string name="settings_phone_models_downloading">%1$s ýüklenýär</string>
+    <string name="settings_phone_models_download">Ýükle</string>
+    <string name="settings_phone_models_pause">Duruz</string>
+    <string name="settings_phone_models_resume">Dowam et</string>
+    <string name="settings_phone_models_use">Ulan</string>
     <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%2$s-den %1$s</string>
+
+    <string name="settings_phone_models_no_space">Bu %1$s talap edýär, bu enjamda (%3$s) bolsa %2$s boş. Orun boşadyň we gaýtadan synanyşyň.</string>
+    <string name="settings_phone_models_needs_wifi">Ýüklemeler Wi-Fi garaşýar. Wi-Fi-ny açyň ýa-da mobil maglumata rugsat beriň.</string>
+    <string name="settings_phone_models_offline">Häzir internet ýok. Wi-Fi ýa-da mobil maglumaty barlaň we gaýtadan synanyşyň.</string>
+    <string name="settings_phone_models_gated">Hugging Face bu faýly bermezden öň döredijiniň şertlerini kabul eden hasaby talap edýär. Modeliň sahypasyny açyň, olary kabul ediň we gaýtadan synanyşyň.</string>
     <string name="settings_phone_models_gone">Dörediji bu faýly aýyrdy. Hiç zat ýatda saklanmady. Ony sanawdan aýyryň.</string>
     <string name="settings_phone_models_wrong_file">Faýl barlag yzyna gabat gelmedi we taşlandy. Hiç zat saklanmady. Täzeden synanyşyň.</string>
+    <string name="settings_phone_models_use_mobile">Mobil maglumaty ulan</string>
+    <string name="settings_phone_models_open_page">Sahypany aç</string>
     <string name="settings_phone_models_remove">Aýyr</string>
+
+    <string name="settings_phone_models_mobile_title">Mobil maglumaty ulanmalymy?</string>
+    <string name="settings_phone_models_mobile_message">%1$s — %2$s. Ony indi almak mobil maglumatyňyzy ulanýar.</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi garaş</string>
     <string name="settings_phone_models_delete_title">Bu model pozulsynmy?</string>
+    <string name="settings_phone_models_delete_message">%1$s gaýdyp gelýär. Soň ony ýene alyp bilersiňiz.</string>
     <string name="settings_phone_models_delete_message_empty">Bu model sanawdan aýrylar. Ony soň ýene alyp bilersiňiz.</string>
+    <string name="settings_phone_models_keep">Sakla</string>
+
+    <string name="settings_phone_models_search">Hugging Face-de gözle</string>
+    <string name="settings_phone_models_search_more">Her faýl ony almazdan öň bu ýerde nähili işlejegini aýdýar.</string>
+    <string name="settings_phone_models_search_field">Modeliň ady ýa-da döredijisi</string>
+    <string name="settings_phone_models_search_hint">Iň az iki harp ýazyň.</string>
+    <string name="settings_phone_models_searching">Gözlenýär</string>
+    <string name="settings_phone_models_search_none">“%1$s” bilen gabat gelýän model ýok.</string>
+    <string name="settings_phone_models_search_none_more">Döredijiniň adyny ýa-da has az söz synanyşyň.</string>
+    <string name="settings_phone_models_search_offline">Gözlege internet gerek. Wi-Fi ýa-da mobil maglumaty barlaň we gaýtadan synanyşyň.</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face bu %1$s-de ýatda saklanan açary kabul etmedi. Aşakda täzesini goýuň.</string>
+    <string name="settings_phone_models_search_failed">Hugging Face-de gözläp bolmady. Gaýtadan synanyşyň.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face döredijiniň şertlerini kabul eden hasaby talap edýär. Modeliň sahypasyny açyň.</string>
+    <string name="settings_phone_models_needs_account">Hasap gerek</string>
+
+    <string name="settings_phone_models_files">Faýllar</string>
+    <string name="settings_phone_models_files_more">Her faýl bu enjamda (%1$s) nähili işlejegini aýdýar. Gerek bolanyny ýükläň.</string>
+    <string name="settings_phone_models_files_checking">Faýllar barlanylýar</string>
     <string name="settings_phone_models_files_none">Bu modelde bu %1$s-iň okap biljek faýly ýok.</string>
+    <string name="settings_phone_models_files_failed">Bu modeliň faýllaryny görkezip bolmady. Gaýtadan synanyşyň.</string>
+    <string name="settings_phone_models_add_failed">Bu modeli goşup bolmady. Gaýtadan synanyşyň.</string>
+    <string name="settings_phone_models_no_check_value">Websaýt bu faýl üçin barlag bahasyny bermedi, şonuň üçin ony barlap bolmaýar.</string>
+    <string name="settings_phone_models_no_version">Websaýt kesgitlenen wersiýany atlandyrmady. Gaýtadan synanyşyň.</string>
 
     <string name="settings_phone_models_own_key">Öz açarymy ulan</string>
     <string name="settings_phone_models_key_title">Hugging Face açaryňyz</string>
     <string name="settings_phone_models_key_asked">Bu model açar talap edýär</string>
     <string name="settings_phone_models_key_field">Hugging Face açaryňyz</string>
     <string name="settings_phone_models_key_saved">Açar ýatda saklandy. Ony üýtgetmek üçin başgasyny goýuň.</string>
+    <string name="settings_phone_models_key_more">Diňe şu enjamda (%1$s) saklanýar we diňe ony talap edýän modeller üçin ulanylýar.</string>
     <string name="settings_phone_models_key_check">Açary barlaň</string>
+    <string name="settings_phone_models_key_gated">Hugging Face bu faýly bermezden öň döredijiniň şertlerini kabul eden hasaby talap edýär.</string>
     <string name="settings_phone_models_key_works">Hugging Face bu açary kabul edýär.</string>
     <string name="settings_phone_models_key_wrong">Hugging Face bu açary kabul etmedi. Ony sahypada barlaň, soňra täzeden goýuň.</string>
     <string name="settings_phone_models_key_none">Entek hiç hili açar ýatda saklanmady. Ilki açaryňyzy goýuň.</string>
     <string name="settings_phone_models_key_offline">Internet ýok, şonuň üçin açary häzir barlap bolmaýar. Internet bolanda täzeden synanyşyň.</string>
     <string name="settings_phone_models_key_failed">Açary barlap bolmady. Täzeden synanyşyň.</string>
+    <string name="settings_phone_models_key_status">Hugging Face %1$d jogap berdi. Soňrak gaýtadan synanyşyň.</string>
+
+    <string name="settings_phone_models_line_code">Kod ýazýar we barlaýar.</string>
+    <string name="settings_phone_models_line_questions_code">Soraglara jogap berýär we kod bilen kömek edýär.</string>
+    <string name="settings_phone_models_line_short_writing">Gysga soraglara jogap berýär we ýazuwyňyzy tertipleýär.</string>
+    <string name="settings_phone_models_line_questions_notes">Soraglara jogap berýär we uzyn bellikleri gysgaldýar.</string>
+    <string name="settings_phone_models_line_questions_writing">Soraglara jogap berýär we ýazuwyňyzy tertipleýär.</string>
+    <string name="settings_phone_models_line_short">Gysga soraglara jogap berýär.</string>
+    <string name="settings_phone_models_voices">Seslər</string>
+    <string name="settings_phone_models_line_voice">Jogaplary iňlis dilinde ses çykaryp okaýar. Alba MacKenna gürleýär, Kyutai tarapyndan döredildi.</string>
+    <string name="settings_phone_models_line_quick">Gysga soraglara çalt jogap berýär.</string>
+    <string name="settings_phone_models_line_found">Soraglara jogap berýär.</string>
 </resources>
