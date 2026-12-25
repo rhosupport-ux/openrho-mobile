@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Почта дар ин дастгоҳ (%1$s)</string>
+    <string name="settings_phone_mail_intro">Ин дастгоҳ (%1$s) почтаи шуморо худаш мегирад ва модел дар он ба шумо мегӯяд, ки чӣ ба шумо лозим аст. Ба мо ё ба компютери шумо чизе фиристода намешавад.</string>
+    <string name="settings_phone_mail_no_model">Модел гиред ва он ба шумо мегӯяд, ки чӣ муҳим аст.</string>
+    <string name="settings_phone_mail_check">Ҳозир санҷед</string>
+    <string name="settings_phone_mail_checking">Месанҷад…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Дидани охирин: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Худаш санҷад</string>
+    <string name="settings_phone_mail_by_itself_footer">Тақрибан ҳар 15 дақиқа, вақте ки телефон ором меистад, камтар. Вақте ки чизе ба шумо лозим мешавад, огоҳӣ мегиред.</string>
+    <string name="settings_phone_mail_no_notices">Огоҳиҳо барои ин барнома хомӯшанд, бинобар ин шумо огоҳӣ намегиред. Онҳоро дар танзимоти Android фаъол кунед.</string>
+    <string name="settings_phone_mail_matters">Ба шумо лозим аст</string>
+    <string name="settings_phone_mail_unsorted">Ҳанӯз тартиб дода нашудааст</string>
+    <string name="settings_phone_mail_rest">Чизи таъҷилӣ нест (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Модел мегӯяд: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Фиристанда нест</string>
+    <string name="settings_phone_mail_no_subject">Мавзӯъ нест</string>
+    <string name="settings_phone_mail_boxes">Қутиҳои почта</string>
+    <string name="settings_phone_mail_add">Қутии почта илова кунед</string>
+    <string name="settings_phone_mail_address">Нишонии почта</string>
+    <string name="settings_phone_mail_app_password">Рамзи барнома</string>
+    <string name="settings_phone_mail_server">Сервер, масалан imap.example.com</string>
+    <string name="settings_phone_mail_port">Порт</string>
+    <string name="settings_phone_mail_reads_only">Он танҳо мехонад: дар қутии почтаи шумо чизе тағйир намеёбад ва мактубҳо хонданашуда мемонанд. Рамз дар ин дастгоҳ (%1$s) мемонад.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Рамзи барнома рамзест, ки %1$s танҳо барои ин барнома месозад. Шумо онро дар он ҷо ҳар вақт бозпас гирифта метавонед. Он дар ин дастгоҳ (%2$s) мемонад.</string>
+    <string name="settings_phone_mail_make_password">Дар %1$s онро чӣ тавр сохтан мумкин аст</string>
+    <string name="settings_phone_mail_no_password_here">%1$s барномаҳоро танҳо тавассути саҳифаи вурудии худаш медарорад. Ин дар ин ҷо ҳоло кор намекунад.</string>
+    <string name="settings_phone_mail_read_why">Дар %1$s сабабро хонед</string>
+    <string name="settings_phone_mail_server_more">Саҳифаи кумаки ширкати почтаи шумо сервери IMAP-и онро номбар мекунад. Порт қариб ҳамеша 993 аст.</string>
+    <string name="settings_phone_mail_remove">Нест кардан</string>
+    <string name="settings_phone_mail_remove_title">Ин қутии почта нест карда шавад?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Рамз барои %1$s ва ҳар чизе, ки бо он хонда шуд, аз ин дастгоҳ (%2$s) мебарояд. Почтаи шумо дар ҷои худ мемонад.</string>
+    <string name="settings_phone_mail_keep">Нигоҳ доштан</string>
+</resources>
