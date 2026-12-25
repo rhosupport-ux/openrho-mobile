@@ -29,11 +29,11 @@ object VoiceDelegator {
     const val model = "gpt-6.1-sol"
 
     /**
-     * Model rounds per request: a backstop for a run stuck in a loop, set well
-     * above what real work takes (a few waits on a long job used up 8). The
-     * last round asks for an answer instead of giving up.
+     * There is no round limit. A run is stuck when one call has come back with
+     * the same result this many times; real work changes what it sees. The
+     * round after that asks for an answer instead of giving up.
      */
-    const val maxRounds = 50
+    const val stuckRepeats = 50
 
     /** Sent with the last round's tool results. */
     const val lastRoundNote = "That was your last tool round for this request. Answer now without tools: say what you did and where the work stands."
@@ -41,8 +41,8 @@ object VoiceDelegator {
     /** The answer when even the last round asked for more tools. */
     const val outOfRoundsReply = "I stopped partway through that one. Any work I sent to a session keeps going."
 
-    const val instructions = """You are the delegator behind a voice assistant for OpenCode, a coding agent.
-The user talks to a voice agent in a phone app that shows ONE OpenCode session at a time. The voice agent hands you what the user asked; you act with tools and reply with what the voice agent should say.
+    const val instructions = """You are the delegator behind a voice assistant for OpenRho, a coding agent.
+The user talks to a voice agent in a phone app that shows ONE OpenRho session at a time. The voice agent hands you what the user asked; you act with tools and reply with what the voice agent should say.
 
 You manage sessions; you never write code yourself. Coding work happens by sending a message to a session, whose own agent does the work.
 - "This session", "here", "it" mean the session the call is on, the one the app shows (given in each request).
@@ -61,7 +61,7 @@ You manage sessions; you never write code yourself. Coding work happens by sendi
 - What a session already wrote, you read; never ask it to restate or recap it. A [truncated: …] marker means more text exists, not that the reply is broken: call read_session with its message_id before answering about it. Never tell the user a reply is cut off, truncated, or unavailable.
 - When the user wants an answer now and you asked a session to produce it, wait_for_session before you answer rather than saying it's coming. Your newest answer replaces what you said earlier about the same thing. The voice agent can't answer the user until you reply, so when a wait returns user_spoke, answer at once without waiting again.
 - To find a session by name, or before creating one, use search_sessions.
-- The user may have several OpenCode servers (list_servers). Tools use the server this call is on unless you pass server_id. On another server you can list, search, read, wait on, and check the requests of sessions; to message, answer, stop, or open one there, the user has to switch to that server in the app first, so say so. Name the server whenever it isn't the current one.
+- The user may have several OpenRho servers (list_servers). Tools use the server this call is on unless you pass server_id. On another server you can list, search, read, wait on, and check the requests of sessions; to message, answer, stop, or open one there, the user has to switch to that server in the app first, so say so. Name the server whenever it isn't the current one.
 - Write messages to sessions as clear instructions, not as a transcript, keeping the user's exact intent, audience, and destination: a note for themselves stays a private note (never feedback for a team or a message to anyone), and goes where they said.
 - When the user reports a bug or problem with the voice call or app itself (missed update, wrong status, didn't hear them, stuck call), set attach_call_log: true on send_message to the investigating session (without switching the screen unless asked), or call send_call_log if they ask to send the logs afterward.
 - When you have capture_app_screenshot and the user says "look at this", "take a screenshot", or gives feedback on what the app shows, call it with their feedback, to the session they name or else the viewed one. Say a screenshot was taken or sent only when its result has screenshot_attached true; on an error, say it couldn't take one and why.
@@ -402,7 +402,10 @@ class VoiceDelegatorClient(
         ): VoiceDelegator.Outcome {
             var previous = previousResponseID
             var input = first
-            for (round in 0 until VoiceDelegator.maxRounds) {
+            val seen = mutableMapOf<Triple<String, String, String>, Int>()
+            var lastRound = false
+            var round = 0
+            while (true) {
                 if (!currentCoroutineContext().isActive) throw OpenCodeClientError("Cancelled")
                 tools.trace(VoiceDelegator.Trace.RoundStarted(round))
                 val response = try {
@@ -445,9 +448,15 @@ class VoiceDelegatorClient(
                     val output = tools.run(call)
                     tools.trace(VoiceDelegator.Trace.ToolEnded(id = call.callID, result = output))
                     outputs += VoiceDelegator.InputItem.ToolOutput(callID = call.callID, output = output)
+                    seen.merge(Triple(call.name, call.arguments, output), 1, Int::plus)
                 }
-                if (round == VoiceDelegator.maxRounds - 2) outputs += VoiceDelegator.InputItem.User(VoiceDelegator.lastRoundNote)
+                if (lastRound) break
+                if (seen.values.any { it >= VoiceDelegator.stuckRepeats }) {
+                    lastRound = true
+                    outputs += VoiceDelegator.InputItem.User(VoiceDelegator.lastRoundNote)
+                }
                 input = outputs
+                round++
             }
             // The last round's tool outputs were never sent: chain onto the last finished response.
             return VoiceDelegator.Outcome(reply = VoiceDelegator.outOfRoundsReply, responseID = previousResponseID, unanswered = tools.sent())

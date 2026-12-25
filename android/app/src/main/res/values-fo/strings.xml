@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Kundi ikki fáa samband við %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Kundi ikki fáa samband við %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">ambætaran</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Navn</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Samband við %1$s</string>
     <string name="app_account_your_servers">Tínir ambætarar</string>
-    <string name="app_account_sign_in_rhobear">Rita inn við RHOBEAR</string>
     <string name="app_account_sign_in_hint">Rita inn í RHOBEAR fyri at komast til ambætararnar á tíni kontu hvar sum helst – uttan adressu ella loyniorð.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Send mær innritanleinkju ístaðin</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Tín RHOBEAR innritan endaði. Rita inn aftur fyri at síggja tínar ambætarar.</string>
     <string name="app_account_expired">Hendan innritan tók ov langa tíð og rann út. Royn aftur.</string>
     <string name="app_account_failed">Innritan bleiv ikki liðug (%1$s). Royn aftur.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Hald</string>
+    <string name="app_plans_per_month">%1$s um mánaðin</string>
+    <string name="app_plans_get">Fá %1$s</string>
+    <string name="app_plans_terms">Verður endurnýggjað hvønn mánað til henda prísin, til tú sigur tað upp í Google Play.</string>
+    <string name="app_plans_credits_left">%1$s av %2$s kredittum eftir</string>
+    <string name="app_plans_renews">Verður endurnýggjað %1$s</string>
+    <string name="app_plans_ends">Endar %1$s</string>
+    <string name="app_plans_manage">Umsit í Google Play</string>
+    <string name="app_plans_pending">Google Play bíðar enn eftir gjaldinum. Haldið letur upp, tá ið tað kemur.</string>
+    <string name="app_plans_has_one">Henda kontan hevur longu eitt hald.</string>
+    <string name="app_plans_other_account">Haldið á hesi Google-kontuni hoyrir til eina aðra RHOBEAR-kontu. Rita inn við henni fyri at brúka tað.</string>
+    <string name="app_plans_paid_not_open">Tú hevur goldið, men vit kundu ikki lata haldið upp enn. Tú kemur ikki at gjalda tvær ferðir.</string>
+    <string name="app_plans_failed">Fekk ikki heintað haldið. Royn aftur.</string>
+    <string name="app_plans_you_renews">Endurnýggjar %1$s</string>
+    <string name="app_plans_you_ends">Endar %1$s</string>
+    <string name="app_plans_you_google">Google heldur hesa ætlanina, so tú avlýsir hana á síðuni hjá Google sjálvari.</string>
+    <string name="app_plans_you_ended">Ætlan tín endar %1$s. Til tá hevur tú alt.</string>
+    <string name="app_plans_cancel_title">Avlýs %1$s?</string>
+    <string name="app_plans_cancel_did_since">Tað, sum tú gjørdi við hana síðani %1$s</string>
+    <string name="app_plans_cancel_did">Tað, sum tú gjørdi við hana</string>
+    <string name="app_plans_cancel_until">Ætlan tín gongur til %1$s. Til tað havar tú alt. Eftir tað enda kreditirnir frá hesari ætlanini.</string>
+    <string name="app_plans_cancel_credit">Kreditir, sum tú hevur keypt sjálvur, vera tínir.</string>
+    <string name="app_plans_cancel_why">Hví? Bert um tú ynskir at siga tað.</string>
+    <string name="app_plans_cancel_why_costs">Kostar ov nógv</string>
+    <string name="app_plans_cancel_why_unused">Eg brúki tað ikki nógv</string>
+    <string name="app_plans_cancel_why_missing">Nakað vantar</string>
+    <string name="app_plans_cancel_why_broken">Nakað virkaði ikki</string>
+    <string name="app_plans_cancel_why_once">Bert brúkt tað einaferð</string>
+    <string name="app_plans_cancel_keep">Halda ætlan mína</string>
+    <string name="app_plans_cancel_at_google">Avlýs hjá Google</string>
+    <string name="app_plans_delete_first">Google Play endurnýggjar enn haldið hjá tær. Sig tað upp har fyrst, og strika síðani kontuna.</string>
     <string name="app_pairing_invalid_code">Tað er ikki ein OpenRho-paringarkota. Opna Innstillingar → Parar í OpenRho á skriviborðinum á tínum ambætara, og skanna so QR-kotuna ella avrita leinkjuna.</string>
     <string name="app_pairing_unusable_address">Kundi ikki brúka „%1$s“ úr hesi paringarkotuni: hon %2$s.</string>
     <string name="app_pairing_loopback">Ambætarin lurar bert á localhost, so %1$s fær ikki samband við hann. Opna í staðin Innstillingar → Parar í OpenRho á skriviborðinum og para har; tað virkar frá øllum netum.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Set paringarleinkjuna inn frá Innstillingar → Parar í OpenRho á skriviborði, ella brúka adressuna og loyniorðið, ið tín OpenRho-ambætari koyrir við.</string>
     <string name="app_server_form_hint_edit_paired">Broytingar verða goymdar, tá samband fæst við ambætaran. Hesin ambætarin varð paraður, so loyniorðið er eitt setumerki; skanna eina nýggja paringarkotu heldur enn at broyta tað.</string>
     <string name="app_server_form_hint_edit">Broytingar verða goymdar, tá samband fæst við ambætaran.</string>
+    <string name="app_account_unreachable">Innritan kann ikki náast nú. Kanna internetið, ella set samband við tín ambætara í staðin.</string>
 </resources>

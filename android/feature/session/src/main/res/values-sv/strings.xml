@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Redigera server…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Prova att fråga</string>
     <string name="session_starter_prompt_pick_label">Infoga i meddelandet</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Kunde inte byta namn</string>
@@ -140,7 +139,6 @@
     <string name="session_back_to_main_description">Tillbaka till huvudsessionen</string>
     <string name="session_header_open_from_catch_up_label">Öppna sessionen och avsluta Läs ikapp</string>
     <string name="session_header_show_details_label">Visa sessionsdetaljer</string>
-    <string name="session_header_idle_description">Inaktiv</string>
     <string name="session_header_syncing_description">Synkroniserar</string>
     <string name="session_header_last_known_description">Senast kända</string>
     <string name="session_menu_more_description">Mer</string>
@@ -189,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Inaktiv</string>
     <string name="session_activity_starting_up">Startar</string>
     <string name="session_activity_thinking">Tänker</string>
     <string name="session_activity_long_work">Långvarigt arbete</string>
@@ -201,6 +198,27 @@
     <string name="session_activity_failed">Misslyckades</string>
     <string name="session_working_stopping">Stoppar…</string>
     <string name="session_status_working">Arbetar</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Skriver svaret</string>
+    <string name="session_now_waiting">Väntar på modellen</string>
+    <string name="session_now_words">%1$s ord</string>
+    <string name="session_now_silent">Inte ett ord på %1$s</string>
+    <string name="session_now_checking">Inte ett ord på %1$s. Kontrollerar anslutningen</string>
+    <string name="session_now_lost">Anslutningen bröts. Försöker igen</string>
+    <string name="session_now_reading">Läser %1$s</string>
+    <string name="session_now_writing">Skriver %1$s</string>
+    <string name="session_now_editing">Redigerar %1$s</string>
+    <string name="session_now_searching">Söker efter ”%1$s”</string>
+    <string name="session_now_running">Kör %1$s</string>
+    <string name="session_now_asking">Frågar %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">visa tankarna</string>
+    <string name="session_now_hide_thoughts">dölj tankarna</string>
+    <string name="session_thinking_still">Tänker fortfarande.</string>
+    <string name="session_thinking_answer_now">Svara nu</string>
+    <string name="session_thinking_less">Tänk mindre</string>
+    <string name="session_thinking_keep_going">Fortsätt</string>
+    <string name="session_thinking_ask_failed">Det gick inte att nå modellen. Den tänker vidare</string>
     <string name="session_status_needs_input">Behöver ditt svar</string>
     <string name="session_status_done">Klart</string>
 
@@ -241,6 +259,17 @@
     <string name="session_server_reconnecting">Återansluter till %1$s…</string>
     <string name="session_server_connect_failed">Kunde inte ansluta till %1$s</string>
     <string name="session_server_sign_in_failed">Kunde inte logga in på %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho är stängt på %1$s</string>
+    <string name="session_server_switched_off">Telefonåtkomst är avstängd på %1$s</string>
+    <string name="session_server_lost">%1$s är avstängd eller saknar internet</string>
+    <string name="session_server_not_connected">%1$s är inte ansluten</string>
+    <string name="session_server_no_internet">Du har inget internet</string>
+    <string name="session_server_chats_readable">Dina chattar går fortfarande att läsa här</string>
+    <string name="session_server_maybe_closed">OpenRho kan vara stängt där</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Senast sedd: %1$s</string>
+    <string name="session_server_seen_just_now">Senast sedd: alldeles nyss</string>
     <string name="session_server_pair_again">Para ihop igen</string>
     <string name="session_server_try_again_click_label">försök igen</string>
     <string name="session_server_pair_again_click_label">para ihop igen</string>
@@ -302,9 +331,6 @@
     <string name="session_context_accessibility_value">%1$d%% av %2$s token används</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Vad gör det här projektet?</string>
-    <string name="session_starter_code_tour">Ge mig en snabb genomgång av koden</string>
-    <string name="session_starter_recent_changes">Vad har ändrats här på sistone?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kunde inte uppdatera utdata</string>

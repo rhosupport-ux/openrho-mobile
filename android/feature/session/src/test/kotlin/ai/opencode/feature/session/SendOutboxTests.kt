@@ -1188,6 +1188,88 @@ class SendOutboxTests {
 
     // endregion
 
+    // region Chat beside Code
+
+    private fun Harness.chatDraft(text: String, connectors: List<String>) = state {
+        SessionFeature.State.draft(server = server, draftProject = null, projects = listOf(project))
+            .withDraft(text)
+            .copy(chatSide = ai.opencode.server.chat.ChatSide.Chat, chatHome = "/home/me", chatConnectors = ChatConnectorsState(draft = connectors))
+    }
+
+    @Test fun aChatDraftsConnectorsGoOnBeforeItsFirstMessageInOrder() = outboxTest { h ->
+        val created = OpenCodeSession(id = "ses_chat", serverTitle = "Chat", projectID = "p", directory = "/project", updatedAt = SessionTestSupport.distantPast)
+        val steps = LockIsolated(listOf<String>())
+        val folders = LockIsolated(listOf<String>())
+        val agents = LockIsolated(listOf<String>())
+        val store = h.store(h.chatDraft("Hello", listOf("notion", "linear")), Posts(), dependencies = {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createSessionAsAgent = { _, directory, _, agent ->
+                    folders.append(directory)
+                    agents.append(agent)
+                    created.copy(directory = directory)
+                },
+                setChatConnector = { _, _, _, name, _ -> steps.append("set:$name") },
+                sendPrompt = { _, _, _, _, _, _, _ -> steps.append("send") },
+            )
+        })
+
+        store.send(Action.SendTapped)
+        store.receive(Action.PromptAdmitted::class, timeout = 2.seconds)
+        assertEquals(listOf("set:notion", "set:linear", "send"), steps.value)
+        assertEquals(listOf("chat"), agents.value)
+        assertTrue("Its own folder", folders.value.single().startsWith("/home/me/OpenRho/Chats/1970-01-01-"))
+    }
+
+    /** The Settings default is for Code: a Chat chat is made with the chat agent and keeps it. */
+    @Test fun theDefaultAgentNeverTakesAChatOver() = outboxTest { h ->
+        val created = OpenCodeSession(id = "ses_chat", serverTitle = "Chat", projectID = "p", directory = "/project", updatedAt = SessionTestSupport.distantPast, agent = "chat")
+        val switched = LockIsolated(listOf<String>())
+        val draft = h.chatDraft("Hello", emptyList())
+        draft.agentSelection.defaultAgentID.set("plan")
+        val store = h.store(draft, Posts(), dependencies = {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createSessionAsAgent = { _, directory, _, _ -> created.copy(directory = directory) },
+                switchAgent = { _, _, agent -> switched.append(agent) },
+            )
+        })
+
+        assertEquals("chat", store.state.currentAgentID)
+        store.send(Action.SendTapped)
+        store.receive(Action.PromptAdmitted::class, timeout = 2.seconds)
+        assertEquals(emptyList<String>(), switched.value)
+        assertEquals(emptyMap<String, String>(), store.state.sessionAgents)
+        assertEquals("chat", store.state.currentAgentID)
+    }
+
+    @Test fun aConnectorThatFailsLeavesTheMessageWaitingAndNamesIt() = outboxTest { h ->
+        val created = OpenCodeSession(id = "ses_chat", serverTitle = "Chat", projectID = "p", directory = "/project", updatedAt = SessionTestSupport.distantPast)
+        val posts = Posts()
+        val refuses = LockIsolated(true)
+        val folders = LockIsolated(listOf<String?>())
+        val store = h.store(h.chatDraft("Hello", listOf("notion", "linear")), posts, dependencies = {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createSessionAsAgent = { _, directory, _, _ -> created.copy(directory = directory) },
+                setChatConnector = { _, directory, _, name, _ ->
+                    if (name == "linear" && refuses.value) throw OpenCodeClientError("Refused", statusCode = 500)
+                    if (name == "linear") folders.append(directory)
+                },
+            )
+        })
+
+        store.send(Action.SendTapped)
+        store.receive(Action.PromptFailed::class, timeout = 2.seconds)
+        assertTrue("Names the connector", store.state.failedSends.single().reason.contains("linear"))
+        assertEquals("The message never went", 0, posts.count)
+
+        refuses.setValue(false)
+        store.send(Action.FailedSendRetryTapped(store.state.failedSends.single().id))
+        store.receive(Action.PromptAdmitted::class, timeout = 2.seconds)
+        assertTrue("Retry turns it on, in the chat's own folder", folders.value.single().orEmpty().startsWith("/home/me/OpenRho/Chats/"))
+        assertEquals(1, posts.count)
+    }
+
+    // endregion
+
     /** A second phase of a test on a fresh [Harness] (own scope and shared store) after the first's effects were skipped. */
     private suspend fun reopenedHarness(block: suspend (Harness) -> Unit) {
         kotlinx.coroutines.coroutineScope {

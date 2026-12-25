@@ -50,7 +50,13 @@ data class PushShown(
                 message.turn?.let { turn -> turn(title, turn)?.let { return it } }
             }
             val body = message.body?.takeIf { it.isNotBlank() } ?: return null
-            return PushShown(Kind.Other, title, body)
+            // Another app's question is answered there, so its notification never has buttons.
+            val kind = when (message.agent?.reason.takeIf { message.version == 1 }) {
+                "permission" -> Kind.Permission
+                "question" -> Kind.Question
+                else -> Kind.Other
+            }
+            return PushShown(kind, title, body)
         }
 
         private fun permission(title: String, permission: PushMessage.Permission, columns: Int): PushShown {
@@ -81,6 +87,10 @@ data class PushShown(
             // A request that isn't shown in full can't be judged from the notification.
             if (permission.truncated || !complete || lines > MAXIMUM_CODE_LINES) {
                 actions += Action.Open
+            } else if (permission.isBigThing) {
+                // A yes to a big thing is given on its card, which says where, why and whether it can be undone.
+                if ("reject" in permission.decisions) actions += Action.Deny
+                actions += Action.Open
             } else {
                 if ("reject" in permission.decisions) actions += Action.Deny
                 if ("always" in permission.decisions) actions += Action.AlwaysAllow
@@ -90,8 +100,8 @@ data class PushShown(
             return PushShown(
                 kind = Kind.Permission,
                 title = title,
-                text = text,
-                expandedText = summary,
+                text = permission.message?.takeIf { permission.isBigThing } ?: text,
+                expandedText = permission.message?.takeIf { permission.isBigThing } ?: summary,
                 code = code.take(visible),
                 note = if (hidden > 0 && code.isNotEmpty()) localizedPlural(R.plurals.system_push_more, hidden, hidden) else null,
                 actions = actions,

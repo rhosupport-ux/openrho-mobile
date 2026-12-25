@@ -15,7 +15,6 @@
     <string name="core_session_list_grouping_project_title">Loyiha</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agent tanlash</string>
-    <string name="core_experiment_hide_models_title">Ishlatilmaydigan modellarni yashirish</string>
     <string name="core_experiment_auto_accept_permissions_title">Ruxsatlarni avtomatik qabul qilish</string>
     <string name="core_experiment_background_call_intent_title">Fondagi qo‘ng‘iroq yorlig‘i</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho sessiya topshiruvchisi</string>

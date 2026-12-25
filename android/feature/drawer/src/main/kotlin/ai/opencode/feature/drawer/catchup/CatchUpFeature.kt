@@ -15,6 +15,7 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeSession
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
@@ -33,7 +34,25 @@ typealias CatchUpDisposition = CatchUpFeature.Disposition
  * `HomeFeature` composes it and coordinates through the transient `last…`/`exiting…` records.
  */
 class CatchUpFeature : Reducer<CatchUpFeature.State, CatchUpFeature.Action> {
-    enum class Disposition { markRead, keepUnread }
+    enum class Disposition {
+        markRead,
+        keepUnread,
+
+        /** The person's message to the card's session: it can't be taken back, so neither can the card. */
+        answered,
+    }
+
+    /** What the buttons and swipes of a card do. */
+    enum class CardKind {
+        /** A chat, as Catch Up shows it: Keep Unread, Mark as Read. */
+        Chat,
+
+        /** For You, nothing asked: Later, Done. */
+        Shows,
+
+        /** For You, waiting for an answer: Later only. */
+        Asks,
+    }
 
     /** Enough to put an unread session back as it was if a Mark All receipt fails. */
     data class ReadBackup(
@@ -59,6 +78,8 @@ class CatchUpFeature : Reducer<CatchUpFeature.State, CatchUpFeature.Action> {
          */
         val returnComposer: DraftState? = null,
     ) {
+        val canUndo: Boolean get() = handled.isNotEmpty() && handled.last().disposition != Disposition.answered
+
         val composerTargetSessionID: String? get() = returnComposerSessionID ?: returnSessionID
 
         data class Handled(
@@ -67,10 +88,13 @@ class CatchUpFeature : Reducer<CatchUpFeature.State, CatchUpFeature.Action> {
             val idleMilliseconds: Long?,
             val updatedAt: Instant,
             val neededAttention: Boolean,
+            val forYou: ForYouCard? = null,
         ) {
             /** New activity since the card was handled brings it back this pass. */
             fun isSupersededBy(session: OpenCodeSession, needsAttention: Boolean): Boolean {
                 if (needsAttention && !neededAttention) return true
+                // One card for each session: only another one is news.
+                if (session.forYou != null || forYou != null) return session.forYou != null && session.forYou?.id != forYou?.id
                 val idle = session.idleMilliseconds
                 val handledIdle = idleMilliseconds
                 if (idle != null && handledIdle != null) return idle > handledIdle
@@ -88,6 +112,7 @@ class CatchUpFeature : Reducer<CatchUpFeature.State, CatchUpFeature.Action> {
                     idleMilliseconds = session.idleMilliseconds,
                     updatedAt = session.updatedAt,
                     neededAttention = neededAttention,
+                    forYou = session.forYou,
                 ),
             )
         }
@@ -173,7 +198,7 @@ class CatchUpFeature : Reducer<CatchUpFeature.State, CatchUpFeature.Action> {
         Action.UndoTapped -> {
             val stack = state.stack
             val card = stack?.handled?.lastOrNull()
-            if (stack == null || card == null) {
+            if (stack == null || card == null || !stack.canUndo) {
                 Reduced(state)
             } else {
                 val queue = listOf(card.sessionID) + stack.queue.filter { it != card.sessionID }

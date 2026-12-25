@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">მოდელები ამ %1$s-ზე</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">მოდელის გამოყენება ამ %1$s-ზე</string>
+    <string name="settings_phone_models_chat">სესიის დაწყება</string>
+    <string name="settings_phone_models_cannot_run">მოდელები ვერ გაიშვება ამ %1$s-ზე. საჭიროა უფრო ახალი ტიპის პროცესორი.</string>
+    <string name="settings_phone_models_reading">შემოწმება: რაა ამ %1$s-ზე</string>
+    <string name="settings_phone_models_no_internet">ახლა ინტერნეტი არ არის.</string>
+    <string name="settings_phone_models_no_internet_more">ჩამოტვირთული მოდელები მაინც პასუხობენ. ჩამოტვირთვები და ძებნა ელოდება Wi-Fi-ს ან მობილურ ინტერნეტს.</string>
+    <string name="settings_phone_models_note_ready">%1$s მზად არის.</string>
+    <string name="settings_phone_models_note_freed">%1$s წაშლილია. %2$s ისევ თავისუფალია.</string>
+    <string name="settings_phone_models_note_deleted">%1$s წაშლილია.</string>
+    <string name="settings_phone_models_on_phone">ამ %1$s-ზე</string>
+    <string name="settings_phone_models_empty">ამ %1$s-ზე ჯერ არაფერია.</string>
+    <string name="settings_phone_models_empty_offered">ამ %1$s-ზე ჯერ არაფერია. ჯერდება მოდელები, რომლებსაც აქ კარგად მუშაობა შეუძლიათ.</string>
+    <string name="settings_phone_models_space_none">ადგილი ჯერ არ არის დაკავებული.</string>
+    <string name="settings_phone_models_space_used">%1$s დაკავებულია.</string>
+    <string name="settings_phone_models_space">%1$s დაკავებულია, %2$s თავისუფალი.</string>
+    <string name="settings_phone_models_runs_well_here">კარგად მუშაობს აქ</string>
+    <string name="settings_phone_models_runs_slowly">მუშაობს, მაგრამ ნელა</string>
+    <string name="settings_phone_models_runs_slowly_more">ესენი აქ პასუხობენ, მაგრამ თითოეულზე მეტს დაელოდებით.</string>
+    <string name="settings_phone_models_too_big">არ ჯდება ამ %1$s-ზე</string>
+    <string name="settings_phone_models_too_big_more">ამ მოდელებს მეტი მეხსიერება სჭირდება, ვიდრე გვაქვს. აქ არის ისინი, რომ იცოდეთ, რა არსებობს.</string>
+    <string name="settings_phone_models_fits">ჯდება ამ %1$s-ზე</string>
+    <string name="settings_phone_models_runs_well">კარგად მუშაობს</string>
+
+    <string name="settings_phone_models_in_use">გამოყენებულია</string>
+    <string name="settings_phone_models_ready">მზად არის</string>
+    <string name="settings_phone_models_paused">შეჩერებულია</string>
+    <string name="settings_phone_models_checking">შემოწმება</string>
+    <string name="settings_phone_models_checking_file">ფაილის შემოწმება</string>
+    <string name="settings_phone_models_waits_for">ელოდება %1$s-ს</string>
+    <string name="settings_phone_models_paused_at">შეჩერებულია %1$s-ზე</string>
+    <string name="settings_phone_models_downloading">იჩამოტვირთება %1$s</string>
+    <string name="settings_phone_models_download">ჩამოტვირთვა</string>
+    <string name="settings_phone_models_pause">პაუზა</string>
+    <string name="settings_phone_models_resume">გაგრძელება</string>
+    <string name="settings_phone_models_use">გამოყენება</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s %2$s-დან</string>
+
+    <string name="settings_phone_models_no_space">სჭირდება %1$s, ხოლო ამ %3$s-ზე თავისუფალია მხოლოდ %2$s. გაათავისუფლეთ ადგილი და სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_needs_wifi">ჩამოტვირთვები ელოდება Wi-Fi-ს. ჩართეთ Wi-Fi ან დაჰკიდეთ დიახ მობილურ მონაცემებს.</string>
+    <string name="settings_phone_models_offline">ახლა ინტერნეტი არ არის. შეამოწმეთ Wi-Fi ან მობილური მონაცემები და სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_gated">Hugging Face ამ ფაილს მოგცემთ მხოლოდ იმ შემთხვევაში, თუ ანგარიშს მიღებული აქვს შემქმნელის პირობები. გახსენით მოდელის გვერდი და მიიღეთ ისინი, შემდეგ სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_gone">შემქმნელმა მოხსნა ეს ფაილი. არაფერი შენახულა. წაშალეთ ის სიიდან.</string>
+    <string name="settings_phone_models_wrong_file">ფაილს არ დაეწყო თავისი თითის ანაბეჭდი და წაშალეს. არაფერი შენახულა. სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_use_mobile">მობილური მონაცემების გამოყენება</string>
+    <string name="settings_phone_models_open_page">გვერდის გახსნა</string>
+    <string name="settings_phone_models_remove">წაშლა</string>
+
+    <string name="settings_phone_models_mobile_title">გამოიყენოს მობილური მონაცემები?</string>
+    <string name="settings_phone_models_mobile_message">%1$s არის %2$s. ახლა აწვდომა თქვენს მობილურ მონაცემებს იყენებს.</string>
+    <string name="settings_phone_models_wait_wifi">დაელოდოს Wi-Fi-ს</string>
+    <string name="settings_phone_models_delete_title">წაიშალოს ეს მოდელი?</string>
+    <string name="settings_phone_models_delete_message">%1$s დაბრუნდება. მოგვიანებით ისევ აიღებთ.</string>
+    <string name="settings_phone_models_delete_message_empty">ეს მოდელი ტოვებს სიას. მოგვიანებით ისევ აიღებთ.</string>
+    <string name="settings_phone_models_keep">დატოვება</string>
+
+    <string name="settings_phone_models_search">Hugging Face-ში ძებნა</string>
+    <string name="settings_phone_models_search_more">ყოველი ფაილი წერს, როგორ იმუშავებს აქ, სანამ აიღებთ.</string>
+    <string name="settings_phone_models_search_field">მოდელის სახელი ან შემქმნელი</string>
+    <string name="settings_phone_models_search_hint">შეიყვანეთ მინიმუმ ორი ასო.</string>
+    <string name="settings_phone_models_searching">ძებნა</string>
+    <string name="settings_phone_models_search_none">„%1$s“-სთვის მოდელი ვერ მოიძებნა.</string>
+    <string name="settings_phone_models_search_none_more">სცადეთ შემქმნელის სახელი ან ნაკლები სიტყვა.</string>
+    <string name="settings_phone_models_search_offline">ძებნას სჭირდება ინტერნეტი. შეამოწმეთ Wi-Fi ან მობილური ინტერნეტი, შემდეგ სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face-მა არ მიიღო გასაღები, რომელიც ამ %1$s-ზეა შენახული. ჩასვათ ახალი ქვემოთ.</string>
+    <string name="settings_phone_models_search_failed">Hugging Face-ში ძებნა ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face-ს სჭირდება ანგარიში, რომელმაც მიიღო შემქმნელის პირობები. გახსენით მოდელის გვერდი.</string>
+    <string name="settings_phone_models_needs_account">საჭიროებს ანგარიშს</string>
+
+    <string name="settings_phone_models_files">ფაილები</string>
+    <string name="settings_phone_models_files_more">ყოველი ფაილი წერს, როგორ გაეშვება ის ამ %1$s-ზე. ჩამოტვირთეთ თქვენთვის სასურველი.</string>
+    <string name="settings_phone_models_files_checking">ფაილების შემოწმება</string>
+    <string name="settings_phone_models_files_none">ამ მოდელს არ აქვს ფაილი, რომელსაც ამ %1$s-მ შეიძლება წაიკითხოს.</string>
+    <string name="settings_phone_models_files_failed">ამ მოდელის ფაილების ჩვენება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_add_failed">ამ მოდელის დამატება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_no_check_value">საიტმა ამ ფაილს არ მისცა შემოწმების მნიშვნელობა, ამიტომ მისი შემოწმება შეუძლებელია.</string>
+    <string name="settings_phone_models_no_version">საიტმა არ დაასახელა კონკრეტული ვერსია. სცადეთ ხელახლა.</string>
+
+    <string name="settings_phone_models_own_key">ჩემი გასაღების გამოყენება</string>
+    <string name="settings_phone_models_key_title">თქვენი Hugging Face-ის გასაღები</string>
+    <string name="settings_phone_models_key_asked">ამ მოდელს სჭირდება გასაღები</string>
+    <string name="settings_phone_models_key_field">თქვენი Hugging Face-ის გასაღები</string>
+    <string name="settings_phone_models_key_saved">გასაღები შენახულია. ჩასვით სხვა, რომ შეცვალოთ.</string>
+    <string name="settings_phone_models_key_more">ინახება მხოლოდ ამ %1$s-ზე და გამოიყენება მხოლოდ იმ მოდელებისთვის, რომლებსაც სჭირდებათ.</string>
+    <string name="settings_phone_models_key_check">გასაღების შემოწმება</string>
+    <string name="settings_phone_models_key_gated">Hugging Face-ს სჭირდება ანგარიში, რომელმაც მიიღო შემქმნელის პირობები, სანამ ამ ფაილს მოგცემთ.</string>
+    <string name="settings_phone_models_key_works">Hugging Face-მა მიიღო ეს გასაღები.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face-მა არ მიიღო ის გასაღები. შეამოწმეთ გვერდზე და ხელახლა ჩასვით.</string>
+    <string name="settings_phone_models_key_none">გასაღები ჯერ არ არის შენახული. ჯერ ჩასვით თქვენი გასაღები.</string>
+    <string name="settings_phone_models_key_offline">ინტერნეტი არ არის, ამიტომ გასაღების შემოწმება ახლა შეუძლებელია. სცადეთ, როცა ინტერნეტი გამოჩნდება.</string>
+    <string name="settings_phone_models_key_failed">გასაღების შემოწმება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="settings_phone_models_key_status">Hugging Face-მა დააბრუნა %1$d. სცადეთ მოგვიანებით.</string>
+
+    <string name="settings_phone_models_line_code">წერს და ამოწმებს კოდს.</string>
+    <string name="settings_phone_models_line_questions_code">პასუხობს კითხვებს და კოდში გეხმარებათ.</string>
+    <string name="settings_phone_models_line_short_writing">პასუხობს მოკლე კითხვებს და ასწორებს თქვენს ტექსტს.</string>
+    <string name="settings_phone_models_line_questions_notes">პასუხობს კითხვებს და აჯამებს გრძელ ჩანაწერებს.</string>
+    <string name="settings_phone_models_line_questions_writing">პასუხობს კითხვებს და ასწორებს თქვენს ტექსტს.</string>
+    <string name="settings_phone_models_line_short">პასუხობს მოკლე კითხვებს.</string>
+    <string name="settings_phone_models_voices">ხმები</string>
+    <string name="settings_phone_models_line_voice">პასუხებს ხმამაღლა კითხულობს ინგლისურად. ხმა: Alba MacKenna, დამზადებულია Kyutai-ის მიერ.</string>
+    <string name="settings_phone_models_line_quick">სწრაფად პასუხობს მოკლე კითხვებს.</string>
+    <string name="settings_phone_models_line_found">პასუხობს კითხვებს.</string>
+</resources>

@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.DependencyValues
 import ai.opencode.core.dependencies.ImmediateClock
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.core.dependencies.UuidClient
@@ -590,14 +591,14 @@ class NewMessagesTests {
 
     // endregion
 
-    @Test fun changingShowThinkingReadsTheOpenSessionAgain() = homeTest { h ->
+    @Test fun changingThinkingReadsTheOpenSessionAgain() = homeTest { h ->
         val open = session("open")
         val state = h.on { home(open).openingDetail(open, cachedItems = listOf(user("m1"))) }
         val store = h.store(state) {
             stub { listOf(user("m1"), OpenCodeTranscriptItem.Reasoning(id = "m2-reasoning-0", text = "Plan"), reply("m2")) }
         }
         store.exhaustive = false
-        store.send(HomeFeature.Action.Settings(HomeSettingsFeature.Action.ShowThinkingChanged(true)))
+        store.send(HomeFeature.Action.Settings(HomeSettingsFeature.Action.ThinkingViewChanged(ThinkingView.Open)))
         store.receive(
             { (((it as? HomeFeature.Action.SessionDetail)?.action as? PresentationAction.Presented)?.action is SessionFeature.Action.RefreshResponse) },
             "refreshResponse",

@@ -103,6 +103,7 @@
     <string name="voice_provider_state_offline">Sense connexió</string>
     <string name="voice_provider_place_phone">Aquest mòbil</string>
     <string name="voice_provider_place_tablet">Aquesta tauleta</string>
+    <string name="voice_provider_brand_computer_account">El compte del teu servidor</string>
     <string name="voice_provider_brand_openai_account">El teu compte d\'OpenAI</string>
     <string name="voice_provider_name">%1$s a %2$s</string>
     <string name="voice_provider_subtitle">A %1$s</string>
@@ -132,6 +133,7 @@
     <string name="voice_diagnosis_missing_phone_key">Afegeix la teva tecla API de %1$s per trucar des d\'aquest dispositiu (%2$s).</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Aquest mòbil no pot convertir la veu en text ara mateix. Torna-ho a provar d\'un moment.</string>
     <string name="voice_error_microphone_denied">Permet l\'accés al micròfon a Configuració per parlar amb la teva sessió.</string>
     <string name="voice_error_audio_format_unavailable">El format d\'àudio del dispositiu no és compatible.</string>
     <string name="voice_error_audio_engine_rejected">No s\'ha pogut iniciar l\'àudio de la trucada. Torna-ho a provar d\'aquí a un moment.</string>
@@ -194,4 +196,43 @@
     <string name="voice_replay_track_voice">Veu</string>
     <string name="voice_replay_track_delegator">Delegador</string>
     <string name="voice_replay_track_tools">Eines</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Comprova la tecla</string>
+    <string name="voice_maker_problem_add_key">Afegeix una tecla al teu servidor</string>
+    <string name="voice_maker_problem_no_credit">Crèdit esgotat</string>
+    <string name="voice_maker_problem_busy">Ocupat. Torna-ho a provar d\'un moment</string>
+    <string name="voice_maker_problem_too_long">Massa llarg per a ell</string>
+    <string name="voice_maker_problem_unsupported">No és possible amb aquest model</string>
+    <string name="voice_maker_problem_maker_down">No respon</string>
+    <string name="voice_maker_says_key_refused">%1$s no ha acceptat la tecla al teu servidor.</string>
+    <string name="voice_maker_says_no_key">%1$s no té cap tecla al teu servidor.</string>
+    <string name="voice_maker_says_no_credit">%1$s no li queda crèdit.</string>
+    <string name="voice_maker_says_busy">%1$s està ocupat ara mateix.</string>
+    <string name="voice_maker_says_too_long">%1$s no ha pogut llegir un text tan llarg.</string>
+    <string name="voice_maker_says_unsupported">%1$s no pot llegir amb aquesta veu.</string>
+    <string name="voice_maker_says_maker_down">%1$s no respon.</string>
+    <string name="voice_maker_says_no_answer">%1$s no ha respost.</string>
+    <string name="voice_maker_needs_newer_openrho">El teu servidor necessita un OpenRho més nou.</string>
+    <string name="voice_maker_reads_instead">%1$s El teu %2$s la llegeix.</string>
+    <string name="voice_maker_writes_instead">%1$s El teu %2$s ho ha escrit.</string>
+    <string name="voice_maker_error_broken">No s\'ha pogut acabar el so</string>
+    <string name="voice_maker_error_needs_update">Actualitza l’OpenRho al teu servidor</string>
+    <string name="voice_maker_sample_text">Hola, estic a punt de llegir les teves respostes.</string>
+    <string name="voice_maker_price_see">Preu: mira %1$s</string>
+    <string name="voice_maker_price_free">Gratuït</string>
+    <string name="voice_maker_price_hour">l\'hora</string>
+    <string name="voice_maker_price_a_unit">per %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s d\'entrada, %2$s de sortida %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s crèdit per %2$s</item>
+        <item quantity="many">%1$s crèdits per %2$s</item>
+        <item quantity="other">%1$s crèdits per %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d veu</item>
+        <item quantity="many">%1$d veus</item>
+        <item quantity="other">%1$d veus</item>
+    </plurals>
 </resources>

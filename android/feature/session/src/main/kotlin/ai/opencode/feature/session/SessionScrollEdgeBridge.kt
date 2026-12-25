@@ -57,6 +57,18 @@ class SessionScrollEdgeBridge {
         return now
     }
 
+    private var arrival: WorkingArrival? = null
+
+    /** When [what] came. Kept here, not in the row, so scrolling away and back doesn't start its seconds over. */
+    fun arrival(what: WorkingNow, now: Double, sawRunStart: Boolean = false): WorkingArrival {
+        val last = arrival
+        if (last?.what == what) return last
+        return WorkingArrival(what, now, sawStart = sawRunStart || last != null).also { arrival = it }
+    }
+
+    /** The next run counts its own seconds: it often starts with the words this one ended with. */
+    fun runEnded() { arrival = null }
+
     /** Whether the transcript has reported where it sits yet; until then the header's bar doesn't animate. */
     var hasPlacedTranscript by mutableStateOf(false)
         private set

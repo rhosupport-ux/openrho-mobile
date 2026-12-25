@@ -54,9 +54,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Обавештења</string>
     <string name="settings_email_support">Пошаљи е-пошту подршци</string>
-    <string name="settings_notifications_notify_about">Обавештавај о</string>
-    <string name="settings_notifications_level_all">Све</string>
-    <string name="settings_notifications_level_attention">Само кад захтева пажњу</string>
     <string name="settings_notifications_off_footer">Добијајте обавештење кад се сесија заврши, постави питање или тражи дозволу.</string>
     <string name="settings_notifications_blocked_footer">Обавештења за OpenRho су искључена у Android подешавањима.</string>
     <string name="settings_notifications_unsupported_footer">Овај сервер не подржава обавештења. Ажурирајте OpenRho на вашем серверу.</string>
@@ -75,9 +72,12 @@
     <string name="settings_sessions_verbosity_medium">Средња</string>
     <string name="settings_sessions_verbosity_high">Висока</string>
     <string name="settings_sessions_verbosity_low_summary">Позиви алата се сажимају у један ред.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Сваки позив алата има свој ред.</string>
-    <string name="settings_sessions_verbosity_high_summary">Приказују се и детаљи за shell команде, измене и мисли.</string>
-    <string name="settings_sessions_show_thinking">Прикажи размишљање</string>
+    <string name="settings_sessions_verbosity_medium_summary">Док агент ради, сваки позив алата има свој ред.</string>
+    <string name="settings_sessions_verbosity_high_summary">Приказују се и детаљи за shell команде и измене.</string>
+    <string name="settings_sessions_thinking">Размишљање</string>
+    <string name="settings_sessions_thinking_open">Увек отворено</string>
+    <string name="settings_sessions_thinking_folded">Склопљено</string>
+    <string name="settings_sessions_thinking_hidden">Скривено</string>
     <string name="settings_sessions_new_sessions_header">Нове сесије</string>
     <string name="settings_sessions_server_default">Подразумевано на серверу</string>
     <string name="settings_sessions_default_agent">Подразумевани агент</string>
@@ -92,6 +92,8 @@
         <item quantity="few">Прикажи сва %1$d сервера</item>
         <item quantity="other">Прикажи свих %1$d сервера</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Везе</string>
@@ -152,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s покреће ову команду за пријаву.</string>
     <string name="settings_connections_run_command">Покрени команду</string>
     <string name="settings_connections_command_waiting">Чека се да се команда заврши</string>
-    <string name="settings_connections_claude_description">Користите свој Claude план или другу Claude Code пријаву. Прво инсталирајте Claude Code на %1$s и пријавите се тамо.</string>
     <string name="settings_connections_connected_title">Повезано: %1$s</string>
     <string name="settings_connections_loading_models">Учитавање модела…</string>
     <string name="settings_connections_choose_model">Изаберите модел</string>
@@ -231,6 +232,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Глас</string>
     <string name="settings_voice_call_setup_header">Подешавање позива</string>
+    <string name="settings_voice_read_aloud_header">Читање наглас</string>
+    <string name="settings_voice_read_aloud_automatic">Аутоматски</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Глас који Android користи за ваш језик</string>
+    <string name="settings_voice_read_aloud_numbered">Глас %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Преузмите још гласова у Android подешавањима за претварање текста у говор.</string>
+    <string name="settings_voice_read_aloud_sample">Здраво, ја сам Rho. Овако читам ваше одговоре.</string>
+    <string name="settings_voice_read_aloud_failed">Овај глас није могао да се пусти.</string>
     <string name="settings_voice_calls_header">Позиви</string>
     <string name="settings_voice_raise_to_talk_hint">Укључи или искључи покретање позива преко слушалице када у сесији принесете телефон уху</string>
     <string name="settings_voice_enable">Омогући глас</string>

@@ -51,12 +51,12 @@ class PairedComputerOpensDrawerTests {
         store.finish()
     }
 
-    /** New Session before the view opens the drawer: the request is dropped, so the drawer never opens over the fresh draft. */
+    /** New Chat before the view opens the drawer: the request is dropped, so the drawer never opens over the fresh draft. */
     @Test fun aNewSessionBeforeTheDrawerOpensDropsIt() = runTest {
         val store = store(home(listOf(session("recent", 30))))
         store.send(HomeFeature.Action.PairedComputerOpened) { it.copy(drawerOpenRequest = it.detailGeneration) }
         store.send(HomeFeature.Action.NewSessionTapped) {
-            store.withDependencies { it.openingDraft(reason = "you tapped New Session") }.copy(drawerOpenRequest = null)
+            store.withDependencies { it.openingDraft(reason = "you tapped New Chat") }.copy(drawerOpenRequest = null)
         }
         assertFalse(store.state.opensDrawerForPairing)
         store.finish()

@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Töös</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Valmis</string>
+    <string name="session_state_pull_request_open">Mestimistaotlus avatud</string>
+    <string name="session_state_merged">Mestitud</string>
+    <string name="session_state_needs_you">Vajab sind</string>
+    <string name="session_state_needs_you_sign_in">Vajab sind: logi sisse</string>
+    <string name="session_state_working">Töötab</string>
+    <string name="session_state_waiting">Ootab</string>
+    <string name="session_state_waiting_timer">Ootab taimerit</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Ootab taimerit kuni %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Ootab piirangut</string>
+    <string name="session_state_waiting_limit_until">Ootab piirangut kuni %1$s</string>
+    <string name="session_state_waiting_agent">Ootab agentit</string>
+    <string name="session_state_waiting_agent_until">Ootab agentit kuni %1$s</string>
+    <string name="session_state_stopped">Peatatud</string>
+    <string name="session_state_stopped_error">Peatatud: viga</string>
+    <string name="session_state_stopped_credit">Peatatud: krediiti pole</string>
+    <string name="session_state_stopped_limit">Peatatud: plaani piirang</string>
+    <string name="session_state_stopped_by_you">Peatasid sina</string>
+    <string name="session_state_unknown">Teadmata</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Live</string>
+    <string name="session_pushed_closed">Suletud</string>
+    <string name="session_pushed_draft">Mustand</string>
+    <string name="session_pushed_conflict">Konflikt</string>
+    <string name="session_pushed_checks_failed">Kontrollid ebaõnnestusid</string>
+    <string name="session_pushed_needs_work">Vajab tööd</string>
+    <string name="session_pushed_checks_running">Kontrollid töös</string>
+    <string name="session_pushed_reviewed">Vaadatud üle</string>
+    <string name="session_pushed_pushed">Lükatud</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Lükatud otse harusse %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d fail, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d faili, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">Veel %1$d</item>
+        <item quantity="other">Veel %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Ava sait</string>
+    <string name="session_pushed_view_pull_request">Näita mestimistaotlust</string>
+    <string name="session_pushed_open_pull_request">Ava mestimistaotlus</string>
+    <string name="session_pushed_sign_in">Logi GitHubi sisse oma serveris, et näha siin kontrolle.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Näita töötavaid alamagente, skripte ja shelle</string>
     <string name="session_background_work_collapsed_description">Ahendatud</string>
     <string name="session_background_work_expanded_description">Laiendatud</string>
     <string name="session_background_work_open_subagent_label">Ava alamagendi seanss</string>
     <string name="session_background_work_show_shell_label">Näita shelli väljundit</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Soovitatav</string>
+    <string name="session_for_you_placeholder">Ütle oma sõnadega</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Näita eesmärki</string>
     <string name="session_goal_following">Eesmärgi järgimine</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">Pane järjekorda</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vali, kus seanss algab</string>
+    <string name="session_draft_computer_choose">Vali server</string>
     <string name="session_project_choose_folder">Valige kaust…</string>
     <string name="session_project_all_projects">Kõik projektid</string>
     <string name="session_project_selected_description">Valitud</string>
@@ -62,10 +113,19 @@
     <string name="session_folder_empty_title">Kaustu pole</string>
     <string name="session_folder_search_empty_title">Päringule „%1$s” pole tulemusi</string>
     <string name="session_folder_search_empty_message">Kontrolli kirjapilti või proovi uut otsingut.</string>
+    <string name="session_files_title">Failid</string>
+    <string name="session_files_search">Otsi faile</string>
+    <string name="session_files_menu">Veel</string>
+    <string name="session_files_show_hidden">Näita peidetud faile</string>
+    <string name="session_files_empty">Selles kaustas pole midagi.</string>
+    <string name="session_files_no_match">Sellise nimega faili pole.</string>
+    <string name="session_files_open_failed">Kausta avamine ei õnnestunud</string>
+    <string name="session_files_search_failed">Selle kausta otsimine ei õnnestunud</string>
+    <string name="session_files_add_to_message">Lisa sõnumisse</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Muuda serverit…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Proovi küsida</string>
+    <string name="session_starter_prompts_title">Millest alustame?</string>
     <string name="session_starter_prompt_pick_label">Lisa see sõnumisse</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Ümbernimetamine ebaõnnestus</string>
@@ -81,6 +141,17 @@
     <string name="session_fork">Hargne</string>
     <string name="session_toggle_on_description">Sees</string>
     <string name="session_toggle_off_description">Väljas</string>
+    <string name="session_menu_thinking">Mõtlemine</string>
+    <string name="session_menu_thinking_open">Alati avatud</string>
+    <string name="session_menu_thinking_folded">Kokku volditud</string>
+    <string name="session_menu_thinking_hidden">Peidetud</string>
+    <string name="session_guard_menu_title">Kui vabalt töötab?</string>
+    <string name="session_guard_mode_ask">Küsi minult kõigepealt</string>
+    <string name="session_guard_mode_big">Küsi suurte asjade jaoks</string>
+    <string name="session_guard_mode_go">Lihtsalt tööta</string>
+    <string name="session_guard_go_sign_description">Lihtsalt tööta on sees. Küsimusi ei esitata. Puuduta, et suurte asjade kohta uuesti küsida.</string>
+    <string name="session_guard_switch_on_computer">Lülita see oma serveris sisse</string>
+    <string name="session_read_answers_aloud">Loe vastused ette</string>
     <string name="session_export">Ekspordi</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +160,18 @@
     <string name="session_sheet_unknown_description">Teadmata</string>
     <string name="session_sheet_context_tokens">%1$s tokenit</string>
     <string name="session_sheet_cost">Kulu</string>
+    <string name="session_timers">Taimered</string>
+    <string name="session_timers_every">Iga %1$s</string>
+    <string name="session_timers_next">Järgmine: %1$s</string>
+    <string name="session_timers_waits">Ootab %1$s</string>
+    <string name="session_timers_paused">Peatatud</string>
+    <string name="session_timers_last_failed">Viimane käivitamine ebaõnnestus</string>
+    <string name="session_timers_options">Valikud: %1$s</string>
+    <string name="session_timers_pause">Peata</string>
+    <string name="session_timers_resume">Jätka</string>
+    <string name="session_timers_delete">Kustuta taimer</string>
+    <string name="session_timers_delete_title">Kustutada see taimer?</string>
+    <string name="session_timers_failed">Taimeri muutmine ei õnnestunud</string>
     <string name="session_sheet_media">Meedia</string>
     <string name="session_sheet_media_value">Failid ja lingid</string>
     <string name="session_delete_session">Kustuta seanss</string>
@@ -140,7 +223,6 @@
     <string name="session_back_to_main_description">Tagasi põhiseanssi</string>
     <string name="session_header_open_from_catch_up_label">Ava seanss ja välju ülevaatest</string>
     <string name="session_header_show_details_label">Näita seansi üksikasju</string>
-    <string name="session_header_idle_description">Ootel</string>
     <string name="session_header_syncing_description">Sünkroonimine</string>
     <string name="session_header_last_known_description">Viimane teadaolev</string>
     <string name="session_menu_more_description">Veel</string>
@@ -152,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Laiendatud</string>
     <string name="session_menu_export_collapsed_description">Ahendatud</string>
     <string name="session_info">Seansi teave</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Jätka serveris %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Seansi laadimine ebaõnnestus</string>
     <string name="session_location_share_failed_title">Asukoha jagamine ebaõnnestus</string>
@@ -189,7 +273,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Ootel</string>
     <string name="session_activity_starting_up">Käivitumine</string>
     <string name="session_activity_thinking">Mõtlemine</string>
     <string name="session_activity_long_work">Pikem töö</string>
@@ -201,6 +284,27 @@
     <string name="session_activity_failed">Ebaõnnestunud</string>
     <string name="session_working_stopping">Peatamine…</string>
     <string name="session_status_working">Töötab</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Kirjutab vastust</string>
+    <string name="session_now_waiting">Ootab mudelit</string>
+    <string name="session_now_words">%1$s sõna</string>
+    <string name="session_now_silent">%1$s ilma ühegi sõnata</string>
+    <string name="session_now_checking">%1$s ilma ühegi sõnata. Kontrollib ühendust</string>
+    <string name="session_now_lost">Ühendus katkes. Proovib uuesti</string>
+    <string name="session_now_reading">Loeb: %1$s</string>
+    <string name="session_now_writing">Kirjutab: %1$s</string>
+    <string name="session_now_editing">Muudab: %1$s</string>
+    <string name="session_now_searching">Otsib: „%1$s“</string>
+    <string name="session_now_running">Käitab: %1$s</string>
+    <string name="session_now_asking">Küsib: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">näita mõtteid</string>
+    <string name="session_now_hide_thoughts">peida mõtted</string>
+    <string name="session_thinking_still">Mõtleb endiselt.</string>
+    <string name="session_thinking_answer_now">Vasta kohe</string>
+    <string name="session_thinking_less">Mõtle vähem</string>
+    <string name="session_thinking_keep_going">Jätka</string>
+    <string name="session_thinking_ask_failed">Mudeliga ei saanud ühendust. See mõtleb edasi</string>
     <string name="session_status_needs_input">Vajab sinu sisendit</string>
     <string name="session_status_done">Valmis</string>
 
@@ -234,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Saada sõnum</string>
     <string name="session_stop_description">Peata</string>
+    <string name="session_talk_title">Vestle Rho\'ga</string>
+    <string name="session_talk_how">Ütle, mida tahad, ja pea: Rho vastab häälega. Räägi talle peale või puuduta palli, kui tahad peatada.</string>
+    <string name="session_talk_stays_here">Tasuta, klahvi pole vaja. Sinu hääl jääb sellesse seadmesse; ainult sõnad lähevad sellesse seanssi.</string>
+    <string name="session_talk_leaves">Klahvi pole vaja. See seade ei oska sinu keeles veel kõnet ise sõnadeks teha, seega teeb seda kõne teenuse pakkuja serverites. Sõnad lähevad sellesse seanssi.</string>
+    <string name="session_talk_needs_key">Valitud hääl ei oma veel klahvi. Seni saad tasuta rääkida.</string>
+    <string name="session_talk_needs_update">Valitud hääl vajab serveris uuemat OpenRho\'d. Seni saad tasuta rääkida.</string>
+    <string name="session_talk_start">Alusta häälkõnet</string>
     <string name="session_start_voice_call_description">Alusta häälkõnet</string>
     <string name="session_model_level_default">Vaikimisi</string>
 
@@ -241,6 +352,17 @@
     <string name="session_server_reconnecting">Taasühendamine serveriga %1$s…</string>
     <string name="session_server_connect_failed">Serveriga %1$s ühendamine ebaõnnestus</string>
     <string name="session_server_sign_in_failed">Serverisse %1$s sisselogimine ebaõnnestus</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho on arvutis %1$s suletud</string>
+    <string name="session_server_switched_off">Telefoni juurdepääs on arvutis %1$s välja lülitatud</string>
+    <string name="session_server_lost">%1$s on välja lülitatud või internetita</string>
+    <string name="session_server_not_connected">%1$s pole ühendatud</string>
+    <string name="session_server_no_internet">Sul pole internetti</string>
+    <string name="session_server_chats_readable">Sinu vestlused on siin endiselt loetavad</string>
+    <string name="session_server_maybe_closed">OpenRho võib seal olla suletud</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Viimati nähtud: %1$s</string>
+    <string name="session_server_seen_just_now">Viimati nähtud: just praegu</string>
     <string name="session_server_pair_again">Seo uuesti</string>
     <string name="session_server_try_again_click_label">proovi uuesti</string>
     <string name="session_server_pair_again_click_label">seo uuesti</string>
@@ -258,6 +380,20 @@
     <string name="session_move_failed_reason">Seansi teisaldamine ebaõnnestus</string>
     <string name="session_delivery_waiting_to_send">Saatmise ootel</string>
     <string name="session_create_failed">Seansi loomine ebaõnnestus.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Uuenda OpenRho selles serveris, et siin midagi alustada.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s sisse lülitamine ei õnnestunud. Sõnum ootab.</string>
+    <string name="session_chat_connectors_title">Ühendused</string>
+    <string name="session_chat_connectors_loading">Laadimine…</string>
+    <string name="session_chat_connectors_empty">See server ei paku ühtegi ühendust.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Kasutab natuke rohkem: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Pole ühendatud</string>
+    <string name="session_chat_connectors_connect_hint">Ühenda see serveris.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Kokku kasutab natuke rohkem: %1$s</string>
+    <string name="session_chat_connectors_free">Ei lisa vastusele midagi.</string>
     <string name="session_switch_agent_failed">Agendi vahetamine ebaõnnestus: %1$s</string>
     <string name="session_switch_model_failed">Mudeli vahetamine ebaõnnestus: %1$s</string>
     <string name="session_pending_send_now_failed_details">Ootel sõnumi kohe saatmine ebaõnnestus: %1$s</string>
@@ -302,9 +438,11 @@
     <string name="session_context_accessibility_value">Kasutatud %1$d%% %2$s tokenist</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Mida see projekt teeb?</string>
-    <string name="session_starter_code_tour">Anna mulle koodist lühiülevaade</string>
-    <string name="session_starter_recent_changes">Mis siin hiljuti muutus?</string>
+    <string name="session_starter_downloads">Vaata mu allalaadimised läbi ja ütle, mis saab minema. Midagi muuda praegu mitte.</string>
+    <string name="session_no_models_title">Üks asi alles, sinu serveris</string>
+    <string name="session_no_models_note">OpenRho küsib seal, millega ta peaks mõtlema. Vali üks ja saa siit temaga rääkida.</string>
+    <string name="session_no_models_done">Valmis, alusta</string>
+    <string name="session_starter_set_up">Aita mul seadistada %1$s OpenRho\'s.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Väljundi värskendamine ebaõnnestus</string>

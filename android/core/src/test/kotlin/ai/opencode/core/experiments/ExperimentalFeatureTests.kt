@@ -85,7 +85,7 @@ class ExperimentalFeatureTests {
             ExperimentalGroup.entries.flatMap { it.features }.toSet(),
         )
         assertEquals(
-            listOf(ExperimentalFeature.hideModels, ExperimentalFeature.autoAcceptPermissions),
+            listOf(ExperimentalFeature.autoAcceptPermissions),
             ExperimentalGroup.composer.features,
         )
         assertEquals(
@@ -98,7 +98,7 @@ class ExperimentalFeatureTests {
         assertEquals(
             listOf(
                 ExperimentalFeature.inboxSidebar, ExperimentalFeature.sessionList, ExperimentalFeature.sessionLiveActivity,
-                ExperimentalFeature.soundEffects, ExperimentalFeature.serverAddressLinks,
+                ExperimentalFeature.serverAddressLinks,
             ),
             ExperimentalGroup.drawer.features,
         )
@@ -114,7 +114,7 @@ class ExperimentalFeatureTests {
             "composer-autocomplete", "server-flow", "plus-menu-sheet", "project-icons",
             "floating-call", "call-tray", "image-link-previews", "living-orb", "new-messages-divider",
             "open-links-from-calls", "audio-in-calls", "server-details", "server-voice", "one-picker",
-            "model-picker", "new-model-picker", "custom-model-picker",
+            "model-picker", "new-model-picker", "custom-model-picker", "hide-models",
         )
         val leftovers = listOf(
             "experimental-all-saved-living-orb", "experimental-all-skip-image-link-previews", "experimental-all-saved-server-voice",

@@ -52,11 +52,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">この返信を報告</string>
     <string name="transcript_reply_listen_description">返信を聴く</string>
-    <string name="transcript_reply_listen_loading">返信の音声を読み込んでいます</string>
     <string name="transcript_reply_listen_pause">一時停止</string>
     <string name="transcript_reply_listen_resume">再開</string>
-    <string name="transcript_reply_listen_failed">この返信を再生できませんでした</string>
-    <string name="transcript_reply_listen_unavailable">このサーバーでは返信を聴くことはできません</string>
+    <string name="transcript_reply_listen_stop">読み上げを停止</string>
+    <string name="transcript_reply_listen_retry">もう一度聞く</string>
+    <string name="transcript_listen_back">15秒戻る</string>
+    <string name="transcript_listen_forward">15秒進む</string>
+    <string name="transcript_listen_speed">速度</string>
+    <string name="transcript_listen_ready">音声を準備しています…</string>
+    <string name="transcript_listen_volume">音量が最小になっています。</string>
+    <string name="transcript_listen_busy">通話が音声を使用中です。! をタップして再試行してください。</string>
+    <string name="transcript_listen_no_sound">音が出ません。! をタップすると別の声を試します。</string>
+    <string name="transcript_listen_no_voice">このスマートフォンには読み上げ用の声がありません。Android のテキスト読み上げ設定で追加してください。</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">エラーをコピー</string>
@@ -141,11 +148,14 @@
     <string name="transcript_tool_group_updates">更新</string>
     <string name="transcript_thought">思考</string>
     <string name="transcript_thinking">思考中</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s考えました</string>
+    <string name="transcript_seconds">%1$d秒</string>
+    <string name="transcript_minutes_seconds">%1$d分%2$d秒</string>
+    <string name="transcript_thought_not_shared">このモデルは思考の内容を公開していません。</string>
+    <string name="transcript_thought_summary">これは要約です。モデルの提供元は思考の全文を送っていません。</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d件の思考</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">%1$d個のツールを使用</item>
     </plurals>
 
     <!-- Question rows -->

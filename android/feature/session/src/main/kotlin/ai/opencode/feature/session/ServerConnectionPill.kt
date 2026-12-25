@@ -3,6 +3,8 @@ package ai.opencode.feature.session
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.rhobear.ServerAbsence
+import android.text.format.DateUtils
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeNotice
 import ai.opencode.core.ui.OpenCodeNoticeTone
@@ -22,6 +24,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
+import java.time.Duration
+import java.time.Instant
 
 /**
  * Server Flow's tunables, moved down from the drawer because the session's [ServerConnectionPill]
@@ -30,8 +34,8 @@ import androidx.compose.ui.semantics.semantics
 object ServerFlowTunables {
     /** Switch back after (s). */
     const val timeout = 8.0
-    /** Offline after this long with two failed attempts (s). */
-    const val offlineGrace = 12.0
+    /** Reconnecting never lasts longer than this (s): then the pill says the server is away. The app keeps trying behind it. */
+    const val offlineGrace = 5.0
     /** Offline sooner when the phone has no network at all (s). */
     const val unsatisfiedOfflineGrace = 4.0
     /**
@@ -51,35 +55,52 @@ data class ServerConnectionNotice(
     val serverName: String,
     /** Why it failed, when the error says more than the title. */
     val detail: String? = null,
+    /** Set for [Kind.away]: why it's out of reach. */
+    val absence: ServerAbsence.Reason? = null,
+    /** Reached with the RHOBEAR account, not a password: a refused sign-in is signed in again, never paired. */
+    val isAccountServer: Boolean = false,
 ) {
-    enum class Kind { reconnecting, failed, signInFailed }
+    /** [away]: known to be out of reach; the app reconnects by itself when it's back. */
+    enum class Kind { reconnecting, failed, signInFailed, away }
 
-    enum class Action { retry, pairAgain, editServer }
+    enum class Action { retry, pairAgain, signIn, editServer }
 
     val title: String
         get() = when (kind) {
             Kind.reconnecting -> localized(R.string.session_server_reconnecting, serverName)
             Kind.failed -> localized(R.string.session_server_connect_failed, serverName)
             Kind.signInFailed -> localized(R.string.session_server_sign_in_failed, serverName)
+            Kind.away -> when (absence) {
+                ServerAbsence.Reason.Closed -> localized(R.string.session_server_closed, serverName)
+                ServerAbsence.Reason.SwitchedOff -> localized(R.string.session_server_switched_off, serverName)
+                ServerAbsence.Reason.Lost -> localized(R.string.session_server_lost, serverName)
+                ServerAbsence.Reason.NoInternet -> localized(R.string.session_server_no_internet)
+                ServerAbsence.Reason.NotConnected, null -> localized(R.string.session_server_not_connected, serverName)
+            }
         }
 
-    /** The pill's tap: retry, or pair again for a sign-in the server refused. */
-    val primary: Action get() = if (kind == Kind.signInFailed) Action.pairAgain else Action.retry
+    /** The pill's tap: retry, or for a sign-in the server refused, sign in or pair again. */
+    val primary: Action
+        get() = when {
+            kind != Kind.signInFailed -> Action.retry
+            isAccountServer -> Action.signIn
+            else -> Action.pairAgain
+        }
 
     /** The word at the pill's end, naming its tap. */
     val action: String?
         get() = when (kind) {
             Kind.reconnecting -> null
-            Kind.failed -> localized(CoreR.string.common_try_again)
-            Kind.signInFailed -> localized(R.string.session_server_pair_again)
+            Kind.failed, Kind.away -> localized(CoreR.string.common_try_again)
+            Kind.signInFailed -> localized(if (isAccountServer) CoreR.string.common_sign_in else R.string.session_server_pair_again)
         }
 
     /** What TalkBack says the pill's tap does (“Double-tap to try again”). */
     val actionClickLabel: String?
         get() = when (kind) {
             Kind.reconnecting -> null
-            Kind.failed -> localized(R.string.session_server_try_again_click_label)
-            Kind.signInFailed -> localized(R.string.session_server_pair_again_click_label)
+            Kind.failed, Kind.away -> localized(R.string.session_server_try_again_click_label)
+            Kind.signInFailed -> localized(if (isAccountServer) CoreR.string.common_sign_in else R.string.session_server_pair_again_click_label)
         }
 
     val systemImage: SFSymbol
@@ -87,6 +108,7 @@ data class ServerConnectionNotice(
             Kind.reconnecting -> SFSymbol.ArrowTriangle2Circlepath
             Kind.failed -> SFSymbol.ExclamationmarkCircleFill
             Kind.signInFailed -> SFSymbol.KeyFill
+            Kind.away -> if (absence == ServerAbsence.Reason.NoInternet) SFSymbol.WifiSlash else SFSymbol.Desktopcomputer
         }
 
     companion object {
@@ -102,10 +124,14 @@ data class ServerConnectionNotice(
             errorMessage: String?,
             serverName: String,
             isSwitching: Boolean,
+            absence: ServerAbsence? = null,
+            now: Instant = Instant.now(),
+            isAccountServer: Boolean = false,
         ): ServerConnectionNotice? {
             if (isSwitching || isConnected) return null
             if (isReconnecting) return ServerConnectionNotice(Kind.reconnecting, serverName)
-            if (credentialsRejected) return ServerConnectionNotice(Kind.signInFailed, serverName)
+            if (credentialsRejected) return ServerConnectionNotice(Kind.signInFailed, serverName, isAccountServer = isAccountServer)
+            if (absence != null) return ServerConnectionNotice(Kind.away, serverName, absence.detail(now), absence.reason)
             // The pill already says the server couldn't be reached, so that message adds nothing as a detail.
             // The English check covers the other “Couldn’t …” messages; in other languages those show as the detail.
             val detail = errorMessage?.takeIf {
@@ -113,6 +139,21 @@ data class ServerConnectionNotice(
             }
             return ServerConnectionNotice(Kind.failed, serverName, detail)
         }
+    }
+}
+
+private fun ServerAbsence.detail(now: Instant): String {
+    val seen = lastSeen
+    return when {
+        reason == ServerAbsence.Reason.NoInternet || (seen == null && reason != ServerAbsence.Reason.NotConnected) ->
+            localized(R.string.session_server_chats_readable)
+        seen == null -> localized(R.string.session_server_maybe_closed)
+        // A clock behind the cloud's must not read "in 3 seconds".
+        Duration.between(seen, now).seconds < 60 -> localized(R.string.session_server_seen_just_now)
+        else -> localized(
+            R.string.session_server_last_seen,
+            DateUtils.getRelativeTimeSpanString(seen.toEpochMilli(), now.toEpochMilli(), DateUtils.MINUTE_IN_MILLIS).toString(),
+        )
     }
 }
 
@@ -127,7 +168,7 @@ fun ServerConnectionPill(
     onAction: (ServerConnectionNotice.Action) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val offersEdit = notice.kind == ServerConnectionNotice.Kind.signInFailed
+    val offersEdit = notice.primary == ServerConnectionNotice.Action.pairAgain
     var menuShown by remember { mutableStateOf(false) }
     val editServerLabel = stringResource(R.string.session_server_edit)
     Box(modifier) {
@@ -137,7 +178,7 @@ fun ServerConnectionPill(
             tone = when (notice.kind) {
                 ServerConnectionNotice.Kind.reconnecting -> OpenCodeNoticeTone.progress
                 ServerConnectionNotice.Kind.failed -> OpenCodeNoticeTone.failure
-                ServerConnectionNotice.Kind.signInFailed -> OpenCodeNoticeTone.attention
+                ServerConnectionNotice.Kind.signInFailed, ServerConnectionNotice.Kind.away -> OpenCodeNoticeTone.attention
             },
             symbol = notice.systemImage,
             action = notice.action,

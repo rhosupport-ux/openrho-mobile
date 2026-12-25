@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Žádné</string>
     <string name="core_session_list_grouping_date_title">Datum</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
+    <string name="core_session_list_grouping_server_title">Server</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Výběr agenta</string>
-    <string name="core_experiment_hide_models_title">Skrýt nepoužívané modely</string>
     <string name="core_experiment_auto_accept_permissions_title">Automaticky přijímat oprávnění</string>
     <string name="core_experiment_background_call_intent_title">Zkratka pro hovor na pozadí</string>
     <string name="core_experiment_voice_session_delegator_title">Delegátor relací OpenRho</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Systém</string>
+    <string name="core_theme_graphite_title">Grafitová</string>
+    <string name="core_theme_pink_title">Růžová</string>
+    <string name="core_theme_clear_title">Čisté barvy</string>
     <string name="core_appearance_color_scheme_system_title">Systém</string>
     <string name="core_appearance_color_scheme_light_title">Světlo</string>
     <string name="core_appearance_color_scheme_dark_title">Tmavý</string>

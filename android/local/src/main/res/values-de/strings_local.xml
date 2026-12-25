@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Dieses Handy</string>
+    <string name="local_this_tablet">Dieses Tablet</string>
+    <string name="local_chat_gone">Diese Sitzung ist nicht mehr da</string>
+    <string name="local_chat_delete_failed">Diese Sitzung konnte nicht gelöscht werden</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Diese Sitzung konnte auf diesem %1$s nicht gespeichert werden</string>
+    <string name="local_still_answering">Antwortet noch. Zuerst stoppen oder warten.</string>
+    <string name="local_answering_elsewhere">Antwortet noch in einer anderen Sitzung. Zuerst stoppen oder warten.</string>
+    <string name="local_text_only">Das Modell auf diesem %1$s liest nur Text. Sende dies an deinen Server.</string>
+    <string name="local_no_words">Das Modell hat gestoppt, bevor es geantwortet hat. Formuliere es anders oder wähle ein größeres Modell.</string>
+    <string name="local_model_stopped">Das Modell auf diesem %1$s hat gestoppt. Sende die Nachricht erneut oder wähle ein kleineres Modell.</string>
+    <string name="local_left_the_app">Die Antwort hat gestoppt, als du die App verlassen hast. Ein Modell auf diesem %1$s kann nur antworten, während die App geöffnet ist.</string>
+    <string name="local_question_answered">Diese Frage wurde bereits beantwortet</string>
+    <string name="local_tool_stopped">Gestoppt</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s hat nicht geantwortet.</string>
+    <string name="local_hand_over_too_old">%1$s kann noch keine Sitzungen übernehmen. Aktualisiere OpenRho dort.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Diese Sitzung konnte nicht an %1$s übergeben werden. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Auf diesem %1$s gibt es kein Modell. Hole eines in den Einstellungen unter Modelle.</string>
+    <string name="local_model_gone">Das Modell dieser Sitzung ist nicht mehr auf diesem %1$s. Wähle ein anderes aus.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Die Anmeldung wurde geschlossen, also hat sich nichts geändert. Tippe erneut, wenn du so weit bist.</string>
+    <string name="local_connector_sign_in_failed">Die Anmeldung hier hat nicht funktioniert. Wenn dir der Hersteller des Konnektors einen Schlüssel gegeben hat, füge ihn ein und versuche es erneut.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">An dieser Adresse hat nichts geantwortet. Prüfe sie und ob dieses %1$s im Internet ist.</string>
+    <string name="local_connector_not_a_connector">Diese Adresse antwortet, aber nicht wie ein Konnektor. Prüfe das mit dem, der sie dir gegeben hat.</string>
+    <string name="local_connector_already_here">Dieser Konnektor ist schon hier.</string>
+    <string name="local_connector_no_tools">Dieser Konnektor hat noch keine Tools.</string>
+    <string name="local_connector_bad_address">Das ist keine Adresse. Zum Beispiel: https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d Tools sind an, und ein Modell auf einem Handy kann nicht mehr alles auseinanderhalten. Schalte zuerst eines davon aus.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Dieses %1$s konnte das nicht speichern. Prüfe, ob noch Platz frei ist.</string>
+</resources>

@@ -52,11 +52,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">ລາຍງານຄຳຕອບນີ້</string>
     <string name="transcript_reply_listen_description">ຟັງຄຳຕອບນີ້</string>
-    <string name="transcript_reply_listen_loading">ກຳລັງໂຫຼດສຽງຄຳຕອບ</string>
     <string name="transcript_reply_listen_pause">ຢຸດຊົ່ວຄາຍ</string>
     <string name="transcript_reply_listen_resume">ສືບຕໍ່</string>
-    <string name="transcript_reply_listen_failed">ບໍ່ສາມາດຫຼິ້ນຄຳຕອບນີ້ໄດ້</string>
-    <string name="transcript_reply_listen_unavailable">ການຟັງບໍ່ພ້ອມໃຊ້ງານໃນເຊີບເວີນີ້</string>
+    <string name="transcript_reply_listen_stop">ຢຸດຟັງ</string>
+    <string name="transcript_reply_listen_retry">ຟັງອີກຄັ້ງ</string>
+    <string name="transcript_listen_back">ກັບຫຼັງ 15 ວິນາທີ</string>
+    <string name="transcript_listen_forward">ໄປໜ້າ 15 ວິນາທີ</string>
+    <string name="transcript_listen_speed">ຄວາມໄວ</string>
+    <string name="transcript_listen_ready">ກຳລັງກຽມສຽງ…</string>
+    <string name="transcript_listen_volume">ລະດັບສຽງຖືກຫຼຸດລົງຈົນສຸດ.</string>
+    <string name="transcript_listen_busy">ການໂທກຳລັງໃຊ້ສຽງຢູ່. ແຕະ ! ເພື່ອລອງໃໝ່.</string>
+    <string name="transcript_listen_no_sound">ບໍ່ມີສຽງ. ແຕະ ! ເພື່ອໃຊ້ສຽງອື່ນ.</string>
+    <string name="transcript_listen_no_voice">ໂທລະສັບນີ້ບໍ່ມີສຽງສຳລັບອ່ານ. ເພີ່ມໃນການຕັ້ງຄ່າຂໍ້ຄວາມເປັນສຽງເວົ້າຂອງ Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">ການສຳເນົາຜິດພາດ</string>
@@ -141,11 +148,14 @@
     <string name="transcript_tool_group_updates">ອັບເດດ</string>
     <string name="transcript_thought">ຄວາມຄິດ</string>
     <string name="transcript_thinking">ຄິດ</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">ຄິດເປັນເວລາ %1$s</string>
+    <string name="transcript_seconds">%1$d ວິ</string>
+    <string name="transcript_minutes_seconds">%1$d ນທ %2$d ວິ</string>
+    <string name="transcript_thought_not_shared">ໂມເດວນີ້ບໍ່ໄດ້ແບ່ງປັນຄວາມຄິດຂອງມັນ.</string>
+    <string name="transcript_thought_summary">ນີ້ແມ່ນບົດສະຫຼຸບ. ຜູ້ສ້າງໂມເດວບໍ່ໄດ້ສົ່ງຄວາມຄິດທັງໝົດ.</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d ຄວາມຄິດ</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">ໃຊ້ເຄື່ອງມື %1$d ຢ່າງ</item>
     </plurals>
 
     <!-- Question rows -->

@@ -13,6 +13,7 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.moveToBackgroundBeforeSteer
 import ai.opencode.server.retry.RetryBudget
 import ai.opencode.server.sendPromptConfirming
+import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
@@ -275,10 +276,10 @@ object VoiceSessionDelegator {
         }
         return when (short) {
             "ios_voice_say" -> null
-            "ios_voice_open_session" -> "Opening session"
+            "ios_voice_open_session" -> "Opening chat"
             "ios_voice_pin_session" ->
-                if (args?.get("pinned") == OpenCodeJSONValue.Bool(false)) "Unpinning session" else "Pinning session"
-            "ios_voice_watch_session" -> "Watching session"
+                if (args?.get("pinned") == OpenCodeJSONValue.Bool(false)) "Unpinning chat" else "Pinning chat"
+            "ios_voice_watch_session" -> "Watching chat"
             "ios_voice_end_call" -> "Ending call"
             "read" -> fileName("path")?.let { "Reading $it" } ?: "Reading file"
             "edit" -> fileName("path")?.let { "Editing $it" } ?: "Editing file"
@@ -474,6 +475,7 @@ object VoiceSessionDelegator {
         val draftDirectory: String,
         val draftModel: OpenCodeModelRef?,
         val draftSessionID: String?,
+        val pictures: List<OpenCodeOutgoingAttachment> = emptyList(),
         val preferredVoiceModel: OpenCodeModelRef?,
         val cachedAutomaticSessionID: String?,
         val provisionalAutomaticSessionID: String?,
@@ -546,7 +548,7 @@ object VoiceSessionDelegator {
 
         suspend fun steer(sessionID: String, text: String, messageID: String = submission.messageID): String =
             budget.required {
-                client.sendPromptConfirming(server, sessionID, text, OpenCodeDelivery.Steer, messageID = messageID)
+                client.sendPromptConfirming(server, sessionID, text, OpenCodeDelivery.Steer, attachments = submission.pictures, messageID = messageID)
             }
 
         when (val choice = submission.choice) {

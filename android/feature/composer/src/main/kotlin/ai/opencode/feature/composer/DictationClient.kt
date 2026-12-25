@@ -7,6 +7,8 @@ import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.voice.AudioSessionGeneration
+import ai.opencode.feature.voice.VoiceMakerPick
+import ai.opencode.server.OpenCodeServer
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -216,6 +218,9 @@ sealed class DictationError(val errorDescription: String) : Exception(errorDescr
 
     /** The recognizer failed. */
     class Recognizer(val code: Int) : DictationError(localized(R.string.composer_dictation_recognizer_failed, code))
+
+    /** A maker that didn't write the press down; the sentence says why, and that this phone's words stay. */
+    class Maker(sentence: String) : DictationError(sentence)
 }
 
 /** A warm-up load found the on-device language not installed: the first press installs it. */
@@ -338,27 +343,31 @@ private class VoicePromptAudio {
 
 private const val SPEECH_RATE = 16_000
 
+/** The maker a press is written down by, and the computer it asks. */
+data class DictationMaker(val server: OpenCodeServer, val pick: VoiceMakerPick)
+
 /**
  * Microphone audio on its way to the recognizer. The mic starts before the
  * model is ready, so buffers wait here (bounded) until [connect]; from then on
  * each is converted and handed straight on. Used from the capture thread and
  * the dictation dispatcher.
  */
-class DictationInput(capturesAudio: Boolean = false) {
-    private var audio = if (capturesAudio) VoicePromptAudio() else null
+class DictationInput(capturesAudio: Boolean = false, val maker: DictationMaker? = null) {
+    private var audio = if (capturesAudio || maker != null) VoicePromptAudio() else null
     private val lock = Any()
     private val pending = ArrayList<DictationBuffer>()
     private var pendingFrames = 0L
     private var converter: BufferConverter? = null
     private var sink: DictationInputSink? = null
+    /** The WAV [takeAudio] made, so a second reader gets the same recording. */
+    private var built: ByteArray? = null
     private var ended = false
     private var discarded = false
 
     fun append(buffer: DictationBuffer) = synchronized(lock) {
         if (ended) return@synchronized
         val converter = converter
-        val sink = sink
-        if (converter != null && sink != null) {
+        if (converter != null) {
             feed(buffer, converter, sink)
         } else if (pendingFrames < MAX_PENDING_FRAMES) {
             pending += buffer
@@ -368,18 +377,35 @@ class DictationInput(capturesAudio: Boolean = false) {
         }
     }
 
-    private fun feed(buffer: DictationBuffer, converter: BufferConverter, sink: DictationInputSink) {
+    private fun feed(buffer: DictationBuffer, converter: BufferConverter, sink: DictationInputSink?) {
         val samples = converter.convert(buffer)
         if (samples == null || audio?.append(samples) == false) audio = null
-        if (samples != null) sink.yield(samples)
+        if (samples != null) sink?.yield(samples)
     }
 
+    /** The whole recording as a WAV, made once: the draft's audio and a maker's copy are the same bytes. */
     internal fun takeAudio(): ByteArray? {
         val recording = synchronized(lock) {
             if (!ended || discarded) return null
-            audio.also { audio = null }
+            built?.let { return it }
+            val captured = audio ?: return null
+            audio = null
+            captured.finish()?.also { built = it }
         }
-        return recording?.finish()
+        return recording
+    }
+
+    /**
+     * No recognizer takes this press: what was heard so far, and everything that follows, is kept
+     * only as the recording a maker writes down.
+     */
+    fun recordOnly(format: DictationAudioFormat) = synchronized(lock) {
+        if (discarded) return@synchronized
+        val converter = BufferConverter(format, DictationAudioFormat(SPEECH_RATE, 1))
+        this.converter = converter
+        for (buffer in pending) feed(buffer, converter, null)
+        pending.clear()
+        pendingFrames = 0
     }
 
     /** Hands over the audio heard so far, then everything that follows. */
@@ -494,15 +520,16 @@ private class SpeechSetup(private val context: Context) {
      */
     private suspend fun setup(install: Boolean): Language = mutex.withLock {
         resolved?.let { return it }
-        val onDevice = withContext(Dispatchers.Main) { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }
+        val offered = withContext(Dispatchers.Main) { SpeechRecognizer.isOnDeviceRecognitionAvailable(context) }
         val available = withContext(Dispatchers.Main) { SpeechRecognizer.isRecognitionAvailable(context) }
-        if (!onDevice && !available) throw DictationError.LocaleUnsupported()
-        val support = withTimeoutOrNull(INSTALL_WAIT) { support(onDevice) }
-        val supported = when {
-            support == null -> null
-            onDevice -> support.installedOnDeviceLanguages + support.pendingOnDeviceLanguages + support.supportedOnDeviceLanguages
-            else -> support.onlineLanguages + support.installedOnDeviceLanguages
-        }
+        if (!offered && !available) throw DictationError.LocaleUnsupported()
+        val offer = if (offered) withTimeoutOrNull(INSTALL_WAIT) { support(onDevice = true) } else null
+        val offeredLanguages = offer?.let { it.installedOnDeviceLanguages + it.pendingOnDeviceLanguages + it.supportedOnDeviceLanguages }
+        val onDevice = recognizesOnDevice(offered, offeredLanguages, hasNormalRecognizer = available)
+        if (offered && !onDevice) AppLog.voice.notice("dictation_on_device_skipped languages=${offeredLanguages?.size ?: "unknown"}")
+        val support = if (onDevice) offer else withTimeoutOrNull(INSTALL_WAIT) { support(onDevice = false) }
+        // A normal recognizer that names no language hasn't said no to this one.
+        val supported = if (onDevice) offeredLanguages else support?.let { it.onlineLanguages + it.installedOnDeviceLanguages }?.ifEmpty { null }
         val language = bestLocale(supported)
         val needsInstall = onDevice && support != null && language !in support.installedOnDeviceLanguages
         // Warming up never downloads: `triggerModelDownload` shows a system
@@ -582,12 +609,8 @@ private class SpeechSetup(private val context: Context) {
     }
 
     private fun bestLocale(supported: List<String>?): String {
-        val current = Locale.getDefault()
-        val tag = current.toLanguageTag()
-        if (supported == null) return tag
-        if (supported.any { it.equals(tag, ignoreCase = true) }) return tag
-        supported.firstOrNull { Locale.forLanguageTag(it).language == current.language }?.let { return it }
-        return supported.firstOrNull { it.equals("en-US", ignoreCase = true) } ?: throw DictationError.LocaleUnsupported()
+        if (supported == null) return Locale.getDefault().toLanguageTag()
+        return matchingLocale(supported) ?: supported.firstOrNull { it.equals("en-US", ignoreCase = true) } ?: throw DictationError.LocaleUnsupported()
     }
 
     private companion object {
@@ -597,6 +620,26 @@ private class SpeechSetup(private val context: Context) {
         val INSTALL_WAIT = 5.minutes
     }
 }
+
+/** [current] itself, or another region of its language, among [supported]; null when it isn't there. */
+internal fun matchingLocale(supported: List<String>, current: Locale = Locale.getDefault()): String? {
+    val tag = current.toLanguageTag()
+    if (supported.any { it.equals(tag, ignoreCase = true) }) return tag
+    return supported.firstOrNull { Locale.forLanguageTag(it).language == current.language }
+}
+
+/**
+ * Whether to use the recognizer that stays on the phone: when it has the person's language, or there
+ * is no other. Some phones offer one but won't list its languages ([languages] null; seen on a
+ * Unisoc T606, Android 13) or list none (Android 13's own virtual phone, where every recording then
+ * failed): their normal recognizer is used.
+ */
+internal fun recognizesOnDevice(
+    offered: Boolean,
+    languages: List<String>?,
+    hasNormalRecognizer: Boolean,
+    current: Locale = Locale.getDefault(),
+): Boolean = offered && (!hasNormalRecognizer || (languages != null && matchingLocale(languages, current) != null))
 
 /** The service can retain the listener after destroy(). Detach the waiting press even if it never calls back. */
 @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
@@ -654,7 +697,8 @@ private class LoadedSpeech(
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             .putExtra(RecognizerIntent.EXTRA_LANGUAGE, language)
             .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+            // True means only offline: the phone's normal recognizer would fail without a language pack too.
+            .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, onDevice)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, read)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
             .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)

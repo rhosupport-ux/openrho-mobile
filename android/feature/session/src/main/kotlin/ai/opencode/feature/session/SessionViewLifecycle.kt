@@ -90,6 +90,11 @@ internal fun SessionLifecycle(store: StoreOf<State, Action>) {
     LaunchedEffect(notifications, sceneActive, isVisible, isCovered, sessionID) {
         notifications.setVisibleSession(sceneActive && isVisible && !isCovered, sessionID)
     }
+    // Asked as the chat opens, as its agent stops, and once the connection is back.
+    val isBusy by store.observe { it.isBusy }
+    val isResyncing by store.observe { it.isResyncing }
+    LaunchedEffect(sessionID, isBusy, isResyncing) { currentStore.send(Action.PushedWorkRequested) }
+    LaunchedEffect(sessionID, isResyncing) { currentStore.send(Action.GuardStateRequested) }
     DisposableEffect(notifications) {
         onDispose { if (!changingConfigurations()) notifications.setVisibleSession(false, latestSessionID) }
     }

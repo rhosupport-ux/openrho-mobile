@@ -12,6 +12,14 @@
     <string name="drawer_catch_up_swipe_mark_read">ဖတ်ပြီးဟု\nမှတ်ပါ</string>
     <string name="drawer_catch_up_swipe_keep_unread">မဖတ်ရသေးဟု\nထားပါ</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">သင့်အတွက်</string>
+    <string name="drawer_for_you_leave_description">သင့်အတွက်မှ ထွက်ပါ</string>
+    <string name="drawer_for_you_later">နောက်မှ</string>
+    <string name="drawer_for_you_done">ပြီးပါပြီ</string>
+    <string name="drawer_for_you_sent">ပို့ပြီးပါပြီ</string>
+    <string name="drawer_for_you_open_action">သင့်အေးဂျင့်တွေက သင့်ကို ပြသတာတွေ၊ မေးတာတွေကို ကြည့်ပါ</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">စက်ရှင်စာရင်းကို ပိတ်ပါ</string>
 
@@ -19,6 +27,9 @@
     <string name="drawer_delete_session_title">“%1$s” ကို ဖျက်မလား?</string>
     <string name="drawer_delete_session_message">ဒီစက်ရှင်ကို ဆာဗာမှ ဖယ်ရှားမည်ဖြစ်ပြီး ချိတ်ဆက်ထားသော အက်ပ်အားလုံးတွင်လည်း ပျောက်သွားပါမည်။</string>
     <string name="drawer_new_session">စက်ရှင်အသစ်</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">အပိုင်း</string>
+    <string name="drawer_side_label">အပိုင်း သို့မဟုတ် Code</string>
     <string name="drawer_start_voice_call_description">အသံခေါ်ဆိုမှု စတင်ပါ</string>
 
     <!-- Archived page -->
@@ -77,8 +88,6 @@
     <string name="drawer_delete_sessions_message">ဒါတွေကို ဆာဗာမှ ဖယ်ရှားမည်ဖြစ်ပြီး ချိတ်ဆက်ထားသော အက်ပ်အားလုံးတွင်လည်း ပျောက်သွားပါမည်။</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">သင့်တုံ့ပြန်မှု လိုအပ်သည်</string>
-    <string name="drawer_inbox_working">အလုပ်လုပ်တယ်။</string>
     <string name="drawer_inbox_unread">မဖတ်ရသေး</string>
 
     <!-- Drawer button -->
@@ -126,8 +135,8 @@
     <string name="drawer_row_pinned_state">ထိပ်တွင် ချိတ်ထားသည်များ</string>
     <string name="drawer_row_muted_state">အကြောင်းကြားချက် ပိတ်ထားသည်</string>
     <string name="drawer_row_hidden_state">ဖျောက်ထားသည်</string>
-    <string name="drawer_row_needs_input_state">သင့်တုံ့ပြန်မှု လိုအပ်သည်</string>
-    <string name="drawer_row_working_state">အလုပ်လုပ်တယ်။</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s က စတင်ခဲ့သည်</string>
     <string name="drawer_row_unread_state">မဖတ်ရသေး</string>
     <string name="drawer_row_unsent_failed_state">မပို့နိုင်ပါ</string>
     <string name="drawer_row_unsent_sending_state">ပို့နေသည်</string>
@@ -170,4 +179,5 @@
     <string name="drawer_appearance_preview_change_scroll">စာသား ဝင်လာချိန်တွင် ရွှေ့ထားသည့် နေရာကို ထိန်းထားပါ။</string>
     <string name="drawer_appearance_preview_change_tools">**ကိရိယာ လုပ်ဆောင်မှု အခြေအနေ** ကို ကြည့်ရလွယ်အောင် လုပ်ပါ။</string>
     <string name="drawer_notifications_change_error">အကြောင်းကြားချက်များကို မပြောင်းလဲနိုင်ပါ။ ပြန်ကြိုးစားပါ။</string>
+    <string name="drawer_notifications_needs_newer_openrho">သင့်ဆာဗာအတွက် OpenRho ဗားရှင်းအသစ် လိုအပ်ပါသည်။</string>
 </resources>

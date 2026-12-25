@@ -66,7 +66,6 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.ui.platform.LocalWindowInfo
 import kotlin.math.roundToInt
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.foundation.layout.Spacer
@@ -480,8 +479,6 @@ private fun StatusBar(state: ShellOutputFeature.State, runningGlyph: @Composable
     }
 }
 
-private val successGreen = Color(0xFF34C759)
-
 /** “Running · 1:23”, “Exited with code 1”, “Interrupted”: sentence-case status. */
 @Composable
 private fun ShellStatusLabel(state: ShellOutputFeature.State, runningGlyph: @Composable (String) -> Unit, modifier: Modifier) {
@@ -503,7 +500,7 @@ private fun ShellStatusLabel(state: ShellOutputFeature.State, runningGlyph: @Com
                 shell.status == OpenCodeShell.Status.Timeout ->
                     OpenCodeIcon(SFSymbol.ClockBadgeExclamationmark, contentDescription = null, size = 18.dp, tint = OpenCodeTheme.colors.warning)
                 (shell.exitCode ?: 0) == 0 ->
-                    OpenCodeIcon(SFSymbol.CheckmarkCircleFill, contentDescription = null, size = 18.dp, tint = successGreen)
+                    OpenCodeIcon(SFSymbol.CheckmarkCircleFill, contentDescription = null, size = 18.dp, tint = OpenCodeTheme.colors.done)
                 else -> OpenCodeIcon(SFSymbol.XmarkCircleFill, contentDescription = null, size = 18.dp, tint = OpenCodeTheme.colors.danger)
             }
         }

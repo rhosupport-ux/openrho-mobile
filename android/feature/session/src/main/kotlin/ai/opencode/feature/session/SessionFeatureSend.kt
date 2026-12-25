@@ -40,6 +40,8 @@ import ai.opencode.feature.composer.sideQuestionCommand
 import ai.opencode.feature.composer.withAppCommands
 import ai.opencode.feature.composer.SharedDraftTarget
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.chat.CHAT_AGENT
+import ai.opencode.server.chat.chatFolder
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeDelivery
@@ -71,6 +73,16 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
             return sendComposer(OpenCodeDelivery.Steer, next, isDeferred = true)
         }
 
+        is Action.ForYouChoiceTapped -> {
+            val card = state.forYou
+            if (card == null || action.choice !in card.choices || state.answeredForYouID == card.id || state.hasPendingRequests) return Reduced(state)
+            haptics.play(Haptic.tap)
+            return submit(
+                messageID = serverID.messageID(), text = action.choice.label, attachments = emptyList(),
+                files = emptyList(), delivery = OpenCodeDelivery.Steer, isRetry = false, state = state,
+            )
+        }
+
         Action.SendTapped, Action.QueueTapped -> {
             val delivery = if (action == Action.QueueTapped) OpenCodeDelivery.Queue else OpenCodeDelivery.Steer
             // Dictated into the draft, then sent: the audio held for another press isn't needed.
@@ -82,7 +94,7 @@ internal fun SessionFeature.reduceSending(state: State, action: Action): Reduced
             // A move on its way sends it again once the session has moved.
             if (state.movingFailedSendID != null) return Reduced(state)
             val failed = state.failedSends.withID(action.id) ?: return Reduced(state)
-            if (state.session == null && state.draftProject == null) return Reduced(state)
+            if (state.session == null && state.draftProject == null && !(state.isChatSide && state.chatHome != null)) return Reduced(state)
             haptics.play(Haptic.tap)
             return retry(failed, state)
         }
@@ -367,7 +379,9 @@ internal fun SessionFeature.sendComposer(
     val command = (autocompleteResolution as? ComposerAutocompleteDraftResolution.Command)?.execution
     val sideQuestion = command?.takeIf { it.name == sideQuestionCommand }?.argumentsText?.trim()
     if (text.isEmpty() && attachments.isEmpty() && files.isEmpty() && quotes.isEmpty()) return Reduced(forgetSharedSend(next))
-    if (next.session == null && next.draftProject == null) return Reduced(forgetSharedSend(next).openProjectPicker())
+    if (next.session == null && next.draftProject == null && !(next.isChatSide && next.chatHome != null)) {
+        return Reduced(forgetSharedSend(next).openProjectPicker())
+    }
     if (command?.name == compactCommand && next.session == null) {
         haptics.play(Haptic.error)
         return Reduced(next)
@@ -410,8 +424,11 @@ internal fun SessionFeature.sendComposer(
     if (command != null) {
         next = next.copy(sharedMessageID = null)
         val existingSessionID = next.session?.id
-        val draftDirectory = next.draftProject?.directory
+        val chatHome = next.chatHome.takeIf { next.isChatSide }
+        val draftDirectory = if (chatHome == null) next.draftProject?.directory else null
         val clientSessionID: String? = if (existingSessionID == null) next.sharedSessionID ?: next.callSessionID ?: serverID.sessionID() else null
+        val chatDay = date.now().atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+        val connectors = next.chatConnectors.draft
         next = next.copy(sharedSessionID = null)
         val (settled, cancelRevert) = next.settleRevertForNewPrompt()
         next = settled.noteOwnSend().supersedeRunWork()
@@ -431,6 +448,22 @@ internal fun SessionFeature.sendComposer(
                     try {
                         val sessionID = if (existingSessionID != null) {
                             existingSessionID
+                        } else if (chatHome != null && clientSessionID != null) {
+                            val directory = chatFolder(chatHome, chatDay, clientSessionID)
+                            val created = client.createTabsSession(server, directory, clientSessionID, CHAT_AGENT)
+                            send(Action.SessionCreated(created))
+                            for (name in connectors) {
+                                try {
+                                    client.setChatConnector(server, directory, created.id, name, true)
+                                } catch (error: OpenCodeClientError) {
+                                    throw OpenCodeClientError(
+                                        localized(R.string.session_chat_connector_failed, name),
+                                        statusCode = error.statusCode,
+                                        refusal = error.refusal,
+                                    )
+                                }
+                            }
+                            created.id
                         } else if (draftDirectory != null) {
                             val created = client.createSession(server, draftDirectory, clientSessionID)
                             send(Action.SessionCreated(created))
@@ -441,7 +474,8 @@ internal fun SessionFeature.sendComposer(
                         client.sendCommand(server, sessionID, command.name, command.argumentsText, command.mentions, delivery)
                         send(Action.Autocomplete(ComposerAutocompleteAction.CommandFinished(ComposerCommandResult.Success(sessionID))))
                     } catch (error: OpenCodeClientError) {
-                        send(Action.Autocomplete(ComposerAutocompleteAction.CommandFinished(ComposerCommandResult.Failure(ComposerCommandFailure(error, savedDraft)))))
+                        val said = chatRefusalMessage(error)?.let { OpenCodeClientError(it, refusal = error.refusal) } ?: error
+                        send(Action.Autocomplete(ComposerAutocompleteAction.CommandFinished(ComposerCommandResult.Failure(ComposerCommandFailure(said, savedDraft)))))
                     }
                 }.cancellable(SessionFeature.CancelID.AutocompleteCommand, cancelInFlight = true),
             ),
@@ -562,6 +596,7 @@ internal fun SessionFeature.submit(
     mentions: OpenCodeAutocompleteMentions? = null,
     chips: List<ComposerAutocompleteChip> = emptyList(),
     quotes: List<ComposerQuote> = emptyList(),
+    connectors: List<String> = emptyList(),
     isRetry: Boolean,
     state: State,
 ): Reduced<State, Action> {
@@ -569,7 +604,12 @@ internal fun SessionFeature.submit(
     val target: SessionFeature.SendTarget
     val session = next.session
     if (session != null) {
-        target = SessionFeature.SendTarget.Existing(session.id)
+        target = SessionFeature.SendTarget.Existing(session.id, session.directory)
+    } else if (next.isChatSide && next.chatHome != null) {
+        // A Chat chat's folder is made by the computer when it creates the session, named for its ID.
+        val home = next.chatHome!!
+        val day = date.now().atZone(java.time.ZoneId.systemDefault()).toLocalDate()
+        target = SessionFeature.SendTarget.NewSession(directory = home, chatHome = home, chatDay = day)
     } else {
         val directory = persistedDraftDirectory(messageID, isRetry, next) ?: next.draftProject?.directory ?: return Reduced(next)
         next = next.copy(draftProject = OpenCodeProject.folder(directory, next.projects))
@@ -579,7 +619,7 @@ internal fun SessionFeature.submit(
     // too, rather than coming back with the next read.
     val (settled, cancelRevert) = next.settleRevertForNewPrompt()
     // Like a chat app, sending reads everything above it.
-    next = settled.noteOwnSend()
+    next = settled.noteOwnSend().copy(answeredForYouID = settled.forYou?.id)
     // The composer's model as it is now, even for a retry: a pick made since the send failed goes with it.
     val model = next.sendModel
     val agent = if (next.agentSelection.isEnabled.value) next.sendAgent else null
@@ -613,6 +653,13 @@ internal fun SessionFeature.submit(
         messageID = messageID, text = text, attachments = attachments, files = files,
         wasRunning = wasRunning, delivery = delivery, requestEpoch = requestEpoch, model = model, agent = agent, page = page,
         mentions = mentions, chips = chips, quotes = quotes,
+        // Once the chat exists, only a retry still has some to turn on: its first try stopped before it could.
+        connectors = when {
+            !next.isChatSide -> emptyList()
+            next.session == null -> next.chatConnectors.draft
+            else -> connectors
+        },
+        chatHome = next.chatHome.takeIf { next.session == null && next.isChatSide },
     )
     if (wasRunning) {
         next = enqueueRunningPrompt(pending, next, isRetry = isRetry)
@@ -641,7 +688,7 @@ internal fun SessionFeature.submit(
         next = claimed
         backgroundKey = key
     }
-    // A New Session the share sheet may already have made is the one this creates.
+    // A New Chat the share sheet may already have made is the one this creates.
     val newSessionID = next.sharedSessionID
     next = next.copy(sharedSessionID = null)
     return Reduced(

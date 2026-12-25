@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Bu ularni barcha mijozlar uchun serverdan o‘chiradi.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Javobingiz kerak</string>
-    <string name="drawer_inbox_working">Bajarilmoqda</string>
     <string name="drawer_inbox_unread">O‘qilmagan</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Mahkamlangan</string>
     <string name="drawer_row_muted_state">Bildirishnomalar o‘chirilgan</string>
     <string name="drawer_row_hidden_state">Yashirilgan</string>
-    <string name="drawer_row_needs_input_state">Javobingiz kerak</string>
-    <string name="drawer_row_working_state">Bajarilmoqda</string>
     <string name="drawer_row_unread_state">O‘qilmagan</string>
     <string name="drawer_row_unsent_failed_state">Yuborib bo‘lmadi</string>
     <string name="drawer_row_unsent_sending_state">Yuborilmoqda</string>

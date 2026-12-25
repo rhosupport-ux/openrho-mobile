@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Märgi\nloetuks</string>
     <string name="drawer_catch_up_swipe_keep_unread">Jäta\nlugemata</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Sinu jaoks</string>
+    <string name="drawer_for_you_leave_description">Välju vaatest „Sinu jaoks“</string>
+    <string name="drawer_for_you_later">Hiljem</string>
+    <string name="drawer_for_you_done">Valmis</string>
+    <string name="drawer_for_you_sent">Saadetud</string>
+    <string name="drawer_for_you_open_action">Vaata, mida su agentid sulle näitavad ja mida sinult küsivad</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Sule seansside loend</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">Kas kustutada „%1$s”?</string>
     <string name="drawer_delete_session_message">See eemaldab seansi serverist kõigi klientide jaoks.</string>
     <string name="drawer_new_session">Uus seanss</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Seanss</string>
+    <string name="drawer_side_code">Code</string>
+    <string name="drawer_side_label">Seanss või Code</string>
     <string name="drawer_start_voice_call_description">Alusta häälkõnet</string>
 
     <!-- Archived page -->
@@ -81,8 +93,6 @@
     <string name="drawer_delete_sessions_message">See eemaldab need serverist kõigi klientide jaoks.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Vajab sinu sisendit</string>
-    <string name="drawer_inbox_working">Töötab</string>
     <string name="drawer_inbox_unread">Lugemata</string>
 
     <!-- Drawer button -->
@@ -130,8 +140,8 @@
     <string name="drawer_row_pinned_state">Kinnitatud</string>
     <string name="drawer_row_muted_state">Vaigistatud</string>
     <string name="drawer_row_hidden_state">Peidetud</string>
-    <string name="drawer_row_needs_input_state">Vajab sinu sisendit</string>
-    <string name="drawer_row_working_state">Töötab</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Algatas %1$s</string>
     <string name="drawer_row_unread_state">Lugemata</string>
     <string name="drawer_row_unsent_failed_state">Saatmine ebaõnnestus</string>
     <string name="drawer_row_unsent_sending_state">Saatmine</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Hoia kerimisasendit, kui tekst lisandub.</string>
     <string name="drawer_appearance_preview_change_tools">Muuda **tööriista edenemine** ülevaatlikuks.</string>
     <string name="drawer_notifications_change_error">Teavituste muutmine ebaõnnestus. Proovi uuesti.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Sinu server vajab uuemat OpenRho\'i.</string>
 </resources>

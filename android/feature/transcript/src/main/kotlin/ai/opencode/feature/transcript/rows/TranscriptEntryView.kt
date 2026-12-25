@@ -7,7 +7,7 @@ import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.R
-import ai.opencode.feature.transcript.ReplyListenState
+import ai.opencode.feature.transcript.ReplyListen
 import ai.opencode.feature.transcript.RowProps
 import ai.opencode.feature.transcript.TranscriptAction
 import ai.opencode.feature.transcript.TranscriptDisclosureState
@@ -73,17 +73,19 @@ fun TranscriptEntryView(
         when (entry) {
             is TranscriptEntry.Single -> ItemView(entry, entry.item, rowID, props)
             is TranscriptEntry.UserGroup -> Unit
-            is TranscriptEntry.ToolGroup -> InlineToolGroupView(entry, rowID, entry.tools, props.subagents)
+            is TranscriptEntry.ToolGroup -> InlineToolGroupView(entry, rowID, entry.tools, props.subagents, props.isRunningTurn)
             is TranscriptEntry.ReplyEnd -> {
                 val actions: @Composable () -> Unit = {
                     ReplyActions(
                         entry.texts,
-                        listenState = context.listenStates[entry.replyID] ?: ReplyListenState.Idle,
+                        listen = context.listenStates[entry.replyID] ?: ReplyListen(),
                         onListen = if (context.offersListen) {
                             { context.send(TranscriptAction.ListenTapped(entry.replyID, entry.texts)) }
                         } else {
                             null
                         },
+                        onListenMove = { context.send(TranscriptAction.ListenMoved(it)) },
+                        onListenSpeed = { context.send(TranscriptAction.ListenSpeedTapped) },
                         onReport = if (context.offersReport) {
                             { context.send(TranscriptAction.ReportTapped(entry.replyID, entry.texts)) }
                         } else {

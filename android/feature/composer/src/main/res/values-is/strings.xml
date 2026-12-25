@@ -81,7 +81,7 @@
     <string name="composer_request_summary_show_command_action">Sýna alla skipunina</string>
     <string name="composer_request_summary_show_details_action">Sýna allar upplýsingar</string>
     <string name="composer_request_show_scope_action">Sýna hvað verður ekki spurt um aftur</string>
-    <string name="composer_request_allow_once">Leyfðu einu sinni</string>
+    <string name="composer_request_always">Alltaf</string>
     <string name="composer_request_sending_description">Sendir</string>
 
     <!-- Request review sheet -->
@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Skrár</string>
     <string name="composer_attachment_menu_location">Staðsetning</string>
     <string name="composer_attachment_menu_paste">Líma</string>
+    <string name="composer_attachment_menu_connectors">Tengingar</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Ný seta</string>
     <string name="composer_autocomplete_skill">Færni</string>
@@ -192,10 +193,91 @@
     <string name="composer_request_dismiss_failed">Ekki tókst að loka beiðni</string>
     <string name="composer_request_answer_failed">Ekki tókst að senda svar</string>
     <string name="composer_request_reply_failed">Ekki tókst að senda svar</string>
-    <string name="composer_request_deny">Neita</string>
     <string name="composer_request_decline_placeholder">Segðu hvað á að gera í staðinn</string>
     <string name="composer_request_reason_description">Ástæða</string>
     <string name="composer_request_failed">Beiðnin mistókst</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s vil %2$s</string>
+    <string name="composer_guard_wipe">reinsa %1$s</string>
+    <string name="composer_guard_delete_folder">eyða heilu möppu %1$s</string>
+    <string name="composer_guard_delete_many">eyða marga skrár í %1$s</string>
+    <string name="composer_guard_delete_outside">eyða %1$s, utan um þessa setu möppu</string>
+    <string name="composer_guard_delete_work">horfa á unnið sem ekki er vistað í git</string>
+    <string name="composer_guard_overwrite">breyta %1$s, utan um þessa setu möppu</string>
+    <string name="composer_guard_send_mail">senda tölvupóst í nafni þínu</string>
+    <string name="composer_guard_send_web">senda eitthvað til %1$s</string>
+    <string name="composer_guard_send_github">seta inn á GitHub í nafni þínu</string>
+    <string name="composer_guard_send_connector">senda eitthvað í nafni þínu</string>
+    <string name="composer_guard_publish_main">seta vinnuna þína á %1$s</string>
+    <string name="composer_guard_publish_force">yfirskeiða %1$s fyrir allar</string>
+    <string name="composer_guard_publish_branch">eyða %1$s fyrir allar</string>
+    <string name="composer_guard_publish_package">útgefa pakka fyrir allar</string>
+    <string name="composer_guard_publish_site">seta nýja útgáfu á netið</string>
+    <string name="composer_guard_money">keyra út peninga: %1$s</string>
+    <string name="composer_guard_secret_read">læsa %1$s, þar sem lyklar eða lykilorð eru</string>
+    <string name="composer_guard_secret_write">breyta %1$s, þar sem lyklar eða lykilorð eru</string>
+    <string name="composer_guard_install_add">setja upp %1$s á þessum netþjóni</string>
+    <string name="composer_guard_install_remove">fjarlægja %1$s af þessum netþjóni</string>
+    <string name="composer_guard_install_connector">bæta við tengingu %1$s</string>
+    <string name="composer_guard_system_admin">vinna sem yfirmaður</string>
+    <string name="composer_guard_system_startup">hefja eitthvað sjálfkrafa á þessum netþjóni</string>
+    <string name="composer_guard_system_firewall">breyta eldvegg eða vírusvörn</string>
+    <string name="composer_guard_system_settings">breyta stillingu á þessum netþjóni</string>
+    <string name="composer_guard_rules">breyta hvað það getur gert sjálft</string>
+    <string name="composer_guard_server">fara í %1$s, annan netþjónn</string>
+    <string name="composer_guard_server_admin">fara í %1$s, annan netþjónn, sem yfirmaður</string>
+    <string name="composer_guard_hidden">keyra eitthvað sem enginn getur lesst áður</string>
+    <string name="composer_guard_change_file">breyta %1$s</string>
+    <string name="composer_guard_change_command">keyra skipun sem breytir hluti</string>
+    <string name="composer_guard_change_tool">nota %1$s</string>
+    <string name="composer_guard_connector_write">breyta neinu í %1$s</string>
+    <string name="composer_guard_connector_send">senda eitthvað með %1$s</string>
+    <string name="composer_guard_connector_delete">eyða neinu í %1$s</string>
+    <string name="composer_guard_connector_unmarked">nota %1$s, það segir ekki hvort það breyti neinu</string>
+    <string name="composer_guard_where">Hvar</string>
+    <string name="composer_guard_to">Til</string>
+    <string name="composer_guard_about">Um</string>
+    <string name="composer_guard_says">Segir</string>
+    <string name="composer_guard_with">Með</string>
+    <string name="composer_guard_as">Sem</string>
+    <string name="composer_guard_also">Að auki</string>
+    <string name="composer_guard_why">Hvers vegna</string>
+    <string name="composer_guard_undo">Afturkalla</string>
+    <string name="composer_guard_publish_where">%1$s, fyrir allar sem nota það</string>
+    <string name="composer_guard_computer_place">%1$s, á netþjóni</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Aðeins skoða</string>
+    <string name="composer_guard_may_change">Getur breyta hluti</string>
+    <string name="composer_guard_scope_chat">Í þessari setu</string>
+    <string name="composer_guard_scope_folder">Í þessari möppu</string>
+    <string name="composer_guard_scope_server">Á þessum netþjóni</string>
+    <string name="composer_guard_scope_connector">Með þessari tengingu</string>
+    <string name="composer_guard_scope_everywhere">Yfir allt á þessum netþjóni</string>
+    <string name="composer_guard_level_choice_description">Hvað það getur gert þar</string>
+    <string name="composer_guard_level_look_stopped">Þetta er fleiri en að skoða: það er stöðvað, og %1$s heyrir að það geti aðeins skoða.</string>
+    <string name="composer_guard_level_look">Lesa og lista. OpenRho stöðvir alla skipanir sem það getur ekki leyst sem lesun.</string>
+    <string name="composer_guard_level_live">Þessi netþjónn er merkður sem virkur: fólk notar hann núna. Þar af leiðandi er spurt hverju sinni, ekki alltaf.</string>
+    <string name="composer_guard_level_change">Hægt er að breyta, endurstarta og eyða þar.</string>
+    <string name="composer_guard_waits_since">Biðir síðan %1$s</string>
+    <string name="composer_guard_allowed_from_now">Leyft frá og með núna: %1$s. Tekst til baka í Stillingar, Hvað það getur gert.</string>
+    <string name="composer_guard_scope_selected">Valið</string>
+    <string name="composer_guard_yes_once">Já, einu sinni</string>
+    <string name="composer_guard_yes_chat">Já, í þessari setu</string>
+    <string name="composer_guard_always">Alltaf…</string>
+    <string name="composer_guard_asked_each_time">Spurt hverju sinni</string>
+    <string name="composer_guard_always_allow">Leyfðu alltaf</string>
+    <string name="composer_guard_yes_add">Já, bættu við því</string>
+    <string name="composer_guard_no_description">Nei. Sendir innihaldi skilaboðsvæðisins í staðinn.</string>
+    <string name="composer_guard_undo_publish">Já, með annarri breyting yfir á.</string>
+    <string name="composer_guard_undo_yes">Já</string>
+    <string name="composer_guard_undo_delete">Nei. Það færst ekki í endurvinnslurasið.</string>
+    <string name="composer_guard_undo_sent">Nei. Sendt er sendt.</string>
+    <string name="composer_guard_undo_no">Nei</string>
+    <string name="composer_guard_back">Til baka</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d skrá</item>
+        <item quantity="other">%1$s. %2$d skrár</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">Slökkt er á aðgangi OpenRho að staðsetningu. Virkjaðu hann í stillingum.</string>
     <string name="composer_location_unavailable">Ekki tókst að finna staðsetningu þína.</string>
@@ -210,4 +292,9 @@
     <string name="composer_model_list_full_description">Full stærð</string>
     <string name="composer_model_list_half_description">Hálf stærð</string>
     <string name="composer_model_favorite_description">Setja í eftirlæti</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s samhengi</string>
+    <string name="composer_model_sees_pictures_description">Sér myndir</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Hugsun er gjaldfærð sem úttak.</string>
 </resources>

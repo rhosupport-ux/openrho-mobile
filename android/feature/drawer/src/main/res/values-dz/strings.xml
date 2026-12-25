@@ -12,6 +12,14 @@
     <string name="drawer_catch_up_swipe_mark_read">ལྷག་ཡོདཔ་སྦེ་\nརྟགས་བཀལ།</string>
     <string name="drawer_catch_up_swipe_keep_unread">མ་ལྷགཔ་སྦེ་\nབཞག</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">ཁྱོད་དོན་ལུ</string>
+    <string name="drawer_for_you_leave_description">ཁྱོད་དོན་ལས་འཐོན།</string>
+    <string name="drawer_for_you_later">ཤུལ་ལས</string>
+    <string name="drawer_for_you_done">འབད་ཚར།</string>
+    <string name="drawer_for_you_sent">བཏང་ཡོདཔ།</string>
+    <string name="drawer_for_you_open_action">ཁྱོད་ཀྱི་ལས་ཚབ་ཚུ་གིས་ཁྱོད་ལ་སྟོན་མི་དང་འདྲི་མི་ཚུ་མཐོང་།</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">ལཱ་ཡུན་གྱི་ཐོ་ཁ་བསྡམས།</string>
 
@@ -19,6 +27,10 @@
     <string name="drawer_delete_session_title">“%1$s” བཏོན་གཏང་ནི་ཨིན་ན?</string>
     <string name="drawer_delete_session_message">འདི་གིས་ལག་ལེན་པ་ཆ་མཉམ་གྱི་དོན་ལུ་ ལཱ་ཡུན་འདི་སར་བར་ལས་བཏོན་གཏངམ་ཨིན།</string>
     <string name="drawer_new_session">ལཱ་ཡུན་གསརཔ།</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">ལཱ་ཡུན།</string>
+    <string name="drawer_side_code">རྟགས་</string>
+    <string name="drawer_side_label">ལཱ་ཡུན་ཡང་ན་ Code</string>
     <string name="drawer_start_voice_call_description">སྐད་ཀྱི་འབོད་བརྡ་འགོ་བཙུགས།</string>
 
     <!-- Archived page -->
@@ -77,8 +89,6 @@
     <string name="drawer_delete_sessions_message">འདི་གིས་ལག་ལེན་པ་ཆ་མཉམ་གྱི་དོན་ལུ་ དེ་ཚུ་སར་བར་ལས་བཏོན་གཏངམ་ཨིན།</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">ཁྱོད་ཀྱི་ལན་དགོཔ་ཨིན།</string>
-    <string name="drawer_inbox_working">ལཱ་འབད་དོ།</string>
     <string name="drawer_inbox_unread">མ་ལྷགཔ།</string>
 
     <!-- Drawer button -->
@@ -126,8 +136,8 @@
     <string name="drawer_row_pinned_state">གཏན་བཟུང་འབད་ཡོདཔ།</string>
     <string name="drawer_row_muted_state">བརྡ་བསྐུལ་བཀག་ཡོདཔ།</string>
     <string name="drawer_row_hidden_state">སྦ་བཞག་ཡོདཔ།</string>
-    <string name="drawer_row_needs_input_state">ཁྱོད་ཀྱི་ལན་དགོཔ་ཨིན།</string>
-    <string name="drawer_row_working_state">ལཱ་འབད་དོ།</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">%1$s གིས་འགོ་བཙུགས་ཡོདཔ།</string>
     <string name="drawer_row_unread_state">མ་ལྷགཔ།</string>
     <string name="drawer_row_unsent_failed_state">གཏང་མ་ཚུགས།</string>
     <string name="drawer_row_unsent_sending_state">གཏང་དོ།</string>
@@ -170,4 +180,5 @@
     <string name="drawer_appearance_preview_change_scroll">ཡིག་གུ་ལྷོད་སྐབས་བཤུད་པའི་གནས་ས་བཟུང་བཞག</string>
     <string name="drawer_appearance_preview_change_tools">**ལག་ཆའི་འགྲོ་རིམ** བལྟ་སྟེ་ཧ་གོ་སླ་བ་སྦེ་བཟོ།</string>
     <string name="drawer_notifications_change_error">བརྡ་བསྐུལ་ཚུ་བསྒྱུར་བཅོས་འབད་མ་ཚུགས། ལོག་འབད་རྩོལ་བསྐྱེད།</string>
+    <string name="drawer_notifications_needs_newer_openrho">ཁྱོད་ཀྱི་སར་བར་ OpenRho པར་བཤུས་གསརཝ་དགོ།</string>
 </resources>

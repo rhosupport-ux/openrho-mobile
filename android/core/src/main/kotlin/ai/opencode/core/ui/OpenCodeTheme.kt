@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 
@@ -95,6 +96,26 @@ fun OpenCodeAppTheme(content: @Composable () -> Unit) {
 private fun SystemBarAppearance(isDark: Boolean) {
     val view = LocalView.current
     val window = remember(view) { view.context.findActivity()?.window }
+    DisposableEffect(window, isDark) {
+        if (window != null) {
+            WindowCompat.getInsetsController(window, window.decorView).run {
+                isAppearanceLightStatusBars = !isDark
+                isAppearanceLightNavigationBars = !isDark
+            }
+        }
+        onDispose {}
+    }
+}
+
+/**
+ * A full-screen dialog is a window of its own and starts with white bar icons, whatever the app's appearance. Call it
+ * inside the dialog, so its clock and battery can be read on our light pages.
+ */
+@Composable
+fun DialogSystemBars() {
+    val isDark = rememberAppAppearance().colorScheme.resolveIsDark(isSystemInDarkTheme())
+    val view = LocalView.current
+    val window = remember(view) { (view.parent as? DialogWindowProvider)?.window }
     DisposableEffect(window, isDark) {
         if (window != null) {
             WindowCompat.getInsetsController(window, window.decorView).run {

@@ -85,8 +85,6 @@
     <string name="drawer_delete_sessions_message">Сесије ће бити уклоњене са сервера за све клијенте.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Потребан је ваш унос</string>
-    <string name="drawer_inbox_working">У току</string>
     <string name="drawer_inbox_unread">Непрочитано</string>
 
     <!-- Drawer button -->
@@ -134,8 +132,6 @@
     <string name="drawer_row_pinned_state">Закачено</string>
     <string name="drawer_row_muted_state">Утишано</string>
     <string name="drawer_row_hidden_state">Скривено</string>
-    <string name="drawer_row_needs_input_state">Потребан је ваш унос</string>
-    <string name="drawer_row_working_state">У току</string>
     <string name="drawer_row_unread_state">Непрочитано</string>
     <string name="drawer_row_unsent_failed_state">Слање није успело</string>
     <string name="drawer_row_unsent_sending_state">Слање</string>

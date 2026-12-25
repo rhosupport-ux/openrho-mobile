@@ -3,6 +3,10 @@ package ai.opencode.app
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
+import ai.opencode.core.sharing.InstallHistory
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.installHistory
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.HomeConnectionFeature
@@ -12,8 +16,8 @@ import ai.opencode.feature.drawer.indicator
 import ai.opencode.feature.drawer.persistingSnapshot
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.media.BrowserLinkPolicy
-import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.media.LinkPreviewPolicy
+import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.system.NotificationDestination
@@ -32,7 +36,11 @@ import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
-import ai.opencode.core.sharing.shared
+import java.time.Instant
+import java.util.Base64
+import java.util.UUID
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
@@ -49,16 +57,16 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
-import java.time.Instant
-import java.util.Base64
-import java.util.UUID
-import kotlin.time.Duration.Companion.milliseconds
-import kotlin.time.Duration.Companion.seconds
 
 class AppFeatureTests {
     @get:Rule val isolation = TestIsolationRule()
 
     private val shared = AppTestShared()
+
+    /** An install that has paired before: its first computer is `FirstComputerPairingTests`. */
+    init {
+        shared.run { shared(SharedKeys.installHistory).set(InstallHistory.paired) }
+    }
     private lateinit var effects: CoroutineScope
 
     private val Instant0: Instant = Instant.EPOCH
@@ -115,7 +123,7 @@ class AppFeatureTests {
     fun notificationForRemovedServerDoesNotConnect() = runTest {
         val store = store(shared.appState())
         store.send(AppFeature.Action.NotificationOpened(NotificationDestination(serverKey = "removed", sessionID = "ses_missing"))) {
-            it.copy(notificationError = "This server is no longer saved on this phone. Connect to it again to open the session.")
+            it.copy(notificationError = "This server is no longer saved on this phone. Connect to it again to open the chat.")
         }
         assertNull(store.state.home)
         store.finish()
@@ -607,7 +615,7 @@ class AppFeatureTests {
         state = state.copy(editingSavedServer = paired).load(paired)
         assertEquals("Old Mac", shared.run { state.credentialNamePrompt })
         state = state.copy(serverURL = "http://10.0.0.5:4096")
-        assertEquals("Server 5", shared.run { state.credentialNamePrompt })
+        assertEquals("Computer 5", shared.run { state.credentialNamePrompt })
     }
 
     @Test
@@ -837,7 +845,7 @@ class AppFeatureTests {
 
         // Transcript and in-app browser taps on malformed pairing links also preserve Home and active call/dictation.
         val brokenTap = "https://opencode.abc123.opentunnel.xyz/auth/connect/bad!code"
-        val expectedInvalidMessage = "That isn’t an OpenRho pairing code. In OpenRho desktop on your server, open Settings → Pairing, then scan its QR code or copy its link."
+        val expectedInvalidMessage = "That isn’t an OpenRho pairing code. In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), then scan its QR code or copy its link."
         store.send(AppFeature.Action.Home(HomeFeature.Action.detail(SessionFeature.Action.LinkTapped(brokenTap)))) {
             it.copy(pairingError = expectedInvalidMessage)
         }
@@ -1433,7 +1441,7 @@ class AppFeatureTests {
         store.send(AppFeature.Action.HomeResponse(firstID, Result.failure(OpenCodeClientError("A snapshot failed"))))
         assertNull(store.state.home)
         assertEquals(AppFeature.State.Connection.LoadingHome(second), store.state.connection)
-        assertEquals("Loading sessions", store.state.connectionProgressLabel)
+        assertEquals("Loading chats", store.state.connectionProgressLabel)
         assertEquals(second.id, store.state.connectingServerID)
 
         store.send(AppFeature.Action.HomeResponse(secondID, Result.success(secondHome)))

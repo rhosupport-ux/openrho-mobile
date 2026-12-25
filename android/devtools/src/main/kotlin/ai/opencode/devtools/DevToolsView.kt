@@ -170,7 +170,7 @@ private fun MainPage(
                 null,
                 state.developerMode,
                 hint = if (state.isInternalBuild) {
-                    "Toggle adding Report a Problem to the session menu and uploading voice calls to the OpenRho log server"
+                    "Toggle adding Report a Problem to the session menu"
                 } else {
                     "Toggle the developer tools. A Google Play install keeps every diagnostic on this phone"
                 },
@@ -203,7 +203,7 @@ private fun MainPage(
         footer(
             when {
                 !state.isInternalBuild -> "Nothing leaves this phone: a Google Play install uploads no diagnostics."
-                state.developerMode -> "Adds Report a Problem to the session menu and uploads voice calls (kept 30 days)."
+                state.developerMode -> "Adds Report a Problem to the session menu. Nothing is uploaded to anyone else."
                 else -> "Nothing leaves this phone while Developer Mode is off."
             },
         )

@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Չհաջողվեց կապվել OpenRho սերվերին</string>
     <string name="server_error_folder_gone">Թղթապանակն այլևս չկա</string>
     <string name="server_error_uploads_unsupported">Այս սերվերը չի աջակցում ֆայլերի կցորդներ։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
+    <string name="server_error_chat_connectors_unsupported">Այս սերվերում նիստի միակցիչներ չկան։ Թարմացրեք OpenRho-ը դրանում։</string>
     <string name="server_error_archiving_unsupported">Այս սերվերը չի աջակցում արխիվացումը։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -202,8 +203,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Անջատված</string>
+    <string name="server_model_variant_on">Միացված</string>
     <string name="server_model_variant_extra_high">Շատ բարձր</string>
     <string name="server_model_variant_max">Առավելագույն</string>
     <string name="server_delivery_steering">Ուղղորդում</string>
     <string name="server_delivery_queued">Հերթում</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Պատասխանում է առանց ինտերնետի</string>
 </resources>

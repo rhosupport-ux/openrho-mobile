@@ -138,7 +138,7 @@ class SystemRoutingTests {
     fun aForgottenServerExplainsItself() = runTest {
         val store = store(shared.appState())
         store.send(AppFeature.Action.SystemActionReceived(SystemAction(serverKey = "0123456789ab", destination = SystemAction.Destination.LastViewed))) {
-            it.copy(systemActionError = "This server is no longer saved on this phone. Connect to it again to open the session.")
+            it.copy(systemActionError = "This server is no longer saved on this phone. Connect to it again to open the chat.")
         }
         store.finish()
     }
@@ -149,7 +149,7 @@ class SystemRoutingTests {
         val action = SystemAction(serverKey = "https://other.example:443/", destination = SystemAction.Destination.Session("ses_remote"))
         val off = store(shared.appState())
         off.send(AppFeature.Action.SystemActionReceived(action)) {
-            it.copy(systemActionError = "This server is no longer saved on this phone. Connect to it again to open the session.")
+            it.copy(systemActionError = "This server is no longer saved on this phone. Connect to it again to open the chat.")
         }
         off.finish()
 

@@ -83,7 +83,7 @@
     <string name="composer_request_summary_show_command_action">Afficher la commande complète</string>
     <string name="composer_request_summary_show_details_action">Afficher tous les détails</string>
     <string name="composer_request_show_scope_action">Afficher ce qui ne sera plus demandé</string>
-    <string name="composer_request_allow_once">Autoriser une fois</string>
+    <string name="composer_request_always">Toujours</string>
     <string name="composer_request_sending_description">Envoi en cours</string>
 
     <!-- Request review sheet -->
@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">Fichiers</string>
     <string name="composer_attachment_menu_location">Position</string>
     <string name="composer_attachment_menu_paste">Coller</string>
+    <string name="composer_attachment_menu_connectors">Connecteurs</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nouvelle session</string>
     <string name="composer_autocomplete_skill">Compétence</string>
@@ -195,10 +196,92 @@
     <string name="composer_request_dismiss_failed">Impossible d’ignorer la demande</string>
     <string name="composer_request_answer_failed">Impossible d’envoyer la réponse</string>
     <string name="composer_request_reply_failed">Impossible d’envoyer la réponse</string>
-    <string name="composer_request_deny">Refuser</string>
     <string name="composer_request_decline_placeholder">Dites-lui quoi faire à la place</string>
     <string name="composer_request_reason_description">Motif</string>
     <string name="composer_request_failed">La demande a échoué</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s veut %2$s</string>
+    <string name="composer_guard_wipe">effacer %1$s</string>
+    <string name="composer_guard_delete_folder">supprimer tout le dossier %1$s</string>
+    <string name="composer_guard_delete_many">supprimer beaucoup de fichiers dans %1$s</string>
+    <string name="composer_guard_delete_outside">supprimer %1$s, en dehors du dossier de cette session</string>
+    <string name="composer_guard_delete_work">jeter un travail non enregistré dans Git</string>
+    <string name="composer_guard_overwrite">modifier %1$s, en dehors du dossier de cette session</string>
+    <string name="composer_guard_send_mail">envoyer un mail en votre nom</string>
+    <string name="composer_guard_send_web">envoyer quelque chose à %1$s</string>
+    <string name="composer_guard_send_github">publier sur GitHub en votre nom</string>
+    <string name="composer_guard_send_connector">envoyer quelque chose en votre nom</string>
+    <string name="composer_guard_publish_main">mettre votre travail sur %1$s</string>
+    <string name="composer_guard_publish_force">écraser %1$s pour tout le monde</string>
+    <string name="composer_guard_publish_branch">supprimer %1$s pour tout le monde</string>
+    <string name="composer_guard_publish_package">publier un package pour tout le monde</string>
+    <string name="composer_guard_publish_site">mettre une nouvelle version en ligne</string>
+    <string name="composer_guard_money">dépenser de l’argent : %1$s</string>
+    <string name="composer_guard_secret_read">lire %1$s, où se trouvent des clés ou des mots de passe</string>
+    <string name="composer_guard_secret_write">modifier %1$s, où se trouvent des clés ou des mots de passe</string>
+    <string name="composer_guard_install_add">installer %1$s sur cet ordinateur</string>
+    <string name="composer_guard_install_remove">supprimer %1$s de cet ordinateur</string>
+    <string name="composer_guard_install_connector">ajouter le connecteur %1$s</string>
+    <string name="composer_guard_system_admin">travailler en administrateur</string>
+    <string name="composer_guard_system_startup">lancer quelque chose tout seul sur cet ordinateur</string>
+    <string name="composer_guard_system_firewall">modifier le pare-feu ou la protection antivirus</string>
+    <string name="composer_guard_system_settings">modifier un réglage de cet ordinateur</string>
+    <string name="composer_guard_rules">modifier ce qu’il peut faire tout seul</string>
+    <string name="composer_guard_server">aller sur %1$s, un autre ordinateur</string>
+    <string name="composer_guard_server_admin">aller sur %1$s, un autre ordinateur, en administrateur</string>
+    <string name="composer_guard_hidden">exécuter quelque chose que personne ne peut lire à l’avance</string>
+    <string name="composer_guard_change_file">modifier %1$s</string>
+    <string name="composer_guard_change_command">exécuter une commande qui modifie quelque chose</string>
+    <string name="composer_guard_change_tool">utiliser %1$s</string>
+    <string name="composer_guard_connector_write">modifier quelque chose dans %1$s</string>
+    <string name="composer_guard_connector_send">envoyer quelque chose avec %1$s</string>
+    <string name="composer_guard_connector_delete">supprimer quelque chose dans %1$s</string>
+    <string name="composer_guard_connector_unmarked">utiliser %1$s, qui ne dit pas si cela modifie quelque chose</string>
+    <string name="composer_guard_where">Où</string>
+    <string name="composer_guard_to">Vers</string>
+    <string name="composer_guard_about">À propos</string>
+    <string name="composer_guard_says">Dit</string>
+    <string name="composer_guard_with">Avec</string>
+    <string name="composer_guard_as">Comme</string>
+    <string name="composer_guard_also">Aussi</string>
+    <string name="composer_guard_why">Pourquoi</string>
+    <string name="composer_guard_undo">Annuler</string>
+    <string name="composer_guard_publish_where">%1$s, pour tous ceux qui l’utilisent</string>
+    <string name="composer_guard_computer_place">%1$s, sur l’ordinateur</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Lecture seule</string>
+    <string name="composer_guard_may_change">Peut modifier des choses</string>
+    <string name="composer_guard_scope_chat">Dans cette session</string>
+    <string name="composer_guard_scope_folder">Dans ce dossier</string>
+    <string name="composer_guard_scope_server">Sur ce serveur</string>
+    <string name="composer_guard_scope_connector">Avec ce connecteur</string>
+    <string name="composer_guard_scope_everywhere">Partout sur cet ordinateur</string>
+    <string name="composer_guard_level_choice_description">Ce qu’il peut y faire</string>
+    <string name="composer_guard_level_look_stopped">Cela dépasse la simple lecture : c’est bloqué, et %1$s entend qu’il ne peut que lire.</string>
+    <string name="composer_guard_level_look">Il lit et il liste. OpenRho arrête toute commande qu’il ne reconnaît pas comme une lecture.</string>
+    <string name="composer_guard_level_live">Ce serveur est marqué « En direct » : des gens s’en servent en ce moment. On demande donc à chaque fois, jamais « Toujours ».</string>
+    <string name="composer_guard_level_change">Il peut y modifier, redémarrer et supprimer.</string>
+    <string name="composer_guard_waits_since">En attente depuis %1$s</string>
+    <string name="composer_guard_allowed_from_now">Autorisé désormais : %1$s. Révoquez-le dans les Paramètres, Ce qu’il peut faire.</string>
+    <string name="composer_guard_scope_selected">Sélectionnée</string>
+    <string name="composer_guard_yes_once">Oui, une fois</string>
+    <string name="composer_guard_yes_chat">Oui, dans cette session</string>
+    <string name="composer_guard_always">Toujours…</string>
+    <string name="composer_guard_asked_each_time">Demandé à chaque fois</string>
+    <string name="composer_guard_always_allow">Toujours autoriser</string>
+    <string name="composer_guard_yes_add">Oui, l’ajouter</string>
+    <string name="composer_guard_no_description">Non. Envoie le texte du champ de message comme consigne à faire à la place</string>
+    <string name="composer_guard_undo_publish">Oui, avec un autre changement par-dessus</string>
+    <string name="composer_guard_undo_yes">Oui</string>
+    <string name="composer_guard_undo_delete">Non. Ce n’est pas mis à la corbeille</string>
+    <string name="composer_guard_undo_sent">Non. Envoyé, c’est envoyé</string>
+    <string name="composer_guard_undo_no">Non</string>
+    <string name="composer_guard_back">Retour</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d fichier</item>
+        <item quantity="many">%1$s. %2$d fichiers</item>
+        <item quantity="other">%1$s. %2$d fichiers</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">L’accès à la position est désactivé pour OpenRho. Activez-le dans les paramètres.</string>
     <string name="composer_location_unavailable">Impossible de trouver votre position.</string>
@@ -213,4 +296,9 @@
     <string name="composer_model_list_full_description">Plein écran</string>
     <string name="composer_model_list_half_description">Demi-écran</string>
     <string name="composer_model_favorite_description">Ajouter aux favoris</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s de contexte</string>
+    <string name="composer_model_sees_pictures_description">Voit les images</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">La réflexion est facturée comme de la sortie.</string>
 </resources>

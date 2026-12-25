@@ -5,9 +5,11 @@ import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.sessionListOptionsOn
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
 import ai.opencode.feature.drawer.list.DrawerSessionListOptions
 import ai.opencode.feature.drawer.list.drawerOtherServers
 import ai.opencode.server.ServerSharedKeys
@@ -61,7 +63,9 @@ import ai.opencode.feature.drawer.style.DrawerSectionBreak
 import ai.opencode.feature.drawer.style.DrawerTunables
 import ai.opencode.feature.drawer.switcher.ServerFlowTitle
 import ai.opencode.feature.session.ComposerTunables
+import ai.opencode.feature.settings.SettingsSegmentedControl
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
+import ai.opencode.server.chat.ChatSide
 import ai.opencode.feature.voice.FloatingCallCenter
 import ai.opencode.feature.voice.floatingCallDrawerButton
 import androidx.compose.animation.AnimatedVisibility
@@ -128,16 +132,16 @@ import kotlin.math.max
 import kotlin.math.min
 
 /*
- * The drawer's chrome (its title, which is the server switcher, and search; New Session and
+ * The drawer's chrome (its title, which is the server switcher, and search; New Chat and
  * Settings at its bottom), the list's inputs and selection mode's bar. The container
  * (`SessionDrawerContainer`) places [HomeDrawer] in its drawer slot.
  *
- * The title and search, and New Session and Settings, lie over the list rather than beside it:
+ * The title and search, and New Chat and Settings, lie over the list rather than beside it:
  * rows scroll on beneath them and soften into their edges, and they set the list's content
  * padding, so the first row starts below the title and the last scrolls clear of the controls.
  *
  * The drawer always draws its own footer wash. `drawerControlsRaisedTargets` is n/a: the controls
- * draw above the list, so Compose's hit testing already gives the part of New Session and Settings
+ * draw above the list, so Compose's hit testing already gives the part of New Chat and Settings
  * that rises above their bar to the buttons. `scrawlScreenName` and `tuningContext` live with
  * [HomeViewState] / have no Tuning Panel.
  */
@@ -149,7 +153,7 @@ import kotlin.math.min
 private val DrawerHeaderTop: Dp = 8.dp
 
 /**
- * New Session and Settings centred on the resting composer's line (`ComposerTunables.bottomGap` 0 +
+ * New Chat and Settings centred on the resting composer's line (`ComposerTunables.bottomGap` 0 +
  * (bar 56 − footer 50) / 2).
  */
 private val DrawerFooterBottom: Dp = ((ComposerTunables.barHeight - DrawerTunables.footerHeight.value) / 2).dp
@@ -158,7 +162,7 @@ private val DrawerFooterBottom: Dp = ((ComposerTunables.barHeight - DrawerTunabl
  * The session drawer's panel: everything inside the drawer, for the container's `drawer` slot.
  *
  * Size it with [modifier] (the drawer's width, full height); it pads itself by the system bars
- * and display cutout (never the keyboard: New Session and Settings stay put while it comes and
+ * and display cutout (never the keyboard: New Chat and Settings stay put while it comes and
  * goes) and fills its background with the theme's canvas. It owns the drawer's
  * [DrawerPinDrag] and installs [HomeViewState.cancelPinDrag] while composed; it reads
  * [HomeViewState.shortcutMotion] and [HomeViewState.keyboardHold] when the container has set them.
@@ -227,7 +231,9 @@ fun HomeDrawer(
         }
     }
     val sessionListStored by remember { shared(ExperimentalFeature.sessionList.key).flow }.collectAsState()
-    val sessionListOn = ExperimentalFeature.sessionList.isActive(sessionListStored)
+    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val sessionListExperiment = ExperimentalFeature.sessionList.isActive(sessionListStored)
+    val sessionListOn = sessionListOptionsOn(sessionListExperiment, savedServers.size)
     val listsOneProject by store.observe { it.drawerProject != null }
     BackHandler(enabled = sessionListOn && listsOneProject && isDrawerVisible) { store.send(HomeFeature.Action.DrawerProjectChanged(null)) }
     BackHandler(enabled = isDrawerVisible && viewState.search.isSearching) { viewState.endSearch() }
@@ -270,20 +276,24 @@ fun HomeDrawer(
 
     val showsOpen by remember { shared(SharedKeys.sessionListShowsOpen).flow }.collectAsState()
     val grouping by remember { shared(SharedKeys.sessionListGrouping).flow }.collectAsState()
-    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
     val hiddenServerIDs by remember { shared(SharedKeys.sessionListHiddenServerIDs).flow }.collectAsState()
     val cachedSnapshots by remember { shared(ServerSharedKeys.cachedHomeSnapshots).flow }.collectAsState()
     val otherServers = remember(savedServers, hiddenServerIDs, cachedSnapshots, serverID) {
         drawerOtherServers(savedServers, hiddenServerIDs, cachedSnapshots, serverID)
     }
+    val modelNames by remember { shared(ModelDisplayNames.modelDisplayNamesByServer).flow }.collectAsState()
+    val chatSides by store.observe { it.chatSides }
+    val activeChatSide by store.observe { it.activeChatSide }
     val inputs = DrawerListInputs(
-        sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen, grouping, otherServers) else null,
+        modelNames = modelNames,
+        sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen && sessionListExperiment, grouping, otherServers) else null,
         selectedSessionID = selectedSessionID,
         reducedMotion = reducedMotion,
         increasedContrast = highContrast,
         alwaysShowsHeaders = DrawerTunables.sectionBreak == DrawerSectionBreak.Header,
         serverSwap = serverSwapTarget,
         checkedIDs = selection.ids,
+        chatSide = if (chatSides.size > 1) activeChatSide else null,
     )
     val actions = remember(store, viewState) {
         DrawerListActions(
@@ -303,7 +313,7 @@ fun HomeDrawer(
             .fillMaxSize()
             .background(colors.drawerCanvas)
             // TalkBack reads top to bottom, list and bottom bar: the title and search, the list,
-            // then New Session and Settings. The bands lie over the full-height list, so without an
+            // then New Chat and Settings. The bands lie over the full-height list, so without an
             // order TalkBack read the controls first.
             .semantics { isTraversalGroup = true },
     ) {
@@ -368,32 +378,47 @@ fun HomeDrawer(
                 scrollState = viewState.headerScroll,
                 modifier = Modifier.matchParentSize(),
             )
-            Box(
+            Column(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = DrawerMetrics.rowEdge)
                     .padding(top = insetTop + DrawerHeaderTop, bottom = DrawerTunables.headerBottom),
-                contentAlignment = Alignment.CenterEnd,
             ) {
-                SelectionHeaderSwap(
-                    active = selection.isActive,
-                    bar = {
-                        val (main, overflow) = selectionActions(store, selection, pins = !inboxSidebarOn)
-                        DrawerSelectionBar(count = shownCount, onClose = selection::clear, actions = main, overflow = overflow)
-                    },
-                ) {
-                    val titleModifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = DrawerMetrics.textInset, end = DrawerSearchPillDefaults.size + DrawerTunables.searchGap)
-                        .drawerSearchTitleFade(viewState.search)
-                    ServerFlowTitle(store = store, onManage = viewState::manageServers, modifier = titleModifier)
-                    DrawerSearchPill(
-                        state = viewState.search,
-                        text = search,
-                        onTextChange = { store.send(HomeFeature.Action.SearchChanged(it)) },
-                        reducedMotion = reducedMotion,
-                        onEnd = viewState::endSearch,
-                        keyboardHold = viewState.keyboardHold,
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                    SelectionHeaderSwap(
+                        active = selection.isActive,
+                        bar = {
+                            val (main, overflow) = selectionActions(store, selection, pins = !inboxSidebarOn)
+                            DrawerSelectionBar(count = shownCount, onClose = selection::clear, actions = main, overflow = overflow)
+                        },
+                    ) {
+                        val titleModifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = DrawerMetrics.textInset, end = DrawerSearchPillDefaults.size + DrawerTunables.searchGap)
+                            .drawerSearchTitleFade(viewState.search)
+                        ServerFlowTitle(store = store, onManage = viewState::manageServers, modifier = titleModifier)
+                        DrawerSearchPill(
+                            state = viewState.search,
+                            text = search,
+                            onTextChange = { store.send(HomeFeature.Action.SearchChanged(it)) },
+                            reducedMotion = reducedMotion,
+                            onEnd = viewState::endSearch,
+                            keyboardHold = viewState.keyboardHold,
+                        )
+                    }
+                }
+                val chatSides by store.observe { it.chatSides }
+                if (chatSides.size > 1) {
+                    val activeSide by store.observe { it.activeChatSide }
+                    val chat = stringResource(R.string.drawer_side_chat)
+                    val code = stringResource(R.string.drawer_side_code)
+                    SettingsSegmentedControl(
+                        options = chatSides,
+                        selected = activeSide,
+                        title = { if (it == ChatSide.Chat) chat else code },
+                        onSelect = { store.send(HomeFeature.Action.ChatSideTapped(it)) },
+                        accessibilityLabel = stringResource(R.string.drawer_side_label),
+                        modifier = Modifier.padding(top = 8.dp, start = DrawerMetrics.textInset),
                     )
                 }
             }
@@ -431,7 +456,7 @@ fun HomeDrawer(
             OpenCodeNotice(it.title, detail = it.detail, modifier = Modifier.testTag("drawer-failure-notice"))
         }
 
-        // New Session and Settings, pinned to the drawer's bottom; they never move with the keyboard.
+        // New Chat and Settings, pinned to the drawer's bottom; they never move with the keyboard.
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
@@ -516,7 +541,7 @@ fun HomeDeleteConfirmation(store: StoreOf<HomeFeature.State, HomeFeature.Action>
 }
 
 /**
- * New Session's pill. The symbol's ink sits as far from the pill's leading end as from its top at
+ * New Chat's pill. The symbol's ink sits as far from the pill's leading end as from its top at
  * every text size, so its leading padding shrinks as the symbol grows; the trailing stays
  * `footerPadding`. Disconnected, the label dims (not the capsule) and it takes no taps.
  */

@@ -6,6 +6,9 @@ import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.InstallHistory
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.installHistory
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.cancellable
@@ -43,6 +46,10 @@ enum class PairingArrival {
             server.isNewComputer(saved) -> newComputer
             else -> knownComputer
         }
+
+        /** A typed address or a computer of the account: null unless it is the install's first, which lands as a paired one does. */
+        fun ofFirst(server: OpenCodeServer, saved: List<OpenCodeServer>): PairingArrival? =
+            of(server, saved, shared(SharedKeys.installHistory).value).takeIf { it == firstComputer }
     }
 }
 

@@ -12,6 +12,14 @@
     <string name="drawer_catch_up_swipe_mark_read">សម្គាល់ថា\nបានអាន</string>
     <string name="drawer_catch_up_swipe_keep_unread">ទុកថា\nមិនទាន់អាន</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">សម្រាប់អ្នក</string>
+    <string name="drawer_for_you_leave_description">ចាកចេញពីសម្រាប់អ្នក</string>
+    <string name="drawer_for_you_later">ពេលក្រោយ</string>
+    <string name="drawer_for_you_done">រួចរាល់</string>
+    <string name="drawer_for_you_sent">បានផ្ញើ</string>
+    <string name="drawer_for_you_open_action">មើលឃើញអ្វីដែលភ្នាក់ងាររបស់អ្នកបង្ហាញ និងសួរអ្នក</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">បិទបញ្ជីសម័យ</string>
 
@@ -19,6 +27,10 @@
     <string name="drawer_delete_session_title">លុប “%1$s”?</string>
     <string name="drawer_delete_session_message">វានឹងលុបសម័យនេះចេញពីម៉ាស៊ីនមេសម្រាប់កម្មវិធីភ្ជាប់ទាំងអស់។</string>
     <string name="drawer_new_session">សម័យថ្មី។</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">សម័យ</string>
+    <string name="drawer_side_code">កូដ</string>
+    <string name="drawer_side_label">សម័យ ឬកូដ</string>
     <string name="drawer_start_voice_call_description">ចាប់ផ្តើមការហៅជាសំឡេង</string>
 
     <!-- Archived page -->
@@ -77,8 +89,6 @@
     <string name="drawer_delete_sessions_message">វានឹងលុបសម័យទាំងនេះចេញពីម៉ាស៊ីនមេសម្រាប់កម្មវិធីភ្ជាប់ទាំងអស់។</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">ត្រូវការការឆ្លើយតបពីអ្នក</string>
-    <string name="drawer_inbox_working">ធ្វើការ</string>
     <string name="drawer_inbox_unread">មិនទាន់អាន</string>
 
     <!-- Drawer button -->
@@ -126,8 +136,8 @@
     <string name="drawer_row_pinned_state">បានខ្ទាស់</string>
     <string name="drawer_row_muted_state">បានបិទការជូនដំណឹង</string>
     <string name="drawer_row_hidden_state">បានលាក់</string>
-    <string name="drawer_row_needs_input_state">ត្រូវការការឆ្លើយតបពីអ្នក</string>
-    <string name="drawer_row_working_state">ធ្វើការ</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">ចាប់ផ្តើមដោយ %1$s</string>
     <string name="drawer_row_unread_state">មិនទាន់អាន</string>
     <string name="drawer_row_unsent_failed_state">មិនអាចផ្ញើបាន</string>
     <string name="drawer_row_unsent_sending_state">កំពុងផ្ញើ</string>
@@ -170,4 +180,5 @@
     <string name="drawer_appearance_preview_change_scroll">រក្សាទីតាំងរំកិលពេលអត្ថបទចូលមក។</string>
     <string name="drawer_appearance_preview_change_tools">ធ្វើឱ្យ**ដំណើរការឧបករណ៍**ងាយមើល។</string>
     <string name="drawer_notifications_change_error">មិនអាចផ្លាស់ប្តូរការជូនដំណឹងបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="drawer_notifications_needs_newer_openrho">ម៉ាស៊ីនមេរបស់អ្នកត្រូវការ OpenRho ថ្មីជាងនេះ។</string>
 </resources>

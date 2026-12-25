@@ -54,11 +54,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Raportează acest răspuns</string>
     <string name="transcript_reply_listen_description">Ascultă răspunsul</string>
-    <string name="transcript_reply_listen_loading">Se încarcă audio-ul răspunsului</string>
     <string name="transcript_reply_listen_pause">Pauză</string>
     <string name="transcript_reply_listen_resume">Reia</string>
-    <string name="transcript_reply_listen_failed">Nu s-a putut reda acest răspuns</string>
-    <string name="transcript_reply_listen_unavailable">Ascultarea nu este disponibilă pe acest server</string>
+    <string name="transcript_reply_listen_stop">Oprește ascultarea</string>
+    <string name="transcript_reply_listen_retry">Ascultă din nou</string>
+    <string name="transcript_listen_back">Înapoi 15 secunde</string>
+    <string name="transcript_listen_forward">Înainte 15 secunde</string>
+    <string name="transcript_listen_speed">Viteză</string>
+    <string name="transcript_listen_ready">Se pregătește vocea…</string>
+    <string name="transcript_listen_volume">Volumul este dat la minimum.</string>
+    <string name="transcript_listen_busy">Un apel folosește sunetul. Atinge ! pentru a încerca din nou.</string>
+    <string name="transcript_listen_no_sound">Nu se aude nimic. Atinge ! pentru altă voce.</string>
+    <string name="transcript_listen_no_voice">Acest telefon nu are o voce pentru citire. Adaugă una în setările Android de transformare a textului în vorbire.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Eroare la copiere</string>
@@ -145,15 +152,16 @@
     <string name="transcript_tool_group_updates">Actualizări</string>
     <string name="transcript_thought">Gând</string>
     <string name="transcript_thinking">Se gândește</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">S-a gândit %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Acest model nu și-a împărtășit gândurile.</string>
+    <string name="transcript_thought_summary">Acesta este un rezumat. Creatorul modelului nu trimite gândurile complete.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d gând</item>
         <item quantity="few">%1$d gânduri</item>
         <item quantity="other">%1$d de gânduri</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">S-a folosit %1$d instrument</item>
-        <item quantity="few">S-au folosit %1$d instrumente</item>
-        <item quantity="other">S-au folosit %1$d de instrumente</item>
     </plurals>
 
     <!-- Question rows -->

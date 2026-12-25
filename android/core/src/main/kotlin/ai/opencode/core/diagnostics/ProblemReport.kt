@@ -158,37 +158,33 @@ object ProblemReportBuilder {
 
     /**
      * What a report sends into its session: a header line like a Scrawl capture's, so the agent
-     * knows what it is, then the uploaded summary. [traceURL] is null when the upload failed.
+     * knows what it is, then the summary.
      */
-    fun sessionMessage(bundle: ProblemReportBundle, traceURL: String?): String {
+    fun sessionMessage(bundle: ProblemReportBundle): String {
         val hasScreenshot = bundle.files[ProblemReportBundle.File.SCREENSHOT] != null
-        val header = sessionMessageHeader(bundle, traceURL, failedFallback = "The trace upload failed, so only this summary arrived.")
-        return (header + listOf("", summary(bundle.report, hasScreenshot))).joinToString("\n")
+        return (sessionMessageHeader(bundle) + listOf("", summary(bundle.report, hasScreenshot))).joinToString("\n")
     }
 
-    private fun sessionMessageHeader(bundle: ProblemReportBundle, traceURL: String?, failedFallback: String): List<String> {
+    private fun sessionMessageHeader(bundle: ProblemReportBundle): List<String> {
         val report = bundle.report
         val device = report.device
-        val hasScreenshot = bundle.files[ProblemReportBundle.File.SCREENSHOT] != null
-        val traceLine = traceURL?.let { "Trace (timeline, app log${if (hasScreenshot) ", screenshot" else ""}): $it" } ?: failedFallback
         return listOf(
             "[problem report ${report.shortID} · ${device.model} · OpenRho Android ${device.appVersion} (${device.build})]",
             "Sent from Report a Problem in the OpenRho Android app (Developer Mode). Report ID: ${report.id.toString().uppercase(Locale.ROOT)}",
-            traceLine,
         )
     }
 
     /** The session message's ID, made from the report's, so a retry of the same message is admitted once. */
-    fun sessionMessageID(id: UUID, followUp: Boolean): String {
+    fun sessionMessageID(id: UUID): String {
         val digest = MessageDigest.getInstance("SHA-256")
-            .digest("problem-report:${id.toString().uppercase(Locale.ROOT)}:${if (followUp) "link" else "summary"}".toByteArray())
+            .digest("problem-report:${id.toString().uppercase(Locale.ROOT)}:summary".toByteArray())
         return "msg_" + digest.take(16).joinToString("") { "%02x".format(it) }
     }
 
-    /** The short message that carries the attachment: header, note, report ID and trace link. */
-    fun sessionMessageWithAttachment(bundle: ProblemReportBundle, traceURL: String?): String {
+    /** The short message that carries the attachment: header, note and report ID. */
+    fun sessionMessageWithAttachment(bundle: ProblemReportBundle): String {
         val report = bundle.report
-        val lines = sessionMessageHeader(bundle, traceURL, failedFallback = "The trace upload failed; the attached report is the only copy.").toMutableList()
+        val lines = sessionMessageHeader(bundle).toMutableList()
         val note = report.note.trim()
         if (note.isNotEmpty()) {
             lines += ""
@@ -197,10 +193,6 @@ object ProblemReportBuilder {
         lines += listOf("", "The full report (device, build, screen, timeline and app log) is attached as ${attachmentName(report)}; read it with your file tools.")
         return lines.joinToString("\n")
     }
-
-    /** Sent after a retry uploads a report whose summary already reached the session. */
-    fun sessionTraceFollowUp(report: ProblemReport, traceURL: String): String =
-        "[problem report ${report.shortID} · trace uploaded]\nThe retry uploaded the trace for report ${report.id.toString().uppercase(Locale.ROOT)}: $traceURL"
 
     /** The report as one Markdown file: the summary, then the timeline, app log and previous run it carries. */
     fun attachment(bundle: ProblemReportBundle): String {

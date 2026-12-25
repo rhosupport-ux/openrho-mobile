@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Ingen</string>
     <string name="core_session_list_grouping_date_title">Dato</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
+    <string name="core_session_list_grouping_server_title">Server</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Valg af agent</string>
-    <string name="core_experiment_hide_models_title">Skjul ubrugte modeller</string>
     <string name="core_experiment_auto_accept_permissions_title">Accepter tilladelser automatisk</string>
     <string name="core_experiment_background_call_intent_title">Genvej til baggrundsopkald</string>
     <string name="core_experiment_voice_session_delegator_title">Delegering af OpenRho-sessioner</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">System</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Pink</string>
+    <string name="core_theme_clear_title">Klare farver</string>
     <string name="core_appearance_color_scheme_system_title">System</string>
     <string name="core_appearance_color_scheme_light_title">Lys</string>
     <string name="core_appearance_color_scheme_dark_title">Mørk</string>

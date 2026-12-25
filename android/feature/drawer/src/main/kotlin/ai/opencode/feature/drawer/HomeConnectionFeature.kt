@@ -25,6 +25,10 @@ import ai.opencode.server.retry.NetworkRetry
 import ai.opencode.server.retry.RetryPolicy
 import ai.opencode.server.retry.RetrySchedule
 import ai.opencode.server.retry.RetryVerdict
+import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.rhobear.RhobearAccountError
+import ai.opencode.server.rhobear.ServerAbsence
+import ai.opencode.server.rhobear.absence
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
@@ -70,10 +74,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
          * [HomeFeature.CancelID.ConnectionGrace].
          */
         val isRecovering: Boolean = false,
-        /** Attempts that failed since the reconnect began. */
-        val recoveryFailures: Int = 0,
-        /** `ServerFlowTunables.offlineGrace` has passed: the next failure, or the second in all, reads as Offline. */
-        val offlineGraceElapsed: Boolean = false,
+        /** Why the server is out of reach, once known; null also while it only doesn't answer. */
+        val absence: ServerAbsence? = null,
         /** Left for the background and not yet active again. */
         val isInBackground: Boolean = false,
     ) {
@@ -102,7 +104,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
 
         /** Heard from the server: the reconnect, and its timer, are over. */
         fun settleRecovery(): State =
-            copy(isRecovering = false, showsRecovery = false, recoveryFailures = 0, offlineGraceElapsed = false)
+            copy(isRecovering = false, showsRecovery = false, absence = null)
     }
 
     sealed interface Action {
@@ -123,6 +125,9 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
 
         /** [pathDown]: the phone has had no network path for `ServerFlowTunables.unsatisfiedOfflineGrace`. */
         data class OfflineGraceElapsed(val pathDown: Boolean) : Action
+
+        /** What the relay says of a signed-in computer: why it's away, or null while it's connected. */
+        data class AbsenceLearned(val absence: ServerAbsence?) : Action
         data class ServerEvent(val event: OpenCodeServerEvent) : Action
     }
 
@@ -140,6 +145,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                 next,
                 Effect.merge(
                     eventStream(next.server),
+                    // A watch left from the server before this one.
+                    Effect.cancel(HomeFeature.CancelID.Absence),
                     Effect.run<Action> { send ->
                         networkPath.reroutes().collect { send(Action.NetworkRerouted) }
                     }.cancellable(HomeFeature.CancelID.NetworkPath, cancelInFlight = true),
@@ -152,7 +159,8 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         Action.SceneEnteredBackground -> {
             // Nothing reads as Offline while nobody is looking; coming back starts the reconnect over.
             val next = state.copy(isInBackground = true).settleRecovery()
-            val grace: Effect<Action> = Effect.cancel(HomeFeature.CancelID.ConnectionGrace)
+            val grace: Effect<Action> =
+                Effect.merge(Effect.cancel(HomeFeature.CancelID.ConnectionGrace), Effect.cancel(HomeFeature.CancelID.Absence))
             if (!next.isEventStreamLive) {
                 Reduced(next, Effect.merge(grace, Effect.cancel(HomeFeature.CancelID.Events)))
             } else {
@@ -191,19 +199,21 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     server = server, connectionStatus = status, hasConnected = true, isEventStreamLive = true,
                     connectionErrorMessage = null, credentialsRejected = false,
                 ).settleRecovery(),
-                Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
+                Effect.merge(Effect.cancel(HomeFeature.CancelID.ConnectionGrace), Effect.cancel(HomeFeature.CancelID.Absence)),
             )
         }
 
         is Action.EventStreamFailed -> {
             if (state.isEventStreamLive) PerfTimeline.streamLost()
-            goOffline(
+            val offline = goOffline(
                 state.copy(
                     connectionErrorMessage = action.error.message,
                     credentialsRejected = action.error.statusCode == HomeFeature.credentialsRejectedStatus,
                     isEventStreamLive = false,
                 ),
+                because = null,
             )
+            Reduced(offline.state, Effect.merge(offline.effect, Effect.cancel(HomeFeature.CancelID.Absence)))
         }
 
         Action.ConnectionLost -> {
@@ -229,14 +239,14 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     ),
                 )
             } else {
-                val failed = recoveryFailed(next)
-                Reduced(failed.state, Effect.merge(expiry, failed.effect))
+                val recovery = recovering(next)
+                Reduced(recovery.state, Effect.merge(expiry, recovery.effect))
             }
         }
 
         Action.SnapshotFailed -> {
             if (!state.isEventStreamLive) {
-                recoveryFailed(state)
+                recovering(state)
             } else {
                 val failures = state.snapshotFailures + 1
                 val delays = HomeFeature.snapshotRetryDelays
@@ -271,7 +281,9 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
                     ),
                 )
             } else {
-                val next = state.copy(isEventStreamLive = false)
+                // The internet is back; whether the computer is, isn't known yet.
+                val absence = state.absence?.takeIf { it.reason != ServerAbsence.Reason.NoInternet }
+                val next = state.copy(isEventStreamLive = false, absence = absence)
                 startConnectionsOver(next.server, ServerLinkReset.Reroute)
                 Reduced(next, eventStream(next.server))
             }
@@ -293,7 +305,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             if (!state.isRecovering || state.connectionStatus != State.ConnectionStatus.reconnecting) {
                 Reduced(state)
             } else {
-                Reduced(state.copy(showsRecovery = true))
+                Reduced(state.copy(showsRecovery = true), learnAbsence(state.server))
             }
         }
 
@@ -301,9 +313,18 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             if (!state.isRecovering || state.connectionStatus != State.ConnectionStatus.reconnecting) {
                 Reduced(state)
             } else {
-                val next = state.copy(offlineGraceElapsed = true)
-                if (action.pathDown || next.recoveryFailures >= 2) goOffline(next) else Reduced(next)
+                goOffline(state, because = if (action.pathDown) ServerAbsence(ServerAbsence.Reason.NoInternet) else null)
             }
+        }
+
+        is Action.AbsenceLearned -> when {
+            state.isConnected || state.isEventStreamLive || state.credentialsRejected -> Reduced(state)
+            // Known for sure: nothing is gained by saying Reconnecting any longer.
+            action.absence != null && state.connectionStatus != State.ConnectionStatus.disconnected -> goOffline(state, action.absence)
+            action.absence != null -> Reduced(state.copy(absence = action.absence))
+            // It's back: the stream's own wait may still be minutes long.
+            state.absence != null && state.isStreaming -> Reduced(state.copy(absence = null), eventStream(state.server))
+            else -> Reduced(state.copy(absence = null))
         }
 
         // Transport output consumed by Home's snapshot/session coordination.
@@ -321,7 +342,7 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
             next = next.copy(connectionStatus = State.ConnectionStatus.reconnecting).settleRecovery()
             val begun = beginRecovery(next, visible)
             next = begun.state
-            recovery = begun.effect
+            recovery = Effect.merge(begun.effect, if (visible) learnAbsence(next.server) else Effect.cancel(HomeFeature.CancelID.Absence))
         }
         if (!next.isStreaming) return Reduced(next, Effect.merge(Effect.cancel(HomeFeature.CancelID.LiveUpdatesAfterLeaving), recovery))
         startConnectionsOver(next.server, reason)
@@ -348,14 +369,14 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
 
     /**
      * Starts the reconnect's timer unless one is running: quiet until `grace`, Offline once
-     * `offlineGrace` has passed with two failed attempts, or `unsatisfiedOfflineGrace` with no
-     * network path.
+     * `offlineGrace` has passed (however many attempts that took: one that hangs must not keep it
+     * Reconnecting), or `unsatisfiedOfflineGrace` with no network path.
      */
     private fun beginRecovery(state: State, visible: Boolean): Reduced<State, Action> {
         var next = state
         if (visible) next = next.copy(showsRecovery = true)
         if (next.isRecovering) return Reduced(next)
-        next = next.copy(isRecovering = true, recoveryFailures = 0, offlineGraceElapsed = false)
+        next = next.copy(isRecovering = true)
         val networkPath = dependency(NetworkPathClient)
         val clock = dependency(Clock)
         val quiet = ServerFlowTunables.grace.seconds
@@ -382,20 +403,39 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
         return Reduced(next, effect)
     }
 
-    /** One more attempt failed while reconnecting. */
-    private fun recoveryFailed(state: State): Reduced<State, Action> {
+    /** An attempt failed. */
+    private fun recovering(state: State): Reduced<State, Action> {
         if (state.connectionStatus == State.ConnectionStatus.disconnected || state.isInBackground) return Reduced(state)
-        val begun = beginRecovery(state.copy(connectionStatus = State.ConnectionStatus.reconnecting), visible = false)
-        val next = begun.state.copy(recoveryFailures = begun.state.recoveryFailures + 1)
-        if (!next.offlineGraceElapsed || next.recoveryFailures < 2) return Reduced(next, begun.effect)
-        val offline = goOffline(next)
-        return Reduced(offline.state, Effect.merge(begun.effect, offline.effect))
+        return beginRecovery(state.copy(connectionStatus = State.ConnectionStatus.reconnecting), visible = false)
     }
 
-    private fun goOffline(state: State): Reduced<State, Action> = Reduced(
-        state.copy(connectionStatus = State.ConnectionStatus.disconnected).settleRecovery(),
+    private fun goOffline(state: State, because: ServerAbsence?): Reduced<State, Action> = Reduced(
+        state.copy(connectionStatus = State.ConnectionStatus.disconnected).settleRecovery().copy(absence = because),
         Effect.cancel(HomeFeature.CancelID.ConnectionGrace),
     )
+
+    /**
+     * Asks the relay what became of a signed-in computer, and again while it's away, so the pill stays true and the
+     * app is back as soon as it is. A server paired by its own address has nobody to ask.
+     */
+    private fun learnAbsence(server: OpenCodeServer): Effect<Action> {
+        if (server.relayPath.isEmpty()) return Effect.none()
+        val account = dependency(RhobearAccountClient)
+        val networkPath = dependency(NetworkPathClient)
+        val clock = dependency(Clock)
+        return Effect.run<Action> { send ->
+            while (true) {
+                if (networkPath.isOffline()) {
+                    send(Action.AbsenceLearned(ServerAbsence(ServerAbsence.Reason.NoInternet)))
+                } else {
+                    // No answer says nothing about the computer: what's known stands.
+                    val machine = try { account.machine(server) } catch (_: RhobearAccountError) { null }
+                    if (machine != null) send(Action.AbsenceLearned(machine.absence))
+                }
+                clock.sleep(absenceInterval)
+            }
+        }.cancellable(HomeFeature.CancelID.Absence, cancelInFlight = true)
+    }
 
     /**
      * The event stream, reconnecting on the stream schedule (sooner when the route changes or the
@@ -526,6 +566,9 @@ class HomeConnectionFeature : Reducer<HomeConnectionFeature.State, HomeConnectio
 
         /** A stream silent this long has missed its heartbeats (every 15 s). */
         val foregroundSilence: Duration = 20.seconds
+
+        /** How often a computer that is away is asked for again, on screen only. */
+        val absenceInterval: Duration = 10.seconds
 
         /**
          * An exception's type and its cause's, never its message (which can carry the URL). Same

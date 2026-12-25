@@ -1,10 +1,13 @@
 package ai.opencode.feature.voice
 
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeServer
 
 /** The only precedence table for a new call. Never contains a phone key. */
 sealed interface VoiceRoute {
+    /** This phone hears and speaks; the session's own model answers. */
+    data object OnDevice : VoiceRoute
     data class Server(val server: ServerRoute) : VoiceRoute
     data class PhoneKey(override val engine: VoiceEngine) : VoiceRoute
     data class Unavailable(val reason: Reason) : VoiceRoute
@@ -56,11 +59,15 @@ sealed interface VoiceRoute {
                 ServerRoute.GeminiLive -> null
                 ServerRoute.RhoOmni -> VoiceEngine.rhobearOmni
             }
-            is Unavailable -> null
+            OnDevice, is Unavailable -> null
         }
 
     val logEngine: String
-        get() = engine?.rawValue ?: if (this == serverGeminiLive) "gemini-live" else "unavailable"
+        get() = when (this) {
+            serverGeminiLive -> "gemini-live"
+            OnDevice -> "on-device"
+            else -> engine?.rawValue ?: "unavailable"
+        }
     val provider: ServerVoiceProvider
         get() = when {
             this == serverGeminiLive -> ServerVoiceProvider.geminiLive
@@ -81,6 +88,7 @@ sealed interface VoiceRoute {
                 is Reason.MissingPhoneKey -> VoiceKeySource.Phone(reason.engine.provider)
             }
             is PhoneKey -> VoiceKeySource.Phone(engine.provider)
+            OnDevice -> VoiceKeySource.Phone(VoiceProvider.openAI)
         }
 
     fun sessionConfig(
@@ -102,6 +110,7 @@ sealed interface VoiceRoute {
         voice = voice,
         instructions = VoiceInstructions.build(context, route = this),
         tools = if (engine == VoiceEngine.gptLive) emptyList() else VoiceInstructions.tools,
+        turns = shared(VoiceSharedKeys.voiceTurns).value,
         isAtEar = isAtEar,
         serverVoice = if (isServer) server else null,
         provider = provider,
@@ -215,7 +224,7 @@ class VoiceBroker(
     /** Chosen automatically: a server without the voice routes falls back to the phone's key. A pick never does. */
     val isAutomatic: Boolean
 
-    /** The provider the broker runs: the picked one, OpenAI automatically. */
+    /** The provider the broker runs: the picked one, or the one Automatic found. */
     val provider: ServerVoiceProvider
 
     init {

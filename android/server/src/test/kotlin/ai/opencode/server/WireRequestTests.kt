@@ -7,6 +7,7 @@ import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
+import ai.opencode.server.live.versionTakesThinkingAsks
 import ai.opencode.server.model.FileReadTarget
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeDelivery
@@ -15,6 +16,7 @@ import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
+import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.Dispatchers
@@ -114,12 +116,12 @@ class WireRequestTests {
     fun pushRegistrationSendsTheCallbackAndReadsTheServerKey() = runTest {
         withFixture(WireFixture { Reply.Json(200, """{"data":{"publicKey":"server-public"}}""") }) { fixture ->
             val url = "https://relay.example/v2/notify/sealed"
-            val key = OpenCodeClient.liveValue.registerPushDevice(fixture.server, "device", url, 1795644290720, "phone-public", "Pixel 8", "attention")
+            val key = OpenCodeClient.liveValue.registerPushDevice(fixture.server, "device", url, 1795644290720, "phone-public", "Pixel 8", "attention", listOf("finished", "failed"))
             assertEquals("server-public", key)
             val request = fixture.requests.first()
             assertEquals("PUT /api/experimental/push/device/device", request.route)
             assertEquals(
-                json("""{"callbackURL":"$url","expiresAt":1795644290720,"publicKey":"phone-public","platform":"android","name":"Pixel 8","settings":{"default":"attention"}}"""),
+                json("""{"callbackURL":"$url","expiresAt":1795644290720,"publicKey":"phone-public","platform":"android","name":"Pixel 8","settings":{"default":"attention","off":["finished","failed"]}}"""),
                 request.json(),
             )
         }
@@ -167,6 +169,17 @@ class WireRequestTests {
                 assertEquals(listOf("resume" to "true"), request.queryItems)
             }
         }
+    }
+
+    @Test
+    fun aThinkingAskIsAnInterruptWithAWord() = runTest {
+        withFixture(WireFixture { Reply.Json(200, """{"interrupted":true}""") }) { fixture ->
+            assertTrue(OpenCodeClient.liveValue.askThinking(fixture.server, "ses_1", OpenCodeThinkingAsk.Less))
+            val request = fixture.requests.single()
+            assertEquals("POST /api/session/ses_1/interrupt", request.route.substringBefore("?"))
+            assertEquals(listOf("think" to "less"), request.queryItems)
+        }
+        assertEquals(listOf(true, true, true, false, false, false), listOf("2.6.0", "2.10.1", "3.0.0-beta.1", "2.5.9", "local", null).map(::versionTakesThinkingAsks))
     }
 
     @Test
@@ -691,6 +704,49 @@ class WireRequestTests {
         for (address in allowed) assertTrue("should allow $address", !refused(address))
         for (address in blocked) assertTrue("should block $address", refused(address))
         assertTrue("HTTPS is never refused", !refused("https://8.8.8.8:9"))
+    }
+
+    @Test
+    fun aChatSessionIsCreatedWithItsAgentAndOwnFolder() = runTest {
+        val body = """{"data":{"id":"0f8c1d2e","projectID":"p","title":"Chat","location":{"directory":"/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e"},"time":{"updated":1}}}"""
+        withFixture(WireFixture { Reply.Json(200, body) }) { fixture ->
+            val created = OpenCodeClient.liveValue.createSessionAsAgent!!(
+                fixture.server,
+                "/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e",
+                "0f8c1d2e",
+                "chat",
+            )
+            assertEquals("0f8c1d2e", created.id)
+            val request = fixture.requests.first()
+            assertEquals("POST /api/session", request.route)
+            assertEquals(
+                json("""{"id":"0f8c1d2e","location":{"directory":"/home/me/OpenRho/Chats/2026-12-24-0f8c1d2e"},"agent":"chat"}"""),
+                request.json(),
+            )
+        }
+    }
+
+    @Test
+    fun aChatsConnectorsAreReadForItsSessionAndSetOneAtATime() = runTest {
+        val body = """{"data":{"connectors":[{"server":"notion","name":"Notion","does":"Reads pages","connected":true,"on":false,"tokens":293}],"most":1000,"finding":120}}"""
+        withFixture(WireFixture {
+            if (it.method == "GET") Reply.Json(200, body) else Reply.status(204)
+        }) { fixture ->
+            val read = OpenCodeClient.liveValue.chatConnectors(fixture.server, "/work", "ses_1")
+            assertEquals(1, read.connectors.size)
+            assertEquals("notion", read.connectors.first().server)
+            assertEquals(293, read.connectors.first().tokens)
+            val readRequest = fixture.requests.first()
+            assertEquals("GET /api/experimental/chat-connectors", readRequest.route)
+            assertEquals("/work", readRequest.queryValue("location[directory]"))
+            assertEquals("ses_1", readRequest.queryValue("sessionID"))
+
+            OpenCodeClient.liveValue.setChatConnector(fixture.server, "/work", "ses_1", "notion", true)
+            val set = fixture.requests.last()
+            assertEquals("POST /api/experimental/chat-connectors", set.route)
+            assertEquals("/work", set.queryValue("location[directory]"))
+            assertEquals(json("""{"sessionID":"ses_1","server":"notion","on":true}"""), set.json())
+        }
     }
 
     @Test

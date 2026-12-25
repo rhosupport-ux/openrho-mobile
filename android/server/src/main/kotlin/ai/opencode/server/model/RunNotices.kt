@@ -113,6 +113,8 @@ data class OpenCodeRunError(
     val beforeReply: Boolean = false,
     /** When a usage limit or budget comes back, if the server said. */
     @Serializable(with = InstantSerializer::class) val resetAt: Instant? = null,
+    /** The provider whose model was answering; none when the run failed before a model was asked. */
+    val providerID: String? = null,
 ) {
     enum class Action(@StringRes private val titleRes: Int) {
         /** Sends “Continue”, so the agent picks up where the run stopped. */
@@ -132,6 +134,11 @@ data class OpenCodeRunError(
     val isUsageLimit: Boolean
         get() = type == "provider.free-limit" || type == "provider.go-limit" ||
             type == "provider.budget-limit" || type == "provider.model-budget-limit"
+
+    /** Who refused, and their code: “Anthropic · 429”, under the line. A stop, or a tool that failed, is nobody's refusal. */
+    val refusedBy: String?
+        get() = if (isStop || !type.startsWith("provider.")) null
+        else listOfNotNull(providerID?.let(ModelProviderGroup::canonicalVendorTitle), status?.toString()).joinToString(" · ").ifEmpty { null }
 
     /** The line the transcript shows: the server's own words, or a usage limit with [resetTime], [resetAt] as a clock reads it. */
     fun line(resetTime: String? = null): String = when (type) {

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Външен вид</string>
     <string name="settings_appearance_mode_header">Режим</string>
+    <string name="settings_appearance_mode_menu">Светлина или тъмно</string>
     <string name="settings_appearance_theme">Тема</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Известия</string>
     <string name="settings_email_support">Имейл до поддръжката</string>
-    <string name="settings_notifications_notify_about">Известяване за</string>
-    <string name="settings_notifications_level_all">Всичко</string>
-    <string name="settings_notifications_level_attention">Само когато се нуждае от мен</string>
+    <string name="settings_privacy_policy">Поверителност</string>
+    <string name="settings_licenses_title">Лицензи с отворен код</string>
+    <string name="settings_notifications_kind_needs_you">Нуждае се от вас</string>
+    <string name="settings_notifications_kind_finished">Завършено</string>
+    <string name="settings_notifications_kind_failed">Нещо се обърка</string>
+    <string name="settings_notifications_kind_other_agents">Ваш собствен Claude или Codex пита</string>
+    <string name="settings_notifications_hide_words">Скривайте думите на заключен екран</string>
+    <string name="settings_notifications_hide_words_summary">Когато думите са скрити, известието казва само че агентът ви е готов или се нуждае от вас.</string>
     <string name="settings_notifications_off_footer">Получавайте известие, когато сесия завърши, зададе въпрос или изисква разрешение.</string>
     <string name="settings_notifications_blocked_footer">Известията за OpenRho са изключени в настройките на Android.</string>
     <string name="settings_notifications_unsupported_footer">Този сървър не поддържа известия. Актуализирайте OpenRho на вашия сървър.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Средна</string>
     <string name="settings_sessions_verbosity_high">Висока</string>
     <string name="settings_sessions_verbosity_low_summary">Извикванията на инструменти се свиват в един ред.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Всяко извикване на инструмент е на отделен ред.</string>
-    <string name="settings_sessions_verbosity_high_summary">За shell командите, редакциите и мислите се показват и подробности.</string>
-    <string name="settings_sessions_show_thinking">Показване на мисленето</string>
+    <string name="settings_sessions_verbosity_medium_summary">Докато агентът работи, всяко извикване на инструмент е на отделен ред.</string>
+    <string name="settings_sessions_verbosity_high_summary">За shell командите и редакциите се показват и подробности.</string>
+    <string name="settings_sessions_thinking">Мислене</string>
+    <string name="settings_sessions_thinking_open">Винаги отворено</string>
+    <string name="settings_sessions_thinking_folded">Сгънато</string>
+    <string name="settings_sessions_thinking_hidden">Скрито</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>
     <string name="settings_sessions_default_agent">Агент по подразбиране</string>
@@ -90,6 +99,40 @@
         <item quantity="one">Покажи %1$d сървър</item>
         <item quantity="other">Покажи всички %1$d сървъра</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Разрешаване на ключове от този телефон</string>
+    <string name="settings_keydoor_let_in">Пуснете този телефон</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s все още не познава този телефон. Пуснете го веднъж, след това ще видите неговите доставчици тук и ще можете да добавяте ключове от навсякъде.</string>
+    <string name="settings_keydoor_start">Сканиране на код</string>
+    <string name="settings_keydoor_hint">На компютъра си отворете „Машини“ в OpenRho и изберете „Телефон да добавя ключове“.</string>
+    <string name="settings_keydoor_no_camera">Нямате камера?</string>
+    <string name="settings_keydoor_use_digits">Използвайте номер вместо това</string>
+    <string name="settings_keydoor_without_camera">На компютъра си отворете „Машини“ в OpenRho и изберете „Телефон да добавя ключове“. Става и с номер.</string>
+    <string name="settings_keydoor_camera_off">Разрешете достъпа до камерата в Настройките, за да сканирате кода на компютъра си, или използвайте номер вместо това.</string>
+    <string name="settings_keydoor_digits">На компютъра си изберете „Нямате камера?“ под кода и въведете този номер:</string>
+    <string name="settings_keydoor_answer">След това въведете четирите цифри, които компютърът показва:</string>
+    <string name="settings_keydoor_answer_label">Четири цифри</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Грешни цифри. Останал %1$d опит.</item>
+        <item quantity="other">Грешни цифри. Останали %1$d опита.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Сканиране на код вместо това</string>
+    <string name="settings_keydoor_connecting">Свързване с %1$s…</string>
+    <string name="settings_keydoor_connected">Свързан с %1$s</string>
+    <string name="settings_keydoor_other_code">Това е друг код. Сканирайте този под „Телефон да добавя ключове“ на компютъра си.</string>
+    <string name="settings_keydoor_unsupported">OpenRho на %1$s е твърде стар за това. Актуализирайте го там и опитайте отново.</string>
+    <string name="settings_keydoor_closed">Кодът изтече. Изберете отново „Телефон да добавя ключове“ на компютъра си.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s не е компютърът, който показва кода, така че нищо не беше свързано. Преминете първо към онзи компютър и опитайте отново.</string>
+    <string name="settings_keydoor_wrong_digits">Три грешни опита. Започнете отново с нови цифри.</string>
+    <string name="settings_keydoor_unreachable">Не може да се стигне до %1$s. Проверете дали е включен и OpenRho е отворен.</string>
+    <string name="settings_keydoor_other">Това не успя. Опитайте отново.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s все още не познава този телефон. Пуснете го първо да добавя ключове.</string>
+    <string name="settings_keydoor_key_gone">Този ключ вече не е на %1$s.</string>
+    <string name="settings_keydoor_key_format">Това не прилича на API ключ.</string>
+    <string name="settings_keydoor_key_refused">%1$s не можа да запази този ключ.</string>
+    <string name="settings_keydoor_key_footer">Само %1$s може да отключи ключа. Той се пази там и нито един телефон не може да го прочете.</string>
+    <string name="settings_keydoor_away_footer">Ключовете се пазят на %1$s. Оттук можете да добавяте ключове за OpenAI и Google. Всичко друго се прави на компютъра ви.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Връзки</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">%1$s изпълнява тази команда за вход.</string>
     <string name="settings_connections_run_command">Изпълнение на команда</string>
     <string name="settings_connections_command_waiting">Изчакване командата да завърши</string>
-    <string name="settings_connections_claude_description">Използвайте своя план за Claude или друг вход за Claude Code. Първо инсталирайте Claude Code на %1$s и влезте там.</string>
     <string name="settings_connections_connected_title">%1$s е свързан</string>
     <string name="settings_connections_loading_models">Зареждане на модели…</string>
     <string name="settings_connections_choose_model">Изберете модел</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Изход от %1$s навсякъде?</string>
     <string name="settings_connections_remove_description">%1$s ще спре да използва този акаунт на %2$s.</string>
     <string name="settings_connections_needs_sign_in">Изисква вход</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Умения</string>
+    <string name="settings_skills_empty">Все още няма умения на %1$s. Добавете ги там, в OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Уменията не се заредиха</string>
+    <string name="settings_skills_loading">Зареждане на умения</string>
+    <string name="settings_skills_on">Включено</string>
+    <string name="settings_skills_gone">Това умение липсва</string>
+    <string name="settings_skills_turn_failed_on">Не можа да се включи %1$s</string>
+    <string name="settings_skills_turn_failed_off">Не можа да се изключи %1$s</string>
+    <string name="settings_connectors_title">Конектори</string>
+    <string name="settings_connectors_empty">Все още няма конектори на %1$s. Добавете ги там, в OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Конекторите не се заредиха</string>
+    <string name="settings_connectors_loading">Зареждане на конектори</string>
+    <string name="settings_connectors_state_ready">Готово</string>
+    <string name="settings_connectors_state_connecting">Свързване</string>
+    <string name="settings_connectors_state_needs_sign_in">Нуждае се от вход</string>
+    <string name="settings_connectors_state_off">Изключено</string>
+    <string name="settings_connectors_state_failed">Не се свърза</string>
+    <string name="settings_connectors_sign_in">Вход</string>
+    <string name="settings_connectors_sign_in_on_computer">Влезте на %1$s</string>
+    <string name="settings_connectors_change_at_computer">Променете това на %1$s</string>
+    <string name="settings_connectors_try_again">Опитайте отново</string>
+    <string name="settings_connectors_sign_in_failed">Не можа да влезе в %1$s</string>
+    <string name="settings_connectors_may">Какво агентите могат да правят с %1$s</string>
+    <string name="settings_connectors_may_allow">Разрешено</string>
+    <string name="settings_connectors_may_ask">Питане</string>
+    <string name="settings_connectors_may_never">Никога</string>
+    <string name="settings_connectors_may_reads">Само четене</string>
+    <string name="settings_connectors_allow_title">Да се разреши ли %1$s?</string>
+    <string name="settings_connectors_allow_away">Ще използва %1$s без да ви пита, дори на вашия компютър.</string>
+    <string name="settings_connectors_no_lock">Този телефон няма заключване на екрана. Задайте такова в настройките на Android и после отново изберете Разрешено.</string>
+    <string name="settings_connectors_may_note">Питане: агентите питат всеки път, преди да го използват. Разрешено: питат само преди да изпратят или изтрият. Никога: нито един агент не го използва. Само четене, докато изберете: агентите четат с него и питат, преди да променят нещо.</string>
+    <string name="settings_connectors_change_failed">Не можа да се промени %1$s</string>
+    <string name="settings_connectors_unknown_reason">Компютърът не каза какъв е този конектор.</string>
+    <string name="settings_connectors_reason_title">Не можа да се свърже %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Няма връзка с %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Проверете дали е включен и OpenRho е отворен.</string>
+    <string name="settings_capabilities_unreachable">Няма връзка с %1$s. Проверете дали е включен и OpenRho е отворен.</string>
+    <string name="settings_capabilities_update_title">Актуализирайте OpenRho на %1$s</string>
+    <string name="settings_capabilities_update_description">Версията му още няма този списък.</string>
+    <string name="settings_capabilities_too_old">OpenRho там е твърде стар за това. Актуализирайте го и опитайте отново.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>
     <string name="settings_value_off">Изключено</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Глас</string>
     <string name="settings_voice_call_setup_header">Настройка на обажданията</string>
+    <string name="settings_voice_read_aloud_header">Четене на глас</string>
+    <string name="settings_voice_read_aloud_automatic">Автоматично</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Гласът, който Android използва за вашия език</string>
+    <string name="settings_voice_read_aloud_numbered">Глас %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Изтеглете още гласове от настройките на Android за синтез на реч.</string>
+    <string name="settings_voice_read_aloud_footer_phone">В Настройки, Модели на този %1$s, има още един: %2$s, за английски.</string>
+    <string name="settings_voice_read_aloud_downloaded">Свалено · чете на английски</string>
+    <string name="settings_voice_read_aloud_sample">Здравейте, аз съм Rho. Така чета отговорите ви.</string>
+    <string name="settings_voice_read_aloud_failed">Този глас не можа да се пусне.</string>
+    <string name="settings_voice_key_signed_in">Вписан</string>
     <string name="settings_voice_calls_header">Обаждания</string>
     <string name="settings_voice_raise_to_talk_hint">Включване или изключване на обаждания през слушалката при вдигане на телефона до ухото в отворена сесия</string>
     <string name="settings_voice_enable">Активиране на гласа</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d мс</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">За да видите или премахнете телефоните, които имат връзка с компютър, отворете Machines в OpenRho там.</string>
     <string name="settings_servers_header">Сървъри</string>
     <string name="settings_servers_edit_server">Редактиране на %1$s…</string>
     <string name="settings_servers_rename_message">Само този %1$s използва името. Оставете го празно, за да използвате името на самия сървър.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Насочете камерата към QR кода</string>
     <string name="settings_pairing_paste_link">Поставяне на връзка за сдвояване</string>
     <string name="settings_pairing_computer_hint">На вашия сървър отворете Настройки → Сдвояване в OpenRho за десктоп или изпълнете rho pair в терминал.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">В работа сега</string>
+    <string name="settings_at_work_now_checking">Проверка…</string>
+    <string name="settings_at_work_now_at_work">В работа</string>
+    <string name="settings_at_work_now_quiet">Тихо</string>
+    <string name="settings_at_work_now_off">Изключено или няма връзка</string>
+    <string name="settings_at_work_now_sign_in_failed">Неуспешен вход</string>
+    <string name="settings_at_work_now_processor">Процесор</string>
+    <string name="settings_at_work_now_memory">Памет</string>
+    <string name="settings_at_work_now_disk">Диск</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% натоварен</string>
+    <string name="settings_at_work_now_free">%1$s свободни</string>
+    <string name="settings_at_work_now_free_of">%1$s от %2$s свободни</string>
+    <string name="settings_at_work_now_not_known">Не е известно</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Ниска</string>
+    <string name="settings_at_work_now_update">Актуализирайте OpenRho на този компютър, за да видите това</string>
+    <string name="settings_at_work_now_add_computer">Добавете компютър, за да видите агентите му.</string>
+    <string name="settings_at_work_now_last_seen">Последно видим %1$s</string>
+    <string name="settings_at_work_now_just_now">току-що</string>
+    <string name="settings_at_work_now_minutes_ago">преди %1$d мин</string>
+    <string name="settings_at_work_now_hours_ago">преди %1$d ч</string>
+    <string name="settings_at_work_now_days_ago">преди %1$d д</string>
+    <string name="settings_at_work_now_helper_one">и 1 помощник</string>
+    <string name="settings_at_work_now_helpers_many">и %1$d помощници</string>
+    <string name="settings_at_work_now_untitled">Сесия без заглавие</string>
+    <string name="settings_at_work_now_opens">Отваря тази сесия</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Ниска</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s и 1 помощник</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s и %3$d помощници</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s и 1 помощник</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s и %2$d помощници</string>
 </resources>

@@ -158,7 +158,7 @@ class NewSessionDraftTests {
         // 1. Initial draft runs .task and loads models.
         runTaskAndLoadModels()
 
-        // 2. New Session from a draft gets a new taskIdentity and loads models when .task runs.
+        // 2. New Chat from a draft gets a new taskIdentity and loads models when .task runs.
         store.send(HomeFeature.Action.NewSessionTapped) {
             it.copy(detailGeneration = 2, sessionDetail = draft(projects[0], listOf(projects[0], projects[1]), 2))
         }
@@ -258,7 +258,7 @@ class NewSessionDraftTests {
         createdStore.exhaustive = false
         createdStore.send(HomeFeature.Action.NewSessionTapped)
         assertEquals(3, createdStore.state.detailGeneration)
-        assertEquals(DictationActivityAttributes.ContentState(title = "New session", startedAt = Instant.EPOCH), createdStore.state.dictationActivity)
+        assertEquals(DictationActivityAttributes.ContentState(title = "New Chat", startedAt = Instant.EPOCH), createdStore.state.dictationActivity)
         assertEquals(1, createdStore.state.sessionDetail?.navigationID)
         assertNull(createdStore.state.sessionDetail?.session)
         assertEquals(SessionFeature.State.TaskIdentity(server.persistenceID, 3, null), createdStore.state.sessionDetail?.taskIdentity)

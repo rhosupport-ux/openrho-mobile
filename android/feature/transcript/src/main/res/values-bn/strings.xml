@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">এই উত্তর রিপোর্ট করুন</string>
     <string name="transcript_reply_listen_description">উত্তর শুনুন</string>
-    <string name="transcript_reply_listen_loading">উত্তরের অডিও লোড হচ্ছে</string>
     <string name="transcript_reply_listen_pause">বিরতি</string>
     <string name="transcript_reply_listen_resume">চালিয়ে যান</string>
-    <string name="transcript_reply_listen_failed">এই উত্তরটি বাজানো যায়নি</string>
-    <string name="transcript_reply_listen_unavailable">এই সার্ভারে শোনার সুবিধা নেই</string>
+    <string name="transcript_reply_listen_stop">শোনা বন্ধ করুন</string>
+    <string name="transcript_reply_listen_retry">আবার শুনুন</string>
+    <string name="transcript_listen_back">১৫ সেকেন্ড পিছনে</string>
+    <string name="transcript_listen_forward">১৫ সেকেন্ড সামনে</string>
+    <string name="transcript_listen_speed">গতি</string>
+    <string name="transcript_listen_ready">কণ্ঠ প্রস্তুত হচ্ছে…</string>
+    <string name="transcript_listen_volume">ভলিউম একদম কমানো আছে।</string>
+    <string name="transcript_listen_busy">একটি কল শব্দ ব্যবহার করছে। আবার চেষ্টা করতে ! ট্যাপ করুন।</string>
+    <string name="transcript_listen_no_sound">কোনো শব্দ নেই। অন্য কণ্ঠের জন্য ! ট্যাপ করুন।</string>
+    <string name="transcript_listen_no_voice">এই ফোনে পড়ার কোনো কণ্ঠ নেই। Android-এর টেক্সট-টু-স্পিচ সেটিংসে একটি যোগ করুন।</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">কপি ত্রুটি</string>
@@ -143,13 +150,47 @@
     <string name="transcript_tool_group_updates">আপডেট</string>
     <string name="transcript_thought">চিন্তা</string>
     <string name="transcript_thinking">ভাবছেন</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s ধরে ভেবেছে</string>
+    <string name="transcript_seconds">%1$d সে.</string>
+    <string name="transcript_minutes_seconds">%1$d মি. %2$d সে.</string>
+    <string name="transcript_thought_not_shared">এই মডেল তার চিন্তাভাবনা জানায়নি।</string>
+    <string name="transcript_thought_summary">এটি একটি সারসংক্ষেপ। মডেলের নির্মাতা পুরো চিন্তাভাবনা পাঠায় না।</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$dটি চিন্তা</item>
         <item quantity="other">%1$dটি চিন্তা</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$dটি টুল ব্যবহার করা হয়েছে</item>
-        <item quantity="other">%1$dটি টুল ব্যবহার করা হয়েছে</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s, আরও কিছু</string>
+    <string name="transcript_tools_searched_web">ওয়েবে খুঁজেছে</string>
+    <string name="transcript_tools_searched_files">ফাইলগুলো খুঁজেছে</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s পড়েছে</string>
+    <string name="transcript_tools_changed_one">%1$s পরিবর্তন করেছে</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">%1$d পাতা পড়েছে</item>
+        <item quantity="other">%1$d পাতা পড়েছে</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">%1$d ফাইল পড়েছে</item>
+        <item quantity="other">%1$d ফাইল পড়েছে</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">%1$d ফাইল পরিবর্তন করেছে</item>
+        <item quantity="other">%1$d ফাইল পরিবর্তন করেছে</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">%1$d কমান্ড চালিয়েছে</item>
+        <item quantity="other">%1$d কমান্ড চালিয়েছে</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">%1$d স্ক্রিপ্ট চালিয়েছে</item>
+        <item quantity="other">%1$d স্ক্রিপ্ট চালিয়েছে</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">%1$d এজেন্টকে জিজ্ঞেস করেছে</item>
+        <item quantity="other">%1$d এজেন্টকে জিজ্ঞেস করেছে</item>
     </plurals>
 
     <!-- Question rows -->

@@ -261,7 +261,8 @@ fun restorePersistedComposer(
             } else {
                 if (entry.createdSession != null || entry.sessionID != null) continue
                 val directory = entry.directory
-                if (!directory.isNullOrEmpty()) currentProject = OpenCodeProject.folder(directory, projects)
+                if (entry.pending.chatHome != null) currentProject = null
+                else if (!directory.isNullOrEmpty()) currentProject = OpenCodeProject.folder(directory, projects)
             }
         } else if (entry.draftID != null) {
             persistence.promoteDraftOutboxToSession(serverID, entry.draftID, currentSession.id)
@@ -361,7 +362,7 @@ class SharedDrafts(
     fun removeValue(target: SharedDraftTarget): SharedComposerDraft? = persistence.takeSharedDraft(serverID, target.sessionID)
 }
 
-/** A New Session draft keeps its project. */
+/** A New Chat draft keeps its project. */
 fun ComposerPersistence.parkPersistedDraft(serverID: String, composer: DraftState, sessionID: String?, draftProject: OpenCodeProject?) =
     parkDraft(serverID, sessionID, if (sessionID == null) draftProject else null, composer)
 

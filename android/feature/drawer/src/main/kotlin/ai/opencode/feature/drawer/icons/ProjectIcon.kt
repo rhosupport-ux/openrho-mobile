@@ -28,18 +28,6 @@ import kotlin.math.min
 // `avatarSource`) lives in `:server` (`model/Project.kt`, `model/Models.kt`); this file adds the
 // drawer's icon request, palette and decoded icon.
 
-/** The built-in OpenCode icon, drawn locally instead of fetching [ProjectMark.OPEN_CODE_FAVICON_URL]. */
-val ProjectMark.openCodeFaviconSVG: ByteArray
-    get() = OPEN_CODE_FAVICON_SVG
-
-private val OPEN_CODE_FAVICON_SVG: ByteArray = """
-<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="512" height="512" fill="#131010"/>
-<path d="M320 224V352H192V224H320Z" fill="#5A5858"/>
-<path fill-rule="evenodd" clip-rule="evenodd" d="M384 416H128V96H384V416ZM320 160H192V352H320V160Z" fill="white"/>
-</svg>
-""".trimIndent().toByteArray(Charsets.UTF_8)
-
 /** The request to load this project's icon on [server], or null when the project uses its initial tile. */
 fun OpenCodeProject.iconRequest(server: OpenCodeServer): ProjectIconRequest? {
     val source = avatarSource ?: return null
@@ -149,14 +137,14 @@ data class ProjectIconRequest(val server: OpenCodeServer, val projectID: String,
         }
 
     /**
-     * True when the icon URL is versioned by content hash (`?v=<hash>`), a `data:` URI, or the
-     * built-in OpenCode icon, so a cached hit never needs revalidation.
+     * True when the icon URL is versioned by content hash (`?v=<hash>`), or a `data:` URI,
+     * so a cached hit never needs revalidation.
      */
     val isVersioned: Boolean
         get() {
             val trimmed = source.trim()
             if (trimmed.startsWith("//")) return false
-            if (trimmed.lowercase().startsWith("data:") || trimmed == ProjectMark.OPEN_CODE_FAVICON_URL) return true
+            if (trimmed.lowercase().startsWith("data:")) return true
             return ProjectIconURLs.queryItems(trimmed)?.any { (name, value) -> name == "v" && value.isNotEmpty() } == true
         }
 

@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">없음</string>
     <string name="core_session_list_grouping_date_title">날짜</string>
     <string name="core_session_list_grouping_project_title">프로젝트</string>
+    <string name="core_session_list_grouping_server_title">서버</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">에이전트 선택</string>
-    <string name="core_experiment_hide_models_title">사용하지 않는 모델 숨기기</string>
     <string name="core_experiment_auto_accept_permissions_title">권한 자동 수락</string>
     <string name="core_experiment_background_call_intent_title">백그라운드 통화 단축키</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho 세션 위임</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">시스템</string>
+    <string name="core_theme_graphite_title">그라파이트</string>
+    <string name="core_theme_pink_title">핑크</string>
+    <string name="core_theme_clear_title">클리어 컬러</string>
     <string name="core_appearance_color_scheme_system_title">시스템</string>
     <string name="core_appearance_color_scheme_light_title">라이트</string>
     <string name="core_appearance_color_scheme_dark_title">다크</string>

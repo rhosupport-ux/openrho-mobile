@@ -12,7 +12,9 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.rhobear.RhobearAccountError
 import ai.opencode.server.rhobear.RhobearMachine
+import ai.opencode.server.rhobear.RhobearPendingSignIn
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.runBlocking
@@ -40,18 +42,25 @@ class AccountSignInTests {
             "POST /v1/auth/rhobear/start" -> Reply.Json(200, """{"handoff":"rho_app_hand_openrho.h1","secret":"rho_app_secret_s1","method":"apple","url":"https://auth.example/apple"}""")
             "POST /v1/auth/rhobear/finish" -> Reply.Json(200, """{"accessToken":"rho_session_1","accountId":"acc_1","signedInWith":"apple","email":"me@example.com"}""")
             "GET /v1/machines" -> Reply.Json(200, machinesJson)
+            "GET /v1/inference/credit" -> Reply.Json(200, """{"balanceUsd":4.2}""")
             else -> Reply.Json(200, """{"ok":true}""")
         }
     }
 
     @After fun closeCloud() = cloud.close()
 
-    private fun store(state: AppFeature.State, effects: kotlinx.coroutines.CoroutineScope) = shared.appStore(state, effects) {
+    private fun store(
+        state: AppFeature.State,
+        effects: kotlinx.coroutines.CoroutineScope,
+        shared: AppTestShared = this.shared,
+        hasBrowser: Boolean = true,
+    ) = shared.appStore(state, effects) {
         this[RhobearAccountClient] = RhobearAccountClient(baseURL = cloud.url)
-        this[OpenURLClient] = OpenURLClient(open = { error("only the in-app browser signs in") }, openInBrowser = { url -> opened.update { it + url }; true })
+        this[OpenURLClient] = OpenURLClient(open = { error("only the in-app browser signs in") }, openInBrowser = { url -> opened.update { it + url }; hasBrowser })
     }.apply { exhaustive = false }
 
     private fun account(action: AccountAction) = AppFeature.Action.Account(action)
+    private fun waitingOn(pending: RhobearPendingSignIn) = shared.appState().apply { pendingSignIn.set(pending) }
     private val savedAccount get() = shared.run { shared(ServerSharedKeys.rhobearAccount).value }
 
     @Test
@@ -62,8 +71,8 @@ class AccountSignInTests {
         store.receiveCase<AppFeature.Action.Account>()
         store.receiveCase<AppFeature.Action.Account>()
         assertEquals(listOf("https://auth.example/apple"), opened.value)
-        assertEquals("apple", store.state.account.pending?.method)
-        assertFalse("the secret never shows in a log line", store.state.account.pending.toString().contains("rho_app_secret"))
+        assertEquals("apple", store.state.pendingSignIn.value?.method)
+        assertFalse("the secret never shows in a log line", store.state.pendingSignIn.value.toString().contains("rho_app_secret"))
 
         store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=rho_app_code_c1")))
         store.receiveCase<AppFeature.Action.Account>() // finished
@@ -73,8 +82,25 @@ class AccountSignInTests {
         val finish = cloud.requests.single { it.route == "POST /v1/auth/rhobear/finish" }.json()
         assertEquals("the start's secret proves this phone started it", "rho_app_secret_s1", finish["secret"]?.jsonPrimitive?.content)
         assertEquals(listOf("Studio" to true, "Laptop" to false), store.state.account.machines?.map { it.name to it.online })
-        assertNull(store.state.account.pending)
+        assertNull(store.state.pendingSignIn.value)
         assertNull(store.state.account.error)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun creditBelongsToTheAccountThatAsked() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val me = RhobearAccount("rho_session_1", "me@example.com", "apple")
+        val store = store(shared.appState().apply { rhobearAccount.set(me) }, effects)
+        store.send(account(AccountAction.CreditRequested))
+        store.receiveCase<AppFeature.Action.Account>()
+        assertEquals(4.2, store.state.account.credit?.getOrNull())
+
+        store.send(account(AccountAction.CreditLoaded(me.copy(token = "someone_else"), Result.success(99.0))))
+        assertEquals("another account's answer changes nothing", 4.2, store.state.account.credit?.getOrNull())
+
+        store.send(account(AccountAction.CreditLoaded(me, Result.failure(RhobearAccountError("network", 0)))))
+        assertTrue("the old number doesn't stay", store.state.account.credit?.isFailure == true)
         effects.skipInFlightEffects()
     }
 
@@ -97,6 +123,39 @@ class AccountSignInTests {
         }
     }
 
+    /** Android may end the app while the person looks for the emailed link: the link still signs this phone in. */
+    @Test
+    fun anEmailedLinkSignsInAfterTheAppWasClosed() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val before = store(shared.appState(), effects)
+        before.send(account(AccountAction.SignInTapped("email", "me@example.com")))
+        before.receiveCase<AppFeature.Action.Account>()
+
+        val restarted = shared.reopened()
+        val after = store(restarted.appState(), effects, restarted)
+        assertNull(after.state.account.emailSentTo)
+        assertEquals(RhobearPendingSignIn("rho_app_hand_openrho.h1", "rho_app_secret_s1", "email"), after.state.pendingSignIn.value)
+        after.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=rho_app_hand_openrho.h1&code=c")))
+        after.receiveCase<AppFeature.Action.Account>()
+        assertEquals(RhobearAccount("rho_session_1", "me@example.com", "apple"), after.state.rhobearAccount.value)
+        assertNull(after.state.pendingSignIn.value)
+        assertNull(after.state.account.error)
+        assertNull("nor after the next start", restarted.reopened().appState().pendingSignIn.value)
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun withoutABrowserNothingIsLeftWaiting() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val store = store(shared.appState(), effects, hasBrowser = false)
+        store.send(account(AccountAction.SignInTapped("apple")))
+        store.receiveCase<AppFeature.Action.Account>()
+        store.receiveCase<AppFeature.Action.Account>()
+        assertEquals(store.withDependencies { localized(R.string.app_account_no_browser) }, store.state.account.error)
+        assertNull(shared.reopened().appState().pendingSignIn.value)
+        effects.skipInFlightEffects()
+    }
+
     @Test
     fun aLinkThisPhoneDidntStartCantFinish() = runBlocking {
         val effects = detachedScope(coroutineContext)
@@ -111,22 +170,22 @@ class AccountSignInTests {
     @Test
     fun aSignInThatExpiredInTheBrowserSaysSo() = runBlocking {
         val effects = detachedScope(coroutineContext)
-        val pending = AccountFlow.PendingSignIn("h1", "s1", "google")
-        val store = store(shared.appState().copy(account = AccountFlow(pending = pending)), effects)
+        val pending = RhobearPendingSignIn("h1", "s1", "google")
+        val store = store(waitingOn(pending), effects)
         store.send(account(AccountAction.BrowserReturned("openrho://auth/done?handoff=h1&error=expired")))
         assertEquals(store.withDependencies { localized(R.string.app_account_expired) }, store.state.account.error)
-        assertNull(store.state.account.pending)
+        assertNull(store.state.pendingSignIn.value)
         effects.skipInFlightEffects()
     }
 
     @Test
     fun aStrayFailureLinkLeavesTheSignInThisPhoneIsWaitingOn() = runBlocking {
         val effects = detachedScope(coroutineContext)
-        val pending = AccountFlow.PendingSignIn("h1", "s1", "apple")
-        val store = store(shared.appState().copy(account = AccountFlow(pending = pending)), effects)
+        val pending = RhobearPendingSignIn("h1", "s1", "apple")
+        val store = store(waitingOn(pending), effects)
         for (link in listOf("openrho://auth/done?handoff=someone_else&error=expired", "openrho://auth/done?error=not_signed_in")) {
             store.send(account(AccountAction.BrowserReturned(link)))
-            assertEquals(link, pending, store.state.account.pending)
+            assertEquals(link, pending, store.state.pendingSignIn.value)
             assertNull(link, store.state.account.error)
         }
         effects.skipInFlightEffects()
@@ -144,7 +203,7 @@ class AccountSignInTests {
             store.send(account(AccountAction.SignInTapped("email", "me@example.com")))
             store.receiveCase<AppFeature.Action.Account>()
             assertEquals("me@example.com", store.state.account.emailSentTo)
-            assertEquals("h2", store.state.account.pending?.handoff)
+            assertEquals("h2", store.state.pendingSignIn.value?.handoff)
             assertFalse(store.state.account.isWorking)
             effects.skipInFlightEffects()
         } finally {
@@ -174,6 +233,7 @@ class AccountSignInTests {
         shared.run {
             shared(ServerSharedKeys.rhobearAccount).set(session)
             shared(ServerSharedKeys.savedServers).set(listOf(relayed, paired))
+            shared(ServerSharedKeys.rhobearPendingSignIn).set(RhobearPendingSignIn("h1", "s1", "google"))
         }
         val store = store(shared.appState(), effects)
         store.send(account(AccountAction.SignOutTapped))
@@ -181,9 +241,32 @@ class AccountSignInTests {
         assertEquals("not before the cloud says so", session, savedAccount)
         store.receiveCase<AppFeature.Action.Account>()
         assertNull(savedAccount)
+        assertNull(shared.reopened().appState().pendingSignIn.value)
         assertFalse(store.state.account.isSigningOut)
         assertEquals(listOf(paired), shared.run { shared(ServerSharedKeys.savedServers).value })
         assertEquals(1, cloud.requests.count { it.route == "POST /v1/auth/devices/sign-out" })
+        effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun signInOnARefusedServerOpensYourServersAndStaysOpenWhenThePhoneWasSignedOutElsewhere() = runBlocking {
+        val effects = detachedScope(coroutineContext)
+        val session = RhobearAccount("rho_session_1")
+        val relayed = RhobearAccountClient(baseURL = cloud.url).server(RhobearMachine(id = "m1", name = "Studio"), session)
+        shared.run {
+            shared(ServerSharedKeys.rhobearAccount).set(session)
+            shared(ServerSharedKeys.savedServers).set(listOf(relayed))
+        }
+        val store = store(shared.appState(), effects)
+        store.send(account(AccountAction.Opened))
+        assertTrue(store.state.account.isPresented)
+        store.receiveCase<AppFeature.Action.Account>()
+        store.send(account(AccountAction.MachinesLoaded(Result.failure(RhobearAccountError("unauthorized", 401)))))
+        assertNull(savedAccount)
+        assertTrue("the way back in stays on the screen", store.state.account.isPresented)
+        assertTrue("it says why", store.state.account.error != null)
+        store.send(account(AccountAction.Closed))
+        assertFalse(store.state.account.isPresented)
         effects.skipInFlightEffects()
     }
 
@@ -234,9 +317,9 @@ class AccountSignInTests {
         }
     }
 
-    /** Deletes the account against a cloud that answers [status] with [body]; the store after its answer. */
-    private fun deleting(status: Int, body: String, check: (AppFeature.State, WireFixture, (Int) -> String) -> Unit) = runBlocking {
-        val answering = WireFixture { Reply.Json(status, body) }
+    /** Deletes the account against a cloud that answers [code] with [body], and [status] about the plan; the store after its answer. */
+    private fun deleting(code: Int, body: String, status: String = "{}", check: (AppFeature.State, WireFixture, (Int) -> String) -> Unit) = runBlocking {
+        val answering = WireFixture { if (it.route == "GET /v1/plans/status") Reply.Json(200, status) else Reply.Json(code, body) }
         try {
             val effects = detachedScope(coroutineContext)
             shared.run { shared(ServerSharedKeys.rhobearAccount).set(RhobearAccount("rho_session_1", "me@example.com")) }
@@ -281,6 +364,23 @@ class AccountSignInTests {
     fun anAppStorePlanIsCancelledWithAppleFirst() = deleting(409, """{"error":"apple_subscription_still_active"}""") { state, _, text ->
         assertEquals("rho_session_1", savedAccount?.token)
         assertEquals(text(R.string.app_account_delete_apple_plan), state.account.error)
+    }
+
+    /** The cloud says which store still renews the plan, so the person is sent to the right one, plans on sale here or not. */
+    @Test
+    fun aStorePlanIsCancelledWhereItIsBilledFirst() {
+        for ((channel, message) in listOf(
+            "google" to R.string.app_plans_delete_first,
+            "apple" to R.string.app_account_delete_apple_plan,
+            // Not known: no store is named rather than the wrong one.
+            null to R.string.app_account_delete_failed,
+            "web" to R.string.app_account_delete_failed,
+        )) {
+            deleting(409, """{"error":"store_plan_still_renewing"}""", status = if (channel == null) """{"active":true}""" else """{"active":true,"channel":"$channel"}""") { state, _, text ->
+                assertEquals("rho_session_1", savedAccount?.token)
+                assertEquals(channel, text(message), state.account.error)
+            }
+        }
     }
 
     @Test

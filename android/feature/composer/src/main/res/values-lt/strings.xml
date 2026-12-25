@@ -85,7 +85,7 @@
     <string name="composer_request_summary_show_command_action">Rodyti visą komandą</string>
     <string name="composer_request_summary_show_details_action">Rodyti visą informaciją</string>
     <string name="composer_request_show_scope_action">Rodyti, dėl ko daugiau neklaus</string>
-    <string name="composer_request_allow_once">Leisti vieną kartą</string>
+    <string name="composer_request_always">Visada</string>
     <string name="composer_request_sending_description">Siunčiama</string>
 
     <!-- Request review sheet -->
@@ -164,6 +164,7 @@
     <string name="composer_attachment_menu_files">Failai</string>
     <string name="composer_attachment_menu_location">Vieta</string>
     <string name="composer_attachment_menu_paste">Įklijuoti</string>
+    <string name="composer_attachment_menu_connectors">Sąsajos</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Naujas seansas</string>
     <string name="composer_autocomplete_skill">Įgūdis</string>
@@ -198,10 +199,93 @@
     <string name="composer_request_dismiss_failed">Nepavyko atsisakyti užklausos</string>
     <string name="composer_request_answer_failed">Nepavyko išsiųsti atsakymo</string>
     <string name="composer_request_reply_failed">Nepavyko išsiųsti atsakymo</string>
-    <string name="composer_request_deny">Atmesti</string>
     <string name="composer_request_decline_placeholder">Nurodykite, ką daryti vietoj to</string>
     <string name="composer_request_reason_description">Priežastis</string>
     <string name="composer_request_failed">Užklausa nepavyko</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s nori %2$s</string>
+    <string name="composer_guard_wipe">Ištrinti %1$s</string>
+    <string name="composer_guard_delete_folder">Ištrinti visą aplanką %1$s</string>
+    <string name="composer_guard_delete_many">Ištrinti daug failų iš aplanko %1$s</string>
+    <string name="composer_guard_delete_outside">Ištrinti %1$s, už šio seanso aplanko ribų</string>
+    <string name="composer_guard_delete_work">Šnekinti darbą, kurio nėra išsaugota git</string>
+    <string name="composer_guard_overwrite">Keisti %1$s, už šio seanso aplanko ribų</string>
+    <string name="composer_guard_send_mail">Siųsti laišką jūsų vardu</string>
+    <string name="composer_guard_send_web">Siųsti kažką į %1$s</string>
+    <string name="composer_guard_send_github">Įrašyti į GitHub jūsų vardu</string>
+    <string name="composer_guard_send_connector">Siųsti kažką jūsų vardu</string>
+    <string name="composer_guard_publish_main">Dėlioti savo darbą į %1$s</string>
+    <string name="composer_guard_publish_force">Perrašyti %1$s visiems</string>
+    <string name="composer_guard_publish_branch">Ištrinti %1$s visiems</string>
+    <string name="composer_guard_publish_package">Publikavti paketą visiems</string>
+    <string name="composer_guard_publish_site">Dėlioti naują versiją internete</string>
+    <string name="composer_guard_money">Skirti pinigų: %1$s</string>
+    <string name="composer_guard_secret_read">Skaityti %1$s, kur saugomi raktai arba slaptažodžiai</string>
+    <string name="composer_guard_secret_write">Keisti %1$s, kur saugomi raktai arba slaptažodžiai</string>
+    <string name="composer_guard_install_add">Įdiegti %1$s šioje serveryje</string>
+    <string name="composer_guard_install_remove">Pašalinti %1$s iš šio serverio</string>
+    <string name="composer_guard_install_connector">Pridėti sąsają %1$s</string>
+    <string name="composer_guard_system_admin">Dirbti kaip administratorius</string>
+    <string name="composer_guard_system_startup">Paleisti kažką automatiškai šioje serveryje</string>
+    <string name="composer_guard_system_firewall">Keisti tiekimo sieną arba virusų apsaugą</string>
+    <string name="composer_guard_system_settings">Keisti nustatymus šioje serveryje</string>
+    <string name="composer_guard_rules">Keisti, kas gali veikti automatiškai</string>
+    <string name="composer_guard_server">Eiti į %1$s, kitą serverį</string>
+    <string name="composer_guard_server_admin">Eiti į %1$s, kitą serverį, kaip administratorius</string>
+    <string name="composer_guard_hidden">Vykdyti kažką, kurios niekas negali perskaityti į prieiną</string>
+    <string name="composer_guard_change_file">Keisti %1$s</string>
+    <string name="composer_guard_change_command">Vykdyti komandą, kuri kąį keičia</string>
+    <string name="composer_guard_change_tool">Naudoti %1$s</string>
+    <string name="composer_guard_connector_write">Keisti kažką %1$s</string>
+    <string name="composer_guard_connector_send">Siųsti kažką su %1$s</string>
+    <string name="composer_guard_connector_delete">Ištrinti kažką %1$s</string>
+    <string name="composer_guard_connector_unmarked">Naudoti %1$s, kuris nėra nurodęs, ar keičia kažką</string>
+    <string name="composer_guard_where">Kur</string>
+    <string name="composer_guard_to">Į</string>
+    <string name="composer_guard_about">Apie</string>
+    <string name="composer_guard_says">Sako</string>
+    <string name="composer_guard_with">Su</string>
+    <string name="composer_guard_as">Kaip</string>
+    <string name="composer_guard_also">Taip pat</string>
+    <string name="composer_guard_why">Kodėl</string>
+    <string name="composer_guard_undo">Anuliuoti</string>
+    <string name="composer_guard_publish_where">%1$s, visiems, kurie tai naudoja</string>
+    <string name="composer_guard_computer_place">%1$s, serveryje</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Tikžiūrėti</string>
+    <string name="composer_guard_may_change">Gali keisti</string>
+    <string name="composer_guard_scope_chat">Šiame seanse</string>
+    <string name="composer_guard_scope_folder">Šiame aplankoje</string>
+    <string name="composer_guard_scope_server">Šiame serveryje</string>
+    <string name="composer_guard_scope_connector">Su šia sąsaja</string>
+    <string name="composer_guard_scope_everywhere">Visur šioje serveryje</string>
+    <string name="composer_guard_level_choice_description">Ką gali daryti ten</string>
+    <string name="composer_guard_level_look_stopped">Šis yra daugiau nei tikžiūrimas: jis stabdytas, ir %1$s girdėja, kad gali tik žiūrėti.</string>
+    <string name="composer_guard_level_look">Jis skaito ir sąrašo. OpenRho stabdo visą komandą, kurią nežino, kaip skaitymą.</string>
+    <string name="composer_guard_level_live">Šis serveris pažymėtas kaip Live: jį naudojama dabar. Todėl klausiamas kiekvieną kartą, niekada visada.</string>
+    <string name="composer_guard_level_change">Jį galima keisti, perkrauti ir ištrinti ten.</string>
+    <string name="composer_guard_waits_since">Laukiama nuo %1$s</string>
+    <string name="composer_guard_allowed_from_now">Leista nuo šiol: %1$s. Atšaukti galima nustatymuose, skyriuje Ką tai gali daryti.</string>
+    <string name="composer_guard_scope_selected">Pasirinktas</string>
+    <string name="composer_guard_yes_once">Taip, vieną kartą</string>
+    <string name="composer_guard_yes_chat">Taip, šiame seanse</string>
+    <string name="composer_guard_always">Visada…</string>
+    <string name="composer_guard_asked_each_time">Klausiamas kiekvieną kartą</string>
+    <string name="composer_guard_always_allow">Leiskite visada</string>
+    <string name="composer_guard_yes_add">Taip, pridėkite.</string>
+    <string name="composer_guard_no_description">Ne. Siunčia tai, ką rašote žinutės lauke, kaip tai, ką daryti vietoj to.</string>
+    <string name="composer_guard_undo_publish">Taip, su kitu pokyčiu viršuje.</string>
+    <string name="composer_guard_undo_yes">Taip</string>
+    <string name="composer_guard_undo_delete">Ne. Jis neina į šiukšlės.</string>
+    <string name="composer_guard_undo_sent">Ne. Išsiųsta yra išsiųsta.</string>
+    <string name="composer_guard_undo_no">Ne</string>
+    <string name="composer_guard_back">Atgal</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d failas</item>
+        <item quantity="few">%1$s. %2$d failai</item>
+        <item quantity="many">%1$s. %2$d failų</item>
+        <item quantity="other">%1$s. %2$d failų</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">OpenRho prieiga prie vietos išjungta. Įjunkite ją nustatymuose.</string>
     <string name="composer_location_unavailable">Nepavyko nustatyti jūsų vietos.</string>
@@ -216,4 +300,9 @@
     <string name="composer_model_list_full_description">Visas ekranas</string>
     <string name="composer_model_list_half_description">Pusė ekrano</string>
     <string name="composer_model_favorite_description">Pridėti prie mėgstamiausių</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s kontekstas</string>
+    <string name="composer_model_sees_pictures_description">Mato paveikslėlius</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Mąstymas apmokestinamas kaip išvestis.</string>
 </resources>

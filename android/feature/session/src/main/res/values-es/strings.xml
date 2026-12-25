@@ -2,12 +2,64 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">En ejecución</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Listo</string>
+    <string name="session_state_pull_request_open">Solicitud de cambios abierta</string>
+    <string name="session_state_merged">Fusionada</string>
+    <string name="session_state_needs_you">Te necesita</string>
+    <string name="session_state_needs_you_sign_in">Te necesita: iniciar sesión</string>
+    <string name="session_state_working">Trabajando</string>
+    <string name="session_state_waiting">Esperando</string>
+    <string name="session_state_waiting_timer">Esperando un temporizador</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Esperando un temporizador hasta %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Esperando el límite</string>
+    <string name="session_state_waiting_limit_until">Esperando el límite hasta %1$s</string>
+    <string name="session_state_waiting_agent">Esperando un agente</string>
+    <string name="session_state_waiting_agent_until">Esperando un agente hasta %1$s</string>
+    <string name="session_state_stopped">Detenida</string>
+    <string name="session_state_stopped_error">Detenida: un error</string>
+    <string name="session_state_stopped_credit">Detenida: sin créditos</string>
+    <string name="session_state_stopped_limit">Detenida: límite del plan</string>
+    <string name="session_state_stopped_by_you">Detenida: por ti</string>
+    <string name="session_state_unknown">Desconocido</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">En vivo</string>
+    <string name="session_pushed_closed">Cerrada</string>
+    <string name="session_pushed_draft">Borrador</string>
+    <string name="session_pushed_conflict">Conflicto</string>
+    <string name="session_pushed_checks_failed">Comprobaciones fallidas</string>
+    <string name="session_pushed_needs_work">Requiere cambios</string>
+    <string name="session_pushed_checks_running">Comprobaciones en curso</string>
+    <string name="session_pushed_reviewed">Revisada</string>
+    <string name="session_pushed_pushed">Enviado</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Enviado directo a %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d archivo, +%3$d −%4$d</item>
+        <item quantity="many">%1$s, %2$d archivos, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d archivos, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d más</item>
+        <item quantity="many">%1$d más</item>
+        <item quantity="other">%1$d más</item>
+    </plurals>
+    <string name="session_pushed_open_site">Abrir sitio</string>
+    <string name="session_pushed_view_pull_request">Ver solicitud de cambios</string>
+    <string name="session_pushed_open_pull_request">Abrir solicitud de cambios</string>
+    <string name="session_pushed_sign_in">Inicia sesión en GitHub en tu servidor para ver las comprobaciones aquí.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Mostrar subagentes, scripts y shells en ejecución</string>
     <string name="session_background_work_collapsed_description">Contraído</string>
     <string name="session_background_work_expanded_description">Expandido</string>
     <string name="session_background_work_open_subagent_label">Abrir la sesión del subagente</string>
     <string name="session_background_work_show_shell_label">Mostrar la salida del shell</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Recomendado</string>
+    <string name="session_for_you_placeholder">Dilo con tus propias palabras</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Mostrar el objetivo</string>
     <string name="session_goal_following">Siguiendo el objetivo</string>
@@ -49,6 +101,7 @@
     <string name="session_delivery_queue">Poner en cola</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Elegir dónde iniciar la sesión</string>
+    <string name="session_draft_computer_choose">Elegir servidor</string>
     <string name="session_project_choose_folder">Elegir carpeta…</string>
     <string name="session_project_all_projects">Todos los proyectos</string>
     <string name="session_project_selected_description">Seleccionada</string>
@@ -62,10 +115,19 @@
     <string name="session_folder_empty_title">No hay carpetas</string>
     <string name="session_folder_search_empty_title">Sin resultados para «%1$s»</string>
     <string name="session_folder_search_empty_message">Revisa la ortografía o prueba otra búsqueda.</string>
+    <string name="session_files_title">Archivos</string>
+    <string name="session_files_search">Buscar archivos</string>
+    <string name="session_files_menu">Más</string>
+    <string name="session_files_show_hidden">Mostrar archivos ocultos</string>
+    <string name="session_files_empty">No hay nada en esta carpeta.</string>
+    <string name="session_files_no_match">No hay ningún archivo con ese nombre.</string>
+    <string name="session_files_open_failed">No se pudo abrir la carpeta</string>
+    <string name="session_files_search_failed">No se pudo buscar en esta carpeta</string>
+    <string name="session_files_add_to_message">Añadir al mensaje</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Editar servidor…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Prueba a preguntar</string>
+    <string name="session_starter_prompts_title">¿Qué hacemos primero?</string>
     <string name="session_starter_prompt_pick_label">Añadir al mensaje</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">No se pudo renombrar</string>
@@ -81,6 +143,17 @@
     <string name="session_fork">Bifurcar</string>
     <string name="session_toggle_on_description">Activado</string>
     <string name="session_toggle_off_description">Desactivado</string>
+    <string name="session_menu_thinking">Pensando</string>
+    <string name="session_menu_thinking_open">Siempre abierto</string>
+    <string name="session_menu_thinking_folded">Plegado</string>
+    <string name="session_menu_thinking_hidden">Oculto</string>
+    <string name="session_guard_menu_title">¿Con qué libertad puede trabajar?</string>
+    <string name="session_guard_mode_ask">Pregúntame primero</string>
+    <string name="session_guard_mode_big">Pregunta por cosas grandes</string>
+    <string name="session_guard_mode_go">Solo adelante</string>
+    <string name="session_guard_go_sign_description">«Solo adelante» está activado. No pregunta nada. Toca para que vuelva a preguntar por cosas grandes.</string>
+    <string name="session_guard_switch_on_computer">Actívalo en tu servidor</string>
+    <string name="session_read_answers_aloud">Leer respuestas en voz alta</string>
     <string name="session_export">Exportar</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +162,18 @@
     <string name="session_sheet_unknown_description">Desconocido</string>
     <string name="session_sheet_context_tokens">%1$s tokens</string>
     <string name="session_sheet_cost">Coste</string>
+    <string name="session_timers">Temporizadores</string>
+    <string name="session_timers_every">Cada %1$s</string>
+    <string name="session_timers_next">Siguiente: %1$s</string>
+    <string name="session_timers_waits">Espera %1$s</string>
+    <string name="session_timers_paused">En pausa</string>
+    <string name="session_timers_last_failed">La última ejecución falló</string>
+    <string name="session_timers_options">Opciones de %1$s</string>
+    <string name="session_timers_pause">Pausar</string>
+    <string name="session_timers_resume">Reanudar</string>
+    <string name="session_timers_delete">Eliminar temporizador</string>
+    <string name="session_timers_delete_title">¿Eliminar este temporizador?</string>
+    <string name="session_timers_failed">No se pudo cambiar el temporizador</string>
     <string name="session_sheet_media">Multimedia</string>
     <string name="session_sheet_media_value">Archivos y enlaces</string>
     <string name="session_delete_session">Eliminar sesión</string>
@@ -142,7 +227,6 @@
     <string name="session_back_to_main_description">Volver a la sesión principal</string>
     <string name="session_header_open_from_catch_up_label">Abrir la sesión y salir de «Ponerse al día»</string>
     <string name="session_header_show_details_label">Mostrar detalles de la sesión</string>
-    <string name="session_header_idle_description">En reposo</string>
     <string name="session_header_syncing_description">Sincronizando</string>
     <string name="session_header_last_known_description">Último estado conocido</string>
     <string name="session_menu_more_description">Más</string>
@@ -154,6 +238,8 @@
     <string name="session_menu_export_expanded_description">Expandido</string>
     <string name="session_menu_export_collapsed_description">Contraído</string>
     <string name="session_info">Información de la sesión</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Continuar en %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">No se pudo cargar la sesión</string>
     <string name="session_location_share_failed_title">No se pudo compartir la ubicación</string>
@@ -194,7 +280,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">En reposo</string>
     <string name="session_activity_starting_up">Iniciando</string>
     <string name="session_activity_thinking">Pensando</string>
     <string name="session_activity_long_work">Trabajo prolongado</string>
@@ -206,6 +291,27 @@
     <string name="session_activity_failed">Falló</string>
     <string name="session_working_stopping">Deteniendo…</string>
     <string name="session_status_working">Trabajando</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Escribiendo la respuesta</string>
+    <string name="session_now_waiting">Esperando al modelo</string>
+    <string name="session_now_words">%1$s palabras</string>
+    <string name="session_now_silent">Sin respuesta desde hace %1$s</string>
+    <string name="session_now_checking">Sin respuesta desde hace %1$s. Comprobando la conexión</string>
+    <string name="session_now_lost">Conexión perdida. Intentándolo de nuevo</string>
+    <string name="session_now_reading">Leyendo %1$s</string>
+    <string name="session_now_writing">Escribiendo %1$s</string>
+    <string name="session_now_editing">Editando %1$s</string>
+    <string name="session_now_searching">Buscando «%1$s»</string>
+    <string name="session_now_running">Ejecutando %1$s</string>
+    <string name="session_now_asking">Preguntando a %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">mostrar los pensamientos</string>
+    <string name="session_now_hide_thoughts">ocultar los pensamientos</string>
+    <string name="session_thinking_still">Sigue pensando.</string>
+    <string name="session_thinking_answer_now">Responder ya</string>
+    <string name="session_thinking_less">Pensar menos</string>
+    <string name="session_thinking_keep_going">Continuar</string>
+    <string name="session_thinking_ask_failed">No se pudo contactar con el modelo. Sigue pensando</string>
     <string name="session_status_needs_input">Necesita tu respuesta</string>
     <string name="session_status_done">Listo</string>
 
@@ -242,6 +348,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Enviar mensaje</string>
     <string name="session_stop_description">Detener</string>
+    <string name="session_talk_title">Hablar con Rho</string>
+    <string name="session_talk_how">Di lo que quieres y haz una pausa: Rho responde en voz alta. Háblale encima o toca la bola para detenerlo.</string>
+    <string name="session_talk_stays_here">Gratis, sin clave. Tu voz se queda en este dispositivo; solo las palabras van a esta sesión.</string>
+    <string name="session_talk_leaves">Sin clave. Este dispositivo todavía no puede convertir tu voz en texto por sí solo en tu idioma, así que lo hace su servicio de voz en los servidores del fabricante. Las palabras van a esta sesión.</string>
+    <string name="session_talk_needs_key">La voz que elegiste aún no tiene clave. Mientras tanto puedes hablar gratis.</string>
+    <string name="session_talk_needs_update">La voz que elegiste necesita una versión más nueva de OpenRho en tu servidor. Mientras tanto puedes hablar gratis.</string>
+    <string name="session_talk_start">Empezar a hablar</string>
     <string name="session_start_voice_call_description">Iniciar llamada de voz</string>
     <string name="session_model_level_default">Predeterminado</string>
 
@@ -249,6 +362,17 @@
     <string name="session_server_reconnecting">Reconectando a %1$s…</string>
     <string name="session_server_connect_failed">No se pudo conectar a %1$s</string>
     <string name="session_server_sign_in_failed">No se pudo iniciar sesión en %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho está cerrado en %1$s</string>
+    <string name="session_server_switched_off">El acceso desde el teléfono está desactivado en %1$s</string>
+    <string name="session_server_lost">%1$s está apagado o no tiene internet</string>
+    <string name="session_server_not_connected">%1$s no está conectado</string>
+    <string name="session_server_no_internet">No tienes internet</string>
+    <string name="session_server_chats_readable">Tus chats siguen aquí para leerlos</string>
+    <string name="session_server_maybe_closed">Puede que OpenRho esté cerrado allí</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Visto por última vez: %1$s</string>
+    <string name="session_server_seen_just_now">Visto por última vez: ahora mismo</string>
     <string name="session_server_pair_again">Volver a emparejar</string>
     <string name="session_server_try_again_click_label">volver a intentar</string>
     <string name="session_server_pair_again_click_label">volver a emparejar</string>
@@ -266,6 +390,20 @@
     <string name="session_move_failed_reason">No se pudo mover la sesión</string>
     <string name="session_delivery_waiting_to_send">Esperando para enviar</string>
     <string name="session_create_failed">No se pudo crear la sesión.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Actualiza OpenRho en este servidor para empezar algo aquí.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">No se pudo activar %1$s. El mensaje espera.</string>
+    <string name="session_chat_connectors_title">Conectores</string>
+    <string name="session_chat_connectors_loading">Cargando…</string>
+    <string name="session_chat_connectors_empty">Este servidor no ofrece conectores.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Usa un poco más: %1$s</string>
+    <string name="session_chat_connectors_not_ready">No conectado</string>
+    <string name="session_chat_connectors_connect_hint">Conéctalo en tu servidor.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Usa un poco más en total: %1$s</string>
+    <string name="session_chat_connectors_free">No añade nada a la respuesta.</string>
     <string name="session_switch_agent_failed">No se pudo cambiar de agente: %1$s</string>
     <string name="session_switch_model_failed">No se pudo cambiar de modelo: %1$s</string>
     <string name="session_pending_send_now_failed_details">No se pudo enviar ahora el mensaje pendiente: %1$s</string>
@@ -312,9 +450,11 @@
     <string name="session_context_accessibility_value">%1$d%% usado de %2$s tokens</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">¿Qué hace este proyecto?</string>
-    <string name="session_starter_code_tour">Explícame brevemente el código</string>
-    <string name="session_starter_recent_changes">¿Qué ha cambiado aquí últimamente?</string>
+    <string name="session_starter_downloads">Revisa mis Descargas y dime qué se puede quitar. No cambies nada todavía.</string>
+    <string name="session_no_models_title">Queda una cosa, en tu servidor</string>
+    <string name="session_no_models_note">OpenRho ahí pregunta con qué quiere pensar. Elige uno y podrás hablar con él desde aquí.</string>
+    <string name="session_no_models_done">Listo, empieza</string>
+    <string name="session_starter_set_up">Ayúdame a configurar %1$s en OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">No se pudo actualizar la salida</string>

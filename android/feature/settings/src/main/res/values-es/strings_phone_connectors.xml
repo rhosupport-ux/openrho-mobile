@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Conectores en tu %1$s</string>
+    <string name="settings_phone_connectors_intro">Tu %1$s se comunica directamente con un conector. Lo que un modelo escriba en él sale de tu %1$s; cada vez te lo pregunta primero.</string>
+    <string name="settings_phone_connectors_no_model">Ningún modelo de aquí puede usar uno todavía. Los que sí puedan lo dicen en la página anterior.</string>
+    <string name="settings_phone_connectors_ours">Conectar RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Herramientas nuestras. Inicias sesión una vez.</string>
+    <string name="settings_phone_connectors_ours_footer">Algunas de sus herramientas usan tu crédito de RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Otro conector, por su dirección</string>
+    <string name="settings_phone_connectors_key">Clave</string>
+    <string name="settings_phone_connectors_key_show">Tengo una clave para él</string>
+    <string name="settings_phone_connectors_connect">Conectar</string>
+    <string name="settings_phone_connectors_another_footer">Sirve cualquier servidor MCP. Si pide iniciar sesión, se abre su página. Una clave se queda en tu %1$s.</string>
+    <string name="settings_phone_connectors_pick">Elegir sus herramientas</string>
+    <string name="settings_phone_connectors_on">%1$d de %2$d herramientas activas</string>
+    <string name="settings_phone_connectors_check">Comprobar de nuevo</string>
+    <string name="settings_phone_connectors_remove">Quitar</string>
+    <string name="settings_phone_connectors_remove_title">¿Quitar este conector?</string>
+    <string name="settings_phone_connectors_remove_more">Los modelos de tu %1$s ya no pueden usar %2$s, y aquí se cierra tu sesión en él.</string>
+    <string name="settings_phone_connectors_keep">Conservarlo</string>
+    <string name="settings_phone_connectors_footer">Un modelo en un teléfono mantiene hasta %1$d herramientas separadas. Activa las que necesites.</string>
+</resources>

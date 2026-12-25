@@ -39,7 +39,12 @@ data class OpenCodeClientError(
     val transportException: String? = null,
     /** The request this answered was already settled, or is gone, on the server: trying again can't help. */
     val requestSettled: Boolean = false,
+    /** The computer's or the relay's own name for why it refused ([refusal]), when it is one the app acts on. */
+    val refusal: String? = null,
 ) : Exception(message) {
+
+    /** From away the computer answers this only to a phone that was let in through the key door. */
+    val isPhoneNotLetIn: Boolean get() = refusal == "phone_not_let_in"
 
     /**
      * The server answered `LocationNotFoundError`: the folder the request is scoped to (a
@@ -109,6 +114,18 @@ data class OpenCodeClientError(
             val refusedConnect = tag == "InvalidRequestError" && (tagged["kind"] as? JsonPrimitive)?.content == "integration_authorization"
             if (tag != "CommandExecutionError" && !refusedConnect) return null
             return (tagged["message"] as? JsonPrimitive)?.takeIf { it.isString }?.content
+        }
+
+        private val refusals = setOf(
+            "phone_not_let_in", "machine_scope", "ForbiddenError", "key_gone", "key_format", "key_refused", "provider_unknown",
+        )
+
+        /** Why a request was refused, for the few reasons the app has an answer to. */
+        fun refusal(body: ByteArray): String? {
+            val answer = runCatching { Json.parseToJsonElement(body.decodeToString()) as? JsonObject }.getOrNull() ?: return null
+            return listOf("kind", "error", "_tag").firstNotNullOfOrNull { name ->
+                (answer[name] as? JsonPrimitive)?.takeIf { it.isString }?.content?.takeIf(refusals::contains)
+            }
         }
 
         /** A request that got no answer from the server. */

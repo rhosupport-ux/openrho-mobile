@@ -55,11 +55,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Nahlásit tuto odpověď</string>
     <string name="transcript_reply_listen_description">Poslechnout odpověď</string>
-    <string name="transcript_reply_listen_loading">Načítání zvuku odpovědi</string>
     <string name="transcript_reply_listen_pause">Pozastavit</string>
     <string name="transcript_reply_listen_resume">Pokračovat</string>
-    <string name="transcript_reply_listen_failed">Tuto odpověď se nepodařilo přehrát</string>
-    <string name="transcript_reply_listen_unavailable">Poslech není na tomto serveru k dispozici</string>
+    <string name="transcript_reply_listen_stop">Zastavit poslech</string>
+    <string name="transcript_reply_listen_retry">Poslechnout znovu</string>
+    <string name="transcript_listen_back">O 15 sekund zpět</string>
+    <string name="transcript_listen_forward">O 15 sekund vpřed</string>
+    <string name="transcript_listen_speed">Rychlost</string>
+    <string name="transcript_listen_ready">Hlas se připravuje…</string>
+    <string name="transcript_listen_volume">Hlasitost je úplně stažená.</string>
+    <string name="transcript_listen_busy">Zvuk používá hovor. Klepnutím na ! to zkuste znovu.</string>
+    <string name="transcript_listen_no_sound">Žádný zvuk. Klepnutím na ! zkusíte jiný hlas.</string>
+    <string name="transcript_listen_no_voice">Tento telefon nemá hlas pro čtení. Přidejte ho v nastavení převodu textu na řeč v Androidu.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Chyba kopírování</string>
@@ -147,17 +154,67 @@
     <string name="transcript_tool_group_updates">Aktualizace</string>
     <string name="transcript_thought">Myšlenka</string>
     <string name="transcript_thinking">Myšlení</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Přemýšlení: %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Tento model své myšlenky nesdílel.</string>
+    <string name="transcript_thought_summary">Toto je shrnutí. Tvůrce modelu neposílá úplné myšlenky.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d myšlenka</item>
         <item quantity="few">%1$d myšlenky</item>
         <item quantity="many">%1$d myšlenky</item>
         <item quantity="other">%1$d myšlenek</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Použit %1$d nástroj</item>
-        <item quantity="few">Použity %1$d nástroje</item>
-        <item quantity="many">Použito %1$d nástroje</item>
-        <item quantity="other">Použito %1$d nástrojů</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s, a další</string>
+    <string name="transcript_tools_searched_web">hledali na webu</string>
+    <string name="transcript_tools_searched_files">hledali v souborech</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">přečteno %1$s</string>
+    <string name="transcript_tools_changed_one">změněno %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">přečteno %1$d stránka</item>
+        <item quantity="few">přečteno %1$d stránky</item>
+        <item quantity="many">přečteno %1$d stránek</item>
+        <item quantity="other">přečteno %1$d stránek</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">přečteno %1$d soubor</item>
+        <item quantity="few">přečteno %1$d soubory</item>
+        <item quantity="many">přečteno %1$d souborů</item>
+        <item quantity="other">přečteno %1$d souborů</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">změněno %1$d soubor</item>
+        <item quantity="few">změněno %1$d soubory</item>
+        <item quantity="many">změněno %1$d souborů</item>
+        <item quantity="other">změněno %1$d souborů</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">spuštěno %1$d příkaz</item>
+        <item quantity="few">spuštěno %1$d příkazy</item>
+        <item quantity="many">spuštěno %1$d příkazů</item>
+        <item quantity="other">spuštěno %1$d příkazů</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">spuštěno %1$d skript</item>
+        <item quantity="few">spuštěno %1$d skripty</item>
+        <item quantity="many">spuštěno %1$d skriptů</item>
+        <item quantity="other">spuštěno %1$d skriptů</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">%1$d dotázaný agent</item>
+        <item quantity="few">%1$d dotázaní agenti</item>
+        <item quantity="many">%1$d dotázaných agentů</item>
+        <item quantity="other">%1$d dotázaných agentů</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">použito %1$s %2$d krát</item>
+        <item quantity="few">použito %1$s %2$d krát</item>
+        <item quantity="many">použito %1$s %2$d krát</item>
+        <item quantity="other">použito %1$s %2$d krát</item>
     </plurals>
 
     <!-- Question rows -->

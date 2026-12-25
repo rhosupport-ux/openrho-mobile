@@ -1,5 +1,8 @@
 package ai.opencode.feature.session
 
+import ai.opencode.server.chat.ChatSide
+import java.time.LocalDate
+import java.time.ZoneId
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -103,6 +106,11 @@ internal fun SessionFeature.restorePersistedComposer(state: State): State {
     var next = state
     restore.restoredDraft?.let { next = next.applyPersistedDraft(it) }
     next = next.copy(draftProject = restore.draftProject, outboxDraftID = restore.outboxDraftID)
+    if (next.session == null && restore.draftBecameSession == null) {
+        val waiting = composerPersistence.loadOutbox(state.server.persistenceID, null)
+            .firstOrNull { (it.draftID ?: it.pending.messageID) == next.outboxDraftID }
+        waiting?.pending?.chatHome?.let { next = next.copy(chatSide = ChatSide.Chat, chatHome = it) }
+    }
     val became = restore.draftBecameSession
     if (became != null) {
         next = next.copy(
@@ -119,12 +127,18 @@ internal fun SessionFeature.restorePersistedComposer(state: State): State {
 
 /** The entry's session, or a new one in its directory, reconciling first. */
 private fun SessionFeature.restoredDeliveryJob(
-    @Suppress("UNUSED_PARAMETER") entry: RestoredOutboxEntry,
+    entry: RestoredOutboxEntry,
     sessionID: String?,
     newSessionDirectory: String,
     state: State,
 ): PromptOutbox.Job {
-    val target = if (sessionID != null) SessionFeature.SendTarget.Existing(sessionID) else SessionFeature.SendTarget.NewSession(newSessionDirectory)
+    val home = entry.pending.chatHome
+    val target = when {
+        sessionID != null -> SessionFeature.SendTarget.Existing(sessionID)
+        // A Chat chat's first message still makes a Chat chat, in the folder of the day it was written.
+        home != null -> SessionFeature.SendTarget.NewSession(home, home, entry.updatedAt.atZone(ZoneId.systemDefault()).toLocalDate())
+        else -> SessionFeature.SendTarget.NewSession(newSessionDirectory)
+    }
     return SessionFeature.deliveryJob(
         target = target,
         server = state.server,

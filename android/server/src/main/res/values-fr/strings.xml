@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">Impossible de joindre le serveur OpenRho</string>
     <string name="server_error_folder_gone">Le dossier n’existe plus</string>
     <string name="server_error_uploads_unsupported">Ce serveur ne prend pas en charge les pièces jointes. Mettez à jour OpenRho sur votre serveur.</string>
+    <string name="server_error_chat_connectors_unsupported">Ce serveur n’a pas de connecteurs de session. Mettez à jour OpenRho dessus.</string>
     <string name="server_error_archiving_unsupported">Ce serveur ne prend pas en charge l’archivage. Mettez à jour OpenRho sur votre serveur.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -215,8 +216,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Désactivé</string>
+    <string name="server_model_variant_on">Activé</string>
     <string name="server_model_variant_extra_high">Très élevé</string>
     <string name="server_model_variant_max">Max</string>
     <string name="server_delivery_steering">Orientation</string>
     <string name="server_delivery_queued">En file d’attente</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Répond sans Internet</string>
 </resources>

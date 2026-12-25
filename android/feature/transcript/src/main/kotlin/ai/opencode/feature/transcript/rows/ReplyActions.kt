@@ -9,6 +9,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.R
+import ai.opencode.feature.transcript.ReplyListen
 import ai.opencode.feature.transcript.ReplyListenState
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.feature.transcript.user.TranscriptDragPayload
@@ -29,6 +30,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,11 +43,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -53,6 +58,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.stateDescription
+import ai.opencode.core.ui.SFSymbol
+import ai.opencode.feature.transcript.LocalListenProgress
+import java.text.NumberFormat
 import kotlin.math.max
 import kotlin.math.min
 import kotlinx.coroutines.delay
@@ -104,18 +119,19 @@ object ReplyCopyGlyph {
 }
 
 /**
- * Under a finished reply: copy the whole reply as Markdown (iOS `ReplyActions`), and Listen
- * (OpenRho, spec §13; no iOS counterpart). The reply's texts are parsed and serialized at tap
+ * Under a finished reply: copy the whole reply as Markdown, or listen to it (iOS `ReplyActions`). The reply's texts are parsed and serialized at tap
  * time; `SessionFeature` plays `.tap` and writes the clipboard for `TranscriptAction.CopyTextTapped`,
  * and owns playback for `TranscriptAction.ListenTapped`, as on iOS for Copy.
  */
 @Composable
 fun ReplyActions(
     texts: List<String>,
-    listenState: ReplyListenState = ReplyListenState.Idle,
+    listen: ReplyListen = ReplyListen(),
     modifier: Modifier = Modifier,
-    /** Null while the server can't read a reply aloud: no Listen button. */
+    /** Null where nothing reads aloud: no Listen button. */
     onListen: (() -> Unit)? = null,
+    onListenMove: (seconds: Int) -> Unit = {},
+    onListenSpeed: () -> Unit = {},
     /** Null where nothing can take a report: no Report button. */
     onReport: (() -> Unit)? = null,
     onCopy: (String) -> Unit,
@@ -135,11 +151,13 @@ fun ReplyActions(
     // Dragging the glyph carries the reply as Markdown (iOS `.markdownBlocks(blocks)`).
     val dragPayload = remember(texts) { TranscriptDragPayload.MarkdownBlocks(texts.flatMap { OpenCodeMarkdownBlock.blocks(it) }) }
     val label = if (copied) stringResource(CoreR.string.common_copied) else stringResource(R.string.transcript_reply_copy_description)
+    val isReading = onListen != null && (listen.state == ReplyListenState.Playing || listen.state == ReplyListenState.Paused)
     Row(modifier) {
         // Its slot already starts 15 dp out from the text, 1 dp from the screen's edge; the target goes no further.
         ReplyCopyGlyph.Glyph(
             copied = copied,
             modifier = Modifier
+                .then(if (isReading) Modifier.align(Alignment.CenterVertically) else Modifier)
                 .offset(x = ReplyCopyGlyph.leading)
                 .rowHitTarget(
                     top = TranscriptMetrics.flowHalf,
@@ -155,29 +173,47 @@ fun ReplyActions(
                         },
                 ),
         )
-        if (onListen != null) ReplyListenGlyph(listenState, onListen)
-        if (onReport != null) ReplyReportGlyph(onReport)
+        if (isReading) ReplyPlayBarButton(R.string.transcript_listen_back, Modifier.align(Alignment.CenterVertically), { onListenMove(-JUMP_SECONDS) }) { JumpGlyph(isForward = false) }
+        if (onListen != null) ReplyListenGlyph(listen.state, if (isReading) Modifier.align(Alignment.CenterVertically) else Modifier, onListen)
+        if (isReading) {
+            ReplyPlayBarButton(R.string.transcript_listen_forward, Modifier.align(Alignment.CenterVertically), { onListenMove(JUMP_SECONDS) }) { JumpGlyph(isForward = true) }
+            val speed = "${NumberFormat.getNumberInstance().format(listen.speed)}×"
+            ReplyPlayBarButton(R.string.transcript_listen_speed, Modifier.align(Alignment.CenterVertically), onListenSpeed, value = speed) {
+                Text(speed, color = OpenCodeTheme.colors.secondaryText, style = OpenCodeTextStyles.footnote, fontWeight = FontWeight.SemiBold, maxLines = 1, softWrap = false)
+            }
+            if (listen.note == null && listen.sentence == null) ReplyListenProgress(Modifier.align(Alignment.CenterVertically).weight(1f))
+        }
+        // The bar takes the row while it reads.
+        if (onReport != null && !isReading) ReplyReportGlyph(onReport)
+        val said = listen.sentence ?: listen.note?.let { stringResource(it) }
+        said?.let { note ->
+            Text(
+                note,
+                Modifier.align(Alignment.CenterVertically).weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+                color = OpenCodeTheme.colors.secondaryText,
+                style = OpenCodeTextStyles.footnote,
+            )
+        }
     }
 }
 
-/** The reply's Listen button, one [ReplyCopyGlyph.slot] beside Copy (OpenRho, spec §13). */
+/** The reply's Listen button, one [ReplyCopyGlyph.slot] beside Copy. */
 @Composable
-private fun ReplyListenGlyph(state: ReplyListenState, onListen: () -> Unit) {
+private fun ReplyListenGlyph(state: ReplyListenState, modifier: Modifier, onListen: () -> Unit) {
     // Same dynamic-type cap as the copy glyph so the row never grows unevenly.
     val scale = min(LocalDensity.current.fontScale, 1.35f)
     val size = (17f * scale).dp
     val label = stringResource(
         when (state) {
             ReplyListenState.Idle -> R.string.transcript_reply_listen_description
-            ReplyListenState.Loading -> R.string.transcript_reply_listen_loading
+            ReplyListenState.Loading -> R.string.transcript_reply_listen_stop
             ReplyListenState.Playing -> R.string.transcript_reply_listen_pause
             ReplyListenState.Paused -> R.string.transcript_reply_listen_resume
-            ReplyListenState.Failed -> R.string.transcript_reply_listen_failed
-            ReplyListenState.Unavailable -> R.string.transcript_reply_listen_unavailable
+            ReplyListenState.Failed -> R.string.transcript_reply_listen_retry
         },
     )
     Box(
-        Modifier
+        modifier
             .width(ReplyCopyGlyph.slot)
             .rowHitTarget(
                 top = TranscriptMetrics.flowHalf,
@@ -211,13 +247,77 @@ private fun ReplyListenGlyph(state: ReplyListenState, onListen: () -> Unit) {
                     size = size,
                     tint = when (current) {
                         ReplyListenState.Failed -> OpenCodeTheme.colors.danger
-                        ReplyListenState.Unavailable -> OpenCodeTheme.colors.secondaryText.copy(alpha = 0.4f)
                         else -> OpenCodeTheme.colors.secondaryText
                     },
                 )
             }
         }
     }
+}
+
+private const val JUMP_SECONDS = 15
+
+/** One button of the play bar, at least the row's own slot wide. [value] is what it stands at. */
+@Composable
+private fun ReplyPlayBarButton(@StringRes label: Int, modifier: Modifier, onClick: () -> Unit, value: String? = null, glyph: @Composable () -> Unit) {
+    val description = stringResource(label)
+    Box(
+        modifier
+            .widthIn(min = ReplyCopyGlyph.slot)
+            .rowHitTarget(
+                top = TranscriptMetrics.flowHalf,
+                bottom = ReplyCopyGlyph.targetBottom,
+                leading = 0.dp,
+                target = Modifier
+                    .rowClickable(onClick = onClick)
+                    .clearAndSetSemantics {
+                        contentDescription = description
+                        if (value != null) stateDescription = value
+                        role = Role.Button
+                        onClick { onClick(); true }
+                    },
+            ),
+        contentAlignment = Alignment.Center,
+    ) { glyph() }
+}
+
+/** An arrow round the 15 it jumps; Material has none for 15. Media controls keep their sides in right-to-left text. */
+@Composable
+private fun JumpGlyph(isForward: Boolean) {
+    val size = 22f * min(LocalDensity.current.fontScale, 1.35f)
+    Box(contentAlignment = Alignment.Center) {
+        OpenCodeIcon(
+            SFSymbol.ArrowCounterclockwise,
+            contentDescription = null,
+            modifier = Modifier.graphicsLayer { scaleX = if (isForward) -1f else 1f },
+            size = size.dp,
+            tint = OpenCodeTheme.colors.secondaryText,
+        )
+        Text(
+            NumberFormat.getIntegerInstance().format(JUMP_SECONDS),
+            Modifier.offset(y = (size * 0.06f).dp),
+            color = OpenCodeTheme.colors.secondaryText,
+            fontSize = with(LocalDensity.current) { (size * 0.34f).dp.toSp() },
+            fontWeight = FontWeight.Bold,
+            maxLines = 1,
+            softWrap = false,
+        )
+    }
+}
+
+/** How far the reading is. */
+@Composable
+private fun ReplyListenProgress(modifier: Modifier) {
+    val progress by LocalListenProgress.current.collectAsState()
+    val colors = OpenCodeTheme.colors
+    LinearProgressIndicator(
+        progress = { progress },
+        modifier = modifier.padding(horizontal = 8.dp).height(3.dp),
+        color = colors.secondaryText,
+        trackColor = colors.secondaryText.copy(alpha = 0.2f),
+        gapSize = 0.dp,
+        drawStopIndicator = {},
+    )
 }
 
 /** The reply's Report button (OpenRho), one [ReplyCopyGlyph.slot] after the others: opens the report sheet. */

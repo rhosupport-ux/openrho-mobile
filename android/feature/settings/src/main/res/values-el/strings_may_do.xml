@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Τι μπορεί να κάνει</string>
+    <string name="settings_may_do_every_chat">Κάθε συνεδρία</string>
+    <string name="settings_may_do_every_chat_footer">Αλλάξτε το για μία συνεδρία στο μενού της συνεδρίας. Για κάθε συνεδρία, αλλάξτε το στον διακομιστή σας.</string>
+    <string name="settings_may_do_mode_ask">Ρωτάει πρώτα εσάς</string>
+    <string name="settings_may_do_mode_big">Ρωτάει για μεγάλα πράγματα</string>
+    <string name="settings_may_do_mode_go">Προχωράει μόνο του</string>
+    <string name="settings_may_do_allowed_header">Επιτρέπεται πάντα</string>
+    <string name="settings_may_do_empty">Τίποτα ακόμη. Σας ρωτάει κάθε φορά.</string>
+    <string name="settings_may_do_take_back">Αναίρεση</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Αναίρεση %1$s</string>
+    <string name="settings_may_do_take_back_footer">Αναιρέστε ένα και θα σας ρωτήσει ξανά.</string>
+    <string name="settings_may_do_place_chat">Σε μία συνεδρία</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">Στον φάκελο %1$s</string>
+    <string name="settings_may_do_place_one_folder">Σε έναν φάκελο</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Στον %1$s</string>
+    <string name="settings_may_do_place_one_server">Σε έναν διακομιστή</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Με %1$s</string>
+    <string name="settings_may_do_place_one_connector">Με έναν συνδετήρα</string>
+    <string name="settings_may_do_place_everywhere">Παντού σε αυτόν τον διακομιστή</string>
+    <string name="settings_may_do_place_computer">Σε αυτόν τον διακομιστή</string>
+    <string name="settings_may_do_load_failed_title">Δεν φορτώθηκε τι μπορεί να κάνει</string>
+    <string name="settings_may_do_update_title">Ενημέρωση του OpenRho στον διακομιστή σας</string>
+    <string name="settings_may_do_update_description">Η έκδοσή του δεν έχει ακόμη αυτή τη λίστα.</string>
+</resources>

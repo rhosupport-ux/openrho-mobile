@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Ин онҳоро аз сервер барои ҳамаи муштариён хориҷ мекунад.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Ба посухи шумо ниёз дорад</string>
-    <string name="drawer_inbox_working">Кор карда истодааст</string>
     <string name="drawer_inbox_unread">Нохонда</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Собитшуда</string>
     <string name="drawer_row_muted_state">Бе огоҳӣ</string>
     <string name="drawer_row_hidden_state">Пинҳоншуда</string>
-    <string name="drawer_row_needs_input_state">Ба посухи шумо ниёз дорад</string>
-    <string name="drawer_row_working_state">Кор карда истодааст</string>
     <string name="drawer_row_unread_state">Нохонда</string>
     <string name="drawer_row_unsent_failed_state">Фиристода нашуд</string>
     <string name="drawer_row_unsent_sending_state">Фиристода мешавад</string>

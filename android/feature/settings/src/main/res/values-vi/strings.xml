@@ -52,9 +52,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Thông báo</string>
     <string name="settings_email_support">Gửi email cho bộ phận hỗ trợ</string>
-    <string name="settings_notifications_notify_about">Thông báo về</string>
-    <string name="settings_notifications_level_all">Mọi thứ</string>
-    <string name="settings_notifications_level_attention">Chỉ khi cần tôi</string>
     <string name="settings_notifications_off_footer">Nhận thông báo khi phiên hoàn tất, đặt câu hỏi hoặc cần cấp quyền.</string>
     <string name="settings_notifications_blocked_footer">Thông báo cho OpenRho đang tắt trong cài đặt Android.</string>
     <string name="settings_notifications_unsupported_footer">Máy chủ này không hỗ trợ thông báo. Hãy cập nhật OpenRho trên máy chủ của bạn.</string>
@@ -73,9 +70,12 @@
     <string name="settings_sessions_verbosity_medium">Trung bình</string>
     <string name="settings_sessions_verbosity_high">Cao</string>
     <string name="settings_sessions_verbosity_low_summary">Các lần gọi công cụ được thu gọn thành một dòng.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Mỗi lần gọi công cụ nằm trên một dòng riêng.</string>
-    <string name="settings_sessions_verbosity_high_summary">Lệnh shell, chỉnh sửa và suy nghĩ cũng hiển thị chi tiết.</string>
-    <string name="settings_sessions_show_thinking">Hiện suy luận</string>
+    <string name="settings_sessions_verbosity_medium_summary">Khi tác nhân đang làm việc, mỗi lần gọi công cụ nằm trên một dòng riêng.</string>
+    <string name="settings_sessions_verbosity_high_summary">Lệnh shell và chỉnh sửa cũng hiển thị chi tiết.</string>
+    <string name="settings_sessions_thinking">Suy nghĩ</string>
+    <string name="settings_sessions_thinking_open">Luôn mở</string>
+    <string name="settings_sessions_thinking_folded">Thu gọn</string>
+    <string name="settings_sessions_thinking_hidden">Ẩn</string>
     <string name="settings_sessions_new_sessions_header">Phiên mới</string>
     <string name="settings_sessions_server_default">Mặc định của máy chủ</string>
     <string name="settings_sessions_default_agent">Tác nhân mặc định</string>
@@ -88,6 +88,8 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">Hiển thị tất cả %1$d máy chủ</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Kết nối</string>
@@ -146,7 +148,6 @@
     <string name="settings_connections_command_note">%1$s sẽ chạy lệnh này để đăng nhập.</string>
     <string name="settings_connections_run_command">Chạy lệnh</string>
     <string name="settings_connections_command_waiting">Đang chờ lệnh hoàn tất</string>
-    <string name="settings_connections_claude_description">Dùng gói Claude của bạn hoặc tài khoản đăng nhập Claude Code khác. Hãy cài đặt Claude Code trên %1$s và đăng nhập tại đó trước.</string>
     <string name="settings_connections_connected_title">Đã kết nối %1$s</string>
     <string name="settings_connections_loading_models">Đang tải mô hình…</string>
     <string name="settings_connections_choose_model">Chọn mô hình</string>
@@ -223,6 +224,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Giọng nói</string>
     <string name="settings_voice_call_setup_header">Thiết lập cuộc gọi</string>
+    <string name="settings_voice_read_aloud_header">Đọc to</string>
+    <string name="settings_voice_read_aloud_automatic">Tự động</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Giọng mà Android dùng cho ngôn ngữ của bạn</string>
+    <string name="settings_voice_read_aloud_numbered">Giọng %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Tải thêm giọng trong phần cài đặt chuyển văn bản thành lời nói của Android.</string>
+    <string name="settings_voice_read_aloud_sample">Xin chào, tôi là Rho. Tôi đọc câu trả lời của bạn như thế này.</string>
+    <string name="settings_voice_read_aloud_failed">Không phát được giọng này.</string>
     <string name="settings_voice_calls_header">Cuộc gọi</string>
     <string name="settings_voice_raise_to_talk_hint">Bật/tắt việc bắt đầu cuộc gọi qua loa thoại khi đưa điện thoại lên tai trong một phiên</string>
     <string name="settings_voice_enable">Cho phép dùng giọng nói</string>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Изтегляне на модели</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">На пауза на %1$d%%</string>
+    <string name="phone_download_checking">Проверка на файла…</string>
+    <string name="phone_download_ready">Готово</string>
+    <string name="phone_download_failed">Неуспешно изтегляне</string>
+    <string name="phone_download_waiting">Изчаква</string>
+    <string name="phone_download_pause">Пауза</string>
+</resources>

@@ -79,7 +79,7 @@
     <string name="composer_request_summary_show_command_action">Tunjukkan arahan penuh</string>
     <string name="composer_request_summary_show_details_action">Tunjukkan butiran penuh</string>
     <string name="composer_request_show_scope_action">Tunjukkan perkara yang tidak akan ditanya lagi</string>
-    <string name="composer_request_allow_once">Benarkan sekali</string>
+    <string name="composer_request_always">Sentiasa</string>
     <string name="composer_request_sending_description">Menghantar</string>
 
     <!-- Request review sheet -->
@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">Fail</string>
     <string name="composer_attachment_menu_location">Lokasi</string>
     <string name="composer_attachment_menu_paste">Tampal</string>
+    <string name="composer_attachment_menu_connectors">Penyambung</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Sesi baharu</string>
     <string name="composer_autocomplete_skill">Kemahiran</string>
@@ -189,10 +190,90 @@
     <string name="composer_request_dismiss_failed">Tidak dapat mengabaikan permintaan</string>
     <string name="composer_request_answer_failed">Tidak dapat menghantar jawapan</string>
     <string name="composer_request_reply_failed">Tidak dapat menghantar balasan</string>
-    <string name="composer_request_deny">Tolak</string>
     <string name="composer_request_decline_placeholder">Beritahu apa yang perlu dibuat sebaliknya</string>
     <string name="composer_request_reason_description">Sebab</string>
     <string name="composer_request_failed">Permintaan gagal</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s mahu %2$s</string>
+    <string name="composer_guard_wipe">memadam %1$s</string>
+    <string name="composer_guard_delete_folder">memadam seluruh folder %1$s</string>
+    <string name="composer_guard_delete_many">memadam banyak fail dalam %1$s</string>
+    <string name="composer_guard_delete_outside">memadam %1$s, di luar folder sesi ini</string>
+    <string name="composer_guard_delete_work">membuang kerja yang belum disimpan dalam Git</string>
+    <string name="composer_guard_overwrite">tukar %1$s, di luar folder sesi ini</string>
+    <string name="composer_guard_send_mail">hantar e-mel atas nama anda</string>
+    <string name="composer_guard_send_web">hantar sesuatu kepada %1$s</string>
+    <string name="composer_guard_send_github">siarkan di GitHub atas nama anda</string>
+    <string name="composer_guard_send_connector">hantar sesuatu atas nama anda</string>
+    <string name="composer_guard_publish_main">letakkan kerja anda pada %1$s</string>
+    <string name="composer_guard_publish_force">menimpa %1$s untuk semua orang</string>
+    <string name="composer_guard_publish_branch">memadam %1$s untuk semua orang</string>
+    <string name="composer_guard_publish_package">menerbitkan pakej untuk semua orang</string>
+    <string name="composer_guard_publish_site">meletakkan versi baharu dalam talian</string>
+    <string name="composer_guard_money">membelanjakan wang: %1$s</string>
+    <string name="composer_guard_secret_read">membaca %1$s, tempat kunci atau kata laluan berada</string>
+    <string name="composer_guard_secret_write">tukar %1$s, tempat kunci atau kata laluan berada</string>
+    <string name="composer_guard_install_add">memasang %1$s pada komputer ini</string>
+    <string name="composer_guard_install_remove">mengalihsistem %1$s dari komputer ini</string>
+    <string name="composer_guard_install_connector">menambah penysambung %1$s</string>
+    <string name="composer_guard_system_admin">bekerja sebagai pentadbir</string>
+    <string name="composer_guard_system_startup">memulakan sesuatu secara automatik pada komputer ini</string>
+    <string name="composer_guard_system_firewall">tukar firewall atau perlindungan virus</string>
+    <string name="composer_guard_system_settings">tukar tetapan komputer ini</string>
+    <string name="composer_guard_rules">tukar apa yang boleh dilakukannya sendiri</string>
+    <string name="composer_guard_server">masuk ke %1$s, komputer lain</string>
+    <string name="composer_guard_server_admin">masuk ke %1$s, komputer lain, sebagai pentadbir</string>
+    <string name="composer_guard_hidden"> menjalankan sesuatu yang tiada siapa boleh baca lebih awal</string>
+    <string name="composer_guard_change_file">tukar %1$s</string>
+    <string name="composer_guard_change_command">jalankan arahan yang mengubah sesuatu</string>
+    <string name="composer_guard_change_tool">gunakan %1$s</string>
+    <string name="composer_guard_connector_write">tukar sesuatu dalam %1$s</string>
+    <string name="composer_guard_connector_send">hantar sesuatu dengan %1$s</string>
+    <string name="composer_guard_connector_delete">memadam sesuatu dalam %1$s</string>
+    <string name="composer_guard_connector_unmarked">gunakan %1$s, yang tidak memberitahu sama ada ia mengubah sesuatu</string>
+    <string name="composer_guard_where">Di mana</string>
+    <string name="composer_guard_to">Kepada</string>
+    <string name="composer_guard_about">Mengenai</string>
+    <string name="composer_guard_says">Kata</string>
+    <string name="composer_guard_with">Dengan</string>
+    <string name="composer_guard_as">Sebagai</string>
+    <string name="composer_guard_also">Juga</string>
+    <string name="composer_guard_why">Kenapa</string>
+    <string name="composer_guard_undo">Undur</string>
+    <string name="composer_guard_publish_where">%1$s, untuk semua orang yang menggunakannya</string>
+    <string name="composer_guard_computer_place">%1$s, pada komputer</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Lihat sahaja</string>
+    <string name="composer_guard_may_change">Boleh mengubah sesuatu</string>
+    <string name="composer_guard_scope_chat">Dalam sesi ini</string>
+    <string name="composer_guard_scope_folder">Dalam folder ini</string>
+    <string name="composer_guard_scope_server">Pada pelayan ini</string>
+    <string name="composer_guard_scope_connector">Dengan penysambung ini</string>
+    <string name="composer_guard_scope_everywhere">Di seluruh komputer ini</string>
+    <string name="composer_guard_level_choice_description">Apa yang boleh dilakukan di sana</string>
+    <string name="composer_guard_level_look_stopped">Yang ini lebih daripada lihat sahaja: ia dihentikan, dan %1$s tahu ia hanya boleh melihat.</string>
+    <string name="composer_guard_level_look">Ia membaca dan menyenaraikan. OpenRho hentikan setiap arahan yang tidak diketahui sebagai bacaan.</string>
+    <string name="composer_guard_level_live">Pelayan ini ditanda Live: orang guna sekarang. Jadi setiap kali akan ditanya, bukan Sentiasa.</string>
+    <string name="composer_guard_level_change">Ia boleh tukar, mulakan semula dan padam di sana.</string>
+    <string name="composer_guard_waits_since">Menunggu sejak %1$s</string>
+    <string name="composer_guard_allowed_from_now">Dibenarkan dari sekarang: %1$s. Tarik balik dalam Tetapan, Apa Yang Boleh Ia Lakukan.</string>
+    <string name="composer_guard_scope_selected">Dipilih</string>
+    <string name="composer_guard_yes_once">Ya, sekali sahaja</string>
+    <string name="composer_guard_yes_chat">Ya, dalam sesi ini</string>
+    <string name="composer_guard_always">Sentiasa…</string>
+    <string name="composer_guard_asked_each_time">Ditanya setiap kali</string>
+    <string name="composer_guard_always_allow">Benarkan sentiasa</string>
+    <string name="composer_guard_yes_add">Ya, tambahkannya</string>
+    <string name="composer_guard_no_description">Tidak. Hantar apa yang tertulis dalam medan mesej sebagai apa yang perlu dibuat ganti</string>
+    <string name="composer_guard_undo_publish">Ya, dengan satu perubahan lagi di atasnya</string>
+    <string name="composer_guard_undo_yes">Ya</string>
+    <string name="composer_guard_undo_delete">Tidak. Ia tidak masuk ke Tong Sampah</string>
+    <string name="composer_guard_undo_sent">Tidak. Yang dihantar sudah dihantar</string>
+    <string name="composer_guard_undo_no">Tidak</string>
+    <string name="composer_guard_back">Kembali</string>
+    <plurals name="composer_guard_files">
+        <item quantity="other">%1$s. %2$d fail</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">Akses lokasi untuk OpenRho dimatikan. Hidupkannya dalam Tetapan.</string>
     <string name="composer_location_unavailable">Tidak dapat mencari lokasi anda.</string>
@@ -207,4 +288,9 @@
     <string name="composer_model_list_full_description">Penuh</string>
     <string name="composer_model_list_half_description">Separuh</string>
     <string name="composer_model_favorite_description">Jadikan kegemaran</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">Konteks %1$s</string>
+    <string name="composer_model_sees_pictures_description">Melihat gambar</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Pemikiran dicaj sebagai output.</string>
 </resources>

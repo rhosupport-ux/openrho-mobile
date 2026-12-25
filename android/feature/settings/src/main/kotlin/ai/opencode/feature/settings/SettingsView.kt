@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.motion.MotionPhase
@@ -26,6 +27,7 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.OpenCodeTopBar
 import ai.opencode.core.ui.OpenCodeTopBarBackButton
+import ai.opencode.core.ui.ThisDevice
 import ai.opencode.core.ui.rememberOpenCodeLargeTopBarScrollBehavior
 import ai.opencode.core.ui.rememberOverscrollIfContentScrolls
 import ai.opencode.core.ui.AccessibilityFocusRequest
@@ -33,7 +35,12 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
+import ai.opencode.feature.settings.keydoor.KeyDoorPresenter
+import ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsView
+import ai.opencode.feature.settings.phonemodels.PhoneModelsView
+import ai.opencode.feature.settings.serverdetails.ConnectorsSettingsView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
+import ai.opencode.feature.settings.serverdetails.SkillsSettingsView
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewSmallerListPage
@@ -102,9 +109,11 @@ fun SettingsView(store: SettingsStore, modifier: Modifier = Modifier) {
     LaunchedEffect(store) { store.send(SettingsFeature.Action.Task) }
     val path by store.observe { it.path }
     val root by store.observe { it.root }
+    val keyDoor by store.observe { it.keyDoor }
     val backStack: List<SettingsRoute> = remember(path) {
         listOf<SettingsRoute>(SettingsRoute.Root) + path.mapIndexed { index, page -> SettingsRoute.Page(index, page) }
     }
+    keyDoor?.let { door -> KeyDoorPresenter(door) { store.send(SettingsFeature.Action.KeyDoor(it)) } }
     Box(modifier.fillMaxSize()) {
         // Pages move on Material's shared axis (and the back gesture previews the pop) instead of
         // Navigation 3's default 0.7 s cross-fade.
@@ -148,17 +157,26 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.AddProvider -> AddProviderSettingsView(store)
         SettingsPage.Models -> ModelVisibilitySettingsView(store)
         is SettingsPage.ModelProvider -> ModelVisibilityProviderView(store, page.providerID)
+        SettingsPage.WhatMayItDo -> WhatMayItDoView(store)
+        SettingsPage.Skills -> SkillsSettingsView(store)
+        SettingsPage.Connectors -> ConnectorsSettingsView(store)
         SettingsPage.Voice -> VoiceSettingsView(store)
+        SettingsPage.PhoneModels -> PhoneModelsView(store)
+        SettingsPage.PhoneConnectors -> PhoneConnectorsView(store)
         is SettingsPage.VoiceProvider -> VoiceProviderDetailPage(store, page.opensAccount)
         SettingsPage.VoiceAccount -> VoiceProviderAccountPage(store)
         SettingsPage.VoiceDelegator -> VoiceDelegatorSettingsPage(store)
         SettingsPage.CallVoicePicker -> CallVoicePickerView(store)
+        SettingsPage.ListenVoicePicker -> ListenVoicePickerView(store)
+        is SettingsPage.VoiceMakerModels -> VoiceMakerModelsPage(store, page.part, page.makerID)
+        is SettingsPage.VoiceMakerVoices -> VoiceMakerVoicesPage(store, page.makerID, page.modelID)
         SettingsPage.CallHistory -> CallHistoryView(store)
         is SettingsPage.CallReplay -> CallReplayView(store, page.log)
         SettingsPage.Notifications -> NotificationSettingsView(store)
         SettingsPage.WhatsNew -> WhatsNewListPage(store)
         is SettingsPage.WhatsNewDetail -> WhatsNewDetailPage(store, page.entryID)
         SettingsPage.WhatsNewSmallerChanges -> WhatsNewSmallerListPage(store)
+        SettingsPage.Licenses -> LicensesSettingsView(store)
         SettingsPage.ServerDetails -> ServerDetailsPage(store)
         is SettingsPage.Experimental -> ExperimentalSettingsView(store, focus = page.focus?.let(ExperimentalFeature::fromRawValue))
         SettingsPage.Developer -> DeveloperSettingsView(store)
@@ -177,11 +195,27 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
  * New's entry page does) keeps the small bar, its title fading in over 0.15 s once the page's title
  * scrolls under it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsPageScaffold(
     title: String,
     store: SettingsStore,
+    modifier: Modifier = Modifier,
+    titleVisible: Boolean = true,
+    drawsOwnTitle: Boolean = false,
+    listState: LazyListState = rememberLazyListState(),
+    actions: @Composable RowScope.() -> Unit = {},
+    bottomBar: @Composable () -> Unit = {},
+    content: LazyListScope.() -> Unit,
+) = SettingsPageScaffold(
+    title, { store.send(SettingsFeature.Action.BackTapped) }, modifier, titleVisible, drawsOwnTitle, listState, actions, bottomBar, content,
+)
+
+/** The same page outside Settings' own stack: [onBack] is what its Back control does. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsPageScaffold(
+    title: String,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
     /** False hides the bar's title (fading on the swap role), as What's New's entry page does until its own title scrolls under the bar. */
     titleVisible: Boolean = true,
@@ -199,7 +233,7 @@ fun SettingsPageScaffold(
         rememberOpenCodeLargeTopBarScrollBehavior(listState)
     }
     val back: @Composable () -> Unit = {
-        OpenCodeTopBarBackButton(onClick = { store.send(SettingsFeature.Action.BackTapped) })
+        OpenCodeTopBarBackButton(onClick = onBack)
     }
     MaterialTheme(
         colorScheme = MaterialTheme.colorScheme,
@@ -259,7 +293,6 @@ fun SettingsPageScaffold(
 private fun SettingsRootPage(store: SettingsStore) {
     val voiceModeEnabled by remember { shared(SharedKeys.voiceModeEnabled).flow }.collectAsState()
     val developerMode by remember { shared(SharedKeys.developerMode).flow }.collectAsState()
-    val hideModels by remember { shared(ExperimentalFeature.hideModels.key).flow }.collectAsState()
     val notificationPermission by store.observe { it.notifications.permission }
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
     val push = { page: SettingsPage ->
@@ -268,7 +301,11 @@ private fun SettingsRootPage(store: SettingsStore) {
     }
 
     CompositionLocalProvider(LocalSettingsRowIcons provides true) {
-        SettingsPageScaffold(title = stringResource(CoreR.string.common_settings), store = store) {
+        SettingsPageScaffold(
+            title = stringResource(CoreR.string.common_settings),
+            store = store,
+            actions = { AppearanceModeMenu { store.send(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.AppearanceColorSchemeChanged(it))) } },
+        ) {
             item(key = "connection", contentType = "connection") {
                 ConnectionCard(
                     store,
@@ -290,15 +327,27 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(stringResource(R.string.settings_sessions_title), "bubble.left.fill", SettingsTint.Blue, modifier = returnFocus.on(SettingsPage.Sessions)) { push(SettingsPage.Sessions) }
                 SettingsDivider(inset = true)
                 SettingsRow(stringResource(R.string.settings_connections_title), "key.fill", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.Connections)) { push(SettingsPage.Connections) }
-                if (ExperimentalFeature.hideModels.isActive(hideModels)) {
-                    SettingsDivider(inset = true)
-                    SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }
-                }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_models_title), "cpu", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Models)) { push(SettingsPage.Models) }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_may_do_title), "hand.raised.fill", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatMayItDo)) { push(SettingsPage.WhatMayItDo) }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_skills_title), "book.closed", SettingsTint.Purple, modifier = returnFocus.on(SettingsPage.Skills)) { push(SettingsPage.Skills) }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_connectors_title), "server.rack", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.Connectors)) { push(SettingsPage.Connectors) }
                 if (LaunchFeatures.voiceCalls) {
                     SettingsDivider(inset = true)
                     SettingsRow(stringResource(R.string.settings_voice_title), "waveform", SettingsTint.Indigo, modifier = returnFocus.on(SettingsPage.Voice), badge = if (voiceModeEnabled) stringResource(R.string.settings_value_on) else null) {
                         push(SettingsPage.Voice)
                     }
+                }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_phone_models_title, ThisDevice.name), "iphone", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.PhoneModels)) {
+                    push(SettingsPage.PhoneModels)
+                }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_phone_connectors_title, ThisDevice.name), "link", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.PhoneConnectors)) {
+                    push(SettingsPage.PhoneConnectors)
                 }
                 if (notificationPermission != null) {
                     SettingsDivider(inset = true)
@@ -311,6 +360,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsRow(stringResource(R.string.settings_whats_new_title), "sparkles", SettingsTint.Orange, modifier = returnFocus.on(SettingsPage.WhatsNew)) { push(SettingsPage.WhatsNew) }
                 SettingsDivider(inset = true)
                 EmailSupportRow()
+                SettingsDivider(inset = true)
+                PrivacyPolicyRow()
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_licenses_title), "doc.text", SettingsTint.Gray, modifier = returnFocus.on(SettingsPage.Licenses)) { push(SettingsPage.Licenses) }
             }
             settingsSection(
                 key = "experimental",
@@ -344,6 +397,16 @@ private fun EmailSupportRow() {
         SupportEmail.open(context)
     }
 }
+
+@Composable
+private fun PrivacyPolicyRow() {
+    val links = LocalUriHandler.current
+    SettingsRow(stringResource(R.string.settings_privacy_policy), "hand.raised.fill", SettingsTint.Blue, showsChevron = false) {
+        runCatching { links.openUri(PRIVACY_POLICY) }
+    }
+}
+
+internal const val PRIVACY_POLICY = "https://rhobear.ai/privacy.html#p-openrho"
 
 object SupportEmail {
     const val ADDRESS = "support@rhobear.ai"

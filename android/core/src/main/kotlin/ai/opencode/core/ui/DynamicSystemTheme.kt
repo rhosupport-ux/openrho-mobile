@@ -121,6 +121,8 @@ object DynamicSystemTheme {
             destructive = scheme.error,
             danger = scheme.error,
             warning = SystemColors.orange(isDark).color,
+            done = SystemColors.green(isDark).color,
+            note = SystemColors.blue(isDark).color,
             bodyTextResolver = bodyResolver,
         )
     }

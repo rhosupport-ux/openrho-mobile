@@ -269,6 +269,9 @@ sealed class ServerVoiceError(message: String) : Exception(message) {
     companion object {
         const val unsupportedServerNotice = "This server needs a newer OpenRho for voice calls"
 
+        /** A call that didn't start because the server's voice models list no key for it. */
+        const val missingKeyNotice = "This server doesn’t have a key for voice calls"
+
         fun fromHTTPResponse(statusCode: Int, data: ByteArray): ServerVoiceError {
             if (statusCode == 404) return UnsupportedRoute
             val extracted = extractServerMessage(data)

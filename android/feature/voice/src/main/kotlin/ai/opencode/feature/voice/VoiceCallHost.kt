@@ -6,7 +6,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID
 
-/** Internal host test seam, with no UI or release entry point. */
+/** What the host needs of any call; the free call and the tests' stand-ins are no [VoiceSessionCoordinator]. */
 internal interface VoiceCallTestingCoordinator {
     suspend fun checkIsFinished(): Boolean
     suspend fun setAtEar(atEar: Boolean)
@@ -19,6 +19,7 @@ class VoiceCallHost {
     private val dispatcher = Dispatchers.Default.limitedParallelism(1)
     private var current: VoiceCallTestingCoordinator? = null
     private val coordinator get() = current as? VoiceSessionCoordinator<*, *, *>
+    private val free get() = current as? FreeCallCoordinator
     private var startingAttemptID: UUID? = null
     private var nextAtEarSequence = 0
     private var latestAppliedAtEarSequence = 0
@@ -61,7 +62,21 @@ class VoiceCallHost {
             null -> throw ServerVoiceError.InvalidResponse
         }
     }
-    private suspend fun launch(coordinator: VoiceSessionCoordinator<*, *, *>, start: suspend () -> Flow<VoiceCallEvent>): Flow<VoiceCallEvent> {
+    /** The free call: no key, no server, no voice model. */
+    suspend fun startFree(
+        atEar: Boolean, audio: VoiceAudioClient, feed: FreeCallFeed, ears: FreeCallEars, mouth: FreeCallMouth, voice: () -> String?,
+    ): Flow<VoiceCallEvent> = withContext(dispatcher) {
+        val attemptID = dependency(UuidClient).next()
+        startingAttemptID = attemptID; pendingAtEar = null
+        endCurrent()
+        if (startingAttemptID != attemptID) throw CancellationException()
+        val startsAtEar = pendingAtEar?.takeIf { it.attemptID == attemptID }?.value ?: atEar
+        pendingAtEar = null; startingAttemptID = null
+        val coordinator = FreeCallCoordinator(ears, mouth, voice)
+        launch(coordinator) { coordinator.start(startsAtEar, audio, feed.open()) }
+    }
+    suspend fun hush() = withContext(dispatcher) { free?.hush(); Unit }
+    private suspend fun launch(coordinator: VoiceCallTestingCoordinator, start: suspend () -> Flow<VoiceCallEvent>): Flow<VoiceCallEvent> {
         current = coordinator
         try { return start() }
         catch (error: Throwable) {
@@ -71,24 +86,37 @@ class VoiceCallHost {
             throw error
         }
     }
-    suspend fun completeFunction(callID: String, output: String) = withContext(dispatcher) { coordinator?.completeFunction(callID, output); Unit }
+    suspend fun completeFunction(callID: String, output: String) = withContext(dispatcher) {
+        free?.completeFunction(callID, output)
+        coordinator?.completeFunction(callID, output)
+        Unit
+    }
     suspend fun noteProgressActivity(callID: String, activity: String?) = withContext(dispatcher) { (current as? LiveCallCoordinator)?.noteProgressActivity(callID, activity); Unit }
     suspend fun stopProgressLine(callID: String) = withContext(dispatcher) { (current as? LiveCallCoordinator)?.stopProgressLine(callID); Unit }
     suspend fun announce(text: String, sessionID: String? = null, promptIDs: List<String> = emptyList()) = withContext(dispatcher) {
         when (val coordinator = current) {
             is LiveCallCoordinator -> coordinator.announce(text, sessionID, promptIDs)
             is GeminiCallCoordinator -> coordinator.announce(text)
+            is FreeCallCoordinator -> coordinator.announce(text)
             else -> Unit
         }
     }
     suspend fun cancelPendingAnnouncements(promptIDs: List<String>) = withContext(dispatcher) { (current as? LiveCallCoordinator)?.cancelPendingAnnouncements(promptIDs); Unit }
-    suspend fun closeDelegation(callID: String, reason: VoiceDelegationCloseReason) = withContext(dispatcher) { coordinator?.closeDelegation(callID, reason); Unit }
+    suspend fun closeDelegation(callID: String, reason: VoiceDelegationCloseReason) = withContext(dispatcher) {
+        free?.closeDelegation(callID)
+        coordinator?.closeDelegation(callID, reason)
+        Unit
+    }
     suspend fun retarget() = withContext(dispatcher) { coordinator?.retarget(); Unit }
     suspend fun retarget(target: RhoOmniOptions) = withContext(dispatcher) {
         (current as? RhoOmniCallCoordinator)?.retarget(target)
         Unit
     }
-    suspend fun setMuted(muted: Boolean) = withContext(dispatcher) { coordinator?.setMuted(muted); Unit }
+    suspend fun setMuted(muted: Boolean) = withContext(dispatcher) {
+        free?.setMuted(muted)
+        coordinator?.setMuted(muted)
+        Unit
+    }
     suspend fun setAtEar(atEar: Boolean) = withContext(dispatcher) {
         val sequence = ++nextAtEarSequence
         val entryAttemptID = startingAttemptID

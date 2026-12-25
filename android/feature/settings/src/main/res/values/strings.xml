@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Appearance</string>
     <string name="settings_appearance_mode_header">Mode</string>
+    <string name="settings_appearance_mode_menu">Light or Dark</string>
     <string name="settings_appearance_theme">Theme</string>
 
     <!-- Appearance › Themes -->
@@ -10,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Search Themes</string>
     <string name="settings_themes_no_matches">No Matching Themes</string>
     <string name="settings_themes_preview_description">Transcript preview</string>
-    <string name="settings_themes_preview_user_message">Help me improve the session screen. Show me what you find and explain the changes.</string>
+    <string name="settings_themes_preview_user_message">Help me improve the chat screen. Show me what you find and explain the changes.</string>
     <string name="settings_themes_preview_reply">I found the layout issue in %1$s. The transcript and composer share the available height, so the keyboard is a useful stress test.</string>
 
     <!-- Language -->
@@ -55,16 +56,21 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notifications</string>
     <string name="settings_email_support">Email Support</string>
-    <string name="settings_notifications_notify_about">Notify About</string>
-    <string name="settings_notifications_level_all">Everything</string>
-    <string name="settings_notifications_level_attention">Only When It Needs Me</string>
-    <string name="settings_notifications_off_footer">Get a notification when a session finishes, asks a question or needs permission.</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_licenses_title">Open-Source Licenses</string>
+    <string name="settings_notifications_kind_needs_you">It Needs You</string>
+    <string name="settings_notifications_kind_finished">Finished</string>
+    <string name="settings_notifications_kind_failed">Something Went Wrong</string>
+    <string name="settings_notifications_kind_other_agents">Your Own Claude or Codex Asks</string>
+    <string name="settings_notifications_hide_words">Hide words on the lock screen</string>
+    <string name="settings_notifications_hide_words_summary">With hidden words, a notification says only that your agent is done or needs you.</string>
+    <string name="settings_notifications_off_footer">Get a notification when a chat finishes, asks a question or needs permission.</string>
     <string name="settings_notifications_blocked_footer">Notifications are turned off for OpenRho in Android settings.</string>
-    <string name="settings_notifications_unsupported_footer">This server doesn’t support notifications. Update OpenRho on your server.</string>
+    <string name="settings_notifications_unsupported_footer">This computer doesn’t send notifications yet. Update OpenRho on it.</string>
     <string name="settings_notifications_open_android_settings">Open Android Settings</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Sessions</string>
+    <string name="settings_sessions_title">Chats</string>
     <string name="settings_sessions_composer_header">Composer</string>
     <string name="settings_sessions_return_key_sends">Return Key Sends</string>
     <string name="settings_sessions_dictation">Dictation</string>
@@ -76,31 +82,68 @@
     <string name="settings_sessions_verbosity_medium">Medium</string>
     <string name="settings_sessions_verbosity_high">High</string>
     <string name="settings_sessions_verbosity_low_summary">Tool calls fold into one line.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Each tool call gets its own line.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell commands, edits and thoughts also show their details.</string>
-    <string name="settings_sessions_show_thinking">Show Thinking</string>
-    <string name="settings_sessions_new_sessions_header">New Sessions</string>
+    <string name="settings_sessions_verbosity_medium_summary">Each tool call gets its own line while the agent works.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell commands and edits also show their details.</string>
+    <string name="settings_sessions_thinking">Thinking</string>
+    <string name="settings_sessions_thinking_open">Always Open</string>
+    <string name="settings_sessions_thinking_folded">Folded</string>
+    <string name="settings_sessions_thinking_hidden">Hidden</string>
+    <string name="settings_sessions_new_sessions_header">New Chats</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>
-    <string name="settings_sessions_list_header">Session List</string>
+    <string name="settings_sessions_list_header">Chat List</string>
     <string name="settings_sessions_group_by">Group By</string>
-    <string name="settings_sessions_open_sessions">Open Sessions</string>
-    <string name="settings_sessions_open_sessions_footer">Open Sessions keeps the sessions you open at the top of the list until you close them.</string>
-    <string name="settings_sessions_servers_header">Show Sessions From</string>
-    <string name="settings_sessions_servers_footer">The session list also shows sessions from your other servers. Opening one switches to its server.</string>
+    <string name="settings_sessions_open_sessions">Open Chats</string>
+    <string name="settings_sessions_open_sessions_footer">Open Chats keeps the chats you open at the top of the list until you close them.</string>
+    <string name="settings_sessions_servers_header">Show Chats From</string>
+    <string name="settings_sessions_servers_footer">The chat list also shows chats from your other servers. Opening one switches to its server.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Show All %1$d Servers</item>
         <item quantity="other">Show All %1$d Servers</item>
     </plurals>
 
 
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Let This Phone Add Keys</string>
+    <string name="settings_keydoor_let_in">Let This Phone In</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s doesn’t know this phone yet. Let it in once, then you see its providers here and can add keys from anywhere.</string>
+    <string name="settings_keydoor_start">Scan the Code</string>
+    <string name="settings_keydoor_hint">On your computer, open Machines in OpenRho and choose Let a Phone Add Keys.</string>
+    <string name="settings_keydoor_no_camera">No Camera?</string>
+    <string name="settings_keydoor_use_digits">Use a Number Instead</string>
+    <string name="settings_keydoor_without_camera">On your computer, open Machines in OpenRho and choose Let a Phone Add Keys. It works with a number too.</string>
+    <string name="settings_keydoor_camera_off">Allow camera access in Settings to scan the code on your computer, or use a number instead.</string>
+    <string name="settings_keydoor_digits">On your computer, choose “No camera?” under the code and type this number:</string>
+    <string name="settings_keydoor_answer">Then type the four digits your computer shows:</string>
+    <string name="settings_keydoor_answer_label">Four digits</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Not the right digits. %1$d try left.</item>
+        <item quantity="other">Not the right digits. %1$d tries left.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Scan the Code Instead</string>
+    <string name="settings_keydoor_connecting">Connecting to %1$s…</string>
+    <string name="settings_keydoor_connected">Connected to %1$s</string>
+    <string name="settings_keydoor_other_code">That’s a different code. Scan the one under Let a Phone Add Keys on your computer.</string>
+    <string name="settings_keydoor_unsupported">OpenRho on %1$s is too old for this. Update it there, then try again.</string>
+    <string name="settings_keydoor_closed">That code has run out. Choose Let a Phone Add Keys on your computer again.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s isn’t the computer that shows the code, so nothing was connected. Switch to that computer first, then try again.</string>
+    <string name="settings_keydoor_wrong_digits">Three wrong tries. Start again with new digits.</string>
+    <string name="settings_keydoor_unreachable">Couldn’t reach %1$s. Check that it’s on and OpenRho is open.</string>
+    <string name="settings_keydoor_other">That didn’t work. Try again.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s doesn’t know this phone yet. Let it add keys first.</string>
+    <string name="settings_keydoor_key_gone">That key is no longer on %1$s.</string>
+    <string name="settings_keydoor_key_format">That doesn’t look like an API key.</string>
+    <string name="settings_keydoor_key_refused">%1$s couldn’t save that key.</string>
+    <string name="settings_keydoor_key_footer">Only %1$s can open the key. It’s saved there, and no phone can read it back.</string>
+    <string name="settings_keydoor_away_footer">Keys are saved on %1$s. From here you can add OpenAI and Google keys. Everything else is done on your computer.</string>
+
     <!-- Connections -->
-    <string name="settings_connections_title">Connections</string>
+    <string name="settings_connections_title">Keys</string>
     <string name="settings_connections_connected_header">Connected</string>
     <string name="settings_connections_none">No providers connected yet</string>
     <string name="settings_connections_add_provider">Add Provider</string>
     <string name="settings_connections_saved_footer">Keys and sign-ins are saved on %1$s.</string>
-    <string name="settings_connections_load_failed_title">Couldn’t Load Connections</string>
+    <string name="settings_connections_load_failed_title">Couldn’t Load Your Keys</string>
     <string name="settings_connections_search_placeholder">Search Providers</string>
     <string name="settings_connections_popular_header">Popular</string>
     <string name="settings_connections_all_header">All Providers</string>
@@ -152,7 +195,6 @@
     <string name="settings_connections_command_note">%1$s runs this command to sign in.</string>
     <string name="settings_connections_run_command">Run Command</string>
     <string name="settings_connections_command_waiting">Waiting for the command to finish</string>
-    <string name="settings_connections_claude_description">Use your Claude plan or another Claude Code login. Install Claude Code on %1$s and sign in there first.</string>
     <string name="settings_connections_connected_title">%1$s connected</string>
     <string name="settings_connections_loading_models">Loading models…</string>
     <string name="settings_connections_choose_model">Choose a model</string>
@@ -171,6 +213,48 @@
     <string name="settings_connections_sign_out_title">Sign out of %1$s everywhere?</string>
     <string name="settings_connections_remove_description">%1$s stops using this account on %2$s.</string>
     <string name="settings_connections_needs_sign_in">Needs sign-in</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Skills</string>
+    <string name="settings_skills_empty">No skills on %1$s yet. Add them there in OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Couldn’t Load Skills</string>
+    <string name="settings_skills_loading">Loading Skills</string>
+    <string name="settings_skills_on">On</string>
+    <string name="settings_skills_gone">This skill is gone</string>
+    <string name="settings_skills_turn_failed_on">Couldn’t turn %1$s on</string>
+    <string name="settings_skills_turn_failed_off">Couldn’t turn %1$s off</string>
+    <string name="settings_connectors_title">Connectors</string>
+    <string name="settings_connectors_empty">No connectors on %1$s yet. Add them there in OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Couldn’t Load Connectors</string>
+    <string name="settings_connectors_loading">Loading Connectors</string>
+    <string name="settings_connectors_state_ready">Ready</string>
+    <string name="settings_connectors_state_connecting">Connecting</string>
+    <string name="settings_connectors_state_needs_sign_in">Needs Sign-In</string>
+    <string name="settings_connectors_state_off">Off</string>
+    <string name="settings_connectors_state_failed">Couldn’t Connect</string>
+    <string name="settings_connectors_sign_in">Sign In</string>
+    <string name="settings_connectors_sign_in_on_computer">Sign in on %1$s</string>
+    <string name="settings_connectors_change_at_computer">Change this at %1$s</string>
+    <string name="settings_connectors_try_again">Try Again</string>
+    <string name="settings_connectors_sign_in_failed">Couldn’t sign in to %1$s</string>
+    <string name="settings_connectors_may">What agents may do with %1$s</string>
+    <string name="settings_connectors_may_allow">Allowed</string>
+    <string name="settings_connectors_may_ask">Ask</string>
+    <string name="settings_connectors_may_never">Never</string>
+    <string name="settings_connectors_may_reads">Reads</string>
+    <string name="settings_connectors_allow_title">Allow %1$s?</string>
+    <string name="settings_connectors_allow_away">It will use %1$s without asking you, on your computer too.</string>
+    <string name="settings_connectors_no_lock">This phone has no screen lock. Set one in Android’s settings, then choose Allowed again.</string>
+    <string name="settings_connectors_may_note">Ask: agents ask every time before they use it. Allowed: they ask only before they send or delete. Never: no agent uses it. Reads, until you choose: agents read with it and ask before they change something.</string>
+    <string name="settings_connectors_change_failed">Couldn’t change %1$s</string>
+    <string name="settings_connectors_unknown_reason">The computer didn’t say what this connector is.</string>
+    <string name="settings_connectors_reason_title">Couldn’t Connect %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Couldn’t Reach %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Check that it’s on and OpenRho is open.</string>
+    <string name="settings_capabilities_unreachable">Couldn’t reach %1$s. Check that it’s on and OpenRho is open.</string>
+    <string name="settings_capabilities_update_title">Update OpenRho on %1$s</string>
+    <string name="settings_capabilities_update_description">Its version doesn’t have this list yet.</string>
+    <string name="settings_capabilities_too_old">OpenRho there is too old for this. Update it, then try again.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">On</string>
     <string name="settings_value_off">Off</string>
@@ -184,21 +268,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegator</string>
     <string name="settings_delegator_other_server_note">“%1$s” is on another server. Pick one on this server, or switch servers.</string>
-    <string name="settings_delegator_mode_footer">Built-in runs on OpenAI, without a session. OpenRho Session works in a session on your server.</string>
+    <string name="settings_delegator_mode_footer">Built-in runs on OpenAI, without a chat. OpenRho Chat works in a chat on your computer.</string>
     <string name="settings_delegator_built_in">Built-in</string>
-    <string name="settings_delegator_opencode_session">OpenRho Session</string>
-    <string name="settings_delegator_target_header">Session Target</string>
-    <string name="settings_delegator_target_footer">Automatic uses a “Voice” session on this server. Viewed Session uses the one on screen.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Chat Target</string>
+    <string name="settings_delegator_target_footer">Automatic uses a “Voice” chat on this server. Viewed Chat uses the one on screen.</string>
     <string name="settings_delegator_automatic">Automatic</string>
-    <string name="settings_delegator_viewed_session">Viewed Session</string>
-    <string name="settings_delegator_search_placeholder">Search Sessions</string>
-    <string name="settings_delegator_sessions_header">Pick a Session</string>
-    <string name="settings_delegator_sessions_footer">A picked session keeps its model.</string>
-    <string name="settings_delegator_no_sessions">No Sessions on This Server</string>
-    <string name="settings_delegator_no_matching_sessions">No Matching Sessions</string>
-    <string name="settings_delegator_new_session">New session</string>
+    <string name="settings_delegator_viewed_session">Viewed Chat</string>
+    <string name="settings_delegator_search_placeholder">Search Chats</string>
+    <string name="settings_delegator_sessions_header">Pick a Chat</string>
+    <string name="settings_delegator_sessions_footer">A picked chat keeps its model.</string>
+    <string name="settings_delegator_no_sessions">No Chats on This Server</string>
+    <string name="settings_delegator_no_matching_sessions">No Matching Chats</string>
+    <string name="settings_delegator_new_session">New Chat</string>
     <string name="settings_delegator_direct">Direct</string>
-    <string name="settings_delegator_direct_session_unavailable">Direct · Session unavailable</string>
+    <string name="settings_delegator_direct_session_unavailable">Direct · Chat unavailable</string>
     <string name="settings_delegator_another_server">%1$s · Another server</string>
 
 
@@ -233,8 +317,18 @@
     <!-- Voice -->
     <string name="settings_voice_title">Voice</string>
     <string name="settings_voice_call_setup_header">Call Setup</string>
+    <string name="settings_voice_read_aloud_header">Read Aloud</string>
+    <string name="settings_voice_read_aloud_automatic">Automatic</string>
+    <string name="settings_voice_read_aloud_automatic_detail">The voice Android uses for your language</string>
+    <string name="settings_voice_read_aloud_numbered">Voice %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Download more voices in Android’s text-to-speech settings.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Settings, Models on this %1$s, has one more: %2$s, for English.</string>
+    <string name="settings_voice_read_aloud_downloaded">Downloaded · reads English</string>
+    <string name="settings_voice_read_aloud_sample">Hi, I’m Rho. This is how I read your answers.</string>
+    <string name="settings_voice_read_aloud_failed">Couldn’t play this voice.</string>
+    <string name="settings_voice_key_signed_in">Signed In</string>
     <string name="settings_voice_calls_header">Calls</string>
-    <string name="settings_voice_raise_to_talk_hint">Toggle starting a call through the earpiece when you raise your phone to your ear on a session</string>
+    <string name="settings_voice_raise_to_talk_hint">Toggle starting a call through the earpiece when you raise your phone to your ear on a chat</string>
     <string name="settings_voice_enable">Enable Voice</string>
     <string name="settings_voice_model">Model</string>
     <string name="settings_voice_model_description">Voice Model</string>
@@ -298,11 +392,12 @@
 
 
     <!-- Servers section -->
-    <string name="settings_servers_header">Servers</string>
+    <string name="settings_servers_phones_footer">To see or remove the phones that can reach a computer, open Machines in OpenRho there.</string>
+    <string name="settings_servers_header">My Servers</string>
     <string name="settings_servers_edit_server">Edit %1$s…</string>
     <string name="settings_servers_rename_message">Only this %1$s uses the name. Leave it blank to use the server’s own.</string>
     <string name="settings_servers_remove_title">Remove %1$s?</string>
-    <string name="settings_servers_remove_message">This forgets the address and password on this %1$s. Sessions on the server are not affected.</string>
+    <string name="settings_servers_remove_message">This forgets the address and password on this %1$s. Your chats stay on it.</string>
     <string name="settings_servers_remove_server">Remove Server</string>
     <string name="settings_servers_current_server_state">Current server, %1$s</string>
     <string name="settings_servers_switch_label">Switch to this server</string>
@@ -318,12 +413,48 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Paste</string>
     <string name="settings_pairing_no_camera_title">No Camera Available</string>
-    <string name="settings_pairing_no_camera_message">Copy the pairing link from Settings → Pairing in OpenRho desktop on your server, then paste it here.</string>
+    <string name="settings_pairing_no_camera_message">Copy the pairing link from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing), then paste it here.</string>
     <string name="settings_pairing_camera_off_title">Camera Access Is Off</string>
     <string name="settings_pairing_camera_off_message">Allow camera access in Settings to scan the QR code, or paste the pairing link from OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Nothing to Paste</string>
-    <string name="settings_pairing_nothing_to_paste_message">Your clipboard doesn’t have a pairing link. Copy it from Settings → Pairing in OpenRho desktop, then try again.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Your clipboard doesn’t have a pairing link. Copy it from Machines → Pair a Phone in OpenRho on your computer (older versions: Settings → Pairing), then try again.</string>
     <string name="settings_pairing_point_camera">Point your camera at the QR code</string>
     <string name="settings_pairing_paste_link">Paste Pairing Link</string>
-    <string name="settings_pairing_computer_hint">On your server, open Settings → Pairing in OpenRho desktop, or run rho pair in a terminal.</string>
+    <string name="settings_pairing_computer_hint">In OpenRho on your computer, open Machines → Pair a Phone (older versions: Settings → Pairing), or run rho pair in a terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">At Work Now</string>
+    <string name="settings_at_work_now_checking">Checking…</string>
+    <string name="settings_at_work_now_at_work">At Work</string>
+    <string name="settings_at_work_now_quiet">Quiet</string>
+    <string name="settings_at_work_now_off">Off or not reachable</string>
+    <string name="settings_at_work_now_sign_in_failed">Sign-in failed</string>
+    <string name="settings_at_work_now_processor">Processor</string>
+    <string name="settings_at_work_now_memory">Memory</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% busy</string>
+    <string name="settings_at_work_now_free">%1$s free</string>
+    <string name="settings_at_work_now_free_of">%1$s of %2$s free</string>
+    <string name="settings_at_work_now_not_known">Not known</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Low</string>
+    <string name="settings_at_work_now_update">Update OpenRho on this computer to see this</string>
+    <string name="settings_at_work_now_add_computer">Add a computer to see its agents.</string>
+    <string name="settings_at_work_now_last_seen">Last seen %1$s</string>
+    <string name="settings_at_work_now_just_now">just now</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d min ago</string>
+    <string name="settings_at_work_now_hours_ago">%1$d h ago</string>
+    <string name="settings_at_work_now_days_ago">%1$d d ago</string>
+    <string name="settings_at_work_now_helper_one">and 1 helper</string>
+    <string name="settings_at_work_now_helpers_many">and %1$d helpers</string>
+    <string name="settings_at_work_now_untitled">New Chat</string>
+    <string name="settings_at_work_now_opens">Opens this chat</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Low</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, and 1 helper</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, and %3$d helpers</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, and 1 helper</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, and %2$d helpers</string>
 </resources>

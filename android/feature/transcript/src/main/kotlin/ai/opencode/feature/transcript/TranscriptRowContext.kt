@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript
 
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeRunError
@@ -20,6 +21,8 @@ data class RowProps(
     val canEditMessage: Boolean = false,
     /** The running reply's last text row: streamed text there holds its lines. */
     val isGrowing: Boolean = false,
+    /** Part of the turn that is running: its tool calls show line by line until it is over. */
+    val isRunningTurn: Boolean = false,
     val runErrorActions: List<OpenCodeRunError.Action> = emptyList(),
     val subagents: Map<String, TranscriptSubagent> = emptyMap(),
     /** The targets of the session IDs this row reported showing. */
@@ -32,8 +35,13 @@ data class RowProps(
  * opened. Snapshot-backed maps, so only rows reading an ID recompose when it toggles.
  */
 @Stable
-class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbosity.Low) {
+class TranscriptDisclosureState(
+    verbosity: TranscriptVerbosity = TranscriptVerbosity.Low,
+    thinking: ThinkingView = ThinkingView.Folded,
+) {
     var verbosity by mutableStateOf(verbosity)
+        private set
+    var thinking by mutableStateOf(thinking)
         private set
 
     /** What the reader opened (true) or closed (false), by ID. A row they never touched isn't here. */
@@ -69,6 +77,20 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
         choices[Kind.Tools.ordinal].clear()
     }
 
+    /** Thoughts start the way a new choice says; everything else stays. */
+    fun changeThinking(view: ThinkingView) {
+        if (view == thinking) return
+        thinking = view
+        choices[Kind.Tools.ordinal].keys.filter { "-reasoning-" in it }.forEach(choices[Kind.Tools.ordinal]::remove)
+    }
+
+    /** Whether the running thought [id] is open under the Working line. A folded one opened there folds again when it ends. */
+    fun isLiveThoughtOpen(id: String): Boolean = isOpen(Kind.Tools, liveID(id), thinking == ThinkingView.Open)
+
+    fun toggleLiveThought(id: String) = setOpen(Kind.Tools, liveID(id), !isLiveThoughtOpen(id))
+
+    private fun liveID(id: String) = if (thinking == ThinkingView.Folded) "$id:live" else id
+
     companion object {
         /**
          * For the list's `rememberSaveable`: what the reader opened outlives the activity being
@@ -78,7 +100,7 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
         val Saver: Saver<TranscriptDisclosureState, Any> = listSaver<TranscriptDisclosureState, ArrayList<String>>(
             save = { state ->
                 val saved = ArrayList<ArrayList<String>>()
-                saved.add(arrayListOf(state.verbosity.name))
+                saved.add(arrayListOf(state.verbosity.name, state.thinking.name))
                 for (kind in Kind.entries) {
                     val opened = ArrayList<String>()
                     val closed = ArrayList<String>()
@@ -92,7 +114,8 @@ class TranscriptDisclosureState(verbosity: TranscriptVerbosity = TranscriptVerbo
             },
             restore = { saved ->
                 val level = TranscriptVerbosity.entries.firstOrNull { it.name == saved[0].firstOrNull() } ?: TranscriptVerbosity.Low
-                val state = TranscriptDisclosureState(level)
+                val thinking = ThinkingView.entries.firstOrNull { it.name == saved[0].getOrNull(1) } ?: ThinkingView.Folded
+                val state = TranscriptDisclosureState(level, thinking)
                 for (kind in Kind.entries) {
                     for (id in saved[1 + kind.ordinal * 2]) state.setOpen(kind, id, true)
                     for (id in saved[2 + kind.ordinal * 2]) state.setOpen(kind, id, false)
@@ -113,9 +136,9 @@ class TranscriptRowContext(
     val send: (TranscriptAction) -> Unit,
     /** Image previews inside the transcript; other Markdown surfaces show cards. */
     val imagePreviews: Boolean = true,
-    /** Each reply's Listen glyph state (OpenRho, spec §13); absent reads as [ReplyListenState.Idle]. */
-    val listenStates: Map<String, ReplyListenState> = emptyMap(),
-    /** The server can read replies aloud. */
+    /** Each reply's Listen button; absent IDs are idle. */
+    val listenStates: Map<String, ReplyListen> = emptyMap(),
+    /** Replies can be read aloud. */
     val offersListen: Boolean = false,
     /** Replies can be reported. */
     val offersReport: Boolean = false,

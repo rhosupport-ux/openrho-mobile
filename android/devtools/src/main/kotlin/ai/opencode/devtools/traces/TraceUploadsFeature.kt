@@ -24,7 +24,6 @@ import ai.opencode.core.store.cancellable
 import ai.opencode.core.tuning.DeveloperMode
 import ai.opencode.core.tuning.InternalBuild
 import ai.opencode.devtools.DevToolsClient
-import ai.opencode.server.DeveloperModeUploads
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -38,6 +37,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withContext
 import java.io.File
+import kotlin.coroutines.cancellation.CancellationException
 import java.util.UUID
 import kotlin.time.Duration.Companion.seconds
 
@@ -64,8 +64,6 @@ class TraceUploadsFeature : Reducer<TraceUploadsFeature.State, TraceUploadsFeatu
             val includesScreenshot: Boolean = false,
             val phase: Phase = Phase.Composing,
             val copiedReportID: Boolean = false,
-            /** The summary reached the session, so a retry only sends the trace link. */
-            val deliveredToSession: Boolean = false,
         ) {
             enum class Phase { Composing, Sending, Sent, Failed }
 
@@ -90,13 +88,14 @@ class TraceUploadsFeature : Reducer<TraceUploadsFeature.State, TraceUploadsFeatu
         data object CopyReportIDTapped : Action
         data object CancelTapped : Action
         data object Dismissed : Action
-        data class Uploaded(val id: UUID, val ok: Boolean) : Action
+        /** With no session to send to, whether the share sheet opened on the report's file. */
+        data class Shared(val id: UUID, val ok: Boolean) : Action
         data class SentToSession(val id: UUID, val ok: Boolean) : Action
         data class UploadsUnsupported(val serverID: String) : Action
         data object ToastExpired : Action
     }
 
-    private enum class CancelID { Upload, Toast }
+    private enum class CancelID { Send, Toast }
 
     override fun reduce(state: State, action: Action): Reduced<State, Action> = when (action) {
         Action.Task -> {
@@ -108,7 +107,7 @@ class TraceUploadsFeature : Reducer<TraceUploadsFeature.State, TraceUploadsFeatu
         }
 
         is Action.ReportProblemTapped -> {
-            if (!dependency(TraceUploader).isEnabled()) {
+            if (!dependency(ProblemReporting).isEnabled()) {
                 Reduced(state)
             } else {
                 Reduced(state.copy(report = State.Report(id = dependency(UuidClient).next(), context = action.context, destination = action.destination)))
@@ -127,28 +126,26 @@ class TraceUploadsFeature : Reducer<TraceUploadsFeature.State, TraceUploadsFeatu
 
         Action.SendTapped, Action.TryAgainTapped -> sendReport(state)
 
-        is Action.Uploaded -> {
+        is Action.Shared -> {
             val report = state.report
             when {
                 report == null || report.id != action.id || report.phase != State.Report.Phase.Sending -> Reduced(state)
-                action.ok -> Reduced(state.copy(crashedLastRun = false, report = report.copy(phase = State.Report.Phase.Sent)))
-                report.destination == null || report.deliveredToSession -> Reduced(state.copy(report = report.copy(phase = State.Report.Phase.Failed)))
-                // The summary is still on its way to the session: Try Again waits for it, so a
-                // retry can't race it.
-                else -> Reduced(state)
+                // The sheet keeps the note: the share sheet may be closed again without sharing.
+                // The crash marker stays too, so another Share still carries the previous run.
+                action.ok -> Reduced(state.copy(report = report.copy(phase = State.Report.Phase.Composing)))
+                else -> Reduced(state.copy(report = report.copy(phase = State.Report.Phase.Failed)))
             }
         }
 
         is Action.SentToSession -> {
             var report = state.report
-            if (report != null && report.id == action.id) {
-                if (action.ok) report = report.copy(deliveredToSession = true)
-                if (report.phase == State.Report.Phase.Sending) report = report.copy(phase = State.Report.Phase.Failed)
+            if (report != null && report.id == action.id && report.phase == State.Report.Phase.Sending) {
+                report = report.copy(phase = if (action.ok) State.Report.Phase.Sent else State.Report.Phase.Failed)
             }
             dependency(HapticsClient).play(if (action.ok) Haptic.success else Haptic.error)
             val clock = dependency(Clock)
             Reduced(
-                state.copy(report = report, toast = if (action.ok) State.Toast.SentToSession else State.Toast.SessionFailed),
+                state.copy(crashedLastRun = state.crashedLastRun && !action.ok, report = report, toast = if (action.ok) State.Toast.SentToSession else State.Toast.SessionFailed),
                 Effect.run<Action> { send ->
                     clock.sleep(TOAST_DURATION)
                     send(Action.ToastExpired)
@@ -176,21 +173,13 @@ class TraceUploadsFeature : Reducer<TraceUploadsFeature.State, TraceUploadsFeatu
             }
         }
 
-        Action.CancelTapped, Action.Dismissed -> {
-            val report = state.report
-            when {
-                report == null -> Reduced(state)
-                // Once uploaded, closing the sheet lets the session message finish.
-                report.phase == State.Report.Phase.Sent -> Reduced(state.copy(report = null))
-                else -> Reduced(state.copy(report = null), Effect.cancel(CancelID.Upload))
-            }
-        }
+        Action.CancelTapped, Action.Dismissed ->
+            if (state.report == null) Reduced(state) else Reduced(state.copy(report = null), Effect.cancel(CancelID.Send))
     }
 
     private fun sendReport(state: State): Reduced<State, Action> {
-        val uploader = dependency(TraceUploader)
         val current = state.report
-        if (!uploader.isEnabled() || current == null || !current.isEditable) return Reduced(state)
+        if (!dependency(ProblemReporting).isEnabled() || current == null || !current.isEditable) return Reduced(state)
         val snapshot = current.copy(phase = State.Report.Phase.Sending, copiedReportID = false)
         dependency(HapticsClient).play(Haptic.confirm)
         val unsupported = shared(SharedKeys.uploadUnsupportedServerIDs).value
@@ -220,30 +209,36 @@ class TraceUploadsFeature : Reducer<TraceUploadsFeature.State, TraceUploadsFeatu
                         screenshot = screenshot,
                     )
                 }
-                val ok = NetworkRetry.policy.withValue(NetworkRetry.currentPolicy(RETRY_POLICY)) { uploader.upload(bundle) }
-                send(Action.Uploaded(snapshot.id, ok))
-                val destination = snapshot.destination ?: return@run
+                // With no session to send to, the report stays on the phone for the person to share.
+                val destination = snapshot.destination
+                if (destination == null) {
+                    val opened = try {
+                        devTools.shareFile(devTools.writeBundle(bundle), "application/zip")
+                        true
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (error: Exception) {
+                        AppLog.send.error { "Problem report ${bundle.report.shortID} couldn’t be shared" }
+                        false
+                    }
+                    send(Action.Shared(snapshot.id, opened))
+                    return@run
+                }
                 val shortID = ProblemReport.shortID(snapshot.id)
                 var files: List<OpenCodeFileReference> = emptyList()
                 val text: String
-                if (snapshot.deliveredToSession) {
-                    if (!ok) return@run
-                    text = ProblemReportBuilder.sessionTraceFollowUp(bundle.report, uploader.traceURL(snapshot.id))
+                // The full report goes as a file, through the composer's upload, so the agent
+                // reads it with its tools; inline when the server can't.
+                val attached = if (attaches) uploadAttachment(bundle, destination, client) else Attachment.Failed
+                if (attached is Attachment.Uploaded) {
+                    files = listOf(attached.file)
+                    text = ProblemReportBuilder.sessionMessageWithAttachment(bundle)
                 } else {
-                    val traceURL = if (ok) uploader.traceURL(snapshot.id) else null
-                    // The full report goes as a file, through the composer's upload, so the agent
-                    // reads it with its tools; inline when the server can't.
-                    val attached = if (attaches) uploadAttachment(bundle, destination, client) else Attachment.Failed
-                    if (attached is Attachment.Uploaded) {
-                        files = listOf(attached.file)
-                        text = ProblemReportBuilder.sessionMessageWithAttachment(bundle, traceURL)
-                    } else {
-                        if (attached == Attachment.Unsupported) send(Action.UploadsUnsupported(destination.server.persistenceID))
-                        text = ProblemReportBuilder.sessionMessage(bundle, traceURL)
-                    }
+                    if (attached == Attachment.Unsupported) send(Action.UploadsUnsupported(destination.server.persistenceID))
+                    text = ProblemReportBuilder.sessionMessage(bundle)
                 }
                 // Made from the report's ID, so the server admits each message once.
-                val messageID = ProblemReportBuilder.sessionMessageID(snapshot.id, followUp = snapshot.deliveredToSession)
+                val messageID = ProblemReportBuilder.sessionMessageID(snapshot.id)
                 val sent = NetworkRetry.policy.withValue(NetworkRetry.currentPolicy(RETRY_POLICY)) {
                     try {
                         Result.success(client.sendPromptConfirming(destination.server, destination.sessionID, text, OpenCodeDelivery.Queue, files = files, messageID = messageID))
@@ -252,11 +247,11 @@ class TraceUploadsFeature : Reducer<TraceUploadsFeature.State, TraceUploadsFeatu
                     }
                 }
                 sent.fold(
-                    onSuccess = { id -> AppLog.send.info { "Problem report $shortID sent to ${destination.sessionID} as $id: ${text.length} characters, ${files.size} files, uploaded $ok" } },
+                    onSuccess = { id -> AppLog.send.info { "Problem report $shortID sent to ${destination.sessionID} as $id: ${text.length} characters, ${files.size} files" } },
                     onFailure = { error -> AppLog.send.error { "Problem report $shortID couldn’t reach ${destination.sessionID}: ${(error as OpenCodeClientError).logSummary}" } },
                 )
                 send(Action.SentToSession(snapshot.id, sent.isSuccess))
-            }.cancellable(CancelID.Upload, cancelInFlight = true),
+            }.cancellable(CancelID.Send, cancelInFlight = true),
         )
     }
 
@@ -312,19 +307,12 @@ data class ProblemReportDestination(
     val directory: String? = null,
 )
 
-/** Uploads a trace under this phone's Developer Mode owner key. */
-class TraceUploader(
+/** Whether Report a Problem is on. A report goes to the person's own computer or their share sheet, nowhere else. */
+class ProblemReporting(
     val isEnabled: () -> Boolean = { false },
-    val upload: suspend (ProblemReportBundle) -> Boolean = { false },
-    /** The uploaded trace's page (owner key included: never log it). */
-    val traceURL: suspend (UUID) -> String = { id -> "${DeveloperModeUploads.BASE}/t/${id.toString().uppercase()}" },
 ) {
-    companion object Key : DependencyKey<TraceUploader> {
-        override val liveValue: TraceUploader = TraceUploader(
-            isEnabled = { DeveloperMode.uploads },
-            upload = { bundle -> DeveloperModeUploads.upload(bundle) },
-            traceURL = { id -> DeveloperModeUploads.traceURL(id) },
-        )
-        override val testValue: TraceUploader = TraceUploader()
+    companion object Key : DependencyKey<ProblemReporting> {
+        override val liveValue: ProblemReporting = ProblemReporting(isEnabled = { DeveloperMode.reportsProblems })
+        override val testValue: ProblemReporting = ProblemReporting()
     }
 }

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Izgled</string>
     <string name="settings_appearance_mode_header">Način rada</string>
+    <string name="settings_appearance_mode_menu">Svijetlo ili tamno</string>
     <string name="settings_appearance_theme">Tema</string>
 
     <!-- Appearance › Themes -->
@@ -54,9 +55,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Obavještenja</string>
     <string name="settings_email_support">Pošaljite e-poštu podršci</string>
-    <string name="settings_notifications_notify_about">Obavještavaj o</string>
-    <string name="settings_notifications_level_all">Sve</string>
-    <string name="settings_notifications_level_attention">Samo kad zahtijeva pažnju</string>
+    <string name="settings_privacy_policy">Politika privatnosti</string>
+    <string name="settings_licenses_title">Licence otvorenog koda</string>
+    <string name="settings_notifications_kind_needs_you">Zahtijeva tebe</string>
+    <string name="settings_notifications_kind_finished">Završeno</string>
+    <string name="settings_notifications_kind_failed">Nešto je pošlo po zlu</string>
+    <string name="settings_notifications_kind_other_agents">Tvoj Claude ili Codex pita</string>
+    <string name="settings_notifications_hide_words">Sakrij riječi na zaključanom ekranu</string>
+    <string name="settings_notifications_hide_words_summary">Kada su riječi skrivene, obavijest samo kaže da je tvoj agent gotov ili da mu trebaš.</string>
     <string name="settings_notifications_off_footer">Primaj obavještenja kad sesija završi, postavi pitanje ili zatraži dozvolu.</string>
     <string name="settings_notifications_blocked_footer">Obavještenja za OpenRho su isključena u postavkama Androida.</string>
     <string name="settings_notifications_unsupported_footer">Ovaj server ne podržava obavještenja. Ažuriraj OpenRho na svom serveru.</string>
@@ -75,9 +81,12 @@
     <string name="settings_sessions_verbosity_medium">Srednja</string>
     <string name="settings_sessions_verbosity_high">Visoka</string>
     <string name="settings_sessions_verbosity_low_summary">Pozivi alata se sažimaju u jedan red.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Svaki poziv alata ima svoj red.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell komande, uređivanja i misli također prikazuju detalje.</string>
-    <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
+    <string name="settings_sessions_verbosity_medium_summary">Dok agent radi, svaki poziv alata ima svoj red.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell komande i uređivanja također prikazuju detalje.</string>
+    <string name="settings_sessions_thinking">Razmišljanje</string>
+    <string name="settings_sessions_thinking_open">Uvijek otvoreno</string>
+    <string name="settings_sessions_thinking_folded">Sklopljeno</string>
+    <string name="settings_sessions_thinking_hidden">Skriveno</string>
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Podrazumijevano na serveru</string>
     <string name="settings_sessions_default_agent">Podrazumijevani agent</string>
@@ -92,6 +101,41 @@
         <item quantity="few">Prikaži sva %1$d servera</item>
         <item quantity="other">Prikaži svih %1$d servera</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Ovaj telefon može dodavati ključeve</string>
+    <string name="settings_keydoor_let_in">Dozvoli ovaj telefon</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s još ne poznaje ovaj telefon. Pusti ga jednom, pa ćeš ovdje vidjeti njegove provajdere i moći dodavati ključeve odavde.</string>
+    <string name="settings_keydoor_start">Skeniraj kod</string>
+    <string name="settings_keydoor_hint">Na svom serveru otvori Serveri u OpenRho i izaberi Dozvoli telefonu da doda ključeve.</string>
+    <string name="settings_keydoor_no_camera">Nema kamere?</string>
+    <string name="settings_keydoor_use_digits">Koristi broj</string>
+    <string name="settings_keydoor_without_camera">Na svom serveru otvori Serveri u OpenRho i izaberi Dozvoli telefonu da doda ključeve. Radi i s brojem.</string>
+    <string name="settings_keydoor_camera_off">Dozvoli pristup kameri u Postavkama da skeniraš kod na svom serveru, ili koristi broj.</string>
+    <string name="settings_keydoor_digits">Na svom serveru izaberi „Nema kamere?“ ispod koda i upiši ovaj broj:</string>
+    <string name="settings_keydoor_answer">Zatim upiši četiri cifre koje ti server pokazuje:</string>
+    <string name="settings_keydoor_answer_label">Četiri cifre</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Cifre nisu tačne. Imaš još %1$d pokušaj.</item>
+        <item quantity="few">Cifre nisu tačne. Imaš još %1$d pokušaja.</item>
+        <item quantity="other">Cifre nisu tačne. Imaš još %1$d pokušaja.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Skeniraj kod umjesto toga</string>
+    <string name="settings_keydoor_connecting">Povezivanje sa %1$s…</string>
+    <string name="settings_keydoor_connected">Povezano sa %1$s</string>
+    <string name="settings_keydoor_other_code">Ovo je drugi kod. Skeniraj onaj ispod Dozvoli telefonu da doda ključeve na svom serveru.</string>
+    <string name="settings_keydoor_unsupported">OpenRho na %1$s je prevazistar za ovo. Ažuriraj ga tamo, pa pokušaj ponovo.</string>
+    <string name="settings_keydoor_closed">Taj kod je istekao. Ponovo izaberi Dozvoli telefonu da doda ključeve na svom serveru.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nije server koji pokazuje kod, pa ništa nije povezano. Prvo se prebaci na taj server, pa pokušaj ponovo.</string>
+    <string name="settings_keydoor_wrong_digits">Tri netačna pokušaja. Kreni ponovo s novim ciframa.</string>
+    <string name="settings_keydoor_unreachable">Nije moguće doći do %1$s. Provjeri da je uključen i da je OpenRho otvoren.</string>
+    <string name="settings_keydoor_other">To nije uspjelo. Pokušaj ponovo.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s još ne poznaje ovaj telefon. Prvo mu dozvoli da dodaje ključeve.</string>
+    <string name="settings_keydoor_key_gone">Taj ključ više nije na %1$s.</string>
+    <string name="settings_keydoor_key_format">Ne liči na API ključ.</string>
+    <string name="settings_keydoor_key_refused">%1$s nije uspio sačuvati taj ključ.</string>
+    <string name="settings_keydoor_key_footer">Samo %1$s može otvoriti ključ. Sačuvan je tamo, i nijedan telefon ga ne može pročitati.</string>
+    <string name="settings_keydoor_away_footer">Ključevi se čuvaju na %1$s. Odavde možeš dodati OpenAI i Google ključeve. Sve ostalo radi se na tvom serveru.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Veze</string>
@@ -152,7 +196,6 @@
     <string name="settings_connections_command_note">%1$s pokreće ovu komandu za prijavu.</string>
     <string name="settings_connections_run_command">Pokreni komandu</string>
     <string name="settings_connections_command_waiting">Čeka se završetak komande</string>
-    <string name="settings_connections_claude_description">Koristi svoj Claude plan ili drugu Claude Code prijavu. Prvo instaliraj Claude Code na %1$s i prijavi se tamo.</string>
     <string name="settings_connections_connected_title">%1$s je povezan</string>
     <string name="settings_connections_loading_models">Učitavanje modela…</string>
     <string name="settings_connections_choose_model">Odaberi model</string>
@@ -171,6 +214,48 @@
     <string name="settings_connections_sign_out_title">Odjaviti se sa %1$s svugdje?</string>
     <string name="settings_connections_remove_description">%1$s prestaje koristiti ovaj račun na %2$s.</string>
     <string name="settings_connections_needs_sign_in">Potrebna prijava</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Vještine</string>
+    <string name="settings_skills_empty">Na %1$s još nema vještina. Dodaj ih tamo u OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Nije moguće učitati vještine</string>
+    <string name="settings_skills_loading">Učitavanje vještina</string>
+    <string name="settings_skills_on">Uključeno</string>
+    <string name="settings_skills_gone">Ova vještina više ne postoji</string>
+    <string name="settings_skills_turn_failed_on">Nije moguće uključiti %1$s</string>
+    <string name="settings_skills_turn_failed_off">Nije moguće isključiti %1$s</string>
+    <string name="settings_connectors_title">Konektori</string>
+    <string name="settings_connectors_empty">Na %1$s još nema konektora. Dodaj ih tamo u OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Nije moguće učitati konektore</string>
+    <string name="settings_connectors_loading">Učitavanje konektora</string>
+    <string name="settings_connectors_state_ready">Spremno</string>
+    <string name="settings_connectors_state_connecting">Povezivanje</string>
+    <string name="settings_connectors_state_needs_sign_in">Zahtijeva prijavu</string>
+    <string name="settings_connectors_state_off">Isključeno</string>
+    <string name="settings_connectors_state_failed">Povezivanje nije uspjelo</string>
+    <string name="settings_connectors_sign_in">Prijavi se</string>
+    <string name="settings_connectors_sign_in_on_computer">Prijavi se na %1$s</string>
+    <string name="settings_connectors_change_at_computer">Promijeni ovo na %1$s</string>
+    <string name="settings_connectors_try_again">Pokušaj ponovo</string>
+    <string name="settings_connectors_sign_in_failed">Prijava na %1$s nije uspjela</string>
+    <string name="settings_connectors_may">Šta agenti smiju raditi s %1$s</string>
+    <string name="settings_connectors_may_allow">Dozvoljeno</string>
+    <string name="settings_connectors_may_ask">Pitaj</string>
+    <string name="settings_connectors_may_never">Nikad</string>
+    <string name="settings_connectors_may_reads">Čita</string>
+    <string name="settings_connectors_allow_title">Dozvoliti %1$s?</string>
+    <string name="settings_connectors_allow_away">Koristiće %1$s bez pitanja, i na tvom serveru.</string>
+    <string name="settings_connectors_no_lock">Ovaj telefon nema zaključavanje ekrana. Postavi ga u Androidovim postavkama, pa ponovo izaberi Dozvoljeno.</string>
+    <string name="settings_connectors_may_note">Pitaj: agenti pitaju svaki put prije nego što ga koriste. Dozvoljeno: pitaju samo prije slanja ili brisanja. Nikad: nijedan agent ga ne koristi. Čita, dok ne odabereš: agenti čitaju s njim i pitaju prije nego što nešto promijene.</string>
+    <string name="settings_connectors_change_failed">Nije moguće promijeniti %1$s</string>
+    <string name="settings_connectors_unknown_reason">Server nije rekao šta je ovaj konektor.</string>
+    <string name="settings_connectors_reason_title">Nije moguće povezati %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Nije moguće pristupiti %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Provjeri da je uključen i da je OpenRho otvoren.</string>
+    <string name="settings_capabilities_unreachable">Nije moguće pristupiti %1$s. Provjeri da je uključen i da je OpenRho otvoren.</string>
+    <string name="settings_capabilities_update_title">Ažuriraj OpenRho na %1$s</string>
+    <string name="settings_capabilities_update_description">Njegova verzija još nema ovu listu.</string>
+    <string name="settings_capabilities_too_old">OpenRho tamo je prestar za ovo. Ažuriraj ga, pa pokušaj ponovo.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Uključeno</string>
     <string name="settings_value_off">Isključeno</string>
@@ -231,6 +316,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Glas</string>
     <string name="settings_voice_call_setup_header">Postavke poziva</string>
+    <string name="settings_voice_read_aloud_header">Čitanje naglas</string>
+    <string name="settings_voice_read_aloud_automatic">Automatski</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Glas koji Android koristi za vaš jezik</string>
+    <string name="settings_voice_read_aloud_numbered">Glas %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Preuzmite još glasova u Androidovim postavkama pretvaranja teksta u govor.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Postavke, Modeli na ovom %1$s, imaju još jedan: %2$s, za engleski.</string>
+    <string name="settings_voice_read_aloud_downloaded">Preuzeto · čita engleski</string>
+    <string name="settings_voice_read_aloud_sample">Zdravo, ja sam Rho. Ovako čitam vaše odgovore.</string>
+    <string name="settings_voice_read_aloud_failed">Ovaj glas nije bilo moguće reproducirati.</string>
+    <string name="settings_voice_key_signed_in">Prijavljen</string>
     <string name="settings_voice_calls_header">Pozivi</string>
     <string name="settings_voice_raise_to_talk_hint">Uključi ili isključi pokretanje poziva preko slušalice kada tokom sesije prineseš telefon uhu</string>
     <string name="settings_voice_enable">Omogući glasovne pozive</string>
@@ -294,6 +389,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Da vidiš ili ukloniš telefone koji mogu doći do servera, otvori Machines u OpenRho tamo.</string>
     <string name="settings_servers_header">Serveri</string>
     <string name="settings_servers_edit_server">Uredi %1$s…</string>
     <string name="settings_servers_rename_message">Naziv važi samo za ovaj %1$s. Ostavi polje praznim da se koristi naziv servera.</string>
@@ -321,4 +417,40 @@
     <string name="settings_pairing_point_camera">Usmjeri kameru prema QR kodu</string>
     <string name="settings_pairing_paste_link">Zalijepi link za uparivanje</string>
     <string name="settings_pairing_computer_hint">Na svom serveru otvori Postavke → Uparivanje u OpenRho desktopu, ili pokreni rho pair u terminalu.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Trenutno radi</string>
+    <string name="settings_at_work_now_checking">Provjera…</string>
+    <string name="settings_at_work_now_at_work">Radi</string>
+    <string name="settings_at_work_now_quiet">Mirno</string>
+    <string name="settings_at_work_now_off">Isključeno ili nedostupno</string>
+    <string name="settings_at_work_now_sign_in_failed">Prijava nije uspjela</string>
+    <string name="settings_at_work_now_processor">Procesor</string>
+    <string name="settings_at_work_now_memory">Memorija</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% opterećeno</string>
+    <string name="settings_at_work_now_free">Slobodno %1$s</string>
+    <string name="settings_at_work_now_free_of">Slobodno %1$s od %2$s</string>
+    <string name="settings_at_work_now_not_known">Nepoznato</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Niska</string>
+    <string name="settings_at_work_now_update">Ažuriraj OpenRho na ovom serveru da vidiš ovo</string>
+    <string name="settings_at_work_now_add_computer">Dodaj server da vidiš njegove agente.</string>
+    <string name="settings_at_work_now_last_seen">Zadnji put viđen %1$s</string>
+    <string name="settings_at_work_now_just_now">upravo sada</string>
+    <string name="settings_at_work_now_minutes_ago">prije %1$d min</string>
+    <string name="settings_at_work_now_hours_ago">prije %1$d h</string>
+    <string name="settings_at_work_now_days_ago">prije %1$d d</string>
+    <string name="settings_at_work_now_helper_one">i 1 pomoćnik</string>
+    <string name="settings_at_work_now_helpers_many">i %1$d pomoćnika</string>
+    <string name="settings_at_work_now_untitled">Sesija bez naslova</string>
+    <string name="settings_at_work_now_opens">Otvara ovu sesiju</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Niska</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s i 1 pomoćnik</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s i %3$d pomoćnika</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s i 1 pomoćnik</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s i %2$d pomoćnika</string>
 </resources>

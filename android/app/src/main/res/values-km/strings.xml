@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">មិនអាចភ្ជាប់ទៅ %1$s បាន</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">មិនអាចភ្ជាប់ទៅ %1$s បាន</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">ម៉ាស៊ីនមេ</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">ឈ្មោះ</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">បានភ្ជាប់ទៅ %1$s</string>
     <string name="app_account_your_servers">ម៉ាស៊ីនមេរបស់អ្នក</string>
-    <string name="app_account_sign_in_rhobear">ចូលគណនីជាមួយ RHOBEAR</string>
     <string name="app_account_sign_in_hint">ចូលគណនី RHOBEAR ដើម្បីប្រើម៉ាស៊ីនមេនៅលើគណនីរបស់អ្នកពីគ្រប់ទីកន្លែង ដោយមិនចាំបាច់អាសយដ្ឋាន ឬពាក្យសម្ងាត់។</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">ផ្ញើតំណចូលគណនីតាមអ៊ីមែលជំនួសវិញ</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">ការចូលគណនី RHOBEAR របស់អ្នកបានបញ្ចប់។ ចូលគណនីម្តងទៀតដើម្បីមើលម៉ាស៊ីនមេរបស់អ្នក។</string>
     <string name="app_account_expired">ការចូលគណនីនេះចំណាយពេលយូរពេកទាល់តែផុតកំណត់។ ព្យាយាមម្តងទៀត។</string>
     <string name="app_account_failed">ការចូលគណនីមិនបានបញ្ចប់ (%1$s)។ ព្យាយាមម្តងទៀត។</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">គម្រោង</string>
+    <string name="app_plans_per_month">%1$s ក្នុងមួយខែ</string>
+    <string name="app_plans_get">យក %1$s</string>
+    <string name="app_plans_terms">បន្តរៀងរាល់ខែក្នុងតម្លៃនេះ រហូតដល់អ្នកបោះបង់នៅក្នុង Google Play។</string>
+    <string name="app_plans_credits_left">នៅសល់ %1$s ក្នុងចំណោម %2$s ក្រេឌីត</string>
+    <string name="app_plans_renews">បន្តនៅ %1$s</string>
+    <string name="app_plans_ends">បញ្ចប់នៅ %1$s</string>
+    <string name="app_plans_manage">គ្រប់គ្រងក្នុង Google Play</string>
+    <string name="app_plans_pending">Google Play នៅតែរង់ចាំការបង់ប្រាក់របស់អ្នក។ គម្រោងរបស់អ្នកនឹងបើកនៅពេលវាមកដល់។</string>
+    <string name="app_plans_has_one">គណនីនេះមានគម្រោងរួចហើយ។</string>
+    <string name="app_plans_other_account">គម្រោងនៅលើគណនី Google នេះជារបស់គណនី RHOBEAR ផ្សេង។ សូមចូលដោយប្រើគណនីនោះដើម្បីប្រើវា។</string>
+    <string name="app_plans_paid_not_open">អ្នកបានបង់ប្រាក់ហើយ ប៉ុន្តែយើងមិនទាន់អាចបើកគម្រោងរបស់អ្នកបានទេ។ អ្នកនឹងមិនបង់ពីរដងទេ។</string>
+    <string name="app_plans_failed">មិនអាចទទួលយកគម្រោងបានទេ។ សូមព្យាយាមម្តងទៀត។</string>
+    <string name="app_plans_you_renews">បន្តនៅ %1$s</string>
+    <string name="app_plans_you_ends">បញ្ចប់នៅ %1$s</string>
+    <string name="app_plans_you_google">Google ជាអ្នកគ្រប់គ្រងគម្រោងនេះ ដូច្នេះអ្នកត្រូវបោះបង់វានៅទំព័ររបស់ Google ផ្ទាល់។</string>
+    <string name="app_plans_you_ended">គម្រោងរបស់អ្នកបញ្ចប់នៅ %1$s។ អ្នកនៅទទួលបានអ្វីៗទាំងអស់រហូតដល់ពេលនោះ។</string>
+    <string name="app_plans_cancel_title">បោះបង់ %1$s?</string>
+    <string name="app_plans_cancel_did_since">អ្វីដែលអ្នកបានធ្វើជាមួយវាតាំងពី %1$s</string>
+    <string name="app_plans_cancel_did">អ្វីដែលអ្នកបានធ្វើជាមួយវា</string>
+    <string name="app_plans_cancel_until">គម្រោងរបស់អ្នកដំណើរការរហូតដល់ %1$s។ អ្នកនៅទទួលបានអ្វីៗទាំងអស់រហូតដល់ពេលនោះ។ បន្ទាប់ពីនោះ គ្រេឌីតពីគម្រោងនេះនឹងផុតកំណត់។</string>
+    <string name="app_plans_cancel_credit">គ្រេឌីតដែលអ្នកបានទិញដោយខ្លួនឯង នៅតែជារបស់អ្នក។</string>
+    <string name="app_plans_cancel_why">ហេតុអ្វី? គ្រាន់តែបើអ្នកចង់ប្រាប់។</string>
+    <string name="app_plans_cancel_why_costs">ថ្លៃពេក</string>
+    <string name="app_plans_cancel_why_unused">ខ្ញុំប្រើវាមិនគ្រប់គ្រាន់ទេ</string>
+    <string name="app_plans_cancel_why_missing">មានអ្វីមួយខ្វះ</string>
+    <string name="app_plans_cancel_why_broken">មានអ្វីមួយដែលមិនបានដំណើរការ</string>
+    <string name="app_plans_cancel_why_once">ត្រូវការតែម្តងគត់</string>
+    <string name="app_plans_cancel_keep">រក្សាទុកគម្រោងរបស់ខ្ញុំ</string>
+    <string name="app_plans_cancel_at_google">បោះបង់នៅ Google</string>
+    <string name="app_plans_delete_first">Google Play នៅតែបន្តគម្រោងរបស់អ្នក។ សូមបោះបង់វានៅទីនោះសិន រួចលុបគណនីរបស់អ្នក។</string>
     <string name="app_pairing_invalid_code">កូដនោះមិនមែនជាកូដផ្គូផ្គងរបស់ OpenRho ទេ។ ក្នុង OpenRho សម្រាប់ដេស្កតុបលើម៉ាស៊ីនមេរបស់អ្នក សូមបើកការកំណត់ → ការផ្គូផ្គង រួចស្កេនកូដ QR ឬចម្លងតំណពីទីនោះ។</string>
     <string name="app_pairing_unusable_address">មិនអាចប្រើ “%1$s” ពីកូដផ្គូផ្គងនេះបានទេ៖ វា%2$s។</string>
     <string name="app_pairing_loopback">ម៉ាស៊ីនមេនោះរង់ចាំការភ្ជាប់តែលើ localhost ប៉ុណ្ណោះ ដូច្នេះ %1$s នេះមិនអាចភ្ជាប់ទៅវាបានទេ។ សូមផ្គូផ្គងតាមការកំណត់ → ការផ្គូផ្គង ក្នុង OpenRho សម្រាប់ដេស្កតុបជំនួសវិញ ព្រោះវិធីនេះដំណើរការបានពីគ្រប់បណ្តាញ។</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">បិទភ្ជាប់តំណផ្គូផ្គងពីការកំណត់ → ការផ្គូផ្គងក្នុង OpenRho ដេស្កតុប ឬប្រើអាសយដ្ឋាន និងពាក្យសម្ងាត់ដែលម៉ាស៊ីនមេ OpenRho របស់អ្នកដំណើរការជាមួយ។</string>
     <string name="app_server_form_hint_edit_paired">ការផ្លាស់ប្តូរនឹងត្រូវបានរក្សាទុក ពេលភ្ជាប់ទៅម៉ាស៊ីនមេនេះបាន។ ម៉ាស៊ីនមេនេះបានផ្គូផ្គងរួច ដូច្នេះពាក្យសម្ងាត់របស់វាជាថូខឹនសម័យ។ សូមស្កេនកូដផ្គូផ្គងថ្មី ជំនួសឱ្យការប្តូរពាក្យសម្ងាត់។</string>
     <string name="app_server_form_hint_edit">ការផ្លាស់ប្តូរនឹងត្រូវបានរក្សាទុក ពេលភ្ជាប់ទៅម៉ាស៊ីនមេនេះបាន។</string>
+    <string name="app_account_unreachable">ឥឡូវនេះមិនអាចចូលគណនីបានទេ។ ពិនិត្យអ៊ីនធឺណិតរបស់អ្នក ឬភ្ជាប់ម៉ាស៊ីនមេរបស់អ្នកជំនួសវិញ។</string>
 </resources>

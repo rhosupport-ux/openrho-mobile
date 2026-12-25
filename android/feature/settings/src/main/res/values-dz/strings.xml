@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">བཟོ་དབྱིབས</string>
     <string name="settings_appearance_mode_header">ཐབས་ལམ།</string>
+    <string name="settings_appearance_mode_menu">ཡང་འཕྲོས་འཕྲོས་ ཡང་ན་ གནག་དུང་དུ</string>
     <string name="settings_appearance_theme">བརྗོད༌དོན</string>
 
     <!-- Appearance › Themes -->
@@ -52,9 +53,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">བརྡ་བསྐུལ་ཚུ།</string>
     <string name="settings_email_support">རྒྱབ་སྐྱོར་ལུ་གློག་འཕྲིན་གཏང་།</string>
-    <string name="settings_notifications_notify_about">བརྡ་བསྐུལ་འབད་ནི།</string>
-    <string name="settings_notifications_level_all">ག་ར།</string>
-    <string name="settings_notifications_level_attention">ང་དགོཔ་ད་རྐྱངམ་ཅིག</string>
+    <string name="settings_privacy_policy">གསང་བ་སྲུང་བའི་ན་ཟུམ།</string>
+    <string name="settings_licenses_title">ཁ་ཕྱེ་འབྱུང་ཁུངས་ཆོག་ཡིག་ཚུ།</string>
+    <string name="settings_notifications_kind_needs_you">འདི་ཁྱོད་དགོ</string>
+    <string name="settings_notifications_kind_finished">མཇུག་བསྡུ་ཡོདཔ།</string>
+    <string name="settings_notifications_kind_failed">ནང་འཁྲུལ་ཅིག་བྱུང་ཡོདཔ་ཨིན།</string>
+    <string name="settings_notifications_kind_other_agents">ཁྱོད་རང་གི་ Claude ཡང་ན Codex འདྲི་མི།</string>
+    <string name="settings_notifications_hide_words">སྒོ་བཀག་གི་གཞོང་པ་ནང་ཚིག་སྦ་བཞག</string>
+    <string name="settings_notifications_hide_words_summary">ཚིག་ཚོགས་སྦ་བཞག་པ་ཨིན་པ་ཅིན་ བརྡ་དོན་འདི་ཁྱོད་ཀྱི་ལས་ཚབ་འདི་མཇུག་བསྡུ་ཡོདཔ་ ཡང་ན་ཁྱོད་དགོཔ་རྐྱངམ་ཅིག་བཤདཝ་ཨིན།</string>
     <string name="settings_notifications_off_footer">ལཱ་ཡུན་མཇུག་བསྡུཝ་ད་ དྲི་བ་འདྲིཝ་ད་ ཡང་ན་གནང་བ་དགོཔ་ད་ བརྡ་བསྐུལ་ཐོབ་ཨིན།</string>
     <string name="settings_notifications_blocked_footer">Android སྒྲིག་སྟངས་ནང་ OpenRho གི་བརྡ་བསྐུལ་ཚུ་ཁ་བསྡམས་ཡོདཔ་ཨིན།</string>
     <string name="settings_notifications_unsupported_footer">སར་བར་འདི་ལུ་བརྡ་བསྐུལ་ཚུ་ཀྱི་རྒྱབ་སྐྱོར་མེད། ཁྱོད་ཀྱི་སར་བར་གུ་ OpenRho དུས་མཐུན་བཟོ།</string>
@@ -73,9 +79,12 @@
     <string name="settings_sessions_verbosity_medium">བར་མ།</string>
     <string name="settings_sessions_verbosity_high">མཐོ་བ།</string>
     <string name="settings_sessions_verbosity_low_summary">ལག་ཆ་བཀོལ་སྤྱོད་ཚུ་ གྲལ་ཐིག་གཅིག་ནང་བསྡུཝ་ཨིན།</string>
-    <string name="settings_sessions_verbosity_medium_summary">ལག་ཆ་བཀོལ་སྤྱོད་རེ་རེ་ལུ་ རང་སོའི་གྲལ་ཐིག་རེ་ཐོབ་ཨིན།</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell བརྡ་བཀོད་དང་ ཞུན་དག་ དེ་ལས་ བསམ་བློ་ཚུ་གི་ཁ་གསལ་ཡང་སྟོནམ་ཨིན།</string>
-    <string name="settings_sessions_show_thinking">བསམ་ཤེས་སྟོན།</string>
+    <string name="settings_sessions_verbosity_medium_summary">ངོ་ཚབ་ཀྱིས་ལཱ་འབད་བའི་སྐབས་ ལག་ཆ་བཀོལ་སྤྱོད་རེ་རེ་ལུ་ རང་སོའི་གྲལ་ཐིག་རེ་ཐོབ་ཨིན།</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell བརྡ་བཀོད་དང་ ཞུན་དག་ཚུ་གི་ཁ་གསལ་ཡང་སྟོནམ་ཨིན།</string>
+    <string name="settings_sessions_thinking">བསམ་ཤེས།</string>
+    <string name="settings_sessions_thinking_open">ཨ་རྟག་རང་ ཁ་ཕྱེ།</string>
+    <string name="settings_sessions_thinking_folded">བལྟབ།</string>
+    <string name="settings_sessions_thinking_hidden">སྦ་བཞག</string>
     <string name="settings_sessions_new_sessions_header">ལཱ་ཡུན་གསརཔ་ཚུ།</string>
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>
     <string name="settings_sessions_default_agent">འཐུས་ཤོར་ལས་ཚབ།</string>
@@ -88,6 +97,39 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">སར་བར་ %1$d ཆ་མཉམ་སྟོན།</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">འགྲུལ་འཕྲིན་འདི་ལས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག</string>
+    <string name="settings_keydoor_let_in">འགྲུལ་འཕྲིན་འདི་ནང་བཙུགས།</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s གིས་འགྲུལ་འཕྲིན་འདི་ཤེས་མ་ཚུགས། ཐེངས་གཅིག་ནང་བཙུགས་ཐོག་ཁྱོད་ཀྱིས་འདིའི་བྱིན་མི་ཚུ་འདིར་མཐོང་ཚུགས་ དེ་ལས་གངས་སར་ལས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཚུགས།</string>
+    <string name="settings_keydoor_start">གསང་གྲངས་པར་བཤུས།</string>
+    <string name="settings_keydoor_hint">ཁྱོད་ཀྱི་སར་བ་གུ་ OpenRho ནང་ སར་བ་ཚུ་ཁ་ཕྱེ་ འགྲུལ་འཕྲིན་གིས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག་འདི་འདེམས།</string>
+    <string name="settings_keydoor_no_camera">པར་ཆས་མེད་ན?</string>
+    <string name="settings_keydoor_use_digits">བསྒང་ལས་ཨང་གྲངས་ཅིག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_keydoor_without_camera">ཁྱོད་ཀྱི་སར་བ་གུ་ OpenRho ནང་ སར་བ་ཚུ་ཁ་ཕྱེ་ འགྲུལ་འཕྲིན་གིས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག་འདི་འདེམས། ཨང་གྲངས་ཅིག་མས་ཀྱང་འབདཝ་ཨིན།</string>
+    <string name="settings_keydoor_camera_off">ཁྱོད་ཀྱི་སར་བ་གུའི་ཨང་རྟགས་པར་བཤུས་ནང་ སྒྲིག་སྟངས་ཚུ་ནང་པར་ཆས་ལུ་གནང་བ་བྱིན་ ཡང་ན་བསྒང་ལས་ཨང་གྲངས་ཅིག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_keydoor_digits">ཁྱོད་ཀྱི་སར་བ་གུ་ ཨང་རྟགས་གུར་ཡོད་པའི་ “པར་ཆས་མེད་ན?”འདི་འདེམས་ དེ་ལས་ཨང་འདི་བཀོད།</string>
+    <string name="settings_keydoor_answer">དེ་ལས་ཁྱོད་ཀྱི་སར་བ་གིས་སྟོནམ་ཨང་བཞི་འདི་བཀོད།</string>
+    <string name="settings_keydoor_answer_label">ཨང་བཞི།</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="other">ཨང་གྲངས་བཀོལ་མ་ཚུགས། ཧ་ལས་ཐེངས་ %1$d ཡོདཔ་ཨིན།</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">བསྒང་ལས་གསང་གྲངས་པར་བཤུས།</string>
+    <string name="settings_keydoor_connecting">%1$s ལུ་མཐུད་དོ…</string>
+    <string name="settings_keydoor_connected">%1$s ལུ་མཐུད་ཡོདཔ།</string>
+    <string name="settings_keydoor_other_code">ཨང་རྟགས་འདི་མར་མི་ཨིན། ཁྱོད་ཀྱི་སར་བ་གུ་ འགྲུལ་འཕྲིན་གིས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག་གི་འོག་ཡོད་པའི་ཨང་རྟགས་པར་བཤུས།</string>
+    <string name="settings_keydoor_unsupported">%1$s གུའི་ OpenRho འདི་ འདི་གི་དོན་ལུ་སྔོཝ་ཨིན། འོ་ན་དེར་དུས་མཐུན་བཟོ་ཐོག་ལོག་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_keydoor_closed">ཨང་རྟགས་འདི་དུས་ཚོད་རྫོགས་ཡོདཔ། ཁྱོད་ཀྱི་སར་བ་གུ་ལས་ལོག་འདེམས་འབད་ འགྲུལ་འཕྲིན་གིས་ལྡེ་མིག་ཁ་སྐོང་འབད་ཆོག་བཅུག</string>
+    <string name="settings_keydoor_not_that_computer">%1$s འདི་ཨང་རྟགས་སྟོནམ་སར་བ་མེན་མཐུད་འབྲེལ་མ་འབད་བཏང་། ག་ལས་སར་བ་དེ་ལུ་གུ་འགྱུར་ དེ་ལས་ལོག་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_keydoor_wrong_digits">ཐེངས་གསུམ་ནོར་ཡོདཔ། ཨང་གསརཔ་ཨེབ་གི་ལོག་འགོ་བཙུགས།</string>
+    <string name="settings_keydoor_unreachable">%1$s ལུ་ཐོབ་མ་ཚུགས། འདི་ཨོཕ་ཡོདཔ་དང་ OpenRho ཁ་ཕྱེ་ཡོདཔ་ཨིན་ན་ཞིབ་དཔྱད་འབད།</string>
+    <string name="settings_keydoor_other">འདི་མ་འགྱོཝ། ལོག་ཚོད་ལྟ་འབད།</string>
+    <string name="settings_keydoor_unknown_phone">%1$s གིས་འགྲུལ་འཕྲིན་འདི་ཤེས་མ་ཚུགས། ག་ལས་ལྡེ་མིག་ཁ་སྐོང་འབད་བཅུག</string>
+    <string name="settings_keydoor_key_gone">ལྡེ་མིག་འདི %1$s གུ་ཡོད་མ་བཞག</string>
+    <string name="settings_keydoor_key_format">འདི API ལྡེ་མིག་ཨེབ་མར་སྣང་མིན་འདུག</string>
+    <string name="settings_keydoor_key_refused">%1$s གིས་ལྡེ་མིག་འདི་སྲུང་སྐྱོབས་འབད་མ་ཚུགས།</string>
+    <string name="settings_keydoor_key_footer">%1$s གིས་རྐྱངམ་ཅིག་ལྡེ་མིག་འདི་ཁ་ཕྱེ་ཚུགས། དེར་སྲུངས་བཞག་ཡོདཔ་ཨིན་ འགྲུལ་འཕྲིན་ག་ཅིག་གིས་ཀྱང་ལོག་ལྷག་ཚུགས་མི་ཨིན།</string>
+    <string name="settings_keydoor_away_footer">ལྡེ་མིག་ཚུ %1$s གུ་སྲུངས་བཞག་ཡོདཔ། འདིར་ལས་ཁྱོད་ཀྱིས OpenAI དང་ Google གི་ལྡེ་མིག་ཁ་སྐོང་འབད་ཚུགས། དེ་ལས་གཞནམི་ཆ་མཉམ་ཁྱོད་ཀྱི་སར་བ་གུ་འབད་དགོཔ་ཨིན།</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">མཐུད་ལམ་ཚུ།</string>
@@ -146,7 +188,6 @@
     <string name="settings_connections_command_note">%1$s གིས་ནང་བསྐྱོད་འབད་ནིའི་དོན་ལུ་བརྡ་བཀོད་འདི་གཡོག་བཀོལཝ་ཨིན།</string>
     <string name="settings_connections_run_command">བརྡ་བཀོད་གཡོག་བཀོལ།</string>
     <string name="settings_connections_command_waiting">བརྡ་བཀོད་མཇུག་བསྡུ་ནི་ལུ་བསྒུག་དོ།</string>
-    <string name="settings_connections_claude_description">ཁྱོད་ཀྱི་ Claude འཆར་གཞི་ ཡང་ན་ Claude Code ནང་བསྐྱོད་གཞན་ཅིག་ལག་ལེན་འཐབ། དང་པ་ %1$s གུ་ Claude Code གཞི་བཙུགས་འབད་དེ་ དེ་ནང་ནང་བསྐྱོད་འབད།</string>
     <string name="settings_connections_connected_title">%1$s མཐུད་ཡོདཔ།</string>
     <string name="settings_connections_loading_models">དཔེ་ཚད་ཚུ་མངོན་གསལ་འབད་དོ…</string>
     <string name="settings_connections_choose_model">དཔེ་ཚད་ཅིག་གདམ་ཁ་རྐྱབས།</string>
@@ -165,6 +206,48 @@
     <string name="settings_connections_sign_out_title">%1$s ས་གནས་ག་ར་ལས་ཕྱིར་བསྐྱོད་འབད་ནི་ཨིན་ན?</string>
     <string name="settings_connections_remove_description">%1$s གིས་ %2$s གུ་རྩིས་ཐོ་འདི་ལག་ལེན་འཐབ་ནི་བཀག་འོང་།</string>
     <string name="settings_connections_needs_sign_in">ནང་བསྐྱོད་དགོ</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">རིག་རྩལ་ཚུ།</string>
+    <string name="settings_skills_empty">%1$s གུ་རིག་རྩལ་མི་འདུག འོ་ན་དེར OpenRho ནང་ཁ་སྐོང་འབད།</string>
+    <string name="settings_skills_load_failed_title">རིག་རྩལ་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
+    <string name="settings_skills_loading">རིག་རྩལ་ཚུ་མངོན་གསལ་འབད་དོ།</string>
+    <string name="settings_skills_on">ཨོན།</string>
+    <string name="settings_skills_gone">རིག་རྩལ་འདི་མེདཔ་ཨིན།</string>
+    <string name="settings_skills_turn_failed_on">%1$s ཨོན་འབད་མ་ཚུགས།</string>
+    <string name="settings_skills_turn_failed_off">%1$s ཨོཕ་འབད་མ་ཚུགས།</string>
+    <string name="settings_connectors_title">མཐུད་འབྲེལ་ཚུ།</string>
+    <string name="settings_connectors_empty">%1$s གུ་མཐུད་འབྲེལ་མི་འདུག འོ་ན་དེར OpenRho ནང་ཁ་སྐོང་འབད།</string>
+    <string name="settings_connectors_load_failed_title">མཐུད་འབྲེལ་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས།</string>
+    <string name="settings_connectors_loading">མཐུད་འབྲེལ་ཚུ་མངོན་གསལ་འབད་དོ།</string>
+    <string name="settings_connectors_state_ready">གྲ་སྒྲིག</string>
+    <string name="settings_connectors_state_connecting">མཐུད་དོ།</string>
+    <string name="settings_connectors_state_needs_sign_in">ནང་བསྐྱོད་དགོཔ་ཨིན།</string>
+    <string name="settings_connectors_state_off">ཨོཕ།</string>
+    <string name="settings_connectors_state_failed">མཐུད་མ་ཚུགས།</string>
+    <string name="settings_connectors_sign_in">ནང་བསྐྱོད་འབད།</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s གུ་ནང་བསྐྱོད་འབད།</string>
+    <string name="settings_connectors_change_at_computer">འདི་ %1$s གུ་ཞུན་དག་འབད།</string>
+    <string name="settings_connectors_try_again">བསྐྱར་དུ་ཚོད་ལྟ་</string>
+    <string name="settings_connectors_sign_in_failed">%1$s ནང་བསྐྱོད་འབད་མ་ཚུགས།</string>
+    <string name="settings_connectors_may">%1$s གི་ཐོག་ལས་ལས་ཚབ་ཚུ་ག་ཅི་འབད་ཚུགས་ཨིན་ན</string>
+    <string name="settings_connectors_may_allow">གནང་ཡོདཔ།</string>
+    <string name="settings_connectors_may_ask">འདྲི་བ།</string>
+    <string name="settings_connectors_may_never">ནམ་ཡང་མེད།</string>
+    <string name="settings_connectors_may_reads">ལྸག་ནི</string>
+    <string name="settings_connectors_allow_title">%1$s ལུ་གནང་བ་བྱིན་ནི་ཨིན་ན?</string>
+    <string name="settings_connectors_allow_away">ཁྱོད་ལས་མ་འདྲི་པར %1$s ལག་ལེན་འཐབ་འོང་། ཁྱོད་ཀྱི་སར་བ་ནང་ཡང་འབདཝ་ཨིན།</string>
+    <string name="settings_connectors_no_lock">འགྲུལ་འཕྲིན་འདི་ལུ་བར་ཏ་བསྡམ་གཞི་མེད། Android གྱི་སྒྲིག་སྟངས་ནང་གཅིག་གཞི་སྒྲིག་འབད། ཤུལ་ལས་ལོག་འགད་གནང་ཡོདཔ་གདམ་ཁ་རྐྱབས།</string>
+    <string name="settings_connectors_may_note">འདྲི་བ།: ལས་ཚབ་ཚུ་གིས་ལག་ལེན་འཐབ་མ་དང་ རེ་འབད་ཆ་མཉམ་འདྲི་འོང་། གནང་ཡོདཔ།: གཏང་མ་དང་བཏོན་གཏང་མ་དང་ འདྲི་རྐྱངམ་ཅིག་འོང་། ནམ་ཡང་མེད།: ལས་ཚབ་གིས་འབད་མི་འོང་། ལྸག་ནི།: ཁྱོད་གདམ་ཁ་རྐྱབ་ཚུན་ ལས་ཚབ་ཚུ་གིས་དེ་ཐོག་ལྸག་འོང་། ག་དེ་ཞུན་དག་འབད་མ་དང་ འདྲི་འོང་།</string>
+    <string name="settings_connectors_change_failed">%1$s ཞུན་དག་འབད་མ་ཚུགས།</string>
+    <string name="settings_connectors_unknown_reason">སར་བ་གིས་མཐུད་འབྲེལ་འདི་ག་ཅི་ཨིན་ན་འབད་མ་བཤད།</string>
+    <string name="settings_connectors_reason_title">%1$s མཐུད་མ་ཚུགས།</string>
+    <string name="settings_capabilities_unreachable_title">%1$s ལུ་འབྱོར་མ་ཚུགས།</string>
+    <string name="settings_capabilities_unreachable_description">དེ་ཨོཕ་ཨིན་ན་དང་ OpenRho ཁ་ཕྱེ་ཨིན་ན་ཞིབ་དཔྱད་གནང་།</string>
+    <string name="settings_capabilities_unreachable">%1$s ལུ་འབྱོར་མ་ཚུགས། དེ་ཨོཕ་ཨིན་ན་དང་ OpenRho ཁ་ཕྱེ་ཨིན་ན་ཞིབ་དཔྱད་གནང་།</string>
+    <string name="settings_capabilities_update_title">%1$s ནང་ OpenRho དུས་མཐུན་འབད།</string>
+    <string name="settings_capabilities_update_description">དེའི་ཐོན་རིམ་ནང་ཐོ་འདི་ཨིན་ན་མངོན་མི་འདུག</string>
+    <string name="settings_capabilities_too_old">དེའི་ OpenRho འདི་འདི་དོན་ལུ་རྙིངམ་འདུག དུས་མཐུན་འབད་འཐབ་ཨིན་ན་ཤུལ་ལས་བསྐྱར་དུ་ཚོད་ལྟ་འབད།</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">ཨོན།</string>
     <string name="settings_value_off">ཨོཕ།</string>
@@ -223,6 +306,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">སྐད།</string>
     <string name="settings_voice_call_setup_header">བོད་བརྡའི་གཞི་སྒྲིག</string>
+    <string name="settings_voice_read_aloud_header">སྐད་ཤུགས་སྦེ་ལྷག་ནི།</string>
+    <string name="settings_voice_read_aloud_automatic">རང་བཞིན།</string>
+    <string name="settings_voice_read_aloud_automatic_detail">ཨེན་ཌོའིཌ་གིས་ཁྱོད་ཀྱི་སྐད་ཡིག་གི་དོན་ལུ་ལག་ལེན་འཐབ་མི་སྐད།</string>
+    <string name="settings_voice_read_aloud_numbered">སྐད་ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">ཨེན་ཌོའིཌ་གི་ཚིག་ཡིག་ལས་སྐད་ཀྱི་སྒྲིག་སྟངས་ནང་ལས་སྐད་ཐེབས་ཕབ་ལེན་འབད།</string>
+    <string name="settings_voice_read_aloud_footer_phone">སྒྲིག་སྟངས་ཚུ། %1$s འདི་གུའི་དཔེ་ཚད་ཚུ་ནང་ གཅིག་ད་ཡོདཔ: %2$s, དབྱིན་ཇི་སྐད་ཀྱི་དོན་ལུ།</string>
+    <string name="settings_voice_read_aloud_downloaded">མར་ཨིང་ཨོལ་འབད་ཡོདཔ · དབྱིན་ཇི་སྐད་ལྷག་ནི</string>
+    <string name="settings_voice_read_aloud_sample">ཀུ་ཟུ་བཟང་པོ། ང་ Rho ཨིན། ང་གིས་ཁྱོད་ཀྱི་ལན་འདི་བཟུམ་སྦེ་ལྷགཔ་ཨིན།</string>
+    <string name="settings_voice_read_aloud_failed">སྐད་འདི་གཏང་མ་ཚུགས།</string>
+    <string name="settings_voice_key_signed_in">ནང་བསྐྱོད་ཡོདཔ།</string>
     <string name="settings_voice_calls_header">བོད་བརྡ་ཚུ།</string>
     <string name="settings_voice_raise_to_talk_hint">ལཱ་ཡུན་ནང་འགྲུལ་འཕྲིན་རྣམ་ཅོ་གུ་བཏེགསཔ་ད་ རྣ་ཉན་ལས་བོད་བརྡ་འགོ་བཙུགས་ནི་ཨོན་ཨོཕ་འབད།</string>
     <string name="settings_voice_enable">སྐད་ལྕོགས་ཅན་བཟོ།</string>
@@ -284,6 +377,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">སར་བ་ཅིག་ལུ་ཐོག་ལས་འབྱོར་ཚུགས་པའི་འགྲུལ་འཕྲིན་ཚུ་ལྷོད་ནི་ཡང་ན་རྩ་བསྐྲད་གཏང་ནི་ཨིན་ན་ དེའི་ OpenRho ནང་ Machines ཁ་ཕྱེ་གནང་།</string>
     <string name="settings_servers_header">སར་བར་ཚུ།</string>
     <string name="settings_servers_edit_server">%1$s ཞུན་དག་འབད…</string>
     <string name="settings_servers_rename_message">%1$s འདི་རྐྱངམ་ཅིག་གིས་མིང་འདི་ལག་ལེན་འཐབ། སར་བར་རང་གི་མིང་ལག་ལེན་འཐབ་ནི་ནི་ཅིག་ སྟོངམ་ཅིག་བཞག།</string>
@@ -311,4 +405,40 @@
     <string name="settings_pairing_point_camera">པར་ཆས་ QR གསང་གྲངས་ལུ་གཏད།</string>
     <string name="settings_pairing_paste_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་སྦྱར།</string>
     <string name="settings_pairing_computer_hint">ཁྱོད་ཀྱི་སར་བར་གུ། OpenRho ཌེཀསི་ཊོཔ་ནང་ སྒྲིག་སྟངས་ཚུ་ → ཆ་སྒྲིག་ ཁ་ཕྱེ། ཡང་ན་ ཊར་མི་ནཱལ་ནང་ rho pair གཡོག་བཀོལ།</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">ད་ལྟོ་ལཱ་ཐོག་ལུ</string>
+    <string name="settings_at_work_now_checking">ཞིབ་དཔྱད་འབད་དོ།</string>
+    <string name="settings_at_work_now_at_work">ལཱ་ཐོག་ལུ</string>
+    <string name="settings_at_work_now_quiet">ཧེམ་སུ།</string>
+    <string name="settings_at_work_now_off">ཨོཕ་ཡང་ན་འབྱོར་མི་ཚུགས།</string>
+    <string name="settings_at_work_now_sign_in_failed">ནང་བསྐྱོད་མཐར་མ་འཁྱོལ།</string>
+    <string name="settings_at_work_now_processor">པྲོ་སེ་སར།</string>
+    <string name="settings_at_work_now_memory">དྲན་ཚད།</string>
+    <string name="settings_at_work_now_disk">ཌིསཀ།</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% ལཱ་ཐོག་ལུ</string>
+    <string name="settings_at_work_now_free">%1$s ལཱ་མེདཔ།</string>
+    <string name="settings_at_work_now_free_of">%2$s གྱི་ %1$s ལཱ་མེདཔ།</string>
+    <string name="settings_at_work_now_not_known">ཤེས་མ་ཚུགས།</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">དམའ་བ།</string>
+    <string name="settings_at_work_now_update">འདི་ལྷོད་ནི་ཨིན་ན་ སར་བ་འདི་གུ་ OpenRho དུས་མཐུན་འབད།</string>
+    <string name="settings_at_work_now_add_computer">དེ་གི་ལས་ཚབ་ཚུ་ལྷོད་ནི་ཨིན་ན་ སར་བ་ཅིག་ཁ་སྐོང་འབད།</string>
+    <string name="settings_at_work_now_last_seen">མཇུག་ལྷོད་ཡོདཔ %1$s</string>
+    <string name="settings_at_work_now_just_now">ད་ལྟོ་རང་</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d སྐརམ་ཧེ་མར།</string>
+    <string name="settings_at_work_now_hours_ago">%1$d ཆུ་ཚོད་ཧེ་མར།</string>
+    <string name="settings_at_work_now_days_ago">%1$d ཉིནམ་ཧེ་མར།</string>
+    <string name="settings_at_work_now_helper_one">དང་ཕྱག་རོགས་གཅིག</string>
+    <string name="settings_at_work_now_helpers_many">དང་ཕྱག་རོགས་ %1$d</string>
+    <string name="settings_at_work_now_untitled">མགོ་མིང་མེད་པའི་ལཱ་ཡུན།</string>
+    <string name="settings_at_work_now_opens">ལཱ་ཡུན་འདི་ཁ་ཕྱེཝ</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, དམའ་བ།</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, དང་ཕྱག་རོགས་གཅིག</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, དང་ཕྱག་རོགས་ %3$d</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, དང་ཕྱག་རོགས་གཅིག</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, དང་ཕྱག་རོགས་ %2$d</string>
 </resources>

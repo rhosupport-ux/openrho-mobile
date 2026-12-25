@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer.catchup
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
@@ -99,6 +100,26 @@ class CatchUpBadgeState(val disposition: CatchUpDisposition) {
     }
 }
 
+/** What letting go does with the card, as its overlay says it. */
+internal enum class CatchUpSwipeLabel(@StringRes val text: Int, val settles: Boolean) {
+    MarkRead(R.string.drawer_catch_up_swipe_mark_read, settles = true),
+    KeepUnread(R.string.drawer_catch_up_swipe_keep_unread, settles = false),
+    Done(R.string.drawer_for_you_done, settles = true),
+    Sent(R.string.drawer_for_you_sent, settles = true),
+    Later(R.string.drawer_for_you_later, settles = false);
+
+    companion object {
+        fun right(kind: CatchUpFeature.CardKind, isAnswering: Boolean): CatchUpSwipeLabel = when {
+            isAnswering -> Sent
+            kind == CatchUpFeature.CardKind.Chat -> MarkRead
+            kind == CatchUpFeature.CardKind.Shows -> Done
+            else -> Later
+        }
+
+        fun left(kind: CatchUpFeature.CardKind): CatchUpSwipeLabel = if (kind == CatchUpFeature.CardKind.Chat) KeepUnread else Later
+    }
+}
+
 /**
  * A single tinted surface follows the whole card, with a Slack-style progress circle and bold
  * label in the top-leading (Mark as Read) or top-trailing (Keep Unread) corner that fills solid
@@ -107,9 +128,9 @@ class CatchUpBadgeState(val disposition: CatchUpDisposition) {
  * @param opaque An opaque wash.
  */
 @Composable
-internal fun CatchUpSwipeOverlay(state: CatchUpBadgeState, opaque: Boolean, modifier: Modifier = Modifier) {
+internal fun CatchUpSwipeOverlay(state: CatchUpBadgeState, label: CatchUpSwipeLabel, opaque: Boolean, modifier: Modifier = Modifier) {
     val isRead = state.disposition == CatchUpDisposition.markRead
-    val tint = if (isRead) CatchUpMetrics.readColor else CatchUpMetrics.keepColor
+    val tint = if (label.settles) CatchUpMetrics.readColor else CatchUpMetrics.keepColor
     val depth = Color(red = tint.red * 0.70f, green = tint.green * 0.70f, blue = tint.blue * 0.78f, alpha = 1f)
     val washAlpha = if (opaque) 1f else 0.96f
     val brush = Brush.linearGradient(listOf(tint.copy(alpha = washAlpha), depth.copy(alpha = washAlpha)))
@@ -127,9 +148,9 @@ internal fun CatchUpSwipeOverlay(state: CatchUpBadgeState, opaque: Boolean, modi
             verticalArrangement = Arrangement.spacedBy(10.dp),
             horizontalAlignment = if (isRead) Alignment.Start else Alignment.End,
         ) {
-            CatchUpProgressCircle(state, tint, isRead)
+            CatchUpProgressCircle(state, tint, label.settles)
             Text(
-                text = if (isRead) stringResource(R.string.drawer_catch_up_swipe_mark_read) else stringResource(R.string.drawer_catch_up_swipe_keep_unread),
+                text = stringResource(label.text),
                 style = OpenCodeTextStyles.title1.copy(fontWeight = FontWeight.Bold, fontSize = 28.sp),
                 color = Color.White,
                 textAlign = if (isRead) TextAlign.Start else TextAlign.End,

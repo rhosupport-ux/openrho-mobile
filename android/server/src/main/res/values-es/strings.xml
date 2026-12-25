@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">No se pudo conectar con el servidor de OpenRho</string>
     <string name="server_error_folder_gone">La carpeta ya no existe</string>
     <string name="server_error_uploads_unsupported">Este servidor no permite adjuntar archivos. Actualiza OpenRho en tu servidor.</string>
+    <string name="server_error_chat_connectors_unsupported">Este servidor no tiene conectores de sesiones. Actualiza OpenRho en él.</string>
     <string name="server_error_archiving_unsupported">Este servidor no admite el archivado. Actualiza OpenRho en tu servidor.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -215,8 +216,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Desactivado</string>
+    <string name="server_model_variant_on">Activado</string>
     <string name="server_model_variant_extra_high">Muy alto</string>
     <string name="server_model_variant_max">Máximo</string>
     <string name="server_delivery_steering">Orientación</string>
     <string name="server_delivery_queued">En cola</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Responde sin internet</string>
 </resources>

@@ -14,6 +14,7 @@ import ai.opencode.feature.composer.AgentPickerSharedKeys
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.chat.CHAT_AGENT
 import ai.opencode.server.model.AgentDisplayName
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import ai.opencode.server.model.OpenCodeModel
@@ -183,7 +184,7 @@ internal fun SessionFeature.applyQueuedAgentPick(agent: String, sessionID: Strin
 internal fun SessionFeature.adoptDraftAgent(sessionID: String, state: State): State {
     val picked = state.draftAgent
     val next = state.withDraftAgent(null)
-    if (!next.agentSelection.isEnabled.value) return next
+    if (!next.agentSelection.isEnabled.value || next.isChatSide) return next
     val agent = picked ?: next.defaultAgentID.ifEmpty { null } ?: return next
     if (next.sessionAgents[sessionID] != agent) {
         next.agentSelection.sessionAgents.update { it + (sessionID to agent) }
@@ -235,6 +236,7 @@ val State.currentAgentID: String?
     get() {
         val session = session
         if (session != null) return sessionAgents[session.id] ?: session.agent ?: primaryAgents.firstOrNull()?.id
+        if (isChatSide) return CHAT_AGENT
         return draftAgent ?: defaultAgentID.ifEmpty { null } ?: primaryAgents.firstOrNull()?.id
     }
 
@@ -250,7 +252,7 @@ val State.currentAgentName: String
  */
 private val State.draftModelAgent: OpenCodeAutocompleteAgent?
     get() {
-        val id = if (agentSelection.isEnabled.value) currentAgentID else primaryAgents.firstOrNull()?.id
+        val id = if (agentSelection.isEnabled.value || isChatSide) currentAgentID else primaryAgents.firstOrNull()?.id
         return primaryAgents.firstOrNull { it.id == id }
     }
 
@@ -292,7 +294,8 @@ private fun State.pickingDraftAgent(id: String): State {
 /** The agent a send applies first, or null when the session already has it. */
 val State.sendAgent: String?
     get() {
-        val session = session ?: return draftAgent ?: defaultAgentID.ifEmpty { null }
+        // A Chat chat is made with the chat agent; the Settings default is for Code.
+        val session = session ?: return if (isChatSide) null else draftAgent ?: defaultAgentID.ifEmpty { null }
         val picked = sessionAgents[session.id] ?: return null
         return if (picked != session.agent) picked else null
     }

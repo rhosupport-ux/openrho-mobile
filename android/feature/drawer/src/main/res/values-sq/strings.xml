@@ -81,8 +81,6 @@
     <string name="drawer_delete_sessions_message">Kjo i heq nga serveri për të gjithë klientët.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Kërkohet përgjigjja jote</string>
-    <string name="drawer_inbox_working">Duke punuar</string>
     <string name="drawer_inbox_unread">Të palexuara</string>
 
     <!-- Drawer button -->
@@ -130,8 +128,6 @@
     <string name="drawer_row_pinned_state">Të fiksuara</string>
     <string name="drawer_row_muted_state">Pa zë</string>
     <string name="drawer_row_hidden_state">Të fshehura</string>
-    <string name="drawer_row_needs_input_state">Kërkohet përgjigjja jote</string>
-    <string name="drawer_row_working_state">Duke punuar</string>
     <string name="drawer_row_unread_state">Të palexuara</string>
     <string name="drawer_row_unsent_failed_state">Nuk u dërgua dot</string>
     <string name="drawer_row_unsent_sending_state">Po dërgohet</string>

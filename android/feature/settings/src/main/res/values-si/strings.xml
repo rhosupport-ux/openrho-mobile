@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">දැනුම්දීම්</string>
     <string name="settings_email_support">සහාය වෙත ඊමේල් කරන්න</string>
-    <string name="settings_notifications_notify_about">දැනුම් දිය යුතු දේ</string>
-    <string name="settings_notifications_level_all">සියල්ල</string>
-    <string name="settings_notifications_level_attention">මගේ අවධානය අවශ්‍ය විට පමණි</string>
     <string name="settings_notifications_off_footer">සැසියක් අවසන් වූ විට, ප්‍රශ්නයක් ඇසූ විට හෝ අවසරය අවශ්‍ය වූ විට දැනුම්දීමක් ලබාගන්න.</string>
     <string name="settings_notifications_blocked_footer">Android සැකසීම් තුළ OpenRho සඳහා දැනුම්දීම් අක්‍රිය කර ඇත.</string>
     <string name="settings_notifications_unsupported_footer">මෙම සේවාදායකය දැනුම්දීම් සඳහා සහාය නොදක්වයි. ඔබේ සේවාදායකයේ OpenRho යාවත්කාලීන කරන්න.</string>
@@ -74,9 +71,12 @@
     <string name="settings_sessions_verbosity_medium">මධ්‍යම</string>
     <string name="settings_sessions_verbosity_high">ඉහළ</string>
     <string name="settings_sessions_verbosity_low_summary">මෙවලම් කැඳවීම් එක් පේළියකට හැකිළේ.</string>
-    <string name="settings_sessions_verbosity_medium_summary">සෑම මෙවලම් කැඳවීමකටම වෙනම පේළියක් ලැබේ.</string>
-    <string name="settings_sessions_verbosity_high_summary">ෂෙල් විධාන, සංස්කරණ සහ සිතුවිලිවල විස්තරද පෙන්වයි.</string>
-    <string name="settings_sessions_show_thinking">සිතීම පෙන්වන්න</string>
+    <string name="settings_sessions_verbosity_medium_summary">නියෝජිතයා වැඩ කරන අතරතුර සෑම මෙවලම් කැඳවීමකටම වෙනම පේළියක් ලැබේ.</string>
+    <string name="settings_sessions_verbosity_high_summary">ෂෙල් විධාන සහ සංස්කරණවල විස්තරද පෙන්වයි.</string>
+    <string name="settings_sessions_thinking">සිතීම</string>
+    <string name="settings_sessions_thinking_open">සැමවිට විවෘත</string>
+    <string name="settings_sessions_thinking_folded">හැකිළූ</string>
+    <string name="settings_sessions_thinking_hidden">සැඟවූ</string>
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
     <string name="settings_sessions_default_agent">පෙරනිමි නියෝජිතයා</string>
@@ -90,6 +90,8 @@
         <item quantity="one">සේවාදායකයන් %1$d ම පෙන්වන්න</item>
         <item quantity="other">සේවාදායකයන් %1$d ම පෙන්වන්න</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">සම්බන්ධතා</string>
@@ -149,7 +151,6 @@
     <string name="settings_connections_command_note">පුරනය වීමට %1$s මෙම විධානය ධාවනය කරයි.</string>
     <string name="settings_connections_run_command">විධානය ධාවනය කරන්න</string>
     <string name="settings_connections_command_waiting">විධානය අවසන් වන තෙක් රැඳී සිටිමින්</string>
-    <string name="settings_connections_claude_description">ඔබේ Claude සැලසුම හෝ වෙනත් Claude Code පුරනයක් භාවිත කරන්න. පළමුව %1$s මත Claude Code ස්ථාපනය කර එහි පුරනය වන්න.</string>
     <string name="settings_connections_connected_title">%1$s සම්බන්ධයි</string>
     <string name="settings_connections_loading_models">ආකෘති පූරණය වෙමින්…</string>
     <string name="settings_connections_choose_model">ආකෘතියක් තෝරන්න</string>
@@ -227,6 +228,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">හඬ</string>
     <string name="settings_voice_call_setup_header">ඇමතුම් සැකසුම</string>
+    <string name="settings_voice_read_aloud_header">හඬ නඟා කියවීම</string>
+    <string name="settings_voice_read_aloud_automatic">ස්වයංක්‍රීය</string>
+    <string name="settings_voice_read_aloud_automatic_detail">ඔබේ භාෂාව සඳහා Android භාවිත කරන හඬ</string>
+    <string name="settings_voice_read_aloud_numbered">හඬ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android හි පෙළ-කථන සැකසීම් තුළින් තවත් හඬවල් බාගන්න.</string>
+    <string name="settings_voice_read_aloud_sample">හායි, මම Rho. මම ඔබේ පිළිතුරු කියවන්නේ මෙහෙමයි.</string>
+    <string name="settings_voice_read_aloud_failed">මෙම හඬ වාදනය කළ නොහැකි විය.</string>
     <string name="settings_voice_calls_header">ඇමතුම්</string>
     <string name="settings_voice_raise_to_talk_hint">සැසියක සිටියදී දුරකථනය කනට ළං කළ විට කන් ස්පීකරයෙන් ඇමතුමක් ඇරඹීම සක්‍රිය හෝ අක්‍රිය කරන්න</string>
     <string name="settings_voice_enable">හඬ සක්‍රිය කරන්න</string>

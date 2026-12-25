@@ -5,19 +5,23 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.strings.localized
+import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.media.OpenURLClient
+import ai.opencode.feature.settings.HomeSettingsFeature
+import ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsClient
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearAccountError
 import ai.opencode.server.rhobear.RhobearMachine
+import ai.opencode.server.rhobear.RhobearPendingSignIn
 
 /**
  * Signing in to RHOBEAR and "Your servers": the account's computers from `GET /v1/machines`, each reached through
  * the cloud relay with the session instead of a password. Address and password (and pairing) stay the other way in.
  */
 data class AccountFlow(
-    /** The sign-in waiting for the browser to come back on `openrho://auth/done`; only this phone holds its secret. */
-    val pending: PendingSignIn? = null,
+    /** "Your servers" is open in a sheet, over Home or whatever a sign-out leaves there. */
+    val isPresented: Boolean = false,
     /** The ways in the cloud offers (`GET /v1/auth/rhobear/options`); null until it answers, empty while switched off. */
     val methods: List<String>? = null,
     /** A start or finish call is out. */
@@ -27,20 +31,19 @@ data class AccountFlow(
     /** Null until the first list arrives. */
     val machines: List<RhobearMachine>? = null,
     val isLoadingMachines: Boolean = false,
+    /** What is left of the account's credit; null until the cloud has said, a failure when it couldn't be read. */
+    val credit: Result<Double>? = null,
     val isDeleting: Boolean = false,
     /** Asked the cloud to end the session; until it says so the phone is signed in. */
     val isSigningOut: Boolean = false,
     /** How a deletion went, when that isn't an error. */
     val notice: String? = null,
     val error: String? = null,
-) {
-    data class PendingSignIn(val handoff: String, val secret: String, val method: String) {
-        /** The secret proves this phone started the sign-in: never in a log or a crash report. */
-        override fun toString() = "PendingSignIn(method=$method)"
-    }
-}
+)
 
 sealed interface AccountAction {
+    data object Opened : AccountAction
+    data object Closed : AccountAction
     data object OptionsRequested : AccountAction
     data class OptionsLoaded(val result: Result<List<String>>) : AccountAction
     /** [method] is apple, google, github or email (then [email] gets the link). */
@@ -52,12 +55,16 @@ sealed interface AccountAction {
     data class SignInFinished(val result: Result<RhobearAccount>) : AccountAction
     data object MachinesRequested : AccountAction
     data class MachinesLoaded(val result: Result<List<RhobearMachine>>) : AccountAction
+    /** You opened: what is left of the credit is asked anew, never remembered. */
+    data object CreditRequested : AccountAction
+    data class CreditLoaded(val account: RhobearAccount, val result: Result<Double>) : AccountAction
     data class MachineTapped(val machine: RhobearMachine) : AccountAction
     data object SignOutTapped : AccountAction
     data class SignOutAnswered(val account: RhobearAccount, val result: Result<Unit>) : AccountAction
     /** The person confirmed deleting the account and wants no copy of their data. */
     data object DeleteConfirmed : AccountAction
-    data class Deleted(val account: RhobearAccount, val result: Result<Boolean>) : AccountAction
+    /** [billedBy]: the store that still renews the plan, when that is why the cloud refused. */
+    data class Deleted(val account: RhobearAccount, val result: Result<Boolean>, val billedBy: String? = null) : AccountAction
     data object ErrorDismissed : AccountAction
 }
 
@@ -65,6 +72,10 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
     val flow = state.account
     fun with(next: AccountFlow) = state.copy(account = next)
     return when (action) {
+        AccountAction.Opened ->
+            if (state.rhobearAccount.value == null) Reduced(with(flow.copy(isPresented = true, notice = null, error = localized(R.string.app_account_signed_out))))
+            else Reduced(with(flow.copy(isPresented = true, notice = null, error = null)), Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)))
+        AccountAction.Closed -> Reduced(with(flow.copy(isPresented = false)))
         AccountAction.OptionsRequested -> {
             val client = dependency(RhobearAccountClient)
             Reduced(state, Effect.run { send -> send(AppFeature.Action.Account(AccountAction.OptionsLoaded(runCatching { client.options() }))) })
@@ -84,26 +95,30 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
         }
         is AccountAction.SignInStarted -> {
             val started = action.result.getOrElse { return Reduced(with(flow.copy(isWorking = false, error = accountProblem(it)))) }
-            val pending = AccountFlow.PendingSignIn(started.handoff, started.secret, action.method)
+            state.pendingSignIn.set(RhobearPendingSignIn(started.handoff, started.secret, action.method))
             val url = started.url
-                ?: return Reduced(with(flow.copy(isWorking = false, pending = pending, emailSentTo = action.email)))
+                ?: return Reduced(with(flow.copy(isWorking = false, emailSentTo = action.email)))
             val browser = dependency(OpenURLClient)
             Reduced(
-                with(flow.copy(isWorking = false, pending = pending)),
+                with(flow.copy(isWorking = false)),
                 Effect.run { send -> send(AppFeature.Action.Account(AccountAction.BrowserOpened(browser.openInBrowser(url)))) },
             )
         }
-        is AccountAction.BrowserOpened ->
-            if (action.opened) Reduced(state)
-            else Reduced(with(flow.copy(pending = null, error = localized(R.string.app_account_no_browser))))
+        is AccountAction.BrowserOpened -> {
+            if (action.opened) return Reduced(state)
+            state.pendingSignIn.set(null)
+            Reduced(with(flow.copy(error = localized(R.string.app_account_no_browser))))
+        }
         is AccountAction.BrowserReturned -> {
             val callback = RhobearAccountClient.callback(action.url) ?: return Reduced(state)
-            val pending = flow.pending
+            val pending = state.pendingSignIn.value
             when {
                 // Only the sign-in this phone is waiting on can fail: a stray link (any app can open one) changes nothing.
-                callback is RhobearAccountClient.Callback.Failed ->
-                    if (pending == null || pending.handoff != callback.handoff) Reduced(state)
-                    else Reduced(with(flow.copy(pending = null, isWorking = false, error = returnProblem(callback.reason))))
+                callback is RhobearAccountClient.Callback.Failed -> {
+                    if (pending == null || pending.handoff != callback.handoff) return Reduced(state)
+                    state.pendingSignIn.set(null)
+                    Reduced(with(flow.copy(isWorking = false, error = returnProblem(callback.reason))))
+                }
                 callback !is RhobearAccountClient.Callback.Done -> Reduced(state)
                 // A link from another phone or an older try: its secret isn't here, so it can't finish.
                 pending == null || pending.handoff != callback.handoff ->
@@ -121,15 +136,16 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             }
         }
         is AccountAction.SignInFinished -> {
+            state.pendingSignIn.set(null)
             val account = action.result.getOrElse {
-                return Reduced(with(flow.copy(pending = null, isWorking = false, error = accountProblem(it))))
+                return Reduced(with(flow.copy(isWorking = false, error = accountProblem(it))))
             }
             AppLog.app.info { "Signed in to RHOBEAR with=${account.signedInWith}" }
             state.rhobearAccount.set(account)
             Reduced(
                 // A sign-out or deletion still out is the earlier account's: its answer changes nothing here.
-                with(flow.copy(pending = null, isWorking = false, emailSentTo = null, isSigningOut = false, isDeleting = false, error = null)),
-                Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)),
+                with(flow.copy(isWorking = false, emailSentTo = null, credit = null, isSigningOut = false, isDeleting = false, error = null)),
+                Effect.merge(Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)), syncThinking(state)),
             )
         }
         AccountAction.MachinesRequested -> {
@@ -151,9 +167,22 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             }
             Reduced(with(flow.copy(isLoadingMachines = false, machines = machines, error = null)))
         }
+        AccountAction.CreditRequested -> {
+            val account = state.rhobearAccount.value ?: return Reduced(state)
+            val client = dependency(RhobearAccountClient)
+            Reduced(state, Effect.run { send -> send(AppFeature.Action.Account(AccountAction.CreditLoaded(account, runCatching { client.credit(account) }))) })
+        }
+        is AccountAction.CreditLoaded -> {
+            // Signed out, or in as someone else, since: not this account's credit.
+            if (state.rhobearAccount.value != action.account) return Reduced(state)
+            val loaded = with(flow.copy(credit = action.result))
+            if ((action.result.exceptionOrNull() as? RhobearAccountError)?.isSignedOut == true) signedOutHere(loaded) else Reduced(loaded)
+        }
         is AccountAction.MachineTapped -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)
-            selectServer(dependency(RhobearAccountClient).server(action.machine, account), state)
+            val server = dependency(RhobearAccountClient).server(action.machine, account)
+            val next = with(flow.copy(isPresented = false))
+            if (state.home == null) selectServer(server, next, pairing = PairingArrival.ofFirst(server, state.knownServers)) else switchServer(server, next)
         }
         AccountAction.SignOutTapped -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)
@@ -178,14 +207,19 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             val client = dependency(RhobearAccountClient)
             Reduced(
                 with(flow.copy(isDeleting = true, notice = null, error = null)),
-                Effect.run { send -> send(AppFeature.Action.Account(AccountAction.Deleted(account, runCatching { client.delete(account) }))) },
+                Effect.run { send ->
+                    val result = runCatching { client.delete(account) }
+                    val renews = (result.exceptionOrNull() as? RhobearAccountError)?.code == "store_plan_still_renewing"
+                    val billedBy = if (renews) runCatching { client.plan(account).channel }.getOrNull() else null
+                    send(AppFeature.Action.Account(AccountAction.Deleted(account, result, billedBy)))
+                },
             )
         }
         is AccountAction.Deleted -> {
             // Signed out, or in as someone else, since: the answer isn't about the account on this phone now.
             if (state.rhobearAccount.value != action.account) return Reduced(state)
             val erased = action.result.getOrElse { error ->
-                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error)))
+                val failed = with(flow.copy(isDeleting = false, error = deletionProblem(error, action.billedBy)))
                 return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(failed) else Reduced(failed)
             }
             if (!erased) return Reduced(with(flow.copy(isDeleting = false, notice = localized(R.string.app_account_delete_pending))))
@@ -196,11 +230,21 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
     }
 }
 
+/** Asks Home, once there is one, to bring the Thinking choice and the signed-in account together. */
+internal fun syncThinking(state: AppFeature.State): Effect<AppFeature.Action> =
+    if (state.home == null || state.rhobearAccount.value == null) Effect.none()
+    else Effect.send(AppFeature.Action.Home(HomeFeature.Action.Settings(HomeSettingsFeature.Action.ThinkingSyncRequested)))
+
 /** Forgets the session and every server it signed in, the same way a deleted server is forgotten. */
 private fun signedOutHere(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     state.rhobearAccount.set(null)
-    var next = state.copy(account = state.account.copy(pending = null, machines = null, isLoadingMachines = false, isDeleting = false, isSigningOut = false))
-    val effects = mutableListOf<Effect<AppFeature.Action>>()
+    state.pendingSignIn.set(null)
+    var next = state.copy(
+        account = state.account.copy(machines = null, isLoadingMachines = false, credit = null, isDeleting = false, isSigningOut = false),
+        plans = PlansFlow(),
+    )
+    val connectors = dependency(PhoneConnectorsClient)
+    val effects = mutableListOf<Effect<AppFeature.Action>>(Effect.run<AppFeature.Action> { connectors.forgetOurs() })
     for (server in next.knownServers.filter(RhobearAccountClient::isSignedInServer)) {
         val removed = serverDeleted(next, server)
         next = removed.state
@@ -220,9 +264,17 @@ private fun accountProblem(error: Throwable): String {
 }
 
 /** The refusals of `DELETE /v1/account` a person can act on (rhobear-builds cloud/src/account/delete.mjs). */
-private fun deletionProblem(error: Throwable): String = when ((error as? RhobearAccountError)?.code) {
+private fun deletionProblem(error: Throwable, billedBy: String?): String = when ((error as? RhobearAccountError)?.code) {
     "account_deletion_needs_a_sign_in_within_5_minutes" -> localized(R.string.app_account_delete_sign_in_again)
     "apple_subscription_still_active" -> localized(R.string.app_account_delete_apple_plan)
+    "store_plan_still_renewing" ->
+        localized(
+            when (billedBy) {
+                "apple" -> R.string.app_account_delete_apple_plan
+                "google" -> R.string.app_plans_delete_first
+                else -> R.string.app_account_delete_failed
+            },
+        )
     null, "network", "unauthorized" -> accountProblem(error)
     else -> localized(R.string.app_account_delete_failed)
 }

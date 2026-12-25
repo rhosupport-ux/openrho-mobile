@@ -257,7 +257,7 @@ class VoiceProgressLineTests {
             val caption = VoiceSessionDelegator.toolCaption(name = name, input = null)
             assertNull(name, caption?.let { VoiceProgressLine.activity(caption = it) })
         }
-        assertEquals("messaging a session", VoiceProgressLine.activityForDelegatorTool("send_message"))
+        assertEquals("messaging a chat", VoiceProgressLine.activityForDelegatorTool("send_message"))
         assertNull(VoiceProgressLine.activityForDelegatorTool("end_call"))
         val line = VoiceProgressLine.instruction(activity = "running a command")
         assertTrue(line.contains("not the result") && line.contains("Never say it's done"))

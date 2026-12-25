@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">なし</string>
     <string name="core_session_list_grouping_date_title">日付</string>
     <string name="core_session_list_grouping_project_title">プロジェクト</string>
+    <string name="core_session_list_grouping_server_title">サーバー</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">エージェントの選択</string>
-    <string name="core_experiment_hide_models_title">未使用のモデルを非表示</string>
     <string name="core_experiment_auto_accept_permissions_title">権限を自動承認</string>
     <string name="core_experiment_background_call_intent_title">バックグラウンド通話ショートカット</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho セッション委任</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">システム</string>
+    <string name="core_theme_graphite_title">グラファイト</string>
+    <string name="core_theme_pink_title">ピンク</string>
+    <string name="core_theme_clear_title">クリアカラー</string>
     <string name="core_appearance_color_scheme_system_title">システム</string>
     <string name="core_appearance_color_scheme_light_title">ライト</string>
     <string name="core_appearance_color_scheme_dark_title">ダーク</string>

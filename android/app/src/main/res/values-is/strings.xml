@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Ekki tókst að tengjast %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Ekki tókst að tengjast %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">netþjóni</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nafn</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Tengt við %1$s</string>
     <string name="app_account_your_servers">Netþjónarnir þínir</string>
-    <string name="app_account_sign_in_rhobear">Skrá inn með RHOBEAR</string>
     <string name="app_account_sign_in_hint">Skráðu þig inn í RHOBEAR til að fá aðgang að netþjónum reikningsins þíns hvar sem þú ert, án heimilisfangs eða lykilorðs.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Sendu mér innskráningartengil í staðinn</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">RHOBEAR-innskráningin þín lauk. Skráðu þig aftur inn til að sjá netþjónana þína.</string>
     <string name="app_account_expired">Innskráningin tók of langan tíma og rann út. Reyndu aftur.</string>
     <string name="app_account_failed">Innskráningin kláraðist ekki (%1$s). Reyndu aftur.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Áskrift</string>
+    <string name="app_plans_per_month">%1$s á mánuði</string>
+    <string name="app_plans_get">Fá %1$s</string>
+    <string name="app_plans_terms">Endurnýjast mánaðarlega á þessu verði þar til þú segir henni upp í Google Play.</string>
+    <string name="app_plans_credits_left">%1$s af %2$s inneignum eftir</string>
+    <string name="app_plans_renews">Endurnýjast %1$s</string>
+    <string name="app_plans_ends">Lýkur %1$s</string>
+    <string name="app_plans_manage">Stjórna í Google Play</string>
+    <string name="app_plans_pending">Google Play bíður enn eftir greiðslunni. Áskriftin opnast þegar hún berst.</string>
+    <string name="app_plans_has_one">Þessi reikningur er þegar með áskrift.</string>
+    <string name="app_plans_other_account">Áskriftin á þessum Google-reikningi tilheyrir öðrum RHOBEAR-reikningi. Skráðu þig inn með honum til að nota hana.</string>
+    <string name="app_plans_paid_not_open">Þú hefur greitt en við gátum ekki opnað áskriftina enn. Þú borgar ekki tvisvar.</string>
+    <string name="app_plans_failed">Ekki tókst að sækja áskriftina. Reyndu aftur.</string>
+    <string name="app_plans_you_renews">Endurnýjast %1$s</string>
+    <string name="app_plans_you_ends">Lýkur %1$s</string>
+    <string name="app_plans_you_google">Google heldur þessari áskrift, þannig hættir þú við hana á Google síðu.</string>
+    <string name="app_plans_you_ended">Áskriftin þín lýkur %1$s. Þú heldur öllu fram til þess.</string>
+    <string name="app_plans_cancel_title">Hætta við %1$s?</string>
+    <string name="app_plans_cancel_did_since">Hvað þú hefur gert með það síðan %1$s</string>
+    <string name="app_plans_cancel_did">Hvað þú hefur gert með það</string>
+    <string name="app_plans_cancel_until">Áskriftin þín gildir til %1$s. Þú heldur öllu fram til þess. Síðan lokast einingarnar úr þessari áskrift.</string>
+    <string name="app_plans_cancel_credit">Einingar þú keyptir eru þínar</string>
+    <string name="app_plans_cancel_why">Af hverju? Aðeins ef þú vilt segja.</string>
+    <string name="app_plans_cancel_why_costs">Kostar of mikið</string>
+    <string name="app_plans_cancel_why_unused">Ég nota hann ekki nægilega</string>
+    <string name="app_plans_cancel_why_missing">Eitthvað vantar</string>
+    <string name="app_plans_cancel_why_broken">Eitthvað virkaði ekki</string>
+    <string name="app_plans_cancel_why_once">Þarfti aðeins einst</string>
+    <string name="app_plans_cancel_keep">Halda áskriftinni minni</string>
+    <string name="app_plans_cancel_at_google">Hætta við á Google</string>
+    <string name="app_plans_delete_first">Google Play endurnýjar enn áskriftina þína. Segðu henni upp þar fyrst og eyddu svo reikningnum.</string>
     <string name="app_pairing_invalid_code">Þetta er ekki OpenRho-pörunarkóði. Opnaðu Stillingar → Parar í OpenRho-tölvuforritinu á netþjóninum þínum og skannaðu síðan QR-kóðann eða afritaðu tengilinn.</string>
     <string name="app_pairing_unusable_address">Ekki tókst að nota „%1$s“ úr þessum pörunarkóða: það %2$s.</string>
     <string name="app_pairing_loopback">Netþjónninn hlustar aðeins á localhost, svo þessi %1$s nær ekki sambandi við hann. Opnaðu í staðinn Stillingar → Parar í OpenRho-tölvuforritinu og paraðu þaðan; það virkar á hvaða neti sem er.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Límaðu pörunartengilinn úr Stillingar → Parar í OpenRho-tölvuforritinu, eða notaðu heimilisfangið og lykilorðið sem OpenRho-netþjónninn þinn keyrir með.</string>
     <string name="app_server_form_hint_edit_paired">Breytingar vistast þegar tenging næst við þennan netþjón. Hann var paraður, svo lykilorðið er setutóki. Skannaðu nýjan pörunarkóða í stað þess að breyta því.</string>
     <string name="app_server_form_hint_edit">Breytingar vistast þegar tenging næst við þennan netþjón.</string>
+    <string name="app_account_unreachable">Ekki er komast í innskráningu rétt nú. Athugaðu Internet, eða tengdu netþjóninn þinn í staðinn.</string>
 </resources>

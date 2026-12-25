@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$s သို့ မချိတ်ဆက်နိုင်ပါ</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s သို့ မချိတ်ဆက်နိုင်ပါ</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">ဆာဗာ</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">အမည်</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s သို့ ချိတ်ဆက်ပြီးပါပြီ</string>
     <string name="app_account_your_servers">သင့်ဆာဗာများ</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR ဖြင့် အကောင့်ဝင်ပါ</string>
     <string name="app_account_sign_in_hint">မည်သည့်နေရာမှမဆို သင့်အကောင့်ရှိ ဆာဗာများကို ချိတ်ဆက်ရန် RHOBEAR တွင် အကောင့်ဝင်ပါ။ လိပ်စာ သို့မဟုတ် စကားဝှက် မလိုအပ်ပါ။</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">အကောင့်ဝင်လင့်ခ်ကို အီးမေးလ်ဖြင့် ပို့ပေးပါ</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">သင့် RHOBEAR အကောင့်ဝင်မှု ပြီးဆုံးသွားပါပြီ။ ဆာဗာများကို ကြည့်ရန် အကောင့်ပြန်ဝင်ပါ။</string>
     <string name="app_account_expired">အကောင့်ဝင်မှုသည် ကြာလွန်းသဖြင့် သက်တမ်းကုန်သွားပါပြီ။ ပြန်ကြိုးစားပါ။</string>
     <string name="app_account_failed">အကောင့်ဝင်မှု မပြီးဆုံးပါ (%1$s)။ ပြန်ကြိုးစားပါ။</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">အစီအစဉ်</string>
+    <string name="app_plans_per_month">တစ်လ %1$s</string>
+    <string name="app_plans_get">%1$s ယူမည်</string>
+    <string name="app_plans_terms">Google Play တွင် မပယ်ဖျက်မချင်း ဤဈေးနှုန်းဖြင့် လစဉ် သက်တမ်းတိုးပါမည်။</string>
+    <string name="app_plans_credits_left">ခရက်ဒစ် %2$s တွင် %1$s ကျန်သည်</string>
+    <string name="app_plans_renews">%1$s တွင် သက်တမ်းတိုးမည်</string>
+    <string name="app_plans_ends">%1$s တွင် ကုန်ဆုံးမည်</string>
+    <string name="app_plans_manage">Google Play တွင် စီမံရန်</string>
+    <string name="app_plans_pending">Google Play သည် သင့်ငွေပေးချေမှုကို စောင့်နေဆဲဖြစ်သည်။ ရောက်လာသည့်အခါ သင့်အစီအစဉ် ပွင့်ပါမည်။</string>
+    <string name="app_plans_has_one">ဤအကောင့်တွင် အစီအစဉ် ရှိပြီးသားဖြစ်သည်။</string>
+    <string name="app_plans_other_account">ဤ Google အကောင့်ရှိ အစီအစဉ်သည် အခြား RHOBEAR အကောင့်၏ အစီအစဉ်ဖြစ်သည်။ အသုံးပြုရန် ထိုအကောင့်ဖြင့် ဝင်ပါ။</string>
+    <string name="app_plans_paid_not_open">သင် ငွေပေးပြီးပါပြီ၊ သို့သော် သင့်အစီအစဉ်ကို မဖွင့်နိုင်သေးပါ။ နှစ်ခါ ပေးရမည် မဟုတ်ပါ။</string>
+    <string name="app_plans_failed">အစီအစဉ်ကို မရယူနိုင်ပါ။ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="app_plans_you_renews">%1$s တွင် သက်တမ်းတိုးမည်</string>
+    <string name="app_plans_you_ends">%1$s တွင် အဆုံးသတ်မည်</string>
+    <string name="app_plans_you_google">ဤအစီအစဉ်ကို Google က ထားရှိသောကြောင့် Google ၏ ကိုယ်ပိုင်စာမျက်နှာတွင် ပယ်ဖျက်ပါ။</string>
+    <string name="app_plans_you_ended">သင့်အစီအစဉ်သည် %1$s တွင် အဆုံးသတ်မည်။ ထိုအချိန်အထိ အားလုံးကို ဆက်သုံးနိုင်သည်။</string>
+    <string name="app_plans_cancel_title">%1$s ကို မလုပ်တော့မလား?</string>
+    <string name="app_plans_cancel_did_since">%1$s ကတည်းက ဤအစီအစဉ်နဲ့ ဘာတွေ လုပ်ခဲ့လဲ</string>
+    <string name="app_plans_cancel_did">သင် ဤအစီအစဉ်နဲ့ ဘာတွေ လုပ်ခဲ့လဲ</string>
+    <string name="app_plans_cancel_until">သင့်အစီအစဉ်သည် %1$s အထိ ဆက်သွားမည်။ ထိုအချိန်အထိ အားလုံးကို ဆက်သုံးနိုင်သည်။ ထို့နောက် ဤအစီအစဉ်မှ credit များ သက်တမ်းကုန်သွားမည်။</string>
+    <string name="app_plans_cancel_credit">သင်ကိုယ်တိုင် ဝယ်ထားသော credit ကို သင့်ဆီမှာ ဆက်ထားမည်။</string>
+    <string name="app_plans_cancel_why">ဘာကြောင့်လဲ? ပြောချင်မှ ပြောပါ။</string>
+    <string name="app_plans_cancel_why_costs">ကုန်ကျစရိတ် များလွန်းသည်</string>
+    <string name="app_plans_cancel_why_unused">အသုံးပြုမှု နည်းလွန်းသည်</string>
+    <string name="app_plans_cancel_why_missing">တစ်ခုခု မရှိပါ</string>
+    <string name="app_plans_cancel_why_broken">တစ်ခုခု မအောင်မြင်ခဲ့ပါ</string>
+    <string name="app_plans_cancel_why_once">တစ်ကြိမ်ပဲ လိုအပ်လို့</string>
+    <string name="app_plans_cancel_keep">အစီအစဉ်ကို ဆက်ထားပါ</string>
+    <string name="app_plans_cancel_at_google">Google တွင် ပယ်ဖျက်ပါ</string>
+    <string name="app_plans_delete_first">Google Play သည် သင့်အစီအစဉ်ကို သက်တမ်းတိုးနေဆဲဖြစ်သည်။ ထိုနေရာတွင် အရင်ပယ်ဖျက်ပြီးမှ သင့်အကောင့်ကို ဖျက်ပါ။</string>
     <string name="app_pairing_invalid_code">ဒါက OpenRho တွဲချိတ်ကုဒ် မဟုတ်ပါ။ သင့်ဆာဗာရှိ OpenRho ဒက်စ်တော့တွင် ဆက်တင်များ → တွဲချိတ်ခြင်း ကိုဖွင့်ပြီး QR ကုဒ်ကို စကင်ဖတ်ပါ၊ ဒါမှမဟုတ် လင့်ခ်ကို ကူးယူပါ။</string>
     <string name="app_pairing_unusable_address">ဒီတွဲချိတ်ကုဒ်မှ “%1$s” ကို မသုံးနိုင်ပါ: %2$s။</string>
     <string name="app_pairing_loopback">အဲဒီဆာဗာက localhost ပေါ်မှာသာ နားထောင်နေတာမို့ ဒီ %1$s က ချိတ်ဆက်လို့မရပါ။ ဒါအစား OpenRho ဒက်စ်တော့ရဲ့ ဆက်တင်များ → တွဲချိတ်ခြင်း ကနေ တွဲချိတ်ပါ။ ဒီနည်းက ကွန်ရက်မရွေး အလုပ်လုပ်ပါတယ်။</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRho ဒက်စ်တော့ရှိ ဆက်တင်များ → တွဲချိတ်ခြင်းမှ တွဲချိတ်လင့်ခ်ကို ကူးထည့်ပါ၊ သို့မဟုတ် သင့် OpenRho ဆာဗာအတွက် သုံးထားသည့် လိပ်စာနှင့် စကားဝှက်ကို သုံးပါ။</string>
     <string name="app_server_form_hint_edit_paired">ဒီဆာဗာနှင့် ချိတ်ဆက်ပြီးမှ အပြောင်းအလဲများကို သိမ်းဆည်းပါမည်။ ဒီဆာဗာကို တွဲချိတ်ထားသဖြင့် ၎င်း၏ စကားဝှက်သည် စက်ရှင်တိုကင် ဖြစ်သည်။ စကားဝှက်ကို ပြောင်းမည့်အစား တွဲချိတ်ကုဒ်အသစ်ကို စကင်ဖတ်ပါ။</string>
     <string name="app_server_form_hint_edit">ဒီဆာဗာနှင့် ချိတ်ဆက်ပြီးမှ အပြောင်းအလဲများကို သိမ်းဆည်းပါမည်။</string>
+    <string name="app_account_unreachable">အခု အကောင့်ဝင်ခြင်းကို ဆက်သွယ်၍ မရပါ။ သင့်အင်တာနက်ကို စစ်ပါ၊ သို့မဟုတ် သင့်ဆာဗာကို ချိတ်ဆက်ပါ။</string>
 </resources>

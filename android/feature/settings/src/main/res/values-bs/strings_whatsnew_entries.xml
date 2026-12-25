@@ -9,4 +9,190 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Šalji tekst, fotografije i datoteke ili diktiraj umjesto kucanja.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Dijeli sadržaj iz bilo koje aplikacije direktno u sesiju.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Otvori listu sesija i nastavi tamo gdje si stao</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Prijavi se uz RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Pristupi serverima na tvom računu bilo odakle, bez adrese i lozinke.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Prijavi se pomoću Apple, Google, GitHub ili linka koji dobiješ e-mailom.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Tvoji serveri se pojave na listi čim se OpenRho desktop prijavi na isti račun.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Kad server ne odgovori, prvi ekran sada kaže šta pokušati.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Postavke › Serveri › RHOBEAR račun</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Prijavi odgovor</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Javi RHOBEAR-u kada je odgovor štetan ili netačan, bez izlaska iz aplikacije.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Prvo tačno vidiš šta se šalje: odgovor i model koji ga je napisao.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Radi i bez računa.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Dodirni posljednje dugme ispod završenog odgovora</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Razgovor iz polja za poruke</string>
+    <string name="settings_whatsnew_entry_talk_summary">Uz glasovni ključ, prazno polje za poruke ima talas: dodirni ga i govori s agentom ove sesije.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Napiši nešto i on se pretvori u Pošalji.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofon pored njega i dalje upisuje ono što kažeš.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Postavke › Glas uzimaju tvoj vlastiti OpenAI ključ, direktno na telefonu. Google ključ ide na server.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Postavke › Glas biraju i glas koji ti čita odgovore.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Slušaj počinje odmah, i na dugim odgovorima i kad je telefon na tiho.</string>
+    <string name="settings_whatsnew_entry_talk_example">Dodirni talas u praznom polju za poruke</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Saznači zašto si van mreže</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefon kaže kad je OpenRho zatvoren na serveru, kad je server bio tamo zadnji put ili da nemaš internet. Sam se poveže kad se server vrati.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Vidi šta trenutno radi</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Dok agent radi, posljednji red sesije kaže šta se dešava upravo sada.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Razmišljanje i duge komande broje sekunde.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Navodi datoteku koju čita ili piše, sajt koji otvara i komandu koju pokreće.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Kad duže ne dođe nijedna riječ ili veza pukne, kaže to.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Razmišljanje, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Pozivi s Google ključem</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Za razgovor je dovoljan Google ključ na serveru: talas sam pokreće poziv.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Više o svakom modelu</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Lista modela pokazuje koliko svaki model pročita odjednom, oznaku za one koje vide slike i nivo razmišljanja koji koristi dok ne izabereš drugi.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Čitaj odgovore naglas</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Jedan prekidač u Postavke › Glas ili u meniju sesije, i svaki završeni odgovor ti se čita naglas.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Vidi šta misli</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Dodirni red na kojem piše Razmišljanje i čitaj misli modela dok dolaze.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Kad odgovori, slože se u jedan red koji možeš ponovo otvoriti, i u starijim sesijama.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Postavke › Sesije › Razmišljanje ih drže uvijek otvorenim, sklopljenim ili skrivenim, na svim tvojim uređajima.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Nakon tri minute razmišljanja možeš reći Odgovori sada, Razmišljaj manje ili Nastavi.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Kad proizvođač modela pošalje samo sažetak ili ništa, kaže to.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Misao 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Izaberi svog agenta</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Naziv pored modela je agent koji odgovara. Dodirni ga da izabereš drugog.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Postavke › Modeli skrivaju modele koje nikad ne koristiš.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Postavke › Sesije imaju nježne zvukove za završen odgovor ili pitanje. Isključeni su dok ih ne uključiš.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Preskoči i ubrzaj</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Dok ti se odgovor čita naglas, preskoči 15 sekundi nazad ili naprijed i ubrzaj glas.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Dodirni brzinu za 1,25, 1,5 ili 2 puta brže. Ostaje tako i za sljedeći odgovor.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Red pokazuje koliko je pročitano.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Slušaj, pa dodirni 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Nazad jednim dodirom</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Kad server s tvog RHOBEAR računa traži novu prijavu, njegova poruka kaže Prijavi se i otvara račun, a ne skener za uparivanje.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Pita prije velikih stvari</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Prije nego što agent briše, šalje, objavljuje, plaća ili uđe na drugi server, kartica kaže šta, gdje i može li se poništiti.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Da vrijedi jednom ili za cijelu sesiju.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Uvijek tačno pokazuje šta dozvoljavaš i gdje.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Uz Ne možeš i nešto reći: upiši šta neka radi umjesto toga.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Postavke › Šta smije raditi izlistavaju svako trajno Da. Vratiš ga jednim dodirom.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Potreban je OpenRho 2.6 na serveru.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Zatraži od agenta da izbriše fasciklu i vidi karticu</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Otvori u OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Na rhobear.ai, Otvori u OpenRho stavlja tekst u polje za poruku. Ti ga pročitaš, promijeniš i pošalješ.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Šta svaka sesija radi</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Svaka sesija u tvojoj listi kaže kako stoji, uz malu slikicu: u tijeku, na čekanju i do kada, treba ti, gotovo, ili zaustavljeno i zašto.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Poslani rad</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Kad agent pošalje granu ili otvori pull request, kartica iznad polja za poruku to pokaže, s provjerama i linkom na GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Glasovi svakog proizvođača</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Stranica Glas navodi sve proizvođače za koje tvoj računar ima ključ, da ti čitaju odgovore i da zapisuju šta kažeš.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Ključ proizvođača ostaje na tvom računaru: tvoj telefon ga nikad ne vidi.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Reproduciraj glas prije nego ga izabereš.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Ako proizvođač ne odgovori, preuzima glas tvog telefona i kaže to.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Otvori Postavke, Glas, pa Govori, izaberi proizvođača, izaberi glas i tapni Reproduciraj.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Dodaj veze s telefona</string>
+    <string name="settings_whatsnew_entry_keys_summary">Postavke › Veze pokazuju za koje proizvođače modela tvoj računar ima ključ, a odatle dodaš novi. Ključevi se čuvaju na računaru, ne na ovom telefonu.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Izaberi proizvođača, zalijepi njegov ključ i sačuvaj.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Više ključeva za jednog proizvođača? Izaberi onaj koji ćeš koristiti.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Kad si daleko, prvo dopusti ovom telefonu da uđe na tvoj računar.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Može dodati ključ i izabrati jedan. Nikad ne može pročitati ključ.</string>
+    <string name="settings_whatsnew_entry_keys_example">Dodaj OpenAI ključ, pa pokreni sesiju</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Čitaj svoj kod na telefonu</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Meni … sesije ima Datoteke: njenu fasciklu, fasciklu po fasciklu, na tvom telefonu.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Tapni datoteku da je pročitaš u boji, Markdown kao stranicu, slike i PDF-ove kakvi jesu.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Pretraga po nazivu nađe datoteku bilo gdje u fascikli sesije i kaže u kojoj fascikli se nalazi.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Drži datoteku i Dodaj u poruku da je stavi u poruku, kao @ pominjanje.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Prikaži skrivene datoteke u meniju … pokazuje nazive koji počinju tačkom.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Otvori sesiju, tapni … pa Datoteke</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Tvoj kredit</string>
+    <string name="settings_whatsnew_entry_credit_summary">Ti pokazuje koliko RHOBEAR kredita imaš dok si prijavljen.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, Roza i čiste boje</string>
+    <string name="settings_whatsnew_entry_skins_summary">Tri nova izgleda, svaki sa svojim danom i noći.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Čiste boje drže gotovo, na čekanju i zaustavljeno odvojeno, za ljude koji crveno i zeleno vide isto.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Svijetlo ili Tamno je sada na jednom dodiru, gore desno u Postavkama i u Ti.</string>
+    <string name="settings_whatsnew_entry_skins_example">Postavke › Izgled › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Moji serveri</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Svaki računar na koji se povežeš ima jedno mjesto i jedno ime, a poruka o njemu kaže o kojem je riječi.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Tvoj plan u Ti</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Ti pokazuje koji plan imaš i kada se obnavlja. Otkaži plan kaže šta zadržavaš, pa otvara stranicu na Google Playu.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Jedno dugme, tri oblika</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Dugme u polju za poruku je talas za glasovni poziv, strelica za slanje i kvadrat za zaustavljanje, i prelazi iz jednog u drugo.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Obavještenja s tvog računara</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Tvoj računar javlja ovom telefonu kada sesija završi, postavi pitanje ili zatraži dozvolu, za svaku sesiju koju pokreće.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Postavke › Obavještenja: izaberi za šta. Kada tebi treba, kada je završilo, kada je nešto pošlo po zlu.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Tvoj Claude ili Codex nešto pita na računaru? Jedan dodir otvara njihovu aplikaciju.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Ažuriraj OpenRho na računaru na verziju koja ih šalje.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Sakrij tekst na zaključanom ekranu drži tekst van banera.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Uključi obavještenja, pa pokreni sesiju na računaru</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Licence otvorenog koda</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Postavke sada pokazuju licence svega od čega je napravljen OpenRho za Android.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Vještine i konektori, uključeno ili isključeno</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Postavke sada imaju stranicu Vještine i stranicu Konektori. Vidi šta tvoj računar nudi i uključi ili isključi svaki.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Svaki red kaže šta radi: Spremno, Povezivanje, Potrebna prijava, Isključeno ili Povezivanje nije uspjelo.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Konektor koji treba prijavu kaže Prijavi se ovdje, ili gdje to uraditi.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Ništa se ne dodaje ni ne uklanja na ovom telefonu.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Otvori Postavke › Konektori i isključi jedan</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Pokaži mu sliku dok govoriš</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Dodaj sliku u polje za poruku tokom poziva i pitaj za nju. Ide uz ono što kažeš sljedeće.</string>
+    <string name="settings_whatsnew_entry_timers_title">Tajmeri u detaljima sesije</string>
+    <string name="settings_whatsnew_entry_timers_summary">Vidi tajmere koje je sesija postavila i kada se svaki sljedeći put pokreće. Pauziraj ga ili izbriši.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Glas koji živi na tvom telefonu</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Preuzmi Alba jednom i ona ti čita odgovore na engleskom, bez interneta.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Ništa što čuješ ne napušta tvoj telefon.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Odaberi je u Postavke, Glas, Govori, pored glasova koje Android ima.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Otvori Postavke, Modeli na ovom telefonu, i preuzmi Alba pod Glasovi</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Sesija i kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Lista sada ima dvije kartice: Sesija za razgovor, tajmere i tvog agenta, i Kod za pravljenje stvari.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Sesija kreće sa malobrojnim alatima. Otvori + da konektor uključiš za jednu sesiju, i samo za tu.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod radi kao i ranije, sa svim alatima.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Server koji još nema karticu Sesija zadržava listu potpuno kao i prije.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Dodirni Sesija iznad liste, pa Sesija bez naslova</string>
 </resources>

@@ -23,4 +23,5 @@
     <string name="common_settings">การตั้งค่า</string>
     <string name="common_share">แชร์</string>
     <string name="common_try_again">ลองอีกครั้ง</string>
+    <string name="common_sign_in">ลงชื่อเข้าใช้</string>
 </resources>

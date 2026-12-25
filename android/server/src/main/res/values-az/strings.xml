@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">OpenRho serverinə qoşulmaq alınmadı</string>
     <string name="server_error_folder_gone">Qovluq artıq mövcud deyil</string>
     <string name="server_error_uploads_unsupported">Bu server fayl əlavələrini dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>
+    <string name="server_error_chat_connectors_unsupported">Bu serverdə sessiya konnektorları yoxdur. OpenRho-u orada yeniləyin.</string>
     <string name="server_error_archiving_unsupported">Bu server arxivləşdirməni dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -202,8 +203,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Söndürülüb</string>
+    <string name="server_model_variant_on">Yandırılıb</string>
     <string name="server_model_variant_extra_high">Çox yüksək</string>
     <string name="server_model_variant_max">Maksimum</string>
     <string name="server_delivery_steering">İstiqamətləndirmə</string>
     <string name="server_delivery_queued">Növbədədir</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">İnternetsiz cavab verir</string>
 </resources>

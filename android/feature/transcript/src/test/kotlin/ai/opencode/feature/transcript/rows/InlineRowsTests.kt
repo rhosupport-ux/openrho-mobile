@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.transcript.TranscriptDisclosureState
@@ -61,20 +62,13 @@ class InlineRowsTests {
         val rows = InlineToolRow.rows(listOf(thoughts[0], read("r1", "src/main.rs"), thoughts[1]))
         assertEquals(listOf("Thought", "Read", "Thought"), rows.map { it.name })
         assertEquals(listOf("Checking the build", "main.rs", "Run it again."), rows.map { it.detail })
-        assertEquals("Tools are what a group counts", "Used 1 tool", ToolGroupLabel.of(listOf(thoughts[0], read("r1", "src/main.rs"))).first)
+        assertEquals("Tools are what a group tells", "Read main.rs", ToolGroupLabel.of(listOf(thoughts[0], read("r1", "src/main.rs"))).first)
         assertEquals("2 thoughts", ToolGroupLabel.of(thoughts).first)
         val alone = InlineToolGroupHeader(thoughts.take(1))
         assertEquals("A lone thought reads as its row", "Thought" to "Checking the build", alone.title to alone.detail)
         assertEquals("The row already shows a summary's title", "The cache looks stale.", InlineToolRow.thoughtBody(thoughts[0].text))
         assertEquals("Run it again.", InlineToolRow.thoughtBody(thoughts[1].text))
         assertEquals("A title still arriving isn't the thought", listOf("", "", "Next"), listOf("**Checking the", "**Checking the build**", "**Checking the build**\n\nNext").map { InlineToolRow.thoughtBody(it, inProgress = true) })
-        val streaming = InlineToolRow.rows(listOf(thoughts[1].copy(inProgress = true)))
-        assertTrue("A thought still arriving reads as running", streaming[0].isRunning && !rows[2].isRunning)
-        assertEquals("Thinking", streaming[0].name)
-        assertNull("Only a finished thought is named by its first line", streaming[0].detail)
-        val titled = InlineToolGroupHeader(listOf(thoughts[0].copy(inProgress = true)))
-        assertEquals("Thinking, Checking the build", titled.spoken)
-        assertTrue(titled.isRunning)
     }
 
     @Test fun failedReadsKeepTheirOwnRows() {
@@ -142,7 +136,7 @@ class InlineRowsTests {
         assertEquals(listOf(2, null, null), rows.map(InlineToolRow::repeatCount))
         assertEquals(listOf(OpenCodeToolCall.FileChange("src/a.kt", "@@ -1 +1 @@\n-a\n+b")), shown(done).last().fileChanges)
         assertEquals(emptyList<String>(), shown(done).first().output)
-        assertEquals("Used 3 tools", InlineToolGroupHeader(InlineToolRow.flattened(listOf(done))).title)
+        assertEquals("Ran a command, read a.kt, and more", InlineToolGroupHeader(InlineToolRow.flattened(listOf(done))).title)
 
         val change = obj("file" to str("src/a.kt"), "patch" to str("@@ -1 +1 @@\n-a\n+b"))
         val running = script(
@@ -247,21 +241,21 @@ class InlineRowsTests {
             tool("t2", call("shell", status = OpenCodeToolCall.Status.Completed, startedAt = start.plusSeconds(30), completedAt = start.plusSeconds(108))),
         )
         val header = InlineToolGroupHeader(items)
-        assertEquals("Notices don't count", "Used 3 tools", header.title)
+        assertEquals("Notices aren't told", "Ran 2 commands, read a.md", header.title)
         assertEquals(0, header.failed)
-        assertEquals("No elapsed duration in the header", "Used 3 tools", header.spoken)
+        assertEquals("No elapsed duration in the header", "Ran 2 commands, read a.md", header.spoken)
 
         val failed = InlineToolGroupHeader(items + tool("t3", call("shell", status = OpenCodeToolCall.Status.Error)))
-        assertEquals("Used 4 tools", failed.title)
+        assertEquals("Ran 3 commands, read a.md", failed.title)
         assertEquals(1, failed.failed)
-        assertEquals("Used 4 tools, 1 failed", failed.spoken)
+        assertEquals("Ran 3 commands, read a.md, 1 failed", failed.spoken)
 
-        assertEquals("Used 1 tool", InlineToolGroupHeader(listOf(tool("t1", call("shell", status = OpenCodeToolCall.Status.Running, startedAt = start)))).spoken)
-        assertEquals("Used 1 tool", InlineToolGroupHeader(listOf(read("r1", "a.md"))).title)
+        assertEquals("Ran a command", InlineToolGroupHeader(listOf(tool("t1", call("shell", status = OpenCodeToolCall.Status.Running, startedAt = start)))).spoken)
+        assertEquals("Read a.md", InlineToolGroupHeader(listOf(read("r1", "a.md"))).title)
         assertEquals("Shell finished", InlineToolGroupHeader(listOf(shellFinished)).title)
     }
 
-    @Test fun shellEditsAndThoughtsStartOpenAtHighVerbosity() {
+    @Test fun shellAndEditsStartOpenAtHighVerbosityAndThoughtsByTheirOwnSetting() {
         val rows = InlineToolRow.rows(listOf(
             OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Checking the tests"),
             tool("t1", call("shell").copy(output = listOf("ok"))),
@@ -272,9 +266,37 @@ class InlineRowsTests {
             tool("t5", call("edit")),
             tool("t6", call("edit", mapOf("oldString" to str("a"), "newString" to str("b")))),
         ))
-        assertEquals(listOf(true, true, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High) })
-        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium) })
-        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low) })
+        assertEquals(listOf(false, true, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High, ThinkingView.Folded) })
+        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium, ThinkingView.Folded) })
+        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low, ThinkingView.Folded) })
+        assertTrue(rows[0].startsOpen(TranscriptVerbosity.Low, ThinkingView.Open))
+    }
+
+    @Test fun aFinishedThoughtSaysHowLongItTook() {
+        val start = Instant.ofEpochSecond(1_000)
+        fun name(seconds: Double?) = InlineToolGroupHeader(listOf(
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "", startedAt = start, completedAt = seconds?.let { start.plusMillis((it * 1000).toLong()) }),
+        )).title
+        assertEquals("Thought for 43 s", name(43.9))
+        assertEquals("Thought for 2 min 5 s", name(125.0))
+        assertEquals("Thought for 1 s", name(1.2))
+        assertEquals("a thought that was cut off has no time", "Thought", name(null))
+    }
+
+    @Test fun aFoldedThoughtOpenedWhileItRunsFoldsWhenItEnds() {
+        val id = "m-reasoning-0"
+        val done = InlineToolRow.rows(listOf(OpenCodeTranscriptItem.Reasoning(id, "Hm"))).single()
+        val state = TranscriptDisclosureState()
+        fun isOpen() = state.isOpen(TranscriptDisclosureState.Kind.Tools, id, done.startsOpen(state.verbosity, state.thinking))
+        assertFalse(state.isLiveThoughtOpen(id))
+        state.toggleLiveThought(id)
+        assertTrue(state.isLiveThoughtOpen(id))
+        assertFalse(isOpen())
+
+        state.changeThinking(ThinkingView.Open)
+        assertTrue(state.isLiveThoughtOpen(id))
+        state.toggleLiveThought(id)
+        assertFalse("always open, one the reader closed stays closed", isOpen())
     }
 
     @Test fun anEditWithNoPatchIsADiffOfItsTwoStrings() {
@@ -327,12 +349,20 @@ class InlineRowsTests {
         assertTrue(state.isOpen(TranscriptDisclosureState.Kind.UserMessages, "u1"))
     }
 
+    @Test fun theNewestWordsOfAThoughtRunUnderTheLine() {
+        assertEquals("Check the file\nThen fix it", thoughtTail("**Check the file**\n\nThen fix it "))
+        val long = (1..200).joinToString(" ") { "word$it" }
+        val tail = thoughtTail(long)
+        assertTrue(tail.length <= 400 && tail.endsWith("word200") && tail.startsWith("word"))
+        assertEquals("", thoughtTail("  "))
+    }
+
     @Test fun declinedCallsAreNotFailures() {
         val denied = call("shell", status = OpenCodeToolCall.Status.Error).copy(errorType = "permission.rejected")
         val header = InlineToolGroupHeader(listOf(tool("t1", denied)))
         assertEquals(0, header.failed)
         assertEquals("Denied", header.cue)
-        assertEquals("Used 1 tool, Denied", header.spoken)
+        assertEquals("Ran a command, Denied", header.spoken)
     }
 
     // aLostEdgeCountsFromTheRequest: dropped. It probes the CALayer edge band a reused or

@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Megjelenés</string>
     <string name="settings_appearance_mode_header">Mód</string>
+    <string name="settings_appearance_mode_menu">Világos vagy sötét</string>
     <string name="settings_appearance_theme">Téma</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Értesítések</string>
     <string name="settings_email_support">E-mail a támogatásnak</string>
-    <string name="settings_notifications_notify_about">Értesítés ezekről</string>
-    <string name="settings_notifications_level_all">Mindenről</string>
-    <string name="settings_notifications_level_attention">Csak ha rám van szükség</string>
+    <string name="settings_privacy_policy">Adatvédelmi szabályzat</string>
+    <string name="settings_licenses_title">Nyílt forráskódú licensek</string>
+    <string name="settings_notifications_kind_needs_you">Önre vár</string>
+    <string name="settings_notifications_kind_finished">Befejeződött</string>
+    <string name="settings_notifications_kind_failed">Valami hiba történt</string>
+    <string name="settings_notifications_kind_other_agents">A saját Claude vagy Codex kérdez</string>
+    <string name="settings_notifications_hide_words">Szavak elrejtése a zárképernyőn</string>
+    <string name="settings_notifications_hide_words_summary">Ha a szavak rejtettek, az értesítés csak annyit ír, hogy az ügynök elkészült, vagy önre vár.</string>
     <string name="settings_notifications_off_footer">Értesítést kap, ha egy munkamenet befejeződik, kérdést tesz fel vagy engedélyt kér.</string>
     <string name="settings_notifications_blocked_footer">Az OpenRho értesítései ki vannak kapcsolva az Android beállításaiban.</string>
     <string name="settings_notifications_unsupported_footer">Ez a kiszolgáló nem támogatja az értesítéseket. Frissítse az OpenRho-t a kiszolgálóján.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Közepes</string>
     <string name="settings_sessions_verbosity_high">Magas</string>
     <string name="settings_sessions_verbosity_low_summary">Az eszközhívások egy sorba csukódnak össze.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Minden eszközhívás külön sort kap.</string>
-    <string name="settings_sessions_verbosity_high_summary">A shell parancsok, szerkesztések és gondolatok részletei is megjelennek.</string>
-    <string name="settings_sessions_show_thinking">Gondolkodás megjelenítése</string>
+    <string name="settings_sessions_verbosity_medium_summary">Amíg az ügynök dolgozik, minden eszközhívás külön sort kap.</string>
+    <string name="settings_sessions_verbosity_high_summary">A shell parancsok és szerkesztések részletei is megjelennek.</string>
+    <string name="settings_sessions_thinking">Gondolkodás</string>
+    <string name="settings_sessions_thinking_open">Mindig nyitva</string>
+    <string name="settings_sessions_thinking_folded">Összecsukva</string>
+    <string name="settings_sessions_thinking_hidden">Rejtve</string>
     <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>
     <string name="settings_sessions_default_agent">Alapértelmezett ügynök</string>
@@ -90,6 +99,40 @@
         <item quantity="one">Összes szerver megjelenítése (%1$d)</item>
         <item quantity="other">Összes szerver megjelenítése (%1$d)</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">A telefon hozzáadhat kulcsokat</string>
+    <string name="settings_keydoor_let_in">Engedje be ezt a telefont</string>
+    <string name="settings_keydoor_unknown_phone_description">A(z) %1$s még nem ismeri ezt a telefont. Engedje be egyszer, és itt látja a szolgáltatóit, valamint bárhol hozzáadhat kulcsokat.</string>
+    <string name="settings_keydoor_start">Kód beolvasása</string>
+    <string name="settings_keydoor_hint">A számítógépén nyissa meg az OpenRho „Gépek” menüpontját, és engedje meg a telefonnak, hogy kulcsokat adjon hozzá.</string>
+    <string name="settings_keydoor_no_camera">Nincs kamera?</string>
+    <string name="settings_keydoor_use_digits">Használjon inkább számot</string>
+    <string name="settings_keydoor_without_camera">A számítógépén nyissa meg az OpenRho „Gépek” menüpontját, és engedje meg a telefonnak, hogy kulcsokat adjon hozzá. Számmal is működik.</string>
+    <string name="settings_keydoor_camera_off">Engedje meg a kamera használatát a Beállításokban, hogy beolvassa a számítógépén látható kódot, vagy használjon inkább számot.</string>
+    <string name="settings_keydoor_digits">A számítógépén a kód alatt válassza a(z) „Nincs kamera?” elemet, és írja be ezt a számot:</string>
+    <string name="settings_keydoor_answer">Aztán írja be a négy számjegyet, amit a számítógép mutat:</string>
+    <string name="settings_keydoor_answer_label">Négy számjegy</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Nem jó a számjegy. %1$d próbálkozás maradt.</item>
+        <item quantity="other">Nem jó a számjegy. %1$d próbálkozás maradt.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Inkább olvassa be a kódot</string>
+    <string name="settings_keydoor_connecting">Csatlakozás ehhez: %1$s…</string>
+    <string name="settings_keydoor_connected">Csatlakoztatva ehhez: %1$s</string>
+    <string name="settings_keydoor_other_code">Ez másik kód. Olvassa be azt, amely a számítógépe „A telefon hozzáadhat kulcsokat” menüpontja alatt látható.</string>
+    <string name="settings_keydoor_unsupported">A(z) %1$s OpenRho-ja ehhez túl régi. Frissítse ott, majd próbálja újra.</string>
+    <string name="settings_keydoor_closed">Ez a kód már lejárt. A számítógépén válassza újra: „A telefon hozzáadhat kulcsokat”.</string>
+    <string name="settings_keydoor_not_that_computer">A(z) %1$s nem az a számítógép, amelyiken a kód látható, így nem történt csatlakozás. Előbb váltson arra a számítógépre, aztán próbálja újra.</string>
+    <string name="settings_keydoor_wrong_digits">Három hibás próbálkozás. Kezdje újra új számjegyekkel.</string>
+    <string name="settings_keydoor_unreachable">Nem sikerült elérni: %1$s. Ellenőrizze, hogy be van kapcsolva, és nyitva van-e az OpenRho.</string>
+    <string name="settings_keydoor_other">Ez nem működött. Próbálja újra.</string>
+    <string name="settings_keydoor_unknown_phone">A(z) %1$s még nem ismeri ezt a telefont. Előbb engedje meg neki, hogy kulcsokat adjon hozzá.</string>
+    <string name="settings_keydoor_key_gone">A(z) %1$s már nem tárolja ezt a kulcsot.</string>
+    <string name="settings_keydoor_key_format">Ez nem tűnik API kulcsnak.</string>
+    <string name="settings_keydoor_key_refused">A(z) %1$s nem tudta elmenteni ezt a kulcsot.</string>
+    <string name="settings_keydoor_key_footer">Csak a(z) %1$s tudja feloldani a kulcsot. Ott tárolódik, és egy telefon sem tudja visszaolvasni.</string>
+    <string name="settings_keydoor_away_footer">A kulcsokat a(z) %1$s tárolja. Innen OpenAI- és Google-kulcsokat adhat hozzá. A többit a számítógépén kell elvégezni.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Kapcsolatok</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">A bejelentkezéshez ezt a parancsot futtatja: %1$s.</string>
     <string name="settings_connections_run_command">Parancs futtatása</string>
     <string name="settings_connections_command_waiting">Várakozás a parancs befejezésére</string>
-    <string name="settings_connections_claude_description">Használja Claude-előfizetését vagy egy másik Claude Code-bejelentkezést. Először telepítse a Claude Code-ot (%1$s), és jelentkezzen be ott.</string>
     <string name="settings_connections_connected_title">%1$s csatlakoztatva</string>
     <string name="settings_connections_loading_models">Modellek betöltése…</string>
     <string name="settings_connections_choose_model">Válasszon modellt</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Mindenhol kijelentkezik innen: %1$s?</string>
     <string name="settings_connections_remove_description">%1$s nem használja tovább ezt a fiókot itt: %2$s.</string>
     <string name="settings_connections_needs_sign_in">Bejelentkezés szükséges</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Képességek</string>
+    <string name="settings_skills_empty">A(z) %1$s még nem tartalmaz képességeket. Adja hozzá őket ott, az OpenRho-ban.</string>
+    <string name="settings_skills_load_failed_title">Nem sikerült betölteni a képességeket</string>
+    <string name="settings_skills_loading">Képességek betöltése</string>
+    <string name="settings_skills_on">Bekapcsolva</string>
+    <string name="settings_skills_gone">Ez a képesség már nem elérhető</string>
+    <string name="settings_skills_turn_failed_on">Nem sikerült bekapcsolni: %1$s</string>
+    <string name="settings_skills_turn_failed_off">Nem sikerült kikapcsolni: %1$s</string>
+    <string name="settings_connectors_title">Csatlakozók</string>
+    <string name="settings_connectors_empty">A(z) %1$s még nem tartalmaz csatlakozókat. Adja hozzá őket ott, az OpenRho-ban.</string>
+    <string name="settings_connectors_load_failed_title">Nem sikerült betölteni a csatlakozókat</string>
+    <string name="settings_connectors_loading">Csatlakozók betöltése</string>
+    <string name="settings_connectors_state_ready">Kész</string>
+    <string name="settings_connectors_state_connecting">Csatlakozás</string>
+    <string name="settings_connectors_state_needs_sign_in">Bejelentkezést igényel</string>
+    <string name="settings_connectors_state_off">Kikapcsolva</string>
+    <string name="settings_connectors_state_failed">Nem sikerült csatlakozni</string>
+    <string name="settings_connectors_sign_in">Bejelentkezés</string>
+    <string name="settings_connectors_sign_in_on_computer">Bejelentkezés itt: %1$s</string>
+    <string name="settings_connectors_change_at_computer">Ezt itt módosíthatja: %1$s</string>
+    <string name="settings_connectors_try_again">Próbálja újra</string>
+    <string name="settings_connectors_sign_in_failed">Nem sikerült bejelentkezni ide: %1$s</string>
+    <string name="settings_connectors_may">Mit tehetnek az ügynökök: %1$s</string>
+    <string name="settings_connectors_may_allow">Megengedett</string>
+    <string name="settings_connectors_may_ask">Kérdez</string>
+    <string name="settings_connectors_may_never">Soha</string>
+    <string name="settings_connectors_may_reads">Olvas</string>
+    <string name="settings_connectors_allow_title">Engedélyezi ezt: %1$s?</string>
+    <string name="settings_connectors_allow_away">Az ügynökök használni fogják: %1$s, kérdezés nélkül, a kiszolgálóján is.</string>
+    <string name="settings_connectors_no_lock">Ezen a telefonon nincs képernyőzár. Állítson be egyet az Android beállításaiban, majd válassza újra a Megengedett lehetőséget.</string>
+    <string name="settings_connectors_may_note">Kérdez: az ügynökök minden alkalommal kérdeznek, mielőtt használják. Megengedett: csak küldés vagy törlés előtt kérdeznek. Soha: egyetlen ügynök sem használja. Olvas, amíg Ön mást nem választ: az ügynökök olvasnak vele, és változtatás előtt kérdeznek.</string>
+    <string name="settings_connectors_change_failed">Nem sikerült módosítani: %1$s</string>
+    <string name="settings_connectors_unknown_reason">A kiszolgáló nem mondta meg, hogy mi ez a csatlakozó.</string>
+    <string name="settings_connectors_reason_title">Nem sikerült csatlakozni: %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Nem sikerült elérni: %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Nézze meg, hogy be van-e kapcsolva, és hogy nyitva van-e az OpenRho.</string>
+    <string name="settings_capabilities_unreachable">Nem sikerült elérni: %1$s. Nézze meg, hogy be van-e kapcsolva, és hogy nyitva van-e az OpenRho.</string>
+    <string name="settings_capabilities_update_title">OpenRho frissítése: %1$s</string>
+    <string name="settings_capabilities_update_description">A verziója még nem tartalmazza ezt a listát.</string>
+    <string name="settings_capabilities_too_old">Az ottani OpenRho túl régi az ehhez. Frissítse, majd próbálja újra.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Bekapcsolva</string>
     <string name="settings_value_off">Kikapcsolva</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Hang</string>
     <string name="settings_voice_call_setup_header">Hívásbeállítások</string>
+    <string name="settings_voice_read_aloud_header">Felolvasás</string>
+    <string name="settings_voice_read_aloud_automatic">Automatikus</string>
+    <string name="settings_voice_read_aloud_automatic_detail">A hang, amelyet az Android a nyelvedhez használ</string>
+    <string name="settings_voice_read_aloud_numbered">%1$d. hang</string>
+    <string name="settings_voice_read_aloud_footer">További hangokat az Android szövegfelolvasó beállításaiban tölthetsz le.</string>
+    <string name="settings_voice_read_aloud_footer_phone">A Beállítások, Modellek menüben %1$s esetén van még egy: %2$s, angolhoz.</string>
+    <string name="settings_voice_read_aloud_downloaded">Letöltve · angolul olvas</string>
+    <string name="settings_voice_read_aloud_sample">Szia, Rho vagyok. Így olvasom fel a válaszaidat.</string>
+    <string name="settings_voice_read_aloud_failed">Ezt a hangot nem sikerült lejátszani.</string>
+    <string name="settings_voice_key_signed_in">Bejelentkezve</string>
     <string name="settings_voice_calls_header">Hívások</string>
     <string name="settings_voice_raise_to_talk_hint">Hívásindítás be- és kikapcsolása a beszédhangszórón, ha egy munkamenetben a füléhez emeli a telefont</string>
     <string name="settings_voice_enable">Hang engedélyezése</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Ha meg akarja nézni vagy el akarja távolítani azokat a telefonokat, amelyek elérnek egy kiszolgálót, nyissa meg a Gépek menüt az ottani OpenRho-ban.</string>
     <string name="settings_servers_header">Szerverek</string>
     <string name="settings_servers_edit_server">%1$s szerkesztése…</string>
     <string name="settings_servers_rename_message">A nevet csak ez a %1$s használja. Hagyja üresen, ha a kiszolgáló saját nevét szeretné használni.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Irányítsa a kamerát a QR-kódra</string>
     <string name="settings_pairing_paste_link">Párosítási link beillesztése</string>
     <string name="settings_pairing_computer_hint">Az Ön kiszolgálóján nyissa meg a Beállítások → Párosítás menüt az OpenRho asztali alkalmazásban, vagy futtassa a rho pair parancsot egy terminálban.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Most munkában</string>
+    <string name="settings_at_work_now_checking">Ellenőrzés…</string>
+    <string name="settings_at_work_now_at_work">Munkában</string>
+    <string name="settings_at_work_now_quiet">Nyugodt</string>
+    <string name="settings_at_work_now_off">Kikapcsolva vagy nem elérhető</string>
+    <string name="settings_at_work_now_sign_in_failed">Sikertelen bejelentkezés</string>
+    <string name="settings_at_work_now_processor">Processzor</string>
+    <string name="settings_at_work_now_memory">Memória</string>
+    <string name="settings_at_work_now_disk">Lemez</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% használatban</string>
+    <string name="settings_at_work_now_free">%1$s szabad</string>
+    <string name="settings_at_work_now_free_of">%1$s szabad ebből: %2$s</string>
+    <string name="settings_at_work_now_not_known">Ismeretlen</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Alacsony</string>
+    <string name="settings_at_work_now_update">Frissítse az OpenRho-t ezen a kiszolgálón, hogy ezt is lássa</string>
+    <string name="settings_at_work_now_add_computer">Adjon hozzá egy kiszolgálót, hogy lássa az ügynököket.</string>
+    <string name="settings_at_work_now_last_seen">Legutóbb látva: %1$s</string>
+    <string name="settings_at_work_now_just_now">most</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d perccel ezelőtt</string>
+    <string name="settings_at_work_now_hours_ago">%1$d órával ezelőtt</string>
+    <string name="settings_at_work_now_days_ago">%1$d nappal ezelőtt</string>
+    <string name="settings_at_work_now_helper_one">és 1 segéd</string>
+    <string name="settings_at_work_now_helpers_many">és %1$d segéd</string>
+    <string name="settings_at_work_now_untitled">Névtelen munkamenet</string>
+    <string name="settings_at_work_now_opens">Megnyitja ezt a munkamenetet</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Alacsony</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, és 1 segéd</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, és %3$d segéd</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, és 1 segéd</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, és %2$d segéd</string>
 </resources>

@@ -217,6 +217,9 @@ class VoicePreviewClient(
     /** Throws [VoicePreviewError] (or cancellation). */
     val play: suspend (voice: CallVoice, provider: VoiceProvider, apiKey: String) -> Unit,
     val stop: suspend () -> Unit,
+    /** Plays a clip the app already has, through the same one player: a maker's sample. */
+    val playClip: suspend (ByteArray) -> Unit = {},
+    val stopClip: suspend () -> Unit = {},
 ) {
     companion object Key : DependencyKey<VoicePreviewClient> {
         override val liveValue: VoicePreviewClient by lazy { makeLive() }
@@ -245,6 +248,8 @@ class VoicePreviewClient(
             return VoicePreviewClient(
                 play = { voice, provider, apiKey -> coordinator.play(voice, provider, apiKey) },
                 stop = { coordinator.stop() },
+                playClip = playAudio ?: defaultPlayAudio,
+                stopClip = if (playAudio == null) defaultStopAudio else noOpStopAudio,
             )
         }
 

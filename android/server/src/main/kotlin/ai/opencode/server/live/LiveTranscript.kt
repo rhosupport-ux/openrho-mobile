@@ -208,13 +208,14 @@ private fun runErrorText(error: ErrorPayload): String {
     return if (human.isEmpty()) "Run failed: $kind" else "Run failed: $kind — $human"
 }
 
-private fun runError(error: ErrorPayload, time: MessageTimePayload?, beforeReply: Boolean = false) =
+private fun runError(error: ErrorPayload, time: MessageTimePayload?, beforeReply: Boolean = false, model: OpenCodeModelRef? = null) =
     OpenCodeRunError(
         type = error.type ?: "unknown",
         message = error.message ?: "",
         status = error.status,
         beforeReply = beforeReply,
         resetAt = limitResetAt(error, time),
+        providerID = model?.providerID,
     )
 
 private const val MAX_RETRY_AFTER_MS = 45 * 86_400_000.0
@@ -275,8 +276,14 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
                 "reasoning" -> {
                     val partID = "${message.id}-reasoning-$reasoningOrdinal"
                     reasoningOrdinal += 1
-                    val text = part.text?.trimmedWhitespace()?.nonEmpty ?: return@mapNotNull null
-                    OpenCodeTranscriptItem.Reasoning(partID, text)
+                    val text = part.text?.trimmedWhitespace() ?: return@mapNotNull null
+                    val completedAt = part.time?.completed?.let(::instantFromMillis)
+                    // One without words that never ended says nothing yet.
+                    if (text.isEmpty() && completedAt == null) return@mapNotNull null
+                    OpenCodeTranscriptItem.Reasoning(
+                        partID, text, startedAt = part.time?.created?.let(::instantFromMillis), completedAt = completedAt,
+                        model = message.model?.ref,
+                    )
                 }
                 "tool" -> {
                     val partID = "${message.id}-tool-${part.id ?: "unknown"}"
@@ -306,11 +313,11 @@ internal fun transcriptItems(message: MessagePayload): List<OpenCodeTranscriptIt
         val error = message.error
         val retry = message.retry
         if (error != null) {
-            parts += OpenCodeTranscriptItem.RunError("${message.id}-error", runError(error, message.time))
+            parts += OpenCodeTranscriptItem.RunError("${message.id}-error", runError(error, message.time, model = message.model?.ref))
         } else if (retry?.error != null) {
             parts += OpenCodeTranscriptItem.RunRetry(
                 "${message.id}-retry",
-                OpenCodeRunRetry(attempt = retry.attempt ?: 1, at = instantFromMillis(retry.at), error = runError(retry.error, message.time)),
+                OpenCodeRunRetry(attempt = retry.attempt ?: 1, at = instantFromMillis(retry.at), error = runError(retry.error, message.time, model = message.model?.ref)),
             )
         }
         parts

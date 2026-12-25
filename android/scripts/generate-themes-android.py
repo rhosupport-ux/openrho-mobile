@@ -17,6 +17,9 @@ Android-only themes come from a copy of iOS's generate-themes.ts with those
 themes in STARTER_THEMES, run against the desktop repo; pass its Swift output
 here the same way.
 
+The house skins (Graphite, Pink, Clear Colors) come from
+../ios/OpenCode/Core/Theme/ThemePalette+Skins.swift the same way.
+
 Default input: ../ios/OpenCode/Core/Theme/ThemePalette+Generated.swift
 Output: core/src/main/kotlin/ai/opencode/core/ui/ThemePaletteGenerated.kt
 Python 3 standard library only.
@@ -44,11 +47,15 @@ VARIANT = re.compile(r"(light|dark): ThemeVariant\((.*?)\n    \)", re.S)
 FIELD = re.compile(
     r"(\w+): ThemeRGBA\(r: ([\d.]+), g: ([\d.]+), b: ([\d.]+)(?:, a: ([\d.]+))?\)\s*(/\*.*?\*/)?"
 )
+STATES = re.compile(r"states: ThemeStates\((.*?)\n      \)", re.S)
 KOTLIN_BLOCK_START = re.compile(r"^    val (\w+)", re.M)
 
 # Swift `AppTheme` case → Kotlin enum entry.
 ENUM_NAMES = {
     "opencode": "OpenCode",
+    "graphite": "Graphite",
+    "pink": "Pink",
+    "clear": "Clear",
     "tokyonight": "TokyoNight",
     "catppuccin": "Catppuccin",
     "dracula": "Dracula",
@@ -102,6 +109,18 @@ def number(text: str) -> str:
     return text if "." in text else text + ".0"
 
 
+def kotlin_fields(fields: str, indent: str) -> list[str]:
+    out = []
+    for field in FIELD.finditer(fields):
+        key, r, g, b, a, comment = field.groups()
+        args = f"{number(r)}, {number(g)}, {number(b)}"
+        if a:
+            args += f", {number(a)}"
+        suffix = f" {comment}" if comment else ""
+        out.append(f"{indent}{key} = ThemeRGBA({args}),{suffix}")
+    return out
+
+
 def kotlin_block(name: str, case: str, title: str, body: str) -> str:
     out = [
         f"    val {name} = ThemeDefinition(",
@@ -111,13 +130,12 @@ def kotlin_block(name: str, case: str, title: str, body: str) -> str:
     for variant in VARIANT.finditer(body):
         kind, fields = variant.groups()
         out.append(f"        {kind} = ThemeVariant(")
-        for field in FIELD.finditer(fields):
-            key, r, g, b, a, comment = field.groups()
-            args = f"{number(r)}, {number(g)}, {number(b)}"
-            if a:
-                args += f", {number(a)}"
-            suffix = f" {comment}" if comment else ""
-            out.append(f"            {key} = ThemeRGBA({args}),{suffix}")
+        states = STATES.search(fields)
+        out += kotlin_fields(STATES.sub("", fields), "            ")
+        if states:
+            out.append("            states = ThemeStates(")
+            out += kotlin_fields(states.group(1), "                ")
+            out.append("            ),")
         out.append("        ),")
     out.append("    )")
     return "\n".join(out) + "\n"

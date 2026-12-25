@@ -1,10 +1,11 @@
 package ai.opencode.feature.drawer.list
 
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.core.motion.AmbientClock
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.rhobear.design.orb.RhoOrbAtWork
+import ai.rhobear.design.orb.RhoOrbWork
 import ai.opencode.feature.drawer.catchup.rememberTouchExplorationEnabled
 import ai.opencode.feature.drawer.icons.ProjectAvatarPalette
 import ai.opencode.feature.drawer.icons.ProjectIcon
@@ -17,7 +18,6 @@ import ai.opencode.feature.drawer.style.DrawerTunables
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeProject
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.snap
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -30,12 +30,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import kotlin.math.ceil
 import androidx.compose.ui.unit.IntSize
@@ -59,9 +56,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
@@ -100,47 +95,18 @@ object DrawerListFonts {
     fun monospacedDigits(style: TextStyle): TextStyle = style.copy(fontFeatureSettings = "tnum")
 }
 
-/**
- * The Working ring: an open arc (72 % of the circle, 1.8 dp, round caps) with a fading tail, turned
- * once every 0.8 s in the draw phase (no recomposition or positional layer invalidation per frame).
- * Pass `isSpinning = running && !reduceMotion`: it stops under reduce motion and while the drawer
- * is hidden. [opaqueTail] (high contrast) draws the tail at full strength. Size it with [modifier].
- */
+/** Our small orb for a session that works. It holds still while the drawer is hidden or TalkBack explores by touch. */
 @Composable
-fun DrawerListActivityRing(isSpinning: Boolean, opaqueTail: Boolean, modifier: Modifier = Modifier) {
-    val color = OpenCodeTheme.colors.secondaryText
-    val tail = if (opaqueTail) color else color.copy(alpha = 0f)
-    // Half an ambient sweep per turn (`AmbientClock`, so every ring turns in step). Holds still
-    // while the drawer is hidden or TalkBack explores by touch.
+fun DrawerListOrb(isWorking: Boolean, modifier: Modifier = Modifier) {
     val hidden = LocalDrawerHidden.current.value
-    val spins = isSpinning && !hidden && !rememberTouchExplorationEnabled()
-    val rotation = remember { mutableFloatStateOf(0f) }
-    LaunchedEffect(spins) {
-        if (!spins) return@LaunchedEffect
-        while (true) {
-            withFrameNanos { rotation.floatValue = 360f * AmbientClock.sweep(AmbientClock.mediaTime(), fraction = 0.5).toFloat() }
-        }
-    }
-    Canvas(modifier.clearAndSetSemantics {}) {
-        val inset = 0.9.dp.toPx()
-        val brush = Brush.sweepGradient(
-            0f to tail,
-            0.72f to color,
-            0.78f to color,
-            0.9f to tail,
-            center = center,
+    Box(modifier.clearAndSetSemantics {}) {
+        RhoOrbAtWork(
+            RhoOrbWork.Thinking,
+            ink = OpenCodeTheme.colors.text,
+            ball = OpenCodeTheme.colors.accent,
+            size = DrawerListSessionCell.indicatorSize,
+            still = !isWorking || hidden || rememberTouchExplorationEnabled(),
         )
-        rotate(degrees = if (spins) rotation.floatValue else 0f) {
-            drawArc(
-                brush = brush,
-                startAngle = 0f,
-                sweepAngle = 360f * 0.72f,
-                useCenter = false,
-                topLeft = Offset(inset, inset),
-                size = Size(size.width - inset * 2, size.height - inset * 2),
-                style = Stroke(width = 1.8.dp.toPx(), cap = StrokeCap.Round),
-            )
-        }
     }
 }
 

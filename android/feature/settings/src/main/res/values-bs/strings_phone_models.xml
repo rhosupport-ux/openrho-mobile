@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modeli za ovaj %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Koristi model za ovaj %1$s</string>
+    <string name="settings_phone_models_chat">Pokreni sesiju</string>
+    <string name="settings_phone_models_cannot_run">Ovaj %1$s ne može pokrenuti modele. Trebaju noviju vrstu procesora.</string>
+    <string name="settings_phone_models_reading">Provjeravamo šta ovaj %1$s ima</string>
+    <string name="settings_phone_models_no_internet">Trenutno nema interneta.</string>
+    <string name="settings_phone_models_no_internet_more">Modeli koji su već ovdje i dalje odgovaraju. Preuzimanja i pretraga čekaju Wi-Fi ili mobilne podatke.</string>
+    <string name="settings_phone_models_note_ready">%1$s je spreman.</string>
+    <string name="settings_phone_models_note_freed">Izbrisan je %1$s. %2$s je opet slobodno.</string>
+    <string name="settings_phone_models_note_deleted">Izbrisan je %1$s.</string>
+    <string name="settings_phone_models_on_phone">Za ovaj %1$s</string>
+    <string name="settings_phone_models_empty">Ovaj %1$s još nema ništa.</string>
+    <string name="settings_phone_models_empty_offered">Ovaj %1$s još nema ništa. Modeli u grupi Dobro radi ovdje odgovaraju mu.</string>
+    <string name="settings_phone_models_space_none">Još nema iskorištenog prostora.</string>
+    <string name="settings_phone_models_space_used">Iskorišteno %1$s.</string>
+    <string name="settings_phone_models_space">Iskorišteno %1$s, slobodno %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Dobro radi ovdje</string>
+    <string name="settings_phone_models_runs_slowly">Radi, ali sporo</string>
+    <string name="settings_phone_models_runs_slowly_more">Ovi modeli odgovaraju i ovdje, ali čekaćeš duže za svaki.</string>
+    <string name="settings_phone_models_too_big">Preveliki za ovaj %1$s</string>
+    <string name="settings_phone_models_too_big_more">Ovima treba više memorije nego što postoji. Ovdje su da znaš šta se sve nudi.</string>
+    <string name="settings_phone_models_fits">Staje u ovaj %1$s</string>
+    <string name="settings_phone_models_runs_well">Dobro radi</string>
+
+    <string name="settings_phone_models_in_use">U upotrebi</string>
+    <string name="settings_phone_models_ready">Spremno</string>
+    <string name="settings_phone_models_paused">Pauzirano</string>
+    <string name="settings_phone_models_checking">Provjera</string>
+    <string name="settings_phone_models_checking_file">Provjera datoteke</string>
+    <string name="settings_phone_models_waits_for">Čeka %1$s</string>
+    <string name="settings_phone_models_paused_at">Pauzirano na %1$s</string>
+    <string name="settings_phone_models_downloading">Preuzimanje %1$s</string>
+    <string name="settings_phone_models_download">Preuzmi</string>
+    <string name="settings_phone_models_pause">Pauziraj</string>
+    <string name="settings_phone_models_resume">Nastavi</string>
+    <string name="settings_phone_models_use">Koristi</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s od %2$s</string>
+
+    <string name="settings_phone_models_no_space">Za ovo treba %1$s, a ovaj %3$s ima slobodno %2$s. Oslobodi malo prostora pa pokušaj ponovo.</string>
+    <string name="settings_phone_models_needs_wifi">Preuzimanja čekaju Wi-Fi. Uključi Wi-Fi ili dozvoli mobilne podatke.</string>
+    <string name="settings_phone_models_offline">Trenutno nema interneta. Provjeri Wi-Fi ili mobilne podatke pa pokušaj ponovo.</string>
+    <string name="settings_phone_models_gated">Hugging Face traži račun koji je prihvatio uslove tvorca, prije nego što preda ovu datoteku. Otvori stranicu modela i prihvati ih, pa pokušaj ponovo.</string>
+    <string name="settings_phone_models_gone">Tvorac je uklonio ovu datoteku. Ništa nije sačuvano. Ukloni je sa liste.</string>
+    <string name="settings_phone_models_wrong_file">Datoteka nije odgovarala svom otisku, pa je odbačena. Ništa nije sačuvano. Pokušaj ponovo.</string>
+    <string name="settings_phone_models_use_mobile">Koristi mobilne podatke</string>
+    <string name="settings_phone_models_open_page">Otvori stranicu</string>
+    <string name="settings_phone_models_remove">Ukloni</string>
+
+    <string name="settings_phone_models_mobile_title">Koristiti mobilne podatke?</string>
+    <string name="settings_phone_models_mobile_message">%1$s je %2$s. Preuzimanje sada troši tvoje mobilne podatke.</string>
+    <string name="settings_phone_models_wait_wifi">Sačekaj Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Izbrisati ovaj model?</string>
+    <string name="settings_phone_models_delete_message">%1$s se briše. Možeš ga ponovo preuzeti kasnije.</string>
+    <string name="settings_phone_models_delete_message_empty">Ovaj model napušta listu. Možeš ga ponovo preuzeti kasnije.</string>
+    <string name="settings_phone_models_keep">Zadrži ga</string>
+
+    <string name="settings_phone_models_search">Pretraži Hugging Face</string>
+    <string name="settings_phone_models_search_more">Svaka datoteka kaže kako bi radila ovdje prije preuzimanja.</string>
+    <string name="settings_phone_models_search_field">Naziv modela ili tvorac</string>
+    <string name="settings_phone_models_search_hint">Upiši najmanje dva slova.</string>
+    <string name="settings_phone_models_searching">Pretraga</string>
+    <string name="settings_phone_models_search_none">Nema modela koji odgovaraju “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Pokušaj s imenom autora ili s manje riječi.</string>
+    <string name="settings_phone_models_search_offline">Pretraga treba internet. Provjeri Wi-Fi ili mobilne podatke, pa pokušaj ponovo.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face nije prihvatio ključ sačuvan na %1$s. Zalijepi novi ispod.</string>
+    <string name="settings_phone_models_search_failed">Pretraga na Hugging Face nije uspjela. Pokušaj ponovo.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face traži račun koji je prihvatio uslove autora. Otvori stranicu modela.</string>
+    <string name="settings_phone_models_needs_account">Zahtijeva račun</string>
+
+    <string name="settings_phone_models_files">Datoteke</string>
+    <string name="settings_phone_models_files_more">Svaka datoteka kaže kako bi radila na %1$s. Preuzmi onu koju želiš.</string>
+    <string name="settings_phone_models_files_checking">Provjera datoteka</string>
+    <string name="settings_phone_models_files_none">Ovaj model nema datoteku koju %1$s može čitati.</string>
+    <string name="settings_phone_models_files_failed">Nije moguće prikazati datoteke ovog modela. Pokušaj ponovo.</string>
+    <string name="settings_phone_models_add_failed">Nije moguće dodati ovaj model. Pokušaj ponovo.</string>
+    <string name="settings_phone_models_no_check_value">Sajt nije dao vrijednost za provjeru ove datoteke, pa se ne može provjeriti.</string>
+    <string name="settings_phone_models_no_version">Sajt nije naveo fiksnu verziju. Pokušaj ponovo.</string>
+
+    <string name="settings_phone_models_own_key">Koristi vlastiti ključ</string>
+    <string name="settings_phone_models_key_title">Tvoj Hugging Face ključ</string>
+    <string name="settings_phone_models_key_asked">Ovaj model traži ključ</string>
+    <string name="settings_phone_models_key_field">Tvoj Hugging Face ključ</string>
+    <string name="settings_phone_models_key_saved">Ključ je sačuvan. Zalijepi drugi da ga promijeniš.</string>
+    <string name="settings_phone_models_key_more">Čuva se samo na %1$s i koristi samo za modele koji ga traže.</string>
+    <string name="settings_phone_models_key_check">Provjeri ključ</string>
+    <string name="settings_phone_models_key_gated">Hugging Face traži račun koji je prihvatio uslove autora prije nego prepusti ovu datoteku.</string>
+    <string name="settings_phone_models_key_works">Hugging Face prihvata ovaj ključ.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face nije prihvatio taj ključ. Provjeri ga na stranici, pa ga zalijepi ponovo.</string>
+    <string name="settings_phone_models_key_none">Još nema sačuvanog ključa. Prvo zalijepi svoj ključ.</string>
+    <string name="settings_phone_models_key_offline">Nema interneta, pa se ključ sada ne može provjeriti. Pokušaj ponovo kad bude.</string>
+    <string name="settings_phone_models_key_failed">Nije moguće provjeriti ključ. Pokušaj ponovo.</string>
+    <string name="settings_phone_models_key_status">Hugging Face je odgovorio sa %1$d. Pokušaj kasnije.</string>
+
+    <string name="settings_phone_models_line_code">Piše i provjerava kod.</string>
+    <string name="settings_phone_models_line_questions_code">Odgovara na pitanja i pomaže s kodom.</string>
+    <string name="settings_phone_models_line_short_writing">Odgovara na kratka pitanja i sređuje tvoje tekstove.</string>
+    <string name="settings_phone_models_line_questions_notes">Odgovara na pitanja i sažima duže bilješke.</string>
+    <string name="settings_phone_models_line_questions_writing">Odgovara na pitanja i sređuje tvoje tekstove.</string>
+    <string name="settings_phone_models_line_short">Odgovara na kratka pitanja.</string>
+    <string name="settings_phone_models_voices">Glasovi</string>
+    <string name="settings_phone_models_line_voice">Čita odgovore naglas na engleskom. Glas govori Alba MacKenna, izradio Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Odgovara na kratka pitanja, brzo.</string>
+    <string name="settings_phone_models_line_found">Odgovara na pitanja.</string>
+</resources>

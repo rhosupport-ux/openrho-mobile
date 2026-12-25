@@ -2,16 +2,22 @@ package ai.opencode.server.rhobear
 
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeTransport
+import android.os.Build
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.putJsonArray
+import kotlinx.serialization.json.add
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.long
 import kotlinx.serialization.json.put
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrl
@@ -29,6 +35,12 @@ import java.io.IOException
 @Serializable
 data class RhobearAccount(val token: String, val email: String? = null, val signedInWith: String? = null)
 
+/** A sign-in on its way back. [secret] proves this phone started it: never in a log or a crash report. */
+@Serializable
+data class RhobearPendingSignIn(val handoff: String, val secret: String, val method: String) {
+    override fun toString() = "RhobearPendingSignIn(method=$method)"
+}
+
 /** One of the account's computers, as `GET /v1/machines` lists it. */
 @Serializable
 data class RhobearMachine(
@@ -38,7 +50,31 @@ data class RhobearMachine(
     val version: String? = null,
     val lastSeenAt: String? = null,
     val online: Boolean = false,
+    /** Why it isn't connected (`closed`, `switched_off`, `lost`), when the cloud knows. */
+    val away: String? = null,
 )
+
+/** The account's plan (`GET /v1/plans/status`). [channel] says who bills it: web, apple or google. */
+@Serializable
+data class RhobearPlan(
+    val active: Boolean = false,
+    val plan: String? = null,
+    val label: String? = null,
+    val channel: String? = null,
+    val credits: Credits? = null,
+    /** What was done with it, from [RhobearAccountClient.planUsage]; the status doesn't carry it. */
+    val usage: Usage? = null,
+) {
+    @Serializable
+    data class Usage(val since: String? = null, val used: List<Item> = emptyList()) {
+        /** One of the cloud's own counts, in its words: only finished things, only above zero. */
+        @Serializable
+        data class Item(val n: Int, val what: String)
+    }
+
+    @Serializable
+    data class Credits(val granted: Double = 0.0, val left: Double = 0.0, val periodEnd: String? = null, val renews: Boolean = true)
+}
 
 /** A refused or failed account call: [code] is the cloud's `error` (or `network`), [status] its HTTP status (0 offline). */
 class RhobearAccountError(val code: String, val status: Int, cause: Throwable? = null) : Exception(code, cause) {
@@ -56,6 +92,9 @@ class RhobearAccountError(val code: String, val status: Int, cause: Throwable? =
 class RhobearAccountClient(
     private val baseURL: String = DEFAULT_BASE_URL,
     private val http: () -> OkHttpClient = { dependency(OpenCodeTransport).request },
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+    /** What the account's device list calls this phone, so two of them can be told apart. */
+    private val phoneName: String? = Build.MODEL,
 ) {
     data class Started(val handoff: String, val secret: String, val url: String?)
 
@@ -77,6 +116,7 @@ class RhobearAccountClient(
         val body = buildJsonObject {
             put("method", method)
             put("returnTo", RETURN_TO)
+            phoneName?.ifBlank { null }?.let { put("label", it) }
             if (email != null) put("email", email)
         }
         val answer = call(post("v1/auth/rhobear/start", body))
@@ -98,6 +138,52 @@ class RhobearAccountClient(
     suspend fun machines(account: RhobearAccount): List<RhobearMachine> {
         val answer = call(signed(account, url("v1/machines")).get().build())
         return decode { json.decodeFromJsonElement(MachineList.serializer(), answer).machines }
+    }
+
+    /** `GET /v1/inference/credit`: what is left of the account's credit, in US dollars. Never a guess: no number is malformed. */
+    suspend fun credit(account: RhobearAccount): Double {
+        val answer = call(signed(account, url("v1/inference/credit")).get().build())
+        val left = decode { json.decodeFromJsonElement(Credit.serializer(), answer).balanceUsd }
+        if (!left.isFinite() || left < 0) throw malformed()
+        return left
+    }
+
+    /**
+     * `GET /v1/machines/:id` for a signed-in computer ([server]'s relay address), asked with the session that address
+     * already carries.
+     */
+    suspend fun machine(server: OpenCodeServer): RhobearMachine {
+        val relay = server.relayPath
+        if (relay.isEmpty()) throw malformed()
+        val address = server.url.trim().toHttpUrl().newBuilder().encodedPath(relay.removeSuffix("/c")).query(null).fragment(null).build()
+        val request = Request.Builder().url(address)
+        server.headers.forEach { request.header(it.name, it.value) }
+        val answer = call(request.get().build())
+        return decode { json.decodeFromJsonElement(OneMachine.serializer(), answer).machine }
+    }
+
+    /**
+     * The account's Thinking choice (`/v1/account/settings`, key `thinking`), after sending it [unsent] when given. Null
+     * when none was ever chosen. The settings are versioned: a change from another device meanwhile is read again once.
+     */
+    suspend fun syncThinking(account: RhobearAccount, unsent: ThinkingView?): ThinkingView? {
+        val address = url("v1/account/settings")
+        fun JsonObject.version() = runCatching { getValue("version").jsonPrimitive.long }.getOrElse { throw malformed() }
+        fun JsonObject.thinking() = ThinkingView.of((this["settings"] as? JsonObject)?.string("thinking"))
+        repeat(2) { attempt ->
+            val current = call(signed(account, address).get().build())
+            if (unsent == null || current.thinking() == unsent) return current.thinking()
+            val body = buildJsonObject {
+                put("version", current.version())
+                put("settings", buildJsonObject { put("thinking", unsent.id) })
+            }
+            try {
+                return call(signed(account, address).patch(body.toString().toRequestBody(JSON_TYPE)).build()).thinking()
+            } catch (error: RhobearAccountError) {
+                if (error.status != 409 || attempt == 1) throw error
+            }
+        }
+        throw malformed()
     }
 
     /**
@@ -131,6 +217,45 @@ class RhobearAccountClient(
         return call(post("v1/safety/reports", body)).string("reference") ?: throw malformed()
     }
 
+    /** `GET /v1/plans/status`: the account's plan and what is left of it, whoever bills it (web, App Store, Google Play). */
+    suspend fun plan(account: RhobearAccount): RhobearPlan {
+        val answer = call(signed(account, url("v1/plans/status")).get().build())
+        return decode { json.decodeFromJsonElement(RhobearPlan.serializer(), answer) }
+    }
+
+    /** `GET /v1/billing/plan/tokens`: what the account did with its plan since it began or last renewed. */
+    suspend fun planUsage(account: RhobearAccount): RhobearPlan.Usage {
+        val answer = call(signed(account, url("v1/billing/plan/tokens")).get().build())
+        return decode { json.decodeFromJsonElement(RhobearPlan.Usage.serializer(), answer) }
+    }
+
+    /** `POST /v1/billing/plan/tokens/why`: why a plan that a store bills is being cancelled. It changes nothing about the plan. */
+    suspend fun giveReason(account: RhobearAccount, why: List<CancelReason>) {
+        val body = buildJsonObject { putJsonArray("why") { why.forEach { add(it.code) } } }
+        call(signedPost(account, "v1/billing/plan/tokens/why", body))
+    }
+
+    /**
+     * `POST /v1/plans/store/prepare`, before Google Play's sheet opens: refused (`pack_active`) while the account has a
+     * plan anywhere. Returns the token that ties the purchase to this account.
+     */
+    suspend fun preparePlanPurchase(account: RhobearAccount): String {
+        val body = buildJsonObject { put("store", "google") }
+        return call(signedPost(account, "v1/plans/store/prepare", body)).string("accountToken") ?: throw malformed()
+    }
+
+    /** `POST /v1/plans/store/verify`: hands in a paid purchase. The cloud asks Google itself; the plan is open when this returns. */
+    suspend fun verifyPlanPurchase(account: RhobearAccount, purchaseToken: String) {
+        val body = buildJsonObject {
+            put("store", "google")
+            put("purchaseToken", purchaseToken)
+        }
+        call(signedPost(account, "v1/plans/store/verify", body))
+    }
+
+    private fun signedPost(account: RhobearAccount, path: String, body: JsonObject): Request =
+        signed(account, url(path)).post(body.toString().toRequestBody(JSON_TYPE)).build()
+
     /** The paired-server form of [machine]: the relay's address for it, authorized by the session. */
     fun server(machine: RhobearMachine, account: RhobearAccount): OpenCodeServer = OpenCodeServer(
         url = url("v1/machines", machine.id, "c").toString(),
@@ -150,7 +275,7 @@ class RhobearAccountClient(
     private fun signed(account: RhobearAccount, url: HttpUrl): Request.Builder =
         Request.Builder().url(url).header("Authorization", "Bearer ${account.token}")
 
-    private suspend fun call(request: Request): JsonObject = withContext(Dispatchers.IO) {
+    private suspend fun call(request: Request): JsonObject = withContext(io) {
         val (status, text) = try {
             http().newCall(request).execute().use { it.code to it.body.string() }
         } catch (error: IOException) {
@@ -170,6 +295,10 @@ class RhobearAccountClient(
     @Serializable private data class Options(val enabled: Boolean = false, val methods: List<String> = emptyList())
 
     @Serializable private data class MachineList(val machines: List<RhobearMachine>)
+
+    @Serializable private data class Credit(val balanceUsd: Double)
+
+    @Serializable private data class OneMachine(val machine: RhobearMachine)
 
     companion object Key : DependencyKey<RhobearAccountClient> {
         override val liveValue: RhobearAccountClient by lazy { RhobearAccountClient() }

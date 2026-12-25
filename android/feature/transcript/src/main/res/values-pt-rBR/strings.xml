@@ -54,11 +54,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Denunciar esta resposta</string>
     <string name="transcript_reply_listen_description">Ouvir a resposta</string>
-    <string name="transcript_reply_listen_loading">Carregando áudio da resposta</string>
     <string name="transcript_reply_listen_pause">Pausar</string>
     <string name="transcript_reply_listen_resume">Retomar</string>
-    <string name="transcript_reply_listen_failed">Não foi possível reproduzir esta resposta</string>
-    <string name="transcript_reply_listen_unavailable">Ouvir não está disponível neste servidor</string>
+    <string name="transcript_reply_listen_stop">Parar de ouvir</string>
+    <string name="transcript_reply_listen_retry">Ouvir de novo</string>
+    <string name="transcript_listen_back">Voltar 15 segundos</string>
+    <string name="transcript_listen_forward">Avançar 15 segundos</string>
+    <string name="transcript_listen_speed">Velocidade</string>
+    <string name="transcript_listen_ready">Preparando a voz…</string>
+    <string name="transcript_listen_volume">O volume está no mínimo.</string>
+    <string name="transcript_listen_busy">Uma chamada está usando o som. Toque em ! para tentar de novo.</string>
+    <string name="transcript_listen_no_sound">Sem som. Toque em ! para usar outra voz.</string>
+    <string name="transcript_listen_no_voice">Este telefone não tem voz para leitura. Adicione uma nas configurações de conversão de texto em voz do Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Copiar erro</string>
@@ -145,15 +152,16 @@
     <string name="transcript_tool_group_updates">Atualizações</string>
     <string name="transcript_thought">Pensamento</string>
     <string name="transcript_thinking">Pensando</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Pensou por %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Este modelo não compartilhou os pensamentos dele.</string>
+    <string name="transcript_thought_summary">Isto é um resumo. O criador do modelo não envia os pensamentos completos.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d pensamento</item>
         <item quantity="many">%1$d pensamentos</item>
         <item quantity="other">%1$d pensamentos</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Usou %1$d ferramenta</item>
-        <item quantity="many">Usou %1$d ferramentas</item>
-        <item quantity="other">Usou %1$d ferramentas</item>
     </plurals>
 
     <!-- Question rows -->

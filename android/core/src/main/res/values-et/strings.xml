@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Puudub</string>
     <string name="core_session_list_grouping_date_title">Kuupäev</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
+    <string name="core_session_list_grouping_server_title">Server</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agendi valik</string>
-    <string name="core_experiment_hide_models_title">Peida kasutamata mudelid</string>
     <string name="core_experiment_auto_accept_permissions_title">Lubade automaatne aktsepteerimine</string>
     <string name="core_experiment_background_call_intent_title">Taustakõne otsetee</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho\'i seansside delegeerija</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Süsteem</string>
+    <string name="core_theme_graphite_title">Grafiit</string>
+    <string name="core_theme_pink_title">Roosa</string>
+    <string name="core_theme_clear_title">Läbipaistvad värvid</string>
     <string name="core_appearance_color_scheme_system_title">Süsteem</string>
     <string name="core_appearance_color_scheme_light_title">Valgus</string>
     <string name="core_appearance_color_scheme_dark_title">Tume</string>

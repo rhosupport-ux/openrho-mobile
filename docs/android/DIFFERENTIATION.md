@@ -58,15 +58,12 @@ OpenMono for code (OFL, texts shipped), the desktop type scale.
 Removed (exclusion record): upstream Wisp artwork (`WispOrbCells/Parts/Personality/
 Shaders/Sim/Tunables`), `LivingOrbView` and its test.
 
-Original replacement (`RhoOrbView.kt`, carries the OpenRho origin header): layered
-glass membranes, a plasma iris and swimming chamber lights in the house violets
-(listening/speaking), house blue (thinking) and house amber (confirming); levitation
-and damped squash springs; Thinking's tool choreography (`RhoOrbChoreo.classify`:
-spiral/sweep/burst). Same call-moment semantics as upstream (`RhoOrbConfig`,
-`rhoState(userLevel)`, bloom inside the floating call's card/sheet), so behaviour
-parity is kept while the artwork is OpenRho's. The RHOBEAR provider tile is a violet
-gradient `#6D5BD0 → #4C3FA8` with a `waveform.circle` symbol
-(`VoiceProviderViews.kt`).
+Since 1.1 the replacement is the house's own dotted orb, `RhoOrbAtWork` (`android/core`,
+`ai.rhobear.design.orb`): a dithered ball with three smaller balls in orbit, copied unchanged
+from rhobear-design `parts/orb-at-work` (tag orb-at-work-v1). It is the call's orb and the sign
+on the Working line. `RhoOrbView.kt` keeps the same call-moment semantics as upstream
+(`RhoOrbConfig`, `RhoOrbState`) and says what the orb does for each. The RHOBEAR provider tile is a violet
+gradient `#6D5BD0 → #4C3FA8` with a `waveform.circle` symbol (`VoiceProviderViews.kt`).
 
 ## Copy and labels
 
@@ -74,9 +71,9 @@ gradient `#6D5BD0 → #4C3FA8` with a `waveform.circle` symbol
   provider `rhobear`) gated by the connected server's catalog — a real RHOBEAR engine
   route, not a relabelled competitor engine. Unavailable/failed states surface
   honestly; nothing is silently substituted.
-- Listen's copy is OpenRho's own: six `transcript_reply_listen_*` strings
-  ("Listen to reply", "Couldn't play this reply", "Listen isn't available on this
-  server", …).
+- Listen's copy is OpenRho's own: the `transcript_reply_listen_*` button names and the
+  `transcript_listen_*` notes beside it ("Getting the voice ready…", "No sound. Tap !
+  for another voice.", …).
 - Kept verbatim from the import where the wording is behaviour, not brand:
   "Couldn't …" error voice, Title Case rules, "This Phone" device labels.
 - Known leftovers (follow-ups, server-side): `VoiceProviderOption.Brand.openCode`
@@ -90,9 +87,9 @@ import (that sameness is the engineering worth preserving, per the root record).
 Additions only:
 
 - **Listen on assistant replies (spec §13):** a glyph beside Copy on every reply —
-  tap to hear the reply's stored text, pause/resume, switch replies; one playback at
-  a time, stopped when the session closes; cached replay never re-synthesizes an
-  unchanged message.
+  the phone's own voice reads the reply sentence by sentence, pause/resume, switch
+  replies; one playback at a time, stopped when the session closes; a voice without a
+  sound says so and offers another one.
 - **Pairing visibility (spec §9):** the drawer's other-computers list shows only
   paired servers (minus the current and hidden ones); an unpaired computer's cached
   sessions are never listed or targeted.

@@ -3,9 +3,13 @@ package ai.opencode.server
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.strings.localized
 import ai.opencode.server.live.MarkdownImageCache
 import ai.opencode.server.live.markdownImageCacheKey
+import ai.opencode.server.live.requestActiveSessionIDs
 import ai.opencode.server.live.requestActiveSessionParents
+import ai.opencode.server.live.requestAtWorkInfo
+import ai.opencode.server.live.requestAtWorkSession
 import ai.opencode.server.live.requestAgents
 import ai.opencode.server.live.requestArchiveSession
 import ai.opencode.server.live.requestArchivedSessions
@@ -20,7 +24,10 @@ import ai.opencode.server.live.requestCompactSession
 import ai.opencode.server.live.requestCompleteIntegrationOAuth
 import ai.opencode.server.live.requestConnectIntegrationKey
 import ai.opencode.server.live.requestContextUsage
+import ai.opencode.server.live.requestChatConnectors
 import ai.opencode.server.live.requestCreateSession
+import ai.opencode.server.live.requestCreateSessionAsAgent
+import ai.opencode.server.live.requestDefaultDirectory
 import ai.opencode.server.live.requestDeleteSession
 import ai.opencode.server.live.requestExportSession
 import ai.opencode.server.live.requestFamilyPendingRequests
@@ -33,10 +40,16 @@ import ai.opencode.server.live.requestHomeAttentionSharingWindows
 import ai.opencode.server.live.requestHomeSnapshotSharingWindows
 import ai.opencode.server.live.requestIntegrationOAuthStatus
 import ai.opencode.server.live.requestIntegrations
+import ai.opencode.server.live.requestAskThinking
 import ai.opencode.server.live.requestInterrupt
+import ai.opencode.server.live.requestTellAboutYou
+import ai.opencode.server.live.offersForYou
+import ai.opencode.server.live.requestUpdateForYou
+import ai.opencode.server.live.takesThinkingAsks
 import ai.opencode.server.live.requestIsSessionActive
 import ai.opencode.server.live.requestListDirectory
 import ai.opencode.server.live.requestMCPAppResource
+import ai.opencode.server.live.requestMCPServers
 import ai.opencode.server.live.requestMarkdownImage
 import ai.opencode.server.live.requestMentionSessions
 import ai.opencode.server.live.requestMessage
@@ -44,6 +57,7 @@ import ai.opencode.server.live.requestModelCatalog
 import ai.opencode.server.live.requestMoveSession
 import ai.opencode.server.live.requestMoveToBackground
 import ai.opencode.server.live.requestPendingInputs
+import ai.opencode.server.live.requestPushedWork
 import ai.opencode.server.live.requestPrimaryAgents
 import ai.opencode.server.live.requestRedeemPairing
 import ai.opencode.server.live.requestRenameSession
@@ -63,9 +77,12 @@ import ai.opencode.server.live.requestSendDeliveredPrompt
 import ai.opencode.server.live.requestSendPrompt
 import ai.opencode.server.live.requestServerCapabilities
 import ai.opencode.server.live.requestSessionFamily
+import ai.opencode.server.live.requestSetChatConnector
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
 import ai.opencode.server.live.requestSetPushSessionMuted
+import ai.opencode.server.live.requestSetConnectorMay
+import ai.opencode.server.live.requestSetSkillEnabled
 import ai.opencode.server.live.requestShell
 import ai.opencode.server.live.requestShellOutput
 import ai.opencode.server.live.requestSkills
@@ -77,6 +94,12 @@ import ai.opencode.server.live.requestRunningJobs
 import ai.opencode.server.live.requestCancelJob
 import ai.opencode.server.live.requestGenerate
 import ai.opencode.server.live.requestGoal
+import ai.opencode.server.live.requestAllowGuarded
+import ai.opencode.server.live.requestGuardEverywhere
+import ai.opencode.server.live.requestGuardGrants
+import ai.opencode.server.live.requestGuardState
+import ai.opencode.server.live.requestRemoveGuardGrant
+import ai.opencode.server.live.requestSetGuardMode
 import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
 import ai.opencode.server.live.requestTranscript
@@ -91,13 +114,17 @@ import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeAutocompleteFile
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
+import ai.opencode.server.model.ChatConnectors
 import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeDirectoryListing
 import ai.opencode.server.model.OpenCodeFileReference
+import ai.opencode.server.model.ForYouCard
+import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeIntegration
+import ai.opencode.server.model.OpenCodeMCPServer
 import ai.opencode.server.model.OpenCodeModelCatalog
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeOAuthAttempt
@@ -106,9 +133,14 @@ import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionReply
+import ai.opencode.server.model.GuardAnswer
+import ai.opencode.server.model.GuardGrant
+import ai.opencode.server.model.GuardMode
+import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.OpenCodeAtWorkInfo
 import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
 import ai.opencode.server.model.OpenCodeSessionFamily
@@ -140,6 +172,12 @@ import ai.opencode.server.model.OpenCodeFormAnswer
  */
 data class OpenCodeClient(
     val health: suspend (server: OpenCodeServer) -> Unit,
+    /** `/api/info`'s health, from the address that answers first; a probe that never moves the address in use. */
+    val atWorkInfo: suspend (server: OpenCodeServer) -> OpenCodeAtWorkInfo,
+    /** Every chat whose agent runs on the computer right now (`GET /api/session/active`). */
+    val activeSessionIDs: suspend (server: OpenCodeServer) -> Set<String>,
+    /** One chat's title, folder and parent at the address a health probe found: a probe read. */
+    val atWorkSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
     /** Redeems a one-time `opencode pair` link for a token-authenticated server, with its other addresses. */
     val redeemPairing: suspend (link: OpenCodePairingLink) -> OpenCodeServer,
     val homeSnapshot: suspend (server: OpenCodeServer) -> OpenCodeHomeSnapshot,
@@ -150,6 +188,8 @@ data class OpenCodeClient(
      * reads that boot that location: pass a bounded hot set, never the whole history.
      */
     val homeAttention: suspend (server: OpenCodeServer, roots: List<OpenCodeSession>, directories: List<String>) -> Set<String>,
+    /** What agents pushed: one session's (asked now) or, with null, every session's as last seen. Null from a computer without it. */
+    val pushedWork: suspend (server: OpenCodeServer, sessionID: String?) -> ai.opencode.server.model.PushedWork? = { _, _ -> null },
     /** Root sessions whose title contains `query`, newest first (`GET /api/session?search=`). */
     val searchSessions: suspend (server: OpenCodeServer, query: String, limit: Int) -> List<OpenCodeSession>,
     /**
@@ -184,6 +224,16 @@ data class OpenCodeClient(
     val runMessages: suspend (server: OpenCodeServer, sessionID: String, cursor: String?) -> OpenCodeRunMessagesPage,
     /** Stops the run and resumes its pending steering messages (`resume=true`). True when a run was going. */
     val interrupt: suspend (server: OpenCodeServer, sessionID: String) -> Boolean,
+    /** Ends a long thought another way than Stop. False when the server did nothing: it wasn't thinking any more. */
+    val askThinking: suspend (server: OpenCodeServer, sessionID: String, ask: OpenCodeThinkingAsk) -> Boolean,
+    /** Whether [askThinking] may be sent: a server that doesn't know it would just stop the run. */
+    val takesThinkingAsks: (server: OpenCodeServer) -> Boolean,
+    /** Whether the server's agents can put up For You cards. */
+    val offersForYou: (server: OpenCodeServer) -> Boolean,
+    /** Takes [cardID] off the session, or with [restored] puts it back. A newer card stays. */
+    val updateForYou: suspend (server: OpenCodeServer, sessionID: String, cardID: String, restored: ForYouCard?) -> Unit,
+    /** Tells the computer who its AI talks to (About you). Without `replaces`, answers it already has stay. */
+    val tellAboutYou: suspend (server: OpenCodeServer, answers: ai.opencode.server.model.StartAnswers, replaces: Boolean) -> Unit,
     /** `id`, when given, names the session: creating it again returns the same one. */
     val createSession: suspend (server: OpenCodeServer, directory: String, id: String?) -> OpenCodeSession,
     val deleteSession: suspend (server: OpenCodeServer, sessionID: String) -> Unit,
@@ -200,6 +250,12 @@ data class OpenCodeClient(
     val cancelPendingInput: suspend (server: OpenCodeServer, sessionID: String, inputID: String) -> Unit,
     /** `message` tells the agent what to do instead; with one, a denial lets it continue. */
     val replyPermission: suspend (server: OpenCodeServer, sessionID: String, requestID: String, reply: OpenCodePermissionReply, message: String?) -> Unit,
+    val allowGuarded: suspend (server: OpenCodeServer, sessionID: String, requestID: String, reply: OpenCodePermissionReply, answer: GuardAnswer) -> Unit,
+    val guardState: suspend (server: OpenCodeServer, sessionID: String) -> GuardState?,
+    val guardEverywhere: suspend (server: OpenCodeServer) -> GuardState?,
+    val setGuardMode: suspend (server: OpenCodeServer, sessionID: String, mode: GuardMode) -> Unit,
+    val guardGrants: suspend (server: OpenCodeServer) -> List<GuardGrant>,
+    val removeGuardGrant: suspend (server: OpenCodeServer, id: String) -> Unit,
     val replyForm: suspend (server: OpenCodeServer, sessionID: String, formID: String, answer: Map<String, OpenCodeFormValue>) -> Unit,
     val cancelForm: suspend (server: OpenCodeServer, sessionID: String, formID: String, message: String?) -> Unit,
     val getSession: suspend (server: OpenCodeServer, sessionID: String) -> OpenCodeSession,
@@ -246,6 +302,12 @@ data class OpenCodeClient(
     /** Settings › Developer › Server Details: MCP servers, skills, and sign-ins for the server's own location. */
     val serverCapabilities: suspend (server: OpenCodeServer) -> OpenCodeServerCapabilities,
     val setMCPConnected: suspend (server: OpenCodeServer, name: String, connected: Boolean) -> Unit,
+    /** The server's MCP servers and their status (`GET /api/mcp`), for Settings › Connectors. */
+    val mcpServers: suspend (server: OpenCodeServer) -> List<OpenCodeMCPServer>,
+    /** What agents may do with a connector (`PUT /api/experimental/mcp/{server}/may`). */
+    val setConnectorMay: suspend (server: OpenCodeServer, name: String, may: OpenCodeMCPServer.May) -> Unit,
+    /** Turns a skill on or off (`POST /api/experimental/skill/{id}/turn`). */
+    val setSkillEnabled: suspend (server: OpenCodeServer, id: String, on: Boolean) -> Unit,
     /** A resource an MCP App's view reads in a session, such as the view's own HTML: its contents. */
     val mcpAppResource: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String) -> List<JsonObject>,
     /** A tool call from an MCP App's view, which asks permission as the model's call would: the tool's result. */
@@ -300,7 +362,8 @@ data class OpenCodeClient(
     /**
      * Registers this phone for the server's push notifications
      * (`PUT /api/experimental/push/device/:deviceID`) and returns the server's public key for it.
-     * `expiresAt` is the callback's expiry in milliseconds since the epoch; `level` is `all` or `attention`.
+     * `expiresAt` is the callback's expiry in milliseconds since the epoch; `level` is `all` or `attention`,
+     * `off` the kinds this phone leaves out.
      */
     val registerPushDevice: suspend (
         server: OpenCodeServer,
@@ -310,6 +373,7 @@ data class OpenCodeClient(
         publicKey: String,
         name: String,
         level: String,
+        off: List<String>,
     ) -> String,
     /** Stops the server's push notifications to this phone (`DELETE /api/experimental/push/device/:deviceID`). */
     val removePushDevice: suspend (server: OpenCodeServer, deviceID: String) -> Unit,
@@ -325,8 +389,30 @@ data class OpenCodeClient(
      * (`PUT` or `DELETE /api/experimental/push/device/:deviceID/session/:sessionID`).
      */
     val setPushSessionMuted: suspend (server: OpenCodeServer, deviceID: String, sessionID: String, muted: Boolean) -> Unit,
+    /**
+     * A Chat chat's connectors (`GET /api/experimental/chat-connectors`); a computer without the route
+     * throws an [OpenCodeClientError.isUnsupported] error, so the drawer leaves the entry out.
+     */
+    val chatConnectors: suspend (server: OpenCodeServer, directory: String?, sessionID: String?) -> ChatConnectors =
+        { _, _, _ -> throw chatConnectorsUnsupported },
+    /** Turns one connector on or off in one Chat chat (`POST /api/experimental/chat-connectors`). */
+    val setChatConnector: suspend (
+        server: OpenCodeServer,
+        directory: String?,
+        sessionID: String,
+        serverName: String,
+        on: Boolean,
+    ) -> Unit = { _, _, _, _, _ -> throw chatConnectorsUnsupported },
+    /** Creates a session as `agent` in `directory`, for the Chat side; null keeps [createSession] as it was. */
+    val createSessionAsAgent: (suspend (server: OpenCodeServer, directory: String, id: String?, agent: String) -> OpenCodeSession)? = null,
+    /** The folder the server was started in (`GET /api/location`); null when the read fails. */
+    val defaultDirectory: suspend (server: OpenCodeServer) -> String? = { null },
 ) {
     companion object Key : DependencyKey<OpenCodeClient> {
+        /** A computer that doesn't have the chat-connectors routes: the drawer leaves the entry out. */
+        val chatConnectorsUnsupported: OpenCodeClientError
+            get() = OpenCodeClientError(localized(R.string.server_error_chat_connectors_unsupported), isUnsupported = true)
+
         /** The cache key [cachedMarkdownImage] takes for a Markdown image on `server`. */
         fun markdownImageKey(server: OpenCodeServer, directory: String?, source: String): String =
             markdownImageCacheKey(server, directory, source).removePrefix("markdown:")
@@ -341,10 +427,14 @@ data class OpenCodeClient(
 
         override val liveValue: OpenCodeClient = OpenCodeClient(
             health = ::requestHealth,
+            atWorkInfo = ::requestAtWorkInfo,
+            activeSessionIDs = ::requestActiveSessionIDs,
+            atWorkSession = ::requestAtWorkSession,
             redeemPairing = ::requestRedeemPairing,
             homeSnapshot = ::requestHomeSnapshotSharingWindows,
             activeSessionParents = ::requestActiveSessionParents,
             homeAttention = ::requestHomeAttentionSharingWindows,
+            pushedWork = ::requestPushedWork,
             searchSessions = ::requestSearchSessions,
             sessionPage = ::requestSessionPage,
             transcript = ::requestTranscript,
@@ -358,6 +448,11 @@ data class OpenCodeClient(
             isSessionActive = ::requestIsSessionActive,
             runMessages = ::requestRunMessages,
             interrupt = ::requestInterrupt,
+            askThinking = ::requestAskThinking,
+            takesThinkingAsks = ::takesThinkingAsks,
+            offersForYou = ::offersForYou,
+            updateForYou = ::requestUpdateForYou,
+            tellAboutYou = ::requestTellAboutYou,
             createSession = ::requestCreateSession,
             deleteSession = ::requestDeleteSession,
             sessionFamily = ::requestSessionFamily,
@@ -369,6 +464,12 @@ data class OpenCodeClient(
             setPendingInputDelivery = ::requestSetPendingInputDelivery,
             cancelPendingInput = ::requestCancelPendingInput,
             replyPermission = ::requestReplyPermission,
+            allowGuarded = ::requestAllowGuarded,
+            guardState = ::requestGuardState,
+            guardEverywhere = ::requestGuardEverywhere,
+            setGuardMode = ::requestSetGuardMode,
+            guardGrants = ::requestGuardGrants,
+            removeGuardGrant = ::requestRemoveGuardGrant,
             replyForm = ::requestReplyForm,
             cancelForm = ::requestCancelForm,
             getSession = ::requestGetSession,
@@ -396,6 +497,9 @@ data class OpenCodeClient(
             historyPage = ::requestHistoryPage,
             serverCapabilities = ::requestServerCapabilities,
             setMCPConnected = ::requestSetMCPConnected,
+            mcpServers = ::requestMCPServers,
+            setConnectorMay = ::requestSetConnectorMay,
+            setSkillEnabled = ::requestSetSkillEnabled,
             mcpAppResource = ::requestMCPAppResource,
             callMCPAppTool = ::requestCallMCPAppTool,
             startIntegrationOAuth = ::requestStartIntegrationOAuth,
@@ -428,6 +532,10 @@ data class OpenCodeClient(
             offersPush = ::requestOffersPush,
             mutedPushSessions = ::requestMutedPushSessions,
             setPushSessionMuted = ::requestSetPushSessionMuted,
+            chatConnectors = ::requestChatConnectors,
+            setChatConnector = ::requestSetChatConnector,
+            createSessionAsAgent = ::requestCreateSessionAsAgent,
+            defaultDirectory = ::requestDefaultDirectory,
         )
 
         /**
@@ -440,6 +548,9 @@ data class OpenCodeClient(
                 val images = MarkdownImageCache()
                 return OpenCodeClient(
                     health = { unimplemented("health") },
+                    atWorkInfo = { unimplemented("atWorkInfo") },
+                    activeSessionIDs = { unimplemented("activeSessionIDs") },
+                    atWorkSession = { _, _ -> unimplemented("atWorkSession") },
                     redeemPairing = { unimplemented("redeemPairing") },
                     homeSnapshot = { unimplemented("homeSnapshot") },
                     activeSessionParents = { _, _, _ -> emptyMap() },
@@ -456,6 +567,11 @@ data class OpenCodeClient(
                     isSessionActive = { _, _ -> unimplemented("isSessionActive") },
                     runMessages = { _, _, _ -> unimplemented("runMessages") },
                     interrupt = { _, _ -> unimplemented("interrupt") },
+                    askThinking = { _, _, _ -> unimplemented("askThinking") },
+                    takesThinkingAsks = { unimplemented("takesThinkingAsks") },
+                    offersForYou = { false },
+                    updateForYou = { _, _, _, _ -> unimplemented("updateForYou") },
+                    tellAboutYou = { _, _, _ -> unimplemented("tellAboutYou") },
                     createSession = { _, _, _ -> unimplemented("createSession") },
                     deleteSession = { _, _ -> unimplemented("deleteSession") },
                     sessionFamily = { _, _ -> unimplemented("sessionFamily") },
@@ -467,6 +583,12 @@ data class OpenCodeClient(
                     setPendingInputDelivery = { _, _, _, _ -> unimplemented("setPendingInputDelivery") },
                     cancelPendingInput = { _, _, _ -> unimplemented("cancelPendingInput") },
                     replyPermission = { _, _, _, _, _ -> unimplemented("replyPermission") },
+                    allowGuarded = { _, _, _, _, _ -> unimplemented("allowGuarded") },
+                    guardState = { _, _ -> null },
+                    guardEverywhere = { _ -> null },
+                    setGuardMode = { _, _, _ -> unimplemented("setGuardMode") },
+                    guardGrants = { _ -> unimplemented("guardGrants") },
+                    removeGuardGrant = { _, _ -> unimplemented("removeGuardGrant") },
                     replyForm = { _, _, _, _ -> unimplemented("replyForm") },
                     cancelForm = { _, _, _, _ -> unimplemented("cancelForm") },
                     getSession = { _, _ -> unimplemented("getSession") },
@@ -494,6 +616,9 @@ data class OpenCodeClient(
                     historyPage = { _, _, _ -> unimplemented("historyPage") },
                     serverCapabilities = { OpenCodeServerCapabilities.empty },
                     setMCPConnected = { _, _, _ -> },
+                    mcpServers = { emptyList() },
+                    setConnectorMay = { _, _, _ -> },
+                    setSkillEnabled = { _, _, _ -> },
                     mcpAppResource = { _, _, _, _, _ -> unimplemented("mcpAppResource") },
                     callMCPAppTool = { _, _, _, _, _, _ -> unimplemented("callMCPAppTool") },
                     startIntegrationOAuth = { _, _ -> throw OpenCodeClientError("Unstubbed") },
@@ -521,7 +646,7 @@ data class OpenCodeClient(
                     cachedMarkdownImage = { images.image("markdown:$it") },
                     markdownImage = { server, directory, source, fallback -> requestMarkdownImage(server, directory, source, fallback, images) },
                     events = { unimplemented("events") },
-                    registerPushDevice = { _, _, _, _, _, _, _ -> unimplemented("registerPushDevice") },
+                    registerPushDevice = { _, _, _, _, _, _, _, _ -> unimplemented("registerPushDevice") },
                     removePushDevice = { _, _ -> unimplemented("removePushDevice") },
                     offersPush = { unimplemented("offersPush") },
                     mutedPushSessions = { _, _ -> unimplemented("mutedPushSessions") },

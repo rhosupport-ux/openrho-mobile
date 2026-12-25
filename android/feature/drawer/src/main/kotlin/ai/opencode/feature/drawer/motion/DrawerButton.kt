@@ -48,13 +48,6 @@ import androidx.compose.ui.unit.dp
  * [DrawerButton] into the session as a slot rather than the session importing it.
  */
 
-private object DrawerBadgeColors {
-    fun blue(isDark: Boolean) = if (isDark) Color(0xFF0A84FF) else Color(0xFF007AFF)
-}
-
-@Composable
-private fun isDarkTheme(): Boolean = OpenCodeTheme.colors.isDark
-
 /**
  * The session header's drawer button: a plain top-app-bar icon that opens the drawer.
  *
@@ -119,8 +112,8 @@ fun DrawerButton(
 fun DrawerBadgeDot(badge: DrawerBadge?, modifier: Modifier = Modifier) {
     val reducedMotion = rememberReduceMotion()
     val highContrast = rememberHighContrast()
-    val isDark = isDarkTheme()
     val orange = OpenCodeTheme.colors.warning
+    val note = OpenCodeTheme.colors.note
     val background = MaterialTheme.colorScheme.background
     // The last colour shown, so the dot keeps it while it leaves.
     var lastBadge by remember { mutableStateOf(badge) }
@@ -136,7 +129,7 @@ fun DrawerBadgeDot(badge: DrawerBadge?, modifier: Modifier = Modifier) {
                 scaleOut(MotionRole.MicroIn.animation(MotionPhase.Exit, reducedMotion), targetScale = scale),
         ) {
             Canvas(Modifier.size(10.dp)) {
-                val color = if (lastBadge == DrawerBadge.Attention) orange else DrawerBadgeColors.blue(isDark)
+                val color = if (lastBadge == DrawerBadge.Attention) orange else note
                 val radius = size.minDimension / 2
                 drawCircle(color, radius = radius)
                 if (highContrast) {

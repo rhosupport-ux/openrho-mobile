@@ -9,4 +9,190 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Mətn, şəkil və fayl göndərin və ya yazmaq əvəzinə diktə edin.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">İstənilən tətbiqdən birbaşa sessiyaya paylaşın.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Sessiya siyahısını açın və dayandığınız yerdən davam edin</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR ilə daxil olun</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Hesabınızdakı serverlərə hər yerdən, ünvan və şifrə olmadan çatın.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple, Google, GitHub ilə və ya e-poçta göndərilən linklə daxil olun.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">OpenRho desktop eyni hesabla daxil olununanadcə serverləriniz siyahıda görünür.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Server cavab vermirsə, ilk ekran indi nəyi sınamaq lazım olduğunu deyir.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Tənzimləmələr › Serverlər › RHOBEAR hesabı</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Cavabı şikayət et</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Cavab zərərli və ya səhv olduqda RHOBEAR-a deyin, tətbiqdən çıxmadan.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Əvvəl nəyin göndərildiyini dəqiq görürsünüz: cavabı və onu yazan modeli.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Hesab olmadan da işləyir.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Bitmiş cavabın altındakı son düyməyə toxunun</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Mesaj sahəsindən danışın</string>
+    <string name="settings_whatsnew_entry_talk_summary">Səs açarınız olduqda boş mesaj sahəsində dalğa görünür: ona toxunub bu sessiyanın agenti ilə danışın.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Nəsə yazsanız, o, Göndərə çevrilir.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Yanındaki mikrofon danışdıqlarınızı hələ də yazıya çevirir.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Tənzimləmələr › Səs öz OpenAI açarınızı birbaşa telefonunuzda qəbul edir. Google açarı isə kompüterinizə qoyulur.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Tənzimləmələr › Səsda cavabları sizə oxuyan səs də seçilir.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Dinləmə birdən başlayır: uzun cavablarda və telefon səssiz rejimdə olanda da işləyir.</string>
+    <string name="settings_whatsnew_entry_talk_example">Boş mesaj sahəsindəki dalğaya toxunun</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Niyə oflayn olduğunuzu bilin</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefonunuz OpenRho kompüterinizdə bağlandıqda, kompüter sonuncu dəfə nə vaxt onlayn olduğunu və ya internetiniz olmadığını deyir. O, geri qayıdanda özü qoşulur.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Nə etdiyini görün</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Agent işlədikcə sessiyanın son sətri indi nə baş verdiyini göstərir.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Düşünmə və uzun əmrlər saniyələri sayır.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Oxu və ya yazdığı faylın, açdığı saytın və icra etdiyi əmrin adını göstərir.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Bir müddət xəbər gəlməsə və ya əlaqə kəsilərsə, bunu da deyir.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Düşünür, 1 dəq 12 san</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google açarı ilə zənglər</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Danışmaq üçün kompüterinizdə Google açarı kifayətdir: dalğa zəngi özü başladır.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Hər model haqqında daha çox</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Model siyahısı hər modelin bir dəfə nə qədər oxuduğunu, şəkil görən modelləri və siz seçənə qədər istifadə olunan düşünmə səviyyəsini göstərir.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Cavabları səsli oxu</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Tənzimləmələr › Səsda və ya sessiyanın menyusundakı bir açar kifayətdir: bitən hər cavab sizə oxunur.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Nə düşündüyünü görün</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Düşünür yazan sətrə toxunun və modelin düşüncələrini gəldikcə oxuyun.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Cavab başlayanda onlar təkrar aça bildiyiniz bir sətirə yığılır, köhnə sessiyalarda da.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Tənzimləmələr › Sessiyalar › Düşünür onları bütün cihazlarınızda həmişə açıq, yığılmış və ya gizli saxlayır.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Üç dəqiqə düşünmədən sonra İndi cavab ver, Daha az düşün və ya Davam et deyə bilərsiniz.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Modelin hazırı yalnız qısa xülasə göndərdikdə və ya heç nə göndərmədikdə bunu bildirir.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">43 saniyəlik düşüncə</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Agentinizi seçin</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Modelin yanındaki ad cavab verən agentdir. Başqa birini seçmək üçün ona toxunun.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Tənzimləmələr › Modellər heç istifadə etmədiyiniz modelləri gizlədir.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Tənzimləmələr › Sessiyalar bitmiş cavab və ya sual üçün yavaş səslər verir. Onları siz aktiv edənə qədər sönükdür.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Keç və sürətləndir</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Cavab səsli oxunarkən 15 saniyə geri və ya irəli atlayın və səsi sürətləndirin.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Sürətə toxunub 1.25, 1.5 və ya 2 dəfə sürətlə oxidin. Növbəti cavabda da belə qalır.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Sətir nə qədərinin oxunduğunu göstərir.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Dinlə, sonra 1×-ə toxun</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Bir toxunuşla yenidən daxil ol</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">RHOBEAR hesabınızdakı kompüter yeni giriş istədikdə bildirişdə Giriş yazır və cütləşdirmə skaneri yox, hesabı açır.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Böyük işlərdən əvvəl soruşur</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Agent silməzdən, göndərməzdən, dərc etməzdən, ödəməzdən və ya başqa kompüterə keçməzdən əvvəl kart nəyi, harada və onun geri qaytarılıb-qaytarılmayacağını deyir.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Bəli bir dəfə üçün, ya da bütün bu sessiya üçün sayılır.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Həmişə nəyə və hara icazə verdiyinizi dəqiq göstərir.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Xeyr ilə birlikdə söz də deyə bilərsiniz: əvəzinə nə etməli olduğunu yazın.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Tənzimləmələr › Nə Edə Biler bütün daimi bələri siyahıya çıxarır. Birini bir toxunuşla geri götürün.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Kompüterinizdə OpenRho 2.6 lazımdır.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Agentdən qovluq silməyi istəyin və kartı görün</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho-da aç</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai-da OpenRho-da aç sözləri mesaj sahənizə köçürür. Onları özünüz oxuyur, düzəldir və göndərirsiniz.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Hər sessiya nə ilə məşğuldur</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Siyahıdakı hər sessiya kiçik bir şəkillə vəziyyətini deyir: işləyir, gözləyir və nə vaxta qədər, sizdən soruşur, hazırdır, ya da dayandırılıb və niyə.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Göndərilən iş</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Agent branch göndərdikdə və ya pull request açdıqda, mesaj sahəsinin üzərindəki kart bunu yoxlamaları və GitHub linki ilə göstərir.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Bütün istehsalçıların səsləri</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Səs səhifəsi serverinizdə açarı olan bütün istehsalçıları göstərir: cavabları sizə oxuyur və dediklərinizi yazıya çevirir.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">İstehsalçının açarı serverinizdə qalır: telefonunuz onu heç vaxt görmür.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Səsi seçməzdən əvvəl dinləyin.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">İstehsalçı cavab vermirsə, telefonun öz səsi işi özünə götürür və bunu deyir.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Tənzimləmələri, Səs, sonra Danışır açın; istehsalçı seçin, səs seçin və Oynatın.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Telefonunuzdan açar əlavə edin</string>
+    <string name="settings_whatsnew_entry_keys_summary">Tənzimləmələr › Əlaqələr serverinizdə hansı model istehsalçılarının açarı olduğunu göstərir və buradan birini əlavə edir. Açarlar serverinizdə saxlanılır, bu telefonda yox.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">İstehsalçı seçin, açarını yapışdırın və saxlayın.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Bir istehsalçı üçün bir neçə açar? İstifadə olunacağını seçin.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Uzaqdan işləyirsinizsə, əvvəlcə bu telefon serverinizə bir dəfə icazə verin.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Açar əlavə edə və seçim edə bilər. Amma açarı heç vaxt oxuya bilməz.</string>
+    <string name="settings_whatsnew_entry_keys_example">OpenAI açarı əlavə edin, sonra sessiya başlayın</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Kodunuzu telefonunuzda oxuyun</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Sessiyanın … menyusunda Fayllar var: öz qovluğu, qovluq-qovluq, telefonunuzda.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Fayla toxunun ki, rənglərdə oxuyasınız: Markdown səhifə kimi, şəkillər və PDF-lər olduğu kimi göstərilir.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Ada görə axtarış sessiyanın qovluğundaki hər yerdə faylı tapır və hansı qovluqda olduğunu deyir.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Faylı basıb Mesaja əlavə et dedikdə o, mesajınıza əlavə olunur, @ qeydi kimi.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… menyusunda Gizli Faylları göstər seçimi nöqtə ilə başlayan adları göstərir.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Sessiya açın, … menyusundan Faylları seçin</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Sizin kreditiniz</string>
+    <string name="settings_whatsnew_entry_credit_summary">Siz bölməsi daxil olduğunuz müddətdə qalan RHOBEAR kreditinizi göstərir.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Qrafit, Çəhrayı və Təmiz rənglər</string>
+    <string name="settings_whatsnew_entry_skins_summary">Üç yeni görünüş, hər birinin öz gündüz və gecə rejimi var.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Təmiz rənglər qırmızı ilə yaşılı qarışdıranlar üçün hazırlanmışdır: hazırdır, gözləyir və dayandırılıb vəziyyətlərini ayrı-ayrı saxlayır.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Açıq və ya Tünd artıq Tənzimləmələrdə və Siz bölməsinin yuxarı sağ küncündə bir toxunuş uzaqlığında.</string>
+    <string name="settings_whatsnew_entry_skins_example">Tənzimləmələr › Görünüş › Mövzu</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Serverlərim</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Qoşduğunuz hər serverin bir yeri və bir adı var; bir server barədəki mesaj hansı olduğunu deyir.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Sizin planınız Siz bölməsində</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Siz bölməsi mövcud planınızı və onun nə vaxt yenilənəcəyini göstərir. Planı ləğv et nəyi saxlayacağınızı deyir, sonra Google Play-in öz səhifəsini açır.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Bir düymə, üç forma</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Mesaj sahəsindəki düymə danışmaq üçün dalğa, göndərmək üçün ox və dayandırmaq üçün kvadratdır və bir formasından digərinə keçir.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Serverinizdən bildirişlər</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Serveriniz işlətdiyi hər sessiya üçün bu telefona bildirir ki, sessiya bitdi, sual var və ya icazə lazımdır.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Tənzimləmələr › Bildirişlər: nələr üçün olacağını seçin. Sizə ehtiyac olduqda, bitdikdə, nədənsə xəta yarandıqda.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Serverinizdəki Claude və ya Codex nənsə soruşur? Bir toxunuş onun tətbiqini açır.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Serverinizdəki OpenRho-u bunları göndərən build-ə qədər yeniləyin.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Kilid ekranında sözləri gizlət sözləri bildiriş üzərində göstərmir.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Bildirişləri açın, sonra serverinizdə sessiya başladın</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Açıq mənbə lisenziyaları</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Tənzimləmələr artıq OpenRho for Android-in nədən qurulduğunun hər şeyinin lisenziyalarını göstərir.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Bacarıqlar və konnektorlar, açıq və ya söndürülüb</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Tənzimləmələrdə artıq Bacarıqlar və Konnektorlar səhifəsi var. Serverinizin nə təklif etdiyine baxın və hər birini açın və ya söndürün.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Hər sətir nə etdiyini deyir: Hazırdır, Qoşulur, Giriş lazımdır, Söndürülüb, ya da Qoşulmaq olmadı.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Giriş tələb edən konnektor burada Daxil ol yazır, ya da bunu harada edəcəyinizi göstərir.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Bu telefona heç nə əlavə olunmur və ya silinmir.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Tənzimləmələr › Konnektorlar açın və birini söndürün</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Danışarkən ona şəkil göstərin</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Zəng zamanı mesaj sahəsinə şəkil əlavə edin və onun haqqında soruşun. O, dediyiniz növbəti sözlə birlikdə gedir.</string>
+    <string name="settings_whatsnew_entry_timers_title">Sessiya təfərrüatlarında taymerlər</string>
+    <string name="settings_whatsnew_entry_timers_summary">Sessiyanın qoyduğu taymerləri və hər birinin növbəti nə vaxt işləyəcəyini görün. Birini fasilə verin, ya da silin.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Telefonunuzda yaşayan səs</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba-nı bir dəfə endirin, o, internet olmadan cavabları sizə ingiliscə oxuyur.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Eşitdiyiniz heç nə telefonunuzdan çıxmır.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Onu Tənzimləmələr, Səs, Danışır bölməsində, Android-in öz səslərinin yanında seçin.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Tənzimləmələri açın, bu telefondakı Modellər bölməsinə baxın və Səslər altında Alba-nı endirin</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Sessiya və Kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Siyahıda indi iki tab var: danışmaq, taymerlər və agentiniz üçün Sessiya, bir şeylər yaratmaq üçün isə Kod.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Sessiya az alətlə başlayır. Konnektoru bir sessiya üçün, ancaq həmin sessiya üçün açmaq üçün + düyməsini vurun.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod əvvəlki kimi işləyir, bütün alətlərlə.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Sessiya tabı hələ olmayan serverdə siyahı köhnə olduğu kimi qalır.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Siyahının yuxarısındaki Sessiya-ya toxunun, sonra Adsız sessiya</string>
 </resources>

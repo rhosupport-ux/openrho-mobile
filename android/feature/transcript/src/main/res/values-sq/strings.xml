@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Raporto këtë përgjigje</string>
     <string name="transcript_reply_listen_description">Dëgjo përgjigjen</string>
-    <string name="transcript_reply_listen_loading">Po ngarkohet audio e përgjigjes</string>
     <string name="transcript_reply_listen_pause">Pauzë</string>
     <string name="transcript_reply_listen_resume">Vazhdo</string>
-    <string name="transcript_reply_listen_failed">Nuk mund të luhet këtë përgjigje</string>
-    <string name="transcript_reply_listen_unavailable">Dëgjo nuk është në dispozicion në këtë server</string>
+    <string name="transcript_reply_listen_stop">Ndalo dëgjimin</string>
+    <string name="transcript_reply_listen_retry">Dëgjo përsëri</string>
+    <string name="transcript_listen_back">15 sekonda prapa</string>
+    <string name="transcript_listen_forward">15 sekonda përpara</string>
+    <string name="transcript_listen_speed">Shpejtësia</string>
+    <string name="transcript_listen_ready">Zëri po përgatitet…</string>
+    <string name="transcript_listen_volume">Volumi është ulur plotësisht.</string>
+    <string name="transcript_listen_busy">Një telefonatë po përdor zërin. Prek ! për të provuar përsëri.</string>
+    <string name="transcript_listen_no_sound">Nuk ka zë. Prek ! për një zë tjetër.</string>
+    <string name="transcript_listen_no_voice">Ky telefon nuk ka zë për lexim. Shto një te cilësimet e Android për tekst në të folur.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Gabim kopjimi</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Përditësime</string>
     <string name="transcript_thought">Mendim</string>
     <string name="transcript_thinking">Duke menduar</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Mendoi për %1$s</string>
+    <string name="transcript_seconds">%1$d sek</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d sek</string>
+    <string name="transcript_thought_not_shared">Ky model nuk i ndau mendimet e tij.</string>
+    <string name="transcript_thought_summary">Kjo është një përmbledhje. Krijuesi i modelit nuk i dërgon mendimet e plota.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d mendim</item>
         <item quantity="other">%1$d mendime</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">U përdor %1$d mjet</item>
-        <item quantity="other">U përdorën %1$d mjete</item>
     </plurals>
 
     <!-- Question rows -->

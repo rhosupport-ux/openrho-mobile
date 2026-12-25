@@ -146,6 +146,9 @@ class SharedStore internal constructor(private val bytes: SharedBytes) {
         if (ref != null) ref.remove() else bytes.write(key.storage, key.id, null)
     }
 
+    /** What the app finds when it starts again: the same saved bytes, read anew (tests). */
+    fun reopened(): SharedStore = SharedStore(bytes)
+
     companion object Key : DependencyKey<SharedStore> {
         override val liveValue: SharedStore by lazy { SharedStore(LiveSharedBytes.create()) }
         override val testValue: SharedStore get() = inMemory()

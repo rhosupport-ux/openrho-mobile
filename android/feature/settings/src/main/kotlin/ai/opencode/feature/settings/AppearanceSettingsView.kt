@@ -53,7 +53,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -96,11 +99,41 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Density
 import java.util.Locale
 import kotlin.math.roundToInt
 import kotlin.math.min
+
+/** Light or dark, one tap away on Settings and on You. */
+@Composable
+internal fun AppearanceModeMenu(onPick: (AppearanceColorScheme) -> Unit) {
+    val mode by remember { shared(ThemeSharedKeys.appearanceColorScheme).flow }.collectAsState()
+    var isOpen by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { isOpen = true }, modifier = Modifier.testTag("appearance-mode-menu").semantics { stateDescription = mode.title }) {
+            OpenCodeIcon(
+                if (OpenCodeTheme.colors.isDark) SFSymbol.MoonFill else SFSymbol.SunMaxFill,
+                contentDescription = stringResource(R.string.settings_appearance_mode_menu),
+                tint = OpenCodeTheme.colors.secondaryText,
+            )
+        }
+        DropdownMenu(expanded = isOpen, onDismissRequest = { isOpen = false }) {
+            for (option in AppearanceColorScheme.entries) {
+                DropdownMenuItem(
+                    text = { Text(option.title) },
+                    modifier = Modifier.semantics { selected = option == mode },
+                    trailingIcon = if (option == mode) ({ OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null) }) else null,
+                    onClick = {
+                        isOpen = false
+                        onPick(option)
+                    },
+                )
+            }
+        }
+    }
+}
 
 /**
  * Settings → Appearance: System / Light / Dark mode override and a `Theme` row with a three-dot

@@ -10,6 +10,9 @@ android {
 // app.
 dependencies {
     implementation(libs.webrtc)
+    // The voice that reads on the phone itself, and where its files are.
+    implementation(project(":localvoice"))
+    implementation(project(":local"))
     implementation(libs.androidx.lifecycle.process)
     // Audio in Calls: plays an agent's track on the call's route.
     implementation(libs.media3.exoplayer)

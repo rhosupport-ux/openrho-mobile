@@ -4,10 +4,13 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.internal.WireJson
 import ai.opencode.server.R
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
+import ai.opencode.server.model.ReportedState
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.instantFromMillis
 import ai.opencode.server.model.nonEmpty
@@ -23,6 +26,8 @@ import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 /** Concurrent `/api/session/{id}` metadata reads while walking unknown active ancestry. */
 internal const val ACTIVE_ANCESTRY_CONCURRENCY = 2
@@ -46,12 +51,16 @@ internal suspend fun requestHomeSnapshot(server: OpenCodeServer): OpenCodeHomeSn
                 )
             }
             val active = async { capturedRequest<ActivePayload>("/api/session/active", server = server) }
+            // What the server can do decides what the first list shows (For You), so its version comes with it.
+            val info = if (OpenCodeReadCache.shared.serverVersion(server.persistenceID) != null) null
+                else async { capturedRequest<ServerInfoPayload>("/api/info", server = server) }
             val projectPayloads = projects.await().getOrThrow()
             val sessionPayload = sessions.await().getOrThrow()
             // A server that ignores `archived=false` still lists them.
             val roots = sessionPayload.data.map(::session).filterNot { it.isArchived }
             val activeIDs = active.await().getOrThrow().data.keys
             val parents = cachedActiveSessionParents(server, activeIDs, roots.map { it.id })
+            info?.await()?.getOrNull()?.let { OpenCodeReadCache.shared.storeServerVersion(it.version, server.persistenceID) }
             OpenCodeHomeSnapshot(
                 projects = projectPayloads.map { it.project() },
                 sessions = roots,
@@ -315,4 +324,10 @@ internal fun session(payload: SessionPayload) = OpenCodeSession(
     cost = payload.cost,
     revertMessageID = payload.revert?.messageID,
     archivedMilliseconds = payload.time.archived?.toLong(),
+    forYou = payload.metadata?.let { ForYouCard.read(it, payload.id) },
+    startedBy = payload.metadata?.let { metadata ->
+        runCatching { metadata.jsonObject.getValue("openrho/startedBy").jsonObject.getValue("title").jsonPrimitive.content }.getOrNull()?.nonEmpty
+    },
+    // A shape this app can't read is not known, and never fails the session.
+    reported = payload.state?.let { runCatching { WireJson.decodeFromJsonElement(ReportedState.serializer(), it) }.getOrNull() },
 )

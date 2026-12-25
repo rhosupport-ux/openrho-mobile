@@ -76,7 +76,7 @@ class ProjectIconTests {
         assertNull(colored.resolvedSource)
         assertNull(ProjectMark.avatarSource(projectID = "012780c4098d08caa4ea8c479ed0a4690489f38d", icon = colored))
 
-        // User override wins over color, the built-in OpenCode icon, and URL.
+        // User override wins over color and URL.
         val overridden = OpenCodeProjectIcon(url = "https://example.com/icon.png", override = "data:image/png;base64,iVBORw0KGgo=", color = "blue")
         assertEquals("data:image/png;base64,iVBORw0KGgo=", overridden.resolvedSource)
         assertEquals(
@@ -84,14 +84,14 @@ class ProjectIconTests {
             ProjectMark.avatarSource(projectID = "012780c4098d08caa4ea8c479ed0a4690489f38d", icon = overridden),
         )
 
-        // Built-in OpenCode project IDs win over URL when not overridden or colored.
+        // The first makers' repository gets no picture of theirs: it is a project like any other.
         for (openCodeID in listOf(
             "012780c4098d08caa4ea8c479ed0a4690489f38d",
             "476fbfe6befa9e63ddd7f9ae71655999a0104256",
             "4b0ea68d7af9a6031a7ffda7ad66e0cb83315750",
         )) {
-            assertEquals("https://opencode.ai/favicon.svg", ProjectMark.avatarSource(projectID = openCodeID, icon = null))
-            assertEquals("https://opencode.ai/favicon.svg", ProjectMark.avatarSource(projectID = openCodeID, icon = discovered))
+            assertNull(ProjectMark.avatarSource(projectID = openCodeID, icon = null))
+            assertEquals(discovered.url, ProjectMark.avatarSource(projectID = openCodeID, icon = discovered))
         }
 
         // The superseded discovery proposal must not override the shipped URL or hit a nonexistent route.

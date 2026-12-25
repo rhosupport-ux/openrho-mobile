@@ -23,4 +23,5 @@
     <string name="common_settings">Sozlamalar</string>
     <string name="common_share">Ulashish</string>
     <string name="common_try_again">Qayta urinish</string>
+    <string name="common_sign_in">Kirish</string>
 </resources>

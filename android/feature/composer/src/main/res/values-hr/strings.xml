@@ -83,7 +83,7 @@
     <string name="composer_request_summary_show_command_action">Prikaži cijelu naredbu</string>
     <string name="composer_request_summary_show_details_action">Prikaži sve pojedinosti</string>
     <string name="composer_request_show_scope_action">Prikaži za što više neće pitati</string>
-    <string name="composer_request_allow_once">Dopusti jednom</string>
+    <string name="composer_request_always">Uvijek</string>
     <string name="composer_request_sending_description">Slanje</string>
 
     <!-- Request review sheet -->
@@ -161,6 +161,7 @@
     <string name="composer_attachment_menu_files">Datoteke</string>
     <string name="composer_attachment_menu_location">Lokacija</string>
     <string name="composer_attachment_menu_paste">Zalijepi</string>
+    <string name="composer_attachment_menu_connectors">Konektori</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Nova sesija</string>
     <string name="composer_autocomplete_skill">Vještina</string>
@@ -195,10 +196,92 @@
     <string name="composer_request_dismiss_failed">Nije moguće odbaciti zahtjev</string>
     <string name="composer_request_answer_failed">Nije moguće poslati odgovor</string>
     <string name="composer_request_reply_failed">Nije moguće poslati odgovor</string>
-    <string name="composer_request_deny">Odbij</string>
     <string name="composer_request_decline_placeholder">Recite mu što da učini umjesto toga</string>
     <string name="composer_request_reason_description">Razlog</string>
     <string name="composer_request_failed">Zahtjev nije uspio</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s želi %2$s</string>
+    <string name="composer_guard_wipe">obrisati %1$s</string>
+    <string name="composer_guard_delete_folder">obrisati cijelu mapu %1$s</string>
+    <string name="composer_guard_delete_many">obrisati mnogo datoteka u %1$s</string>
+    <string name="composer_guard_delete_outside">obrisati %1$s, izvan mape ove sesije</string>
+    <string name="composer_guard_delete_work">odbaciti rad koji nije spremljen u git</string>
+    <string name="composer_guard_overwrite">promijeniti %1$s, izvan mape ove sesije</string>
+    <string name="composer_guard_send_mail">poslati e-mail u vaše ime</string>
+    <string name="composer_guard_send_web">poslati nešto na %1$s</string>
+    <string name="composer_guard_send_github">objaviti na GitHub u vaše ime</string>
+    <string name="composer_guard_send_connector">poslati nešto u vaše ime</string>
+    <string name="composer_guard_publish_main">staviti vaš rad na %1$s</string>
+    <string name="composer_guard_publish_force">prepisati %1$s za sve</string>
+    <string name="composer_guard_publish_branch">obrisati %1$s za sve</string>
+    <string name="composer_guard_publish_package">objaviti paket za sve</string>
+    <string name="composer_guard_publish_site">staviti novu verziju na mrežu</string>
+    <string name="composer_guard_money">potrošiti novac: %1$s</string>
+    <string name="composer_guard_secret_read">čitati %1$s, gdje su ključevi ili lozinke</string>
+    <string name="composer_guard_secret_write">promijeniti %1$s, gdje su ključevi ili lozinke</string>
+    <string name="composer_guard_install_add">instalirati %1$s na ovaj poslužitelj</string>
+    <string name="composer_guard_install_remove">ukloniti %1$s s ovog poslužitelja</string>
+    <string name="composer_guard_install_connector">dodati konektor %1$s</string>
+    <string name="composer_guard_system_admin">raditi kao administrator</string>
+    <string name="composer_guard_system_startup">samo pokrenuti nešto na ovom poslužitelju</string>
+    <string name="composer_guard_system_firewall">promijeniti firewall ili zaštitu od virusa</string>
+    <string name="composer_guard_system_settings">promijeniti postavku ovog poslužitelja</string>
+    <string name="composer_guard_rules">promijeniti što smije samo raditi</string>
+    <string name="composer_guard_server">ući na %1$s, drugi poslužitelj</string>
+    <string name="composer_guard_server_admin">ući na %1$s, drugi poslužitelj, kao administrator</string>
+    <string name="composer_guard_hidden">pokrenuti nešto što nitko ne može prethodno pročitati</string>
+    <string name="composer_guard_change_file">promijeniti %1$s</string>
+    <string name="composer_guard_change_command">pokrenuti naredbu koja nešto mijenja</string>
+    <string name="composer_guard_change_tool">koristiti %1$s</string>
+    <string name="composer_guard_connector_write">promijeniti nešto u %1$s</string>
+    <string name="composer_guard_connector_send">poslati nešto pomoću %1$s</string>
+    <string name="composer_guard_connector_delete">obrisati nešto u %1$s</string>
+    <string name="composer_guard_connector_unmarked">koristiti %1$s, koji ne kaže mijenja li nešto</string>
+    <string name="composer_guard_where">Gdje</string>
+    <string name="composer_guard_to">Za</string>
+    <string name="composer_guard_about">Oko</string>
+    <string name="composer_guard_says">Kaže</string>
+    <string name="composer_guard_with">Pomoću</string>
+    <string name="composer_guard_as">Kao</string>
+    <string name="composer_guard_also">Također</string>
+    <string name="composer_guard_why">Zašto</string>
+    <string name="composer_guard_undo">Poništi</string>
+    <string name="composer_guard_publish_where">%1$s, za sve koji ga koriste</string>
+    <string name="composer_guard_computer_place">%1$s, na poslužitelju</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Samo pregled</string>
+    <string name="composer_guard_may_change">Može mijenjati stvari</string>
+    <string name="composer_guard_scope_chat">U ovoj sesiji</string>
+    <string name="composer_guard_scope_folder">U ovoj mapi</string>
+    <string name="composer_guard_scope_server">Na ovom poslužitelju</string>
+    <string name="composer_guard_scope_connector">S ovim konektorom</string>
+    <string name="composer_guard_scope_everywhere">Svugdje na ovom poslužitelju</string>
+    <string name="composer_guard_level_choice_description">Što tamo smije raditi</string>
+    <string name="composer_guard_level_look_stopped">Ovo je više od samog pregleda: zaustavljeno je, a %1$s čuje da smije samo pregledavati.</string>
+    <string name="composer_guard_level_look">Čita i ispisuje popise. OpenRho zaustavlja svaku naredbu koju ne prepozna kao čitanje.</string>
+    <string name="composer_guard_level_live">Ovaj je poslužitelj označen kao Live: ljudi ga sada koriste. Pa se svaki put pita, nikad Uvijek.</string>
+    <string name="composer_guard_level_change">Tamo može mijenjati, ponovno pokretati i brisati.</string>
+    <string name="composer_guard_waits_since">Čeka od %1$s</string>
+    <string name="composer_guard_allowed_from_now">Dozvoljeno od sada: %1$s. To opozovite u Postavkama, pod Što smije raditi.</string>
+    <string name="composer_guard_scope_selected">Odabrano</string>
+    <string name="composer_guard_yes_once">Da, jednom</string>
+    <string name="composer_guard_yes_chat">Da, u ovoj sesiji</string>
+    <string name="composer_guard_always">Uvijek…</string>
+    <string name="composer_guard_asked_each_time">Pita se svaki put</string>
+    <string name="composer_guard_always_allow">Dopusti uvijek</string>
+    <string name="composer_guard_yes_add">Da, dodaj</string>
+    <string name="composer_guard_no_description">Ne. Šalje ono što piše u polju poruke kao uputu što umjesto toga učiniti</string>
+    <string name="composer_guard_undo_publish">Da, s još jednom izmjenom preko toga</string>
+    <string name="composer_guard_undo_yes">Da</string>
+    <string name="composer_guard_undo_delete">Ne. Ne ide u Koš za smeće</string>
+    <string name="composer_guard_undo_sent">Ne. Poslano je poslano</string>
+    <string name="composer_guard_undo_no">Ne</string>
+    <string name="composer_guard_back">Nazad</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d datoteka</item>
+        <item quantity="few">%1$s. %2$d datoteke</item>
+        <item quantity="other">%1$s. %2$d datoteka</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">Pristup lokaciji za OpenRho je isključen. Uključite ga u postavkama.</string>
     <string name="composer_location_unavailable">Nije moguće pronaći vašu lokaciju.</string>
@@ -213,4 +296,9 @@
     <string name="composer_model_list_full_description">Cijeli zaslon</string>
     <string name="composer_model_list_half_description">Pola zaslona</string>
     <string name="composer_model_favorite_description">Dodaj u omiljene</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s kontekst</string>
+    <string name="composer_model_sees_pictures_description">Vidi slike</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Razmišljanje se naplaćuje kao izlaz.</string>
 </resources>

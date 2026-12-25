@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Серверро таҳрир кунед…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Бипурсед</string>
     <string name="session_starter_prompt_pick_label">Инро ба паём ворид кунед</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Ном иваз нашуд</string>
@@ -140,7 +139,6 @@
     <string name="session_back_to_main_description">Бозгашт ба ҷаласаи асосӣ.</string>
     <string name="session_header_open_from_catch_up_label">Сессияро кушоед ва аз бохабаршавӣ бароед</string>
     <string name="session_header_show_details_label">Тафсилоти сессияро нишон диҳед</string>
-    <string name="session_header_idle_description">Бекор</string>
     <string name="session_header_syncing_description">Ҳамоҳангсозӣ</string>
     <string name="session_header_last_known_description">Охирин ҳолати маълум</string>
     <string name="session_menu_more_description">Бештар</string>
@@ -189,7 +187,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Бекор</string>
     <string name="session_activity_starting_up">Оғоз мешавад</string>
     <string name="session_activity_thinking">Андешаронӣ</string>
     <string name="session_activity_long_work">Кори тӯлонӣ</string>
@@ -201,6 +198,27 @@
     <string name="session_activity_failed">Муваффақ шуд</string>
     <string name="session_working_stopping">Қатъ мешавад…</string>
     <string name="session_status_working">Кор карда истодааст</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Ҷавобро менависад</string>
+    <string name="session_now_waiting">Интизори модел</string>
+    <string name="session_now_words">%1$s калима</string>
+    <string name="session_now_silent">%1$s ягон калима наомад</string>
+    <string name="session_now_checking">%1$s ягон калима наомад. Пайвастшавӣ санҷида мешавад</string>
+    <string name="session_now_lost">Пайвастшавӣ канда шуд. Кӯшиши дубора</string>
+    <string name="session_now_reading">Мехонад: %1$s</string>
+    <string name="session_now_writing">Менависад: %1$s</string>
+    <string name="session_now_editing">Таҳрир мекунад: %1$s</string>
+    <string name="session_now_searching">Меҷӯяд: «%1$s»</string>
+    <string name="session_now_running">Иҷро мекунад: %1$s</string>
+    <string name="session_now_asking">Мепурсад: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">нишон додани андешаҳо</string>
+    <string name="session_now_hide_thoughts">пинҳон кардани андешаҳо</string>
+    <string name="session_thinking_still">Ҳоло фикр мекунад.</string>
+    <string name="session_thinking_answer_now">Ҳозир ҷавоб деҳ</string>
+    <string name="session_thinking_less">Камтар фикр кун</string>
+    <string name="session_thinking_keep_going">Идома деҳ</string>
+    <string name="session_thinking_ask_failed">Бо модел пайваст шудан нашуд. Он фикр карданро идома медиҳад</string>
     <string name="session_status_needs_input">Ба посухи шумо ниёз дорад</string>
     <string name="session_status_done">Тайёр</string>
 
@@ -241,6 +259,17 @@
     <string name="session_server_reconnecting">Ба %1$s аз нав пайваст шуда истодааст…</string>
     <string name="session_server_connect_failed">Ба %1$s пайваст нашуд</string>
     <string name="session_server_sign_in_failed">Воридшавӣ ба %1$s нашуд</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho дар %1$s пӯшида аст</string>
+    <string name="session_server_switched_off">Дастрасӣ аз телефон дар %1$s хомӯш аст</string>
+    <string name="session_server_lost">%1$s хомӯш аст ё интернет надорад</string>
+    <string name="session_server_not_connected">%1$s пайваст нест</string>
+    <string name="session_server_no_internet">Шумо интернет надоред</string>
+    <string name="session_server_chats_readable">Сӯҳбатҳои шуморо ҳанӯз дар ин ҷо хондан мумкин аст</string>
+    <string name="session_server_maybe_closed">Шояд OpenRho дар он ҷо пӯшида бошад</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Бори охир дида шуд: %1$s</string>
+    <string name="session_server_seen_just_now">Бори охир дида шуд: ҳозир</string>
     <string name="session_server_pair_again">Аз нав ҷуфт кунед</string>
     <string name="session_server_try_again_click_label">Аз нав кӯшиш кунед</string>
     <string name="session_server_pair_again_click_label">Аз нав ҷуфт кунед</string>
@@ -302,9 +331,6 @@
     <string name="session_context_accessibility_value">%1$d%% аз %2$s токен истифода шуд</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Ин лоиҳа чӣ кор мекунад?</string>
-    <string name="session_starter_code_tour">Кодро кӯтоҳ шинос кунед</string>
-    <string name="session_starter_recent_changes">Ба наздикӣ дар ин ҷо чӣ тағйир ёфт?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Натиҷа навсозӣ нашуд</string>

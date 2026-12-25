@@ -103,6 +103,7 @@
     <string name="voice_provider_state_offline">Hors ligne</string>
     <string name="voice_provider_place_phone">Ce téléphone</string>
     <string name="voice_provider_place_tablet">Cette tablette</string>
+    <string name="voice_provider_brand_computer_account">Compte du serveur</string>
     <string name="voice_provider_brand_openai_account">Votre compte OpenAI</string>
     <string name="voice_provider_name">%1$s sur %2$s</string>
     <string name="voice_provider_subtitle">Sur %1$s</string>
@@ -132,6 +133,7 @@
     <string name="voice_diagnosis_missing_phone_key">Ajoutez votre clé API %1$s pour appeler depuis votre %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Ce téléphone ne peut pas transformer la parole en texte pour l’instant. Réessayez dans un instant.</string>
     <string name="voice_error_microphone_denied">Autorisez l’accès au micro dans les paramètres pour parler à votre session.</string>
     <string name="voice_error_audio_format_unavailable">Le format audio du matériel n’est pas pris en charge.</string>
     <string name="voice_error_audio_engine_rejected">Impossible de démarrer l’audio de l’appel. Réessayez dans un instant.</string>
@@ -194,4 +196,43 @@
     <string name="voice_replay_track_voice">Voix</string>
     <string name="voice_replay_track_delegator">Délégateur</string>
     <string name="voice_replay_track_tools">Outils</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Vérifier la clé</string>
+    <string name="voice_maker_problem_add_key">Ajouter une clé sur votre serveur</string>
+    <string name="voice_maker_problem_no_credit">Crédit épuisé</string>
+    <string name="voice_maker_problem_busy">Occupé. Réessayez dans un instant</string>
+    <string name="voice_maker_problem_too_long">Trop long pour ce modèle</string>
+    <string name="voice_maker_problem_unsupported">Impossible avec ce modèle</string>
+    <string name="voice_maker_problem_maker_down">Ne répond pas</string>
+    <string name="voice_maker_says_key_refused">%1$s n’a pas accepté la clé sur votre serveur.</string>
+    <string name="voice_maker_says_no_key">%1$s n’a aucune clé sur votre serveur.</string>
+    <string name="voice_maker_says_no_credit">%1$s n’a plus de crédit.</string>
+    <string name="voice_maker_says_busy">%1$s est occupé pour l’instant.</string>
+    <string name="voice_maker_says_too_long">%1$s n’a pas pu lire autant de texte.</string>
+    <string name="voice_maker_says_unsupported">%1$s ne peut pas lire avec cette voix.</string>
+    <string name="voice_maker_says_maker_down">%1$s ne répond pas.</string>
+    <string name="voice_maker_says_no_answer">%1$s n’a pas répondu.</string>
+    <string name="voice_maker_needs_newer_openrho">Votre serveur a besoin d’OpenRho plus récent.</string>
+    <string name="voice_maker_reads_instead">%1$s Votre %2$s lit ceci.</string>
+    <string name="voice_maker_writes_instead">%1$s Votre %2$s a noté ceci.</string>
+    <string name="voice_maker_error_broken">Impossible de terminer le son</string>
+    <string name="voice_maker_error_needs_update">Mettre à jour OpenRho sur votre serveur</string>
+    <string name="voice_maker_sample_text">Salut, je suis prêt à lire vos réponses.</string>
+    <string name="voice_maker_price_see">Prix : voir %1$s</string>
+    <string name="voice_maker_price_free">Gratuit</string>
+    <string name="voice_maker_price_hour">l’heure</string>
+    <string name="voice_maker_price_a_unit">par %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s en entrée, %2$s en sortie %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s crédit par %2$s</item>
+        <item quantity="many">%1$s crédits par %2$s</item>
+        <item quantity="other">%1$s crédits par %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d voix</item>
+        <item quantity="many">%1$d voix</item>
+        <item quantity="other">%1$d voix</item>
+    </plurals>
 </resources>

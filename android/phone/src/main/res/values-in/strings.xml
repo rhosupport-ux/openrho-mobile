@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Unduhan model</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">Dijeda di %1$d%%</string>
+    <string name="phone_download_checking">Memeriksa berkas…</string>
+    <string name="phone_download_ready">Siap</string>
+    <string name="phone_download_failed">Gagal mengunduh</string>
+    <string name="phone_download_waiting">Menunggu</string>
+    <string name="phone_download_pause">Jeda</string>
+</resources>

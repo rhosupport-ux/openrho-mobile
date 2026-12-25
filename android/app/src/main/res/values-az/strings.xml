@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$s ilə bağlantı qurula bilmədi</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s ilə bağlantı qurmaq mümkün olmadı</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">Server</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Ad</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ilə bağlantı quruldu</string>
     <string name="app_account_your_servers">Serverləriniz</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR ilə daxil ol</string>
     <string name="app_account_sign_in_hint">Hesabınızdakı serverlərə istənilən yerdən çatmaq üçün RHOBEAR-a daxil olun — ünvan və şifrə lazım deyil.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Bunun əvəzinə giriş linkini e-poçtla göndərin</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">RHOBEAR girişiniz bitdi. Serverlərinizi görmək üçün yenidən daxil olun.</string>
     <string name="app_account_expired">Bu giriş çox vaxt çəkdi və vaxtı bitdi. Yenidən cəhd et.</string>
     <string name="app_account_failed">Giriş tamamlanmadı (%1$s). Yenidən cəhd et.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plan</string>
+    <string name="app_plans_per_month">Ayda %1$s</string>
+    <string name="app_plans_get">%1$s al</string>
+    <string name="app_plans_terms">Google Play-də ləğv edənə qədər hər ay bu qiymətə yenilənir.</string>
+    <string name="app_plans_credits_left">%2$s kreditdən %1$s qalıb</string>
+    <string name="app_plans_renews">%1$s tarixində yenilənir</string>
+    <string name="app_plans_ends">%1$s tarixində bitir</string>
+    <string name="app_plans_manage">Google Play-də idarə et</string>
+    <string name="app_plans_pending">Google Play hələ ödənişinizi gözləyir. Ödəniş çatanda planınız açılacaq.</string>
+    <string name="app_plans_has_one">Bu hesabın artıq planı var.</string>
+    <string name="app_plans_other_account">Bu Google hesabındakı plan başqa RHOBEAR hesabına aiddir. İstifadə etmək üçün həmin hesabla daxil olun.</string>
+    <string name="app_plans_paid_not_open">Ödəniş etdiniz, amma planınızı hələ aça bilmədik. İki dəfə ödəməyəcəksiniz.</string>
+    <string name="app_plans_failed">Planı almaq mümkün olmadı. Yenidən cəhd edin.</string>
+    <string name="app_plans_you_renews">%1$s tarixində yenilənir</string>
+    <string name="app_plans_you_ends">%1$s tarixində bitir</string>
+    <string name="app_plans_you_google">Bu plan Google-a bağlıdır, ona görə də onu Google-un öz səhifəsində ləğv edin.</string>
+    <string name="app_plans_you_ended">Planınız %1$s tarixində bitir. O vaxta qədər hər şey sizdə qalır.</string>
+    <string name="app_plans_cancel_title">%1$s ləğv edilsin?</string>
+    <string name="app_plans_cancel_did_since">%1$s tarixindən bəri onunla gördüyünüz işlər</string>
+    <string name="app_plans_cancel_did">Onunla gördüyünüz işlər</string>
+    <string name="app_plans_cancel_until">Planınız %1$s tarixinədək qüvvədədir. O vaxta qədər hər şey sizdə qalır. Sonra isə bu plandakı kreditlər bitir.</string>
+    <string name="app_plans_cancel_credit">Öz aldığınız kreditlər sizdə qalır.</string>
+    <string name="app_plans_cancel_why">Niyə? Yalnız bölüşmək istəsəniz.</string>
+    <string name="app_plans_cancel_why_costs">Çox bahadır</string>
+    <string name="app_plans_cancel_why_unused">Kifayət qədər istifadə etmirəm</string>
+    <string name="app_plans_cancel_why_missing">Nəsə çatışmır</string>
+    <string name="app_plans_cancel_why_broken">Nəsə işləmədi</string>
+    <string name="app_plans_cancel_why_once">Yalnız bir dəfə lazım oldu</string>
+    <string name="app_plans_cancel_keep">Planımı saxla</string>
+    <string name="app_plans_cancel_at_google">Google-da ləğv et</string>
+    <string name="app_plans_delete_first">Google Play planınızı hələ yeniləyir. Əvvəlcə onu orada ləğv edin, sonra hesabınızı silin.</string>
     <string name="app_pairing_invalid_code">Bu OpenRho cütləşdirmə kodu deyil. Serverinizdəki OpenRho masaüstü tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın, sonra QR kodunu skan edin və ya linkini kopyalayın.</string>
     <string name="app_pairing_unusable_address">Bu cütləşdirmə kodundakı “%1$s” istifadə edilə bilmədi: bu ünvan %2$s.</string>
     <string name="app_pairing_loopback">Bu serverə yalnız localhost üzərindən qoşulmaq olar, buna görə bu %1$s serverə qoşula bilmir. Bunun əvəzinə OpenRho masaüstü tətbiqinin Tənzimləmələr → Cütləşdirmə bölməsindən cütləşdirin; bu üsul istənilən şəbəkədən işləyir.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRho masaüstündə Tənzimləmələr → Cütləşdirmə bölməsindəki cütləşdirmə linkini yapışdırın, ya da OpenRho serverinizin işlədiyi ünvan və şifrədən istifadə edin.</string>
     <string name="app_server_form_hint_edit_paired">Dəyişikliklər serverə qoşulduqda saxlanılır. Bu server cütləşdirilib, ona görə də parolu sessiya tokenidir; onu dəyişmək əvəzinə yeni cütləşdirmə kodunu skan edin.</string>
     <string name="app_server_form_hint_edit">Dəyişikliklər serverə qoşulduqda saxlanılır.</string>
+    <string name="app_account_unreachable">Hazırda giriş etmək mümkün deyil. İnternetinizi yoxlayın və ya əvəzinə serverinizi qoşun.</string>
 </resources>

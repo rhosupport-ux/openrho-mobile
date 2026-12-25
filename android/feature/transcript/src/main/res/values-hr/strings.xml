@@ -54,11 +54,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Prijavi ovaj odgovor</string>
     <string name="transcript_reply_listen_description">Slušaj odgovor</string>
-    <string name="transcript_reply_listen_loading">Učitavanje audia odgovora</string>
     <string name="transcript_reply_listen_pause">Pauza</string>
     <string name="transcript_reply_listen_resume">Nastavi</string>
-    <string name="transcript_reply_listen_failed">Nije moguće reproducirati ovaj odgovor</string>
-    <string name="transcript_reply_listen_unavailable">Slušanje nije dostupno na ovom poslužitelju</string>
+    <string name="transcript_reply_listen_stop">Zaustavi slušanje</string>
+    <string name="transcript_reply_listen_retry">Slušaj ponovno</string>
+    <string name="transcript_listen_back">15 sekundi natrag</string>
+    <string name="transcript_listen_forward">15 sekundi naprijed</string>
+    <string name="transcript_listen_speed">Brzina</string>
+    <string name="transcript_listen_ready">Glas se priprema…</string>
+    <string name="transcript_listen_volume">Glasnoća je potpuno smanjena.</string>
+    <string name="transcript_listen_busy">Poziv koristi zvuk. Dodirnite ! za novi pokušaj.</string>
+    <string name="transcript_listen_no_sound">Nema zvuka. Dodirnite ! za drugi glas.</string>
+    <string name="transcript_listen_no_voice">Ovaj telefon nema glas za čitanje. Dodajte ga u Androidovim postavkama pretvaranja teksta u govor.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopiraj grešku</string>
@@ -145,15 +152,59 @@
     <string name="transcript_tool_group_updates">Ažuriranja</string>
     <string name="transcript_thought">Misao</string>
     <string name="transcript_thinking">Razmišljanje</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Razmišljanje: %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Ovaj model nije podijelio svoje misli.</string>
+    <string name="transcript_thought_summary">Ovo je sažetak. Proizvođač modela ne šalje potpune misli.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d misao</item>
         <item quantity="few">%1$d misli</item>
         <item quantity="other">%1$d misli</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Korišten %1$d alat</item>
-        <item quantity="few">Korištena %1$d alata</item>
-        <item quantity="other">Korišteno %1$d alata</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s i više</string>
+    <string name="transcript_tools_searched_web">Pretraženo po webu</string>
+    <string name="transcript_tools_searched_files">Pretraženo po datotekama</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Pročitano: %1$s</string>
+    <string name="transcript_tools_changed_one">Promijenjeno: %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Pročitana %1$d stranica</item>
+        <item quantity="few">Pročitane %1$d stranice</item>
+        <item quantity="other">Pročitano %1$d stranica</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Pročitana %1$d datoteka</item>
+        <item quantity="few">Pročitane %1$d datoteke</item>
+        <item quantity="other">Pročitano %1$d datoteka</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Promijenjena %1$d datoteka</item>
+        <item quantity="few">Promijenjene %1$d datoteke</item>
+        <item quantity="other">Promijenjeno %1$d datoteka</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Pokrenuta %1$d naredba</item>
+        <item quantity="few">Pokrenute %1$d naredbe</item>
+        <item quantity="other">Pokrenuto %1$d naredbi</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Pokrenuta %1$d skripta</item>
+        <item quantity="few">Pokrenute %1$d skripte</item>
+        <item quantity="other">Pokrenuto %1$d skripti</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Zatraženo od %1$d agenta</item>
+        <item quantity="few">Zatraženo od %1$d agenta</item>
+        <item quantity="other">Zatraženo od %1$d agenata</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Korišteno %1$s, %2$d put</item>
+        <item quantity="few">Korišteno %1$s, %2$d puta</item>
+        <item quantity="other">Korišteno %1$s, %2$d puta</item>
     </plurals>
 
     <!-- Question rows -->

@@ -16,6 +16,7 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.cancellable
 import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.feature.drawer.icons.resolved
+import ai.opencode.feature.session.state.AgentState
 import ai.opencode.feature.transcript.markdown.OpenCodeMarkdownBlock
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -210,7 +211,7 @@ class InboxSidebarFeature : Reducer<InboxSidebarFeature.State, InboxSidebarFeatu
         }
     }
 
-    /** Shows [failure] above New Session for a few seconds. */
+    /** Shows [failure] above New Chat for a few seconds. */
     private fun failed(state: State, failure: DrawerFailure): Reduced<State, Action> {
         dependency(HapticsClient).play(Haptic.error)
         val clock = dependency(Clock)
@@ -240,6 +241,7 @@ data class InboxSidebarRow(
     val line: Line,
     val unread: Boolean,
     val updatedAt: Instant,
+    val state: AgentState? = null,
 ) {
     sealed interface Line {
         data object NeedsInput : Line
@@ -333,6 +335,7 @@ fun HomeFeature.State.inboxSidebarRows(): List<InboxSidebarRow> {
             line = line,
             unread = status.isUnread(session) && !status.isMuted(session.id),
             updatedAt = session.updatedAt,
+            state = agentState(session, status),
         )
     }
     return rows.sortedWith { a, b ->

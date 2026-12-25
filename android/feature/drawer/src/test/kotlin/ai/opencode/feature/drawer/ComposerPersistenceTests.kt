@@ -235,6 +235,39 @@ class ComposerPersistenceTests {
         assertEquals("Earlier session notes\n\ndictated addition", store.state.sessionDetail?.draft)
     }
 
+
+    @Test
+    fun aNewChatsComputerRowSavesTheDraftOnTheComputerItLeaves() = runTest {
+        val persistence = ComposerPersistence.inMemory(debounce = 60.seconds)
+        val stagedFile = ComposerStagedFile(
+            id = UUID.fromString("00000000-0000-0000-0000-000000000096"),
+            name = "notes.txt",
+            mime = "text/plain",
+            size = 12,
+            url = File(System.getProperty("java.io.tmpdir"), "notes.txt"),
+        )
+        val uploadedFile = ComposerFileAttachment(stagedFile, status = ComposerFileAttachment.Status.Uploaded(path = "/tmp/notes.txt"))
+        val world = World(persistence)
+        val homeState = world.state {
+            HomeFeature.State(server, OpenCodeHomeSnapshot(projects = listOf(project), sessions = listOf(session), activeSessionIDs = emptySet()))
+                .openingDraft()
+                .let { it.copy(sessionDetail = it.sessionDetail!!.withDraft("Half typed").withPendingFiles(listOf(uploadedFile))) }
+        }
+        val store = world.store(this, homeState)
+        store.exhaustive = false
+
+        store.send(detail(SessionFeature.Action.Delegate(SessionFeature.Delegate.SwitchServer(otherServer))))
+        store.receiveBounded(
+            { (it as? HomeFeature.Action.Delegate)?.action == HomeFeature.DelegateAction.NewSessionOnServerTapped(otherServer) },
+            "newSessionOnServerTapped",
+        )
+
+        val saved = persistence.loadDraft(server.persistenceID, null)
+        assertEquals("The words wait on the computer they were written for", "Half typed", saved?.draft?.text)
+        assertEquals("Its file comes with them", listOf(uploadedFile), saved?.draft?.files)
+        assertNull("Nothing was written on the other computer", persistence.loadDraft(otherServer.persistenceID, null))
+    }
+
     @Test
     fun parkDraftFamilyDraftsAndCatchUpPreserveAttachmentsAndNeverDuplicateOrResurrectDrafts() = runTest {
         val persistence = ComposerPersistence.inMemory(debounce = 60.seconds)

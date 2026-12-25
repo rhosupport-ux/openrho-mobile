@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Fut</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Kész</string>
+    <string name="session_state_pull_request_open">Beolvasztási kérelem nyitva</string>
+    <string name="session_state_merged">Beolvasztva</string>
+    <string name="session_state_needs_you">Önre vár</string>
+    <string name="session_state_needs_you_sign_in">Önre vár: bejelentkezés</string>
+    <string name="session_state_working">Dolgozik</string>
+    <string name="session_state_waiting">Várakozás</string>
+    <string name="session_state_waiting_timer">Várakozás időzítőre</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Várakozás időzítőre %1$s-ig</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Várakozás a korlátra</string>
+    <string name="session_state_waiting_limit_until">Várakozás a korlátra %1$s-ig</string>
+    <string name="session_state_waiting_agent">Várakozás ügynökre</string>
+    <string name="session_state_waiting_agent_until">Várakozás ügynökre %1$s-ig</string>
+    <string name="session_state_stopped">Leállítva</string>
+    <string name="session_state_stopped_error">Leállítva: hiba</string>
+    <string name="session_state_stopped_credit">Leállítva: nincs kredit</string>
+    <string name="session_state_stopped_limit">Leállítva: csomagkorlát</string>
+    <string name="session_state_stopped_by_you">Leállítva: Ön állította le</string>
+    <string name="session_state_unknown">Ismeretlen</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Élő</string>
+    <string name="session_pushed_closed">Lezárt</string>
+    <string name="session_pushed_draft">Piszkozat</string>
+    <string name="session_pushed_conflict">Ütközés</string>
+    <string name="session_pushed_checks_failed">Ellenőrzések sikertelen</string>
+    <string name="session_pushed_needs_work">Munkát igényel</string>
+    <string name="session_pushed_checks_running">Ellenőrzések futnak</string>
+    <string name="session_pushed_reviewed">Áttekintve</string>
+    <string name="session_pushed_pushed">Feltöltve</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Közvetlen feltöltés: %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d fájl, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d fájl, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">További %1$d</item>
+        <item quantity="other">További %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Oldal megnyitása</string>
+    <string name="session_pushed_view_pull_request">Beolvasztási kérelem megjelenítése</string>
+    <string name="session_pushed_open_pull_request">Beolvasztási kérelem megnyitása</string>
+    <string name="session_pushed_sign_in">Jelentkezzen be a GitHubba a kiszolgálóján, hogy itt lássa az ellenőrzéseket.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Futó alügynökök, szkriptek és shellek megjelenítése</string>
     <string name="session_background_work_collapsed_description">Összecsukva</string>
     <string name="session_background_work_expanded_description">Kibontva</string>
     <string name="session_background_work_open_subagent_label">Az alügynök munkamenetének megnyitása</string>
     <string name="session_background_work_show_shell_label">A shell kimenetének megjelenítése</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Ajánlott</string>
+    <string name="session_for_you_placeholder">Írja le a saját szavaival</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Cél megjelenítése</string>
     <string name="session_goal_following">Cél követése</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">Sorba állítás</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Válassza ki, hol induljon a munkamenet</string>
+    <string name="session_draft_computer_choose">Válasszon kiszolgálót</string>
     <string name="session_project_choose_folder">Válasszon mappát…</string>
     <string name="session_project_all_projects">Minden projekt</string>
     <string name="session_project_selected_description">Kijelölve</string>
@@ -62,10 +113,19 @@
     <string name="session_folder_empty_title">Nincsenek mappák</string>
     <string name="session_folder_search_empty_title">Nincs találat a következőre: „%1$s”</string>
     <string name="session_folder_search_empty_message">Ellenőrizze a helyesírást, vagy keressen másra.</string>
+    <string name="session_files_title">Fájlok</string>
+    <string name="session_files_search">Fájlok keresése</string>
+    <string name="session_files_menu">Továbbiak</string>
+    <string name="session_files_show_hidden">Rejtett fájlok megjelenítése</string>
+    <string name="session_files_empty">Ebben a mappában nincs semmi.</string>
+    <string name="session_files_no_match">Nincs ilyen nevű fájl.</string>
+    <string name="session_files_open_failed">A mappa megnyitása sikertelen</string>
+    <string name="session_files_search_failed">A mappa keresése sikertelen</string>
+    <string name="session_files_add_to_message">Hozzáadás az üzenethez</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Szerver szerkesztése…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Kérdezze például</string>
+    <string name="session_starter_prompts_title">Mivel kezdjük?</string>
     <string name="session_starter_prompt_pick_label">Beillesztés az üzenetbe</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nem sikerült átnevezni</string>
@@ -81,6 +141,17 @@
     <string name="session_fork">Elágazás</string>
     <string name="session_toggle_on_description">Bekapcsolva</string>
     <string name="session_toggle_off_description">Kikapcsolva</string>
+    <string name="session_menu_thinking">Gondolkodás</string>
+    <string name="session_menu_thinking_open">Mindig nyitva</string>
+    <string name="session_menu_thinking_folded">Összecsukva</string>
+    <string name="session_menu_thinking_hidden">Rejtve</string>
+    <string name="session_guard_menu_title">Milyen szabadon dolgozhat?</string>
+    <string name="session_guard_mode_ask">Előbb kérdezzen meg</string>
+    <string name="session_guard_mode_big">Nagy lépéseknél kérdezzen</string>
+    <string name="session_guard_mode_go">Csak dolgozzon</string>
+    <string name="session_guard_go_sign_description">A „Csak dolgozzon” be van kapcsolva. Most nem kérdez semmit. Koppintson, hogy újra kérdezzen a nagy lépéseknél.</string>
+    <string name="session_guard_switch_on_computer">Bekapcsolja a kiszolgálóján</string>
+    <string name="session_read_answers_aloud">Válaszok felolvasása</string>
     <string name="session_export">Exportálás</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +160,18 @@
     <string name="session_sheet_unknown_description">ismeretlen</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Költség</string>
+    <string name="session_timers">Időzítők</string>
+    <string name="session_timers_every">Minden %1$s</string>
+    <string name="session_timers_next">Következő: %1$s</string>
+    <string name="session_timers_waits">Várakozás: %1$s</string>
+    <string name="session_timers_paused">Szüneteltetve</string>
+    <string name="session_timers_last_failed">Az utolsó futás sikertelen volt</string>
+    <string name="session_timers_options">%1$s beállításai</string>
+    <string name="session_timers_pause">Szünet</string>
+    <string name="session_timers_resume">Folytatás</string>
+    <string name="session_timers_delete">Időzítő törlése</string>
+    <string name="session_timers_delete_title">Töröljem ezt az időzítőt?</string>
+    <string name="session_timers_failed">Nem sikerült módosítani az időzítőt</string>
     <string name="session_sheet_media">Média</string>
     <string name="session_sheet_media_value">Fájlok és linkek</string>
     <string name="session_delete_session">Delete munkamenet</string>
@@ -140,7 +223,6 @@
     <string name="session_back_to_main_description">Vissza a fő munkamenethez</string>
     <string name="session_header_open_from_catch_up_label">Munkamenet megnyitása és az áttekintés bezárása</string>
     <string name="session_header_show_details_label">Munkamenet részleteinek megjelenítése</string>
-    <string name="session_header_idle_description">Tétlen</string>
     <string name="session_header_syncing_description">Szinkronizálás</string>
     <string name="session_header_last_known_description">Legutóbbi ismert</string>
     <string name="session_menu_more_description">Továbbiak</string>
@@ -152,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Kibontva</string>
     <string name="session_menu_export_collapsed_description">Összecsukva</string>
     <string name="session_info">Munkamenet adatai</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Folytatás itt: %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Nem sikerült betölteni a munkamenetet</string>
     <string name="session_location_share_failed_title">Nem sikerült megosztani a helyszínt</string>
@@ -189,7 +273,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Tétlen</string>
     <string name="session_activity_starting_up">Indulás</string>
     <string name="session_activity_thinking">Gondolkodás</string>
     <string name="session_activity_long_work">Hosszas munka</string>
@@ -201,6 +284,27 @@
     <string name="session_activity_failed">Sikertelen</string>
     <string name="session_working_stopping">Leállítás…</string>
     <string name="session_status_working">Dolgozik</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">A válasz írása</string>
+    <string name="session_now_waiting">Várakozás a modellre</string>
+    <string name="session_now_words">%1$s szó</string>
+    <string name="session_now_silent">%1$s óta nem jött szó</string>
+    <string name="session_now_checking">%1$s óta nem jött szó. Kapcsolat ellenőrzése</string>
+    <string name="session_now_lost">A kapcsolat megszakadt. Újrapróbálkozás</string>
+    <string name="session_now_reading">Olvasás: %1$s</string>
+    <string name="session_now_writing">Írás: %1$s</string>
+    <string name="session_now_editing">Szerkesztés: %1$s</string>
+    <string name="session_now_searching">Keresés: „%1$s”</string>
+    <string name="session_now_running">Futtatás: %1$s</string>
+    <string name="session_now_asking">Kérdezés: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">gondolatok megjelenítése</string>
+    <string name="session_now_hide_thoughts">gondolatok elrejtése</string>
+    <string name="session_thinking_still">Még gondolkodik.</string>
+    <string name="session_thinking_answer_now">Válaszolj most</string>
+    <string name="session_thinking_less">Gondolkodj kevesebbet</string>
+    <string name="session_thinking_keep_going">Folytasd</string>
+    <string name="session_thinking_ask_failed">A modell nem érhető el. Tovább gondolkodik</string>
     <string name="session_status_needs_input">Beavatkozás szükséges</string>
     <string name="session_status_done">Kész</string>
 
@@ -234,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Üzenet küldése</string>
     <string name="session_stop_description">Leállítás</string>
+    <string name="session_talk_title">Beszélgetés a Rho-val</string>
+    <string name="session_talk_how">Mondja el, mit szeretne, majd hallgasson el: Rho hangosan válaszol. Szóljon közbe, vagy koppintson a gömbre a leállításhoz.</string>
+    <string name="session_talk_stays_here">Ingyenes, kulcs nem kell. A hangja ezen az eszközön marad; csak a szöveg megy át ebbe a munkamenetbe.</string>
+    <string name="session_talk_leaves">Kulcs nem kell. Ez az eszköz még saját magától a nyelvére nem tudja szöveggé alakítani a beszédet, ezért a beszédszolgálata a gyártó kiszolgálóin végzi ezt. A szöveg megy át ebbe a munkamenetbe.</string>
+    <string name="session_talk_needs_key">A választott hanghoz még nincs kulcs. Addig is ingyen beszélgethet.</string>
+    <string name="session_talk_needs_update">A választott hanghoz újabb OpenRho kell a kiszolgálóján. Addig is ingyen beszélgethet.</string>
+    <string name="session_talk_start">Beszélgetés indítása</string>
     <string name="session_start_voice_call_description">Hanghívás indítása</string>
     <string name="session_model_level_default">Alapértelmezett</string>
 
@@ -241,6 +352,17 @@
     <string name="session_server_reconnecting">Újracsatlakozás: %1$s…</string>
     <string name="session_server_connect_failed">Nem sikerült csatlakozni: %1$s</string>
     <string name="session_server_sign_in_failed">Nem sikerült bejelentkezni: %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">Az OpenRho be van zárva itt: %1$s</string>
+    <string name="session_server_switched_off">A telefonos hozzáférés ki van kapcsolva itt: %1$s</string>
+    <string name="session_server_lost">%1$s: ki van kapcsolva, vagy nincs internete</string>
+    <string name="session_server_not_connected">%1$s nincs csatlakoztatva</string>
+    <string name="session_server_no_internet">Nincs interneted</string>
+    <string name="session_server_chats_readable">A csevegéseidet itt továbbra is elolvashatod</string>
+    <string name="session_server_maybe_closed">Lehet, hogy az OpenRho ott be van zárva</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Utoljára láttuk: %1$s</string>
+    <string name="session_server_seen_just_now">Utoljára láttuk: épp most</string>
     <string name="session_server_pair_again">Újrapárosítás</string>
     <string name="session_server_try_again_click_label">próbálja újra</string>
     <string name="session_server_pair_again_click_label">újrapárosítás</string>
@@ -258,6 +380,20 @@
     <string name="session_move_failed_reason">Nem sikerült áthelyezni a munkamenetet</string>
     <string name="session_delivery_waiting_to_send">Küldésre vár</string>
     <string name="session_create_failed">Nem sikerült létrehozni a munkamenetet.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Frissítse az OpenRho-t ezen a kiszolgálón, hogy itt elindítson valamit.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">A(z) %1$s bekapcsolása nem sikerült. Az üzenet vár.</string>
+    <string name="session_chat_connectors_title">Csatlakozók</string>
+    <string name="session_chat_connectors_loading">Betöltés…</string>
+    <string name="session_chat_connectors_empty">Ez a kiszolgáló nem kínál csatlakozókat.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Egy kicsit többet olvas be: %1$s token</string>
+    <string name="session_chat_connectors_not_ready">Nincs csatlakoztatva</string>
+    <string name="session_chat_connectors_connect_hint">Csatlakoztassa a kiszolgálóján.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">A bekapcsoltak egy kicsit minden válaszhoz hozzáadnak: kb. %1$s token.</string>
+    <string name="session_chat_connectors_free">Mind kikapcsolva. Kapcsolja be, amire ennek a munkamenetnek szüksége van. Mindegyik kicsit hozzáad minden válaszhoz.</string>
     <string name="session_switch_agent_failed">Nem sikerült ügynököt váltani: %1$s</string>
     <string name="session_switch_model_failed">Nem sikerült modellt váltani: %1$s</string>
     <string name="session_pending_send_now_failed_details">Nem sikerült most elküldeni a várakozó üzenetet: %1$s</string>
@@ -302,9 +438,11 @@
     <string name="session_context_accessibility_value">%2$s token %1$d%%-a használatban</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Mire való ez a projekt?</string>
-    <string name="session_starter_code_tour">Mutasd be röviden a kódot</string>
-    <string name="session_starter_recent_changes">Mi változott itt mostanában?</string>
+    <string name="session_starter_downloads">Nézze át a Letöltések mappámat, és mondja meg, mi mehet ki. Egyelőre ne változtasson semmit.</string>
+    <string name="session_no_models_title">Egy dolog van hátra a kiszolgálóján</string>
+    <string name="session_no_models_note">Az ottani OpenRho megkérdezi, mivel gondolkodjon. Válasszon egyet, és innen is beszélgethet vele.</string>
+    <string name="session_no_models_done">Kész, indulhat</string>
+    <string name="session_starter_set_up">Segítsen az OpenRho-ban %1$s beállításában.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nem sikerült frissíteni a kimenetet</string>

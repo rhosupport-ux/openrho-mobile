@@ -145,7 +145,7 @@ fun CatchUpStack(
                     controller.begin(stage)
                     if (revealsPreviewOnBegin) controller.revealPreview(animated = !reducedMotion)
                 }
-                current.queue != stage.queue || current.undoDirection != stage.undoDirection -> controller.update(stage)
+                current.queue != stage.queue || current.undoDirection != stage.undoDirection || current.cardKind != stage.cardKind -> controller.update(stage)
                 else -> controller.refreshCallbacks(stage)
             }
         }
@@ -241,8 +241,9 @@ fun CatchUpStack(
                 ) {
                     CompositionLocalProvider(LocalContainerInsets provides cardInsets) { card(stage.cardID) }
                 }
-                CatchUpSwipeOverlay(controller.readBadge, opaque = colors.highContrast)
-                CatchUpSwipeOverlay(controller.keepBadge, opaque = colors.highContrast)
+                val kind = stage.cardKind
+                CatchUpSwipeOverlay(controller.readBadge, CatchUpSwipeLabel.right(kind, controller.isAnswering), opaque = colors.highContrast)
+                CatchUpSwipeOverlay(controller.keepBadge, CatchUpSwipeLabel.left(kind), opaque = colors.highContrast)
                 Box(
                     Modifier
                         .matchParentSize()

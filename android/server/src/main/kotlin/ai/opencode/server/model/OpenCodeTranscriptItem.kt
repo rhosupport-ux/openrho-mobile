@@ -1,5 +1,8 @@
 package ai.opencode.server.model
 
+import ai.opencode.core.sharing.InstantSerializer
+import java.time.Duration
+import java.time.Instant
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -182,9 +185,26 @@ sealed interface OpenCodeTranscriptItem {
     @Serializable @SerialName("assistantMarkdown")
     data class AssistantMarkdown(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
 
-    /** One thought's trimmed, non-empty text. Decoded only while Show Thinking is on. */
+    /**
+     * One thought, decoded unless Thinking is Hidden. [text] is trimmed, and empty until its first word or when the
+     * model's maker didn't share it. The times are the server's; a thought without an end was cut off or is older.
+     */
     @Serializable @SerialName("reasoning")
-    data class Reasoning(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
+    data class Reasoning(
+        override val id: String,
+        val text: String,
+        val inProgress: Boolean = false,
+        @Serializable(InstantSerializer::class) val startedAt: Instant? = null,
+        @Serializable(InstantSerializer::class) val completedAt: Instant? = null,
+        val model: OpenCodeModelRef? = null,
+        /** Its maker sent a summary instead; set as the list is built, like [ModelSwitch.name]. */
+        val isSummary: Boolean = false,
+    ) : OpenCodeTranscriptItem {
+        /** Over in under a second without a word: nothing to show, as on the desktop. */
+        val isBlink: Boolean
+            get() = !inProgress && text.isEmpty() && startedAt != null && completedAt != null &&
+                Duration.between(startedAt, completedAt).toMillis() < 1000
+    }
 
     @Serializable @SerialName("tool")
     data class Tool(override val id: String, val call: OpenCodeToolCall) : OpenCodeTranscriptItem

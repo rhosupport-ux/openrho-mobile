@@ -1,337 +1,255 @@
-// OpenRho origin: new file for OpenRho's universal Listen (spec §13).
+// OpenRho origin: iOS `ListenController`.
 package ai.opencode.feature.voice
 
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
-import ai.opencode.server.OpenCodeServer
-import android.media.AudioAttributes
-import android.media.MediaDataSource
-import android.media.MediaPlayer
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
-import kotlin.math.min
-import kotlinx.coroutines.CancellationException
+import ai.opencode.core.log.AppLog
+import ai.opencode.core.sharing.shared
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 /** What Listen is doing, at most one reply at a time. */
 sealed interface ListenPlayback {
     val replyID: String? get() = null
+    /** What to say beside the reply's button. */
+    val note: ListenNote? get() = null
+
+    /** A maker's own sentence, for as long as this phone's voice reads in its place. */
+    val sentence: String? get() = null
 
     data object Idle : ListenPlayback
-    data class Loading(override val replyID: String) : ListenPlayback
-    data class Playing(override val replyID: String) : ListenPlayback
+    data class Loading(
+        override val replyID: String,
+        override val note: ListenNote? = null,
+        override val sentence: String? = null,
+    ) : ListenPlayback
+    data class Playing(
+        override val replyID: String,
+        override val note: ListenNote? = null,
+        override val sentence: String? = null,
+    ) : ListenPlayback
     data class Paused(override val replyID: String) : ListenPlayback
-    data class Failed(override val replyID: String) : ListenPlayback
-
-    /** The server has no speech route: the honest state, never a substituted voice. */
-    data class Unavailable(override val replyID: String) : ListenPlayback
-}
-
-/** The audio-out seam; the live value is MediaPlayer-backed (device-gated). */
-interface ListenPlayer {
-    /** Returns when the clip finishes; throws on failure or when stopped early. */
-    suspend fun play(audio: SpeechAudio, onStarted: () -> Unit = {})
-    fun pause()
-    fun resume()
-    fun stop()
+    data class Failed(override val replyID: String, override val note: ListenNote) : ListenPlayback
 }
 
 /**
- * Owns Listen for the app: one reply at a time, cached audio by
- * [SpeechCacheKey], predictable stop/switch, and honest unavailable/failed
- * states. The reply's stored text is all it ever reads — it never invokes the
- * coding agent, and a replay of an unchanged message never re-synthesizes.
+ * The one place a reply is read aloud. One reply at a time: a new tap stops the old. Listen never
+ * touches the coding session: no delegation, no message, no agent. Used on the main thread.
  */
 class ListenController(
     private val speech: SpeechClient,
-    private val cache: SpeechCache,
-    private val player: ListenPlayer,
     private val scope: CoroutineScope,
+    private val picked: () -> String? = { null },
+    private val speed: () -> Float = { 1f },
 ) {
-    private val lock = Any()
-    private var generation = 0
-    private var job: Job? = null
-    private var pauseRequested = false
-    private var startedGeneration: Int? = null
+    private val playback = MutableStateFlow<ListenPlayback>(ListenPlayback.Idle)
+    val state: StateFlow<ListenPlayback> = playback.asStateFlow()
+    private val read = MutableStateFlow(0f)
+
+    /** How much of the reply has been read, 0 to 1. Apart from [state]: it moves with every word. */
+    val progress: StateFlow<Float> = read.asStateFlow()
+
     private var owner: String? = null
+    /** Reads in place of the person's [pick] after that one made no sound. */
+    private class StandIn(val pick: String?, val voice: String?)
+    private var standIn: StandIn? = null
+    private var reading: SpeechClient.Reading? = null
+    private var hearing: Job? = null
+    private var silence: Job? = null
+    private var hasSounded = false
+    /** Why this phone's own voice reads in place of the picked maker, for as long as it does. */
+    private var standInNote: String? = null
 
-    private val _state = MutableStateFlow<ListenPlayback>(ListenPlayback.Idle)
-    val state: StateFlow<ListenPlayback> = _state.asStateFlow()
-
-    private fun isCurrent(gen: Int): Boolean = synchronized(lock) { generation == gen }
-
-    private fun setIfCurrent(gen: Int, playback: ListenPlayback) {
-        if (isCurrent(gen)) _state.value = playback
-    }
-
-    /** The Listen press: play, pause/resume the same reply, or switch to another. */
-    fun toggle(replyID: String, texts: List<String>, server: OpenCodeServer, settings: SpeechSettings) {
-        when (val current = _state.value) {
-            is ListenPlayback.Playing -> if (current.replyID == replyID) {
-                pauseRequested = true
-                player.pause()
-                _state.value = ListenPlayback.Paused(replyID)
-            } else {
-                start(replyID, texts, server, settings)
+    /** The Listen press on [owner]'s screen: read, hold or go on with the same reply, or read another. */
+    fun toggle(owner: String, replyID: String, texts: List<String>) {
+        this.owner = owner
+        val current = playback.value
+        if (current.replyID != replyID) return start(replyID, texts)
+        when (current) {
+            is ListenPlayback.Playing -> {
+                reading?.pause?.invoke()
+                hold(replyID)
             }
-            is ListenPlayback.Paused -> if (current.replyID == replyID) {
-                pauseRequested = false
-                if (startedGeneration != null) {
-                    player.resume()
-                    _state.value = ListenPlayback.Playing(replyID)
-                } else {
-                    _state.value = ListenPlayback.Loading(replyID)
-                }
-            } else {
-                start(replyID, texts, server, settings)
+            is ListenPlayback.Paused -> {
+                playback.value = ListenPlayback.Playing(replyID)
+                watchSilence(replyID)
+                reading?.resume?.invoke()
             }
-            is ListenPlayback.Loading -> if (current.replyID == replyID) {
-                pauseRequested = true
-                _state.value = ListenPlayback.Paused(replyID)
-            } else {
-                start(replyID, texts, server, settings)
-            }
-            // Idle, or a retry after Failed/Unavailable.
-            else -> start(replyID, texts, server, settings)
+            // Tapping while it prepares stops it.
+            is ListenPlayback.Loading -> stop()
+            is ListenPlayback.Failed, ListenPlayback.Idle -> start(replyID, texts)
         }
     }
 
-    fun toggleOwned(owner: String, replyID: String, texts: List<String>, server: OpenCodeServer, settings: SpeechSettings) {
-        this.owner = owner
-        toggle(replyID, texts, server, settings)
+    /** Dictation or a talk starts: the reading waits at its word, and only a tap goes on. */
+    fun pause() {
+        val replyID = playback.value.replyID ?: return
+        val reading = reading ?: return
+        reading.pause()
+        hold(replyID)
     }
 
-    fun stopOwned(owner: String) {
+    /** The play bar's jumps: about so many seconds on, or back. */
+    fun move(seconds: Int) {
+        reading?.move?.invoke(seconds)
+        soundsAgain()
+    }
+
+    /** The play bar's speed, as the person just chose it. */
+    fun setSpeed(speed: Float) {
+        reading?.setSpeed?.invoke(speed)
+        soundsAgain()
+    }
+
+    /** The voice starts anew from its new place: watched like any other silence. */
+    private fun soundsAgain() {
+        (playback.value as? ListenPlayback.Playing)?.let { watchSilence(it.replyID) }
+    }
+
+    /** [owner]'s screen is gone; a reading another screen started since goes on. */
+    fun stop(owner: String) {
         if (this.owner == owner) stop()
     }
 
-    fun stop() {
-        owner = null
-        cancel()
-        player.stop()
-        _state.value = ListenPlayback.Idle
+    private fun stop() {
+        end()
+        playback.value = ListenPlayback.Idle
     }
 
-    private fun cancel() {
-        job?.cancel()
-        job = null
-        startedGeneration = null
-        pauseRequested = false
-        synchronized(lock) { generation += 1 }
+    private fun end() {
+        hearing?.cancel()
+        silence?.cancel()
+        reading = null
+        hasSounded = false
+        standInNote = null
     }
 
-    private fun start(replyID: String, texts: List<String>, server: OpenCodeServer, settings: SpeechSettings) {
-        cancel()
-        val gen = synchronized(lock) { generation }
-        _state.value = ListenPlayback.Loading(replyID)
-        job = scope.launch {
-            try {
-                val key = SpeechCacheKey.of(replyID, texts, settings)
-                val cached = cache.load(key)
-                val audio = if (cached != null) {
-                    SpeechAudio(cached, "audio/mpeg")
-                } else {
-                    when (speech.support(server)) {
-                        SpeechSupport.unsupported -> {
-                            setIfCurrent(gen, ListenPlayback.Unavailable(replyID))
-                            return@launch
-                        }
-                        else -> {
-                            val request = SpeechRequest(
-                                text = texts.joinToString("\n\n"),
-                                voiceID = settings.voiceID,
-                                engineID = settings.engineID,
-                                modelID = settings.modelID,
-                            )
-                            val made = speech.synthesize(server, request)
-                            currentCoroutineContext().ensureActive()
-                            if (isCurrent(gen)) cache.save(key, made)
-                            made
-                        }
-                    }
-                }
-                currentCoroutineContext().ensureActive()
-                if (!isCurrent(gen)) throw CancellationException()
-                try {
-                    player.play(audio) {
-                        if (!isCurrent(gen)) return@play
-                        startedGeneration = gen
-                        if (pauseRequested) {
-                            player.pause()
-                            _state.value = ListenPlayback.Paused(replyID)
-                        } else {
-                            _state.value = ListenPlayback.Playing(replyID)
-                        }
-                    }
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (_: Exception) {
-                    if (!isCurrent(gen)) throw CancellationException()
-                    cache.evict(key)
-                    setIfCurrent(gen, ListenPlayback.Failed(replyID))
-                    return@launch
-                }
-                setIfCurrent(gen, ListenPlayback.Idle)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: Exception) {
-                setIfCurrent(gen, ListenPlayback.Failed(replyID))
-            }
+    private fun hold(replyID: String) {
+        silence?.cancel()
+        playback.value = ListenPlayback.Paused(replyID)
+    }
+
+    private fun start(replyID: String, texts: List<String>) {
+        end()
+        val pieces = ListenText.pieces(ListenText.spoken(texts.joinToString("\n\n")))
+        if (pieces.isEmpty()) {
+            playback.value = ListenPlayback.Idle
+            return
         }
+        val pick = picked()
+        val spare = standIn?.takeIf { it.pick == pick }
+        val voice = if (spare == null) pick else spare.voice
+        AppLog.voice.notice("Listen: ${pieces.size} sentences, ${pieces.sumOf(String::length)} characters, ${if (spare != null) "spare" else if (pick == null) "own" else "picked"} voice")
+        playback.value = ListenPlayback.Loading(replyID)
+        val began = TimeSource.Monotonic.markNow()
+        read.value = 0f
+        val reading = speech.read(pieces, voice, speed())
+        this.reading = reading
+        watchSilence(replyID)
+        // Undispatched: the voice stops with the collection, so the collection must have begun.
+        hearing = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            try {
+                reading.events.collect { event ->
+                    when (event) {
+                        SpeechClient.Event.Sounding -> {
+                            if (!hasSounded) AppLog.voice.notice("Listen sounds after ${began.elapsedNow().inWholeMilliseconds} ms")
+                            hasSounded = true
+                            silence?.cancel()
+                            playback.value = if (speech.isSilenced()) {
+                                ListenPlayback.Playing(replyID, ListenNote.VolumeDown)
+                            } else {
+                                ListenPlayback.Playing(replyID, sentence = standInNote)
+                            }
+                        }
+                        SpeechClient.Event.Waiting -> watchSilence(replyID)
+                        SpeechClient.Event.Paused -> hold(replyID)
+                        is SpeechClient.Event.Reached -> read.value = event.progress
+                        is SpeechClient.Event.Note -> standInNote = event.text
+                    }
+                }
+            } catch (error: ListenError) {
+                return@launch fail(replyID, error.note)
+            }
+            if (!hasSounded) return@launch fail(replyID, ListenNote.NoSound)
+            AppLog.voice.notice("Listen finished after ${began.elapsedNow().inWholeSeconds} s")
+            stop()
+        }
+    }
+
+    /** A tap never waits on silence: runs until the next sound, or a pause. */
+    private fun watchSilence(replyID: String) {
+        silence?.cancel()
+        silence = scope.launch {
+            delay(QUIET)
+            playback.value = when (playback.value) {
+                is ListenPlayback.Playing -> ListenPlayback.Playing(replyID, ListenNote.GettingReady)
+                else -> ListenPlayback.Loading(replyID, ListenNote.GettingReady)
+            }
+            delay(PATIENCE - QUIET)
+            fail(replyID, ListenNote.NoSound)
+        }
+    }
+
+    private fun fail(replyID: String, note: ListenNote) {
+        AppLog.voice.error("Listen failed: $note, ${if (hasSounded) "midway" else "before any sound"}")
+        playback.value = ListenPlayback.Failed(replyID, note)
+        end()
+        if (note != ListenNote.NoSound) return
+        val pick = picked()
+        if (standIn?.pick == pick && standIn != null) standIn = null else scope.launch { standIn = StandIn(pick, speech.another(pick)) }
+    }
+
+    companion object {
+        /** No sound for this long says what is going on; for [PATIENCE], the reading stops and says why. */
+        val QUIET: Duration = 1500.milliseconds
+        val PATIENCE: Duration = 10.seconds
     }
 }
 
 /** The app-wide Listen boundary. */
 class ListenClient(
     val state: StateFlow<ListenPlayback>,
-    val toggle: (replyID: String, texts: List<String>, server: OpenCodeServer, settings: SpeechSettings) -> Unit,
-    val stop: () -> Unit,
-    val toggleOwned: ((owner: String, replyID: String, texts: List<String>, server: OpenCodeServer, settings: SpeechSettings) -> Unit)? = null,
-    val stopOwned: ((owner: String) -> Unit)? = null,
+    val toggle: suspend (owner: String, replyID: String, texts: List<String>) -> Unit,
+    val stop: suspend (owner: String) -> Unit,
+    val progress: StateFlow<Float> = MutableStateFlow(0f),
+    val move: suspend (seconds: Int) -> Unit = {},
+    val setSpeed: suspend (Float) -> Unit = {},
 ) {
     companion object Key : DependencyKey<ListenClient> {
         override val liveValue: ListenClient by lazy {
+            val main = Dispatchers.Main.immediate
+            val scope = CoroutineScope(SupervisorJob() + main)
             val controller = ListenController(
-                speech = dependency(SpeechClient),
-                cache = SpeechCache(),
-                player = MediaPlayerListenPlayer,
-                scope = CoroutineScope(SupervisorJob() + Dispatchers.Main),
+                dependency(SpeechClient),
+                scope,
+                picked = { shared(VoiceSharedKeys.listenVoice).value },
+                speed = { shared(VoiceSharedKeys.listenSpeed).value },
             )
+            dependency(AudioSessionOwner).onHolderActivating { scope.launch { controller.pause() } }
             ListenClient(
                 state = controller.state,
-                toggle = controller::toggle,
-                stop = controller::stop,
-                toggleOwned = controller::toggleOwned,
-                stopOwned = controller::stopOwned,
+                toggle = { owner, replyID, texts -> withContext(main) { controller.toggle(owner, replyID, texts) } },
+                stop = { owner -> withContext(main) { controller.stop(owner) } },
+                progress = controller.progress,
+                move = { seconds -> withContext(main) { controller.move(seconds) } },
+                setSpeed = { speed -> withContext(main) { controller.setSpeed(speed) } },
             )
         }
 
-        override val testValue: ListenClient = ListenClient(
-            state = MutableStateFlow(ListenPlayback.Idle),
-            toggle = { _, _, _, _ -> },
-            stop = {},
-        )
-    }
-}
-
-/** One process-wide player, as `VoicePreviewAudioPlayer`, with pause/resume. */
-private object MediaPlayerListenPlayer : ListenPlayer {
-    private var player: MediaPlayer? = null
-    private var preparing: MediaPlayer? = null
-    private var continuation: kotlinx.coroutines.CancellableContinuation<Unit>? = null
-
-    override suspend fun play(audio: SpeechAudio, onStarted: () -> Unit) = withContext(Dispatchers.Main) {
-        stopNow()
-        val audioPlayer = MediaPlayer()
-        preparing = audioPlayer
-        try {
-            audioPlayer.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build(),
-            )
-            audioPlayer.setDataSource(ByteArrayMediaSource(audio.bytes))
-            withContext(Dispatchers.IO) { audioPlayer.prepare() }
-        } catch (_: Exception) {
-            if (preparing === audioPlayer) preparing = null
-            audioPlayer.release()
-            throw SpeechError.Failed(0)
-        }
-        preparing = null
-        player = audioPlayer
-        suspendCancellableCoroutine { cont ->
-            continuation = cont
-            audioPlayer.setOnCompletionListener { finished(it, failed = false) }
-            audioPlayer.setOnErrorListener { mp, _, _ ->
-                finished(mp, failed = true)
-                true
-            }
-            cont.invokeOnCancellation {
-                android.os.Handler(android.os.Looper.getMainLooper()).post { stop(audioPlayer) }
-            }
-            try {
-                audioPlayer.start()
-                onStarted()
-            } catch (_: Exception) {
-                finished(audioPlayer, failed = true)
-            }
-        }
-    }
-
-    override fun pause() {
-        player?.let { try { if (it.isPlaying) it.pause() } catch (_: Exception) {} }
-    }
-
-    override fun resume() {
-        player?.let { try { it.start() } catch (_: Exception) {} }
-    }
-
-    override fun stop() {
-        preparing?.release()
-        preparing = null
-        player?.let(::release)
-        player = null
-        continuation?.let {
-            continuation = null
-            if (it.isActive) it.resumeWithException(CancellationException())
-        }
-    }
-
-    private fun stop(mediaPlayer: MediaPlayer) {
-        if (preparing === mediaPlayer) {
-            preparing = null
-            mediaPlayer.release()
-        }
-        if (player !== mediaPlayer) return
-        release(mediaPlayer)
-        player = null
-        continuation?.let {
-            continuation = null
-            if (it.isActive) it.resumeWithException(CancellationException())
-        }
-    }
-
-    private fun release(mediaPlayer: MediaPlayer) {
-        try { mediaPlayer.stop() } catch (_: Exception) {}
-        mediaPlayer.setOnCompletionListener(null)
-        mediaPlayer.setOnErrorListener(null)
-        mediaPlayer.release()
-    }
-
-    private fun stopNow() = stop()
-
-    private fun finished(mediaPlayer: MediaPlayer, failed: Boolean) {
-        if (player !== mediaPlayer) return
-        player = null
-        mediaPlayer.release()
-        continuation?.let {
-            continuation = null
-            if (!it.isActive) return
-            if (failed) it.resumeWithException(SpeechError.Failed(0)) else it.resume(Unit)
-        }
-    }
-
-    private class ByteArrayMediaSource(private val data: ByteArray) : MediaDataSource() {
-        override fun readAt(position: Long, buffer: ByteArray, offset: Int, size: Int): Int {
-            if (position >= data.size) return -1
-            val count = min(size.toLong(), data.size - position).toInt()
-            System.arraycopy(data, position.toInt(), buffer, offset, count)
-            return count
-        }
-
-        override fun getSize(): Long = data.size.toLong()
-        override fun close() {}
+        override val testValue: ListenClient =
+            ListenClient(state = MutableStateFlow(ListenPlayback.Idle), toggle = { _, _, _ -> }, stop = {})
     }
 }

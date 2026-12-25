@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Маркиране като\nпрочетено</string>
     <string name="drawer_catch_up_swipe_keep_unread">Оставяне като\nнепрочетено</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">За вас</string>
+    <string name="drawer_for_you_leave_description">Изход от „За вас“</string>
+    <string name="drawer_for_you_later">По-късно</string>
+    <string name="drawer_for_you_done">Готово</string>
+    <string name="drawer_for_you_sent">Изпратено</string>
+    <string name="drawer_for_you_open_action">Вижте какво ви показват и питат агентите ви</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Затваряне на списъка със сесии</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">Изтриване на „%1$s“?</string>
     <string name="drawer_delete_session_message">Сесията ще бъде премахната от сървъра за всички клиенти.</string>
     <string name="drawer_new_session">Нова сесия</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Сесия</string>
+    <string name="drawer_side_code">Код</string>
+    <string name="drawer_side_label">Сесия или код</string>
     <string name="drawer_start_voice_call_description">Започване на гласово обаждане</string>
 
     <!-- Archived page -->
@@ -81,8 +93,6 @@
     <string name="drawer_delete_sessions_message">Те ще бъдат премахнати от сървъра за всички клиенти.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Изисква се отговор</string>
-    <string name="drawer_inbox_working">Работи</string>
     <string name="drawer_inbox_unread">Непрочетени</string>
 
     <!-- Drawer button -->
@@ -130,8 +140,8 @@
     <string name="drawer_row_pinned_state">Закачена</string>
     <string name="drawer_row_muted_state">Заглушена</string>
     <string name="drawer_row_hidden_state">Скрити</string>
-    <string name="drawer_row_needs_input_state">Изисква се отговор</string>
-    <string name="drawer_row_working_state">Работи</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Стартирано от %1$s</string>
     <string name="drawer_row_unread_state">Непрочетена</string>
     <string name="drawer_row_unsent_failed_state">Неуспешно изпращане</string>
     <string name="drawer_row_unsent_sending_state">Изпращане</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Позицията на превъртане да се запазва, докато пристига текст.</string>
     <string name="drawer_appearance_preview_change_tools">**Напредъкът на инструментите** да е лесен за преглед.</string>
     <string name="drawer_notifications_change_error">Неуспешна промяна на известията. Опитайте отново.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Вашият сървър се нуждае от по-нов OpenRho.</string>
 </resources>

@@ -65,6 +65,9 @@ object OpenCodeTextStyles {
     // closer than a monitor: body text one step up (15 sp), titles medium-weight and tightly
     // tracked like the desktop's `text-16/20-medium`. Everything stays in sp, so font scaling works.
 
+    /** A whole page's one question or answer, as the first start is drawn: 30/35 semibold, and the lines under it. */
+    val pageTitle = style(30, 35, FontWeight.SemiBold, -0.6)
+    val pageLead = style(17, 24)
     /** `.largeTitle`: 28/34 medium. */
     val largeTitle = style(28, 34, FontWeight.Medium, -0.4)
     /** `.title` (title1): 24/30 medium. */

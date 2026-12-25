@@ -52,9 +52,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">การแจ้งเตือน</string>
     <string name="settings_email_support">ส่งอีเมลถึงฝ่ายสนับสนุน</string>
-    <string name="settings_notifications_notify_about">แจ้งเตือนเกี่ยวกับ</string>
-    <string name="settings_notifications_level_all">ทุกอย่าง</string>
-    <string name="settings_notifications_level_attention">เฉพาะเมื่อรอคุณดำเนินการ</string>
     <string name="settings_notifications_off_footer">รับการแจ้งเตือนเมื่อเซสชันทำงานเสร็จ มีคำถาม หรือต้องการการอนุญาต</string>
     <string name="settings_notifications_blocked_footer">การแจ้งเตือนของ OpenRho ปิดอยู่ในการตั้งค่า Android</string>
     <string name="settings_notifications_unsupported_footer">เซิร์ฟเวอร์นี้ไม่รองรับการแจ้งเตือน อัปเดต OpenRho บนเซิร์ฟเวอร์ของคุณ</string>
@@ -73,9 +70,12 @@
     <string name="settings_sessions_verbosity_medium">ปานกลาง</string>
     <string name="settings_sessions_verbosity_high">สูง</string>
     <string name="settings_sessions_verbosity_low_summary">ยุบการเรียกใช้เครื่องมือรวมเป็นบรรทัดเดียว</string>
-    <string name="settings_sessions_verbosity_medium_summary">แสดงการเรียกใช้เครื่องมือแต่ละครั้งแยกบรรทัด</string>
-    <string name="settings_sessions_verbosity_high_summary">แสดงรายละเอียดของคำสั่งเชลล์ การแก้ไข และความคิดด้วย</string>
-    <string name="settings_sessions_show_thinking">แสดงการคิด</string>
+    <string name="settings_sessions_verbosity_medium_summary">ขณะที่เอเจนต์ทำงาน จะแสดงการเรียกใช้เครื่องมือแต่ละครั้งแยกบรรทัด</string>
+    <string name="settings_sessions_verbosity_high_summary">แสดงรายละเอียดของคำสั่งเชลล์และการแก้ไขด้วย</string>
+    <string name="settings_sessions_thinking">การคิด</string>
+    <string name="settings_sessions_thinking_open">เปิดเสมอ</string>
+    <string name="settings_sessions_thinking_folded">พับไว้</string>
+    <string name="settings_sessions_thinking_hidden">ซ่อน</string>
     <string name="settings_sessions_new_sessions_header">เซสชันใหม่</string>
     <string name="settings_sessions_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>
     <string name="settings_sessions_default_agent">เอเจนต์เริ่มต้น</string>
@@ -88,6 +88,8 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">แสดงเซิร์ฟเวอร์ทั้ง %1$d เครื่อง</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">การเชื่อมต่อ</string>
@@ -146,7 +148,6 @@
     <string name="settings_connections_command_note">%1$s จะเรียกใช้คำสั่งนี้เพื่อลงชื่อเข้าใช้</string>
     <string name="settings_connections_run_command">เรียกใช้คำสั่ง</string>
     <string name="settings_connections_command_waiting">กำลังรอคำสั่งทำงานเสร็จ</string>
-    <string name="settings_connections_claude_description">ใช้แผน Claude ของคุณหรือการลงชื่อเข้าใช้ Claude Code อื่น ติดตั้ง Claude Code บน %1$s แล้วลงชื่อเข้าใช้ที่นั่นก่อน</string>
     <string name="settings_connections_connected_title">เชื่อมต่อ %1$s แล้ว</string>
     <string name="settings_connections_loading_models">กำลังโหลดโมเดล…</string>
     <string name="settings_connections_choose_model">เลือกโมเดล</string>
@@ -223,6 +224,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">เสียง</string>
     <string name="settings_voice_call_setup_header">ตั้งค่าการโทร</string>
+    <string name="settings_voice_read_aloud_header">อ่านออกเสียง</string>
+    <string name="settings_voice_read_aloud_automatic">อัตโนมัติ</string>
+    <string name="settings_voice_read_aloud_automatic_detail">เสียงที่ Android ใช้กับภาษาของคุณ</string>
+    <string name="settings_voice_read_aloud_numbered">เสียง %1$d</string>
+    <string name="settings_voice_read_aloud_footer">ดาวน์โหลดเสียงเพิ่มได้ในการตั้งค่าการอ่านออกเสียงข้อความของ Android</string>
+    <string name="settings_voice_read_aloud_sample">สวัสดี ฉันคือ Rho ฉันอ่านคำตอบของคุณแบบนี้</string>
+    <string name="settings_voice_read_aloud_failed">เล่นเสียงนี้ไม่ได้</string>
     <string name="settings_voice_calls_header">การโทร</string>
     <string name="settings_voice_raise_to_talk_hint">เปิดหรือปิดการเริ่มโทรผ่านลำโพงแนบหูเมื่อยกมือถือแนบหูขณะอยู่ในเซสชัน</string>
     <string name="settings_voice_enable">เปิดใช้งานเสียง</string>

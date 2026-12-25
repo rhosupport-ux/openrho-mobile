@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$sに接続できませんでした</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$sに接続できませんでした</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">サーバー</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">名前</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$sに接続しました</string>
     <string name="app_account_your_servers">あなたのサーバー</string>
-    <string name="app_account_sign_in_rhobear">RHOBEARでサインイン</string>
     <string name="app_account_sign_in_hint">RHOBEARにサインインすると、アカウントのサーバーにどこからでもアクセスできます。アドレスやパスワードは不要です。</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">代わりにサインインリンクをメールで送信</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">RHOBEARのサインインが終了しました。サーバーを表示するには、もう一度サインインしてください。</string>
     <string name="app_account_expired">サインインに時間がかかりすぎて、期限切れになりました。もう一度試してください。</string>
     <string name="app_account_failed">サインインが完了しませんでした（%1$s）。もう一度試してください。</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">プラン</string>
+    <string name="app_plans_per_month">月額 %1$s</string>
+    <string name="app_plans_get">%1$s を購入</string>
+    <string name="app_plans_terms">Google Play で解約するまで、毎月この価格で更新されます。</string>
+    <string name="app_plans_credits_left">残り %1$s / %2$s クレジット</string>
+    <string name="app_plans_renews">%1$s に更新</string>
+    <string name="app_plans_ends">%1$s に終了</string>
+    <string name="app_plans_manage">Google Play で管理</string>
+    <string name="app_plans_pending">Google Play がお支払いを待っています。確認が取れるとプランが使えるようになります。</string>
+    <string name="app_plans_has_one">このアカウントにはすでにプランがあります。</string>
+    <string name="app_plans_other_account">この Google アカウントのプランは、別の RHOBEAR アカウントのものです。使うにはそのアカウントでサインインしてください。</string>
+    <string name="app_plans_paid_not_open">お支払いは済んでいますが、まだプランを有効にできていません。二重に請求されることはありません。</string>
+    <string name="app_plans_failed">プランを取得できませんでした。もう一度お試しください。</string>
+    <string name="app_plans_you_renews">%1$s に更新</string>
+    <string name="app_plans_you_ends">%1$s に終了</string>
+    <string name="app_plans_you_google">このプランはGoogleで管理しています。解約はGoogleのページで行ってください。</string>
+    <string name="app_plans_you_ended">%1$sにプランが終了します。それまでそのまま利用できます。</string>
+    <string name="app_plans_cancel_title">%1$sをキャンセルしますか？</string>
+    <string name="app_plans_cancel_did_since">%1$s以降の利用内容</string>
+    <string name="app_plans_cancel_did">これまでの利用内容</string>
+    <string name="app_plans_cancel_until">プランは%1$sまで。それまでそのまま利用可能です。その後、このプランのクレジットは終了します。</string>
+    <string name="app_plans_cancel_credit">購入したクレジットはそのままあなたのものです。</string>
+    <string name="app_plans_cancel_why">理由は？任意です。</string>
+    <string name="app_plans_cancel_why_costs">費用が高すぎる</string>
+    <string name="app_plans_cancel_why_unused">あまり使っていない</string>
+    <string name="app_plans_cancel_why_missing">必要な機能が足りない</string>
+    <string name="app_plans_cancel_why_broken">正常に動作しなかった</string>
+    <string name="app_plans_cancel_why_once">一度だけ利用すれば十分だった</string>
+    <string name="app_plans_cancel_keep">プランを維持する</string>
+    <string name="app_plans_cancel_at_google">Googleでキャンセル</string>
+    <string name="app_plans_delete_first">Google Play でプランがまだ更新される設定です。先にそちらで解約してから、アカウントを削除してください。</string>
     <string name="app_pairing_invalid_code">これはOpenRhoのペアリングコードではありません。サーバー上のOpenRhoデスクトップで設定 → ペアリングを開き、QRコードをスキャンするか、リンクをコピーしてください。</string>
     <string name="app_pairing_unusable_address">このペアリングコードの「%1$s」は使えませんでした。理由: %2$s。</string>
     <string name="app_pairing_loopback">そのサーバーはlocalhostでのみ待ち受けているため、この%1$sからは接続できません。代わりに、OpenRhoデスクトップの設定 → ペアリングからペアリングしてください。この方法なら、どのネットワークからでも接続できます。</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">OpenRhoデスクトップの「設定 → ペアリング」からペアリングリンクを貼り付けるか、OpenRhoサーバーの起動に使っているアドレスとパスワードを使用してください。</string>
     <string name="app_server_form_hint_edit_paired">変更はこのサーバーに接続すると保存されます。このサーバーはペアリング済みのため、パスワードはセッショントークンです。変更せずに、新しいペアリングコードをスキャンしてください。</string>
     <string name="app_server_form_hint_edit">変更はこのサーバーに接続すると保存されます。</string>
+    <string name="app_account_unreachable">サインインに一時的に接続できません。インターネットを確認するか、サーバーに直接接続してください。</string>
 </resources>

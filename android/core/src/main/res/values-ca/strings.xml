@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Cap</string>
     <string name="core_session_list_grouping_date_title">Data</string>
     <string name="core_session_list_grouping_project_title">Projecte</string>
+    <string name="core_session_list_grouping_server_title">Servidor</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Selecció d\'agent</string>
-    <string name="core_experiment_hide_models_title">Amaga els models no utilitzats</string>
     <string name="core_experiment_auto_accept_permissions_title">Acceptació automàtica de permisos</string>
     <string name="core_experiment_background_call_intent_title">Drecera de trucada en segon pla</string>
     <string name="core_experiment_voice_session_delegator_title">Delegador de sessions d\'OpenRho</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistema</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Rosa</string>
+    <string name="core_theme_clear_title">Colors clars</string>
     <string name="core_appearance_color_scheme_system_title">Sistema</string>
     <string name="core_appearance_color_scheme_light_title">Llum</string>
     <string name="core_appearance_color_scheme_dark_title">Fosc</string>

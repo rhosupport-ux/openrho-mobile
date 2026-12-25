@@ -58,6 +58,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.LocalContentColor
@@ -447,12 +448,13 @@ sealed interface ComposerTrailingControl {
     /** Starts a voice call; holds Send's place while the field is empty. */
     data object Call : ComposerTrailingControl
 
-    val symbolName: String
+    /** The message button's shape; the mic is a control of its own. */
+    val glyph: MessageButtonGlyph?
         get() = when (this) {
-            is Send -> "arrow.up"
-            Stop -> "stop.fill"
-            Mic -> "mic"
-            Call -> "phone.fill"
+            is Send -> MessageButtonGlyph.Send
+            Stop -> MessageButtonGlyph.Stop
+            Mic -> null
+            Call -> MessageButtonGlyph.Voice
         }
 
     val accessibilityLabel: String
@@ -467,13 +469,16 @@ sealed interface ComposerTrailingControl {
     fun foreground(): Color = when (this) {
         Mic -> OpenCodeTheme.colors.secondaryText
         is Send -> if (enabled) OpenCodeTheme.colors.sendButtonForeground else OpenCodeTheme.colors.secondaryText
-        Stop, Call -> OpenCodeTheme.colors.canvas
+        Call -> OpenCodeTheme.colors.sendButtonForeground
+        Stop -> OpenCodeTheme.colors.text
     }
 
     @Composable
     fun background(): Color = when (this) {
         is Send -> if (enabled) OpenCodeTheme.colors.sendButtonBackground else Color.Transparent
-        Stop, Call -> OpenCodeTheme.colors.text
+        Call -> OpenCodeTheme.colors.sendButtonBackground
+        // Neutral, so stopping never looks like the next step.
+        Stop -> OpenCodeSurfaces.neutralFill
         Mic -> Color.Transparent
     }
 }
@@ -645,8 +650,8 @@ internal fun AnimatedContentTransitionScope<ControlGlyph>.controlGlyphSwap(reduc
 }
 
 /**
- * The trailing slot's face. Send, Stop and Call share one size, and a change of control blends
- * the colours, swaps the glyph and gives the face a small press, so the slot reads as one button.
+ * The trailing slot's face. Send, Stop and Call are one circle whose shape changes ([MessageButtonBars]); the mic is a
+ * control of its own.
  */
 @Composable
 fun ComposerTrailingLabel(
@@ -655,51 +660,37 @@ fun ComposerTrailingLabel(
     visualOffsetX: Float,
     modifier: Modifier = Modifier,
 ) {
+    val glyph = control.glyph
+    if (glyph == null) {
+        ComposerControlLabel(
+            systemImage = "mic",
+            showsProgress = showsProgress,
+            foreground = control.foreground(),
+            background = control.background(),
+            modifier = modifier,
+            glyphSize = 22.dp,
+            visualOffsetX = visualOffsetX,
+            // The mic's stand and base weigh its mass low: lifted, its optical centre sits on the end-cap's centre.
+            glyphRise = ComposerTunables.micInkRise,
+        )
+        return
+    }
     val reduceMotion = rememberReduceMotion()
-    val colors = OpenCodeTheme.colors
-    val isMic = control == ComposerTrailingControl.Mic
-    val dimmedSend = control == ComposerTrailingControl.Send(enabled = false)
     val blend = Motion.swap.animation<Color>(MotionPhase.Enter, reduceMotion)
     val foreground by animateColorAsState(control.foreground(), blend, label = "trailingForeground")
     val background by animateColorAsState(
-        if (dimmedSend) OpenCodeSurfaces.neutralFill else control.background(),
+        if (control == ComposerTrailingControl.Send(enabled = false)) OpenCodeSurfaces.neutralFill else control.background(),
         blend,
         label = "trailingBackground",
     )
-    val diameter by animateFloatAsState(
-        if (isMic) ComposerTunables.buttonDiameter else ComposerTunables.faceDiameter,
-        if (reduceMotion) tween(0) else tween(HouseMotion.durationInstant, easing = HouseMotion.easeOut),
-        label = "trailingDiameter",
-    )
-    val press = remember { Animatable(1f) }
-    val symbol = control.symbolName
-    var shown by remember { mutableStateOf(symbol) }
-    LaunchedEffect(symbol, reduceMotion) {
-        if (reduceMotion) press.snapTo(1f)
-        if (shown == symbol) return@LaunchedEffect
-        shown = symbol
-        if (reduceMotion) { press.snapTo(1f); return@LaunchedEffect }
-        press.snapTo(1f)
+    val diameter = min(LocalDensity.current.fontScale * ComposerTunables.faceDiameter, ComposerTunables.faceDiameter + 6f)
+    Box(
+        modifier.offset(x = visualOffsetX.dp).size(diameter.dp).clip(CircleShape).background(background),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (showsProgress) CircularProgressIndicator(Modifier.size(16.dp), color = foreground, strokeWidth = 2.dp)
+        else MessageButtonBars(glyph, foreground, still = reduceMotion, Modifier.size((diameter / 2).dp))
     }
-    ComposerControlLabel(
-        systemImage = symbol,
-        showsProgress = showsProgress,
-        foreground = foreground,
-        background = background,
-        modifier = modifier.graphicsLayer {
-            scaleX = press.value
-            scaleY = press.value
-        },
-        glyphSize = when (control) {
-            ComposerTrailingControl.Stop -> 24.dp
-            ComposerTrailingControl.Mic -> 22.dp
-            else -> 20.dp
-        },
-        visualOffsetX = visualOffsetX,
-        // The mic's stand and base weigh its mass low: lifted, its optical centre sits on the end-cap's centre.
-        glyphRise = if (isMic) ComposerTunables.micInkRise else 0f,
-        faceDiameter = diameter,
-    )
 }
 
 // endregion

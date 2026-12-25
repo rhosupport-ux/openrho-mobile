@@ -2,7 +2,7 @@ package ai.opencode.server
 
 import ai.opencode.core.strings.localized
 import ai.opencode.server.internal.UrlParts
-import ai.opencode.server.internal.percentEncodePath
+import ai.opencode.server.internal.percentEncodedPath
 import ai.opencode.server.internal.percentEncodeQueryComponent
 import ai.opencode.server.model.MachinePath
 import ai.opencode.server.model.trimmedWhitespace
@@ -44,6 +44,8 @@ data class OpenCodeServer(
      * before this was kept: every address is equal, as before.
      */
     val preferredURLs: List<String> = emptyList(),
+    /** What the computer calls itself, as its Machines page shows it ([computerName]). */
+    val reportedHostname: String? = null,
 ) {
     @Serializable
     data class Header(val name: String, val value: String) {
@@ -128,6 +130,7 @@ data class OpenCodeServer(
      */
     val defaultName: String
         get() {
+            reportedHostname?.let { return it }
             val named = candidateURLs.asSequence()
                 .mapNotNull { UrlParts.parse(it)?.host?.lowercase() }
                 .firstOrNull { it.endsWith(".ts.net") || it.endsWith(".local") }
@@ -178,7 +181,7 @@ data class OpenCodeServer(
     fun keepingLocalSettings(saved: List<OpenCodeServer>): OpenCodeServer {
         val old = saved.firstOrNull(::supersedes) ?: return this
         // A name the user gave wins over the one the computer reports.
-        return copy(name = old.name ?: name, headers = headers.ifEmpty { old.headers })
+        return copy(name = old.name ?: name, reportedHostname = reportedHostname ?: old.reportedHostname, headers = headers.ifEmpty { old.headers })
     }
 
     /** No saved entry is this server or shares one of its addresses: pairing it adds a computer. */
@@ -204,7 +207,7 @@ data class OpenCodeServer(
         if (parts.host.isNullOrEmpty()) return null
         val base = trimmed.toHttpUrlOrNull() ?: return null
         val builder = base.newBuilder()
-            .encodedPath(relayPath + percentEncodePath(path).let { if (it.startsWith("/")) it else "/$it" })
+            .encodedPath(relayPath + percentEncodedPath(path).let { if (it.startsWith("/")) it else "/$it" })
             .query(null)
             .fragment(null)
         // Encoded as `URLComponents.queryItems` does: `/`, `:`, `?` stay literal, `[` `]` don't.

@@ -40,8 +40,8 @@
       "upstream": null,
       "revision": null,
       "license": "OpenRho (same repository terms as the importing project; MIT-compatible original work by the OpenRho project)",
-      "scope": "android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/{RhoOrbView.kt,RhoOmniProtocol.kt,RhoOmniClient.kt,RhoOmniCallCoordinator.kt,RhoVoiceCatalogClient.kt,RhoAccountClient.kt,SpeechClient.kt,SpeechCache.kt,ListenController.kt}, android/feature/voice/src/test/kotlin/ai/opencode/feature/voice/{RhoOrbTests.kt,RhoOmniProtocolTests.kt,RhoOmniRouteTests.kt,RhoOmniCoordinatorTests.kt,RhoVoiceCatalogClientTests.kt,SpeechClientTests.kt,SpeechCacheTests.kt,ListenControllerTests.kt}, android/feature/session/src/test/kotlin/ai/opencode/feature/session/{SessionListenTests.kt,SessionDictationBoundaryTests.kt}, android/feature/drawer/src/test/kotlin/ai/opencode/feature/drawer/DrawerPairingVisibilityTests.kt, android/feature/settings/src/test/kotlin/ai/opencode/feature/settings/RhoOmniPickerGateTests.kt, android/app/src/main/res/drawable-night-nodpi/openrho_wordmark.png, android/app/src/main/res/drawable-nodpi/openrho_wordmark.png, android/feature/system/src/main/res/drawable/ic_openrho_wordmark.xml",
-      "changes": "Original OpenRho work: the Rho orb (layered glass membranes, plasma iris, chamber lights; RhoOrbConfig/RhoOrbBloom/RhoOrbView/RhoOrbRenderer/RhoOrbVoiceSignal/RhoOrbTunables/RhoOrbChoreo), the OpenRho wordmark and launcher mark, the RHOBEAR Omni engine (protocol, socket client, call coordinator, voice catalog, account boundary), and universal Listen (speech client, cache, controller) with their tests. Every new file carries a `// OpenRho origin:` header.",
+      "scope": "android/core/src/main/kotlin/ai/rhobear/design/orb/{RhoOrbAtWork.kt,RhoOrbModel.kt,RhoOrbSmall.kt}, android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/{RhoOrbView.kt,RhoOmniProtocol.kt,RhoOmniClient.kt,RhoOmniCallCoordinator.kt,RhoVoiceCatalogClient.kt,RhoAccountClient.kt,SpeechClient.kt,SpeechCache.kt,ListenController.kt}, android/feature/voice/src/test/kotlin/ai/opencode/feature/voice/{RhoOrbTests.kt,RhoOmniProtocolTests.kt,RhoOmniRouteTests.kt,RhoOmniCoordinatorTests.kt,RhoVoiceCatalogClientTests.kt,SpeechClientTests.kt,SpeechCacheTests.kt,ListenControllerTests.kt}, android/feature/session/src/test/kotlin/ai/opencode/feature/session/{SessionListenTests.kt,SessionDictationBoundaryTests.kt}, android/feature/drawer/src/test/kotlin/ai/opencode/feature/drawer/DrawerPairingVisibilityTests.kt, android/feature/settings/src/test/kotlin/ai/opencode/feature/settings/RhoOmniPickerGateTests.kt, android/app/src/main/res/drawable-night-nodpi/openrho_wordmark.png, android/app/src/main/res/drawable-nodpi/openrho_wordmark.png, android/feature/system/src/main/res/drawable/ic_openrho_wordmark.xml",
+      "changes": "Original OpenRho work: the dotted Rho orb (RhoOrbAtWork, copied unchanged from rhobear-design parts/orb-at-work, tag orb-at-work-v2) and what it does in a call (RhoOrbView: RhoOrbConfig/RhoOrbBloom/RhoOrbTunables/RhoOrbChoreo), the OpenRho wordmark and launcher mark, the RHOBEAR Omni engine (protocol, socket client, call coordinator, voice catalog, account boundary), and universal Listen (speech client, cache, controller) with their tests. Every new file carries a `// OpenRho origin:` header.",
       "imported_at": "2026-12-14"
     },
     {
@@ -83,9 +83,29 @@
       "upstream": "None",
       "revision": "None",
       "license": "RHOBEAR (Sun Sponge, LLC) brand assets; used here as OpenRho's own marks",
-      "scope": "android/app/src/main/res/drawable-xxxhdpi/{ic_launcher_claw.png,ic_launcher_claw_monochrome.png,splash_rho.png}, android/feature/settings/src/main/res/drawable-nodpi/resonance_orb.png, android/scripts/render-openrho-marks.py",
+      "scope": "android/app/src/main/res/drawable-xxxhdpi/{ic_launcher_claw.png,ic_launcher_claw_monochrome.png,splash_rho.png}, android/scripts/render-openrho-marks.py",
       "changes": "Launcher icon rendered from rhobear-design marks/rhobear-claw-key.png (the claw tile, OpenRho's approved app icon) and marks/claw-mask.png (themed-icon claw); splash shows a still of the Rho orb (rho1, the orb the PC Rho app loads, rhobear-north-star tools/sprintboard/web/rho1) rendered headless with three.js 0.160.0; the first screen's mark is cut from the same still. Replaces the earlier hand-drawn vector orb (drawable/ic_launcher_foreground.xml, ic_launcher_monochrome.xml), now removed.",
       "imported_at": "2026-12-20"
+    },
+    {
+      "id": "android-this-phone",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "android/engine/, android/local/",
+      "changes": "Original OpenRho work: a model answering on the phone itself. :engine starts the unchanged llama-server that the llama.cpp project publishes (release b13368, MIT, pinned by its checksum, fetched at build time) as a child process on the phone's own loopback address, and talks to it (PhoneEngine, PhoneChat, PhoneTool). :local answers the app's client calls for the row \"This phone\" (LocalServer, OpenCodeClientLocal), a port of ios/OpenCode/Local.",
+      "imported_at": "2026-12-24"
+    },
+    {
+      "id": "android-stl-view",
+      "kind": "original-work",
+      "upstream": "None",
+      "revision": "None",
+      "license": "MIT",
+      "scope": "android/feature/media/src/main/assets/stl/, android/feature/media/src/main/kotlin/ai/opencode/feature/media/agentfiles/StlPreview.kt, android/feature/media/src/test/kotlin/ai/opencode/feature/media/StlPreviewTests.kt",
+      "changes": "Original OpenRho work: a 3D print file (.stl) turns in the file viewer. The page is the desktop's own code (rho, packages/session-ui/src/model/turning.ts) with three.js 0.160.0 (MIT) inside.",
+      "imported_at": "2026-12-24"
     }
   ]
 }

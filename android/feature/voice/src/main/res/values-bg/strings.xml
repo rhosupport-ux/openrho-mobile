@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Офлайн</string>
     <string name="voice_provider_place_phone">Този телефон</string>
     <string name="voice_provider_place_tablet">Този таблет</string>
+    <string name="voice_provider_brand_computer_account">Акаунт на сървъра</string>
     <string name="voice_provider_brand_openai_account">Вашият OpenAI акаунт</string>
     <string name="voice_provider_name">%1$s на %2$s</string>
     <string name="voice_provider_subtitle">На %1$s</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">Добавете API ключа си за %1$s, за да се обаждате от този %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Този телефон не може да преобразува гласа в текст сега. Опитайте отново след миг.</string>
     <string name="voice_error_microphone_denied">Разрешете достъпа до микрофона в Настройки, за да говорите със сесията си.</string>
     <string name="voice_error_audio_format_unavailable">Аудиоформатът на устройството не се поддържа.</string>
     <string name="voice_error_audio_engine_rejected">Неуспешно стартиране на аудиото за обаждането. Опитайте отново след малко.</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">Глас</string>
     <string name="voice_replay_track_delegator">Делегатор</string>
     <string name="voice_replay_track_tools">Инструменти</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">Проверете ключа</string>
+    <string name="voice_maker_problem_add_key">Добавете ключ на компютъра си</string>
+    <string name="voice_maker_problem_no_credit">Кредитът е изчерпан</string>
+    <string name="voice_maker_problem_busy">Зает е. Опитайте отново след миг.</string>
+    <string name="voice_maker_problem_too_long">Прекасно дълго</string>
+    <string name="voice_maker_problem_unsupported">Не е възможно с този модел</string>
+    <string name="voice_maker_problem_maker_down">Не отговаря</string>
+    <string name="voice_maker_says_key_refused">%1$s не приема ключа на компютъра ви.</string>
+    <string name="voice_maker_says_no_key">%1$s няма ключ на компютъра ви.</string>
+    <string name="voice_maker_says_no_credit">%1$s няма наличен кредит.</string>
+    <string name="voice_maker_says_busy">%1$s е зает сега.</string>
+    <string name="voice_maker_says_too_long">%1$s не може да прочете толкова текст.</string>
+    <string name="voice_maker_says_unsupported">%1$s не може да чете с този глас.</string>
+    <string name="voice_maker_says_maker_down">%1$s не отговаря.</string>
+    <string name="voice_maker_says_no_answer">%1$s не отговори.</string>
+    <string name="voice_maker_needs_newer_openrho">На компютъра ви е нужен по-нов OpenRho.</string>
+    <string name="voice_maker_reads_instead">%1$s Вашият %2$s чете това.</string>
+    <string name="voice_maker_writes_instead">%1$s Вашият %2$s е го написал.</string>
+    <string name="voice_maker_error_broken">Не може да завърши звука.</string>
+    <string name="voice_maker_error_needs_update">Актуализирайте OpenRho на компютъра си.</string>
+    <string name="voice_maker_sample_text">Здравей, съм готов да прочета отговорите ви.</string>
+    <string name="voice_maker_price_see">Цена: вижте %1$s</string>
+    <string name="voice_maker_price_free">Безплатна</string>
+    <string name="voice_maker_price_hour">за час</string>
+    <string name="voice_maker_price_a_unit">за %1$s</string>
+    <string name="voice_maker_price_per">%1$s на %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s входящо, %2$s изходящо %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">%1$s кредит на %2$s</item>
+        <item quantity="other">%1$s кредита на %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d глас</item>
+        <item quantity="other">%1$d гласа</item>
+    </plurals>
 </resources>

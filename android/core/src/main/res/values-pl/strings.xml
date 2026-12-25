@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Brak</string>
     <string name="core_session_list_grouping_date_title">Data</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
+    <string name="core_session_list_grouping_server_title">Serwer</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Wybór agenta</string>
-    <string name="core_experiment_hide_models_title">Ukryj nieużywane modele</string>
     <string name="core_experiment_auto_accept_permissions_title">Automatycznie akceptuj uprawnienia</string>
     <string name="core_experiment_background_call_intent_title">Skrót do rozmowy w tle</string>
     <string name="core_experiment_voice_session_delegator_title">Delegowanie sesji OpenRho</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Systemowy</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Różowy</string>
+    <string name="core_theme_clear_title">Jasne kolory</string>
     <string name="core_appearance_color_scheme_system_title">Systemowy</string>
     <string name="core_appearance_color_scheme_light_title">Jasny</string>
     <string name="core_appearance_color_scheme_dark_title">Ciemny</string>

@@ -79,7 +79,7 @@
     <string name="composer_request_summary_show_command_action">ສະແດງຄຳສັ່ງເຕັມ</string>
     <string name="composer_request_summary_show_details_action">ສະແດງລາຍລະອຽດທັງໝົດ</string>
     <string name="composer_request_show_scope_action">ສະແດງສິ່ງທີ່ຈະບໍ່ຖາມອີກ</string>
-    <string name="composer_request_allow_once">ອະນຸຍາດຄັ້ງດຽວ</string>
+    <string name="composer_request_always">ສະເໝີ</string>
     <string name="composer_request_sending_description">ກຳລັງສົ່ງ</string>
 
     <!-- Request review sheet -->
@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">ໄຟລ໌</string>
     <string name="composer_attachment_menu_location">ສະຖານທີ່</string>
     <string name="composer_attachment_menu_paste">ວາງ</string>
+    <string name="composer_attachment_menu_connectors">ການເຊື່ອມຕໍ່</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">ເຊດຊັນໃໝ່</string>
     <string name="composer_autocomplete_skill">ທັກສະ</string>
@@ -189,10 +190,89 @@
     <string name="composer_request_dismiss_failed">ປິດຄຳຮ້ອງຂໍບໍ່ໄດ້</string>
     <string name="composer_request_answer_failed">ສົ່ງຄຳຕອບບໍ່ໄດ້</string>
     <string name="composer_request_reply_failed">ສົ່ງຂໍ້ຄວາມຕອບບໍ່ໄດ້</string>
-    <string name="composer_request_deny">ປະຕິເສດ</string>
     <string name="composer_request_decline_placeholder">ບອກໃຫ້ມັນເຮັດຫຍັງແທນ</string>
     <string name="composer_request_reason_description">ເຫດຜົນ</string>
     <string name="composer_request_failed">ການຮ້ອງຂໍລົ້ມເຫລວ</string>
+    <string name="composer_guard_title">%1$s ຢາກ %2$s</string>
+    <string name="composer_guard_wipe">ລຶບ %1$s</string>
+    <string name="composer_guard_delete_folder">ລຶບໂຟນເດີ %1$s ທັງໝົດ</string>
+    <string name="composer_guard_delete_many">ລຶບໄຟລ໌ຫລາຍຈຳນວນໃນ %1$s</string>
+    <string name="composer_guard_delete_outside">ລຶບ %1$s, ນອກໂຟນເດີຂອງເຊດຊັນນີ້</string>
+    <string name="composer_guard_delete_work">ທຳໃນງານທີ່ບໍ່ໄດ້ບັນທຶກໃນ Git</string>
+    <string name="composer_guard_overwrite">ແກ້ໄຂ %1$s, ນອກໂຟນເດີຂອງເຊດຊັນນີ້</string>
+    <string name="composer_guard_send_mail">ສົ່ງອີເມວໃນຊື່ຂອງເຈົ້າ</string>
+    <string name="composer_guard_send_web">ສົ່ງສິ່ງໃຫ້ %1$s</string>
+    <string name="composer_guard_send_github">ໂພສໃນ GitHub ໃນຊື່ຂອງເຈົ້າ</string>
+    <string name="composer_guard_send_connector">ສົ່ງສິ່ງໃນຊື່ຂອງເຈົ້າ</string>
+    <string name="composer_guard_publish_main">ເອົາງານຂອງເຈົ້າໄປ %1$s</string>
+    <string name="composer_guard_publish_force">ແກ້ໄຂ %1$s ສຳລັບທຸກຄົນ</string>
+    <string name="composer_guard_publish_branch">ລຶບ %1$s ສຳລັບທຸກຄົນ</string>
+    <string name="composer_guard_publish_package">ອອກພາດແພະເພັງ ສຳລັບທຸກຄົນ</string>
+    <string name="composer_guard_publish_site">ເອົາເວີຊັນໃໝ່ເຂົ້າສູ່ອອນລາຍ</string>
+    <string name="composer_guard_money">ໃຊ້ເງິນ: %1$s</string>
+    <string name="composer_guard_secret_read">ອ່ານ %1$s, ທີ່ມີລະຫັດຜ່ານ</string>
+    <string name="composer_guard_secret_write">ແກ້ໄຂ %1$s, ທີ່ມີລະຫັດຜ່ານ</string>
+    <string name="composer_guard_install_add">ຕິດຕັ້ງ %1$s ໃນເຊີບເວີນີ້</string>
+    <string name="composer_guard_install_remove">ເອົາ %1$s ອອກຈາກເຊີບເວີນີ້</string>
+    <string name="composer_guard_install_connector">ເພີ່ມເຊື່ອມຕໍ່ %1$s</string>
+    <string name="composer_guard_system_admin">ເປັນຜູ້ຈັດຕັ້ງລະບົບ</string>
+    <string name="composer_guard_system_startup">ເລີ່ມບາງຢ່າງໂດຍເອົາງໃນເຊີບເວີນີ້</string>
+    <string name="composer_guard_system_firewall">ແກ້ໄຂໄຟໄວລະບົຍຫຼືການປ້ອກເອົາໄວຣັດຕົວ</string>
+    <string name="composer_guard_system_settings">ແກ້ໄຂການຕັ້ງຄ່າຂອງເຊີບເວີນີ້</string>
+    <string name="composer_guard_rules">ແກ້ໄຂວ່າມັນສາມາດການດ່ວຍເອົາງໄດ້</string>
+    <string name="composer_guard_server">ເຂົ້າໄປ %1$s, ເຊີບເວີອີກກາຍງາງ</string>
+    <string name="composer_guard_server_admin">ເຂົ້າໄປ %1$s, ເຊີບເວີອີກກາຍງາງ, ໃນຖ້ານະຜູ້ຈັດຕັ້ງລະບົບ</string>
+    <string name="composer_guard_hidden">ແລ່ນບາງຢ່າງທີ່ບໍ່ໄດ້ອ່ານກ່ໜ້າ</string>
+    <string name="composer_guard_change_file">ແກ້ໄຂ %1$s</string>
+    <string name="composer_guard_change_command">ແລ່ນຄໍາສັ່ງທີ່ແກ້ໄຂຍ່າງ</string>
+    <string name="composer_guard_change_tool">ໃຊ້ %1$s</string>
+    <string name="composer_guard_connector_write">ແກ້ໄຂສິ່ງໜຶ່ງໃນ %1$s</string>
+    <string name="composer_guard_connector_send">ສົ່ງສິ່ງຫນຶ່ງດ້ວຍ %1$s</string>
+    <string name="composer_guard_connector_delete">ລຶບສິ່ງໜຶ່ງໃນ %1$s</string>
+    <string name="composer_guard_connector_unmarked">ໃຊ້ %1$s, ທີ່ບໍ່ໄດ້ກ່າວວ່າມັນຈະແກ້ໄຂບໍ່</string>
+    <string name="composer_guard_where">ທີ່ໃດ</string>
+    <string name="composer_guard_to">ໃຫ້</string>
+    <string name="composer_guard_about">ເກ້່ຽວກັບ</string>
+    <string name="composer_guard_says">ກ່າວ</string>
+    <string name="composer_guard_with">ດ້ວຍ</string>
+    <string name="composer_guard_as">ເປັນ</string>
+    <string name="composer_guard_also">ກ່າວເຫັນ</string>
+    <string name="composer_guard_why">ແຫ່ວ</string>
+    <string name="composer_guard_undo">ຍົກເລີກ</string>
+    <string name="composer_guard_publish_where">%1$s, ສຳລັບທຸກຄົນທີ່ໃຊ້ມັນ</string>
+    <string name="composer_guard_computer_place">%1$s, ໃນເຊີບເວີ</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">ແດ່ເບິ່ງ</string>
+    <string name="composer_guard_may_change">ອາດຈະແກ້ໄຂສິ່ງຕ່າງໆ</string>
+    <string name="composer_guard_scope_chat">ໃນເຊດຊັນນີ້</string>
+    <string name="composer_guard_scope_folder">ໃນໂຟນເດີນີ້</string>
+    <string name="composer_guard_scope_server">ໃນເຊີບເວີນີ້</string>
+    <string name="composer_guard_scope_connector">ດ້ວຍເຊື່ອມຕໍ່ນີ້</string>
+    <string name="composer_guard_scope_everywhere">ທຸກໆທີ່ໃນເຊີບເວີນີ້</string>
+    <string name="composer_guard_level_choice_description">ວ່າມັນສາມາດການດ່ວຍໃດໃນທີ່ນັ້ນ</string>
+    <string name="composer_guard_level_look_stopped">ອັນນີ້ຫຼາຍກວ່າແຄ່ເບິ່ງ: ຖືກຢຸດໄວ້ແລ້ວ ແລະ %1$s ໄດ້ຍິນວ່າມັນເຮັດໄດ້ແຕ່ເບິ່ງຢ່າງດຽວ</string>
+    <string name="composer_guard_level_look">ມັນອ່ານ ແລະ ລາຍການໄດ້. OpenRho ຈະຢຸດທຸກຄຳສັ່ງທີ່ບໍ່ຖືກຈັດເປັນການອ່ານ</string>
+    <string name="composer_guard_level_live">ເຊີບເວີนี่เป็น Live: คนใช้อยู่เดี๋ยวนี้ ดังนั้นถามทุกครั้ง ไม่ใช่ตลอดไป</string>
+    <string name="composer_guard_level_change">ຢູ່ນັ້ນມັນສາມາດແກ້ໄຂ, ເປີດໃໝ່ ແລະ ລຶບໄດ້</string>
+    <string name="composer_guard_waits_since">ລໍຖ້າມາຕັ້ງແຕ່ %1$s</string>
+    <string name="composer_guard_allowed_from_now">ອະນຸຍາດຕັ້ງແຕ່ດຽວນີ້: %1$s. ຍົກກັບໄດ້ໃນການຕັ້ງຄ່າ ສ່ວນ “ມັນເຮັດຫຍັງໄດ້ແດ່”</string>
+    <string name="composer_guard_scope_selected">ເລືອກແລ້ວ</string>
+    <string name="composer_guard_yes_once">ແມ່ນ, ຄັ້ງດຽວ</string>
+    <string name="composer_guard_yes_chat">ແມ່ນ, ໃນເຊດຊັນນີ້</string>
+    <string name="composer_guard_always">ສະເໝີ…</string>
+    <string name="composer_guard_asked_each_time">ຖາມທຸກຄັ້ງ</string>
+    <string name="composer_guard_always_allow">ອະນຸຍາດສະເໝີ</string>
+    <string name="composer_guard_yes_add">ແມ່ນ, ເພີ່ມເຂົ້າໄປ</string>
+    <string name="composer_guard_no_description">ບໍ. ส่งข้อความในช่องเป็นสิ่งที่ทำแทน</string>
+    <string name="composer_guard_undo_publish">ແມ່ນ, พร้อมการเปลี่ยนแปลงอีกอย่าง</string>
+    <string name="composer_guard_undo_yes">ແມ່ນ</string>
+    <string name="composer_guard_undo_delete">ບໍ. ไม่ไปที่ถังขยะ</string>
+    <string name="composer_guard_undo_sent">ບໍ. ส่งแล้วคือส่งแล้ว</string>
+    <string name="composer_guard_undo_no">ບໍ່</string>
+    <string name="composer_guard_back">ກັບ</string>
+    <plurals name="composer_guard_files">
+        <item quantity="other">%1$s. %2$d ໄຟລ໌</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">ປິດການເຂົ້າເຖິງສະຖານທີ່ສຳລັບ OpenRho ຢູ່. ເປີດໃຊ້ໃນການຕັ້ງຄ່າ.</string>
     <string name="composer_location_unavailable">ຊອກຫາສະຖານທີ່ຂອງເຈົ້າບໍ່ໄດ້.</string>
@@ -207,4 +287,9 @@
     <string name="composer_model_list_full_description">ເຕັມຈໍ</string>
     <string name="composer_model_list_half_description">ເຄິ່ງຈໍ</string>
     <string name="composer_model_favorite_description">ມັກ</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">ບໍລິບົດ %1$s</string>
+    <string name="composer_model_sees_pictures_description">ເຫັນຮູບພາບ</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">ການຄິດຖືກຄິດຄ່າເປັນຜົນອອກ.</string>
 </resources>

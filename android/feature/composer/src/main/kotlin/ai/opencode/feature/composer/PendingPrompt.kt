@@ -33,6 +33,10 @@ data class PendingPrompt(
     val page: PageShareRequest? = null,
     /** Structured autocomplete mentions folded into `PromptBody`. */
     val mentions: OpenCodeAutocompleteMentions? = null,
+    /** The Chat side's connectors to turn on before this message goes; empty on Code. */
+    val connectors: List<String> = emptyList(),
+    /** The home folder a Chat chat's first message makes its chat under; null on Code. */
+    val chatHome: String? = null,
     /** Chosen autocomplete chips carried with the prompt for edit/restore. */
     val chips: List<ComposerAutocompleteChip> = emptyList(),
     val quotes: List<ComposerQuote> = emptyList(),

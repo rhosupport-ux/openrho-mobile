@@ -55,11 +55,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Поскаржитися на цю відповідь</string>
     <string name="transcript_reply_listen_description">Прослухати відповідь</string>
-    <string name="transcript_reply_listen_loading">Завантаження аудіо відповіді</string>
     <string name="transcript_reply_listen_pause">Призупинити</string>
     <string name="transcript_reply_listen_resume">Відновити</string>
-    <string name="transcript_reply_listen_failed">Не вдалося відтворити цю відповідь</string>
-    <string name="transcript_reply_listen_unavailable">Прослуховування недоступне на цьому сервері</string>
+    <string name="transcript_reply_listen_stop">Зупинити прослуховування</string>
+    <string name="transcript_reply_listen_retry">Прослухати знову</string>
+    <string name="transcript_listen_back">Назад на 15 секунд</string>
+    <string name="transcript_listen_forward">Вперед на 15 секунд</string>
+    <string name="transcript_listen_speed">Швидкість</string>
+    <string name="transcript_listen_ready">Голос готується…</string>
+    <string name="transcript_listen_volume">Гучність зменшено до нуля.</string>
+    <string name="transcript_listen_busy">Звук зайнятий дзвінком. Торкніться !, щоб повторити.</string>
+    <string name="transcript_listen_no_sound">Немає звуку. Торкніться !, щоб увімкнути інший голос.</string>
+    <string name="transcript_listen_no_voice">На цьому телефоні немає голосу для читання. Додайте його в налаштуваннях синтезу мовлення Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Копіювати помилку</string>
@@ -147,17 +154,17 @@
     <string name="transcript_tool_group_updates">Оновлення</string>
     <string name="transcript_thought">Думка</string>
     <string name="transcript_thinking">Міркування</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Міркування: %1$s</string>
+    <string name="transcript_seconds">%1$d с</string>
+    <string name="transcript_minutes_seconds">%1$d хв %2$d с</string>
+    <string name="transcript_thought_not_shared">Ця модель не поділилася своїми думками.</string>
+    <string name="transcript_thought_summary">Це стислий виклад. Розробник моделі не надсилає думки повністю.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d думка</item>
         <item quantity="few">%1$d думки</item>
         <item quantity="many">%1$d думок</item>
         <item quantity="other">%1$d думок</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Використано %1$d інструмент</item>
-        <item quantity="few">Використано %1$d інструменти</item>
-        <item quantity="many">Використано %1$d інструментів</item>
-        <item quantity="other">Використано %1$d інструмента</item>
     </plurals>
 
     <!-- Question rows -->

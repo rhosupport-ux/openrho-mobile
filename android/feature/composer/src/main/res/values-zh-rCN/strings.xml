@@ -79,7 +79,6 @@
     <string name="composer_request_summary_show_command_action">显示完整命令</string>
     <string name="composer_request_summary_show_details_action">显示完整详情</string>
     <string name="composer_request_show_scope_action">查看不再询问的操作</string>
-    <string name="composer_request_allow_once">允许一次</string>
     <string name="composer_request_sending_description">正在发送</string>
 
     <!-- Request review sheet -->
@@ -189,7 +188,6 @@
     <string name="composer_request_dismiss_failed">无法忽略请求</string>
     <string name="composer_request_answer_failed">无法发送答案</string>
     <string name="composer_request_reply_failed">无法发送回复</string>
-    <string name="composer_request_deny">拒绝</string>
     <string name="composer_request_decline_placeholder">告诉它应该改做什么</string>
     <string name="composer_request_reason_description">原因</string>
     <string name="composer_request_failed">请求失败</string>
@@ -207,4 +205,9 @@
     <string name="composer_model_list_full_description">全屏</string>
     <string name="composer_model_list_half_description">半屏</string>
     <string name="composer_model_favorite_description">收藏</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s 上下文</string>
+    <string name="composer_model_sees_pictures_description">能看图片</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">思考按输出计费。</string>
 </resources>

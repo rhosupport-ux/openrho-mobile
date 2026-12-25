@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Редактировать сервер…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Попробуйте спросить</string>
     <string name="session_starter_prompt_pick_label">Вставить в сообщение</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Не удалось переименовать</string>
@@ -144,7 +143,6 @@
     <string name="session_back_to_main_description">Вернуться к основной сессии</string>
     <string name="session_header_open_from_catch_up_label">Открыть сессию и выйти из обзора обновлений</string>
     <string name="session_header_show_details_label">Показать сведения о сессии</string>
-    <string name="session_header_idle_description">Бездействует</string>
     <string name="session_header_syncing_description">Синхронизация</string>
     <string name="session_header_last_known_description">Последние известные данные</string>
     <string name="session_menu_more_description">Ещё</string>
@@ -199,7 +197,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Бездействует</string>
     <string name="session_activity_starting_up">Запуск</string>
     <string name="session_activity_thinking">Размышление</string>
     <string name="session_activity_long_work">Длительная работа</string>
@@ -211,6 +208,27 @@
     <string name="session_activity_failed">Ошибка</string>
     <string name="session_working_stopping">Остановка…</string>
     <string name="session_status_working">Работает</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Пишет ответ</string>
+    <string name="session_now_waiting">Ожидание модели</string>
+    <string name="session_now_words">Слов: %1$s</string>
+    <string name="session_now_silent">Нет ответа уже %1$s</string>
+    <string name="session_now_checking">Нет ответа уже %1$s. Проверка соединения</string>
+    <string name="session_now_lost">Соединение потеряно. Новая попытка</string>
+    <string name="session_now_reading">Читает %1$s</string>
+    <string name="session_now_writing">Пишет %1$s</string>
+    <string name="session_now_editing">Правит %1$s</string>
+    <string name="session_now_searching">Ищет «%1$s»</string>
+    <string name="session_now_running">Выполняет %1$s</string>
+    <string name="session_now_asking">Спрашивает: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">показать мысли</string>
+    <string name="session_now_hide_thoughts">скрыть мысли</string>
+    <string name="session_thinking_still">Всё ещё думает.</string>
+    <string name="session_thinking_answer_now">Ответить сейчас</string>
+    <string name="session_thinking_less">Думать меньше</string>
+    <string name="session_thinking_keep_going">Продолжать</string>
+    <string name="session_thinking_ask_failed">Не удалось связаться с моделью. Она продолжает думать</string>
     <string name="session_status_needs_input">Нужен ваш ответ</string>
     <string name="session_status_done">Готово</string>
 
@@ -257,6 +275,17 @@
     <string name="session_server_reconnecting">Повторное подключение к %1$s…</string>
     <string name="session_server_connect_failed">Не удалось подключиться к %1$s</string>
     <string name="session_server_sign_in_failed">Не удалось войти на %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho закрыт на %1$s</string>
+    <string name="session_server_switched_off">Доступ с телефона выключен на %1$s</string>
+    <string name="session_server_lost">%1$s выключен или без интернета</string>
+    <string name="session_server_not_connected">%1$s не подключён</string>
+    <string name="session_server_no_internet">У вас нет интернета</string>
+    <string name="session_server_chats_readable">Ваши чаты по-прежнему можно читать здесь</string>
+    <string name="session_server_maybe_closed">Возможно, OpenRho там закрыт</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Последний раз в сети: %1$s</string>
+    <string name="session_server_seen_just_now">Последний раз в сети: только что</string>
     <string name="session_server_pair_again">Создать пару снова</string>
     <string name="session_server_try_again_click_label">попробовать снова</string>
     <string name="session_server_pair_again_click_label">создать пару снова</string>
@@ -322,9 +351,6 @@
     <string name="session_context_accessibility_value">Использовано %1$d%% из %2$s токенов</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Что делает этот проект?</string>
-    <string name="session_starter_code_tour">Кратко расскажи, как устроен код</string>
-    <string name="session_starter_recent_changes">Что здесь недавно изменилось?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Не удалось обновить вывод</string>

@@ -5,12 +5,10 @@ import ai.opencode.core.motion.AmbientClock
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.HouseMotion
 import ai.opencode.core.motion.MotionFrameAction
-import ai.opencode.core.motion.MotionPhase
-import ai.opencode.core.motion.MotionRole
-import ai.opencode.core.motion.MotionTunables
 import ai.opencode.core.motion.motionBlurReveal
 import ai.opencode.core.motion.motionFrameLoop
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.ui.LoadingSession
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -113,7 +111,7 @@ object EmptyStateTunables {
  * is `Motion.swap`'s.
  */
 object MarkLoadingTunables {
-    const val appearDelay = 0.3
+    const val appearDelay = 0.25
 }
 
 /**
@@ -165,7 +163,7 @@ internal fun markLoadingIsPaused(loadingSince: Double?, isHidden: Boolean, settl
     isHidden || loadingSince == null || settled
 
 /**
- * The still chat-bubbles glyph after a single delayed fade (iOS `MarkLoadingView`).
+ * Grey shapes of a session ([LoadingSession]) after a single delayed fade (iOS `MarkLoadingView`).
  * [isHidden] pauses it (a background scene, a hidden list, an off-screen row).
  */
 @Composable
@@ -183,16 +181,7 @@ fun MarkLoadingView(loadingSince: Double?, isHidden: Boolean = false, modifier: 
             MotionFrameAction.Continue
         }
     }
-    val glyph = with(LocalDensity.current) { (EmptyStateTunables.glyphSize * fontScale).dp }
-    OpenCodeIcon(
-        "bubble.left.and.bubble.right",
-        contentDescription = null,
-        modifier = modifier.size(glyph).graphicsLayer {
-            // House #12: the loading mark is still after its one fade-in.
-            alpha = timing.opacity(now).toFloat()
-        },
-        tint = OpenCodeTheme.colors.secondaryText,
-    )
+    LoadingSession(modifier.graphicsLayer { alpha = timing.opacity(now).toFloat() }, paused = isHidden)
 }
 
 /**

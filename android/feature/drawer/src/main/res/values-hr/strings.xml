@@ -14,6 +14,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Označi kao\npročitano</string>
     <string name="drawer_catch_up_swipe_keep_unread">Ostavi\nnepročitano</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Za vas</string>
+    <string name="drawer_for_you_leave_description">Napusti Za vas</string>
+    <string name="drawer_for_you_later">Kasnije</string>
+    <string name="drawer_for_you_done">Gotovo</string>
+    <string name="drawer_for_you_sent">Poslano</string>
+    <string name="drawer_for_you_open_action">Pogledajte što vam agenti pokazuju i što vas pitaju</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Zatvori popis sesija</string>
 
@@ -21,6 +29,10 @@
     <string name="drawer_delete_session_title">Izbrisati „%1$s”?</string>
     <string name="drawer_delete_session_message">Time se sesija uklanja s poslužitelja za sve klijente.</string>
     <string name="drawer_new_session">Nova sesija</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sesija</string>
+    <string name="drawer_side_code">Kod</string>
+    <string name="drawer_side_label">Sesija ili kod</string>
     <string name="drawer_start_voice_call_description">Pokreni glasovni poziv</string>
 
     <!-- Archived page -->
@@ -85,8 +97,6 @@
     <string name="drawer_delete_sessions_message">Time se uklanjaju s poslužitelja za sve klijente.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Potreban je vaš unos</string>
-    <string name="drawer_inbox_working">U tijeku</string>
     <string name="drawer_inbox_unread">Nepročitano</string>
 
     <!-- Drawer button -->
@@ -134,8 +144,8 @@
     <string name="drawer_row_pinned_state">Prikvačeno</string>
     <string name="drawer_row_muted_state">Utišano</string>
     <string name="drawer_row_hidden_state">Skriveni</string>
-    <string name="drawer_row_needs_input_state">Potreban je vaš unos</string>
-    <string name="drawer_row_working_state">U tijeku</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Pokrenuo %1$s</string>
     <string name="drawer_row_unread_state">Nepročitano</string>
     <string name="drawer_row_unsent_failed_state">Slanje nije uspjelo</string>
     <string name="drawer_row_unsent_sending_state">Slanje</string>
@@ -190,4 +200,5 @@
     <string name="drawer_appearance_preview_change_scroll">Zadrži položaj pomicanja dok tekst pristiže.</string>
     <string name="drawer_appearance_preview_change_tools">Neka **napredak alata** bude pregledan.</string>
     <string name="drawer_notifications_change_error">Nije moguće promijeniti obavijesti. Pokušaj ponovno.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Vaš poslužitelj treba noviji OpenRho.</string>
 </resources>

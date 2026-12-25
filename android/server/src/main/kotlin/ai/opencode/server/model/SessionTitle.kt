@@ -8,7 +8,7 @@ import ai.opencode.server.R
  * sheet, Catch Up, switcher, notices, notifications, widgets, shortcuts, search, voice).
  *
  * A real server title always wins. Until the server names a session (free models never do), it
- * reads as its first prompt on one line; only when nothing is known does it read "Untitled session".
+ * reads as its first prompt on one line; only when nothing is known does it read "New Chat".
  * V2 omits `Session.Info.title` for an unnamed session; [placeholder] is what this app stores then
  * (and what snapshots cached by earlier builds hold), so it counts as no title too.
  */

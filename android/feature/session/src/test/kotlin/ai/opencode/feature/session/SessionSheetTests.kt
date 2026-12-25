@@ -494,7 +494,7 @@ class SessionSheetTests {
             it.updatingSheet { copy(isRenaming = false, operation = SessionSheetFeature.Operation.Renaming) }
         }
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.RenameFinished>()) {
-            it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Rename Session", message = "Offline")) }
+            it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Rename Chat", message = "Offline")) }
         }
         assertEquals("Sheet", store.state.session?.title)
         store.send(sheet(SessionSheetFeature.Action.FailureDismissed)) { it.updatingSheet { copy(failure = null) } }
@@ -574,7 +574,7 @@ class SessionSheetTests {
         openSheet(store)
         store.send(sheet(SessionSheetFeature.Action.CompactTapped)) { it.updatingSheet { copy(operation = SessionSheetFeature.Operation.Compacting) } }
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.CompactFinished>()) {
-            it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Compact Session", message = "Nothing to compact")) }
+            it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Compact Chat", message = "Nothing to compact")) }
         }
         assertEquals(State.ActivePicker.session, store.state.activePicker)
         store.finish()
@@ -607,7 +607,7 @@ class SessionSheetTests {
         openSheet(store)
         store.send(sheet(SessionSheetFeature.Action.ForkTapped)) { it.updatingSheet { copy(operation = SessionSheetFeature.Operation.Forking) } }
         store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.ForkFinished>()) {
-            it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Fork Session", message = "Session not found")) }
+            it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Fork Chat", message = "Session not found")) }
         }
         store.finish()
     }
@@ -685,7 +685,7 @@ class SessionSheetTests {
                 it.updatingSheet { copy(operation = SessionSheetFeature.Operation.Exporting(OpenCodeExportFormat.Markdown)) }
             }
             store.receive(SessionSheetActionMatcher<SessionSheetFeature.Action.ExportFinished>()) {
-                it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Export Session", message = message)) }
+                it.updatingSheet { copy(operation = null, failure = SessionSheetFeature.Failure(title = "Couldn’t Export Chat", message = message)) }
             }
             store.send(sheet(SessionSheetFeature.Action.FailureDismissed)) { it.updatingSheet { copy(failure = null) } }
         }

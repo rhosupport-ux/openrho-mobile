@@ -33,6 +33,7 @@ import ai.opencode.feature.drawer.persistingSnapshot
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.settings.onboarding.ResonanceFeature
+import ai.opencode.feature.settings.start.StartFeature
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.SystemAction
@@ -60,7 +61,9 @@ import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.UrlErrorCode
 import ai.opencode.server.rhobear.RhobearAccount
+import ai.opencode.server.rhobear.RhobearPendingSignIn
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.keepingFirstPrompts
@@ -95,6 +98,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val pasteError: String? = null,
         /** The first run's Resonance onboarding. */
         val resonance: ResonanceFeature.State = ResonanceFeature.State(),
+        /** The first start around that pairing, and the three tabs. */
+        val start: StartFeature.State = StartFeature.State(),
         /** How the onboarding's last redeemed pairing arrives, so Try Again still lands it as the first (or a new) computer. */
         val resonanceRetryArrival: PairingArrival? = null,
         /** The phone's client tools' socket (Share Screen with Agents and the other call tools). */
@@ -127,6 +132,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val alternateURLs: List<String> = emptyList(),
         /** The pairing code's own addresses, preferred over the others (`OpenCodeServer.preferredURLs`). */
         val preferredURLs: List<String> = emptyList(),
+        /** What the computer calls itself (`OpenCodeServer.reportedHostname`). */
+        val reportedHostname: String? = null,
         val isScanningPairingCode: Boolean = false,
         val pendingPairing: PendingPairing? = null,
         val ignoredPendingPairingCount: Int = 0,
@@ -137,7 +144,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val lastViewedSessionIDs: Shared<Map<String, String>>,
         /** The RHOBEAR account "Your servers" lists, kept in the keychain. */
         val rhobearAccount: Shared<RhobearAccount?> = shared(ServerSharedKeys.rhobearAccount),
+        /**
+         * The sign-in waiting for the browser or the emailed link to come back on `openrho://auth/done`; only this phone
+         * holds its secret. Kept like a password, because Android may end the app while the person is in another one.
+         */
+        val pendingSignIn: Shared<RhobearPendingSignIn?> = shared(ServerSharedKeys.rhobearPendingSignIn),
         val account: AccountFlow = AccountFlow(),
+        val plans: PlansFlow = PlansFlow(),
     ) {
         sealed interface Connection {
             data object Idle : Connection
@@ -213,6 +226,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                         if (headerName.isEmpty()) null else OpenCodeServer.Header(headerName, header.value.trim())
                     },
                     preferredURLs = preferredURLs,
+                    reportedHostname = reportedHostname,
                 )
             }
 
@@ -231,7 +245,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                 if (address.isEmpty()) return localized(R.string.app_server_form_name_placeholder)
                 var target = server.copy(name = null, url = address)
                 val original = editingSavedServer
-                if (original != null && address != original.url) target = target.copy(alternateURLs = emptyList(), preferredURLs = emptyList())
+                if (original != null && address != original.url) target = target.copy(alternateURLs = emptyList(), preferredURLs = emptyList(), reportedHostname = null)
                 return target.friendlyName
             }
 
@@ -286,6 +300,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             password = server.password,
             alternateURLs = server.alternateURLs,
             preferredURLs = server.preferredURLs,
+            reportedHostname = server.reportedHostname,
             serverName = server.name ?: "",
             headers = server.headers,
         )
@@ -531,8 +546,11 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object LocalNetworkSettingsTapped : Action
         data class Home(val action: HomeFeature.Action) : Action
         data class Resonance(val action: ResonanceFeature.Action) : Action
+        data class Start(val action: StartFeature.Action) : Action
         /** Signing in to RHOBEAR and "Your servers" (AppFeatureAccount.kt). */
         data class Account(val action: AccountAction) : Action
+        /** The account's plan, and buying one through Google Play (AppFeaturePlans.kt). */
+        data class Plans(val action: PlansAction) : Action
         data class ClientTools(val action: ClientToolsFeature.Action) : Action
         data class DelegatorClientTools(val action: ClientToolsFeature.Action) : Action
         data class VoiceDelegatorLocated(val location: ClientToolsLocation) : Action
@@ -568,11 +586,24 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             embed = Action::Resonance,
             child = ResonanceFeature(),
         ),
+        scope(
+            state = { it.start },
+            setState = { s, start -> s.copy(start = start) },
+            action = { (it as? Action.Start)?.action },
+            embed = Action::Start,
+            child = StartFeature(),
+        ),
+        startRequests,
         resonanceRequests,
     )
         .onChange({ it.resonanceFlow }) { old, _, state -> mirrorResonance(old, state) }
         .onChange({ it.resonance.landing == ResonanceFeature.Landing.Connected }) { _, connected, state ->
             announceResonanceLanding(connected, state)
+        }
+        .onChange({ it.startNews }) { _, news, state -> tellAboutYou(news, state) }
+        .onChange({ it.shownChat }) { _, chat, state ->
+            if (chat == null || state.start.tab == StartFeature.Tab.Chat) return@onChange Reduced(state)
+            Reduced(state.copy(start = state.start.copy(tab = StartFeature.Tab.Chat)))
         }
 
     /**
@@ -639,7 +670,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         is Action.ForegroundChanged -> {
             if (state.isInForeground != action.isInForeground) AppLog.app.info { if (action.isInForeground) "Foreground" else "Background" }
-            Reduced(state.copy(isInForeground = action.isInForeground))
+            Reduced(state.copy(isInForeground = action.isInForeground), if (action.isInForeground) syncThinking(state) else Effect.none())
         }
         is Action.ServerURLChanged -> serverEdited(state, state.copy(serverURL = action.value))
         is Action.UsernameChanged -> serverEdited(state, state.copy(username = action.value))
@@ -691,7 +722,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                 else -> Reduced(next)
             }
         }
-        is Action.ServerTapped -> selectServer(action.server, state)
+        is Action.ServerTapped -> selectServer(
+            action.server,
+            if (action.server.isThisPhone) state.copy(resonance = state.resonance.copy(isFirstRun = false, isShowing = false)) else state,
+        )
         Action.ReturnToServerTapped -> state.returnServer?.let { selectServer(it, state) } ?: Reduced(state)
         is Action.ServerDeleted -> serverDeleted(state, action.server)
         Action.ScanPairingCodeTapped -> cancelConnection(beginScanningPairingCode(state.copy(pasteError = null)))
@@ -723,6 +757,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         is Action.CopyTextTapped -> copyText(state, action.text)
         is Action.Account -> reduceAccount(state, action.action)
+        is Action.Plans -> reducePlans(state, action.action)
         Action.CopyErrorReportTapped -> {
             val report = state.errorReport(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toString(), dependency(DateClient).now())
             copyText(state, report.orEmpty())
@@ -731,7 +766,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is Action.HomeResponse -> homeResponse(state, action)
         is Action.ServerSwitchTimedOut -> serverSwitchTimedOut(action.attemptID, state)
         is Action.Home -> home(state, action.action)
-        is Action.Resonance, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
+        is Action.Resonance, is Action.Start, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
     }
 
     /**
@@ -741,7 +776,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
      */
     private fun serverEdited(old: State, new: State): Reduced<State, Action> {
         if (old.server == new.server || new.connectionAttempt == null) return Reduced(new)
-        if (new.manualEntryDraft != null) return connect(new.copy(manualEntryDraft = new.server))
+        if (new.manualEntryDraft != null) return connect(new.copy(manualEntryDraft = new.server), pairing = new.connectionAttempt.pairing)
         return cancelConnection(new)
     }
 
@@ -763,14 +798,14 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val original = next.editingSavedServer
         // A changed address replaces the old one; stale pairing alternates must not silently
         // reconnect to the address the user just edited.
-        if (original != null && next.serverURL != original.url) next = next.copy(alternateURLs = emptyList(), preferredURLs = emptyList())
+        if (original != null && next.serverURL != original.url) next = next.copy(alternateURLs = emptyList(), preferredURLs = emptyList(), reportedHostname = null)
         next = next.copy(manualEntryDraft = next.server)
         // A server added from the drawer is switched to like a saved one; an edit of the server
         // in use reconnects it, which ends its Home first.
         val target = next.server
         val keepsHome = next.keepsHome(switchingTo = target)
         if (keepsHome) next = next.showingSwitch(target)
-        return connect(next, keepingHome = keepsHome)
+        return connect(next, keepingHome = keepsHome, pairing = PairingArrival.ofFirst(target, state.knownServers))
     }
 
     private fun home(state: State, action: HomeFeature.Action): Reduced<State, Action> = when (action) {
@@ -811,10 +846,18 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             val pending = NotificationDestination(serverKey = action.server.persistenceID, sessionID = action.sessionID)
             switchServer(action.server, state.copy(pendingNotification = pending), preservingPending = true)
         }
+        is HomeFeature.DelegateAction.NewSessionOnServerTapped -> {
+            val pending = SystemAction(
+                serverKey = SessionDirectory.serverKey(action.server.persistenceID),
+                destination = SystemAction.Destination.Draft(projectID = null),
+            )
+            switchServer(action.server, state.copy(pendingSystemAction = pending), preservingPending = true)
+        }
         is HomeFeature.DelegateAction.ServerRenamed -> Reduced(renameServer(action.server, action.name, state))
         is HomeFeature.DelegateAction.EditServerRequested -> Reduced(editServer(action.server, state))
         is HomeFeature.DelegateAction.ServerRemovalConfirmed -> serverDeleted(state, action.server)
         HomeFeature.DelegateAction.PairServerRequested -> Reduced(beginScanningPairingCode(state))
+        HomeFeature.DelegateAction.SignInRequested -> Reduced(state, Effect.send(Action.Account(AccountAction.Opened)))
         HomeFeature.DelegateAction.AddServerRequested -> Reduced(beginNewServer(state))
     }
 
@@ -905,7 +948,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val sessionID = when (val destination = action.destination) {
             is SystemAction.Destination.Session -> destination.id
             SystemAction.Destination.LastViewed -> next.lastViewedSessionIDs.value[server.persistenceID]
-            is SystemAction.Destination.Draft -> null
+            is SystemAction.Destination.Draft, is SystemAction.Destination.Words -> null
         }
         if (sessionID != null && home.sessions.none { it.id == sessionID }) {
             val client = dependency(OpenCodeClient)

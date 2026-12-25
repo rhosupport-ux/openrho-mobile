@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Görünüş</string>
     <string name="settings_appearance_mode_header">Rejim</string>
+    <string name="settings_appearance_mode_menu">Açıq və ya Tünd</string>
     <string name="settings_appearance_theme">Mövzu</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirişlər</string>
     <string name="settings_email_support">Dəstəyə e-poçt göndərin</string>
-    <string name="settings_notifications_notify_about">Nə haqqında bildirilsin</string>
-    <string name="settings_notifications_level_all">Hər şey</string>
-    <string name="settings_notifications_level_attention">Yalnız mənə ehtiyac olanda</string>
+    <string name="settings_privacy_policy">Məxfilik Siyasəti</string>
+    <string name="settings_licenses_title">Açıq Mənbə Lisenziyaları</string>
+    <string name="settings_notifications_kind_needs_you">Sizi gözləyir</string>
+    <string name="settings_notifications_kind_finished">Bitdi</string>
+    <string name="settings_notifications_kind_failed">Nəsə səhv getdi</string>
+    <string name="settings_notifications_kind_other_agents">Sizin öz Claude və ya Codex soruşur</string>
+    <string name="settings_notifications_hide_words">Kilid ekranında sözləri gizlət</string>
+    <string name="settings_notifications_hide_words_summary">Sözlər gizli olduqda bildiriş yalnız agentinizin bitdiyini və ya sizi gözlədiyini deyir.</string>
     <string name="settings_notifications_off_footer">Sessiya bitəndə, sual verəndə və ya icazə lazım olanda bildiriş alın.</string>
     <string name="settings_notifications_blocked_footer">Android tənzimləmələrində OpenRho üçün bildirişlər söndürülüb.</string>
     <string name="settings_notifications_unsupported_footer">Bu server bildirişləri dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Orta</string>
     <string name="settings_sessions_verbosity_high">Yüksək</string>
     <string name="settings_sessions_verbosity_low_summary">Alət çağırışları bir sətirə yığılır.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Hər alət çağırışı ayrıca sətirdə göstərilir.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell əmrləri, redaktələr və düşüncələrin təfərrüatları da göstərilir.</string>
-    <string name="settings_sessions_show_thinking">Düşünməni göstər</string>
+    <string name="settings_sessions_verbosity_medium_summary">Agent işləyərkən hər alət çağırışı ayrıca sətirdə göstərilir.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell əmrləri və redaktələrin təfərrüatları da göstərilir.</string>
+    <string name="settings_sessions_thinking">Düşünmə</string>
+    <string name="settings_sessions_thinking_open">Həmişə açıq</string>
+    <string name="settings_sessions_thinking_folded">Yığılmış</string>
+    <string name="settings_sessions_thinking_hidden">Gizli</string>
     <string name="settings_sessions_new_sessions_header">Yeni sessiyalar</string>
     <string name="settings_sessions_server_default">Serverin standartı</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
@@ -90,6 +99,40 @@
         <item quantity="one">Bütün %1$d serveri göstər</item>
         <item quantity="other">Bütün %1$d serveri göstər</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Bu telefon açar əlavə etsin</string>
+    <string name="settings_keydoor_let_in">Bu telefona icazə ver</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s bu telefonu hələ tanmır. Bir dəfə icazə verin, sonra provayderləri burada görünür və açarları istənilən yerdən əlavə edə bilərsiniz.</string>
+    <string name="settings_keydoor_start">Kodu skan et</string>
+    <string name="settings_keydoor_hint">Kompüterinizdə OpenRho-da Cihazlar bölməsini açıb Telefon açar əlavə etsin seçimini edin.</string>
+    <string name="settings_keydoor_no_camera">Kamera yoxdur?</string>
+    <string name="settings_keydoor_use_digits">Onda rəqəmdən istifadə edin</string>
+    <string name="settings_keydoor_without_camera">Kompüterinizdə OpenRho-da Cihazlar bölməsini açıb Telefon açar əlavə etsin seçimini edin. Rəqəmlə də işləyir.</string>
+    <string name="settings_keydoor_camera_off">Kompüterinizdəki kodu skan etmək üçün Tənzimləmələrdə kamera icazəsi verin və ya rəqəmdən istifadə edin.</string>
+    <string name="settings_keydoor_digits">Kompüterinizdə kodun altından “Kamera yoxdur?” seçin və bu rəqəmi yazın:</string>
+    <string name="settings_keydoor_answer">Sonra kompüterinizdə göstərilən dörd rəqəmi yazın:</string>
+    <string name="settings_keydoor_answer_label">Dörd rəqəm</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Düzgün rəqəm deyil. %1$d cəhd qalıb.</item>
+        <item quantity="other">Düzgün rəqəm deyil. %1$d cəhd qalıb.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Kodu skan edin</string>
+    <string name="settings_keydoor_connecting">%1$s-ə qoşulur…</string>
+    <string name="settings_keydoor_connected">%1$s-ə qoşulub</string>
+    <string name="settings_keydoor_other_code">Bu fərqli koddur. Kompüterinizdə Telefon açar əlavə etsin altındakı kodu skan edin.</string>
+    <string name="settings_keydoor_unsupported">%1$s üzərindəki OpenRho bunun üçün köhnəlib. Orada yeniləyin, sonra yenidən cəhd edin.</string>
+    <string name="settings_keydoor_closed">Bu kodun vaxtı bitdi. Kompüterinizdə yenə Telefon açar əlavə etsin seçin.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s kodu göstərən server deyil, ona görə heç nə qoşulmadı. Əvvəlcə həmin serverə keçin, sonra yenidən cəhd edin.</string>
+    <string name="settings_keydoor_wrong_digits">Üç səhv cəhd. Yeni rəqəmlərlə yenidən başlayın.</string>
+    <string name="settings_keydoor_unreachable">%1$s ilə əlaqə qurulmadı. Açıldığını və OpenRho-nun açıq olduğunu yoxlayın.</string>
+    <string name="settings_keydoor_other">Bu işləmədi. Yenidən cəhd edin.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s bu telefonu hələ tanmır. Əvvəlcə açar əlavə etməsinə icazə verin.</string>
+    <string name="settings_keydoor_key_gone">Bu açar artıq %1$s üzərində deyil.</string>
+    <string name="settings_keydoor_key_format">Bu, API açarına oxşamır.</string>
+    <string name="settings_keydoor_key_refused">%1$s bu açarı saxlaya bilmədi.</string>
+    <string name="settings_keydoor_key_footer">Açarı yalnız %1$s aça bilər. O, orada saxlanılır və heç bir telefon onu geri oxuya bilmir.</string>
+    <string name="settings_keydoor_away_footer">Açarlar %1$s üzərində saxlanılır. Buradan OpenAI və Google açarlarını əlavə edə bilərsiniz. Qalan hər şey kompüterinizdə edilir.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Əlaqələr</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">%1$s daxil olmaq üçün bu əmri işə salır.</string>
     <string name="settings_connections_run_command">Əmri işə sal</string>
     <string name="settings_connections_command_waiting">Əmrin bitməsi gözlənilir</string>
-    <string name="settings_connections_claude_description">Claude planınızdan və ya başqa bir Claude Code girişindən istifadə edin. Əvvəlcə %1$s üzərində Claude Code quraşdırın və orada daxil olun.</string>
     <string name="settings_connections_connected_title">%1$s qoşuldu</string>
     <string name="settings_connections_loading_models">Modellər yüklənir…</string>
     <string name="settings_connections_choose_model">Model seçin</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">%1$s hesabından hər yerdə çıxış edilsin?</string>
     <string name="settings_connections_remove_description">%1$s %2$s üzərində bu hesabdan istifadəni dayandıracaq.</string>
     <string name="settings_connections_needs_sign_in">Daxil olmaq lazımdır</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Bacarıqlar</string>
+    <string name="settings_skills_empty">%1$s üzərində hələ bacarıq yoxdur. Onları orada OpenRho-da əlavə edin.</string>
+    <string name="settings_skills_load_failed_title">Bacarıqlar yüklənmədi</string>
+    <string name="settings_skills_loading">Bacarıqlar yüklənir</string>
+    <string name="settings_skills_on">Açıqdır</string>
+    <string name="settings_skills_gone">Bu bacarıq artıq yoxdur</string>
+    <string name="settings_skills_turn_failed_on">%1$s açılmadı</string>
+    <string name="settings_skills_turn_failed_off">%1$s sönmedi</string>
+    <string name="settings_connectors_title">Konnektorlar</string>
+    <string name="settings_connectors_empty">%1$s üzərində hələ konnektor yoxdur. Onları orada OpenRho-da əlavə edin.</string>
+    <string name="settings_connectors_load_failed_title">Konnektorlar yüklənmədi</string>
+    <string name="settings_connectors_loading">Konnektorlar yüklənir</string>
+    <string name="settings_connectors_state_ready">Hazırdır</string>
+    <string name="settings_connectors_state_connecting">Qoşulur</string>
+    <string name="settings_connectors_state_needs_sign_in">Giriş tələb olunur</string>
+    <string name="settings_connectors_state_off">Söndürülüb</string>
+    <string name="settings_connectors_state_failed">Qoşulmadı</string>
+    <string name="settings_connectors_sign_in">Daxil ol</string>
+    <string name="settings_connectors_sign_in_on_computer">%1$s-da daxil olun</string>
+    <string name="settings_connectors_change_at_computer">Bunu %1$s-da dəyişin</string>
+    <string name="settings_connectors_try_again">Yenidən cəhd et</string>
+    <string name="settings_connectors_sign_in_failed">%1$s-a daxil olmaq alınmadı</string>
+    <string name="settings_connectors_may">Agentlərin %1$s ilə nə edə biləcəyi</string>
+    <string name="settings_connectors_may_allow">İcazəli</string>
+    <string name="settings_connectors_may_ask">Soruş</string>
+    <string name="settings_connectors_may_never">Heç vaxt</string>
+    <string name="settings_connectors_may_reads">Oxuyur</string>
+    <string name="settings_connectors_allow_title">%1$s icazə verilsin?</string>
+    <string name="settings_connectors_allow_away">%1$s sizdən soruşmadan istifadə edəcək, serverinizdə də.</string>
+    <string name="settings_connectors_no_lock">Bu telefonun ekran kilidi yoxdur. Əvvəlcə Android tənzimləmələrində qoyun, sonra yenidən İcazəli seçin.</string>
+    <string name="settings_connectors_may_note">Soruş: agentlər istifadə etməzdən əvvəl hər dəfə soruşur. İcazəli: yalnız göndərmədən və ya silmədən əvvəl soruşur. Heç vaxt: heç bir agent ondan istifadə etmir. Oxuyur: siz seçməyənə qədər agentlər onunla oxuyur, amma bir şey dəyişməzdən əvvəl soruşur.</string>
+    <string name="settings_connectors_change_failed">%1$s dəyişdirilə bilmədi</string>
+    <string name="settings_connectors_unknown_reason">Server bu konnektorun nə olduğunu demədi.</string>
+    <string name="settings_connectors_reason_title">%1$s qoşula bilmədi</string>
+    <string name="settings_capabilities_unreachable_title">%1$s ilə əlaqə qurulmadı</string>
+    <string name="settings_capabilities_unreachable_description">Yandırıldığını və OpenRho-nun açıq olduğunu yoxlayın.</string>
+    <string name="settings_capabilities_unreachable">%1$s ilə əlaqə qurulmadı. Yandırıldığını və OpenRho-nun açıq olduğunu yoxlayın.</string>
+    <string name="settings_capabilities_update_title">%1$s üçün OpenRho-nu yeniləyin</string>
+    <string name="settings_capabilities_update_description">Onun versiyasında bu siyahı hələ yoxdur.</string>
+    <string name="settings_capabilities_too_old">Orada OpenRho bunun üçün çox köhnədir. Yeniləyin, sonra yenidən cəhd edin.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Aktivdir</string>
     <string name="settings_value_off">Söndürülüb</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Səs</string>
     <string name="settings_voice_call_setup_header">Zəng tənzimləmələri</string>
+    <string name="settings_voice_read_aloud_header">Səsli oxu</string>
+    <string name="settings_voice_read_aloud_automatic">Avtomatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android-in diliniz üçün istifadə etdiyi səs</string>
+    <string name="settings_voice_read_aloud_numbered">Səs %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Daha çox səsi Android-in mətnin səsləndirilməsi ayarlarından endirin.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Tənzimləmələrdə, bu %1$s-dakı Modellərdə daha biri var: %2$s, ingiliscə üçün.</string>
+    <string name="settings_voice_read_aloud_downloaded">Yüklənib · ingiliscə oxuyur</string>
+    <string name="settings_voice_read_aloud_sample">Salam, mən Rho. Cavablarınızı belə oxuyuram.</string>
+    <string name="settings_voice_read_aloud_failed">Bu səsi oxutmaq mümkün olmadı.</string>
+    <string name="settings_voice_key_signed_in">Daxil olunub</string>
     <string name="settings_voice_calls_header">Zənglər</string>
     <string name="settings_voice_raise_to_talk_hint">Sessiyada telefonu qulağınıza qaldıranda qulaq dinamiki ilə zəng başlatmağı açın və ya bağlayın</string>
     <string name="settings_voice_enable">Səsi aktivləşdir</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Bir serverə çatabilən telefonları görmək və ya silmək üçün orada OpenRho-da Machines bölməsini açın.</string>
     <string name="settings_servers_header">Serverlər</string>
     <string name="settings_servers_edit_server">%1$s redaktə et…</string>
     <string name="settings_servers_rename_message">Bu addan yalnız bu %1$s istifadə edir. Serverin öz adından istifadə etmək üçün sahəni boş saxlayın.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Kameranı QR koda yönəldin</string>
     <string name="settings_pairing_paste_link">Cütləşdirmə linkini yapışdır</string>
     <string name="settings_pairing_computer_hint">Serverinizdə OpenRho masaüstü tətbiqində Tənzimləmələr → Cütləşdirmə bölməsini açın və ya terminalda rho pair əmrini işə salın.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">İndi işdə</string>
+    <string name="settings_at_work_now_checking">Yoxlanılır…</string>
+    <string name="settings_at_work_now_at_work">İşdə</string>
+    <string name="settings_at_work_now_quiet">Sükut</string>
+    <string name="settings_at_work_now_off">Söndürülüb və ya əlçatan deyil</string>
+    <string name="settings_at_work_now_sign_in_failed">Giriş uğursuz oldu</string>
+    <string name="settings_at_work_now_processor">Proessor</string>
+    <string name="settings_at_work_now_memory">Yaddaş</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% yüklənmə</string>
+    <string name="settings_at_work_now_free">%1$s boşdur</string>
+    <string name="settings_at_work_now_free_of">%1$s / %2$s boşdur</string>
+    <string name="settings_at_work_now_not_known">Məlum deyil</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Aşağı</string>
+    <string name="settings_at_work_now_update">Bunu görmək üçün bu serverdəki OpenRho-nu yeniləyin</string>
+    <string name="settings_at_work_now_add_computer">Agentlərini görmək üçün server əlavə edin.</string>
+    <string name="settings_at_work_now_last_seen">Son görülmə: %1$s</string>
+    <string name="settings_at_work_now_just_now">indi</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d dəq əvvəl</string>
+    <string name="settings_at_work_now_hours_ago">%1$d saat əvvəl</string>
+    <string name="settings_at_work_now_days_ago">%1$d gün əvvəl</string>
+    <string name="settings_at_work_now_helper_one">və 1 köməkçi</string>
+    <string name="settings_at_work_now_helpers_many">və %1$d köməkçi</string>
+    <string name="settings_at_work_now_untitled">Adsız sessiya</string>
+    <string name="settings_at_work_now_opens">Bu sessiyanı açır</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Aşağı</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s və 1 köməkçi</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s və %3$d köməkçi</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s və 1 köməkçi</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s və %2$d köməkçi</string>
 </resources>

@@ -52,9 +52,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">အကြောင်းကြားချက်များ</string>
     <string name="settings_email_support">အကူအညီသို့ အီးမေးလ်ပို့ရန်</string>
-    <string name="settings_notifications_notify_about">အကြောင်းကြားမည့်အရာ</string>
-    <string name="settings_notifications_level_all">အရာအားလုံး</string>
-    <string name="settings_notifications_level_attention">မိမိကို လိုအပ်သည့်အခါမှသာ</string>
     <string name="settings_notifications_off_footer">စက်ရှင်တစ်ခု ပြီးဆုံးသည့်အခါ၊ မေးခွန်းမေးသည့်အခါ သို့မဟုတ် ခွင့်ပြုချက် လိုအပ်သည့်အခါ အကြောင်းကြားချက် ရယူပါ။</string>
     <string name="settings_notifications_blocked_footer">Android ဆက်တင်များတွင် OpenRho အတွက် အကြောင်းကြားချက်များကို ပိတ်ထားသည်။</string>
     <string name="settings_notifications_unsupported_footer">ဤဆာဗာသည် အကြောင်းကြားချက်များကို ပံ့ပိုးမထားပါ။ သင့်ဆာဗာရှိ OpenRho ကို အပ်ဒိတ်လုပ်ပါ။</string>
@@ -73,9 +70,12 @@
     <string name="settings_sessions_verbosity_medium">အလယ်အလတ်</string>
     <string name="settings_sessions_verbosity_high">မြင့်</string>
     <string name="settings_sessions_verbosity_low_summary">ကိရိယာ ခေါ်သုံးမှုများကို တစ်ကြောင်းတည်းတွင် ချုံ့ပြသည်။</string>
-    <string name="settings_sessions_verbosity_medium_summary">ကိရိယာ ခေါ်သုံးမှုတစ်ခုစီကို သီးခြားတစ်ကြောင်းစီ ပြသည်။</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell အမိန့်များ၊ တည်းဖြတ်မှုများနှင့် အတွေးများ၏ အသေးစိတ်ကိုပါ ပြသည်။</string>
-    <string name="settings_sessions_show_thinking">စဉ်းစားမှုကို ပြပါ</string>
+    <string name="settings_sessions_verbosity_medium_summary">အေးဂျင့် အလုပ်လုပ်နေစဉ် ကိရိယာ ခေါ်သုံးမှုတစ်ခုစီကို သီးခြားတစ်ကြောင်းစီ ပြသည်။</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell အမိန့်များနှင့် တည်းဖြတ်မှုများ၏ အသေးစိတ်ကိုပါ ပြသည်။</string>
+    <string name="settings_sessions_thinking">စဉ်းစားမှု</string>
+    <string name="settings_sessions_thinking_open">အမြဲဖွင့်ထား</string>
+    <string name="settings_sessions_thinking_folded">ခေါက်ထား</string>
+    <string name="settings_sessions_thinking_hidden">ဝှက်ထား</string>
     <string name="settings_sessions_new_sessions_header">စက်ရှင်အသစ်များ</string>
     <string name="settings_sessions_server_default">ဆာဗာ မူရင်း</string>
     <string name="settings_sessions_default_agent">မူရင်း အေးဂျင့်</string>
@@ -88,6 +88,8 @@
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="other">ဆာဗာ %1$d ခုလုံးကို ပြပါ</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">ချိတ်ဆက်မှုများ</string>
@@ -146,7 +148,6 @@
     <string name="settings_connections_command_note">အကောင့်ဝင်ရန် %1$s သည် ဤအမိန့်ကို လုပ်ဆောင်ပါမည်။</string>
     <string name="settings_connections_run_command">အမိန့် လုပ်ဆောင်ပါ</string>
     <string name="settings_connections_command_waiting">အမိန့် ပြီးဆုံးရန် စောင့်ဆိုင်းနေသည်</string>
-    <string name="settings_connections_claude_description">သင့် Claude အစီအစဉ် သို့မဟုတ် အခြား Claude Code အကောင့်ကို အသုံးပြုပါ။ %1$s တွင် Claude Code ကို ထည့်သွင်းပြီး ၎င်းတွင် အရင် အကောင့်ဝင်ပါ။</string>
     <string name="settings_connections_connected_title">%1$s ချိတ်ဆက်ပြီးပါပြီ</string>
     <string name="settings_connections_loading_models">မော်ဒယ်များကို တင်နေသည်…</string>
     <string name="settings_connections_choose_model">မော်ဒယ်တစ်ခု ရွေးပါ</string>
@@ -223,6 +224,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">အသံ</string>
     <string name="settings_voice_call_setup_header">ခေါ်ဆိုမှု ဆက်တင်</string>
+    <string name="settings_voice_read_aloud_header">အသံထွက်ဖတ်ခြင်း</string>
+    <string name="settings_voice_read_aloud_automatic">အလိုအလျောက်</string>
+    <string name="settings_voice_read_aloud_automatic_detail">သင့်ဘာသာစကားအတွက် Android အသုံးပြုသော အသံ</string>
+    <string name="settings_voice_read_aloud_numbered">အသံ %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android ၏ စာမှစကားပြော ဆက်တင်များတွင် အသံများ ထပ်မံဒေါင်းလုဒ်လုပ်ပါ။</string>
+    <string name="settings_voice_read_aloud_sample">မင်္ဂလာပါ၊ ကျွန်တော် Rho ပါ။ သင့်အဖြေများကို ဒီလိုဖတ်ပြပါတယ်။</string>
+    <string name="settings_voice_read_aloud_failed">ဤအသံကို ဖွင့်၍မရပါ။</string>
     <string name="settings_voice_calls_header">ခေါ်ဆိုမှုများ</string>
     <string name="settings_voice_raise_to_talk_hint">စက်ရှင်တွင် ဖုန်းကို နားနားကပ်လိုက်လျှင် နားကြပ်စပီကာမှ ခေါ်ဆိုမှု စတင်ခြင်းကို ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန်</string>
     <string name="settings_voice_enable">အသံကို ဖွင့်ပါ။</string>

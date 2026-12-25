@@ -146,8 +146,11 @@ private fun SessionFeature.sessionCreated(
     }
     // A call on the draft moves onto its session, as if it started there.
     val call: Effect<Action> = if (s.voice?.isOnDraft == true) Effect.send(Action.voicePresented(VoiceFeature.Action.DraftSessionCreated(session))) else Effect.none()
+    // The chat's own connectors replace the choices kept before it existed.
+    val connectors = if (s.isChatSide) Effect.send(Action.ChatConnectorsRequested) else Effect.none()
+    if (s.isChatSide) s = s.copy(chatConnectors = s.chatConnectors.copy(draft = emptyList()))
     val pending = startPendingWork(s, attempt = RequestDockFeature.State.LoadAttempt.Initial)
-    return Reduced(pending.state, Effect.merge(pending.effect, call))
+    return Reduced(pending.state, Effect.merge(pending.effect, call, connectors))
 }
 
 private fun SessionFeature.promptFailed(
@@ -169,7 +172,7 @@ private fun SessionFeature.promptFailed(
         if (!s.hasPendingLocalPrompt) s = s.copy(isAwaitingReply = false)
         return Reduced(s, publishCache(s))
     }
-    s = markFailed(pending, reason = action.error.message, state = s)
+    s = markFailed(pending, reason = chatRefusalMessage(action.error) ?: action.error.message, state = s)
     // Sends behind it wait for Retry or Delete, so nothing is working.
     if (!s.hasMovingLocalPrompt) s = s.copy(isAwaitingReply = false)
     haptics.play(Haptic.error)

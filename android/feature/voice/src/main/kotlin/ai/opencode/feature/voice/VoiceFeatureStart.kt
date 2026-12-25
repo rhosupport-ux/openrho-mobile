@@ -8,11 +8,13 @@ import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
+import ai.opencode.core.store.Send
 import ai.opencode.core.store.cancellable
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -34,7 +36,84 @@ fun VoiceFeature.State.setActiveRoute(
     usesSessionDelegator = usesSessionDelegator,
 )
 
+/** A new call's clean slate, whatever it runs on. */
+private fun beginCall(state: VoiceFeature.State): VoiceFeature.State {
+    dependency(VoiceCallSounds).voice(VoiceCallHaptic.callStarted)
+    val uuid = dependency(UuidClient)
+    AppLog.voice.notice("Call starting")
+    return state.copy(callLogID = if (dependency(VoiceCallLogClient).recorder == null) null else uuid.next())
+        .withPhase(VoiceFeature.State.Phase.Connecting)
+        // Every call opens a fresh, unmuted microphone.
+        .copy(
+            isMuted = false,
+            isAudioInterrupted = false,
+            isReconnecting = false,
+            isAssistantSpeaking = false,
+            connectedAt = null,
+            callNote = null,
+        ).clearLiveReply().copy(
+            adoptedDraftSessionID = null,
+            // A new call explains itself to each session again.
+            handoffs = emptyMap(),
+            sessionDelegator = state.sessionDelegator.resetForCallStart(),
+            // What this conversation said so far is an earlier call's now.
+            previousCallTail = state.tail.lines,
+            visitedSessionIDs = emptyList(),
+            lastMove = null,
+            userLooking = false,
+            startedTarget = state.target,
+            startedViewing = state.viewing,
+        )
+}
+
+/** The call on this phone alone: its audio starts with the tap, and the call adopts it once its ears are ready. */
+private fun VoiceFeature.startFreeCall(state: VoiceFeature.State): Reduced<VoiceFeature.State, VoiceFeature.Action> {
+    val next = beginCall(state).setActiveRoute(VoiceRoute.OnDevice, usesDelegator = false).copy(
+        callPlace = null,
+        diagnosesFailure = true,
+        delegatorResponseID = null,
+        callPresenceID = dependency(UuidClient).next(),
+    )
+    next.atEarBox.current = next.isAtEar
+    val atEar = next.isAtEar
+    val sounds = dependency(VoiceCallSounds)
+    val voiceAudio = dependency(VoiceAudioClient)
+    val voiceCall = dependency(VoiceCallClient)
+    val effect = Effect.run<VoiceFeature.Action> { send ->
+        val preparedAudio = voiceAudio.prepare(atEar)
+        val events = try {
+            voiceCall.startFree(atEar)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            if (currentCoroutineContext().isActive) sounds.cancelPendingStart()
+            AppLog.voice.error("Voice call start failed: ${error.javaClass.simpleName}")
+            send(VoiceFeature.Action.CallEnded(errorMessage = error.localizedMessage ?: error.toString()))
+            return@run
+        } finally {
+            withContext(NonCancellable) { voiceAudio.discardPrepared(preparedAudio) }
+        }
+        deliver(events, send)
+    }.cancellable(VoiceFeature.CancelID.Call, cancelInFlight = true)
+    return Reduced(next, effect)
+}
+
+/** A started call's events until it ends, and how it ended. */
+private suspend fun deliver(events: Flow<VoiceCallEvent>, send: Send<VoiceFeature.Action>) {
+    try {
+        events.collect { event -> send(VoiceFeature.Action.CallEvent(event)) }
+        send(VoiceFeature.Action.CallEnded(errorMessage = null))
+    } catch (error: CancellationException) {
+        throw error
+    } catch (_: RealtimeClientError.Dropped) {
+        send(VoiceFeature.Action.CallDropped)
+    } catch (error: Exception) {
+        send(VoiceFeature.Action.CallEnded(errorMessage = error.localizedMessage ?: error.toString()))
+    }
+}
+
 internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFeature.State, VoiceFeature.Action> {
+    if (state.talksFree) return startFreeCall(state)
     var next = state
     val target = next.target
     val selectedEngine = next.resolvedEngine
@@ -71,6 +150,11 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
             serverVoiceSupport = ServerVoiceSupport.unknown,
         )
     }
+    // Unknown isn't “no key”: a broker that hasn't said what it holds (since launch or its last
+    // reconnect, or it didn't answer) is asked once first.
+    val asksModels = !omniEngine && serverVoiceEnabled && selectedEngine != VoiceEngine.grok &&
+        next.voiceModelsByServer[brokerServer.persistenceID].let { it == null || it == ServerVoiceModelsAnswer.NoAnswer }
+    val modelsEpoch = VoiceModelsCache.epoch(brokerServer.persistenceID)
     val previousSupport = if (omniEngine) ServerVoiceSupport.unknown else next.serverVoiceSupport
     val previousCached = if (omniEngine) null else next.serverVoiceSupportByServer[brokerServer.persistenceID]
     val initialSupport = if (omniEngine) ServerVoiceSupport.unknown else if (previousSupport != ServerVoiceSupport.unknown) previousSupport else previousCached ?: ServerVoiceSupport.unknown
@@ -91,57 +175,37 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
     }
 
     /** Automatic, once `server` turns out to have no voice routes: the next provider that can place the call. A pick never moves. */
-    val movedOn: (OpenCodeServer) -> VoiceBroker? = movedOn@{ server ->
+    val movedOn: (OpenCodeServer, VoiceReadiness) -> VoiceBroker? = movedOn@{ server, known ->
         if (!broker.isAutomatic) return@movedOn null
         VoiceBroker(
             choice = VoiceServerChoice.Automatic,
             connected = target.server,
             saved = saved,
-            readiness = readiness.copy(support = readiness.support + (server.persistenceID to ServerVoiceSupport.unsupported)),
+            readiness = known.copy(support = known.support + (server.persistenceID to ServerVoiceSupport.unsupported)),
         )
     }
-    val place: (VoiceBroker) -> VoiceCallPlace? = place@{ placeBroker ->
+
+    /** Automatic, once its server's models list no key for the call: the next provider that can. A pick never moves. */
+    val repicked: (VoiceReadiness) -> VoiceBroker? = repicked@{ known ->
+        if (!broker.isAutomatic) return@repicked null
+        VoiceBroker(choice = VoiceServerChoice.Automatic, connected = target.server, saved = saved, readiness = known)
+    }
+    val place: (VoiceBroker, VoiceReadiness) -> VoiceCallPlace? = place@{ placeBroker, known ->
         val server = placeBroker.server
         if (server == null || selectedEngine == VoiceEngine.grok) return@place null
-        VoiceCallPlace(name = server.friendlyName, brand = readiness.brand(server, placeBroker.provider))
+        VoiceCallPlace(name = server.friendlyName, brand = known.brand(server, placeBroker.provider))
     }
     val route = resolve(broker, initialSupport)
     next = next.copy(diagnosesFailure = selectedEngine != VoiceEngine.grok, callPlace = null)
     val shouldProbe = omniEngine || (serverVoiceEnabled && selectedEngine != VoiceEngine.grok && initialSupport != ServerVoiceSupport.supported)
     if (route is VoiceRoute.Unavailable && !shouldProbe) {
-        next = next.setActiveRoute(route, usesDelegator = false).copy(callPlace = place(broker))
+        next = next.setActiveRoute(route, usesDelegator = false).copy(callPlace = place(broker, readiness))
         return Reduced(next.withPhase(VoiceFeature.State.Phase.Failed(route.reason.message)))
     }
     val key = if (selectedEngine == VoiceEngine.grok) xaiKey else openAIKey
     val sounds = dependency(VoiceCallSounds)
-    sounds.voice(VoiceCallHaptic.callStarted)
-    val voiceCallLog = dependency(VoiceCallLogClient)
-    val uuid = dependency(UuidClient)
-    next = next.copy(callLogID = if (voiceCallLog.recorder == null) null else uuid.next())
-        .withPhase(VoiceFeature.State.Phase.Connecting)
-    AppLog.voice.notice("Call starting")
     val voiceDelegator = dependency(VoiceDelegatorClient)
-    // Every call opens a fresh, unmuted microphone.
-    next = next.copy(
-        isMuted = false,
-        isAudioInterrupted = false,
-        isReconnecting = false,
-        isAssistantSpeaking = false,
-        connectedAt = null,
-        callNote = null,
-    ).clearLiveReply().copy(
-        adoptedDraftSessionID = null,
-        // A new call explains itself to each session again.
-        handoffs = emptyMap(),
-        sessionDelegator = next.sessionDelegator.resetForCallStart(),
-        // What this conversation said so far is an earlier call's now.
-        previousCallTail = next.tail.lines,
-        visitedSessionIDs = emptyList(),
-        lastMove = null,
-        userLooking = false,
-        startedTarget = target,
-        startedViewing = next.viewing,
-    )
+    next = beginCall(next)
     val delegatorEnabled = voiceDelegator.isEnabled && key != "lab"
     val experimentalFeatures = dependency(ExperimentalFeatures)
     val sessionDelegatorEligible = experimentalFeatures(ExperimentalFeature.voiceSessionDelegator) &&
@@ -157,7 +221,8 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
         route,
         usesDelegator = usesBuiltInDelegatorForRoute(route),
         usesSessionDelegator = usesSessionDelegatorForRoute(route),
-    ).copy(callPlace = if (route.isServer) place(broker) else null)
+    ).copy(callPlace = if (route.isServer) place(broker, readiness) else null)
+    val initialPlace = next.callPlace
     val voice = next.callVoice.resolved(selectedEngine)
     // On Server Voice with Built-in, OpenAI runs the delegator on the server's
     // key (Responses delegation); with OpenCode Session or a phone key, the
@@ -166,7 +231,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
         activeVoice = voice,
         delegatorResponseID = null,
         // Android: the call's ongoing notification, started with the call.
-        callPresenceID = uuid.next(),
+        callPresenceID = dependency(UuidClient).next(),
     )
     val initialContext = next.instructionsContext
     val responsesDelegation: LiveDelegation? = if (selectedEngine == VoiceEngine.gptLive && key != "lab") {
@@ -191,6 +256,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
         // The call's audio starts with the tap, alongside the probe, the
         // preflight, and the context below; the call adopts it once set up.
         val preparedAudio = voiceAudio.prepare(startsAtEar)
+        val askedModels = if (asksModels) CoroutineScope(currentCoroutineContext()).async { serverVoice.models(brokerServer) } else null
         var discarded = false
         suspend fun discardPrepared() {
             if (discarded) return
@@ -201,11 +267,24 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
             var context = initialContext
             var resolvedRoute = route
             var callBroker = brokerServer
+            var known = readiness
+
+            /** Moves the call to [moved]'s server. */
+            suspend fun follow(moved: VoiceBroker, server: OpenCodeServer) {
+                callBroker = server
+                resolvedRoute = resolve(moved, known.support[server.persistenceID] ?: ServerVoiceSupport.unknown)
+                send(
+                    VoiceFeature.Action.CallBrokerMoved(
+                        server = if (server.persistenceID == target.server.persistenceID) null else server,
+                        place = place(moved, known),
+                    ),
+                )
+            }
 
             // Automatic moves on from a server without the voice routes: to the
             // next ready server, else the phone's key.
             suspend fun moveOn(server: OpenCodeServer) {
-                val moved = movedOn(server)
+                val moved = movedOn(server, known)
                 val nextServer = moved?.server
                 if (moved == null || !moved.isEnabled || nextServer == null || nextServer.persistenceID == server.persistenceID) {
                     // This phone's key, else nothing can: the server's own failure says why.
@@ -217,14 +296,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                     }
                     return
                 }
-                callBroker = nextServer
-                resolvedRoute = resolve(moved, readiness.support[nextServer.persistenceID] ?: ServerVoiceSupport.unknown)
-                send(
-                    VoiceFeature.Action.CallBrokerMoved(
-                        server = if (nextServer.persistenceID == target.server.persistenceID) null else nextServer,
-                        place = place(moved),
-                    ),
-                )
+                follow(moved, nextServer)
             }
 
             suspend fun resolvedAgain() {
@@ -248,6 +320,41 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                 resolvedRoute = resolve(broker, probed)
                 if (!omniEngine && probed == ServerVoiceSupport.unsupported && broker.isAutomatic) moveOn(brokerServer)
                 resolvedAgain()
+            }
+
+            // Asked only while the call still goes through that server (a probe may have moved it
+            // on). No answer (slow, an error) says nothing of its keys: the session is tried, and
+            // its own failure, if any, says why.
+            val models = if (resolvedRoute.isServer && callBroker.persistenceID == brokerServer.persistenceID) askedModels?.await() else null
+            askedModels?.cancel()
+            if (models != null) {
+                val answer = ServerVoiceModelsAnswer.Listed(models)
+                send(VoiceFeature.Action.CallModelsLoaded(brokerServer.persistenceID, modelsEpoch, answer))
+                known = known.copy(answers = known.answers + (brokerServer.persistenceID to answer))
+                if (known.state(brokerServer, broker.provider) == VoiceProviderState.noKey) {
+                    // Automatic moves on as it would have, had it known: the same computer may
+                    // still hold another provider's key.
+                    val moved = repicked(known)
+                    if (moved == null || (moved.server?.persistenceID == brokerServer.persistenceID && moved.provider == broker.provider)) {
+                        AppLog.voice.notice("Server voice models: no key; call not started")
+                        discardPrepared()
+                        sounds.cancelPendingStart()
+                        send(VoiceFeature.Action.CallEnded(errorMessage = ServerVoiceError.missingKeyNotice))
+                        return@run
+                    }
+                    val nextServer = moved.server
+                    if (nextServer != null) {
+                        follow(moved, nextServer)
+                    } else {
+                        resolvedRoute = resolve(moved, ServerVoiceSupport.unknown)
+                        send(VoiceFeature.Action.CallPlaceChanged(null))
+                    }
+                    resolvedAgain()
+                } else {
+                    // Now that its models are known, the tile shows who runs the call.
+                    val knownPlace = place(broker, known)
+                    if (knownPlace != initialPlace) send(VoiceFeature.Action.CallPlaceChanged(knownPlace))
+                }
             }
 
             suspend fun startWithPhoneKey(context: VoiceInstructions.Context): Flow<VoiceCallEvent> {
@@ -283,7 +390,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                     throw error
                 } catch (error: Exception) {
                     currentCoroutineContext().ensureActive()
-                    val hostedByOpenCode = readiness.brand(server, route.provider) ==
+                    val hostedByOpenCode = known.brand(server, route.provider) ==
                         VoiceProviderOption.Brand.openCode
                     val fallbackDelegation = responsesDelegation
                     if (!useSession ||
@@ -352,6 +459,8 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                                     is VoiceRoute.Server -> startOnServer(moved, callBroker)
                                     is VoiceRoute.PhoneKey -> startWithPhoneKey(context)
                                     is VoiceRoute.Unavailable -> throw RealtimePreflightError.Service(moved.reason.message)
+                                    // `startFreeCall` runs these; one that lands here has no maker to call.
+                                    VoiceRoute.OnDevice -> throw RealtimePreflightError.Service(FreeCallError.CannotHear.localizedMessage)
                                 }
                             }
                         }
@@ -365,6 +474,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
                             voiceCall.start(key, config)
                         }
                         is VoiceRoute.Unavailable -> throw RealtimePreflightError.Service(chosen.reason.message)
+                        VoiceRoute.OnDevice -> throw RealtimePreflightError.Service(FreeCallError.CannotHear.localizedMessage)
                     }
                     events to null
                 } catch (error: CancellationException) {
@@ -385,16 +495,7 @@ internal fun VoiceFeature.startCall(state: VoiceFeature.State): Reduced<VoiceFea
             }
             // Adopted by the call; anything left wasn't (a scripted call).
             discardPrepared()
-            try {
-                events.collect { event -> send(VoiceFeature.Action.CallEvent(event)) }
-                send(VoiceFeature.Action.CallEnded(errorMessage = null))
-            } catch (error: CancellationException) {
-                throw error
-            } catch (_: RealtimeClientError.Dropped) {
-                send(VoiceFeature.Action.CallDropped)
-            } catch (error: Exception) {
-                send(VoiceFeature.Action.CallEnded(errorMessage = error.localizedMessage ?: error.toString()))
-            }
+            deliver(events, send)
         } catch (error: CancellationException) {
             discardPrepared()
             throw error
