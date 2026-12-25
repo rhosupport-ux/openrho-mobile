@@ -66,10 +66,10 @@ nonisolated struct AppLanguage: Identifiable, Hashable, Sendable {
     return result
   }
 
-  private static func defaultScript(of locale: Locale) -> String? {
+  private static func defaultScript(of locale: Locale) -> Locale.Script? {
     guard locale.language.languageCode?.identifier == "zh" else { return nil }
     let region = locale.region?.identifier
-    return region == "TW" || region == "HK" || region == "MO" ? "Hant" : "Hans"
+    return region == "TW" || region == "HK" || region == "MO" ? Locale.Script("Hant") : Locale.Script("Hans")
   }
 
   private static func folded(_ text: String) -> String {

@@ -60,7 +60,7 @@ struct LanguageSettingsView: View {
     .accessibilityIdentifier("language-\(language.code)")
   }
 
-  private func row(title: Text, note: Text?, selected: Bool, choose: @escaping () -> Void) -> some View {
+  private func row<Title: View>(title: Title, note: Text?, selected: Bool, choose: @escaping () -> Void) -> some View {
     Button(action: choose) {
       HStack(spacing: 12) {
         VStack(alignment: .leading, spacing: 2) {
