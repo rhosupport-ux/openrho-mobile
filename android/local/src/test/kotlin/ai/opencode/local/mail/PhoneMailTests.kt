@@ -253,6 +253,8 @@ class PhoneMailTests {
         assertEquals("imap.gmail.com", MailMaker.of("a@Gmail.com")?.host)
         assertEquals("imap.mail.yahoo.com", MailMaker.of("a@yahoo.co.uk")?.host)
         assertEquals("imap.mail.yahoo.co.jp", MailMaker.of("a@yahoo.co.jp")?.host)
+        assertEquals("support.google.com", MailMaker.of("a@gmail.com")?.helpHost)
+        for (maker in MailMaker.all) assertTrue(maker.name, maker.helpHost.contains("."))
         assertEquals("imap.gmx.net", MailMaker.of("a@gmx.de")?.host)
         assertEquals(false, MailMaker.of("a@hotmail.com")?.takesPassword)
         assertNull(MailMaker.of("a@yahoo.example.com"))

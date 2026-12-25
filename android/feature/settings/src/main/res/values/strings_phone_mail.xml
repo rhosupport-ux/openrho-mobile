@@ -29,6 +29,7 @@
     <string name="settings_phone_mail_app_password_more">An app password is one %1$s makes just for this app. You can take it back there any time. It stays on this %2$s.</string>
     <string name="settings_phone_mail_make_password">How to Make One at %1$s</string>
     <string name="settings_phone_mail_no_password_here">%1$s only lets apps in through its own sign-in page. That doesn’t work here yet.</string>
+    <string name="settings_phone_mail_opens">Opens %1$s</string>
     <string name="settings_phone_mail_read_why">Read Why at %1$s</string>
     <string name="settings_phone_mail_server_more">The help page of your mail company names its IMAP server. The port is almost always 993.</string>
     <string name="settings_phone_mail_remove">Remove</string>

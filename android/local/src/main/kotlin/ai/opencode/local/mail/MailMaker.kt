@@ -15,6 +15,9 @@ data class MailMaker(
     /** `yahoo.` stands for yahoo.com, yahoo.de and the others. */
     private val starts: List<String> = emptyList(),
 ) {
+    /** Where the help link goes, in words: shown under the link, so nobody is sent away without knowing where. */
+    val helpHost: String get() = java.net.URI(help).host.orEmpty().removePrefix("www.")
+
     companion object {
         const val PORT = 993
         private val LAND = Regex("[a-z]{2,3}([.][a-z]{2})?")

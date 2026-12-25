@@ -247,6 +247,7 @@ private fun Add(state: State, send: (Action) -> Unit) {
                         style = SettingsText.summary,
                     )
                 }
+                Text(stringResource(R.string.settings_phone_mail_opens, it.helpHost), style = SettingsText.summary, color = OpenCodeTheme.colors.secondaryText)
             }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = { send(Action.AddTapped) }, enabled = state.canAdd) {

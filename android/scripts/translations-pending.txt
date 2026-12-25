@@ -430,6 +430,7 @@ settings_phone_mail_no_password_here
 settings_phone_mail_no_sender
 settings_phone_mail_no_subject
 settings_phone_mail_port
+settings_phone_mail_opens
 settings_phone_mail_read_why
 settings_phone_mail_reads_only
 settings_phone_mail_remove
