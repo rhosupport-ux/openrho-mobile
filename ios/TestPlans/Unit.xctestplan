@@ -16,6 +16,13 @@
         "identifier": "B903CB3474CEB19DEB5BD5E8",
         "name": "OpenCodeTests"
       }
+    },
+    {
+      "target": {
+        "containerPath": "container:OpenCode.xcodeproj",
+        "identifier": "88234FD14526C5086A803663",
+        "name": "OpenCodeUITests"
+      }
     }
   ],
   "version": 1
