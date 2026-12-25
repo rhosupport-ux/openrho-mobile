@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d työkalua on päällä, eikä malli puhelimessa pysty pitämään useampaa erillään. Kytke yksi pois käytöstä ensin.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Tämä laite (%1$s) ei onnistunut tallentamaan. Tarkista, että tilaa on vielä jäljellä.</string>
+    <string name="local_mail_already_here">Tämä postilaatikko on jo täällä.</string>
+    <string name="local_mail_save_failed">Tätä postilaatikkoa ei voitu tallentaa tälle laitteelle (%1$s). Onko tilaa jäljellä?</string>
+    <string name="local_mail_refused_app_password">%1$s ei hyväksynyt sitä. Se haluaa sovelluksen salasanan, ei sitä, jolla kirjaudut.</string>
+    <string name="local_mail_refused_usual_password">%1$s ei hyväksynyt sitä. Tarkista salasanasi ja että sähköpostiasetukset sallivat muiden ohjelmien lukea postisi.</string>
+    <string name="local_mail_refused">Palvelin ei hyväksynyt tätä osoitetta ja salasanaa. Jotkin yhtiöt haluavat sovelluksen salasanan.</string>
+    <string name="local_mail_no_passwords">%1$s päästää sovellukset sisään vain omalta kirjautumissivultaan. Se ei toimi täällä vielä.</string>
+    <string name="local_mail_not_mail">%1$s ei vastannut kuin postipalvelin. Tarkista palvelimen nimi.</string>
+    <string name="local_mail_not_safe">%1$s ei pystynyt todistamaan henkilöllisyyttään, joten salasanaasi ei lähetetty.</string>
+    <string name="local_mail_offline">Tällä laitteella (%1$s) ei ole nyt internetyhteyttä.</string>
+    <string name="local_mail_no_server">Palvelinta nimeltä %1$s ei ole. Tarkista sen nimi ja internetyhteytesi.</string>
+    <string name="local_mail_silent">%1$s ei vastannut. Yritä uudelleen hetken päästä.</string>
+    <string name="local_mail_broke_off">Yhteys palveluun %1$s katkesi. Yritä uudelleen.</string>
 </resources>

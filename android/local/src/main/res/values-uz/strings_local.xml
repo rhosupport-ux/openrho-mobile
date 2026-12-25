@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d ta vosita yoqilgan va telefondagi model ko‘prog‘ini ajrata olmaydi. Avval birini o‘chiring.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Bu qurilma (%1$s) buni saqlay olmadi. Joy qolganini tekshiring.</string>
+    <string name="local_mail_already_here">Bu pochta qutisi allaqachon bor.</string>
+    <string name="local_mail_save_failed">Bu pochta qutisini shu qurilmaga (%1$s) saqlab bo‘lmadi. Joy qolganmi?</string>
+    <string name="local_mail_refused_app_password">%1$s uni qabul qilmadi. U kirish paroli emas, ilova parolini so‘raydi.</string>
+    <string name="local_mail_refused_usual_password">%1$s uni qabul qilmadi. Parolingizni va pochta sozlamalari boshqa dasturlarga pochtangizni o‘qishga ruxsat berishini tekshiring.</string>
+    <string name="local_mail_refused">Server bu manzil va parolni qabul qilmadi. Ba’zi kompaniyalar ilova parolini talab qiladi.</string>
+    <string name="local_mail_no_passwords">%1$s ilovalarni faqat o‘zining kirish sahifasi orqali kiritadi. Bu bu yerda hali ishlamaydi.</string>
+    <string name="local_mail_not_mail">%1$s pochta serveridek javob bermadi. Server nomini tekshiring.</string>
+    <string name="local_mail_not_safe">%1$s kimligini isbotlay olmadi, shuning uchun parolingiz yuborilmadi.</string>
+    <string name="local_mail_offline">Bu qurilmada (%1$s) hozir internet yo‘q.</string>
+    <string name="local_mail_no_server">%1$s nomli server yo‘q. Uning nomini va internetingizni tekshiring.</string>
+    <string name="local_mail_silent">%1$s javob bermadi. Birozdan keyin qayta urinib ko‘ring.</string>
+    <string name="local_mail_broke_off">%1$s bilan aloqa uzildi. Qayta urinib ko‘ring.</string>
 </resources>

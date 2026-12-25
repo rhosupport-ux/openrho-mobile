@@ -205,4 +205,16 @@
     <string name="system_share_sessions_title">Сесије</string>
     <string name="system_share_pinned_header">Закачене</string>
     <string name="system_share_recents_header">Недавне</string>
+    <string name="system_channel_mail">Пошта</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d порука треба вас</item>
+        <item quantity="few">%1$d поруке требају вас</item>
+        <item quantity="other">%1$d порука треба вас</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d нова порука</item>
+        <item quantity="few">%1$d нове поруке</item>
+        <item quantity="other">%1$d нових порука</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Још није разврстано. Отворите страницу да видите шта је важно.</string>
 </resources>

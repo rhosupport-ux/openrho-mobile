@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">სესიები</string>
     <string name="system_share_pinned_header">ჩამაგრებული</string>
     <string name="system_share_recents_header">ბოლო</string>
+    <string name="system_channel_mail">ფოსტა</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d წერილი გჭირდებათ</item>
+        <item quantity="other">%1$d წერილი გჭირდებათ</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d ახალი წერილი</item>
+        <item quantity="other">%1$d ახალი წერილი</item>
+    </plurals>
+    <string name="system_mail_not_sorted">ჯერ არ არის დახარისხებული. გახსენით გვერდი, რომ ნახოთ, რა არის მნიშვნელოვანი.</string>
 </resources>

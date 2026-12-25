@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">ဤ%1$s ပေါ်ရှိ မေးလ်</string>
+    <string name="settings_phone_mail_intro">ဤ%1$s သည် သင့်မေးလ်ကို ကိုယ်တိုင်ယူပြီး ၎င်းပေါ်ရှိ မော်ဒယ်က ဘာက သင့်ကို လိုအပ်နေသည်ကို ပြောပြသည်။ ကျွန်ုပ်တို့ထံ သို့မဟုတ် သင့်ကွန်ပျူတာထံ ဘာမှ မပို့ပါ။</string>
+    <string name="settings_phone_mail_no_model">မော်ဒယ်တစ်ခု ရယူပါ၊ ဘာက အရေးကြီးသည်ကို ပြောပြပါလိမ့်မည်။</string>
+    <string name="settings_phone_mail_check">ယခုစစ်ဆေးပါ</string>
+    <string name="settings_phone_mail_checking">စစ်ဆေးနေသည်…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">နောက်ဆုံးကြည့်ချိန်- %1$s</string>
+    <string name="settings_phone_mail_by_itself">ကိုယ်တိုင်စစ်ပါစေ</string>
+    <string name="settings_phone_mail_by_itself_footer">ခန့်မှန်းခြေ ၁၅ မိနစ်တစ်ကြိမ်၊ ဖုန်းငြိမ်နေချိန်တွင် ပိုနည်းသည်။ တစ်စုံတစ်ခု သင့်ကို လိုအပ်လာသောအခါ အကြောင်းကြားချက် ရပါမည်။</string>
+    <string name="settings_phone_mail_no_notices">ဤအက်ပ်အတွက် အကြောင်းကြားချက်များ ပိတ်ထားသဖြင့် မရပါ။ Android ဆက်တင်များတွင် ဖွင့်ပါ။</string>
+    <string name="settings_phone_mail_matters">သင့်ကို လိုအပ်သည်</string>
+    <string name="settings_phone_mail_unsorted">မစီရသေးပါ</string>
+    <string name="settings_phone_mail_rest">အရေးပေါ်ဘာမှ မရှိပါ (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">မော်ဒယ်က ပြောသည်- %1$s</string>
+    <string name="settings_phone_mail_no_sender">ပို့သူ မရှိပါ</string>
+    <string name="settings_phone_mail_no_subject">ခေါင်းစဉ် မရှိပါ</string>
+    <string name="settings_phone_mail_boxes">မေးလ်ဘောက်စ်များ</string>
+    <string name="settings_phone_mail_add">မေးလ်ဘောက်စ် ထည့်ပါ</string>
+    <string name="settings_phone_mail_address">အီးမေးလ်လိပ်စာ</string>
+    <string name="settings_phone_mail_app_password">အက်ပ်စကားဝှက်</string>
+    <string name="settings_phone_mail_server">ဆာဗာ၊ ဥပမာ imap.example.com</string>
+    <string name="settings_phone_mail_port">ပို့တ်</string>
+    <string name="settings_phone_mail_reads_only">၎င်းသည် ဖတ်ရုံသာဖြစ်သည်- သင့်မေးလ်ဘောက်စ်တွင် ဘာမှ မပြောင်းပါ၊ မေးလ်များ မဖတ်ရသေးသလို ကျန်နေမည်။ စကားဝှက်သည် ဤ%1$s ပေါ်တွင်သာ ရှိနေသည်။</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">အက်ပ်စကားဝှက်ဆိုသည်မှာ %1$s က ဤအက်ပ်အတွက်သာ ပြုလုပ်ပေးသော စကားဝှက်ဖြစ်သည်။ ထိုနေရာတွင် အချိန်မရွေး ပြန်ရုပ်သိမ်းနိုင်သည်။ ၎င်းသည် ဤ%2$s ပေါ်တွင်သာ ရှိနေသည်။</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s ၏ မေးလ်ဆက်တင်များက အခြားပရိုဂရမ်များ သင့်မေးလ်ကို ဖတ်ခွင့်ပေးပြီးနောက် သင်၏ ပုံမှန်စကားဝှက်ကို လက်ခံသည်။ ၎င်းသည် ဤ%2$s ပေါ်တွင်သာ ရှိနေသည်။</string>
+    <string name="settings_phone_mail_allow_how">%1$s တွင် မည်သို့ ခွင့်ပြုရမည်နည်း</string>
+    <string name="settings_phone_mail_make_password">%1$s တွင် မည်သို့ပြုလုပ်ရမည်နည်း</string>
+    <string name="settings_phone_mail_no_password_here">%1$s သည် အက်ပ်များကို ၎င်း၏ကိုယ်ပိုင် လော့ဂ်အင်စာမျက်နှာမှသာ ဝင်ခွင့်ပြုသည်။ ဤနေရာတွင် ၎င်းမလုပ်နိုင်သေးပါ။</string>
+    <string name="settings_phone_mail_opens">%1$s ကို ဖွင့်မည်</string>
+    <string name="settings_phone_mail_read_why">%1$s တွင် အကြောင်းရင်းကို ဖတ်ပါ</string>
+    <string name="settings_phone_mail_server_more">သင့်မေးလ်ကုမ္ပဏီ၏ အကူအညီစာမျက်နှာတွင် ၎င်း၏ IMAP ဆာဗာကို ဖော်ပြထားသည်။ ပို့တ်သည် မကြာခဏ 993 ဖြစ်သည်။</string>
+    <string name="settings_phone_mail_remove">ဖယ်ရှားပါ</string>
+    <string name="settings_phone_mail_remove_title">ဤမေးလ်ဘောက်စ်ကို ဖယ်ရှားမလား။</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">%1$s အတွက် စကားဝှက်နှင့် ၎င်းဖြင့်ဖတ်ထားသမျှ အားလုံး ဤ%2$s မှ ထွက်သွားမည်။ သင့်မေးလ်သည် မူလနေရာတွင်ပင် ရှိနေမည်။</string>
+    <string name="settings_phone_mail_keep">ထားပါ</string>
+</resources>

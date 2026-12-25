@@ -205,4 +205,16 @@
     <string name="system_share_sessions_title">Chat</string>
     <string name="system_share_pinned_header">Fissate</string>
     <string name="system_share_recents_header">Recenti</string>
+    <string name="system_channel_mail">Posta</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d messaggio ha bisogno di te</item>
+        <item quantity="many">%1$d messaggi hanno bisogno di te</item>
+        <item quantity="other">%1$d messaggi hanno bisogno di te</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d nuovo messaggio</item>
+        <item quantity="many">%1$d nuovi messaggi</item>
+        <item quantity="other">%1$d nuovi messaggi</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Non ancora ordinata. Apri la pagina per vedere cosa conta.</string>
 </resources>

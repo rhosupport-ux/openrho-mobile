@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Levelezés ezen az eszközön (%1$s)</string>
+    <string name="settings_phone_mail_intro">Ez az eszköz (%1$s) maga tölti le a leveleit, és egy rajta futó modell megmondja, mi igényli a figyelmét. Semmi sem megy hozzánk vagy a számítógépére.</string>
+    <string name="settings_phone_mail_no_model">Szerezzen egy modellt, és az megmondja, mi a fontos.</string>
+    <string name="settings_phone_mail_check">Ellenőrzés most</string>
+    <string name="settings_phone_mail_checking">Ellenőrzés…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Utolsó ellenőrzés: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Ellenőrzés magától</string>
+    <string name="settings_phone_mail_by_itself_footer">Nagyjából 15 percenként, ritkábban, ha a telefon nyugalomban van. Értesítést kap, ha valami önre vár.</string>
+    <string name="settings_phone_mail_no_notices">Az értesítések ki vannak kapcsolva ennél az alkalmazásnál, így nem kap egyet sem. Kapcsolja be őket az Android beállításaiban.</string>
+    <string name="settings_phone_mail_matters">Önre vár</string>
+    <string name="settings_phone_mail_unsorted">Még nincs rendezve</string>
+    <string name="settings_phone_mail_rest">Semmi sürgős (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">A modell szerint: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Nincs feladó</string>
+    <string name="settings_phone_mail_no_subject">Nincs tárgy</string>
+    <string name="settings_phone_mail_boxes">Postaládák</string>
+    <string name="settings_phone_mail_add">Postaláda hozzáadása</string>
+    <string name="settings_phone_mail_address">E-mail-cím</string>
+    <string name="settings_phone_mail_app_password">Alkalmazásjelszó</string>
+    <string name="settings_phone_mail_server">Kiszolgáló, például imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Csak olvas: semmi sem változik a postaládájában, és a levelek olvasatlanok maradnak. A jelszó ezen az eszközön (%1$s) marad.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Az alkalmazásjelszó olyan jelszó, amelyet a(z) %1$s csak ehhez az alkalmazáshoz készít. Bármikor visszavonhatja ott. Ezen az eszközön (%2$s) marad.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s elfogadja a megszokott jelszavadat, ha a levelezési beállításai engedik, hogy más programok olvassák a leveleidet. Ezen az eszközön (%2$s) marad.</string>
+    <string name="settings_phone_mail_allow_how">Így engedélyezheted itt: %1$s</string>
+    <string name="settings_phone_mail_make_password">Így készíthet egyet itt: %1$s</string>
+    <string name="settings_phone_mail_no_password_here">A(z) %1$s az alkalmazásokat csak a saját bejelentkezési oldalán engedi be. Ez itt még nem működik.</string>
+    <string name="settings_phone_mail_opens">Megnyitja: %1$s</string>
+    <string name="settings_phone_mail_read_why">Olvassa el, miért, itt: %1$s</string>
+    <string name="settings_phone_mail_server_more">Az e-mail-szolgáltató súgóoldala megnevezi az IMAP-kiszolgálóját. A port szinte mindig 993.</string>
+    <string name="settings_phone_mail_remove">Eltávolítás</string>
+    <string name="settings_phone_mail_remove_title">Eltávolítja ezt a postaládát?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">A(z) %1$s jelszava és minden, amit vele olvastak, elhagyja ezt az eszközt (%2$s). A levelei ott maradnak, ahol vannak.</string>
+    <string name="settings_phone_mail_keep">Megtartom</string>
+</resources>

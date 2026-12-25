@@ -205,4 +205,16 @@
     <string name="system_share_sessions_title">Xats</string>
     <string name="system_share_pinned_header">Fixades</string>
     <string name="system_share_recents_header">Recents</string>
+    <string name="system_channel_mail">Correu</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d correu et necessita</item>
+        <item quantity="many">%1$d correus et necessiten</item>
+        <item quantity="other">%1$d correus et necessiten</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d correu nou</item>
+        <item quantity="many">%1$d correus nous</item>
+        <item quantity="other">%1$d correus nous</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Encara sense ordenar. Obre la pàgina per veure què importa.</string>
 </resources>

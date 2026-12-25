@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Mail auf diesem %1$s</string>
+    <string name="settings_phone_mail_intro">Dieses %1$s holt deine Mails selbst ab, und ein Modell darauf sagt dir, was dich braucht. Nichts geht an uns oder an deinen Computer.</string>
+    <string name="settings_phone_mail_no_model">Hol dir ein Modell, dann sagt es dir, was wichtig ist.</string>
+    <string name="settings_phone_mail_check">Jetzt prüfen</string>
+    <string name="settings_phone_mail_checking">Wird geprüft …</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Zuletzt geschaut: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Von selbst prüfen</string>
+    <string name="settings_phone_mail_by_itself_footer">Etwa alle 15 Minuten, seltener, wenn das Telefon still liegt. Du bekommst eine Mitteilung, wenn dich etwas braucht.</string>
+    <string name="settings_phone_mail_no_notices">Mitteilungen sind für diese App aus, du bekommst also keine. Schalte sie in den Android-Einstellungen ein.</string>
+    <string name="settings_phone_mail_matters">Braucht dich</string>
+    <string name="settings_phone_mail_unsorted">Noch nicht sortiert</string>
+    <string name="settings_phone_mail_rest">Nichts Dringendes (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Das Modell sagt: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Kein Absender</string>
+    <string name="settings_phone_mail_no_subject">Kein Betreff</string>
+    <string name="settings_phone_mail_boxes">Postfächer</string>
+    <string name="settings_phone_mail_add">Postfach hinzufügen</string>
+    <string name="settings_phone_mail_address">Mailadresse</string>
+    <string name="settings_phone_mail_app_password">App-Passwort</string>
+    <string name="settings_phone_mail_server">Server, zum Beispiel imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Es liest nur: nichts in deinem Postfach ändert sich, und deine Mails bleiben ungelesen. Das Passwort bleibt auf diesem %1$s.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Ein App-Passwort erstellt %1$s nur für diese App. Du kannst es dort jederzeit zurücknehmen. Es bleibt auf diesem %2$s.</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s nimmt Ihr gewohntes Passwort, sobald die Mail-Einstellungen andere Programme Ihre Mail lesen lassen. Es bleibt auf diesem %2$s.</string>
+    <string name="settings_phone_mail_allow_how">So erlauben Sie es bei %1$s</string>
+    <string name="settings_phone_mail_make_password">So erstellst du eins bei %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s lässt Apps nur über die eigene Anmeldeseite hinein. Das geht hier noch nicht.</string>
+    <string name="settings_phone_mail_opens">Öffnet %1$s</string>
+    <string name="settings_phone_mail_read_why">Lies bei %1$s, warum</string>
+    <string name="settings_phone_mail_server_more">Die Hilfeseite deines Mail-Anbieters nennt seinen IMAP-Server. Der Port ist fast immer 993.</string>
+    <string name="settings_phone_mail_remove">Entfernen</string>
+    <string name="settings_phone_mail_remove_title">Dieses Postfach entfernen?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Das Passwort für %1$s und alles, was daraus gelesen wurde, verlässt dieses %2$s. Deine Mails bleiben, wo sie sind.</string>
+    <string name="settings_phone_mail_keep">Behalten</string>
+</resources>

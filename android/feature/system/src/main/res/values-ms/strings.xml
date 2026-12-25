@@ -179,4 +179,12 @@
     <string name="system_share_sessions_title">Sesi</string>
     <string name="system_share_pinned_header">Disematkan</string>
     <string name="system_share_recents_header">Terkini</string>
+    <string name="system_channel_mail">Mel</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d mel memerlukan anda</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d mel baharu</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Belum disusun. Buka halaman untuk melihat apa yang penting.</string>
 </resources>

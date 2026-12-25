@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d instrumente sunt pornite, iar un model de pe telefon nu poate distinge mai multe. Oprește mai întâi unul.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Acest %1$s nu a putut salva. Verifică dacă mai are spațiu liber.</string>
+    <string name="local_mail_already_here">Această căsuță este deja aici.</string>
+    <string name="local_mail_save_failed">Nu s-a putut salva această căsuță pe acest dispozitiv (%1$s). Mai este loc?</string>
+    <string name="local_mail_refused_app_password">%1$s nu a primit-o. Vrea o parolă de aplicație, nu cea cu care te conectezi.</string>
+    <string name="local_mail_refused_usual_password">%1$s nu a acceptat-o. Verifică parola și dacă setările lui de e-mail lasă alte programe să îți citească e-mailul.</string>
+    <string name="local_mail_refused">Serverul nu a primit această adresă și parolă. Unele companii vor o parolă de aplicație.</string>
+    <string name="local_mail_no_passwords">%1$s lasă aplicațiile să intre doar prin propria pagină de autentificare. Asta nu merge încă aici.</string>
+    <string name="local_mail_not_mail">%1$s nu a răspuns ca un server de poștă. Verifică numele serverului.</string>
+    <string name="local_mail_not_safe">%1$s nu a putut dovedi cine este, așa că parola ta nu a fost trimisă.</string>
+    <string name="local_mail_offline">Acest dispozitiv (%1$s) nu are internet acum.</string>
+    <string name="local_mail_no_server">Nu există niciun server numit %1$s. Verifică numele și internetul tău.</string>
+    <string name="local_mail_silent">%1$s nu a răspuns. Încearcă din nou peste puțin timp.</string>
+    <string name="local_mail_broke_off">Legătura cu %1$s s-a întrerupt. Încearcă din nou.</string>
 </resources>

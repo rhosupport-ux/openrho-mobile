@@ -179,4 +179,12 @@
     <string name="system_share_sessions_title">ဆက်ရှင်များ</string>
     <string name="system_share_pinned_header">ထိပ်တွင် ချိတ်ထားသည်များ</string>
     <string name="system_share_recents_header">လတ်တလော</string>
+    <string name="system_channel_mail">မေးလ်</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">မေးလ် %1$d စောင်က သင့်ကို လိုအပ်သည်</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">မေးလ်အသစ် %1$d စောင်</item>
+    </plurals>
+    <string name="system_mail_not_sorted">မစီရသေးပါ။ ဘာက အရေးကြီးသည်ကို ကြည့်ရန် စာမျက်နှာကို ဖွင့်ပါ။</string>
 </resources>

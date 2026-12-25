@@ -35,4 +35,16 @@
     <string name="local_connector_full">ツールが %1$d 個オンになっています。スマホのモデルがこれ以上は見分けられません。先にひとつオフにしてください。</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">この%1$sには保存できませんでした。空き容量を確認してください。</string>
+    <string name="local_mail_already_here">このメールボックスはすでにあります。</string>
+    <string name="local_mail_save_failed">このメールボックスをこの%1$sに保存できませんでした。空き容量はありますか？</string>
+    <string name="local_mail_refused_app_password">%1$sが受け付けませんでした。サインイン用のパスワードではなく、アプリパスワードが必要です。</string>
+    <string name="local_mail_refused_usual_password">%1$sが受け付けませんでした。パスワードと、メール設定で他のプログラムによるメールの読み取りが許可されているかを確認してください。</string>
+    <string name="local_mail_refused">サーバーがこのアドレスとパスワードを受け付けませんでした。アプリパスワードが必要な会社もあります。</string>
+    <string name="local_mail_no_passwords">%1$sは、アプリを自社のサインインページからしか受け付けません。ここではまだ使えません。</string>
+    <string name="local_mail_not_mail">%1$sがメールサーバーらしい応答をしませんでした。サーバー名を確認してください。</string>
+    <string name="local_mail_not_safe">%1$sが本物であることを証明できなかったため、パスワードは送信しませんでした。</string>
+    <string name="local_mail_offline">この%1$sは今、インターネットにつながっていません。</string>
+    <string name="local_mail_no_server">%1$s という名前のサーバーはありません。名前とインターネットを確認してください。</string>
+    <string name="local_mail_silent">%1$sから返事がありません。しばらくしてからもう一度試してください。</string>
+    <string name="local_mail_broke_off">%1$sとの接続が切れました。もう一度試してください。</string>
 </resources>

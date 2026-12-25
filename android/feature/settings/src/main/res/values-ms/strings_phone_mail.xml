@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">Mel pada peranti ini (%1$s)</string>
+    <string name="settings_phone_mail_intro">Peranti ini (%1$s) mengambil mel anda sendiri, dan model padanya memberitahu apa yang memerlukan anda. Tiada apa-apa dihantar kepada kami atau ke komputer anda.</string>
+    <string name="settings_phone_mail_no_model">Dapatkan model dan ia akan memberitahu apa yang penting.</string>
+    <string name="settings_phone_mail_check">Semak Sekarang</string>
+    <string name="settings_phone_mail_checking">Menyemak…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Lihat terakhir: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Semak Sendiri</string>
+    <string name="settings_phone_mail_by_itself_footer">Kira-kira setiap 15 minit, kurang kerap apabila telefon tidak bergerak. Anda mendapat pemberitahuan apabila ada yang memerlukan anda.</string>
+    <string name="settings_phone_mail_no_notices">Pemberitahuan dimatikan untuk apl ini, jadi anda tidak akan menerimanya. Hidupkannya dalam tetapan Android.</string>
+    <string name="settings_phone_mail_matters">Memerlukan anda</string>
+    <string name="settings_phone_mail_unsorted">Belum disusun</string>
+    <string name="settings_phone_mail_rest">Tiada yang mendesak (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Model berkata: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Tiada penghantar</string>
+    <string name="settings_phone_mail_no_subject">Tiada subjek</string>
+    <string name="settings_phone_mail_boxes">Peti mel</string>
+    <string name="settings_phone_mail_add">Tambah Peti Mel</string>
+    <string name="settings_phone_mail_address">Alamat mel</string>
+    <string name="settings_phone_mail_app_password">Kata laluan apl</string>
+    <string name="settings_phone_mail_server">Pelayan, contohnya imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Ia hanya membaca: tiada apa-apa dalam peti mel anda berubah, dan mel kekal belum dibaca. Kata laluan kekal pada peranti ini (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Kata laluan apl ialah kata laluan yang dibuat oleh %1$s khas untuk apl ini. Anda boleh menariknya balik di sana pada bila-bila masa. Ia kekal pada peranti ini (%2$s).</string>
+    <string name="settings_phone_mail_usual_password_more">%1$s menerima kata laluan biasa anda, setelah tetapan melnya membenarkan program lain membaca mel anda. Ia kekal pada peranti ini (%2$s).</string>
+    <string name="settings_phone_mail_allow_how">Cara Membenarkannya di %1$s</string>
+    <string name="settings_phone_mail_make_password">Cara Membuatnya di %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s hanya membenarkan apl masuk melalui halaman log masuknya sendiri. Itu belum berfungsi di sini.</string>
+    <string name="settings_phone_mail_opens">Membuka %1$s</string>
+    <string name="settings_phone_mail_read_why">Baca Sebabnya di %1$s</string>
+    <string name="settings_phone_mail_server_more">Halaman bantuan syarikat mel anda menyebut pelayan IMAP-nya. Port hampir selalu 993.</string>
+    <string name="settings_phone_mail_remove">Alih Keluar</string>
+    <string name="settings_phone_mail_remove_title">Alih Keluar Peti Mel Ini?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Kata laluan untuk %1$s dan semua yang dibaca dengannya meninggalkan peranti ini (%2$s). Mel anda kekal di tempatnya.</string>
+    <string name="settings_phone_mail_keep">Simpan</string>
+</resources>

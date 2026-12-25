@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Sohbetler</string>
     <string name="system_share_pinned_header">Sabitlenenler</string>
     <string name="system_share_recents_header">Son kullanılanlar</string>
+    <string name="system_channel_mail">Posta</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d posta size ihtiyaç duyuyor</item>
+        <item quantity="other">%1$d posta size ihtiyaç duyuyor</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d yeni posta</item>
+        <item quantity="other">%1$d yeni posta</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Henüz sıralanmadı. Neyin önemli olduğunu görmek için sayfayı açın.</string>
 </resources>

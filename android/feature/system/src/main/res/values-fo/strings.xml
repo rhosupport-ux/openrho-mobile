@@ -192,4 +192,14 @@
     <string name="system_share_sessions_title">Setur</string>
     <string name="system_share_pinned_header">Festar</string>
     <string name="system_share_recents_header">Nýliga brúkt</string>
+    <string name="system_channel_mail">Post</string>
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d postur tørvar teg</item>
+        <item quantity="other">%1$d postar tørva teg</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d nýggjur postur</item>
+        <item quantity="other">%1$d nýggir postar</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ikki sorterað enn. Opna síðuna fyri at síggja, hvat hevur týdning.</string>
 </resources>

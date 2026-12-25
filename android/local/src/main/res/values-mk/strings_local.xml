@@ -35,4 +35,16 @@
     <string name="local_connector_full">%1$d алатки се вклучени, а моделот на телефон не може да задржи повеќе одвоено. Прво исклучете една.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Овој уред (%1$s) не можеше да го зачува ова. Проверете дали има слободен простор.</string>
+    <string name="local_mail_already_here">Ова сандаче веќе е тука.</string>
+    <string name="local_mail_save_failed">Ова сандаче не можеше да се зачува на овој уред (%1$s). Има ли уште простор?</string>
+    <string name="local_mail_refused_app_password">%1$s не го прифати. Бара лозинка за апликација, а не онаа со која се најавувате.</string>
+    <string name="local_mail_refused_usual_password">%1$s не ја прифати. Проверете ја лозинката и дали неговите поставки за пошта им дозволуваат на други програми да ја читаат вашата пошта.</string>
+    <string name="local_mail_refused">Серверот не ги прифати оваа адреса и лозинка. Некои компании бараат лозинка за апликација.</string>
+    <string name="local_mail_no_passwords">%1$s пушта апликации само преку својата страница за најава. Тоа тука сè уште не работи.</string>
+    <string name="local_mail_not_mail">%1$s не одговори како поштенски сервер. Проверете го името на серверот.</string>
+    <string name="local_mail_not_safe">%1$s не можеше да докаже кој е, па вашата лозинка не беше испратена.</string>
+    <string name="local_mail_offline">Овој уред (%1$s) моментално нема интернет.</string>
+    <string name="local_mail_no_server">Нема сервер со име %1$s. Проверете го неговото име и вашиот интернет.</string>
+    <string name="local_mail_silent">%1$s не одговори. Обидете се повторно по некое време.</string>
+    <string name="local_mail_broke_off">Врската со %1$s се прекина. Обидете се повторно.</string>
 </resources>
