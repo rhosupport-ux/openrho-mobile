@@ -13,11 +13,12 @@
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <!-- %1$s is the name of a branch -->
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <string name="session_pushed_sign_in">Autentifică-te în GitHub pe computerul tău ca să vezi verificările aici.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Arată subagenții, scripturile și shell-urile în execuție</string>
     <string name="session_background_work_collapsed_description">Restrâns</string>
     <string name="session_background_work_expanded_description">Extins</string>
-    <string name="session_background_work_open_subagent_label">Deschide sesiunea subagentului</string>
+    <string name="session_background_work_open_subagent_label">Deschide chat-ul subagentului</string>
     <string name="session_background_work_show_shell_label">Arată rezultatul shell-ului</string>
     <!-- For You card: what an agent chose to show, or asks -->
     <!-- Goal capsule and panel -->
@@ -60,7 +61,8 @@
     <string name="session_delivery_steer">Ghidează</string>
     <string name="session_delivery_queue">Pune în coadă</string>
     <!-- Draft project picker -->
-    <string name="session_draft_project_choose_label">Alege unde începe sesiunea</string>
+    <string name="session_draft_project_choose_label">Alege unde începe chat-ul</string>
+    <string name="session_draft_computer_choose">Alege computerul</string>
     <string name="session_project_choose_folder">Alege folderul…</string>
     <string name="session_project_all_projects">Toate proiectele</string>
     <string name="session_project_selected_description">Selectat</string>
@@ -81,8 +83,8 @@
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Redenumirea nu a reușit</string>
     <string name="session_sheet_status_description">Stare</string>
-    <string name="session_rename_title">Redenumește sesiunea</string>
-    <string name="session_untitled_title">Sesiune</string>
+    <string name="session_rename_title">Redenumește chat-ul</string>
+    <string name="session_untitled_title">Chat</string>
     <string name="session_pin">Fixează</string>
     <string name="session_pinned">Fixată</string>
     <string name="session_unread">Necitită</string>
@@ -111,11 +113,11 @@
     <string name="session_timers_delete_title">Ștergi acest temporizator?</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fișiere și linkuri</string>
-    <string name="session_delete_session">Șterge sesiunea</string>
+    <string name="session_delete_session">Șterge chat-ul</string>
     <string name="session_rename_placeholder">Titlu</string>
     <string name="session_auto_rename">Redenumește automat</string>
     <string name="session_delete_confirm_title">Ștergi „%1$s”?</string>
-    <string name="session_delete_confirm_message">Sesiunea va fi eliminată de pe server pentru toți clienții.</string>
+    <string name="session_delete_confirm_message">Astfel chat-ul e eliminat de pe server pentru toți clienții.</string>
     <!-- Transcript -->
     <string name="session_move_to_background">Mută în fundal</string>
     <string name="session_move_to_background_hint">Lasă lucrul să continue în fundal, ca agentul să poată citi următorul tău mesaj</string>
@@ -159,23 +161,23 @@
     <string name="session_dictation_preparing">Se pregătește dictarea…</string>
     <string name="session_message_placeholder">Mesaj</string>
     <!-- Session header -->
-    <string name="session_back_to_main_description">Înapoi la sesiunea principală</string>
-    <string name="session_header_open_from_catch_up_label">Deschide sesiunea și închide „La zi”</string>
-    <string name="session_header_show_details_label">Arată detaliile sesiunii</string>
+    <string name="session_back_to_main_description">Înapoi la chat-ul principal</string>
+    <string name="session_header_open_from_catch_up_label">Deschide chat-ul și ieși din La zi</string>
+    <string name="session_header_show_details_label">Arată detaliile chat-ului</string>
     <string name="session_header_syncing_description">Se sincronizează</string>
     <string name="session_header_last_known_description">Ultima stare cunoscută</string>
     <string name="session_menu_more_description">Mai multe</string>
     <string name="session_unpin">Anulează fixarea</string>
-    <string name="session_copy_session_id">Copiază ID-ul sesiunii</string>
+    <string name="session_copy_session_id">Copiază ID-ul chat-ului</string>
     <string name="session_mark_as_read">Marchează ca citită</string>
     <string name="session_mark_as_unread">Marchează ca necitită</string>
     <string name="session_unmute">Activează notificările</string>
     <string name="session_menu_export_expanded_description">Extins</string>
     <string name="session_menu_export_collapsed_description">Restrâns</string>
-    <string name="session_info">Informații despre sesiune</string>
+    <string name="session_info">Informații chat</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
     <!-- Session screen -->
-    <string name="session_load_failed_title">Sesiunea nu a putut fi încărcată</string>
+    <string name="session_load_failed_title">Chat-ul nu a putut fi încărcat</string>
     <string name="session_location_share_failed_title">Locația nu a putut fi distribuită</string>
     <!-- Shell output -->
     <string name="session_shell_stop_confirm_title">Oprești acest shell?</string>
@@ -286,6 +288,7 @@
     <string name="session_talk_stays_here">Gratuit, fără cheie necesară. Vocea ta rămâne pe acest dispozitiv; doar cuvintele ajung în acest chat.</string>
     <string name="session_talk_leaves">Nu este nevoie de cheie. Acest dispozitiv nu poate încă transforma vorbirea în cuvinte de la sine în limba ta, așa că serviciul său vocal face asta pe serverele producătorului. Cuvintele ajung în acest chat.</string>
     <string name="session_talk_needs_key">Vocea aleasă nu are încă o cheie. Până atunci poți vorbi gratuit.</string>
+    <string name="session_talk_needs_update">Vocea aleasă are nevoie de un OpenRho mai nou pe computerul tău. Până atunci poți vorbi gratuit.</string>
     <string name="session_start_voice_call_description">Pornește un apel vocal</string>
     <string name="session_model_level_default">Implicit</string>
 
@@ -299,7 +302,7 @@
     <string name="session_server_lost">%1$s este oprit sau nu are internet</string>
     <string name="session_server_not_connected">%1$s nu este conectat</string>
     <string name="session_server_no_internet">Nu ai internet</string>
-    <string name="session_server_chats_readable">Conversațiile tale pot fi citite în continuare aici</string>
+    <string name="session_server_chats_readable">Chat-urile tale sunt aici și le poți citi</string>
     <string name="session_server_maybe_closed">Este posibil ca OpenRho să fie închis acolo</string>
     <!-- The placeholder is a time such as “2 hours ago”. -->
     <string name="session_server_last_seen">Văzut ultima dată: %1$s</string>
@@ -318,31 +321,36 @@
     <string name="session_something_went_wrong_sentence">Ceva nu a funcționat.</string>
     <string name="session_load_earlier_failed">Nu s-au putut încărca mesajele anterioare</string>
     <string name="session_move_to_background_failed">Nu s-a putut muta în fundal: %1$s</string>
-    <string name="session_move_failed_reason">Nu s-a putut muta sesiunea</string>
+    <string name="session_move_failed_reason">Chat-ul nu a putut fi mutat</string>
     <string name="session_delivery_waiting_to_send">În așteptarea trimiterii</string>
-    <string name="session_create_failed">Nu s-a putut crea sesiunea.</string>
+    <string name="session_create_failed">Chat-ul nu a putut fi creat.</string>
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Actualizează OpenRho pe acest computer ca să poți începe ceva aici.</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connectors_empty">Acest computer nu oferă niciun conector.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Citește puțin mai mult: %1$s tokeni</string>
+    <string name="session_chat_connectors_connect_hint">Conectează-l pe computerul tău.</string>
     <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Ce e activ adaugă puțin la fiecare răspuns: cam %1$s tokeni.</string>
+    <string name="session_chat_connectors_free">Totul dezactivat. Activează ce are nevoie acest chat. Fiecare adaugă puțin la fiecare răspuns.</string>
     <string name="session_switch_agent_failed">Nu s-a putut schimba agentul: %1$s</string>
     <string name="session_switch_model_failed">Nu s-a putut schimba modelul: %1$s</string>
     <string name="session_pending_send_now_failed_details">Nu s-a putut trimite acum mesajul în așteptare: %1$s</string>
     <string name="session_pending_cancel_failed_details">Nu s-a putut anula mesajul în așteptare: %1$s</string>
     <string name="session_pending_queue_failed_details">Nu s-a putut pune în coadă mesajul în așteptare: %1$s</string>
     <string name="session_stopped_before_sent">Întrerupt înainte de trimitere</string>
-    <string name="session_stop_failed">Nu s-a putut opri sesiunea</string>
+    <string name="session_stop_failed">Chat-ul nu a putut fi oprit</string>
     <string name="session_undo_message_failed">Nu s-a putut anula mesajul: %1$s</string>
     <string name="session_revert_failed">Nu s-a putut reveni</string>
     <string name="session_revert_failed_details">Nu s-a putut reveni: %1$s</string>
 
     <!-- Session sheet errors -->
-    <string name="session_sheet_rename_failed_title">Nu s-a putut redenumi sesiunea</string>
-    <string name="session_sheet_compact_failed_title">Nu s-a putut compacta sesiunea</string>
-    <string name="session_sheet_fork_failed_title">Nu s-a putut deriva sesiunea</string>
+    <string name="session_sheet_rename_failed_title">Chat-ul nu a putut fi redenumit</string>
+    <string name="session_sheet_compact_failed_title">Chat-ul nu a putut fi compactat</string>
+    <string name="session_sheet_fork_failed_title">Chat-ul nu a putut fi derivat</string>
     <string name="session_sheet_save_export_failed">Nu s-a putut salva exportul</string>
-    <string name="session_sheet_export_failed_title">Nu s-a putut exporta sesiunea</string>
+    <string name="session_sheet_export_failed_title">Chat-ul nu a putut fi exportat</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Serverul nu acceptă fișiere</string>
@@ -357,21 +365,22 @@
         <item quantity="other">%1$d de fișiere nu au putut fi adăugate.</item>
     </plurals>
     <string name="session_large_upload_title">Încarci %1$s?</string>
-    <string name="session_large_upload_message_one">„%1$s” este un fișier mare. Mesajul se trimite după ce se termină încărcarea pe serverul tău.</string>
+    <string name="session_large_upload_message_one">„%1$s” este un fișier mare. Mesajul se trimite când se termină încărcarea pe computerul tău.</string>
     <plurals name="session_large_upload_message_many">
-        <item quantity="one">%1$d fișier este mare. Mesajul se trimite după ce se termină încărcarea pe serverul tău.</item>
-        <item quantity="few">%1$d fișiere sunt mari. Mesajul se trimite după ce se termină încărcarea pe serverul tău.</item>
-        <item quantity="other">%1$d de fișiere sunt mari. Mesajul se trimite după ce se termină încărcarea pe serverul tău.</item>
+        <item quantity="one">%1$d fișier e mare. Mesajul se trimite când se termină încărcarea pe computerul tău.</item>
+        <item quantity="few">%1$d fișiere sunt mari. Mesajul se trimite când se termină încărcarea pe computerul tău.</item>
+        <item quantity="other">%1$d fișiere sunt mari. Mesajul se trimite când se termină încărcarea pe computerul tău.</item>
     </plurals>
 
     <!-- Header and screens -->
-    <string name="session_new_session_title">Sesiune nouă</string>
+    <string name="session_new_session_title">Chat nou</string>
     <string name="session_pasted_text_screen_title">Text lipit</string>
     <string name="session_pasted_text_viewer_screen_title">Vizualizator de text lipit</string>
     <string name="session_context_summary">%1$d%% din %2$s</string>
     <string name="session_context_accessibility_value">%1$d%% folosit din %2$s tokeni</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_no_models_title">Un singur lucru rămâne, pe computerul tău</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nu s-a putut actualiza rezultatul</string>
@@ -379,7 +388,7 @@
     <string name="session_shell_stop_failed">Nu s-a putut opri shell-ul</string>
     <string name="session_quote_remove_description">Elimină citatul</string>
     <string name="session_quote_comment_placeholder">Adaugă un comentariu opțional…</string>
-    <string name="session_media_title">Media din sesiune</string>
+    <string name="session_media_title">Media din chat</string>
     <string name="session_media_filter_media">Media</string>
     <string name="session_media_filter_files">Fișiere</string>
     <string name="session_media_filter_links">Linkuri</string>
@@ -391,11 +400,11 @@
     <string name="session_media_open_click_label">Deschide</string>
     <string name="session_media_open_link_click_label">Deschide linkul</string>
     <string name="session_media_empty_media_title">Niciun conținut media</string>
-    <string name="session_media_empty_media_message">Imaginile, videoclipurile și fișierele audio distribuite în această sesiune apar aici.</string>
+    <string name="session_media_empty_media_message">Imaginile, videoclipurile și sunetul partajate în acest chat apar aici.</string>
     <string name="session_media_empty_files_title">Niciun fișier</string>
-    <string name="session_media_empty_files_message">Documentele și textul lipit din această sesiune apar aici.</string>
+    <string name="session_media_empty_files_message">Documentele și textul lipit din acest chat apar aici.</string>
     <string name="session_media_empty_links_title">Niciun link</string>
-    <string name="session_media_empty_links_message">Linkurile web distribuite în această sesiune apar aici.</string>
+    <string name="session_media_empty_links_message">Linkurile web partajate în acest chat apar aici.</string>
     <string name="session_media_earlier_note">Mesajele anterioare nu sunt încărcate încă.</string>
     <string name="session_media_load_earlier">Încarcă mesajele anterioare</string>
     <string name="session_media_loading_earlier">Se încarcă…</string>

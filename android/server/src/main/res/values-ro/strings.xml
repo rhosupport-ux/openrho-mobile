@@ -72,21 +72,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">Nu s-a putut contacta serverul OpenRho</string>
     <string name="server_error_folder_gone">Folderul nu mai există</string>
-    <string name="server_error_uploads_unsupported">Acest server nu acceptă atașamente de fișiere. Actualizează OpenRho pe serverul tău.</string>
-    <string name="server_error_chat_connectors_unsupported">Acest server nu are conectori de sesiuni. Actualizează OpenRho pe el.</string>
-    <string name="server_error_archiving_unsupported">Acest server nu acceptă arhivarea. Actualizează OpenRho pe serverul tău.</string>
+    <string name="server_error_uploads_unsupported">Acest calculator nu acceptă încă fișiere. Actualizează OpenRho pe el.</string>
+    <string name="server_error_chat_connectors_unsupported">Acest calculator nu are conectori de chat. Actualizează OpenRho pe el.</string>
+    <string name="server_error_archiving_unsupported">Acest calculator nu arhivează încă. Actualizează OpenRho pe el.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nu are permisiunea să acceseze dispozitivele din rețeaua locală. Activează Dispozitive din apropiere pentru OpenRho în Setări, apoi încearcă din nou.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Sesiune fără titlu</string>
+    <string name="server_session_title_untitled">Chat nou</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Shell</string>
     <string name="server_tool_shell_killed">Shell-ul a fost oprit forțat</string>
     <string name="server_tool_shell_exit_code">Comanda s-a încheiat cu codul %1$d</string>
-    <string name="server_notice_session_update">Actualizare sesiune</string>
+    <string name="server_notice_session_update">Actualizare de chat</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Conexiunea a eșuat</string>
@@ -109,8 +109,8 @@
     <string name="server_pairing_origin_path">conține o cale, iar serverul trebuie să fie la rădăcina adresei</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Server</string>
-    <string name="server_friendly_name_numbered">Server %1$s</string>
+    <string name="server_friendly_name_fallback">Calculatorul tău</string>
+    <string name="server_friendly_name_numbered">Calculator %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Conexiunea s-a întrerupt după trimiterea mesajului, deci este posibil ca acesta să fi ajuns.</string>
@@ -121,8 +121,8 @@
     <string name="server_error_load_server_details">Nu s-au putut încărca detaliile serverului</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Acest cod de asociere a expirat sau a fost folosit deja. Generează unul nou în OpenRho desktop (Setări → Asociere).</string>
-    <string name="server_error_pairing_unsupported">Acest server nu acceptă linkuri de asociere. Actualizează OpenRho pe serverul tău sau adaugă serverul manual.</string>
+    <string name="server_error_pairing_expired">Acest cod de asociere a expirat sau a fost deja folosit. Creează unul nou în OpenRho de pe calculator: Machines → Asociază un telefon (în versiunile mai vechi: Setări → Asociere).</string>
+    <string name="server_error_pairing_unsupported">Acest calculator nu cunoaște încă linkurile de asociere. Actualizează OpenRho pe el sau introdu-i tu adresa.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Introdu un URL de server HTTP sau HTTPS valid.</string>
@@ -137,9 +137,9 @@
     <string name="server_error_list_folder">Serverul nu a putut lista conținutul acestui folder</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Nu s-au putut încărca proiectele și sesiunile</string>
-    <string name="server_error_load_session_family">Nu s-a putut încărca familia de sesiuni</string>
-    <string name="server_error_load_session_ancestry">Nu s-au putut încărca sesiunile părinte ale sesiunii active</string>
+    <string name="server_error_load_projects_and_sessions">Nu s-au putut încărca proiectele și chat-urile</string>
+    <string name="server_error_load_session_family">Nu s-au putut încărca ajutoarele chat-ului</string>
+    <string name="server_error_load_session_ancestry">Nu s-a putut încărca chat-ul activ</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">S-a răspuns deja în altă parte</string>

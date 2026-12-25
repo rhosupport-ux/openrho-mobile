@@ -4,9 +4,98 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">Sesiunile de pe serverul tău, pe telefon. Urmărește cum lucrează și trimite următorul pas.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Asociază un server cu un cod sau cu adresa lui și comută între servere din lista de sesiuni.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">Chat-urile de pe serverul tău, pe telefonul tău. Urmărește-le munca și trimite următorul pas.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">Asociază un server cu un cod sau cu adresa lui și comută între servere din lista de chat-uri.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Trimite text, fotografii și fișiere sau dictează în loc să tastezi.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Distribuie din orice aplicație direct într-o sesiune.</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">Deschide lista de sesiuni și reia de unde ai rămas</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Distribuie din orice aplicație direct într-un chat.</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">Deschide lista de chat-uri și continuă de unde ai rămas</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+
+    <!-- 2026-12-23-01-report-a-reply -->
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_summary">Cu o cheie de voce, caseta goală de mesaj are o undă: atinge-o ca să vorbești cu agentul acestui chat.</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_summary">Cât timp agentul lucrează, ultimul rând din chat spune ce se întâmplă acum.</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+
+    <!-- 2026-12-23-05-model-facts -->
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Un comutator în Setări › Voce sau în meniul unui chat, și fiecare răspuns terminat ți se citește.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Când răspunde, ele se restrâng la un rând pe care îl poți deschide din nou, chiar și în chat-urile vechi.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Setări › Chat-uri › Se gândește le ține mereu deschise, restrânse sau ascunse, pe toate dispozitivele tale.</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Setări › Chat-uri are sunete discrete pentru un răspuns terminat sau o întrebare. Sunt dezactivate până le activezi.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+
+    <!-- 2026-12-23-09-sign-in-again -->
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_detail_1">Un „Da” contează o singură dată sau pentru tot acest chat.</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Ce face fiecare chat</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Fiecare chat din listă spune în ce stadiu e, cu un desen mic: de lucru, așteaptă și până când, are nevoie de tine, încheiat sau oprit, și de ce.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Pagina Voce listă toți furnizorii pentru care computerul tău are o cheie, ca să citească răspunsuri și să transcrie ce spui.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Cheia unui furnizor rămâne pe computerul tău: telefonul tău nu o vede niciodată.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_summary">Setări › Conexiuni arată pentru ce modele computerul tău are o cheie și adaugă una de aici. Cheile se salvează pe computerul tău, nu pe acest telefon.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">De la distanță, autorizează mai întâi o dată acest telefon pe computerul tău.</string>
+    <string name="settings_whatsnew_entry_keys_example">Adaugă o cheie OpenAI, apoi începe un chat</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_summary">Meniul … al unui chat are Fișiere: folderul lui, folder cu folder, pe telefonul tău.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Căutarea după nume găsește un fișier oriunde în folderul chat-ului și spune în ce folder e.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Deschide un chat, atinge … apoi Fișiere</string>
+
+    <!-- 2026-12-24-08-credit -->
+
+    <!-- 2026-12-24-09-skins -->
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_summary">Fiecare computer la care te conectezi are o adresă și un nume, iar un mesaj despre el spune care e.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+
+    <!-- 2026-12-24-12-message-button -->
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Notificări de la computerul tău</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Computerul tău spune telefonului când un chat se termină, pune o întrebare sau are nevoie de permisiune, pentru fiecare chat pe care îl rulează.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude sau Codex îți cere ceva pe computer? O atingere și se deschide aplicația lui.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Actualizează OpenRho pe computerul tău la o versiune care le trimite.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Activează notificările, apoi rulează un chat pe computerul tău</string>
+
+    <!-- 2026-12-24-14-licenses -->
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Setările au acum o pagină Abilități și una Conectoare. Vezi ce oferă computerul tău și activează sau dezactivează fiecare.</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_timers_title">Cronometre în detaliile unui chat</string>
+    <string name="settings_whatsnew_entry_timers_summary">Vezi cronometrele pe care le-a setat un chat și când rulează fiecare data următoare. Pune una pe pauză sau șterge-o.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_chat_and_code_title">Chat și Cod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Lista are acum două file: Chat pentru vorbit, cronometre și agentul tău, și Cod pentru construit.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Chat-ul pornește cu puține instrumente. Deschide + ca să activezi un conector doar pentru un chat anume.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Un computer care încă nu are fila Chat păstrează lista exact ca înainte.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Atinge Chat deasupra listei, apoi Chat nou</string>
 </resources>

@@ -2,16 +2,20 @@
 <resources>
     <string name="settings_voice_page_hears_footer">Acesta este microfonul din caseta de mesaj. Într-o discuție în direct, IA ascultă singură: %1$s.</string>
     <string name="settings_voice_page_free_note">Android te ascultă și vorbește; răspunde chiar modelul acestui chat. Fără cheie.</string>
+    <string name="settings_voice_page_free_value">Modelul chat-ului tău</string>
     <string name="settings_voice_page_own_key_note">Cu propria ta cheie %1$s</string>
     <string name="settings_voice_page_key_header">Chei pentru conversații în direct</string>
     <string name="settings_voice_page_key_footer">Doar un model vocal în direct are nevoie de una. O cheie OpenAI sau xAI rămâne pe acest dispozitiv, iar o cheie Google se adaugă pe calculatorul tău. Pentru chat-urile tale funcționează orice furnizor.</string>
     <string name="settings_voice_page_key_chats">Chei pentru chat-urile tale</string>
     <string name="settings_voice_page_key_google">Aceasta este o cheie Google. Discuțiile Google trec prin calculatorul tău: adaugă cheia acolo.</string>
     <string name="settings_voice_page_key_chat">Aceasta este o cheie %1$s. Vocea are nevoie de o cheie OpenAI.</string>
+    <string name="settings_voice_page_read_answers_footer">Fiecare răspuns încheiat din chat-ul pe care îl vezi e citit automat. O atingere pe difuzorul de sub el îl oprește.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_on_computer">Pe calculatorul tău</string>
     <string name="settings_voice_page_maker_needs_key">Necesită o cheie pe calculatorul tău</string>
     <string name="settings_voice_page_maker_make_key">Creează o cheie pe %1$s</string>
+    <string name="settings_voice_page_maker_needs_update">Actualizează OpenRho pe calculatorul tău ca să vezi ce oferă %1$s.</string>
     <string name="settings_voice_page_maker_speaks_footer">Alegerea unui model și a unei voci stabilește modul în care %1$s îți citește răspunsurile.</string>
     <string name="settings_voice_page_maker_paid_play_footer">Un buton de redare redă o propoziție, de aproximativ %1$d caractere, din creditul tău de la %2$s.</string>
     <string name="settings_voice_page_maker_stop">Oprește %1$s</string>

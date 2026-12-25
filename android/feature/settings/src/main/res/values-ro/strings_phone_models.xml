@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_chat">Pornește un chat</string>
+    <string name="settings_phone_models_intro">Răspund fără un calculator. Gratuit, fără internet. Cuvintele tale rămân pe acest %1$s, decât dacă permiți unui conector să le folosească.</string>
+    <string name="settings_phone_models_cannot_run">Modelele de chat nu pot rula pe acest %1$s. Au nevoie de un procesor mai nou. Cele vocale pot.</string>
     <string name="settings_phone_models_note_freed">S-a șters %1$s. %2$s sunt din nou liberi.</string>
     <string name="settings_phone_models_note_deleted">S-a șters %1$s.</string>
     <string name="settings_phone_models_empty">Încă nu este nimic pe %1$s.</string>
