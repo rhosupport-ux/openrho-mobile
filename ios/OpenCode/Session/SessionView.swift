@@ -229,9 +229,10 @@ struct SessionView: View {
 
   /// The bottom safe area the composer's resting gap may reach into: none in
   /// Catch Up's card, which ignores the window's and keeps its own 12 pt
-  /// clearance below the composer; nil reads the window's.
-  var composerSafeBottom: CGFloat? {
-    onCatchUpOpen == nil ? nil : 0
+  /// clearance below the composer; elsewhere the tabs stand below it, and it
+  /// keeps its gap to them.
+  var composerSafeBottom: CGFloat {
+    onCatchUpOpen == nil ? -ComposerTunables.gapAboveTabs : 0
   }
 
   /// The composer's side margins with the keyboard up: wider, like the
