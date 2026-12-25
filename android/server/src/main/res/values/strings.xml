@@ -71,6 +71,12 @@
     <string name="server_error_chat_connectors_unsupported">This computer doesn’t have chat connectors. Update OpenRho on it.</string>
     <string name="server_error_archiving_unsupported">This computer doesn’t archive yet. Update OpenRho on it.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Your home folder</string>
+    <string name="server_place_none">Choose a folder</string>
+    <string name="server_place_gone">This folder is gone. Pick another.</string>
+    <string name="server_place_on">%1$s on %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho isn’t allowed to reach devices on your local network. Turn on Nearby devices for OpenRho in Settings, then try again.</string>
 

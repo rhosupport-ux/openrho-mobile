@@ -64,6 +64,12 @@
     <string name="server_error_chat_connectors_unsupported">Máy tính này chưa có bộ kết nối cuộc trò chuyện. Hãy cập nhật OpenRho trên đó.</string>
     <string name="server_error_archiving_unsupported">Máy tính này chưa lưu trữ được. Hãy cập nhật OpenRho trên đó.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Thư mục chính của bạn</string>
+    <string name="server_place_none">Chọn một thư mục</string>
+    <string name="server_place_gone">Thư mục này không còn nữa. Hãy chọn thư mục khác.</string>
+    <string name="server_place_on">%1$s trên %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho chưa được phép kết nối với thiết bị trên mạng cục bộ. Hãy bật quyền Thiết bị ở gần cho OpenRho trong Cài đặt rồi thử lại.</string>
 

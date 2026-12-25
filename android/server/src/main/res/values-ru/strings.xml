@@ -82,6 +82,12 @@
     <string name="server_error_chat_connectors_unsupported">На этом компьютере нет чат-коннекторов. Обновите на нём OpenRho.</string>
     <string name="server_error_archiving_unsupported">Этот компьютер пока не умеет архивировать. Обновите на нём OpenRho.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Ваша домашняя папка</string>
+    <string name="server_place_none">Выберите папку</string>
+    <string name="server_place_gone">Этой папки больше нет. Выберите другую.</string>
+    <string name="server_place_on">%1$s на %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">У OpenRho нет доступа к устройствам в локальной сети. В настройках разрешите OpenRho доступ к устройствам поблизости и попробуйте снова.</string>
 

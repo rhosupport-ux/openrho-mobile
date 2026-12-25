@@ -104,6 +104,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Виберіть, де починається чат</string>
     <string name="session_draft_computer_choose">Виберіть комп’ютер</string>
+    <string name="session_place_copy">Копіювати шлях</string>
+    <string name="session_place_whole">Показати весь шлях</string>
+    <string name="session_place_search">Шукайте або вставте шлях</string>
+    <string name="session_place_open_path">Відкрити %1$s</string>
     <string name="session_project_choose_folder">Вибрати папку…</string>
     <string name="session_project_all_projects">Всі проекти</string>
     <string name="session_project_selected_description">Вибрано</string>

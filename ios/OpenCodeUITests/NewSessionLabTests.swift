@@ -56,9 +56,9 @@ final class NewSessionLabTests: SessionLabUITestCase {
     XCTAssertEqual(tasksAfter, tasksBefore + 1, "The new draft runs .task once")
   }
 
-  /// The five recent projects, the chosen one marked; composing folds the
-  /// list down to the chosen row, still above the composer, and an empty
-  /// field put down unfolds it again.
+  /// The five recent projects, the chosen one marked; composing, the
+  /// list leaves and the message box itself says the folder, and an empty
+  /// field put down brings it back.
   func testRecentProjectsStayAboveTheComposer() async throws {
     for appearance in ["dark", "light"] {
       try await openNewSession(interfaceStyleArguments(appearance))
@@ -82,15 +82,15 @@ final class NewSessionLabTests: SessionLabUITestCase {
       capture("new-session-chosen-\(appearance)")
 
       let message = answerField(named: "Message")
-      let chosen = row("harbor-api")
+      let chosen = app.buttons["place-chip"]
       tap(message)
       XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 3))
       // XCTest still lists the faded rows; they leave VoiceOver and touches.
       try await waitUntil(timeout: 3) { !self.shown(self.row("Session lab")) && !self.shown(self.allProjects) }
-      XCTAssertTrue(chosen.exists && chosen.isSelected, "The chosen project stays")
+      XCTAssertEqual(chosen.label, "harbor-api", "The box says where the chat will run")
       try await waitUntilStill([chosen, message])
-      XCTAssertLessThanOrEqual(chosen.frame.maxY, message.frame.minY, "Above the composer, not in it")
-      XCTAssertGreaterThan(try app.inkFraction(in: chosen.frame), 0.02, "The chosen row is painted")
+      XCTAssertLessThanOrEqual(chosen.frame.maxY, message.frame.minY, "The box's first line")
+      XCTAssertGreaterThan(try app.inkFraction(in: chosen.frame), 0.02, "The place is painted")
       message.typeText("Rename the offline banner")
       XCTAssertTrue(chosen.exists, "Typing keeps it")
       capture("new-session-composing-\(appearance)")
@@ -106,13 +106,13 @@ final class NewSessionLabTests: SessionLabUITestCase {
     }
   }
 
-  /// Under Reduce Motion the list folds with a cross-fade; the rows and their labels are the same.
+  /// Under Reduce Motion the list leaves with a cross-fade.
   func testFoldUnderReduceMotion() async throws {
     try await openNewSession(interfaceStyleArguments("dark") + ["-lab-reduce-motion", "YES"])
     XCTAssertTrue(row("Session lab").isSelected)
     tap(answerField(named: "Message"))
     try await waitUntil(timeout: 3) { !self.shown(self.allProjects) }
-    XCTAssertTrue(row("Session lab").isSelected)
+    XCTAssertEqual(app.buttons["place-chip"].label, "Session lab")
     capture("new-session-reduce-motion")
   }
 

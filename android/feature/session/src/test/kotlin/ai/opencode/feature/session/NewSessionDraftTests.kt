@@ -339,6 +339,38 @@ class NewSessionDraftTests {
         store.finish()
     }
 
+    /** The chip says a folder is gone only when the computer lists its own folder and not this one. */
+    @Test fun aDraftWhoseFolderIsGoneSaysSo() = draftTest { h ->
+        val directory = projects[0].directory
+        val store = h.store(h.draft()) {
+            noSends()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                listDirectory = { _, path ->
+                    if (path == directory) throw OpenCodeClientError(message = "The server couldn’t list this folder", statusCode = 500)
+                    OpenCodeDirectoryListing(directory = path ?: "/srv", folders = emptyList())
+                },
+            )
+        }
+        store.send(Action.PlaceShown)
+        store.receive({ it == Action.PlaceChecked(directory, isGone = true) }, "checked") { it.copy(goneFolder = directory) }
+        // An answer about a folder the draft has left changes nothing; the folder coming back does.
+        store.send(Action.PlaceChecked(projects[1].directory, isGone = true))
+        store.send(Action.PlaceChecked(directory, isGone = false)) { it.copy(goneFolder = null) }
+        store.finish()
+    }
+
+    @Test fun aComputerInTroubleSaysNothingAboutTheFolder() = draftTest { h ->
+        for (error in listOf(OpenCodeClientError(message = "Couldn’t reach the server"), OpenCodeClientError(message = "HTTP 500", statusCode = 500))) {
+            val store = h.store(h.draft()) {
+                noSends()
+                this[OpenCodeClient] = this[OpenCodeClient].copy(listDirectory = { _, _ -> throw error })
+            }
+            store.send(Action.PlaceShown)
+            store.finish()
+            assertNull(store.state.goneFolder)
+        }
+    }
+
     @Test fun choosingAFolderMakesItTheDraftsProjectWithoutCreatingASession() = draftTest { h ->
         val lantern = Route(path = "/srv/code/lantern")
         val state = h.draft(text = "Fix the build").openProjectPicker().updateFolderBrowser {

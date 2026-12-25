@@ -104,6 +104,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vyberte, kde začne čat</string>
     <string name="session_draft_computer_choose">Vybrať počítač</string>
+    <string name="session_place_copy">Kopírovať cestu</string>
+    <string name="session_place_whole">Zobraziť celú cestu</string>
+    <string name="session_place_search">Hľadajte alebo vložte cestu</string>
+    <string name="session_place_open_path">Otvoriť %1$s</string>
     <string name="session_project_choose_folder">Vybrať priečinok…</string>
     <string name="session_project_all_projects">Všetky projekty</string>
     <string name="session_project_selected_description">Vybrané</string>

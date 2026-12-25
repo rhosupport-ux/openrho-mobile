@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Bu kompýuterde söhbet birikdirijileri ýok. Onda OpenRho-ny täzeläň.</string>
     <string name="server_error_archiving_unsupported">Bu serwer arhiwlemegi goldamaýar. Serweriňizdäki OpenRho-y täzeläň.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Öý papkaňyz</string>
+    <string name="server_place_none">Papka saýlaň</string>
+    <string name="server_place_gone">Bu papka indi ýok. Başgasyny saýlaň.</string>
+    <string name="server_place_on">%1$s, %2$s kompýuterinde</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho ýerli toruňyzdaky enjamlara birigip bilmeýär. Sazlamalarda OpenRho üçin Golaýdaky enjamlar rugsadyny açyň we täzeden synanyşyň.</string>
 

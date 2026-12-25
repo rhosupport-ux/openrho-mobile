@@ -234,7 +234,7 @@ extension SessionFeature {
          .modelPicked, .modelPickedWithLevel, .modelLevelPicked, .modelRowLevelChanged,
          .variantPicked, .toggleFavoriteModel, .showAllModelsToggled, .agentsRequested, .agentsResponse, .agentPicked, .agentApplied,
          .chatConnectorsRequested, .chatConnectorsResponse, .chatConnectorToggled, .chatConnectorSet,
-         .projectButtonTapped, .projectPicked, .serverPicked,
+         .projectButtonTapped, .projectPicked, .serverPicked, .placeShown, .placeChecked,
          .draftProjectTapped, .starterPromptTapped, .familyPicked, .subagentTapped, .familyRefreshRequested, .familyResponse, .sessionSnapshotUpdated,
          .familyRunStateChanged, .activeSessionsRead, .familySessionRenamed, .familySessionDeleted, .shellsResponse,
          .shellStarted, .shellEnded, .jobsResponse, .jobUpdated, .stopScriptTapped, .stopSubagentTapped, .stopFinished, .shellOutputTapped, .shellOutput,

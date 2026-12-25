@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">ជ្រើសរើសទីតាំងចាប់ផ្តើមសម័យ</string>
     <string name="session_draft_computer_choose">ជ្រើសរើសម៉ាស៊ីនមេ</string>
+    <string name="session_place_copy">ចម្លងផ្លូវ</string>
+    <string name="session_place_whole">បង្ហាញផ្លូវទាំងមូល</string>
+    <string name="session_place_search">ស្វែងរក ឬបិទភ្ជាប់ផ្លូវ</string>
+    <string name="session_place_open_path">បើក %1$s</string>
     <string name="session_project_choose_folder">ជ្រើសរើសថត…</string>
     <string name="session_project_all_projects">គម្រោងទាំងអស់</string>
     <string name="session_project_selected_description">បានជ្រើសរើស</string>

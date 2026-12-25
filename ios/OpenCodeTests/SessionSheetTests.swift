@@ -810,18 +810,6 @@ struct SessionSheetTests {
 
   // MARK: What the sheet shows
 
-  @Test(arguments: [
-    ("/Users/kit/code/opencode-ios", "~/code/opencode-ios"),
-    ("/home/dev/app", "~/app"),
-    ("/root/work", "~/work"),
-    ("/Users/kit", "~"),
-    ("/fixture/approval-playground", "/fixture/approval-playground"),
-    ("/Users", "/Users"),
-  ])
-  func homeDirectoriesReadAsTilde(directory: String, shown: String) {
-    #expect(SessionSheetFormat.displayPath(directory) == shown)
-  }
-
   @Test func levelBarsFillUpToTheChosenLevel() {
     let variants = ModelVariant.sorted(["high", "low", "max", "medium"])
     #expect(ModelLevelBars.filled(variants: variants, level: "high") == 3)

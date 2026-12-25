@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">चुनें कि चैट कहाँ शुरू हो</string>
     <string name="session_draft_computer_choose">कंप्यूटर चुनें</string>
+    <string name="session_place_copy">पथ कॉपी करें</string>
+    <string name="session_place_whole">पूरा पथ दिखाएँ</string>
+    <string name="session_place_search">खोजें, या पथ पेस्ट करें</string>
+    <string name="session_place_open_path">%1$s खोलें</string>
     <string name="session_project_choose_folder">फ़ोल्डर चुनें…</string>
     <string name="session_project_all_projects">सभी प्रोजेक्ट</string>
     <string name="session_project_selected_description">चुना हुआ</string>
