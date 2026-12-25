@@ -1330,7 +1330,9 @@ private fun FloatingCallSurface(store: VoiceStoreOf, screen: Size, safeArea: Flo
                     }
                     .drawWithContent {
                         drawContent()
-                        val edge = cardBorder.copy(alpha = cardBorder.alpha * (1 - look.buttonLook()).toFloat())
+                        // The lit orb has a rim of its own.
+                        val worn = if (CallOrb.shown == CallOrb.Lit) look.cardShadow() else 1 - look.buttonLook()
+                        val edge = cardBorder.copy(alpha = cardBorder.alpha * worn.toFloat())
                         drawOutline(shape.createOutline(size, layoutDirection, this), edge, style = Stroke(1.dp.toPx()))
                     },
             ) {
@@ -1618,7 +1620,7 @@ private fun FloatingCallOrbFace(config: RhoOrbConfig, placed: Boolean, isHidden:
     BoxWithConstraints(modifier) {
         val width = maxWidth.value
         val height = maxHeight.value
-        val bloom = RhoOrbBloom(center = Offset(width / 2, height / 2), radius = min(width, height) / 2 * if (placed) 1f else 0.86f)
+        val bloom = RhoOrbBloom(center = Offset(width / 2, height / 2), radius = min(width, height) / 2 * if (placed) 1f else 0.86f, across = 27)
         RhoOrbView(config, { bloom }, Modifier.fillMaxSize(), isHidden = isHidden)
     }
 }

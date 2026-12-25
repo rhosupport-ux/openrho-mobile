@@ -573,7 +573,7 @@ private struct FloatingCallSurface: View {
       ),
       // Alone it fills the glass; the capsule's face keeps clear of its edge.
       bloom: style == .orb
-        ? RhoOrbBloom(center: CGPoint(x: size.width / 2, y: size.height / 2), radius: min(size.width, size.height) / 2)
+        ? RhoOrbBloom(center: CGPoint(x: size.width / 2, y: size.height / 2), radius: min(size.width, size.height) / 2, across: 27)
         : nil,
       isHidden: isHidden)
     }
