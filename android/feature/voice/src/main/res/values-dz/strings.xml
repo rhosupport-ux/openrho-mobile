@@ -97,7 +97,7 @@
     <string name="voice_provider_place_phone">འགྲུལ་འཕྲིན་འདི།</string>
     <string name="voice_provider_place_tablet">ཊེབ་ལེཊ་འདི།</string>
     <string name="voice_provider_brand_computer_account">ཁྱོད་ཀྱི་གློག་ཀླད་ཀྱི་རྩིས་ཐོ།</string>
-    <string name="voice_provider_brand_openai_account">ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ།</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s གུའི་ %1$s</string>
     <string name="voice_provider_subtitle">%1$s གུ།</string>
     <string name="voice_provider_key_row_title">%1$s ལྡེ་མིག།</string>

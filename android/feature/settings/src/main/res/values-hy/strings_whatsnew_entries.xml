@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Այո-ն հաշվվում է մեկ անգամ կամ այս ամբողջ զրույցի համար։</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Միշտ-ը ճշգրիտ ցույց է տալիս՝ ինչ և որտեղ եք թույլ տալիս։</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Ո՛չ-ը բառ է տանում իր հետ. գրեք՝ փոխարենը ինչ անի։</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Կարգավորումներ › Ինչ կարող է անել թվարկում է յուրաքանչյուր երկարատև այո։ Հետ վերցրեք մեկը մեկ հպումով։</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Կարգավորումներ › Թույլտվություններ բաժնում բոլոր մշտական թույլտվություններն են։ Մեկ հպումով չեղարկեք ցանկացածը։</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Ձեր համակարգչում պետք է OpenRho 2.6։</string>
     <string name="settings_whatsnew_entry_big_things_example">Խնդրեք գործակալին ջնջել պանակ և տեսեք քարտը</string>
 

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">ဘာတွေလုပ်ဆောင်ခွင့်ရှိလဲ</string>
+    <string name="settings_may_do_title">ခွင့်ပြုချက်များ</string>
     <string name="settings_may_do_every_chat">စကားပြောခန်းတိုင်း</string>
     <string name="settings_may_do_every_chat_footer">စကားပြောခန်းတစ်ခုအတွက် ထိုစကားပြောခန်း၏ မီနူးတွင် ပြောင်းပါ။ စကားပြောခန်းအားလုံးအတွက် သင့်ကွန်ပျူတာတွင် ပြောင်းပါ။</string>
     <string name="settings_may_do_mode_ask">အရင်ဆုံး မေးပါ</string>
-    <string name="settings_may_do_mode_big">အရေးကြီးသောအရာများအတွက် မေးပါ</string>
-    <string name="settings_may_do_mode_go">ဆက်လုပ်သွားပါ</string>
+    <string name="settings_may_do_mode_big">အပြောင်းအလဲကြီးများမတိုင်မီ မေးပါ</string>
+    <string name="settings_may_do_mode_go">အပြည့်အဝ ဝင်ရောက်ခွင့်</string>
     <string name="settings_may_do_allowed_header">အမြဲခွင့်ပြုထားသည်</string>
     <string name="settings_may_do_empty">ဘာမှမရှိသေးပါ။ အကြိမ်တိုင်း သင့်ကို မေးပါမည်။</string>
-    <string name="settings_may_do_take_back">ပြန်ရုပ်သိမ်းပါ</string>
+    <string name="settings_may_do_take_back">ဖယ်ရှားပါ</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s ကို ပြန်ရုပ်သိမ်းပါ</string>
     <string name="settings_may_do_take_back_footer">တစ်ခုကို ပြန်ရုပ်သိမ်းပါက သင့်ကို ထပ်မေးပါမည်။</string>

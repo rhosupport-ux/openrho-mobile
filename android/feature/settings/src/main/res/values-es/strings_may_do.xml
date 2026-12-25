@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Qué puede hacer</string>
+    <string name="settings_may_do_title">Permisos</string>
     <string name="settings_may_do_every_chat">Todos los chats</string>
     <string name="settings_may_do_every_chat_footer">Cámbialo para un chat en el menú de ese chat. Para todos los chats, cámbialo en tu ordenador.</string>
     <string name="settings_may_do_mode_ask">Pregúntame primero</string>
-    <string name="settings_may_do_mode_big">Preguntar por cosas grandes</string>
-    <string name="settings_may_do_mode_go">Solo adelante</string>
+    <string name="settings_may_do_mode_big">Preguntar antes de grandes cambios</string>
+    <string name="settings_may_do_mode_go">Acceso completo</string>
     <string name="settings_may_do_allowed_header">Siempre permitido</string>
     <string name="settings_may_do_empty">Nada por ahora. Te pregunta cada vez.</string>
     <string name="settings_may_do_take_back">Quitar</string>

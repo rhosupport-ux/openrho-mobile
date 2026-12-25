@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">ቆሟል፦ ክሬዲት የለም</string>
     <string name="session_state_stopped_limit">ቆሟል፦ የዕቅድ ገደብ</string>
     <string name="session_state_stopped_by_you">ቆሟል፦ በእርስዎ</string>
-    <string name="session_state_unknown">አይታወቅም</string>
+    <string name="session_state_unknown">ያልታወቀ</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">ቀጥታ</string>
     <string name="session_pushed_closed">ተዘግቷል</string>
@@ -147,9 +147,9 @@
     <string name="session_menu_thinking_hidden">የተደበቀ</string>
     <string name="session_guard_menu_title">ምን ያህል በነጻነት ይስራ?</string>
     <string name="session_guard_mode_ask">መጀመሪያ ጠይቀኝ</string>
-    <string name="session_guard_mode_big">ለትላልቅ ነገሮች ጠይቅ</string>
-    <string name="session_guard_mode_go">ቀጥታ ቀጥል</string>
-    <string name="session_guard_go_sign_description">«ቀጥታ ቀጥል» በርቷል። ምንም ነገር አይጠየቅም። ስለ ትላልቅ ነገሮች እንደገና እንዲጠየቁ መታ ያድርጉ።</string>
+    <string name="session_guard_mode_big">ከትልቅ ለውጦች በፊት ጠይቅ</string>
+    <string name="session_guard_mode_go">ሙሉ መዳረሻ</string>
+    <string name="session_guard_go_sign_description">«ሙሉ መዳረሻ» በርቷል። ምንም ነገር አይጠየቅም። ስለ ትልልቅ ለውጦች እንደገና እንዲጠየቁ መታ ያድርጉ።</string>
     <string name="session_guard_switch_on_computer">በኮምፒውተርዎ ላይ ያብሩት</string>
     <string name="session_read_answers_aloud">መልሶችን ጮክ ብለህ አንብብ</string>
     <string name="session_export">ላክ</string>

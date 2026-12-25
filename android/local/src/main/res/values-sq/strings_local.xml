@@ -25,7 +25,7 @@
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Hyrja u mbyll, kështu që asgjë nuk ndryshoi. Prek sërish kur të jesh gati.</string>
-    <string name="local_connector_sign_in_failed">Hyrja këtu nuk funksionoi. Nëse krijuesi i lidhësit të ka dhënë një tast, ngjite dhe provo sërish.</string>
+    <string name="local_connector_sign_in_failed">Hyrja këtu nuk funksionoi. Nëse krijuesi i lidhësit të ka dhënë një çelës, ngjite dhe provo sërish.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Asgjë nuk u përgjigj në këtë adresë. Kontrolloje dhe sigurohu që ky %1$s ka internet.</string>
     <string name="local_connector_not_a_connector">Kjo adresë përgjigjet, por jo si lidhës. Kontrolloni me atë që ju e dha.</string>

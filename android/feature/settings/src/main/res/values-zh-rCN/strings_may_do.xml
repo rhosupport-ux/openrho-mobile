@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">操作权限</string>
+    <string name="settings_may_do_title">权限</string>
     <string name="settings_may_do_every_chat">所有会话</string>
     <string name="settings_may_do_every_chat_footer">在某个会话的菜单中可单独修改。若要修改所有会话，请在你的服务器上更改。</string>
     <string name="settings_may_do_mode_ask">先询问我</string>
-    <string name="settings_may_do_mode_big">重要操作先询问</string>
-    <string name="settings_may_do_mode_go">直接执行</string>
+    <string name="settings_may_do_mode_big">重大更改前先询问</string>
+    <string name="settings_may_do_mode_go">完全访问</string>
     <string name="settings_may_do_allowed_header">始终允许</string>
     <string name="settings_may_do_empty">暂无内容。每次都会先询问你。</string>
-    <string name="settings_may_do_take_back">撤销</string>
+    <string name="settings_may_do_take_back">移除</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">撤销 %1$s</string>
     <string name="settings_may_do_take_back_footer">撤销某项后，下次执行时会先询问你。</string>

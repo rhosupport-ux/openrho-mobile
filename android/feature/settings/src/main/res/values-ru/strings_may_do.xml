@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Что разрешено</string>
+    <string name="settings_may_do_title">Разрешения</string>
     <string name="settings_may_do_every_chat">Все чаты</string>
     <string name="settings_may_do_every_chat_footer">Измените для одного чата в его меню. Для всех чатов — измените на компьютере.</string>
     <string name="settings_may_do_mode_ask">Сначала спрашивать</string>
-    <string name="settings_may_do_mode_big">Спрашивать о важном</string>
-    <string name="settings_may_do_mode_go">Без подтверждений</string>
+    <string name="settings_may_do_mode_big">Спрашивать перед крупными изменениями</string>
+    <string name="settings_may_do_mode_go">Полный доступ</string>
     <string name="settings_may_do_allowed_header">Разрешено всегда</string>
     <string name="settings_may_do_empty">Пока ничего. Спрашивает каждый раз.</string>
-    <string name="settings_may_do_take_back">Отозвать</string>
+    <string name="settings_may_do_take_back">Удалить</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Отозвать %1$s</string>
     <string name="settings_may_do_take_back_footer">Отозовите, и вас спросят снова.</string>
