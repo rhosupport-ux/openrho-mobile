@@ -35,4 +35,19 @@
     <string name="local_connector_full">Uključeno je %1$d alata, a model na telefonu ne može razlučiti više njih. Prvo isključite jedan.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Ovaj %1$s nije mogao spremiti ovo. Provjerite ima li još prostora.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Ovaj sandučić već je ovdje.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Ovaj sandučić nije bilo moguće spremiti na ovaj uređaj (%1$s). Ima li još mjesta?</string>
+    <string name="local_mail_refused_app_password">%1$s ga nije prihvatio. Traži zaporku aplikacije, a ne onu kojom se prijavljujete.</string>
+    <string name="local_mail_refused">Poslužitelj nije prihvatio ovu adresu i zaporku. Neke tvrtke traže zaporku aplikacije.</string>
+    <string name="local_mail_no_passwords">%1$s pušta aplikacije samo kroz vlastitu stranicu za prijavu. To ovdje još ne radi.</string>
+    <string name="local_mail_not_mail">%1$s nije odgovorio kao poslužitelj pošte. Provjerite ime poslužitelja.</string>
+    <string name="local_mail_not_safe">%1$s nije mogao dokazati tko je, pa vaša zaporka nije poslana.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Ovaj uređaj (%1$s) trenutno nema interneta.</string>
+    <string name="local_mail_no_server">Ne postoji poslužitelj imena %1$s. Provjerite njegovo ime i svoj internet.</string>
+    <string name="local_mail_silent">%1$s nije odgovorio. Pokušajte ponovno za neko vrijeme.</string>
+    <string name="local_mail_broke_off">Veza s %1$s je prekinuta. Pokušajte ponovno.</string>
 </resources>
