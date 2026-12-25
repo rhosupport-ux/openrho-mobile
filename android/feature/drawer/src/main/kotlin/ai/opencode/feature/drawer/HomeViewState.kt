@@ -56,6 +56,9 @@ class HomeViewState internal constructor(
     /** The drawer shows its Archived page over the list. */
     var showsArchived: Boolean by mutableStateOf(false)
 
+    /** The person's own terminals stand over everything. */
+    var showsTerminals: Boolean by mutableStateOf(false)
+
     /** How far the drawer's list has scrolled beneath its title. */
     val headerScroll = DrawerHeaderScrollState()
 

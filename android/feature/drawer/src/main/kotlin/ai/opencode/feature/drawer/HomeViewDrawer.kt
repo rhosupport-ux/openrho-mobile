@@ -93,6 +93,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.foundation.layout.union
 import ai.opencode.core.ui.OpenCodeAlertDialog
+import ai.opencode.server.isThisPhone
+import ai.opencode.feature.terminals.TerminalsPresenter
+import ai.opencode.feature.terminals.R as TerminalsR
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -421,6 +424,11 @@ fun HomeDrawer(
                         modifier = Modifier.padding(top = 8.dp, start = DrawerMetrics.textInset),
                     )
                 }
+                val computers = savedServers.filterNot { it.isThisPhone }
+                if (computers.isNotEmpty()) DrawerTerminalsRow { viewState.showsTerminals = true }
+                if (viewState.showsTerminals) {
+                    TerminalsPresenter(current.takeUnless { it.isThisPhone }, computers, onClose = { viewState.showsTerminals = false })
+                }
             }
         }
 
@@ -596,6 +604,25 @@ private fun DrawerNewSessionButton(enabled: Boolean, onClick: () -> Unit) {
                 maxLines = 1,
             )
         }
+    }
+}
+
+/** One tap to the person's own terminals on their computers. */
+@Composable
+private fun DrawerTerminalsRow(onTap: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button, onClick = onTap)
+            .openCodeTapTarget()
+            .testTag("drawer-terminals")
+            .padding(horizontal = DrawerMetrics.textInset),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        OpenCodeIcon(SFSymbol.Terminal, contentDescription = null, tint = OpenCodeTheme.colors.text)
+        Text(stringResource(TerminalsR.string.terminals_title), style = OpenCodeTextStyles.body, color = OpenCodeTheme.colors.text)
     }
 }
 

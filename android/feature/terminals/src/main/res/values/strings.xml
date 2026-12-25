@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="terminals_title">Terminals</string>
+    <string name="terminals_new">New Terminal</string>
+    <string name="terminals_empty">Nothing is open on this computer.</string>
+    <string name="terminals_no_computer">Connect a computer first. Its terminals then stand here.</string>
+    <string name="terminals_state_needs_you">Needs you</string>
+    <string name="terminals_state_working">Working</string>
+    <string name="terminals_state_quiet">Quiet</string>
+    <string name="terminals_state_done">Done</string>
+    <string name="terminals_state_stopped">Stopped</string>
+    <string name="terminals_off">This computer doesn’t answer. It may be asleep or offline.</string>
+    <string name="terminals_not_allowed">Terminals are off for this phone. Turn them on in OpenRho on the computer.</string>
+    <string name="terminals_unsupported">Update OpenRho on this computer to open its terminals here.</string>
+    <string name="terminals_sign_in_failed">The sign-in for this computer no longer works. Connect it again.</string>
+    <string name="terminals_tmux_missing">tmux isn’t installed on this computer, so this one can’t open.</string>
+    <string name="terminals_gone">This terminal is gone.</string>
+    <string name="terminals_folder_missing">Its folder no longer exists on the computer.</string>
+    <string name="terminals_lock_title">Open Your Terminals</string>
+    <string name="terminals_lock_sentence">A terminal can do everything you can do on that computer.</string>
+    <string name="terminals_locked">Your terminals are locked.</string>
+    <string name="terminals_unlock">Unlock</string>
+    <string name="terminals_no_lock">A terminal can do everything on your computer. Set a screen lock on this phone first, then come back.</string>
+    <string name="terminals_line_connecting">Connecting…</string>
+    <string name="terminals_line_broken">Connection lost. Trying again; what you type is sent when it’s back.</string>
+    <string name="terminals_line_ended">The program has ended.</string>
+    <string name="terminals_key_escape">Escape</string>
+    <string name="terminals_key_control">Control</string>
+    <string name="terminals_key_alt">Alt</string>
+    <string name="terminals_key_tab">Tab</string>
+    <string name="terminals_key_left">Left</string>
+    <string name="terminals_key_down">Down</string>
+    <string name="terminals_key_up">Up</string>
+    <string name="terminals_key_right">Right</string>
+    <string name="terminals_key_paste">Paste</string>
+    <string name="terminals_key_hide">Hide Keyboard</string>
+</resources>

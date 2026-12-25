@@ -43,6 +43,7 @@ include(
     ":feature:voice",
     ":feature:media",
     ":feature:system",
+    ":feature:terminals",
     ":devtools",
     ":localvoice",
     ":terminal",
