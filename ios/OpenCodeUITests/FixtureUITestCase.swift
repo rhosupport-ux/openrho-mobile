@@ -159,7 +159,7 @@ class FixtureUITestCase: XCTestCase {
     // Reduce Motion off), its button not back yet: wait for it to settle
     // shut or open rather than skip opening it.
     let settled = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
-      open.exists || (self.firstDrawerRow.isHittable && self.drawerCallButton.exists)
+      open.exists || ((self.firstDrawerRow.isHittable || self.restsInOpenDrawer(self.firstDrawerRow)) && self.drawerCallButton.exists)
     }, object: nil)
     _ = XCTWaiter.wait(for: [settled], timeout: 5)
     if open.exists { tap(open, file: file, line: line) }
@@ -288,7 +288,7 @@ class FixtureUITestCase: XCTestCase {
   func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
     reveal(element)
     XCTAssertTrue(element.exists || element.waitForExistence(timeout: 5), file: file, line: line)
-    let drawnControl = restsInOpenModelPicker(element) || (!element.isHittable && restsInComposerOrAttachmentMenu(element))
+    let drawnControl = restsInOpenModelPicker(element) || (!element.isHittable && restsInOpenDrawer(element)) || (!element.isHittable && restsInComposerOrAttachmentMenu(element))
     XCTAssertTrue(drawnControl || element.isHittable, file: file, line: line)
     XCTAssertTrue(element.isEnabled, file: file, line: line)
     // Audited controls take their centre and corners in turn (TapPoints.swift).
@@ -340,6 +340,15 @@ class FixtureUITestCase: XCTestCase {
     return rows.exists && rows.frame.insetBy(dx: -1, dy: -1).contains(frame)
   }
 
+  /// A chat's row in the open drawer. Above the tabs' bar XCTest calls it
+  /// unhittable, though it's drawn whole and taps land: tap it where it is.
+  func restsInOpenDrawer(_ element: XCUIElement) -> Bool {
+    guard element.exists, element.identifier.hasPrefix("drawer-session-row-"), app.buttons["Close chat list"].exists else { return false }
+    let frame = element.frame, window = app.windows.firstMatch.frame
+    let keyboard = app.keyboards.firstMatch
+    return !frame.isEmpty && window.contains(frame) && !(keyboard.exists && keyboard.frame.intersects(frame))
+  }
+
   /// Runs `body` without XCTest waiting for the app to settle around each
   /// action. iOS 27's glass context menu keeps animations open for as long
   /// as it's up, so a hold, a tap inside its menu and the tap that closes it
@@ -375,7 +384,7 @@ class FixtureUITestCase: XCTestCase {
     // hittable; scroll the dock for anything in its column (its scroll
     // view's own accessibility frame is unreliable), the transcript otherwise.
     for _ in 0..<18 {
-      if element.exists && (element.isHittable || restsInOpenModelPicker(element) || restsInComposerOrAttachmentMenu(element)) { return }
+      if element.exists && (element.isHittable || restsInOpenModelPicker(element) || restsInOpenDrawer(element) || restsInComposerOrAttachmentMenu(element)) { return }
       let dock = requestDock
       let inDock = dock.exists && element.exists
         && element.frame.minX >= dock.frame.minX - 1 && element.frame.maxX <= dock.frame.maxX + 1
