@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">このチャットは見つかりません</string>
     <string name="local_chat_delete_failed">このチャットを削除できませんでした</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">このチャットをこの%1$sに保存できませんでした</string>
     <string name="local_still_answering">回答中です。先に停止するか、お待ちください。</string>
     <string name="local_answering_elsewhere">別のチャットで回答中です。先にそちらを停止するか、お待ちください。</string>
     <string name="local_text_only">この%1$sのモデルはテキストのみ読み取れます。パソコンに送信してください。</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">アプリを離れたため回答が停止しました。この%1$sのモデルはアプリを開いている間のみ回答できます。</string>
     <string name="local_tool_stopped">停止</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$sはまだチャットを引き継げません。そちらのOpenRhoを更新してください。</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">このチャットを%1$sに引き継げませんでした。%2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">このチャットのモデルはこの%1$sにありません。別のものを選んでください。</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">サインインが閉じられたため変更はありませんでした。準備ができたらもう一度タップしてください。</string>

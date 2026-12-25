@@ -11,7 +11,7 @@
     <string name="settings_voice_page_free_title">この%1$sで無料</string>
     <string name="settings_voice_page_free_note">Androidが聞き取りと読み上げを行い、このチャットのモデルが回答します。キーは不要です。</string>
     <string name="settings_voice_page_free_footer">Rhoは「読み上げ」で選んだ声で話します。</string>
-    <string name="settings_voice_page_free_value">あなたのセッションのモデル</string>
+    <string name="settings_voice_page_free_value">チャットのモデル</string>
     <string name="settings_voice_page_own_key_note">自分の%1$sキーを使用</string>
     <string name="settings_voice_page_speaks_talk">音声通話では</string>
     <string name="settings_voice_page_speaks_aloud">回答の読み上げ</string>
@@ -41,12 +41,12 @@
     <string name="settings_voice_page_key_google">これはGoogleのキーです。Googleの音声通話はパソコンを経由するため、キーはパソコン側に追加してください。</string>
     <string name="settings_voice_page_key_chat">それは%1$sのキーです。音声にはOpenAIのキーが必要です。</string>
     <string name="settings_voice_page_read_answers">回答を読み上げる</string>
-    <string name="settings_voice_page_read_answers_footer">開いているセッションで完了した回答を、自動で読み上げます。下のスピーカーをタップすると止まります。</string>
+    <string name="settings_voice_page_read_answers_footer">見ているチャットで完了した回答は、自動で読み上げられます。下のスピーカーをタップすると停止します。</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">無料。あなたの文字はこの%1$sで書き起こされます。</string>
     <string name="settings_voice_page_maker_free_speaks_note">無料。%1$sにあらかじめ声が入っています。</string>
-    <string name="settings_voice_page_maker_on_computer">サーバー上</string>
+    <string name="settings_voice_page_maker_on_computer">あなたのパソコンで</string>
     <string name="settings_voice_page_maker_own_address">自分のアドレス</string>
     <string name="settings_voice_page_maker_add_another">もう1つ追加</string>
     <string name="settings_voice_page_maker_needs_key">パソコンにキーが必要です</string>
@@ -54,7 +54,7 @@
     <string name="settings_voice_page_maker_asking">%1$sに問い合わせ中…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$sから回答がありませんでした。</string>
     <string name="settings_voice_page_maker_try_again">もう一度試す</string>
-    <string name="settings_voice_page_maker_needs_update">サーバーのOpenRhoを更新すると、%1$sが提供している内容が表示されます。</string>
+    <string name="settings_voice_page_maker_needs_update">あなたのパソコンでOpenRhoを更新すると、%1$sの提供内容を見られます。</string>
     <string name="settings_voice_page_maker_speaks_footer">モデルを選び、次に声を選ぶと、%1$sがあなたの回答を読み上げます。</string>
     <string name="settings_voice_page_maker_hears_footer">モデルを選ぶと、%1$sがあなたの声を文字にします。</string>
     <string name="settings_voice_page_maker_names_no_models">%1$sはモデル名を返しません。使いたいものを入力してください。</string>

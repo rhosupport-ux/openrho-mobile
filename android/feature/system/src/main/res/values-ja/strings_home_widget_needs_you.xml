@@ -4,7 +4,7 @@
     <string name="system_home_widget_needs_you_description">ホーム画面から権限の許可や質問への回答ができます。</string>
     <string name="system_home_widget_needs_you_caught_up">すべて確認済み</string>
     <plurals name="system_home_widget_needs_you_working">
-        <item quantity="other">%1$d件のセッションが作業中</item>
+        <item quantity="other">%1$d件のチャットが作業中</item>
     </plurals>
     <string name="system_home_widget_needs_you_position">%1$d/%2$d</string>
     <string name="system_home_widget_needs_you_allow_once">今回のみ許可</string>
