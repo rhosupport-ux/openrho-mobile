@@ -14,6 +14,12 @@
     <string name="drawer_catch_up_swipe_keep_unread">O‘qilmagan holda\nqoldirish</string>
 
     <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Siz uchun</string>
+    <string name="drawer_for_you_leave_description">“Siz uchun”dan chiqish</string>
+    <string name="drawer_for_you_later">Keyinroq</string>
+    <string name="drawer_for_you_done">Tayyor</string>
+    <string name="drawer_for_you_sent">Yuborildi</string>
+    <string name="drawer_for_you_open_action">Agentlaringiz sizga nimani ko‘rsatayotgani va nimani so‘rayotganini ko‘ring</string>
 
     <!-- Drawer container -->
     <string name="drawer_close_description">Sessiyalar ro‘yxatini yopish</string>
@@ -23,6 +29,9 @@
     <string name="drawer_delete_session_message">Bu sessiyani barcha mijozlar uchun serverdan o‘chiradi.</string>
     <string name="drawer_new_session">Yangi sessiya</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Suhbat</string>
+    <string name="drawer_side_code">Kod</string>
+    <string name="drawer_side_label">Suhbat yoki kod</string>
     <string name="drawer_start_voice_call_description">Ovozli qo‘ng‘iroqni boshlash</string>
 
     <!-- Archived page -->
@@ -132,6 +141,7 @@
     <string name="drawer_row_muted_state">Bildirishnomalar o‘chirilgan</string>
     <string name="drawer_row_hidden_state">Yashirilgan</string>
     <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Boshlagan: %1$s</string>
     <string name="drawer_row_unread_state">O‘qilmagan</string>
     <string name="drawer_row_unsent_failed_state">Yuborib bo‘lmadi</string>
     <string name="drawer_row_unsent_sending_state">Yuborilmoqda</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Matn kelayotganda aylantirish o‘rnini saqlab qolish.</string>
     <string name="drawer_appearance_preview_change_tools">**Vosita jarayonini** ko‘zdan kechirishni osonlashtirish.</string>
     <string name="drawer_notifications_change_error">Bildirishnomalarni o‘zgartirib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Kompyuteringizga yangiroq OpenRho kerak.</string>
 </resources>

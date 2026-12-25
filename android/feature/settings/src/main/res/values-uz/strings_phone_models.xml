@@ -1,28 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_models_title">Bu qurilmadagi (%1$s) modellar</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Bu qurilmada (%1$s) modeldan foydalanish</string>
+    <string name="settings_phone_models_chat">Suhbatni boshlash</string>
+    <string name="settings_phone_models_intro">Ular kompyutersiz javob beradi. Bepul, internetsiz. Ulagichga ruxsat bermasangiz, so‘zlaringiz shu qurilmada (%1$s) qoladi.</string>
+    <string name="settings_phone_models_cannot_run">Suhbat modellari bu qurilmada (%1$s) ishlamaydi. Ularga yangiroq turdagi protsessor kerak. Ovozlar ishlaydi.</string>
+    <string name="settings_phone_models_reading">Bu qurilmada (%1$s) nima borligi tekshirilmoqda</string>
+    <string name="settings_phone_models_no_internet">Hozir internet yo‘q.</string>
+    <string name="settings_phone_models_no_internet_more">Allaqachon bor modellar javob berishda davom etadi. Yuklab olish va qidiruv Wi-Fi yoki mobil internetni kutadi.</string>
+    <string name="settings_phone_models_note_ready">%1$s tayyor.</string>
     <string name="settings_phone_models_note_freed">%1$s o‘chirildi. %2$s yana bo‘shadi.</string>
     <string name="settings_phone_models_note_deleted">%1$s o‘chirildi.</string>
+    <string name="settings_phone_models_on_phone">Bu qurilmada (%1$s)</string>
     <string name="settings_phone_models_empty">Bu %1$s da hali hech narsa yo‘q.</string>
     <string name="settings_phone_models_empty_offered">Bu %1$s da hali hech narsa yo‘q. «Bu yerda yaxshi ishlaydi» bo‘limidagi modellar unga mos keladi.</string>
+    <string name="settings_phone_models_space_none">Joy hali ishlatilmagan.</string>
+    <string name="settings_phone_models_space_used">Ishlatilgan: %1$s.</string>
+    <string name="settings_phone_models_space">Ishlatilgan: %1$s, bo‘sh: %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Bu yerda yaxshi ishlaydi</string>
+    <string name="settings_phone_models_runs_slowly">Ishlaydi, lekin sekin</string>
+    <string name="settings_phone_models_runs_slowly_more">Bular bu yerda javob beradi, lekin har birini ko‘proq kutasiz.</string>
+    <string name="settings_phone_models_too_big">Bu qurilma (%1$s) uchun juda katta</string>
+    <string name="settings_phone_models_too_big_more">Bularga mavjud xotiradan ko‘proq kerak. Ular nima borligini bilishingiz uchun shu yerda.</string>
+    <string name="settings_phone_models_fits">Bu qurilmaga (%1$s) mos</string>
+    <string name="settings_phone_models_runs_well">Yaxshi ishlaydi</string>
+
+    <string name="settings_phone_models_in_use">Ishlatilmoqda</string>
+    <string name="settings_phone_models_ready">Tayyor</string>
+    <string name="settings_phone_models_paused">To‘xtatilgan</string>
+    <string name="settings_phone_models_checking">Tekshirilmoqda</string>
+    <string name="settings_phone_models_checking_file">Fayl tekshirilmoqda</string>
+    <string name="settings_phone_models_waits_for">%1$s ni kutadi</string>
+    <string name="settings_phone_models_paused_at">%1$s da to‘xtatilgan</string>
+    <string name="settings_phone_models_downloading">%1$s yuklab olinmoqda</string>
+    <string name="settings_phone_models_download">Yuklab olish</string>
+    <string name="settings_phone_models_pause">To‘xtatish</string>
+    <string name="settings_phone_models_resume">Davom ettirish</string>
+    <string name="settings_phone_models_use">Foydalanish</string>
     <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%2$s dan %1$s</string>
+
+    <string name="settings_phone_models_no_space">Bunga %1$s kerak, bu qurilmada (%3$s) esa %2$s bo‘sh. Joy bo‘shating va qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_needs_wifi">Yuklab olish Wi-Fi’ni kutadi. Wi-Fi’ni yoqing yoki mobil internetga ruxsat bering.</string>
+    <string name="settings_phone_models_offline">Hozir internet yo‘q. Wi-Fi yoki mobil internetni tekshiring va qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_gated">Hugging Face bu faylni berishdan oldin yaratuvchi shartlarini qabul qilgan hisobni talab qiladi. Model sahifasini oching, ularni qabul qiling va qayta urinib ko‘ring.</string>
     <string name="settings_phone_models_gone">Muallif bu faylni olib tashlagan. Hech narsa saqlanmadi. Uni ro‘yxatdan olib tashlang.</string>
     <string name="settings_phone_models_wrong_file">Fayl nazorat iziga mos kelmadi, shuning uchun tashlab yuborildi. Hech narsa saqlanmadi. Qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_use_mobile">Mobil internetdan foydalanish</string>
+    <string name="settings_phone_models_open_page">Sahifani ochish</string>
     <string name="settings_phone_models_remove">Olib tashlash</string>
+
+    <string name="settings_phone_models_mobile_title">Mobil internetdan foydalanilsinmi?</string>
+    <string name="settings_phone_models_mobile_message">%1$s — %2$s. Hozir olish mobil internetingizni ishlatadi.</string>
+    <string name="settings_phone_models_wait_wifi">Wi-Fi’ni kutish</string>
     <string name="settings_phone_models_delete_title">Bu model o‘chirilsinmi?</string>
+    <string name="settings_phone_models_delete_message">%1$s qaytadi. Keyinroq yana olishingiz mumkin.</string>
     <string name="settings_phone_models_delete_message_empty">Bu model ro‘yxatdan chiqariladi. Uni keyinroq yana olishingiz mumkin.</string>
+    <string name="settings_phone_models_keep">Saqlab qolish</string>
+
+    <string name="settings_phone_models_search">Hugging Face’dan qidirish</string>
+    <string name="settings_phone_models_search_more">Har bir fayl olishingizdan oldin bu yerda qanday ishlashini aytadi.</string>
+    <string name="settings_phone_models_search_field">Model nomi yoki yaratuvchi</string>
+    <string name="settings_phone_models_search_hint">Kamida ikkita harf kiriting.</string>
+    <string name="settings_phone_models_searching">Qidirilmoqda</string>
+    <string name="settings_phone_models_search_none">“%1$s” ga mos model yo‘q.</string>
+    <string name="settings_phone_models_search_none_more">Yaratuvchi nomini yoki kamroq so‘zlarni sinab ko‘ring.</string>
+    <string name="settings_phone_models_search_offline">Qidiruv uchun internet kerak. Wi-Fi yoki mobil internetni tekshiring va qayta urinib ko‘ring.</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face bu %1$s da saqlangan kalitni qabul qilmadi. Quyiga yangisini joylashtiring.</string>
+    <string name="settings_phone_models_search_failed">Hugging Face’dan qidirib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face yaratuvchi shartlarini qabul qilgan hisobni talab qiladi. Model sahifasini oching.</string>
+    <string name="settings_phone_models_needs_account">Hisob kerak</string>
+
+    <string name="settings_phone_models_files">Fayllar</string>
+    <string name="settings_phone_models_files_more">Har bir fayl bu qurilmada (%1$s) qanday ishlashini aytadi. Kerakligini yuklab oling.</string>
+    <string name="settings_phone_models_files_checking">Fayllar tekshirilmoqda</string>
     <string name="settings_phone_models_files_none">Bu modelda ushbu %1$s o‘qiy oladigan fayl yo‘q.</string>
+    <string name="settings_phone_models_files_failed">Bu modelning fayllarini ko‘rsatib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_add_failed">Bu modelni qo‘shib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_no_check_value">Sayt bu fayl uchun tekshiruv qiymatini bermadi, shuning uchun uni tekshirib bo‘lmaydi.</string>
+    <string name="settings_phone_models_no_version">Sayt aniq versiyani nomlamadi. Qayta urinib ko‘ring.</string>
 
     <string name="settings_phone_models_own_key">O‘z kalitimdan foydalanish</string>
     <string name="settings_phone_models_key_title">Hugging Face kalitingiz</string>
     <string name="settings_phone_models_key_asked">Bu model kalit so‘raydi</string>
     <string name="settings_phone_models_key_field">Hugging Face kalitingiz</string>
     <string name="settings_phone_models_key_saved">Kalit saqlangan. Uni o‘zgartirish uchun boshqasini joylashtiring.</string>
+    <string name="settings_phone_models_key_more">Faqat shu qurilmada (%1$s) saqlanadi va faqat uni so‘raydigan modellar uchun ishlatiladi.</string>
     <string name="settings_phone_models_key_check">Kalitni tekshirish</string>
+    <string name="settings_phone_models_key_gated">Hugging Face bu faylni berishdan oldin yaratuvchi shartlarini qabul qilgan hisobni talab qiladi.</string>
     <string name="settings_phone_models_key_works">Hugging Face bu kalitni qabul qildi.</string>
     <string name="settings_phone_models_key_wrong">Hugging Face bu kalitni qabul qilmadi. Uni sahifada tekshirib, qayta joylashtiring.</string>
     <string name="settings_phone_models_key_none">Hali hech qanday kalit saqlanmagan. Avval kalitingizni joylashtiring.</string>
     <string name="settings_phone_models_key_offline">Internet yo‘q, shuning uchun kalitni hozir tekshirib bo‘lmaydi. Ulanganda qayta urinib ko‘ring.</string>
     <string name="settings_phone_models_key_failed">Kalitni tekshirib bo‘lmadi. Qayta urinib ko‘ring.</string>
+    <string name="settings_phone_models_key_status">Hugging Face %1$d javob berdi. Keyinroq qayta urinib ko‘ring.</string>
+
+    <string name="settings_phone_models_line_code">Kod yozadi va tekshiradi.</string>
+    <string name="settings_phone_models_line_questions_code">Savollarga javob beradi va kodda yordam beradi.</string>
+    <string name="settings_phone_models_line_short_writing">Qisqa savollarga javob beradi va matningizni tartibga soladi.</string>
+    <string name="settings_phone_models_line_questions_notes">Savollarga javob beradi va uzun yozuvlarni qisqartiradi.</string>
+    <string name="settings_phone_models_line_questions_writing">Savollarga javob beradi va matningizni tartibga soladi.</string>
+    <string name="settings_phone_models_line_short">Qisqa savollarga javob beradi.</string>
+    <string name="settings_phone_models_voices">Ovozlar</string>
+    <string name="settings_phone_models_line_voice">Javoblarni ingliz tilida ovoz chiqarib o‘qiydi. Alba MacKenna gapiradi, Kyutai yaratgan.</string>
+    <string name="settings_phone_models_line_quick">Qisqa savollarga tez javob beradi.</string>
+    <string name="settings_phone_models_line_found">Savollarga javob beradi.</string>
 </resources>
