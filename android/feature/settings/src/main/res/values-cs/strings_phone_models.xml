@@ -3,8 +3,9 @@
     <string name="settings_phone_models_title">Modely na tomto %1$s</string>
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">Použít model na tomto %1$s</string>
-    <string name="settings_phone_models_chat">Zahájit relaci</string>
-    <string name="settings_phone_models_cannot_run">Na tomto %1$s modely nemohou běžet. Potřebují novější typ procesoru.</string>
+    <string name="settings_phone_models_chat">Zahájit chat</string>
+    <string name="settings_phone_models_intro">Odpovídají bez počítače. Zdarma, bez internetu. Vaše slova zůstávají na tomto %1$s, dokud nepovolíte konektoru je použít.</string>
+    <string name="settings_phone_models_cannot_run">Modely pro chat na tomto %1$s nemohou běžet. Potřebují novější typ procesoru. Hlasy ano.</string>
     <string name="settings_phone_models_reading">Kontroluje se, co je na tomto %1$s</string>
     <string name="settings_phone_models_no_internet">Právě teď není internet.</string>
     <string name="settings_phone_models_no_internet_more">Modely, které tu už jsou, odpovědí i teď. Stahování a hledání počkají na Wi-Fi nebo mobilní data.</string>

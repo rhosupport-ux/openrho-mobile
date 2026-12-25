@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Hledat témata</string>
     <string name="settings_themes_no_matches">Žádná odpovídající témata</string>
     <string name="settings_themes_preview_description">Náhled přepisu</string>
-    <string name="settings_themes_preview_user_message">Pomoz mi vylepšit obrazovku relace. Ukaž mi, co najdeš, a vysvětli změny.</string>
+    <string name="settings_themes_preview_user_message">Pomozte mi vylepšit obrazovku chatu. Ukažte mi, co najdete, a vysvětlete změny.</string>
     <string name="settings_themes_preview_reply">Našel jsem problém s rozložením v %1$s. Přepis a editor zpráv sdílejí dostupnou výšku, takže klávesnice dobře prověří, jak rozložení funguje.</string>
 
     <!-- Language -->
@@ -64,13 +64,13 @@
     <string name="settings_notifications_kind_other_agents">Zeptá se váš vlastní Claude nebo Codex</string>
     <string name="settings_notifications_hide_words">Skrýt slova na uzamčené obrazovce</string>
     <string name="settings_notifications_hide_words_summary">Jsou-li slova skrytá, oznámí notifikace jen to, že váš agent dokončil práci nebo vás potřebuje.</string>
-    <string name="settings_notifications_off_footer">Dostanete oznámení, když relace skončí, položí otázku nebo vyžaduje oprávnění.</string>
+    <string name="settings_notifications_off_footer">Dostanete oznámení, když chat skončí, položí otázku nebo potřebuje povolení.</string>
     <string name="settings_notifications_blocked_footer">Oznámení pro OpenRho jsou v nastavení Androidu vypnutá.</string>
-    <string name="settings_notifications_unsupported_footer">Tento server nepodporuje oznámení. Aktualizujte OpenRho na svém serveru.</string>
+    <string name="settings_notifications_unsupported_footer">Tento počítač zatím neposílá oznámení. Aktualizujte na něm OpenRho.</string>
     <string name="settings_notifications_open_android_settings">Otevřít nastavení Androidu</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Relace</string>
+    <string name="settings_sessions_title">Chaty</string>
     <string name="settings_sessions_composer_header">Editor zpráv</string>
     <string name="settings_sessions_return_key_sends">Odesílat klávesou Enter</string>
     <string name="settings_sessions_dictation">Diktování</string>
@@ -88,15 +88,15 @@
     <string name="settings_sessions_thinking_open">Vždy otevřené</string>
     <string name="settings_sessions_thinking_folded">Sbalené</string>
     <string name="settings_sessions_thinking_hidden">Skryté</string>
-    <string name="settings_sessions_new_sessions_header">Nové relace</string>
+    <string name="settings_sessions_new_sessions_header">Nové chaty</string>
     <string name="settings_sessions_server_default">Výchozí na serveru</string>
     <string name="settings_sessions_default_agent">Výchozí agent</string>
-    <string name="settings_sessions_list_header">Seznam relací</string>
+    <string name="settings_sessions_list_header">Seznam chatů</string>
     <string name="settings_sessions_group_by">Seskupit podle</string>
-    <string name="settings_sessions_open_sessions">Otevřené relace</string>
-    <string name="settings_sessions_open_sessions_footer">Funkce Otevřené relace ponechá relace, které otevřete, nahoře v seznamu, dokud je nezavřete.</string>
-    <string name="settings_sessions_servers_header">Zobrazit relace ze serverů</string>
-    <string name="settings_sessions_servers_footer">Seznam relací zobrazuje i relace z vašich ostatních serverů. Když některou otevřete, přepnete se na její server.</string>
+    <string name="settings_sessions_open_sessions">Otevřené chaty</string>
+    <string name="settings_sessions_open_sessions_footer">Otevřené chaty drží chaty, které otevřete, nahoře v seznamu, dokud je nezavřete.</string>
+    <string name="settings_sessions_servers_header">Zobrazit chaty z</string>
+    <string name="settings_sessions_servers_footer">Seznam chatů zobrazuje také chaty z vašich dalších serverů. Otevřením jednoho se přepnete na jeho server.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Zobrazit %1$d server</item>
         <item quantity="few">Zobrazit všechny %1$d servery</item>
@@ -251,7 +251,7 @@
     <string name="settings_connectors_no_lock">Tento telefon nemá zámek obrazovky. Nastavte si ho v nastavení Androidu a pak znovu vyberte Povoleno.</string>
     <string name="settings_connectors_may_note">Ptát se: agenti se ptají pokaždé, než ho použijí. Povoleno: ptají se jen před odesláním nebo odstraněním. Nikdy: ho žádný agent nepoužije. Čte, dokud si nevyberete: agenti s ním čtou a před změnou něčeho se ptají.</string>
     <string name="settings_connectors_change_failed">Nepodařilo se změnit %1$s</string>
-    <string name="settings_connectors_unknown_reason">Server neřekl, co ten konektor je.</string>
+    <string name="settings_connectors_unknown_reason">Počítač neřekl, co to za konektor je.</string>
     <string name="settings_connectors_reason_title">Nepodařilo se připojit %1$s</string>
     <string name="settings_capabilities_unreachable_title">Nepodařilo se připojit k %1$s</string>
     <string name="settings_capabilities_unreachable_description">Zkontrolujte, že je zapnutý a OpenRho je otevřený.</string>
@@ -272,21 +272,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Delegátor</string>
     <string name="settings_delegator_other_server_note">„%1$s“ je na jiném serveru. Vyberte relaci na tomto serveru nebo přepněte server.</string>
-    <string name="settings_delegator_mode_footer">Vestavěný režim využívá OpenAI bez relace. Režim Relace OpenRho pracuje v relaci na vašem serveru.</string>
+    <string name="settings_delegator_mode_footer">Vestavěný běží na OpenAI, bez chatu. OpenRho Chat funguje v chatu na vašem počítači.</string>
     <string name="settings_delegator_built_in">Vestavěný</string>
-    <string name="settings_delegator_opencode_session">Relace OpenRho</string>
-    <string name="settings_delegator_target_header">Cílová relace</string>
-    <string name="settings_delegator_target_footer">Automatická volba používá relaci „Voice“ na tomto serveru. Zobrazená relace používá tu na obrazovce.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Cíl chatu</string>
+    <string name="settings_delegator_target_footer">Automaticky použije chat „Voice“ na tomto serveru. Zobrazovaný chat použije ten na obrazovce.</string>
     <string name="settings_delegator_automatic">Automaticky</string>
-    <string name="settings_delegator_viewed_session">Zobrazená relace</string>
-    <string name="settings_delegator_search_placeholder">Vyhledávání relací</string>
-    <string name="settings_delegator_sessions_header">Vyberte relaci</string>
-    <string name="settings_delegator_sessions_footer">Vybraná relace si ponechá svůj model.</string>
-    <string name="settings_delegator_no_sessions">Na tomto serveru nejsou žádné relace</string>
-    <string name="settings_delegator_no_matching_sessions">Žádné odpovídající relace</string>
-    <string name="settings_delegator_new_session">Nová relace</string>
+    <string name="settings_delegator_viewed_session">Zobrazený chat</string>
+    <string name="settings_delegator_search_placeholder">Hledat chaty</string>
+    <string name="settings_delegator_sessions_header">Vyberte chat</string>
+    <string name="settings_delegator_sessions_footer">Vybraný chat si ponechá svůj model.</string>
+    <string name="settings_delegator_no_sessions">Žádné chaty na tomto serveru</string>
+    <string name="settings_delegator_no_matching_sessions">Žádné odpovídající chaty</string>
+    <string name="settings_delegator_new_session">Nový chat</string>
     <string name="settings_delegator_direct">Přímo</string>
-    <string name="settings_delegator_direct_session_unavailable">Přímo · Relace není dostupná</string>
+    <string name="settings_delegator_direct_session_unavailable">Přímo · Chat nedostupný</string>
     <string name="settings_delegator_another_server">%1$s · Jiný server</string>
 
     <!-- Voice › Key Editor -->
@@ -332,7 +332,7 @@
     <string name="settings_voice_read_aloud_failed">Tento hlas se nepodařilo přehrát.</string>
     <string name="settings_voice_key_signed_in">Přihlášeno</string>
     <string name="settings_voice_calls_header">Hovory</string>
-    <string name="settings_voice_raise_to_talk_hint">Zapnout nebo vypnout zahájení hovoru přes sluchátko při přiložení telefonu k uchu v otevřené relaci</string>
+    <string name="settings_voice_raise_to_talk_hint">Přepne zahajování hovoru přes sluchátko, když u chatu přiložíte telefon k uchu</string>
     <string name="settings_voice_enable">Povolit hlasové hovory</string>
     <string name="settings_voice_model">Model</string>
     <string name="settings_voice_model_description">Hlasový model</string>
@@ -371,7 +371,7 @@
     <string name="settings_connection_status_reconnecting">Opětovné připojování</string>
     <string name="settings_connection_status_offline">Bez připojení</string>
     <string name="settings_connection_status_sign_in_failed">Přihlášení se nezdařilo</string>
-    <string name="settings_connection_status_switching">Přepínání</string>
+    <string name="settings_connection_status_switching">Přepíná se</string>
     <string name="settings_connection_status_switching_to">Přepínání na %1$s</string>
     <string name="settings_connection_status_code">%1$s · %2$d</string>
     <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
@@ -400,7 +400,7 @@
     <string name="settings_servers_edit_server">Upravit %1$s…</string>
     <string name="settings_servers_rename_message">Název používá jen tento %1$s. Pokud pole necháte prázdné, použije se název serveru.</string>
     <string name="settings_servers_remove_title">Odebrat %1$s?</string>
-    <string name="settings_servers_remove_message">Z tohoto zařízení (%1$s) se odstraní adresa a heslo. Relace na serveru zůstanou beze změny.</string>
+    <string name="settings_servers_remove_message">Tím se na tomto %1$s zapomenou adresa i heslo. Vaše chaty na něm zůstanou.</string>
     <string name="settings_servers_remove_server">Odebrat server</string>
     <string name="settings_servers_current_server_state">Aktuální server, %1$s</string>
     <string name="settings_servers_switch_label">Přepnout na tento server</string>
@@ -415,14 +415,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Vložit</string>
     <string name="settings_pairing_no_camera_title">Fotoaparát není dostupný</string>
-    <string name="settings_pairing_no_camera_message">Zkopírujte párovací odkaz z Nastavení → Párování v desktopové aplikaci OpenRho na svém serveru a vložte ho sem.</string>
+    <string name="settings_pairing_no_camera_message">Zkopírujte odkaz párování z OpenRho na vašem počítači v Stroje → Spárovat telefon (starší verze: Nastavení → Párování) a pak ho vložte sem.</string>
     <string name="settings_pairing_camera_off_title">Přístup k fotoaparátu je vypnutý</string>
     <string name="settings_pairing_camera_off_message">Chcete-li naskenovat QR kód, povolte v Nastavení přístup k fotoaparátu. Případně vložte párovací odkaz z desktopové aplikace OpenRho.</string>
     <string name="settings_pairing_nothing_to_paste_title">Není co vložit</string>
-    <string name="settings_pairing_nothing_to_paste_message">Ve schránce nemáte párovací odkaz. Zkopírujte ho z Nastavení → Párování v desktopové aplikaci OpenRho a zkuste to znovu.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Ve vaší schránce není žádný odkaz párování. Zkopírujte ho z OpenRho na vašem počítači v Stroje → Spárovat telefon (starší verze: Nastavení → Párování) a zkuste to znovu.</string>
     <string name="settings_pairing_point_camera">Namiřte fotoaparát na QR kód</string>
     <string name="settings_pairing_paste_link">Vložit párovací odkaz</string>
-    <string name="settings_pairing_computer_hint">Na vašem serveru otevřete v desktopové aplikaci OpenRho Nastavení → Párování, nebo spusťte rho pair v terminálu.</string>
+    <string name="settings_pairing_computer_hint">V OpenRho na vašem počítači otevřete Stroje → Spárovat telefon (starší verze: Nastavení → Párování) nebo v terminálu spusťte rho pair.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Teď v běhu</string>
@@ -440,8 +440,8 @@
     <string name="settings_at_work_now_not_known">Neznámo</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Nízká</string>
-    <string name="settings_at_work_now_update">Pro zobrazení aktualizujte OpenRho na tomto serveru</string>
-    <string name="settings_at_work_now_add_computer">Přidejte server a uvidíte jeho agenty.</string>
+    <string name="settings_at_work_now_update">Aktualizujte OpenRho na tomto počítači a uvidíte to</string>
+    <string name="settings_at_work_now_add_computer">Přidejte počítač, abyste viděli jeho agenty.</string>
     <string name="settings_at_work_now_last_seen">Naposledy viděn %1$s</string>
     <string name="settings_at_work_now_just_now">právě teď</string>
     <string name="settings_at_work_now_minutes_ago">před %1$d min</string>
@@ -449,8 +449,8 @@
     <string name="settings_at_work_now_days_ago">před %1$d d</string>
     <string name="settings_at_work_now_helper_one">a 1 pomocník</string>
     <string name="settings_at_work_now_helpers_many">a %1$d pomocníků</string>
-    <string name="settings_at_work_now_untitled">Relace bez názvu</string>
-    <string name="settings_at_work_now_opens">Otevře tuto relaci</string>
+    <string name="settings_at_work_now_untitled">Nový chat</string>
+    <string name="settings_at_work_now_opens">Otevře tento chat</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Nízká</string>

@@ -24,22 +24,22 @@
     <string name="drawer_for_you_open_action">Podívejte se, co vám agenti ukazují a na co se vás ptají</string>
 
     <!-- Drawer container -->
-    <string name="drawer_close_description">Zavřít seznam relací</string>
+    <string name="drawer_close_description">Zavřít seznam chatů</string>
 
     <!-- Drawer footer and delete confirmation -->
     <string name="drawer_delete_session_title">Odstranit „%1$s“?</string>
-    <string name="drawer_delete_session_message">Relace se odstraní ze serveru pro všechny klienty.</string>
-    <string name="drawer_new_session">Nová relace</string>
+    <string name="drawer_delete_session_message">Tím se chat odstraní ze serveru pro všechny klienty.</string>
+    <string name="drawer_new_session">Nový chat</string>
     <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
-    <string name="drawer_side_chat">Relace</string>
+    <string name="drawer_side_chat">Chat</string>
     <string name="drawer_side_code">Kód</string>
-    <string name="drawer_side_label">Relace nebo kód</string>
+    <string name="drawer_side_label">Chat nebo Kód</string>
     <string name="drawer_start_voice_call_description">Zahájit hlasový hovor</string>
 
     <!-- Archived page -->
     <string name="drawer_archived">Archivované</string>
     <string name="drawer_archived_search_placeholder">Hledat v archivu</string>
-    <string name="drawer_archived_empty">Žádné archivované relace</string>
+    <string name="drawer_archived_empty">Žádné archivované chaty</string>
     <string name="drawer_no_results">Žádné výsledky</string>
 
     <!-- Session row actions -->
@@ -65,23 +65,23 @@
     <string name="drawer_section_older">Starší</string>
     <string name="drawer_show_all">Zobrazit vše</string>
     <string name="drawer_all_projects">Všechny projekty</string>
-    <string name="drawer_new_session_in_project">Nová relace v projektu %1$s</string>
+    <string name="drawer_new_session_in_project">Nový chat v %1$s</string>
     <plurals name="drawer_catch_up_session_count">
-        <item quantity="one">%1$d relace</item>
-        <item quantity="few">%1$d relace</item>
-        <item quantity="many">%1$d relace</item>
-        <item quantity="other">%1$d relací</item>
+        <item quantity="one">%1$d chat</item>
+        <item quantity="few">%1$d chaty</item>
+        <item quantity="many">%1$d chatů</item>
+        <item quantity="other">%1$d chatů</item>
     </plurals>
-    <string name="drawer_catch_up_open_action">Procházet tahem nepřečtené a čekající relace</string>
+    <string name="drawer_catch_up_open_action">Prolistujte nepřečtené a čekající chaty</string>
     <string name="drawer_mark_all_read">Označit vše jako přečtené</string>
     <string name="drawer_whats_new">Co je nového</string>
     <string name="drawer_whats_new_hide">Skrýt</string>
-    <string name="drawer_empty_title">Žádné relace</string>
-    <string name="drawer_empty_message">Začněte tlačítkem Nová relace.</string>
+    <string name="drawer_empty_title">Zatím žádné chaty</string>
+    <string name="drawer_empty_message">Začněte přes Nový chat.</string>
     <string name="drawer_search_no_results_title">Žádné výsledky pro „%1$s“</string>
     <string name="drawer_search_no_results_message">Zkontrolujte překlepy nebo zkuste jiné hledání.</string>
-    <string name="drawer_load_more_description">Načítání dalších relací</string>
-    <string name="drawer_load_more_failed">Nepodařilo se načíst další relace</string>
+    <string name="drawer_load_more_description">Načítání dalších chatů</string>
+    <string name="drawer_load_more_failed">Nepodařilo se načíst další chaty</string>
 
     <!-- Selection bar -->
     <string name="drawer_selection_cancel_description">Zrušit výběr</string>
@@ -93,25 +93,25 @@
     </plurals>
     <string name="drawer_selection_more_options_description">Více možností</string>
     <plurals name="drawer_delete_sessions_title">
-        <item quantity="one">Odstranit %1$d relaci?</item>
-        <item quantity="few">Odstranit %1$d relace?</item>
-        <item quantity="many">Odstranit %1$d relace?</item>
-        <item quantity="other">Odstranit %1$d relací?</item>
+        <item quantity="one">Odstranit %1$d chat?</item>
+        <item quantity="few">Odstranit %1$d chaty?</item>
+        <item quantity="many">Odstranit %1$d chatů?</item>
+        <item quantity="other">Odstranit %1$d chatů?</item>
     </plurals>
-    <string name="drawer_delete_sessions_message">Tyto relace se odstraní ze serveru pro všechny klienty.</string>
+    <string name="drawer_delete_sessions_message">Tím se odstraní ze serveru pro všechny klienty.</string>
 
     <!-- Inbox Sidebar -->
     <string name="drawer_inbox_unread">Nepřečtené</string>
 
     <!-- Drawer button -->
-    <string name="drawer_button_open_sessions_description">Otevřít relace</string>
+    <string name="drawer_button_open_sessions_description">Otevřít chaty</string>
     <string name="drawer_button_hide_sidebar_description">Skrýt postranní panel</string>
     <string name="drawer_button_show_sidebar_description">Zobrazit postranní panel</string>
-    <string name="drawer_button_attention_state">Relace potřebuje vaši reakci</string>
-    <string name="drawer_button_unread_state">Nepřečtené relace</string>
+    <string name="drawer_button_attention_state">Chat potřebuje vaši odpověď</string>
+    <string name="drawer_button_unread_state">Nepřečtené chaty</string>
 
     <!-- Search pill -->
-    <string name="drawer_search_description">Vyhledávání relací</string>
+    <string name="drawer_search_description">Hledat v chatech</string>
     <string name="drawer_search_cancel_description">Zrušit hledání</string>
 
     <!-- Pin drop zone -->
@@ -157,28 +157,28 @@
     <!-- Errors -->
     <string name="drawer_delete_session_error">Nepodařilo se odstranit „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
-        <item quantity="one">Nepodařilo se odstranit %1$d relaci</item>
-        <item quantity="few">Nepodařilo se odstranit %1$d relace</item>
-        <item quantity="many">Nepodařilo se odstranit %1$d relace</item>
-        <item quantity="other">Nepodařilo se odstranit %1$d relací</item>
+        <item quantity="one">Nepodařilo se odstranit %1$d chat</item>
+        <item quantity="few">Nepodařilo se odstranit %1$d chaty</item>
+        <item quantity="many">Nepodařilo se odstranit %1$d chatů</item>
+        <item quantity="other">Nepodařilo se odstranit %1$d chatů</item>
     </plurals>
     <string name="drawer_archive_error">Nepodařilo se archivovat „%1$s“</string>
     <plurals name="drawer_archive_sessions_error">
-        <item quantity="one">Nepodařilo se archivovat %1$d relaci</item>
-        <item quantity="few">Nepodařilo se archivovat %1$d relace</item>
-        <item quantity="many">Nepodařilo se archivovat %1$d relace</item>
-        <item quantity="other">Nepodařilo se archivovat %1$d relací</item>
+        <item quantity="one">Nepodařilo se archivovat %1$d chat</item>
+        <item quantity="few">Nepodařilo se archivovat %1$d chaty</item>
+        <item quantity="many">Nepodařilo se archivovat %1$d chatů</item>
+        <item quantity="other">Nepodařilo se archivovat %1$d chatů</item>
     </plurals>
     <string name="drawer_unarchive_error">Nepodařilo se obnovit „%1$s“ z archivu</string>
     <plurals name="drawer_unarchive_sessions_error">
-        <item quantity="one">Nepodařilo se obnovit %1$d relaci z archivu</item>
-        <item quantity="few">Nepodařilo se obnovit %1$d relace z archivu</item>
-        <item quantity="many">Nepodařilo se obnovit %1$d relace z archivu</item>
-        <item quantity="other">Nepodařilo se obnovit %1$d relací z archivu</item>
+        <item quantity="one">Nepodařilo se obnovit z archivu %1$d chat</item>
+        <item quantity="few">Nepodařilo se obnovit z archivu %1$d chaty</item>
+        <item quantity="many">Nepodařilo se obnovit z archivu %1$d chatů</item>
+        <item quantity="other">Nepodařilo se obnovit z archivu %1$d chatů</item>
     </plurals>
 
     <!-- Session activity notification -->
-    <string name="drawer_session_activity_new_session">Nová relace</string>
+    <string name="drawer_session_activity_new_session">Nový chat</string>
 
     <!-- Inbox ages and row dates -->
     <string name="drawer_age_now">teď</string>
@@ -203,12 +203,12 @@
     <string name="drawer_date_yesterday">včera</string>
 
     <!-- Appearance settings transcript preview -->
-    <string name="drawer_appearance_preview_user_text">Pomoz mi vylepšit obrazovku relace. Ukaž mi, co najdeš, a vysvětli změny.</string>
+    <string name="drawer_appearance_preview_user_text">Pomozte mi vylepšit obrazovku chatu. Ukažte mi, co najdete, a vysvětlete změny.</string>
     <string name="drawer_appearance_preview_assistant_text">Našel jsem problém s rozložením v `SessionView.swift`. Přepis a editor zpráv sdílejí dostupnou výšku, takže klávesnice dobře prověří, jak rozložení funguje.</string>
     <string name="drawer_appearance_preview_changes_heading">Co bych změnil</string>
     <string name="drawer_appearance_preview_change_composer">Držet editor zpráv nad klávesnicí.</string>
     <string name="drawer_appearance_preview_change_scroll">Zachovat pozici posuvu, když přibývá text.</string>
     <string name="drawer_appearance_preview_change_tools">Zpřehlednit **průběh nástrojů**.</string>
     <string name="drawer_notifications_change_error">Nepodařilo se změnit oznámení. Zkuste to znovu.</string>
-    <string name="drawer_notifications_needs_newer_openrho">Váš server potřebuje novější OpenRho.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Váš počítač potřebuje novější OpenRho.</string>
 </resources>

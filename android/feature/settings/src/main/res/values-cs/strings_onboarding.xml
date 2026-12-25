@@ -9,9 +9,9 @@
     <string name="settings_whatsnew_new_state">Nové</string>
 
     <!-- What’s New: WhatsNewActions -->
-    <string name="settings_whatsnew_action_new_session">Nová relace</string>
+    <string name="settings_whatsnew_action_new_session">Nový chat</string>
     <string name="settings_whatsnew_action_try_it">Vyzkoušet</string>
-    <string name="settings_whatsnew_action_try_it_hint">Otevřít novou relaci s předvyplněným zadáním</string>
+    <string name="settings_whatsnew_action_try_it_hint">Otevře nový chat se vepsaným zadáním</string>
     <string name="settings_whatsnew_action_choose_model">Vyberte model</string>
     <string name="settings_whatsnew_action_start_call">Zahájit hovor</string>
     <string name="settings_whatsnew_action_set_up_voice">Nastavit hlasové hovory</string>
@@ -19,21 +19,21 @@
     <string name="settings_whatsnew_action_open_page">Otevřít %1$s</string>
     <string name="settings_whatsnew_page_servers">Servery</string>
     <string name="settings_resonance_clipboard_empty">Schránka je prázdná</string>
-    <string name="settings_resonance_link_problem">Zadejte úplný párovací odkaz z Nastavení → Párování v desktopové aplikaci OpenRho.</string>
+    <string name="settings_resonance_link_problem">Zadejte úplný párovací odkaz z Machines → Pair a Phone v OpenRho na vašem počítači (starší verze: Nastavení → Párování).</string>
     <string name="settings_resonance_scan_code">Naskenovat kód</string>
     <string name="settings_resonance_scan_hint">Namiřte na kód</string>
     <string name="settings_resonance_paste_link">Vložit odkaz</string>
     <string name="settings_resonance_no_camera_title">Fotoaparát není k dispozici</string>
     <string name="settings_resonance_camera_off_title">Přístup k fotoaparátu je vypnutý</string>
     <string name="settings_resonance_camera_off_message">Povolte přístup k fotoaparátu v Nastavení, abyste mohli naskenovat párovací kód, nebo vložte odkaz.</string>
-    <string name="settings_resonance_no_camera_message">Na svém serveru zkopírujte párovací odkaz z Nastavení → Párování v desktopové aplikaci OpenRho a vložte ho sem.</string>
+    <string name="settings_resonance_no_camera_message">Zkopírujte párovací odkaz z Machines → Pair a Phone v OpenRho na vašem počítači (starší verze: Nastavení → Párování) a vložte ho sem.</string>
     <string name="settings_resonance_pairing">Připojování…</string>
-    <string name="settings_resonance_connected">Váš server je připojen.</string>
+    <string name="settings_resonance_connected">Váš počítač je připojen.</string>
     <string name="settings_resonance_failure_title">Nepodařilo se spárovat</string>
     <string name="settings_resonance_copy_error_report">Kopírovat hlášení o chybě</string>
     <string name="settings_resonance_add_server">Přidat server</string>
     <string name="settings_resonance_link_header">Párovací odkaz</string>
-    <string name="settings_resonance_link_hint">Zkopírujte ho z **Nastavení → Párování** v desktopové aplikaci OpenRho.</string>
+    <string name="settings_resonance_link_hint">Zkopírujte ho z **Machines → Pair a Phone** v OpenRho na vašem počítači.</string>
     <string name="settings_resonance_name_header">Název serveru (volitelné)</string>
     <string name="settings_resonance_name_label">Název serveru</string>
     <string name="settings_resonance_paste">Vložit</string>
@@ -43,7 +43,7 @@
     <string name="settings_resonance_password_header">Heslo (volitelné)</string>
     <string name="settings_resonance_hide_password">Skrýt heslo</string>
     <string name="settings_resonance_show_password">Zobrazit heslo</string>
-    <string name="settings_resonance_password_hint">Použijte heslo, které jste nastavili pro svůj OpenRho server. Chcete-li ho zobrazit, spusťte na daném počítači příkaz rho service get password.</string>
+    <string name="settings_resonance_password_hint">Použijte heslo, které bylo nastaveno u vašeho serveru OpenRho. Pro jeho zobrazení spusťte na tomto počítači rho service get password.</string>
     <string name="settings_resonance_address_problem">Zadejte platnou HTTP nebo HTTPS adresu serveru.</string>
     <string name="settings_resonance_no_link_prompt">Nemáte párovací odkaz?</string>
     <string name="settings_resonance_enter_address">Zadat adresu serveru</string>
@@ -58,8 +58,8 @@
     <string name="settings_resonance_header_add">Přidat hlavičku</string>
     <string name="settings_resonance_headers_detail">Odesílají se s každým požadavkem pro proxy před serverem, například Cloudflare Access.</string>
     <string name="settings_resonance_pair">Spárovat</string>
-    <string name="settings_resonance_scan_where">V OpenRho na vašem serveru: Stroje, pak Spárovat telefon.</string>
+    <string name="settings_resonance_scan_where">V OpenRho na vašem počítači: Machines a pak Pair a Phone.</string>
     <string name="settings_resonance_scan_older">Starší OpenRho: Nastavení, pak Párování.</string>
-    <string name="settings_resonance_pairing_note">Váš telefon a váš server\nse spolu hledají.</string>
+    <string name="settings_resonance_pairing_note">Váš telefon a váš počítač\nse právě hledají.</string>
     <string name="settings_resonance_connected_picked">Vybráno pro něj: %1$s.</string>
 </resources>
