@@ -22,7 +22,7 @@
     <string name="voice_unmute">Dempen opheffen</string>
     <string name="voice_stage_pause">Pauzeren</string>
     <string name="voice_stage_camera">Camera</string>
-    <string name="voice_transcript_empty">Zeg iets tegen je sessie.</string>
+    <string name="voice_transcript_empty">Zeg iets tegen je agent.</string>
     <string name="voice_transcript_you">Jij</string>
     <string name="voice_transcript_user_line_description">Jij: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Luistert</string>
     <string name="voice_status_ending">Beëindigen…</string>
     <string name="voice_status_ended">Beëindigd</string>
-    <string name="voice_session_new_title">Nieuwe sessie</string>
+    <string name="voice_session_new_title">Nieuwe chat</string>
     <string name="voice_call_note_builtin_fallback">Deze oproep gebruikt de ingebouwde delegator</string>
 
     <!-- Floating call tag and spoken length -->
@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">Offline</string>
     <string name="voice_provider_place_phone">Deze telefoon</string>
     <string name="voice_provider_place_tablet">Deze tablet</string>
+    <string name="voice_provider_brand_computer_account">Account op je computer</string>
     <string name="voice_provider_brand_openai_account">Je OpenAI-account</string>
     <string name="voice_provider_name">%1$s op %2$s</string>
     <string name="voice_provider_subtitle">Op %1$s</string>
@@ -108,10 +109,10 @@
     <string name="voice_provider_key_placeholder">API-sleutel van %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Sleutel op je server</string>
+    <string name="voice_key_source_server_row_title">Sleutel op je computer</string>
     <string name="voice_key_source_phone_footer">Oproepen gebruiken je eigen OpenAI- of xAI-sleutel.</string>
-    <string name="voice_key_source_server_footer">Oproepen gebruiken de %1$s-sleutel op je server.</string>
-    <string name="voice_key_source_opencode_footer">Oproepen worden gefactureerd aan je OpenRho Console-werkruimte.</string>
+    <string name="voice_key_source_server_footer">Oproepen gebruiken de %1$s-sleutel van je computer.</string>
+    <string name="voice_key_source_opencode_footer">Oproepen worden gefactureerd aan het account waarmee je computer is aangemeld.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Instellen op deze telefoon</string>
@@ -119,18 +120,19 @@
     <string name="voice_fix_choose_provider">Aanbieder kiezen</string>
     <string name="voice_fix_update_opencode">OpenRho bijwerken</string>
     <string name="voice_diagnosis_needs_update">%1$s heeft een nieuwere versie van OpenRho nodig voor spraakoproepen.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Je server heeft een nieuwere versie van OpenRho nodig voor spraakoproepen.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Je computer heeft een nieuwere OpenRho nodig voor spraakoproepen.</string>
     <string name="voice_diagnosis_no_key">%1$s heeft geen sleutel voor spraakoproepen.</string>
-    <string name="voice_diagnosis_your_server_no_key">Je server heeft geen sleutel voor spraakoproepen.</string>
+    <string name="voice_diagnosis_your_server_no_key">Je computer heeft geen sleutel voor spraakoproepen.</string>
     <string name="voice_diagnosis_unreachable">%1$s is niet bereikbaar.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Je server is niet bereikbaar.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Je computer is niet bereikbaar.</string>
     <string name="voice_diagnosis_failed">%1$s kon de oproep niet starten.</string>
-    <string name="voice_diagnosis_your_server_failed">Je server kon de oproep niet starten.</string>
+    <string name="voice_diagnosis_your_server_failed">Je computer kon de oproep niet starten.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI heeft de sleutel op deze %1$s niet geaccepteerd.</string>
     <string name="voice_diagnosis_missing_phone_key">Voeg je API-sleutel van %1$s toe om vanaf deze %2$s te bellen.</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">Sta microfoontoegang toe in Instellingen om met je sessie te praten.</string>
+    <string name="voice_free_cannot_hear">Deze telefoon kan nu geen spraak omzetten in tekst. Probeer het zo opnieuw.</string>
+    <string name="voice_error_microphone_denied">Sta toegang tot de microfoon toe in Instellingen om met je agent te praten.</string>
     <string name="voice_error_audio_format_unavailable">Het audioformaat van de hardware wordt niet ondersteund.</string>
     <string name="voice_error_audio_engine_rejected">Oproepaudio starten mislukt. Probeer het zo opnieuw.</string>
     <string name="voice_error_server_unsupported">Deze server heeft een nieuwere versie van OpenRho nodig voor spraakoproepen</string>
@@ -178,9 +180,9 @@
     <string name="voice_open_link_card_title">%1$s openen?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Sessie</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live delegeert direct naar de huidige sessie. Kies een OpenAI-spraakaanbieder om een OpenRho-sessie te gebruiken.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s delegeert direct naar de huidige sessie. Wijzig het spraakmodel naar GPT-Live om een OpenRho-sessie te gebruiken.</string>
+    <string name="voice_delegator_session_fallback">Chat</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live werkt direct verder in de chat op het scherm. Kies een OpenAI-spraakaanbieder om een OpenRho-chat te gebruiken.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s werkt direct verder in de chat op het scherm. Stel het spraakmodel in op GPT-Live om een OpenRho-chat te gebruiken.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$ds</string>
@@ -197,14 +199,36 @@
     <string name="voice_maker_problem_check_key">Sleutel controleren</string>
     <string name="voice_maker_problem_add_key">Sleutel toevoegen op je computer</string>
     <string name="voice_maker_problem_no_credit">Tegoed verbruikt</string>
+    <string name="voice_maker_problem_busy">Bezig. Probeer het zo opnieuw</string>
+    <string name="voice_maker_problem_too_long">Te lang hiervoor</string>
+    <string name="voice_maker_problem_unsupported">Niet mogelijk met dit model</string>
+    <string name="voice_maker_problem_maker_down">Reageert niet</string>
     <string name="voice_maker_says_key_refused">%1$s accepteerde de sleutel op je computer niet.</string>
     <string name="voice_maker_says_no_key">%1$s heeft geen sleutel op je computer.</string>
     <string name="voice_maker_says_no_credit">%1$s heeft geen tegoed meer.</string>
+    <string name="voice_maker_says_busy">%1$s is nu bezig.</string>
     <string name="voice_maker_says_too_long">%1$s kon zoveel tekst niet voorlezen.</string>
     <string name="voice_maker_says_unsupported">%1$s kan niet voorlezen met die stem.</string>
+    <string name="voice_maker_says_maker_down">%1$s reageert niet.</string>
+    <string name="voice_maker_says_no_answer">%1$s gaf geen antwoord.</string>
+    <string name="voice_maker_needs_newer_openrho">Je computer heeft een nieuwere OpenRho nodig.</string>
     <string name="voice_maker_reads_instead">%1$s Je %2$s leest deze voor.</string>
+    <string name="voice_maker_writes_instead">%1$s Je %2$s heeft dit opgeschreven.</string>
+    <string name="voice_maker_error_broken">Geluid afmaken mislukt</string>
+    <string name="voice_maker_error_needs_update">Werk OpenRho op je computer bij</string>
+    <string name="voice_maker_sample_text">Hoi, ik ben klaar om je antwoorden voor te lezen.</string>
+    <string name="voice_maker_price_see">Prijs: zie %1$s</string>
+    <string name="voice_maker_price_free">Gratis</string>
+    <string name="voice_maker_price_hour">per uur</string>
+    <string name="voice_maker_price_a_unit">een %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s in, %2$s uit %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s credit per %2$s</item>
         <item quantity="other">%1$s credits per %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d stem</item>
+        <item quantity="other">%1$d stemmen</item>
     </plurals>
 </resources>

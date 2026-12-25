@@ -1,21 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Deze telefoon</string>
+    <string name="local_this_tablet">Deze tablet</string>
+    <string name="local_chat_gone">Deze chat bestaat niet meer</string>
     <string name="local_chat_delete_failed">Kon deze chat niet verwijderen</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Deze chat opslaan op deze %1$s mislukt</string>
     <string name="local_still_answering">Nog bezig met antwoorden. Stop het eerst of wacht even.</string>
     <string name="local_answering_elsewhere">Nog bezig met antwoorden in een andere chat. Stop die eerst of wacht even.</string>
     <string name="local_text_only">Het model op deze %1$s leest alleen tekst. Stuur dit naar je computer.</string>
     <string name="local_no_words">Het model stopte voordat het antwoord gaf. Zeg het met andere woorden of kies een groter model.</string>
     <string name="local_model_stopped">Het model op deze %1$s is gestopt. Stuur het bericht opnieuw of kies een kleiner model.</string>
     <string name="local_left_the_app">Het antwoord is gestopt toen je de app verliet. Een model op deze %1$s kan alleen antwoorden terwijl de app open is.</string>
+    <string name="local_question_answered">Deze vraag is al beantwoord</string>
     <string name="local_tool_stopped">Gestopt</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s reageerde niet.</string>
+    <string name="local_hand_over_too_old">%1$s kan nog geen chat overnemen. Werk OpenRho daar bij.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Deze chat doorgeven aan %1$s mislukt. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Er staat geen model op deze %1$s. Haal er een in Instellingen, onder Modellen.</string>
+    <string name="local_model_gone">Het model van deze chat staat niet meer op deze %1$s. Kies er een ander.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Het aanmelden is gesloten, dus er is niets gewijzigd. Tik opnieuw wanneer je klaar bent.</string>
     <string name="local_connector_sign_in_failed">Aanmelden is hier niet gelukt. Als de maker van de connector je een sleutel heeft gegeven, plak deze dan en probeer het opnieuw.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Er kwam geen antwoord op dit adres. Controleer het en kijk of deze %1$s verbinding heeft met internet.</string>
+    <string name="local_connector_not_a_connector">Dit adres reageert, maar niet zoals een connector. Check dit bij wie het je heeft gegeven.</string>
+    <string name="local_connector_already_here">Deze connector is al hier.</string>
+    <string name="local_connector_no_tools">Deze connector heeft nog geen hulpmiddelen.</string>
+    <string name="local_connector_bad_address">Dit is geen adres. Het lijkt op https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d hulpmiddelen staan aan, en een model op een telefoon kan ze niet meer uit elkaar houden. Zet er eerst één uit.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Deze %1$s kon dit niet opslaan. Check of er nog ruimte is.</string>
 </resources>

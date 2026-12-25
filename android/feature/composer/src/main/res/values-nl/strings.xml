@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Agenten laden…</string>
     <string name="composer_agent_server_default">Serverstandaard</string>
     <string name="composer_agent_default_title">Standaardagent</string>
-    <string name="composer_agent_default_footer">Nieuwe sessies starten met deze agent. Elke sessie onthoudt welke je kiest.</string>
+    <string name="composer_agent_default_footer">Nieuwe chats starten met deze agent. Elke chat onthoudt degene die je kiest.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Zoeker</string>
@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Controleer de spelling of zoek iets anders.</string>
     <string name="composer_model_load_failed_title">Modellen laden mislukt</string>
     <string name="composer_model_empty_title">Geen modellen</string>
-    <string name="composer_model_empty_message">Verbind een aanbieder in OpenRho op je server en probeer het daarna opnieuw.</string>
+    <string name="composer_model_empty_message">Verbind een aanbieder in OpenRho op je computer en probeer het opnieuw.</string>
     <string name="composer_model_unfavorite">Favoriet verwijderen</string>
     <string name="composer_model_favorite">Favoriet maken</string>
     <string name="composer_model_choose_description">Model kiezen</string>
@@ -160,7 +160,7 @@
     <string name="composer_attachment_menu_paste">Plakken</string>
     <string name="composer_attachment_menu_connectors">Connectors</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Nieuwe sessie</string>
+    <string name="composer_autocomplete_new_session">Nieuwe chat</string>
     <string name="composer_autocomplete_skill">Vaardigheid</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Opdracht</string>
@@ -170,7 +170,7 @@
     <string name="composer_autocomplete_skill_description">Vaardigheid, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Bestand, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sessie, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Chat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Opdracht, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Opdracht, %1$s, %2$s</string>
     <!-- Send and upload failures -->
