@@ -315,7 +315,9 @@ off puts it back above the composer (416 × `cardHeight` 440, 12 pt above). A dr
 card grows it into a
 full-height sheet 70 pt from the top, with the orb at the top, the call's details and
 status below it, the live transcript (`FloatingCallTranscript`, you and the agent, words
-arriving as they stream) and the controls. A drag down steps back one stage; past the
+arriving as they stream) and the controls: Mute/Unmute and a red End, two equal capsules with
+their words, 52 pt tall in the card and 56 in the sheet, their ends concentric with the card's
+corners (upstream #318). Every button there does something. A drag down steps back one stage; past the
 top it rubber-bands (0.55). The finger holds the top edge; on release the stage comes
 from where the top would be 0.18 s on, a flick past 450 pt/s moves one stage, and the
 release velocity carries into `Motion.release` (`FloatingCallStageGeometry.settle`). The dot
