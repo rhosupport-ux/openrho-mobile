@@ -139,7 +139,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   }
 
   /// Fallback label when only an ephemeral OpenTunnel host is known.
-  static let openTunnelFallbackName = "OpenRho Server"
+  static let openTunnelFallbackName = "Your Computer"
 
   /// Whether `host` (with or without a port) is an ephemeral OpenTunnel address
   /// (`*.opentunnel.xyz`), whose random subdomain isn't a readable server name.
@@ -206,7 +206,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   /// else the first label of a tailnet (`basebook.tail1234.ts.net`), Bonjour
   /// (`basebook.local`), `.exe.xyz`, or other readable domain listed among
   /// `candidateURLs`. Otherwise the address in use, shortened the same way
-  /// (ephemeral OpenTunnel hosts fall back to `"OpenRho Server"`).
+  /// (ephemeral OpenTunnel hosts fall back to `"Your Computer"`).
   var defaultName: String {
     if let reported = reportedHostname?.trimmingCharacters(in: .whitespacesAndNewlines), !reported.isEmpty {
       return reported
@@ -215,7 +215,7 @@ nonisolated struct OpenCodeServer: Equatable, Codable, Sendable, Identifiable {
   }
 
   /// A host name's first label ("basebook" of basebook.tail1234.ts.net:4443),
-  /// `"OpenRho Server"` for ephemeral OpenTunnel hosts, or the whole address for an IP.
+  /// `"Your Computer"` for ephemeral OpenTunnel hosts, or the whole address for an IP.
   static func machineName(_ host: String) -> String {
     let address = host.hasPrefix("[")
       ? host

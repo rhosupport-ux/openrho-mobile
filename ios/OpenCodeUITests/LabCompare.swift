@@ -1089,7 +1089,7 @@ final class LabCompareTests: SessionLabUITestCase {
     let drawerTitle = app.descendants(matching: .any)["drawer-title"]
     XCTAssertTrue(drawerTitle.waitForExistence(timeout: 5))
     tap(drawerTitle)
-    let deadServer = app.buttons["Server 1"].exists ? app.buttons["Server 1"] : app.switches["Server 1"]
+    let deadServer = app.buttons["Computer 1"].exists ? app.buttons["Computer 1"] : app.switches["Computer 1"]
     XCTAssertTrue(deadServer.waitForExistence(timeout: 5))
     tap(deadServer)
 
