@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vali, kus seanss algab</string>
     <string name="session_draft_computer_choose">Vali server</string>
+    <string name="session_place_copy">Kopeeri asukoht</string>
+    <string name="session_place_whole">Näita kogu asukohta</string>
+    <string name="session_place_search">Otsige või kleepige asukoht</string>
+    <string name="session_place_open_path">Ava %1$s</string>
     <string name="session_project_choose_folder">Valige kaust…</string>
     <string name="session_project_all_projects">Kõik projektid</string>
     <string name="session_project_selected_description">Valitud</string>

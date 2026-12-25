@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Ընտրեք՝ որտեղ սկսել նիստը</string>
     <string name="session_draft_computer_choose">Ընտրել համակարգիչը</string>
+    <string name="session_place_copy">Պատճենել ուղին</string>
+    <string name="session_place_whole">Ցույց տալ ամբողջ ուղին</string>
+    <string name="session_place_search">Որոնեք կամ տեղադրեք ուղի</string>
+    <string name="session_place_open_path">Բացել %1$s</string>
     <string name="session_project_choose_folder">Ընտրել թղթապանակ…</string>
     <string name="session_project_all_projects">Բոլոր նախագծերը</string>
     <string name="session_project_selected_description">Ընտրված է</string>

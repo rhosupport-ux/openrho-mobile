@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Sessiya qayerda boshlanishini tanlang</string>
     <string name="session_draft_computer_choose">Kompyuterni tanlash</string>
+    <string name="session_place_copy">Yo‘ldan nusxa olish</string>
+    <string name="session_place_whole">To‘liq yo‘lni ko‘rsatish</string>
+    <string name="session_place_search">Qidiring yoki yo‘l joylashtiring</string>
+    <string name="session_place_open_path">Ochish: %1$s</string>
     <string name="session_project_choose_folder">Jildni tanlang…</string>
     <string name="session_project_all_projects">Barcha loyihalar</string>
     <string name="session_project_selected_description">Tanlangan</string>

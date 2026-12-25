@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Pilih tempat obrolan dimulai</string>
     <string name="session_draft_computer_choose">Pilih komputer</string>
+    <string name="session_place_copy">Salin jalur</string>
+    <string name="session_place_whole">Tampilkan seluruh jalur</string>
+    <string name="session_place_search">Cari, atau tempel jalur</string>
+    <string name="session_place_open_path">Buka %1$s</string>
     <string name="session_project_choose_folder">Pilih folder…</string>
     <string name="session_project_all_projects">Semua proyek</string>
     <string name="session_project_selected_description">Dipilih</string>

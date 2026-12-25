@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">チャットの開始場所を選ぶ</string>
     <string name="session_draft_computer_choose">パソコンを選ぶ</string>
+    <string name="session_place_copy">パスをコピー</string>
+    <string name="session_place_whole">パス全体を表示</string>
+    <string name="session_place_search">検索、またはパスを貼り付け</string>
+    <string name="session_place_open_path">%1$sを開く</string>
     <string name="session_project_choose_folder">フォルダを選択…</string>
     <string name="session_project_all_projects">すべてのプロジェクト</string>
     <string name="session_project_selected_description">選択済み</string>

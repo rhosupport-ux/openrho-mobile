@@ -76,6 +76,12 @@
     <string name="server_error_chat_connectors_unsupported">Acest calculator nu are conectori de chat. Actualizează OpenRho pe el.</string>
     <string name="server_error_archiving_unsupported">Acest calculator nu arhivează încă. Actualizează OpenRho pe el.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Folderul tău personal</string>
+    <string name="server_place_none">Alege un folder</string>
+    <string name="server_place_gone">Acest folder nu mai există. Alege altul.</string>
+    <string name="server_place_on">%1$s pe %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho nu are permisiunea să acceseze dispozitivele din rețeaua locală. Activează Dispozitive din apropiere pentru OpenRho în Setări, apoi încearcă din nou.</string>
 
