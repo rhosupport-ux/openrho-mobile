@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">E-post på denne enheten (%1$s)</string>
+    <string name="settings_phone_mail_intro">Denne enheten (%1$s) henter e-posten din selv, og en modell på den sier hva som trenger deg. Ingenting går til oss eller til datamaskinen din.</string>
+    <string name="settings_phone_mail_no_model">Hent en modell, så sier den hva som er viktig.</string>
+    <string name="settings_phone_mail_check">Sjekk nå</string>
+    <string name="settings_phone_mail_checking">Sjekker …</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">Siste titt: %1$s</string>
+    <string name="settings_phone_mail_by_itself">Sjekk selv</string>
+    <string name="settings_phone_mail_by_itself_footer">Omtrent hvert kvarter, sjeldnere når telefonen ligger i ro. Du får et varsel når noe trenger deg.</string>
+    <string name="settings_phone_mail_no_notices">Varsler er av for denne appen, så du får ingen. Slå dem på i Androids innstillinger.</string>
+    <string name="settings_phone_mail_matters">Trenger deg</string>
+    <string name="settings_phone_mail_unsorted">Ikke sortert ennå</string>
+    <string name="settings_phone_mail_rest">Ingenting hastet (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">Modellen sier: %1$s</string>
+    <string name="settings_phone_mail_no_sender">Ingen avsender</string>
+    <string name="settings_phone_mail_no_subject">Intet emne</string>
+    <string name="settings_phone_mail_boxes">Postbokser</string>
+    <string name="settings_phone_mail_add">Legg til en postboks</string>
+    <string name="settings_phone_mail_address">E-postadresse</string>
+    <string name="settings_phone_mail_app_password">App-passord</string>
+    <string name="settings_phone_mail_server">Server, for eksempel imap.example.com</string>
+    <string name="settings_phone_mail_port">Port</string>
+    <string name="settings_phone_mail_reads_only">Den leser bare: ingenting endres i postboksen din, og e-posten forblir ulest. Passordet blir på denne enheten (%1$s).</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">Et app-passord er et som %1$s lager bare for denne appen. Du kan trekke det tilbake der når som helst. Det blir på denne enheten (%2$s).</string>
+    <string name="settings_phone_mail_make_password">Slik lager du ett hos %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s slipper bare apper inn via sin egen påloggingsside. Det fungerer ikke her ennå.</string>
+    <string name="settings_phone_mail_read_why">Les hvorfor hos %1$s</string>
+    <string name="settings_phone_mail_server_more">Hjelpesiden til e-postselskapet ditt oppgir IMAP-serveren. Porten er nesten alltid 993.</string>
+    <string name="settings_phone_mail_remove">Fjern</string>
+    <string name="settings_phone_mail_remove_title">Fjerne denne postboksen?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">Passordet for %1$s og alt som er lest med det forlater denne enheten (%2$s). E-posten din blir der den er.</string>
+    <string name="settings_phone_mail_keep">Behold</string>
+</resources>

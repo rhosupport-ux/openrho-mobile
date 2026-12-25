@@ -35,4 +35,19 @@
     <string name="local_connector_full">%1$d verktøy er på, og en modell på telefonen klarer ikke å holde flere fra hverandre. Slå av ett først.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">Denne %1$s kunne ikke lagre dette. Sjekk at det er plass igjen.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">Denne postboksen er her allerede.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">Kunne ikke lagre denne postboksen på denne enheten (%1$s). Er det plass igjen?</string>
+    <string name="local_mail_refused_app_password">%1$s tok ikke imot det. Den vil ha et app-passord, ikke det du logger inn med.</string>
+    <string name="local_mail_refused">Serveren tok ikke imot denne adressen og dette passordet. Noen selskaper vil ha et app-passord.</string>
+    <string name="local_mail_no_passwords">%1$s slipper bare apper inn via sin egen påloggingsside. Det fungerer ikke her ennå.</string>
+    <string name="local_mail_not_mail">%1$s svarte ikke som en e-postserver. Sjekk navnet på serveren.</string>
+    <string name="local_mail_not_safe">%1$s kunne ikke bevise hvem den er, så passordet ditt ble ikke sendt.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">Denne enheten (%1$s) har ikke internett akkurat nå.</string>
+    <string name="local_mail_no_server">Det finnes ingen server som heter %1$s. Sjekk navnet og internettet ditt.</string>
+    <string name="local_mail_silent">%1$s svarte ikke. Prøv igjen om litt.</string>
+    <string name="local_mail_broke_off">Forbindelsen til %1$s ble brutt. Prøv igjen.</string>
 </resources>

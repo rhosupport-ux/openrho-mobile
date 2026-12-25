@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Chatkjøringer</string>
     <string name="system_channel_session_updates">Chatoppdateringer</string>
     <string name="system_channel_shared_items">Delte elementer</string>
+    <string name="system_channel_mail">E-post</string>
     <string name="system_channel_push_attention">Trenger deg</string>
     <string name="system_channel_push_finished">Fullført</string>
     <string name="system_channel_push_failed">Mislyktes</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Chatter</string>
     <string name="system_share_pinned_header">Festede</string>
     <string name="system_share_recents_header">Nylige</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d e-post trenger deg</item>
+        <item quantity="other">%1$d e-poster trenger deg</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d ny e-post</item>
+        <item quantity="other">%1$d nye e-poster</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ikke sortert ennå. Åpne siden for å se hva som er viktig.</string>
 </resources>
