@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">সেশন চালানো</string>
     <string name="system_channel_session_updates">সেশন আপডেট</string>
     <string name="system_channel_shared_items">শেয়ার করা আইটেম</string>
+    <string name="system_channel_mail">মেইল</string>
     <string name="system_channel_push_attention">আপনাকে প্রয়োজন</string>
     <string name="system_channel_push_finished">শেষ হয়েছে</string>
     <string name="system_channel_push_failed">ব্যর্থ হয়েছে</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">সেশন</string>
     <string name="system_share_pinned_header">পিন করা</string>
     <string name="system_share_recents_header">সাম্প্রতিক</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$dটি মেইলে আপনাকে দরকার</item>
+        <item quantity="other">%1$dটি মেইলে আপনাকে দরকার</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$dটি নতুন মেইল</item>
+        <item quantity="other">%1$dটি নতুন মেইল</item>
+    </plurals>
+    <string name="system_mail_not_sorted">এখনও সাজানো হয়নি। কোনটি গুরুত্বপূর্ণ দেখতে পেজটি খুলুন।</string>
 </resources>
