@@ -300,6 +300,8 @@ import Testing
     #expect(MailMaker.of("a@Gmail.com")?.host == "imap.gmail.com")
     #expect(MailMaker.of("a@yahoo.co.uk")?.host == "imap.mail.yahoo.com")
     #expect(MailMaker.of("a@yahoo.co.jp")?.host == "imap.mail.yahoo.co.jp")
+    #expect(MailMaker.of("a@gmail.com")?.helpHost == "support.google.com")
+    for maker in MailMaker.all { #expect(maker.helpHost.contains("."), "\(maker.name)") }
     #expect(MailMaker.of("a@gmx.de")?.host == "imap.gmx.net")
     #expect(MailMaker.of("a@hotmail.com")?.takesPassword == false)
     #expect(MailMaker.of("a@yahoo.example.com") == nil)

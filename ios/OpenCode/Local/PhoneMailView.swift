@@ -163,8 +163,13 @@ struct PhoneMailView: View {
           .accessibilityIdentifier("mail-problem")
       }
       if let maker = store.maker {
-        Link(maker.takesPassword ? "How to Make One at \(maker.name)" : "Read Why at \(maker.name)", destination: maker.help)
-          .font(.subheadline)
+        VStack(alignment: .leading, spacing: 2) {
+          Link(maker.takesPassword ? "How to Make One at \(maker.name)" : "Read Why at \(maker.name)", destination: maker.help)
+            .font(.subheadline)
+          Text("Opens \(maker.helpHost)")
+            .font(.footnote)
+            .foregroundStyle(.secondary)
+        }
       }
       HStack(spacing: 8) {
         Button("Add a Mailbox") { store.send(.addTapped) }

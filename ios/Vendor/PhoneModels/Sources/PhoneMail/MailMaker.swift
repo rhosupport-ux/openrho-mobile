@@ -15,6 +15,9 @@ public struct MailMaker: Sendable, Equatable {
   /// `yahoo.` stands for yahoo.com, yahoo.de and the others.
   var starts: [String] = []
 
+  /// Where the help link goes, in words: shown under the link, so nobody is sent away without knowing where.
+  public var helpHost: String { (help.host ?? "").replacingOccurrences(of: "www.", with: "", options: .anchored) }
+
   public static let all = [
     MailMaker(name: "Gmail", host: "imap.gmail.com", help: URL(string: "https://support.google.com/accounts/answer/185833")!, domains: ["gmail.com", "googlemail.com"]),
     MailMaker(name: "iCloud", host: "imap.mail.me.com", help: URL(string: "https://support.apple.com/en-us/102654")!, domains: ["icloud.com", "me.com", "mac.com"]),
