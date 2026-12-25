@@ -1,0 +1,72 @@
+# Temporary: the person's own terminals on an emulator. Never merged.
+name: Terminals walk (temporary)
+on:
+  push:
+    branches: [chore/android-terminals-walk]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  walk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      MOTION: '1'
+      WALK_ACCOUNT_URL: ${{ secrets.WALK_TERM_URL }}
+      WALK_ACCOUNT_KEY: ${{ secrets.WALK_TERM_KEY }}
+      STORE_PASSWORD: ${{ secrets.WALK_TERM_KEY }}
+      STORE_SHOTS: shots
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Take the app of an earlier run, when it is the same
+        run: |
+          T=$(git rev-parse HEAD:android | cut -c1-16); echo "APK_NAME=apk-$T" >> "$GITHUB_ENV"
+          U=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=apk-$T" -q '[.artifacts[]|select(.expired|not)][0].archive_download_url // empty')
+          [ -z "$U" ] || { gh api "$U" > apk.zip && mkdir -p android/app/build/outputs/apk && unzip -q apk.zip -d android/app/build/outputs/apk && echo HAVE_APK=1 >> "$GITHUB_ENV" && echo "the app of an earlier run"; }
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with: { distribution: temurin, java-version: 17 }
+      - name: Build
+        if: env.HAVE_APK != '1'
+        run: |
+          cd android && for n in 1 2 3; do ./gradlew --no-daemon :app:assembleDebug --console=plain > ../build.log 2>&1 && exit 0; sleep 40; done; { tail -40 ../build.log; exit 1; }
+      - if: env.HAVE_APK != '1'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ${{ env.APK_NAME }}
+          path: android/app/build/outputs/apk/**/*.apk
+          retention-days: 1
+      - name: Boot an Android phone
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules > /dev/null
+          sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$PATH"
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          yes | sdkmanager --install "system-images;android-35;google_apis;x86_64" emulator platform-tools > sdk.log 2>&1 || tail -5 sdk.log
+          export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"; df -h / | tail -1; ls -l /dev/kvm
+          echo no | avdmanager create avd -n walk -k "system-images;android-35;google_apis;x86_64" -d pixel_7 > /dev/null
+          nohup emulator -avd walk -no-audio -no-window -no-snapshot -no-boot-anim -gpu swangle_indirect -memory 4096 > emu.log 2>&1 &
+          sleep 15; pgrep -f "emulator.*walk|qemu" > /dev/null || { tail -30 emu.log; exit 1; }
+          timeout 300 adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done' || { tail -30 emu.log; adb devices; exit 1; }
+          adb shell wm size 1200x2400; adb shell wm density 460
+          adb shell settings put secure show_ime_with_hard_keyboard 0; adb shell settings put global sysui_demo_allowed 1
+      - name: Install the newest release and walk
+        run: |
+          set +e
+          adb install "$(find android/app/build/outputs/apk -name "*.apk" | head -1)"
+          export STORE_ACTIVITY=$(adb shell cmd package resolve-activity --brief ai.rhobear.openrho.debug | tail -1); echo "$STORE_ACTIVITY"
+          for c in "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" "network -e satellite hide" "network -e airplane hide" "network -e mobile hide" "network -e wifi show -e level 4 -e fully true" "notifications -e visible false"; do
+            adb shell am broadcast -a com.android.systemui.demo -e command $c > /dev/null; sleep 1; done
+          for k in animator_duration_scale transition_animation_scale window_animation_scale; do adb shell settings put global $k $MOTION; done
+          PORT=8272 node store-walk/forward.mjs > forward.log 2>&1 &
+          for n in $(seq 320); do grep -q forwarding forward.log && break; sleep 1; done; cat forward.log
+          adb logcat -v time > phone.log 2>/dev/null & 
+          python3 store-walk/term.py; rc=$?; tail -30 forward.log; echo "== phone log, last graphics and crash lines"; grep -aiE "FATAL|hwui|RenderThread|OpenGLRenderer|SurfaceFlinger|gralloc|ranchu|skia|Watchdog|lowmemory|am_kill|tombstone| ANR " phone.log | grep -av "input text\|audio@7" | tail -40 | cut -c1-240; echo "== last lines"; grep -av "input text\|audio@7" phone.log | tail -15 | cut -c1-200; timeout 20 adb devices; tail -25 ../emu.log emu.log 2>/dev/null; timeout 60 adb logcat -d -t 80 -b crash || true; exit $rc
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: android-terminals
+          path: shots
+          retention-days: 2
