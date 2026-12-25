@@ -16,10 +16,12 @@ final class LanguagesUITests: FixtureUITestCase {
     try await Task.sleep(for: .seconds(1))
   }
 
+  /// Lists are lazy: a row isn't there until it scrolls in. Look from the top down, then from the bottom up.
   private func show(_ element: XCUIElement) {
-    for _ in 0..<14 where !(element.exists && !element.frame.isEmpty && element.frame.minY > 120 && element.frame.maxY < app.frame.maxY - 100) {
-      app.swipeUp(velocity: .slow)
-    }
+    func isShown() -> Bool { element.exists && !element.frame.isEmpty && element.frame.minY > 120 && element.frame.maxY < app.frame.maxY - 100 }
+    for _ in 0..<30 where !isShown() { app.swipeDown(velocity: .fast) }
+    for _ in 0..<40 where !isShown() { app.swipeUp(velocity: .slow) }
+    XCTAssertTrue(isShown(), element.description)
   }
 
   func testTheListSaysWhatIsMadeByAMachineAndTheChoiceTakesHold() async throws {
