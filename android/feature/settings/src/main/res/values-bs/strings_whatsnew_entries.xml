@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Da vrijedi jednom ili za cijelu sesiju.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Uvijek tačno pokazuje šta dozvoljavaš i gdje.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Uz Ne možeš i nešto reći: upiši šta neka radi umjesto toga.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Postavke › Šta smije raditi izlistavaju svako trajno Da. Vratiš ga jednim dodirom.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Postavke › Dozvole prikazuju svaku trajnu dozvolu. Opozoveš je jednim dodirom.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Potreban je OpenRho 2.6 na serveru.</string>
     <string name="settings_whatsnew_entry_big_things_example">Zatraži od agenta da izbriše fasciklu i vidi karticu</string>
 

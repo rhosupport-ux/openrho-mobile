@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Што може да прави</string>
+    <string name="settings_may_do_title">Дозволи</string>
     <string name="settings_may_do_every_chat">Секој чет</string>
     <string name="settings_may_do_every_chat_footer">Промени го за еден чет во менито на тој чет. За секој чет, промени го на твојот компјутер.</string>
     <string name="settings_may_do_mode_ask">Прашај ме прво</string>
-    <string name="settings_may_do_mode_big">Прашај за големи работи</string>
-    <string name="settings_may_do_mode_go">Само напред</string>
+    <string name="settings_may_do_mode_big">Прашај пред големи промени</string>
+    <string name="settings_may_do_mode_go">Целосен пристап</string>
     <string name="settings_may_do_allowed_header">Секогаш дозволено</string>
     <string name="settings_may_do_empty">Сè уште ништо. Те прашува секој пат.</string>
-    <string name="settings_may_do_take_back">Земи назад</string>
+    <string name="settings_may_do_take_back">Отстрани</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Земи назад %1$s</string>
     <string name="settings_may_do_take_back_footer">Земи една назад и повторно ќе те праша.</string>

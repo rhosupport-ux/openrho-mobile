@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Ką jis gali daryti</string>
+    <string name="settings_may_do_title">Leidimai</string>
     <string name="settings_may_do_every_chat">Kiekvienas pokalbis</string>
     <string name="settings_may_do_every_chat_footer">Vienam pokalbiui tai pakeiskite to pokalbio meniu. Visiems pokalbiams – savo kompiuteryje.</string>
     <string name="settings_may_do_mode_ask">Klauskite mane pirmiau</string>
-    <string name="settings_may_do_mode_big">Klausti dėl didelių dalykų</string>
-    <string name="settings_may_do_mode_go">Vykdyti be klausimų</string>
+    <string name="settings_may_do_mode_big">Klausti prieš didelius pakeitimus</string>
+    <string name="settings_may_do_mode_go">Visiška prieiga</string>
     <string name="settings_may_do_allowed_header">Visada leista</string>
     <string name="settings_may_do_empty">Kol kas nieko. Jis klausia kiekvieną kartą.</string>
-    <string name="settings_may_do_take_back">Atimti</string>
+    <string name="settings_may_do_take_back">Pašalinti</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Atimti %1$s</string>
     <string name="settings_may_do_take_back_footer">Atėmę vieną, vėl gausite jo klausimą.</string>

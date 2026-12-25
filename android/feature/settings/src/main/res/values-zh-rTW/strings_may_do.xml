@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">它可以做什麼</string>
+    <string name="settings_may_do_title">權限</string>
     <string name="settings_may_do_every_chat">每個工作階段</string>
     <string name="settings_may_do_every_chat_footer">單一工作階段可以在該工作階段的選單中修改。所有工作階段請在你的電腦上修改。</string>
     <string name="settings_may_do_mode_ask">先詢問我</string>
-    <string name="settings_may_do_mode_big">重大動作先詢問</string>
-    <string name="settings_may_do_mode_go">直接執行</string>
+    <string name="settings_may_do_mode_big">重大變更前先詢問</string>
+    <string name="settings_may_do_mode_go">完整存取權</string>
     <string name="settings_may_do_allowed_header">永遠允許</string>
     <string name="settings_may_do_empty">還沒有。它每次都會詢問你。</string>
-    <string name="settings_may_do_take_back">收回</string>
+    <string name="settings_may_do_take_back">移除</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">收回 %1$s</string>
     <string name="settings_may_do_take_back_footer">收回一項後，它會再次詢問你。</string>
