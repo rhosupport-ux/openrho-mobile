@@ -4,9 +4,98 @@
 
     <!-- 2026-12-20-01-openrho-1-0 -->
     <string name="settings_whatsnew_entry_openrho_1_0_title">OpenRho 1.0</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_summary">在手机上查看服务器中的会话。随时了解工作进展，并发送下一步指令。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">使用配对码或服务器地址完成配对，可在会话列表中切换服务器。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_summary">你服务器上的聊天，现在在手机上也能看了。看它们进行到哪一步，把下一步发过去。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_1">用二维码或地址给服务器配对，在聊天列表里切换服务器。</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">发送文本、照片和文件，也可以语音输入，不用打字。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">从任意应用直接分享内容到会话。</string>
-    <string name="settings_whatsnew_entry_openrho_1_0_example">打开会话列表，从上次中断处继续</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_detail_3">从任意应用分享，直接进到聊天里。</string>
+    <string name="settings_whatsnew_entry_openrho_1_0_example">打开聊天列表，接着上次继续聊</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+
+    <!-- 2026-12-23-01-report-a-reply -->
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_summary">有语音密钥时，空的消息框里会多出一条声波：点一下就能和这个聊天的智能体说话。</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_summary">智能体工作时，聊天的最后一行会显示它此刻正在做什么。</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+
+    <!-- 2026-12-23-05-model-facts -->
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">在设置 › 语音里，或在某个聊天的菜单里打开一个开关，答完的回复就都会读给你听。</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_detail_1">回答的时候，它们会折成一行，随时可以再打开，旧聊天里也一样。</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">设置 › 聊天 › 思考中：在所有设备上都让它们一直显示，折叠或隐藏。</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">设置 › 聊天 里可以打开轻柔的提示音，回复完成或有问题时响一下。默认是关的，要你自己打开。</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+
+    <!-- 2026-12-23-09-sign-in-again -->
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_detail_1">“是”可以只算一次，也可以在整个聊天里都算。</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">每个聊天在做什么</string>
+    <string name="settings_whatsnew_entry_true_states_summary">列表里的每个聊天都会配上一个小图示，说明它现在怎么样：工作中、在等什么、要等到什么时候、需要你处理、已完成，或者已停止和原因。</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">语音页面会列出你电脑上存有密钥的所有厂商，用来把回复读给你听，也用来记下你说的话。</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">厂商的密钥只留在你的电脑上，手机看不到。</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_summary">设置 › 连接 会列出你电脑上有密钥的模型厂商，也可以在这里添加。密钥存在电脑上，不在这台手机上。</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">人在外面时，先在电脑上放行一次，让这台手机连进来。</string>
+    <string name="settings_whatsnew_entry_keys_example">添加一个 OpenAI 密钥，然后开始聊天</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_summary">聊天的 … 菜单里有文件：它自己的文件夹，一层一层，就在你的手机上。</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">按名称搜索，能找到聊天文件夹里任何位置的文件，还会告诉你它在哪个文件夹。</string>
+    <string name="settings_whatsnew_entry_files_page_example">打开一个聊天，点 … 再点文件</string>
+
+    <!-- 2026-12-24-08-credit -->
+
+    <!-- 2026-12-24-09-skins -->
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_summary">你连接的每台电脑都有一个地址和一个名字，关于它的消息也会写清楚是哪一台。</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+
+    <!-- 2026-12-24-12-message-button -->
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">来自你电脑的通知</string>
+    <string name="settings_whatsnew_entry_notifications_summary">电脑上运行的每个聊天，在答完、提问或需要授权时，电脑都会通知这台手机。</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">电脑上的 Claude 或 Codex 要问点什么？点一下就打开它的应用。</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">把电脑上的 OpenRho 更新到会发送通知的版本。</string>
+    <string name="settings_whatsnew_entry_notifications_example">打开通知，然后在电脑上开一个聊天</string>
+
+    <!-- 2026-12-24-14-licenses -->
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">设置里现在多了技能页面和连接器页面。看看你的电脑都能提供什么，把每一项打开或关闭。</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_timers_title">聊天详情里的计时器</string>
+    <string name="settings_whatsnew_entry_timers_summary">看看一个聊天设置了哪些计时器、每个下次什么时候运行。可以暂停，也可以删除。</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_chat_and_code_title">聊天和代码</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">列表现在有两个标签：聊天用来对话、看计时器和你的智能体，代码用来做东西。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">聊天默认只开很少的工具。点 + 可以给某一个聊天打开某个连接器，而且只对这一个生效。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">还没有聊天标签的电脑，列表保持原来的样子。</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">点列表上方的聊天，然后点新建聊天</string>
 </resources>
