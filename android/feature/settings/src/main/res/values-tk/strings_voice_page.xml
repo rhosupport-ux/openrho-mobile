@@ -45,7 +45,7 @@
 
     <!-- Voices from every maker: Hears and Speaks -->
     <string name="settings_voice_page_maker_free_hears_note">Mugt. Sözleriňiz şu enjamda (%1$s) ýazylýar.</string>
-    <string name="settings_voice_page_maker_free_speaks_note">Mugt. Enjamyňyzda (%1$s) seslər eýýäm bar.</string>
+    <string name="settings_voice_page_maker_free_speaks_note">Mugt. Enjamyňyzda (%1$s) sesler eýýäm bar.</string>
     <string name="settings_voice_page_maker_on_computer">Kompýuteriňizde</string>
     <string name="settings_voice_page_maker_own_address">Öz salgyňyz</string>
     <string name="settings_voice_page_maker_add_another">Ýene birini goş</string>

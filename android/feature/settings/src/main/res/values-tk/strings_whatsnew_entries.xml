@@ -108,7 +108,7 @@
     <string name="settings_whatsnew_entry_pushed_work_summary">Agent şahany iberende ýa-da pull request açanda, habar meýdanynyň ýokarsyndaky kart muny barlaglar we GitHub baglanyşygy bilen görkezýär.</string>
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
-    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Her döredijiden seslər</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Her döredijiden sesler</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Ses sahypasy kompýuteriňizde açary bar her döredijini sanaýar, jogaplary size okamak we aýdýanyňyzy ýazmak üçin.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Döredijiniň açary kompýuteriňizde galýar: telefonyňyz ony hiç wagt görmeýär.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Sesi saýlamazdan öň oýnaň.</string>
@@ -188,7 +188,7 @@
     <string name="settings_whatsnew_entry_phone_voice_summary">Alba-ny bir gezek ýükläň we ol jogaplary size iňlisçe, internetsiz okaýar.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_1">Eşidýän zatlaryňyzyň hiç biri telefonyňyzy terk etmeýär.</string>
     <string name="settings_whatsnew_entry_phone_voice_detail_2">Ony Sazlamalar, Ses, Gürleýär-de Android sesleriniň ýanynda saýlaň.</string>
-    <string name="settings_whatsnew_entry_phone_voice_example">Sazlamalar, Şu telefondaky modeller açyň we Alba-ny Seslər astynda ýükläň</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Sazlamalar, Şu telefondaky modeller açyň we Alba-ny Sesler astynda ýükläň</string>
     <string name="settings_whatsnew_entry_chat_and_code_title">Söhbet we kod</string>
     <string name="settings_whatsnew_entry_chat_and_code_summary">Sanawda indi iki ýorgan bar: gürleşmek, taýmerler we agentiňiz üçin Söhbet we gurmak üçin Kod.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_1">Söhbet az gural bilen başlanýar. Bir söhbet üçin birikdirijini açmak üçin + açyň, diňe şol söhbet üçin.</string>
