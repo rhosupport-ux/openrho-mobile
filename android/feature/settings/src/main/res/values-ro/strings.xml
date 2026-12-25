@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Aspect</string>
     <string name="settings_appearance_mode_header">Mod</string>
+    <string name="settings_appearance_mode_menu">Luminos sau întunecat</string>
     <string name="settings_appearance_theme">Temă</string>
 
     <!-- Appearance › Themes -->
@@ -55,7 +56,13 @@
     <string name="settings_notifications_title">Notificări</string>
     <string name="settings_email_support">Scrie echipei de asistență</string>
     <string name="settings_privacy_policy">Politică de confidențialitate</string>
+    <string name="settings_licenses_title">Licențe open-source</string>
+    <string name="settings_notifications_kind_needs_you">Are nevoie de tine</string>
+    <string name="settings_notifications_kind_finished">Terminat</string>
+    <string name="settings_notifications_kind_failed">Ceva a mers greșit</string>
     <string name="settings_notifications_kind_other_agents">Întrebări de la propriul Claude sau Codex</string>
+    <string name="settings_notifications_hide_words">Ascunde cuvintele pe ecranul de blocare</string>
+    <string name="settings_notifications_hide_words_summary">Cu cuvintele ascunse, o notificare spune doar că agentul tău a terminat sau are nevoie de tine.</string>
     <string name="settings_notifications_off_footer">Primește o notificare când un chat se termină, pune o întrebare sau are nevoie de permisiune.</string>
     <string name="settings_notifications_blocked_footer">Notificările pentru OpenRho sunt dezactivate în setările Android.</string>
     <string name="settings_notifications_unsupported_footer">Acest computer încă nu trimite notificări. Actualizează OpenRho pe el.</string>
@@ -208,6 +215,29 @@
     <string name="settings_connections_remove_description">%1$s nu va mai folosi acest cont pe %2$s.</string>
     <string name="settings_connections_needs_sign_in">Necesită autentificare</string>
     <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Abilități</string>
+    <string name="settings_skills_empty">Nicio abilitate pe %1$s încă. Adaug-o acolo în OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Nu s-au putut încărca abilitățile</string>
+    <string name="settings_skills_loading">Se încarcă abilitățile</string>
+    <string name="settings_skills_on">Pornit</string>
+    <string name="settings_skills_gone">Această abilitate nu mai există</string>
+    <string name="settings_skills_turn_failed_on">Nu s-a putut porni %1$s</string>
+    <string name="settings_skills_turn_failed_off">Nu s-a putut opri %1$s</string>
+    <string name="settings_connectors_title">Conectori</string>
+    <string name="settings_connectors_empty">Niciun conector pe %1$s încă. Adaugă-i acolo în OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Nu s-au putut încărca conectorii</string>
+    <string name="settings_connectors_loading">Se încarcă conectorii</string>
+    <string name="settings_connectors_state_ready">Pregătit</string>
+    <string name="settings_connectors_state_connecting">Se conectează</string>
+    <string name="settings_connectors_state_needs_sign_in">Necesită conectare</string>
+    <string name="settings_connectors_state_off">Oprit</string>
+    <string name="settings_connectors_state_failed">Nu s-a putut conecta</string>
+    <string name="settings_connectors_sign_in">Conectează-te</string>
+    <string name="settings_connectors_sign_in_on_computer">Conectează-te pe %1$s</string>
+    <string name="settings_connectors_change_at_computer">Schimbă asta pe %1$s</string>
+    <string name="settings_connectors_try_again">Încearcă din nou</string>
+    <string name="settings_connectors_sign_in_failed">Nu te-ai putut conecta la %1$s</string>
+    <string name="settings_connectors_may">Ce pot face agenții cu %1$s</string>
     <string name="settings_connectors_may_allow">Permis</string>
     <string name="settings_connectors_may_ask">Întreabă</string>
     <string name="settings_connectors_may_never">Niciodată</string>
@@ -216,7 +246,15 @@
     <string name="settings_connectors_allow_away">Va folosi %1$s fără să te întrebe, și pe calculator.</string>
     <string name="settings_connectors_no_lock">Acest telefon nu are blocare a ecranului. Configurează una în setările Android, apoi alege din nou Permis.</string>
     <string name="settings_connectors_may_note">Întreabă: agenții întreabă de fiecare dată înainte de a-l folosi. Permis: întreabă doar înainte de a trimite sau a șterge. Niciodată: niciun agent nu îl folosește. Citire, până alegi: agenții citesc cu el și întreabă înainte de a modifica ceva.</string>
+    <string name="settings_connectors_change_failed">Nu s-a putut schimba %1$s</string>
     <string name="settings_connectors_unknown_reason">Computerul nu a spus ce este acest conector.</string>
+    <string name="settings_connectors_reason_title">Nu s-a putut conecta %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Nu s-a putut ajunge la %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Verifică dacă este pornit și dacă OpenRho este deschis.</string>
+    <string name="settings_capabilities_unreachable">Nu s-a putut ajunge la %1$s. Verifică dacă este pornit și dacă OpenRho este deschis.</string>
+    <string name="settings_capabilities_update_title">Actualizează OpenRho pe %1$s</string>
+    <string name="settings_capabilities_update_description">Versiunea lui nu are încă această listă.</string>
+    <string name="settings_capabilities_too_old">OpenRho de acolo este prea vechi pentru asta. Actualizează-l și încearcă din nou.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>
@@ -283,8 +321,11 @@
     <string name="settings_voice_read_aloud_automatic_detail">Vocea pe care Android o folosește pentru limba ta</string>
     <string name="settings_voice_read_aloud_numbered">Vocea %1$d</string>
     <string name="settings_voice_read_aloud_footer">Descarcă mai multe voci din setările Android pentru transformarea textului în vorbire.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Setări, Modele pe acest %1$s, mai are unul: %2$s, pentru engleză.</string>
+    <string name="settings_voice_read_aloud_downloaded">Descărcat · citește engleza</string>
     <string name="settings_voice_read_aloud_sample">Bună, sunt Rho. Așa îți citesc răspunsurile.</string>
     <string name="settings_voice_read_aloud_failed">Această voce nu a putut fi redată.</string>
+    <string name="settings_voice_key_signed_in">Conectat</string>
     <string name="settings_voice_calls_header">Apeluri</string>
     <string name="settings_voice_raise_to_talk_hint">Comută pornirea apelului prin căștile telefonului când îl ridici la ureche, într-un chat</string>
     <string name="settings_voice_enable">Activați vocea</string>
@@ -378,8 +419,38 @@
     <string name="settings_pairing_computer_hint">În OpenRho de pe computerul tău, deschide Mașini → Asociază un telefon (în versiunile mai vechi: Setări → Asociere) sau rulează rho pair într-un terminal.</string>
 
     <!-- At Work Now -->
+    <string name="settings_at_work_now_title">În lucru acum</string>
+    <string name="settings_at_work_now_checking">Se verifică…</string>
+    <string name="settings_at_work_now_at_work">La lucru</string>
+    <string name="settings_at_work_now_quiet">Liniștit</string>
+    <string name="settings_at_work_now_off">Oprit sau inaccesibil</string>
+    <string name="settings_at_work_now_sign_in_failed">Conectarea a eșuat</string>
+    <string name="settings_at_work_now_processor">Procesor</string>
+    <string name="settings_at_work_now_memory">Memorie</string>
+    <string name="settings_at_work_now_disk">Disc</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% ocupat</string>
+    <string name="settings_at_work_now_free">%1$s liberi</string>
+    <string name="settings_at_work_now_free_of">%1$s liberi din %2$s</string>
+    <string name="settings_at_work_now_not_known">Necunoscut</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Scăzut</string>
     <string name="settings_at_work_now_update">Actualizează OpenRho pe acest computer ca să vezi asta</string>
     <string name="settings_at_work_now_add_computer">Adaugă un computer ca să îi vezi agenții.</string>
+    <string name="settings_at_work_now_last_seen">Văzut ultima dată %1$s</string>
+    <string name="settings_at_work_now_just_now">chiar acum</string>
+    <string name="settings_at_work_now_minutes_ago">acum %1$d min</string>
+    <string name="settings_at_work_now_hours_ago">acum %1$d h</string>
+    <string name="settings_at_work_now_days_ago">acum %1$d z</string>
+    <string name="settings_at_work_now_helper_one">și 1 ajutor</string>
+    <string name="settings_at_work_now_helpers_many">și %1$d ajutoare</string>
     <string name="settings_at_work_now_untitled">Chat nou</string>
     <string name="settings_at_work_now_opens">Deschide acest chat</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Scăzut</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s și 1 ajutor</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s și %3$d ajutoare</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s și 1 ajutor</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s și %2$d ajutoare</string>
 </resources>

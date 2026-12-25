@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Acest telefon</string>
+    <string name="local_this_tablet">Această tabletă</string>
     <string name="local_chat_gone">Acest chat nu mai există</string>
     <string name="local_chat_delete_failed">Nu s-a putut șterge acest chat</string>
     <!-- %1$s is “phone” or “tablet”. -->
@@ -10,12 +12,15 @@
     <string name="local_no_words">Modelul s-a oprit înainte să răspundă. Reformulează sau alege un model mai mare.</string>
     <string name="local_model_stopped">Modelul de pe acest %1$s s-a oprit. Trimite mesajul din nou sau alege un model mai mic.</string>
     <string name="local_left_the_app">Răspunsul s-a oprit când ai ieșit din aplicație. Un model de pe acest %1$s poate răspunde doar cât timp aplicația este deschisă.</string>
+    <string name="local_question_answered">La această întrebare s-a răspuns deja</string>
     <string name="local_tool_stopped">Oprit</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s nu a răspuns.</string>
     <string name="local_hand_over_too_old">%1$s nu poate prelua încă un chat. Actualizează OpenRho acolo.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
     <string name="local_hand_over_failed">Nu s-a putut trimite acest chat la %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Pe acest %1$s nu există niciun model. Ia unul din Setări, la Modele.</string>
     <string name="local_model_gone">Modelul acestui chat nu mai este pe acest %1$s. Alege altul.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
@@ -23,4 +28,11 @@
     <string name="local_connector_sign_in_failed">Autentificarea nu a funcționat aici. Dacă creatorul conectorului ți-a dat o cheie, lipește-o și încearcă din nou.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Nimic nu a răspuns la această adresă. Verific-o și asigură-te că acest %1$s este conectat la internet.</string>
+    <string name="local_connector_not_a_connector">Această adresă răspunde, dar nu ca un conector. Întreabă persoana care ți-a dat-o.</string>
+    <string name="local_connector_already_here">Acest conector este deja aici.</string>
+    <string name="local_connector_no_tools">Acest conector nu are încă instrumente.</string>
+    <string name="local_connector_bad_address">Aceasta nu este o adresă. Ar trebui să arate ca https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d instrumente sunt pornite, iar un model de pe telefon nu poate distinge mai multe. Oprește mai întâi unul.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Acest %1$s nu a putut salva. Verifică dacă mai are spațiu liber.</string>
 </resources>

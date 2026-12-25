@@ -164,7 +164,48 @@
         <item quantity="other">%1$d de gânduri</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s și altele</string>
+    <string name="transcript_tools_searched_web">A căutat pe web</string>
+    <string name="transcript_tools_searched_files">A căutat în fișiere</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">A citit %1$s</string>
+    <string name="transcript_tools_changed_one">A modificat %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">A citit %1$d pagină</item>
+        <item quantity="few">A citit %1$d pagini</item>
+        <item quantity="other">A citit %1$d de pagini</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">A citit %1$d fișier</item>
+        <item quantity="few">A citit %1$d fișiere</item>
+        <item quantity="other">A citit %1$d de fișiere</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">A modificat %1$d fișier</item>
+        <item quantity="few">A modificat %1$d fișiere</item>
+        <item quantity="other">A modificat %1$d de fișiere</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">A rulat %1$d comandă</item>
+        <item quantity="few">A rulat %1$d comenzi</item>
+        <item quantity="other">A rulat %1$d de comenzi</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">A rulat %1$d script</item>
+        <item quantity="few">A rulat %1$d scripturi</item>
+        <item quantity="other">A rulat %1$d de scripturi</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">A întrebat %1$d agent</item>
+        <item quantity="few">A întrebat %1$d agenți</item>
+        <item quantity="other">A întrebat %1$d de agenți</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s folosit de %2$d dată</item>
+        <item quantity="few">%1$s folosit de %2$d ori</item>
+        <item quantity="other">%1$s folosit de %2$d de ori</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Întrebare</string>

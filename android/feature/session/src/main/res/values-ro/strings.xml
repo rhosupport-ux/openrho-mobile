@@ -3,16 +3,53 @@
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Se execută</string>
     <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Gata</string>
+    <string name="session_state_pull_request_open">Pull request deschis</string>
+    <string name="session_state_merged">Integrat</string>
+    <string name="session_state_needs_you">Are nevoie de tine</string>
+    <string name="session_state_needs_you_sign_in">Are nevoie de tine: conectează-te</string>
+    <string name="session_state_working">Lucrează</string>
+    <string name="session_state_waiting">În așteptare</string>
+    <string name="session_state_waiting_timer">Așteaptă un cronometru</string>
     <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Așteaptă un cronometru până la %1$s</string>
     <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Așteaptă limita</string>
+    <string name="session_state_waiting_limit_until">Așteaptă limita până la %1$s</string>
+    <string name="session_state_waiting_agent">Așteaptă un agent</string>
+    <string name="session_state_waiting_agent_until">Așteaptă un agent până la %1$s</string>
     <string name="session_state_stopped">Oprit</string>
     <string name="session_state_stopped_error">Oprit: o eroare</string>
     <string name="session_state_stopped_credit">Oprit: fără credit</string>
     <string name="session_state_stopped_limit">Oprit: limita planului</string>
     <string name="session_state_stopped_by_you">Oprit: de tine</string>
+    <string name="session_state_unknown">Necunoscut</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Live</string>
+    <string name="session_pushed_closed">Închis</string>
+    <string name="session_pushed_draft">Ciornă</string>
+    <string name="session_pushed_conflict">Conflict</string>
+    <string name="session_pushed_checks_failed">Verificări eșuate</string>
+    <string name="session_pushed_needs_work">Necesită lucru</string>
+    <string name="session_pushed_checks_running">Verificări în curs</string>
+    <string name="session_pushed_reviewed">Revizuit</string>
+    <string name="session_pushed_pushed">Trimis</string>
     <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Trimis direct la %1$s</string>
     <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d fișier, +%3$d −%4$d</item>
+        <item quantity="few">%1$s, %2$d fișiere, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d de fișiere, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">încă %1$d</item>
+        <item quantity="few">încă %1$d</item>
+        <item quantity="other">încă %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Deschide site-ul</string>
+    <string name="session_pushed_view_pull_request">Vezi pull request</string>
+    <string name="session_pushed_open_pull_request">Deschide pull request</string>
     <string name="session_pushed_sign_in">Autentifică-te în GitHub pe computerul tău ca să vezi verificările aici.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Arată subagenții, scripturile și shell-urile în execuție</string>
@@ -21,6 +58,8 @@
     <string name="session_background_work_open_subagent_label">Deschide chat-ul subagentului</string>
     <string name="session_background_work_show_shell_label">Arată rezultatul shell-ului</string>
     <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Recomandat</string>
+    <string name="session_for_you_placeholder">Spune-o cu vorbele tale</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Arată obiectivul</string>
     <string name="session_goal_following">Se urmărește obiectivul</string>
@@ -76,9 +115,19 @@
     <string name="session_folder_empty_title">Niciun folder</string>
     <string name="session_folder_search_empty_title">Niciun rezultat pentru „%1$s”</string>
     <string name="session_folder_search_empty_message">Verifică ortografia sau încearcă o nouă căutare.</string>
+    <string name="session_files_title">Fișiere</string>
+    <string name="session_files_search">Caută în fișiere</string>
+    <string name="session_files_menu">Mai multe</string>
+    <string name="session_files_show_hidden">Arată fișierele ascunse</string>
+    <string name="session_files_empty">Nimic în acest folder.</string>
+    <string name="session_files_no_match">Niciun fișier cu acest nume.</string>
+    <string name="session_files_open_failed">Nu s-a putut deschide folderul</string>
+    <string name="session_files_search_failed">Nu s-a putut căuta în acest folder</string>
+    <string name="session_files_add_to_message">Adaugă la mesaj</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Editează server…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Ce facem mai întâi?</string>
     <string name="session_starter_prompt_pick_label">Introdu textul în mesaj</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Redenumirea nu a reușit</string>
@@ -94,6 +143,10 @@
     <string name="session_fork">Derivează</string>
     <string name="session_toggle_on_description">Activat</string>
     <string name="session_toggle_off_description">Dezactivat</string>
+    <string name="session_menu_thinking">Gândește</string>
+    <string name="session_menu_thinking_open">Mereu deschis</string>
+    <string name="session_menu_thinking_folded">Strâns</string>
+    <string name="session_menu_thinking_hidden">Ascuns</string>
     <string name="session_guard_menu_title">Cât de liber poate lucra?</string>
     <string name="session_guard_mode_ask">Întreabă-mă mai întâi</string>
     <string name="session_guard_mode_big">Întreabă pentru lucruri importante</string>
@@ -109,8 +162,18 @@
     <string name="session_sheet_unknown_description">Necunoscut</string>
     <string name="session_sheet_context_tokens">%1$s tokeni</string>
     <string name="session_sheet_cost">Cost</string>
+    <string name="session_timers">Cronometre</string>
+    <string name="session_timers_every">La fiecare %1$s</string>
+    <string name="session_timers_next">Următorul: %1$s</string>
+    <string name="session_timers_waits">Așteaptă %1$s</string>
+    <string name="session_timers_paused">În pauză</string>
+    <string name="session_timers_last_failed">Ultima rulare a eșuat</string>
+    <string name="session_timers_options">Opțiuni pentru %1$s</string>
+    <string name="session_timers_pause">Pauză</string>
+    <string name="session_timers_resume">Reia</string>
     <string name="session_timers_delete">Șterge temporizatorul</string>
     <string name="session_timers_delete_title">Ștergi acest temporizator?</string>
+    <string name="session_timers_failed">Nu s-a putut schimba cronometrul</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fișiere și linkuri</string>
     <string name="session_delete_session">Șterge chat-ul</string>
@@ -176,6 +239,7 @@
     <string name="session_menu_export_collapsed_description">Restrâns</string>
     <string name="session_info">Informații chat</string>
     <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Continuă pe %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Chat-ul nu a putut fi încărcat</string>
     <string name="session_location_share_failed_title">Locația nu a putut fi distribuită</string>
@@ -284,11 +348,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Trimite mesajul</string>
     <string name="session_stop_description">Oprește</string>
+    <string name="session_talk_title">Vorbește cu Rho</string>
     <string name="session_talk_how">Spune ce dorești și fă o pauză: Rho răspunde cu voce tare. Vorbește peste el sau atinge sfera pentru a-l opri.</string>
     <string name="session_talk_stays_here">Gratuit, fără cheie necesară. Vocea ta rămâne pe acest dispozitiv; doar cuvintele ajung în acest chat.</string>
     <string name="session_talk_leaves">Nu este nevoie de cheie. Acest dispozitiv nu poate încă transforma vorbirea în cuvinte de la sine în limba ta, așa că serviciul său vocal face asta pe serverele producătorului. Cuvintele ajung în acest chat.</string>
     <string name="session_talk_needs_key">Vocea aleasă nu are încă o cheie. Până atunci poți vorbi gratuit.</string>
     <string name="session_talk_needs_update">Vocea aleasă are nevoie de un OpenRho mai nou pe computerul tău. Până atunci poți vorbi gratuit.</string>
+    <string name="session_talk_start">Începe să vorbești</string>
     <string name="session_start_voice_call_description">Pornește un apel vocal</string>
     <string name="session_model_level_default">Implicit</string>
 
@@ -327,9 +393,13 @@
     <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
     <string name="session_chat_needs_newer">Actualizează OpenRho pe acest computer ca să poți începe ceva aici.</string>
     <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Nu s-a putut porni %1$s. Mesajul așteaptă.</string>
+    <string name="session_chat_connectors_title">Conectori</string>
+    <string name="session_chat_connectors_loading">Se încarcă…</string>
     <string name="session_chat_connectors_empty">Acest computer nu oferă niciun conector.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_each">Citește puțin mai mult: %1$s tokeni</string>
+    <string name="session_chat_connectors_not_ready">Neconectat</string>
     <string name="session_chat_connectors_connect_hint">Conectează-l pe computerul tău.</string>
     <!-- %1$s is a rounded number, such as 290. -->
     <string name="session_chat_connectors_cost">Ce e activ adaugă puțin la fiecare răspuns: cam %1$s tokeni.</string>
@@ -380,7 +450,11 @@
     <string name="session_context_accessibility_value">%1$d%% folosit din %2$s tokeni</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Uită-te prin Descărcările mele și spune-mi ce se poate șterge. Nu schimba nimic încă.</string>
     <string name="session_no_models_title">Un singur lucru rămâne, pe computerul tău</string>
+    <string name="session_no_models_note">OpenRho de acolo întreabă cu ce să gândească. Alege unul și poți vorbi cu el de aici.</string>
+    <string name="session_no_models_done">Gata, începe</string>
+    <string name="session_starter_set_up">Ajută-mă să configurez %1$s în OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nu s-a putut actualiza rezultatul</string>

@@ -133,6 +133,7 @@
     <string name="voice_diagnosis_missing_phone_key">Adaugă cheia ta API %1$s pentru apeluri de pe %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Acest telefon nu poate transforma vorbirea în cuvinte acum. Încearcă din nou într-un moment.</string>
     <string name="voice_error_microphone_denied">Permite accesul la microfon în Setări ca să vorbești cu agentul tău.</string>
     <string name="voice_error_audio_format_unavailable">Formatul audio al dispozitivului nu este acceptat.</string>
     <string name="voice_error_audio_engine_rejected">Sunetul apelului nu a putut fi pornit. Încearcă din nou în câteva clipe.</string>
@@ -200,17 +201,38 @@
     <string name="voice_maker_problem_check_key">Verifică cheia</string>
     <string name="voice_maker_problem_add_key">Adaugă o cheie pe calculatorul tău</string>
     <string name="voice_maker_problem_no_credit">Credit epuizat</string>
+    <string name="voice_maker_problem_busy">Ocupat. Încearcă din nou într-un moment</string>
+    <string name="voice_maker_problem_too_long">Prea lung pentru el</string>
+    <string name="voice_maker_problem_unsupported">Nu este posibil cu acest model</string>
+    <string name="voice_maker_problem_maker_down">Nu răspunde</string>
     <string name="voice_maker_says_key_refused">%1$s nu a acceptat cheia de pe calculatorul tău.</string>
     <string name="voice_maker_says_no_key">%1$s nu are nicio cheie pe calculatorul tău.</string>
     <string name="voice_maker_says_no_credit">%1$s nu mai are credit.</string>
+    <string name="voice_maker_says_busy">%1$s este ocupat acum.</string>
     <string name="voice_maker_says_too_long">%1$s nu a putut citi atât de mult text.</string>
     <string name="voice_maker_says_unsupported">%1$s nu poate citi cu acea voce.</string>
+    <string name="voice_maker_says_maker_down">%1$s nu răspunde.</string>
+    <string name="voice_maker_says_no_answer">%1$s nu a răspuns.</string>
     <string name="voice_maker_needs_newer_openrho">Calculatorul tău are nevoie de un OpenRho mai nou.</string>
     <string name="voice_maker_reads_instead">%1$s %2$s tău citește acest text.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s tău a notat asta.</string>
+    <string name="voice_maker_error_broken">Nu s-a putut termina sunetul</string>
     <string name="voice_maker_error_needs_update">Actualizează OpenRho pe calculatorul tău</string>
+    <string name="voice_maker_sample_text">Salut, sunt gata să-ți citesc răspunsurile.</string>
+    <string name="voice_maker_price_see">Preț: vezi %1$s</string>
+    <string name="voice_maker_price_free">Gratuit</string>
+    <string name="voice_maker_price_hour">pe oră</string>
+    <string name="voice_maker_price_a_unit">pe %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s intrare, %2$s ieșire %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s credit pe %2$s</item>
         <item quantity="few">%1$s credite pe %2$s</item>
         <item quantity="other">%1$s de credite pe %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d voce</item>
+        <item quantity="few">%1$d voci</item>
+        <item quantity="other">%1$d de voci</item>
     </plurals>
 </resources>
