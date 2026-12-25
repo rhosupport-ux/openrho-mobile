@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Ejecuciones de chats</string>
     <string name="system_channel_session_updates">Actualizaciones de chats</string>
     <string name="system_channel_shared_items">Elementos compartidos</string>
+    <string name="system_channel_mail">Correo</string>
     <string name="system_channel_push_attention">Te necesita</string>
     <string name="system_channel_push_finished">Terminado</string>
     <string name="system_channel_push_failed">Falló</string>
@@ -205,4 +206,19 @@
     <string name="system_share_sessions_title">Chats</string>
     <string name="system_share_pinned_header">Fijadas</string>
     <string name="system_share_recents_header">Recientes</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d correo te necesita</item>
+        <item quantity="many">%1$d correos te necesitan</item>
+        <item quantity="other">%1$d correos te necesitan</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d correo nuevo</item>
+        <item quantity="many">%1$d correos nuevos</item>
+        <item quantity="other">%1$d correos nuevos</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Aún sin ordenar. Abre la página para ver qué importa.</string>
 </resources>
