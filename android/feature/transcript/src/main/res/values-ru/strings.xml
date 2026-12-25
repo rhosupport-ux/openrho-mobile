@@ -210,6 +210,12 @@
         <item quantity="many">Спросил %1$d агентов</item>
         <item quantity="other">Спросил %1$d агентов</item>
     </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s использован %2$d раз</item>
+        <item quantity="few">%1$s использован %2$d раза</item>
+        <item quantity="many">%1$s использован %2$d раз</item>
+        <item quantity="other">%1$s использован %2$d раза</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Вопрос</string>

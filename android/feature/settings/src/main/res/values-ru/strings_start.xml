@@ -121,6 +121,7 @@
     <string name="settings_start_you_settings">Настройки</string>
     <string name="settings_start_you_settings_note">Вид, язык, ключи, модели и голос</string>
     <string name="settings_start_view_title">Как вы хотите это видеть?</string>
+    <string name="settings_start_view_builder">Конструктор</string>
     <string name="settings_start_view_builder_note">Покажи код и команды.</string>
     <string name="settings_start_view_results">Результаты</string>
     <string name="settings_start_view_results_note">Покажи ход работы и что уже готово.</string>
