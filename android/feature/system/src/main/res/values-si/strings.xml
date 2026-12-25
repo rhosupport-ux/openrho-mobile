@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">සැසි ධාවන</string>
     <string name="system_channel_session_updates">සැසි යාවත්කාලීන</string>
     <string name="system_channel_shared_items">බෙදාගත් අයිතම</string>
+    <string name="system_channel_mail">තැපෑල</string>
     <string name="system_channel_push_attention">ඔබේ අවධානය අවශ්‍යයි</string>
     <string name="system_channel_push_finished">අවසන් විය</string>
     <string name="system_channel_push_failed">අසාර්ථකයි</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">සැසි</string>
     <string name="system_share_pinned_header">ඉහළ රඳවා ඇති</string>
     <string name="system_share_recents_header">මෑත</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">තැපැල් %1$dකට ඔබ අවශ්‍යයි</item>
+        <item quantity="other">තැපැල් %1$dකට ඔබ අවශ්‍යයි</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">නව තැපැල් %1$d</item>
+        <item quantity="other">නව තැපැල් %1$d</item>
+    </plurals>
+    <string name="system_mail_not_sorted">තවම පෙළගස්වා නැත. වැදගත් දේ බැලීමට පිටුව විවෘත කරන්න.</string>
 </resources>

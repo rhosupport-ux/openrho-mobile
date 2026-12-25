@@ -35,4 +35,19 @@
     <string name="local_connector_full">මෙවලම් %1$d ක් ක්‍රියාත්මකයි, දුරකථනයේ ආකෘතියකට ඊට වඩා වෙන් කර හඳුනාගත නොහැක. මුලින්ම එකක් අක්‍රිය කරන්න.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_save_failed">මෙම උපාංගයට (%1$s) මෙය සුරැකිය නොහැකි විය. ඉඩ ඉතිරිද යන්න පරීක්ෂා කරන්න.</string>
+
+    <!-- Mail on this phone (iOS PhoneMailBook). %1$s is a mail company or its server, or “phone” or “tablet”. -->
+    <string name="local_mail_already_here">මෙම තැපැල් පෙට්ටිය දැනටමත් මෙහි ඇත.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_save_failed">මෙම තැපැල් පෙට්ටිය මෙම %1$s මත සුරැකීමට නොහැකි විය. ඉඩ ඉතිරිව තිබේද?</string>
+    <string name="local_mail_refused_app_password">%1$s එය පිළිගත්තේ නැත. එයට අවශ්‍ය යෙදුම් මුරපදයක්; ඔබ පිවිසීමට භාවිත කරන එක නොවේ.</string>
+    <string name="local_mail_refused">සේවාදායකය මෙම ලිපිනය සහ මුරපදය පිළිගත්තේ නැත. සමහර සමාගම්වලට යෙදුම් මුරපදයක් අවශ්‍යයි.</string>
+    <string name="local_mail_no_passwords">%1$s යෙදුම් ඇතුළු කරන්නේ තමන්ගේම පිවිසුම් පිටුව හරහා පමණි. මෙය මෙහි තවම ක්‍රියා නොකරයි.</string>
+    <string name="local_mail_not_mail">%1$s තැපැල් සේවාදායකයක් ලෙස පිළිතුරු දුන්නේ නැත. සේවාදායකයේ නම පරීක්ෂා කරන්න.</string>
+    <string name="local_mail_not_safe">%1$s තමා කවුදැයි සනාථ කළ නොහැකි වූ නිසා ඔබේ මුරපදය යවන ලද්දේ නැත.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_mail_offline">මෙම %1$s හට දැන් අන්තර්ජාලය නැත.</string>
+    <string name="local_mail_no_server">%1$s නමින් සේවාදායකයක් නැත. එහි නම සහ ඔබේ අන්තර්ජාලය පරීක්ෂා කරන්න.</string>
+    <string name="local_mail_silent">%1$s පිළිතුරු දුන්නේ නැත. මද වේලාවකින් නැවත උත්සාහ කරන්න.</string>
+    <string name="local_mail_broke_off">%1$s සමඟ සම්බන්ධතාවය බිඳී ගියේය. නැවත උත්සාහ කරන්න.</string>
 </resources>
