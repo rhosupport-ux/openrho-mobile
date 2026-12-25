@@ -131,6 +131,13 @@ nonisolated enum InstallHistory: String, Sendable {
   /// Has saved a computer, now or on an earlier build.
   case paired
 
+  static let key = "install-history"
+
+  /// Whether `defaults` belong to an install that has started before.
+  static func isRecorded(in defaults: UserDefaults) -> Bool {
+    ([key] + legacyMarkers).contains { defaults.object(forKey: $0) != nil }
+  }
+
   /// Preferences every launch of earlier builds wrote, so their presence
   /// marks an upgrade even with no server left and no entry seen.
   static let legacyMarkers = ["console-sign-in-removed", "voice-engine-migrated-to-gpt-live"]
@@ -138,7 +145,7 @@ nonisolated enum InstallHistory: String, Sendable {
 
 extension SharedKey where Self == AppStorageKey<InstallHistory>.Default {
   static var installHistory: Self {
-    Self[.appStorage("install-history"), default: .unrecorded]
+    Self[.appStorage(InstallHistory.key), default: .unrecorded]
   }
 }
 
