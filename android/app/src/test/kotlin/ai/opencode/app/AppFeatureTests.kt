@@ -615,7 +615,7 @@ class AppFeatureTests {
         state = state.copy(editingSavedServer = paired).load(paired)
         assertEquals("Old Mac", shared.run { state.credentialNamePrompt })
         state = state.copy(serverURL = "http://10.0.0.5:4096")
-        assertEquals("Server 5", shared.run { state.credentialNamePrompt })
+        assertEquals("Computer 5", shared.run { state.credentialNamePrompt })
     }
 
     @Test
