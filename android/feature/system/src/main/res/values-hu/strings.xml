@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Csevegés-futások</string>
     <string name="system_channel_session_updates">Csevegés-frissítések</string>
     <string name="system_channel_shared_items">Megosztott elemek</string>
+    <string name="system_channel_mail">Levelek</string>
     <string name="system_channel_push_attention">Önre vár</string>
     <string name="system_channel_push_finished">Befejeződött</string>
     <string name="system_channel_push_failed">Sikertelen</string>
@@ -192,4 +193,17 @@
     <string name="system_share_sessions_title">Csevegések</string>
     <string name="system_share_pinned_header">Rögzített</string>
     <string name="system_share_recents_header">Legutóbbiak</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d levél vár önre</item>
+        <item quantity="other">%1$d levél vár önre</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d új levél</item>
+        <item quantity="other">%1$d új levél</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Még nincs rendezve. Nyissa meg az oldalt, hogy lássa, mi a fontos.</string>
 </resources>
