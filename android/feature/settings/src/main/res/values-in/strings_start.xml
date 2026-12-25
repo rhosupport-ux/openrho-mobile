@@ -30,6 +30,7 @@
     <string name="settings_start_brain_here">Yang gratis</string>
     <string name="settings_start_brain_here_note">Berjalan di komputer Anda, tanpa biaya. Kami tunjukkan caranya</string>
     <string name="settings_start_keep_title">Obrolan dan berkas Anda tetap bersama Anda.</string>
+    <string name="settings_start_keep_note">Apa yang Anda kirim akan masuk ke model yang Anda pilih dan ke konektor yang Anda aktifkan.</string>
     <string name="settings_start_keep_action">Kirim pesan dan lihat ke mana arahnya</string>
     <string name="settings_start_hands_title">Beri ia tangan.</string>
     <string name="settings_start_hands_intro">Centang yang boleh dipakainya. Bisa diubah nanti.</string>
