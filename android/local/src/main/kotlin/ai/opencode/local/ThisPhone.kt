@@ -8,10 +8,13 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.ThisDevice
 import ai.opencode.engine.PhoneChat
+import ai.opencode.engine.PhoneChatEvent
 import ai.opencode.engine.PhoneEngine
 import ai.opencode.engine.PhoneMessage
 import ai.opencode.engine.ToolAnswer
 import ai.opencode.engine.ToolQuestion
+import ai.opencode.local.mail.MailJudge
+import ai.opencode.local.mail.PhoneMailBook
 import ai.opencode.phone.PhoneLibrary
 import ai.opencode.phone.PhoneLibraryFiles
 import ai.opencode.phone.PhoneLibraryLiveSession
@@ -67,6 +70,11 @@ class ThisPhone(
             reach = phoneConnectorReach(),
             changed = { scope.launch { server.toolsChanged() } },
         )
+    }
+
+    /** The person's mailboxes, read by this phone alone, and what the model says of each mail. */
+    val mail: PhoneMailBook by lazy {
+        PhoneMailBook(file = File(chats.parentFile ?: File("."), "mail.json"), judge = ::judge, rest = { if (!onScreen) letGo() })
     }
 
     /** False on a device the engine isn't made for: the models page says so and offers nothing. */
@@ -137,6 +145,21 @@ class ThisPhone(
         return { chat.send(it) }
     }
 
+    /** The model's answer about one mail: a talk of its own, without tools. Null when no model is here. */
+    private suspend fun judge(mail: String): String? {
+        if (!canRun) return null
+        val files = library.chatModels()
+        // The one in memory first: another would throw out the one a chat is talking with.
+        val wanted = memory.withLock { loaded?.takeIf { it.engine.isAlive }?.id } ?: inUse
+        val card = files.firstOrNull { it.id == wanted || it.sha256 == wanted } ?: files.firstOrNull() ?: return null
+        val file = library.path(card) ?: return null
+        var said = ""
+        PhoneChat(running(card, file), MailJudge.INSTRUCTIONS, ask = { ToolAnswer.No })
+            .send(MailJudge.question(mail), temperature = 0.0, shape = MailJudge.shape)
+            .collect { if (it is PhoneChatEvent.Text) said = it.all }
+        return said
+    }
+
     /** For the model, not the person: English, as on the iPhone. */
     private fun instructions(): String =
         "You are a helpful assistant. You run on the person’s ${if (ThisDevice.isTablet) "tablet" else "phone"}, without internet. " +
@@ -181,8 +204,12 @@ class ThisPhone(
 
     private var leaving: Job? = null
 
+    /** False in a program Android started only for a check of the mail. */
+    @Volatile private var onScreen = false
+
     /** Android stops a busy program of an app that isn't on screen, and takes the app too when it holds much memory. */
     fun leftTheScreen() {
+        onScreen = false
         if (following == null) return
         leaving?.cancel()
         leaving = scope.launch {
@@ -194,6 +221,7 @@ class ThisPhone(
 
     /** Back in time, the model is still there. A model Android took away meanwhile is read again with the next message. */
     fun cameBack() {
+        onScreen = true
         leaving?.cancel()
         leaving = null
         if (following == null) return

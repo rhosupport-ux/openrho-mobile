@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Chat Runs</string>
     <string name="system_channel_session_updates">Chat Updates</string>
     <string name="system_channel_shared_items">Shared Items</string>
+    <string name="system_channel_mail">Mail</string>
     <string name="system_channel_push_attention">Needs You</string>
     <string name="system_channel_push_finished">Finished</string>
     <string name="system_channel_push_failed">Failed</string>
@@ -194,4 +195,15 @@
     <string name="system_share_recents_header">Recents</string>
 
     <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d mail needs you</item>
+        <item quantity="other">%1$d mails need you</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d new mail</item>
+        <item quantity="other">%1$d new mails</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Not sorted yet. Open the page to see what matters.</string>
 </resources>

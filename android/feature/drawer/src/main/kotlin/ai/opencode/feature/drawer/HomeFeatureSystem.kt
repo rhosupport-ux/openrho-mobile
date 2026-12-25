@@ -14,6 +14,8 @@ import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.hasLiveDictation
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.session.isVoiceAvailable
+import ai.opencode.feature.settings.SettingsFeature
+import ai.opencode.feature.settings.SettingsPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewEntry
 import ai.opencode.feature.system.liveactivity.DictationCommand
 import ai.opencode.feature.system.liveactivity.DictationLiveActivityClient
@@ -252,6 +254,8 @@ internal fun HomeFeature.openSystemDestination(
         is SystemAction.Destination.Session -> s.sessions.firstOrNull { it.id == destination.id } ?: return Reduced(s)
         SystemAction.Destination.LastViewed -> s.lastViewedOrNewestSession
         is SystemAction.Destination.Draft -> null
+        SystemAction.Destination.Mail ->
+            return Reduced(state.presentingSettings(SettingsFeature.State(server = state.server, path = listOf(SettingsPage.PhoneMail))))
         is SystemAction.Destination.Words -> {
             // The same link tapped again doesn't type its words twice.
             val detail = s.sessionDetail
