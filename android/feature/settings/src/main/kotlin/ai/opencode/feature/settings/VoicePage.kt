@@ -17,6 +17,7 @@ import ai.opencode.feature.voice.VoiceMakerPart
 import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceProvider
+import ai.opencode.feature.voice.VoiceProviderOption
 import ai.opencode.feature.voice.VoiceRoute
 import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.feature.voice.VoiceTurns
