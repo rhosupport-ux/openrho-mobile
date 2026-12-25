@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">প্রস্তাবিত</string>
     <string name="settings_language_all_header">সব ভাষা</string>
     <string name="settings_language_no_matches">মিলে যাওয়া কোনো ভাষা নেই</string>
+    <string name="settings_language_machine_made">যন্ত্র দিয়ে তৈরি। কী ভুল আছে আমাদের জানান।</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">পরীক্ষামূলক</string>

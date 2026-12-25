@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Təklif olunan</string>
     <string name="settings_language_all_header">Bütün dillər</string>
     <string name="settings_language_no_matches">Uyğun dil yoxdur</string>
+    <string name="settings_language_machine_made">Maşın tərəfindən hazırlanıb. Nəyin səhv olduğunu bizə deyin.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimental</string>

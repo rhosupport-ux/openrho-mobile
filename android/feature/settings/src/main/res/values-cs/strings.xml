@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Doporučeno</string>
     <string name="settings_language_all_header">Všechny jazyky</string>
     <string name="settings_language_no_matches">Žádné odpovídající jazyky</string>
+    <string name="settings_language_machine_made">Vytvořil stroj. Řekněte nám, co je špatně.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Experimentální</string>

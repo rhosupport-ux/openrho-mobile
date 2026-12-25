@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">បានស្នើ</string>
     <string name="settings_language_all_header">ភាសាទាំងអស់</string>
     <string name="settings_language_no_matches">គ្មានភាសាដែលត្រូវគ្នា</string>
+    <string name="settings_language_machine_made">បកប្រែដោយម៉ាស៊ីន។ សូមប្រាប់យើងថាមានអ្វីខុស។</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">ពិសោធន៍</string>

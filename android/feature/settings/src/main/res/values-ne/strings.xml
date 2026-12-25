@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">सिफारिस गर्नुभयो</string>
     <string name="settings_language_all_header">सबै भाषाहरू</string>
     <string name="settings_language_no_matches">मिल्दो भाषाहरू छैनन्</string>
+    <string name="settings_language_machine_made">मेसिनले बनाएको हो। केही गलत भए हामीलाई भन्नुहोस्।</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">प्रयोगात्मक</string>

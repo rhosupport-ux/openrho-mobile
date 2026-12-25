@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Sugerat</string>
     <string name="settings_language_all_header">Toate limbile</string>
     <string name="settings_language_no_matches">Nicio limbă potrivită</string>
+    <string name="settings_language_machine_made">Făcut de o mașină. Spune-ne ce nu e în regulă.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Experimental</string>

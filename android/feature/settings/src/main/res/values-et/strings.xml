@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Soovitatud</string>
     <string name="settings_language_all_header">Kõik keeled</string>
     <string name="settings_language_no_matches">Sobivaid keeli pole</string>
+    <string name="settings_language_machine_made">Tegi masin. Anna meile teada, mis on valesti.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentaalne</string>

@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Sugerowane</string>
     <string name="settings_language_all_header">Wszystkie języki</string>
     <string name="settings_language_no_matches">Brak pasujących języków</string>
+    <string name="settings_language_machine_made">Zrobione przez maszynę. Powiedz nam, co jest nie tak.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperymentalny</string>

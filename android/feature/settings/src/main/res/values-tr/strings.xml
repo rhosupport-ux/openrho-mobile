@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Önerilen</string>
     <string name="settings_language_all_header">Tüm diller</string>
     <string name="settings_language_no_matches">Eşleşen dil yok</string>
+    <string name="settings_language_machine_made">Bir makine yaptı. Neyin yanlış olduğunu bize söyleyin.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Deneysel</string>

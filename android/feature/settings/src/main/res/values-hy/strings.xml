@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Առաջարկված</string>
     <string name="settings_language_all_header">Բոլոր լեզուները</string>
     <string name="settings_language_no_matches">Համապատասխան լեզուներ չկան</string>
+    <string name="settings_language_machine_made">Արված է մեքենայի կողմից։ Ասեք մեզ, թե ինչն է սխալ։</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Փորձարարական</string>

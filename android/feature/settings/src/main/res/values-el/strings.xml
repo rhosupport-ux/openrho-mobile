@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Προτεινόμενο</string>
     <string name="settings_language_all_header">Όλες οι γλώσσες</string>
     <string name="settings_language_no_matches">Δεν βρέθηκαν αντίστοιχες γλώσσες</string>
+    <string name="settings_language_machine_made">Φτιάχτηκε από μηχανή. Πες μας τι δεν πάει καλά.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Πειραματικό</string>

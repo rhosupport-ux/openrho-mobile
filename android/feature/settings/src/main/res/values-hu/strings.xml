@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Javasolt</string>
     <string name="settings_language_all_header">Összes nyelv</string>
     <string name="settings_language_no_matches">Nincs megfelelő nyelv</string>
+    <string name="settings_language_machine_made">Géppel készült. Írd meg, mi nem stimmel.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Kísérleti</string>

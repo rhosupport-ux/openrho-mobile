@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Dicadangkan</string>
     <string name="settings_language_all_header">Semua bahasa</string>
     <string name="settings_language_no_matches">Tiada bahasa sepadan</string>
+    <string name="settings_language_machine_made">Dibuat oleh mesin. Beritahu kami jika ada yang tidak kena.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimen</string>

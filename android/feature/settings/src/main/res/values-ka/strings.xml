@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">შემოთავაზებულია</string>
     <string name="settings_language_all_header">ყველა ენა</string>
     <string name="settings_language_no_matches">შესაბამისი ენები არ არის</string>
+    <string name="settings_language_machine_made">შექმნილია მანქანის მიერ. გვითხარით, რა არის არასწორი.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">ექსპერიმენტული</string>

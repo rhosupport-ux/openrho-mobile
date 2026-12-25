@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Tavsiya etilgan</string>
     <string name="settings_language_all_header">Barcha tillar</string>
     <string name="settings_language_no_matches">Mos tillar yo‘q</string>
+    <string name="settings_language_machine_made">Mashina yaratgan. Nima xato ekanini bizga ayting.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Tajriba</string>

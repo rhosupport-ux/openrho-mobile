@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Ieteikts</string>
     <string name="settings_language_all_header">Visas valodas</string>
     <string name="settings_language_no_matches">Nav atbilstošu valodu</string>
+    <string name="settings_language_machine_made">Radījusi mašīna. Pastāstiet mums, kas nav kārtībā.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentāls</string>

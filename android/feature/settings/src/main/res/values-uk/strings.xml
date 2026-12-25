@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Рекомендовані</string>
     <string name="settings_language_all_header">Усі мови</string>
     <string name="settings_language_no_matches">Відповідних мов немає</string>
+    <string name="settings_language_machine_made">Зроблено машиною. Розкажіть, що не так.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Експериментальний</string>

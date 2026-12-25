@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">सुझाए गए</string>
     <string name="settings_language_all_header">सभी भाषाएँ</string>
     <string name="settings_language_no_matches">कोई मेल खाती भाषा नहीं</string>
+    <string name="settings_language_machine_made">मशीन ने बनाया है। कुछ गलत लगे तो हमें बताइए।</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">प्रायोगिक</string>
