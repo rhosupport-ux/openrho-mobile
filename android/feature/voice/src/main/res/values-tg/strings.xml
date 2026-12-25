@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">Ин телефон</string>
     <string name="voice_provider_place_tablet">Ин планшет</string>
     <string name="voice_provider_brand_computer_account">Ҳисоби компютери шумо</string>
-    <string name="voice_provider_brand_openai_account">Ҳисоби OpenAI-и шумо</string>
     <string name="voice_provider_name">%1$s дар %2$s</string>
     <string name="voice_provider_subtitle">Дар %1$s</string>
     <string name="voice_provider_key_row_title">Калиди %1$s</string>

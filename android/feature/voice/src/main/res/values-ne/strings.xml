@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">यो फोन</string>
     <string name="voice_provider_place_tablet">यो ट्याब्लेट</string>
     <string name="voice_provider_brand_computer_account">तपाईंको कम्प्युटरको खाता</string>
-    <string name="voice_provider_brand_openai_account">तपाईंको OpenAI खाता</string>
     <string name="voice_provider_name">%2$s मा %1$s</string>
     <string name="voice_provider_subtitle">%1$s मा</string>
     <string name="voice_provider_key_row_title">%1$s कुञ्जी</string>

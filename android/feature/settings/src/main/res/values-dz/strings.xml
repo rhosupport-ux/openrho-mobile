@@ -298,7 +298,6 @@
     </plurals>
 
     <!-- Voice › API Key -->
-    <string name="settings_voice_account_title">ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ།</string>
     <string name="settings_voice_account_place">འགྲུལ་འཕྲིན་འདི་གུ།</string>
     <string name="settings_voice_account_place_tablet">ཊེབ་ལེཊ་འདི་གུ།</string>
     <string name="settings_voice_account_key_footer">བོད་བརྡ་ཚུ་གིས་སར་བར་གྱི་ཚབ་ལུ་ ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ་ལག་ལེན་འཐབ་ཨིན།</string>

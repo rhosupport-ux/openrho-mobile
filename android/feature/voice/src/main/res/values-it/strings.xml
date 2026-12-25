@@ -104,7 +104,6 @@
     <string name="voice_provider_place_phone">Questo telefono</string>
     <string name="voice_provider_place_tablet">Questo tablet</string>
     <string name="voice_provider_brand_computer_account">L\'account del tuo computer</string>
-    <string name="voice_provider_brand_openai_account">Il tuo account OpenAI</string>
     <string name="voice_provider_name">%1$s su %2$s</string>
     <string name="voice_provider_subtitle">Su %1$s</string>
     <string name="voice_provider_key_row_title">Chiave %1$s</string>

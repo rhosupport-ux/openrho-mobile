@@ -100,7 +100,6 @@
     <string name="voice_provider_place_phone">ໂທລະສັບນີ້</string>
     <string name="voice_provider_place_tablet">ແທັບເລັດນີ້</string>
     <string name="voice_provider_brand_computer_account">ບັນຊີຂອງຄອມພິວເຕີເຈົ້າ</string>
-    <string name="voice_provider_brand_openai_account">ບັນຊີ OpenAI ຂອງເຈົ້າ</string>
     <string name="voice_provider_name">%1$s ໃນ %2$s</string>
     <string name="voice_provider_subtitle">ໃນ %1$s</string>
     <string name="voice_provider_key_row_title">ລະຫັດ %1$s</string>

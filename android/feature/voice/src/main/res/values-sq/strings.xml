@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">Ky telefon</string>
     <string name="voice_provider_place_tablet">Ky tablet</string>
     <string name="voice_provider_brand_computer_account">Llogaria e kompjuterit tuaj</string>
-    <string name="voice_provider_brand_openai_account">Llogaria jote OpenAI</string>
     <string name="voice_provider_name">%1$s në %2$s</string>
     <string name="voice_provider_subtitle">Në %1$s</string>
     <string name="voice_provider_key_row_title">Tasti i %1$s</string>

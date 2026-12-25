@@ -102,7 +102,6 @@
     <string name="voice_provider_place_phone">Энэ утас</string>
     <string name="voice_provider_place_tablet">Энэ таблет</string>
     <string name="voice_provider_brand_computer_account">Таны компьютерийн бүртгэл</string>
-    <string name="voice_provider_brand_openai_account">Таны OpenAI бүртгэл</string>
     <string name="voice_provider_name">%2$s дээрх %1$s</string>
     <string name="voice_provider_subtitle">%1$s дээр</string>
     <string name="voice_provider_key_row_title">%1$s түлхүүр</string>

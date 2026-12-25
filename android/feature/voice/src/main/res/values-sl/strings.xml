@@ -106,7 +106,6 @@
     <string name="voice_provider_place_phone">Ta telefon</string>
     <string name="voice_provider_place_tablet">Ta tablica</string>
     <string name="voice_provider_brand_computer_account">Račun vašega računalnika</string>
-    <string name="voice_provider_brand_openai_account">Vaš račun OpenAI</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
     <string name="voice_provider_key_row_title">Ključ za %1$s</string>
