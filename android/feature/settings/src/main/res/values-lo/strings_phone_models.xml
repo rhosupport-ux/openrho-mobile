@@ -4,6 +4,7 @@
     <!-- The button before there is a computer, and the one that opens the first chat. -->
     <string name="settings_phone_models_without_computer">ໃຊ້ຕົວແບບໃນ %1$s</string>
     <string name="settings_phone_models_chat">ເລີ່ມເຊດຊັນ</string>
+    <string name="settings_phone_models_intro">ພວກມັນຕອບໂດຍບໍ່ຕ້ອງໃຊ້ຄອມພິວເຕີ. ຟຣີ, ບໍ່ຕ້ອງມີອິນເຕີເນັດ. ຄຳຂອງເຈົ້າຢູ່ໃນອຸປະກອນນີ້ (%1$s) ເວັ້ນເສຍແຕ່ເຈົ້າອະນຸຍາດໃຫ້ຕົວເຊື່ອມຕໍ່ໃຊ້ມັນ.</string>
     <string name="settings_phone_models_cannot_run">ຕົວແບບແລ່ນໃນ %1$s ບໍ່ໄດ້. ຕ້ອງໃຊ້ໂປຣເຊສເຊີຊະນິດໃໝ່ກວ່າ.</string>
     <string name="settings_phone_models_reading">ກຳລັງກວດວ່າໃນ %1$s ມີຫຍັງ</string>
     <string name="settings_phone_models_no_internet">ດຽວນີ້ບໍ່ມີອິນເຕີເນັດ.</string>
@@ -66,18 +67,47 @@
     <string name="settings_phone_models_search_more">ແຕ່ລະໄຟລ໌ບອກວ່າມັນຈະແລ່ນຢູ່ນີ້ແນວໃດ ກ່ອນທີ່ເຈົ້າຈະດາວໂຫຼດ.</string>
     <string name="settings_phone_models_search_field">ຊື່ຕົວແບບ ຫຼື ຜູ້ສ້າງ</string>
     <string name="settings_phone_models_search_hint">ພິມຢ່າງໜ້ອຍສອງຕົວອັກສອນ.</string>
+    <string name="settings_phone_models_searching">ກຳລັງຄົ້ນຫາ</string>
+    <string name="settings_phone_models_search_none">ບໍ່ມີໂມເດວທີ່ກົງກັບ “%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">ລອງຊື່ຜູ້ສ້າງ ຫຼື ໃຊ້ຄຳໃຫ້ໜ້ອຍລົງ.</string>
+    <string name="settings_phone_models_search_offline">ການຄົ້ນຫາຕ້ອງມີອິນເຕີເນັດ. ກວດ Wi-Fi ຫຼື ຂໍ້ມູນມືຖື ແລ້ວລອງໃໝ່.</string>
     <string name="settings_phone_models_search_wrong_key">Hugging Face ບໍ່ຍອມຮັບລະຫັດທີ່ບັນທຶກໃນ %1$s ນີ້. ວາງລະຫັດໃໝ່ຢູ່ລຸ່ມນີ້.</string>
+    <string name="settings_phone_models_search_failed">ຄົ້ນຫາ Hugging Face ບໍ່ໄດ້. ລອງໃໝ່.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face ຕ້ອງການບັນຊີທີ່ຍອມຮັບເງື່ອນໄຂຂອງຜູ້ສ້າງ. ເປີດໜ້າຂອງໂມເດວ.</string>
+    <string name="settings_phone_models_needs_account">ຕ້ອງມີບັນຊີ</string>
+
+    <string name="settings_phone_models_files">ໄຟລ໌</string>
+    <string name="settings_phone_models_files_more">ແຕ່ລະໄຟລ໌ບອກວ່າມັນຈະເຮັດວຽກແນວໃດໃນອຸປະກອນນີ້ (%1$s). ດາວໂຫຼດອັນທີ່ເຈົ້າຕ້ອງການ.</string>
+    <string name="settings_phone_models_files_checking">ກຳລັງກວດໄຟລ໌</string>
     <string name="settings_phone_models_files_none">ຕົວແບບນີ້ບໍ່ມີໄຟລ໌ທີ່ %1$s ນີ້ອ່ານໄດ້.</string>
+    <string name="settings_phone_models_files_failed">ສະແດງໄຟລ໌ຂອງໂມເດວນີ້ບໍ່ໄດ້. ລອງໃໝ່.</string>
+    <string name="settings_phone_models_add_failed">ເພີ່ມໂມເດວນີ້ບໍ່ໄດ້. ລອງໃໝ່.</string>
+    <string name="settings_phone_models_no_check_value">ເວັບໄຊບໍ່ໄດ້ໃຫ້ຄ່າກວດສອບສຳລັບໄຟລ໌ນີ້, ຈຶ່ງກວດບໍ່ໄດ້.</string>
+    <string name="settings_phone_models_no_version">ເວັບໄຊບໍ່ໄດ້ລະບຸເວີຊັນທີ່ແນ່ນອນ. ລອງໃໝ່.</string>
 
     <string name="settings_phone_models_own_key">ໃຊ້ລະຫັດຂອງຂ້ອຍເອງ</string>
     <string name="settings_phone_models_key_title">ລະຫັດ Hugging Face ຂອງເຈົ້າ</string>
     <string name="settings_phone_models_key_asked">ຕົວແບບນີ້ຕ້ອງການລະຫັດ</string>
     <string name="settings_phone_models_key_field">ລະຫັດ Hugging Face ຂອງເຈົ້າ</string>
     <string name="settings_phone_models_key_saved">ບັນທຶກລະຫັດແລ້ວ. ວາງລະຫັດອື່ນເພື່ອປ່ຽນ.</string>
+    <string name="settings_phone_models_key_more">ເກັບໄວ້ໃນອຸປະກອນນີ້ (%1$s) ເທົ່ານັ້ນ ແລະ ໃຊ້ກັບໂມເດວທີ່ຂໍມັນເທົ່ານັ້ນ.</string>
     <string name="settings_phone_models_key_check">ກວດລະຫັດ</string>
+    <string name="settings_phone_models_key_gated">Hugging Face ຕ້ອງການບັນຊີທີ່ຍອມຮັບເງື່ອນໄຂຂອງຜູ້ສ້າງກ່ອນຈະມອບໄຟລ໌ນີ້.</string>
     <string name="settings_phone_models_key_works">Hugging Face ຍອມຮັບລະຫັດນີ້.</string>
     <string name="settings_phone_models_key_wrong">Hugging Face ບໍ່ຍອມຮັບລະຫັດນັ້ນ. ກວດເບິ່ງໃນໜ້າ ແລ້ວວາງໃໝ່.</string>
     <string name="settings_phone_models_key_none">ຍັງບໍ່ໄດ້ບັນທຶກລະຫັດ. ວາງລະຫັດຂອງເຈົ້າກ່ອນ.</string>
     <string name="settings_phone_models_key_offline">ບໍ່ມີອິນເຕີເນັດ ຈຶ່ງກວດລະຫັດດຽວນີ້ບໍ່ໄດ້. ລອງໃໝ່ເມື່ອມີອິນເຕີເນັດ.</string>
     <string name="settings_phone_models_key_failed">ກວດລະຫັດບໍ່ໄດ້. ລອງໃໝ່.</string>
+    <string name="settings_phone_models_key_status">Hugging Face ຕອບກັບ %1$d. ລອງໃໝ່ພາຍຫຼັງ.</string>
+
+    <string name="settings_phone_models_line_code">ຂຽນ ແລະ ກວດໂຄດ.</string>
+    <string name="settings_phone_models_line_questions_code">ຕອບຄຳຖາມ ແລະ ຊ່ວຍເລື່ອງໂຄດ.</string>
+    <string name="settings_phone_models_line_short_writing">ຕອບຄຳຖາມສັ້ນໆ ແລະ ຈັດຂໍ້ຄວາມຂອງເຈົ້າໃຫ້ຮຽບຮ້ອຍ.</string>
+    <string name="settings_phone_models_line_questions_notes">ຕອບຄຳຖາມ ແລະ ສະຫຼຸບບັນທຶກຍາວໆ.</string>
+    <string name="settings_phone_models_line_questions_writing">ຕອບຄຳຖາມ ແລະ ຈັດຂໍ້ຄວາມຂອງເຈົ້າໃຫ້ຮຽບຮ້ອຍ.</string>
+    <string name="settings_phone_models_line_short">ຕອບຄຳຖາມສັ້ນໆ.</string>
+    <string name="settings_phone_models_voices">ສຽງ</string>
+    <string name="settings_phone_models_line_voice">ອ່ານຄຳຕອບອອກສຽງເປັນພາສາອັງກິດ. ເວົ້າໂດຍ Alba MacKenna, ສ້າງໂດຍ Kyutai.</string>
+    <string name="settings_phone_models_line_quick">ຕອບຄຳຖາມສັ້ນໆ ຢ່າງວ່ອງໄວ.</string>
+    <string name="settings_phone_models_line_found">ຕອບຄຳຖາມ.</string>
 </resources>

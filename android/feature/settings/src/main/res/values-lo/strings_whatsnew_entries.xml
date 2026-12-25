@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">ສົ່ງຂໍ້ຄວາມ, ຮູບຖ່າຍ ແລະ ໄຟລ໌, ຫຼື ເວົ້າແທນການພິມ.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">ແບ່ງປັນຈາກແອັບໃດກໍໄດ້ ເຂົ້າເຊດຊັນໂດຍກົງ.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">ເປີດລາຍການເຊດຊັນ ແລະ ເຮັດຕໍ່ຈາກບ່ອນທີ່ເຈົ້າຢຸດໄວ້</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">ເຂົ້າສູ່ລະບົບດ້ວຍ RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">ເຂົ້າເຖິງເຊີບເວີຂອງບັນຊີເຈົ້າຈາກບ່ອນໃດກໍໄດ້, ບໍ່ຕ້ອງມີທີ່ຢູ່ ຫຼື ລະຫັດຜ່ານ.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">ເຂົ້າສູ່ລະບົບດ້ວຍ Apple, Google, GitHub ຫຼື ລິ້ງທີ່ສົ່ງທາງອີເມວ.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">ເຊີບເວີຂອງເຈົ້າຈະຖືກລະບຸທັນທີທີ່ OpenRho ໃນຄອມພິວເຕີເຂົ້າສູ່ລະບົບດ້ວຍບັນຊີດຽວກັນ.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">ເມື່ອເຊີບເວີບໍ່ຕອບ, ໜ້າຈໍທຳອິດຈະບອກຕອນນີ້ວ່າຄວນລອງຫຍັງ.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">ການຕັ້ງຄ່າ › ເຊີບເວີ › ບັນຊີ RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">ລາຍງານຄຳຕອບ</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">ບອກ RHOBEAR ເມື່ອຄຳຕອບເປັນອັນຕະລາຍ ຫຼື ຜິດ, ໂດຍບໍ່ຕ້ອງອອກຈາກແອັບ.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">ເຈົ້າເຫັນຢ່າງແນ່ນອນກ່ອນວ່າສົ່ງຫຍັງ: ຄຳຕອບ ແລະ ໂມເດວທີ່ຂຽນມັນ.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">ມັນໃຊ້ໄດ້ໂດຍບໍ່ຕ້ອງມີບັນຊີ.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">ແຕະປຸ່ມສຸດທ້າຍທາງລຸ່ມຄຳຕອບທີ່ຈົບແລ້ວ</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">ເວົ້າຈາກຊ່ອງຂໍ້ຄວາມ</string>
+    <string name="settings_whatsnew_entry_talk_summary">ດ້ວຍກະແຈສຽງ ຊ່ອງຂໍ້ຄວາມທີ່ຫວ່າງຈະມີຄື້ນ: ແຕະມັນເພື່ອເວົ້າກັບເອເຢັນຂອງແຊັດນີ້.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">ພິມຫຍັງແລ້ວມັນຈະກາຍເປັນ ສົ່ງ.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">ໄມຄ໌ທີ່ຢູ່ຂ້າງຍັງຂຽນສິ່ງທີ່ເຈົ້າເວົ້າຕໍ່ໄປ.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">ການຕັ້ງຄ່າ › ສຽງ ຮັບກະແຈ OpenAI ຂອງເຈົ້າເອງໂດຍກົງໃນໂທລະສັບ. ກະແຈ Google ໄປຢູ່ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">ການຕັ້ງຄ່າ › ສຽງ ຍັງເລືອກສຽງທີ່ອ່ານຄຳຕອບໃຫ້ເຈົ້າ.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">ການຟັງເລີ່ມທັນທີ, ແມ່ນແຕ່ຄຳຕອບຍາວ ແລະ ເມື່ອສຽງໂທຖືກປິດ.</string>
+    <string name="settings_whatsnew_entry_talk_example">ແຕະຄື້ນໃນຊ່ອງຂໍ້ຄວາມທີ່ຫວ່າງ</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">ຮູ້ວ່າເປັນຫຍັງເຈົ້າຈຶ່ງອອບລາຍ</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">ໂທລະສັບບອກເຈົ້າເມື່ອ OpenRho ໃນຄອມພິວເຕີຖືກປິດ, ຄອມພິວເຕີຢູ່ຄັ້ງລ່າສຸດເມື່ອໃດ, ຫຼື ເຈົ້າບໍ່ມີອິນເຕີເນັດ. ມັນເຊື່ອມຕໍ່ເອງເມື່ອກັບມາ.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">ເບິ່ງວ່າມັນກຳລັງເຮັດຫຍັງ</string>
+    <string name="settings_whatsnew_entry_working_line_summary">ໃນຂະນະທີ່ເອເຢັນເຮັດວຽກ, ແຖວສຸດທ້າຍຂອງແຊັດບອກວ່າຕອນນີ້ເກີດຫຍັງຂຶ້ນ.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">ການຄິດ ແລະ ຄຳສັ່ງຍາວນັບວິນາທີ.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">ມັນບອກຊື່ໄຟລ໌ທີ່ອ່ານ ຫຼື ຂຽນ, ເວັບໄຊທີ່ເປີດ ແລະ ຄຳສັ່ງທີ່ເຮັດວຽກ.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">ເມື່ອບໍ່ມີຄຳມາຊົ່ວໄລຍະໜຶ່ງ ຫຼື ການເຊື່ອມຕໍ່ຂາດ, ມັນບອກ.</string>
+    <string name="settings_whatsnew_entry_working_line_example">ກຳລັງຄິດ, 1 ນາທີ 12 ວິນາທີ</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">ການໂທດ້ວຍກະແຈ Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">ກະແຈ Google ໃນຄອມພິວເຕີຂອງເຈົ້າພຽງພໍທີ່ຈະເວົ້າ: ຄື້ນເລີ່ມການໂທເອງ.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">ຂໍ້ມູນເພີ່ມເຕີມກ່ຽວກັບແຕ່ລະໂມເດວ</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">ລາຍຊື່ໂມເດວສະແດງວ່າແຕ່ລະໂມເດວອ່ານໄດ້ເທົ່າໃດໃນເທື່ອດຽວ, ຕາຢູ່ໃກ້ໂມເດວທີ່ເບິ່ງຮູບໄດ້ ແລະ ລະດັບການຄິດທີ່ມັນໃຊ້ຈົນກວ່າເຈົ້າຈະເລືອກ.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">ອ່ານຄຳຕອບອອກສຽງ</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">ສະວິດດຽວໃນການຕັ້ງຄ່າ, ສຽງ ຫຼື ໃນເມນູແຊັດ, ແລ້ວທຸກຄຳຕອບທີ່ຈົບແລ້ວຈະຖືກອ່ານໃຫ້ເຈົ້າ.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">ເບິ່ງວ່າມັນຄິດຫຍັງ</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">ແຕະແຖວທີ່ຂຽນວ່າ ກຳລັງຄິດ ແລະ ອ່ານຄວາມຄິດຂອງໂມເດວຕາມທີ່ມັນມາ.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">ເມື່ອມັນຕອບ, ພວກມັນຈະຫຍໍ້ເປັນແຖວດຽວທີ່ເປີດຄືນໄດ້, ແມ່ນແຕ່ໃນແຊັດເກົ່າ.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">ການຕັ້ງຄ່າ › ແຊັດ › ການຄິດ ເກັບພວກມັນໄວ້ເປີດສະເໝີ, ຫຍໍ້ ຫຼື ເຊື່ອງໄວ້ໃນທຸກອຸປະກອນຂອງເຈົ້າ.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">ຫຼັງຈາກຄິດສາມນາທີ ເຈົ້າສາມາດເວົ້າວ່າ ຕອບດຽວນີ້, ຄິດໜ້ອຍລົງ ຫຼື ສືບຕໍ່.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">ເມື່ອຜູ້ສ້າງໂມເດວສົ່ງພຽງແຕ່ບົດສະຫຼຸບ ຫຼື ບໍ່ສົ່ງຫຍັງ, ມັນບອກ.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">ຄິດ 43 ວິນາທີ</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">ເລືອກເອເຢັນຂອງເຈົ້າ</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">ຊື່ຂ້າງໂມເດວແມ່ນເອເຢັນທີ່ຕອບ. ແຕະມັນເພື່ອເລືອກອັນອື່ນ.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">ການຕັ້ງຄ່າ › ໂມເດວ ເຊື່ອງໂມເດວທີ່ເຈົ້າບໍ່ເຄີຍໃຊ້.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">ການຕັ້ງຄ່າ › ແຊັດ ມີສຽງເບົາໆສຳລັບຄຳຕອບທີ່ຈົບແລ້ວ ຫຼື ຄຳຖາມ. ມັນປິດຢູ່ຈົນກວ່າເຈົ້າຈະເປີດ.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">ຂ້າມ ແລະ ເລັ່ງ</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">ໃນຂະນະທີ່ຄຳຕອບຖືກອ່ານອອກສຽງ, ໂດດຖອຍຫຼັງ ຫຼື ໄປໜ້າ 15 ວິນາທີ ແລະ ເຮັດໃຫ້ສຽງໄວຂຶ້ນ.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">ແຕະຄວາມໄວເພື່ອໃຫ້ໄວຂຶ້ນ 1.25, 1.5 ຫຼື 2 ເທົ່າ. ມັນຢູ່ແບບນັ້ນສຳລັບຄຳຕອບຕໍ່ໄປ.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">ເສັ້ນສະແດງວ່າອ່ານໄປເທົ່າໃດ.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">ຟັງ, ແລ້ວແຕະ 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">ກັບເຂົ້າດ້ວຍການແຕະດຽວ</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">ເມື່ອຄອມພິວເຕີຈາກບັນຊີ RHOBEAR ຂອງເຈົ້າຂໍໃຫ້ເຂົ້າສູ່ລະບົບໃໝ່, ການແຈ້ງເຕືອນຂອງມັນຂຽນວ່າ ເຂົ້າສູ່ລະບົບ ແລະ ເປີດບັນຊີ, ບໍ່ແມ່ນຕົວສະແກນຈັບຄູ່.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">ຖາມກ່ອນເຮັດສິ່ງໃຫຍ່</string>
+    <string name="settings_whatsnew_entry_big_things_summary">ກ່ອນເອເຢັນຈະລຶບ, ສົ່ງ, ເຜີຍແຜ່, ຈ່າຍເງິນ ຫຼື ເຂົ້າຄອມພິວເຕີເຄື່ອງອື່ນ, ບັດບອກວ່າຫຍັງ, ຢູ່ໃສ ແລະ ຍົກເລີກໄດ້ບໍ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">ໄດ້ ນັບເປັນຄັ້ງດຽວ ຫຼື ສຳລັບແຊັດນີ້ທັງໝົດ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">ສະເໝີ ສະແດງຢ່າງແນ່ນອນວ່າເຈົ້າອະນຸຍາດຫຍັງ ແລະ ຢູ່ໃສ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">ບໍ່ ເອົາຄຳໄປນຳ: ຂຽນວ່າມັນຄວນເຮັດຫຍັງແທນ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">ການຕັ້ງຄ່າ › ມັນເຮັດຫຍັງໄດ້ ລະບຸທຸກ “ໄດ້” ທີ່ຖາວອນ. ຖອນອັນໜຶ່ງຄືນດ້ວຍການແຕະດຽວ.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">ຕ້ອງມີ OpenRho 2.6 ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_whatsnew_entry_big_things_example">ໃຫ້ເອເຢັນລຶບໂຟນເດີ ແລ້ວເບິ່ງບັດ</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">ເປີດໃນ OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">ໃນ rhobear.ai “ເປີດໃນ OpenRho” ໃສ່ຄຳລົງໃນຊ່ອງຂໍ້ຄວາມຂອງເຈົ້າ. ເຈົ້າອ່ານ, ແກ້ໄຂ ແລະ ສົ່ງເອງ.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">ແຕ່ລະແຊັດກຳລັງເຮັດຫຍັງ</string>
+    <string name="settings_whatsnew_entry_true_states_summary">ແຕ່ລະແຊັດໃນລາຍການຂອງເຈົ້າບອກສະຖານະດ້ວຍຮູບນ້ອຍໆ: ກຳລັງເຮັດວຽກ, ລໍຖ້າ ແລະ ຈົນເມື່ອໃດ, ຕ້ອງການເຈົ້າ, ຈົບແລ້ວ ຫຼື ຢຸດ ແລະ ເປັນຫຍັງ.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">ງານທີ່ຍູ້ຂຶ້ນ</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">ເມື່ອເອເຢັນຍູ້ກິ່ງ ຫຼື ເປີດ pull request, ບັດຢູ່ເໜືອຊ່ອງຂໍ້ຄວາມສະແດງມັນ ພ້ອມການກວດ ແລະ ລິ້ງໄປ GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">ສຽງຈາກຜູ້ສ້າງທຸກຄົນ</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">ໜ້າສຽງລະບຸຜູ້ສ້າງທຸກຄົນທີ່ຄອມພິວເຕີຂອງເຈົ້າມີກະແຈ, ເພື່ອອ່ານຄຳຕອບໃຫ້ເຈົ້າ ແລະ ຂຽນສິ່ງທີ່ເຈົ້າເວົ້າ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">ກະແຈຂອງຜູ້ສ້າງຢູ່ໃນຄອມພິວເຕີຂອງເຈົ້າ: ໂທລະສັບຂອງເຈົ້າບໍ່ເຄີຍເຫັນມັນ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">ຫຼິ້ນສຽງກ່ອນເລືອກ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">ຖ້າຜູ້ສ້າງບໍ່ຕອບ, ສຽງຂອງໂທລະສັບເອງຈະເຂົ້າມາແທນ ແລະ ບອກ.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">ເປີດການຕັ້ງຄ່າ, ສຽງ, ແລ້ວ ເວົ້າ, ເລືອກຜູ້ສ້າງ, ເລືອກສຽງ ແລະ ແຕະຫຼິ້ນ.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">ເພີ່ມກະແຈຈາກໂທລະສັບຂອງເຈົ້າ</string>
+    <string name="settings_whatsnew_entry_keys_summary">ການຕັ້ງຄ່າ › ກະແຈ ສະແດງວ່າຄອມພິວເຕີຂອງເຈົ້າມີກະແຈຂອງຜູ້ສ້າງໂມເດວຄົນໃດ ແລະ ເພີ່ມອັນໜຶ່ງຈາກບ່ອນນີ້. ກະແຈຖືກເກັບໄວ້ໃນຄອມພິວເຕີຂອງເຈົ້າ, ບໍ່ແມ່ນໃນໂທລະສັບເຄື່ອງນີ້.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">ເລືອກຜູ້ສ້າງ, ວາງກະແຈຂອງເຂົາ ແລ້ວບັນທຶກ.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">ຜູ້ສ້າງຄົນດຽວມີຫຼາຍກະແຈບໍ? ເລືອກອັນທີ່ຈະໃຊ້.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">ຈາກໄລຍະໄກ ໃຫ້ອະນຸຍາດໂທລະສັບເຄື່ອງນີ້ເຂົ້າຄອມພິວເຕີຂອງເຈົ້າຄັ້ງໜຶ່ງກ່ອນ.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">ມັນເພີ່ມກະແຈ ແລະ ເລືອກອັນໜຶ່ງໄດ້. ມັນບໍ່ສາມາດອ່ານກະແຈໄດ້ຈັກເທື່ອ.</string>
+    <string name="settings_whatsnew_entry_keys_example">ເພີ່ມກະແຈ OpenAI ແລ້ວເລີ່ມແຊັດ</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">ອ່ານໂຄດຂອງເຈົ້າໃນໂທລະສັບ</string>
+    <string name="settings_whatsnew_entry_files_page_summary">ເມນູ … ຂອງແຊັດມີ ໄຟລ໌: ໂຟນເດີຂອງມັນເອງ, ໂຟນເດີຕໍ່ໂຟນເດີ, ໃນໂທລະສັບຂອງເຈົ້າ.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">ແຕະໄຟລ໌ເພື່ອອ່ານເປັນສີ, Markdown ເປັນໜ້າ, ຮູບ ແລະ PDF ຕາມທີ່ມັນເປັນ.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">ການຄົ້ນຫາຕາມຊື່ພົບໄຟລ໌ຢູ່ບ່ອນໃດກໍໄດ້ໃນໂຟນເດີຂອງແຊັດ ແລະ ບອກວ່າຢູ່ໂຟນເດີໃດ.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">ກົດໄຟລ໌ຄ້າງໄວ້ ແລະ “ເພີ່ມໃສ່ຂໍ້ຄວາມ” ໃສ່ມັນລົງໃນຂໍ້ຄວາມຂອງເຈົ້າເປັນການກ່າວເຖິງດ້ວຍ @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">“ສະແດງໄຟລ໌ທີ່ເຊື່ອງ” ໃນເມນູ … ສະແດງຊື່ທີ່ຂຶ້ນຕົ້ນດ້ວຍຈຸດ.</string>
+    <string name="settings_whatsnew_entry_files_page_example">ເປີດແຊັດ, ແຕະ … ແລ້ວ ໄຟລ໌</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">ເຄຣດິດຂອງເຈົ້າ</string>
+    <string name="settings_whatsnew_entry_credit_summary">“ເຈົ້າ” ສະແດງວ່າເຈົ້າເຫຼືອເຄຣດິດ RHOBEAR ເທົ່າໃດ ໃນຂະນະທີ່ເຂົ້າສູ່ລະບົບຢູ່.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">ກຣາຟາຍ, ສີບົວ ແລະ ສີທີ່ຊັດເຈນ</string>
+    <string name="settings_whatsnew_entry_skins_summary">ສາມຮູບລັກສະນະໃໝ່, ແຕ່ລະອັນມີກາງເວັນ ແລະ ກາງຄືນຂອງມັນເອງ.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">ສີທີ່ຊັດເຈນແຍກ ຈົບແລ້ວ, ລໍຖ້າ ແລະ ຢຸດ ສຳລັບຄົນທີ່ເຫັນສີແດງ ແລະ ຂຽວຄືກັນ.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">ສະຫວ່າງ ຫຼື ມືດ ຕອນນີ້ແຕະດຽວຢູ່ມຸມຂວາເທິງຂອງການຕັ້ງຄ່າ ແລະ ເຈົ້າ.</string>
+    <string name="settings_whatsnew_entry_skins_example">ການຕັ້ງຄ່າ › ຮູບລັກສະນະ › ຮູບແບບ</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">ເຊີບເວີຂອງຂ້ອຍ</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">ທຸກຄອມພິວເຕີທີ່ເຈົ້າເຊື່ອມຕໍ່ມີບ່ອນດຽວ ແລະ ຊື່ດຽວ, ແລະ ຂໍ້ຄວາມກ່ຽວກັບມັນບອກວ່າເປັນເຄື່ອງໃດ.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">ແພັກເກັດຂອງເຈົ້າໃນ ເຈົ້າ</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">“ເຈົ້າ” ສະແດງແພັກເກັດທີ່ເຈົ້າມີ ແລະ ຕໍ່ອາຍຸເມື່ອໃດ. “ຍົກເລີກແພັກເກັດ” ບອກສິ່ງທີ່ເຈົ້າຈະເກັບໄວ້ ແລ້ວເປີດໜ້າຂອງ Google Play ເອງ.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">ປຸ່ມດຽວ, ສາມຮູບຮ່າງ</string>
+    <string name="settings_whatsnew_entry_message_button_summary">ປຸ່ມໃນຊ່ອງຂໍ້ຄວາມແມ່ນຄື້ນສຳລັບເວົ້າ, ລູກສອນສຳລັບສົ່ງ ແລະ ສີ່ຫຼ່ຽມສຳລັບຢຸດ, ແລະ ປ່ຽນຈາກອັນໜຶ່ງເປັນອີກອັນ.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">ການແຈ້ງເຕືອນຈາກຄອມພິວເຕີຂອງເຈົ້າ</string>
+    <string name="settings_whatsnew_entry_notifications_summary">ຄອມພິວເຕີຂອງເຈົ້າບອກໂທລະສັບເຄື່ອງນີ້ເມື່ອແຊັດຈົບ, ຖາມຄຳຖາມ ຫຼື ຕ້ອງການອະນຸຍາດ, ສຳລັບທຸກແຊັດທີ່ມັນເປີດ.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">ການຕັ້ງຄ່າ › ການແຈ້ງເຕືອນ: ເລືອກວ່າເພື່ອຫຍັງ. ເມື່ອຕ້ອງການເຈົ້າ, ເມື່ອຈົບ, ເມື່ອມີບາງຢ່າງຜິດພາດ.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude ຫຼື Codex ຂອງເຈົ້າເອງຖາມບາງຢ່າງໃນຄອມພິວເຕີບໍ? ແຕະດຽວເປີດແອັບຂອງມັນ.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">ອັບເດດ OpenRho ໃນຄອມພິວເຕີຂອງເຈົ້າເປັນເວີຊັນທີ່ສົ່ງມັນ.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">“ເຊື່ອງຄຳໃນໜ້າຈໍລັອກ” ເກັບຄຳອອກຈາກແບນເນີ.</string>
+    <string name="settings_whatsnew_entry_notifications_example">ເປີດການແຈ້ງເຕືອນ ແລ້ວເປີດແຊັດໃນຄອມພິວເຕີຂອງເຈົ້າ</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">ໃບອະນຸຍາດໂອເພນຊອດ</string>
+    <string name="settings_whatsnew_entry_licenses_summary">ການຕັ້ງຄ່າຕອນນີ້ສະແດງໃບອະນຸຍາດຂອງທຸກຢ່າງທີ່ OpenRho ສຳລັບ Android ຖືກສ້າງຂຶ້ນ.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">ທັກສະ ແລະ ຕົວເຊື່ອມຕໍ່, ເປີດ ຫຼື ປິດ</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">ການຕັ້ງຄ່າຕອນນີ້ມີໜ້າທັກສະ ແລະ ໜ້າຕົວເຊື່ອມຕໍ່. ເບິ່ງສິ່ງທີ່ຄອມພິວເຕີຂອງເຈົ້າມີໃຫ້ ແລະ ເປີດ ຫຼື ປິດແຕ່ລະອັນ.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">ແຕ່ລະແຖວບອກວ່າມັນກຳລັງເຮັດຫຍັງ: ພ້ອມ, ກຳລັງເຊື່ອມຕໍ່, ຕ້ອງເຂົ້າສູ່ລະບົບ, ປິດ ຫຼື ເຊື່ອມຕໍ່ບໍ່ໄດ້.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">ຕົວເຊື່ອມຕໍ່ທີ່ຕ້ອງເຂົ້າສູ່ລະບົບບອກຢູ່ບ່ອນນີ້ວ່າ ເຂົ້າສູ່ລະບົບ ຫຼື ເຮັດໄດ້ຢູ່ໃສ.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">ບໍ່ມີຫຍັງຖືກເພີ່ມ ຫຼື ລຶບອອກຈາກໂທລະສັບເຄື່ອງນີ້.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">ເປີດການຕັ້ງຄ່າ › ຕົວເຊື່ອມຕໍ່ ແລ້ວປິດໜຶ່ງອັນ</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">ສະແດງຮູບໃຫ້ມັນໃນຂະນະທີ່ເຈົ້າເວົ້າ</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">ເພີ່ມຮູບໃສ່ຊ່ອງຂໍ້ຄວາມລະຫວ່າງການໂທ ແລ້ວຖາມກ່ຽວກັບມັນ. ມັນໄປພ້ອມກັບສິ່ງທີ່ເຈົ້າເວົ້າຕໍ່ໄປ.</string>
+    <string name="settings_whatsnew_entry_timers_title">ຕົວຈັບເວລາໃນລາຍລະອຽດແຊັດ</string>
+    <string name="settings_whatsnew_entry_timers_summary">ເບິ່ງຕົວຈັບເວລາທີ່ແຊັດຕັ້ງໄວ້ ແລະ ແຕ່ລະອັນເຮັດວຽກຄັ້ງຕໍ່ໄປເມື່ອໃດ. ຢຸດອັນໜຶ່ງ ຫຼື ລຶບມັນ.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">ສຽງທີ່ຢູ່ໃນໂທລະສັບຂອງເຈົ້າ</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">ດາວໂຫຼດ Alba ຄັ້ງດຽວ ແລ້ວນາງອ່ານຄຳຕອບໃຫ້ເຈົ້າເປັນພາສາອັງກິດ, ບໍ່ຕ້ອງມີອິນເຕີເນັດ.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">ບໍ່ມີສິ່ງທີ່ເຈົ້າໄດ້ຍິນອອກຈາກໂທລະສັບຂອງເຈົ້າ.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">ເລືອກນາງໃນການຕັ້ງຄ່າ, ສຽງ, ເວົ້າ, ຂ້າງສຽງຂອງ Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">ເປີດການຕັ້ງຄ່າ, ໂມເດວໃນໂທລະສັບເຄື່ອງນີ້ ແລະ ດາວໂຫຼດ Alba ພາຍໃຕ້ ສຽງ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">ແຊັດ ແລະ ໂຄດ</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">ລາຍການຕອນນີ້ມີສອງແຖບ: ແຊັດ ສຳລັບເວົ້າ, ຕົວຈັບເວລາ ແລະ ເອເຢັນຂອງເຈົ້າ, ແລະ ໂຄດ ສຳລັບສ້າງ.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">ແຊັດເລີ່ມດ້ວຍເຄື່ອງມືບໍ່ຫຼາຍ. ເປີດ + ເພື່ອເປີດຕົວເຊື່ອມຕໍ່ໃຫ້ແຊັດດຽວ, ແລະ ສະເພາະມັນ.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">ໂຄດເຮັດວຽກຄືເກົ່າ, ມີເຄື່ອງມືທັງໝົດ.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">ຄອມພິວເຕີທີ່ຍັງບໍ່ມີແຖບແຊັດ ຮັກສາລາຍການໃຫ້ຄືເກົ່າທຸກຢ່າງ.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">ແຕະ ແຊັດ ຢູ່ເໜືອລາຍການ ແລ້ວ ແຊັດໃໝ່</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">ສຳລັບເຈົ້າ</string>
+    <string name="settings_whatsnew_entry_for_you_summary">“ເບິ່ງຮອບໆ” ຕອນນີ້ແມ່ນ “ສຳລັບເຈົ້າ”: ແຊັດສະແດງສິ່ງໜຶ່ງທີ່ຄວນເບິ່ງ ແລະ ຖາມຄຳຖາມດຽວທີ່ມັນຕ້ອງການ.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">ແຕະຕົວເລືອກ ຫຼື ຂຽນດ້ວຍຄຳຂອງເຈົ້າເອງ. ຄຳຕອບຂອງເຈົ້າໄປຫາແຊັດນັ້ນເປັນຂໍ້ຄວາມທຳມະດາ.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">“ພາຍຫຼັງ” ເກັບບັດໄວ້ສຳລັບຄັ້ງຕໍ່ໄປ. “ແລ້ວ” ວາງມັນໄວ້ຂ້າງ ແລະ “ຍົກເລີກ” ເອົາມັນກັບຄືນ.</string>
+    <string name="settings_whatsnew_entry_for_you_example">ເປີດ “ສຳລັບເຈົ້າ” ຢູ່ເໜືອແຊັດຂອງເຈົ້າ ແລ້ວຕອບບັດທຳອິດ</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">ໂມເດວໃນໂທລະສັບເຄື່ອງນີ້</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">ໂມເດວຕອບໄດ້ໃນໂທລະສັບເອງ, ຟຣີ ແລະ ບໍ່ຕ້ອງມີອິນເຕີເນັດ. ຄຳຂອງເຈົ້າຢູ່ທີ່ນັ້ນ ເວັ້ນເສຍແຕ່ເຈົ້າອະນຸຍາດໃຫ້ຕົວເຊື່ອມຕໍ່ໃຊ້ມັນ.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">ເລືອກໂມເດວທີ່ເໝາະ, ເບິ່ງວ່າມັນໃຊ້ພື້ນທີ່ເທົ່າໃດ, ແລະ ຢຸດ ຫຼື ສືບຕໍ່ການດາວໂຫຼດຂອງມັນ.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">ສືບຕໍ່ແຊັດໃນຄອມພິວເຕີຂອງເຈົ້າ: ເມນູຂອງແຊັດມີ “ສືບຕໍ່ໃນ” ພ້ອມຊື່ຄອມພິວເຕີ.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">ເປີດການຕັ້ງຄ່າ ແລ້ວ ໂມເດວໃນໂທລະສັບເຄື່ອງນີ້</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">ກຳລັງເຮັດວຽກຕອນນີ້</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">“ເຊີບເວີຂອງຂ້ອຍ” ມີໜ້າສຳລັບທຸກຄອມພິວເຕີທີ່ເຈົ້າບັນທຶກ: ມັນເປັນແນວໃດ ແລະ ແຊັດໃດກຳລັງເຮັດວຽກຢູ່ໃນມັນດຽວນີ້.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">ແຕະແຊັດເພື່ອເປີດ, ແມ່ນແຕ່ໃນຄອມພິວເຕີເຄື່ອງອື່ນ: ໂທລະສັບສະຫຼັບໄປບ່ອນນັ້ນກ່ອນ.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">ເປີດ ເຈົ້າ, ເຊີບເວີຂອງຂ້ອຍ ແລ້ວ ກຳລັງເຮັດວຽກຕອນນີ້</string>
 </resources>
