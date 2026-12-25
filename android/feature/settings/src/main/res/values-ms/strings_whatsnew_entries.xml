@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Hantar teks, foto dan fail, atau gunakan dikte dan bukannya menaip.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Kongsi daripada mana-mana aplikasi terus ke sesi.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Buka senarai sesi dan sambung semula daripada tempat anda berhenti</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Log masuk dengan RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Capai pelayan dalam akaun anda dari mana-mana, tanpa alamat atau kata laluan.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Log masuk dengan Apple, Google, GitHub atau pautan yang dihantar melalui e-mel.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Pelayan anda disenaraikan sebaik sahaja OpenRho desktop log masuk dengan akaun yang sama.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Apabila pelayan tidak menjawab, skrin pertama kini memberitahu apa yang boleh dicuba.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Tetapan › Pelayan › Akaun RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Laporkan jawapan</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Beritahu RHOBEAR apabila jawapan berbahaya atau salah, tanpa keluar dari apl.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Anda melihat dengan tepat apa yang dihantar dahulu: jawapan itu dan model yang menulisnya.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Ia berfungsi tanpa akaun.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Ketik butang terakhir di bawah jawapan yang sudah selesai</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Bercakap dari kotak mesej</string>
+    <string name="settings_whatsnew_entry_talk_summary">Dengan kunci suara, kotak mesej yang kosong mempunyai gelombang: ketik untuk bercakap dengan ejen sembang ini.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Tulis sesuatu dan ia bertukar menjadi Hantar.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofon di sebelahnya masih menulis apa yang anda katakan.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Tetapan › Suara menerima kunci OpenAI anda sendiri, terus pada telefon anda. Kunci Google diletakkan pada komputer anda.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Tetapan › Suara juga memilih suara yang membacakan jawapan kepada anda.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Dengar bermula serta-merta, juga pada jawapan panjang dan ketika pendering dalam senyap.</string>
+    <string name="settings_whatsnew_entry_talk_example">Ketik gelombang dalam kotak mesej yang kosong</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Ketahui mengapa anda di luar talian</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefon anda memberitahu apabila OpenRho ditutup pada komputer anda, bila komputer itu ada kali terakhir, atau bahawa anda tiada internet. Ia menyambung sendiri apabila sudah kembali.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Lihat apa yang sedang dibuat</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Semasa ejen bekerja, baris terakhir sembang memberitahu apa yang berlaku sekarang.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Berfikir dan arahan yang panjang mengira saatnya.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Ia menyebut fail yang dibaca atau ditulis, laman yang dibuka dan arahan yang dijalankan.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Apabila tiada perkataan untuk seketika, atau sambungan terputus, ia memberitahu.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Berfikir, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Panggilan dengan kunci Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Kunci Google pada komputer anda sudah cukup untuk bercakap: gelombang memulakan panggilan dengan sendirinya.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Lebih lanjut tentang setiap model</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Senarai model menunjukkan berapa banyak yang dibaca setiap model sekali gus, mata pada model yang melihat gambar, dan tahap berfikir yang digunakan sehingga anda memilih.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Bacakan jawapan</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Satu suis dalam Tetapan, Suara, atau dalam menu sembang, dan setiap jawapan yang siap dibacakan kepada anda.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Lihat apa yang difikirkan</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Ketik baris yang berbunyi Berfikir dan baca fikiran model semasa ia datang.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Apabila ia menjawab, fikiran itu dilipat menjadi satu baris yang boleh dibuka semula, juga dalam sembang lama.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Tetapan › Sembang › Berfikir mengekalkannya sentiasa terbuka, dilipat atau tersembunyi, pada semua peranti anda.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Selepas tiga minit berfikir anda boleh berkata Jawab sekarang, Kurangkan berfikir atau Teruskan.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Apabila pembuat model hanya menghantar ringkasan, atau tiada apa-apa, ia memberitahu.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Berfikir selama 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Pilih ejen anda</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Nama di sebelah model ialah ejen yang menjawab. Ketik untuk memilih yang lain.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Tetapan › Model menyembunyikan model yang tidak pernah anda gunakan.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Tetapan › Sembang mempunyai bunyi lembut untuk jawapan yang siap atau soalan. Ia dimatikan sehingga anda menghidupkannya.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Langkau dan percepat</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Semasa jawapan dibacakan, lompat 15 saat ke belakang atau ke depan, dan laju kan suara.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Ketik kelajuan untuk 1.25, 1.5 atau 2 kali lebih laju. Ia kekal begitu untuk jawapan seterusnya.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Garisan menunjukkan berapa banyak yang telah dibaca.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Dengar, kemudian ketik 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Kembali dengan satu ketikan</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Apabila komputer daripada akaun RHOBEAR anda meminta log masuk baharu, notanya berbunyi Log masuk dan membuka akaun, bukan pengimbas pemasangan.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Ditanya sebelum perkara besar</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Sebelum ejen memadam, menghantar, menerbitkan, membayar atau masuk ke komputer lain, sekeping kad menyatakan apa, di mana dan sama ada ia boleh dibatalkan.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Satu ya dikira sekali sahaja, atau untuk seluruh sembang ini.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Sentiasa menunjukkan dengan tepat apa yang anda benarkan, dan di mana.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Tidak membawa satu perkataan bersama: tulis apa yang patut dibuat sebaliknya.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Tetapan › Apa yang Dibenarkan menyenaraikan setiap ya yang kekal. Tarik balik satu dengan satu ketikan.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Memerlukan OpenRho 2.6 pada komputer anda.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Minta ejen memadam folder dan lihat kad itu</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Buka dalam OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Di rhobear.ai, Buka dalam OpenRho meletakkan perkataan itu dalam kotak mesej anda. Anda membacanya, mengubahnya dan menghantarnya sendiri.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Apa yang sedang dibuat oleh setiap sembang</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Setiap sembang dalam senarai anda memberitahu keadaannya, dengan lukisan kecil: sedang bekerja, menunggu dan sehingga bila, memerlukan anda, selesai, atau dihentikan dan sebabnya.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Kerja yang ditolak</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Apabila ejen menolak satu cabang atau membuka permintaan tarik, sekeping kad di atas kotak mesej menunjukkannya, dengan semakannya dan pautan ke GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Suara daripada setiap pembuat</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Halaman Suara menyenaraikan setiap pembuat yang kuncinya ada pada komputer anda, untuk membacakan jawapan kepada anda dan menulis apa yang anda katakan.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Kunci pembuat kekal pada komputer anda: telefon anda tidak pernah melihatnya.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Mainkan suara sebelum anda memilihnya.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Jika pembuat tidak menjawab, suara telefon anda sendiri mengambil alih dan memberitahu.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Buka Tetapan, Suara, kemudian Bercakap, pilih pembuat, pilih suara dan ketik main.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Tambah kunci dari telefon anda</string>
+    <string name="settings_whatsnew_entry_keys_summary">Tetapan › Kunci menunjukkan pembuat model yang kuncinya ada pada komputer anda, dan menambah satu dari sini. Kunci disimpan pada komputer anda, bukan pada telefon ini.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Pilih pembuat, tampal kuncinya dan simpan.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Beberapa kunci untuk satu pembuat? Pilih yang hendak digunakan.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Dari jauh, benarkan telefon ini masuk sekali pada komputer anda dahulu.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Ia boleh menambah kunci dan memilih satu. Ia tidak boleh membaca kunci.</string>
+    <string name="settings_whatsnew_entry_keys_example">Tambah kunci OpenAI, kemudian mulakan sembang</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Baca kod anda pada telefon</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Menu … sesebuah sembang mempunyai Fail: folder sembang itu sendiri, folder demi folder, pada telefon anda.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Ketik fail untuk membacanya berwarna, Markdown sebagai halaman, gambar dan PDF seperti sedia ada.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Carian mengikut nama menemui fail di mana-mana dalam folder sembang dan memberitahu folder mana yang menyimpannya.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Tahan fail dan Tambah pada mesej meletakkannya dalam mesej anda, seperti sebutan @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Tunjukkan fail tersembunyi dalam menu … menunjukkan nama yang bermula dengan titik.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Buka sembang, ketik … kemudian Fail</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Kredit anda</string>
+    <string name="settings_whatsnew_entry_credit_summary">Anda menunjukkan berapa banyak kredit RHOBEAR yang tinggal semasa anda log masuk.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafit, Merah Jambu dan Warna Jelas</string>
+    <string name="settings_whatsnew_entry_skins_summary">Tiga penampilan baharu, masing-masing dengan siang dan malamnya sendiri.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Warna Jelas memisahkan siap, menunggu dan dihentikan untuk orang yang melihat merah dan hijau sama sahaja.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Cerah atau Gelap kini hanya satu ketikan di bahagian atas kanan Tetapan dan Anda.</string>
+    <string name="settings_whatsnew_entry_skins_example">Tetapan › Penampilan › Tema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Pelayan saya</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Setiap komputer yang anda sambungkan mempunyai satu tempat dan satu nama, dan mesej tentangnya memberitahu yang mana satu.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Pelan anda pada Anda</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Anda menunjukkan pelan yang anda ada dan bila ia diperbaharui. Batalkan pelan memberitahu apa yang anda simpan, kemudian membuka halaman Google Play sendiri.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Satu butang, tiga bentuk</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Butang dalam kotak mesej ialah gelombang untuk bercakap, anak panah untuk menghantar dan petak untuk berhenti, dan bertukar dari satu ke yang seterusnya.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Notifikasi daripada komputer anda</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Komputer anda memberitahu telefon ini apabila sembang selesai, bertanya soalan atau memerlukan kebenaran, untuk setiap sembang yang dijalankannya.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Tetapan › Notifikasi: pilih untuk apa. Apabila ia memerlukan anda, apabila ia selesai, apabila sesuatu tidak kena.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Claude atau Codex anda sendiri bertanya sesuatu pada komputer? Satu ketikan membuka aplikasinya.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Kemas kini OpenRho pada komputer anda kepada binaan yang menghantarnya.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Sembunyikan Perkataan pada Skrin Kunci mengekalkan perkataan daripada sepanduk.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Hidupkan notifikasi, kemudian jalankan sembang pada komputer anda</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Lesen sumber terbuka</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Tetapan kini menunjukkan lesen bagi segala yang digunakan untuk membina OpenRho untuk Android.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Kemahiran dan penyambung, hidup atau mati</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Tetapan kini mempunyai halaman Kemahiran dan halaman Penyambung. Lihat apa yang ditawarkan komputer anda dan hidupkan atau matikan setiap satu.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Setiap baris memberitahu apa yang dilakukannya: Sedia, Menyambung, Perlu log masuk, Mati atau Tidak dapat menyambung.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Penyambung yang memerlukan log masuk menyebut Log masuk di sini, atau di mana hendak berbuat demikian.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Tiada apa yang ditambah atau dialihkan daripada telefon ini.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Buka Tetapan › Penyambung dan matikan satu</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Tunjukkan gambar semasa anda bercakap</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Tambah gambar pada kotak mesej semasa panggilan dan tanya tentangnya. Ia pergi bersama perkara seterusnya yang anda katakan.</string>
+    <string name="settings_whatsnew_entry_timers_title">Pemasa dalam butiran sembang</string>
+    <string name="settings_whatsnew_entry_timers_summary">Lihat pemasa yang ditetapkan sembang dan bila setiap satu berjalan seterusnya. Jeda satu, atau padamkannya.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Suara yang tinggal pada telefon anda</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Muat turun Alba sekali dan dia membacakan jawapan kepada anda dalam bahasa Inggeris, tanpa internet.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Tiada apa yang anda dengar meninggalkan telefon anda.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Pilih dia dalam Tetapan, Suara, Bercakap, di sebelah suara yang ada pada Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Buka Tetapan, Model pada telefon ini, dan muat turun Alba di bawah Suara</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Sembang dan Kod</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Senarai kini mempunyai dua tab: Sembang untuk bercakap, pemasa dan ejen anda, dan Kod untuk membina sesuatu.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Sembang bermula dengan beberapa alat. Buka + untuk menghidupkan penyambung bagi satu sembang, dan hanya itu.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod berfungsi seperti dahulu, dengan setiap alat.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Komputer yang belum mempunyai tab Sembang mengekalkan senarai tepat seperti sedia ada.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Ketik Sembang di atas senarai, kemudian Sembang Baharu</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Untuk anda</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Lihat sekeliling kini Untuk anda: sembang menunjukkan satu perkara yang berbaloi dilihat, dan bertanya satu soalan yang diperlukannya.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Ketik satu pilihan, atau tulis dengan kata-kata anda sendiri. Jawapan anda pergi ke sembang itu sebagai mesej biasa.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Kemudian menyimpan kad untuk kali seterusnya anda melihat. Selesai menyimpannya, dan Undur membawanya kembali.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Buka Untuk anda di atas sembang anda dan jawab kad pertama</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Model pada telefon ini</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Model boleh menjawab pada telefon itu sendiri, percuma dan tanpa internet. Kata-kata anda kekal padanya, kecuali anda membenarkan penyambung menggunakannya.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Pilih model yang sesuai, lihat berapa banyak ruang yang diambil, dan jeda atau sambung muat turunnya.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Teruskan sembang pada komputer anda: menu sembang mempunyai Teruskan pada, dengan nama komputer itu.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Buka Tetapan, kemudian Model pada telefon ini</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Sedang bekerja</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Pelayan saya mempunyai halaman untuk setiap komputer yang anda simpan: bagaimana keadaannya, dan sembang yang sedang bekerja padanya sekarang.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Ketik sembang untuk membukanya, walaupun pada komputer lain: telefon bertukar ke sana dahulu.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Buka Anda, Pelayan saya, kemudian Sedang bekerja</string>
 </resources>

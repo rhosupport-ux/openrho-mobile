@@ -158,7 +158,34 @@
         <item quantity="other">%1$d pemikiran</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s dan lagi</string>
+    <string name="transcript_tools_searched_web">Mencari di web</string>
+    <string name="transcript_tools_searched_files">Mencari dalam fail</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Membaca %1$s</string>
+    <string name="transcript_tools_changed_one">Mengubah %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">Membaca %1$d halaman</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">Membaca %1$d fail</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">Mengubah %1$d fail</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">Menjalankan %1$d arahan</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">Menjalankan %1$d skrip</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">Bertanya kepada %1$d ejen</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">Menggunakan %1$s %2$d kali</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Soalan</string>

@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">Luar talian</string>
     <string name="voice_provider_place_phone">Telefon ini</string>
     <string name="voice_provider_place_tablet">Tablet ini</string>
+    <string name="voice_provider_brand_computer_account">Akaun komputer anda</string>
     <string name="voice_provider_brand_openai_account">Akaun OpenAI anda</string>
     <string name="voice_provider_name">%1$s pada %2$s</string>
     <string name="voice_provider_subtitle">Pada %1$s</string>
@@ -128,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">Tambah kunci API %1$s anda untuk membuat panggilan dari %2$s ini.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Telefon ini tidak dapat menukar pertuturan kepada perkataan sekarang. Cuba lagi sebentar lagi.</string>
     <string name="voice_error_microphone_denied">Benarkan akses mikrofon dalam Tetapan untuk berbual dengan sesi anda.</string>
     <string name="voice_error_audio_format_unavailable">Format perkakasan audio tidak disokong.</string>
     <string name="voice_error_audio_engine_rejected">Tidak dapat memulakan audio panggilan. Cuba lagi sebentar nanti.</string>
@@ -195,13 +197,35 @@
     <string name="voice_maker_problem_check_key">Periksa kunci</string>
     <string name="voice_maker_problem_add_key">Tambah kunci pada komputer anda</string>
     <string name="voice_maker_problem_no_credit">Kredit habis</string>
+    <string name="voice_maker_problem_busy">Sibuk. Cuba lagi sebentar lagi</string>
+    <string name="voice_maker_problem_too_long">Terlalu panjang untuknya</string>
+    <string name="voice_maker_problem_unsupported">Tidak mungkin dengan model ini</string>
+    <string name="voice_maker_problem_maker_down">Tidak menjawab</string>
     <string name="voice_maker_says_key_refused">%1$s tidak menerima kunci pada komputer anda.</string>
     <string name="voice_maker_says_no_key">%1$s tiada kunci pada komputer anda.</string>
     <string name="voice_maker_says_no_credit">%1$s tiada baki kredit.</string>
+    <string name="voice_maker_says_busy">%1$s sedang sibuk sekarang.</string>
     <string name="voice_maker_says_too_long">%1$s tidak dapat membaca teks sebanyak itu.</string>
     <string name="voice_maker_says_unsupported">%1$s tidak dapat membaca dengan suara itu.</string>
+    <string name="voice_maker_says_maker_down">%1$s tidak menjawab.</string>
+    <string name="voice_maker_says_no_answer">%1$s tidak menjawab.</string>
+    <string name="voice_maker_needs_newer_openrho">Komputer anda memerlukan OpenRho yang lebih baharu.</string>
     <string name="voice_maker_reads_instead">%1$s %2$s anda membaca yang ini.</string>
+    <string name="voice_maker_writes_instead">%1$s %2$s anda menulis ini.</string>
+    <string name="voice_maker_error_broken">Tidak dapat menyiapkan bunyi</string>
+    <string name="voice_maker_error_needs_update">Kemas kini OpenRho pada komputer anda</string>
+    <string name="voice_maker_sample_text">Hai, saya sudah sedia membacakan jawapan anda.</string>
+    <string name="voice_maker_price_see">Harga: lihat %1$s</string>
+    <string name="voice_maker_price_free">Percuma</string>
+    <string name="voice_maker_price_hour">sejam</string>
+    <string name="voice_maker_price_a_unit">satu %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s masuk, %2$s keluar %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%1$s kredit setiap %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d suara</item>
+        <item quantity="other">%1$d suara</item>
     </plurals>
 </resources>
