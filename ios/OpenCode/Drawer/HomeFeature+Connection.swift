@@ -74,6 +74,10 @@ extension HomeFeature {
     case .reconnectingGraceElapsed, .offlineGraceElapsed, .absenceLearned:
       return .none
 
+    case let .computerAgentsLoaded(server, agents):
+      state.noteComputerAgents(agents, server: server)
+      return .none
+
     case let .defaultDirectoryLoaded(directory):
       if state.defaultDirectory != directory { state.defaultDirectory = directory }
       if let detail = state.sessionDetail,
@@ -177,6 +181,12 @@ extension HomeFeature {
         if let directory = await openCodeClient.defaultDirectory(connected) {
           await send(.defaultDirectoryLoaded(directory))
         }
+      },
+      // Chat beside Code shows as soon as the computer is there: a chat opened at launch has no
+      // agent chip, so nobody else would ask.
+      .run { send in
+        guard let agents = try? await openCodeClient.primaryAgents(connected, nil), !agents.isEmpty else { return }
+        await send(.computerAgentsLoaded(server: connected.persistenceID, agents))
       },
       state.sessionDetail == nil ? .none : .send(.sessionDetail(.presented(.eventStreamConnected(server)))),
       forwardToSubagents(state, .eventStreamConnected(server)),

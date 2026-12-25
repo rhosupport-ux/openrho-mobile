@@ -80,6 +80,12 @@ extension HomeFeature.State {
     if chatAgentServer != knows { chatAgentServer = knows }
   }
 
+  /// The list the computer gave on connect, for when no chat has read one. An answer of the computer before says nothing.
+  mutating func noteComputerAgents(_ agents: [OpenCodeAutocompleteAgent], server serverID: String) {
+    guard serverID == server.persistenceID, !agents.isEmpty else { return }
+    chatAgentServer = agents.contains { $0.id == ChatSideModel.chatAgent } ? serverID : nil
+  }
+
   /// The side the first look stores, once, when the list is read and nobody chose yet.
   mutating func noteFirstChatSide() {
     guard chatSide == nil, let first = firstLookChatSide else { return }

@@ -844,6 +844,8 @@ struct HomeFeature {
     case snapshotRefreshed(OpenCodeHomeSnapshot)
     /// The folder the server was started in (`GET /api/location`).
     case defaultDirectoryLoaded(String)
+    /// The agents the computer lists, read on every connect (`HomeFeature+ChatSides.swift`).
+    case computerAgentsLoaded(server: String, [OpenCodeAutocompleteAgent])
     case activeAncestryResolved([String: String])
     case attentionRefreshed(Set<String>)
     case pushedSignsLoaded(serverID: String, [String: PushedSign])

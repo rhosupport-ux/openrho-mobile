@@ -60,6 +60,7 @@ extension HomeFeature {
          .networkRerouted,
          .snapshotRefreshed,
          .defaultDirectoryLoaded,
+         .computerAgentsLoaded,
          .activeAncestryResolved,
          .attentionRefreshed, .pushedSignsLoaded:
       return reduceConnection(into: &state, action: action)

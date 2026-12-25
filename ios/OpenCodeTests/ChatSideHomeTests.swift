@@ -57,6 +57,21 @@ struct ChatSideHomeTests {
     #expect(state.chatSides == [.code])
   }
 
+  /// A chat opened at launch has no agent chip, and the Chat side shows none: the computer is asked on connect.
+  @Test func theComputersOwnListShowsTheTabsWhileNoChatReadsOne() {
+    var state = home([session("a", agent: "build")], knowsChat: false)
+    state.sessionDetail?.primaryAgents = []
+    let agents: [OpenCodeAutocompleteAgent] = [.init(name: "build", mode: "primary"), .init(name: "chat", mode: "primary")]
+    state.noteComputerAgents(agents, server: "another computer")
+    #expect(state.chatSides == [.code])
+    state.noteComputerAgents(agents, server: state.server.persistenceID)
+    #expect(state.chatSides == [.chat, .code])
+    state.noteComputerAgents([], server: state.server.persistenceID)
+    #expect(state.chatSides == [.chat, .code])
+    state.noteComputerAgents([agents[0]], server: state.server.persistenceID)
+    #expect(state.chatSides == [.code])
+  }
+
   /// The Settings default is for Code: a Chat chat is made with the chat agent and keeps it.
   @Test func theDefaultAgentNeverTakesAChatOver() {
     var draft = home([], knowsChat: true).sessionDetail
