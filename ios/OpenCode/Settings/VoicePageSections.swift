@@ -356,9 +356,9 @@ struct ComputerKeyPage: View {
       }
     }
     .listSectionSpacing(.compact)
-    .navigationTitle(kind == .google ? "Google’s Key" : "Keys for Your Chats")
+    .navigationTitle(kind == .google ? "Google’s Key" : "API keys")
     .navigationBarTitleDisplayMode(.inline)
-    .screenName(kind == .google ? "Settings › Voice › Google’s Key" : "Settings › Voice › Keys for Your Chats")
+    .screenName(kind == .google ? "Settings › Voice › Google’s Key" : "Settings › Voice › API keys")
   }
 }
 

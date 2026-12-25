@@ -33,14 +33,26 @@ extension VoiceSettingsFeature.State {
     return CallVoicePicker.rowValue(callVoice, engine: pageEngine)
   }
 
-  /// What a part uses now, under its sign.
+  /// What a part uses now, under its sign: the model first, then the voice.
   func value(of part: VoicePart) -> String {
     switch part {
-    case .hears: makerPick(.hears)?.title ?? "This \(ThisDevice.name)"
-    case .thinks: thinksName
-    case .speaks: makerPick(.speaks)?.title ?? talkVoice ?? "This \(ThisDevice.name)"
-    case .turns: pageEngine != .realtime ? "By itself" : voiceTurns.mode == .smart ? "Smart" : "Simple"
+    case .hears: makerPick(.hears)?.modelName ?? "Apple speech"
+    case .thinks: talksFree ? "Your chat’s model" : thinksName
+    case .speaks: speaksName
+    case .turns: turnsName
     }
+  }
+
+  private var speaksName: String {
+    if let pageEngine, let talkVoice, !talksFree { return "\(pageEngine.title) · \(talkVoice)" }
+    guard let pick = makerPick(.speaks) else { return "Apple voice" }
+    return [pick.modelName, pick.voiceName].compactMap { $0 }.joined(separator: " · ")
+  }
+
+  private var turnsName: String {
+    if talksFree { return "Apple speech" }
+    if pageEngine == .realtime { return voiceTurns.mode == .smart ? "Semantic VAD" : "Server VAD" }
+    return thinksName
   }
 }
 
@@ -58,6 +70,7 @@ struct VoiceSettingsView: View {
   @State private var part: VoicePart
   @State private var showsProvider = false
   @State private var openedPage = false
+  @State private var showsWhere = false
   @Environment(\.raiseToEar) private var raiseToEar
   @Environment(\.dynamicTypeSize) private var dynamicTypeSize
   @Environment(\.accessibilityReduceMotion) private var reducedMotion
@@ -95,6 +108,7 @@ struct VoiceSettingsView: View {
 
   var body: some View {
     List {
+      rhobearSection
       Section {
         VoicePartTabs(part: $part, value: store.state.value(of:))
           .listRowInsets(EdgeInsets())
@@ -106,7 +120,7 @@ struct VoiceSettingsView: View {
       case .speaks: VoiceSpeaksSections(store: store, send: send)
       case .turns: VoiceTurnsSection(store: store, send: send)
       }
-      keySection
+      connectSection
       callsSection
     }
     .listSectionSpacing(.compact)
@@ -194,35 +208,85 @@ struct VoiceSettingsView: View {
     }
   }
 
-  private var keySection: some View {
+  /// RHOBEAR's own voices, before anybody else's: in use, or the free voice this device already has.
+  private var rhobearSection: some View {
+    let isOn = VoicePart.allCases.contains { part in
+      (part == .hears && store.state.makerPick(.hears)?.maker == "rhobear")
+        || (part == .speaks && store.state.makerPick(.speaks)?.maker == "rhobear")
+    }
+    return Section {
+      LabeledContent("RHOBEAR Voices", value: isOn ? "On" : "Free, built in")
+        .accessibilityIdentifier("voice-rhobear")
+    }
+  }
+
+  /// One row a maker, each with where its key is.
+  private var connectSection: some View {
     Section {
-      if store.keySource.isPhoneKey {
-        keyRow
-        if store.isEditingKey {
-          // The key, revealed or about to be, out of every screenshot.
-          VoiceKeyEditor(store: store).hidesFromScreenshots()
-        }
+      if store.keySource.isPhoneKey, store.activeProvider == .openAI {
+        keyField
       } else {
         NavigationLink {
           VoiceProviderAccountPage(store: store, send: send)
         } label: {
-          LabeledContent("OpenAI", value: store.openAIKeyValue)
+          LabeledContent("OpenAI", value: state(of: "openai", phoneKey: store.hasOpenAIKey))
         }
         .accessibilityIdentifier("voice-keys-openai")
       }
+      NavigationLink {
+        ComputerKeyPage(kind: .chats)
+      } label: {
+        LabeledContent("ElevenLabs", value: state(of: "elevenlabs", phoneKey: false))
+      }
+      .accessibilityIdentifier("voice-keys-elevenlabs")
       NavigationLink {
         ComputerKeyPage(kind: .google)
       } label: {
         LabeledContent("Google", value: store.googleKeyValue)
       }
       .accessibilityIdentifier("voice-keys-google")
-      NavigationLink("Keys for Your Chats") { ComputerKeyPage(kind: .chats) }
+      if store.keySource.isPhoneKey, store.activeProvider == .xAI {
+        keyField
+      } else {
+        // Connecting xAI is talking with Grok: its model is picked and its field opens here.
+        Button {
+          store.send(.talkWaySelected(.ownKey))
+          store.send(.voiceEngineChanged(.grok))
+          send(.voiceEngineChanged(.grok))
+        } label: {
+          LabeledContent("xAI", value: store.xaiAPIKey == nil ? "Not connected" : "On this \(ThisDevice.name)")
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("voice-keys-xai")
+      }
+      NavigationLink("API keys") { ComputerKeyPage(kind: .chats) }
         .accessibilityIdentifier("voice-keys-chats")
+      Button {
+        showsWhere.toggle()
+      } label: {
+        Label("Where keys are kept", systemImage: "info.circle")
+      }
+      .accessibilityIdentifier("voice-keys-where")
     } header: {
-      Text("Keys for Live Talking")
+      Text("Connect")
     } footer: {
-      Text("Only a live voice model needs one of these two. For your chats any provider works. A key you paste here is tested and stays on this \(ThisDevice.name).")
+      if showsWhere {
+        Text("A key you paste stays on this \(ThisDevice.name). Google’s is kept on your computer.")
+      }
     }
+  }
+
+  @ViewBuilder private var keyField: some View {
+    keyRow
+    if store.isEditingKey {
+      // The key, revealed or about to be, out of every screenshot.
+      VoiceKeyEditor(store: store).hidesFromScreenshots()
+    }
+  }
+
+  private func state(of maker: String, phoneKey: Bool) -> String {
+    if phoneKey { return "On this \(ThisDevice.name)" }
+    return store.makersAnswer.makers.contains { $0.id == maker && $0.isReady } ? "On your computer" : "Not connected"
   }
 
   private var callsSection: some View {
@@ -275,7 +339,7 @@ struct VoiceSettingsView: View {
       Text("Calls")
     } footer: {
       if !store.offersFreeTalk, !store.ownKeyIsReady {
-        Text("The wave comes into the message box once a voice can answer: see Keys for Live Talking above.")
+        Text("The wave comes into the message box once a voice can answer: see Connect above.")
       } else if store.voiceModeEnabled {
         Text("Tap the wave in the message box and talk.")
       } else {
