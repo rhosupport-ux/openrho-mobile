@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Se încarcă agenții…</string>
     <string name="composer_agent_server_default">Implicit pe server</string>
     <string name="composer_agent_default_title">Agent implicit</string>
-    <string name="composer_agent_default_footer">Sesiunile noi încep cu acest agent. Fiecare sesiune reține agentul ales.</string>
+    <string name="composer_agent_default_footer">Chat-urile noi pornesc cu acest agent. Fiecare chat reține agentul pe care îl alegi.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Vizor</string>
@@ -109,7 +109,7 @@
     <string name="composer_model_no_results_message">Verifică ortografia sau încearcă altă căutare.</string>
     <string name="composer_model_load_failed_title">Nu s-au putut încărca modelele</string>
     <string name="composer_model_empty_title">Niciun model</string>
-    <string name="composer_model_empty_message">Conectează un furnizor în OpenRho pe serverul tău, apoi încearcă din nou.</string>
+    <string name="composer_model_empty_message">Conectează un furnizor în OpenRho de pe calculatorul tău, apoi încearcă din nou.</string>
     <string name="composer_model_unfavorite">Elimină din favorite</string>
     <string name="composer_model_favorite">Adaugă la favorite</string>
     <string name="composer_model_choose_description">Alege modelul</string>
@@ -161,7 +161,7 @@
     <string name="composer_attachment_menu_location">Locația</string>
     <string name="composer_attachment_menu_paste">Lipește</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Sesiune nouă</string>
+    <string name="composer_autocomplete_new_session">Chat nou</string>
     <string name="composer_autocomplete_skill">Abilitate</string>
     <string name="composer_autocomplete_subagent">Subagent</string>
     <string name="composer_autocomplete_command">Comandă</string>
@@ -171,7 +171,7 @@
     <string name="composer_autocomplete_skill_description">Abilitate, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Subagent, %1$s</string>
     <string name="composer_autocomplete_file_description">Fișier, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Sesiune, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Chat, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Comandă, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Comandă, %1$s, %2$s</string>
     <!-- Send and upload failures -->

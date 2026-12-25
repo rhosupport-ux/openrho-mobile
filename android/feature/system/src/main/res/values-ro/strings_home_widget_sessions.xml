@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="system_home_widget_sessions_title">Sesiuni</string>
-    <string name="system_home_widget_sessions_description">Sesiunile tale, cu cele care au nevoie de tine primele</string>
+    <string name="system_home_widget_sessions_title">Chat-uri</string>
+    <string name="system_home_widget_sessions_description">Chat-urile tale, cu cele care au nevoie de tine primele</string>
     <plurals name="system_home_widget_sessions_needs_you">
         <item quantity="one">%d are nevoie de tine</item>
         <item quantity="few">%d au nevoie de tine</item>
@@ -18,7 +18,7 @@
     <string name="system_home_widget_sessions_offline">Offline · %1$s</string>
     <string name="system_home_widget_sessions_offline_short">Offline</string>
     <string name="system_home_widget_sessions_refresh">Reîmprospătează</string>
-    <string name="system_home_widget_sessions_empty">Încă nicio sesiune</string>
+    <string name="system_home_widget_sessions_empty">Încă niciun chat</string>
     <string name="system_home_widget_sessions_needs_input">E nevoie de intervenția ta</string>
     <string name="system_home_widget_sessions_working_now">De lucru</string>
     <string name="system_home_widget_sessions_last_seen_working">Ultima stare cunoscută: de lucru</string>

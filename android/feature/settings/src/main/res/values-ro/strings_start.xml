@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_start_intro">Spune-i ce vrei.\nFace treaba, pe computerul tău.</string>
+    <string name="settings_start_models_title">Folosește orice model: al nostru, cheia ta sau unele gratuite pe computerul tău.</string>
+    <string name="settings_start_brain_here_note">Rulează pe computerul tău, fără niciun cost. Îți arătăm cum</string>
+    <string name="settings_start_keep_title">Chaturile și fișierele tale rămân la tine.</string>
+    <string name="settings_start_server_intro">Un server e un computer care rămâne pornit. Agentul tău lucrează acolo chiar când computerul tău e închis.</string>
+    <string name="settings_start_choose_sign_in_note">Apple, Google, GitHub sau e-mail. Îți găsește computerul singur</string>
+    <string name="settings_start_choose_computer">Conectează computerul meu</string>
+    <string name="settings_start_connect_title">Conectează-ți computerul</string>
+    <string name="settings_start_connect_intro">OpenRho funcționează pe computerul tău. Conectează-l și poți vorbi cu el de oriunde.</string>
+    <string name="settings_start_connect_scan">Scanează codul de pe computerul meu</string>
+    <string name="settings_start_connect_signed_in">Conectat și pe computer? Atunci apare singur aici.</string>
+    <string name="settings_start_link_title">Deschide asta pe computerul tău</string>
+    <string name="settings_start_tab_chat">Chat</string>
+    <string name="settings_start_print_by">Făcut mai înainte de motorul nostru 3D. Editorul rulează pe computer sau iPad.</string>
+    <string name="settings_start_servers_line">Un computer care rămâne pornit, ca AI-ul tău să lucreze și când al tău e oprit.</string>
+    <string name="settings_start_card_skill">AI-ul tău învață asta. Rulează pe computerul tău.</string>
+    <string name="settings_start_card_model">Alege-l în orice chat, cu cheia ta sau cu planul tău.</string>
+    <string name="settings_start_card_ours">AI-ul tău îl folosește de pe computerul tău.</string>
+    <string name="settings_start_ask_model">Alege-l într-un chat</string>
+    <string name="settings_start_sample_note">Un chat de exemplu, doar de privit. Imaginea și răspunsul sunt reale.</string>
     <string name="settings_start_you_signed_in">Autentificat cu %1$s</string>
     <string name="settings_start_you_sign_in">Autentificare</string>
     <string name="settings_start_you_sign_out">Deconectare</string>

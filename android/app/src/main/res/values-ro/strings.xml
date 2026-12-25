@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Nu s-au putut adăuga elementele partajate</string>
-    <string name="app_alert_open_session_failed_title">Nu s-a putut deschide sesiunea</string>
+    <string name="app_alert_open_session_failed_title">Deschiderea chatului nu a reușit</string>
     <string name="app_alert_pairing_failed_title">Nu s-a putut asocia cu serverul</string>
     <string name="app_pairing_confirm">Asociază</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Editează %1$s</string>
     <string name="app_servers_remove_description">Elimină %1$s</string>
     <string name="app_servers_remove_confirm_title">Elimini %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Adresa și parola vor fi șterse de pe acest %1$s. Sesiunile de pe server nu sunt afectate.</string>
+    <string name="app_servers_remove_confirm_message">Astfel uiți adresa și parola de pe %1$s. Chaturile de pe server nu sunt afectate.</string>
     <string name="app_servers_remove_confirm">Elimină serverul</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Verifică dacă computerul este pornit, dacă OpenRho este deschis pe el și dacă acest telefon este în aceeași rețea Wi-Fi.</string>
-    <string name="app_error_check_computer">Verifică dacă computerul este pornit și dacă OpenRho este deschis pe el.</string>
+    <string name="app_error_check_same_network">Verifică că computerul este pornit, că OpenRho este deschis pe el și că acest telefon e pe același Wi-Fi.</string>
+    <string name="app_error_check_computer">Verifică că computerul este pornit și că OpenRho este deschis pe el.</string>
     <string name="app_error_check_address">Verifică dacă adresa are greșeli de scriere. Dacă se termină în .ts.net, activează Tailscale pe acest telefon.</string>
     <string name="app_error_check_internet">Verifică conexiunea la internet a acestui telefon.</string>
     <string name="app_error_phase">Etapă: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Opțional</string>
     <string name="app_connection_progress_pairing">Se asociază</string>
     <string name="app_connection_progress_connecting">Se conectează</string>
-    <string name="app_connection_progress_loading_sessions">Se încarcă sesiunile</string>
+    <string name="app_connection_progress_loading_sessions">Se încarcă chaturile</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Asociezi cu %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Asociere</string>
     <string name="app_error_phase_connect">Conectează</string>
-    <string name="app_error_phase_load_sessions">Încarcă sesiunile</string>
+    <string name="app_error_phase_load_sessions">Încarcă chaturile</string>
     <string name="app_error_candidate_detail">Candidat %1$d: %2$s</string>
     <string name="app_error_invalid_address">Indisponibil (adresă invalidă)</string>
     <string name="app_error_title_pair">Asocierea nu a reușit</string>
-    <string name="app_error_title_load_sessions">Nu s-au putut încărca sesiunile</string>
+    <string name="app_error_title_load_sessions">Încărcarea chaturilor nu a reușit</string>
     <string name="app_error_title_connect">Nu s-a putut conecta la %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Conectarea la %1$s nu a reușit</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">server</string>
+    <string name="app_resonance_server_fallback_name">Computerul tău</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nume</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Clipboardul este gol</string>
     <string name="app_paste_not_a_pairing_link">Acesta nu este un link de asociere</string>
-    <string name="app_server_no_longer_saved">Acest server nu mai este salvat pe acest %1$s. Conectează-te din nou la el pentru a deschide sesiunea.</string>
-    <string name="app_session_no_longer_available">Este posibil ca sesiunea să fi fost ștearsă sau serverul să fie indisponibil.</string>
+    <string name="app_server_no_longer_saved">Acest server nu mai este salvat pe %1$s. Conectează-te din nou la el pentru a deschide chatul.</string>
+    <string name="app_session_no_longer_available">Poate a fost șters sau serverul poate fi indisponibil.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectat la %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Ca să îți ștergi contul, deconectează-te, autentifică-te din nou și șterge-l în cel mult 5 minute. Astfel ne asigurăm că ești tu.</string>
     <string name="app_account_delete_apple_plan">Ai un abonament prin App Store. Anulează-l mai întâi acolo, apoi șterge contul.</string>
     <string name="app_account_delete_failed">Contul nu a putut fi șters. Încearcă din nou sau scrie la support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Încă nu ai servere în cont. Deschide OpenRho desktop pe serverul tău și autentifică-te acolo cu același cont.</string>
+    <string name="app_account_no_servers">Încă nu ai servere pe contul tău. Deschide OpenRho pe computerul tău și autentifică-te acolo cu același cont.</string>
     <string name="app_account_server_online">Online</string>
     <string name="app_account_server_offline">Offline</string>
     <string name="app_account_no_browser">Pe acest telefon nu există un browser pentru autentificare. Instalează sau activează un browser, apoi încearcă din nou.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Păstrez planul meu</string>
     <string name="app_plans_cancel_at_google">Anulează de la Google</string>
     <string name="app_plans_delete_first">Google Play încă îți reînnoiește planul. Anulează-l întâi acolo, apoi șterge-ți contul.</string>
-    <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere OpenRho. În OpenRho desktop pe serverul tău, deschide Settings → Pairing, apoi scanează codul QR sau copiază linkul.</string>
+    <string name="app_pairing_invalid_code">Acela nu este un cod de asociere OpenRho. În OpenRho de pe computerul tău, deschide Machines → Pair a Phone (în versiunile mai vechi: Settings → Pairing), apoi scanează-i codul QR sau copiază linkul.</string>
     <string name="app_pairing_unusable_address">Nu s-a putut folosi adresa „%1$s” din acest cod de asociere: %2$s.</string>
-    <string name="app_pairing_loopback">Acest server ascultă doar pe localhost, așa că nu te poți conecta la el de pe %1$s. Asociază în schimb din Settings → Pairing în OpenRho desktop, care funcționează din orice rețea.</string>
+    <string name="app_pairing_loopback">Serverul acela ascultă doar pe localhost, deci nu poate fi atins de pe %1$s. Asociază din Machines → Pair a Phone în OpenRho de pe computerul tău (în versiunile mai vechi: Settings → Pairing), care funcționează de pe orice rețea.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Serverul către care ai distribuit nu mai este salvat pe acest dispozitiv. Conectează-te din nou la el, apoi distribuie din nou.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">folosit ultima dată</string>
-    <string name="app_server_form_hint_new">Lipește linkul de asociere din Setări → Asociere în OpenRho desktop sau folosește adresa și parola cu care rulează serverul tău OpenRho.</string>
+    <string name="app_server_form_hint_new">Lipește linkul de asociere din Machines → Pair a Phone în OpenRho de pe computerul tău (în versiunile mai vechi: Settings → Pairing), sau folosește adresa și parola cu care rulează serverul tău OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Modificările se salvează când serverul se conectează. Acest server a fost asociat, deci parola sa este un token de sesiune; scanează un cod de asociere nou în loc să o schimbi.</string>
     <string name="app_server_form_hint_edit">Modificările se salvează când serverul se conectează.</string>
-    <string name="app_account_unreachable">Autentificarea nu este disponibilă momentan. Verifică internetul, sau conectează-ți serverul.</string>
+    <string name="app_account_unreachable">Autentificarea nu poate fi accesată chiar acum. Verifică-ți internetul sau conectează-ți computerul.</string>
 </resources>
