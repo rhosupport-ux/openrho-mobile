@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Choisir où commence la discussion</string>
     <string name="session_draft_computer_choose">Choisir Ordinateur</string>
+    <string name="session_place_copy">Copier le chemin</string>
+    <string name="session_place_whole">Afficher le chemin complet</string>
+    <string name="session_place_search">Rechercher ou coller un chemin</string>
+    <string name="session_place_open_path">Ouvrir %1$s</string>
     <string name="session_project_choose_folder">Choisir un dossier…</string>
     <string name="session_project_all_projects">Tous les projets</string>
     <string name="session_project_selected_description">Sélectionné</string>

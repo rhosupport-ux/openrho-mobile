@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Изаберите где сесија почиње</string>
     <string name="session_draft_computer_choose">Изабери рачунар</string>
+    <string name="session_place_copy">Копирај путању</string>
+    <string name="session_place_whole">Прикажи целу путању</string>
+    <string name="session_place_search">Претражите или налепите путању</string>
+    <string name="session_place_open_path">Отвори %1$s</string>
     <string name="session_project_choose_folder">Изаберите фасциклу…</string>
     <string name="session_project_all_projects">Сви пројекти</string>
     <string name="session_project_selected_description">Изабрано</string>

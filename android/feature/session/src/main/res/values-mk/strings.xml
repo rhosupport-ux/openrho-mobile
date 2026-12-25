@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Избери каде да започне сесијата</string>
     <string name="session_draft_computer_choose">Изберете сервер</string>
+    <string name="session_place_copy">Копирај патека</string>
+    <string name="session_place_whole">Прикажи ја целата патека</string>
+    <string name="session_place_search">Пребарајте или залепете патека</string>
+    <string name="session_place_open_path">Отвори %1$s</string>
     <string name="session_project_choose_folder">Изберете папка…</string>
     <string name="session_project_all_projects">Сите проекти</string>
     <string name="session_project_selected_description">Избрано</string>

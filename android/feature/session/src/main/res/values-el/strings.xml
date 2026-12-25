@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Επιλέξτε πού ξεκινά η συνομιλία</string>
     <string name="session_draft_computer_choose">Επιλέξτε τον υπολογιστή</string>
+    <string name="session_place_copy">Αντιγραφή διαδρομής</string>
+    <string name="session_place_whole">Εμφάνιση ολόκληρης της διαδρομής</string>
+    <string name="session_place_search">Αναζητήστε ή επικολλήστε διαδρομή</string>
+    <string name="session_place_open_path">Άνοιγμα %1$s</string>
     <string name="session_project_choose_folder">Επιλογή φακέλου…</string>
     <string name="session_project_all_projects">Όλα τα έργα</string>
     <string name="session_project_selected_description">Επιλεγμένο</string>

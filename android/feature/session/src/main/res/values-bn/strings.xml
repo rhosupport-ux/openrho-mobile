@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">সেশন কোথায় শুরু হবে বেছে নিন</string>
     <string name="session_draft_computer_choose">সার্ভার বেছে নিন</string>
+    <string name="session_place_copy">পাথ কপি করুন</string>
+    <string name="session_place_whole">পুরো পাথ দেখান</string>
+    <string name="session_place_search">খুঁজুন, বা একটি পাথ পেস্ট করুন</string>
+    <string name="session_place_open_path">%1$s খুলুন</string>
     <string name="session_project_choose_folder">ফোল্ডার নির্বাচন করুন…</string>
     <string name="session_project_all_projects">সব প্রকল্প</string>
     <string name="session_project_selected_description">নির্বাচিত</string>

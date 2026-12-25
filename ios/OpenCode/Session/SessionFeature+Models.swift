@@ -176,6 +176,32 @@ extension SessionFeature {
     case let .draftProjectTapped(project):
       return pickProject(project, byHand: true, &state)
 
+    case .placeShown:
+      guard state.canChooseProject, let directory = state.draftProject?.directory else { return .none }
+      let server = state.server
+      return .run { send in
+        do throws(OpenCodeClientError) {
+          _ = try await openCodeClient.listDirectory(server, directory)
+          await send(.placeChecked(directory: directory, isGone: false))
+        } catch {
+          // The computer answers 500 for a folder that isn't there; no answer
+          // at all says nothing about it. One in trouble answers 500 to
+          // everything: it has to list its own folder first.
+          guard error.statusCode == 500 || error.statusCode == 404 else { return }
+          guard (try? await openCodeClient.listDirectory(server, nil)) != nil else { return }
+          await send(.placeChecked(directory: directory, isGone: true))
+        }
+      }
+      .cancellable(id: CancelID.place, cancelInFlight: true)
+
+    case let .placeChecked(directory, isGone):
+      if isGone, state.draftProject?.directory == directory {
+        state.goneFolder = directory
+      } else if !isGone, state.goneFolder == directory {
+        state.goneFolder = nil
+      }
+      return .none
+
     case let .serverPicked(server):
       return .send(.delegate(.switchServer(server)))
 

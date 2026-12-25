@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">इस कंप्यूटर में चैट कनेक्टर नहीं हैं। इस पर OpenRho अपडेट करें।</string>
     <string name="server_error_archiving_unsupported">यह कंप्यूटर अभी संग्रहण नहीं कर सकता। इस पर OpenRho अपडेट करें।</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">आपका होम फ़ोल्डर</string>
+    <string name="server_place_none">कोई फ़ोल्डर चुनें</string>
+    <string name="server_place_gone">यह फ़ोल्डर अब नहीं है। दूसरा चुनें।</string>
+    <string name="server_place_on">%2$s पर %1$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho को आपके स्थानीय नेटवर्क के डिवाइस से जुड़ने की अनुमति नहीं है। सेटिंग्स में OpenRho के लिए आस-पास के डिवाइस की अनुमति चालू करें, फिर से कोशिश करें।</string>
 

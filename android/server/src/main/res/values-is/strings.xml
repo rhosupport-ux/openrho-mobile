@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Þessi netþjónn hefur ekki setutengla. Uppfærðu OpenRho á honum.</string>
     <string name="server_error_archiving_unsupported">Þessi netþjónn styður ekki geymslu. Uppfærðu OpenRho á netþjóninum þínum.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Heimamappan þín</string>
+    <string name="server_place_none">Veldu möppu</string>
+    <string name="server_place_gone">Þessi mappa er horfin. Veldu aðra.</string>
+    <string name="server_place_on">%1$s á %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho hefur ekki leyfi til að tengjast tækjum á staðarnetinu þínu. Kveiktu á „Nálæg tæki“ fyrir OpenRho í stillingum og reyndu svo aftur.</string>
 

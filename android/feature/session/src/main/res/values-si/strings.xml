@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">සැසිය අරඹන ස්ථානය තෝරන්න</string>
     <string name="session_draft_computer_choose">පරිගණකය තෝරන්න</string>
+    <string name="session_place_copy">මාර්ගය පිටපත් කරන්න</string>
+    <string name="session_place_whole">සම්පූර්ණ මාර්ගය පෙන්වන්න</string>
+    <string name="session_place_search">සොයන්න, නැතහොත් මාර්ගයක් අලවන්න</string>
+    <string name="session_place_open_path">%1$s විවෘත කරන්න</string>
     <string name="session_project_choose_folder">ෆෝල්ඩරය තෝරන්න…</string>
     <string name="session_project_all_projects">සියලු ව්‍යාපෘති</string>
     <string name="session_project_selected_description">තෝරා ඇත</string>

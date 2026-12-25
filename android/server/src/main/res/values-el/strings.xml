@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Αυτός ο υπολογιστής δεν έχει συνδετήρες συνομιλίας. Ενημερώστε το OpenRho σε αυτόν.</string>
     <string name="server_error_archiving_unsupported">Αυτός ο υπολογιστής δεν αρχειοθετεί ακόμη. Ενημερώστε το OpenRho σε αυτόν.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Ο προσωπικός σας φάκελος</string>
+    <string name="server_place_none">Επιλέξτε φάκελο</string>
+    <string name="server_place_gone">Αυτός ο φάκελος δεν υπάρχει πια. Επιλέξτε άλλον.</string>
+    <string name="server_place_on">%1$s στο %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">Το OpenRho δεν έχει άδεια πρόσβασης σε συσκευές του τοπικού δικτύου σας. Ενεργοποιήστε την άδεια «Κοντινές συσκευές» για το OpenRho στις Ρυθμίσεις και δοκιμάστε ξανά.</string>
 

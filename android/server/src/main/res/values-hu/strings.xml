@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Ezen a számítógépen nincsenek csevegés-csatlakozók. Frissítse az OpenRho-t rajta.</string>
     <string name="server_error_archiving_unsupported">Ez a számítógép még nem tud archiválni. Frissítse az OpenRho-t rajta.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Az Ön saját mappája</string>
+    <string name="server_place_none">Válasszon mappát</string>
+    <string name="server_place_gone">Ez a mappa már nincs meg. Válasszon másikat.</string>
+    <string name="server_place_on">%1$s itt: %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">Az OpenRho nem férhet hozzá a helyi hálózat eszközeihez. Engedélyezze a Közeli eszközök hozzáférést az OpenRho számára a Beállításokban, majd próbálja újra.</string>
 
