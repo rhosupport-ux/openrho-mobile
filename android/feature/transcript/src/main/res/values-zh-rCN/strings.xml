@@ -158,7 +158,34 @@
         <item quantity="other">%1$d 次思考</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s，%2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s，%2$s 等</string>
+    <string name="transcript_tools_searched_web">搜索了网页</string>
+    <string name="transcript_tools_searched_files">搜索了文件</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">读取了 %1$s</string>
+    <string name="transcript_tools_changed_one">修改了 %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="other">读取了 %1$d 个页面</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="other">读取了 %1$d 个文件</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="other">修改了 %1$d 个文件</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="other">运行了 %1$d 条命令</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="other">运行了 %1$d 个脚本</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="other">询问了 %1$d 个智能体</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="other">%1$s 使用了 %2$d 次</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">问题</string>

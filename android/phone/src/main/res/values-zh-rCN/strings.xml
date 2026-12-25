@@ -1,3 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">模型下载</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">已在 %1$d%% 处暂停</string>
+    <string name="phone_download_checking">正在检查文件…</string>
+    <string name="phone_download_ready">已就绪</string>
+    <string name="phone_download_failed">无法下载</string>
+    <string name="phone_download_waiting">等待中</string>
+    <string name="phone_download_pause">暂停</string>
 </resources>

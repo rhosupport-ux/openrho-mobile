@@ -129,6 +129,7 @@
     <string name="voice_diagnosis_missing_phone_key">添加你的 %1$s API 密钥，即可从此%2$s发起通话。</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">这部手机暂时无法把语音转成文字。请稍后再试。</string>
     <string name="voice_error_microphone_denied">请在设置中允许使用麦克风，才能和你的智能体通话。</string>
     <string name="voice_error_audio_format_unavailable">不支持此音频硬件格式。</string>
     <string name="voice_error_audio_engine_rejected">无法启动通话音频，请稍后再试。</string>
@@ -196,15 +197,34 @@
     <string name="voice_maker_problem_check_key">检查密钥</string>
     <string name="voice_maker_problem_add_key">在你的电脑上添加密钥</string>
     <string name="voice_maker_problem_no_credit">余额用完了</string>
+    <string name="voice_maker_problem_busy">忙碌中。请稍后再试</string>
+    <string name="voice_maker_problem_too_long">对它来说太长了</string>
+    <string name="voice_maker_problem_unsupported">此模型无法做到</string>
+    <string name="voice_maker_problem_maker_down">没有回应</string>
     <string name="voice_maker_says_key_refused">%1$s 不接受你电脑上的密钥。</string>
     <string name="voice_maker_says_no_key">%1$s 在你的电脑上没有密钥。</string>
     <string name="voice_maker_says_no_credit">%1$s 没有余额了。</string>
+    <string name="voice_maker_says_busy">%1$s 现在很忙。</string>
     <string name="voice_maker_says_too_long">%1$s 读不了这么多文本。</string>
     <string name="voice_maker_says_unsupported">%1$s 无法用那个声音朗读。</string>
+    <string name="voice_maker_says_maker_down">%1$s 没有回应。</string>
+    <string name="voice_maker_says_no_answer">%1$s 没有回应。</string>
     <string name="voice_maker_needs_newer_openrho">你的电脑需要更新 OpenRho。</string>
     <string name="voice_maker_reads_instead">%1$s，你的 %2$s 来读这条。</string>
+    <string name="voice_maker_writes_instead">%1$s 你的%2$s记下了这个。</string>
+    <string name="voice_maker_error_broken">无法完成音频</string>
     <string name="voice_maker_error_needs_update">在电脑上更新 OpenRho</string>
+    <string name="voice_maker_sample_text">你好，我已准备好为你朗读回答。</string>
+    <string name="voice_maker_price_see">价格：见 %1$s</string>
+    <string name="voice_maker_price_free">免费</string>
+    <string name="voice_maker_price_hour">每小时</string>
+    <string name="voice_maker_price_a_unit">每%1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">输入 %1$s，输出 %2$s %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">每 %2$s %1$s 额度</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="other">%1$d 个声音</item>
     </plurals>
 </resources>
