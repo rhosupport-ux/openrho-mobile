@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">채팅 실행</string>
     <string name="system_channel_session_updates">채팅 업데이트</string>
     <string name="system_channel_shared_items">공유 항목</string>
+    <string name="system_channel_mail">메일</string>
     <string name="system_channel_push_attention">확인 필요</string>
     <string name="system_channel_push_finished">완료됨</string>
     <string name="system_channel_push_failed">실패</string>
@@ -179,4 +180,15 @@
     <string name="system_share_sessions_title">채팅</string>
     <string name="system_share_pinned_header">고정됨</string>
     <string name="system_share_recents_header">최근</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">메일 %1$d통이 확인을 기다려요</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">새 메일 %1$d통</item>
+    </plurals>
+    <string name="system_mail_not_sorted">아직 분류 안 됨. 페이지를 열어 중요한 것을 확인하세요.</string>
 </resources>
