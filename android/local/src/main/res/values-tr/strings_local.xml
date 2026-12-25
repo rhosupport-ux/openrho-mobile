@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">Bu sohbet artık mevcut değil</string>
     <string name="local_chat_delete_failed">Bu oturum silinemedi</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Bu sohbet bu %1$s üzerinde kaydedilemedi</string>
     <string name="local_still_answering">Hâlâ yanıtlanıyor. Önce durdurun ya da bekleyin.</string>
     <string name="local_answering_elsewhere">Başka bir oturumda hâlâ yanıtlanıyor. Önce onu durdurun ya da bekleyin.</string>
     <string name="local_text_only">Bu %1$s üzerindeki model yalnızca metin okur. Bunu bilgisayarınıza gönderin.</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">Uygulamadan ayrıldığınızda yanıt durdu. Bu %1$s üzerindeki bir model yalnızca uygulama açıkken yanıt verebilir.</string>
     <string name="local_tool_stopped">Durduruldu</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$s henüz bir sohbeti devralamıyor. Oradaki OpenRho\'u güncelleyin.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Bu sohbeti %1$s devralamadı. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">Bu sohbetin modeli bu %1$s üzerinde artık yok. Başka bir model seçin.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Oturum açma kapatıldı, bu yüzden hiçbir şey değişmedi. Hazır olduğunuzda yeniden dokunun.</string>

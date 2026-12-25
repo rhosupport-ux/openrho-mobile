@@ -66,20 +66,21 @@
     <!-- OpenRhoClientError.kt -->
     <string name="server_error_unreachable">OpenRho sunucusuna ulaşılamadı</string>
     <string name="server_error_folder_gone">Klasör artık mevcut değil</string>
-    <string name="server_error_uploads_unsupported">Bu sunucu dosya eklerini desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
-    <string name="server_error_archiving_unsupported">Bu sunucu arşivlemeyi desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
+    <string name="server_error_uploads_unsupported">Bu bilgisayar henüz dosya kabul etmiyor. OpenRho\'u orada güncelleyin.</string>
+    <string name="server_error_chat_connectors_unsupported">Bu bilgisayarda sohbet bağlayıcısı yok. OpenRho\'u orada güncelleyin.</string>
+    <string name="server_error_archiving_unsupported">Bu bilgisayar henüz arşivlemiyor. OpenRho\'u orada güncelleyin.</string>
 
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho\'un yerel ağınızdaki cihazlara erişim izni yok. Ayarlar\'da OpenRho için Yakındaki cihazlar iznini açıp tekrar deneyin.</string>
 
     <!-- SessionTitle.kt -->
-    <string name="server_session_title_untitled">Adsız oturum</string>
+    <string name="server_session_title_untitled">Yeni sohbet</string>
 
     <!-- OpenRhoToolCall.kt, LiveTranscript.kt -->
     <string name="server_tool_shell">Kabuk</string>
     <string name="server_tool_shell_killed">Kabuk zorla sonlandırıldı</string>
     <string name="server_tool_shell_exit_code">Komut %1$d koduyla sonlandı</string>
-    <string name="server_notice_session_update">Oturum güncellemesi</string>
+    <string name="server_notice_session_update">Sohbet güncellemesi</string>
 
     <!-- ConnectionFailureDetail.kt -->
     <string name="server_connection_failed">Bağlantı başarısız</string>
@@ -102,8 +103,8 @@
     <string name="server_pairing_origin_path">bir yol içeriyor; sunucu, adresin kökünde olmalı</string>
 
     <!-- OpenRhoServerFriendlyName.kt: an unnamed server -->
-    <string name="server_friendly_name_fallback">Sunucu</string>
-    <string name="server_friendly_name_numbered">Sunucu %1$s</string>
+    <string name="server_friendly_name_fallback">Bilgisayarınız</string>
+    <string name="server_friendly_name_numbered">Bilgisayar %1$s</string>
 
     <!-- OpenRhoClientOperations.kt -->
     <string name="server_error_prompt_unconfirmed">Mesaj gönderildikten sonra bağlantı koptu. Mesaj ulaşmış olabilir.</string>
@@ -114,8 +115,8 @@
     <string name="server_error_load_server_details">Sunucu ayrıntıları yüklenemedi</string>
 
     <!-- LiveConnection.kt -->
-    <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu ya da zaten kullanıldı. OpenRho masaüstünde yenisini oluşturun (Ayarlar → Eşleştiriliyor).</string>
-    <string name="server_error_pairing_unsupported">Bu sunucu eşleştirme bağlantılarını desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin ya da sunucuyu elle girin.</string>
+    <string name="server_error_pairing_expired">Bu eşleştirme kodunun süresi doldu ya da zaten kullanıldı. Bilgisayarınızdaki OpenRho\'da yenisini oluşturun: Makine → Telefon Eşleştir (eski sürümler: Ayarlar → Eşleştirme).</string>
+    <string name="server_error_pairing_unsupported">Bu bilgisayar henüz eşleştirme bağlantılarını bilmiyor. OpenRho\'u orada güncelleyin ya da adresini kendiniz girin.</string>
 
     <!-- LiveEvents.kt, LiveTransport.kt, LiveFiles.kt, MediaReferenceFetch.kt, SharedEvents.kt -->
     <string name="server_error_invalid_url">Geçerli bir HTTP veya HTTPS sunucu URL\'si girin.</string>
@@ -130,9 +131,9 @@
     <string name="server_error_list_folder">Sunucu bu klasörün içeriğini listeleyemedi</string>
 
     <!-- LiveFamily.kt, LiveSessions.kt, OpenRhoReadCache.kt -->
-    <string name="server_error_load_projects_and_sessions">Projeler ve oturumlar yüklenemedi</string>
-    <string name="server_error_load_session_family">Oturum ailesi yüklenemedi</string>
-    <string name="server_error_load_session_ancestry">Etkin oturumun üst oturumları yüklenemedi</string>
+    <string name="server_error_load_projects_and_sessions">Projeler ve sohbetler yüklenemedi</string>
+    <string name="server_error_load_session_family">Sohbetin yardımcıları yüklenemedi</string>
+    <string name="server_error_load_session_ancestry">Etkin sohbet yüklenemedi</string>
 
     <!-- LiveRequests.kt: a question settled elsewhere -->
     <string name="server_request_already_answered_elsewhere">Başka bir yerde zaten yanıtlandı</string>

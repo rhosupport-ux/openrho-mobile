@@ -10,7 +10,7 @@
     <string name="settings_themes_search_placeholder">Tema ara</string>
     <string name="settings_themes_no_matches">Eşleşen tema yok</string>
     <string name="settings_themes_preview_description">Konuşma dökümü önizlemesi</string>
-    <string name="settings_themes_preview_user_message">Oturum ekranını iyileştirmeme yardım et. Bulduklarını göster ve değişiklikleri açıkla.</string>
+    <string name="settings_themes_preview_user_message">Sohbet ekranını iyileştirmeme yardım et. Bulduklarını göster ve değişiklikleri açıkla.</string>
     <string name="settings_themes_preview_reply">%1$s içinde düzen sorununu buldum. Konuşma dökümü ve mesaj yazma alanı mevcut yüksekliği paylaşıyor; bu yüzden klavye iyi bir zorlayıcı test sağlıyor.</string>
 
     <!-- Language -->
@@ -55,13 +55,13 @@
     <string name="settings_email_support">Desteğe e-posta gönder</string>
     <string name="settings_privacy_policy">Gizlilik politikası</string>
     <string name="settings_notifications_kind_other_agents">Kendi Claude veya Codex sorularınız</string>
-    <string name="settings_notifications_off_footer">Bir oturum tamamlandığında, soru sorduğunda veya izin gerektiğinde bildirim alın.</string>
+    <string name="settings_notifications_off_footer">Bir sohbet bitince, soru sorunca ya da izin gerektiğinde bildirim alın.</string>
     <string name="settings_notifications_blocked_footer">Android ayarlarında OpenRho için bildirimler kapalı.</string>
-    <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
+    <string name="settings_notifications_unsupported_footer">Bu bilgisayar henüz bildirim göndermiyor. OpenRho\'yu onun üzerinde güncelleyin.</string>
     <string name="settings_notifications_open_android_settings">Android ayarlarını aç</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Oturumlar</string>
+    <string name="settings_sessions_title">Sohbetler</string>
     <string name="settings_sessions_composer_header">Mesaj yazma alanı</string>
     <string name="settings_sessions_return_key_sends">Enter tuşuyla gönder</string>
     <string name="settings_sessions_dictation">Dikte</string>
@@ -79,15 +79,15 @@
     <string name="settings_sessions_thinking_open">Her zaman açık</string>
     <string name="settings_sessions_thinking_folded">Katlanmış</string>
     <string name="settings_sessions_thinking_hidden">Gizli</string>
-    <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
+    <string name="settings_sessions_new_sessions_header">Yeni sohbetler</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>
     <string name="settings_sessions_default_agent">Varsayılan ajan</string>
-    <string name="settings_sessions_list_header">Oturum listesi</string>
+    <string name="settings_sessions_list_header">Sohbet listesi</string>
     <string name="settings_sessions_group_by">Gruplama</string>
-    <string name="settings_sessions_open_sessions">Açık oturumlar</string>
-    <string name="settings_sessions_open_sessions_footer">Açık oturumlar, açtığınız oturumları kapatana kadar listenin en üstünde tutar.</string>
-    <string name="settings_sessions_servers_header">Oturumları şuradan göster</string>
-    <string name="settings_sessions_servers_footer">Oturum listesi diğer sunucularınızdaki oturumları da gösterir. Birini açtığınızda o sunucuya geçilir.</string>
+    <string name="settings_sessions_open_sessions">Açık sohbetler</string>
+    <string name="settings_sessions_open_sessions_footer">Açık sohbetler, açtığınız sohbetleri siz kapatana kadar listenin en üstünde tutar.</string>
+    <string name="settings_sessions_servers_header">Şu sunuculardan sohbetleri göster</string>
+    <string name="settings_sessions_servers_footer">Sohbet listesi diğer sunucularınızdaki sohbetleri de gösterir. Birini açtığınızda o sunucuya geçersiniz.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">%1$d sunucuyu göster</item>
         <item quantity="other">%1$d sunucunun tümünü göster</item>
@@ -212,6 +212,7 @@
     <string name="settings_connectors_allow_away">Siz sormadan, bilgisayarınızda da %1$s kullanacak.</string>
     <string name="settings_connectors_no_lock">Bu telefonda ekran kilidi yok. Android ayarlarından bir kilit belirleyin, ardından tekrar İzinli seçeneğini seçin.</string>
     <string name="settings_connectors_may_note">Sor: Ajanlar kullanmadan önce her seferinde sorar. İzinli: Yalnızca göndermeden veya silmeden önce sorarlar. Asla: Hiçbir ajan kullanmaz. Okur (siz seçene kadar): Ajanlar bununla okur ve bir şey değiştirmeden önce sorar.</string>
+    <string name="settings_connectors_unknown_reason">Bilgisayar bu bağlayıcının ne olduğunu söylemedi.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Açık</string>
@@ -225,21 +226,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Görev devredici</string>
     <string name="settings_delegator_other_server_note">“%1$s” başka bir sunucuda. Bu sunucudan birini seçin veya sunucuyu değiştirin.</string>
-    <string name="settings_delegator_mode_footer">Yerleşik seçenek, oturum olmadan OpenAI üzerinde çalışır. OpenRho oturumu ise sunucunuzdaki bir oturumda çalışır.</string>
+    <string name="settings_delegator_mode_footer">Yerleşik, sohbet olmadan OpenAI üzerinde çalışır. OpenRho Chat ise bilgisayarınızdaki bir sohbette çalışır.</string>
     <string name="settings_delegator_built_in">Yerleşik</string>
-    <string name="settings_delegator_opencode_session">OpenRho oturumu</string>
-    <string name="settings_delegator_target_header">Hedef oturum</string>
-    <string name="settings_delegator_target_footer">Otomatik, bu sunucuda bir “Ses” oturumu kullanır. Görüntülenen oturum ise ekrandaki oturumu kullanır.</string>
+    <string name="settings_delegator_opencode_session">OpenRho Chat</string>
+    <string name="settings_delegator_target_header">Sohbet hedefi</string>
+    <string name="settings_delegator_target_footer">Otomatik, bu sunucudaki bir “Sesli” sohbetini kullanır. Görüntülenen sohbet ise ekrandaki sohbeti kullanır.</string>
     <string name="settings_delegator_automatic">Otomatik</string>
-    <string name="settings_delegator_viewed_session">Görüntülenen oturum</string>
-    <string name="settings_delegator_search_placeholder">Oturum ara</string>
-    <string name="settings_delegator_sessions_header">Oturum seç</string>
-    <string name="settings_delegator_sessions_footer">Seçilen oturumun modeli değişmez.</string>
-    <string name="settings_delegator_no_sessions">Bu sunucuda oturum yok</string>
-    <string name="settings_delegator_no_matching_sessions">Eşleşen oturum yok</string>
-    <string name="settings_delegator_new_session">Yeni oturum</string>
+    <string name="settings_delegator_viewed_session">Görüntülenen sohbet</string>
+    <string name="settings_delegator_search_placeholder">Sohbet ara</string>
+    <string name="settings_delegator_sessions_header">Bir sohbet seçin</string>
+    <string name="settings_delegator_sessions_footer">Seçilen sohbet modelini korur.</string>
+    <string name="settings_delegator_no_sessions">Bu sunucuda sohbet yok</string>
+    <string name="settings_delegator_no_matching_sessions">Eşleşen sohbet yok</string>
+    <string name="settings_delegator_new_session">Yeni sohbet</string>
     <string name="settings_delegator_direct">Doğrudan</string>
-    <string name="settings_delegator_direct_session_unavailable">Doğrudan · Oturum mevcut değil</string>
+    <string name="settings_delegator_direct_session_unavailable">Doğrudan · Sohbet mevcut değil</string>
     <string name="settings_delegator_another_server">%1$s · Başka sunucu</string>
 
     <!-- Voice › Key Editor -->
@@ -280,7 +281,7 @@
     <string name="settings_voice_read_aloud_sample">Merhaba, ben Rho. Yanıtlarınızı böyle okuyorum.</string>
     <string name="settings_voice_read_aloud_failed">Bu ses çalınamadı.</string>
     <string name="settings_voice_calls_header">Aramalar</string>
-    <string name="settings_voice_raise_to_talk_hint">Bir oturumdayken telefonu kulağınıza götürdüğünüzde ahizeden arama başlatmayı açın veya kapatın</string>
+    <string name="settings_voice_raise_to_talk_hint">Bir sohbetde telefonu kulağınıza götürdüğünüzde aramayı kulaklıktan başlatmayı açıp kapatır</string>
     <string name="settings_voice_enable">Sesi etkinleştir</string>
     <string name="settings_voice_model">Model</string>
     <string name="settings_voice_model_description">Ses modeli</string>
@@ -346,7 +347,7 @@
     <string name="settings_servers_edit_server">%1$s sunucusunu düzenle…</string>
     <string name="settings_servers_rename_message">Bu adı yalnızca bu %1$s kullanır. Sunucunun kendi adını kullanmak için boş bırakın.</string>
     <string name="settings_servers_remove_title">%1$s kaldırılsın mı?</string>
-    <string name="settings_servers_remove_message">Bu %1$s üzerinde kayıtlı adres ve parola silinir. Sunucudaki oturumlar etkilenmez.</string>
+    <string name="settings_servers_remove_message">Bu, bu %1$s üzerindeki adresi ve parolayı unutur. Sohbetleriniz orada kalır.</string>
     <string name="settings_servers_remove_server">Sunucuyu kaldır</string>
     <string name="settings_servers_current_server_state">Geçerli sunucu, %1$s</string>
     <string name="settings_servers_switch_label">Bu sunucuya geç</string>
@@ -361,12 +362,18 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Yapıştır</string>
     <string name="settings_pairing_no_camera_title">Kamera yok</string>
-    <string name="settings_pairing_no_camera_message">Sunucunuzdaki OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden eşleştirme bağlantısını kopyalayıp buraya yapıştırın.</string>
+    <string name="settings_pairing_no_camera_message">Bilgisayarınızdaki OpenRho\'da Machines → Pair a Phone bölümünden eşleştirme bağlantısını kopyalayın (daha eski sürümler: Settings → Pairing), sonra buraya yapıştırın.</string>
     <string name="settings_pairing_camera_off_title">Kamera erişimi kapalı</string>
     <string name="settings_pairing_camera_off_message">QR kodunu taramak için Ayarlar\'dan kameraya erişim izni verin ya da OpenRho masaüstünden eşleştirme bağlantısını yapıştırın.</string>
     <string name="settings_pairing_nothing_to_paste_title">Yapıştırılacak bir şey yok</string>
-    <string name="settings_pairing_nothing_to_paste_message">Panonuzda eşleştirme bağlantısı yok. OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden kopyalayın, sonra tekrar deneyin.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Panonuzda bir eşleştirme bağlantısı yok. Bilgisayarınızdaki OpenRho\'da Machines → Pair a Phone bölümünden kopyalayın (daha eski sürümler: Settings → Pairing), sonra tekrar deneyin.</string>
     <string name="settings_pairing_point_camera">Kameranızı QR koduna doğrultun</string>
     <string name="settings_pairing_paste_link">Eşleştirme bağlantısını yapıştır</string>
-    <string name="settings_pairing_computer_hint">Sunucunuzda, OpenRho masaüstünde Ayarlar → Eşleştirme bölümünü açın ya da terminalde rho pair komutunu çalıştırın.</string>
+    <string name="settings_pairing_computer_hint">Bilgisayarınızdaki OpenRho\'da Machines → Pair a Phone bölümünü açın (daha eski sürümler: Settings → Pairing) ya da bir terminalde rho pair çalıştırın.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_update">Bunu görmek için bu bilgisayarda OpenRho\'yu güncelleyin</string>
+    <string name="settings_at_work_now_add_computer">Ajanlarını görmek için bir bilgisayar ekleyin.</string>
+    <string name="settings_at_work_now_untitled">Yeni sohbet</string>
+    <string name="settings_at_work_now_opens">Bu sohbeti açar</string>
 </resources>

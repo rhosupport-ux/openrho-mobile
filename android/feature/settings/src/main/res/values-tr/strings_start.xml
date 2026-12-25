@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_start_intro">Ne istediğinizi anlatın.\nİşi kendi bilgisayarınızda o yapar.</string>
+    <string name="settings_start_models_title">Her modeli kullanın: bizden olanlar, kendi anahtarınız ya da kendi bilgisayarınızda çalışan ücretsiz olanlar.</string>
+    <string name="settings_start_brain_here_note">Bilgisayarınızda çalışır, ücretsiz. Nasıl yapılacağını gösteriyoruz</string>
+    <string name="settings_start_keep_title">Sohbetleriniz ve dosyalarınız sizde kalır.</string>
+    <string name="settings_start_server_intro">Sunucu, açık kalan bir bilgisayardır. Sizinkisi kapalıyken ajanınız orada çalışmaya devam eder.</string>
+    <string name="settings_start_choose_sign_in_note">Apple, Google, GitHub veya e-posta. Bilgisayarınızı kendisi bulur</string>
+    <string name="settings_start_choose_computer">Bilgisayarımı bağla</string>
+    <string name="settings_start_connect_title">Bilgisayarınızı bağlayın</string>
+    <string name="settings_start_connect_intro">OpenRho kendi bilgisayarınızda çalışır. Bağlayın, her yerden onunla konuşabilirsiniz.</string>
+    <string name="settings_start_connect_scan">Bilgisayarımdaki kodu tarayın</string>
+    <string name="settings_start_connect_signed_in">Bilgisayarda da oturum açtınız mı? O zaman burada kendiliğinden görünür.</string>
+    <string name="settings_start_link_title">Bunu bilgisayarınızda açın</string>
+    <string name="settings_start_tab_chat">Sohbet</string>
+    <string name="settings_start_print_by">3B motorumuzla daha önce yapıldı. Editör kendi bilgisayarınızda ya da iPad\'inizde çalışır.</string>
+    <string name="settings_start_servers_line">Sürekli açık kalan bir bilgisayar: sizinkisi kapalıyken yapay zekânız çalışmaya devam eder.</string>
+    <string name="settings_start_card_skill">Yapay zekânız bunu öğrenir. Kendi bilgisayarınızda çalışır.</string>
+    <string name="settings_start_card_model">Herhangi bir sohbette seçin, kendi anahtarınızla ya da planınızla kullanın.</string>
+    <string name="settings_start_card_ours">Yapay zekânız bunu bilgisayarınızdan kullanır.</string>
+    <string name="settings_start_ask_model">Bir sohbette seçin</string>
+    <string name="settings_start_sample_note">Yalnızca bakmak için örnek bir sohbet. Görsel ve yanıt gerçek.</string>
     <string name="settings_start_you_signed_in">%1$s ile oturum açıldı</string>
     <string name="settings_start_you_sign_in">Oturum aç</string>
     <string name="settings_start_you_sign_out">Oturumu kapat</string>
