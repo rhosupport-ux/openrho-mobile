@@ -536,12 +536,13 @@ extension SessionFeature {
     page: PageShareRequest? = nil,
     mentions: OpenCodeAutocompleteMentions? = nil,
     chips: [ComposerAutocompleteChip] = [],
+    connectors: [String] = [],
     isRetry: Bool,
     in state: inout State
   ) -> Effect<Action> {
     let target: SendTarget
     if let session = state.session {
-      target = .existing(sessionID: session.id)
+      target = .existing(sessionID: session.id, directory: session.directory)
     } else if state.isChatSide, let chatHome = state.chatHome {
       // A Chat chat's folder is made by the computer when it creates the session, named for its ID.
       target = .newSession(directory: chatHome, chatHome: chatHome, chatDay: date.now)
@@ -588,7 +589,8 @@ extension SessionFeature {
       messageID: messageID, text: text, attachments: attachments, files: files,
       wasRunning: wasRunning, delivery: delivery, requestEpoch: requestEpoch, model: model, agent: agent, page: page,
       mentions: mentions, chips: chips,
-      connectors: state.session == nil && state.isChatSide ? state.chatConnectors.draft : [],
+      // Once the chat exists, only a retry still has some to turn on: its first try stopped before it could.
+      connectors: state.isChatSide ? (state.session == nil ? state.chatConnectors.draft : connectors) : [],
       chatHome: state.session == nil && state.isChatSide ? state.chatHome : nil
     )
     if wasRunning {

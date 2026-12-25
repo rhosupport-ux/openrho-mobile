@@ -46,6 +46,10 @@ struct OpenCodeApp: App {
     Task { await DictationLiveActivityClient.liveValue.endAll() }
     Task { await SessionLiveActivityClient.liveValue.endAll() }
     if !isTesting {
+      Task.detached(priority: .utility) {
+        @Dependency(\.keychainStorage) var keychain
+        keychain.keepOnThisDevice()
+      }
       Task.detached(priority: .utility) { await VoiceCallLogClient.liveValue.recoverInterrupted() }
       // The shapes images were read at before, off the main thread so the
       // first transcript's images open at their own shape without a file read

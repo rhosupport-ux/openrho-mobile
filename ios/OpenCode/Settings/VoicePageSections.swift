@@ -285,9 +285,11 @@ struct VoiceTurnsSection: View {
 /// Whose key a pasted text is, told by how it starts.
 nonisolated enum VoiceKeyOwner: Equatable {
   case openAI, xAI, google
+  /// A chat provider's key, which also starts with "sk-" and has no voice here.
+  case anthropic, openRouter
 
   init?(key: String) {
-    if key.hasPrefix("sk-") { self = .openAI } else if key.hasPrefix("xai-") { self = .xAI } else if key.hasPrefix("AIza") { self = .google } else { return nil }
+    if key.hasPrefix("sk-ant-") { self = .anthropic } else if key.hasPrefix("sk-or-") { self = .openRouter } else if key.hasPrefix("sk-") { self = .openAI } else if key.hasPrefix("xai-") { self = .xAI } else if key.hasPrefix("AIza") { self = .google } else { return nil }
   }
 
   /// The model calls move to with this key.
@@ -295,7 +297,7 @@ nonisolated enum VoiceKeyOwner: Equatable {
     switch self {
     case .openAI: .gptLive
     case .xAI: .grok
-    case .google: nil
+    case .google, .anthropic, .openRouter: nil
     }
   }
 
@@ -304,6 +306,8 @@ nonisolated enum VoiceKeyOwner: Equatable {
     switch self {
     case .openAI: nil
     case .google: "That is a Google key. Google talks run through your computer: add the key there."
+    case .anthropic: "That is an Anthropic key. Voice needs an OpenAI key."
+    case .openRouter: "That is an OpenRouter key. Voice needs an OpenAI key."
     case .xAI: onAccountPage || !VoiceProvider.callable.contains(.xAI) ? "That is an xAI key. This one needs an OpenAI key." : nil
     }
   }

@@ -288,12 +288,16 @@ nonisolated final class PhoneModelsLiveLibrary: Sendable {
     await library.pause(card)
   }
 
-  func delete(_ id: String) async {
-    guard let card = card(id) else { return }
+  func delete(_ id: String) async -> Bool {
+    guard let card = card(id) else { return true }
+    do { try await library.delete(card) } catch {
+      AppLog.app.error("Phone models: delete failed id=\(id)")
+      return false
+    }
     setOverride(nil, for: id)
-    try? await library.delete(card)
     removeFound(card)
     if ThisPhone.inUse == id { await ThisPhone.use(nil) }
+    return true
   }
 
   func usedBytes() async -> Int64 {

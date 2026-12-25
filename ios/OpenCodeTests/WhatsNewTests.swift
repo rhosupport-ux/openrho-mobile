@@ -462,6 +462,17 @@ struct WhatsNewTests {
   }
 
   @Test
+  func whatThisBuildWasMadeWithoutIsNotNews() {
+    let hidden: Set = ["notifications", "your-plan"]
+    #expect(WhatsNewEntry.offered(notifications: true, plans: true) == WhatsNewEntry.all)
+    let without = WhatsNewEntry.offered(notifications: false, plans: false)
+    #expect(without == WhatsNewEntry.all.filter { !hidden.contains($0.id) })
+#if !APP_STORE
+    #expect(without.count == WhatsNewEntry.all.count - hidden.count, "Both notes still carry these IDs")
+#endif
+  }
+
+  @Test
   func shippedEntriesAreWellFormed() {
     let entries = WhatsNewEntry.all
     #expect(Set(entries.map(\.id)).count == entries.count, "IDs are unique")
@@ -716,6 +727,6 @@ struct WhatsNewTryItTests {
 
     let left = replacing(keepsSettings: false)
     #expect(left.home?.whatsNew.isPresented == false)
-    #expect(seenIDs.isSuperset(of: WhatsNewEntry.all.map(\.id)), "Read, then taken away: seen")
+    #expect(seenIDs.isSuperset(of: WhatsNewEntry.offered.map(\.id)), "Read, then taken away: seen")
   }
 }

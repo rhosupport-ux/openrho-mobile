@@ -23,7 +23,7 @@ struct PhoneModelsView: View {
       introSection
       if store.isReading, store.catalog.isEmpty { readingSection }
       if store.link == .offline { noInternetSection }
-      if store.readyNote != nil || store.freedNote != nil { noteSection }
+      if store.readyNote != nil || store.freedNote != nil || store.deleteFailedNote != nil { noteSection }
       onPhoneSection
       offeredSection(.well)
       offeredSection(.slowly)
@@ -98,7 +98,7 @@ struct PhoneModelsView: View {
 
   private var introSection: some View {
     Section {
-      Text("They answer on the phone itself. Free, without internet, and nothing you write leaves it.")
+      Text("They answer on the phone itself. Free, without internet. Your words stay on it, unless you let a connector use them.")
         .font(.subheadline)
         .foregroundStyle(.secondary)
         .listRowBackground(Color.clear)
@@ -133,7 +133,10 @@ struct PhoneModelsView: View {
   private var noteSection: some View {
     Section {
       HStack(alignment: .firstTextBaseline, spacing: 8) {
-        Label(store.readyNote ?? store.freedNote ?? "", systemImage: "checkmark.circle.fill")
+        Label(
+          store.deleteFailedNote ?? store.readyNote ?? store.freedNote ?? "",
+          systemImage: store.deleteFailedNote == nil ? "checkmark.circle.fill" : "exclamationmark.triangle.fill"
+        )
           .font(.subheadline)
           .accessibilityIdentifier("models-note")
         Spacer(minLength: 8)

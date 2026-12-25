@@ -21,7 +21,7 @@ struct WhatsNewFeature {
     /// call before Voice is set up.
     var settingsPage: SettingsPage?
 
-    init(entries: [WhatsNewEntry] = WhatsNewEntry.all) {
+    init(entries: [WhatsNewEntry] = WhatsNewEntry.offered) {
 #if DEBUG || PERF
       WhatsNewFeature.applyLabLaunchState()
 #endif

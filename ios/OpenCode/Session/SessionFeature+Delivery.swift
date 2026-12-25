@@ -195,7 +195,7 @@ extension SessionFeature {
       let sessionID: String
       var created: OpenCodeSession?
       switch (handle.createdSessionID, target) {
-      case let (id?, _), let (nil, .existing(id)):
+      case let (id?, _), let (nil, .existing(id, _)):
         sessionID = id
       case let (nil, .newSession(directory, chatHome, chatDay)):
         creating: while true {
@@ -239,6 +239,8 @@ extension SessionFeature {
       if case let .newSession(_, chatHome, chatDay) = target, let chatHome {
         connectorDirectory = created?.directory
           ?? ChatSideModel.chatFolder(home: chatHome, day: chatDay ?? Date(), id: sessionID)
+      } else if case let .existing(_, directory) = target {
+        connectorDirectory = directory
       } else {
         connectorDirectory = created?.directory
       }
