@@ -17,9 +17,10 @@ struct TerminalsFeature {
     var isSceneActive = true
 
     init(current: OpenCodeServer, saved: [OpenCodeServer]) {
+      let inUse = saved.filter { $0.persistenceID == current.persistenceID }
       let others = saved.filter { $0.persistenceID != current.persistenceID }
         .sorted { $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending }
-      computers = IdentifiedArray(uniqueElements: ([current] + others).filter { !$0.isThisPhone }.map { Computer(server: $0) }, id: \.id)
+      computers = IdentifiedArray(uniqueElements: (inUse + others).map { Computer(server: $0) }, id: \.id)
     }
 
     var isWatching: Bool { isOnScreen && isSceneActive && lock == .open && shell == nil }

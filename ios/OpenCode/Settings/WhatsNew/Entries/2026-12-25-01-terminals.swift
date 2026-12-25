@@ -1,0 +1,3 @@
+nonisolated extension WhatsNewShipped {
+  static let terminals: WhatsNewEntry = .feature(id: "terminals", day: "2026-12-25", title: "Your Terminals", symbol: "terminal", tint: .indigo, summary: "The terminals that run on your computer, on your iPhone: one tap, and you are in.", details: ["Each one shows its last lines and how it is doing: Working, Needs you, Done or Stopped.", "Esc, Ctrl, Tab and the arrows stand above the keyboard. Pinch for larger letters, swipe for the next terminal.", "What runs there goes on when you put the iPhone away. It asks for your face, finger or passcode before it opens them."], example: "Chats › Terminals")
+}
