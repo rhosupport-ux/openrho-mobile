@@ -1,14 +1,14 @@
 # Temporary: films the call as it is, in our app and in the MIT project it comes from, side by side. No key, no secret. Never merged.
-name: Orb film (temporary)
+name: Settings film (temporary)
 on:
   push:
-    branches: [chore/orb-film]
+    branches: [chore/settings-film]
 permissions:
   contents: read
-concurrency: { group: orb-film, cancel-in-progress: true }
+concurrency: { group: settings-film, cancel-in-progress: true }
 jobs:
   android:
-    strategy: { fail-fast: false, matrix: { app: [lit, dotted] } }
+    strategy: { fail-fast: false, matrix: { app: [lit] } }
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: a7b78be7439f4f5bf15163d38caec597a19599a1, path: theirs, persist-credentials: false }
+        with: { ref: 143698872450462df26812da3a72a6f38ad61c48, path: theirs, persist-credentials: false }
       - run: |
           echo APP=theirs >> "$GITHUB_ENV"
           [ '${{ matrix.app }}' = lit ] || sed -i 's/val shown = Lit/val shown = Dotted/' theirs/android/feature/voice/src/main/kotlin/ai/opencode/feature/voice/RhoOrbView.kt
@@ -53,7 +53,7 @@ jobs:
           adb logcat -v time > phone.log 2>/dev/null &
           curl -s -m 5 http://127.0.0.1:4110/lab/state | head -c 200; echo
           curl -s -m 5 -X POST -H 'content-type: application/json' -d '{"checkpoint":"markdown"}' http://127.0.0.1:4110/lab/select | head -c 200; echo
-          python3 callfilm/android.py night; a=$?; python3 callfilm/android.py day; b=$?
+          python3 callfilm/settings.py; a=$?; b=0
           grep -aE "FATAL|AndroidRuntime" phone.log | head -20; tail -5 fixture.log
           mkdir -p shots; cp "$(find $APP/android/app/build/outputs/apk -name '*.apk' | head -1)" shots/${{ matrix.app }}.apk
           [ $a = 0 ] && [ $b = 0 ]
@@ -63,12 +63,12 @@ jobs:
 
   iphone:
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { persist-credentials: false }
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with: { ref: a7b78be7439f4f5bf15163d38caec597a19599a1, path: app, persist-credentials: false }
+        with: { ref: 143698872450462df26812da3a72a6f38ad61c48, path: app, persist-credentials: false }
       - name: Build, test, film
         run: |
           set +e; mkdir -p out; top=$PWD
@@ -82,11 +82,13 @@ jobs:
           xcrun simctl boot $sim; xcrun simctl bootstatus $sim > /dev/null 2>&1; xcrun simctl status_bar $sim override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
           python3 ios/scripts/session-lab.py serve > $top/out/fixture.log 2>&1 &
           sleep 3; bad=0
-          for t in CallFilmTests/testNight CallFilmTests/testDay FloatingCallTests/testFloatingCallStills; do
+          for t in VoicePickerTests/testTheCallsGearChangesTheVoiceAndRestartsTheCall; do
             n=$(basename $t); xcrun simctl io $sim recordVideo --codec h264 --force $top/out/$n.mp4 > /dev/null 2>&1 & r=$!
             n=$(basename $t); xcodebuild test-without-building -project ios/OpenCode.xcodeproj -scheme OpenCodeApprovals -derivedDataPath dd -destination "id=$sim" -only-testing:OpenCodeUITests/$t -parallel-testing-enabled NO > $top/out/$n.log 2>&1
             c=$?; kill -INT $r; wait $r; echo "$t exit $c"; [ $c = 0 ] || { bad=1; grep " error: " $top/out/$n.log | head -4; }
           done
+          xcodebuild test -project ios/OpenCode.xcodeproj -scheme OpenCode -testPlan Unit -derivedDataPath dd -destination "id=$sim" CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > $top/out/unit.log 2>&1
+          c=$?; echo "UNIT exit $c"; [ $c = 0 ] || { bad=1; grep -E "error:|✘" $top/out/unit.log | sort -u | head -60; }
           cp -R ios/.lab-output $top/out/pictures; rm -f $top/out/build.log; exit $bad
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
