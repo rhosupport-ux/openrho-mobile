@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Não foi possível conectar a %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Não foi possível conectar a %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">este servidor</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nome</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectado a %1$s</string>
     <string name="app_account_your_servers">Seus servidores</string>
-    <string name="app_account_sign_in_rhobear">Entrar com RHOBEAR</string>
     <string name="app_account_sign_in_hint">Entre no RHOBEAR para acessar os servidores da sua conta de qualquer lugar, sem precisar de endereço nem senha.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Prefiro receber o link por e-mail</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Seu login no RHOBEAR foi encerrado. Entre novamente para ver seus servidores.</string>
     <string name="app_account_expired">O login demorou demais e expirou. Tente novamente.</string>
     <string name="app_account_failed">O login não foi concluído (%1$s). Tente novamente.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plano</string>
+    <string name="app_plans_per_month">%1$s por mês</string>
+    <string name="app_plans_get">Assinar %1$s</string>
+    <string name="app_plans_terms">Renova todo mês por este preço até você cancelar no Google Play.</string>
+    <string name="app_plans_credits_left">Restam %1$s de %2$s créditos</string>
+    <string name="app_plans_renews">Renova em %1$s</string>
+    <string name="app_plans_ends">Termina em %1$s</string>
+    <string name="app_plans_manage">Gerenciar no Google Play</string>
+    <string name="app_plans_pending">O Google Play ainda espera o seu pagamento. Seu plano será aberto quando ele chegar.</string>
+    <string name="app_plans_has_one">Esta conta já tem um plano.</string>
+    <string name="app_plans_other_account">O plano desta Conta do Google é de outra conta RHOBEAR. Entre com ela para usar o plano.</string>
+    <string name="app_plans_paid_not_open">Você pagou, mas ainda não conseguimos abrir seu plano. Você não vai pagar duas vezes.</string>
+    <string name="app_plans_failed">Não foi possível obter o plano. Tente de novo.</string>
+    <string name="app_plans_you_renews">Renova em %1$s</string>
+    <string name="app_plans_you_ends">Termina em %1$s</string>
+    <string name="app_plans_you_google">O Google é quem gerencia este plano, então você o cancela na página própria do Google.</string>
+    <string name="app_plans_you_ended">Seu plano termina em %1$s. Você mantém tudo até lá.</string>
+    <string name="app_plans_cancel_title">Cancelar %1$s?</string>
+    <string name="app_plans_cancel_did_since">O que você fez com ele desde %1$s</string>
+    <string name="app_plans_cancel_did">O que você fez com ele</string>
+    <string name="app_plans_cancel_until">Seu plano vai até %1$s. Você mantém tudo até lá. Depois disso, os créditos deste plano terminam.</string>
+    <string name="app_plans_cancel_credit">O crédito que você comprou continua seu.</string>
+    <string name="app_plans_cancel_why">Por quê? Só se quiser contar.</string>
+    <string name="app_plans_cancel_why_costs">Está caro demais</string>
+    <string name="app_plans_cancel_why_unused">Não uso o suficiente</string>
+    <string name="app_plans_cancel_why_missing">Está faltando algo</string>
+    <string name="app_plans_cancel_why_broken">Algo não funcionou</string>
+    <string name="app_plans_cancel_why_once">Só precisei uma vez</string>
+    <string name="app_plans_cancel_keep">Manter meu plano</string>
+    <string name="app_plans_cancel_at_google">Cancelar no Google</string>
+    <string name="app_plans_delete_first">O Google Play ainda renova seu plano. Cancele lá primeiro e depois exclua sua conta.</string>
     <string name="app_pairing_invalid_code">Esse não é um código de emparelhamento do OpenRho. No OpenRho desktop do seu servidor, abra Configurações → Emparelhando, depois escaneie o código QR ou copie o link.</string>
     <string name="app_pairing_unusable_address">Não foi possível usar “%1$s” deste código de emparelhamento: ele %2$s.</string>
     <string name="app_pairing_loopback">Esse servidor só escuta no localhost, então este %1$s não consegue acessá-lo. Em vez disso, emparelhe em Configurações → Emparelhando no OpenRho desktop, que funciona em qualquer rede.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Cole o link de emparelhamento de Configurações → Emparelhamento no OpenRho desktop, ou use o endereço e a senha com que seu servidor OpenRho roda.</string>
     <string name="app_server_form_hint_edit_paired">As alterações são salvas quando este servidor se conecta. Como ele foi emparelhado, a senha é um token de sessão; digitalize um novo código de emparelhamento em vez de alterá-la.</string>
     <string name="app_server_form_hint_edit">As alterações são salvas quando este servidor se conecta.</string>
+    <string name="app_account_unreachable">Não foi possível acessar o login agora. Verifique sua internet ou conecte seu servidor.</string>
 </resources>

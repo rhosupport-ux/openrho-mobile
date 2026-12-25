@@ -251,6 +251,9 @@ private fun VoiceFeature.startSessionDelegatorAdmission(state: State, index: Int
     val serverPersistenceID = server.persistenceID
     val targetDirectory = next.target.directory
     val draftModel = if (next.isOnDraft) next.pendingModel else null
+    val pictures = next.waitingPictures
+    val pictureIDs = pictures.map { it.id }.toSet()
+    next = next.takingPictures()
     val preferredVoiceModel = next.pendingModel
     val lastContextBySession = next.sessionDelegator.lastContextBySession
     val deletedSessionIDs = next.sessionDelegator.deletedSessionIDs
@@ -264,6 +267,7 @@ private fun VoiceFeature.startSessionDelegatorAdmission(state: State, index: Int
             draftDirectory = targetDirectory,
             draftModel = draftModel,
             draftSessionID = draftSessionID,
+            pictures = pictures,
             preferredVoiceModel = preferredVoiceModel,
             cachedAutomaticSessionID = cachedAutomatic,
             provisionalAutomaticSessionID = provisionalAutomaticID,
@@ -291,17 +295,19 @@ private fun VoiceFeature.startSessionDelegatorAdmission(state: State, index: Int
             throw error
         } catch (error: Exception) {
             if (isCancelled()) return@run
+            if (pictureIDs.isNotEmpty()) send(Action.PicturesSettled(pictureIDs, sent = false))
             send(Action.SessionDelegatorAdmissionFailed(callID = callID, error = error.asClientError()))
             return@run
         }
         recordAdmission(
-            VoiceAdmittedPrompt(messageID = admission.promptID, text = admission.promptText),
+            VoiceAdmittedPrompt(messageID = admission.promptID, text = admission.promptText, attachments = pictures),
             sessionID = admission.sessionID,
             serverKey = serverPersistenceID,
             outbox = outbox,
             send = send,
         )
         if (isCancelled()) return@run
+        if (pictureIDs.isNotEmpty()) send(Action.PicturesSettled(pictureIDs, sent = true))
         send(Action.SessionDelegatorAdmitted(callID = callID, admission = admission))
     }.cancellable(CancelID.WorkAdmission(callID), cancelInFlight = true)
     return Reduced(next, effect)

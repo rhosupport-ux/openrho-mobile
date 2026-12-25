@@ -1,6 +1,6 @@
 package ai.opencode.feature.session
 
-import ai.opencode.feature.voice.SpeechClient
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sound.SoundEffectsClient
 import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
 import ai.opencode.feature.composer.RequestDockFeature
@@ -37,6 +37,7 @@ import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.ExperimentalFeatures
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.media.LinkProbe
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.ModelVisibility
 import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.feature.media.OpenURLClient
@@ -58,6 +59,7 @@ import ai.opencode.feature.voice.ServerVoiceProvider
 import ai.opencode.feature.media.MediaReferenceClient
 import ai.opencode.feature.voice.ServerVoiceModelsAnswer
 import ai.opencode.feature.voice.ServerVoiceSupport
+import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeClient
@@ -84,7 +86,12 @@ import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
+import ai.opencode.server.model.GuardMode
+import ai.opencode.server.model.GuardState
+import ai.opencode.server.model.PushedBranch
+import ai.opencode.server.model.PushedWork
 import ai.opencode.server.model.OpenCodeShell
+import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
@@ -143,6 +150,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val newMessagesWatched: Set<String> = emptySet(),
         /** What a Catch Up card's reader had seen as it opened: kept unread, it's what they've seen next time too. */
         val catchUpOpeningSeen: Set<String>? = null,
+        /** What the agent chose to show, drawn in place of the transcript while the session is a For You card. */
+        val forYou: ForYouCard? = null,
+        /** The card a message was just sent for: Home flies it away. */
+        val answeredForYouID: String? = null,
         /** The New divider: above the first row that arrived while they were away. */
         val newMessages: NewMessagesMark? = null,
         val newMessagesGeneration: Int = 0,
@@ -158,9 +169,17 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** Null while drafting a new session; set once the first message creates it. */
         val session: OpenCodeSession? = null,
         val draftProject: OpenCodeProject? = null,
+        /** Chat when this screen is a chat of the Chat side; null is Code, as the app always was. */
+        val chatSide: ai.opencode.server.chat.ChatSide? = null,
+        /** The home folder a Chat chat's own folder is made under, once its session has an ID. */
+        val chatHome: String? = null,
+        /** The Chat side's connectors: what this chat has, the choices kept before its first message, and a failure. */
+        val chatConnectors: ai.opencode.feature.session.ChatConnectorsState = ai.opencode.feature.session.ChatConnectorsState(),
         val projects: List<OpenCodeProject> = emptyList(),
         /** A new computer's first session offers these until composing retires them. */
         val starterPrompts: List<String> = emptyList(),
+        /** The first session's computer has nothing to think with yet: OpenRho there still asks. */
+        val lacksModels: Boolean = false,
         val items: List<OpenCodeTranscriptItem> = emptyList(),
         val isLoading: Boolean = false,
         val initialTranscriptRequestIsExternal: Boolean = false,
@@ -281,6 +300,12 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sharedMessageID: String? = null,
         val sharedSessionID: String? = null,
         val requestDock: RequestDockFeature.State<DraftState> = RequestDockFeature.State(),
+        val guardState: GuardState? = null,
+        val guardStateSessionID: String? = null,
+        /** What this chat's agent pushed, as the computer last said. */
+        val pushedWork: PushedWork? = null,
+        /** The newest item when the person closed the card. */
+        val closedPushed: PushedBranch? = null,
         val familySessions: List<OpenCodeSession> = emptyList(),
         val familyReadAt: Instant? = null,
         /** The family read in flight, and whether another waits behind it. */
@@ -299,8 +324,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val voice: VoiceFeature.State? = null,
         /** What Listen is playing for this screen's replies (OpenRho, spec §13). */
         val listen: ListenPlayback = ListenPlayback.Idle,
-        /** The server can read replies aloud (it has the Listen route): replies show the button. */
-        val offersListen: Boolean = false,
+        val listenSpeed: Shared<Float> = shared(VoiceSharedKeys.listenSpeed),
+        val readsAnswersAloud: Shared<Boolean> = shared(VoiceSharedKeys.readsAnswersAloud),
+        /** The answer Listen began by itself; a tapped one is never here. */
+        val readsItself: String? = null,
         /** A subagent pushed over its parent: its calls start on the root's session. */
         val callsFromRoot: Boolean = false,
         /** A pushed subagent covers this screen. */
@@ -316,7 +343,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionLinks: Map<String, SessionLinkTarget> = emptyMap(),
         val favoriteModelIDs: Shared<Set<String>> = shared(SharedKeys.favoriteModelIDs),
         val modelVisibilityByServer: Shared<Map<String, ModelVisibility>> = shared(ModelVisibility.modelVisibilityByServer),
-        val hideModelsExperiment: Shared<Boolean> = shared(ExperimentalFeature.hideModels.key),
         val recentModelIDs: Shared<List<String>> = shared(SharedKeys.recentModelIDs),
         val modelVariants: Shared<Map<String, String>> = shared(SharedKeys.modelVariants),
         val modelDisplayNamesByServer: Shared<Map<String, ModelDisplayNames>> = shared(ModelDisplayNames.modelDisplayNamesByServer),
@@ -327,6 +353,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val callVoice: Shared<CallVoice> = shared(VoiceSharedKeys.callVoice),
         val serverVoiceProvider: Shared<ServerVoiceProvider> = shared(VoiceSharedKeys.serverVoiceProvider),
         val voiceServer: Shared<VoiceServerChoice> = shared(VoiceSharedKeys.voiceServerChoice),
+        val talkWay: Shared<TalkWay> = shared(VoiceSharedKeys.talkWay),
         val serverVoiceSupportByServer: Shared<Map<String, ServerVoiceSupport>> = shared(VoiceSharedKeys.serverVoiceSupportByServer),
         val voiceModelsByServer: Shared<Map<String, ServerVoiceModelsAnswer>> = shared(VoiceSharedKeys.voiceModelsByServer),
         val uploadUnsupportedServerIDs: Shared<Set<String>> = shared(SharedKeys.uploadUnsupportedServerIDs),
@@ -348,6 +375,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val sessionMediaNothingNew: Boolean = false,
         /** The server's folders, browsed from the Project sheet (`@Presents`). */
         val folderBrowser: FolderBrowserFeature.State? = null,
+        /** The session's own folder, read from the `…` menu's Files (`@Presents`). */
+        val filesPage: FilesPageFeature.State? = null,
         /** What the latest reply filled; null when unknown or nothing fills it. */
         val contextUsage: OpenCodeContextUsage? = null,
         /** A step ended since the last context read, so the next refresh reads it. */
@@ -378,6 +407,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val shellOutput: ShellOutputFeature.State? = null,
         /** The report sheet for one reply (OpenRho; `@Presents`). */
         val replyReport: ReplyReportFeature.State? = null,
+        /** The sheet over the session: what a call is, the first time, and when the picked voice can't call yet. */
+        val talkNeed: TalkNeed? = null,
+        /** What a long thought was offered, and whether it was answered. */
+        val thinkingOffer: ThinkingOffer? = null,
         /** Whether the Working line offers Move to Background at all. */
         val offersManualMoveToBackground: Boolean = MoveToBackground.showsManualAction,
         /** The foreground work that has blocked the run long enough to offer moving it. */
@@ -601,6 +634,10 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class PollingPauseChanged(val paused: Boolean) : Action
         /** The empty composer's call button: logs its trigger, then [VoiceTapped]. */
         data object CallButtonTapped : Action
+
+        /** Start Talking on the sheet that says what a call is. */
+        data object TalkFreeTapped : Action
+        data object TalkSheetClosed : Action
         data object VoiceTapped : Action
         /** Dictation let go of the audio session: the call it waited for starts. */
         data class CallAudioYielded(val atEar: Boolean) : Action
@@ -613,10 +650,18 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class CopyTextTapped(val text: String) : Action
         /** The reply's Listen glyph (OpenRho, spec §13): play, pause/resume, or switch replies. */
         data class ListenTapped(val replyID: String, val texts: List<String>) : Action
+        /** A run this screen saw is over and its answer is whole. */
+        data class AnswerFinished(val replyID: String, val texts: List<String>) : Action
+        /** A new run began: an answer that reads by itself ends. */
+        data object AnswerBegan : Action
+        data class ReadsAnswersAloudChanged(val isOn: Boolean) : Action
+        data class ThinkingViewChanged(val view: ThinkingView) : Action
+        /** The play bar: some seconds on, or back. */
+        data class ListenMoved(val seconds: Int) : Action
+        /** The play bar's speed: the next one. */
+        data object ListenSpeedTapped : Action
         /** The Listen controller's playback moved. */
         data class ListenPlaybackChanged(val playback: ListenPlayback) : Action
-        /** The server said it can read replies aloud. */
-        data object ListenOffered : Action
         /** Selected text in an assistant reply quoted into the composer draft. */
         data class QuoteTextTapped(val text: String) : Action
         data object VoiceExitFinished : Action
@@ -694,6 +739,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ModelApplied(val sessionID: String, val model: OpenCodeModelRef) : Action
         /** Agent Selection (`SessionFeatureAgents.kt`). */
         data class AgentApplied(val sessionID: String, val agent: String) : Action
+        /** The Chat side's connectors (`SessionFeatureChatSides.kt`). */
+        data object ChatConnectorsRequested : Action
+        data class ChatConnectorsResponse(val result: Result<ai.opencode.server.model.ChatConnectors>) : Action
+        data class ChatConnectorToggled(val server: String, val on: Boolean) : Action
+        data class ChatConnectorSet(val server: String, val on: Boolean, val error: OpenCodeClientError?) : Action
         data object AgentsRequested : Action
         /** The server's agents changed (`agent.updated`). */
         data object AgentsChanged : Action
@@ -705,8 +755,13 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ProjectPicked(val project: OpenCodeProject) : Action
         /** A recent project above a draft's composer was tapped. */
         data class DraftProjectTapped(val project: OpenCodeProject) : Action
+
+        /** A new chat's computer row: another saved computer, which takes this Home's place. */
+        data class ServerPicked(val server: OpenCodeServer) : Action
         /** A starter prompt was tapped: it's typed into the composer, not sent. */
         data class StarterPromptTapped(val text: String) : Action
+        /** One of the For You card's own answers: sent to its session as the person's message. */
+        data class ForYouChoiceTapped(val choice: ForYouCard.Choice) : Action
         /** Swaps the family member on screen in place. */
         data class FamilyPicked(val sessionID: String) : Action
         /** A subagent's card or row was tapped: Home pushes it over this screen. */
@@ -749,6 +804,11 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ReportTapped(val replyID: String, val texts: List<String>) : Action
         data class ReplyReport(val action: PresentationAction<ReplyReportFeature.Action>) : Action
         data class BackgroundHintElapsed(val key: String) : Action
+        /** The Working line showed one thought for [ThinkingOffer.AFTER]. */
+        data class ThinkingRanLong(val thoughtID: String) : Action
+        /** Null: Keep Going. */
+        data class ThinkingAskTapped(val thoughtID: String, val ask: OpenCodeThinkingAsk?) : Action
+        data class ThinkingAskFailed(val sessionID: String, val thoughtID: String) : Action
         data object MoveToBackgroundTapped : Action
         data class MoveToBackgroundFinished(
             val sessionID: String,
@@ -798,6 +858,14 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** The server staged an undo, redid it, or made it final (any client's). */
         data class RevertChanged(val sessionID: String, val messageID: String?, val committed: Boolean) : Action
         data class PendingRequestsResponse(val sessionID: String, val result: Result<OpenCodePendingRequests>) : Action
+        /** The chat opened, or its agent stopped. */
+        data object PushedWorkRequested : Action
+        data class PushedWorkLoaded(val sessionID: String, val work: PushedWork?) : Action
+        data class PushedLinkTapped(val url: String) : Action
+        data object PushedCardClosed : Action
+        data object GuardStateRequested : Action
+        data class GuardStateLoaded(val sessionID: String, val result: Result<GuardState?>) : Action
+        data class GuardModeTapped(val mode: GuardMode) : Action
         data class RequestsConnectionChanged(val isAvailable: Boolean) : Action
         data class PendingInputsResponse(val sessionID: String, val inputs: List<OpenCodePendingInput>) : Action
         data class PendingInputsRequested(val sessionID: String) : Action
@@ -834,6 +902,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class SessionMenu(val action: SessionSheetFeature.Action) : Action
         data class SessionSheet(val action: SessionSheetFeature.Action) : Action
         data class FolderBrowser(val action: PresentationAction<FolderBrowserFeature.Action>) : Action
+        data class FilesPage(val action: PresentationAction<FilesPageFeature.Action>) : Action
+        /** Files in the `…` menu: the session's own folder. */
+        data object FilesPageTapped : Action
         data class Autocomplete(val action: ComposerAutocompleteAction) : Action
         data class Delegate(val delegate: SessionFeature.Delegate) : Action
 
@@ -926,6 +997,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object ReportProblem : Delegate
         /** The composer's `/connect`: Home opens Settings › Connections. */
         data object OpenConnections : Delegate
+        /** A new chat's computer row: switch to that computer, keeping this draft. */
+        data class SwitchServer(val server: OpenCodeServer) : Delegate
     }
 
     /** One authoritative read's result. */
@@ -992,12 +1065,16 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
     }
 
     sealed interface SendTarget {
-        data class Existing(val sessionID: String) : SendTarget
-        data class NewSession(val directory: String) : SendTarget
+        /** [directory]: the chat's folder, where its connectors are turned on. */
+        data class Existing(val sessionID: String, val directory: String? = null) : SendTarget
+
+        /** A new session: [directory], or a Chat chat's own folder under [chatHome], made once its ID is known. */
+        data class NewSession(val directory: String, val chatHome: String? = null, val chatDay: java.time.LocalDate? = null) : SendTarget
     }
 
     sealed interface CancelID {
         data object UniversalLink : CancelID
+        data object Pushed : CancelID
         data object Models : CancelID
         data object Requests : CancelID
         data object Inbox : CancelID
@@ -1036,6 +1113,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object AutocompleteCommandWait : CancelID
         data object Agents : CancelID
         data object WindowReset : CancelID
+        data object ChatConnectors : CancelID
+        data class ChatConnector(val server: String) : CancelID
     }
 
     companion object {
@@ -1064,13 +1143,16 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceSending,
             SessionFeature::reduceDictation,
             SessionFeature::reduceRunLifecycle,
+            SessionFeature::reduceThinkingOffer,
             SessionFeature::reduceModelsAndFamily,
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,
             SessionFeature::reduceGoal,
+            SessionFeature::reducePushed,
             SessionFeature::reduceSideQuestions,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
+            SessionFeature::reduceFilesPage,
             SessionFeature::reduceHistory,
         )
     }
@@ -1103,7 +1185,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
     internal val sessionTimers by Dependency(SessionTimers)
     internal val liveSocketWarmer by Dependency(LiveSocketWarmerClient)
     internal val listen by Dependency(ListenClient)
-    internal val speech by Dependency(SpeechClient)
 
     // endregion
 

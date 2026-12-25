@@ -54,11 +54,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Segnala questa risposta</string>
     <string name="transcript_reply_listen_description">Ascolta la risposta</string>
-    <string name="transcript_reply_listen_loading">Caricamento audio della risposta</string>
     <string name="transcript_reply_listen_pause">Pausa</string>
     <string name="transcript_reply_listen_resume">Riprendi</string>
-    <string name="transcript_reply_listen_failed">Impossibile riprodurre questa risposta</string>
-    <string name="transcript_reply_listen_unavailable">Listen non è disponibile su questo server</string>
+    <string name="transcript_reply_listen_stop">Interrompi ascolto</string>
+    <string name="transcript_reply_listen_retry">Riascolta</string>
+    <string name="transcript_listen_back">Indietro di 15 secondi</string>
+    <string name="transcript_listen_forward">Avanti di 15 secondi</string>
+    <string name="transcript_listen_speed">Velocità</string>
+    <string name="transcript_listen_ready">Preparo la voce…</string>
+    <string name="transcript_listen_volume">Il volume è al minimo.</string>
+    <string name="transcript_listen_busy">Una chiamata sta usando l’audio. Tocca ! per riprovare.</string>
+    <string name="transcript_listen_no_sound">Nessun suono. Tocca ! per un’altra voce.</string>
+    <string name="transcript_listen_no_voice">Questo telefono non ha una voce per leggere. Aggiungine una nelle impostazioni di sintesi vocale di Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Copia errore</string>
@@ -145,15 +152,59 @@
     <string name="transcript_tool_group_updates">Aggiornamenti</string>
     <string name="transcript_thought">Pensiero</string>
     <string name="transcript_thinking">Ragionamento</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Ha pensato per %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Questo modello non ha condiviso i suoi pensieri.</string>
+    <string name="transcript_thought_summary">Questo è un riepilogo. Il produttore del modello non invia i pensieri completi.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d pensiero</item>
         <item quantity="many">%1$d pensieri</item>
         <item quantity="other">%1$d pensieri</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Usato %1$d strumento</item>
-        <item quantity="many">Usati %1$d strumenti</item>
-        <item quantity="other">Usati %1$d strumenti</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s e altro</string>
+    <string name="transcript_tools_searched_web">Ha cercato sul web</string>
+    <string name="transcript_tools_searched_files">Ha cercato nei file</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Letto %1$s</string>
+    <string name="transcript_tools_changed_one">Modificato %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Letto %1$d pagina</item>
+        <item quantity="many">Letto %1$d pagine</item>
+        <item quantity="other">Letto %1$d pagine</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Letto %1$d file</item>
+        <item quantity="many">Letto %1$d file</item>
+        <item quantity="other">Letto %1$d file</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Modificato %1$d file</item>
+        <item quantity="many">Modificato %1$d file</item>
+        <item quantity="other">Modificato %1$d file</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Eseguito %1$d comando</item>
+        <item quantity="many">Eseguito %1$d comandi</item>
+        <item quantity="other">Eseguito %1$d comandi</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Eseguito %1$d script</item>
+        <item quantity="many">Eseguito %1$d script</item>
+        <item quantity="other">Eseguito %1$d script</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Chiesto a %1$d agente</item>
+        <item quantity="many">Chiesto a %1$d agenti</item>
+        <item quantity="other">Chiesto a %1$d agenti</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">Usato %1$s %2$d volta</item>
+        <item quantity="many">Usato %1$s %2$d volte</item>
+        <item quantity="other">Usato %1$s %2$d volte</item>
     </plurals>
 
     <!-- Question rows -->

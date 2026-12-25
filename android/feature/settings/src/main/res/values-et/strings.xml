@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Välimus</string>
     <string name="settings_appearance_mode_header">Režiim</string>
+    <string name="settings_appearance_mode_menu">Valgus või tume</string>
     <string name="settings_appearance_theme">Teema</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Teavitused</string>
     <string name="settings_email_support">Kirjuta toele</string>
-    <string name="settings_notifications_notify_about">Millest teavitada</string>
-    <string name="settings_notifications_level_all">Kõik</string>
-    <string name="settings_notifications_level_attention">Ainult siis, kui mind on vaja</string>
+    <string name="settings_privacy_policy">Privaatsuspoliitika</string>
+    <string name="settings_licenses_title">Ava lähtekoodi litsentsid</string>
+    <string name="settings_notifications_kind_needs_you">Vajab sind</string>
+    <string name="settings_notifications_kind_finished">Lõpetatud</string>
+    <string name="settings_notifications_kind_failed">Midagi läks valesti</string>
+    <string name="settings_notifications_kind_other_agents">Su enda Claude või Codex küsib</string>
+    <string name="settings_notifications_hide_words">Peida sõnad lukustusekraanil</string>
+    <string name="settings_notifications_hide_words_summary">Kui sõnad on peidetud, ütleb teavitus ainult seda, et sinu agent on valmis või vajab sind.</string>
     <string name="settings_notifications_off_footer">Saad teavituse, kui seanss lõpeb, esitab küsimuse või vajab luba.</string>
     <string name="settings_notifications_blocked_footer">OpenRho\'i teavitused on Androidi seadetes välja lülitatud.</string>
     <string name="settings_notifications_unsupported_footer">See server ei toeta teavitusi. Uuenda oma serveris OpenRho\'i.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Keskmine</string>
     <string name="settings_sessions_verbosity_high">Kõrge</string>
     <string name="settings_sessions_verbosity_low_summary">Tööriistakutsed koonduvad ühele reale.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Iga tööriistakutse saab oma rea.</string>
-    <string name="settings_sessions_verbosity_high_summary">Näidatakse ka shellikäskude, muudatuste ja mõtete üksikasju.</string>
-    <string name="settings_sessions_show_thinking">Näita mõtlemist</string>
+    <string name="settings_sessions_verbosity_medium_summary">Kuni agent töötab, saab iga tööriistakutse oma rea.</string>
+    <string name="settings_sessions_verbosity_high_summary">Näidatakse ka shellikäskude ja muudatuste üksikasju.</string>
+    <string name="settings_sessions_thinking">Mõtlemine</string>
+    <string name="settings_sessions_thinking_open">Alati avatud</string>
+    <string name="settings_sessions_thinking_folded">Kokku volditud</string>
+    <string name="settings_sessions_thinking_hidden">Peidetud</string>
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>
     <string name="settings_sessions_default_agent">Vaikeagent</string>
@@ -90,6 +99,40 @@
         <item quantity="one">Näita %1$d serverit</item>
         <item quantity="other">Näita kõiki %1$d serverit</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Luba sellel telefonil klahve lisada</string>
+    <string name="settings_keydoor_let_in">Lase sellel telefonil sisse</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ei tunne seda telefonit veel. Lase tal üks kord sisse, siis näed siin tema pakkujaid ja saad klahve lisada ükskõik kust.</string>
+    <string name="settings_keydoor_start">Skaneeri kood</string>
+    <string name="settings_keydoor_hint">Oma serveris ava OpenRhis Seadmed ja vali Luba telefonil klahve lisada.</string>
+    <string name="settings_keydoor_no_camera">Kaamerat pole?</string>
+    <string name="settings_keydoor_use_digits">Kasuta numberkoodi</string>
+    <string name="settings_keydoor_without_camera">Oma serveris ava OpenRhis Seadmed ja vali Luba telefonil klahve lisada. See töötab ka numberkoodiga.</string>
+    <string name="settings_keydoor_camera_off">Luba Seadetes kaamera ligipääs, et skaneerida serveril näidatud koodi, või kasuta numberkoodi.</string>
+    <string name="settings_keydoor_digits">Oma serveris vali koodi all „Kaamerat pole?“ ja sisesta see number:</string>
+    <string name="settings_keydoor_answer">Siis sisesta neli numbrit, mida server näitab:</string>
+    <string name="settings_keydoor_answer_label">Neli numbrit</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Valed numbrid. %1$d katse alles.</item>
+        <item quantity="other">Valed numbrid. %1$d katset alles.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Parem skaneeri kood</string>
+    <string name="settings_keydoor_connecting">%1$s-ga ühendamine…</string>
+    <string name="settings_keydoor_connected">%1$s-ga ühendatud</string>
+    <string name="settings_keydoor_other_code">See on teine kood. Skaneeri see, mis on serveris asukohas Luba telefonil klahve lisada.</string>
+    <string name="settings_keydoor_unsupported">OpenRho serveris %1$s on selleks liiga vana. Uuenda see seal ja proovi uuesti.</string>
+    <string name="settings_keydoor_closed">See kood on aegunud. Vali oma serveris uuesti Luba telefonil klahve lisada.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s pole see server, mis koodi näitab, seega midagi ei ühendunud. Vaheta kõigepealt selle serveri juurde, siis proovi uuesti.</string>
+    <string name="settings_keydoor_wrong_digits">Kolm vale katset. Alusta uute numbritega uuesti.</string>
+    <string name="settings_keydoor_unreachable">Ei saanud ühendust serveriga %1$s. Kontrolli, et see on sisse lülitatud ja OpenRho on avatud.</string>
+    <string name="settings_keydoor_other">See ei töötanud. Proovi uuesti.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ei tunne seda telefonit veel. Lase tal kõigepealt klahve lisada.</string>
+    <string name="settings_keydoor_key_gone">Seda klahvi ei ole serveris %1$s enam.</string>
+    <string name="settings_keydoor_key_format">See ei meenuta API klahvi.</string>
+    <string name="settings_keydoor_key_refused">Server %1$s ei suutnud seda klahvi salvestada.</string>
+    <string name="settings_keydoor_key_footer">Ainult %1$s suudab klahvi avada. See salvestatakse sinna ja ükski telefon ei saa seda tagasi lugeda.</string>
+    <string name="settings_keydoor_away_footer">Klahvid salvestatakse serverisse %1$s. Siit saad lisada OpenAI ja Google klahve. Kõik muu tehakse sinu serveris.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Ühendused</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">%1$s käivitab sisselogimiseks selle käsu.</string>
     <string name="settings_connections_run_command">Käivita käsk</string>
     <string name="settings_connections_command_waiting">Oodatakse käsu lõppemist</string>
-    <string name="settings_connections_claude_description">Kasuta oma Claude\'i paketti või muud Claude Code\'i sisselogimist. Paigalda esmalt Claude Code (%1$s) ja logi seal sisse.</string>
     <string name="settings_connections_connected_title">%1$s ühendatud</string>
     <string name="settings_connections_loading_models">Mudelite laadimine…</string>
     <string name="settings_connections_choose_model">Vali mudel</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Kas logida %1$s kontolt kõikjal välja?</string>
     <string name="settings_connections_remove_description">%1$s ei kasuta enam seda kontot (%2$s).</string>
     <string name="settings_connections_needs_sign_in">Vajab sisselogimist</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Oskused</string>
+    <string name="settings_skills_empty">Serveris %1$s veel oskusi pole. Lisa need seal OpenRhus.</string>
+    <string name="settings_skills_load_failed_title">Oskuste laadimine ebaõnnestus</string>
+    <string name="settings_skills_loading">Oskuste laadimine</string>
+    <string name="settings_skills_on">Sees</string>
+    <string name="settings_skills_gone">Seda oskust pole enam</string>
+    <string name="settings_skills_turn_failed_on">Ei saanud %1$s sisse lülitada</string>
+    <string name="settings_skills_turn_failed_off">Ei saanud %1$s välja lülitada</string>
+    <string name="settings_connectors_title">Ühendused</string>
+    <string name="settings_connectors_empty">Serveris %1$s veel ühendusi pole. Lisa need seal OpenRhus.</string>
+    <string name="settings_connectors_load_failed_title">Ühenduste laadimine ebaõnnestus</string>
+    <string name="settings_connectors_loading">Ühenduste laadimine</string>
+    <string name="settings_connectors_state_ready">Valmis</string>
+    <string name="settings_connectors_state_connecting">Ühendamine</string>
+    <string name="settings_connectors_state_needs_sign_in">Vajab sisselogimist</string>
+    <string name="settings_connectors_state_off">Väljas</string>
+    <string name="settings_connectors_state_failed">Ühendamine ebaõnnestus</string>
+    <string name="settings_connectors_sign_in">Logi sisse</string>
+    <string name="settings_connectors_sign_in_on_computer">Logi sisse serveris %1$s</string>
+    <string name="settings_connectors_change_at_computer">Muuta seda serveris %1$s</string>
+    <string name="settings_connectors_try_again">Proovi uuesti</string>
+    <string name="settings_connectors_sign_in_failed">Ei õnnestunud sisse logida: %1$s</string>
+    <string name="settings_connectors_may">Mida agendid võivad teha %1$s-ga</string>
+    <string name="settings_connectors_may_allow">Lubatud</string>
+    <string name="settings_connectors_may_ask">Küsi</string>
+    <string name="settings_connectors_may_never">Mitte kunagi</string>
+    <string name="settings_connectors_may_reads">Loeb</string>
+    <string name="settings_connectors_allow_title">Kas lubada %1$s?</string>
+    <string name="settings_connectors_allow_away">See kasutab %1$s ilma sinult küsimata, ka sinu serveris.</string>
+    <string name="settings_connectors_no_lock">Sellel telefonil pole ekraanilukku. Määra see Androidi seadistes ja vali siis uuesti Lubatud.</string>
+    <string name="settings_connectors_may_note">Küsi: agendid küsivad iga kord, enne kui seda kasutavad. Lubatud: nad küsivad ainult enne saatmist või kustutamist. Mitte kunagi: ükski agent seda ei kasuta. Loeb, kuni sa midagi ei vali: agendid lugeda sellega ja küsivad enne midagi muutmist.</string>
+    <string name="settings_connectors_change_failed">Ei saanud %1$s muuta</string>
+    <string name="settings_connectors_unknown_reason">Server ei öelnud, mis see ühendus on.</string>
+    <string name="settings_connectors_reason_title">Ei saanud %1$s ühendada</string>
+    <string name="settings_capabilities_unreachable_title">Ei saanud %1$s-ga ühendust</string>
+    <string name="settings_capabilities_unreachable_description">Kontrolli, et see on sees ja OpenRho on avatud.</string>
+    <string name="settings_capabilities_unreachable">Ei saanud %1$s-ga ühendust. Kontrolli, et see on sees ja OpenRho on avatud.</string>
+    <string name="settings_capabilities_update_title">Uuenda OpenRho serveris %1$s</string>
+    <string name="settings_capabilities_update_description">Selle versioonil pole seda nimekirjat veel.</string>
+    <string name="settings_capabilities_too_old">OpenRho seal on selleks liiga vana. Uuenda see, proovi siis uuesti.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Sees</string>
     <string name="settings_value_off">Väljas</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Hääl</string>
     <string name="settings_voice_call_setup_header">Kõne seadistus</string>
+    <string name="settings_voice_read_aloud_header">Ettelugemine</string>
+    <string name="settings_voice_read_aloud_automatic">Automaatne</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Hääl, mida Android sinu keele jaoks kasutab</string>
+    <string name="settings_voice_read_aloud_numbered">Hääl %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Laadi rohkem hääli alla Androidi kõnesünteesi seadetest.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Seaded, mudelid selles %1$s: lisaks on veel %2$s, inglise keele jaoks.</string>
+    <string name="settings_voice_read_aloud_downloaded">Alla laaditud · annab ette lugeda inglise keeles</string>
+    <string name="settings_voice_read_aloud_sample">Tere, mina olen Rho. Nii loen ma sinu vastuseid.</string>
+    <string name="settings_voice_read_aloud_failed">Seda häält ei saanud esitada.</string>
+    <string name="settings_voice_key_signed_in">Sisselogitud</string>
     <string name="settings_voice_calls_header">Kõned</string>
     <string name="settings_voice_raise_to_talk_hint">Lülita sisse või välja kõne alustamine kuulari kaudu, kui tõstad seansis telefoni kõrva äärde</string>
     <string name="settings_voice_enable">Luba hääl</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Et näha või eemaldada telefone, mis saavad serveriga ühendust, ava OpenRho seal jaotis Seadmed.</string>
     <string name="settings_servers_header">Serverid</string>
     <string name="settings_servers_edit_server">Muuda %1$s…</string>
     <string name="settings_servers_rename_message">Seda nime kasutab ainult see %1$s. Jäta väli tühjaks, et kasutada serveri enda nime.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Suuna kaamera QR-koodile</string>
     <string name="settings_pairing_paste_link">Kleebi sidumislink</string>
     <string name="settings_pairing_computer_hint">Sinu serveris ava OpenRho töölauarakenduses Seaded → Sidumine või käivita terminalis rho pair.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Praegu tööl</string>
+    <string name="settings_at_work_now_checking">Kontrollimine…</string>
+    <string name="settings_at_work_now_at_work">Tööl</string>
+    <string name="settings_at_work_now_quiet">Vaikne</string>
+    <string name="settings_at_work_now_off">Väljas või ühendus puudub</string>
+    <string name="settings_at_work_now_sign_in_failed">Sisselogimine ebaõnnestus</string>
+    <string name="settings_at_work_now_processor">Protsessor</string>
+    <string name="settings_at_work_now_memory">Mälu</string>
+    <string name="settings_at_work_now_disk">Ketas</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% koormatud</string>
+    <string name="settings_at_work_now_free">%1$s vaba</string>
+    <string name="settings_at_work_now_free_of">%1$s / %2$s vaba</string>
+    <string name="settings_at_work_now_not_known">Teadmata</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Madal</string>
+    <string name="settings_at_work_now_update">Selle nägemiseks uuenda OpenRho selles serveris</string>
+    <string name="settings_at_work_now_add_computer">Lisa server, et näha selle agente.</string>
+    <string name="settings_at_work_now_last_seen">Viimati nähtud %1$s</string>
+    <string name="settings_at_work_now_just_now">just praegu</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d min tagasi</string>
+    <string name="settings_at_work_now_hours_ago">%1$d t tagasi</string>
+    <string name="settings_at_work_now_days_ago">%1$d p tagasi</string>
+    <string name="settings_at_work_now_helper_one">ja 1 abiline</string>
+    <string name="settings_at_work_now_helpers_many">ja %1$d abilist</string>
+    <string name="settings_at_work_now_untitled">Pealkirjata seanss</string>
+    <string name="settings_at_work_now_opens">Avab selle seansi</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Madal</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s ja 1 abiline</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s ja %3$d abilist</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s ja 1 abiline</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s ja %2$d abilist</string>
 </resources>

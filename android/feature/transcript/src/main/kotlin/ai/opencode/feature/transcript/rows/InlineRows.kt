@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
@@ -11,6 +12,8 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.TranscriptNoticeKind
 import ai.opencode.server.model.nonEmpty
 import androidx.compose.runtime.Immutable
+import java.time.Duration
+import java.time.Instant
 
 /**
  * What a Used N group shows: one row per tool in a band, with consecutive reads merged into one row
@@ -28,7 +31,13 @@ data class InlineToolRow(
         /** Consecutive settled reads: “Read .config, README.md, …”. */
         data class Reads(val calls: List<OpenCodeToolCall>) : Kind
         data class Notice(val text: String, val isError: Boolean) : Kind
-        data class Thought(val text: String, val inProgress: Boolean = false) : Kind
+        /** [seconds] is how long it took. One [inProgress] is the Working line's (`LiveThoughtView`), never a row. */
+        data class Thought(
+            val text: String,
+            val inProgress: Boolean = false,
+            val seconds: Long? = null,
+            val isSummary: Boolean = false,
+        ) : Kind
     }
 
     val name: String
@@ -36,7 +45,10 @@ data class InlineToolRow(
             is Kind.Tool -> kind.call.displayName
             is Kind.Reads -> localized(R.string.transcript_tool_read)
             is Kind.Notice -> TranscriptNoticeKind.headingOfNotice(kind.text)
-            is Kind.Thought -> localized(if (kind.inProgress) R.string.transcript_thinking else R.string.transcript_thought)
+            is Kind.Thought -> when {
+                kind.seconds != null -> localized(R.string.transcript_thought_for, thoughtTime(kind.seconds))
+                else -> localized(R.string.transcript_thought)
+            }
         }
 
     val detail: String?
@@ -44,7 +56,7 @@ data class InlineToolRow(
             is Kind.Tool -> detail(kind.call)
             is Kind.Reads -> kind.calls.mapNotNull(::detail).joinToString(", ").nonEmpty
             is Kind.Notice -> kind.text.split(" · ").drop(1).joinToString(" · ").nonEmpty
-            is Kind.Thought -> if (kind.inProgress) summaryTitle(kind.text) else thoughtTitle(kind.text)
+            is Kind.Thought -> thoughtTitle(kind.text)
         }
 
     /** Only commands are mono. */
@@ -60,7 +72,7 @@ data class InlineToolRow(
     val isRunning: Boolean
         get() = when (kind) {
             is Kind.Tool -> kind.call.status == OpenCodeToolCall.Status.Running || kind.call.status == OpenCodeToolCall.Status.Streaming
-            is Kind.Thought -> kind.inProgress
+            is Kind.Thought -> false
             is Kind.Reads -> kind.calls.any { it.status != OpenCodeToolCall.Status.Completed }
             is Kind.Notice -> false
         }
@@ -71,8 +83,12 @@ data class InlineToolRow(
     val repeatCount: Int?
         get() = ((kind as? Kind.Tool)?.call?.metadata?.get(REPEAT_COUNT) as? OpenCodeJSONValue.Number)?.value?.toInt()
 
-    /** Whether the row starts with its detail open at [verbosity]: shell output, file changes and thoughts at High. */
-    fun startsOpen(verbosity: TranscriptVerbosity): Boolean {
+    /**
+     * Whether the row starts with its detail open: a thought by [thinking], shell output and file changes at High
+     * [verbosity].
+     */
+    fun startsOpen(verbosity: TranscriptVerbosity, thinking: ThinkingView): Boolean {
+        if (kind is Kind.Thought) return thinking == ThinkingView.Open
         if (verbosity != TranscriptVerbosity.High) return false
         return when (kind) {
             is Kind.Tool -> {
@@ -80,8 +96,7 @@ data class InlineToolRow(
                 if (call.isShell) call.output.isNotEmpty() || call.error != null
                 else call.isEdit && (call.fileChanges.any { it.patch != null } || call.input.obj?.get("oldString") != null || call.name == "write" || call.error != null)
             }
-            is Kind.Thought -> true
-            is Kind.Reads, is Kind.Notice -> false
+            is Kind.Thought, is Kind.Reads, is Kind.Notice -> false
         }
     }
 
@@ -202,12 +217,24 @@ data class InlineToolRow(
                     is OpenCodeTranscriptItem.Notice ->
                         rows += InlineToolRow(item.id, listOf(item.id), Kind.Notice(item.text, item.isError))
                     is OpenCodeTranscriptItem.Reasoning ->
-                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text, item.inProgress))
+                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text, seconds = seconds(item), isSummary = item.isSummary))
                     else -> continue
                 }
             }
             return rows
         }
+
+        /** How long a finished thought took, at least a second. */
+        private fun seconds(item: OpenCodeTranscriptItem.Reasoning): Long? {
+            val start = item.startedAt ?: return null
+            val end = item.completedAt ?: return null
+            return (Duration.between(start, end).toMillis() / 1000).coerceAtLeast(1)
+        }
+
+        /** “43 s”, “2 min 5 s”. */
+        fun thoughtTime(seconds: Long): String =
+            if (seconds < 60) localized(R.string.transcript_seconds, seconds.toInt())
+            else localized(R.string.transcript_minutes_seconds, (seconds / 60).toInt(), (seconds % 60).toInt())
 
         /** A reasoning summary's leading `**Title**` line, or the thought's first line. */
         fun thoughtTitle(text: String): String? = summaryTitle(text) ?: text.lineSequence().firstOrNull()?.trim()?.nonEmpty
@@ -290,7 +317,7 @@ data class InlineToolGroupHeader(
         operator fun invoke(items: List<OpenCodeTranscriptItem>): InlineToolGroupHeader {
             if (items.singleOrNull() is OpenCodeTranscriptItem.Reasoning) {
                 val row = InlineToolRow.rows(items)[0]
-                return InlineToolGroupHeader(row.name, 0, null, row.detail, row.isRunning)
+                return InlineToolGroupHeader(row.name, 0, null, row.detail)
             }
             val (label, cue) = ToolGroupLabel.of(items)
             val failed = items.count { item ->
@@ -304,7 +331,7 @@ data class InlineToolGroupHeader(
 
 object ToolGroupLabel {
     /**
-     * The collapsed row's label and quiet cue. With tools, “Used 12 tools”; a lone notice says
+     * The collapsed row's label and quiet cue. With tools, what they did ([ToolSummary]); a lone notice says
      * what it was (“Shell finished”), several of one kind are counted (“2 subagents finished”),
      * and any other notices are Updates.
      */
@@ -325,7 +352,7 @@ object ToolGroupLabel {
         }
         val denied = tools.any { (it as? OpenCodeTranscriptItem.Tool)?.call?.decline == OpenCodeToolCall.Decline.Denied }
         // A denied call is an answer: a quiet cue, like a failed notice's.
-        return localizedPlural(R.plurals.transcript_tool_group_used, toolCount, toolCount) to (failedNotices(tools) ?: if (denied) localized(R.string.transcript_tool_denied) else null)
+        return ToolSummary.of(tools.mapNotNull { (it as? OpenCodeTranscriptItem.Tool)?.call }) to (failedNotices(tools) ?: if (denied) localized(R.string.transcript_tool_denied) else null)
     }
 
     /**

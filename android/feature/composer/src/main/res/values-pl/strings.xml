@@ -85,7 +85,6 @@
     <string name="composer_request_summary_show_command_action">Pokaż całe polecenie</string>
     <string name="composer_request_summary_show_details_action">Pokaż wszystkie szczegóły</string>
     <string name="composer_request_show_scope_action">Pokaż, o co nie zapyta ponownie</string>
-    <string name="composer_request_allow_once">Zezwól raz</string>
     <string name="composer_request_sending_description">Wysyłanie</string>
 
     <!-- Request review sheet -->
@@ -198,7 +197,6 @@
     <string name="composer_request_dismiss_failed">Nie udało się odrzucić prośby</string>
     <string name="composer_request_answer_failed">Nie udało się wysłać odpowiedzi</string>
     <string name="composer_request_reply_failed">Nie udało się wysłać odpowiedzi</string>
-    <string name="composer_request_deny">Odmów</string>
     <string name="composer_request_decline_placeholder">Napisz, co zrobić zamiast tego</string>
     <string name="composer_request_reason_description">Powód</string>
     <string name="composer_request_failed">Żądanie nie powiodło się</string>
@@ -216,4 +214,9 @@
     <string name="composer_model_list_full_description">Pełny ekran</string>
     <string name="composer_model_list_half_description">Połowa ekranu</string>
     <string name="composer_model_favorite_description">Dodaj do ulubionych</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">Kontekst %1$s</string>
+    <string name="composer_model_sees_pictures_description">Widzi obrazy</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Myślenie jest rozliczane jak dane wyjściowe.</string>
 </resources>

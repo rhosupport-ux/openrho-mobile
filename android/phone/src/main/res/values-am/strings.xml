@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">የሞዴል ማውረዶች</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">በ%1$d%% ላይ ቆሟል</string>
+    <string name="phone_download_checking">ፋይሉን በማጣራት ላይ…</string>
+    <string name="phone_download_ready">ዝግጁ</string>
+    <string name="phone_download_failed">ማውረድ አልተቻለም</string>
+    <string name="phone_download_waiting">በመጠባበቅ ላይ</string>
+    <string name="phone_download_pause">ለአፍታ አቁም</string>
+</resources>

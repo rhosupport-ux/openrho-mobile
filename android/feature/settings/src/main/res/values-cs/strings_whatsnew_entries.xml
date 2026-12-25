@@ -9,4 +9,208 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Posílejte text, fotografie a soubory nebo místo psaní diktujte.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Sdílejte obsah z jakékoli aplikace přímo do relace.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Otevřete seznam relací a pokračujte tam, kde jste skončili</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Přihlásit se k RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Připojte se ke svým serverům odkudkoli, bez adresy nebo hesla.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Přihlaste se přes Apple, Google, GitHub nebo odkaz v e-mailu.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Vaše servery se zobrazí, jakmile se OpenRho na vašem serveru přihlásí ke stejnému účtu.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Když server neodpoví, úvodní obrazovka už poradí, co zkusit.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Nastavení › Servery › Účet RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Nahlásit odpověď</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Dejte RHOBEAR vědět, že je odpověď škodlivá nebo chybná, aniž byste aplikaci opustili.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Uvidíte přesně, co se odešle: odpověď a model, který ji napsal.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Funguje to i bez účtu.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Klepněte na poslední tlačítko pod dokončenou odpovědí.</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Hovor z pole zprávy</string>
+    <string name="settings_whatsnew_entry_talk_summary">S klávesou hlasu má prázdné pole pro zprávu vlnovku: klepněte na ni a promluvte s agentem této relace.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Napište něco a zobrazí se tlačítko Odeslat.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Mikrofon vedle něj stále píše, co řeknete.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Nastavení › Hlas bere váš vlastní klíč OpenAI přímo v telefonu. Klíč Google patří na váš server.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Nastavení › Hlas také vybírá hlas, který vám čte odpovědi.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Přehrávání začne hned, i u dlouhých odpovědí a při tichém zvonění.</string>
+    <string name="settings_whatsnew_entry_talk_example">Klepněte na vlnovku v prázdné zprávě.</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Proč jste offline</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefon řekne, kdy je OpenRho na vašem serveru uzavřeno, kdy byl server naposledy k dispozici, nebo že nemáte internet. Když se vrátí, připojí se sám.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Uvidíte, co dělá</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Během práce agenta poslední řádek relace říká, co se právě děje.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Myšlení a dlouhé příkazy počítají sekundy.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Uvede soubor, který čte nebo zapisuje, webovou stránku, kterou otevírá, a příkaz, který spustí.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Když chvíli nic nepřijde, nebo se spojení ztratí, řekne to.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Myšlení, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Hovory s klíčem Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Klíč Google na vašem serveru stačí k hovoru: vlnovka ho spustí sama.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Více o modelech</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Seznam modelů ukazuje, kolik každý model najednou přečte, které modely vidí obrázky, a jakou úroveň myšlení používají, dokud si nevyberete.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Číst odpovědi nahlas</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Jeden přepínač v Nastavení, Hlasu nebo v nabídce relace, a každá dokončená odpověď se vám přečte.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Uvidíte, nad čím přemýšlí</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Klepněte na řádek s Myšlením a čtěte myšlenky modelu, jak přicházejí.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Až odpoví, sbalí se do jednoho řádku, který lze znovu otevřít, i ve starých relacích.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Nastavení › Relace › Myšlení je drží stále otevřené, sbalené nebo skryté na všech vašich zařízeních.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Po třech minutách myšlení můžete říct Odpověz teď, Přemýšlej méně nebo Pokračovat.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Když tvůrce modelu pošle pouze shrnutí, nebo nic, řekne to.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Myšlení po 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Vyberte si agenta</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Jméno vedle modelu je agent, který odpovídá. Klepnutím na něj vyberete jiného.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Nastavení › Modely skrývá modely, které nikdy nepoužíváte.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Nastavení › Relace má jemné zvuky pro dokončenou odpověď nebo otázku. Jsou vypnuté, dokud je nezapnete.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  Tarif ▾</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Přeskočit a zrychlit</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Během čtení odpovědi skočte 15 sekund zpět nebo vpřed a zrychlete hlas.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Klepnutím na rychlost ji nastavíte na 1,25, 1,5 nebo 2×. Platí i pro další odpověď.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Řádek ukazuje, kolik bylo přečteno.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Poslouchejte, pak klepněte na 1×.</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Zpět jedním klepnutím</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Když server z vašeho účtu RHOBEAR požádá o nové přihlášení, jeho poznámka říká Přihlásit se a otevře účet, nikoli skener párování.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Dotaz před důležitými akcemi</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Předtím, než agent smaže, pošle, zveřejní, zaplatí nebo se dostane na jiný server, karta řekne, co, kde a zda to lze vrátit zpět.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Ano platí jednou, nebo pro celou tuto relaci.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Vždy ukáže přesně, co povolíte, a kde.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">U odpovědi Ne napište, co má dělat místo toho.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Nastavení › Co smí dělat uvádí všechna trvalá ano. Klepnutím jedno vezmete zpět.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Vyžaduje OpenRho 2.6 na vašem serveru.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Požádejte agenta, aby smazal složku, a podívejte se na kartu.</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Otevřít v OpenRho</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Na rhobear.ai funkce Otevřít v OpenRho vloží slova do vašeho pole zprávy. Přečtete si je, upravíte je a odešlete sami.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Co každá relace dělá</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Každá relace ve vašem seznamu ukazuje, jak na tom je, pomocí malé ikony: pracuje, čeká a do kdy, potřebuje vás, hotovo, nebo je zastavena a proč.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Odeslaná práce</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Když agent odešle větev nebo otevře pull request, karta nad polem zprávy to ukáže, včetně jeho kontrol a odkazu na GitHub.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Hlasy od každého tvůrce</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Stránka Hlasy vypíše všechny tvůrce, pro které má váš server klíč, aby vám četly odpovědi a zapisovaly, co říkáte.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Klíč tvůrce zůstává na vašem serveru: váš telefon ho nikdy nevidí.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Před výběrem si hlas přehrajte.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Pokud tvůrce neodpoví, hlas vašeho telefonu přebere a řekne vám to.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Otevřete Nastavení, Hlasy, pak Mluví, vyberte tvůrce, vyberte hlas a klepněte na Přehrát.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Přidat připojení z vašeho telefonu</string>
+    <string name="settings_whatsnew_entry_keys_summary">Nastavení › Připojení zobrazí, pro které tvůrce modelů má váš server klíč, a umožní jeden přidat odtud. Připojení se ukládají na váš server, ne do tohoto telefonu.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Vyberte tvůrce, vložte jeho klíč a uložte.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Několik klíčů pro jednoho tvůrce? Vyberte ten, který chcete použít.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Nejprve jednou tento telefon připusťte na svém serveru.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Dokáže přidat klíč a vybrat jeden. Nikdy však klíč nepřečte.</string>
+    <string name="settings_whatsnew_entry_keys_example">Přidejte klíč OpenAI a pak začněte relaci.</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Přečtěte si svůj kód ve svém telefonu</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Nabídka … relace obsahuje Soubory: vlastní složky, složku po složce, ve vašem telefonu.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Klepnutím na soubor si ho přečtete v barvách, Markdown jako stránku a obrázky i PDF tak, jak jsou.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Hledání podle názvu najde soubor kdekoli ve složce relace a řekne, která složka ho obsahuje.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Podržte soubor a pomocí Přidat do zprávy ho vložíte do své zprávy, jako zmínku @.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Zobrazit skryté soubory v nabídce … zobrazí názvy začínající tečkou.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Otevřete relaci, klepněte na … a pak na Soubory.</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Váš kredit</string>
+    <string name="settings_whatsnew_entry_credit_summary">Vy zobrazuje, kolik kreditu RHOBEAR vám zbývá, když jste přihlášeni.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafitové, růžové a čisté barvy</string>
+    <string name="settings_whatsnew_entry_skins_summary">Tři nové vzhledy, každý s vlastním dnem a nocí.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Čisté barvy oddělují hotovo, čekání a zastaveno pro lidi, kteří vnímají červenou a zelenou stejně.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Světlý nebo tmavý režim je teď jen na jedno klepnutí vpravo nahoře v Nastavení a ve Vy.</string>
+    <string name="settings_whatsnew_entry_skins_example">Nastavení › Vzhled › Téma</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Moje servery</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Každý server, ke kterému se připojíte, má jedno místo a jeden název, a zpráva o jednom sděluje, který to je.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Váš tarif ve Vy</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Vy zobrazuje tarif, který máte, a kdy se obnovuje. Zrušení tarifu řekne, co si ponecháte, pak otevře stránku Google Play.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Jedno tlačítko, tři tvary</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Tlačítko v poli zprávy je vlna k mluvení, šipka k odeslání a čtverec k zastavení, a přepíná se mezi nimi.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Oznámení z vašeho serveru</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Váš server řekne tomuto telefonu, když relace skončí, položí otázku nebo potřebuje oprávnění, pro každou relaci, kterou spustí.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Nastavení › Oznámení: vyberte, pro co. Když to potřebuje vás, když to skončí, když se něco pokazí.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Váš vlastní Claude nebo Codex se na serveru něco ptá? Jedním klepnutím otevřete jeho aplikaci.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Aktualizujte OpenRho na svém serveru na verzi, která je posílá.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Skrýt slova na uzamčené obrazovce drží slova mimo banner.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Zapněte oznámení, pak spusťte relaci na svém serveru.</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Licence open-source</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Nastavení teď zobrazuje licence všeho, z čeho je OpenRho pro Android sestaveno.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Dovednosti a konektory, zapnuto nebo vypnuto</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Nastavení nyní má stránku Dovednosti a stránku Konektory. Zjistěte, co váš server nabízí, a každou položku zapněte nebo vypněte.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Každý řádek uvádí, co dělá: Připraveno, Připojování, Potřebuje přihlášení, Vypnuto, nebo Nelze se připojit.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Konektor, který potřebuje přihlášení, zde říká Přihlásit se, nebo kde to provést.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Nic se z tohoto telefonu nepřidává ani neodstraňuje.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Otevřete Nastavení › Konektory a vypněte jeden.</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Ukažte mu obrázek, zatímco mluvíte</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Přidejte obrázek do pole zprávy během hovoru a ptejte se na něj. Objeví se spolu s další věcí, kterou řeknete.</string>
+    <string name="settings_whatsnew_entry_timers_title">Časovače v podrobnostech relace</string>
+    <string name="settings_whatsnew_entry_timers_summary">Zobrazte časovače, které relace nastavila, a kdy každý další běží. Pozastavte jeden, nebo ho odstraňte.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Hlas, který žije ve vašem telefonu</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Stáhněte si Albu jednou a ona vám bude číst odpovědi v angličtině, bez internetu.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Nic, co uslyšíte, neopustí váš telefon.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Vyberte ji v Nastavení, Hlas, Mluví, vedle hlasů, které má Android.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Otevřete Nastavení, Modely na tomto telefonu, a stáhněte Alba v Hlasy</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Relace a kód</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Seznam má teď dvě karty: Relace na mluvení, časovače a vašeho agenta, a Kód na stavění věcí.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Relace začíná s několika nástroji. Otevřete + a zapněte konektor jen pro jednu relaci.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kód funguje jako dřív, se všemi nástroji.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Server, který ještě nemá kartu Relace, nechá seznam přesně tak, jak byl.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Klepněte na Relace nad seznamem, pak na Relace bez názvu</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Pro vás</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Přehled novinek je teď Pro vás: Relace vám ukáže jednu věc k prohlédnutí a položí vám jednu potřebnou otázku.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Klepněte na volbu, nebo napište vlastními slovy. Vaše odpověď půjde do dané relace jako běžná zpráva.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Později ponechá kartu na příště. Hotovo ji skryje, a Vrátit zpět ji vrátí.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Otevřete Pro vás nad svými relacemi a odpovězte na první kartu</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modely na tomto telefonu</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Vyberte model, který vám vyhovuje, zjistěte, kolik místa zabere, a pozastavte nebo pokračujte ve stahování.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Pokračujte v relaci na svém serveru: v nabídce relace je Pokračovat na s názvem serveru.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Otevřete Nastavení, pak Modely na tomto telefonu</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">V běhu teď</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Moje servery mají stránku pro každý uložený server: jak si vede, a které relace na něm pracují teď.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Klepněte na relaci, abyste ji otevřeli, i na jiném serveru: telefon se tam přepne nejdříve.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Otevřete Vy, Moje servery, pak V běhu teď</string>
 </resources>

@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Неуспешно свързване с %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Неуспешно свързване с %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">вашия сървър</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Име</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Свързано с %1$s</string>
     <string name="app_account_your_servers">Вашите сървъри</string>
-    <string name="app_account_sign_in_rhobear">Вход с RHOBEAR</string>
     <string name="app_account_sign_in_hint">Влезте в RHOBEAR, за да отваряте сървърите от акаунта си отвсякъде, без адрес или парола.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Вместо това ми изпратете връзка за вход по имейл</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Входът ви в RHOBEAR приключи. Влезте отново, за да видите сървърите си.</string>
     <string name="app_account_expired">Влизането отне твърде дълго и изтече. Опитайте отново.</string>
     <string name="app_account_failed">Влизането не завърши (%1$s). Опитайте отново.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">План</string>
+    <string name="app_plans_per_month">%1$s на месец</string>
+    <string name="app_plans_get">Вземете %1$s</string>
+    <string name="app_plans_terms">Подновява се всеки месец на тази цена, докато не го отмените в Google Play.</string>
+    <string name="app_plans_credits_left">Остават %1$s от %2$s кредита</string>
+    <string name="app_plans_renews">Подновява се на %1$s</string>
+    <string name="app_plans_ends">Изтича на %1$s</string>
+    <string name="app_plans_manage">Управление в Google Play</string>
+    <string name="app_plans_pending">Google Play все още чака плащането ви. Планът ще се отвори, когато то пристигне.</string>
+    <string name="app_plans_has_one">Този акаунт вече има план.</string>
+    <string name="app_plans_other_account">Планът в този профил в Google е на друг акаунт в RHOBEAR. Влезте с него, за да го използвате.</string>
+    <string name="app_plans_paid_not_open">Платихте, но още не успяхме да отворим плана ви. Няма да платите два пъти.</string>
+    <string name="app_plans_failed">Планът не можа да се получи. Опитайте отново.</string>
+    <string name="app_plans_you_renews">Подновява се на %1$s</string>
+    <string name="app_plans_you_ends">Изтича на %1$s</string>
+    <string name="app_plans_you_google">Google управлява този план, затова го анулирайте от страницата на Google.</string>
+    <string name="app_plans_you_ended">Планът ви изтича на %1$s. Запазвате всичко дотогава.</string>
+    <string name="app_plans_cancel_title">Анулиране на %1$s?</string>
+    <string name="app_plans_cancel_did_since">Какво направихте с него от %1$s насам</string>
+    <string name="app_plans_cancel_did">Какво направихте с него</string>
+    <string name="app_plans_cancel_until">Планът ви е активен до %1$s. Запазвате всичко дотогава. След това кредитите от този план изтичат.</string>
+    <string name="app_plans_cancel_credit">Кредитът, който сте купили сами, остава ваш.</string>
+    <string name="app_plans_cancel_why">Защо? Само ако искате да споделите.</string>
+    <string name="app_plans_cancel_why_costs">Твърде е скъпо</string>
+    <string name="app_plans_cancel_why_unused">Не го използвам достатъчно</string>
+    <string name="app_plans_cancel_why_missing">Нещо липсва</string>
+    <string name="app_plans_cancel_why_broken">Нещо не работеше</string>
+    <string name="app_plans_cancel_why_once">Трябваше ми само веднъж</string>
+    <string name="app_plans_cancel_keep">Запазване на плана ми</string>
+    <string name="app_plans_cancel_at_google">Анулиране в Google</string>
+    <string name="app_plans_delete_first">Google Play все още подновява плана ви. Първо го отменете там, после изтрийте акаунта си.</string>
     <string name="app_pairing_invalid_code">Това не е код за сдвояване на OpenRho. В десктоп приложението OpenRho на вашия сървър отворете Настройки → Сдвояване, след което сканирайте QR кода или копирайте връзката за сдвояване.</string>
     <string name="app_pairing_unusable_address">„%1$s“ от този код за сдвояване не може да се използва: %2$s.</string>
     <string name="app_pairing_loopback">Този сървър приема връзки само на localhost, затова този %1$s не може да се свърже с него. Вместо това използвайте Настройки → Сдвояване в десктоп приложението OpenRho — сдвояването оттам работи от всяка мрежа.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Поставете връзката за сдвояване от Настройки → Сдвояване в OpenRho за десктоп или използвайте адреса и паролата, с които работи вашият OpenRho сървър.</string>
     <string name="app_server_form_hint_edit_paired">Промените се запазват при свързване със сървъра. Този сървър е сдвоен, затова паролата му е токен за сесията. Вместо да я променяте, сканирайте нов код за сдвояване.</string>
     <string name="app_server_form_hint_edit">Промените се запазват при свързване със сървъра.</string>
+    <string name="app_account_unreachable">В момента входът е недостъпен. Проверете връзката си с интернет или свържете компютъра си вместо това.</string>
 </resources>

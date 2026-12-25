@@ -54,9 +54,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Notificări</string>
     <string name="settings_email_support">Scrie echipei de asistență</string>
-    <string name="settings_notifications_notify_about">Notificări pentru</string>
-    <string name="settings_notifications_level_all">Totul</string>
-    <string name="settings_notifications_level_attention">Doar când are nevoie de mine</string>
     <string name="settings_notifications_off_footer">Primești o notificare când o sesiune se încheie, pune o întrebare sau necesită permisiune.</string>
     <string name="settings_notifications_blocked_footer">Notificările pentru OpenRho sunt dezactivate în setările Android.</string>
     <string name="settings_notifications_unsupported_footer">Acest server nu suportă notificări. Actualizează OpenRho pe serverul tău.</string>
@@ -75,9 +72,12 @@
     <string name="settings_sessions_verbosity_medium">Mediu</string>
     <string name="settings_sessions_verbosity_high">Ridicat</string>
     <string name="settings_sessions_verbosity_low_summary">Apelurile de instrumente se restrâng pe un singur rând.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Fiecare apel de instrument are propriul rând.</string>
-    <string name="settings_sessions_verbosity_high_summary">Se afișează și detaliile pentru comenzi shell, editări și gânduri.</string>
-    <string name="settings_sessions_show_thinking">Afișează gândirea</string>
+    <string name="settings_sessions_verbosity_medium_summary">Cât timp lucrează agentul, fiecare apel de instrument are propriul rând.</string>
+    <string name="settings_sessions_verbosity_high_summary">Se afișează și detaliile pentru comenzi shell și editări.</string>
+    <string name="settings_sessions_thinking">Gândire</string>
+    <string name="settings_sessions_thinking_open">Mereu deschisă</string>
+    <string name="settings_sessions_thinking_folded">Restrânsă</string>
+    <string name="settings_sessions_thinking_hidden">Ascunsă</string>
     <string name="settings_sessions_new_sessions_header">Sesiuni noi</string>
     <string name="settings_sessions_server_default">Implicit pe server</string>
     <string name="settings_sessions_default_agent">Agent implicit</string>
@@ -92,6 +92,8 @@
         <item quantity="few">Afișează toate cele %1$d servere</item>
         <item quantity="other">Afișează toate cele %1$d de servere</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Conexiuni</string>
@@ -152,7 +154,6 @@
     <string name="settings_connections_command_note">%1$s rulează această comandă pentru autentificare.</string>
     <string name="settings_connections_run_command">Rulează comanda</string>
     <string name="settings_connections_command_waiting">Se așteaptă finalizarea comenzii</string>
-    <string name="settings_connections_claude_description">Folosește planul tău Claude sau o altă autentificare Claude Code. Instalează Claude Code pe %1$s și autentifică-te mai întâi acolo.</string>
     <string name="settings_connections_connected_title">%1$s conectat</string>
     <string name="settings_connections_loading_models">Se încarcă modelele…</string>
     <string name="settings_connections_choose_model">Alege un model</string>
@@ -231,6 +232,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Voce</string>
     <string name="settings_voice_call_setup_header">Configurarea apelurilor</string>
+    <string name="settings_voice_read_aloud_header">Citire cu voce tare</string>
+    <string name="settings_voice_read_aloud_automatic">Automată</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Vocea pe care Android o folosește pentru limba ta</string>
+    <string name="settings_voice_read_aloud_numbered">Vocea %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Descarcă mai multe voci din setările Android pentru transformarea textului în vorbire.</string>
+    <string name="settings_voice_read_aloud_sample">Bună, sunt Rho. Așa îți citesc răspunsurile.</string>
+    <string name="settings_voice_read_aloud_failed">Această voce nu a putut fi redată.</string>
     <string name="settings_voice_calls_header">Apeluri</string>
     <string name="settings_voice_raise_to_talk_hint">Activează sau dezactivează pornirea unui apel prin casca telefonului când îl ridici la ureche într-o sesiune</string>
     <string name="settings_voice_enable">Activați vocea</string>

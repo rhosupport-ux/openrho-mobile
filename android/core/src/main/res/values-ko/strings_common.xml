@@ -16,6 +16,7 @@
     <string name="common_open_settings">설정 열기</string>
     <string name="common_remove">제거</string>
     <string name="common_rename">이름 바꾸기</string>
+    <string name="common_loading">로딩 중</string>
     <string name="common_retry">다시 시도</string>
     <string name="common_save">저장</string>
     <string name="common_search">검색</string>
@@ -23,4 +24,5 @@
     <string name="common_settings">설정</string>
     <string name="common_share">공유</string>
     <string name="common_try_again">다시 시도</string>
+    <string name="common_sign_in">로그인</string>
 </resources>

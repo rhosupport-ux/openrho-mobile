@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Dit antwoord melden</string>
     <string name="transcript_reply_listen_description">Luister naar het antwoord</string>
-    <string name="transcript_reply_listen_loading">Antwoordaudio wordt geladen</string>
     <string name="transcript_reply_listen_pause">Pauzeren</string>
     <string name="transcript_reply_listen_resume">Hervatten</string>
-    <string name="transcript_reply_listen_failed">Kan dit antwoord niet afspelen</string>
-    <string name="transcript_reply_listen_unavailable">Luisteren is niet beschikbaar op deze server</string>
+    <string name="transcript_reply_listen_stop">Stoppen met luisteren</string>
+    <string name="transcript_reply_listen_retry">Opnieuw luisteren</string>
+    <string name="transcript_listen_back">15 seconden terug</string>
+    <string name="transcript_listen_forward">15 seconden vooruit</string>
+    <string name="transcript_listen_speed">Snelheid</string>
+    <string name="transcript_listen_ready">Stem wordt voorbereid…</string>
+    <string name="transcript_listen_volume">Het volume staat helemaal uit.</string>
+    <string name="transcript_listen_busy">Een gesprek gebruikt het geluid. Tik op ! om het opnieuw te proberen.</string>
+    <string name="transcript_listen_no_sound">Geen geluid. Tik op ! voor een andere stem.</string>
+    <string name="transcript_listen_no_voice">Deze telefoon heeft geen stem om voor te lezen. Voeg er een toe in de tekst-naar-spraakinstellingen van Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopieerfout</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Updates</string>
     <string name="transcript_thought">Gedachte</string>
     <string name="transcript_thinking">Denken</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s nagedacht</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Dit model heeft zijn gedachten niet gedeeld.</string>
+    <string name="transcript_thought_summary">Dit is een samenvatting. De maker van het model stuurt niet de volledige gedachten.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d gedachte</item>
         <item quantity="other">%1$d gedachten</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d hulpmiddel gebruikt</item>
-        <item quantity="other">%1$d hulpmiddelen gebruikt</item>
     </plurals>
 
     <!-- Question rows -->

@@ -15,7 +15,6 @@
     <string name="core_session_list_grouping_project_title">Лоиҳа</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Интихоби агент</string>
-    <string name="core_experiment_hide_models_title">Пинҳон кардани моделҳои истифоданашуда</string>
     <string name="core_experiment_auto_accept_permissions_title">Қабули худкори иҷозатҳо</string>
     <string name="core_experiment_background_call_intent_title">Миёнабури занги заминавӣ</string>
     <string name="core_experiment_voice_session_delegator_title">Вогузори сессияҳои OpenRho</string>

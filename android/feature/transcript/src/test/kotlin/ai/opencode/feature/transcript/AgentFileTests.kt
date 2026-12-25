@@ -101,7 +101,7 @@ class ToolSummaryTests {
         val tools = List(9) { tool("read") } + listOf(tool("shell"), tool("shell")) +
             List(6) { tool("opencode_image_edit") } + listOf(tool("opencode_image_edit", OpenCodeToolCall.Status.Error), tool("grep"))
         val header = InlineToolGroupHeader(tools)
-        assertEquals("Used 19 tools", header.title)
+        assertEquals("Read 9 files, ran 2 commands, and more", header.title)
         assertEquals(1, header.failed)
         assertNull(header.cue)
         assertNull(ToolGroupLabel.failedNotices(tools))
@@ -165,14 +165,14 @@ class ToolSummaryTests {
         )
         val other = OpenCodeTranscriptItem.Notice("n3", "Shell finished · swift build", kind = shellFinished)
         assertEquals("Updates · Explore failed", label(listOf(finished, failed, other)))
-        val updates = (1..2).map { OpenCodeTranscriptItem.Notice("u$it", "Session update · Rebased") }
+        val updates = (1..2).map { OpenCodeTranscriptItem.Notice("u$it", "Chat update · Rebased") }
         assertEquals("Only shells and subagents are counted", "Updates", label(updates))
     }
 
     @Test fun groupsWithToolsKeepTheUsedWording() {
         val notice = OpenCodeTranscriptItem.Notice("n", "Shell failed · swift test", isError = true)
-        assertEquals("Used 1 tool · Shell failed", label(listOf(tool("shell"), notice)))
-        assertEquals("Used 2 tools", label(listOf(tool("read"), tool("read"))))
+        assertEquals("Ran a command · Shell failed", label(listOf(tool("shell"), notice)))
+        assertEquals("Read 2 files", label(listOf(tool("read"), tool("read"))))
     }
 
     /** Like the TUI and desktop, a subagent's notice names its agent. */

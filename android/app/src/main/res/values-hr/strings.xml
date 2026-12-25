@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Nije moguće povezati se s %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Nije moguće povezati se s %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">poslužiteljem</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Naziv</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Povezano s %1$s</string>
     <string name="app_account_your_servers">Vaši poslužitelji</string>
-    <string name="app_account_sign_in_rhobear">Prijava putem RHOBEAR</string>
     <string name="app_account_sign_in_hint">Prijavite se u RHOBEAR da biste s bilo kojeg mjesta pristupili poslužiteljima na svojem računu, bez adrese i lozinke.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Radije mi pošalji poveznicu za prijavu e-poštom</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Vaša je prijava na RHOBEAR završila. Prijavite se ponovno da biste vidjeli svoje poslužitelje.</string>
     <string name="app_account_expired">Prijava je trajala predugo pa je istekla. Pokušajte ponovno.</string>
     <string name="app_account_failed">Prijava nije dovršena (%1$s). Pokušajte ponovno.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plan</string>
+    <string name="app_plans_per_month">%1$s mjesečno</string>
+    <string name="app_plans_get">Uzmi %1$s</string>
+    <string name="app_plans_terms">Obnavlja se svaki mjesec po ovoj cijeni dok ne otkažete na Google Playu.</string>
+    <string name="app_plans_credits_left">Preostalo %1$s od %2$s kredita</string>
+    <string name="app_plans_renews">Obnavlja se %1$s</string>
+    <string name="app_plans_ends">Završava %1$s</string>
+    <string name="app_plans_manage">Upravljaj na Google Playu</string>
+    <string name="app_plans_pending">Google Play još čeka vašu uplatu. Plan će se otvoriti kad stigne.</string>
+    <string name="app_plans_has_one">Ovaj račun već ima plan.</string>
+    <string name="app_plans_other_account">Plan na ovom Google računu pripada drugom RHOBEAR računu. Prijavite se njime da biste ga koristili.</string>
+    <string name="app_plans_paid_not_open">Platili ste, ali još nismo uspjeli otvoriti vaš plan. Nećete platiti dvaput.</string>
+    <string name="app_plans_failed">Plan nije moguće dohvatiti. Pokušajte ponovno.</string>
+    <string name="app_plans_you_renews">Obnavlja se %1$s</string>
+    <string name="app_plans_you_ends">Završava %1$s</string>
+    <string name="app_plans_you_google">Ovim planom upravlja Google, pa ga otkazujete na Googleovoj stranici.</string>
+    <string name="app_plans_you_ended">Vaš plan završava %1$s. Sve zadržavate do tada.</string>
+    <string name="app_plans_cancel_title">Otkazati %1$s?</string>
+    <string name="app_plans_cancel_did_since">Što ste s njim radili od %1$s</string>
+    <string name="app_plans_cancel_did">Što ste s njim radili</string>
+    <string name="app_plans_cancel_until">Vaš plan traje do %1$s. Sve zadržavate do tada. Nakon toga prestaju krediti iz ovog plana.</string>
+    <string name="app_plans_cancel_credit">Kredit koji ste sami kupili ostaje vaš.</string>
+    <string name="app_plans_cancel_why">Zašto? Samo ako želite reći.</string>
+    <string name="app_plans_cancel_why_costs">Previše košta</string>
+    <string name="app_plans_cancel_why_unused">Ne koristim ga dovoljno</string>
+    <string name="app_plans_cancel_why_missing">Nešto nedostaje</string>
+    <string name="app_plans_cancel_why_broken">Nešto nije radilo</string>
+    <string name="app_plans_cancel_why_once">Trebalo mi je samo jednom</string>
+    <string name="app_plans_cancel_keep">Zadrži moj plan</string>
+    <string name="app_plans_cancel_at_google">Otkaži na Googleu</string>
+    <string name="app_plans_delete_first">Google Play još obnavlja vaš plan. Najprije ga otkažite ondje, a zatim izbrišite račun.</string>
     <string name="app_pairing_invalid_code">To nije kod za uparivanje aplikacije OpenRho. U OpenRho desktopu na svom poslužitelju otvorite Postavke → Uparivanje, a zatim skenirajte QR kod ili kopirajte poveznicu.</string>
     <string name="app_pairing_unusable_address">Nije moguće upotrijebiti „%1$s” iz ovog koda za uparivanje: %2$s.</string>
     <string name="app_pairing_loopback">Taj poslužitelj osluškuje samo na adresi localhost, pa mu ovaj %1$s ne može pristupiti. Umjesto toga uparite uređaj u OpenRho desktopu, u odjeljku Postavke → Uparivanje; to funkcionira s bilo koje mreže.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Zalijepi poveznicu za uparivanje iz Postavke → Uparivanje u OpenRho desktopu ili koristi adresu i lozinku s kojima radi vaš OpenRho poslužitelj.</string>
     <string name="app_server_form_hint_edit_paired">Promjene se spremaju nakon povezivanja s ovim poslužiteljem. Poslužitelj je uparen, pa je njegova lozinka token sesije; umjesto promjene lozinke skenirajte novi kod za uparivanje.</string>
     <string name="app_server_form_hint_edit">Promjene se spremaju nakon povezivanja s ovim poslužiteljem.</string>
+    <string name="app_account_unreachable">Prijava trenutno nije dostupna. Provjerite internetu ili umjesto toga povežite svoj poslužitelj.</string>
 </resources>

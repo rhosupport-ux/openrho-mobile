@@ -1,6 +1,12 @@
 // Origin: anomalyco/opencode-mobile @ 350bbfe (MIT, © 2026 Anomaly), modified for OpenRho.
 package ai.opencode.feature.session
 
+import ai.opencode.core.ui.OpenCodeTextStyles
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.semantics.selected
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.strings.localized
 import ai.opencode.core.R as CoreR
 
@@ -9,6 +15,7 @@ import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.AccessibilityFocusTarget
@@ -32,6 +39,9 @@ import ai.opencode.feature.session.header.HeaderBlurTunables
 import ai.opencode.feature.session.header.SessionContextGauge
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.server.model.OpenCodeExportFormat
+import ai.opencode.server.isThisPhone
+import ai.opencode.server.model.GuardMode
+import ai.opencode.server.model.GuardState
 import ai.opencode.server.model.isUntitled
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
@@ -88,6 +98,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -135,7 +146,7 @@ internal data class SessionHeaderModel(
         fun from(state: State): SessionHeaderModel {
             val titleText = headerTitleText(state)
             val isDraft = state.isDraft
-            // A session just made from this draft reads New Session as the draft did, without a resync's breathing.
+            // A session just made from this draft reads New Chat as the draft did, without a resync's breathing.
             val isSyncing = !isDraft &&
                 !(state.session?.id == state.draftBecameSessionID && readsNewSession(state)) &&
                 (state.isResyncing || state.sessionSheet?.operation == SessionSheetFeature.Operation.AutoRenaming)
@@ -162,17 +173,18 @@ internal data class SessionHeaderModel(
         }
 
         /**
-         * What the header capsule reads: a draft's New Session, and once its session exists the
+         * What the header capsule reads: a draft's New Chat, and once its session exists the
          * session's title. The server's placeholder title reads the same as the draft's, so the
          * first send changes nothing here; a real title replaces it in the same capsule.
          */
         fun headerTitleText(state: State): String? {
-            val session = state.session ?: return if (state.isDraft) localized(R.string.session_new_session_title) else null
-            if (readsNewSession(state)) return localized(R.string.session_new_session_title)
+            val untitled = R.string.session_new_session_title
+            val session = state.session ?: return if (state.isDraft) localized(untitled) else null
+            if (readsNewSession(state)) return localized(untitled)
             return session.title
         }
 
-        /** True when a session's title is empty or the server's “New session” placeholder, which the header reads as New Session. */
+        /** True when a session's title is empty or the server's “New session” placeholder, which the header reads as New Chat. */
         private fun readsNewSession(state: State): Boolean {
             val session = state.session ?: return state.isDraft
             val title = session.title.trim()
@@ -233,6 +245,7 @@ internal fun SessionHeaderControls(
             model.backToRootID?.let { rootID ->
                 FloatingControl(SFSymbol.ArrowUturnBackward, stringResource(R.string.session_back_to_main_description)) { store.send(Action.FamilyPicked(rootID)) }
             }
+            if (showsSessionMenu) JustGoSign(store)
             when {
                 // It fades into the slot a draft kept for it.
                 showsSessionMenu -> AnimatedVisibility(
@@ -321,9 +334,9 @@ private fun HeaderTitle(
         val value = if (model.isDraft) {
             ""
         } else {
-            val activity = if (model.isBusy) stringResource(R.string.session_activity_running_description) else stringResource(R.string.session_header_idle_description)
+            val activity = if (model.isBusy) stringResource(R.string.session_activity_running_description) else null
             val freshness = if (model.isResyncing) stringResource(R.string.session_header_syncing_description) else if (model.refreshFailed) stringResource(R.string.session_header_last_known_description) else null
-            if (freshness == null) activity else stringResource(R.string.session_list_two, activity, freshness)
+            if (activity != null && freshness != null) stringResource(R.string.session_list_two, activity, freshness) else activity ?: freshness.orEmpty()
         }
         // The title sits on the bar itself (no capsule); a press shows the ripple in a rounded
         // rectangle around it.
@@ -396,10 +409,33 @@ private fun HeaderTitle(
     }
 }
 
+/** Stands in the chat's header for as long as nothing is asked; a tap ends it (iOS `JustGoSign`). */
+@Composable
+private fun JustGoSign(store: StoreOf<State, Action>) {
+    val shown by store.observe { it.guardState?.now?.mode == GuardMode.Go && it.guardStateSessionID == it.session?.id }
+    if (!shown) return
+    val description = stringResource(R.string.session_guard_go_sign_description)
+    TextButton(
+        onClick = { store.send(Action.GuardModeTapped(GuardMode.Big)) },
+        contentPadding = PaddingValues(horizontal = 8.dp),
+        colors = ButtonDefaults.textButtonColors(contentColor = OpenCodeTheme.colors.warning),
+        modifier = Modifier.testTag("session-just-go").semantics { contentDescription = description },
+    ) {
+        Text(stringResource(R.string.session_guard_mode_go), style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
+        Spacer(Modifier.width(4.dp))
+        OpenCodeIcon(SFSymbol.Xmark, contentDescription = null, size = 12.dp, tint = OpenCodeTheme.colors.warning)
+    }
+}
+
 /** Session actions; the rim doubles as the context gauge. */
 @Composable
 private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeaderModel, listContext: SessionListContext) {
     var expanded by remember { mutableStateOf(false) }
+    val guardState by store.observe { state ->
+        state.guardState.takeIf { state.guardStateSessionID == state.session?.id }
+    }
+    val phoneSessionID by store.observe { state -> state.session?.id?.takeIf { state.server.isThisPhone } }
+    val isRunning by store.observe { it.isRunning }
     val value = model.contextTokens?.let { SessionContextText.accessibilityValue(it, model.contextLimit) } ?: ""
     var anchorBottom by remember { mutableIntStateOf(0) }
     val view = LocalView.current
@@ -421,6 +457,9 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
         if (showsInfo || !returnsFocusAfterInfo) return@LaunchedEffect
         returnsFocusAfterInfo = false
         view.focusMenuButtonForAccessibility(more)
+    }
+    LaunchedEffect(expanded) {
+        if (expanded) store.send(Action.GuardStateRequested)
     }
     Box(Modifier.onGloballyPositioned { anchorBottom = it.boundsInWindow().bottom.toInt() }) {
         OpenCodeIconButton(
@@ -448,6 +487,9 @@ private fun SessionMenuButton(store: StoreOf<State, Action>, model: SessionHeade
             title = model.sessionTitle ?: stringResource(R.string.session_untitled_title),
             renameTitle = model.renameTitle,
             listContext = listContext,
+            guardState = guardState,
+            phoneSessionID = phoneSessionID,
+            isRunning = isRunning,
             more = more,
             send = {
                 expanded = false
@@ -471,6 +513,9 @@ private fun SessionMenu(
     title: String,
     renameTitle: String,
     listContext: SessionListContext,
+    guardState: GuardState?,
+    phoneSessionID: String?,
+    isRunning: Boolean,
     more: AccessibilityFocusTarget,
     send: (Action) -> Unit,
 ) {
@@ -535,33 +580,102 @@ private fun SessionMenu(
             }
         }
         HorizontalDivider()
-        MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
-        MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
-        val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
-        val exportCollapsedState = stringResource(R.string.session_menu_export_collapsed_description)
+        val readsAloud = remember { shared(VoiceSharedKeys.readsAnswersAloud).flow }.collectAsState().value
+        val readsState = stringResource(if (readsAloud) R.string.session_toggle_on_description else R.string.session_toggle_off_description)
         DropdownMenuItem(
-            text = { Text(stringResource(R.string.session_export)) },
-            leadingIcon = { OpenCodeIcon(SFSymbol.SquareAndArrowUp, contentDescription = null, size = OpenCodeIconSize.small) },
-            trailingIcon = {
-                OpenCodeIcon(if (exportOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small)
-            },
-            onClick = { exportOpen = !exportOpen },
-            modifier = Modifier.semantics { stateDescription = if (exportOpen) exportExpandedState else exportCollapsedState },
+            text = { Text(stringResource(R.string.session_read_answers_aloud)) },
+            leadingIcon = { OpenCodeIcon(SFSymbol.SpeakerWave2, contentDescription = null, size = OpenCodeIconSize.small) },
+            trailingIcon = if (readsAloud) { { OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = OpenCodeIconSize.small) } } else null,
+            onClick = { send(Action.ReadsAnswersAloudChanged(!readsAloud)) },
+            modifier = Modifier.testTag("session-menu-read-aloud").semantics { stateDescription = readsState },
         )
-        if (exportOpen) {
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.session_export_markdown)) },
-                onClick = { menu(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Markdown, title)) },
-                contentPadding = PaddingWithIndent,
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(R.string.session_export_json)) },
-                onClick = { menu(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Json, title)) },
-                contentPadding = PaddingWithIndent,
-            )
+        val thinking = remember { shared(SharedKeys.thinkingView).flow }.collectAsState().value
+        var thinkingOpen by remember { mutableStateOf(false) }
+        val thinkingState = stringResource(thinking.titleRes)
+        DropdownMenuItem(
+            text = { Text(stringResource(R.string.session_menu_thinking)) },
+            leadingIcon = { OpenCodeIcon(SFSymbol.Sparkles, contentDescription = null, size = OpenCodeIconSize.small) },
+            trailingIcon = { OpenCodeIcon(if (thinkingOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small) },
+            onClick = { thinkingOpen = !thinkingOpen },
+            modifier = Modifier.testTag("session-menu-thinking").semantics { stateDescription = thinkingState },
+        )
+        if (thinkingOpen) {
+            ThinkingView.entries.forEach { view ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(view.titleRes)) },
+                    trailingIcon = if (view == thinking) { { OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = OpenCodeIconSize.small) } } else null,
+                    onClick = { send(Action.ThinkingViewChanged(view)) },
+                    contentPadding = PaddingWithIndent,
+                    modifier = Modifier.semantics { selected = view == thinking },
+                )
+            }
         }
-        MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
-            send(Action.SessionMediaTapped)
+        if (guardState != null) {
+            var guardOpen by remember(expanded) { mutableStateOf(false) }
+            val mode = guardState.now.mode
+            val modeLabel = stringResource(mode.titleRes)
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.session_guard_menu_title)) },
+                leadingIcon = { OpenCodeIcon(SFSymbol.LockFill, contentDescription = null, size = OpenCodeIconSize.small) },
+                trailingIcon = { OpenCodeIcon(if (guardOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small) },
+                onClick = { guardOpen = !guardOpen },
+                modifier = Modifier.testTag("session-menu-guard").semantics { stateDescription = modeLabel },
+            )
+            if (guardOpen) {
+                GuardMode.entries.forEach { choice ->
+                    DropdownMenuItem(
+                        text = {
+                            Column {
+                                Text(stringResource(choice.titleRes))
+                                if (choice == GuardMode.Go) {
+                                    Text(stringResource(R.string.session_guard_switch_on_computer), style = MaterialTheme.typography.labelSmall)
+                                }
+                            }
+                        },
+                        trailingIcon = if (choice == mode) {
+                            { OpenCodeIcon(SFSymbol.Checkmark, contentDescription = null, size = OpenCodeIconSize.small) }
+                        } else null,
+                        enabled = choice != GuardMode.Go,
+                        onClick = { send(Action.GuardModeTapped(choice)) },
+                        contentPadding = PaddingWithIndent,
+                        modifier = Modifier.testTag("session-menu-guard-${choice.name.lowercase()}").semantics { selected = choice == mode },
+                    )
+                }
+            }
+        }
+        // The phone's own chats have no folder and no computer to compact or export them.
+        if (phoneSessionID != null) HandOverItems(phoneSessionID, enabled = !isRunning, onDone = onDismiss) else {
+            MenuItem(stringResource(R.string.session_compact), SFSymbol.RectangleCompressVertical) { menu(SessionSheetFeature.Action.CompactTapped) }
+            MenuItem(stringResource(R.string.session_fork), SFSymbol.ArrowTriangleBranch) { menu(SessionSheetFeature.Action.ForkTapped) }
+            val exportExpandedState = stringResource(R.string.session_menu_export_expanded_description)
+            val exportCollapsedState = stringResource(R.string.session_menu_export_collapsed_description)
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.session_export)) },
+                leadingIcon = { OpenCodeIcon(SFSymbol.SquareAndArrowUp, contentDescription = null, size = OpenCodeIconSize.small) },
+                trailingIcon = {
+                    OpenCodeIcon(if (exportOpen) SFSymbol.ChevronUp else SFSymbol.ChevronDown, contentDescription = null, size = OpenCodeIconSize.small)
+                },
+                onClick = { exportOpen = !exportOpen },
+                modifier = Modifier.semantics { stateDescription = if (exportOpen) exportExpandedState else exportCollapsedState },
+            )
+            if (exportOpen) {
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.session_export_markdown)) },
+                    onClick = { menu(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Markdown, title)) },
+                    contentPadding = PaddingWithIndent,
+                )
+                DropdownMenuItem(
+                    text = { Text(stringResource(R.string.session_export_json)) },
+                    onClick = { menu(SessionSheetFeature.Action.ExportTapped(OpenCodeExportFormat.Json, title)) },
+                    contentPadding = PaddingWithIndent,
+                )
+            }
+            MenuItem(stringResource(R.string.session_files_title), SFSymbol.Folder, Modifier.testTag("session-menu-files")) {
+                send(Action.FilesPageTapped)
+            }
+            MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
+                send(Action.SessionMediaTapped)
+            }
         }
         MenuItem(stringResource(R.string.session_info), SFSymbol.InfoCircle) { send(Action.SessionInfoTapped) }
         if (developerMode && DeveloperMode.reportsProblems) {
@@ -582,3 +696,17 @@ private fun SessionMenu(
 }
 
 private val PaddingWithIndent = PaddingValues(start = 48.dp, end = 12.dp)
+
+private val GuardMode.titleRes: Int
+    get() = when (this) {
+        GuardMode.Ask -> R.string.session_guard_mode_ask
+        GuardMode.Big -> R.string.session_guard_mode_big
+        GuardMode.Go -> R.string.session_guard_mode_go
+    }
+
+private val ThinkingView.titleRes: Int
+    get() = when (this) {
+        ThinkingView.Open -> R.string.session_menu_thinking_open
+        ThinkingView.Folded -> R.string.session_menu_thinking_folded
+        ThinkingView.Hidden -> R.string.session_menu_thinking_hidden
+    }

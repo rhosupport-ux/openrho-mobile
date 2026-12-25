@@ -198,7 +198,7 @@ private fun ScreenshotToggle(isOn: Boolean, enabled: Boolean, onChange: (Boolean
 private fun Footer(report: State.Report, send: (Action) -> Unit) {
     when (report.phase) {
         State.Report.Phase.Composing -> OpenCodePrimaryButton(
-            text = "Send",
+            text = if (report.destination == null) "Share" else "Send",
             onClick = { send(Action.SendTapped) },
             modifier = Modifier.fillMaxWidth().testTag("problem-report-send"),
         )

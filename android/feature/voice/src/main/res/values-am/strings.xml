@@ -101,6 +101,7 @@
     <string name="voice_provider_state_offline">ከመስመር ውጭ</string>
     <string name="voice_provider_place_phone">ይህ ስልክ</string>
     <string name="voice_provider_place_tablet">ይህ ታብሌት</string>
+    <string name="voice_provider_brand_computer_account">የእርስዎ አገልጋይ መለያ</string>
     <string name="voice_provider_brand_openai_account">የእርስዎ OpenAI መለያ</string>
     <string name="voice_provider_name">%1$s በ%2$s ላይ</string>
     <string name="voice_provider_subtitle">በ%1$s ላይ</string>
@@ -130,6 +131,7 @@
     <string name="voice_diagnosis_missing_phone_key">ከዚህ %2$s ለመደወል የ%1$s API ቁልፍዎን ያክሉ።</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">ይህ ስልክ አሁን ንግግርን ወደ ቃላት መቀየር አይችልም። ትንሽ ቆይተው እንደገና ይሞክሩ።</string>
     <string name="voice_error_microphone_denied">ከክፍለ ጊዜዎ ጋር ለመነጋገር በቅንብሮች ውስጥ የማይክሮፎን ፈቃድ ይስጡ።</string>
     <string name="voice_error_audio_format_unavailable">የድምጽ መሣሪያው ቅርጸት አይደገፍም።</string>
     <string name="voice_error_audio_engine_rejected">የጥሪ ድምጽ መጀመር አልተቻለም። ከትንሽ ጊዜ በኋላ እንደገና ይሞክሩ።</string>
@@ -192,4 +194,41 @@
     <string name="voice_replay_track_voice">ድምፅ</string>
     <string name="voice_replay_track_delegator">ሥራ አስተላላፊ</string>
     <string name="voice_replay_track_tools">መሳሪያዎች</string>
+
+    <!-- Voices from every maker: what the computer's speech calls say -->
+    <string name="voice_maker_problem_check_key">ቁልፉን ፈትሽ</string>
+    <string name="voice_maker_problem_add_key">በእርስዎ አገልጋይ ላይ ቁልፍ ያክሉ</string>
+    <string name="voice_maker_problem_no_credit">ክፍያዎ አልቋል</string>
+    <string name="voice_maker_problem_busy">በሥራ ላይ። ትንሽ ቆይተው እንደገና ይሞክሩ</string>
+    <string name="voice_maker_problem_too_long">ለዚህ በጣም ረጅም ነው</string>
+    <string name="voice_maker_problem_unsupported">በዚህ ሞዴል አይቻልም</string>
+    <string name="voice_maker_problem_maker_down">አይመልስም</string>
+    <string name="voice_maker_says_key_refused">%1$s በእርስዎ አገልጋይ ላይ ያለውን ቁልፍ አልቀበለም።</string>
+    <string name="voice_maker_says_no_key">%1$s በእርስዎ አገልጋይ ላይ ቁልፍ የለውም።</string>
+    <string name="voice_maker_says_no_credit">%1$s ቀሪ ክፍያ የለውም።</string>
+    <string name="voice_maker_says_busy">%1$s አሁን በሥራ ላይ ነው።</string>
+    <string name="voice_maker_says_too_long">%1$s ያህል ጽሑፍ ማንበብ አልቻለም።</string>
+    <string name="voice_maker_says_unsupported">%1$s በዚያ ድምጽ ማንበብ አይችልም።</string>
+    <string name="voice_maker_says_maker_down">%1$s አይመልስም።</string>
+    <string name="voice_maker_says_no_answer">%1$s መልስ አልሰጠም።</string>
+    <string name="voice_maker_needs_newer_openrho">በእርስዎ አገልጋይ ላይ አዲስ OpenRho ያስፈልጋል።</string>
+    <string name="voice_maker_reads_instead">%1$s የእርስዎ %2$s ይህን ያነባል።</string>
+    <string name="voice_maker_writes_instead">%1$s የእርስዎ %2$s ይህን ጽፎታል።</string>
+    <string name="voice_maker_error_broken">ድምጹን መጠናቀቅ አልተቻለም</string>
+    <string name="voice_maker_error_needs_update">በእርስዎ አገልጋይ ላይ OpenRhoን አዘምን</string>
+    <string name="voice_maker_sample_text">ሰላም፣ መልስዎን ለማንበብ ዝግጁ ነኝ።</string>
+    <string name="voice_maker_price_see">ዋጋ፡ %1$s ይመልከቱ</string>
+    <string name="voice_maker_price_free">ነጻ</string>
+    <string name="voice_maker_price_hour">በሰዓት</string>
+    <string name="voice_maker_price_a_unit">በ%1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s ግብዓት፣ %2$s ውጤት %3$s</string>
+    <plurals name="voice_maker_price_credits">
+        <item quantity="one">በ%2$s %1$s ክፍያ</item>
+        <item quantity="other">በ%2$s %1$s ክፍያዎች</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d ድምፅ</item>
+        <item quantity="other">%1$d ድምፆች</item>
+    </plurals>
 </resources>

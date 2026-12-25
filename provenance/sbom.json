@@ -8,6 +8,33 @@
       "license": "MIT",
       "source": "https://github.com/anomalyco/opencode-mobile",
       "license_snapshot": "provenance/opencode-mobile-LICENSE.txt"
+    },
+    {
+      "name": "com.android.billingclient:billing",
+      "supplier": "Google",
+      "version": "9.2.1",
+      "license": "Android Software Development Kit License",
+      "source": "https://developer.android.com/google/play/billing",
+      "scope": "Android app"
+    },
+    {
+      "name": "three",
+      "supplier": "three.js authors",
+      "version": "0.160.0",
+      "license": "MIT",
+      "source": "https://github.com/mrdoob/three.js",
+      "license_snapshot": "provenance/three-LICENSE.txt",
+      "scope": "stl-viewer.html, the turning 3D view of both apps"
+    },
+    {
+      "name": "llama.cpp (llama-server for Android, arm64)",
+      "supplier": "The ggml authors",
+      "version": "b13368",
+      "license": "MIT",
+      "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13368",
+      "sha256": "a0c7515f835dcc79ee53e67d4153fe90c7737539ef4d77ecacbe7ed3233f8c84",
+      "license_snapshot": "provenance/llama.cpp-LICENSE.txt",
+      "scope": "Android app"
     }
   ],
   "note": "Expand this inventory for each added direct dependency or adopted asset; existing transitive lockfiles and bundled notices remain authoritative for their packages."

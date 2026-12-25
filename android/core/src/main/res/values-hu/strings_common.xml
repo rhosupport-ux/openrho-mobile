@@ -16,6 +16,7 @@
     <string name="common_open_settings">Beállítások megnyitása</string>
     <string name="common_remove">Eltávolítás</string>
     <string name="common_rename">Átnevezés</string>
+    <string name="common_loading">Betöltés</string>
     <string name="common_retry">Próbálja újra</string>
     <string name="common_save">Megtakarítás</string>
     <string name="common_search">Keresés</string>
@@ -23,4 +24,5 @@
     <string name="common_settings">Beállítások</string>
     <string name="common_share">Megosztás</string>
     <string name="common_try_again">Próbálja újra</string>
+    <string name="common_sign_in">Bejelentkezés</string>
 </resources>

@@ -96,6 +96,10 @@ class OpenCodeColors(
     val danger: Color,
     /** Needs attention without having failed: a rejected sign-in, a weak connection, a paste that didn't work. */
     val warning: Color,
+    /** Went well: finished, connected, approved. */
+    val done: Color,
+    /** Something new to read. */
+    val note: Color,
     private val bodyTextResolver: (Double) -> Color,
 ) {
     /** Prose at [tone] (`0..1`) between canvas and text, mixed in OKLab. */
@@ -172,9 +176,11 @@ class OpenCodeColors(
                 diffRemovedFill = (if (system) SystemColors.red(isDark).withAlpha(0.14) else v.glassDiffRemovedFill).color,
                 diffAddedText = (if (system) label else v.diffAddedText).color,
                 diffRemovedText = (if (system) label else v.diffRemovedText).color,
-                destructive = SystemColors.red(isDark).color,
-                danger = (if (system) SystemColors.red(isDark) else v.diffRemovedText).color,
-                warning = SystemColors.orange(isDark).color,
+                destructive = (v.states?.stopped ?: SystemColors.red(isDark)).color,
+                danger = (v.states?.stopped ?: if (system) SystemColors.red(isDark) else v.diffRemovedText).color,
+                warning = (v.states?.waiting ?: SystemColors.orange(isDark)).color,
+                done = (v.states?.done ?: SystemColors.green(isDark)).color,
+                note = (v.states?.note ?: SystemColors.blue(isDark)).color,
                 bodyTextResolver = bodyResolver,
             )
         }
@@ -193,7 +199,7 @@ internal object DesktopAccent {
     val borderFocusLight = Color(0xFF5A46C8)
 
     /** `--rb-accent` night. */
-    val borderFocusDark = Color(0xFFB9ADFF)
+    val borderFocusDark = Color(0xFFA9A3FF)
 
     /** `--rb-border-border-base`: black at 10% (light), white at 10% (dark). */
     val borderBaseLight = Color(0x1A000000)
@@ -204,6 +210,7 @@ internal object DesktopAccent {
 internal object SystemColors {
     fun red(isDark: Boolean) = if (isDark) ThemeRGBA(1.0, 0.2706, 0.2275) else ThemeRGBA(1.0, 0.2314, 0.1882)
     fun orange(isDark: Boolean) = if (isDark) ThemeRGBA(1.0, 0.6235, 0.0392) else ThemeRGBA(1.0, 0.5843, 0.0)
+    fun blue(isDark: Boolean) = if (isDark) ThemeRGBA(0.0392, 0.5176, 1.0) else ThemeRGBA(0.0, 0.4784, 1.0)
     fun green(isDark: Boolean) = if (isDark) ThemeRGBA(0.1882, 0.8196, 0.3451) else ThemeRGBA(0.2039, 0.7804, 0.349)
 
     /** `UIColor.tertiarySystemFill`: rgba(118,118,128) at 0.12 light / 0.24 dark. */

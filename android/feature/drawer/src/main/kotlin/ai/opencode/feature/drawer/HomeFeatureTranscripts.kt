@@ -103,7 +103,7 @@ internal fun HomeFeature.resolveActiveAncestry(state: HomeFeature.State): Effect
                 } catch (error: OpenCodeClientError) {
                     throw error
                 } catch (_: Exception) {
-                    throw OpenCodeClientError("Couldn’t load active session ancestry")
+                    throw OpenCodeClientError("Couldn’t load the active chat")
                 }
             }
         } catch (cancellation: CancellationException) {

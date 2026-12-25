@@ -82,8 +82,8 @@ object VoiceProgressLine {
         "Finding files" to "searching the code",
         "Searching the web" to "searching the web",
         "Reading web page" to "reading a web page",
-        "Opening session" to "opening a session",
-        "Watching session" to "setting up a watch on a session",
+        "Opening chat" to "opening a chat",
+        "Watching chat" to "setting up a watch on a chat",
         "Checking Seer" to "checking Seer",
         "Checking Slack" to "checking Slack",
         "Using browser" to "using the browser",
@@ -92,11 +92,11 @@ object VoiceProgressLine {
 
     /** The built-in delegator's tool as words to say, or null for one that says nothing useful. */
     fun activityForDelegatorTool(name: String): String? = when (name) {
-        "send_message" -> "messaging a session"
-        "read_session" -> "reading a session"
-        "wait_for_session" -> "waiting on a session"
-        "create_session" -> "starting a new session"
-        "list_sessions", "search_sessions", "list_projects", "list_servers" -> "looking through your sessions"
+        "send_message" -> "messaging a chat"
+        "read_session" -> "reading a chat"
+        "wait_for_session" -> "waiting on a chat"
+        "create_session" -> "starting a new chat"
+        "list_sessions", "search_sessions", "list_projects", "list_servers" -> "looking through your chats"
         "list_requests" -> "checking pending requests"
         "capture_app_screenshot" -> "taking a screenshot"
         "switch_model", "list_models" -> "checking models"

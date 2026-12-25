@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Connectors en aquest %1$s</string>
+    <string name="settings_phone_connectors_intro">Aquest %1$s parla directament amb un connector. El que un model hi escriu surt d\'aquest %1$s; cada vegada t\'ho pregunta abans.</string>
+    <string name="settings_phone_connectors_no_model">Cap model d\'aquí encara no en pot fer servir cap. Els que poden ho diuen a la pàgina anterior.</string>
+    <string name="settings_phone_connectors_ours">Connecta RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Les nostres eines pròpies. Inicies la sessió una vegada.</string>
+    <string name="settings_phone_connectors_ours_footer">Algunes de les seves eines fan servir el teu crèdit de RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Un altre, amb la seva adreça</string>
+    <string name="settings_phone_connectors_key">Tecla</string>
+    <string name="settings_phone_connectors_key_show">Tinc una tecla per a ell</string>
+    <string name="settings_phone_connectors_connect">Connecta</string>
+    <string name="settings_phone_connectors_another_footer">Val qualsevol servidor MCP. Si vol un inici de sessió, s\'obre la seva pàgina. La tecla es queda en aquest %1$s.</string>
+    <string name="settings_phone_connectors_pick">Tria les seves eines</string>
+    <string name="settings_phone_connectors_on">%1$d de %2$d eines activades</string>
+    <string name="settings_phone_connectors_check">Torna-ho a comprovar</string>
+    <string name="settings_phone_connectors_remove">Elimina</string>
+    <string name="settings_phone_connectors_remove_title">Vols eliminar aquest connector?</string>
+    <string name="settings_phone_connectors_remove_more">Els models d\'aquest %1$s ja no poden fer servir %2$s, i aquí n\'has tancat la sessió.</string>
+    <string name="settings_phone_connectors_keep">Conserva\'l</string>
+    <string name="settings_phone_connectors_footer">Un model al mòbil manté separades fins a %1$d eines. Activa\'n les que necessites.</string>
+</resources>

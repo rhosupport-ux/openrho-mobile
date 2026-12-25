@@ -39,6 +39,15 @@ class ComposerItemProviderLoaderTests {
     }
 
     @Test
+    fun theMessageButtonIsAWaveAnArrowOrASquareOfFiveBars() {
+        assertEquals(MessageButtonGlyph.Voice, ComposerTrailingControl.Call.glyph)
+        assertEquals(MessageButtonGlyph.Send, ComposerTrailingControl.Send(enabled = false).glyph)
+        assertEquals(MessageButtonGlyph.Stop, ComposerTrailingControl.Stop.glyph)
+        assertEquals(null, ComposerTrailingControl.Mic.glyph)
+        for (glyph in MessageButtonGlyph.entries) assertEquals(5, glyph.bars.size)
+    }
+
+    @Test
     fun activeCallKeepsSendInsteadOfHiddenCall() {
         for (expanded in listOf(false, true)) {
             for (ready in listOf(false, true)) {

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Csatlakozók ezen: %1$s</string>
+    <string name="settings_phone_connectors_intro">Ez a(z) %1$s közvetlenül beszél a csatlakozóval. Amit a modell odaír, elhagyja ezt a(z) %1$s-t; minden alkalommal előbb kérdez meg Önt.</string>
+    <string name="settings_phone_connectors_no_model">Egyik modell sem használ még ilyet. A tudja, azt az előző oldalon jelzi.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR csatlakoztatása</string>
+    <string name="settings_phone_connectors_ours_more">A saját eszközeink. Egyszer jelentkezik be.</string>
+    <string name="settings_phone_connectors_ours_footer">Néhány eszköze a RHOBEAR egyenlegét használja.</string>
+    <string name="settings_phone_connectors_another">Egy másik, a címével</string>
+    <string name="settings_phone_connectors_key">Kulcs</string>
+    <string name="settings_phone_connectors_key_show">Van kulcsom hozzá</string>
+    <string name="settings_phone_connectors_connect">Csatlakozás</string>
+    <string name="settings_phone_connectors_another_footer">Bármely MCP kiszolgáló működik. Ha bejelentkezést igényel, megnyílik a lapja. A kulcsot a(z) %1$s tárolja.</string>
+    <string name="settings_phone_connectors_pick">Eszközeinek kiválasztása</string>
+    <string name="settings_phone_connectors_on">%2$d eszköz közül %1$d bekapcsolva</string>
+    <string name="settings_phone_connectors_check">Újraellenőrzés</string>
+    <string name="settings_phone_connectors_remove">Eltávolítás</string>
+    <string name="settings_phone_connectors_remove_title">Eltávolítja ezt a csatlakozót?</string>
+    <string name="settings_phone_connectors_remove_more">A(z) %1$s modelljei többé nem használhatják a(z) %2$s-t, és itt kijelentkezik belőle.</string>
+    <string name="settings_phone_connectors_keep">Megtartom</string>
+    <string name="settings_phone_connectors_footer">A telefonon egy modell legfeljebb %1$d eszközt tart külön. Kapcsolja be, amelyekre szüksége van.</string>
+</resources>

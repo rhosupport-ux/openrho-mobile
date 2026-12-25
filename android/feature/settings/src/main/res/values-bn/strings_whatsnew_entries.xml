@@ -9,4 +9,191 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">পাঠ্য, ছবি ও ফাইল পাঠান, অথবা টাইপ না করে কথা বলে লিখুন।</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">যেকোনো অ্যাপ থেকে সরাসরি সেশনে শেয়ার করুন।</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">সেশন তালিকা খুলে যেখানে ছিলেন সেখান থেকেই শুরু করুন</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">RHOBEAR দিয়ে সাইন-ইন করুন</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">যেকোনো জায়গা থেকেই আপনার অ্যাকাউন্টের সার্ভারগুলোতে পৌঁছান, কোনো ঠিকানা বা পাসওয়ার্ড লাগবে না।</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Apple, Google, GitHub বা ইমেইলে পাঠানো লিঙ্ক দিয়ে সাইন-ইন করুন।</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">OpenRho ডেস্কটপে একই অ্যাকাউন্টে সাইন-ইন করলেই আপনার সার্ভারগুলো তালিকায় চলে আসে।</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">কোনো সার্ভার সাড়া না দিলে এখন প্রথম পর্দাতেই বলা থাকে কী চেষ্টা করা যায়।</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">সেটিংস › সার্ভার › RHOBEAR অ্যাকাউন্ট</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">জবাব রিপোর্ট করুন</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">কোনো জবাব ক্ষতিকর বা ভুল হলে অ্যাপ ছেড়ে না গিয়েই RHOBEAR-কে জানান।</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">কী পাঠানো হচ্ছে তা আগে দেখে নিতে পারেন: জবাবটা আর সেটা লেখা মডেলটা।</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">অ্যাকাউন্ট ছাড়াই এটা কাজ করে।</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">শেষ হওয়া জবাবের নিচের শেষ বোতামে চাপ দিন</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">বার্তার বাক্স থেকেই কথা বলুন</string>
+    <string name="settings_whatsnew_entry_talk_summary">ভয়েস কী থাকলে খালি বার্তার বাক্সে একটা ঢেউ থাকে: সেখানে চাপ দিলেই এই সেশনের এজেন্টের সঙ্গে কথা বলা যায়।</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">কিছু লিখলে সেটা বদলে যায় \'পাঠান\'-এ।</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">পাশের মাইক্রোফোনটা আগের মতোই আপনি যা বলেন লিখে দেয়।</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">সেটিংস › কণ্ঠস্বর আপনার নিজের OpenAI কী নেয়, ঠিক ফোনেই। Google কী লাগে আপনার সার্ভারে।</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">সেটিংস › কণ্ঠস্বর থেকেই জবাব উচ্চ করে শোনানোর কণ্ঠস্বর বাছা যায়।</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">শোনা শুরু হয় সঙ্গে সঙ্গে, লম্বা জাবার হলেও, ফোন নীরব থাকলেও।</string>
+    <string name="settings_whatsnew_entry_talk_example">খালি বার্তার বাক্সের ঢেউয়ে চাপ দিন</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">কেন অফলাইন হয়েছেন, জানুন</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">আপনার ফোন বলে দেয় কখন সার্ভারে OpenRho বন্ধ আছে, কখন সর্বশেষ সার্ভারটি চালু ছিল, বা ইন্টারনেট নেই। সে আবার ফিরে এলে নিজে থেকেই সংযোগ হয়ে যায়।</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">কী করছে দেখুন</string>
+    <string name="settings_whatsnew_entry_working_line_summary">এজেন্ট কাজ করার সময় সেশনের শেষ লাইনে দেখা যায় এখন ঠিক কী হচ্ছে।</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">\'ভাবছেন\' অবস্থায় আর লম্বা কমান্ডে সেকেন্ড গুনে দেখানো হয়।</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">কোন ফাইল পড়ছে বা লিখছে, কোন সাইট খুলছে, কোন কমান্ড চালাচ্ছে — সব বলে দেয়।</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">একটু দেরি হলে বা সংযোগ হারিয়ে গেলেও সেটা বলে দেয়।</string>
+    <string name="settings_whatsnew_entry_working_line_example">ভাবছেন, ১ মিনিট ১২ সেকেন্ড</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Google কী দিয়ে কল</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">আপনার সার্ভারে একটি Google কী থাকলেই কথা বলা যাবে: ঢেউয়ে চাপ দিলেই কল নিজে থেকে শুরু হয়।</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">প্রতিটি মডেল নিয়ে আরও তথ্য</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">মডেলের তালিকায় থাকে প্রতিটি মডেল একবারে কতটা পড়তে পারে, ছবি দেখতে পারে কোনগুলো, আর আপনি যা বাছেতেন না তার মধ্যে কোন ভাবার স্তর ব্যবহার হচ্ছে।</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">জাবাব উচ্চস্বরে পড়ুন</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">সেটিংস › কণ্ঠস্বর-এ বা সেশনের মেনুতে একটু সুইচ দিলেই শেষ হওয়া প্রতিটি জবাব আপনার জন্য পড়ে শোনানো হয়।</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">কী ভাবছে দেখুন</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">\'ভাবছেন\' লেখা লাইনে চাপ দিন, আর মডেলের চিন্তা আসতে আসতে পড়ুন।</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">জবাব শুরু হলে সেগুলো ভাঁজ হয়ে এক লাইনে আসে, আবার খোলা যায় — পুরোনো সেশনেও।</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">সেটিংস › সেশন › ভাবছেন থেকে সব ডিভাইসে এগুলো সবসময় খোলা রাখা যায়, ভাঁজ করে বা লুকিয়ে।</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">তিন মিনিটের বেশি ভাবলে \'এখনই জবাব দিন\', \'কম ভাবুন\' বা \'চলতে থাকুন\' বলতে পারেন।</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">মডেল বানানোরা কেবল সারসংক্ষেপ পাঠালে, বা কিছুই না পাঠালে, সেটা বলে দেয়।</string>
+    <string name="settings_whatsnew_entry_thoughts_example">৪৩ সেকেন্ড চিন্তা করেছে</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">আপনার এজেন্ট বাছুন</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">মডেলের পাশে যে নাম, সেটাই জবাব দেওয়া এজেন্ট। অন্যটা বাছতে সেখানে চাপ দিন।</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">সেটিংস › মডেল থেকে আপনি যা কখনো ব্যবহার করেন না, তা লুকানো থাকে।</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">সেটিংস › সেশনে শেষ হওয়া জাবার বা প্রশ্নের জন্য নরম শব্দ আছে। আপনি চালু করার আগ পর্যন্ত সেগুলো বন্ধ।</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_example">Build ▾  প্ল্যান ▾</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">এড়িয়ে যান, গতি বাড়ান</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">জবাব উচ্চস্বরে পড়া অবস্থায় ১৫ সেকেন্ড পেছনে বা সামনে যান, আর কণ্ঠস্বর দ্রুত করুন।</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">গতিতে চাপ দিয়ে ১.২৫, ১.৫ বা ২ গুণ দ্রুত করুন। পরের জবাব পর্যন্ত সেটাই থাকে।</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">লাইনটা দেখায় কতটুকু পড়া হয়েছে।</string>
+    <string name="settings_whatsnew_entry_play_bar_example">শোনা শুরু করুন, তারপর ১×-এ চাপ দিন</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">এক চাপেই আবার সাইন-ইন</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">আপনার RHOBEAR অ্যাকাউন্টের কোনো সার্ভার নতুন সাইন-ইন চাইলে তার নোটে থাকে \'সাইন-ইন করুন\', আর সেটা অ্যাকাউন্ট খোলে, পেয়ারিং স্ক্যানার নয়।</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">বড় কাজের আগে জিজ্ঞেস করে</string>
+    <string name="settings_whatsnew_entry_big_things_summary">এজেন্ট কিছু মুছে, পাঠিয়ে, প্রকাশ করে, টাকা দিয়ে বা অন্য কোনো সার্ভারে ঢোকার আগে একটা কার্ডে দেখা যায় কী হবে, কোথায়, আর ফেরানো যাবে কি না।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">\'হ্যাঁ\' একবারের জন্য ধরা হয়, নাকি পুরো সেশনটার জন্য।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">\'সবসময়\' বাছলে ঠিক কী অনুমতি দিলেন, আর কোথায়, তা দেখা যায়।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">\'না\' বললেও একটা কথা দিতে হয়: বদলে সে কী করবে, লিখে দিন।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">সেটিংস › \'সে কী করতে পারবে\'-তে সব টেকা \'হ্যাঁ\'-এর তালিকা থাকে। এক চাপে একটা তুলে নিন।</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">আপনার সার্ভারে OpenRho 2.6 লাগবে।</string>
+    <string name="settings_whatsnew_entry_big_things_example">এজেন্টকে একটি ফোল্ডার মুছে দিতে বলুন, আর কার্ডটা দেখুন</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">OpenRho-তে খুলুন</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">rhobear.ai-তে ‘OpenRho-তে খুলুন’ কথাগুলো আপনার বার্তা বক্সে তুলে দেয়। আপনি সেগুলো পড়েন, বদলান, নিজেই পাঠান।</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">প্রতিটি সেশন কী করছে</string>
+    <string name="settings_whatsnew_entry_true_states_summary">তালিকার প্রতিটি সেশন ছোট্ট একটা আঁকা দিয়ে বুঝিয়ে দেয় সে কোথায়: কাজ চলছে, কতক্ষণ অপেক্ষা করছে, আপনার দরকার, হয়ে গেছে, নাকি থামে গেছে এবং কেন।</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">পুশ করা কাজ</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">এজেন্ট কোনো ব্রাঞ্চ পুশ করলে বা pull request খুললে, বার্তা বক্সের ওপরে একটা কার্ডে সেটা দেখায় — তার চেকগুলো আর GitHub-এর একটা লিঙ্ক সহ।</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">প্রতিটি নির্মাতার কণ্ঠস্বর</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">কণ্ঠস্বর পেজে আপনার সার্ভারে যার কী আছে, সেই সব নির্মাতার তালিকা থাকে — যেন উত্তর পড়ে শোনাতে পারে আর আপনি যা বলেন তা লিখে রাখতে পারে।</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">নির্মাতার কী আপনার সার্ভারেই থাকে: আপনার ফোন সেটা কখনো দেখে না।</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">পছন্দ করার আগে একটা কণ্ঠস্বর চালিয়ে দেখুন।</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">নির্মাতা সাড়া না দিলে আপনার ফোনের নিজের কণ্ঠস্বরই কাজটা সামলে নেয় এবং সেটা বলে দেয়।</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">সেটিংস › কণ্ঠস্বর › বলে খুলুন, একটা নির্মাতা বাছুন, একটা কণ্ঠস্বর বাছুন, আর চালান ট্যাপ করুন।</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">ফোন থেকে সংযোগ যোগ করুন</string>
+    <string name="settings_whatsnew_entry_keys_summary">সেটিংস › সংযোগ দেখায় আপনার সার্ভারে কোন কোন মডেল নির্মাতার কী আছে, আর এখান থেকে একটি যোগ করা যায়। সংযোগগুলো আপনার সার্ভারে সেভ থাকে, এই ফোনে নয়।</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">একটা নির্মাতা বাছুন, তার কী পেস্ট করুন, আর সংরক্ষণ করুন।</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">একই নির্মাতার একাধিক কী? কোনটা ব্যবহার হবে সেটা বাছুন।</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">দূর থেকে ব্যবহার করতে চাইলে আগে একবার আপনার সার্ভারে এই ফোনটাকে ঢুকতে দিন।</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">সে কী যোগ করতে পারে, আর একটা বেছে নিতে পারে। কোনো কী পড়তে পারে না কখনো।</string>
+    <string name="settings_whatsnew_entry_keys_example">একটা OpenAI কী যোগ করুন, তারপর একটা সেশন শুরু করুন</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">আপনার কোড ফোনে পড়ুন</string>
+    <string name="settings_whatsnew_entry_files_page_summary">সেশনের … মেনুতে আছে ফাইল: আপনার ফোনেই তার নিজের ফোল্ডার, ফোল্ডার ধরে ফোল্ডার ঘুরে দেখা যায়।</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">কোনো ফাইলে ট্যাপ করলে রঙিন হয়ে পড়া যায়, Markdown পেজের মতো দেখায়, ছবি আর PDF ঠিক যেমন আছে তেমনই।</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">নাম দিয়ে খুঁজলে সেশনের ফোল্ডারে যেকোনো জায়গার ফাইল মেলে যায়, আর কোন ফোল্ডারে আছে তাও বলে দেয়।</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">একটা ফাইল চেপে ধরে বার্তায় যোগ করুন দিলে সেটা আপনার বার্তায় ঢুকে যায়, @ উল্লেখের মতো।</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">… মেনুর ‘লুকানো ফাইল দেখান’ দিয়ে ডট দিয়ে শুরু হওয়া নামগুলোও দেখা যায়।</string>
+    <string name="settings_whatsnew_entry_files_page_example">একটা সেশন খুলুন, … ট্যাপ করুন, তারপর ফাইল</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">আপনার ক্রেডিট</string>
+    <string name="settings_whatsnew_entry_credit_summary">সাইন-ইন করা অবস্থায় ‘আপনি’ অংশে দেখা যায় RHOBEAR ক্রেডিট কত বাকি আছে।</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">গ্রাফাইট, গোলাপি আর পরিষ্কার রঙ</string>
+    <string name="settings_whatsnew_entry_skins_summary">তিনটা নতুন সাজ, প্রত্যেকের নিজস্ব দিন আর রাত।</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">পরিষ্কার রঙ হয়ে গেছে, অপেক্ষা করছে আর থামে গেছে আলাদা করে রাখে, যাদের জন্য লাল আর সবুজ আলাদা নয়।</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">সেটিংস আর ‘আপনি’র ডান ওপরের কোণে এখন এক ট্যাপেই আলো বা অন্ধকার।</string>
+    <string name="settings_whatsnew_entry_skins_example">সেটিংস › অ্যাপিয়ারেন্স › থিম</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">আমার সার্ভার</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">আপনি যে সব সার্ভারে সংযোগ করেন, প্রত্যেকের একটা ঠিকানা আর একটা নাম আছে; কোনো একটার বার্তায় সেটা কোনটি তা লেখা থাকে।</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">‘আপনি’তে আপনার প্ল্যান</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">‘আপনি’ অংশে দেখা যায় আপনার প্ল্যান কোনটি আর কবে নবায়ন হবে। ‘প্ল্যান বাতিল’ বলে দেয় আপনি কী কী পাবেন, তারপর Google Play-এর নিজের পাতা খুলে দেয়।</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">একটা বোতাম, তিনটা রূপ</string>
+    <string name="settings_whatsnew_entry_message_button_summary">বার্তা বক্সের বোতামটা কথা বলার সময় ঢেউয়ের মতো, পাঠানোর সময় তীরের মতো আর থামার সময় বর্গক্ষেত্রের মতো দেখায়, আর একটা থেকে পরবর্তীতে বদলে যায়।</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">আপনার সার্ভারের নোটিফিকেশন</string>
+    <string name="settings_whatsnew_entry_notifications_summary">আপনার সার্ভার যে সব সেশন চালায়, সেগুলোর প্রতিটিতে সেশন শেষ হলে, প্রশ্ন করলে বা অনুমতি দরকার হলে এই ফোনকে জানিয়ে দেয়।</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">সেটিংস › নোটিফিকেশন: কোনটার জন্য নোটিফিকেশন চান তা বাছুন। যখন তার আপনার দরকার, যখন শেষ হলো, যখন কোথাও সমস্যা হলো।</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">সার্ভারে আপনার নিজের Claude বা Codex কিছু জিজ্ঞেস করছে? এক ট্যাপেই তার অ্যাপ খুলে যায়।</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">আপনার সার্ভারে OpenRho-এর এমন বিল্ডে আপডেট করুন যা এগুলো পাঠায়।</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">‘লক স্ক্রিনে কথা লুকান’ দিলে ব্যানারে কথাগুলো দেখা যায় না।</string>
+    <string name="settings_whatsnew_entry_notifications_example">নোটিফিকেশন চালু করুন, তারপর আপনার সার্ভারে একটা সেশন চালান</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">ওপেন-সোর্স লাইসেন্স</string>
+    <string name="settings_whatsnew_entry_licenses_summary">সেটিংসে এখন OpenRho for Android যেসব জিনিস দিয়ে তৈরি, তার সব লাইসেন্স দেখা যায়।</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">দক্ষতা আর কানেক্টর, চালু নাকি বন্ধ</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">সেটিংসে এখন একটা দক্ষতা পেজ আর একটা কানেক্টর পেজ আছে। আপনার সার্ভার কী কী দেয় দেখুন, আর প্রতিটি আলাদাভাবে চালু বা বন্ধ করুন।</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">প্রতিটি সারিতে লেখা থাকে সেটা কী করছে: প্রস্তুত, সংযোগ চলছে, সাইন-ইন দরকার, বন্ধ, নাকি সংযোগ হয়নি।</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">যে কানেক্টরের সাইন-ইন দরকার, সে এখানেই ‘সাইন-ইন করুন’ বলে, অথবা কোথায় করতে হবে তা বলে দেয়।</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">এই ফোনে কিছুই যোগ বা মুছে দেওয়া হয় না।</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">সেটিংস › কানেক্টর খুলে একটা বন্ধ করুন</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">কথা বলতে বলতে তাকে ছবি দেখান</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">কলের মধ্যে বার্তা বক্সে একটা ছবি যোগ করুন আর সে সম্পর্কে জিজ্ঞেস করুন। পরে আপনি যা বলবেন, তার সাথে সেটাও চলে যায়।</string>
+    <string name="settings_whatsnew_entry_timers_title">সেশনের বিবরণে টাইমার</string>
+    <string name="settings_whatsnew_entry_timers_summary">একটা সেশন কোন কোন টাইমার সেট করেছে আর প্রতিটা পরেরবার কবে চলবে দেখুন। একটাতে বিরতি দিন, বা মুছে দিন।</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">যে কণ্ঠস্বর আপনার ফোনেই থাকে</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Alba-কে একবার ডাউনলোড করলেই সে ইন্টারনেট ছাড়াই ইংরেজিতে উত্তর পড়ে শোনাবে।</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">আপনি যা শোনেন, তা আপনার ফোন ছেড়ে যায় না।</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">সেটিংস, কণ্ঠস্বর, বলে-তে গিয়ে তাঁকে বেছে নিন; Android-এর ভয়েসগুলোর ঠিক পাশেই তিনি।</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">সেটিংস, এই ফোনের মডেল খুলুন, কণ্ঠস্বর-এর নিচে Alba ডাউনলোড করুন</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">সেশন ও কোড</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">তালিকায় এখন দুটি ট্যাব: কথা বলা, টাইমার আর আপনার এজেন্টের জন্য সেশন, আর কিছু বানানোর জন্য কোড।</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">সেশন শুরু হয় কম টুল নিয়ে। একটি সেশনের জন্য কানেক্টর চালু করতে + খুলুন, শুধু সেই সেশনের জন্যই।</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">কোড আগের মতোই চলে, সব টুল নিয়ে।</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">যে সার্ভারে এখনো সেশন ট্যাব নেই, তার তালিকা ঠিক আগের মতোই থাকবে।</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">তালিকার উপরে সেশন ট্যাপ করুন, তারপর নামহীন সেশন</string>
 </resources>

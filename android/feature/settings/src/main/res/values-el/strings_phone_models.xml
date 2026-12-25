@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Μοντέλα σε αυτό το %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Χρήση μοντέλου σε αυτό το %1$s</string>
+    <string name="settings_phone_models_chat">Έναρξη συνεδρίας</string>
+    <string name="settings_phone_models_cannot_run">Τα μοντέλα δεν μπορούν να τρέξουν σε αυτό το %1$s. Χρειάζονται νεότερο τύπο επεξεργαστή.</string>
+    <string name="settings_phone_models_reading">Έλεγχος τι υπάρχει σε αυτό το %1$s</string>
+    <string name="settings_phone_models_no_internet">Δεν υπάρχει internet τώρα.</string>
+    <string name="settings_phone_models_no_internet_more">Τα μοντέλα που είναι εδώ απαντούν κανένα. Οι λήψεις και η αναζήτηση περιμένουν Wi-Fi ή δεδομένα κινητής.</string>
+    <string name="settings_phone_models_note_ready">Το %1$s είναι έτοιμο.</string>
+    <string name="settings_phone_models_note_freed">Διαγράφηκε %1$s. %2$s είναι ελεύθερα ξανά.</string>
+    <string name="settings_phone_models_note_deleted">Διαγράφηκε %1$s.</string>
+    <string name="settings_phone_models_on_phone">Σε αυτό το %1$s</string>
+    <string name="settings_phone_models_empty">Δεν υπάρχει κάτι σε αυτό το %1$s ακόμα.</string>
+    <string name="settings_phone_models_empty_offered">Δεν υπάρχει κάτι σε αυτό το %1$s ακόμα. Τα μοντέλα που τρέχουν καλά εδώ του ταιριάζουν.</string>
+    <string name="settings_phone_models_space_none">Δεν έχει χρησιμοποιηθεί χώρος ακόμα.</string>
+    <string name="settings_phone_models_space_used">%1$s χρησιμοποιήθηκαν.</string>
+    <string name="settings_phone_models_space">%1$s χρησιμοποιήθηκαν, %2$s ελεύθερα.</string>
+    <string name="settings_phone_models_runs_well_here">Τρέχει καλά εδώ</string>
+    <string name="settings_phone_models_runs_slowly">Τρέχει, αλλά αργά</string>
+    <string name="settings_phone_models_runs_slowly_more">Αυτά απαντούν εδώ, αλλά θα περιμένετε περισσότερο για κάθε ένα.</string>
+    <string name="settings_phone_models_too_big">Πολύ μεγάλα για αυτό το %1$s</string>
+    <string name="settings_phone_models_too_big_more">Χρειάζονται περισσότερη μνήμη από όση υπάρχει. Είναι εδώ για να ξέρετε τι υπάρχει εκεί έξω.</string>
+    <string name="settings_phone_models_fits">Ταιριάζει σε αυτό το %1$s</string>
+    <string name="settings_phone_models_runs_well">Τρέχει καλά</string>
+
+    <string name="settings_phone_models_in_use">Σε χρήση</string>
+    <string name="settings_phone_models_ready">Έτοιμο</string>
+    <string name="settings_phone_models_paused">Σε παύση</string>
+    <string name="settings_phone_models_checking">Έλεγχος</string>
+    <string name="settings_phone_models_checking_file">Έλεγχος αρχείου</string>
+    <string name="settings_phone_models_waits_for">Περιμένει %1$s</string>
+    <string name="settings_phone_models_paused_at">Σε παύση στο %1$s</string>
+    <string name="settings_phone_models_downloading">Λήψη %1$s</string>
+    <string name="settings_phone_models_download">Λήψη</string>
+    <string name="settings_phone_models_pause">Παύση</string>
+    <string name="settings_phone_models_resume">Συνέχεια</string>
+    <string name="settings_phone_models_use">Χρήση</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s από %2$s</string>
+
+    <string name="settings_phone_models_no_space">Αυτό χρειάζεται %1$s και αυτό το %3$s έχει %2$s ελεύθερα. Απελευθερώστε λίγο χώρο και δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_needs_wifi">Οι λήψεις περιμένουν Wi-Fi. Ενεργοποιήστε το Wi-Fi ή πείτε ναι στα δεδομένα κινητής.</string>
+    <string name="settings_phone_models_offline">Δεν υπάρχει internet τώρα. Ελέγξτε το Wi-Fi ή τα δεδομένα κινητής και δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_gated">Το Hugging Face θέλει λογαριασμό που έχει αποδεχτεί τους όρους του δημιουργού για να δώσει αυτό το αρχείο. Ανοίξτε τη σελίδα του μοντέλου, αποδεχτείτε τους όρους και δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_gone">Ο δημιουργόςalphaίρεσε αυτό το αρχείο. Δεν αποθηκεύτηκε τίποτα. Αφαιρέστε το από τη λίστα.</string>
+    <string name="settings_phone_models_wrong_file">Το αρχείο δεν ταιρίαζε με το αποτύπωμά του, οπότε απορρίφθηκε. Δεν κρατήθηκε τίποτα. Δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_use_mobile">Χρήση δεδομένων κινητής</string>
+    <string name="settings_phone_models_open_page">Άνοιγμα σελίδας</string>
+    <string name="settings_phone_models_remove">Αφαίρεση</string>
+
+    <string name="settings_phone_models_mobile_title">Χρήση δεδομένων κινητής;</string>
+    <string name="settings_phone_models_mobile_message">Το %1$s είναι %2$s. Αν το κατεβάσετε τώρα, θα καταναλωθούν δεδομένα κινητής.</string>
+    <string name="settings_phone_models_wait_wifi">Αναμονή για Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Να διαγραφεί αυτό το μοντέλο;</string>
+    <string name="settings_phone_models_delete_message">Το %1$s θα ξανακατέβει. Μπορείτε να το αποκτήσετε ξανά αργότερα.</string>
+    <string name="settings_phone_models_delete_message_empty">Αυτό το μοντέλο φεύγει από τη λίστα. Μπορείτε να το αποκτήσετε ξανά αργότερα.</string>
+    <string name="settings_phone_models_keep">Κρατήστε το</string>
+
+    <string name="settings_phone_models_search">Αναζήτηση στο Hugging Face</string>
+    <string name="settings_phone_models_search_more">Κάθε αρχείο δείχνει πώς θα τρέχει εδώ πριν το αποκτήσετε.</string>
+    <string name="settings_phone_models_search_field">Όνομα μοντέλου ή δημιουργού</string>
+    <string name="settings_phone_models_search_hint">Πληκτρολογήστε τουλάχιστον δύο γράμματα.</string>
+    <string name="settings_phone_models_searching">Γίνεται αναζήτηση</string>
+    <string name="settings_phone_models_search_none">Δεν υπάρχουν μοντέλα που ταιριάζουν με «%1$s».</string>
+    <string name="settings_phone_models_search_none_more">Δοκιμάστε το όνομα του δημιουργού ή λιγότερες λέξεις.</string>
+    <string name="settings_phone_models_search_offline">Η αναζήτηση χρειάζεται διαδίκτυο. Ελέγξτε το Wi-Fi ή τα δεδομένα κινητού και δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_search_wrong_key">Το Hugging Face δεν δέχτηκε το κλειδί που είναι αποθηκευμένο σε %1$s. Επικολλήστε ένα νέο παρακάτω.</string>
+    <string name="settings_phone_models_search_failed">Δεν ήταν δυνατή η αναζήτηση στο Hugging Face. Δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_search_gated">Το Hugging Face θέλει λογαριασμό που έχει αποδεχτεί τους όρους του δημιουργού. Ανοίξτε τη σελίδα του μοντέλου.</string>
+    <string name="settings_phone_models_needs_account">Χρειάζεται λογαριασμό</string>
+
+    <string name="settings_phone_models_files">Αρχεία</string>
+    <string name="settings_phone_models_files_more">Κάθε αρχείο λέει πώς θα τρέχει σε %1$s. Κάντε λήψη αυτού που θέλετε.</string>
+    <string name="settings_phone_models_files_checking">Έλεγχος αρχείων</string>
+    <string name="settings_phone_models_files_none">Αυτό το μοντέλο δεν έχει αρχείο που να διαβάζεται σε %1$s.</string>
+    <string name="settings_phone_models_files_failed">Δεν ήταν δυνατή η προβολή των αρχείων αυτού του μοντέλου. Δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_add_failed">Δεν ήταν δυνατή η προσθήκη αυτού του μοντέλου. Δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_no_check_value">Ο ιστότοπος δεν έδωσε τιμή ελέγχου σε αυτό το αρχείο, οπότε δεν μπορεί να ελεγχθεί.</string>
+    <string name="settings_phone_models_no_version">Ο ιστότοπος δεν όρισε σταθερή έκδοση. Δοκιμάστε ξανά.</string>
+
+    <string name="settings_phone_models_own_key">Χρήση δικού μου κλειδιού</string>
+    <string name="settings_phone_models_key_title">Το κλειδί σας στο Hugging Face</string>
+    <string name="settings_phone_models_key_asked">Αυτό το μοντέλο ζητά κλειδί</string>
+    <string name="settings_phone_models_key_field">Κλειδί Hugging Face</string>
+    <string name="settings_phone_models_key_saved">Υπάρχει αποθηκευμένο κλειδί. Επικολλήστε ένα άλλο για να το αλλάξετε.</string>
+    <string name="settings_phone_models_key_more">Φυλάσσεται μόνο σε %1$s και χρησιμοποιείται μόνο για μοντέλα που ζητούν κλειδί.</string>
+    <string name="settings_phone_models_key_check">Έλεγχος κλειδιού</string>
+    <string name="settings_phone_models_key_gated">Το Hugging Face θέλει λογαριασμό που έχει αποδεχτεί τους όρους του δημιουργού για να δώσει αυτό το αρχείο.</string>
+    <string name="settings_phone_models_key_works">Το Hugging Face δέχεται αυτό το κλειδί.</string>
+    <string name="settings_phone_models_key_wrong">Το Hugging Face δεν δέχτηκε αυτό το κλειδί. Ελέγξτε το στη σελίδα και επικολλήστε το ξανά.</string>
+    <string name="settings_phone_models_key_none">Δεν έχει αποθηκευτεί κλειδί ακόμη. Επικολλήστε πρώτα το κλειδί σας.</string>
+    <string name="settings_phone_models_key_offline">Δεν υπάρχει διαδίκτυο, οπότε το κλειδί δεν μπορεί να ελεγχθεί τώρα. Δοκιμάστε ξανά όταν υπάρξει.</string>
+    <string name="settings_phone_models_key_failed">Δεν ήταν δυνατός ο έλεγχος του κλειδιού. Δοκιμάστε ξανά.</string>
+    <string name="settings_phone_models_key_status">Το Hugging Face απάντησε με %1$d. Δοκιμάστε ξανά αργότερα.</string>
+
+    <string name="settings_phone_models_line_code">Γράφει και ελέγχει κώδικα.</string>
+    <string name="settings_phone_models_line_questions_code">Απαντά ερωτήσεις και βοηθά με τον κώδικα.</string>
+    <string name="settings_phone_models_line_short_writing">Απαντά σύντομες ερωτήσεις και βελτιώνει το κείμενό σας.</string>
+    <string name="settings_phone_models_line_questions_notes">Απαντά ερωτήσεις και συνοψίζει μεγάλες σημειώσεις.</string>
+    <string name="settings_phone_models_line_questions_writing">Απαντά ερωτήσεις και βελτιώνει το κείμενό σας.</string>
+    <string name="settings_phone_models_line_short">Απαντά σύντομες ερωτήσεις.</string>
+    <string name="settings_phone_models_voices">Φωνές</string>
+    <string name="settings_phone_models_line_voice">Διαβάζει δυνατά τις απαντήσεις στα αγγλικά. Φωνή: Alba MacKenna, από την Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Απαντά σύντομες ερωτήσεις, γρήγορα.</string>
+    <string name="settings_phone_models_line_found">Απαντά ερωτήσεις.</string>
+</resources>

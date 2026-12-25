@@ -265,11 +265,11 @@ private fun AccountsStep(state: ConnectionsFeature.State, integration: OpenCodeI
             Card {
                 accounts.forEachIndexed { index, account ->
                     if (index > 0) SettingsDivider(inset = true)
-                    AccountRow(integration, account, step, send)
+                    AccountRow(integration, account, step, canEdit = !state.isAway, send)
                 }
             }
             ErrorLine(step.error)
-            if (integration.methods.isNotEmpty() && accounts.none { it.identity != null }) {
+            if (integration.id != ConnectionsFeature.CLAUDE_PLAN && integration.methods.isNotEmpty() && accounts.none { it.identity != null }) {
                 OpenCodeSecondaryButton(
                     stringResource(R.string.settings_connections_add_account),
                     onClick = { send(Action.AddAccountTapped) },
@@ -282,7 +282,7 @@ private fun AccountsStep(state: ConnectionsFeature.State, integration: OpenCodeI
 }
 
 @Composable
-private fun AccountRow(integration: OpenCodeIntegration, account: OpenCodeAccount, step: Step.Accounts, send: (Action) -> Unit) {
+private fun AccountRow(integration: OpenCodeIntegration, account: OpenCodeAccount, step: Step.Accounts, canEdit: Boolean, send: (Action) -> Unit) {
     val credentialID = account.credentialID
     val name = accountName(account)
     val detail = if (account.problem != null) stringResource(R.string.settings_connections_needs_sign_in) else account.methodTitle
@@ -296,6 +296,7 @@ private fun AccountRow(integration: OpenCodeIntegration, account: OpenCodeAccoun
         if (step.busyCredentialID == credentialID) {
             CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
         }
+        if (!canEdit) return@PickRow
         var menuShown by remember { mutableStateOf(false) }
         Box {
             IconButton(onClick = { menuShown = true }, modifier = Modifier.size(40.dp)) {
@@ -501,24 +502,23 @@ private fun KeyStep(state: ConnectionsFeature.State, integration: OpenCodeIntegr
     )
     ErrorLine(step.error)
     BusyButton(stringResource(R.string.settings_connections_continue), step.isSubmitting, key.isNotBlank(), submit)
-    SettingsFooterText(stringResource(R.string.settings_connections_key_footer, state.server.friendlyName, ThisDevice.name))
+    val name = state.server.friendlyName
+    SettingsFooterText(
+        if (state.isAway) stringResource(R.string.settings_keydoor_key_footer, name) else stringResource(R.string.settings_connections_key_footer, name, ThisDevice.name),
+    )
 }
 
 @Composable
 private fun ConfirmStep(state: ConnectionsFeature.State, integration: OpenCodeIntegration, step: Step.Confirm, send: (Action) -> Unit) {
     val server = state.server.friendlyName
     val method = step.method
-    if (integration.id != "claude-agent") Text(methodTitle(method), style = SettingsText.title, color = OpenCodeTheme.colors.text)
+    Text(methodTitle(method), style = SettingsText.title, color = OpenCodeTheme.colors.text)
     if (method is Method.Command) {
         Body(stringResource(R.string.settings_connections_command_note, server))
         val command = method.command.joinToString(" ") { if (it.any(Char::isWhitespace)) "'$it'" else it }
         CodeBox(command, stringResource(R.string.settings_connections_run_on, server), send)
         OpenCodePrimaryButton(stringResource(R.string.settings_connections_run_command), onClick = { send(Action.ConfirmTapped) }, modifier = Modifier.fillMaxWidth())
         return
-    }
-    if (integration.id == "claude-agent") {
-        Body(stringResource(R.string.settings_connections_claude_description, server))
-        CodeBox("claude auth login", stringResource(R.string.settings_connections_run_on, server), send)
     }
     OpenCodePrimaryButton(stringResource(R.string.settings_connections_connect), onClick = { send(Action.ConfirmTapped) }, modifier = Modifier.fillMaxWidth())
     SettingsFooterText(stringResource(R.string.settings_connections_external_note, server))

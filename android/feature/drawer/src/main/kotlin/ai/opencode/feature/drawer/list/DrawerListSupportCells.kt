@@ -167,6 +167,29 @@ fun DrawerListHeaderCell(kind: DrawerSectionHeaderKind, pinDrag: DrawerPinDrag, 
     }
 }
 
+/**
+ * Session List Options: a computer's name over its chats, while the list groups by Computer. The name
+ * always shows, whatever the section break does: it is what tells the groups apart.
+ */
+@Composable
+fun DrawerListComputerHeaderCell(serverID: String, name: String, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .fillMaxWidth()
+            .padding(top = DrawerTunables.sectionAbove, bottom = DrawerTunables.sectionBelow)
+            .heightIn(min = max(20f, DrawerTunables.sectionHeight.value).dp)
+            .padding(start = DrawerMetrics.leadingEdge, end = DrawerMetrics.rowEdge)
+            .testTag("drawer-computer-$serverID")
+            .clearAndSetSemantics {
+                contentDescription = name
+                heading()
+            },
+        contentAlignment = Alignment.BottomStart,
+    ) {
+        DrawerSectionTitle(name)
+    }
+}
+
 /** Which shortcut a [DrawerListShortcutRow] is. */
 enum class DrawerListShortcutKind { CatchUp, WhatsNew }
 
@@ -202,9 +225,10 @@ fun DrawerListShortcutRow(
                         fromCount = count,
                         reducedMotion = reducedMotion,
                         cornerRadius = DrawerMetrics.rowCornerRadius,
+                        isForYou = shortcuts.isForYou,
                     )
                 } else {
-                    CatchUpButton(count, canMarkAllRead, openCatchUp, markAllRead, returnFocus)
+                    CatchUpButton(count, canMarkAllRead, shortcuts.isForYou, openCatchUp, markAllRead, returnFocus)
                 }
             }
         }
@@ -222,15 +246,16 @@ fun DrawerListShortcutRow(
 private fun CatchUpButton(
     count: Int,
     canMarkAllRead: Boolean,
+    isForYou: Boolean,
     openCatchUp: () -> Unit,
     markAllRead: () -> Unit,
     returnFocus: AccessibilityFocusRequest?,
 ) {
     val shape = RoundedCornerShape(DrawerMetrics.rowCornerRadius)
     val canvas = OpenCodeTheme.colors.drawerCanvas
-    val catchUpTitle = stringResource(R.string.drawer_catch_up_title)
+    val catchUpTitle = stringResource(if (isForYou) R.string.drawer_for_you_title else R.string.drawer_catch_up_title)
     val sessionCount = pluralStringResource(R.plurals.drawer_catch_up_session_count, count, count)
-    val openLabel = stringResource(R.string.drawer_catch_up_open_action)
+    val openLabel = stringResource(if (isForYou) R.string.drawer_for_you_open_action else R.string.drawer_catch_up_open_action)
     val markAllReadLabel = stringResource(R.string.drawer_mark_all_read)
     RecentRowMenu(
         enabled = canMarkAllRead,

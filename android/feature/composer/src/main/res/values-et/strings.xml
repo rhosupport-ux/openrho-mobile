@@ -81,7 +81,7 @@
     <string name="composer_request_summary_show_command_action">Näita kogu käsku</string>
     <string name="composer_request_summary_show_details_action">Näita kõiki üksikasju</string>
     <string name="composer_request_show_scope_action">Näita, mille kohta enam ei küsita</string>
-    <string name="composer_request_allow_once">Luba üks kord</string>
+    <string name="composer_request_always">Alati</string>
     <string name="composer_request_sending_description">Saatmine</string>
 
     <!-- Request review sheet -->
@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">Failid</string>
     <string name="composer_attachment_menu_location">Asukoht</string>
     <string name="composer_attachment_menu_paste">Kleebi</string>
+    <string name="composer_attachment_menu_connectors">Ühendused</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">Uus seanss</string>
     <string name="composer_autocomplete_skill">Oskus</string>
@@ -192,10 +193,91 @@
     <string name="composer_request_dismiss_failed">Taotlusest loobumine ebaõnnestus</string>
     <string name="composer_request_answer_failed">Vastuse saatmine ebaõnnestus</string>
     <string name="composer_request_reply_failed">Vastuse saatmine ebaõnnestus</string>
-    <string name="composer_request_deny">Keela</string>
     <string name="composer_request_decline_placeholder">Ütle, mida selle asemel teha</string>
     <string name="composer_request_reason_description">Põhjus</string>
     <string name="composer_request_failed">Taotlus ebaõnnestus</string>
+    <string name="composer_guard_agent_name">Rho</string>
+    <string name="composer_guard_title">%1$s soovib %2$s</string>
+    <string name="composer_guard_wipe">kustutada %1$s</string>
+    <string name="composer_guard_delete_folder">kustutada kogu kaust %1$s</string>
+    <string name="composer_guard_delete_many">kustutada palju faile kaustas %1$s</string>
+    <string name="composer_guard_delete_outside">kustutada %1$s, väljaspool selle seansi kausta</string>
+    <string name="composer_guard_delete_work">visata minema töö, mida Git ei ole salvestanud</string>
+    <string name="composer_guard_overwrite">muuta %1$s, väljaspool selle seansi kausta</string>
+    <string name="composer_guard_send_mail">saata kiri sinu nimel</string>
+    <string name="composer_guard_send_web">saata midagi: %1$s</string>
+    <string name="composer_guard_send_github">postitada sinu nimel saidile GitHub</string>
+    <string name="composer_guard_send_connector">saata midagi sinu nimel</string>
+    <string name="composer_guard_publish_main">saata sinu töö %1$s</string>
+    <string name="composer_guard_publish_force">asendada %1$s kõigi jaoks</string>
+    <string name="composer_guard_publish_branch">kustutada %1$s kõigi jaoks</string>
+    <string name="composer_guard_publish_package">avalikustada pakett kõigile</string>
+    <string name="composer_guard_publish_site">panna uus versioon võrku</string>
+    <string name="composer_guard_money">kulutada raha: %1$s</string>
+    <string name="composer_guard_secret_read">lugeda %1$s, kus on klahvid või paroolid</string>
+    <string name="composer_guard_secret_write">muuta %1$s, kus on klahvid või paroolid</string>
+    <string name="composer_guard_install_add">paigaldada %1$s sellesse serverisse</string>
+    <string name="composer_guard_install_remove">eemaldada %1$s sellest serverist</string>
+    <string name="composer_guard_install_connector">lisada ühendus %1$s</string>
+    <string name="composer_guard_system_admin">töötada administraatorina</string>
+    <string name="composer_guard_system_startup">käivitada midagi iseenesest selles serveris</string>
+    <string name="composer_guard_system_firewall">muuta tulemüüri või viiruskaitset</string>
+    <string name="composer_guard_system_settings">muuta selle serveri seadet</string>
+    <string name="composer_guard_rules">muuta, mida tohib teha iseenesest</string>
+    <string name="composer_guard_server">minna %1$s, teise serverisse</string>
+    <string name="composer_guard_server_admin">minna %1$s, teise serverisse, administraatorina</string>
+    <string name="composer_guard_hidden">käivitada midagi, mida keegi ei saa varem lugeda</string>
+    <string name="composer_guard_change_file">muuta %1$s</string>
+    <string name="composer_guard_change_command">käivitada käsk, mis midagi muudab</string>
+    <string name="composer_guard_change_tool">kasutada %1$s</string>
+    <string name="composer_guard_connector_write">muuta midagi %1$s</string>
+    <string name="composer_guard_connector_send">saata midagi %1$s abil</string>
+    <string name="composer_guard_connector_delete">kustutada midagi %1$s</string>
+    <string name="composer_guard_connector_unmarked">kasutada %1$s, mis ei ütle, kas midagi muudab</string>
+    <string name="composer_guard_where">Kus</string>
+    <string name="composer_guard_to">Kuhu</string>
+    <string name="composer_guard_about">Teave</string>
+    <string name="composer_guard_says">Ütleb</string>
+    <string name="composer_guard_with">Vahend</string>
+    <string name="composer_guard_as">Rolis</string>
+    <string name="composer_guard_also">Lisaks</string>
+    <string name="composer_guard_why">Miks</string>
+    <string name="composer_guard_undo">Võta tagasi</string>
+    <string name="composer_guard_publish_where">%1$s, kõigile, kes seda kasutavad</string>
+    <string name="composer_guard_computer_place">%1$s, serveris</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">Ainult vaadata</string>
+    <string name="composer_guard_may_change">Võib asju muuta</string>
+    <string name="composer_guard_scope_chat">Selles seansis</string>
+    <string name="composer_guard_scope_folder">Selles kaustas</string>
+    <string name="composer_guard_scope_server">Selles serveris</string>
+    <string name="composer_guard_scope_connector">Selle ühendusega</string>
+    <string name="composer_guard_scope_everywhere">Kõikjal selles serveris</string>
+    <string name="composer_guard_level_choice_description">Mida tohib seal teha</string>
+    <string name="composer_guard_level_look_stopped">See on rohkem kui ainult vaatamine: see on peatatud ja %1$s kuuleb, et tohib ainult vaadata.</string>
+    <string name="composer_guard_level_look">See loeb ja toob nimekirju. OpenRho peatab iga käsu, mida ta ei tunne loemisena.</string>
+    <string name="composer_guard_level_live">See server on märgitud elavaks: inimesed kasutavad seda praegu. Küsitakse seega iga kord, mitte kunagi Alati.</string>
+    <string name="composer_guard_level_change">Seal saab ta muuta, taaskäivitada ja kustutada.</string>
+    <string name="composer_guard_waits_since">Ootab alates %1$s</string>
+    <string name="composer_guard_allowed_from_now">Alates nüüd on lubatud: %1$s. Võta see tagasi: Seaded → Mida tohib teha.</string>
+    <string name="composer_guard_scope_selected">Valitud</string>
+    <string name="composer_guard_yes_once">Jah, üks kord</string>
+    <string name="composer_guard_yes_chat">Jah, selles seansis</string>
+    <string name="composer_guard_always">Alati…</string>
+    <string name="composer_guard_asked_each_time">Küsib iga kord</string>
+    <string name="composer_guard_always_allow">Luba alati</string>
+    <string name="composer_guard_yes_add">Jah, lisan ta</string>
+    <string name="composer_guard_no_description">Ei. Saadab sõnumivälja teksti, mida teha selle asemel.</string>
+    <string name="composer_guard_undo_publish">Jah, peale selle üks muudatus juurde</string>
+    <string name="composer_guard_undo_yes">Jah</string>
+    <string name="composer_guard_undo_delete">Ei. See ei lähe prügikasti.</string>
+    <string name="composer_guard_undo_sent">Ei. Saadetud on saadetud.</string>
+    <string name="composer_guard_undo_no">Ei</string>
+    <string name="composer_guard_back">Tagasi</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d fail</item>
+        <item quantity="other">%1$s. %2$d faili</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">OpenRho\'i juurdepääs asukohale on väljas. Luba see seadetes.</string>
     <string name="composer_location_unavailable">Sinu asukoha leidmine ebaõnnestus.</string>
@@ -210,4 +292,9 @@
     <string name="composer_model_list_full_description">Täisekraan</string>
     <string name="composer_model_list_half_description">Pool ekraani</string>
     <string name="composer_model_favorite_description">Lisa lemmikutesse</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s konteksti</string>
+    <string name="composer_model_sees_pictures_description">Näeb pilte</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Mõtlemine arveldatakse väljundina.</string>
 </resources>

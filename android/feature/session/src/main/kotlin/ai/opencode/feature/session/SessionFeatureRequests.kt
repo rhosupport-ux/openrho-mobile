@@ -51,6 +51,7 @@ data class VoiceSessionName(
 
 /** Pending requests. Null: the action passes on. */
 internal fun SessionFeature.reduceRequests(state: State, action: Action): Reduced<State, Action>? {
+    reduceGuard(state, action)?.let { return it }
     when (action) {
         is Action.PendingRequestsResponse -> {
             if (state.session?.id != action.sessionID) return Reduced(state)
@@ -115,11 +116,12 @@ internal fun SessionFeature.reduceRequests(state: State, action: Action): Reduce
 private fun SessionFeature.pendingRequestsLoaded(fetched: OpenCodePendingRequests, state: State): Reduced<State, Action> {
     var requests = fetched
     var accepting: Effect<Action> = Effect.none()
-    if (fetched.permissions.isNotEmpty() && experimentalFeatures(ExperimentalFeature.autoAcceptPermissions)) {
-        requests = fetched.copy(permissions = emptyList())
+    val (bigThings, ordinary) = fetched.permissions.partition { it.isBigThing }
+    if (ordinary.isNotEmpty() && experimentalFeatures(ExperimentalFeature.autoAcceptPermissions)) {
+        requests = fetched.copy(permissions = bigThings)
         val server = state.server
         accepting = Effect.run {
-            for (permission in fetched.permissions) {
+            for (permission in ordinary) {
                 try {
                     openCodeClient.replyPermission(server, permission.sessionID, permission.id, OpenCodePermissionReply.Once, null)
                 } catch (error: OpenCodeClientError) {
@@ -207,6 +209,9 @@ private fun SessionFeature.reduceRequestDock(action: RequestDockFeature.Action, 
 
     is RequestDockFeature.Action.PermissionReplyTapped ->
         dock(state, RequestReplies.replyPermission(state.requestDock, action.id, action.reply, action.message, state.server))
+
+    is RequestDockFeature.Action.GuardAllowTapped ->
+        dock(state, RequestReplies.allowGuarded(state.requestDock, action.id, action.reply, action.answer, state.server))
 
     is RequestDockFeature.Action.FormSubmitTapped ->
         dock(state, RequestReplies.submitForm(state.requestDock, action.id, state.server, state.effectiveDirectory))

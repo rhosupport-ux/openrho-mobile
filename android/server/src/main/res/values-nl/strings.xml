@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">De OpenRho-server kon niet worden bereikt</string>
     <string name="server_error_folder_gone">De map bestaat niet meer</string>
     <string name="server_error_uploads_unsupported">Deze server ondersteunt geen bestandsbijlagen. Werk OpenRho op je server bij.</string>
+    <string name="server_error_chat_connectors_unsupported">Deze server heeft geen sessiekoppelingen. Werk OpenRho daar bij.</string>
     <string name="server_error_archiving_unsupported">Deze server ondersteunt geen archiveren. Werk OpenRho op je server bij.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -202,8 +203,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Uit</string>
+    <string name="server_model_variant_on">Aan</string>
     <string name="server_model_variant_extra_high">Extra hoog</string>
     <string name="server_model_variant_max">Maximaal</string>
     <string name="server_delivery_steering">Bijsturen</string>
     <string name="server_delivery_queued">In de wachtrij</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Antwoordt zonder internet</string>
 </resources>

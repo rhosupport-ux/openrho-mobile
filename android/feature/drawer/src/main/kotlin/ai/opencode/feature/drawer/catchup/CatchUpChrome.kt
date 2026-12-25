@@ -43,6 +43,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.setValue
@@ -76,6 +77,8 @@ import androidx.compose.ui.unit.sp
 fun CatchUpChrome(
     remaining: Int,
     canUndo: Boolean,
+    kind: CatchUpFeature.CardKind,
+    isForYou: Boolean,
     onExit: () -> Unit,
     onUndo: () -> Unit,
     onDismiss: (CatchUpDisposition) -> Unit,
@@ -83,7 +86,14 @@ fun CatchUpChrome(
 ) {
     val reducedMotion = rememberReduceMotion()
     var displayedRemaining by remember { mutableIntStateOf(1) }
-    SideEffect { if (remaining > 0) displayedRemaining = remaining }
+    var displayedKind by remember { mutableStateOf(kind) }
+    SideEffect {
+        if (remaining > 0) {
+            displayedRemaining = remaining
+            displayedKind = kind
+        }
+    }
+    val shownKind = if (remaining > 0) kind else displayedKind
     val shownRemaining = if (remaining > 0) remaining else displayedRemaining
     val finished = remaining == 0
     // The chrome leaves on `microOut`, a fade under Reduce Motion.
@@ -120,7 +130,7 @@ fun CatchUpChrome(
                 navigation = {
                     OpenCodeIconButton(
                         symbol = SFSymbol.ChevronBackward,
-                        contentDescription = stringResource(R.string.drawer_catch_up_leave_description),
+                        contentDescription = stringResource(if (isForYou) R.string.drawer_for_you_leave_description else R.string.drawer_catch_up_leave_description),
                         onClick = onExit,
                         // The stage opens on its first element, as VoiceOver does on a screen change.
                         modifier = Modifier.accessibilityFocusRequest(openFocus),
@@ -156,16 +166,17 @@ fun CatchUpChrome(
                     onClick = { onDismiss(CatchUpDisposition.keepUnread) },
                     enabled = !finished,
                     modifier = Modifier.weight(1f),
-                ) { FittingLabel(stringResource(R.string.drawer_catch_up_keep_unread)) }
+                ) { FittingLabel(stringResource(if (isForYou) R.string.drawer_for_you_later else R.string.drawer_catch_up_keep_unread)) }
                 val readTint = CatchUpMetrics.readControlColor
-                MaterialTheme(
+                // The answer is on the card itself: nothing here settles a card that asks.
+                if (shownKind != CatchUpFeature.CardKind.Asks) MaterialTheme(
                     colorScheme = MaterialTheme.colorScheme.copy(primary = readTint, onPrimary = readTint.highContrastForeground()),
                 ) {
                     OpenCodePrimaryButton(
                         onClick = { onDismiss(CatchUpDisposition.markRead) },
                         enabled = !finished,
                         modifier = Modifier.weight(1f),
-                    ) { FittingLabel(stringResource(R.string.drawer_mark_as_read)) }
+                    ) { FittingLabel(stringResource(if (isForYou) R.string.drawer_for_you_done else R.string.drawer_mark_as_read)) }
                 }
             }
         }

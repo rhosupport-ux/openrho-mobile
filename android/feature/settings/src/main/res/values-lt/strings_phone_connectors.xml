@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">sąsajos šiame %1$s</string>
+    <string name="settings_phone_connectors_intro">šis %1$s tiesiogiai susisieja su sąsaja. kas modelis į ją rašo, išeina iš šio %1$s; kiekvieną kartą jūsų yra klausoma pirmiau.</string>
+    <string name="settings_phone_connectors_no_model">čia nėra modelio, galėjančio naudoti sąsają. galintys to daryti nurodo tai ankstesniame puslapyje.</string>
+    <string name="settings_phone_connectors_ours">prisijungti prie RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">mūsų įrankiai. prisijungiate vieną kartą.</string>
+    <string name="settings_phone_connectors_ours_footer">keli iš jų įrankių naudoja jūsų RHOBEAR kredą.</string>
+    <string name="settings_phone_connectors_another">kitas, pagal jo adresą</string>
+    <string name="settings_phone_connectors_key">raktas</string>
+    <string name="settings_phone_connectors_key_show">turiu raktą</string>
+    <string name="settings_phone_connectors_connect">prisijunkite</string>
+    <string name="settings_phone_connectors_another_footer">veikia bet kuris MCP serveris. jei reikia prisijungimo, atveriasi jo puslapis. raktas lieka šiame %1$s.</string>
+    <string name="settings_phone_connectors_pick">pasirinkite įrankius</string>
+    <string name="settings_phone_connectors_on">Įjungta %1$d iš %2$d įrankių</string>
+    <string name="settings_phone_connectors_check">patikrinti dar kartą</string>
+    <string name="settings_phone_connectors_remove">pašalinti</string>
+    <string name="settings_phone_connectors_remove_title">pašalinti šią sąsają?</string>
+    <string name="settings_phone_connectors_remove_more">Modeliai su %1$s nebegalios naudoti %2$s, ir jūs atsijungėte iš jo čia.</string>
+    <string name="settings_phone_connectors_keep">palikti</string>
+    <string name="settings_phone_connectors_footer">Modelis telefone išlaiko iki %1$d atskirų įrankių. Įjunkite tuos, kurių reikia.</string>
+</resources>

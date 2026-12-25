@@ -51,7 +51,11 @@ data class OpenCodeProject(
 }
 
 /** One folder on the server and the folders directly inside it, as absolute paths (`GET /api/fs/list`). */
-data class OpenCodeDirectoryListing(val directory: String, val folders: List<String>)
+data class OpenCodeDirectoryListing(
+    val directory: String,
+    val folders: List<String>,
+    val files: List<String> = emptyList(),
+)
 
 @Serializable
 data class OpenCodeModelRef(
@@ -76,6 +80,10 @@ data class OpenCodeModel(
     val catalogID: String? = null,
     /** Reasoning variants (`low`, `high`, `max`, …), in the server's order. */
     val variants: List<String> = emptyList(),
+    /** The variant a request without one behaves as, when the server knows: what shows until the person picks a level. */
+    val defaultVariant: String? = null,
+    /** `thoughts: "summary"`: its maker sends a summary, not the thoughts themselves. */
+    val summarizesThoughts: Boolean = false,
     /** `canonical`: the provider this one stands for, for its icon. */
     val canonicalProviderID: String? = null,
     val providerName: String? = null,
@@ -181,10 +189,12 @@ val List<OpenCodeModel>.ambiguousShortNames: Set<String>
 object ModelVariant {
     private val order = listOf("none", "minimal", "low", "medium", "high", "xhigh", "max", "ultra")
 
-    fun label(id: String): String = when (id) {
-        "none" -> localized(R.string.server_model_variant_off)
-        "xhigh" -> localized(R.string.server_model_variant_extra_high)
-        "max" -> localized(R.string.server_model_variant_max)
+    /** [offered]: the model's variants. One that only switches thinking off or on has no levels to name. */
+    fun label(id: String, offered: List<String> = emptyList()): String = when {
+        id == "none" -> localized(R.string.server_model_variant_off)
+        id == "high" && offered.size == 2 && "none" in offered -> localized(R.string.server_model_variant_on)
+        id == "xhigh" -> localized(R.string.server_model_variant_extra_high)
+        id == "max" -> localized(R.string.server_model_variant_max)
         else -> id.take(1).uppercase() + id.drop(1)
     }
 
@@ -249,6 +259,12 @@ data class OpenCodeSession(
     val firstPrompt: String? = null,
     /** When the session was archived (`time.archived`); null while it isn't. */
     val archivedMilliseconds: Long? = null,
+    /** What the session's agent put up for the person to see or answer (`metadata.forYou`). */
+    val forYou: ForYouCard? = null,
+    /** The title of the chat that opened this one (`metadata["openrho/startedBy"]`). */
+    val startedBy: String? = null,
+    /** What it does and why it is quiet, by the computer's word; null from one that doesn't say. */
+    val reported: ReportedState? = null,
 ) {
     /** What every surface calls this session: the server's title, else its first prompt ([SessionTitle.display]). */
     val title: String get() = SessionTitle.display(serverTitle, firstPrompt)

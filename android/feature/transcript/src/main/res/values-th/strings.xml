@@ -52,11 +52,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">รายงานคำตอบนี้</string>
     <string name="transcript_reply_listen_description">ฟังคำตอบ</string>
-    <string name="transcript_reply_listen_loading">กำลังโหลดเสียงคำตอบ</string>
     <string name="transcript_reply_listen_pause">หยุดชั่วคราว</string>
     <string name="transcript_reply_listen_resume">เล่นต่อ</string>
-    <string name="transcript_reply_listen_failed">เล่นคำตอบนี้ไม่ได้</string>
-    <string name="transcript_reply_listen_unavailable">ฟังไม่พร้อมใช้งานบนเซิร์ฟเวอร์นี้</string>
+    <string name="transcript_reply_listen_stop">หยุดฟัง</string>
+    <string name="transcript_reply_listen_retry">ฟังอีกครั้ง</string>
+    <string name="transcript_listen_back">ย้อนกลับ 15 วินาที</string>
+    <string name="transcript_listen_forward">ไปข้างหน้า 15 วินาที</string>
+    <string name="transcript_listen_speed">ความเร็ว</string>
+    <string name="transcript_listen_ready">กำลังเตรียมเสียง…</string>
+    <string name="transcript_listen_volume">ระดับเสียงถูกลดจนสุด</string>
+    <string name="transcript_listen_busy">สายโทรกำลังใช้เสียงอยู่ แตะ ! เพื่อลองอีกครั้ง</string>
+    <string name="transcript_listen_no_sound">ไม่มีเสียง แตะ ! เพื่อใช้เสียงอื่น</string>
+    <string name="transcript_listen_no_voice">โทรศัพท์นี้ไม่มีเสียงสำหรับอ่าน เพิ่มได้ในการตั้งค่าการอ่านออกเสียงข้อความของ Android</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">คัดลอกข้อผิดพลาด</string>
@@ -141,11 +148,14 @@
     <string name="transcript_tool_group_updates">การอัปเดต</string>
     <string name="transcript_thought">ความคิด</string>
     <string name="transcript_thinking">กำลังคิด</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">คิดเป็นเวลา %1$s</string>
+    <string name="transcript_seconds">%1$d วิ</string>
+    <string name="transcript_minutes_seconds">%1$d นาที %2$d วิ</string>
+    <string name="transcript_thought_not_shared">โมเดลนี้ไม่ได้แชร์ความคิด</string>
+    <string name="transcript_thought_summary">นี่คือบทสรุป ผู้สร้างโมเดลไม่ได้ส่งความคิดฉบับเต็ม</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d ความคิด</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">ใช้เครื่องมือ %1$d รายการ</item>
     </plurals>
 
     <!-- Question rows -->

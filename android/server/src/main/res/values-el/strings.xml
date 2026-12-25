@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Δεν ήταν δυνατή η σύνδεση στον διακομιστή OpenRho</string>
     <string name="server_error_folder_gone">Ο φάκελος δεν υπάρχει πια</string>
     <string name="server_error_uploads_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει συνημμένα αρχεία. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
+    <string name="server_error_chat_connectors_unsupported">Αυτός ο διακομιστής δεν έχει συνδέσμους συνεδριών. Ενημερώστε το OpenRho σε αυτόν.</string>
     <string name="server_error_archiving_unsupported">Αυτός ο διακομιστής δεν υποστηρίζει αρχειοθέτηση. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -202,8 +203,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Ανενεργό</string>
+    <string name="server_model_variant_on">Ενεργό</string>
     <string name="server_model_variant_extra_high">Πολύ υψηλό</string>
     <string name="server_model_variant_max">Μέγιστο</string>
     <string name="server_delivery_steering">Καθοδήγηση</string>
     <string name="server_delivery_queued">Σε αναμονή</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Απαντά χωρίς ίντερνετ</string>
 </resources>

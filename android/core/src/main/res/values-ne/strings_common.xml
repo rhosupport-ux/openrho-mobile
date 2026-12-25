@@ -16,6 +16,7 @@
     <string name="common_open_settings">सेटिङ्हरू खोल्नुहोस्</string>
     <string name="common_remove">हटाउनुहोस्</string>
     <string name="common_rename">पुन: नामाकरण गर्नुहोस्</string>
+    <string name="common_loading">लोड गर्दै</string>
     <string name="common_retry">फेरि प्रयास गर्नुहोस्</string>
     <string name="common_save">बचत गर्नुहोस्</string>
     <string name="common_search">खोज्नुहोस्</string>
@@ -23,4 +24,5 @@
     <string name="common_settings">सेटिङहरू</string>
     <string name="common_share">साझा गर्नुहोस्</string>
     <string name="common_try_again">फेरि प्रयास गर्नुहोस्</string>
+    <string name="common_sign_in">साइन इन गर्नुहोस्</string>
 </resources>

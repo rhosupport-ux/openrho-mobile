@@ -12,23 +12,21 @@ import org.junit.Rule
 import org.junit.Test
 
 /**
- * A Google Play install never uploads to the upstream log servers, so Developer Mode there offers
- * nothing that depends on an upload: no Report a Problem that could only fail.
+ * Report a Problem is for internal builds: Developer Mode on a Google Play install offers none.
  * JVM tests have no app context, so InternalBuild.isEnabled is false, as for a Play install.
  */
 class StoreBuildUploadsTests {
     @get:Rule val isolation = TestIsolationRule()
 
     @Test
-    fun developerModeOnAStoreBuildMakesNoUploadsAndOffersNoReport() = runBlocking {
+    fun developerModeOnAStoreBuildOffersNoReport() = runBlocking {
         val shared = SharedStore.inMemory()
         shared.reference(SharedKeys.developerMode).set(true)
         withDependencies({ this[SharedStore] = shared }) {
             assertTrue(DeveloperMode.isEnabled)
-            assertFalse("uploads stay off", DeveloperMode.uploads)
             assertFalse("Report a Problem is not offered", DeveloperMode.reportsProblems)
         }
-        val enabled = withDependencies({ this[SharedStore] = shared }) { TraceUploader.liveValue.isEnabled() }
-        assertFalse("the live uploader is off", enabled)
+        val enabled = withDependencies({ this[SharedStore] = shared }) { ProblemReporting.liveValue.isEnabled() }
+        assertFalse("the live switch is off", enabled)
     }
 }

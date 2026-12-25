@@ -1,13 +1,17 @@
 package ai.opencode.feature.settings
 
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.feature.system.notifications.NotificationPermission
-import ai.opencode.feature.system.notifications.PushLevel
+import ai.opencode.feature.system.notifications.PushKind
 import ai.opencode.feature.system.notifications.PushSetting
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 
 /** This phone's notifications from the connected server, as Home keeps them and Settings shows them. */
@@ -19,6 +23,13 @@ data class NotificationsStatus(
     val isOffered: Boolean? = null,
     val isChanging: Boolean = false,
     val error: String? = null,
+)
+
+private val kindTitles = listOf(
+    PushKind.NeedsYou to R.string.settings_notifications_kind_needs_you,
+    PushKind.Finished to R.string.settings_notifications_kind_finished,
+    PushKind.Failed to R.string.settings_notifications_kind_failed,
+    PushKind.OtherAgents to R.string.settings_notifications_kind_other_agents,
 )
 
 /** Settings → Notifications: whether the connected server notifies this phone and about what. */
@@ -35,7 +46,7 @@ fun NotificationSettingsView(store: SettingsStore) {
     val footer = when {
         unsupported -> stringResource(R.string.settings_notifications_unsupported_footer)
         blocked -> stringResource(R.string.settings_notifications_blocked_footer)
-        isOn -> null
+        isOn -> stringResource(R.string.settings_notifications_hide_words_summary)
         else -> stringResource(R.string.settings_notifications_off_footer)
     }
 
@@ -50,19 +61,24 @@ fun NotificationSettingsView(store: SettingsStore) {
                 enabled = !unsupported && !blocked && !status.isChanging,
             )
             if (isOn) {
+                for ((kind, title) in kindTitles) {
+                    SettingsDivider()
+                    SettingsToggleRow(
+                        stringResource(title),
+                        checked = kind !in status.setting.off,
+                        onCheckedChange = {
+                            store.send(SettingsFeature.Action.Delegate(SettingsFeature.SettingsDelegate.NotificationKindToggled(kind, it)))
+                        },
+                        enabled = !status.isChanging,
+                    )
+                }
+            }
+            if (isOn) {
                 SettingsDivider()
-                val options = listOf(
-                    SettingsMenuOption(PushLevel.All, stringResource(R.string.settings_notifications_level_all)),
-                    SettingsMenuOption(PushLevel.Attention, stringResource(R.string.settings_notifications_level_attention)),
-                )
-                SettingsMenuRow(
-                    title = stringResource(R.string.settings_notifications_notify_about),
-                    value = options.first { it.value == status.setting.level }.title,
-                    selection = status.setting.level,
-                    options = options,
-                    onSelect = {
-                        store.send(SettingsFeature.Action.Delegate(SettingsFeature.SettingsDelegate.NotifyAboutPicked(it)))
-                    },
+                SettingsToggleRow(
+                    stringResource(R.string.settings_notifications_hide_words),
+                    checked = remember { shared(SharedKeys.hidesNotificationWords).flow }.collectAsState().value,
+                    onCheckedChange = { store.send(SettingsFeature.Action.Settings(HomeSettingsFeature.Action.HidesNotificationWordsChanged(it))) },
                 )
             }
             if (blocked && !unsupported) {

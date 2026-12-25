@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Konektor di %1$s ini</string>
+    <string name="settings_phone_connectors_intro">%1$s ini berbicara langsung dengan satu konektor. Apa yang ditulis model ke sana keluar dari %1$s ini; setiap kali, Anda akan ditanya dulu.</string>
+    <string name="settings_phone_connectors_no_model">Belum ada model di sini yang bisa memakainya. Yang sudah bisa ditandai di halaman sebelumnya.</string>
+    <string name="settings_phone_connectors_ours">Hubungkan RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Alat kami sendiri. Anda masuk sekali.</string>
+    <string name="settings_phone_connectors_ours_footer">Sebagian alatnya memakai kredit RHOBEAR Anda.</string>
+    <string name="settings_phone_connectors_another">Lainnya, lewat alamat</string>
+    <string name="settings_phone_connectors_key">Kunci</string>
+    <string name="settings_phone_connectors_key_show">Saya punya kuncinya</string>
+    <string name="settings_phone_connectors_connect">Hubungkan</string>
+    <string name="settings_phone_connectors_another_footer">Server MCP apa pun bisa dipakai. Kalau butuh masuk, halamannya akan terbuka. Kunci tetap tersimpan di %1$s ini.</string>
+    <string name="settings_phone_connectors_pick">Pilih alatnya</string>
+    <string name="settings_phone_connectors_on">%1$d dari %2$d alat aktif</string>
+    <string name="settings_phone_connectors_check">Periksa lagi</string>
+    <string name="settings_phone_connectors_remove">Hapus</string>
+    <string name="settings_phone_connectors_remove_title">Hapus konektor ini?</string>
+    <string name="settings_phone_connectors_remove_more">Model di %1$s ini tidak bisa lagi memakai %2$s, dan Anda keluar dari akun di sana.</string>
+    <string name="settings_phone_connectors_keep">Pertahankan</string>
+    <string name="settings_phone_connectors_footer">Setiap model di ponsel memegang hingga %1$d alat secara terpisah. Aktifkan yang Anda butuhkan.</string>
+</resources>

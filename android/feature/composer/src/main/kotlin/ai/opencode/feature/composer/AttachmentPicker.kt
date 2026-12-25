@@ -133,7 +133,7 @@ fun AttachmentPickerButton(
     )
     val circleAlpha by animateFloatAsState(if (isDictating) 1f else 0f, dictationSpec, label = "dictation-circle")
     val circleColor by animateColorAsState(
-        if (cancelArmed) SystemRed else MaterialTheme.colorScheme.surfaceContainerHighest,
+        if (cancelArmed) OpenCodeTheme.colors.destructive else MaterialTheme.colorScheme.surfaceContainerHighest,
         Motion.microIn.animation(armedPhase, reduceMotion),
         label = "dictation-circle-color",
     )
@@ -230,8 +230,6 @@ fun AttachmentPickerButton(
     }
 }
 
-private val SystemRed = Color(0xFFFF3B30)
-
 /** True on an up, false on a cancel (the gesture moved away or was consumed). */
 private suspend fun AwaitPointerEventScope.waitForUpOrCancellationCompat(): Boolean =
     waitForUpOrCancellation()?.also { it.consume() } != null
@@ -242,7 +240,8 @@ enum class AttachmentMenuItem(@StringRes private val titleRes: Int, val systemIm
     Photos(R.string.composer_attachment_menu_photos, SFSymbol.PhotoOnRectangle),
     Files(R.string.composer_attachment_menu_files, SFSymbol.Folder),
     Location(R.string.composer_attachment_menu_location, SFSymbol.Location),
-    Paste(R.string.composer_attachment_menu_paste, SFSymbol.DocOnClipboard);
+    Paste(R.string.composer_attachment_menu_paste, SFSymbol.DocOnClipboard),
+    Connectors(R.string.composer_attachment_menu_connectors, SFSymbol.Link);
 
     val title: String get() = localized(titleRes)
 }

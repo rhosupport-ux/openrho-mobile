@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The download notification. English until the pages land and translations follow. -->
+    <string name="phone_download_channel">Model endirmələri</string>
+    <string name="phone_download_progress">%1$d%%</string>
+    <string name="phone_download_paused">%1$d%%-də fasilə verilib</string>
+    <string name="phone_download_checking">Fayl yoxlanılır…</string>
+    <string name="phone_download_ready">Hazırdır</string>
+    <string name="phone_download_failed">Endirmək mümkün olmadı</string>
+    <string name="phone_download_waiting">Gözləyir</string>
+    <string name="phone_download_pause">Fasilə ver</string>
+</resources>

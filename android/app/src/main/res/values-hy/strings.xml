@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Չհաջողվեց կապվել %1$s-ի հետ</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Չհաջողվեց կապվել %1$s-ի հետ</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">սերվեր</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Անուն</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Կապվել է %1$s-ի հետ</string>
     <string name="app_account_your_servers">Ձեր սերվերները</string>
-    <string name="app_account_sign_in_rhobear">Մուտք RHOBEAR-ով</string>
     <string name="app_account_sign_in_hint">Մուտք գործեք RHOBEAR՝ ձեր հաշվի սերվերներին ցանկացած վայրից միանալու համար, առանց հասցեի և գաղտնաբառի։</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Փոխարենը մուտքի հղումն ուղարկել էլ. փոստով</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Ձեր RHOBEAR մուտքն ավարտվել է։ Նորից մուտք գործեք՝ ձեր սերվերները տեսնելու համար։</string>
     <string name="app_account_expired">Մուտքը չափազանց երկար տևեց և ժամանակը սպառվեց։ Կրկին փորձեք։</string>
     <string name="app_account_failed">Մուտքը չավարտվեց (%1$s)։ Կրկին փորձեք։</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Պլան</string>
+    <string name="app_plans_per_month">Ամսական %1$s</string>
+    <string name="app_plans_get">Ստանալ %1$s</string>
+    <string name="app_plans_terms">Ամեն ամիս երկարաձգվում է այս գնով, մինչև չեղարկեք Google Play-ում։</string>
+    <string name="app_plans_credits_left">Մնացել է %1$s կրեդիտ %2$s-ից</string>
+    <string name="app_plans_renews">Երկարաձգվում է՝ %1$s</string>
+    <string name="app_plans_ends">Ավարտվում է՝ %1$s</string>
+    <string name="app_plans_manage">Կառավարել Google Play-ում</string>
+    <string name="app_plans_pending">Google Play-ը դեռ սպասում է ձեր վճարմանը։ Պլանը կբացվի, երբ այն ստացվի։</string>
+    <string name="app_plans_has_one">Այս հաշիվն արդեն պլան ունի։</string>
+    <string name="app_plans_other_account">Այս Google հաշվի պլանը պատկանում է մեկ այլ RHOBEAR հաշվի։ Օգտագործելու համար մուտք գործեք դրանով։</string>
+    <string name="app_plans_paid_not_open">Դուք վճարել եք, բայց մենք դեռ չկարողացանք բացել ձեր պլանը։ Երկու անգամ չեք վճարի։</string>
+    <string name="app_plans_failed">Չհաջողվեց ստանալ պլանը։ Փորձեք կրկին։</string>
+    <string name="app_plans_you_renews">Երկարաձգվում է՝ %1$s</string>
+    <string name="app_plans_you_ends">Ավարտվում է՝ %1$s</string>
+    <string name="app_plans_you_google">Այս պլանը Google-ում է, դրա համար չեղարկումը անում եք Google-ի սեփական էջում։</string>
+    <string name="app_plans_you_ended">Ձեր պլանը ավարտվում է՝ %1$s։ Մինչ այդ ամեն ինչ ձերն է։</string>
+    <string name="app_plans_cancel_title">Չեղարկե՞լ %1$s։</string>
+    <string name="app_plans_cancel_did_since">Ինչ եք արել դրանով՝ %1$s-ից ի վեր</string>
+    <string name="app_plans_cancel_did">Ինչ եք արել դրանով</string>
+    <string name="app_plans_cancel_until">Ձեր պլանը գործում է մինչև %1$s։ Մինչ այդ ամեն ինչ ձերն է։ Այնուհետև այս պլանի քրեդիտները սպառվում են։</string>
+    <string name="app_plans_cancel_credit">Ինքներդ գնած քրեդիտը մնում է ձերը։</string>
+    <string name="app_plans_cancel_why">Ինչո՞ւ։ Միայն եթե ուզում եք ասել։</string>
+    <string name="app_plans_cancel_why_costs">Չափազանց թանկ է</string>
+    <string name="app_plans_cancel_why_unused">Բավարար չափ չեմ օգտագործում</string>
+    <string name="app_plans_cancel_why_missing">Ինչ-որ բան բացակայում է</string>
+    <string name="app_plans_cancel_why_broken">Ինչ-որ բան չաշխատեց</string>
+    <string name="app_plans_cancel_why_once">Պետք եղավ միայն մեկ անգամ</string>
+    <string name="app_plans_cancel_keep">Պահել իմ պլանը</string>
+    <string name="app_plans_cancel_at_google">Չեղարկել Google-ում</string>
+    <string name="app_plans_delete_first">Google Play-ը դեռ երկարաձգում է ձեր պլանը։ Նախ չեղարկեք այն այնտեղ, հետո ջնջեք ձեր հաշիվը։</string>
     <string name="app_pairing_invalid_code">Սա OpenRho-ի զուգակցման կոդ չէ։ Ձեր սերվերում բացեք OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժինը, ապա սկանավորեք QR կոդը կամ պատճենեք հղումը։</string>
     <string name="app_pairing_unusable_address">Չհաջողվեց օգտագործել այս զուգակցման կոդի «%1$s» հասցեն․ այն %2$s։</string>
     <string name="app_pairing_loopback">Այդ սերվերը մատչելի է միայն localhost-ում, ուստի այս %1$s-ը չի կարող կապվել դրան։ Փոխարենը զուգակցեք OpenRho-ի դեսքթոփային հավելվածի Կարգավորումներ → Զուգակցում բաժնից։ Այս եղանակը աշխատում է ցանկացած ցանցից։</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Տեղադրեք զուգակցման հղումը OpenRho դեսքթոփի Կարգավորումներ → Զուգակցում բաժնից, կամ օգտագործեք այն հասցեն և գաղտնաբառը, որոնցով աշխատում է ձեր OpenRho սերվերը։</string>
     <string name="app_server_form_hint_edit_paired">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։ Այս սերվերը զուգակցված է, ուստի դրա գաղտնաբառը նիստի թոքեն է․ այն փոխելու փոխարեն սկանավորեք նոր զուգակցման կոդ։</string>
     <string name="app_server_form_hint_edit">Փոփոխությունները կպահվեն սերվերին կապվելուց հետո։</string>
+    <string name="app_account_unreachable">Հիմա հնարավոր չէ մուտք գործել։ Ստուգեք համացանցը կամ, դրա փոխարեն, միացրեք ձեր սերվերը։</string>
 </resources>

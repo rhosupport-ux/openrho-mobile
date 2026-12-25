@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Što smije raditi</string>
+    <string name="settings_may_do_every_chat">Svaka sesija</string>
+    <string name="settings_may_do_every_chat_footer">Za jednu sesiju promijenite je u meniju te sesije. Za sve sesije promijenite je na svom poslužitelju.</string>
+    <string name="settings_may_do_mode_ask">Pitaj me prvo</string>
+    <string name="settings_may_do_mode_big">Pitaj za velike radnje</string>
+    <string name="settings_may_do_mode_go">Samo kreni</string>
+    <string name="settings_may_do_allowed_header">Uvijek dozvoljeno</string>
+    <string name="settings_may_do_empty">Još ništa. Pita vas svaki put.</string>
+    <string name="settings_may_do_take_back">Uzmi natrag</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Uzmi natrag %1$s</string>
+    <string name="settings_may_do_take_back_footer">Uzmite jedno natrag i ponovno će vas pitati.</string>
+    <string name="settings_may_do_place_chat">U jednoj sesiji</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">U mapi %1$s</string>
+    <string name="settings_may_do_place_one_folder">U jednoj mapi</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Na %1$s</string>
+    <string name="settings_may_do_place_one_server">Na jednom poslužitelju</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Pomoću %1$s</string>
+    <string name="settings_may_do_place_one_connector">Pomoću jednog konektora</string>
+    <string name="settings_may_do_place_everywhere">Svugdje na ovom poslužitelju</string>
+    <string name="settings_may_do_place_computer">Na ovom poslužitelju</string>
+    <string name="settings_may_do_load_failed_title">Nije moguće učitati što smije raditi</string>
+    <string name="settings_may_do_update_title">Ažurirajte OpenRho na svom poslužitelju</string>
+    <string name="settings_may_do_update_description">Njegova verzija još nema ovaj popis.</string>
+</resources>

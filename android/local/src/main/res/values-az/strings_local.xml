@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="local_this_phone">Bu telefon</string>
+    <string name="local_this_tablet">Bu planşet</string>
+    <string name="local_chat_gone">Bu sessiya artıq yoxdur</string>
+    <string name="local_chat_delete_failed">Bu sessiya silinə bilmədi</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Bu %1$s bu sessiyanı saxlaya bilmədi</string>
+    <string name="local_still_answering">Hələ cavablandırılır. Əvvəlcə dayandırın, ya da gözləyin.</string>
+    <string name="local_answering_elsewhere">Başqa sessiyada hələ cavablandırılır. Əvvəlcə onu dayandırın, ya da gözləyin.</string>
+    <string name="local_text_only">Bu %1$s üçün model yalnız mətn oxuyur. Bunu serverinizə göndərin.</string>
+    <string name="local_no_words">Model cavab verməzdən əvvəl dayandı. Bunu başqa sözlə deyin, ya da daha böyük model seçin.</string>
+    <string name="local_model_stopped">Bu %1$s üçün model dayandı. Mesajı yenidən göndərin, ya da daha kiçik model seçin.</string>
+    <string name="local_left_the_app">Tətbiqdən çıxdığınızda cavab dayandı. Bu %1$s üçün model yalnız tətbiq açıq olduğu müddətdə cavab verə bilər.</string>
+    <string name="local_question_answered">Bu sual artıq cavablandırılıb</string>
+    <string name="local_tool_stopped">Dayandırılıb</string>
+    <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s cavab vermədi.</string>
+    <string name="local_hand_over_too_old">%1$s hələ sessiyanı devrala bilmir. Orada OpenRho-nu yeniləyin.</string>
+    <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Bu sessiyanı %1$s ötürmək alınmadı. %2$s</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Bu %1$s üçün model yoxdur. Onu Tənzimləmələrdə, Modellər bölməsindən alın.</string>
+    <string name="local_model_gone">Bu sessiyanın modeli bu %1$s üçün artıq yoxdur. Başqa birini seçin.</string>
+
+    <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
+    <string name="local_connector_sign_in_closed">Giriş bağlandı, ona görə heç nə dəyişmədi. Hazır olduğunuzda yenidən toxunun.</string>
+    <string name="local_connector_sign_in_failed">Burada giriş alınmadı. Konnektorun istehsalçısı sizə açar veribsə, onu yapışdırın və yenidən cəhd edin.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_no_answer">Bu ünvara heç nə cavab vermir. Ünvanı və bu %1$s internetdə olduğunu yoxlayın.</string>
+    <string name="local_connector_not_a_connector">Bu ünvar cavab verir, amma konnektor kimi yox. Onu sizə kim veribsə, onunla yoxlayın.</string>
+    <string name="local_connector_already_here">Bu konnektor artıq buradadır.</string>
+    <string name="local_connector_no_tools">Bu konnektorda hələ alət yoxdur.</string>
+    <string name="local_connector_bad_address">Bu, ünvar deyil. Belə görünür: https://example.com/mcp.</string>
+    <string name="local_connector_full">%1$d alət açıqdır, telefon modelindən daha çoxunu ayrıca aparmaq olmaz. Əvvəlcə birini söndürün.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Bu %1$s bunu saxlaya bilmədi. Yaddaşda yer qaldığını yoxlayın.</string>
+</resources>

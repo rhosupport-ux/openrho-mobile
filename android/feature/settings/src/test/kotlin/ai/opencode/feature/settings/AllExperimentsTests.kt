@@ -73,7 +73,8 @@ class AllExperimentsTests {
         assertFalse(ExperimentalFeature.backgroundCallIntent.joinsAll)
         assertFalse(ExperimentalFeature.shareScreenWithAgents.joinsAll)
         assertFalse(ExperimentalFeature.autoAcceptPermissions.joinsAll)
-        assertEquals("Sound Effects preloads as All turns it on", listOf("sound.prepare"), log.value)
+        assertFalse("on its own page", ExperimentalFeature.soundEffects.joinsAll)
+        assertTrue("Sound Effects isn’t All’s to turn on", log.value.isEmpty())
         assertTrue(shared.get(AllExperiments.key))
     }
 
@@ -99,23 +100,22 @@ class AllExperimentsTests {
     /** Off puts back each switch as it was before, and runs what the switches that change do. */
     @Test fun offRestoresEachEarlierSwitch() = runTest {
         val shared = SettingsTestShared()
-        shared.set(experimental(ExperimentalFeature.hideModels), true)
-        shared.set(experimental(ExperimentalFeature.soundEffects), true)
+        shared.set(experimental(ExperimentalFeature.sessionList), true)
+        shared.set(experimental(ExperimentalFeature.sessionLiveActivity), true)
         shared.set(experimental(ExperimentalFeature.backgroundCallIntent), true)
         val log = Locked(listOf<String>())
         val store = store(shared, log)
         store.send(HomeSettingsFeature.Action.AllExperimentsChanged(true))
         store.finish()
-        store.send(HomeSettingsFeature.Action.ExperimentalFeatureChanged(ExperimentalFeature.soundEffects, false))
+        store.send(HomeSettingsFeature.Action.ExperimentalFeatureChanged(ExperimentalFeature.sessionLiveActivity, false))
         store.send(HomeSettingsFeature.Action.AllExperimentsChanged(false))
         store.finish()
-        val before = setOf(ExperimentalFeature.hideModels, ExperimentalFeature.soundEffects, ExperimentalFeature.backgroundCallIntent)
+        val before = setOf(ExperimentalFeature.sessionList, ExperimentalFeature.sessionLiveActivity, ExperimentalFeature.backgroundCallIntent)
         for (feature in listed) {
             assertEquals("$feature", feature in before, shared.on(feature))
         }
-        assertEquals("back on as before, preloaded again", listOf("sound.prepare"), log.value)
-        assertNull("nothing saved while it's off", shared.get(allExperimentsSaved(ExperimentalFeature.hideModels)))
-        assertTrue("the skip is kept for next time", shared.get(allExperimentsSkips(ExperimentalFeature.soundEffects)))
+        assertNull("nothing saved while it's off", shared.get(allExperimentsSaved(ExperimentalFeature.sessionList)))
+        assertTrue("the skip is kept for next time", shared.get(allExperimentsSkips(ExperimentalFeature.sessionLiveActivity)))
     }
 
     /** An experiment that arrives while All is on (nothing saved for it) starts on at launch, unless it was skipped, and goes back off with All. */

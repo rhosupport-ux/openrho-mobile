@@ -55,9 +55,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Сповіщення</string>
     <string name="settings_email_support">Написати в підтримку</string>
-    <string name="settings_notifications_notify_about">Сповіщати про</string>
-    <string name="settings_notifications_level_all">Усе</string>
-    <string name="settings_notifications_level_attention">Лише коли потрібна моя увага</string>
     <string name="settings_notifications_off_footer">Отримуйте сповіщення, коли сесія завершується, ставить запитання або потребує дозволу.</string>
     <string name="settings_notifications_blocked_footer">Сповіщення для OpenRho вимкнено в налаштуваннях Android.</string>
     <string name="settings_notifications_unsupported_footer">Цей сервер не підтримує сповіщення. Оновіть OpenRho на своєму сервері.</string>
@@ -76,9 +73,12 @@
     <string name="settings_sessions_verbosity_medium">Середня</string>
     <string name="settings_sessions_verbosity_high">Висока</string>
     <string name="settings_sessions_verbosity_low_summary">Виклики інструментів згортаються в один рядок.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Кожен виклик інструмента займає окремий рядок.</string>
-    <string name="settings_sessions_verbosity_high_summary">Команди термінала, редагування й думки також показуються з деталями.</string>
-    <string name="settings_sessions_show_thinking">Показувати міркування</string>
+    <string name="settings_sessions_verbosity_medium_summary">Поки агент працює, кожен виклик інструмента займає окремий рядок.</string>
+    <string name="settings_sessions_verbosity_high_summary">Команди термінала й редагування також показуються з деталями.</string>
+    <string name="settings_sessions_thinking">Міркування</string>
+    <string name="settings_sessions_thinking_open">Завжди відкрито</string>
+    <string name="settings_sessions_thinking_folded">Згорнуто</string>
+    <string name="settings_sessions_thinking_hidden">Приховано</string>
     <string name="settings_sessions_new_sessions_header">Нові сесії</string>
     <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
     <string name="settings_sessions_default_agent">Агент за замовчуванням</string>
@@ -94,6 +94,8 @@
         <item quantity="many">Показувати всі %1$d серверів</item>
         <item quantity="other">Показувати всі %1$d серверів</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Підключення</string>
@@ -155,7 +157,6 @@
     <string name="settings_connections_command_note">%1$s виконує цю команду для входу.</string>
     <string name="settings_connections_run_command">Запустити команду</string>
     <string name="settings_connections_command_waiting">Очікування завершення команди</string>
-    <string name="settings_connections_claude_description">Використовуйте свій тариф Claude або інший вхід Claude Code. Спочатку встановіть Claude Code на %1$s і увійдіть там.</string>
     <string name="settings_connections_connected_title">%1$s підключено</string>
     <string name="settings_connections_loading_models">Завантаження моделей…</string>
     <string name="settings_connections_choose_model">Виберіть модель</string>
@@ -235,6 +236,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Голос</string>
     <string name="settings_voice_call_setup_header">Налаштування дзвінків</string>
+    <string name="settings_voice_read_aloud_header">Читання вголос</string>
+    <string name="settings_voice_read_aloud_automatic">Автоматично</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Голос, який Android використовує для вашої мови</string>
+    <string name="settings_voice_read_aloud_numbered">Голос %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Інші голоси можна завантажити в налаштуваннях синтезу мовлення Android.</string>
+    <string name="settings_voice_read_aloud_sample">Привіт, я Rho. Ось так я читаю ваші відповіді.</string>
+    <string name="settings_voice_read_aloud_failed">Не вдалося відтворити цей голос.</string>
     <string name="settings_voice_calls_header">Дзвінки</string>
     <string name="settings_voice_raise_to_talk_hint">Починати дзвінок через розмовний динамік, коли ви підносите телефон до вуха у відкритій сесії</string>
     <string name="settings_voice_enable">Увімкнути голос</string>

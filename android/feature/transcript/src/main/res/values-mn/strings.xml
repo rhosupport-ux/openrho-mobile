@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Энэ хариултыг мэдээлэх</string>
     <string name="transcript_reply_listen_description">Хариултыг сонсох</string>
-    <string name="transcript_reply_listen_loading">Хариултын аудио ачаалж байна</string>
     <string name="transcript_reply_listen_pause">Түр зогсоох</string>
     <string name="transcript_reply_listen_resume">Үргэлжлүүлэх</string>
-    <string name="transcript_reply_listen_failed">Энэ хариултыг тоглох боломжгүй</string>
-    <string name="transcript_reply_listen_unavailable">Энэ сервер дээр сонсох боломжгүй</string>
+    <string name="transcript_reply_listen_stop">Сонсохоо зогсоох</string>
+    <string name="transcript_reply_listen_retry">Дахин сонсох</string>
+    <string name="transcript_listen_back">15 секунд ухраах</string>
+    <string name="transcript_listen_forward">15 секунд урагшлуулах</string>
+    <string name="transcript_listen_speed">Хурд</string>
+    <string name="transcript_listen_ready">Хоолойг бэлтгэж байна…</string>
+    <string name="transcript_listen_volume">Дууны түвшин бүрэн буурсан байна.</string>
+    <string name="transcript_listen_busy">Дуудлага дууг ашиглаж байна. Дахин оролдохын тулд ! дээр товшино уу.</string>
+    <string name="transcript_listen_no_sound">Дуу алга. Өөр хоолой сонсохын тулд ! дээр товшино уу.</string>
+    <string name="transcript_listen_no_voice">Энэ утсанд унших хоолой алга. Android-ын текстийг яриа болгох тохиргоонд нэмнэ үү.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Хуулбарлах алдаа</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Шинэчлэлтүүд</string>
     <string name="transcript_thought">Бодол</string>
     <string name="transcript_thinking">Бодож байна</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s бодсон</string>
+    <string name="transcript_seconds">%1$d сек</string>
+    <string name="transcript_minutes_seconds">%1$d мин %2$d сек</string>
+    <string name="transcript_thought_not_shared">Энэ загвар бодлоо хуваалцаагүй.</string>
+    <string name="transcript_thought_summary">Энэ бол хураангуй. Загварыг бүтээгч бүрэн бодлыг илгээдэггүй.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d бодол</item>
         <item quantity="other">%1$d бодол</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d хэрэгсэл ашигласан</item>
-        <item quantity="other">%1$d хэрэгсэл ашигласан</item>
     </plurals>
 
     <!-- Question rows -->

@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Upraviť server…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Skúste sa opýtať</string>
     <string name="session_starter_prompt_pick_label">Vložiť do správy</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nepodarilo sa premenovať</string>
@@ -144,7 +143,6 @@
     <string name="session_back_to_main_description">Späť na hlavnú reláciu</string>
     <string name="session_header_open_from_catch_up_label">Otvoriť reláciu a zavrieť prehľad noviniek</string>
     <string name="session_header_show_details_label">Zobraziť podrobnosti relácie</string>
-    <string name="session_header_idle_description">Nečinná</string>
     <string name="session_header_syncing_description">Synchronizuje sa</string>
     <string name="session_header_last_known_description">Posledný známy stav</string>
     <string name="session_menu_more_description">Viac</string>
@@ -199,7 +197,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Nečinný</string>
     <string name="session_activity_starting_up">Spúšťanie</string>
     <string name="session_activity_thinking">Premýšľanie</string>
     <string name="session_activity_long_work">Dlhšia práca</string>
@@ -211,6 +208,27 @@
     <string name="session_activity_failed">Zlyhalo</string>
     <string name="session_working_stopping">Zastavuje sa…</string>
     <string name="session_status_working">Pracuje</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Píše odpoveď</string>
+    <string name="session_now_waiting">Čaká sa na model</string>
+    <string name="session_now_words">Slová: %1$s</string>
+    <string name="session_now_silent">Bez odozvy už %1$s</string>
+    <string name="session_now_checking">Bez odozvy už %1$s. Kontroluje sa pripojenie</string>
+    <string name="session_now_lost">Spojenie sa stratilo. Skúša sa znova</string>
+    <string name="session_now_reading">Číta %1$s</string>
+    <string name="session_now_writing">Píše %1$s</string>
+    <string name="session_now_editing">Upravuje %1$s</string>
+    <string name="session_now_searching">Hľadá „%1$s“</string>
+    <string name="session_now_running">Spúšťa %1$s</string>
+    <string name="session_now_asking">Pýta sa: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">zobraziť myšlienky</string>
+    <string name="session_now_hide_thoughts">skryť myšlienky</string>
+    <string name="session_thinking_still">Stále premýšľa.</string>
+    <string name="session_thinking_answer_now">Odpovedať hneď</string>
+    <string name="session_thinking_less">Premýšľať menej</string>
+    <string name="session_thinking_keep_going">Pokračovať</string>
+    <string name="session_thinking_ask_failed">Model nie je dostupný. Premýšľa ďalej</string>
     <string name="session_status_needs_input">Je potrebný váš vstup</string>
     <string name="session_status_done">Hotovo</string>
 
@@ -257,6 +275,17 @@
     <string name="session_server_reconnecting">Opätovné pripájanie k %1$s…</string>
     <string name="session_server_connect_failed">Nepodarilo sa pripojiť k %1$s</string>
     <string name="session_server_sign_in_failed">Nepodarilo sa prihlásiť k %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho je na %1$s zatvorené</string>
+    <string name="session_server_switched_off">Prístup z telefónu je na %1$s vypnutý</string>
+    <string name="session_server_lost">%1$s je vypnutý alebo nemá internet</string>
+    <string name="session_server_not_connected">%1$s nie je pripojený</string>
+    <string name="session_server_no_internet">Nemáte internet</string>
+    <string name="session_server_chats_readable">Svoje čety tu môžete stále čítať</string>
+    <string name="session_server_maybe_closed">OpenRho tam môže byť zatvorené</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Naposledy videný: %1$s</string>
+    <string name="session_server_seen_just_now">Naposledy videný: práve teraz</string>
     <string name="session_server_pair_again">Znova spárovať</string>
     <string name="session_server_try_again_click_label">skúsiť znova</string>
     <string name="session_server_pair_again_click_label">znova spárovať</string>
@@ -322,9 +351,6 @@
     <string name="session_context_accessibility_value">Využitých %1$d%% z %2$s tokenov</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Na čo slúži tento projekt?</string>
-    <string name="session_starter_code_tour">Stručne ma preveď kódom</string>
-    <string name="session_starter_recent_changes">Čo sa tu nedávno zmenilo?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nepodarilo sa obnoviť výstup</string>

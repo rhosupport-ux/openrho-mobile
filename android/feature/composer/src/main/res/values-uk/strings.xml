@@ -85,7 +85,6 @@
     <string name="composer_request_summary_show_command_action">Показати повну команду</string>
     <string name="composer_request_summary_show_details_action">Показати всі деталі</string>
     <string name="composer_request_show_scope_action">Показати, для чого більше не запитуватимемо</string>
-    <string name="composer_request_allow_once">Дозволити один раз</string>
     <string name="composer_request_sending_description">Надсилання</string>
 
     <!-- Request review sheet -->
@@ -198,7 +197,6 @@
     <string name="composer_request_dismiss_failed">Не вдалося відхилити запит</string>
     <string name="composer_request_answer_failed">Не вдалося надіслати відповідь</string>
     <string name="composer_request_reply_failed">Не вдалося надіслати відповідь</string>
-    <string name="composer_request_deny">Заборонити</string>
     <string name="composer_request_decline_placeholder">Вкажіть, що зробити натомість</string>
     <string name="composer_request_reason_description">Причина</string>
     <string name="composer_request_failed">Запит не виконано</string>
@@ -216,4 +214,9 @@
     <string name="composer_model_list_full_description">На весь екран</string>
     <string name="composer_model_list_half_description">На пів екрана</string>
     <string name="composer_model_favorite_description">Додати до обраного</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">Контекст: %1$s</string>
+    <string name="composer_model_sees_pictures_description">Бачить зображення</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Міркування оплачується як вивід.</string>
 </resources>

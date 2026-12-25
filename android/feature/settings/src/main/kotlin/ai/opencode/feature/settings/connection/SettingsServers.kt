@@ -5,6 +5,7 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.AlertTextFields
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.R as CoreR
+import ai.opencode.server.R as ServerR
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.settings.ConnectionStatus
@@ -12,12 +13,16 @@ import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.SettingsButtonRow
 import ai.opencode.feature.settings.SettingsDivider
 import ai.opencode.feature.settings.SettingsFeature.SettingsDelegate
+import ai.opencode.feature.settings.SettingsRow
 import ai.opencode.feature.settings.SettingsRowFrame
 import ai.opencode.feature.settings.SettingsSection
 import ai.opencode.feature.settings.SettingsText
+import ai.opencode.feature.settings.SettingsTint
+import ai.opencode.feature.settings.footerText
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -95,7 +100,18 @@ fun SettingsServersSection(
         switchableServers(current, savedServers).sortedWith { a, b -> localizedStandardCompare(a.friendlyName, b.friendlyName) }
     }
 
-    SettingsSection(modifier, header = stringResource(R.string.settings_servers_header)) {
+    SettingsSection(
+        modifier,
+        header = stringResource(R.string.settings_servers_header),
+        footer = footerText(stringResource(R.string.settings_servers_phones_footer)),
+    ) {
+        SettingsRow(
+            stringResource(R.string.settings_at_work_now_title),
+            symbol = "desktopcomputer",
+            tint = SettingsTint.Indigo,
+            onClick = { send(SettingsDelegate.OpenAtWorkNow) },
+        )
+        SettingsDivider()
         servers.forEachIndexed { index, server ->
             if (index > 0) SettingsDivider()
             SettingsServerRow(
@@ -179,7 +195,8 @@ private fun SettingsServerRow(
 ) {
     var menuShown by remember { mutableStateOf(false) }
     val name = server.friendlyName
-    val currentServerState = stringResource(R.string.settings_servers_current_server_state, server.host)
+    val detail = if (server.isThisPhone) stringResource(ServerR.string.server_answers_without_internet) else server.host
+    val currentServerState = stringResource(R.string.settings_servers_current_server_state, detail)
     val switchLabel = stringResource(R.string.settings_servers_switch_label)
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp),
@@ -195,7 +212,7 @@ private fun SettingsServerRow(
                 )
                 .clearAndSetSemantics {
                     contentDescription = name
-                    stateDescription = if (isCurrent) currentServerState else server.host
+                    stateDescription = if (isCurrent) currentServerState else detail
                     if (!isCurrent) onClick(label = switchLabel) { onSwitch(server); true }
                 }
                 .heightIn(min = 52.dp)
@@ -211,7 +228,7 @@ private fun SettingsServerRow(
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
-                    server.host,
+                    detail,
                     style = SettingsText.summary,
                     color = OpenCodeTheme.colors.secondaryText,
                     maxLines = 1,
@@ -241,23 +258,26 @@ private fun SettingsServerRow(
                         onRename()
                     },
                 )
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.settings_servers_edit_menu)) },
-                    leadingIcon = { OpenCodeIcon(SFSymbol.SliderHorizontal3, contentDescription = null) },
-                    onClick = {
-                        menuShown = false
-                        onEdit()
-                    },
-                )
-                val red = OpenCodeTheme.colors.destructive
-                DropdownMenuItem(
-                    text = { Text(stringResource(R.string.settings_servers_remove_menu), color = red) },
-                    leadingIcon = { OpenCodeIcon(SFSymbol.Trash, contentDescription = null, tint = red) },
-                    onClick = {
-                        menuShown = false
-                        onRemove()
-                    },
-                )
+                // Its address is the phone itself, and it leaves the list with its last model.
+                if (!server.isThisPhone) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.settings_servers_edit_menu)) },
+                        leadingIcon = { OpenCodeIcon(SFSymbol.SliderHorizontal3, contentDescription = null) },
+                        onClick = {
+                            menuShown = false
+                            onEdit()
+                        },
+                    )
+                    val red = OpenCodeTheme.colors.destructive
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.settings_servers_remove_menu), color = red) },
+                        leadingIcon = { OpenCodeIcon(SFSymbol.Trash, contentDescription = null, tint = red) },
+                        onClick = {
+                            menuShown = false
+                            onRemove()
+                        },
+                    )
+                }
             }
         }
     }
@@ -297,7 +317,7 @@ private fun AddServerRow(send: (SettingsDelegate) -> Unit) {
  * (“Mac 2” before “Mac 10”). (Was in the removed `servers/ServerTitleFeature.kt`; the drawer's
  * server menu keeps its own copy.)
  */
-private fun localizedStandardCompare(a: String, b: String): Int {
+internal fun localizedStandardCompare(a: String, b: String): Int {
     val collator = java.text.Collator.getInstance().apply { strength = java.text.Collator.PRIMARY }
     val left = chunks(a)
     val right = chunks(b)

@@ -65,7 +65,6 @@
     <!-- Server connection pill -->
     <string name="session_server_edit">Editar servidor…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Experimente perguntar</string>
     <string name="session_starter_prompt_pick_label">Inserir no campo de mensagem</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Não foi possível renomear</string>
@@ -142,7 +141,6 @@
     <string name="session_back_to_main_description">Voltar à sessão principal</string>
     <string name="session_header_open_from_catch_up_label">Abrir a sessão e sair do modo Fique em dia</string>
     <string name="session_header_show_details_label">Mostrar detalhes da sessão</string>
-    <string name="session_header_idle_description">Em espera</string>
     <string name="session_header_syncing_description">Sincronizando</string>
     <string name="session_header_last_known_description">Último estado conhecido</string>
     <string name="session_menu_more_description">Mais</string>
@@ -194,7 +192,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Em espera</string>
     <string name="session_activity_starting_up">Iniciando</string>
     <string name="session_activity_thinking">Pensando</string>
     <string name="session_activity_long_work">Trabalho demorado</string>
@@ -206,6 +203,27 @@
     <string name="session_activity_failed">Falhou</string>
     <string name="session_working_stopping">Parando…</string>
     <string name="session_status_working">Trabalhando</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Escrevendo a resposta</string>
+    <string name="session_now_waiting">Aguardando o modelo</string>
+    <string name="session_now_words">%1$s palavras</string>
+    <string name="session_now_silent">Nenhuma palavra há %1$s</string>
+    <string name="session_now_checking">Nenhuma palavra há %1$s. Verificando a conexão</string>
+    <string name="session_now_lost">Conexão perdida. Tentando de novo</string>
+    <string name="session_now_reading">Lendo %1$s</string>
+    <string name="session_now_writing">Escrevendo %1$s</string>
+    <string name="session_now_editing">Editando %1$s</string>
+    <string name="session_now_searching">Buscando “%1$s”</string>
+    <string name="session_now_running">Executando %1$s</string>
+    <string name="session_now_asking">Perguntando a %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">mostrar os pensamentos</string>
+    <string name="session_now_hide_thoughts">ocultar os pensamentos</string>
+    <string name="session_thinking_still">Ainda pensando.</string>
+    <string name="session_thinking_answer_now">Responder agora</string>
+    <string name="session_thinking_less">Pensar menos</string>
+    <string name="session_thinking_keep_going">Continuar</string>
+    <string name="session_thinking_ask_failed">Não foi possível acessar o modelo. Ele continua pensando</string>
     <string name="session_status_needs_input">Precisa da sua resposta</string>
     <string name="session_status_done">Concluído</string>
 
@@ -249,6 +267,17 @@
     <string name="session_server_reconnecting">Reconectando a %1$s…</string>
     <string name="session_server_connect_failed">Não foi possível conectar a %1$s</string>
     <string name="session_server_sign_in_failed">Não foi possível entrar em %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">O OpenRho está fechado em %1$s</string>
+    <string name="session_server_switched_off">O acesso pelo celular está desativado em %1$s</string>
+    <string name="session_server_lost">%1$s está desligado ou sem internet</string>
+    <string name="session_server_not_connected">%1$s não está conectado</string>
+    <string name="session_server_no_internet">Você está sem internet</string>
+    <string name="session_server_chats_readable">Suas conversas continuam aqui para leitura</string>
+    <string name="session_server_maybe_closed">O OpenRho pode estar fechado lá</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Visto por último: %1$s</string>
+    <string name="session_server_seen_just_now">Visto por último: agora mesmo</string>
     <string name="session_server_pair_again">Emparelhar novamente</string>
     <string name="session_server_try_again_click_label">tentar novamente</string>
     <string name="session_server_pair_again_click_label">emparelhar novamente</string>
@@ -312,9 +341,6 @@
     <string name="session_context_accessibility_value">%1$d%% usados de %2$s tokens</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">O que este projeto faz?</string>
-    <string name="session_starter_code_tour">Me dê uma visão geral do código</string>
-    <string name="session_starter_recent_changes">O que mudou aqui recentemente?</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Não foi possível atualizar a saída</string>

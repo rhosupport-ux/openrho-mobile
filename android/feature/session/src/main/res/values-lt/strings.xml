@@ -2,12 +2,66 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Vykdoma</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Atlikta</string>
+    <string name="session_state_pull_request_open">Pakeitimų užklausa atidaryta</string>
+    <string name="session_state_merged">Sujungta</string>
+    <string name="session_state_needs_you">Reikia jūsų</string>
+    <string name="session_state_needs_you_sign_in">Reikia jūsų: prisijungimas</string>
+    <string name="session_state_working">Darbas</string>
+    <string name="session_state_waiting">Laukiama</string>
+    <string name="session_state_waiting_timer">Laukiama laikmatio</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Laukiama laikmatio iki %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Laukiama limito</string>
+    <string name="session_state_waiting_limit_until">Laukiama limito iki %1$s</string>
+    <string name="session_state_waiting_agent">Laukiama agento</string>
+    <string name="session_state_waiting_agent_until">Laukiama agento iki %1$s</string>
+    <string name="session_state_stopped">Sustabdyta</string>
+    <string name="session_state_stopped_error">Sustabdyta: klaida</string>
+    <string name="session_state_stopped_credit">Sustabdyta: nėra kredito</string>
+    <string name="session_state_stopped_limit">Sustabdyta: plano limitas</string>
+    <string name="session_state_stopped_by_you">Sustabdyta: jūs</string>
+    <string name="session_state_unknown">Nežinoma</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Tiesiogiai</string>
+    <string name="session_pushed_closed">Uždaryta</string>
+    <string name="session_pushed_draft">Juodraštis</string>
+    <string name="session_pushed_conflict">Konfliktas</string>
+    <string name="session_pushed_checks_failed">Tikrinimai nepavyko</string>
+    <string name="session_pushed_needs_work">Reikia darbo</string>
+    <string name="session_pushed_checks_running">Tikrinimai vykdomi</string>
+    <string name="session_pushed_reviewed">Peržiūrėta</string>
+    <string name="session_pushed_pushed">Išsiųsta</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Išsiųsta tiesiai į %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d failas, +%3$d −%4$d</item>
+        <item quantity="few">%1$s, %2$d failai, +%3$d −%4$d</item>
+        <item quantity="many">%1$s, %2$d failų, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d failų, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">Dar %1$d</item>
+        <item quantity="few">Dar %1$d</item>
+        <item quantity="many">Dar %1$d</item>
+        <item quantity="other">Dar %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Atidaryti svetainę</string>
+    <string name="session_pushed_view_pull_request">Peržiūrėti pakeitimų užklausą</string>
+    <string name="session_pushed_open_pull_request">Atidaryti pakeitimų užklausą</string>
+    <string name="session_pushed_sign_in">Prisijunkite prie GitHub savo serveryje, kad matytumėte tikrinimus čia.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Rodyti veikiančius subagentus, scenarijus ir apvalkalus</string>
     <string name="session_background_work_collapsed_description">Sutraukta</string>
     <string name="session_background_work_expanded_description">Išskleista</string>
     <string name="session_background_work_open_subagent_label">Atidaryti subagento seansą</string>
     <string name="session_background_work_show_shell_label">Rodyti apvalkalo išvestį</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Rekomenduojama</string>
+    <string name="session_for_you_placeholder">Pasakykite savo žodžiais</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Rodyti tikslą</string>
     <string name="session_goal_following">Siekiama tikslo</string>
@@ -49,6 +103,7 @@
     <string name="session_delivery_queue">Įtraukti į eilę</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Pasirinkite, kur pradėti seansą</string>
+    <string name="session_draft_computer_choose">Pasirinkite serverį</string>
     <string name="session_project_choose_folder">Pasirinkite aplanką…</string>
     <string name="session_project_all_projects">Visi projektai</string>
     <string name="session_project_selected_description">Pasirinktas</string>
@@ -62,10 +117,19 @@
     <string name="session_folder_empty_title">Aplankų nėra</string>
     <string name="session_folder_search_empty_title">Nėra rezultatų pagal „%1$s“</string>
     <string name="session_folder_search_empty_message">Patikrinkite rašybą arba ieškokite kitaip.</string>
+    <string name="session_files_title">Failai</string>
+    <string name="session_files_search">Ieškoti failų</string>
+    <string name="session_files_menu">Daugiau</string>
+    <string name="session_files_show_hidden">Rodyti paslėptus failus</string>
+    <string name="session_files_empty">Šiame aplanke nėra nieko.</string>
+    <string name="session_files_no_match">Failas su tokiu pavadinimu nerastas.</string>
+    <string name="session_files_open_failed">Nepavyko atidaryti aplanko.</string>
+    <string name="session_files_search_failed">Nepavyko ieškoti šioje aplanke.</string>
+    <string name="session_files_add_to_message">Pridėti į žinutę</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Redaguoti serverį…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Pabandykite paklausti</string>
+    <string name="session_starter_prompts_title">Ką darysime pirmiausia?</string>
     <string name="session_starter_prompt_pick_label">Įrašyti į žinutę</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nepavyko pervardyti</string>
@@ -81,6 +145,17 @@
     <string name="session_fork">Atskirti į naują seansą</string>
     <string name="session_toggle_on_description">Įjungta</string>
     <string name="session_toggle_off_description">Išjungta</string>
+    <string name="session_menu_thinking">Mąstymas</string>
+    <string name="session_menu_thinking_open">Visada atverta</string>
+    <string name="session_menu_thinking_folded">Suskleista</string>
+    <string name="session_menu_thinking_hidden">Paslėpta</string>
+    <string name="session_guard_menu_title">Kiek laisvai jis gali veikti?</string>
+    <string name="session_guard_mode_ask">Klauskite mane pirmiau</string>
+    <string name="session_guard_mode_big">Klauskite dėl didelių dalykų</string>
+    <string name="session_guard_mode_go">Vykdyti be klausimų</string>
+    <string name="session_guard_go_sign_description">Įjungtas beklausimų režimas. Niekas neklausoma. Spustelėkite, kad vėl klausiotumėte apie didelius dalykus.</string>
+    <string name="session_guard_switch_on_computer">Įjunkite savo serveryje.</string>
+    <string name="session_read_answers_aloud">Skaityti atsakymus balsu</string>
     <string name="session_export">Eksportuoti</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +164,18 @@
     <string name="session_sheet_unknown_description">Nežinomas</string>
     <string name="session_sheet_context_tokens">%1$s žetonų</string>
     <string name="session_sheet_cost">Kaina</string>
+    <string name="session_timers">Laikmatiai</string>
+    <string name="session_timers_every">Kas %1$s</string>
+    <string name="session_timers_next">Kitas: %1$s</string>
+    <string name="session_timers_waits">Laukiama %1$s</string>
+    <string name="session_timers_paused">Pristabdyta</string>
+    <string name="session_timers_last_failed">Paskutinis vykdymas nepavyko</string>
+    <string name="session_timers_options">Parinktys %1$s</string>
+    <string name="session_timers_pause">Pristabdyti</string>
+    <string name="session_timers_resume">Tęsti</string>
+    <string name="session_timers_delete">Ištrinti laikmatį</string>
+    <string name="session_timers_delete_title">Ištrinti šį laikmatį?</string>
+    <string name="session_timers_failed">Nepavyko pakeisti laikmatio</string>
     <string name="session_sheet_media">Medija</string>
     <string name="session_sheet_media_value">Failai ir nuorodos</string>
     <string name="session_delete_session">Ištrinti seansą</string>
@@ -144,7 +231,6 @@
     <string name="session_back_to_main_description">Grįžti į pagrindinį seansą</string>
     <string name="session_header_open_from_catch_up_label">Atidaryti seansą ir baigti naujienų peržiūrą</string>
     <string name="session_header_show_details_label">Rodyti seanso informaciją</string>
-    <string name="session_header_idle_description">Neaktyvus</string>
     <string name="session_header_syncing_description">Sinchronizuojama</string>
     <string name="session_header_last_known_description">Paskutinė žinoma būsena</string>
     <string name="session_menu_more_description">Daugiau</string>
@@ -156,6 +242,8 @@
     <string name="session_menu_export_expanded_description">Išskleista</string>
     <string name="session_menu_export_collapsed_description">Sutraukta</string>
     <string name="session_info">Seanso informacija</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Tęsti %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Nepavyko įkelti seanso</string>
     <string name="session_location_share_failed_title">Nepavyko bendrinti vietos</string>
@@ -199,7 +287,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Neaktyvus</string>
     <string name="session_activity_starting_up">Paleidžiama</string>
     <string name="session_activity_thinking">Mąstymas</string>
     <string name="session_activity_long_work">Ilgas darbas</string>
@@ -211,6 +298,27 @@
     <string name="session_activity_failed">Nepavyko</string>
     <string name="session_working_stopping">Stabdoma…</string>
     <string name="session_status_working">Darbas</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Rašomas atsakymas</string>
+    <string name="session_now_waiting">Laukiama modelio</string>
+    <string name="session_now_words">Žodžių: %1$s</string>
+    <string name="session_now_silent">Jokio žodžio jau %1$s</string>
+    <string name="session_now_checking">Jokio žodžio jau %1$s. Tikrinamas ryšys</string>
+    <string name="session_now_lost">Ryšys nutrūko. Bandoma dar kartą</string>
+    <string name="session_now_reading">Skaitoma: %1$s</string>
+    <string name="session_now_writing">Rašoma: %1$s</string>
+    <string name="session_now_editing">Redaguojama: %1$s</string>
+    <string name="session_now_searching">Ieškoma: „%1$s“</string>
+    <string name="session_now_running">Vykdoma: %1$s</string>
+    <string name="session_now_asking">Klausiama: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">rodyti mintis</string>
+    <string name="session_now_hide_thoughts">slėpti mintis</string>
+    <string name="session_thinking_still">Vis dar galvoja.</string>
+    <string name="session_thinking_answer_now">Atsakyti dabar</string>
+    <string name="session_thinking_less">Galvoti mažiau</string>
+    <string name="session_thinking_keep_going">Tęsti</string>
+    <string name="session_thinking_ask_failed">Nepavyko pasiekti modelio. Jis galvoja toliau</string>
     <string name="session_status_needs_input">Reikia jūsų atsakymo</string>
     <string name="session_status_done">Atlikta</string>
 
@@ -250,6 +358,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Siųsti žinutę</string>
     <string name="session_stop_description">Stabdyti</string>
+    <string name="session_talk_title">Kalbėti su Rho</string>
+    <string name="session_talk_how">Pasakykite, ką norite, ir pristabdykite: Rho atsakys garsiai. Kalbėkite ant atsakymo arba spustelėkite mygtuką, kad sustabdytumėte.</string>
+    <string name="session_talk_stays_here">Nemokama, raktas nereikalingas. Jūsų balsas lieka šioje įrenginyje; į šį sešaną eina tik žodžiai.</string>
+    <string name="session_talk_leaves">Raktas nereikalingas. Šis įrenginys dar negali konvertuoti balsą į tekstą jūsų kalba, todėl balsų tarnyba veikia gamintojų serveriuose. Žodžiai eina į šį sešaną.</string>
+    <string name="session_talk_needs_key">Pasirinktas balsas dar neturi rakto. Toliau galite kalbėti nemokamai.</string>
+    <string name="session_talk_needs_update">Pasirinktam balsui reikia naujesnės OpenRho versijos serveryje. Toliau galite kalbėti nemokamai.</string>
+    <string name="session_talk_start">Pradėti kalbėti</string>
     <string name="session_start_voice_call_description">Pradėti balso skambutį</string>
     <string name="session_model_level_default">Numatytoji</string>
 
@@ -257,6 +372,17 @@
     <string name="session_server_reconnecting">Iš naujo jungiamasi prie %1$s…</string>
     <string name="session_server_connect_failed">Nepavyko prisijungti prie %1$s</string>
     <string name="session_server_sign_in_failed">Nepavyko prisijungti prie %1$s paskyros</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">„OpenRho“ uždaryta kompiuteryje %1$s</string>
+    <string name="session_server_switched_off">Prieiga iš telefono išjungta kompiuteryje %1$s</string>
+    <string name="session_server_lost">%1$s išjungtas arba neturi interneto</string>
+    <string name="session_server_not_connected">%1$s neprijungtas</string>
+    <string name="session_server_no_internet">Neturite interneto</string>
+    <string name="session_server_chats_readable">Pokalbius vis dar galite skaityti čia</string>
+    <string name="session_server_maybe_closed">„OpenRho“ ten gali būti uždaryta</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Paskutinį kartą matytas: %1$s</string>
+    <string name="session_server_seen_just_now">Paskutinį kartą matytas: ką tik</string>
     <string name="session_server_pair_again">Susieti iš naujo</string>
     <string name="session_server_try_again_click_label">bandyti dar kartą</string>
     <string name="session_server_pair_again_click_label">susieti iš naujo</string>
@@ -274,6 +400,20 @@
     <string name="session_move_failed_reason">Nepavyko perkelti seanso</string>
     <string name="session_delivery_waiting_to_send">Laukiama siuntimo</string>
     <string name="session_create_failed">Nepavyko sukurti seanso.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Atnaujinkite OpenRho serveryje, kad galėtumėte pradėti čia.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Nepavyko įjungti %1$s. Žinutė laukia.</string>
+    <string name="session_chat_connectors_title">Sąsajos</string>
+    <string name="session_chat_connectors_loading">Įkeliama…</string>
+    <string name="session_chat_connectors_empty">Šiame serveryje nėra sąsajų.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Skaityti daugiau: %1$s žetonų</string>
+    <string name="session_chat_connectors_not_ready">Neprijungta</string>
+    <string name="session_chat_connectors_connect_hint">Įjunkite jį serveryje.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Įjungtos sąsajos prideda apie %1$s žetonų kiekvienam atsakymui.</string>
+    <string name="session_chat_connectors_free">Visi išjungti. Įjunkite, ko reikia šiam sešanui. Kiekviena prideda mažai kiekvienam atsakymui.</string>
     <string name="session_switch_agent_failed">Nepavyko pakeisti agento: %1$s</string>
     <string name="session_switch_model_failed">Nepavyko pakeisti modelio: %1$s</string>
     <string name="session_pending_send_now_failed_details">Nepavyko dabar išsiųsti laukiančios žinutės: %1$s</string>
@@ -322,9 +462,11 @@
     <string name="session_context_accessibility_value">Panaudota %1$d%% iš %2$s žetonų</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Kam skirtas šis projektas?</string>
-    <string name="session_starter_code_tour">Trumpai supažindink su kodu</string>
-    <string name="session_starter_recent_changes">Kas čia neseniai pasikeitė?</string>
+    <string name="session_starter_downloads">Peržiūrėkite Atsisiuntimus ir pasakykite, kas gali būti pašalinta. Dar nieko nekeepkite.</string>
+    <string name="session_no_models_title">Liko viena dalis serveryje.</string>
+    <string name="session_no_models_note">OpenRho serveryje klausia, su kuo mąstyti. Pasirinkite vieną, ir su juo galėsite kalbėti iš čia.</string>
+    <string name="session_no_models_done">Atlikta, pradėti</string>
+    <string name="session_starter_set_up">Padėkite man nustatyti %1$s OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nepavyko atnaujinti išvesties</string>

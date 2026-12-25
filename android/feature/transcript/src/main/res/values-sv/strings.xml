@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Rapportera det här svaret</string>
     <string name="transcript_reply_listen_description">Lyssna på svaret</string>
-    <string name="transcript_reply_listen_loading">Läser in ljud till svaret</string>
     <string name="transcript_reply_listen_pause">Pausa</string>
     <string name="transcript_reply_listen_resume">Fortsätt</string>
-    <string name="transcript_reply_listen_failed">Kunde inte spela upp det här svaret</string>
-    <string name="transcript_reply_listen_unavailable">Lyssna är inte tillgängligt på den här servern</string>
+    <string name="transcript_reply_listen_stop">Sluta lyssna</string>
+    <string name="transcript_reply_listen_retry">Lyssna igen</string>
+    <string name="transcript_listen_back">15 sekunder bakåt</string>
+    <string name="transcript_listen_forward">15 sekunder framåt</string>
+    <string name="transcript_listen_speed">Hastighet</string>
+    <string name="transcript_listen_ready">Rösten förbereds…</string>
+    <string name="transcript_listen_volume">Volymen är helt nere.</string>
+    <string name="transcript_listen_busy">Ett samtal använder ljudet. Tryck på ! för att försöka igen.</string>
+    <string name="transcript_listen_no_sound">Inget ljud. Tryck på ! för en annan röst.</string>
+    <string name="transcript_listen_no_voice">Telefonen har ingen röst för uppläsning. Lägg till en i Androids inställningar för text till tal.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopiera felet</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Uppdateringar</string>
     <string name="transcript_thought">Tanke</string>
     <string name="transcript_thinking">Tänker</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Tänkte i %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Den här modellen delade inte sina tankar.</string>
+    <string name="transcript_thought_summary">Detta är en sammanfattning. Modellens tillverkare skickar inte de fullständiga tankarna.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d tanke</item>
         <item quantity="other">%1$d tankar</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Använde %1$d verktyg</item>
-        <item quantity="other">Använde %1$d verktyg</item>
     </plurals>
 
     <!-- Question rows -->

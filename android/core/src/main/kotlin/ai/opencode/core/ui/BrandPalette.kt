@@ -54,34 +54,34 @@ internal object BrandPalette {
             swatchAccent = hex("#5A46C8"),
         ),
         dark = ThemeVariant(
-            canvas = hex("#10192E"),          // night --rb-ground
-            canvasWeak = hex("#18233D"),      // night --rb-ground-2
-            codeBand = hex("#0C1426"),        // night --rb-field
-            userBubble = hex("#24314F"),      // night --rb-press
-            surfaceStrong = hex("#24314F"),
+            canvas = hex("#121212"),          // night --rb-ground
+            canvasWeak = hex("#1D1D1D"),      // night --rb-ground-2
+            codeBand = hex("#0B0B0B"),        // night --rb-field
+            userBubble = hex("#2B2B2B"),      // night --rb-press
+            surfaceStrong = hex("#2B2B2B"),
             text = hex("#F5F5F7"),            // night --rb-ink
             bodyText = hex("#F5F5F7"),
             textStrong = hex("#FFFFFF"),
-            textWeak = hex("#A9B1C7"),        // night --rb-muted
-            textTertiary = hex("#7F89A3"),    // night --rb-soft
+            textWeak = hex("#B7B7B7"),        // night --rb-muted
+            textTertiary = hex("#8C8C8C"),    // night --rb-soft
             border = hex("#FFFFFF", 0.10),    // night --rb-line
             borderStrong = hex("#FFFFFF", 0.28),
-            accent = hex("#B9ADFF"),          // night --rb-accent
-            link = hex("#B9ADFF"),
+            accent = hex("#A9A3FF"),          // night --rb-accent
+            link = hex("#A9A3FF"),
             syntaxKeyword = hex("#D3A6F2"),
             syntaxString = hex("#8DE4AB"),    // night --rb-green
             syntaxNumber = hex("#9AD8FF"),    // night --rb-blue
-            syntaxComment = hex("#7F89A3"),
-            syntaxType = hex("#B9ADFF"),
+            syntaxComment = hex("#8C8C8C"),
+            syntaxType = hex("#A9A3FF"),
             diffAddedFill = hex("#2FBF86", 0.18),
             diffRemovedFill = hex("#D9606A", 0.20),
             glassDiffAddedFill = hex("#2FBF86", 0.18),
             glassDiffRemovedFill = hex("#D9606A", 0.20),
             diffAddedText = hex("#8DE4AB"),
             diffRemovedText = hex("#FF9E9E"),
-            swatchCanvas = hex("#10192E"),
-            swatchRing = hex("#7F89A3"),      // night --rb-soft
-            swatchAccent = hex("#B9ADFF"),
+            swatchCanvas = hex("#121212"),
+            swatchRing = hex("#8C8C8C"),      // night --rb-soft
+            swatchAccent = hex("#A9A3FF"),
         ),
     )
 }

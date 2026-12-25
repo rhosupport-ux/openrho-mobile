@@ -55,6 +55,7 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
             if ((catalog.models.isNotEmpty() || next.models.isEmpty()) && next.models != catalog.models) {
                 next = next.copy(models = catalog.models)
             }
+            next = next.copy(lacksModels = next.starterPrompts.isNotEmpty() && next.models.isEmpty())
             // A pick whose provider or model went away (often one saved before a relaunch) falls
             // back to the session's model rather than fail the send.
             val pending = next.pendingModel
@@ -123,6 +124,8 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
     is Action.ProjectPicked -> pickProject(action.project, byHand = state.activePicker == State.ActivePicker.project, state)
 
     is Action.DraftProjectTapped -> pickProject(action.project, byHand = true, state)
+
+    is Action.ServerPicked -> Reduced(state, Effect.send(Action.Delegate(SessionFeature.Delegate.SwitchServer(action.server))))
 
     is Action.StarterPromptTapped -> {
         // Typed in, not sent: the person sends it, as with What’s New’s Try It.
@@ -226,12 +229,15 @@ internal fun SessionFeature.reduceModelsAndFamily(state: State, action: Action):
 
     Action.AgentsRequested, Action.AgentsChanged, is Action.AgentsResponse, is Action.AgentPicked, is Action.AgentApplied -> reduceAgents(state, action)
 
+    Action.ChatConnectorsRequested, is Action.ChatConnectorsResponse, is Action.ChatConnectorToggled, is Action.ChatConnectorSet ->
+        reduceChatConnectors(state, action)
+
     else -> null
 }
 
 /** Picks [model] at [explicitLevel]; remembers the level and the model as recent. */
 private fun SessionFeature.pickWithLevel(model: OpenCodeModel, explicitLevel: String?, ticked: Boolean, state: State): State {
-    val scale = ModelLevelScale(model.variants)
+    val scale = ModelLevelScale(model)
     val normalized = explicitLevel?.takeIf { it != "default" && it in scale.levels }
     val ref = model.ref(normalized)
     val changes = state.currentModel?.let(model::matches) != true || state.currentLevel != normalized
@@ -249,7 +255,7 @@ private fun SessionFeature.pickWithLevel(model: OpenCodeModel, explicitLevel: St
 
 /** Scrubs or adjusts a model's remembered reasoning level in place. */
 private fun SessionFeature.modelRowLevelChanged(model: OpenCodeModel, level: String?, state: State): State {
-    val scale = ModelLevelScale(model.variants)
+    val scale = ModelLevelScale(model)
     if (!scale.isAdjustable) return state
     val normalized = level?.takeIf { it != "default" && it in scale.levels }
     val storedVariant = normalized ?: "default"

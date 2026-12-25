@@ -497,7 +497,7 @@ class TuningPanelGroupTests {
         // late teardown cannot clear the new playground's context.
         store.setPlaygroundContext(TuningContext.sessionListPlayground, secondToken)
         assertEquals(TuningContext.sessionListPlayground, store.context)
-        assertEquals("Session List", store.context.displayTitle)
+        assertEquals("Chat List", store.context.displayTitle)
         store.clearPlaygroundContext(firstToken)
         assertEquals(TuningContext.sessionListPlayground, store.context)
 

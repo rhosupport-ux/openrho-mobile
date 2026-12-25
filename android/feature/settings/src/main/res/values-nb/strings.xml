@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Utseende</string>
     <string name="settings_appearance_mode_header">Modus</string>
+    <string name="settings_appearance_mode_menu">Lys eller mørk</string>
     <string name="settings_appearance_theme">Tema</string>
 
     <!-- Appearance › Themes -->
@@ -53,9 +54,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Varsler</string>
     <string name="settings_email_support">Send e-post til kundestøtte</string>
-    <string name="settings_notifications_notify_about">Varsle om</string>
-    <string name="settings_notifications_level_all">Alt</string>
-    <string name="settings_notifications_level_attention">Bare når den trenger meg</string>
+    <string name="settings_privacy_policy">Personvernerklæring</string>
+    <string name="settings_licenses_title">Åpne kildekode-lisenser</string>
+    <string name="settings_notifications_kind_needs_you">Trenger deg</string>
+    <string name="settings_notifications_kind_finished">Fullført</string>
+    <string name="settings_notifications_kind_failed">Noe gikk galt</string>
+    <string name="settings_notifications_kind_other_agents">Din egen Claude eller Codex spør</string>
+    <string name="settings_notifications_hide_words">Skjul ord på låseskjermen</string>
+    <string name="settings_notifications_hide_words_summary">Med skjulte ord viser varslingen bare at Agenten din er ferdig eller trenger deg.</string>
     <string name="settings_notifications_off_footer">Få varsel når en sesjon er ferdig, stiller et spørsmål eller trenger tillatelse.</string>
     <string name="settings_notifications_blocked_footer">Varsler er slått av for OpenRho i Android-innstillingene.</string>
     <string name="settings_notifications_unsupported_footer">Denne serveren støtter ikke varsler. Oppdater OpenRho på serveren din.</string>
@@ -74,9 +80,12 @@
     <string name="settings_sessions_verbosity_medium">Middels</string>
     <string name="settings_sessions_verbosity_high">Høyt</string>
     <string name="settings_sessions_verbosity_low_summary">Verktøykall slås sammen til én linje.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Hvert verktøykall får sin egen linje.</string>
-    <string name="settings_sessions_verbosity_high_summary">Skallkommandoer, redigeringer og tanker viser også detaljer.</string>
-    <string name="settings_sessions_show_thinking">Vis tenking</string>
+    <string name="settings_sessions_verbosity_medium_summary">Mens agenten jobber, får hvert verktøykall sin egen linje.</string>
+    <string name="settings_sessions_verbosity_high_summary">Skallkommandoer og redigeringer viser også detaljer.</string>
+    <string name="settings_sessions_thinking">Tenking</string>
+    <string name="settings_sessions_thinking_open">Alltid åpen</string>
+    <string name="settings_sessions_thinking_folded">Foldet</string>
+    <string name="settings_sessions_thinking_hidden">Skjult</string>
     <string name="settings_sessions_new_sessions_header">Nye sesjoner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
@@ -90,6 +99,40 @@
         <item quantity="one">Vis %1$d server</item>
         <item quantity="other">Vis alle %1$d serverne</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">La denne telefonen legge til nøkler</string>
+    <string name="settings_keydoor_let_in">La denne telefonen inn</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s kjenner ikke denne telefonen ennå. La den inn én gang, så ser du leverandørene her og kan legge til nøkler fra hvor som helst.</string>
+    <string name="settings_keydoor_start">Skann koden</string>
+    <string name="settings_keydoor_hint">På serveren din, åpne Machines i OpenRho og velg La en telefon legge til nøkler.</string>
+    <string name="settings_keydoor_no_camera">Ingen kamera?</string>
+    <string name="settings_keydoor_use_digits">Bruk et tall i stedet</string>
+    <string name="settings_keydoor_without_camera">På serveren din, åpne Machines i OpenRho og velg La en telefon legge til nøkler. Det fungerer med et tall også.</string>
+    <string name="settings_keydoor_camera_off">Tillat kamera-tilgang i Innstillinger for å skanne koden på serveren din, eller bruk et tall i stedet.</string>
+    <string name="settings_keydoor_digits">På serveren din, velg “Ingen kamera?” under koden og skriv dette tallet:</string>
+    <string name="settings_keydoor_answer">Deretter skriv de fire sifrene serveren viser:</string>
+    <string name="settings_keydoor_answer_label">Fire siffer</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Ikke de riktige sifrene. %1$d forsøk igjen.</item>
+        <item quantity="other">Ikke de riktige sifrene. %1$d forsøk igjen.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Skann koden i stedet</string>
+    <string name="settings_keydoor_connecting">Kobler til %1$s…</string>
+    <string name="settings_keydoor_connected">Tilkoblet %1$s</string>
+    <string name="settings_keydoor_other_code">Det er en annen kode. Skann den under La en telefon legge til nøkler på serveren din.</string>
+    <string name="settings_keydoor_unsupported">OpenRho på %1$s er for gammelt til dette. Oppdater det der, deretter prøv igjen.</string>
+    <string name="settings_keydoor_closed">Koden har utløpt. Velg La en telefon legge til nøkler på serveren din igjen.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s er ikke serveren som viser koden, så ingenting ble koblet til. Bytt til den serveren først, deretter prøv igjen.</string>
+    <string name="settings_keydoor_wrong_digits">Tre feil forsøk. Start på nytt med nye siffer.</string>
+    <string name="settings_keydoor_unreachable">Kunne ikke nå %1$s. Kontroller at det er på og at OpenRho er åpent.</string>
+    <string name="settings_keydoor_other">Det fungerte ikke. Prøv igjen.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s kjenner ikke denne telefonen ennå. La den legge til nøkler først.</string>
+    <string name="settings_keydoor_key_gone">Den nøkkelen er ikke lenger på %1$s.</string>
+    <string name="settings_keydoor_key_format">Det ser ikke ut som en API-nøkkel.</string>
+    <string name="settings_keydoor_key_refused">%1$s klarte ikke å lagre den nøkkelen.</string>
+    <string name="settings_keydoor_key_footer">Bare %1$s kan åpne nøkkelen. Den er lagret der, og ingen telefon kan lese den tilbake.</string>
+    <string name="settings_keydoor_away_footer">Nøklene er lagret på %1$s. Herfra kan du legge til OpenAI- og Google-nøkler. Alt annet gjøres på serveren din.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Tilkoblinger</string>
@@ -149,7 +192,6 @@
     <string name="settings_connections_command_note">%1$s kjører denne kommandoen for å logge på.</string>
     <string name="settings_connections_run_command">Kjør kommando</string>
     <string name="settings_connections_command_waiting">Venter på at kommandoen skal bli ferdig</string>
-    <string name="settings_connections_claude_description">Bruk Claude-abonnementet ditt eller en annen Claude Code-pålogging. Installer Claude Code på %1$s og logg på der først.</string>
     <string name="settings_connections_connected_title">%1$s er tilkoblet</string>
     <string name="settings_connections_loading_models">Laster modeller…</string>
     <string name="settings_connections_choose_model">Velg en modell</string>
@@ -168,6 +210,48 @@
     <string name="settings_connections_sign_out_title">Logge ut av %1$s overalt?</string>
     <string name="settings_connections_remove_description">%1$s slutter å bruke denne kontoen på %2$s.</string>
     <string name="settings_connections_needs_sign_in">Krever pålogging</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Ferdigheter</string>
+    <string name="settings_skills_empty">Ingen ferdigheter på %1$s ennå. Legg til dem der i OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Kunne ikke laste inn ferdigheter</string>
+    <string name="settings_skills_loading">Laster inn ferdigheter</string>
+    <string name="settings_skills_on">På</string>
+    <string name="settings_skills_gone">Denne ferdigheten er borte</string>
+    <string name="settings_skills_turn_failed_on">Kunne ikke skru %1$s på</string>
+    <string name="settings_skills_turn_failed_off">Kunne ikke skru %1$s av</string>
+    <string name="settings_connectors_title">Tilkoblinger</string>
+    <string name="settings_connectors_empty">Ingen tilkoblinger på %1$s ennå. Legg til dem der i OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Kunne ikke laste inn tilkoblinger</string>
+    <string name="settings_connectors_loading">Laster inn tilkoblinger</string>
+    <string name="settings_connectors_state_ready">Klar</string>
+    <string name="settings_connectors_state_connecting">Kobler til</string>
+    <string name="settings_connectors_state_needs_sign_in">Trenger pålogging</string>
+    <string name="settings_connectors_state_off">Av</string>
+    <string name="settings_connectors_state_failed">Kunne ikke koble til</string>
+    <string name="settings_connectors_sign_in">Logg inn</string>
+    <string name="settings_connectors_sign_in_on_computer">Logg inn på %1$s</string>
+    <string name="settings_connectors_change_at_computer">Endre dette på %1$s</string>
+    <string name="settings_connectors_try_again">Prøv igjen</string>
+    <string name="settings_connectors_sign_in_failed">Kunne ikke logge inn på %1$s</string>
+    <string name="settings_connectors_may">Hva agenter kan gjøre med %1$s</string>
+    <string name="settings_connectors_may_allow">Tillatt</string>
+    <string name="settings_connectors_may_ask">Spør</string>
+    <string name="settings_connectors_may_never">Aldri</string>
+    <string name="settings_connectors_may_reads">Leser</string>
+    <string name="settings_connectors_allow_title">Tillat %1$s?</string>
+    <string name="settings_connectors_allow_away">Den vil bruke %1$s uten å spørre deg, også på serveren din.</string>
+    <string name="settings_connectors_no_lock">Denne telefonen har ingen skjermlås. Sett en inn i Androids innstillinger, og velg Tillatt igjen.</string>
+    <string name="settings_connectors_may_note">Spør: agenter spør hver gang før de bruker det. Tillatt: de spør bare før de sender eller sletter. Aldri: ingen agent bruker det. Leser, inntil du velger: agenter leser med det og spør før de endrer noe.</string>
+    <string name="settings_connectors_change_failed">Kunne ikke endre %1$s</string>
+    <string name="settings_connectors_unknown_reason">Serveren sa ikke hva denne tilkoblingen er.</string>
+    <string name="settings_connectors_reason_title">Kunne ikke koble til %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Kunne ikke nå %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Sjekk at den er på og at OpenRho er åpen.</string>
+    <string name="settings_capabilities_unreachable">Kunne ikke nå %1$s. Sjekk at den er på og at OpenRho er åpen.</string>
+    <string name="settings_capabilities_update_title">Oppdater OpenRho på %1$s</string>
+    <string name="settings_capabilities_update_description">Dens versjon har ikke denne listen ennå.</string>
+    <string name="settings_capabilities_too_old">OpenRho der er for gammelt til dette. Oppdater det, så prøv igjen.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">På</string>
     <string name="settings_value_off">Av</string>
@@ -227,6 +311,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Tale</string>
     <string name="settings_voice_call_setup_header">Samtaleoppsett</string>
+    <string name="settings_voice_read_aloud_header">Les høyt</string>
+    <string name="settings_voice_read_aloud_automatic">Automatisk</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Stemmen Android bruker for språket ditt</string>
+    <string name="settings_voice_read_aloud_numbered">Stemme %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Last ned flere stemmer i Androids innstillinger for tekst til tale.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Innstillinger, modeller på denne %1$s, har én til: %2$s, for engelsk.</string>
+    <string name="settings_voice_read_aloud_downloaded">Nedlastet · leser engelsk</string>
+    <string name="settings_voice_read_aloud_sample">Hei, jeg er Rho. Slik leser jeg svarene dine.</string>
+    <string name="settings_voice_read_aloud_failed">Kunne ikke spille av denne stemmen.</string>
+    <string name="settings_voice_key_signed_in">Pålogget</string>
     <string name="settings_voice_calls_header">Samtaler</string>
     <string name="settings_voice_raise_to_talk_hint">Slå av eller på samtalestart via ørehøyttaleren når du løfter telefonen til øret i en sesjon</string>
     <string name="settings_voice_enable">Aktiver tale</string>
@@ -289,6 +383,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">For å se eller fjerne telefonene som kan nå en server, åpne Machines i OpenRho der.</string>
     <string name="settings_servers_header">Servere</string>
     <string name="settings_servers_edit_server">Rediger %1$s…</string>
     <string name="settings_servers_rename_message">Bare denne %1$s-en bruker navnet. La det stå tomt for å bruke serverens eget navn.</string>
@@ -316,4 +411,40 @@
     <string name="settings_pairing_point_camera">Rett kameraet mot QR-koden</string>
     <string name="settings_pairing_paste_link">Lim inn sammenkoblingslenke</string>
     <string name="settings_pairing_computer_hint">På serveren din åpner du Innstillinger → Sammenkobling i OpenRho-skrivebordsappen, eller kjør rho pair i en terminal.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Jobber nå</string>
+    <string name="settings_at_work_now_checking">Sjekker…</string>
+    <string name="settings_at_work_now_at_work">Jobber</string>
+    <string name="settings_at_work_now_quiet">Stille</string>
+    <string name="settings_at_work_now_off">Av eller ikke nåbar</string>
+    <string name="settings_at_work_now_sign_in_failed">Pålogging mislyktes</string>
+    <string name="settings_at_work_now_processor">Processor</string>
+    <string name="settings_at_work_now_memory">Minne</string>
+    <string name="settings_at_work_now_disk">Disk</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% opptatt</string>
+    <string name="settings_at_work_now_free">%1$s ledig</string>
+    <string name="settings_at_work_now_free_of">%1$s av %2$s ledig</string>
+    <string name="settings_at_work_now_not_known">Ikke kjent</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Lavt</string>
+    <string name="settings_at_work_now_update">Oppdater OpenRho på denne serveren for å se dette.</string>
+    <string name="settings_at_work_now_add_computer">Legg til en server for å se agentene dens.</string>
+    <string name="settings_at_work_now_last_seen">Sist sett %1$s</string>
+    <string name="settings_at_work_now_just_now">akkurat nå</string>
+    <string name="settings_at_work_now_minutes_ago">%1$d minutter siden</string>
+    <string name="settings_at_work_now_hours_ago">%1$d timer siden</string>
+    <string name="settings_at_work_now_days_ago">%1$d dager siden</string>
+    <string name="settings_at_work_now_helper_one">og 1 hjelper</string>
+    <string name="settings_at_work_now_helpers_many">og %1$d hjelpere</string>
+    <string name="settings_at_work_now_untitled">Sesjon uten tittel</string>
+    <string name="settings_at_work_now_opens">Åpner denne sesjonen</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, lavt</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s, og 1 hjelper</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s, og %3$d hjelpere</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s, og 1 hjelper</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s, og %2$d hjelpere</string>
 </resources>

@@ -55,9 +55,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Obvestila</string>
     <string name="settings_email_support">Pišite podpori</string>
-    <string name="settings_notifications_notify_about">Obveščaj o</string>
-    <string name="settings_notifications_level_all">Vse</string>
-    <string name="settings_notifications_level_attention">Samo, ko me potrebuje</string>
     <string name="settings_notifications_off_footer">Prejmite obvestilo, ko se seja konča, postavi vprašanje ali potrebuje dovoljenje.</string>
     <string name="settings_notifications_blocked_footer">Obvestila za OpenRho so v nastavitvah sistema Android izklopljena.</string>
     <string name="settings_notifications_unsupported_footer">Ta strežnik ne podpira obvestil. Posodobite OpenRho na svojem strežniku.</string>
@@ -76,9 +73,12 @@
     <string name="settings_sessions_verbosity_medium">Srednja</string>
     <string name="settings_sessions_verbosity_high">Visoka</string>
     <string name="settings_sessions_verbosity_low_summary">Klici orodij se strnejo v eno vrstico.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Vsak klic orodja ima svojo vrstico.</string>
-    <string name="settings_sessions_verbosity_high_summary">Prikažejo se tudi podrobnosti ukazov lupine, urejanj in misli.</string>
-    <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
+    <string name="settings_sessions_verbosity_medium_summary">Dokler agent dela, ima vsak klic orodja svojo vrstico.</string>
+    <string name="settings_sessions_verbosity_high_summary">Prikažejo se tudi podrobnosti ukazov lupine in urejanj.</string>
+    <string name="settings_sessions_thinking">Razmišljanje</string>
+    <string name="settings_sessions_thinking_open">Vedno odprto</string>
+    <string name="settings_sessions_thinking_folded">Strnjeno</string>
+    <string name="settings_sessions_thinking_hidden">Skrito</string>
     <string name="settings_sessions_new_sessions_header">Nove seje</string>
     <string name="settings_sessions_server_default">Privzeto za strežnik</string>
     <string name="settings_sessions_default_agent">Privzeti agent</string>
@@ -94,6 +94,8 @@
         <item quantity="few">Prikaži vse %1$d strežnike</item>
         <item quantity="other">Prikaži vseh %1$d strežnikov</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Povezave</string>
@@ -155,7 +157,6 @@
     <string name="settings_connections_command_note">%1$s za prijavo zažene ta ukaz.</string>
     <string name="settings_connections_run_command">Zaženi ukaz</string>
     <string name="settings_connections_command_waiting">Čakanje na dokončanje ukaza</string>
-    <string name="settings_connections_claude_description">Uporabite svoj paket Claude ali drugo prijavo Claude Code. Najprej namestite Claude Code na %1$s in se tam prijavite.</string>
     <string name="settings_connections_connected_title">%1$s je povezan</string>
     <string name="settings_connections_loading_models">Nalaganje modelov…</string>
     <string name="settings_connections_choose_model">Izberite model</string>
@@ -235,6 +236,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Glasovni pogovori</string>
     <string name="settings_voice_call_setup_header">Nastavitev klicev</string>
+    <string name="settings_voice_read_aloud_header">Branje naglas</string>
+    <string name="settings_voice_read_aloud_automatic">Samodejno</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Glas, ki ga Android uporablja za vaš jezik</string>
+    <string name="settings_voice_read_aloud_numbered">Glas %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Več glasov prenesite v nastavitvah Androida za pretvorbo besedila v govor.</string>
+    <string name="settings_voice_read_aloud_sample">Živjo, jaz sem Rho. Tako berem vaše odgovore.</string>
+    <string name="settings_voice_read_aloud_failed">Tega glasu ni bilo mogoče predvajati.</string>
     <string name="settings_voice_calls_header">Klici</string>
     <string name="settings_voice_raise_to_talk_hint">Vklopi ali izklopi začetek klica prek slušalke, ko med ogledom seje telefon približate ušesu</string>
     <string name="settings_voice_enable">Omogoči glasovne pogovore</string>

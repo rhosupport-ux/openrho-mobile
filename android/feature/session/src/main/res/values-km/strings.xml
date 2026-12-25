@@ -2,12 +2,60 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">កំពុងដំណើរការ</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">រួចរាល់</string>
+    <string name="session_state_pull_request_open">សំណើបញ្ចូលកូដបានបើក</string>
+    <string name="session_state_merged">បានបញ្ចូលគ្នា</string>
+    <string name="session_state_needs_you">ត្រូវការអ្នក</string>
+    <string name="session_state_needs_you_sign_in">ត្រូវការអ្នក៖ ចូលគណនី</string>
+    <string name="session_state_working">ធ្វើការ</string>
+    <string name="session_state_waiting">កំពុងរង់ចាំ</string>
+    <string name="session_state_waiting_timer">កំពុងរង់ចាំពេលវេលា</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">កំពុងរង់ចាំពេលវេលាដល់ %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">កំពុងរង់ចាំកំណត់</string>
+    <string name="session_state_waiting_limit_until">កំពុងរង់ចាំកំណត់ដល់ %1$s</string>
+    <string name="session_state_waiting_agent">កំពុងរង់ចាំភ្នាក់ងារ</string>
+    <string name="session_state_waiting_agent_until">កំពុងរង់ចាំភ្នាក់ងារដល់ %1$s</string>
+    <string name="session_state_stopped">បានឈប់</string>
+    <string name="session_state_stopped_error">បានឈប់៖ មានកំហុស</string>
+    <string name="session_state_stopped_credit">បានឈប់៖ គ្មានក្រេដីត</string>
+    <string name="session_state_stopped_limit">បានឈប់៖ កំណត់គម្រោង</string>
+    <string name="session_state_stopped_by_you">បានឈប់ដោយអ្នក</string>
+    <string name="session_state_unknown">មិនដឹង</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">បានផ្សាយ</string>
+    <string name="session_pushed_closed">បានបិទ</string>
+    <string name="session_pushed_draft">សេចក្តីព្រាង</string>
+    <string name="session_pushed_conflict">មានជម្លោះ</string>
+    <string name="session_pushed_checks_failed">ការត្រួតពិនិត្យបរាជ័យ</string>
+    <string name="session_pushed_needs_work">ត្រូវកែបន្ថែម</string>
+    <string name="session_pushed_checks_running">ការត្រួតពិនិត្យកំពុងដំណើរការ</string>
+    <string name="session_pushed_reviewed">បានពិនិត្យ</string>
+    <string name="session_pushed_pushed">បានផ្ញើ</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">ផ្ញើចូល %1$s ដោយផ្ទាល់</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="other">%1$s, ឯកសារ %2$d, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="other">%1$d ទៀត</item>
+    </plurals>
+    <string name="session_pushed_open_site">បើកគេហទំព័រ</string>
+    <string name="session_pushed_view_pull_request">មើលសំណើបញ្ចូលកូដ</string>
+    <string name="session_pushed_open_pull_request">បើកសំណើបញ្ចូលកូដ</string>
+    <string name="session_pushed_sign_in">ចូលគណនី GitHub លើម៉ាស៊ីនមេរបស់អ្នក ដើម្បីមើលការត្រួតពិនិត្យនៅទីនេះ។</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">បង្ហាញភ្នាក់ងាររង ស្គ្រីប និងសែលដែលកំពុងដំណើរការ</string>
     <string name="session_background_work_collapsed_description">បានបង្រួម</string>
     <string name="session_background_work_expanded_description">បានពង្រីក</string>
     <string name="session_background_work_open_subagent_label">បើកសម័យរបស់ភ្នាក់ងាររង</string>
     <string name="session_background_work_show_shell_label">បង្ហាញលទ្ធផលរបស់សែល</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">បានណែនាំ</string>
+    <string name="session_for_you_placeholder">ប្រាប់ដោយពាក្យពេលផ្ទាល់របស់អ្នក</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">បង្ហាញគោលដៅ</string>
     <string name="session_goal_following">កំពុងធ្វើតាមគោលដៅ</string>
@@ -49,6 +97,7 @@
     <string name="session_delivery_queue">ដាក់ក្នុងជួរ</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">ជ្រើសរើសទីតាំងចាប់ផ្តើមសម័យ</string>
+    <string name="session_draft_computer_choose">ជ្រើសរើសម៉ាស៊ីនមេ</string>
     <string name="session_project_choose_folder">ជ្រើសរើសថត…</string>
     <string name="session_project_all_projects">គម្រោងទាំងអស់</string>
     <string name="session_project_selected_description">បានជ្រើសរើស</string>
@@ -62,10 +111,19 @@
     <string name="session_folder_empty_title">គ្មានថត</string>
     <string name="session_folder_search_empty_title">គ្មានលទ្ធផលសម្រាប់ “%1$s”</string>
     <string name="session_folder_search_empty_message">ពិនិត្យអក្ខរាវិរុទ្ធ ឬសាកល្បងស្វែងរកថ្មី។</string>
+    <string name="session_files_title">ឯកសារ</string>
+    <string name="session_files_search">ស្វែងរកឯកសារ</string>
+    <string name="session_files_menu">ច្រើនទៀត</string>
+    <string name="session_files_show_hidden">បង្ហាញឯកសារលាក់</string>
+    <string name="session_files_empty">គ្មានអ្វីក្នុងថតនេះទេ។</string>
+    <string name="session_files_no_match">គ្មានឯកសារឈ្មោះនោះទេ។</string>
+    <string name="session_files_open_failed">មិនអាចបើកថតបានទេ</string>
+    <string name="session_files_search_failed">មិនអាចស្វែងរកក្នុងថតនេះបានទេ</string>
+    <string name="session_files_add_to_message">បន្ថែមទៅសារ</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">កែសម្រួលម៉ាស៊ីនមេ…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">សាកល្បងសួរ</string>
+    <string name="session_starter_prompts_title">តើយើងគួរធ្វើអ្វីមុនគេ?</string>
     <string name="session_starter_prompt_pick_label">បញ្ចូលវាទៅក្នុងសារ</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">មិនអាចប្តូរឈ្មោះបាន</string>
@@ -81,6 +139,17 @@
     <string name="session_fork">បំបែកទៅសម័យថ្មី</string>
     <string name="session_toggle_on_description">បើក</string>
     <string name="session_toggle_off_description">បិទ</string>
+    <string name="session_menu_thinking">ការគិត</string>
+    <string name="session_menu_thinking_open">បើកជានិច្ច</string>
+    <string name="session_menu_thinking_folded">បត់</string>
+    <string name="session_menu_thinking_hidden">លាក់</string>
+    <string name="session_guard_menu_title">តើអនុញ្ញាតឱ្យវាធ្វើការសេរីកម្រិតណា?</string>
+    <string name="session_guard_mode_ask">សួរខ្ញុំជាមុន</string>
+    <string name="session_guard_mode_big">សួរសម្រាប់កិច្ចការធំ</string>
+    <string name="session_guard_mode_go">ធ្វើតែម្តង</string>
+    <string name="session_guard_go_sign_description">ធ្វើតែម្តងកំពុងបើក។ គ្មានអ្វីត្រូវសួរទេ។ ប៉ះដើម្បីឱ្យសួរអំពីកិច្ចការធំវិញ។</string>
+    <string name="session_guard_switch_on_computer">បើកវានៅលើម៉ាស៊ីនមេរបស់អ្នក</string>
+    <string name="session_read_answers_aloud">អានចម្លើយឮៗ</string>
     <string name="session_export">នាំចេញ</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +158,18 @@
     <string name="session_sheet_unknown_description">មិនស្គាល់</string>
     <string name="session_sheet_context_tokens">%1$s ថូខិន</string>
     <string name="session_sheet_cost">តម្លៃ</string>
+    <string name="session_timers">ពេលវេលាកំណត់</string>
+    <string name="session_timers_every">រាល់ %1$s</string>
+    <string name="session_timers_next">បន្ទាប់៖ %1$s</string>
+    <string name="session_timers_waits">រង់ចាំ %1$s</string>
+    <string name="session_timers_paused">បានផ្អាក</string>
+    <string name="session_timers_last_failed">ការដំណើរការចុងក្រោយបានបរាជ័យ</string>
+    <string name="session_timers_options">ជម្រើសសម្រាប់ %1$s</string>
+    <string name="session_timers_pause">ផ្អាក</string>
+    <string name="session_timers_resume">បន្ត</string>
+    <string name="session_timers_delete">លុបពេលវេលាកំណត់</string>
+    <string name="session_timers_delete_title">លុបពេលវេលាកំណត់នេះទេ?</string>
+    <string name="session_timers_failed">មិនអាចកែពេលវេលាកំណត់បានទេ</string>
     <string name="session_sheet_media">មេឌៀ</string>
     <string name="session_sheet_media_value">ឯកសារ និងតំណ</string>
     <string name="session_delete_session">លុបសម័យ</string>
@@ -138,7 +219,6 @@
     <string name="session_back_to_main_description">ត្រឡប់ទៅសម័យមេ។</string>
     <string name="session_header_open_from_catch_up_label">បើកសម័យ ហើយចាកចេញពីការមើលព័ត៌មានថ្មីៗ</string>
     <string name="session_header_show_details_label">បង្ហាញព័ត៌មានលម្អិតសម័យ</string>
-    <string name="session_header_idle_description">ទំនេរ</string>
     <string name="session_header_syncing_description">កំពុងធ្វើសមកាលកម្ម</string>
     <string name="session_header_last_known_description">ដែលបានដឹងចុងក្រោយ</string>
     <string name="session_menu_more_description">ច្រើនទៀត</string>
@@ -150,6 +230,8 @@
     <string name="session_menu_export_expanded_description">បានពង្រីក</string>
     <string name="session_menu_export_collapsed_description">បានបង្រួម</string>
     <string name="session_info">ព័ត៌មានសម័យ</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">បន្តលើ %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">មិនអាចផ្ទុកសម័យបាន</string>
     <string name="session_location_share_failed_title">មិនអាចចែករំលែកទីតាំងបាន</string>
@@ -184,7 +266,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">ទំនេរ</string>
     <string name="session_activity_starting_up">កំពុងចាប់ផ្តើម</string>
     <string name="session_activity_thinking">ការគិត</string>
     <string name="session_activity_long_work">ការងារយូរ</string>
@@ -196,6 +277,27 @@
     <string name="session_activity_failed">បរាជ័យ</string>
     <string name="session_working_stopping">កំពុងឈប់…</string>
     <string name="session_status_working">ធ្វើការ</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">កំពុងសរសេរចម្លើយ</string>
+    <string name="session_now_waiting">កំពុងរង់ចាំម៉ូដែល</string>
+    <string name="session_now_words">%1$s ពាក្យ</string>
+    <string name="session_now_silent">គ្មានពាក្យអស់រយៈពេល %1$s</string>
+    <string name="session_now_checking">គ្មានពាក្យអស់រយៈពេល %1$s។ កំពុងពិនិត្យការតភ្ជាប់</string>
+    <string name="session_now_lost">បាត់ការតភ្ជាប់។ កំពុងព្យាយាមម្ដងទៀត</string>
+    <string name="session_now_reading">កំពុងអាន %1$s</string>
+    <string name="session_now_writing">កំពុងសរសេរ %1$s</string>
+    <string name="session_now_editing">កំពុងកែ %1$s</string>
+    <string name="session_now_searching">កំពុងស្វែងរក “%1$s”</string>
+    <string name="session_now_running">កំពុងដំណើរការ %1$s</string>
+    <string name="session_now_asking">កំពុងសួរ %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">បង្ហាញការគិត</string>
+    <string name="session_now_hide_thoughts">លាក់ការគិត</string>
+    <string name="session_thinking_still">នៅតែកំពុងគិត។</string>
+    <string name="session_thinking_answer_now">ឆ្លើយឥឡូវនេះ</string>
+    <string name="session_thinking_less">គិតតិចជាងមុន</string>
+    <string name="session_thinking_keep_going">បន្ត</string>
+    <string name="session_thinking_ask_failed">មិនអាចទាក់ទងម៉ូដែលបានទេ។ វានៅតែបន្តគិត</string>
     <string name="session_status_needs_input">ត្រូវការការឆ្លើយតបពីអ្នក</string>
     <string name="session_status_done">រួចរាល់</string>
 
@@ -226,6 +328,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">ផ្ញើសារ</string>
     <string name="session_stop_description">ឈប់</string>
+    <string name="session_talk_title">និយាយជាមួយ Rho</string>
+    <string name="session_talk_how">និយាយអ្វីដែលអ្នកចង់បាន ហើយផ្អាក៖ Rho នឹងឆ្លើយជាសំឡេងឮ។ និយាយត្រួតលើវា ឬប៉ះគ្រាប់បាល់ ដើម្បីឈប់។</string>
+    <string name="session_talk_stays_here">ឥតគិតថ្លៃ មិនត្រូវការសោទេ។ សំឡេងរបស់អ្នកនៅតែលើឧបករណ៍នេះ; មានតែពាក្យទៅសម័យនេះតែប៉ុណ្ណោះ។</string>
+    <string name="session_talk_leaves">មិនត្រូវការសោទេ។ ឧបករណ៍នេះមិនទាន់អាចបំប្លែងសំឡេងទៅជាពាក្យដោយខ្លួនឯងជាភាសារបស់អ្នកបានទេ ដូច្នេះសេវាកម្មសំឡេងរបស់វាធ្វើការងារនេះនៅលើម៉ាស៊ីនមេរបស់អ្នកផលិត។ ពាក្យទាំងនោះនឹងទៅសម័យនេះ។</string>
+    <string name="session_talk_needs_key">សំឡេងដែលអ្នកជ្រើសរើសមិនទាន់មានសោទេ។ រហូតដល់ពេលនោះ អ្នកអាចនិយាយបានដោយឥតគិតថ្លៃ។</string>
+    <string name="session_talk_needs_update">សំឡេងដែលអ្នកជ្រើសរើសត្រូវការ OpenRho កំណែថ្មីជាងនៅលើម៉ាស៊ីនមេរបស់អ្នក។ រហូតដល់ពេលនោះ អ្នកអាចនិយាយបានដោយឥតគិតថ្លៃ។</string>
+    <string name="session_talk_start">ចាប់ផ្ដើមនិយាយ</string>
     <string name="session_start_voice_call_description">ចាប់ផ្ដើមការហៅជាសំឡេង</string>
     <string name="session_model_level_default">លំនាំដើម</string>
 
@@ -233,6 +342,17 @@
     <string name="session_server_reconnecting">កំពុងភ្ជាប់ឡើងវិញទៅ %1$s…</string>
     <string name="session_server_connect_failed">មិនអាចភ្ជាប់ទៅ %1$s បាន</string>
     <string name="session_server_sign_in_failed">មិនអាចចូលទៅ %1$s បាន</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho ត្រូវបានបិទនៅលើ %1$s</string>
+    <string name="session_server_switched_off">ការចូលប្រើពីទូរសព្ទត្រូវបានបិទនៅលើ %1$s</string>
+    <string name="session_server_lost">%1$s បានបិទ ឬគ្មានអ៊ីនធឺណិត</string>
+    <string name="session_server_not_connected">%1$s មិនបានភ្ជាប់ទេ</string>
+    <string name="session_server_no_internet">អ្នកគ្មានអ៊ីនធឺណិតទេ</string>
+    <string name="session_server_chats_readable">ការជជែករបស់អ្នកនៅតែអាចអានបាននៅទីនេះ</string>
+    <string name="session_server_maybe_closed">OpenRho ប្រហែលជាត្រូវបានបិទនៅទីនោះ</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">ឃើញចុងក្រោយ៖ %1$s</string>
+    <string name="session_server_seen_just_now">ឃើញចុងក្រោយ៖ អម្បាញ់មិញ</string>
     <string name="session_server_pair_again">ផ្គូផ្គងម្តងទៀត</string>
     <string name="session_server_try_again_click_label">ព្យាយាមម្តងទៀត</string>
     <string name="session_server_pair_again_click_label">ផ្គូផ្គងម្តងទៀត</string>
@@ -250,6 +370,20 @@
     <string name="session_move_failed_reason">មិនអាចផ្លាស់ទីសម័យបាន</string>
     <string name="session_delivery_waiting_to_send">កំពុងរង់ចាំផ្ញើ</string>
     <string name="session_create_failed">មិនអាចបង្កើតសម័យបាន។</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">ធ្វើបច្ចុប្បន្នភាព OpenRho នៅលើម៉ាស៊ីនមេនេះ ដើម្បីចាប់ផ្ដើមអ្វីមួយនៅទីនេះ។</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">មិនអាចបើក %1$sបានទេ។ សារកំពុងរង់ចាំ។</string>
+    <string name="session_chat_connectors_title">ឧបករណ៍តភ្ជាប់</string>
+    <string name="session_chat_connectors_loading">កំពុងផ្ទុក…</string>
+    <string name="session_chat_connectors_empty">ម៉ាស៊ីនមេនេះមិនមានឧបករណ៍តភ្ជាប់ទេ។</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">អានច្រើនឡើងបន្តិច៖ %1$s ថូខិន</string>
+    <string name="session_chat_connectors_not_ready">មិនបានភ្ជាប់</string>
+    <string name="session_chat_connectors_connect_hint">ភ្ជាប់វានៅលើម៉ាស៊ីនមេរបស់អ្នក។</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">អ្វីដែលបើក នឹងបន្ថែមបន្តិចទៅគ្រប់ចម្លើយ៖ ប្រហែល %1$s ថូខិន។</string>
+    <string name="session_chat_connectors_free">បិទទាំងអស់។ បើកអ្វីដែលសម័យនេះត្រូវការ។ មួយក្នុងចំណោមនោះបន្ថែមបន្តិចទៅគ្រប់ចម្លើយ។</string>
     <string name="session_switch_agent_failed">មិនអាចប្តូរភ្នាក់ងារបាន៖ %1$s</string>
     <string name="session_switch_model_failed">មិនអាចប្តូរម៉ូដែលបាន៖ %1$s</string>
     <string name="session_pending_send_now_failed_details">មិនអាចផ្ញើសារដែលកំពុងរង់ចាំឥឡូវនេះបាន៖ %1$s</string>
@@ -292,9 +426,11 @@
     <string name="session_context_accessibility_value">បានប្រើ %1$d%% នៃ %2$s ថូខិន</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">តើគម្រោងនេះធ្វើអ្វី?</string>
-    <string name="session_starter_code_tour">ជួយណែនាំខ្ញុំអំពីកូដនេះដោយសង្ខេប</string>
-    <string name="session_starter_recent_changes">តើថ្មីៗនេះមានអ្វីផ្លាស់ប្តូរនៅទីនេះ?</string>
+    <string name="session_starter_downloads">រកមើលឯកសារក្នុងថត Downloads របស់ខ្ញុំ ហើយប្រាប់ខ្ញុំថាអ្វីដែលអាចលុបបាន។ កុំផ្លាស់ប្ដូរអ្វីទាំងអស់នៅឡើយ។</string>
+    <string name="session_no_models_title">នៅសល់មួយគ្រឿង នៅលើម៉ាស៊ីនមេរបស់អ្នក</string>
+    <string name="session_no_models_note">OpenRho នៅទីនោះសួរថាត្រូវប្រើអ្វីដើម្បីគិត។ ជ្រើសរើសមួយ ហើយអ្នកអាចនិយាយជាមួយវាពីទីនេះ។</string>
+    <string name="session_no_models_done">រួចរាល់ ចាប់ផ្ដើម</string>
+    <string name="session_starter_set_up">ជួយខ្ញុំរៀបចំ %1$s ក្នុង OpenRho។</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">មិនអាចធ្វើឱ្យលទ្ធផលថ្មីឡើងវិញបាន</string>

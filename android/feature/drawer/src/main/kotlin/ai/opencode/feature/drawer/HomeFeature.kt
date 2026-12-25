@@ -44,14 +44,17 @@ import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
+import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.PushedSign
 import ai.opencode.server.model.SessionActivity
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.learningFirstPrompt
+import ai.opencode.server.rhobear.ServerAbsence
 import java.time.Instant
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -128,6 +131,10 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val waitingPicks: Map<String, OpenCodeModelRef> = emptyMap(),
         val sessionSnapshotOrder: List<String> = emptyList(),
         val attentionSessionIDs: Set<String> = emptySet(),
+        /** The server's agents put up For You cards, so Catch Up is the For You feed. */
+        val offersForYou: Boolean = false,
+        /** What each session pushed, by its newest branch. */
+        val pushedSigns: Map<String, PushedSign> = emptyMap(),
         /** Runs that started (true) or ended (false) since the last snapshot landed, re-applied over the next one. */
         val runChangesDuringRefresh: Map<String, Boolean> = emptyMap(),
         /** Mirror of `SharedKeys.pinnedSessionKeys`. */
@@ -225,6 +232,12 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val dictationActivity: DictationActivityAttributes.ContentState? = null,
         /** Whether the drawer last arrived open. */
         val isDrawerOpen: Boolean = false,
+        /** The side the drawer shows; null until the first look or a press chooses one. */
+        val chatSide: ai.opencode.server.chat.ChatSide? = null,
+        /** The computer whose agent list had the chat agent: a chat opened after that has not read the list yet. */
+        val chatAgentServer: String? = null,
+        /** The folder the computer was started in (`GET /api/location`), when it answers. */
+        val defaultDirectory: String? = null,
         /** Whether the drawer button can show its label: not beside a wide window's sidebar. */
         val showsDrawerLabel: Boolean = true,
         /** How far this connection (or return to the app) has read Home. */
@@ -267,6 +280,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
             val mutedKeys: Set<String>,
             val manuallyUnreadKeys: Set<String>,
             val readDates: Map<String, Instant>,
+            /** For You: only a card an agent put up, or a session that waits, comes to the person. */
+            val offersForYou: Boolean = false,
         ) {
             fun key(id: String): String = "$serverID|$id"
 
@@ -294,6 +309,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
              */
             fun needsCatchUp(session: OpenCodeSession): Boolean {
                 if (session.parentID != null || session.isArchived || isMuted(session.id)) return false
+                if (offersForYou) return showsActivity && (session.forYou != null || session.id in attention)
                 return when (indicator(session)) {
                     Indicator.attention, Indicator.unread -> true
                     Indicator.running, Indicator.none -> false
@@ -574,6 +590,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
                     mutedSessionKeys = shared(SharedKeys.mutedSessionKeys).value,
                     hiddenSessionKeys = shared(SharedKeys.hiddenSessionKeys).value,
                     isSidebarShown = shared(SharedKeys.sidebarShown).value,
+                    chatSide = ai.opencode.server.chat.ChatSide.of(shared(SharedKeys.chatSide).value),
                     showsWhatsNewButton = WhatsNewFeature.State().showsButton,
                     initializedInboxServerIDs = shared(SharedKeys.initializedInboxServerIDs).value,
                 )
@@ -625,6 +642,9 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class ServerSwitchTapped(val server: OpenCodeServer) : DelegateAction
         /** Session List Options: a session of another saved server, which opens once that server connects. */
         data class SessionOnServerTapped(val server: OpenCodeServer, val sessionID: String) : DelegateAction
+
+        /** A new chat on a saved computer: switching there first. */
+        data class NewSessionOnServerTapped(val server: OpenCodeServer) : DelegateAction
         /** Renames a saved server in place, without reconnecting (Home also takes the name). */
         data class ServerRenamed(val server: OpenCodeServer, val name: String) : DelegateAction
         /** Opens a saved server's address, credentials and headers for editing. */
@@ -633,6 +653,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class ServerRemovalConfirmed(val server: OpenCodeServer) : DelegateAction
         /** Opens the scanner for another server's pairing code. */
         data object PairServerRequested : DelegateAction
+        /** The RHOBEAR session behind an account's server was refused: "Your servers", to sign in again. */
+        data object SignInRequested : DelegateAction
         /** Opens the form for a server entered by address. */
         data object AddServerRequested : DelegateAction
     }
@@ -649,6 +671,12 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The presented Settings ([State.settings]); its delegates are handled in `HomeFeatureSettings.kt`. */
         data class SettingsScreen(val action: PresentationAction<SettingsFeature.Action>) : Action
         data class SearchChanged(val text: String) : Action
+        /** The drawer's Chat or Code control. */
+        data class ChatSideTapped(val side: ai.opencode.server.chat.ChatSide) : Action
+        /** The folder the computer was started in (`GET /api/location`), or null when it didn't answer. */
+        data class DefaultDirectoryLoaded(val directory: String?) : Action
+        /** The agents the computer lists, read on every connect. */
+        data class ComputerAgentsLoaded(val server: String, val agents: List<OpenCodeAutocompleteAgent>) : Action
         /** The view popped (or pushed) Settings. */
         data class SettingsShownChanged(val isShown: Boolean) : Action
         data object Task : Action
@@ -666,6 +694,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object SceneBecameActive : Action
         data object ReconnectingGraceElapsed : Action
         data class OfflineGraceElapsed(val pathDown: Boolean) : Action
+        data class AbsenceLearned(val absence: ServerAbsence?) : Action
         /** Server Flow: the note's Try Again or Pair Again. */
         data object ServerSwitchNoteActionTapped : Action
         /** The network path came back or moved to another interface. */
@@ -683,6 +712,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The drawer visually reached the other edge: its haptic. */
         data class SessionDrawerArrived(val isOpen: Boolean) : Action
         data object NewSessionTapped : Action
+        /** Look Around: a new chat with [text] in the message box, for the person to send. */
+        data class NewSessionAsked(val text: String) : Action
         /** A computer paired for the first time: open the drawer on its sessions. */
         data object PairedComputerOpened : Action
         /** The install's first computer paired: a ready session in its latest project, with starter prompts. */
@@ -722,6 +753,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class SnapshotRefreshed(val snapshot: OpenCodeHomeSnapshot) : Action
         data class ActiveAncestryResolved(val parents: Map<String, String>) : Action
         data class AttentionRefreshed(val sessionIDs: Set<String>) : Action
+        data class PushedSignsLoaded(val serverID: String, val signs: Map<String, PushedSign>) : Action
         /** The open session's own actions (`ifLet`); Home matches them after the screen has reduced them. */
         data class SessionDetail(val action: PresentationAction<SessionFeature.Action>) : Action
         /** A pushed subagent's own actions, by its `navigationID` (`forEach`). */
@@ -787,6 +819,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object Refresh : CancelID
         data object ActiveAncestry : CancelID
         data object Attention : CancelID
+        data object PushedSigns : CancelID
         data object Prefetch : CancelID
         data object SelectedTranscript : CancelID
         data object DeletionError : CancelID
@@ -797,14 +830,18 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object LastKnownActivity : CancelID
         data object NetworkPath : CancelID
         data object ConnectionGrace : CancelID
+        data object Absence : CancelID
         data object LiveUpdatesAfterLeaving : CancelID
         data object SessionActivityWait : CancelID
         data class CachedTranscript(val sessionID: String) : CancelID
         data object LinkedSessionOpen : CancelID
         data class DeleteSession(val sessionID: String) : CancelID
         data class ViewReceipt(val sessionID: String) : CancelID
+        data class ForYou(val sessionID: String) : CancelID
         data object SessionSearch : CancelID
         data object OlderSessions : CancelID
+        data object DefaultDirectory : CancelID
+        data object ComputerAgents : CancelID
     }
 
     /** The assembled body (`HomeFeatureComposition.kt`). */
@@ -966,6 +1003,7 @@ fun HomeFeature.State.makeDetail(
 ): Pair<HomeFeature.State, SessionFeature.State> {
     val (begun, transition) = beginningDetailTransition(defaultReason = reason)
     var s = begun
+    val openedSide = s.chatSideAfterOpening(session)
     var detail = SessionFeature.State.session(
         server = server,
         session = session,
@@ -975,7 +1013,7 @@ fun HomeFeature.State.makeDetail(
         isRunning = session.id in s.activeSessionIDs,
         navigationID = transition.navID,
         visit = transition.visit,
-    )
+    ).copy(chatSide = openedSide)
     detail = s.seedingSessionSnapshot(detail)
     detail = detail.copy(streamIsHealthy = s.isEventStreamLive)
     val pending = s.pendingOpenReadState[session.id]
@@ -992,6 +1030,8 @@ fun HomeFeature.State.makeDetail(
     detail = s.finishingDetailTransition(detail, voice, transition.keepsIdentity)
     val (restored, withDraft) = s.restoringPersistedDraft(detail)
     s = restored
+    // A chat opened from a push, a link or For You moves the drawer to its side.
+    if (openedSide != null) s = s.copy(chatSide = openedSide)
     if (cachedItems != null) s = s.touchingCachedTranscript(session)
     return s to withDraft
 }
@@ -1011,6 +1051,8 @@ fun HomeFeature.State.makeDraft(
     directory: String? = null,
     reason: String = "you started a new session",
     outboxDraftID: String? = null,
+    chatSide: ai.opencode.server.chat.ChatSide? = null,
+    chatHome: String? = null,
 ): Pair<HomeFeature.State, SessionFeature.State> {
     val outgoingDirectory = sessionDetail?.session?.directory
     val (begun, transition) = beginningDetailTransition(defaultReason = reason, targetIsDraft = true)
@@ -1023,19 +1065,23 @@ fun HomeFeature.State.makeDraft(
     }
     var draft = SessionFeature.State.draft(
         server = s.server,
-        draftProject = directory?.let { OpenCodeProject.folder(it, projects) } ?: projects.firstOrNull(),
+        // A Chat chat has no folder to pick: it stands in the home folder until its own folder is made.
+        draftProject = if (chatSide == ai.opencode.server.chat.ChatSide.Chat) null
+        else directory?.let { OpenCodeProject.folder(it, projects) } ?: projects.firstOrNull(),
         projects = projects,
         navigationID = transition.navID,
         visit = transition.visit,
-    ).copy(outboxDraftID = outboxDraftID)
+    ).copy(outboxDraftID = outboxDraftID, chatSide = chatSide, chatHome = chatHome)
     val voice = transition.activeVoice?.let { current ->
-        val callDirectory = draft.draftProject?.directory ?: outgoingDirectory ?: current.target.directory
+        val callDirectory = draft.draftProject?.directory ?: chatHome ?: outgoingDirectory ?: current.target.directory
         current.retargetToDraft(directory = callDirectory, model = draft.currentModel, reason = transition.reason)
     }
     draft = s.finishingDetailTransition(draft, voice, transition.keepsIdentity)
     val (restored, withDraft) = s.restoringPersistedDraft(draft, preservesExplicitProject = directory != null)
     s = restored
-    return s to withDraft
+    // A persisted draft never hands a Chat chat a folder to pick.
+    val kept = if (chatSide == ai.opencode.server.chat.ChatSide.Chat) withDraft.copy(draftProject = null) else withDraft
+    return s to kept
 }
 
 /** An unsent new session from the list: a draft on its own outbox lane, which shows its messages. */
@@ -1152,7 +1198,7 @@ private fun HomeFeature.State.carryingDictation(detail: SessionFeature.State): S
 }
 
 /**
- * The outgoing screen's composer waits for its session. New Session over a draft starts empty: the
+ * The outgoing screen's composer waits for its session. New Chat over a draft starts empty: the
  * old draft's words go. A screen carrying a recording leaves its composer to [carryingDictation].
  */
 private fun HomeFeature.State.syncingOutgoingDetailDraft(targetIsDraft: Boolean = false): HomeFeature.State {
@@ -1224,6 +1270,8 @@ private fun HomeFeature.State.restoringPersistedDraft(
                         persistence.scheduleDraft(server.persistenceID, created.id, null, nilDraft.draft)
                     }
                 }
+            } else if (entry.pending.chatHome != null) {
+                next = next.copy(draftProject = null, chatSide = ai.opencode.server.chat.ChatSide.Chat, chatHome = entry.pending.chatHome)
             } else if (!preservesExplicitProject && !entryDirectory.isNullOrEmpty()) {
                 next = next.copy(draftProject = OpenCodeProject.folder(entryDirectory, next.projects))
             }
@@ -1401,7 +1449,7 @@ fun HomeFeature.State.seedingSessionSnapshot(detail: SessionFeature.State): Sess
 
 /**
  * Parks [composer] for [sessionID] (or the draft) until its screen comes back:
- * `:feature:composer`'s persistence keeps it, a New Session draft with its project.
+ * `:feature:composer`'s persistence keeps it, a New Chat draft with its project.
  */
 fun HomeFeature.State.parkingDraft(composer: DraftState?, sessionID: String?): HomeFeature.State {
     if (composer == null) return this

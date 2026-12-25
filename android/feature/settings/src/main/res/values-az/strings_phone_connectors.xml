@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Bu %1$s-dakı konnektorlar</string>
+    <string name="settings_phone_connectors_intro">Bu %1$s konnektora birbaşa çıxış edir. Modelin ona yazdıqları bu %1$s-dan kənara çıxır; hər dəfə əvvəlcə sizdən soruşur.</string>
+    <string name="settings_phone_connectors_no_model">Buradakı heç bir model hazırda bunlardan istifadə edə bilmir. İstifadə edə bilən model əvvəlki səhifədə göstərilir.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR-ı qoş</string>
+    <string name="settings_phone_connectors_ours_more">Bizim öz alətlərimiz. Bir dəfə daxil olursunuz.</string>
+    <string name="settings_phone_connectors_ours_footer">Alətlərindən bəziləri RHOBEAR kreditinizdən istifadə edir.</string>
+    <string name="settings_phone_connectors_another">Ünvanı ilə başqa konnektor</string>
+    <string name="settings_phone_connectors_key">Açar</string>
+    <string name="settings_phone_connectors_key_show">Bunun üçün açarım var</string>
+    <string name="settings_phone_connectors_connect">Qoş</string>
+    <string name="settings_phone_connectors_another_footer">İstənilən MCP server işləyir. Giriş tələb edirsə, onun səhifəsi açılır. Açar bu %1$s-də qalır.</string>
+    <string name="settings_phone_connectors_pick">Alətlərini seçin</string>
+    <string name="settings_phone_connectors_on">%2$d alətdən %1$d-i açıqdır</string>
+    <string name="settings_phone_connectors_check">Yenidən yoxla</string>
+    <string name="settings_phone_connectors_remove">Sil</string>
+    <string name="settings_phone_connectors_remove_title">Bu konnektor silinsin?</string>
+    <string name="settings_phone_connectors_remove_more">Bu %1$s-dakı modellər %2$s-dan artıq istifadə edə bilməyəcək və burada ondan çıxış edirsiniz.</string>
+    <string name="settings_phone_connectors_keep">Saxla</string>
+    <string name="settings_phone_connectors_footer">Telefonda bir model eyni anda ən çoxu %1$d alətlə işləyir. Lazım olanları aktiv edin.</string>
+</resources>

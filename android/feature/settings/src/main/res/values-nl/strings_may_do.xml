@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Wat mag het doen</string>
+    <string name="settings_may_do_every_chat">Elke sessie</string>
+    <string name="settings_may_do_every_chat_footer">Wijzig dit voor één sessie in het menu van die sessie. Voor elke sessie wijzig je het op je server.</string>
+    <string name="settings_may_do_mode_ask">Vraag me eerst</string>
+    <string name="settings_may_do_mode_big">Vraag bij grote dingen</string>
+    <string name="settings_may_do_mode_go">Gewoon werken</string>
+    <string name="settings_may_do_allowed_header">Altijd toegestaan</string>
+    <string name="settings_may_do_empty">Nog niets. Het vraagt je elke keer.</string>
+    <string name="settings_may_do_take_back">Intrekken</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">%1$s intrekken</string>
+    <string name="settings_may_do_take_back_footer">Trek er een in, en het vraagt je opnieuw.</string>
+    <string name="settings_may_do_place_chat">In één sessie</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">In map %1$s</string>
+    <string name="settings_may_do_place_one_folder">In één map</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Op %1$s</string>
+    <string name="settings_may_do_place_one_server">Op één server</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Met %1$s</string>
+    <string name="settings_may_do_place_one_connector">Met één connector</string>
+    <string name="settings_may_do_place_everywhere">Overal op deze server</string>
+    <string name="settings_may_do_place_computer">Op deze server</string>
+    <string name="settings_may_do_load_failed_title">Laden van wat het mag doen mislukt</string>
+    <string name="settings_may_do_update_title">Werk OpenRho op je server bij</string>
+    <string name="settings_may_do_update_description">Deze versie heeft deze lijst nog niet.</string>
+</resources>

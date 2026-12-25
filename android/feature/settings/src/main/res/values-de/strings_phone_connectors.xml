@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Konnektoren auf diesem %1$s</string>
+    <string name="settings_phone_connectors_intro">Dieses %1$s spricht direkt mit einem Konnektor. Was ein Modell hineinschreibt, verlässt dieses %1$s; jedes Mal fragt es dich zuerst.</string>
+    <string name="settings_phone_connectors_no_model">Kein Modell hier kann noch einen verwenden. Die, die es können, zeigen es auf der vorherigen Seite.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR verbinden</string>
+    <string name="settings_phone_connectors_ours_more">Eigene Tools. Du meldest dich einmal an.</string>
+    <string name="settings_phone_connectors_ours_footer">Manche seiner Tools nutzen dein RHOBEAR-Guthaben.</string>
+    <string name="settings_phone_connectors_another">Einen anderen per Adresse</string>
+    <string name="settings_phone_connectors_key">Schlüssel</string>
+    <string name="settings_phone_connectors_key_show">Ich habe einen Schlüssel dafür</string>
+    <string name="settings_phone_connectors_connect">Verbinden</string>
+    <string name="settings_phone_connectors_another_footer">Jeder MCP-Server funktioniert. Wenn eine Anmeldung nötig ist, öffnet sich seine Seite. Ein Schlüssel bleibt auf diesem %1$s.</string>
+    <string name="settings_phone_connectors_pick">Seine Tools auswählen</string>
+    <string name="settings_phone_connectors_on">%1$d von %2$d Tools aktiviert</string>
+    <string name="settings_phone_connectors_check">Erneut prüfen</string>
+    <string name="settings_phone_connectors_remove">Entfernen</string>
+    <string name="settings_phone_connectors_remove_title">Diesen Konnektor entfernen?</string>
+    <string name="settings_phone_connectors_remove_more">Die Modelle auf diesem %1$s können %2$s nicht mehr verwenden, und du bist hier abgemeldet.</string>
+    <string name="settings_phone_connectors_keep">Behalten</string>
+    <string name="settings_phone_connectors_footer">Ein Modell auf einem Handy kann bis zu %1$d Tools getrennt halten. Aktiviere die, die du brauchst.</string>
+</resources>

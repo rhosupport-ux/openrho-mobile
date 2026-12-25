@@ -3,15 +3,20 @@ package ai.opencode.server
 import ai.opencode.core.dependencies.withDependencies
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningDelta
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningEnded
+import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningStarted
 import ai.opencode.server.OpenCodeLiveContentEvent.TextDelta
 import ai.opencode.server.OpenCodeLiveContentEvent.TextEnded
 import ai.opencode.server.OpenCodeLiveContentEvent.ToolInputDelta
+import ai.opencode.server.internal.WireJson
+import ai.opencode.server.live.SessionPayload
 import ai.opencode.server.live.decodeStreamFrame
 import ai.opencode.server.live.decodeTranscriptPage
+import ai.opencode.server.live.session
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJSONValue
@@ -121,6 +126,33 @@ class OpenCodeEventDecodingTests {
             OpenCodeServerEvent.SessionRenamed("ses_1", "T"),
             decodeStreamFrame("""{"type":"session.renamed","data":{"sessionID":"ses_1","title":"T","location":"/p"}}"""),
         )
+    }
+
+    @Test
+    fun aForYouCardComesAndGoesWithTheMetadata() {
+        val made = """{"type":"session.metadata.updated","data":{"sessionID":"ses_1","metadata":{"forYou":{"id":"card_1","sessionID":"ses_1","time":5,"title":"Look","text":"It is up.","asks":true,"choices":[{"label":"Ship it","detail":"Today"},{"label":"Wait"}],"files":[{"path":"/tmp/shot.png","mime":"image/png"}],"page":"https://example.com"}}}}"""
+        val card = (decodeStreamFrame(made) as OpenCodeServerEvent.ForYouChanged).card
+        assertEquals(listOf("Ship it", "Wait"), card?.choices?.map { it.label })
+        assertEquals("It is up.\n\n![shot.png](</tmp/shot.png>)\n\n<https://example.com>", card?.markdown)
+        val none = OpenCodeServerEvent.ForYouChanged("ses_1", null)
+        assertEquals(none, decodeStreamFrame("""{"type":"session.metadata.updated","data":{"sessionID":"ses_1","metadata":{}}}"""))
+        // A fork carries its parent's metadata; the card is still the parent's.
+        assertEquals(none, decodeStreamFrame(made.replace("\"card_1\",\"sessionID\":\"ses_1\"", "\"card_1\",\"sessionID\":\"ses_0\"")))
+        // One this app can't read is no card, never an error.
+        assertEquals(none, decodeStreamFrame("""{"type":"session.metadata.updated","data":{"sessionID":"ses_1","metadata":{"forYou":{"id":5}}}}"""))
+    }
+
+    @Test
+    fun aChatNamesTheOneThatOpenedIt() {
+        fun read(metadata: String) = session(
+            WireJson.decodeFromString(
+                SessionPayload.serializer(),
+                """{"id":"ses_1","projectID":"p","title":"T","location":{"directory":"/p"},"time":{"created":1,"updated":1},"metadata":$metadata}""",
+            ),
+        ).startedBy
+        assertEquals("Shop", read("""{"openrho/startedBy":{"sessionID":"ses_0","title":"Shop"}}"""))
+        assertNull(read("""{"openrho/startedBy":"odd"}"""))
+        assertNull(read("{}"))
     }
 
     @Test
@@ -260,26 +292,33 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
-    fun reasoningFramesDecodeWithoutTheirText() {
+    fun hiddenThinkingKeepsOnlyThatAThoughtRuns() {
         val thinking = "hmm ".repeat(10_000)
         val cases = listOf(
+            Triple("session.reasoning.started", "text", ReasoningStarted("m", 2, Instant.ofEpochSecond(5))),
             Triple("session.reasoning.delta", "delta", ReasoningDelta("m", 2)),
             Triple("session.reasoning.ended", "text", ReasoningEnded("m", 2)),
         )
         for ((type, key, event) in cases) {
-            val frame = "{\"type\":\"$type\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
-            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
+            val frame = "{\"type\":\"$type\",\"created\":5000,\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
+            withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
+                shared(SharedKeys.thinkingView).set(ThinkingView.Hidden)
+                assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
+            }
         }
     }
 
     @Test
-    fun reasoningFramesCarryTheirTextWhileThinkingIsShown() {
+    fun reasoningFramesCarryTheirTextAndTimes() {
         val delta = "{\"type\":\"session.reasoning.delta\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"delta\":\"hm\"}}"
-        val end = "{\"type\":\"session.reasoning.ended\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
+        val start = "{\"type\":\"session.reasoning.started\",\"created\":5000,\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2}}"
+        val end = "{\"type\":\"session.reasoning.ended\",\"created\":48000,\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
         withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
-            shared(SharedKeys.showThinking).set(true)
+            val started = ReasoningStarted("m", 2, Instant.ofEpochSecond(5))
             val streamed = ReasoningDelta("m", 2, "hm")
-            val ended = ReasoningEnded("m", 2, "hmm")
+            val ended = ReasoningEnded("m", 2, "hmm", Instant.ofEpochSecond(48))
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(started)), decodeStreamFrame(start))
+            assertEquals("m-reasoning-2", started.transcriptItemID)
             assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(streamed)), decodeStreamFrame(delta))
             assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(ended)), decodeStreamFrame(end))
             assertEquals("m-reasoning-2", streamed.transcriptItemID)

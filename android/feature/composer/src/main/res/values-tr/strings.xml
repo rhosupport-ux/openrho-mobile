@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Komutun tamamını göster</string>
     <string name="composer_request_summary_show_details_action">Tüm ayrıntıları göster</string>
     <string name="composer_request_show_scope_action">Tekrar sorulmayacakları göster</string>
-    <string name="composer_request_allow_once">Bir kez izin ver</string>
     <string name="composer_request_sending_description">Gönderiliyor</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">İstek kapatılamadı</string>
     <string name="composer_request_answer_failed">Yanıt gönderilemedi</string>
     <string name="composer_request_reply_failed">Yanıt gönderilemedi</string>
-    <string name="composer_request_deny">Reddet</string>
     <string name="composer_request_decline_placeholder">Bunun yerine ne yapacağını söyleyin</string>
     <string name="composer_request_reason_description">Neden</string>
     <string name="composer_request_failed">İstek başarısız</string>
@@ -210,4 +208,9 @@
     <string name="composer_model_list_full_description">Tam</string>
     <string name="composer_model_list_half_description">Yarım</string>
     <string name="composer_model_favorite_description">Favorilere ekle</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s bağlam</string>
+    <string name="composer_model_sees_pictures_description">Resimleri görür</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Düşünme, çıktı olarak ücretlendirilir.</string>
 </resources>

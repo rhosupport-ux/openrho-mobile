@@ -23,4 +23,5 @@
     <string name="common_settings">Налаштування</string>
     <string name="common_share">Поділитися</string>
     <string name="common_try_again">Спробувати ще раз</string>
+    <string name="common_sign_in">Увійти</string>
 </resources>

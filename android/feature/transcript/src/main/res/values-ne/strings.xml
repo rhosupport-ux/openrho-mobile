@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">यो जवाफ रिपोर्ट गर्नुहोस्</string>
     <string name="transcript_reply_listen_description">जवाफ सुन्नुहोस्</string>
-    <string name="transcript_reply_listen_loading">जवाफको अडियो लोड हुँदै</string>
     <string name="transcript_reply_listen_pause">रोक्नुहोस्</string>
     <string name="transcript_reply_listen_resume">जारी राख्नुहोस्</string>
-    <string name="transcript_reply_listen_failed">यो जवाफ बजाउन सकिएन</string>
-    <string name="transcript_reply_listen_unavailable">यो सर्भरमा लिसन उपलब्ध छैन</string>
+    <string name="transcript_reply_listen_stop">सुन्न रोक्नुहोस्</string>
+    <string name="transcript_reply_listen_retry">फेरि सुन्नुहोस्</string>
+    <string name="transcript_listen_back">१५ सेकेन्ड पछाडि</string>
+    <string name="transcript_listen_forward">१५ सेकेन्ड अगाडि</string>
+    <string name="transcript_listen_speed">गति</string>
+    <string name="transcript_listen_ready">आवाज तयार हुँदैछ…</string>
+    <string name="transcript_listen_volume">भोल्युम पूरै घटाइएको छ।</string>
+    <string name="transcript_listen_busy">कलले ध्वनि प्रयोग गरिरहेको छ। फेरि प्रयास गर्न ! मा ट्याप गर्नुहोस्।</string>
+    <string name="transcript_listen_no_sound">आवाज आएन। अर्को आवाजका लागि ! मा ट्याप गर्नुहोस्।</string>
+    <string name="transcript_listen_no_voice">यो फोनमा पढ्ने आवाज छैन। Android को टेक्स्ट-टु-स्पिच सेटिङमा एउटा थप्नुहोस्।</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">प्रतिलिपि त्रुटि</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">अपडेटहरू</string>
     <string name="transcript_thought">विचार</string>
     <string name="transcript_thinking">सोच्दै</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s सोच्यो</string>
+    <string name="transcript_seconds">%1$d से</string>
+    <string name="transcript_minutes_seconds">%1$d मि %2$d से</string>
+    <string name="transcript_thought_not_shared">यो मोडेलले आफ्ना विचारहरू साझा गरेन।</string>
+    <string name="transcript_thought_summary">यो सारांश हो। मोडेल निर्माताले पूरा विचारहरू पठाउँदैन।</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d विचार</item>
         <item quantity="other">%1$d विचारहरू</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d उपकरण प्रयोग गरियो</item>
-        <item quantity="other">%1$d उपकरणहरू प्रयोग गरियो</item>
     </plurals>
 
     <!-- Question rows -->

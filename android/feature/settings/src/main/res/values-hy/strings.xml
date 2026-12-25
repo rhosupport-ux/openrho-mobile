@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Ծանուցումներ</string>
     <string name="settings_email_support">Գրել աջակցությանը</string>
-    <string name="settings_notifications_notify_about">Ինչի մասին ծանուցել</string>
-    <string name="settings_notifications_level_all">Ամեն ինչ</string>
-    <string name="settings_notifications_level_attention">Միայն երբ իմ կարիքն ունի</string>
     <string name="settings_notifications_off_footer">Ստացեք ծանուցում, երբ նիստն ավարտվում է, հարց է տալիս կամ թույլտվություն է պահանջում։</string>
     <string name="settings_notifications_blocked_footer">Android-ի կարգավորումներում OpenRho-ի ծանուցումներն անջատված են։</string>
     <string name="settings_notifications_unsupported_footer">Այս սերվերը չի աջակցում ծանուցումներ։ Թարմացրեք OpenRho-ը ձեր սերվերում։</string>
@@ -74,9 +71,12 @@
     <string name="settings_sessions_verbosity_medium">Միջին</string>
     <string name="settings_sessions_verbosity_high">Բարձր</string>
     <string name="settings_sessions_verbosity_low_summary">Գործիքների կանչերը ծալվում են մեկ տողում։</string>
-    <string name="settings_sessions_verbosity_medium_summary">Գործիքի յուրաքանչյուր կանչ առանձին տողում է։</string>
-    <string name="settings_sessions_verbosity_high_summary">Ցույց են տրվում նաև Shell հրամանների, խմբագրումների և մտքերի մանրամասները։</string>
-    <string name="settings_sessions_show_thinking">Ցույց տալ մտածումը</string>
+    <string name="settings_sessions_verbosity_medium_summary">Քանի դեռ գործակալն աշխատում է, գործիքի յուրաքանչյուր կանչ առանձին տողում է։</string>
+    <string name="settings_sessions_verbosity_high_summary">Ցույց են տրվում նաև Shell հրամանների և խմբագրումների մանրամասները։</string>
+    <string name="settings_sessions_thinking">Մտածում</string>
+    <string name="settings_sessions_thinking_open">Միշտ բաց</string>
+    <string name="settings_sessions_thinking_folded">Ծալված</string>
+    <string name="settings_sessions_thinking_hidden">Թաքնված</string>
     <string name="settings_sessions_new_sessions_header">Նոր նիստեր</string>
     <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>
     <string name="settings_sessions_default_agent">Լռելյայն գործակալ</string>
@@ -90,6 +90,8 @@
         <item quantity="one">Ցույց տալ բոլոր %1$d սերվերը</item>
         <item quantity="other">Ցույց տալ բոլոր %1$d սերվերները</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Միացումներ</string>
@@ -149,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s-ը գործարկում է այս հրամանը՝ մուտք գործելու համար։</string>
     <string name="settings_connections_run_command">Գործարկել հրամանը</string>
     <string name="settings_connections_command_waiting">Սպասում է հրամանի ավարտին</string>
-    <string name="settings_connections_claude_description">Օգտագործեք ձեր Claude պլանը կամ Claude Code-ի այլ հաշիվ։ Նախ տեղադրեք Claude Code-ը %1$s-ում և մուտք գործեք այնտեղ։</string>
     <string name="settings_connections_connected_title">%1$s-ը միացված է</string>
     <string name="settings_connections_loading_models">Մոդելները բեռնվում են…</string>
     <string name="settings_connections_choose_model">Ընտրեք մոդել</string>
@@ -227,6 +228,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ձայն</string>
     <string name="settings_voice_call_setup_header">Զանգի կարգավորում</string>
+    <string name="settings_voice_read_aloud_header">Բարձրաձայն ընթերցում</string>
+    <string name="settings_voice_read_aloud_automatic">Ավտոմատ</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Ձայնը, որը Android-ն օգտագործում է ձեր լեզվի համար</string>
+    <string name="settings_voice_read_aloud_numbered">Ձայն %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Ներբեռնեք այլ ձայներ Android-ի տեքստի հնչեցման կարգավորումներից։</string>
+    <string name="settings_voice_read_aloud_sample">Ողջույն, ես Rho-ն եմ։ Այսպես եմ կարդում ձեր պատասխանները։</string>
+    <string name="settings_voice_read_aloud_failed">Չհաջողվեց նվագարկել այս ձայնը։</string>
     <string name="settings_voice_calls_header">Զանգեր</string>
     <string name="settings_voice_raise_to_talk_hint">Միացնել կամ անջատել զանգի մեկնարկը ականջի բարձրախոսով, երբ նիստում հեռախոսը մոտեցնում եք ականջին</string>
     <string name="settings_voice_enable">Միացնել ձայնը</string>

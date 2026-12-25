@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Diese Antwort melden</string>
     <string name="transcript_reply_listen_description">Antwort anhören</string>
-    <string name="transcript_reply_listen_loading">Antwort-Audio wird geladen</string>
     <string name="transcript_reply_listen_pause">Pause</string>
     <string name="transcript_reply_listen_resume">Fortsetzen</string>
-    <string name="transcript_reply_listen_failed">Antwort konnte nicht abgespielt werden</string>
-    <string name="transcript_reply_listen_unavailable">Anhören ist auf diesem Server nicht verfügbar</string>
+    <string name="transcript_reply_listen_stop">Vorlesen stoppen</string>
+    <string name="transcript_reply_listen_retry">Erneut vorlesen</string>
+    <string name="transcript_listen_back">15 Sekunden zurück</string>
+    <string name="transcript_listen_forward">15 Sekunden vor</string>
+    <string name="transcript_listen_speed">Geschwindigkeit</string>
+    <string name="transcript_listen_ready">Stimme wird vorbereitet…</string>
+    <string name="transcript_listen_volume">Die Lautstärke ist ganz heruntergedreht.</string>
+    <string name="transcript_listen_busy">Ein Anruf belegt den Ton. Tippe auf !, um es erneut zu versuchen.</string>
+    <string name="transcript_listen_no_sound">Kein Ton. Tippe auf ! für eine andere Stimme.</string>
+    <string name="transcript_listen_no_voice">Dieses Telefon hat keine Stimme zum Vorlesen. Füge eine in den Android-Einstellungen zur Sprachausgabe hinzu.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Fehler kopieren</string>
@@ -143,13 +150,51 @@
     <string name="transcript_tool_group_updates">Aktualisierungen</string>
     <string name="transcript_thought">Gedanke</string>
     <string name="transcript_thinking">Denkt nach</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s nachgedacht</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Dieses Modell hat seine Gedanken nicht geteilt.</string>
+    <string name="transcript_thought_summary">Das ist eine Zusammenfassung. Der Hersteller des Modells sendet nicht die vollständigen Gedanken.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d Gedanke</item>
         <item quantity="other">%1$d Gedanken</item>
     </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d Tool verwendet</item>
-        <item quantity="other">%1$d Tools verwendet</item>
+    <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s und mehr</string>
+    <string name="transcript_tools_searched_web">Im Web gesucht</string>
+    <string name="transcript_tools_searched_files">Dateien durchsucht</string>
+    <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">%1$s gelesen</string>
+    <string name="transcript_tools_changed_one">%1$s geändert</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">%1$d Seite gelesen</item>
+        <item quantity="other">%1$d Seiten gelesen</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">%1$d Datei gelesen</item>
+        <item quantity="other">%1$d Dateien gelesen</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">%1$d Datei geändert</item>
+        <item quantity="other">%1$d Dateien geändert</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">%1$d Befehl ausgeführt</item>
+        <item quantity="other">%1$d Befehle ausgeführt</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">%1$d Skript ausgeführt</item>
+        <item quantity="other">%1$d Skripte ausgeführt</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">%1$d Agenten gefragt</item>
+        <item quantity="other">%1$d Agenten gefragt</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s %2$d Mal verwendet</item>
+        <item quantity="other">%1$s %2$d Mal verwendet</item>
     </plurals>
 
     <!-- Question rows -->

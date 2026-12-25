@@ -79,7 +79,6 @@
     <string name="composer_request_summary_show_command_action">Hiện toàn bộ lệnh</string>
     <string name="composer_request_summary_show_details_action">Hiện đầy đủ chi tiết</string>
     <string name="composer_request_show_scope_action">Hiện những mục sẽ không hỏi lại</string>
-    <string name="composer_request_allow_once">Cho phép một lần</string>
     <string name="composer_request_sending_description">Đang gửi</string>
 
     <!-- Request review sheet -->
@@ -189,7 +188,6 @@
     <string name="composer_request_dismiss_failed">Không thể bỏ qua yêu cầu</string>
     <string name="composer_request_answer_failed">Không thể gửi câu trả lời</string>
     <string name="composer_request_reply_failed">Không thể gửi phản hồi</string>
-    <string name="composer_request_deny">Từ chối</string>
     <string name="composer_request_decline_placeholder">Cho biết nên làm gì thay thế</string>
     <string name="composer_request_reason_description">Lý do</string>
     <string name="composer_request_failed">Không thực hiện được yêu cầu</string>
@@ -207,4 +205,9 @@
     <string name="composer_model_list_full_description">Toàn màn hình</string>
     <string name="composer_model_list_half_description">Nửa màn hình</string>
     <string name="composer_model_favorite_description">Yêu thích</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">Ngữ cảnh %1$s</string>
+    <string name="composer_model_sees_pictures_description">Xem được hình ảnh</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Phần suy nghĩ được tính phí như đầu ra.</string>
 </resources>

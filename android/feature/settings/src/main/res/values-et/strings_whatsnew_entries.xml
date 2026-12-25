@@ -9,4 +9,207 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Saada teksti, fotosid ja faile või dikteeri tippimise asemel.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Jaga sisu mis tahes rakendusest otse seanssi.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Ava seansiloend ja jätka sealt, kus pooleli jäid</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Logi sisse RHOBEARiga</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Jõua oma konto serveriteni kõikjalt, ilma Aadressita ega paroolita.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Logi sisse Apple’i, Google’i, GitHub’iga või e-postiga saadetud lingiga.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Sinu serverid ilmuvad nimekirja, kui OpenRho desktop on sisse logitud sama kontoga.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Kui server ei vasta, ütleb esimene ekraan nüüd, mida proovida.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Seaded › Serverid › RHOBEARi konto</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Teata vastusest</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Ütle RHOBEARile, kui vastus on kahjulik või vale, ilma rakendusest väljumata.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Kõigepealt näed täpselt, mida saadetakse: vastust ja mudelit, mis selle kirjutas.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">See töötab ka ilma kontota.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Puuduta lõpetatud vastuse all olevat viimast nuppu</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Alusta häälkõnet sõnumiväljast</string>
+    <string name="settings_whatsnew_entry_talk_summary">Kui sul on häälklahv, saab tühi sõnumiväli laine: puuduta seda ja räägi selle seansi agendiga.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Kirjuta midagi ja see muutub Saada nupuks.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Kõrval olev mikrofon kirjutab endiselt, mida sa räägid.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Seaded › Hääl võtab sinu oma OpenAI klahvi, otse telefonis. Google’i klahv läheb arvutisse.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Seaded › Hääl saab valida ka hääle, mis vastused sulle ette loeb.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Kuula algab kohe, ka pikematel vastustel ja siis, kui helin on vaigistatud.</string>
+    <string name="settings_whatsnew_entry_talk_example">Puuduta lainet tühjas sõnumiväljas</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Tea, miks sa oled võrguühenduseta</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Telefon ütleb, millal OpenRho arvutis suleti, millal arvuti viimati võrgus oli, või et sul pole interneti. Ta ühendub ise, kui arvuti on tagasi.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Näe, mida ta teeb</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Kuni agent töötab, ütleb seansi viimane rida, mis praegu toimub.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Mõtlemine ja pikad käsud loevad sekundit.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Ta nimetab faili, mida loeb või kirjutab, lehte, mille ta avab, ja käsku, mida käivitab.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Kui mingit sõnumit ei teki mingi aeg või ühendus katkeb, ütleb ta selle ära.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Mõtlemine, 1 min 12 s</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Kõned Google’i klahviga</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Google’i klahv arvutis on rääkimiseks piisav: laine käivitab kõne ise.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Rohkem teavet iga mudeli kohta</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Mudelide nimekiri näitab, kui palju üks mudel korraga loeb, märgib pilti nägevad mudelid ja mõtlemistaset, mida ta kasutab, kuni sa valid oma.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Loe vastused ette</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Üks lüliti: Seaded › Hääl või seansi menüüs – ja iga lõpetatud vastus läheb sulle ette lugema.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Näe, mida ta mõtleb</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Puuduta rida, kus on Mõtlemine, ja loe mudeli mõtteid, kui need tekivad.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Kui ta vastab, volduvad need üheks reaks, mille saab uuesti avada – ka vanades seanssides.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Seaded › Seansid › Mõtlemine peab need alati avatud, volditud või peidetuna, kõigis sinu seadmetes.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">Pärast kolme minutit mõtlemist võid valida: Vasta kohe, Mõtle vähem või Jätka.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Kui mudeli tekitaja saadab ainult kokkuvõtte või midagi pole, ütleb ta selle ära.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Mõte 43 s</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Vali oma agent</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Nimi mudeli kõrval on agent, kes vastab. Puuduta seda, et valida teine.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Seaded › Mudelid peavad mudelid, mida sa mitte kunagi ei kasuta.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Seaded › Seansid annab lõpetatud vastusele ja küsimusele õrnad helid. Need on väljas, kuni sa need sisse lülitad.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Jäta vahele ja kiirenda</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Kui vastust loetakse ette, hüppa 15 sekundit tagasi või edasi ja tee hääl kiiremaks.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Puuduta kiirust, et saada 1,25x, 1,5x või 2x kiirem. Nii jääb ka järgmise vastuse jaoks.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Rida näitab, kui palju on loetud.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Kuula, siis puuduta 1×</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Tagasi sisse ühe puudutusega</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Kui RHOBEARi konto arvuti palub uut sisselogimist, ütleb teade Logi sisse ja avab konto, mitte sidumise skännerit.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Küsib enne suuri asju</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Enne kui agent kustutab, saadab, avaldab, maksab või läheb teise arvutisse, ütleb kaart, mida, kus ja kas seda saab tagasi võtta.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Jah loeb ühe korra või kogu selle seansi jaoks.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Alati näitab täpselt, mida sa lubad, ja kus.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Ei võtab kaasa sõna: kirjuta, mida ta selle asemel peaks tegema.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Seaded › Mida ta tohib teha loetleb kõik püsivad Jah-d. Ühe võtab tagasi ühe puudutusega.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Vaja on OpenRho 2.6 arvutis.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Palu agentil kustutada kaust ja vaata kaarti</string>
+
+    <!-- 2026-12-24-02-words-from-a-page -->
+    <string name="settings_whatsnew_entry_words_from_a_page_title">Ava OpenRho-s</string>
+    <string name="settings_whatsnew_entry_words_from_a_page_summary">Lehel rhobear.ai viib valik Ava OpenRho-s sõnad sinu sõnumikasti. Sina loed need, muudad ja saadad ise.</string>
+
+    <!-- 2026-12-24-03-true-states -->
+    <string name="settings_whatsnew_entry_true_states_title">Mida iga seanss teeb</string>
+    <string name="settings_whatsnew_entry_true_states_summary">Iga seanss sinu nimekirjas näitab ka väikese pildiga, kuidas tal läheb: töötab, ootab ja kuni millal, vajab sind, on valmis või peatatud ja miks.</string>
+
+    <!-- 2026-12-24-04-pushed-work -->
+    <string name="settings_whatsnew_entry_pushed_work_title">Lükatud töö</string>
+    <string name="settings_whatsnew_entry_pushed_work_summary">Kui agent lükkab haru või avab pull requesti, näitab sellest kaart sõnumikasti kohal, koos kontrolletulemustega ja lingiga GitHubi.</string>
+
+    <!-- 2026-12-24-05-voices-from-every-maker -->
+    <string name="settings_whatsnew_entry_voices_from_every_maker_title">Hääled igalt tootjalt</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Hääle leht loetleb kõik tootjad, kelle klahv sinu serveril on, et lugeda vastuseid ette ja kirja panna, mida sa räägid.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Tootja klahv jääb sinu serverisse: sinu telefon ei näe seda kunagi.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Esita hääl enne, kui valid selle.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Kui tootja ei vasta, võtab telefoni oma hääl üle ja ütleb nii.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_example">Ava Seaded, Hääl, siis Räägib, vali tootja, vali hääl ja puuduta Esita.</string>
+
+    <!-- 2026-12-24-06-keys -->
+    <string name="settings_whatsnew_entry_keys_title">Lisa ühendused telefonist</string>
+    <string name="settings_whatsnew_entry_keys_summary">Seaded › Ühendused näitab, milliste mudelitootjate klahv sinu serveril on, ja lisab siit uue. Klahvid salvestuvad sinu serverisse, mitte sellesse telefoni.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Vali tootja, kleebi tema klahv ja salvesta.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Mitu klahv ühe tootja jaoks? Vali see, mida kasutada.</string>
+    <string name="settings_whatsnew_entry_keys_detail_3">Kaugeist ühendades luba see telefon kõigepealt üks kord oma serveris.</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Ta saab klahvi lisada ja valida. Klahve ta kunagi lugeda ei saa.</string>
+    <string name="settings_whatsnew_entry_keys_example">Lisa OpenAI klahv, siis alusta seanssi</string>
+
+    <!-- 2026-12-24-07-files-page -->
+    <string name="settings_whatsnew_entry_files_page_title">Loe oma koodi telefonis</string>
+    <string name="settings_whatsnew_entry_files_page_summary">Iga seansi … menüüs on Failid: tema oma kaust, kaust haaval, sinu telefonis.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_1">Puuduta faili, et lugeda teda värviliselt: Markdown kuvatakse lehena, pildid ja PDF-d algupäraselt.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_2">Otsi nime järgi leiab faili kogu seansi kaustast ja ütleb, millises kaustas ta on.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_3">Vajuta faili pikalt ja Lisa sõnumisse lisab ta sinu sõnumisse, nagu @ mainimine.</string>
+    <string name="settings_whatsnew_entry_files_page_detail_4">Valik … menüüs Näita peidetud faile näitab nimesid, mis algavad punktiga.</string>
+    <string name="settings_whatsnew_entry_files_page_example">Ava seanss, puuduta … siis Failid</string>
+
+    <!-- 2026-12-24-08-credit -->
+    <string name="settings_whatsnew_entry_credit_title">Sinu krediit</string>
+    <string name="settings_whatsnew_entry_credit_summary">Sina leht näitab, kui palju RHOBEAR kreditit sul on järele, kui oled sisse logitud.</string>
+
+    <!-- 2026-12-24-09-skins -->
+    <string name="settings_whatsnew_entry_skins_title">Grafiit, Roosa ja Tühjenda värvid</string>
+    <string name="settings_whatsnew_entry_skins_summary">Kolm uut välimust, igal oma päeva- ja öötoon.</string>
+    <string name="settings_whatsnew_entry_skins_detail_1">Tühjenda värvid hoiavad eraldi valmis, ootel ja peatatud, et neid saaks eristada ka inimesed, kes näevad punast ja rohelist ühtemoodi.</string>
+    <string name="settings_whatsnew_entry_skins_detail_2">Valgus või Tume on nüüd ühe puudutuse kaugusel Seadete ja Sina üla paremas nurgas.</string>
+    <string name="settings_whatsnew_entry_skins_example">Seaded › Välimus › Teema</string>
+
+    <!-- 2026-12-24-10-my-servers -->
+    <string name="settings_whatsnew_entry_my_servers_title">Minu serverid</string>
+    <string name="settings_whatsnew_entry_my_servers_summary">Igal ühendataval serveril on üks koht ja üks nimi ning sõnum ühe kohta ütleb, milline see on.</string>
+
+    <!-- 2026-12-24-11-your-plan -->
+    <string name="settings_whatsnew_entry_your_plan_title">Sinu pakett lehel Sina</string>
+    <string name="settings_whatsnew_entry_your_plan_summary">Sina leht näitab, milline pakett sul on ja millal see uueneb. Tühista pakett ütleb, mis sul jääb, ja avab siis Google Play oma lehe.</string>
+
+    <!-- 2026-12-24-12-message-button -->
+    <string name="settings_whatsnew_entry_message_button_title">Üks nupp, kolm kuju</string>
+    <string name="settings_whatsnew_entry_message_button_summary">Nupp sõnumikastis on laine häälkõne alustamiseks, nool saatmiseks ja ruut peatamiseks, ja muutub ühest teiseks.</string>
+
+    <!-- 2026-12-24-13-notifications -->
+    <string name="settings_whatsnew_entry_notifications_title">Teavitused sinu serverist</string>
+    <string name="settings_whatsnew_entry_notifications_summary">Sinu server ütleb sellele telefonile, millal seanss lõppeb, küsib küsimust või vajab luba, iga seansi kohta, mida ta käitab.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_1">Seaded › Teavitused: vali, mille eest hoiatada. Kui ta vajab sind, kui ta lõpetas, kui midagi läks valesti.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_2">Sinu oma Claude või Codex küsib serveris midagi? Üks puudutus avab tema rakenduse.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_3">Uuenda OpenRho oma serveris versioonini, mis neid saadab.</string>
+    <string name="settings_whatsnew_entry_notifications_detail_4">Peida sõnad lukustusekraanil hoiab sõnad bännerist varjul.</string>
+    <string name="settings_whatsnew_entry_notifications_example">Lülita teavitused sisse, käivita siis seanss oma serveris</string>
+
+    <!-- 2026-12-24-14-licenses -->
+    <string name="settings_whatsnew_entry_licenses_title">Avatud lähtekoodi litsentsid</string>
+    <string name="settings_whatsnew_entry_licenses_summary">Seaded näitavad nüüd kõiki litsentse, millest OpenRho for Android on ehitatud.</string>
+
+    <!-- 2026-12-24-15-skills-and-connectors -->
+    <string name="settings_whatsnew_entry_skills_and_connectors_title">Oskused ja konnektorid, sees või väljas</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_summary">Seadetes on nüüd oskuste leht ja konnektorite leht. Vaata, mida sinu server pakkub, ja lülita üksikuid sisse või välja.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_1">Iga rida ütleb, mida ta teeb: Valmis, Ühendab, Vajab sisselogimist, Väljas või Ühendada ei õnnestunud.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_2">Konnektor, mis vajab sisselogimist, ütleb siin Logi sisse või kusa seda teha.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_detail_3">Sellesse telefoni midagi juurde ei lisata ja midagi ei eemaldata.</string>
+    <string name="settings_whatsnew_entry_skills_and_connectors_example">Ava Seaded › Konnektorid ja lülita üks välja</string>
+
+    <!-- 2026-12-24-16-picture-in-a-call -->
+    <string name="settings_whatsnew_entry_picture_in_a_call_title">Näita talle pilti, kui sa räägid</string>
+    <string name="settings_whatsnew_entry_picture_in_a_call_summary">Lisa kõne ajal sõnumikasti pilt ja küsi sellest. Ta läheb kaasa sinu järgmise lausega, mida sa räägid.</string>
+    <string name="settings_whatsnew_entry_timers_title">Taimered seansi detailides</string>
+    <string name="settings_whatsnew_entry_timers_summary">Vaata, milliseid taimereid seanss on määranud ja millal igaüks käivitub järgmise korra. Peata üks või kustuta ta.</string>
+
+    <!-- 2026-12-24-17-chat-and-code -->
+    <string name="settings_whatsnew_entry_phone_voice_title">Hääl, mis elab sinu telefonis</string>
+    <string name="settings_whatsnew_entry_phone_voice_summary">Laadi Alba alla üks kord ja ta loeb vastuseid ette inglise keeles, ilma internetita.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_1">Midagi, mida kuuled, jääb sinu telefonile.</string>
+    <string name="settings_whatsnew_entry_phone_voice_detail_2">Valige see Seadetes, Hääl, Räägib, Androidi häälete juures.</string>
+    <string name="settings_whatsnew_entry_phone_voice_example">Ava Seaded, siis Mudelid selles telefonis, ja laadi alla Alba Häälede all.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_title">Seanss ja Code</string>
+    <string name="settings_whatsnew_entry_chat_and_code_summary">Nüüd on nimekiri jaotatud kaheks vahekaardiks: Seanss jutlemiseks, ajataimeritele ja sinu agentile, ning Code asjade ehitamiseks.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_1">Seanss algab väikese tööriistade hulgaga. Ava +, et ühte ühendust sisse lülitada ühes seanssis, ja ainult selle ühes.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_2">Code töötab samasugavalt, kõikide tööriistadega.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_detail_3">Arvuti, millel pole veel Seanssi vahekaarti, jätab nimekiri samaks.</string>
+    <string name="settings_whatsnew_entry_chat_and_code_example">Vajuta Seanss nimekiri peal, seejärel Pealkirjata seanss.</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Sinu jaoks</string>
+    <string name="settings_whatsnew_entry_for_you_summary">Vaata üle on nüüd Sinu jaoks: seanss näitab sul ühte asja, mis vaatamist väärt, ja küsib sul ühte küsimust, mida see vajatab.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Vajuta valikut või kirjuta oma sõnades. Vastus läheb sinna seansisse tavalise sõnumina.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">Hiljem säilitab kaardi järgmiseks vaatamiseks. Valmis paneb selle ära, ja võta tagasi tuab selle tagasi.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Ava Sinu jaoks seansite peal ja vasta esimesele kaardile.</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Mudelid selles telefonis</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Valige sobiv mudel, vaata, kui palju ruumi see võtab, ja peata või jätka selle allalaadimist.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Jätka seanssi sinu arvutil. Seanssi menüüs on Jätka arvuti nimega.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Ava Seaded, seejärel Mudelid selles telefonis.</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Tööl nüüd</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Minu serverid on lehekülg iga salvestatud arvuti jaoks: kuidas see toimub ja millised seanssid töötavad sellel praegu.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Vajuta seanssile, et selle avada, isegi teisel arvutis: telefon vahetub sinna esmalt.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Ava Sina, Minu serverid, seejärel Tööl nüüd.</string>
 </resources>

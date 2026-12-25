@@ -39,6 +39,7 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
     if (state.usesSessionDelegator) return delegateToSessionDelegator(state, callID, rawFraming)
     if (state.usesDelegator) return delegateToDelegator(state, callID, rawFraming = rawFraming)
     val isClientDelegation = state.activeEngine == VoiceEngine.gptLive
+    val isFree = state.activeRoute == VoiceRoute.OnDevice
     // One request creates a draft's session; a second one spoken while it is
     // being created would make another.
     if (state.isOnDraft && state.pendingWork.any(state::isHere)) {
@@ -75,15 +76,23 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
     )
     val text = VoiceHandoff.format(
         instruction = resolvedInstruction,
-        transcriptDelta = capture.lines,
+        // On this phone alone both sides are already in the session.
+        transcriptDelta = if (isFree) emptyList() else capture.lines,
         context = if (isClientDelegation) next.appContextSummary else null,
         framing = framing,
-        header = if (explainsHeader) VoiceHandoff.Header.full else VoiceHandoff.Header.continued,
+        header = when {
+            !explainsHeader -> VoiceHandoff.Header.continued
+            isFree -> VoiceHandoff.Header.free
+            else -> VoiceHandoff.Header.full
+        },
     )
     val target = next.target.copy(
         model = next.pendingModel,
         newSessionID = if (next.isOnDraft) next.draftSessionID else null,
+        pictures = next.waitingPictures,
     )
+    next = next.takingPictures()
+    val pictureIDs = target.pictures.map { it.id }.toSet()
     val voiceWork = dependency(VoiceWorkClient)
     val voiceCall = dependency(VoiceCallClient)
     val outbox = dependency(VoiceAdmissionRecorder)
@@ -94,6 +103,7 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
             throw error
         } catch (error: Exception) {
             if (isCancelled()) return@run
+            if (pictureIDs.isNotEmpty()) send(VoiceFeature.Action.PicturesSettled(pictureIDs, sent = false))
             send(VoiceFeature.Action.WorkFailed(callID = callID, message = error.asClientError().message))
             return@run
         }
@@ -102,7 +112,7 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
         val promptID = admission.promptID
         if (promptID != null && sessionID != null) {
             recordAdmission(
-                VoiceAdmittedPrompt(messageID = promptID, text = text),
+                VoiceAdmittedPrompt(messageID = promptID, text = text, attachments = target.pictures),
                 sessionID = sessionID,
                 serverKey = target.server.persistenceID,
                 outbox = outbox,
@@ -113,6 +123,7 @@ internal fun VoiceFeature.delegateWork(state: State, callID: String, rawFraming:
         // the session; nothing is left to adopt, wait for, or speak.
         if (isCancelled()) return@run
         if (created != null) send(VoiceFeature.Action.SessionStarted(callID = callID, session = created))
+        if (pictureIDs.isNotEmpty()) send(VoiceFeature.Action.PicturesSettled(pictureIDs, sent = promptID != null))
         // Refused, the model stays waiting on the session (a draft's, on the
         // one it just created) and nothing was sent.
         admission.modelError?.let { error ->
@@ -198,6 +209,7 @@ internal fun VoiceFeature.delegateToDelegator(
         draftModel = if (next.isOnDraft) next.pendingModel else null,
         draftSessionID = if (next.isOnDraft) next.draftSessionID else null,
         viewingModel = if (next.isOnDraft) null else next.pendingModel,
+        pictures = next.waitingPictures,
         transcriptDelta = capture.lines,
         explained = explained,
         pinned = pinnedOrder.toSet(),
@@ -248,6 +260,7 @@ internal fun VoiceFeature.delegateToDelegator(
                 openDraft = { directory -> send(VoiceFeature.Action.DelegatorOpenedDraft(directory)) },
                 switchedModel = { sessionID, model -> send(VoiceFeature.Action.DelegatorSwitchedModel(sessionID, model)) },
                 appliedPick = { sessionID, model -> send(VoiceFeature.Action.PendingModelApplied(sessionID, model)) },
+                picturesSent = { ids -> send(VoiceFeature.Action.PicturesSettled(ids, sent = true)) },
                 keptPick = { sessionID, model -> send(VoiceFeature.Action.DelegatorKeptPick(sessionID, model)) },
                 settledRequest = { sessionID -> send(VoiceFeature.Action.DelegatorSettledRequest(sessionID)) },
                 endCall = { send(VoiceFeature.Action.DelegatorRequestedEnd) },

@@ -1,9 +1,13 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.feature.session.primaryAgents
+import ai.opencode.server.chat.CHAT_AGENT
 import ai.opencode.server.EventStreamFocusClient
 import ai.opencode.feature.session.*
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.diagnostics.LabMarks
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
@@ -97,6 +101,24 @@ private fun HomeFeature.fullBody(): Reducer<State, Action> =
             if (old == null || new != null) Reduced(state) else Reduced(settingsClosed(old, state))
         }
         .onChange({ it.search }) { _, _, state -> sessionSearchChanged(state) }
+        // The side the drawer shows is kept on this phone; the first look is stored once the list is read.
+        .onChange({ it.chatSide }) { _, new, state ->
+            if (new != null && shared(SharedKeys.chatSide).value != new.rawValue) shared(SharedKeys.chatSide).set(new.rawValue)
+            Reduced(state)
+        }
+        .onChange({ it.sessionDetail?.primaryAgents.orEmpty() }) { _, agents, state ->
+            val knows = if (agents.any { it.id == CHAT_AGENT }) state.server.persistenceID else null
+            // An empty list is one not read yet, and says nothing.
+            Reduced(if (agents.isEmpty() || state.chatAgentServer == knows) state else state.copy(chatAgentServer = knows))
+        }
+        .onChange({ it.firstLookChatSide }) { _, new, state ->
+            if (new == null || state.chatSide != null) {
+                Reduced(state)
+            } else {
+                if (shared(SharedKeys.chatSide).value != new.rawValue) shared(SharedKeys.chatSide).set(new.rawValue)
+                Reduced(state.copy(chatSide = new))
+            }
+        }
         // Only the screen on top shows its transcript: a subagent pushed over it, its browser or
         // Settings covers it (what arrives is new there).
         .onChange({ it.transcriptCoverIsStale }) { _, _, state ->
@@ -146,7 +168,7 @@ private fun HomeFeature.homeReducers(): Reducer<State, Action> = combine(
         if (detailAction?.action is SessionFeature.Action.FamilyPicked) Reduced(state.rememberingSession()) else Reduced(state)
     },
     detailReducer().homeChildrenObservers(this),
-    // Whatever replaced the detail an uncached tap's read belongs to (New Session, a voice draft,
+    // Whatever replaced the detail an uncached tap's read belongs to (New Chat, a voice draft,
     // Catch Up, a deletion, another tap) ends it.
     Reducer { state, _ ->
         val fetch = state.selectedTranscriptFetch
@@ -318,7 +340,7 @@ private fun HomeFeature.detailSessions(): Reducer<State, Action> =
             if (detail?.navigationID != id || detail.linkProbe == null) return@onChange Reduced(state)
             Reduced(state, Effect.send(Action.detail(SessionFeature.Action.VisibleScreenChanged)))
         }
-        // A session replaced on screen (the drawer, New Session, Catch Up, a delete) or one that
+        // A session replaced on screen (the drawer, New Chat, Catch Up, a delete) or one that
         // left takes its in-app browser page with it.
         .onChange({ it.sessionDetail?.browser?.pageID }) { old, new, state ->
             if (old == null || old == new) Reduced(state) else Reduced(state, discardPage(old))
@@ -363,6 +385,7 @@ private fun connectionAction(action: Action): HomeConnectionFeature.Action? = wh
     Action.SceneBecameActive -> HomeConnectionFeature.Action.SceneBecameActive
     Action.ReconnectingGraceElapsed -> HomeConnectionFeature.Action.ReconnectingGraceElapsed
     is Action.OfflineGraceElapsed -> HomeConnectionFeature.Action.OfflineGraceElapsed(action.pathDown)
+    is Action.AbsenceLearned -> HomeConnectionFeature.Action.AbsenceLearned(action.absence)
     is Action.ServerEvent -> HomeConnectionFeature.Action.ServerEvent(action.event)
     else -> null
 }
@@ -381,6 +404,7 @@ private fun homeAction(action: HomeConnectionFeature.Action): Action = when (act
     HomeConnectionFeature.Action.SceneBecameActive -> Action.SceneBecameActive
     HomeConnectionFeature.Action.ReconnectingGraceElapsed -> Action.ReconnectingGraceElapsed
     is HomeConnectionFeature.Action.OfflineGraceElapsed -> Action.OfflineGraceElapsed(action.pathDown)
+    is HomeConnectionFeature.Action.AbsenceLearned -> Action.AbsenceLearned(action.absence)
     is HomeConnectionFeature.Action.ServerEvent -> Action.ServerEvent(action.event)
 }
 
@@ -420,7 +444,7 @@ private fun Reducer<State, Action>.homeChildrenObservers(feature: HomeFeature): 
             if (publication != null) feature.publishToWidgets(publication, state.server)
             Reduced(state)
         }
-        // Whoever moves a live call (the drawer, New Session, a draft's project) only edits its
+        // Whoever moves a live call (the drawer, New Chat, a draft's project) only edits its
         // target; the voice model hears about it here.
         .onChange({ it.sessionDetail?.voice?.placement }) { old, new, state ->
             // Releasing what was let go clears it; that alone isn't a move.

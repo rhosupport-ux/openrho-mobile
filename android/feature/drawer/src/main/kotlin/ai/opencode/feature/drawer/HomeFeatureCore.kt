@@ -6,6 +6,7 @@ import ai.opencode.core.experiments.ExperimentalFeatures
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.sessionListOptionsOn
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
@@ -20,6 +21,7 @@ import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.RhobearAccountClient
 import java.time.Duration as JavaDuration
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -60,11 +62,12 @@ internal fun HomeFeature.core(state: State, action: Action): Reduced<State, Acti
 
 /** Session List Options: the other saved servers the list shows whose sessions weren't just read or asked for. */
 private fun otherServersToRead(state: State): List<OpenCodeServer> {
-    if (!dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList)) return emptyList()
+    val saved = shared(ServerSharedKeys.savedServers).value
+    if (!sessionListOptionsOn(dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList), saved.size)) return emptyList()
     val hidden = shared(SharedKeys.sessionListHiddenServerIDs).value
     val cached = shared(ServerSharedKeys.cachedHomeSnapshots).value
     val now = dependency(HomeSnapshotDate).now()
-    return shared(ServerSharedKeys.savedServers).value.filter { server ->
+    return saved.filter { server ->
         val id = server.persistenceID
         val last = listOfNotNull(cached[id]?.capturedAt, state.otherServerReads[id]).maxOrNull()
         id != state.server.persistenceID && id !in hidden &&
@@ -123,10 +126,12 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     Action.SceneBecameActive,
     Action.ReconnectingGraceElapsed,
     is Action.OfflineGraceElapsed,
+    is Action.AbsenceLearned,
     Action.NetworkRerouted,
     is Action.SnapshotRefreshed,
     is Action.ActiveAncestryResolved,
     is Action.AttentionRefreshed,
+    is Action.PushedSignsLoaded,
     -> reduceConnection(state, action)
 
     is Action.ServerEvent -> reduceServerEvent(state, action.event)
@@ -138,10 +143,10 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
         if (note == null) {
             Reduced(state)
         } else {
-            val delegate = if (note.reason == ServerSwitchNote.Reason.SignInFailed) {
-                HomeFeature.DelegateAction.PairServerRequested
-            } else {
-                HomeFeature.DelegateAction.ServerSwitchTapped(note.server)
+            val delegate = when {
+                note.reason != ServerSwitchNote.Reason.SignInFailed -> HomeFeature.DelegateAction.ServerSwitchTapped(note.server)
+                RhobearAccountClient.isSignedInServer(note.server) -> HomeFeature.DelegateAction.SignInRequested
+                else -> HomeFeature.DelegateAction.PairServerRequested
             }
             Reduced(state.copy(serverSwitchNote = null), Effect.send(Action.Delegate(delegate)))
         }
@@ -225,6 +230,7 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     is Action.PlaygroundReplaceState,
     Action.PairedComputerOpened,
     Action.FirstComputerPaired,
+    is Action.NewSessionAsked,
     Action.DrawerOpenRequestHandled,
     Action.DrawerCallTapped,
     -> reduceDrawer(state.adoptingSearchResultFor(action), action)
@@ -254,12 +260,19 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     }
 
     is Action.SearchChanged -> Reduced(state.copy(search = action.text))
+    is Action.ChatSideTapped -> {
+        if (action.side !in state.chatSides || action.side == state.chatSide) Reduced(state) else Reduced(state.copy(chatSide = action.side))
+    }
+    is Action.DefaultDirectoryLoaded -> Reduced(state.copy(defaultDirectory = action.directory))
+    is Action.ComputerAgentsLoaded -> Reduced(state.notingComputerAgents(action.agents, action.server))
     is Action.SettingsShownChanged ->
         Reduced(if (action.isShown) state.showingSettings() else state.copy(settings = null))
 
     is Action.Settings -> {
+        val thinking = shared(SharedKeys.thinkingView).value
         val reduced = reducePreferences(state, action.action)
-        if (action.action is HomeSettingsFeature.Action.ShowThinkingChanged) {
+        // Thoughts are read (or left out) with the transcript, so a new choice reads it again.
+        if (shared(SharedKeys.thinkingView).value != thinking) {
             Reduced(reduced.state, Effect.merge(reduced.effect, rereadTranscripts(reduced.state)))
         } else if (!action.action.switchesOffSessionLiveActivity) {
             reduced

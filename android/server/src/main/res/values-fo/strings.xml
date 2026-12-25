@@ -67,6 +67,7 @@
     <string name="server_error_unreachable">Fekk ikki samband við OpenRho-ambætaran</string>
     <string name="server_error_folder_gone">Mappan er burtur</string>
     <string name="server_error_uploads_unsupported">Hesin ambætarin stuðlar ikki fíluviðheft. Dagfør OpenRho á tínum ambætara.</string>
+    <string name="server_error_chat_connectors_unsupported">Hesin ambætari hevur ikki setusambindingar. Dagfør OpenRho á honum.</string>
     <string name="server_error_archiving_unsupported">Hesin ambætarin stuðlar ikki arkivering. Dagfør OpenRho á tínum ambætara.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -202,8 +203,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Sløkt</string>
+    <string name="server_model_variant_on">Tendrað</string>
     <string name="server_model_variant_extra_high">Eyka høgt</string>
     <string name="server_model_variant_max">Mest</string>
     <string name="server_delivery_steering">Stýring</string>
     <string name="server_delivery_queued">Bíðirøð</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Svarar uttan internet</string>
 </resources>

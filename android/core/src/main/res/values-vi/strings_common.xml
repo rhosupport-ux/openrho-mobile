@@ -23,4 +23,5 @@
     <string name="common_settings">Cài đặt</string>
     <string name="common_share">Chia sẻ</string>
     <string name="common_try_again">Thử lại</string>
+    <string name="common_sign_in">Đăng nhập</string>
 </resources>

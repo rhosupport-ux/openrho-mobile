@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Bu jogap barada habar ber</string>
     <string name="transcript_reply_listen_description">Jogaba diňle</string>
-    <string name="transcript_reply_listen_loading">Jogap sesi ýüklenýär</string>
     <string name="transcript_reply_listen_pause">Duruz</string>
     <string name="transcript_reply_listen_resume">Dowam et</string>
-    <string name="transcript_reply_listen_failed">Bu jogap çalynyp bilmedi</string>
-    <string name="transcript_reply_listen_unavailable">Diňleme bu serwerde elýeterli däl</string>
+    <string name="transcript_reply_listen_stop">Diňlemegi bes et</string>
+    <string name="transcript_reply_listen_retry">Gaýtadan diňle</string>
+    <string name="transcript_listen_back">15 sekunt yza</string>
+    <string name="transcript_listen_forward">15 sekunt öňe</string>
+    <string name="transcript_listen_speed">Tizlik</string>
+    <string name="transcript_listen_ready">Ses taýýarlanýar…</string>
+    <string name="transcript_listen_volume">Ses derejesi doly peseldilen.</string>
+    <string name="transcript_listen_busy">Sesi jaň ulanýar. Gaýtalamak üçin ! belgisine basyň.</string>
+    <string name="transcript_listen_no_sound">Ses ýok. Başga ses üçin ! belgisine basyň.</string>
+    <string name="transcript_listen_no_voice">Bu telefonda okamak üçin ses ýok. Android-iň tekstden söze sazlamalarynda goşuň.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Ýalňyşlygy göçür</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Täzelenmeler</string>
     <string name="transcript_thought">Pikir</string>
     <string name="transcript_thinking">Pikir ýöretme</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">%1$s pikirlendi</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Bu model öz pikirlerini paýlaşmady.</string>
+    <string name="transcript_thought_summary">Bu gysgaça mazmun. Modeli ýasaýjy doly pikirleri ibermeýär.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d pikir</item>
         <item quantity="other">%1$d pikir</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d gural ulanyldy</item>
-        <item quantity="other">%1$d gural ulanyldy</item>
     </plurals>
 
     <!-- Question rows -->

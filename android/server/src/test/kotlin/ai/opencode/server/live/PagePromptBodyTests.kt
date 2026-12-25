@@ -14,6 +14,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -55,6 +56,17 @@ class PagePromptBodyTests {
         assertFalse(model.acceptsAudio(null))
         assertFalse(model.copy(providerPackage = "@opencode/ai/providers/openai-compatible").acceptsAudio("0.0.0-dev-1437"))
         assertTrue(model.copy(providerPackage = "@opencode/ai/providers/google/interactions").acceptsAudio("2.5.1"))
+    }
+
+    @Test fun aModelClaimsOnlyWhatTheServerKnows() {
+        fun model(facts: String) = WireJson.decodeFromString(
+            ModelInfoPayload.serializer(),
+            """{"modelID":"m","providerID":"p","name":"M","enabled":true,"status":"active","variants":[{"id":"low"},{"id":"high"}],$facts}""",
+        ).model(null)
+        assertEquals("low", model(""""defaultVariant":"low"""").defaultVariant)
+        assertNull("a default it doesn't offer", model(""""defaultVariant":"max"""").defaultVariant)
+        assertNull("zero is unknown", model(""""limit":{"context":0,"output":0}""").contextLimit)
+        assertEquals(262_144, model(""""limit":{"context":262144}""").contextLimit)
     }
 
     @Test

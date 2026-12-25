@@ -81,7 +81,7 @@
     <string name="composer_request_summary_show_command_action">სრული ბრძანების ჩვენება</string>
     <string name="composer_request_summary_show_details_action">სრული დეტალების ჩვენება</string>
     <string name="composer_request_show_scope_action">ჩვენება, რაზე აღარ გკითხავთ</string>
-    <string name="composer_request_allow_once">დაშვება ერთხელ</string>
+    <string name="composer_request_always">ყოველთვის</string>
     <string name="composer_request_sending_description">იგზავნება</string>
 
     <!-- Request review sheet -->
@@ -158,6 +158,7 @@
     <string name="composer_attachment_menu_files">ფაილები</string>
     <string name="composer_attachment_menu_location">მდებარეობა</string>
     <string name="composer_attachment_menu_paste">ჩასმა</string>
+    <string name="composer_attachment_menu_connectors">ინტეგრაციები</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">ახალი სესია</string>
     <string name="composer_autocomplete_skill">უნარი</string>
@@ -192,10 +193,90 @@
     <string name="composer_request_dismiss_failed">მოთხოვნის დატოვება ვერ მოხერხდა</string>
     <string name="composer_request_answer_failed">პასუხი ვერ გაიგზავნა</string>
     <string name="composer_request_reply_failed">პასუხი ვერ გაიგზავნა</string>
-    <string name="composer_request_deny">უარი</string>
     <string name="composer_request_decline_placeholder">უთხარით, რა გააკეთოს ამის ნაცვლად</string>
     <string name="composer_request_reason_description">მიზეზი</string>
     <string name="composer_request_failed">მოთხოვნა ვერ მოხერხდა</string>
+    <string name="composer_guard_title">%1$s-ს სურს %2$s</string>
+    <string name="composer_guard_wipe">%1$s-ის წაშლა</string>
+    <string name="composer_guard_delete_folder">მთელი საქაღალDE %1$s-ის წაშლა</string>
+    <string name="composer_guard_delete_many">%1$s-ში ბევრი ფაილის წაშლა</string>
+    <string name="composer_guard_delete_outside">%1$s-ის წაშლა, ამ სესიის საქაღალDEს გარეთ</string>
+    <string name="composer_guard_delete_work">git-ში არაშენახული მუშაობის წაშლა</string>
+    <string name="composer_guard_overwrite">%1$s-ის შეცვლა, ამ სესიის საქაღალDEს გარეთ</string>
+    <string name="composer_guard_send_mail">თქვენი სახელით წერილის გაგზავნა</string>
+    <string name="composer_guard_send_web">რაღაცის გაგზავნა %1$s-ზე</string>
+    <string name="composer_guard_send_github">თქვენი სახელით პოსტის გამოქვეყნება GitHub-ზე</string>
+    <string name="composer_guard_send_connector">რაღაცის გაგზავნა თქვენი სახელით</string>
+    <string name="composer_guard_publish_main">%1$s-ზე თქვენი მუშაობის გამოქვეყნება</string>
+    <string name="composer_guard_publish_force">%1$s-ის გადაწერა ყველასთვის</string>
+    <string name="composer_guard_publish_branch">%1$s-ის წაშლა ყველასთვის</string>
+    <string name="composer_guard_publish_package">პაკეტის გამოქვეყნება ყველასთვის</string>
+    <string name="composer_guard_publish_site">ახალი ვერსიის ქსელში გამოქვეყნება</string>
+    <string name="composer_guard_money">ფულის დახარჯვა: %1$s</string>
+    <string name="composer_guard_secret_read">%1$s-ის წაკითხვა, სადაც გასაღებები ან პაროლებია</string>
+    <string name="composer_guard_secret_write">%1$s-ის შეცვლა, სადაც გასაღებები ან პაროლებია</string>
+    <string name="composer_guard_install_add">%1$s-ის ინსტალაცია ამ სერვერზე</string>
+    <string name="composer_guard_install_remove">%1$s-ის წაშლა ამ სერვერიდან</string>
+    <string name="composer_guard_install_connector">%1$s ინტეგრაციის დამატება</string>
+    <string name="composer_guard_system_admin">ადმინისტრატორად მუშაობა</string>
+    <string name="composer_guard_system_startup">რაღაცის ავტომატურად გაშვება ამ სერვერზე</string>
+    <string name="composer_guard_system_firewall">ფაირვოლის ან ვირუსდაცვის შეცვლა</string>
+    <string name="composer_guard_system_settings">ამ სერვერის პარამეტრის შეცვლა</string>
+    <string name="composer_guard_rules">დამოუკიდებელი მოქმედებების წესების შეცვლა</string>
+    <string name="composer_guard_server">%1$s-ში შესვლა, სხვა სერვერი</string>
+    <string name="composer_guard_server_admin">%1$s-ში შესვლა ადმინისტრატორად, სხვა სერვერი</string>
+    <string name="composer_guard_hidden">რაიმის გაშვება, რაც წინასწარ არავის უნახავს</string>
+    <string name="composer_guard_change_file">%1$s-ის შეცვლა</string>
+    <string name="composer_guard_change_command">ბრძანების გაშვება, რომელიც რამეს შეცვლის</string>
+    <string name="composer_guard_change_tool">%1$s-ის გამოყენება</string>
+    <string name="composer_guard_connector_write">რაღაცის შეცვლა %1$s-ში</string>
+    <string name="composer_guard_connector_send">რაღაცის გაგზავნა %1$s-ით</string>
+    <string name="composer_guard_connector_delete">რაღაცის წაშლა %1$s-ში</string>
+    <string name="composer_guard_connector_unmarked">%1$s-ის გამოყენება, რომელიც არ ამბობს, შეცვლის თუ არა რამეს</string>
+    <string name="composer_guard_where">სად</string>
+    <string name="composer_guard_to">ვის</string>
+    <string name="composer_guard_about">შესახებ</string>
+    <string name="composer_guard_says">ამბობს</string>
+    <string name="composer_guard_with">რით</string>
+    <string name="composer_guard_as">როგორ</string>
+    <string name="composer_guard_also">ასევე</string>
+    <string name="composer_guard_why">რატომ</string>
+    <string name="composer_guard_undo">გაუქმება</string>
+    <string name="composer_guard_publish_where">%1$s, ყველასთვის, ვინც მას იყენებს</string>
+    <string name="composer_guard_computer_place">%1$s, სერვერზე</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">მხოლოდ ნახვა</string>
+    <string name="composer_guard_may_change">შეუძლია რამის შეცვლა</string>
+    <string name="composer_guard_scope_chat">ამ სესიაში</string>
+    <string name="composer_guard_scope_folder">ამ საქაღალDEში</string>
+    <string name="composer_guard_scope_server">ამ სერვერზე</string>
+    <string name="composer_guard_scope_connector">ამ ინტეგრაციით</string>
+    <string name="composer_guard_scope_everywhere">ყველგან ამ სერვერზე</string>
+    <string name="composer_guard_level_choice_description">რის გაკეთებას შეძლებს იქ</string>
+    <string name="composer_guard_level_look_stopped">ეს მხოლოდ ნახვაზე მეტია: შეჩერებულია, ხოლო %1$s ხვდება, რომ მხოლოდ ნახვა შეუძლია.</string>
+    <string name="composer_guard_level_look">კითხულობს და სიებს აგებს. OpenRho აჩერებს ყოველ ბრძანებას, რომელსაც კითხვად არ ცნობს.</string>
+    <string name="composer_guard_level_live">ეს სერვერი მონიშნულია როგორც Live: ახლა ადამიანები სარგებლობენ მისით. ამიტომ ყოველ ჯერზე გკითხავენ, და არა „ყოველთვის“.</string>
+    <string name="composer_guard_level_change">შუა შეუძლია შეცვალოს, თავიდან გაუშვას და წაშალოს.</string>
+    <string name="composer_guard_waits_since">ელოდება %1$s-დან</string>
+    <string name="composer_guard_allowed_from_now">ახლადან ნებადართულია: %1$s. უკან აღება შეგიძლიათ პარამეტრებში, „რა შეუძლია მას“.</string>
+    <string name="composer_guard_scope_selected">არჩეულია</string>
+    <string name="composer_guard_yes_once">დიახ, ერთხელ</string>
+    <string name="composer_guard_yes_chat">დიახ, ამ სესიაში</string>
+    <string name="composer_guard_always">ყოველთვის…</string>
+    <string name="composer_guard_asked_each_time">ყოველ ჯერზე იკითხება</string>
+    <string name="composer_guard_always_allow">ყოველთვის ნებადართული</string>
+    <string name="composer_guard_yes_add">დიახ, დამატება</string>
+    <string name="composer_guard_no_description">არა. შეტყობინების ველში წერილს გაგზავნის, როგორც მითითებას, რა უნდა გაკეთებულიყოს ამის ნაცვლად</string>
+    <string name="composer_guard_undo_publish">დიახ, ზემოდან კიდევ ერთი ცვლილებით</string>
+    <string name="composer_guard_undo_yes">დიახ</string>
+    <string name="composer_guard_undo_delete">არა. ის ნაგვის ურნაში არ წავა</string>
+    <string name="composer_guard_undo_sent">არა. გაგზავნილია უკვე გაგზავნილია</string>
+    <string name="composer_guard_undo_no">არა</string>
+    <string name="composer_guard_back">უკან</string>
+    <plurals name="composer_guard_files">
+        <item quantity="one">%1$s. %2$d ფაილი</item>
+        <item quantity="other">%1$s. %2$d ფაილი</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">OpenRho-ს მდებარეობაზე წვდომა გამორთული აქვს. ჩართეთ პარამეტრებში.</string>
     <string name="composer_location_unavailable">თქვენი მდებარეობა ვერ მოიძებნა.</string>
@@ -210,4 +291,9 @@
     <string name="composer_model_list_full_description">სრული</string>
     <string name="composer_model_list_half_description">ნახევარი</string>
     <string name="composer_model_favorite_description">რჩეულებში დამატება</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s კონტექსტი</string>
+    <string name="composer_model_sees_pictures_description">ხედავს სურათებს</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">ფიქრი ანგარიშდება როგორც გამომავალი.</string>
 </resources>

@@ -37,6 +37,7 @@ import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.SessionTitle
+import java.time.Instant
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
@@ -505,6 +506,23 @@ class SessionFeatureTests {
         batch(OpenCodeLiveContentEvent.ReasoningEnded(messageID = "msg_reply", ordinal = 0, text = "Check the tests."))
         assertEquals(listOf(user, OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-0", "Check the tests.")), store.state.items)
         assertEquals(emptyMap<String, String>(), store.state.liveText)
+    }
+
+    @Test fun aThoughtShowsFromItsStartAndKeepsItsTimesWithoutAWord() = sessionTest { h ->
+        val session = testSession(id = "ses_stream", title = "Stream")
+        val user = OpenCodeTranscriptItem.UserText(id = "msg_user", text = "Hello")
+        val store = h.store(h.makeState(session = session, cachedItems = listOf(user)))
+        store.exhaustive = false
+        suspend fun batch(vararg events: OpenCodeLiveContentEvent) { store.send(Action.ContentBatch(sessionID = session.id, events = events.toList())) }
+        val start = Instant.ofEpochSecond(5)
+        val running = OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-0", "", inProgress = true, startedAt = start)
+
+        batch(OpenCodeLiveContentEvent.ReasoningStarted(messageID = "msg_reply", ordinal = 0, at = start))
+        assertEquals(listOf(user, running), store.state.items)
+        batch(OpenCodeLiveContentEvent.ReasoningDelta(messageID = "msg_reply", ordinal = 0, delta = "Hm"))
+        assertEquals(listOf(user, running.copy(text = "Hm")), store.state.items)
+        batch(OpenCodeLiveContentEvent.ReasoningEnded(messageID = "msg_reply", ordinal = 0, text = "", at = start.plusSeconds(43)))
+        assertEquals(listOf(user, running.copy(inProgress = false, completedAt = start.plusSeconds(43))), store.state.items)
     }
 
     @Test fun nearbySettlementsForOneMessageCoalesceIntoOneRead() = sessionTest { h ->

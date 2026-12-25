@@ -13,9 +13,7 @@ import ai.opencode.feature.session.SessionTestSupport.settle
 import ai.opencode.feature.session.SessionTestSupport.testSession
 import ai.opencode.feature.voice.ListenClient
 import ai.opencode.feature.voice.ListenPlayback
-import ai.opencode.feature.voice.SpeechAudio
 import ai.opencode.feature.voice.SpeechClient
-import ai.opencode.feature.voice.SpeechSupport
 import ai.opencode.feature.voice.VoiceCallClient
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.model.OpenCodeDelivery
@@ -40,12 +38,11 @@ class SessionDictationBoundaryTests {
     private class VoiceBoundary {
         val calls = LockIsolated(listOf<String>())
         val speech = SpeechClient(
-            support = { calls.append("speech.support"); SpeechSupport.supported },
-            synthesize = { _, _ -> calls.append("speech.synthesize"); SpeechAudio(byteArrayOf(0), "audio/mpeg") },
+            read = { _, _, _ -> calls.append("speech.read"); SpeechClient.Reading(emptyFlow(), {}, {}) },
         )
         val listen = ListenClient(
             state = MutableStateFlow(ListenPlayback.Idle),
-            toggle = { _, _, _, _ -> calls.append("listen.toggle") },
+            toggle = { _, _, _ -> calls.append("listen.toggle") },
             stop = { calls.append("listen.stop") },
         )
         val call = VoiceCallClient(

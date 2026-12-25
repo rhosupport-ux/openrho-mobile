@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Connectors op deze %1$s</string>
+    <string name="settings_phone_connectors_intro">Deze %1$s praat rechtstreeks met een connector. Wat een model daarheen schrijft verlaat deze %1$s; elk keer vraagt het jou eerst.</string>
+    <string name="settings_phone_connectors_no_model">Hier kan nog geen model er een gebruiken. Welke dat kunnen, zie je op de pagina hiervoor.</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR verbinden</string>
+    <string name="settings_phone_connectors_ours_more">Onze eigen hulpmiddelen. Je meldt één keer aan.</string>
+    <string name="settings_phone_connectors_ours_footer">Sommige hulpmiddelen daarvan gebruiken je RHOBEAR-tegoed.</string>
+    <string name="settings_phone_connectors_another">Andere connector via het adres</string>
+    <string name="settings_phone_connectors_key">Sleutel</string>
+    <string name="settings_phone_connectors_key_show">Ik heb een sleutel ervoor</string>
+    <string name="settings_phone_connectors_connect">Verbinden</string>
+    <string name="settings_phone_connectors_another_footer">Elke MCP-server werkt. Als er aanmelden nodig is, opent de pagina ervan. Een sleutel blijft op deze %1$s.</string>
+    <string name="settings_phone_connectors_pick">Kies de hulpmiddelen</string>
+    <string name="settings_phone_connectors_on">%1$d van de %2$d hulpmiddelen aan</string>
+    <string name="settings_phone_connectors_check">Opnieuw controleren</string>
+    <string name="settings_phone_connectors_remove">Verwijderen</string>
+    <string name="settings_phone_connectors_remove_title">Deze connector verwijderen?</string>
+    <string name="settings_phone_connectors_remove_more">De modellen op deze %1$s kunnen %2$s niet meer gebruiken, en je bent hier afgemeld.</string>
+    <string name="settings_phone_connectors_keep">Bewaren</string>
+    <string name="settings_phone_connectors_footer">Een model op een telefoon houdt maximaal %1$d hulpmiddelen apart. Zet aan wat je nodig hebt.</string>
+</resources>

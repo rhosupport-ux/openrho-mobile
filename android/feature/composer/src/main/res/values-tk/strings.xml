@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Buýrugy doly görkez</string>
     <string name="composer_request_summary_show_details_action">Ähli jikme-jiklikleri görkez</string>
     <string name="composer_request_show_scope_action">Näme üçin gaýtadan soralmajakdygyny görkez</string>
-    <string name="composer_request_allow_once">Bir gezek rugsat beriň</string>
     <string name="composer_request_sending_description">Iberilýär</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">Talaby aýryp bolmady</string>
     <string name="composer_request_answer_failed">Jogaby iberip bolmady</string>
     <string name="composer_request_reply_failed">Jogaby iberip bolmady</string>
-    <string name="composer_request_deny">Inkär et</string>
     <string name="composer_request_decline_placeholder">Ýerine näme etmelidigini aýdyň</string>
     <string name="composer_request_reason_description">Sebäp</string>
     <string name="composer_request_failed">Talap başa barmady</string>
@@ -210,4 +208,9 @@
     <string name="composer_model_list_full_description">Doly</string>
     <string name="composer_model_list_half_description">Ýarym</string>
     <string name="composer_model_favorite_description">Halanlara goş</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s kontekst</string>
+    <string name="composer_model_sees_pictures_description">Suratlary görýär</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Pikirlenmek çykyş hökmünde tölenýär.</string>
 </resources>

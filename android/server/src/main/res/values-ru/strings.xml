@@ -228,6 +228,7 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">Выключено</string>
+    <string name="server_model_variant_on">Включено</string>
     <string name="server_model_variant_extra_high">Очень высокий</string>
     <string name="server_model_variant_max">Максимальный</string>
     <string name="server_delivery_steering">Корректировка</string>

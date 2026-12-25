@@ -1,11 +1,13 @@
 package ai.opencode.server
 
+import ai.opencode.server.model.ForYouCard
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
+import java.time.Instant
 
 /** The event subscriber fell behind: the rest of this connection is incomplete. Reconnect and hydrate from REST. */
 class EventStreamOverflow : Exception("The event stream overflowed.") {
@@ -22,6 +24,9 @@ sealed interface OpenCodeServerEvent {
     /** [parentID] is set for a subagent: its family parent, which never changes. */
     data class SessionCreated(val sessionID: String, val parentID: String?) : OpenCodeServerEvent
     data class SessionRenamed(val sessionID: String, val title: String) : OpenCodeServerEvent
+
+    /** The session's For You card was put up, replaced or taken down. */
+    data class ForYouChanged(val sessionID: String, val card: ForYouCard?) : OpenCodeServerEvent
 
     /** `session.moved`: the session now lives in [directory] (Move to, or the server reviving one whose folder is gone). */
     data class SessionMoved(val sessionID: String, val directory: String) : OpenCodeServerEvent
@@ -62,6 +67,9 @@ sealed interface OpenCodeServerEvent {
     /** `rpc.opencode.goal.changed`: the session's goal was set, changed, or cleared (null). Ephemeral; reconnects read it again. */
     data class GoalChanged(val sessionID: String, val goal: OpenCodeGoal?) : OpenCodeServerEvent
 
+    /** `guard.updated`: how freely agents may work changed, in one chat or (null) everywhere. */
+    data class GuardChanged(val sessionID: String?) : OpenCodeServerEvent
+
     /** A project's name, repository, or icon metadata changed on the server. */
     data class ProjectUpdated(val project: OpenCodeProject) : OpenCodeServerEvent
 
@@ -86,6 +94,7 @@ sealed interface OpenCodeServerEvent {
             is ExecutionStarted -> sessionID
             is ExecutionEnded -> sessionID
             is SessionRenamed -> sessionID
+            is ForYouChanged -> sessionID
             is SessionMoved -> sessionID
             is SessionViewChanged -> sessionID
             is SessionDeleted -> sessionID
@@ -98,7 +107,7 @@ sealed interface OpenCodeServerEvent {
             is RevertChanged -> sessionID
             is ShellStarted -> shell.sessionID
             is GoalChanged -> sessionID
-            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated,
+            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated, is GuardChanged,
             ModelsChanged, AgentsChanged, CommandsChanged, SkillsChanged, CapabilitiesChanged -> null
         }
 }
@@ -118,16 +127,22 @@ sealed interface OpenCodeLiveContentEvent {
         val accumulatedText: String? = null,
     ) : OpenCodeLiveContentEvent
     data class TextEnded(override val messageID: String, val ordinal: Int, val text: String) : OpenCodeLiveContentEvent
-    data class ReasoningStarted(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
-    /** [delta] is set only while Show Thinking is on. [accumulatedText] is as [TextDelta.accumulatedText]. */
+    /** [at] is when the server started it, set only while Thinking isn't Hidden: then its row shows at once. */
+    data class ReasoningStarted(override val messageID: String, val ordinal: Int, val at: Instant? = null) : OpenCodeLiveContentEvent
+    /** [delta] is null while Thinking is Hidden. [accumulatedText] is as [TextDelta.accumulatedText]. */
     data class ReasoningDelta(
         override val messageID: String,
         val ordinal: Int,
         val delta: String? = null,
         val accumulatedText: String? = null,
     ) : OpenCodeLiveContentEvent
-    /** [text] is set only while Show Thinking is on. */
-    data class ReasoningEnded(override val messageID: String, val ordinal: Int, val text: String? = null) : OpenCodeLiveContentEvent
+    /** [text] is null while Thinking is Hidden, and empty when the model's maker didn't share the thought. */
+    data class ReasoningEnded(
+        override val messageID: String,
+        val ordinal: Int,
+        val text: String? = null,
+        val at: Instant? = null,
+    ) : OpenCodeLiveContentEvent
     data class ToolInputStarted(override val messageID: String, val toolID: String, val name: String) : OpenCodeLiveContentEvent
     data class ToolInputDelta(override val messageID: String, val toolID: String, val delta: String) : OpenCodeLiveContentEvent
     data class ToolInputEnded(override val messageID: String, val toolID: String, val text: String) : OpenCodeLiveContentEvent
@@ -174,7 +189,8 @@ sealed interface OpenCodeLiveContentEvent {
             is ToolFailed -> "$messageID-tool-$toolID"
             is ReasoningDelta -> if (delta != null) "$messageID-reasoning-$ordinal" else null
             is ReasoningEnded -> if (text != null) "$messageID-reasoning-$ordinal" else null
-            is StepStarted, is StepStreamed, is StepEnded, is ReasoningStarted -> null
+            is ReasoningStarted -> if (at != null) "$messageID-reasoning-$ordinal" else null
+            is StepStarted, is StepStreamed, is StepEnded -> null
         }
 
     val projectsRows: Boolean get() = transcriptItemID != null

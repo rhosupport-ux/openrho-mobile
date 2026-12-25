@@ -92,6 +92,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.wrapContentWidth
 import ai.opencode.core.ui.OpenCodeAlertDialog
+import ai.opencode.feature.transcript.TranscriptAction
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -272,6 +273,7 @@ fun SessionView(
     val errorMessage by store.observe { it.errorMessage }
     val identity by store.observe { it.transcriptIdentity }
     val showsSessionMedia by store.observe { it.sessionMediaFilter != null }
+    val showsFilesPage by store.observe { it.filesPage != null }
     // Read in composition, not in the SideEffect: SideEffect reads aren't observed, so an import
     // finishing would leave the host's copy stale.
     val isImportingImages = importer.isLoadingImages
@@ -345,7 +347,7 @@ fun SessionView(
             // The screen leaves the accessibility tree while Session Media covers it.
             modifier = Modifier
                 .semantics { isTraversalGroup = true }
-                .then(if (showsSessionMedia) Modifier.clearAndSetSemantics {} else Modifier),
+                .then(if (showsSessionMedia || showsFilesPage) Modifier.clearAndSetSemantics {} else Modifier),
         ) {
             GoalPresentation(
                 anchor = goalAnchor,
@@ -397,7 +399,10 @@ fun SessionView(
                     } else {
                         // A draft's transcript carries on into the session it became, so the first
                         // send's bubble and Working never remount mid-flight.
-                        key(identity) {
+                        val forYou by store.observe { it.shownForYou }
+                        val card = forYou
+                        if (card != null) ForYouCardView(store, card, transcriptTop.contentTop.dp, scrollEdgeBridge)
+                        else key(identity) {
                             SessionTranscriptView(store, scrollEdgeBridge, transcriptTop, holdsWorking = listContext.connection != null, offersReport = !isInertPreview)
                         }
                     }
@@ -495,6 +500,17 @@ fun SessionView(
         if (!isInertPreview) {
             SessionAttachmentMenu(store, composerHost, importer, attachmentMenu)
             SessionMediaPage(store, Modifier.matchParentSize())
+            val filesContext = LocalContext.current
+            val filesPresenter = LocalMediaPresenter.current
+            val filesReducedMotion = rememberReduceMotion()
+            FilesPage(store, Modifier.matchParentSize()) { file ->
+                SessionTranscriptView.handle(
+                    TranscriptAction.OpenFile(file), store, filesContext, composerHost, filesPresenter, filesReducedMotion,
+                )
+            }
+            val lacksModels by store.observe { it.lacksModels }
+            val asksModels by store.observe { it.isLoadingModels }
+            if (lacksModels) OneThingLeft(asksModels, onStart = { store.send(Action.ModelsChanged) }, Modifier.matchParentSize())
         }
         }
         if (!isInertPreview) {
@@ -640,6 +656,7 @@ private fun SessionAttachmentMenu(
 ) {
     val isOpen = menu.plusMenuIsOpen
     var showsCamera by remember { mutableStateOf(false) }
+    var showsConnectors by remember { mutableStateOf(false) }
     val pasteboard = remember { dependency(ai.opencode.core.dependencies.PasteboardClient) }
     var opened by remember { mutableIntStateOf(0) }
     var tapped by remember { mutableIntStateOf(0) }
@@ -745,6 +762,10 @@ private fun SessionAttachmentMenu(
                 showsCamera = true
                 menu.closeAttachmentMenu()
             }
+            AttachmentMenuItem.Connectors -> {
+                menu.closeAttachmentMenu()
+                showsConnectors = true
+            }
             AttachmentMenuItem.Paste -> Unit
         }
     }
@@ -761,6 +782,7 @@ private fun SessionAttachmentMenu(
     if (showsCamera) {
         SessionAttachmentCamera(importer, onDismiss = { showsCamera = false }, onAdded = host::focusComposer)
     }
+    if (showsConnectors) SessionChatConnectorsSheet(store, onDismiss = { showsConnectors = false })
 }
 
 /** The + menu's rows, hanging from the + button. */
@@ -776,12 +798,14 @@ private fun SessionAttachmentDropdown(
     val wantsLocation by store.observe { it.pendingLocation != null || it.isLocating }
     val packageManager = LocalContext.current.packageManager
     val hasCamera = remember(packageManager) { packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+    val showsConnectors by store.observe { it.chatConnectorsVisible }
     val items = sessionAttachmentMenuItems(
         hasCamera = hasCamera,
         supportsFileUploads = supportsFileUploads,
         wantsLocationAttachment = wantsLocation,
         keepingLocationRowWhileMenuCloses = menu.keepingLocationRow,
         clipboardHasImages = menu.clipboardHasImages,
+        showsConnectors = showsConnectors,
     )
     val hostView = LocalView.current
     val firstRow = remember { AccessibilityFocusTarget() }
@@ -1100,7 +1124,7 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
                         needsInput = status == SessionSheetStatus.Waiting,
                     )
                     val statusDescription = stringResource(R.string.session_sheet_status_description)
-                    val statusText = stringResource(status.textRes)
+                    val statusText = details.state.words()
                     CompositionLocalProvider(
                         LocalAgentActivityScope provides "${sheet.state.server.persistenceID}|${details.session?.id ?: "draft"}|sheet",
                     ) {
@@ -1159,6 +1183,10 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
     )?.let { shell ->
         ShellOutputView(shell, onClose = { store.send(Action.ShellOutput(PresentationAction.Dismiss)) })
     }
+    val talkNeed by store.observe { it.talkNeed }
+    talkNeed?.let { need ->
+        TalkSetupView(need, onTalk = { store.send(Action.TalkFreeTapped) }, onClose = { store.send(Action.TalkSheetClosed) })
+    }
     store.rememberOptionalScope<ReplyReportFeature.State, ReplyReportFeature.Action>(
         { it.replyReport },
         { Action.ReplyReport(PresentationAction.Presented(it)) },
@@ -1186,6 +1214,7 @@ private fun sessionSheetDetails(state: State) = SessionSheetDetails(
     contextFraction = state.contextFraction,
     contextLimit = state.contextLimit,
     sessionCost = state.sessionCost,
+    pushed = state.pushedWork?.items?.firstOrNull { it.sessionID == state.session?.id }?.sign,
 )
 
 /** iOS `.alert("Couldn’t Share Location", …)`: Open Settings when access is off. */

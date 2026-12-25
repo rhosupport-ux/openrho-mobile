@@ -9,8 +9,11 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionFeature.CancelID
 import ai.opencode.feature.session.SessionFeature.State
 import ai.opencode.feature.composer.DictationFeature
+import ai.opencode.feature.composer.DictationMaker
 import ai.opencode.feature.composer.DictationHoldRelease
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.feature.voice.VoiceMakerChoices
+import ai.opencode.feature.voice.VoiceMakerPart
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
 
 // The mic and dictation. `:feature:composer`'s `DictationFeature` owns the recording's state; this
@@ -230,7 +233,8 @@ private fun voiceAttachment(audio: ByteArray?, base: String, draft: String): Ope
 
 private fun SessionFeature.startDictation(state: State): Reduced<State, Action> {
     val capture = state.sendVoiceAsAudio.value && !state.isAnsweringRequest && state.currentModelReads("audio")
-    val started = DictationFeature.start(state.dictation, draft = state.draft, dictation = dictation, capturesAudio = capture)
+    val maker = VoiceMakerChoices.pick(VoiceMakerPart.Hears)?.let { (server, pick) -> DictationMaker(server, pick) }
+    val started = DictationFeature.start(state.dictation, draft = state.draft, dictation = dictation, capturesAudio = capture, maker = maker)
     return Reduced(state.copy(dictation = started.state), started.effect.map(Action::Dictation))
 }
 

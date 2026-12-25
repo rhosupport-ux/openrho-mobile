@@ -61,6 +61,7 @@
     <string name="server_error_unreachable">OpenRhoサーバーに接続できませんでした</string>
     <string name="server_error_folder_gone">フォルダが見つかりません</string>
     <string name="server_error_uploads_unsupported">このサーバーはファイルの添付に対応していません。サーバー上のOpenRhoを更新してください。</string>
+    <string name="server_error_chat_connectors_unsupported">このサーバーにはセッションコネクタがありません。OpenRhoを更新してください。</string>
     <string name="server_error_archiving_unsupported">このサーバーはアーカイブに対応していません。サーバー上のOpenRhoを更新してください。</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -189,8 +190,11 @@
 
     <!-- Models.kt -->
     <string name="server_model_variant_off">オフ</string>
+    <string name="server_model_variant_on">オン</string>
     <string name="server_model_variant_extra_high">非常に高い</string>
     <string name="server_model_variant_max">最大</string>
     <string name="server_delivery_steering">方向修正</string>
     <string name="server_delivery_queued">待機中</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">インターネットなしで回答</string>
 </resources>

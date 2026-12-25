@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Đã kết nối với %1$s</string>
     <string name="app_account_your_servers">Máy chủ của bạn</string>
-    <string name="app_account_sign_in_rhobear">Đăng nhập bằng RHOBEAR</string>
     <string name="app_account_sign_in_hint">Đăng nhập RHOBEAR để truy cập các máy chủ trên tài khoản của bạn từ mọi nơi, không cần địa chỉ hay mật khẩu.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Gửi liên kết đăng nhập qua email cho tôi</string>
@@ -138,6 +137,21 @@
     <string name="app_account_signed_out">Phiên đăng nhập RHOBEAR của bạn đã kết thúc. Đăng nhập lại để xem máy chủ của bạn.</string>
     <string name="app_account_expired">Đăng nhập mất quá lâu và đã hết hạn. Thử lại.</string>
     <string name="app_account_failed">Đăng nhập chưa hoàn tất (%1$s). Thử lại.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Gói</string>
+    <string name="app_plans_per_month">%1$s mỗi tháng</string>
+    <string name="app_plans_get">Mua %1$s</string>
+    <string name="app_plans_terms">Gia hạn hằng tháng với giá này cho đến khi bạn hủy trong Google Play.</string>
+    <string name="app_plans_credits_left">Còn %1$s trong %2$s tín dụng</string>
+    <string name="app_plans_renews">Gia hạn vào %1$s</string>
+    <string name="app_plans_ends">Kết thúc vào %1$s</string>
+    <string name="app_plans_manage">Quản lý trong Google Play</string>
+    <string name="app_plans_pending">Google Play vẫn đang chờ khoản thanh toán của bạn. Gói sẽ mở khi tiền đến.</string>
+    <string name="app_plans_has_one">Tài khoản này đã có gói.</string>
+    <string name="app_plans_other_account">Gói trên Tài khoản Google này thuộc về một tài khoản RHOBEAR khác. Hãy đăng nhập bằng tài khoản đó để dùng.</string>
+    <string name="app_plans_paid_not_open">Bạn đã thanh toán, nhưng chúng tôi chưa mở được gói của bạn. Bạn sẽ không phải trả hai lần.</string>
+    <string name="app_plans_failed">Không lấy được gói. Hãy thử lại.</string>
+    <string name="app_plans_delete_first">Google Play vẫn đang gia hạn gói của bạn. Hãy hủy ở đó trước, rồi xóa tài khoản.</string>
     <string name="app_pairing_invalid_code">Đó không phải là mã ghép cặp OpenRho. Trong OpenRho desktop trên máy chủ của bạn, mở Cài đặt → Ghép cặp, rồi quét mã QR hoặc sao chép liên kết của nó.</string>
     <string name="app_pairing_unusable_address">Không thể dùng “%1$s” từ mã ghép cặp này vì địa chỉ này %2$s.</string>
     <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost, nên %1$s này không thể truy cập được. Thay vào đó, hãy ghép cặp từ Cài đặt → Ghép cặp trong OpenRho desktop, cách này hoạt động trên mọi mạng.</string>

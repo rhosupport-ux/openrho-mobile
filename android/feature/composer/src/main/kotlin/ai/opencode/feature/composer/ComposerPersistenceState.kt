@@ -115,6 +115,8 @@ data class PersistedComposerState(
         val mentions: OpenCodeAutocompleteMentions? = null,
         val chips: List<ComposerAutocompleteChip> = emptyList(),
         val quotes: List<ComposerQuote> = emptyList(),
+        val connectors: List<String> = emptyList(),
+        val chatHome: String? = null,
     )
 
     @Serializable

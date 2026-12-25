@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">%1$s-თან დაკავშირება ვერ მოხერხდა</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">%1$s-თან დაკავშირება ვერ მოხერხდა</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">სერვერი</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">სახელი</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s-თან კავშირი დამყარებულია</string>
     <string name="app_account_your_servers">თქვენი სერვერები</string>
-    <string name="app_account_sign_in_rhobear">შესვლა RHOBEAR-ით</string>
     <string name="app_account_sign_in_hint">შედით RHOBEAR-ში, რომ თქვენს ანგარიშზე არსებულ სერვერებზე წვდომა გქონდეთ ნებისმიერი ადგილიდან — მისამართი და პაროლი არ დაგჭირდებათ.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">მაგიერად გამომიგზავნეთ ბმული ელფოსტაზე</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">თქვენი შესვლა RHOBEAR-ში დასრულდა. ხელახლა შედით, რომ თქვენი სერვერები ნახოთ.</string>
     <string name="app_account_expired">შესვლა ძალიან დიდხანს გაგრძელდა და ვადა ამოიწურა. ხელახლა სცადეთ.</string>
     <string name="app_account_failed">შესვლა არ დასრულდა (%1$s). ხელახლა სცადეთ.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">გეგმა</string>
+    <string name="app_plans_per_month">თვეში %1$s</string>
+    <string name="app_plans_get">აიღეთ %1$s</string>
+    <string name="app_plans_terms">ყოველთვე ახლდება ამ ფასად, სანამ Google Play-ში არ გააუქმებთ.</string>
+    <string name="app_plans_credits_left">დარჩენილია %1$s კრედიტი %2$s-დან</string>
+    <string name="app_plans_renews">განახლდება: %1$s</string>
+    <string name="app_plans_ends">სრულდება: %1$s</string>
+    <string name="app_plans_manage">მართვა Google Play-ში</string>
+    <string name="app_plans_pending">Google Play ჯერ კიდევ ელოდება თქვენს გადახდას. გეგმა გაიხსნება, როცა ის მოვა.</string>
+    <string name="app_plans_has_one">ამ ანგარიშს უკვე აქვს გეგმა.</string>
+    <string name="app_plans_other_account">ამ Google ანგარიშის გეგმა სხვა RHOBEAR ანგარიშს ეკუთვნის. გამოსაყენებლად შედით იმ ანგარიშით.</string>
+    <string name="app_plans_paid_not_open">თქვენ გადაიხადეთ, მაგრამ გეგმის გახსნა ჯერ ვერ მოხერხდა. ორჯერ არ გადაიხდით.</string>
+    <string name="app_plans_failed">გეგმის მიღება ვერ მოხერხდა. სცადეთ ხელახლა.</string>
+    <string name="app_plans_you_renews">განახლდება: %1$s</string>
+    <string name="app_plans_you_ends">სრულდება: %1$s</string>
+    <string name="app_plans_you_google">ამ გეგმის მფლობელი Google-ია, ამიტომ გააუქმეთ ის პირდაპირ Google-ის გვერდზე.</string>
+    <string name="app_plans_you_ended">თქვენი გეგმა სრულდება: %1$s. მანამდე ყველაფერი თქვენ გრჩებათ.</string>
+    <string name="app_plans_cancel_title">%1$s-ის გაუქმება?</string>
+    <string name="app_plans_cancel_did_since">რა ისარგებლეთ მისით %1$s-დან</string>
+    <string name="app_plans_cancel_did">რა ისარგებლეთ მისით</string>
+    <string name="app_plans_cancel_until">თქვენი გეგმა %1$s-მდე მუშაობს. მანამდე ყველაფერი თქვენ გრჩებათ. ამის შემდეგ ამ გეგმის კრედიტები აღარ მოქმედებს.</string>
+    <string name="app_plans_cancel_credit">თავად შეძენილი კრედიტი თქვენ გრჩებათ.</string>
+    <string name="app_plans_cancel_why">რატომ? მხოლოდ თუ გსურთ.</string>
+    <string name="app_plans_cancel_why_costs">ზედმეტად ძვირია</string>
+    <string name="app_plans_cancel_why_unused">საკმარისად არ ვისარგებლე</string>
+    <string name="app_plans_cancel_why_missing">რაღაც არ არის</string>
+    <string name="app_plans_cancel_why_broken">რაღაც არ მუშაობდა</string>
+    <string name="app_plans_cancel_why_once">მხოლოდ ერთხელ დამჭირა</string>
+    <string name="app_plans_cancel_keep">ჩემი გეგმა დამრჩეს</string>
+    <string name="app_plans_cancel_at_google">Google-ში გაუქმება</string>
+    <string name="app_plans_delete_first">Google Play ჯერ კიდევ აახლებს თქვენს გეგმას. ჯერ იქ გააუქმეთ, შემდეგ წაშალეთ ანგარიში.</string>
     <string name="app_pairing_invalid_code">ეს OpenRho-ის დაწყვილების კოდი არ არის. თქვენს სერვერზე OpenRho-ს დესკტოპ აპში გახსენით პარამეტრები → დაწყვილება, შემდეგ დაასკანირეთ QR კოდი ან დააკოპირეთ ბმული.</string>
     <string name="app_pairing_unusable_address">დაწყვილების კოდიდან „%1$s“ ვერ გამოვიყენეთ: ის %2$s.</string>
     <string name="app_pairing_loopback">ეს სერვერი მხოლოდ localhost-ზე უსმენს, ამიტომ ეს %1$s მასთან ვერ დაკავშირდება. ამის ნაცვლად დააწყვილეთ OpenRho-ს დესკტოპ აპში, პარამეტრები → დაწყვილება განყოფილებიდან — ეს მეთოდი ნებისმიერი ქსელიდან მუშაობს.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">ჩასვით დაწყვილების ბმული OpenRho დესკტოპიდან (პარამეტრები → დაწყვილება) ან გამოიყენეთ მისამართი და პაროლი, რომლებითაც თქვენი OpenRho სერვერი მუშაობს.</string>
     <string name="app_server_form_hint_edit_paired">ცვლილებები სერვერთან დაკავშირებისას შეინახება. ეს სერვერი დაწყვილებულია, ამიტომ მისი პაროლი სესიის ტოკენია; შეცვლის ნაცვლად დაასკანირეთ დაწყვილების ახალი კოდი.</string>
     <string name="app_server_form_hint_edit">ცვლილებები სერვერთან დაკავშირებისას შეინახება.</string>
+    <string name="app_account_unreachable">შესვლა ამჟამად მიუწვდომელია. შეამოწმეთ ინტერნეტი ან სანაცვლოდ დააკავშირეთ თქვენი სერვერი.</string>
 </resources>

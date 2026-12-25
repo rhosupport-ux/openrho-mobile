@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Բողոքել այս պատասխանից</string>
     <string name="transcript_reply_listen_description">Լսել պատասխանը</string>
-    <string name="transcript_reply_listen_loading">Պատասխանի ձայնագրությունը բեռնվում է</string>
     <string name="transcript_reply_listen_pause">Դադարեցնել</string>
     <string name="transcript_reply_listen_resume">Շարունակել</string>
-    <string name="transcript_reply_listen_failed">Չհաջողվեց նվագարկել այս պատասխանը</string>
-    <string name="transcript_reply_listen_unavailable">Լսելը հասանելի չէ այս սերվերում</string>
+    <string name="transcript_reply_listen_stop">Դադարեցնել լսելը</string>
+    <string name="transcript_reply_listen_retry">Նորից լսել</string>
+    <string name="transcript_listen_back">15 վայրկյան հետ</string>
+    <string name="transcript_listen_forward">15 վայրկյան առաջ</string>
+    <string name="transcript_listen_speed">Արագություն</string>
+    <string name="transcript_listen_ready">Ձայնը պատրաստվում է…</string>
+    <string name="transcript_listen_volume">Ձայնի ուժգնությունը լրիվ իջեցված է։</string>
+    <string name="transcript_listen_busy">Զանգն օգտագործում է ձայնը։ Կրկին փորձելու համար հպեք ! նշանին։</string>
+    <string name="transcript_listen_no_sound">Ձայն չկա։ Այլ ձայնի համար հպեք ! նշանին։</string>
+    <string name="transcript_listen_no_voice">Այս հեռախոսը կարդալու ձայն չունի։ Ավելացրեք Android-ի տեքստից խոսք կարգավորումներում։</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Պատճենման սխալ</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Թարմացումներ</string>
     <string name="transcript_thought">Միտք</string>
     <string name="transcript_thinking">Մտածում</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Մտածել է %1$s</string>
+    <string name="transcript_seconds">%1$d վրկ</string>
+    <string name="transcript_minutes_seconds">%1$d ր %2$d վրկ</string>
+    <string name="transcript_thought_not_shared">Այս մոդելը չկիսվեց իր մտքերով։</string>
+    <string name="transcript_thought_summary">Սա ամփոփում է։ Մոդելի ստեղծողը չի ուղարկում ամբողջական մտքերը։</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d միտք</item>
         <item quantity="other">%1$d միտք</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Օգտագործվել է %1$d գործիք</item>
-        <item quantity="other">Օգտագործվել է %1$d գործիք</item>
     </plurals>
 
     <!-- Question rows -->

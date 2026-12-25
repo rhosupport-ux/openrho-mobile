@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Kunne ikke forbinde til %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Kunne ikke forbinde til %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">serveren</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Navn</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Forbundet til %1$s</string>
     <string name="app_account_your_servers">Dine servere</string>
-    <string name="app_account_sign_in_rhobear">Log ind med RHOBEAR</string>
     <string name="app_account_sign_in_hint">Log ind på RHOBEAR for at nå serverne på din konto fra hvor som helst – helt uden adresse eller adgangskode.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Send mig et loginlink i stedet</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Din RHOBEAR-login er afsluttet. Log ind igen for at se dine servere.</string>
     <string name="app_account_expired">Loginet tog for lang tid og udløb. Prøv igen.</string>
     <string name="app_account_failed">Loginet blev ikke fuldført (%1$s). Prøv igen.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Abonnement</string>
+    <string name="app_plans_per_month">%1$s om måneden</string>
+    <string name="app_plans_get">Få %1$s</string>
+    <string name="app_plans_terms">Fornyes hver måned til denne pris, indtil du opsiger det i Google Play.</string>
+    <string name="app_plans_credits_left">%1$s af %2$s kreditter tilbage</string>
+    <string name="app_plans_renews">Fornyes den %1$s</string>
+    <string name="app_plans_ends">Slutter den %1$s</string>
+    <string name="app_plans_manage">Administrer i Google Play</string>
+    <string name="app_plans_pending">Google Play venter stadig på din betaling. Dit abonnement åbner, når den kommer.</string>
+    <string name="app_plans_has_one">Denne konto har allerede et abonnement.</string>
+    <string name="app_plans_other_account">Abonnementet på denne Google-konto tilhører en anden RHOBEAR-konto. Log ind med den for at bruge det.</string>
+    <string name="app_plans_paid_not_open">Du har betalt, men vi kunne ikke åbne dit abonnement endnu. Du kommer ikke til at betale to gange.</string>
+    <string name="app_plans_failed">Kunne ikke hente abonnementet. Prøv igen.</string>
+    <string name="app_plans_you_renews">Fornyes %1$s</string>
+    <string name="app_plans_you_ends">Slutter %1$s</string>
+    <string name="app_plans_you_google">Google administrerer dette abonnement, så du opsiger det på Googles egen side.</string>
+    <string name="app_plans_you_ended">Dit abonnement slutter den %1$s. Du beholder alt indtil da.</string>
+    <string name="app_plans_cancel_title">Opsig %1$s?</string>
+    <string name="app_plans_cancel_did_since">Hvad du har brugt det til siden %1$s</string>
+    <string name="app_plans_cancel_did">Hvad du har brugt det til</string>
+    <string name="app_plans_cancel_until">Dit abonnement løber indtil %1$s. Du beholder alt indtil da. Derefter udløber kreditterne fra dette abonnement.</string>
+    <string name="app_plans_cancel_credit">Kredit, du selv har købt, forbliver din.</string>
+    <string name="app_plans_cancel_why">Hvorfor? Kun hvis du har lyst til at dele det.</string>
+    <string name="app_plans_cancel_why_costs">Koster for meget</string>
+    <string name="app_plans_cancel_why_unused">Jeg bruger det ikke nok</string>
+    <string name="app_plans_cancel_why_missing">Der mangler noget</string>
+    <string name="app_plans_cancel_why_broken">Noget virkede ikke</string>
+    <string name="app_plans_cancel_why_once">Havde kun brug for det én gang</string>
+    <string name="app_plans_cancel_keep">Behold mit abonnement</string>
+    <string name="app_plans_cancel_at_google">Opsig hos Google</string>
+    <string name="app_plans_delete_first">Google Play fornyer stadig dit abonnement. Opsig det først der, og slet så din konto.</string>
     <string name="app_pairing_invalid_code">Det er ikke en OpenRho-parringskode. Åbn Indstillinger → Parrer i OpenRho desktop på din server, og scan derefter QR-koden eller kopier linket.</string>
     <string name="app_pairing_unusable_address">Kunne ikke bruge “%1$s” fra denne parringskode, fordi den %2$s.</string>
     <string name="app_pairing_loopback">Den server lytter kun på localhost, så denne %1$s kan ikke få forbindelse til den. Par i stedet via Indstillinger → Parrer i OpenRho desktop, som virker fra ethvert netværk.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Indsæt parringslinket fra Indstillinger → Parrer i OpenRho desktop, eller brug den adresse og adgangskode, din OpenRho-server kører med.</string>
     <string name="app_server_form_hint_edit_paired">Ændringer gemmes, når serveren forbindes. Denne server blev parret, så adgangskoden er et sessionstoken. Scan en ny parringskode i stedet for at ændre den.</string>
     <string name="app_server_form_hint_edit">Ændringer gemmes, når serveren forbindes.</string>
+    <string name="app_account_unreachable">Kan ikke få forbindelse til login lige nu. Tjek dit internet, eller forbind din server i stedet.</string>
 </resources>

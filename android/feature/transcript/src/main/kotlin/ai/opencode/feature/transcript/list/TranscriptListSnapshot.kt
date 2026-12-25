@@ -96,12 +96,19 @@ data class TranscriptListSnapshot(
                 null
             }
 
+            // What follows the last prompt, while its turn runs.
+            val runningTurn: Set<String> = if (configuration.isRunning) {
+                entryRows.takeLastWhile { (_, row) -> row.entry !is TranscriptEntry.UserGroup }.mapTo(HashSet()) { it.first }
+            } else {
+                emptySet()
+            }
+
             fun admit(list: List<Pair<String, MessageRow>>): List<TranscriptItemID> = list.mapNotNull { (stableID, row) ->
                 if (rows.containsKey(stableID)) return@mapNotNull null
                 rows[stableID] = row
                 when (row) {
                     is MessageRow.Entry -> {
-                        var p = RowProps(isGrowing = stableID == growingStableID)
+                        var p = RowProps(isGrowing = stableID == growingStableID, isRunningTurn = row.entry is TranscriptEntry.ToolGroup && stableID in runningTurn)
                         val entry = row.entry
                         if (!configuration.isRunning && configuration.sessionID != null && entry is TranscriptEntry.UserGroup &&
                             row.failure == null && row.note == null &&

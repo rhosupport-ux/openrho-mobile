@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Merkja sem\nlesna</string>
     <string name="drawer_catch_up_swipe_keep_unread">Halda\nólesinni</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Fyrir þig</string>
+    <string name="drawer_for_you_leave_description">Hætta við Fyrir þig</string>
+    <string name="drawer_for_you_later">Síðar</string>
+    <string name="drawer_for_you_done">Lokið</string>
+    <string name="drawer_for_you_sent">Sent</string>
+    <string name="drawer_for_you_open_action">Sjá hvað fulltrúar þínir sýna þér og spyrja þig</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Loka setulista</string>
 
@@ -20,6 +28,10 @@
     <string name="drawer_delete_session_title">Eyða „%1$s“?</string>
     <string name="drawer_delete_session_message">Þetta fjarlægir setuna af netþjóninum fyrir öll biðlaraforrit.</string>
     <string name="drawer_new_session">Ný seta</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Seta</string>
+    <string name="drawer_side_code">Kóði</string>
+    <string name="drawer_side_label">Seta eða kóði</string>
     <string name="drawer_start_voice_call_description">Hefja símtal</string>
 
     <!-- Archived page -->
@@ -81,8 +93,6 @@
     <string name="drawer_delete_sessions_message">Þetta fjarlægir þær af netþjóninum fyrir öll biðlaraforrit.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Þarf svar frá þér</string>
-    <string name="drawer_inbox_working">Að vinna</string>
     <string name="drawer_inbox_unread">Ólesið</string>
 
     <!-- Drawer button -->
@@ -130,8 +140,8 @@
     <string name="drawer_row_pinned_state">Fest</string>
     <string name="drawer_row_muted_state">Þögguð</string>
     <string name="drawer_row_hidden_state">Faldar</string>
-    <string name="drawer_row_needs_input_state">Þarf svar frá þér</string>
-    <string name="drawer_row_working_state">Að vinna</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Startað af %1$s</string>
     <string name="drawer_row_unread_state">Ólesið</string>
     <string name="drawer_row_unsent_failed_state">Ekki tókst að senda</string>
     <string name="drawer_row_unsent_sending_state">Sendir</string>
@@ -180,4 +190,5 @@
     <string name="drawer_appearance_preview_change_scroll">Halda skrunstöðunni á meðan texti berst.</string>
     <string name="drawer_appearance_preview_change_tools">Gera **framvindu verkfæra** auðvelda yfirferðar.</string>
     <string name="drawer_notifications_change_error">Ekki tókst að breyta tilkynningum. Reyndu aftur.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Netþjónninn þinn þarf nýari OpenRho</string>
 </resources>

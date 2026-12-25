@@ -14,6 +14,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Segna come\nletta</string>
     <string name="drawer_catch_up_swipe_keep_unread">Mantieni\nda leggere</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Per te</string>
+    <string name="drawer_for_you_leave_description">Esci da Per te</string>
+    <string name="drawer_for_you_later">Più tardi</string>
+    <string name="drawer_for_you_done">Fatto</string>
+    <string name="drawer_for_you_sent">Inviato</string>
+    <string name="drawer_for_you_open_action">Vedi cosa ti mostrano e ti chiedono i tuoi agenti</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Chiudi elenco sessioni</string>
 
@@ -21,6 +29,10 @@
     <string name="drawer_delete_session_title">Eliminare “%1$s”?</string>
     <string name="drawer_delete_session_message">La sessione verrà rimossa dal server per tutti i client.</string>
     <string name="drawer_new_session">Nuova sessione</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sessione</string>
+    <string name="drawer_side_code">Codice</string>
+    <string name="drawer_side_label">Sessione o Codice</string>
     <string name="drawer_start_voice_call_description">Avvia chiamata vocale</string>
 
     <!-- Archived page -->
@@ -85,8 +97,6 @@
     <string name="drawer_delete_sessions_message">Verranno rimosse dal server per tutti i client.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Serve il tuo intervento</string>
-    <string name="drawer_inbox_working">In elaborazione</string>
     <string name="drawer_inbox_unread">Da leggere</string>
 
     <!-- Drawer button -->
@@ -134,8 +144,8 @@
     <string name="drawer_row_pinned_state">Fissata</string>
     <string name="drawer_row_muted_state">Silenziata</string>
     <string name="drawer_row_hidden_state">Nascosta</string>
-    <string name="drawer_row_needs_input_state">Serve il tuo intervento</string>
-    <string name="drawer_row_working_state">In elaborazione</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Avviato da %1$s</string>
     <string name="drawer_row_unread_state">Da leggere</string>
     <string name="drawer_row_unsent_failed_state">Invio non riuscito</string>
     <string name="drawer_row_unsent_sending_state">Invio</string>
@@ -190,4 +200,5 @@
     <string name="drawer_appearance_preview_change_scroll">Mantenere la posizione di scorrimento mentre arriva il testo.</string>
     <string name="drawer_appearance_preview_change_tools">Rendere **l\'avanzamento degli strumenti** facile da leggere.</string>
     <string name="drawer_notifications_change_error">Impossibile modificare le notifiche. Riprova.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Il tuo server ha bisogno di una versione più recente di OpenRho.</string>
 </resources>

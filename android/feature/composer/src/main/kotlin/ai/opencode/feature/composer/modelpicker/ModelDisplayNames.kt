@@ -43,6 +43,13 @@ data class ModelDisplayNames(val entries: List<Entry> = emptyList()) {
         return if (names.size == 1) names.first() else null
     }
 
+    /** A chat's model in a list, short ("Opus 5.5"): the computer's own name for it, else one made from its id. */
+    fun shortName(ref: OpenCodeModelRef): String =
+        OpenCodeModel(
+            modelID = ref.id, providerID = ref.providerID,
+            name = name(ref) ?: unambiguousName(ref) ?: prettify(ref.id),
+        ).shortName
+
     companion object {
         private const val LIMIT = 1024
 

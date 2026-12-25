@@ -233,11 +233,16 @@ class AppFeatureTests {
             val firstServer = OpenCodeClient.liveValue.redeemPairing(link!!)
             assertEquals("1790000000.synthetic_token_signature", firstServer.password)
             assertEquals(1, fixture.requests.count { it.path == "/auth/connect/synth_code_1" })
+            // The computer lists the phone by its model; the name goes along with the code only.
+            for (header in listOf("X-OpenCode-Device-Name", "X-OpenRho-Device-Model")) {
+                assertTrue(fixture.requests.first().headers.any { (name, value) -> name.equals(header, ignoreCase = true) && value.isNotEmpty() })
+            }
+            assertTrue(firstServer.headers.isEmpty())
 
             // A second attempt (e.g. after a browser preview consumed the code) fails once with 401 and no retry.
             val error = expectClientError { OpenCodeClient.liveValue.redeemPairing(link) }
             assertEquals(401, error.statusCode)
-            assertEquals("This pairing code expired or was already used. Make a fresh one in OpenRho desktop (Settings → Pairing).", error.message)
+            assertEquals("This pairing code expired or was already used. Make a fresh one in OpenRho on your computer: Machines → Pair a Phone (older versions: Settings → Pairing).", error.message)
             assertEquals(2, fixture.requests.count { it.path == "/auth/connect/synth_code_1" })
         } finally {
             fixture.close()

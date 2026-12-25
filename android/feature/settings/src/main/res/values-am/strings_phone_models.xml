@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">በዚህ %1$s ላይ ያሉ ሞዴሎች</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">በዚህ %1$s ላይ ሞዴል ተጠቀም</string>
+    <string name="settings_phone_models_chat">ክፍለ ጊዜ ጀምር</string>
+    <string name="settings_phone_models_cannot_run">ሞዴሎች በዚህ %1$s ላይ አይሰሩም። አዲስ ዓይነት ፕሮሰሰር ያስፈልጋቸዋል።</string>
+    <string name="settings_phone_models_reading">በዚህ %1$s ላይ ያለውን በማጣራት ላይ</string>
+    <string name="settings_phone_models_no_internet">አሁን በይነመረብ የለም።</string>
+    <string name="settings_phone_models_no_internet_more">እዚህ ያሉ ሞዴሎች መልስ ይሰጣሉ። ማውረዶችና ፍለጋ ለ Wi-Fi ወይም ለሞባይል ዳታ ይጠብቃሉ።</string>
+    <string name="settings_phone_models_note_ready">%1$s ዝግጁ ነው።</string>
+    <string name="settings_phone_models_note_freed">%1$s ተሰርዟል። %2$s እንደገና ነጻ ነው።</string>
+    <string name="settings_phone_models_note_deleted">%1$s ተሰርዟል።</string>
+    <string name="settings_phone_models_on_phone">በዚህ %1$s ላይ</string>
+    <string name="settings_phone_models_empty">በዚህ %1$s ላይ እስካሁን ምንም የለም።</string>
+    <string name="settings_phone_models_empty_offered">በዚህ %1$s ላይ እስካሁን ምንም የለም። በ«እዚህ ጥሩ ይሰራል» ስር ያሉ ሞዴሎች ይረከዋል።</string>
+    <string name="settings_phone_models_space_none">እስካሁን ቦታ አልተይዘም።</string>
+    <string name="settings_phone_models_space_used">%1$s ተይዟል።</string>
+    <string name="settings_phone_models_space">%1$s ተይዟል፣ %2$s ነጻ።</string>
+    <string name="settings_phone_models_runs_well_here">እዚህ ጥሩ ይሰራል</string>
+    <string name="settings_phone_models_runs_slowly">ይሰራል፣ ግን በዘገየ</string>
+    <string name="settings_phone_models_runs_slowly_more">እነዚህ እዚህ መልስ ይሰጣሉ፣ ግን ለእያንዳንዱው የሚፈጀው ጊዜ ይረዝማል።</string>
+    <string name="settings_phone_models_too_big">ለዚህ %1$s በጣም ትልቅ ነው</string>
+    <string name="settings_phone_models_too_big_more">እነዚህ ካለው የሚበልጥ ማህደረ ትውስታ ይፈልጋሉ። ምን እንዳለ ለማወቅ እዚህ ቀምጠዋል።</string>
+    <string name="settings_phone_models_fits">ለዚህ %1$s ይረከዋል</string>
+    <string name="settings_phone_models_runs_well">ጥሩ ይሰራል</string>
+
+    <string name="settings_phone_models_in_use">በአጠቃቀም ላይ</string>
+    <string name="settings_phone_models_ready">ዝግጁ</string>
+    <string name="settings_phone_models_paused">ለአፍታ ቆሟል</string>
+    <string name="settings_phone_models_checking">በማጣራት ላይ</string>
+    <string name="settings_phone_models_checking_file">ፋይሉን በማጣራት ላይ</string>
+    <string name="settings_phone_models_waits_for">ለ %1$s ይጠብቃል</string>
+    <string name="settings_phone_models_paused_at">በ%1$s ላይ ቆሟል</string>
+    <string name="settings_phone_models_downloading">%1$s በማውረድ ላይ</string>
+    <string name="settings_phone_models_download">አውርድ</string>
+    <string name="settings_phone_models_pause">ለአፍታ አቁም</string>
+    <string name="settings_phone_models_resume">መቀጠል</string>
+    <string name="settings_phone_models_use">ተጠቀም</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s ከ %2$s</string>
+
+    <string name="settings_phone_models_no_space">ይህ %1$s ይፈልጋል፣ ይህ %3$s ደግሞ %2$s ነጻ አለው። ገለገል ቦታ አስፍታ፣ ከዚያ እንደገና ሞክር።</string>
+    <string name="settings_phone_models_needs_wifi">ማውረዶች ለ Wi-Fi ይጠብቃሉ። Wi-Fi ይክፈቱ፣ ወይም ለሞባይል ዳታ ይስማሙ።</string>
+    <string name="settings_phone_models_offline">አሁን በይነመረብ የለም። Wi-Fi ወይም ሞባይል ዳታ ይመልከቱ፣ ከዚያ እንደገና ሞክር።</string>
+    <string name="settings_phone_models_gated">Hugging Face ይህን ፋይል እስኪሰጥ ድረስ የደራሹን መመሪያዎች የቀበለ መለያ ይፈልጋል። የሞዴሉን ገጽ ክፈት፣ መመሪያዎቹን ተቀበል፣ ከዚያ እንደገና ሞክር።</string>
+    <string name="settings_phone_models_gone">የደራሹ ይህን ፋይል አውርዶታል። ምንም አልተቀመጠም። ከዝርዝሩ አስወግድ።</string>
+    <string name="settings_phone_models_wrong_file">የፋይሉ ጣት አሻራ ከተጠበቀው ጋር አልተመሳሰለም፤ ስለዚህ ተወግዷል። ምንም አልቀረም። እንደገና ሞክር።</string>
+    <string name="settings_phone_models_use_mobile">ሞባይል ዳታ ተጠቀም</string>
+    <string name="settings_phone_models_open_page">ገጹን ክፈት</string>
+    <string name="settings_phone_models_remove">አስወግድ</string>
+
+    <string name="settings_phone_models_mobile_title">ሞባይል ዳታ ይጠቀሙ?</string>
+    <string name="settings_phone_models_mobile_message">%1$s %2$s ነው። አሁን ማምጣት የእርስዎን የሞባይል ዳታ ይጠቀማል።</string>
+    <string name="settings_phone_models_wait_wifi">ለ Wi-Fi ቆይ</string>
+    <string name="settings_phone_models_delete_title">ይህን ሞዴል ሰርዝ?</string>
+    <string name="settings_phone_models_delete_message">%1$s ተመልሶ ይመጣል። በኋላ እንደገና ማግኘት ይችላሉ።</string>
+    <string name="settings_phone_models_delete_message_empty">ይህ ሞዴል ከዝርዝሩ ይወጣል። በኋላ እንደገና ማግኘት ይችላሉ።</string>
+    <string name="settings_phone_models_keep">አቆይ</string>
+
+    <string name="settings_phone_models_search">Hugging Face ፈልግ</string>
+    <string name="settings_phone_models_search_more">እያንዳንዱ ፋይል ከመገኘትዎ በፊት እዚህ እንዴት እንደሚሰራ ይናገራል።</string>
+    <string name="settings_phone_models_search_field">የሞዴል ስም ወይም ደራሽ</string>
+    <string name="settings_phone_models_search_hint">ቢያንስ ሁለት ፊደላት ይጻፉ።</string>
+    <string name="settings_phone_models_searching">በመፈለግ ላይ</string>
+    <string name="settings_phone_models_search_none">“%1$s” ጋር የሚዛመድ ሞዴል የለም።</string>
+    <string name="settings_phone_models_search_none_more">የሞዴሉን ፈጣሪ በስም ይፈልጉ፣ ወይም ያነሱ ቃላትን ይጠቀሙ።</string>
+    <string name="settings_phone_models_search_offline">ፍለጋው በይነመረብ ያስፈልገዋል። Wi-Fiን ወይም የሞባይል ዳታን ይመልከቱ፣ ከዚያ እንደገና ይሞክሩ።</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face በዚህ %1$s ላይ የተቀመጠውን ቁልፍ አልተቀበለም። አዲስ ቁልፍ ከዚህ በታች ይለጥፉ።</string>
+    <string name="settings_phone_models_search_failed">Hugging Faceን መፈለግ አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="settings_phone_models_search_gated">Hugging Face የፈጣሪውን ውል የተቀበለ መለያ ይፈልጋል። የሞዴሉን ገጽ ክፈት።</string>
+    <string name="settings_phone_models_needs_account">መለያ ያስፈልገዋል</string>
+
+    <string name="settings_phone_models_files">ፋይሎች</string>
+    <string name="settings_phone_models_files_more">እያንዳንዱ ፋይል በዚህ %1$s ላይ እንዴት እንደሚሰራ ይናገራል። የሚፈልጉትን አውርድ።</string>
+    <string name="settings_phone_models_files_checking">ፋይሎቹን በማጣራት ላይ</string>
+    <string name="settings_phone_models_files_none">ይህ ሞዴል በዚህ %1$s ሊነበብ የሚችል ፋይል የለውም።</string>
+    <string name="settings_phone_models_files_failed">የዚህን ሞዴል ፋይሎች ማሳየት አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="settings_phone_models_add_failed">ይህን ሞዴል መጨመር አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="settings_phone_models_no_check_value">ድረ ገጹ ለዚህ ፋይል የማረጋገጫ እሴት አላዘገበም፣ ስለዚህ ማረጋገጥ አይቻልም።</string>
+    <string name="settings_phone_models_no_version">ድረ ገጹ ቋሚ ስሪት አላሰየም። እንደገና ይሞክሩ።</string>
+
+    <string name="settings_phone_models_own_key">የራሴ ቁልፍ ተጠቀም</string>
+    <string name="settings_phone_models_key_title">የእርስዎ Hugging Face ቁልፍ</string>
+    <string name="settings_phone_models_key_asked">ይህ ሞዴል ቁልፍ ይፈልጋል</string>
+    <string name="settings_phone_models_key_field">የእርስዎ Hugging Face ቁልፍ</string>
+    <string name="settings_phone_models_key_saved">ቁልፍ ተቀምጧል። ለመቀየር ሌላ ቁልፍ ይለጥፉ።</string>
+    <string name="settings_phone_models_key_more">በዚህ %1$s ላይ ብቻ ይቀመጣል፣ ቁልፍ የሚፈልጉ ሞዴሎች ብቻ ይጠቀሙበታል።</string>
+    <string name="settings_phone_models_key_check">ቁልፉን ፈትሽ</string>
+    <string name="settings_phone_models_key_gated">ይህን ፋይል ሳይሰጥ Hugging Face የፈጣሪውን ውል የተቀበለ መለያ ይፈልጋል።</string>
+    <string name="settings_phone_models_key_works">Hugging Face ይህን ቁልፍ ይቀበላል።</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face ያንን ቁልፍ አልተቀበለም። በገጹ ላይ ያረጋግጡት፣ ከዚያ እንደገና ይለጥፉት።</string>
+    <string name="settings_phone_models_key_none">እስካሁን ቁልፍ አልተቀመጠም። በመጀመሪያ ቁልፍዎን ይለጥፉ።</string>
+    <string name="settings_phone_models_key_offline">በይነመረብ ስለሌለ ቁልፉ አሁን መፈተሽ አይቻልም። ሲኖር እንደገና ይሞክሩ።</string>
+    <string name="settings_phone_models_key_failed">ቁልፉን መፈተሽ አልተቻለም። እንደገና ይሞክሩ።</string>
+    <string name="settings_phone_models_key_status">Hugging Face %1$d ብሎ መለሰ። በኋላ እንደገና ይሞክሩ።</string>
+
+    <string name="settings_phone_models_line_code">ኮድ ይጽፋል፣ ያረጋግጣል።</string>
+    <string name="settings_phone_models_line_questions_code">ጥያቄዎችን ይመልሳል፣ ለኮድም ይረዳል።</string>
+    <string name="settings_phone_models_line_short_writing">አጭር ጥያቄዎችን ይመልሳል፣ ጽሑፍዎንም ያስተካክላል።</string>
+    <string name="settings_phone_models_line_questions_notes">ጥያቄዎችን ይመልሳል፣ ረጅም ማስታወሻዎችን ያጠቃልላል።</string>
+    <string name="settings_phone_models_line_questions_writing">ጥያቄዎችን ይመልሳል፣ ጽሑፍዎንም ያስተካክላል።</string>
+    <string name="settings_phone_models_line_short">አጭር ጥያቄዎችን ይመልሳል።</string>
+    <string name="settings_phone_models_voices">ድምፆች</string>
+    <string name="settings_phone_models_line_voice">መልሶችን በእንግሊዝኛ ጮክ ብሎ ያነባል። ድምፁ የAlba MacKenna ነው፣ ያቀረበው Kyutai ነው።</string>
+    <string name="settings_phone_models_line_quick">አጭር ጥያቄዎችን በፍጥነት ይመልሳል።</string>
+    <string name="settings_phone_models_line_found">ጥያቄዎችን ይመልሳል።</string>
+</resources>

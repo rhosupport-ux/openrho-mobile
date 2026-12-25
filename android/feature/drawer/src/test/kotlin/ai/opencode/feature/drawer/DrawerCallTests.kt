@@ -13,7 +13,9 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.TestStore
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.voice.ServerVoiceSupport
 import ai.opencode.feature.voice.VoiceFeature
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -192,12 +194,24 @@ class DrawerCallTests {
     }
 
     @Test
-    fun theButtonFollowsTheComposersOnlyShowingWithVoiceSetUp() = runTest {
+    fun theButtonIsGoneOnlyWhileNothingCouldAnswer() = runTest {
         voiceSetUp(false)
         val state = context.read { home().showing(newer) }
+        assertTrue("A computer that has not said yet is asked by the call", context.read { state.drawerShowsCallButton })
+        context.read { shared(VoiceSharedKeys.serverVoiceSupportByServer).set(mapOf(server.persistenceID to ServerVoiceSupport.unsupported)) }
         assertFalse(context.read { state.drawerShowsCallButton })
         voiceSetUp(true)
         assertTrue(context.read { state.drawerShowsCallButton })
+    }
+
+    @Test
+    fun theFirstTapTurnsVoiceOn() = runTest {
+        voiceSetUp(false)
+        val store = store(backgroundScope) { home().showing(newer) }
+        store.send(HomeFeature.Action.DrawerCallTapped)
+        store.receive(voiceTapped)
+        assertTrue(context.read { shared(SharedKeys.voiceModeEnabled).value })
+        assertEquals("ses_newer", store.state.sessionDetail?.voice?.target?.sessionID)
     }
 
     @Test

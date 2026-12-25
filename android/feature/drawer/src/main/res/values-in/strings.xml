@@ -12,6 +12,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Tandai sudah\ndibaca</string>
     <string name="drawer_catch_up_swipe_keep_unread">Tetap\nbelum dibaca</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Untuk Anda</string>
+    <string name="drawer_for_you_leave_description">Keluar dari Untuk Anda</string>
+    <string name="drawer_for_you_later">Nanti</string>
+    <string name="drawer_for_you_done">Selesai</string>
+    <string name="drawer_for_you_sent">Terkirim</string>
+    <string name="drawer_for_you_open_action">Lihat apa yang agen tunjukkan dan tanyakan kepada Anda</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Tutup daftar sesi</string>
 
@@ -19,6 +27,10 @@
     <string name="drawer_delete_session_title">Hapus “%1$s”?</string>
     <string name="drawer_delete_session_message">Sesi ini akan dihapus dari server untuk semua klien.</string>
     <string name="drawer_new_session">Sesi baru</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Sesi</string>
+    <string name="drawer_side_code">Kode</string>
+    <string name="drawer_side_label">Sesi atau Kode</string>
     <string name="drawer_start_voice_call_description">Mulai panggilan suara</string>
 
     <!-- Archived page -->
@@ -77,8 +89,6 @@
     <string name="drawer_delete_sessions_message">Sesi-sesi ini akan dihapus dari server untuk semua klien.</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Perlu masukan Anda</string>
-    <string name="drawer_inbox_working">Bekerja</string>
     <string name="drawer_inbox_unread">Belum dibaca</string>
 
     <!-- Drawer button -->
@@ -126,8 +136,8 @@
     <string name="drawer_row_pinned_state">Disematkan</string>
     <string name="drawer_row_muted_state">Dibisukan</string>
     <string name="drawer_row_hidden_state">Disembunyikan</string>
-    <string name="drawer_row_needs_input_state">Perlu masukan Anda</string>
-    <string name="drawer_row_working_state">Bekerja</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Dimulai oleh %1$s</string>
     <string name="drawer_row_unread_state">Belum dibaca</string>
     <string name="drawer_row_unsent_failed_state">Gagal mengirim</string>
     <string name="drawer_row_unsent_sending_state">Mengirim</string>
@@ -170,4 +180,5 @@
     <string name="drawer_appearance_preview_change_scroll">Tahan posisi gulir saat teks masuk.</string>
     <string name="drawer_appearance_preview_change_tools">Buat **progres alat** mudah dibaca.</string>
     <string name="drawer_notifications_change_error">Gagal mengubah notifikasi. Coba lagi.</string>
+    <string name="drawer_notifications_needs_newer_openrho">Server Anda perlu OpenRho yang lebih baru.</string>
 </resources>

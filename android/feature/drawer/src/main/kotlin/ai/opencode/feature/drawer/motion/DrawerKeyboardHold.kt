@@ -302,7 +302,7 @@ class DrawerKeyboardHold(
         if (keysAway) ime?.hide() else if (keysComingBack) ime?.show()
     }
 
-    /** A session or New Session was chosen in the drawer: the held card lets its keyboard go now. */
+    /** A session or New Chat was chosen in the drawer: the held card lets its keyboard go now. */
     fun cardWillChange() = letGo(leavingCard = true, now = true)
 
     /**

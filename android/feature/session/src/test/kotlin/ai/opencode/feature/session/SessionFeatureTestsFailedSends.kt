@@ -268,7 +268,7 @@ class SessionFeatureTestsFailedSends {
         store.receive(Action.MissingFolderMoveFailed::class) {
             it.copy(
                 movingFailedSendID = null,
-                failedSends = it.failedSends.map { failed -> if (failed.id == sentID) failed.copy(reason = "Couldn’t move session") else failed },
+                failedSends = it.failedSends.map { failed -> if (failed.id == sentID) failed.copy(reason = "Couldn’t move the chat") else failed },
             )
         }
         assertEquals(1, moves.value)
@@ -661,7 +661,7 @@ class SessionFeatureTestsFailedSends {
             it.copy(
                 isInterrupting = false,
                 stopAttempt = null,
-                items = listOf(OpenCodeTranscriptItem.Info(id = "info-00000000-0000-0000-0000-000000000000", text = "Couldn’t stop session")),
+                items = listOf(OpenCodeTranscriptItem.Info(id = "info-00000000-0000-0000-0000-000000000000", text = "Couldn’t stop the chat")),
             )
         }
         assertEquals("The first try and four more", 5, attempts.value)

@@ -13,6 +13,7 @@ import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.DrawerBadge
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.pruneRequests
+import ai.opencode.feature.session.state.AgentState
 import ai.opencode.feature.transcript.list.NewMessagesMark
 import ai.opencode.feature.drawer.catchup.CatchUpFeature
 import ai.opencode.server.ServerSharedKeys
@@ -169,9 +170,9 @@ fun HomeFeature.State.sessionsByPriority(): List<OpenCodeSession> {
     }
 }
 
-/** Where the first computer's ready session starts: its most recently used project, never the home folder or root sessions fall back to. */
+/** Where the first computer's ready session starts: its home folder, where Downloads is; else its most recent project. */
 val HomeFeature.State.firstSessionProject: OpenCodeProject?
-    get() = projectsByRecency.firstOrNull { !it.isHomeFolder }
+    get() = projectsByRecency.let { all -> all.firstOrNull { it.isHomeFolder } ?: all.firstOrNull() }
 
 /**
  * Root sessions only: subagents' sessions are kept for their family's activity but open from their
@@ -181,11 +182,14 @@ val HomeFeature.State.firstSessionProject: OpenCodeProject?
  */
 val HomeFeature.State.visibleSessions: List<OpenCodeSession>
     get() {
+        // With both sides, each side lists its own chats; without them the list is as it always was.
+        val side = if (chatSides.size > 1) activeChatSide else null
+        fun onSide(session: OpenCodeSession) = side == null || sideOfSession(session) == side
         if (search.isEmpty()) {
             val hidden = hiddenSessionIDs
-            return sessions.filter { it.parentID == null && !it.isArchived && it.id !in hidden }
+            return sessions.filter { it.parentID == null && !it.isArchived && it.id !in hidden && onSide(it) }
         }
-        val local = sessions.filter { it.parentID == null && !it.isArchived && it.title.contains(search, ignoreCase = true) }
+        val local = sessions.filter { it.parentID == null && !it.isArchived && it.title.contains(search, ignoreCase = true) && onSide(it) }
         val found = sessionPages.search
         if (found == null || found.results.isEmpty()) return local
         val current = found.query == search.trim()
@@ -196,6 +200,7 @@ val HomeFeature.State.visibleSessions: List<OpenCodeSession>
             // A server that ignores the parentID filter still only offers roots here.
             if (result.id in known || result.parentID != null || result.isArchived || result.id in recentlyDeletedIDs) continue
             if (!current && !result.title.contains(search, ignoreCase = true)) continue
+            if (!onSide(result)) continue
             extra += result
         }
         return local + extra
@@ -263,11 +268,20 @@ private fun HomeFeature.State.catchUpSessions(status: StatusSnapshot): List<Open
     return sessions.filter { session ->
         session.archivedMilliseconds == null && session.id !in archiving && status.needsCatchUp(session)
     }.sortedWith { a, b ->
-        val aWaiting = a.id in attention
-        val bWaiting = b.id in attention
+        val aWaiting = a.id in attention || offersForYou && a.forYou?.asks == true
+        val bWaiting = b.id in attention || offersForYou && b.forYou?.asks == true
         if (aWaiting != bWaiting) (if (aWaiting) -1 else 1) else b.updatedAt.compareTo(a.updatedAt)
     }
 }
+
+/** What the open card's buttons and swipes do. */
+val HomeFeature.State.catchUpCardKind: CatchUpFeature.CardKind
+    get() {
+        val id = catchUp?.queue?.firstOrNull()
+        if (!offersForYou || id == null) return CatchUpFeature.CardKind.Chat
+        val asks = id in attentionSessionIDs || sessions.firstOrNull { it.id == id }?.forYou?.asks == true
+        return if (asks) CatchUpFeature.CardKind.Asks else CatchUpFeature.CardKind.Shows
+    }
 
 /** The unsent session as a list row: named by its first message until the server names it. */
 val UnsentDraft.placeholderSession: OpenCodeSession
@@ -315,7 +329,7 @@ fun HomeFeature.State.openingCatchUpCard(): Pair<HomeFeature.State, Boolean> {
     val session = sessions.firstOrNull { it.id == id } ?: return this to false
     val changedSession = sessionDetail?.session?.id != id
     val (next, detail) = makeDetail(session, cachedItems = cachedTranscriptItems(session), reason = "you opened it from Catch Up")
-    return next.copy(sessionDetail = detail.copy(readsOnView = false, catchUpOpeningSeen = detail.newMessagesBaseline)) to changedSession
+    return next.copy(sessionDetail = detail.copy(readsOnView = false, catchUpOpeningSeen = detail.newMessagesBaseline, forYou = session.forYou)) to changedSession
 }
 
 /** Follows reads, answers, and new activity from any device. The open card stays until the reader moves it along. */
@@ -331,8 +345,13 @@ fun HomeFeature.State.reconcilingCatchUp(): HomeFeature.State {
         needsCatchUp = { status.needsCatchUp(it) },
         needsAttention = { it in attention },
     )
-    if (synced == stack) return this
-    return withCatchUp(synced).openingCatchUpCard().first
+    // The open card follows its agent: replaced in place, or gone when it was answered elsewhere.
+    val detail = sessionDetail
+    val card = byID[synced.queue.firstOrNull()]?.forYou
+    val shown = if (detail == null || detail.readsOnView || detail.familyRootID != synced.queue.firstOrNull() || detail.answeredForYouID != null || detail.forYou == card) this
+        else copy(sessionDetail = detail.copy(forYou = card))
+    if (synced == stack) return shown
+    return shown.withCatchUp(synced).openingCatchUpCard().first
 }
 
 fun HomeFeature.State.markingUnreadLocally(session: OpenCodeSession): HomeFeature.State {
@@ -659,6 +678,21 @@ fun HomeFeature.State.statusSnapshot(busy: Set<String>? = null): StatusSnapshot 
         mutedKeys = mutedSessionKeys,
         manuallyUnreadKeys = manuallyUnreadSessionKeys,
         readDates = sessionReadDates,
+        offersForYou = offersForYou,
+    )
+
+/** The computer says what its sessions do (OpenRho 2.6.0). */
+val HomeFeature.State.tellsStates: Boolean get() = sessions.any { it.reported != null }
+
+/** Null while nothing trustworthy is known, as the row's status is. */
+fun HomeFeature.State.agentState(session: OpenCodeSession, status: StatusSnapshot): AgentState? =
+    if (!status.showsActivity) null
+    else AgentState.of(
+        waitsForYou = session.id in status.attention,
+        isRunning = session.id in status.busy,
+        reported = session.reported,
+        pushed = pushedSigns[session.id],
+        speaks = tellsStates,
     )
 
 fun HomeFeature.State.indicator(session: OpenCodeSession): Indicator = statusSnapshot().indicator(session)

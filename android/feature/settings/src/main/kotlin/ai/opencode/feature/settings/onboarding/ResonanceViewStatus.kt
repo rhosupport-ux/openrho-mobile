@@ -33,6 +33,7 @@ internal fun ResonancePairingPage(
     onOverflow: () -> Unit,
 ) {
     val title = stringResource(R.string.settings_resonance_pairing)
+    val note = stringResource(R.string.settings_resonance_pairing_note)
     val cancel = stringResource(CoreR.string.common_cancel)
     val onCancel = { send(ResonanceFeature.Action.CancelPairingTapped) }
     if (!layout.flowing) {
@@ -43,7 +44,7 @@ internal fun ResonancePairingPage(
             onOverflow = onOverflow,
             actions = { ResonanceActions { ResonanceQuietButton(cancel, palette, onClick = onCancel) } },
         ) {
-            ResonanceMessage(title, palette, host = screen.host)
+            ResonanceMessage(title, palette, subtitle = note, host = screen.host)
         }
     } else {
         ResonanceFlowPage(
@@ -52,7 +53,7 @@ internal fun ResonancePairingPage(
             reservesMark = true,
             actions = { ResonanceQuietButton(cancel, palette, onClick = onCancel) },
         ) {
-            ResonanceMessage(title, palette, host = screen.host)
+            ResonanceMessage(title, palette, subtitle = note, host = screen.host)
         }
     }
 }
@@ -65,7 +66,8 @@ internal fun ResonanceConnectedPage(
     layout: ResonancePageLayout,
     onOverflow: () -> Unit,
 ) {
-    val title = stringResource(R.string.settings_resonance_connected, screen.computerName.orEmpty())
+    val title = stringResource(R.string.settings_resonance_connected)
+    val note = screen.picked.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.settings_resonance_connected_picked, it.joinToString()) }
     if (!layout.flowing) {
         ResonancePinnedPage(
             geometry = layout.geometry,
@@ -73,11 +75,11 @@ internal fun ResonanceConnectedPage(
             bodyTop = layout.geometry.bottomAnchored(ResonanceGeometry.design(ResonanceFieldPage.connected).textTop),
             onOverflow = onOverflow,
         ) {
-            ResonanceMessage(title, palette, host = screen.host)
+            ResonanceMessage(title, palette, subtitle = note, computer = screen.computerName)
         }
     } else {
         ResonanceFlowPage(geometry = layout.geometry, bottomPadding = layout.bottomPadding, reservesMark = true) {
-            ResonanceMessage(title, palette, host = screen.host)
+            ResonanceMessage(title, palette, subtitle = note, computer = screen.computerName)
         }
     }
 }

@@ -2,12 +2,64 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">U toku</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Gotovo</string>
+    <string name="session_state_pull_request_open">Zahtjev za spajanje otvoren</string>
+    <string name="session_state_merged">Spojeno</string>
+    <string name="session_state_needs_you">Zahtijeva pažnju</string>
+    <string name="session_state_needs_you_sign_in">Zahtijeva pažnju: prijavi se</string>
+    <string name="session_state_working">U tijeku</string>
+    <string name="session_state_waiting">Na čekanju</string>
+    <string name="session_state_waiting_timer">Čeka tajmer</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Čeka tajmer do %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Čeka ograničenje</string>
+    <string name="session_state_waiting_limit_until">Čeka ograničenje do %1$s</string>
+    <string name="session_state_waiting_agent">Čeka agenta</string>
+    <string name="session_state_waiting_agent_until">Čeka agenta do %1$s</string>
+    <string name="session_state_stopped">Zaustavljeno</string>
+    <string name="session_state_stopped_error">Zaustavljeno: greška</string>
+    <string name="session_state_stopped_credit">Zaustavljeno: nema kredita</string>
+    <string name="session_state_stopped_limit">Zaustavljeno: limit plana</string>
+    <string name="session_state_stopped_by_you">Zaustavljeno: ti</string>
+    <string name="session_state_unknown">Nepoznato</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Uživo</string>
+    <string name="session_pushed_closed">Zatvoreno</string>
+    <string name="session_pushed_draft">Nacrt</string>
+    <string name="session_pushed_conflict">Konflikt</string>
+    <string name="session_pushed_checks_failed">Provjere neuspješne</string>
+    <string name="session_pushed_needs_work">Potrebne izmjene</string>
+    <string name="session_pushed_checks_running">Provjere u toku</string>
+    <string name="session_pushed_reviewed">Pregledano</string>
+    <string name="session_pushed_pushed">Poslano</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Poslano direktno na %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d datoteka, +%3$d −%4$d</item>
+        <item quantity="few">%1$s, %2$d datoteke, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d datoteka, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">Još %1$d</item>
+        <item quantity="few">Još %1$d</item>
+        <item quantity="other">Još %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Otvori stranicu</string>
+    <string name="session_pushed_view_pull_request">Prikaži zahtjev za spajanje</string>
+    <string name="session_pushed_open_pull_request">Otvori zahtjev za spajanje</string>
+    <string name="session_pushed_sign_in">Prijavi se na GitHub na svom serveru da vidiš provjere ovdje.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Prikaži aktivne podagente, skripte i ljuske</string>
     <string name="session_background_work_collapsed_description">Sažeto</string>
     <string name="session_background_work_expanded_description">Prošireno</string>
     <string name="session_background_work_open_subagent_label">Otvori sesiju podagenta</string>
     <string name="session_background_work_show_shell_label">Prikaži izlaz ljuske</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Preporučeno</string>
+    <string name="session_for_you_placeholder">Reci svojim riječima</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Prikaži cilj</string>
     <string name="session_goal_following">Praćenje cilja</string>
@@ -49,6 +101,7 @@
     <string name="session_delivery_queue">Stavi u red čekanja</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Odaberi gdje sesija počinje</string>
+    <string name="session_draft_computer_choose">Odaberi server</string>
     <string name="session_project_choose_folder">Odaberi fasciklu…</string>
     <string name="session_project_all_projects">Svi projekti</string>
     <string name="session_project_selected_description">Odabrano</string>
@@ -62,10 +115,19 @@
     <string name="session_folder_empty_title">Nema fascikli</string>
     <string name="session_folder_search_empty_title">Nema rezultata za „%1$s“</string>
     <string name="session_folder_search_empty_message">Provjeri pravopis ili pokušaj novu pretragu.</string>
+    <string name="session_files_title">Datoteke</string>
+    <string name="session_files_search">Pretraži datoteke</string>
+    <string name="session_files_menu">Više</string>
+    <string name="session_files_show_hidden">Prikaži skrivene datoteke</string>
+    <string name="session_files_empty">U ovoj fascikli nema ništa.</string>
+    <string name="session_files_no_match">Nema datoteke s tim nazivom.</string>
+    <string name="session_files_open_failed">Nije moguće otvoriti fasciklu</string>
+    <string name="session_files_search_failed">Nije moguće pretražiti ovu fasciklu</string>
+    <string name="session_files_add_to_message">Dodaj u poruku</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Uredi server…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Pokušaj pitati</string>
+    <string name="session_starter_prompts_title">Šta ćemo uraditi prvo?</string>
     <string name="session_starter_prompt_pick_label">Unesi u poruku</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Preimenovanje nije uspjelo</string>
@@ -81,6 +143,17 @@
     <string name="session_fork">Forkaj</string>
     <string name="session_toggle_on_description">Uključeno</string>
     <string name="session_toggle_off_description">Isključeno</string>
+    <string name="session_menu_thinking">Razmišljanje</string>
+    <string name="session_menu_thinking_open">Uvijek otvoreno</string>
+    <string name="session_menu_thinking_folded">Sklopljeno</string>
+    <string name="session_menu_thinking_hidden">Skriveno</string>
+    <string name="session_guard_menu_title">Koliko slobodno može raditi?</string>
+    <string name="session_guard_mode_ask">Prvo me pitaj</string>
+    <string name="session_guard_mode_big">Pitaj za važne stvari</string>
+    <string name="session_guard_mode_go">Samo radi</string>
+    <string name="session_guard_go_sign_description">Opcija „Samo radi“ je uključena. Ništa se ne pita. Dodirni da se ponovo pita za važne stvari.</string>
+    <string name="session_guard_switch_on_computer">Uključi na svom serveru</string>
+    <string name="session_read_answers_aloud">Pročitaj odgovore naglas</string>
     <string name="session_export">Izvezi</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +162,18 @@
     <string name="session_sheet_unknown_description">Nepoznato</string>
     <string name="session_sheet_context_tokens">%1$s tokena</string>
     <string name="session_sheet_cost">Trošak</string>
+    <string name="session_timers">Tajmeri</string>
+    <string name="session_timers_every">Svakih %1$s</string>
+    <string name="session_timers_next">Sljedeće: %1$s</string>
+    <string name="session_timers_waits">Čeka %1$s</string>
+    <string name="session_timers_paused">Pauzirano</string>
+    <string name="session_timers_last_failed">Zadnje pokretanje nije uspjelo</string>
+    <string name="session_timers_options">Opcije za %1$s</string>
+    <string name="session_timers_pause">Pauziraj</string>
+    <string name="session_timers_resume">Nastavi</string>
+    <string name="session_timers_delete">Izbriši tajmer</string>
+    <string name="session_timers_delete_title">Izbrisati ovaj tajmer?</string>
+    <string name="session_timers_failed">Promjena tajmera nije uspjela</string>
     <string name="session_sheet_media">Mediji</string>
     <string name="session_sheet_media_value">Datoteke i linkovi</string>
     <string name="session_delete_session">Izbriši sesiju</string>
@@ -142,7 +227,6 @@
     <string name="session_back_to_main_description">Nazad na glavnu sesiju</string>
     <string name="session_header_open_from_catch_up_label">Otvori sesiju i napusti pregled novosti</string>
     <string name="session_header_show_details_label">Prikaži detalje sesije</string>
-    <string name="session_header_idle_description">U mirovanju</string>
     <string name="session_header_syncing_description">Sinhronizacija</string>
     <string name="session_header_last_known_description">Posljednje poznato</string>
     <string name="session_menu_more_description">Više</string>
@@ -154,6 +238,8 @@
     <string name="session_menu_export_expanded_description">Prošireno</string>
     <string name="session_menu_export_collapsed_description">Sažeto</string>
     <string name="session_info">Informacije o sesiji</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Nastavi na %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Nije moguće učitati sesiju</string>
     <string name="session_location_share_failed_title">Nije moguće podijeliti lokaciju</string>
@@ -194,7 +280,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">U mirovanju</string>
     <string name="session_activity_starting_up">Pokretanje</string>
     <string name="session_activity_thinking">Razmišljanje</string>
     <string name="session_activity_long_work">Dugotrajan rad</string>
@@ -206,6 +291,27 @@
     <string name="session_activity_failed">Neuspješno</string>
     <string name="session_working_stopping">Zaustavljanje…</string>
     <string name="session_status_working">U tijeku</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Piše se odgovor</string>
+    <string name="session_now_waiting">Čeka se model</string>
+    <string name="session_now_words">Riječi: %1$s</string>
+    <string name="session_now_silent">Bez riječi već %1$s</string>
+    <string name="session_now_checking">Bez riječi već %1$s. Provjerava se veza</string>
+    <string name="session_now_lost">Veza je prekinuta. Pokušava se ponovo</string>
+    <string name="session_now_reading">Čita se %1$s</string>
+    <string name="session_now_writing">Piše se %1$s</string>
+    <string name="session_now_editing">Uređuje se %1$s</string>
+    <string name="session_now_searching">Traži se „%1$s“</string>
+    <string name="session_now_running">Izvršava se %1$s</string>
+    <string name="session_now_asking">Pita se %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">prikaži misli</string>
+    <string name="session_now_hide_thoughts">sakrij misli</string>
+    <string name="session_thinking_still">Još razmišlja.</string>
+    <string name="session_thinking_answer_now">Odgovori sada</string>
+    <string name="session_thinking_less">Manje razmišljaj</string>
+    <string name="session_thinking_keep_going">Nastavi</string>
+    <string name="session_thinking_ask_failed">Model nije dostupan. Nastavlja razmišljati</string>
     <string name="session_status_needs_input">Potreban je tvoj unos</string>
     <string name="session_status_done">Gotovo</string>
 
@@ -242,6 +348,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Pošalji poruku</string>
     <string name="session_stop_description">Zaustavi</string>
+    <string name="session_talk_title">Razgovaraj s Rho</string>
+    <string name="session_talk_how">Reci šta želiš i napravi pauzu: Rho odgovara naglas. Govori preko toga ili dodirni kuglicu da ga zaustaviš.</string>
+    <string name="session_talk_stays_here">Besplatno, ključ nije potreban. Tvoj glas ostaje na ovom uređaju; samo se riječi šalju u ovu sesiju.</string>
+    <string name="session_talk_leaves">Ključ nije potreban. Ovaj uređaj još ne može sam pretvoriti govor u riječi na tvom jeziku, pa njegova govorna usluga to radi na serverima proizvođača. Riječi se šalju u ovu sesiju.</string>
+    <string name="session_talk_needs_key">Odabrani glas još nema ključ. Do tada možeš razgovarati besplatno.</string>
+    <string name="session_talk_needs_update">Odabrani glas zahtijeva noviji OpenRho na tvom serveru. Do tada možeš razgovarati besplatno.</string>
+    <string name="session_talk_start">Započni razgovor</string>
     <string name="session_start_voice_call_description">Pokreni glasovni poziv</string>
     <string name="session_model_level_default">Podrazumijevano</string>
 
@@ -249,6 +362,17 @@
     <string name="session_server_reconnecting">Ponovno povezivanje sa %1$s…</string>
     <string name="session_server_connect_failed">Povezivanje sa %1$s nije uspjelo</string>
     <string name="session_server_sign_in_failed">Prijava na %1$s nije uspjela</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho je zatvoren na %1$s</string>
+    <string name="session_server_switched_off">Pristup s telefona je isključen na %1$s</string>
+    <string name="session_server_lost">%1$s je isključen ili nema internet</string>
+    <string name="session_server_not_connected">%1$s nije povezan</string>
+    <string name="session_server_no_internet">Nemate internet</string>
+    <string name="session_server_chats_readable">Vaši razgovori su i dalje ovdje za čitanje</string>
+    <string name="session_server_maybe_closed">OpenRho je tamo možda zatvoren</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Posljednji put viđen: %1$s</string>
+    <string name="session_server_seen_just_now">Posljednji put viđen: upravo sada</string>
     <string name="session_server_pair_again">Ponovo upari</string>
     <string name="session_server_try_again_click_label">pokušaj ponovo</string>
     <string name="session_server_pair_again_click_label">ponovo upari</string>
@@ -266,6 +390,20 @@
     <string name="session_move_failed_reason">Premještanje sesije nije uspjelo</string>
     <string name="session_delivery_waiting_to_send">Čekanje na slanje</string>
     <string name="session_create_failed">Kreiranje sesije nije uspjelo.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Ažuriraj OpenRho na ovom serveru da bi tu nešto pokrenuo.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s nije moguće uključiti. Poruka čeka.</string>
+    <string name="session_chat_connectors_title">Konektori</string>
+    <string name="session_chat_connectors_loading">Učitavanje…</string>
+    <string name="session_chat_connectors_empty">Ovaj server ne nudi konektore.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Koristi malo više: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Nije povezano</string>
+    <string name="session_chat_connectors_connect_hint">Poveži ga na svom serveru.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Ukupno koristi malo više: %1$s</string>
+    <string name="session_chat_connectors_free">Ništa ne dodaje odgovoru.</string>
     <string name="session_switch_agent_failed">Promjena agenta nije uspjela: %1$s</string>
     <string name="session_switch_model_failed">Promjena modela nije uspjela: %1$s</string>
     <string name="session_pending_send_now_failed_details">Slanje poruke na čekanju odmah nije uspjelo: %1$s</string>
@@ -312,9 +450,11 @@
     <string name="session_context_accessibility_value">Iskorišteno %1$d%% od %2$s tokena</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">Čemu služi ovaj projekat?</string>
-    <string name="session_starter_code_tour">Ukratko me provedi kroz kod</string>
-    <string name="session_starter_recent_changes">Šta se ovdje nedavno promijenilo?</string>
+    <string name="session_starter_downloads">Pregledaj moja preuzimanja i reci šta može da se izbriše. Još ništa ne mijenjaj.</string>
+    <string name="session_no_models_title">Još jedna stvar na tvom računaru</string>
+    <string name="session_no_models_note">OpenRho tamo pita sa čime treba razmišljati. Odaberi jedan, pa možeš s njim razgovarati odavde.</string>
+    <string name="session_no_models_done">Gotovo, pokreni</string>
+    <string name="session_starter_set_up">Pomogni mi da podesim %1$s u OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Osvježavanje izlaza nije uspjelo</string>

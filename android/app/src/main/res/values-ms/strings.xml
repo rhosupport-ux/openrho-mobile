@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Tidak dapat menyambung ke %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Tidak dapat menyambung ke %1$s</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">pelayan</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nama</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Disambungkan ke %1$s</string>
     <string name="app_account_your_servers">Pelayan anda</string>
-    <string name="app_account_sign_in_rhobear">Log masuk dengan RHOBEAR</string>
     <string name="app_account_sign_in_hint">Log masuk ke RHOBEAR untuk mencapai pelayan dalam akaun anda dari mana-mana sahaja, tanpa alamat atau kata laluan.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">E-melkan pautan log masuk kepada saya</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Log masuk RHOBEAR anda telah tamat. Log masuk semula untuk melihat pelayan anda.</string>
     <string name="app_account_expired">Log masuk itu mengambil masa terlalu lama dan telah luput. Cuba lagi.</string>
     <string name="app_account_failed">Log masuk tidak selesai (%1$s). Cuba lagi.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Pelan</string>
+    <string name="app_plans_per_month">%1$s sebulan</string>
+    <string name="app_plans_get">Dapatkan %1$s</string>
+    <string name="app_plans_terms">Diperbaharui setiap bulan pada harga ini sehingga anda membatalkannya di Google Play.</string>
+    <string name="app_plans_credits_left">Baki %1$s daripada %2$s kredit</string>
+    <string name="app_plans_renews">Diperbaharui pada %1$s</string>
+    <string name="app_plans_ends">Tamat pada %1$s</string>
+    <string name="app_plans_manage">Urus di Google Play</string>
+    <string name="app_plans_pending">Google Play masih menunggu bayaran anda. Pelan anda dibuka apabila bayaran tiba.</string>
+    <string name="app_plans_has_one">Akaun ini sudah ada pelan.</string>
+    <string name="app_plans_other_account">Pelan pada akaun Google ini milik akaun RHOBEAR lain. Log masuk dengan akaun itu untuk menggunakannya.</string>
+    <string name="app_plans_paid_not_open">Anda sudah membayar, tetapi kami belum dapat membuka pelan anda. Anda tidak akan membayar dua kali.</string>
+    <string name="app_plans_failed">Tidak dapat mengambil pelan. Cuba lagi.</string>
+    <string name="app_plans_you_renews">Diperbaharui pada %1$s</string>
+    <string name="app_plans_you_ends">Tamat pada %1$s</string>
+    <string name="app_plans_you_google">Pelan ini diuruskan oleh Google. Batalkan di laman Google itu sendiri.</string>
+    <string name="app_plans_you_ended">Pelan anda tamat pada %1$s. Semua masih milik anda sehingga kemudian.</string>
+    <string name="app_plans_cancel_title">Batal %1$s?</string>
+    <string name="app_plans_cancel_did_since">Apa yang anda buat dengannya sejak %1$s</string>
+    <string name="app_plans_cancel_did">Apa yang anda buat dengannya</string>
+    <string name="app_plans_cancel_until">Pelan anda berjalan sehingga %1$s. Semua masih milik anda sehingga kemudian. Selepas itu, kredit daripada pelan ini tamat.</string>
+    <string name="app_plans_cancel_credit">Kredit yang anda beli sendiri tetap milik anda.</string>
+    <string name="app_plans_cancel_why">Mengapa? Sekiranya anda ingin nyatakan.</string>
+    <string name="app_plans_cancel_why_costs">Terlalu mahal</string>
+    <string name="app_plans_cancel_why_unused">Saya tidak cukup menggunakannya</string>
+    <string name="app_plans_cancel_why_missing">Ada yang hilang</string>
+    <string name="app_plans_cancel_why_broken">Sesuatu tidak berfungsi</string>
+    <string name="app_plans_cancel_why_once">Cuma diperlukan sekali sahaja</string>
+    <string name="app_plans_cancel_keep">Kekalkan pelan saya</string>
+    <string name="app_plans_cancel_at_google">Batal di Google</string>
+    <string name="app_plans_delete_first">Google Play masih memperbaharui pelan anda. Batalkannya di sana dahulu, kemudian padamkan akaun anda.</string>
     <string name="app_pairing_invalid_code">Itu bukan kod pasangan OpenRho. Dalam OpenRho desktop pada pelayan anda, buka Tetapan → Memasangkan, kemudian imbas kod QR atau salin pautannya.</string>
     <string name="app_pairing_unusable_address">Tidak dapat menggunakan “%1$s” daripada kod pemasangan ini: ia %2$s.</string>
     <string name="app_pairing_loopback">Pelayan itu hanya mendengar pada localhost, jadi %1$s ini tidak dapat menghubunginya. Sebaliknya, pasangkan melalui Tetapan → Memasangkan dalam OpenRho desktop, yang berfungsi dari mana-mana rangkaian.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Tampal pautan pasangan daripada Tetapan → Memasangkan dalam OpenRho desktop, atau gunakan alamat dan kata laluan yang digunakan oleh pelayan OpenRho anda.</string>
     <string name="app_server_form_hint_edit_paired">Perubahan disimpan setelah pelayan ini disambungkan. Pelayan ini telah dipasangkan, jadi kata laluannya ialah token sesi; imbas kod pemasangan baharu dan bukannya menukarnya.</string>
     <string name="app_server_form_hint_edit">Perubahan disimpan setelah pelayan ini disambungkan.</string>
+    <string name="app_account_unreachable">Log masuk tidak boleh dicapai sekarang. Semak internet anda, atau sambung pelayan anda.</string>
 </resources>

@@ -16,6 +16,7 @@
     <string name="common_open_settings">Բացել կարգավորումները</string>
     <string name="common_remove">Հեռացնել</string>
     <string name="common_rename">Վերանվանել</string>
+    <string name="common_loading">Բեռնվում</string>
     <string name="common_retry">Կրկին փորձել</string>
     <string name="common_save">Պահել</string>
     <string name="common_search">Որոնում</string>
@@ -23,4 +24,5 @@
     <string name="common_settings">Կարգավորումներ</string>
     <string name="common_share">Կիսվել</string>
     <string name="common_try_again">Կրկին փորձել</string>
+    <string name="common_sign_in">Մուտք</string>
 </resources>

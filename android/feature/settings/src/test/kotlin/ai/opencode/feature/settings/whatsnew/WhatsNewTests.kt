@@ -254,9 +254,11 @@ class WhatsNewTests {
         assertTrue("OpenRho's own notes start at 1.0", entries.any { it.id == "openrho-1-0" && it.kind == WhatsNewEntry.Kind.feature })
         assertEquals(entries.size, WhatsNewEntry.features.size + WhatsNewEntry.developerFeatures.size + WhatsNewEntry.smallerChanges.size)
         assertFalse("Report a Problem is gone from the app", entries.any { it.id == "problem-reports" })
-        val chat = Regex("\\bchat\\b", RegexOption.IGNORE_CASE)
+        assertFalse("Nothing is announced that this build can't do", entries.any { it.id == "notifications" || it.id == "your-plan" })
+        val session = Regex("\\bsessions?\\b", RegexOption.IGNORE_CASE)
         for (entry in entries) {
             assertTrue(entry.title.isNotEmpty() && entry.summary.isNotEmpty())
+            assertNotNull("${entry.id}: ${entry.symbol} has no drawing", ai.opencode.core.ui.SFSymbol.fromName(entry.symbol))
             val text = (listOf(entry.title, entry.summary, entry.example ?: "") + entry.details).joinToString(" ")
             for (stale in listOf(
                 "Advanced settings", "Settings → Advanced", "Settings › Advanced", "Settings → Diagnostics",
@@ -265,7 +267,7 @@ class WhatsNewTests {
             )) {
                 assertFalse("${entry.id} names $stale, which no longer exists", text.contains(stale))
             }
-            assertFalse("${entry.id} says “chat”; the app says “session”", chat.containsMatchIn(text))
+            assertFalse("${entry.id} says “session”; the app says “chat”", session.containsMatchIn(text))
             assertFalse("${entry.id} names OpenCode; these are OpenRho's notes", text.contains("OpenCode"))
             when (entry.kind) {
                 WhatsNewEntry.Kind.feature -> {

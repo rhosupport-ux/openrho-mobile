@@ -79,7 +79,7 @@
     <string name="composer_request_summary_show_command_action">အမိန့်အပြည့်အစုံကို ပြပါ</string>
     <string name="composer_request_summary_show_details_action">အသေးစိတ် အပြည့်အစုံကို ပြပါ</string>
     <string name="composer_request_show_scope_action">ထပ်မမေးတော့မည့် အရာများကို ပြပါ</string>
-    <string name="composer_request_allow_once">တစ်ကြိမ်ခွင့်ပြုပါ။</string>
+    <string name="composer_request_always">အမြဲ</string>
     <string name="composer_request_sending_description">ပို့နေသည်</string>
 
     <!-- Request review sheet -->
@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">ဖိုင်များ</string>
     <string name="composer_attachment_menu_location">တည်နေရာ</string>
     <string name="composer_attachment_menu_paste">ကူးထည့်ပါ</string>
+    <string name="composer_attachment_menu_connectors">ချိတ်ဆက်ကိရိယာများ</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">စက်ရှင်အသစ်</string>
     <string name="composer_autocomplete_skill">ကျွမ်းကျင်မှု</string>
@@ -189,10 +190,89 @@
     <string name="composer_request_dismiss_failed">တောင်းဆိုမှုကို မပယ်နိုင်ပါ</string>
     <string name="composer_request_answer_failed">အဖြေ မပို့နိုင်ပါ</string>
     <string name="composer_request_reply_failed">ပြန်စာ မပို့နိုင်ပါ</string>
-    <string name="composer_request_deny">ငြင်းဆို</string>
     <string name="composer_request_decline_placeholder">၎င်းအစား ဘာလုပ်ရမလဲ ပြောပါ</string>
     <string name="composer_request_reason_description">အကြောင်းရင်း</string>
     <string name="composer_request_failed">တောင်းဆိုမှု မအောင်မြင်ပါ။</string>
+    <string name="composer_guard_title">%1$s က %2$s ဖို့ ခွင့်တောင်းပါတယ်</string>
+    <string name="composer_guard_wipe">%1$s ကို အကုန်ဖျက်ဖို့</string>
+    <string name="composer_guard_delete_folder">ဖိုင်တွဲ %1$s တစ်ခုလုံးကို ဖျက်ဖို့</string>
+    <string name="composer_guard_delete_many">%1$s ထဲက ဖိုင်များစွာကို ဖျက်ဖို့</string>
+    <string name="composer_guard_delete_outside">ဒီစက်ရှင်ဖိုင်တွဲ ပြင်ပက %1$s ကို ဖျက်ဖို့</string>
+    <string name="composer_guard_delete_work">git မှာ မသိမ်းထားသေးတဲ့ အလုပ်တွေကို ပယ်ဖျက်ဖို့</string>
+    <string name="composer_guard_overwrite">ဒီစက်ရှင်ဖိုင်တွဲ ပြင်ပက %1$s ကို ပြင်ဖို့</string>
+    <string name="composer_guard_send_mail">သင့်အမည်နဲ့ အီးမေးလ် ပို့ဖို့</string>
+    <string name="composer_guard_send_web">%1$s ကို တစ်စုံတစ်ရာ ပို့ဖို့</string>
+    <string name="composer_guard_send_github">သင့်အမည်နဲ့ GitHub ပေါ်မှာ ပို့စ်တင်ဖို့</string>
+    <string name="composer_guard_send_connector">သင့်အမည်နဲ့ တစ်စုံတစ်ရာ ပို့ဖို့</string>
+    <string name="composer_guard_publish_main">သင့်အလုပ်ကို %1$s ပေါ်တင်ဖို့</string>
+    <string name="composer_guard_publish_force">လူတိုင်းအတွက် %1$s ကို အစားထိုးဖို့</string>
+    <string name="composer_guard_publish_branch">လူတိုင်းအတွက် %1$s ကို ဖျက်ဖို့</string>
+    <string name="composer_guard_publish_package">လူတိုင်းသုံးနိုင်အောင် package တစ်ခု ထုတ်ဝေဖို့</string>
+    <string name="composer_guard_publish_site">ဗားရှင်းအသစ်ကို အွန်လိုင်းတင်ဖို့</string>
+    <string name="composer_guard_money">ငွေသုံးစွဲဖို့: %1$s</string>
+    <string name="composer_guard_secret_read">သော့တွေ ဒါမှမဟုတ် စကားဝှက်တွေရှိရာ %1$s ကို ဖတ်ဖို့</string>
+    <string name="composer_guard_secret_write">သော့တွေ ဒါမှမဟုတ် စကားဝှက်တွေရှိရာ %1$s ကို ပြင်ဖို့</string>
+    <string name="composer_guard_install_add">ဒီဆာဗာမှာ %1$s ကို ထည့်သွင်းဖို့</string>
+    <string name="composer_guard_install_remove">ဒီဆာဗာကနေ %1$s ကို ဖယ်ရှားဖို့</string>
+    <string name="composer_guard_install_connector">ချိတ်ဆက်ကိရိယာ %1$s ကို ထည့်ဖို့</string>
+    <string name="composer_guard_system_admin">အက်ဒမင်အဖြစ် လုပ်ဆောင်ဖို့</string>
+    <string name="composer_guard_system_startup">ဒီဆာဗာပေါ်မှာ တစ်စုံတစ်ရာကို အလိုအလျောက် စတင်ဖို့</string>
+    <string name="composer_guard_system_firewall">firewall ဒါမှမဟုတ် ဗိုင်းရပ်စ်ကာကွယ်မှုကို ပြင်ဖို့</string>
+    <string name="composer_guard_system_settings">ဒီဆာဗာရဲ့ ဆက်တင်တစ်ခုကို ပြင်ဖို့</string>
+    <string name="composer_guard_rules">ကိုယ်တိုင် လုပ်ခွင့်ရှိတာတွေကို ပြင်ဖို့</string>
+    <string name="composer_guard_server">တခြားဆာဗာ %1$s ထဲကို ဝင်ဖို့</string>
+    <string name="composer_guard_server_admin">တခြားဆာဗာ %1$s ထဲကို အက်ဒမင်အဖြစ် ဝင်ဖို့</string>
+    <string name="composer_guard_hidden">အရင်မှာ ဖတ်လို့မရနိုင်တဲ့ တစ်စုံတစ်ရာကို လုပ်ဆောင်ဖို့</string>
+    <string name="composer_guard_change_file">%1$s ကို ပြင်ဖို့</string>
+    <string name="composer_guard_change_command">တစ်ခုခုကို ပြောင်းလဲတဲ့ အမိန့်ကို လုပ်ဆောင်ဖို့</string>
+    <string name="composer_guard_change_tool">%1$s ကို သုံးဖို့</string>
+    <string name="composer_guard_connector_write">%1$s ထဲမှာ တစ်ခုခုကို ပြင်ဖို့</string>
+    <string name="composer_guard_connector_send">%1$s နဲ့ တစ်စုံတစ်ရာ ပို့ဖို့</string>
+    <string name="composer_guard_connector_delete">%1$s ထဲက တစ်ခုခုကို ဖျက်ဖို့</string>
+    <string name="composer_guard_connector_unmarked">ဘာပြောင်းလဲလဲ မပြောတဲ့ %1$s ကို သုံးဖို့</string>
+    <string name="composer_guard_where">နေရာ</string>
+    <string name="composer_guard_to">ပို့ရန်</string>
+    <string name="composer_guard_about">အကြောင်း</string>
+    <string name="composer_guard_says">ပြောတာ</string>
+    <string name="composer_guard_with">နဲ့</string>
+    <string name="composer_guard_as">အဖြစ်</string>
+    <string name="composer_guard_also">နောက်ထပ်</string>
+    <string name="composer_guard_why">ဘာကြောင့်</string>
+    <string name="composer_guard_undo">မလုပ်တော့ပါ။</string>
+    <string name="composer_guard_publish_where">%1$s၊ သုံးနေတဲ့ လူတိုင်းအတွက်</string>
+    <string name="composer_guard_computer_place">%1$s၊ ဆာဗာပေါ်မှာ</string>
+    <string name="composer_guard_allows_server_level">%1$s (%2$s)</string>
+    <string name="composer_guard_look_only">ကြည့်ရုံသာ</string>
+    <string name="composer_guard_may_change">အရာတွေကို ပြင်နိုင်တယ်</string>
+    <string name="composer_guard_scope_chat">ဒီစက်ရှင်မှာ</string>
+    <string name="composer_guard_scope_folder">ဒီဖိုင်တွဲမှာ</string>
+    <string name="composer_guard_scope_server">ဒီဆာဗာပေါ်မှာ</string>
+    <string name="composer_guard_scope_connector">ဒီချိတ်ဆက်ကိရိယာနဲ့</string>
+    <string name="composer_guard_scope_everywhere">ဒီဆာဗာပေါ်မှာ နေရာတိုင်း</string>
+    <string name="composer_guard_level_choice_description">ဒီနေရာမှာ ဘာတွေ လုပ်နိုင်မလဲ</string>
+    <string name="composer_guard_level_look_stopped">ဒါက ကြည့်ရုံထက် ပိုပါတယ်: ရပ်ထားပြီး %1$s က ကြည့်ရုံသာ လုပ်ခွင့်ရှိတယ်လို့ ကြားမိပါတယ်။</string>
+    <string name="composer_guard_level_look">ဖတ်တာနဲ့ စာရင်းထုတ်တာကိုသာ လုပ်ပါတယ်။ ဖတ်ခြင်းလို့ မသိသေးတဲ့ အမိန့်တိုင်းကို OpenRho က ရပ်ထားပါတယ်။</string>
+    <string name="composer_guard_level_live">ဒီဆာဗာကို Live လို့ သတ်မှတ်ထားပါတယ်: လူတွေ အခု သုံးနေကြပါတယ်။ ဒါကြောင့် တစ်ခါတိုင်း မေးပါတယ်၊ အမြဲ ခွင့်ပြုမထားပါ။</string>
+    <string name="composer_guard_level_change">အဲ့ဒီမှာ ပြင်နိုင်၊ ပြန်ဖွင့်နိုင်၊ ဖျက်နိုင်ပါတယ်။</string>
+    <string name="composer_guard_waits_since">%1$s ကတည်းက စောင့်နေသည်</string>
+    <string name="composer_guard_allowed_from_now">အခုကစလို့ ခွင့်ပြုထားသည်: %1$s။ ဆက်တင်များထဲက ဘာလုပ်ခွင့်ရှိလဲ မှာ ပြန်ရယူပါ။</string>
+    <string name="composer_guard_scope_selected">ရွေးထားသည်</string>
+    <string name="composer_guard_yes_once">ဟုတ်ကဲ့၊ တစ်ကြိမ်သာ</string>
+    <string name="composer_guard_yes_chat">ဟုတ်ကဲ့၊ ဒီစက်ရှင်မှာသာ</string>
+    <string name="composer_guard_always">အမြဲ…</string>
+    <string name="composer_guard_asked_each_time">တစ်ကြိမ်ချင်းစီ မေးသည်</string>
+    <string name="composer_guard_always_allow">အမြဲခွင့်ပြုပါ။</string>
+    <string name="composer_guard_yes_add">ဟုတ်ကဲ့၊ ထည့်ပါ</string>
+    <string name="composer_guard_no_description">မလုပ်ပါ။ မက်ဆေ့ဂျ်စာသားလားရာထဲရှိ စာသားကို အခြားလုပ်ဖို့ အဖြစ် ပို့ပေးသည်</string>
+    <string name="composer_guard_undo_publish">ဟုတ်ကဲ့၊ အသစ် ထပ်ပြင်ပြီး</string>
+    <string name="composer_guard_undo_yes">ဟုတ်ကဲ့</string>
+    <string name="composer_guard_undo_delete">မလုပ်ပါ။ အမှိုက်ပုံးထဲကို မသွားပါ</string>
+    <string name="composer_guard_undo_sent">မလုပ်ပါ။ ပို့ပြီးတာက ပို့ပြီးပါပြီ</string>
+    <string name="composer_guard_undo_no">မလုပ်ပါ</string>
+    <string name="composer_guard_back">နောက်ပြန်</string>
+    <plurals name="composer_guard_files">
+        <item quantity="other">%1$s။ ဖိုင် %2$d ခု</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">OpenRho အတွက် တည်နေရာ အသုံးပြုခွင့် ပိတ်ထားသည်။ ဆက်တင်များတွင် ဖွင့်ပါ။</string>
     <string name="composer_location_unavailable">သင့်တည်နေရာကို မရှာနိုင်ပါ။</string>
@@ -207,4 +287,9 @@
     <string name="composer_model_list_full_description">အပြည့်</string>
     <string name="composer_model_list_half_description">တစ်ဝက်</string>
     <string name="composer_model_favorite_description">အကြိုက်ဆုံးအဖြစ် မှတ်ပါ</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s ကွန်တက်စ်</string>
+    <string name="composer_model_sees_pictures_description">ပုံများကို မြင်နိုင်သည်</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">စဉ်းစားခြင်းကို အထွက်အဖြစ် ငွေတောင်းခံသည်။</string>
 </resources>

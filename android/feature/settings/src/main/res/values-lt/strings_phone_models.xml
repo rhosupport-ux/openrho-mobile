@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modeliai šiame %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Naudoti modelį šiame %1$s</string>
+    <string name="settings_phone_models_chat">Pradėti seansą</string>
+    <string name="settings_phone_models_cannot_run">Modeliai negali vykti šiame %1$s. Jiems reikia naujesnio procesoriaus.</string>
+    <string name="settings_phone_models_reading">Tikrinama, kas yra šiame %1$s</string>
+    <string name="settings_phone_models_no_internet">Dabar interneto nėra.</string>
+    <string name="settings_phone_models_no_internet_more">Modeliai, kurie jau čia, atsako toliau. Atsisiuntimai ir paieška laukia Wi-Fi arba mobiliųjų duomenų.</string>
+    <string name="settings_phone_models_note_ready">%1$s paruošta.</string>
+    <string name="settings_phone_models_note_freed">Ištrinta %1$s. Šiame %2$s vėl yra vietos.</string>
+    <string name="settings_phone_models_note_deleted">Ištrinta %1$s.</string>
+    <string name="settings_phone_models_on_phone">Šiame %1$s</string>
+    <string name="settings_phone_models_empty">Šiame %1$s dar nieko nėra.</string>
+    <string name="settings_phone_models_empty_offered">Šiame %1$s dar nieko nėra. Tinka modeliai iš „Čia veikia gerai“.</string>
+    <string name="settings_phone_models_space_none">Vietos dar neužimta.</string>
+    <string name="settings_phone_models_space_used">Užimta %1$s.</string>
+    <string name="settings_phone_models_space">Užimta %1$s, laisvos vietos %2$s.</string>
+    <string name="settings_phone_models_runs_well_here">Čia veikia gerai</string>
+    <string name="settings_phone_models_runs_slowly">Veikia, bet lėtai</string>
+    <string name="settings_phone_models_runs_slowly_more">Šie atsakys ir čia, bet kiekvieną teks palaukti ilgiau.</string>
+    <string name="settings_phone_models_too_big">Per dideli šiam %1$s</string>
+    <string name="settings_phone_models_too_big_more">Jiems reikia daugiau atminties, nei yra. Jie čia tik tam, kad matytumėte, kas iš viso yra.</string>
+    <string name="settings_phone_models_fits">Tinka šiam %1$s</string>
+    <string name="settings_phone_models_runs_well">Veikia gerai</string>
+
+    <string name="settings_phone_models_in_use">Naudojamas</string>
+    <string name="settings_phone_models_ready">Paruošta</string>
+    <string name="settings_phone_models_paused">Pristabdyta</string>
+    <string name="settings_phone_models_checking">Tikrinama</string>
+    <string name="settings_phone_models_checking_file">Tikrinamas failas</string>
+    <string name="settings_phone_models_waits_for">Laukia %1$s</string>
+    <string name="settings_phone_models_paused_at">Pristabdyta prie %1$s</string>
+    <string name="settings_phone_models_downloading">Atsiunčiamas %1$s</string>
+    <string name="settings_phone_models_download">Atsisiųsti</string>
+    <string name="settings_phone_models_pause">Pristabdyti</string>
+    <string name="settings_phone_models_resume">Tęsti</string>
+    <string name="settings_phone_models_use">Naudoti</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s iš %2$s</string>
+
+    <string name="settings_phone_models_no_space">Reikia %1$s, o šiame %3$s laisvos tik %2$s. Atlaisvinkite vietos ir bandykite dar kartą.</string>
+    <string name="settings_phone_models_needs_wifi">Atsisiuntimai laukia Wi-Fi. Įjunkite Wi-Fi arba pritarkite mobiliuosius duomenis.</string>
+    <string name="settings_phone_models_offline">Dabar interneto nėra. Patikrinkite Wi-Fi arba mobiliuosius duomenis ir bandykite dar kartą.</string>
+    <string name="settings_phone_models_gated">Hugging Face duos šį failą tik paskyrai, kuri priėmė kūrėjo sąlygas. Atidarykite modelio puslapį, priimkite jas ir bandykite dar kartą.</string>
+    <string name="settings_phone_models_gone">Kūrėjas nuėmė šį failą. Nieko neišsaugota. Pašalinkite jį iš sąrašo.</string>
+    <string name="settings_phone_models_wrong_file">Failo atspaudas nesutapo, todėl jis buvo ištrintas. Nieko neišliko. Bandykite dar kartą.</string>
+    <string name="settings_phone_models_use_mobile">Naudoti mobiliuosius duomenis</string>
+    <string name="settings_phone_models_open_page">Atidaryti puslapį</string>
+    <string name="settings_phone_models_remove">pašalinti</string>
+
+    <string name="settings_phone_models_mobile_title">Naudoti mobiliuosius duomenis?</string>
+    <string name="settings_phone_models_mobile_message">%1$s yra %2$s. Jei atisiųsite dabar, bus naudojami mobilieji duomenys.</string>
+    <string name="settings_phone_models_wait_wifi">Laukti Wi-Fi</string>
+    <string name="settings_phone_models_delete_title">Ištrinti šį modelį?</string>
+    <string name="settings_phone_models_delete_message">%1$s grįš. Jį galėsite gauti iš naujo vėliau.</string>
+    <string name="settings_phone_models_delete_message_empty">Šis modelis išeina iš sąrašo. Jį galėsite gauti iš naujo vėliau.</string>
+    <string name="settings_phone_models_keep">palikti</string>
+
+    <string name="settings_phone_models_search">Ieškoti Hugging Face</string>
+    <string name="settings_phone_models_search_more">Kiekvienas failas prieš atsiunčiant pasako, kaip jis čia veiktų.</string>
+    <string name="settings_phone_models_search_field">Modelio pavadinimas arba kūrėjas</string>
+    <string name="settings_phone_models_search_hint">Įrašykite bent dvi raides.</string>
+    <string name="settings_phone_models_searching">Ieškoma</string>
+    <string name="settings_phone_models_search_none">Nėra modelių, atitinančių „%1$s“.</string>
+    <string name="settings_phone_models_search_none_more">Pabandykite kūrėjo pavadinimą arba mažiau žodžių.</string>
+    <string name="settings_phone_models_search_offline">Ieškoti reikia interneto. Patikrinkite Wi-Fi ar mobiliuosius duomenis, paskui bandykite dar kartą.</string>
+    <string name="settings_phone_models_search_wrong_key">Hugging Face nepriėmė rakto, išsaugoto šiame %1$s. Įklijuokite naują žemiau.</string>
+    <string name="settings_phone_models_search_failed">Nepavyko ieškoti Hugging Face. Bandykite dar kartą.</string>
+    <string name="settings_phone_models_search_gated">Hugging Face nori paskyros, kuri priėmė kūrėjo sąlygas. Atidarykite modelio puslapį.</string>
+    <string name="settings_phone_models_needs_account">Reikia paskyros</string>
+
+    <string name="settings_phone_models_files">Failai</string>
+    <string name="settings_phone_models_files_more">Kiekviename faile parašyta, kaip jis veiktų šiame %1$s. Atsisiųskite, kurio norite.</string>
+    <string name="settings_phone_models_files_checking">Tikrinami failai</string>
+    <string name="settings_phone_models_files_none">Šis modelis neturi failo, kurį šis %1$s galėtų skaityti.</string>
+    <string name="settings_phone_models_files_failed">Nepavyko parodyti šio modelio failų. Bandykite dar kartą.</string>
+    <string name="settings_phone_models_add_failed">Nepavyko pridėti šio modelio. Bandykite dar kartą.</string>
+    <string name="settings_phone_models_no_check_value">Svetainė nenurodė šio failo patikros reikšmės, todėl jo negalima patikrinti.</string>
+    <string name="settings_phone_models_no_version">Svetainė nenurodė fiksuotos versijos. Bandykite dar kartą.</string>
+
+    <string name="settings_phone_models_own_key">Naudoti savo raktą</string>
+    <string name="settings_phone_models_key_title">Jūsų Hugging Face raktas</string>
+    <string name="settings_phone_models_key_asked">Šis modelis prašo rakto</string>
+    <string name="settings_phone_models_key_field">Jūsų Hugging Face raktas</string>
+    <string name="settings_phone_models_key_saved">Raktas išsaugotas. Įklijuokite kitą, jei norite jį pakeisti.</string>
+    <string name="settings_phone_models_key_more">Saugomas tik šiame %1$s ir naudojamas tik modeliams, kurie jo prašo.</string>
+    <string name="settings_phone_models_key_check">Tikrinti raktą</string>
+    <string name="settings_phone_models_key_gated">Hugging Face išduos šį failą tik paskyrai, kuri priėmė kūrėjo sąlygas.</string>
+    <string name="settings_phone_models_key_works">Hugging Face priima šį raktą.</string>
+    <string name="settings_phone_models_key_wrong">Hugging Face nepriėmė to rakto. Patikrinkite jį puslapyje, paskui įklijuokite dar kartą.</string>
+    <string name="settings_phone_models_key_none">Raktas dar neišsaugotas. Pirmiausia įklijuokite savo raktą.</string>
+    <string name="settings_phone_models_key_offline">Interneto nėra, todėl rakto dabar patikrinti negalima. Pabandykite dar kartą, kai internetas bus.</string>
+    <string name="settings_phone_models_key_failed">Nepavyko patikrinti rakto. Bandykite dar kartą.</string>
+    <string name="settings_phone_models_key_status">Hugging Face atsakė %1$d. Pabandykite vėliau.</string>
+
+    <string name="settings_phone_models_line_code">Rašo ir tikrina kodą.</string>
+    <string name="settings_phone_models_line_questions_code">Atsako į klausimus ir padeda su kodu.</string>
+    <string name="settings_phone_models_line_short_writing">Atsako į trumpus klausimus ir tvarko jūsų tekstus.</string>
+    <string name="settings_phone_models_line_questions_notes">Atsako į klausimus ir apibendrina ilgas pastabas.</string>
+    <string name="settings_phone_models_line_questions_writing">Atsako į klausimus ir tvarko jūsų tekstus.</string>
+    <string name="settings_phone_models_line_short">Atsako į trumpus klausimus.</string>
+    <string name="settings_phone_models_voices">Balsai</string>
+    <string name="settings_phone_models_line_voice">Garsiai skaito atsakymus angliškai. Balsu kalba Alba MacKenna, padarė Kyutai.</string>
+    <string name="settings_phone_models_line_quick">Greitai atsako į trumpus klausimus.</string>
+    <string name="settings_phone_models_line_found">Atsako į klausimus.</string>
+</resources>

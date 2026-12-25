@@ -13,6 +13,14 @@
     <string name="drawer_catch_up_swipe_mark_read">Նշել որպես\nընթերցված</string>
     <string name="drawer_catch_up_swipe_keep_unread">Պահել\nչընթերցված</string>
 
+    <!-- For You: Catch Up where agents put up cards -->
+    <string name="drawer_for_you_title">Ձեզ համար</string>
+    <string name="drawer_for_you_leave_description">Դուրս գալ «Ձեզ համար»-ից</string>
+    <string name="drawer_for_you_later">Ավելի ուշ</string>
+    <string name="drawer_for_you_done">Պատրաստ է</string>
+    <string name="drawer_for_you_sent">Ուղարկված է</string>
+    <string name="drawer_for_you_open_action">Տեսեք, թե ձեր գործակալները ինչ են ցույց տալիս և ինչ են հարցնում ձեզ</string>
+
     <!-- Drawer container -->
     <string name="drawer_close_description">Փակել նիստերի ցուցակը</string>
 
@@ -20,6 +28,9 @@
     <string name="drawer_delete_session_title">Ջնջե՞լ «%1$s»-ը։</string>
     <string name="drawer_delete_session_message">Նիստը սերվերից կջնջվի բոլոր հաճախորդների համար։</string>
     <string name="drawer_new_session">Նոր նիստ</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Նիստ</string>
+    <string name="drawer_side_label">Նիստ կամ Code</string>
     <string name="drawer_start_voice_call_description">Սկսել ձայնային զանգ</string>
 
     <!-- Archived page -->
@@ -81,8 +92,6 @@
     <string name="drawer_delete_sessions_message">Դրանք սերվերից կջնջվեն բոլոր հաճախորդների համար։</string>
 
     <!-- Inbox Sidebar -->
-    <string name="drawer_inbox_needs_input">Ձեր արձագանքն է պետք</string>
-    <string name="drawer_inbox_working">Աշխատում է</string>
     <string name="drawer_inbox_unread">Չընթերցված</string>
 
     <!-- Drawer button -->
@@ -130,8 +139,8 @@
     <string name="drawer_row_pinned_state">Ամրացված</string>
     <string name="drawer_row_muted_state">Լռեցված</string>
     <string name="drawer_row_hidden_state">Թաքցված</string>
-    <string name="drawer_row_needs_input_state">Ձեր արձագանքն է պետք</string>
-    <string name="drawer_row_working_state">Աշխատում է</string>
+    <!-- %1$s is the title of the chat that opened this one -->
+    <string name="drawer_row_started_by">Սկսվել է %1$s նիստից</string>
     <string name="drawer_row_unread_state">Չընթերցված</string>
     <string name="drawer_row_unsent_failed_state">Չհաջողվեց ուղարկել</string>
     <string name="drawer_row_unsent_sending_state">Ուղարկվում է</string>
@@ -180,4 +189,5 @@
     <string name="drawer_appearance_preview_change_scroll">Պահպանել ոլորման դիրքը տեքստի ավելանալիս։</string>
     <string name="drawer_appearance_preview_change_tools">**Գործիքների ընթացքը** դարձնել հեշտ ընթեռնելի։</string>
     <string name="drawer_notifications_change_error">Չհաջողվեց փոխել ծանուցումները։ Կրկին փորձեք։</string>
+    <string name="drawer_notifications_needs_newer_openrho">Ձեր սերվերին անհրաժեշտ է ավելի նոր OpenRho։</string>
 </resources>

@@ -2,12 +2,66 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Probíhá</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Hotovo</string>
+    <string name="session_state_pull_request_open">Otevřená žádost o začlenění</string>
+    <string name="session_state_merged">Sloučeno</string>
+    <string name="session_state_needs_you">Potřebuje vás</string>
+    <string name="session_state_needs_you_sign_in">Potřebuje vás: přihlásit se</string>
+    <string name="session_state_working">Pracuje</string>
+    <string name="session_state_waiting">Čeká</string>
+    <string name="session_state_waiting_timer">Čeká na časovač</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Čeká na časovač do %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Čeká na limit</string>
+    <string name="session_state_waiting_limit_until">Čeká na limit do %1$s</string>
+    <string name="session_state_waiting_agent">Čeká na agenta</string>
+    <string name="session_state_waiting_agent_until">Čeká na agenta do %1$s</string>
+    <string name="session_state_stopped">Zastaveno</string>
+    <string name="session_state_stopped_error">Zastaveno: chyba</string>
+    <string name="session_state_stopped_credit">Zastaveno: bez kreditů</string>
+    <string name="session_state_stopped_limit">Zastaveno: limit tarifu</string>
+    <string name="session_state_stopped_by_you">Zastaveno: vámi</string>
+    <string name="session_state_unknown">Neznámo</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Live</string>
+    <string name="session_pushed_closed">Uzavřeno</string>
+    <string name="session_pushed_draft">Koncept</string>
+    <string name="session_pushed_conflict">Konflikt</string>
+    <string name="session_pushed_checks_failed">Kontroly selhaly</string>
+    <string name="session_pushed_needs_work">Vyžaduje úpravy</string>
+    <string name="session_pushed_checks_running">Kontroly běží</string>
+    <string name="session_pushed_reviewed">Recenzováno</string>
+    <string name="session_pushed_pushed">Odesláno</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Odesláno rovnou do %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d soubor, +%3$d −%4$d</item>
+        <item quantity="few">%1$s, %2$d soubory, +%3$d −%4$d</item>
+        <item quantity="many">%1$s, %2$d souborů, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d souborů, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">Dalších %1$d</item>
+        <item quantity="few">Dalších %1$d</item>
+        <item quantity="many">Dalších %1$d</item>
+        <item quantity="other">Dalších %1$d</item>
+    </plurals>
+    <string name="session_pushed_open_site">Otevřít stránku</string>
+    <string name="session_pushed_view_pull_request">Zobrazit žádost o začlenění</string>
+    <string name="session_pushed_open_pull_request">Otevřít žádost o začlenění</string>
+    <string name="session_pushed_sign_in">Přihlaste se k GitHubu na svém serveru a uvidíte tu kontroly.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Zobrazit běžící subagenty, skripty a shelly</string>
     <string name="session_background_work_collapsed_description">Sbaleno</string>
     <string name="session_background_work_expanded_description">Rozbaleno</string>
     <string name="session_background_work_open_subagent_label">Otevřít relaci subagenta</string>
     <string name="session_background_work_show_shell_label">Zobrazit výstup shellu</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Doporučeno</string>
+    <string name="session_for_you_placeholder">Řekněte to vlastními slovy</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Zobrazit cíl</string>
     <string name="session_goal_following">Sledování cíle</string>
@@ -49,6 +103,7 @@
     <string name="session_delivery_queue">Zařadit do fronty</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vyberte, kde se relace spustí</string>
+    <string name="session_draft_computer_choose">Vyberte server</string>
     <string name="session_project_choose_folder">Vyberte složku…</string>
     <string name="session_project_all_projects">Všechny projekty</string>
     <string name="session_project_selected_description">Vybráno</string>
@@ -62,10 +117,19 @@
     <string name="session_folder_empty_title">Žádné složky</string>
     <string name="session_folder_search_empty_title">Žádné výsledky pro „%1$s“</string>
     <string name="session_folder_search_empty_message">Zkontrolujte pravopis nebo zkuste hledat jinak.</string>
+    <string name="session_files_title">Soubory</string>
+    <string name="session_files_search">Hledat v souborech</string>
+    <string name="session_files_menu">Více</string>
+    <string name="session_files_show_hidden">Zobrazit skryté soubory</string>
+    <string name="session_files_empty">V této složce není nic.</string>
+    <string name="session_files_no_match">Žádný soubor s tímto jménem.</string>
+    <string name="session_files_open_failed">Složku se nepodařilo otevřít</string>
+    <string name="session_files_search_failed">V této složce se nepodařilo hledat</string>
+    <string name="session_files_add_to_message">Přidat do zprávy</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Upravit server…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">Zkuste se zeptat</string>
+    <string name="session_starter_prompts_title">Čím začneme?</string>
     <string name="session_starter_prompt_pick_label">Vložit do zprávy</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Nepodařilo se přejmenovat</string>
@@ -81,6 +145,17 @@
     <string name="session_fork">Vytvořit větev</string>
     <string name="session_toggle_on_description">Zapnuto</string>
     <string name="session_toggle_off_description">Vypnuto</string>
+    <string name="session_menu_thinking">Myšlení</string>
+    <string name="session_menu_thinking_open">Vždy otevřené</string>
+    <string name="session_menu_thinking_folded">Sbalené</string>
+    <string name="session_menu_thinking_hidden">Skryté</string>
+    <string name="session_guard_menu_title">Jak volně může pracovat?</string>
+    <string name="session_guard_mode_ask">Nejprve se mě zeptejte</string>
+    <string name="session_guard_mode_big">Zeptejte se na velké věci</string>
+    <string name="session_guard_mode_go">Jedná bez ptaní</string>
+    <string name="session_guard_go_sign_description">Režim Jedná bez ptaní je zapnutý. Nic se neptá. Klepnutím se zase bude ptát na velké věci.</string>
+    <string name="session_guard_switch_on_computer">Zapněte to na svém serveru</string>
+    <string name="session_read_answers_aloud">Čtení odpovědí nahlas</string>
     <string name="session_export">Exportovat</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +164,18 @@
     <string name="session_sheet_unknown_description">Neznámý</string>
     <string name="session_sheet_context_tokens">%1$s tokenů</string>
     <string name="session_sheet_cost">Cena</string>
+    <string name="session_timers">Časovače</string>
+    <string name="session_timers_every">Každých %1$s</string>
+    <string name="session_timers_next">Příště: %1$s</string>
+    <string name="session_timers_waits">Čeká %1$s</string>
+    <string name="session_timers_paused">Pozastaveno</string>
+    <string name="session_timers_last_failed">Poslední běh selhal</string>
+    <string name="session_timers_options">Možnosti pro %1$s</string>
+    <string name="session_timers_pause">Pozastavit</string>
+    <string name="session_timers_resume">Pokračovat</string>
+    <string name="session_timers_delete">Odstranit časovač</string>
+    <string name="session_timers_delete_title">Odstranit tento časovač?</string>
+    <string name="session_timers_failed">Nepodařilo se změnit časovač</string>
     <string name="session_sheet_media">Média</string>
     <string name="session_sheet_media_value">Soubory a odkazy</string>
     <string name="session_delete_session">Odstranit relaci</string>
@@ -144,7 +231,6 @@
     <string name="session_back_to_main_description">Zpět k hlavní relaci</string>
     <string name="session_header_open_from_catch_up_label">Otevřít relaci a opustit přehled novinek</string>
     <string name="session_header_show_details_label">Zobrazit podrobnosti relace</string>
-    <string name="session_header_idle_description">Nečinná</string>
     <string name="session_header_syncing_description">Synchronizace</string>
     <string name="session_header_last_known_description">Poslední známý stav</string>
     <string name="session_menu_more_description">Více</string>
@@ -156,6 +242,8 @@
     <string name="session_menu_export_expanded_description">Rozbaleno</string>
     <string name="session_menu_export_collapsed_description">Sbaleno</string>
     <string name="session_info">Informace o relaci</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Pokračovat na %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Relaci se nepodařilo načíst</string>
     <string name="session_location_share_failed_title">Polohu se nepodařilo sdílet</string>
@@ -199,7 +287,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">Nečinnost</string>
     <string name="session_activity_starting_up">Spouštění</string>
     <string name="session_activity_thinking">Myšlení</string>
     <string name="session_activity_long_work">Delší práce</string>
@@ -211,6 +298,27 @@
     <string name="session_activity_failed">Nepodařilo se</string>
     <string name="session_working_stopping">Zastavování…</string>
     <string name="session_status_working">Pracuje</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">Píše odpověď</string>
+    <string name="session_now_waiting">Čeká se na model</string>
+    <string name="session_now_words">Slova: %1$s</string>
+    <string name="session_now_silent">Bez odezvy už %1$s</string>
+    <string name="session_now_checking">Bez odezvy už %1$s. Kontroluje se připojení</string>
+    <string name="session_now_lost">Spojení ztraceno. Zkouší se znovu</string>
+    <string name="session_now_reading">Čte %1$s</string>
+    <string name="session_now_writing">Píše %1$s</string>
+    <string name="session_now_editing">Upravuje %1$s</string>
+    <string name="session_now_searching">Hledá „%1$s“</string>
+    <string name="session_now_running">Spouští %1$s</string>
+    <string name="session_now_asking">Ptá se: %1$s</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">zobrazit myšlenky</string>
+    <string name="session_now_hide_thoughts">skrýt myšlenky</string>
+    <string name="session_thinking_still">Stále přemýšlí.</string>
+    <string name="session_thinking_answer_now">Odpovědět hned</string>
+    <string name="session_thinking_less">Přemýšlet méně</string>
+    <string name="session_thinking_keep_going">Pokračovat</string>
+    <string name="session_thinking_ask_failed">Model není dostupný. Přemýšlí dál</string>
     <string name="session_status_needs_input">Je potřeba vaše reakce</string>
     <string name="session_status_done">Hotovo</string>
 
@@ -250,6 +358,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Odeslat zprávu</string>
     <string name="session_stop_description">Zastavit</string>
+    <string name="session_talk_title">Hovor s Rho</string>
+    <string name="session_talk_how">Řekněte, co chcete, a zamlkněte: Rho odpoví nahlas. Mluvte mu do řeči nebo klepněte na kouli a zastavíte ho.</string>
+    <string name="session_talk_stays_here">Zdarma, klíč není potřeba. Váš hlas zůstává v tomto zařízení; do relačky jdou jen slova.</string>
+    <string name="session_talk_leaves">Klíč není potřeba. Toto zařízení ve vašem jazyce ještě samo nepřevede řeč na slova, tak to dělá jeho služba pro řeč na serverech výrobce. Do relačky jdou jen slova.</string>
+    <string name="session_talk_needs_key">Vybraný hlas zatím nemá klíč. Do té doby můžete mluvit zdarma.</string>
+    <string name="session_talk_needs_update">Vybraný hlas potřebuje novější OpenRho ve vašem počítači. Do té doby můžete mluvit zdarma.</string>
+    <string name="session_talk_start">Zahájit hovor</string>
     <string name="session_start_voice_call_description">Zahájit hlasový hovor</string>
     <string name="session_model_level_default">Výchozí</string>
 
@@ -257,6 +372,17 @@
     <string name="session_server_reconnecting">Opětovné připojování k %1$s…</string>
     <string name="session_server_connect_failed">Nepodařilo se připojit k %1$s</string>
     <string name="session_server_sign_in_failed">Nepodařilo se přihlásit k %1$s</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">OpenRho je na %1$s zavřené</string>
+    <string name="session_server_switched_off">Přístup z telefonu je na %1$s vypnutý</string>
+    <string name="session_server_lost">%1$s je vypnutý nebo nemá internet</string>
+    <string name="session_server_not_connected">%1$s není připojen</string>
+    <string name="session_server_no_internet">Nemáte internet</string>
+    <string name="session_server_chats_readable">Vaše chaty tu stále můžete číst</string>
+    <string name="session_server_maybe_closed">OpenRho tam může být zavřené</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">Naposledy viděno: %1$s</string>
+    <string name="session_server_seen_just_now">Naposledy viděno: právě teď</string>
     <string name="session_server_pair_again">Znovu spárovat</string>
     <string name="session_server_try_again_click_label">zkusit znovu</string>
     <string name="session_server_pair_again_click_label">znovu spárovat</string>
@@ -274,6 +400,20 @@
     <string name="session_move_failed_reason">Nepodařilo se přesunout relaci</string>
     <string name="session_delivery_waiting_to_send">Čekání na odeslání</string>
     <string name="session_create_failed">Nepodařilo se vytvořit relaci.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Aktualizujte OpenRho v tomto počítači a můžete tady něco spustit.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Nepodařilo se zapnout %1$s. Zpráva čeká.</string>
+    <string name="session_chat_connectors_title">Konektory</string>
+    <string name="session_chat_connectors_loading">Načítání…</string>
+    <string name="session_chat_connectors_empty">Tento počítač nenabízí žádné konektory.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Přečte o něco víc: %1$s tokenů</string>
+    <string name="session_chat_connectors_not_ready">Nepřipojeno</string>
+    <string name="session_chat_connectors_connect_hint">Připojte ho ve svém počítači.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Zapnuté přidá každé odpovědi trošku: asi %1$s tokenů.</string>
+    <string name="session_chat_connectors_free">Vše vypnuto. Zapněte, co tato relace potřebuje. Každá položka přidá každé odpovědi trošku.</string>
     <string name="session_switch_agent_failed">Nepodařilo se změnit agenta: %1$s</string>
     <string name="session_switch_model_failed">Nepodařilo se změnit model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Nepodařilo se odeslat čekající zprávu hned: %1$s</string>
@@ -322,9 +462,11 @@
     <string name="session_context_accessibility_value">Využito %1$d%% z %2$s tokenů</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">K čemu tento projekt slouží?</string>
-    <string name="session_starter_code_tour">Stručně mě proveď kódem</string>
-    <string name="session_starter_recent_changes">Co se tu v poslední době změnilo?</string>
+    <string name="session_starter_downloads">Projděte mou složku Downloads a řekněte, co může pryč. Zatím nic neměňte.</string>
+    <string name="session_no_models_title">Ještě jedna věc v počítači</string>
+    <string name="session_no_models_note">OpenRho se tam ptá, čím má přemýšlet. Vyberte jeden a odsud se s ním můžete bavit.</string>
+    <string name="session_no_models_done">Hotovo, spustit</string>
+    <string name="session_starter_set_up">Pomozte mi nastavit %1$s v OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Nepodařilo se obnovit výstup</string>

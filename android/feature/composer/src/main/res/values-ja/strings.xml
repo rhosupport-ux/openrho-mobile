@@ -79,7 +79,7 @@
     <string name="composer_request_summary_show_command_action">コマンド全体を表示</string>
     <string name="composer_request_summary_show_details_action">詳細をすべて表示</string>
     <string name="composer_request_show_scope_action">今後確認しない対象を表示</string>
-    <string name="composer_request_allow_once">今回のみ許可</string>
+    <string name="composer_request_always">常に</string>
     <string name="composer_request_sending_description">送信中</string>
 
     <!-- Request review sheet -->
@@ -155,6 +155,7 @@
     <string name="composer_attachment_menu_files">ファイル</string>
     <string name="composer_attachment_menu_location">場所</string>
     <string name="composer_attachment_menu_paste">貼り付け</string>
+    <string name="composer_attachment_menu_connectors">コネクタ</string>
     <!-- Autocomplete items (AutocompleteModels) -->
     <string name="composer_autocomplete_new_session">新しいセッション</string>
     <string name="composer_autocomplete_skill">スキル</string>
@@ -189,10 +190,89 @@
     <string name="composer_request_dismiss_failed">リクエストを閉じられませんでした</string>
     <string name="composer_request_answer_failed">回答を送信できませんでした</string>
     <string name="composer_request_reply_failed">返信を送信できませんでした</string>
-    <string name="composer_request_deny">拒否</string>
     <string name="composer_request_decline_placeholder">代わりにしてほしいことを入力</string>
     <string name="composer_request_reason_description">理由</string>
     <string name="composer_request_failed">リクエストに失敗しました</string>
+    <string name="composer_guard_title">%1$sが%2$sしようとしています</string>
+    <string name="composer_guard_wipe">%1$sを消去</string>
+    <string name="composer_guard_delete_folder">%1$sフォルダをすべて削除</string>
+    <string name="composer_guard_delete_many">%1$s内のファイルを複数削除</string>
+    <string name="composer_guard_delete_outside">このセッションのフォルダ外の%1$sを削除</string>
+    <string name="composer_guard_delete_work">gitに保存されていない作業を破棄</string>
+    <string name="composer_guard_overwrite">このセッションのフォルダ外の%1$sを変更</string>
+    <string name="composer_guard_send_mail">あなたの名前でメールを送信</string>
+    <string name="composer_guard_send_web">%1$sに何かを送信</string>
+    <string name="composer_guard_send_github">あなたの名前でGitHubに投稿</string>
+    <string name="composer_guard_send_connector">あなたの名前で何かを送信</string>
+    <string name="composer_guard_publish_main">作業を%1$sに公開</string>
+    <string name="composer_guard_publish_force">全員の%1$sを上書き</string>
+    <string name="composer_guard_publish_branch">全員の%1$sを削除</string>
+    <string name="composer_guard_publish_package">全員向けにパッケージを公開</string>
+    <string name="composer_guard_publish_site">新バージョンをオンラインに公開</string>
+    <string name="composer_guard_money">%1$sを支払</string>
+    <string name="composer_guard_secret_read">鍵やパスワードが保存されている%1$sを読み取る</string>
+    <string name="composer_guard_secret_write">鍵やパスワードが保存されている%1$sを変更</string>
+    <string name="composer_guard_install_add">このサーバーに%1$sをインストール</string>
+    <string name="composer_guard_install_remove">このサーバーから%1$sを削除</string>
+    <string name="composer_guard_install_connector">コネクタ%1$sを追加</string>
+    <string name="composer_guard_system_admin">管理者として動作</string>
+    <string name="composer_guard_system_startup">このサーバーで自動的に起動</string>
+    <string name="composer_guard_system_firewall">ファイアウォールまたはウイルス対策を変更</string>
+    <string name="composer_guard_system_settings">このサーバーの設定を変更</string>
+    <string name="composer_guard_rules">自動で行えることを変更</string>
+    <string name="composer_guard_server">%1$s（別のサーバー）にアクセス</string>
+    <string name="composer_guard_server_admin">管理者として%1$s（別のサーバー）にアクセス</string>
+    <string name="composer_guard_hidden">事前に読めないものを実行</string>
+    <string name="composer_guard_change_file">%1$sを変更</string>
+    <string name="composer_guard_change_command">何かを変更するコマンドを実行</string>
+    <string name="composer_guard_change_tool">%1$sを使用</string>
+    <string name="composer_guard_connector_write">%1$s内の何かを変更</string>
+    <string name="composer_guard_connector_send">%1$sを使って何かを送信</string>
+    <string name="composer_guard_connector_delete">%1$s内の何かを削除</string>
+    <string name="composer_guard_connector_unmarked">変更の有無が不明な%1$sを使用</string>
+    <string name="composer_guard_where">場所</string>
+    <string name="composer_guard_to">宛先</string>
+    <string name="composer_guard_about">概要</string>
+    <string name="composer_guard_says">発言</string>
+    <string name="composer_guard_with">使用して</string>
+    <string name="composer_guard_as">として</string>
+    <string name="composer_guard_also">また</string>
+    <string name="composer_guard_why">理由</string>
+    <string name="composer_guard_undo">元に戻す</string>
+    <string name="composer_guard_publish_where">%1$sを使用する全員に</string>
+    <string name="composer_guard_computer_place">サーバー上の%1$s</string>
+    <string name="composer_guard_allows_server_level">%1$s（%2$s）</string>
+    <string name="composer_guard_look_only">閲覧のみ</string>
+    <string name="composer_guard_may_change">変更する可能性あり</string>
+    <string name="composer_guard_scope_chat">このセッション内</string>
+    <string name="composer_guard_scope_folder">このフォルダ内</string>
+    <string name="composer_guard_scope_server">このサーバー上</string>
+    <string name="composer_guard_scope_connector">このコネクタで</string>
+    <string name="composer_guard_scope_everywhere">このサーバー全体</string>
+    <string name="composer_guard_level_choice_description">そこで行えること</string>
+    <string name="composer_guard_level_look_stopped">これは「閲覧のみ」です。停止中で、%1$s は閲覧のみを許可されています。</string>
+    <string name="composer_guard_level_look">読み取りと一覧表示を行います。OpenRho は未知のコマンドをすべて読み取りとして停止します。</string>
+    <string name="composer_guard_level_live">このサーバーは「ライブ」とマークされています：今使われています。そのため毎回尋ねられ、「常に」は選べません。</string>
+    <string name="composer_guard_level_change">変更、再起動、削除ができます。</string>
+    <string name="composer_guard_waits_since">%1$s から待機中</string>
+    <string name="composer_guard_allowed_from_now">今後許可：%1$s。設定の「何が許可されるか」で取り消しできます。</string>
+    <string name="composer_guard_scope_selected">選択済み</string>
+    <string name="composer_guard_yes_once">はい、今回のみ</string>
+    <string name="composer_guard_yes_chat">はい、このセッション内</string>
+    <string name="composer_guard_always">常に…</string>
+    <string name="composer_guard_asked_each_time">毎回尋ねます</string>
+    <string name="composer_guard_always_allow">常に許可</string>
+    <string name="composer_guard_yes_add">はい、追加</string>
+    <string name="composer_guard_no_description">いいえ。代わりにメッセージ欄の内容をそのまま送信します。</string>
+    <string name="composer_guard_undo_publish">はい、別の変更を重ねて</string>
+    <string name="composer_guard_undo_yes">はい</string>
+    <string name="composer_guard_undo_delete">いいえ。ゴミ箱には入りません。</string>
+    <string name="composer_guard_undo_sent">いいえ。送信済みは送信済みです。</string>
+    <string name="composer_guard_undo_no">いいえ</string>
+    <string name="composer_guard_back">戻る</string>
+    <plurals name="composer_guard_files">
+        <item quantity="other">%1$s. %2$d ファイル</item>
+    </plurals>
     <!-- Location -->
     <string name="composer_location_denied">OpenRhoの位置情報へのアクセスがオフです。設定で有効にしてください。</string>
     <string name="composer_location_unavailable">現在地を取得できませんでした。</string>
@@ -207,4 +287,9 @@
     <string name="composer_model_list_full_description">全画面</string>
     <string name="composer_model_list_half_description">半画面</string>
     <string name="composer_model_favorite_description">お気に入りに登録</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">コンテキスト %1$s</string>
+    <string name="composer_model_sees_pictures_description">画像を認識できます</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">思考は出力として課金されます。</string>
 </resources>

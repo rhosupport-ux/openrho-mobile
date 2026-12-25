@@ -2,12 +2,60 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">실행 중</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">완료</string>
+    <string name="session_state_pull_request_open">풀 리퀘스트 열림</string>
+    <string name="session_state_merged">병합됨</string>
+    <string name="session_state_needs_you">확인 필요</string>
+    <string name="session_state_needs_you_sign_in">확인 필요: 로그인</string>
+    <string name="session_state_working">일하고 있는</string>
+    <string name="session_state_waiting">대기 중</string>
+    <string name="session_state_waiting_timer">타이머 대기 중</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">%1$s까지 타이머 대기 중</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">제한 대기 중</string>
+    <string name="session_state_waiting_limit_until">%1$s까지 제한 대기 중</string>
+    <string name="session_state_waiting_agent">에이전트 대기 중</string>
+    <string name="session_state_waiting_agent_until">%1$s까지 에이전트 대기 중</string>
+    <string name="session_state_stopped">중지됨</string>
+    <string name="session_state_stopped_error">중지됨: 오류</string>
+    <string name="session_state_stopped_credit">중지됨: 크레딧 없음</string>
+    <string name="session_state_stopped_limit">중지됨: 요금제 한도</string>
+    <string name="session_state_stopped_by_you">중지됨: 사용자 중지</string>
+    <string name="session_state_unknown">알 수 없음</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">라이브</string>
+    <string name="session_pushed_closed">닫힘</string>
+    <string name="session_pushed_draft">초안</string>
+    <string name="session_pushed_conflict">충돌</string>
+    <string name="session_pushed_checks_failed">검사 실패</string>
+    <string name="session_pushed_needs_work">작업 필요</string>
+    <string name="session_pushed_checks_running">검사 실행 중</string>
+    <string name="session_pushed_reviewed">검토됨</string>
+    <string name="session_pushed_pushed">푸시됨</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">%1$s에 직접 푸시</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="other">%1$s, %2$d개 파일, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="other">%1$d개 더 보기</item>
+    </plurals>
+    <string name="session_pushed_open_site">사이트 열기</string>
+    <string name="session_pushed_view_pull_request">풀 리퀘스트 보기</string>
+    <string name="session_pushed_open_pull_request">풀 리퀘스트 열기</string>
+    <string name="session_pushed_sign_in">컴퓨터에서 GitHub에 로그인하면 여기서 검사를 확인할 수 있어요.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">실행 중인 하위 에이전트, 스크립트 및 셸 표시</string>
     <string name="session_background_work_collapsed_description">접힘</string>
     <string name="session_background_work_expanded_description">펼쳐짐</string>
     <string name="session_background_work_open_subagent_label">하위 에이전트의 세션 열기</string>
     <string name="session_background_work_show_shell_label">셸 출력 보기</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">추천</string>
+    <string name="session_for_you_placeholder">본인만의 말로 적어 보세요</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">목표 보기</string>
     <string name="session_goal_following">목표 진행 중</string>
@@ -49,6 +97,7 @@
     <string name="session_delivery_queue">대기열에 추가</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">세션을 시작할 위치 선택</string>
+    <string name="session_draft_computer_choose">서버 선택</string>
     <string name="session_project_choose_folder">폴더 선택…</string>
     <string name="session_project_all_projects">모든 프로젝트</string>
     <string name="session_project_selected_description">선택됨</string>
@@ -62,10 +111,19 @@
     <string name="session_folder_empty_title">폴더 없음</string>
     <string name="session_folder_search_empty_title">“%1$s” 검색 결과 없음</string>
     <string name="session_folder_search_empty_message">철자를 확인하거나 다른 검색어를 입력해 주세요.</string>
+    <string name="session_files_title">파일</string>
+    <string name="session_files_search">파일 검색</string>
+    <string name="session_files_menu">더 보기</string>
+    <string name="session_files_show_hidden">숨김 파일 표시</string>
+    <string name="session_files_empty">이 폴더에 파일이 없어요.</string>
+    <string name="session_files_no_match">일치하는 파일이 없어요.</string>
+    <string name="session_files_open_failed">폴더를 열지 못했어요.</string>
+    <string name="session_files_search_failed">이 폴더를 검색하지 못했어요.</string>
+    <string name="session_files_add_to_message">메시지에 추가</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">서버 편집…</string>
     <!-- Starter prompts -->
-    <string name="session_starter_prompts_title">이렇게 물어보세요</string>
+    <string name="session_starter_prompts_title">먼저 무엇을 할까요?</string>
     <string name="session_starter_prompt_pick_label">메시지에 입력하기</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">이름을 바꿀 수 없어요</string>
@@ -81,6 +139,17 @@
     <string name="session_fork">분기</string>
     <string name="session_toggle_on_description">켜기</string>
     <string name="session_toggle_off_description">끄기</string>
+    <string name="session_menu_thinking">생각 중</string>
+    <string name="session_menu_thinking_open">항상 열기</string>
+    <string name="session_menu_thinking_folded">접기</string>
+    <string name="session_menu_thinking_hidden">숨기기</string>
+    <string name="session_guard_menu_title">어느 정도 자유롭게 할까요?</string>
+    <string name="session_guard_mode_ask">먼저 물어보기</string>
+    <string name="session_guard_mode_big">중요한 일만 물어보기</string>
+    <string name="session_guard_mode_go">바로 진행</string>
+    <string name="session_guard_go_sign_description">‘바로 진행’이 켜져 있어요. 아무것도 묻지 않아요. 큰 작업에 대해 다시 묻고 싶으면 탭하세요.</string>
+    <string name="session_guard_switch_on_computer">컴퓨터에서 켜기</string>
+    <string name="session_read_answers_aloud">답변 소리 내어 읽기</string>
     <string name="session_export">내보내기</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -89,6 +158,18 @@
     <string name="session_sheet_unknown_description">알 수 없음</string>
     <string name="session_sheet_context_tokens">%1$s 토큰</string>
     <string name="session_sheet_cost">비용</string>
+    <string name="session_timers">타이머</string>
+    <string name="session_timers_every">매 %1$s</string>
+    <string name="session_timers_next">다음: %1$s</string>
+    <string name="session_timers_waits">%1$s 대기</string>
+    <string name="session_timers_paused">일시 정지됨</string>
+    <string name="session_timers_last_failed">마지막 실행 실패</string>
+    <string name="session_timers_options">%1$s 옵션</string>
+    <string name="session_timers_pause">일시 정지</string>
+    <string name="session_timers_resume">다시 재생</string>
+    <string name="session_timers_delete">타이머 삭제</string>
+    <string name="session_timers_delete_title">이 타이머를 삭제할까요?</string>
+    <string name="session_timers_failed">타이머를 변경할 수 없어요</string>
     <string name="session_sheet_media">미디어</string>
     <string name="session_sheet_media_value">파일 및 링크</string>
     <string name="session_delete_session">세션 삭제</string>
@@ -138,7 +219,6 @@
     <string name="session_back_to_main_description">메인 세션으로 돌아가기</string>
     <string name="session_header_open_from_catch_up_label">세션을 열고 밀린 소식 나가기</string>
     <string name="session_header_show_details_label">세션 세부 정보 보기</string>
-    <string name="session_header_idle_description">대기 중</string>
     <string name="session_header_syncing_description">동기화 중</string>
     <string name="session_header_last_known_description">마지막 확인 상태</string>
     <string name="session_menu_more_description">더 보기</string>
@@ -150,6 +230,8 @@
     <string name="session_menu_export_expanded_description">펼쳐짐</string>
     <string name="session_menu_export_collapsed_description">접힘</string>
     <string name="session_info">세션 정보</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">%1$s에서 계속</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">세션을 불러올 수 없어요</string>
     <string name="session_location_share_failed_title">위치를 공유할 수 없어요</string>
@@ -184,7 +266,6 @@
     </plurals>
 
     <!-- Agent activity (glyph labels and titles) -->
-    <string name="session_activity_idle">대기 중</string>
     <string name="session_activity_starting_up">시작 중</string>
     <string name="session_activity_thinking">생각 중</string>
     <string name="session_activity_long_work">장시간 작업</string>
@@ -196,6 +277,27 @@
     <string name="session_activity_failed">실패</string>
     <string name="session_working_stopping">중지 중…</string>
     <string name="session_status_working">일하고 있는</string>
+    <!-- What the running turn is doing now, in the Working line. %1$s: a file, a site, a command, what is searched for, an agent, or a time ("4 min 12 s"). -->
+    <string name="session_now_answering">답변 작성 중</string>
+    <string name="session_now_waiting">모델을 기다리는 중</string>
+    <string name="session_now_words">단어 %1$s개</string>
+    <string name="session_now_silent">%1$s 동안 응답 없음</string>
+    <string name="session_now_checking">%1$s 동안 응답 없음. 연결 확인 중</string>
+    <string name="session_now_lost">연결이 끊겼어요. 다시 시도하는 중</string>
+    <string name="session_now_reading">%1$s 읽는 중</string>
+    <string name="session_now_writing">%1$s 쓰는 중</string>
+    <string name="session_now_editing">%1$s 편집 중</string>
+    <string name="session_now_searching">“%1$s” 검색 중</string>
+    <string name="session_now_running">%1$s 실행 중</string>
+    <string name="session_now_asking">%1$s에게 묻는 중</string>
+    <!-- TalkBack: what a tap on the line does. -->
+    <string name="session_now_show_thoughts">생각 보기</string>
+    <string name="session_now_hide_thoughts">생각 숨기기</string>
+    <string name="session_thinking_still">아직 생각 중입니다.</string>
+    <string name="session_thinking_answer_now">지금 답변</string>
+    <string name="session_thinking_less">덜 생각하기</string>
+    <string name="session_thinking_keep_going">계속하기</string>
+    <string name="session_thinking_ask_failed">모델에 연결할 수 없습니다. 계속 생각합니다</string>
     <string name="session_status_needs_input">입력이 필요해요</string>
     <string name="session_status_done">완료</string>
 
@@ -226,6 +328,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">메시지 보내기</string>
     <string name="session_stop_description">중지</string>
+    <string name="session_talk_title">Rho와 통화</string>
+    <string name="session_talk_how">하고 싶은 말을 말하고 멈추세요. Rho가 음성으로 답변해요. 말하거나 공을 탭하면 중지할 수 있어요.</string>
+    <string name="session_talk_stays_here">무료, 키 불필요. 음성은 이 기기에 남고 말만 이 세션으로 가요.</string>
+    <string name="session_talk_leaves">키가 필요 없어요. 이 기기는 아직 음성을 텍스트로 직접 바꿀 수 없어 제조사 서버를 이용해요. 말은 이 세션으로 가요.</string>
+    <string name="session_talk_needs_key">고른 음성에는 아직 키가 없어요. 그 전까지는 무료로 통화할 수 있어요.</string>
+    <string name="session_talk_needs_update">고른 음성을 쓰려면 컴퓨터의 OpenRho를 업데이트해야 해요. 그 전까지는 무료로 통화할 수 있어요.</string>
+    <string name="session_talk_start">통화 시작</string>
     <string name="session_start_voice_call_description">음성 통화 시작</string>
     <string name="session_model_level_default">기본값</string>
 
@@ -233,6 +342,17 @@
     <string name="session_server_reconnecting">%1$s에 다시 연결 중…</string>
     <string name="session_server_connect_failed">%1$s에 연결할 수 없어요</string>
     <string name="session_server_sign_in_failed">%1$s에 로그인할 수 없어요</string>
+    <!-- The pill above the message box when the computer is out of reach; the placeholder is the computer's name. -->
+    <string name="session_server_closed">%1$s에서 OpenRho가 닫혀 있어요</string>
+    <string name="session_server_switched_off">%1$s에서 휴대전화 접속이 꺼져 있어요</string>
+    <string name="session_server_lost">%1$s이(가) 꺼져 있거나 인터넷이 없어요</string>
+    <string name="session_server_not_connected">%1$s이(가) 연결되어 있지 않아요</string>
+    <string name="session_server_no_internet">인터넷에 연결되어 있지 않아요</string>
+    <string name="session_server_chats_readable">채팅은 여기에서 계속 읽을 수 있어요</string>
+    <string name="session_server_maybe_closed">그곳에서 OpenRho가 닫혀 있을 수 있어요</string>
+    <!-- The placeholder is a time such as “2 hours ago”. -->
+    <string name="session_server_last_seen">마지막 확인: %1$s</string>
+    <string name="session_server_seen_just_now">마지막 확인: 방금</string>
     <string name="session_server_pair_again">다시 페어링</string>
     <string name="session_server_try_again_click_label">다시 시도</string>
     <string name="session_server_pair_again_click_label">다시 페어링</string>
@@ -250,6 +370,20 @@
     <string name="session_move_failed_reason">세션을 이동할 수 없어요</string>
     <string name="session_delivery_waiting_to_send">전송 대기 중</string>
     <string name="session_create_failed">세션을 만들 수 없어요.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">이 컴퓨터의 OpenRho를 업데이트해야 여기서 시작할 수 있어요.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">%1$s를 켤 수 없어요. 메시지는 대기 중이에요.</string>
+    <string name="session_chat_connectors_title">커넥터</string>
+    <string name="session_chat_connectors_loading">로딩 중…</string>
+    <string name="session_chat_connectors_empty">이 컴퓨터에는 커넥터가 없어요.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">조금 더 읽어요: %1$s 토큰</string>
+    <string name="session_chat_connectors_not_ready">연결 안 됨</string>
+    <string name="session_chat_connectors_connect_hint">컴퓨터에서 연결하세요.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">답변마다 약 %1$s 토큰 추가</string>
+    <string name="session_chat_connectors_free">모두 꺼짐. 이 세션에 필요한 것만 켜세요. 각 항목이 답변마다 조금 추가돼요.</string>
     <string name="session_switch_agent_failed">에이전트를 전환할 수 없어요: %1$s</string>
     <string name="session_switch_model_failed">모델을 전환할 수 없어요: %1$s</string>
     <string name="session_pending_send_now_failed_details">대기 중인 메시지를 지금 보낼 수 없어요: %1$s</string>
@@ -292,9 +426,11 @@
     <string name="session_context_accessibility_value">%2$s 토큰 중 %1$d%% 사용</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
-    <string name="session_starter_project_purpose">이 프로젝트는 어떤 일을 하나요?</string>
-    <string name="session_starter_code_tour">코드 구조를 간단히 설명해 주세요</string>
-    <string name="session_starter_recent_changes">최근에 무엇이 바뀌었나요?</string>
+    <string name="session_starter_downloads">내 다운로드를 살펴보고 지울 수 있는 파일을 알려줘요. 아직은 아무것도 바꾸지 마세요.</string>
+    <string name="session_no_models_title">컴퓨터에 남은 한 가지</string>
+    <string name="session_no_models_note">거기의 OpenRho가 어떤 모델로 생각할지 물어봐요. 하나를 골라면 여기서 대화할 수 있어요.</string>
+    <string name="session_no_models_done">완료, 시작</string>
+    <string name="session_starter_set_up">OpenRho에서 %1$s 설정을 도와주세요.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">출력을 새로고침할 수 없어요</string>

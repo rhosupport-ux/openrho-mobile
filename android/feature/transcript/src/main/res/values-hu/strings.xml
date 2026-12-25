@@ -53,11 +53,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Válasz jelentése</string>
     <string name="transcript_reply_listen_description">Válasz meghallgatása</string>
-    <string name="transcript_reply_listen_loading">Válaszhang betöltése</string>
     <string name="transcript_reply_listen_pause">Szünet</string>
     <string name="transcript_reply_listen_resume">Folytatás</string>
-    <string name="transcript_reply_listen_failed">Nem sikerült lejátszani ezt a választ</string>
-    <string name="transcript_reply_listen_unavailable">A meghallgatás nem érhető el ezen a szerveren</string>
+    <string name="transcript_reply_listen_stop">Hallgatás leállítása</string>
+    <string name="transcript_reply_listen_retry">Meghallgatás újra</string>
+    <string name="transcript_listen_back">15 másodperc vissza</string>
+    <string name="transcript_listen_forward">15 másodperc előre</string>
+    <string name="transcript_listen_speed">Sebesség</string>
+    <string name="transcript_listen_ready">A hang előkészítése…</string>
+    <string name="transcript_listen_volume">A hangerő teljesen le van véve.</string>
+    <string name="transcript_listen_busy">Egy hívás használja a hangot. Koppints a ! jelre az újrapróbáláshoz.</string>
+    <string name="transcript_listen_no_sound">Nincs hang. Koppints a ! jelre egy másik hanghoz.</string>
+    <string name="transcript_listen_no_voice">Ezen a telefonon nincs felolvasó hang. Adj hozzá egyet az Android szövegfelolvasó beállításaiban.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Másolási hiba</string>
@@ -143,13 +150,15 @@
     <string name="transcript_tool_group_updates">Frissítések</string>
     <string name="transcript_thought">Gondolat</string>
     <string name="transcript_thinking">Gondolkodás</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Gondolkodási idő: %1$s</string>
+    <string name="transcript_seconds">%1$d mp</string>
+    <string name="transcript_minutes_seconds">%1$d p %2$d mp</string>
+    <string name="transcript_thought_not_shared">Ez a modell nem osztotta meg a gondolatait.</string>
+    <string name="transcript_thought_summary">Ez egy összefoglaló. A modell készítője nem küldi el a teljes gondolatmenetet.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d gondolat</item>
         <item quantity="other">%1$d gondolat</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">%1$d eszköz használva</item>
-        <item quantity="other">%1$d eszköz használva</item>
     </plurals>
 
     <!-- Question rows -->

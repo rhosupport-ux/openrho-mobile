@@ -1,5 +1,7 @@
 package ai.opencode.feature.session
 
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.feature.composer.DraftState
 import ai.opencode.feature.composer.ComposerQuote
 import ai.opencode.feature.composer.ComposerCommandOutcome
@@ -19,15 +21,14 @@ import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerAutocompleteReducer
 import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.voice.DotScopeSimulation
+import ai.opencode.feature.voice.ListenPlace
 import ai.opencode.feature.voice.ListenPlayback
-import ai.opencode.feature.voice.RhoVoiceSelectionResolver
-import ai.opencode.feature.voice.SpeechSettings
-import ai.opencode.feature.voice.VoiceEngine
-import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.feature.transcript.markdown.MarkdownQuote
 import kotlinx.coroutines.flow.transformWhile
+import ai.opencode.feature.voice.TalkWay
 import ai.opencode.feature.voice.VoiceFeature
+import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeProject
 import kotlin.time.Duration.Companion.seconds
@@ -87,6 +88,8 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
 
     Action.CallButtonTapped -> {
         CallTrigger.CallButton.log()
+        // The tap is the choice: Voice needs no switch first.
+        state.voiceModeEnabled.set(true)
         Reduced(state, Effect.send(Action.VoiceTapped))
     }
 
@@ -105,39 +108,58 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
         }
     }
 
-    Action.ListenOffered -> Reduced(state.copy(offersListen = true))
     is Action.ListenTapped -> {
         if (action.texts.isEmpty() || state.isDraft) {
             Reduced(state)
         } else {
             haptics.play(Haptic.tap)
-            val server = state.server
-            val omni = state.voiceEngine.value == VoiceEngine.rhobearOmni
-            val selection = if (omni) RhoVoiceSelectionResolver.effective(server.persistenceID) else null
-            val settings = SpeechSettings(
-                voiceID = if (omni) selection?.voiceID else state.callVoice.value.rawValue,
-                engineID = state.voiceEngine.value.rawValue,
-                modelID = selection?.modelID,
-            )
-            val owner = state.taskIdentity.toString()
-            val listen = listen
-            val toggleOwned = listen.toggleOwned
-            Reduced(
-                state,
-                Effect.run<Action> { send ->
-                    if (toggleOwned != null) {
-                        toggleOwned(owner, action.replyID, action.texts, server, settings)
-                    } else {
-                        listen.toggle(action.replyID, action.texts, server, settings)
-                    }
-                    // Until the playback is back at rest or done; a new tap replaces this collector.
-                    listen.state.transformWhile {
-                        emit(it)
-                        it is ListenPlayback.Loading || it is ListenPlayback.Playing || it is ListenPlayback.Paused
-                    }.collect { send(Action.ListenPlaybackChanged(it)) }
-                }.cancellable(SessionFeature.CancelID.Listen, cancelInFlight = true),
-            )
+            Reduced(state.copy(readsItself = null), listenTo(state, action.replyID, action.texts))
         }
+    }
+
+    is Action.AnswerFinished -> {
+        val inFront = !state.callOwnsAudio && !state.isDraft && !state.isCovered && !state.isTranscriptCovered
+        if (!state.readsAnswersAloud.value || !inFront || action.texts.isEmpty() || state.listen.replyID == action.replyID) Reduced(state)
+        else Reduced(state.copy(readsItself = action.replyID), listenTo(state, action.replyID, action.texts))
+    }
+
+    Action.AnswerBegan -> {
+        val readsItself = state.readsItself
+        val listen = listen
+        val owner = state.taskIdentity.toString()
+        if (readsItself == null) Reduced(state)
+        else Reduced(state.copy(readsItself = null), if (state.listen.replyID == readsItself) Effect.run { listen.stop(owner) } else Effect.none())
+    }
+
+    is Action.ReadsAnswersAloudChanged -> {
+        haptics.play(Haptic.tap)
+        state.readsAnswersAloud.set(action.isOn)
+        if (action.isOn) Reduced(state) else Reduced(state, Effect.send(Action.AnswerBegan))
+    }
+
+    is Action.ThinkingViewChanged -> {
+        // The account hears of it with the next look at its settings; signed out, the choice is this phone's alone.
+        val thinking = shared(SharedKeys.thinkingView)
+        if (thinking.value != action.view) {
+            haptics.play(Haptic.tap)
+            thinking.set(action.view)
+            shared(SharedKeys.thinkingViewUnsent).set(shared(ServerSharedKeys.rhobearAccount).value != null)
+        }
+        Reduced(state)
+    }
+
+    is Action.ListenMoved -> {
+        haptics.play(Haptic.tap)
+        val listen = listen
+        Reduced(state, Effect.run { listen.move(action.seconds) })
+    }
+
+    Action.ListenSpeedTapped -> {
+        haptics.play(Haptic.tap)
+        val listen = listen
+        val speed = ListenPlace.faster(state.listenSpeed.value)
+        state.listenSpeed.set(speed)
+        Reduced(state, Effect.run { listen.setSpeed(speed) })
     }
 
     is Action.ListenPlaybackChanged -> Reduced(state.copy(listen = action.playback))
@@ -169,9 +191,27 @@ internal fun SessionFeature.reduceCallAndBindings(state: State, action: Action):
         }
     }
 
-    Action.VoiceTapped ->
-        if (state.voice != null) Reduced(state, Effect.send(Action.voicePresented(VoiceFeature.Action.EndTapped)))
-        else callAfterDictation(state, atEar = false) ?: startCall(state)
+    Action.VoiceTapped -> {
+        val need = if (state.voice == null) state.neededBeforeTalk else null
+        when {
+            state.voice != null -> Reduced(state, Effect.send(Action.voicePresented(VoiceFeature.Action.EndTapped)))
+            need != null -> {
+                haptics.play(Haptic.tap)
+                Reduced(state.copy(talkNeed = need))
+            }
+            else -> callAfterDictation(state, atEar = false) ?: startCall(state)
+        }
+    }
+
+    Action.TalkFreeTapped -> {
+        haptics.play(Haptic.tap)
+        shared(VoiceSharedKeys.talkIntroduced).set(true)
+        if (!state.talksFree) state.talkWay.set(TalkWay.free)
+        state.voiceModeEnabled.set(true)
+        Reduced(state.copy(talkNeed = null), Effect.send(Action.VoiceTapped))
+    }
+
+    Action.TalkSheetClosed -> Reduced(state.copy(talkNeed = null))
 
     is Action.CallAudioYielded -> {
         if (state.voice != null) {
@@ -325,6 +365,9 @@ private fun SessionFeature.reduceVoice(state: State, action: PresentationAction<
 
         // A delegation applied the pick before its prompt, as a typed send would; one picked since still waits.
         is VoiceFeature.DelegateAction.PendingModelApplied -> Reduced(state.modelApplied(delegate.model, delegate.sessionID))
+
+        is VoiceFeature.DelegateAction.PicturesSent ->
+            Reduced(state.withPendingAttachments(state.pendingAttachments.filterNot { it.id in delegate.ids }))
 
         // A session the call created couldn't take the draft's model: it waits here, shown on the
         // model button, for the next send.
@@ -500,3 +543,16 @@ internal fun SessionFeature.loadCommands(state: State): Reduced<State, Action> =
 
 private fun SessionFeature.reduceAutocomplete(action: ComposerAutocompleteAction, state: State): Reduced<State, Action> =
     applyAutocomplete(state, ComposerAutocompleteReducer.reduce(action, state.autocomplete, state.autocompleteHost, autocompleteEnvironment()))
+
+private fun SessionFeature.listenTo(state: State, replyID: String, texts: List<String>): Effect<Action> {
+    val owner = state.taskIdentity.toString()
+    val listen = listen
+    return Effect.run<Action> { send ->
+        listen.toggle(owner, replyID, texts)
+        // Until the playback is back at rest or failed; a new tap replaces this collector.
+        listen.state.transformWhile {
+            emit(it)
+            it is ListenPlayback.Loading || it is ListenPlayback.Playing || it is ListenPlayback.Paused
+        }.collect { send(Action.ListenPlaybackChanged(it)) }
+    }.cancellable(SessionFeature.CancelID.Listen, cancelInFlight = true)
+}

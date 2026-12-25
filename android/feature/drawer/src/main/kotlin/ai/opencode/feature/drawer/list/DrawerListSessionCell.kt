@@ -12,6 +12,7 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.feature.drawer.HomeFeature.State.Indicator
 import ai.opencode.feature.drawer.R
 import ai.opencode.feature.drawer.motion.DrawerTimeReveal
+import ai.opencode.feature.session.state.AgentStateLabel
 import ai.opencode.feature.drawer.style.DrawerMetrics
 import ai.opencode.feature.drawer.style.DrawerRowEmphasis
 import ai.opencode.feature.drawer.style.DrawerSelectionStyle
@@ -23,6 +24,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -37,6 +39,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -72,6 +75,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -79,7 +83,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /*
- * A drawer session row. The project tile, the fading title, the status (the Working ring or a dot),
+ * A drawer session row. The project tile, the fading title, its state (a drawn symbol and words) under it, the unread dot,
  * the selected highlight and the time the reveal slides in all live in the slide, which the time
  * reveal moves; the touch surface ([drawerRowInteraction]: tap, hold to select, lift to pin or
  * reorder) stays put over the row.
@@ -125,7 +129,7 @@ interface DrawerListRevealValues {
 
 object DrawerListSessionCell {
     /** The status slot (ring or dot). */
-    val indicatorSize: Dp = 18.dp
+    val indicatorSize: Dp = 22.dp
 
     /** Session List Options: where a project's rail starts, from the list's edge, and its width. */
     val railStart: Dp = 27.dp
@@ -148,6 +152,7 @@ fun DrawerListSessionCell(
     val colors = OpenCodeTheme.colors
     val density = LocalDensity.current
     val hold = remember(row.session.id) { DrawerRowHoldState() }
+    var presses by remember(row.session.id) { mutableIntStateOf(0) }
     val currentActions by rememberUpdatedState(actions)
     val key = remember(row.session.id) { DrawerPinDrag.ItemKey.Row(row.session.id) }
     val rowCoordinates = remember(row.session.id) { arrayOfNulls<LayoutCoordinates>(1) }
@@ -172,8 +177,9 @@ fun DrawerListSessionCell(
     }
 
     val failed = row.unsent == DrawerListRow.Unsent.Failed
-    val hasStatus = row.indicator != Indicator.none || failed
-    val emphasis = DrawerRowEmphasis.of(selected = row.selected, muted = row.muted, hasIndicator = hasStatus)
+    val sending = row.unsent == DrawerListRow.Unsent.Sending
+    val hasStatus = row.indicator == Indicator.unread || sending || failed
+    val emphasis = DrawerRowEmphasis.of(selected = row.selected, muted = row.muted, hasIndicator = row.indicator != Indicator.none || failed)
     val weight = emphasis.weight(DrawerTunables.unreadWeight, DrawerTunables.readWeight)
     // While the drawer selects, the chosen rows' tint stands in for the open session's mark.
     val selection = if (row.selected && row.checked == null) DrawerTunables.selection else null
@@ -195,9 +201,9 @@ fun DrawerListSessionCell(
     previousID[0] = row.session.id
     val statusPhase = if (hasStatus) MotionPhase.Enter else MotionPhase.Exit
     val statusSpec = if (animateStatus) MotionRole.MicroIn.animation<Float>(statusPhase, row.reducedMotion) else snap()
-    val ringAlpha by animateFloatAsState(if (row.indicator == Indicator.running) 1f else 0f, statusSpec, label = "ring")
+    val ringAlpha by animateFloatAsState(if (sending) 1f else 0f, statusSpec, label = "ring")
     val dotAlpha by animateFloatAsState(
-        if (row.indicator == Indicator.attention || row.indicator == Indicator.unread) 1f else 0f,
+        if (row.indicator == Indicator.unread) 1f else 0f,
         statusSpec,
         label = "dot",
     )
@@ -325,7 +331,10 @@ fun DrawerListSessionCell(
                         holdable = row.unsent == null && !row.remote,
                         isPinnedSection = row.isPinnedSection,
                         select = { currentActions.select() },
-                        pressed = { currentActions.pressed() },
+                        pressed = {
+                            presses += 1
+                            currentActions.pressed()
+                        },
                         held = { currentActions.held() },
                         isListMoving = { currentActions.isListMoving() },
                         beginDrag = { currentActions.beginDrag(it.y) },
@@ -400,13 +409,13 @@ fun DrawerListSessionCell(
                     val side = DrawerListProjectTile.side(DrawerTunables.projectIconSize, density.fontScale)
                     SelectionLead(
                         checked = row.checked,
-                        restWidth = if (row.project != null) side + DrawerTunables.projectIconGap else 0.dp,
+                        restWidth = if (row.shownProject != null) side + DrawerTunables.projectIconGap else 0.dp,
                         selectWidth = side + DrawerTunables.projectIconGap,
                         checkSize = 20.dp,
                     ) {
-                        if (row.project != null) {
+                        row.shownProject?.let { project ->
                             DrawerListProjectTile(
-                                project = row.project,
+                                project = project,
                                 server = row.server,
                                 muted = row.muted,
                                 side = side,
@@ -415,16 +424,37 @@ fun DrawerListSessionCell(
                             )
                         }
                     }
-                    DrawerListTitleView(
-                        text = row.session.title,
-                        style = titleStyle,
-                        color = titleColor,
-                        fade = DrawerTunables.titleFade,
-                        time = row.time,
-                        reducedMotion = row.reducedMotion,
-                        modifier = Modifier.weight(1f).padding(end = if (row.serverLabel == null) statusInset.coerceAtLeast(0.dp) else 8.dp),
-                        revealProgress = { reveal.progress },
-                    )
+                    Column(Modifier.weight(1f).padding(end = if (row.serverLabel == null) statusInset.coerceAtLeast(0.dp) else 8.dp)) {
+                        DrawerListTitleView(
+                            text = row.session.title,
+                            style = titleStyle,
+                            color = titleColor,
+                            fade = DrawerTunables.titleFade,
+                            time = row.time,
+                            reducedMotion = row.reducedMotion,
+                            modifier = Modifier.fillMaxWidth(),
+                            revealProgress = { reveal.progress },
+                        )
+                        val state = row.state
+                        val detail = row.detail
+                        if (state != null) {
+                            AgentStateLabel(
+                                state,
+                                color = if (onTint) Color.White else null,
+                                still = row.reducedMotion || LocalDrawerHidden.current.value,
+                                presses = presses,
+                                words = detail.joinToString(" · "),
+                            )
+                        } else if (detail.isNotEmpty()) {
+                            Text(
+                                detail.joinToString(" · "),
+                                style = OpenCodeTextStyles.footnote,
+                                color = if (onTint) Color.White else colors.secondaryText,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
                     row.serverLabel?.let { DrawerListServerLabel(it, Modifier.padding(end = statusInset.coerceAtLeast(0.dp))) }
                 }
                 // The status, at the trailing end of the title's line.
@@ -435,16 +465,17 @@ fun DrawerListSessionCell(
                         .size(DrawerListSessionCell.indicatorSize),
                     contentAlignment = Alignment.Center,
                 ) {
-                    DrawerListActivityRing(
-                        isSpinning = row.indicator == Indicator.running && !row.reducedMotion,
-                        opaqueTail = row.increasedContrast,
-                        modifier = Modifier.size(14.dp).graphicsLayer { alpha = ringAlpha },
-                    )
+                    if (ringAlpha > 0f) {
+                        DrawerListOrb(
+                            isWorking = sending && !row.reducedMotion,
+                            modifier = Modifier.graphicsLayer { alpha = ringAlpha },
+                        )
+                    }
                     OpenCodeIcon(
                         SFSymbol.CircleFill,
                         contentDescription = null,
                         size = (11 * density.fontScale).dp,
-                        tint = if (row.indicator == Indicator.attention) colors.warning else colors.signal,
+                        tint = colors.signal,
                         modifier = Modifier.graphicsLayer { alpha = dotAlpha },
                     )
                     OpenCodeIcon(

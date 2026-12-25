@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">%1$s ནང་གི་མཐུད་འབྲེལ་ཚུ།</string>
+    <string name="settings_phone_connectors_intro">%1$s མཐུད་འབྲེལ་གཞན་དང་དར་མཐུད་བྱེད། དཔེ་ཚད་ལྟར་བརྡེས་པ་%1$s ནས་འོགས། ཚད་ཚར་གཅིག་ནང་ཁྱོད་དང་འདྲི་བྱེད།</string>
+    <string name="settings_phone_connectors_no_model">འདི་ནང་དཔེ་ཚད་བཟོར་མིའི། བཟོར་བརྡུས་ནི་མུན་པའི་ཚགས་ནང་བཤད།</string>
+    <string name="settings_phone_connectors_ours">RHOBEAR མཐུད།</string>
+    <string name="settings_phone_connectors_ours_more">ངེས་ཚོར་གྱི་ལག་ཆ་ཚུ། ཁྱོད་ཚར་གཅིག་ནང་ནང་བསྐྱོད།</string>
+    <string name="settings_phone_connectors_ours_footer">དེའི་ལག་ཆ་ཚུ་ཆེ་ཚང་ཁྱོད་ཀྱི་RHOBEAR དབལ་ཚད་ལག་ལེན།</string>
+    <string name="settings_phone_connectors_another">གཞན་གཅིག། ཁ་བྱང་ལྟར།</string>
+    <string name="settings_phone_connectors_key">ལྡེ་མིག།</string>
+    <string name="settings_phone_connectors_key_show">དེར་ལྡེ་མིག་ང་ཡོད།</string>
+    <string name="settings_phone_connectors_connect">མཐུད།</string>
+    <string name="settings_phone_connectors_another_footer">MCP སར་བར་གཞན་གཞན་འགྱུར། བསྐྱོད་འབད་དགོ་ནས། དེའི་ཚགས་ཕྱེ་ཕྱེཝ། ལྡེ་མིག་%1$s ནང་གནང།</string>
+    <string name="settings_phone_connectors_pick">དེའི་ལག་ཆ་ཚུ་གདམ་ཁ་རྐྱབས།</string>
+    <string name="settings_phone_connectors_on">%1$d ནས %2$d ལག་ཆ་ཚུ་བཏང་བ།</string>
+    <string name="settings_phone_connectors_check">བསྐྱར་དཔྱད།</string>
+    <string name="settings_phone_connectors_remove">རྩ་བསྐྲད་གཏང་།</string>
+    <string name="settings_phone_connectors_remove_title">འདི་མཐུད་འབྲེལ་རྩ་བསྐྲད་གཏང་ནི་ཨིན་ན?</string>
+    <string name="settings_phone_connectors_remove_more">%1$s ནང་གི་དཔེ་ཚད་ཚུ་%2$s ལག་ལེན་མིའི། དེར་ཁྱོད་ནང་བསྐྱོད་ཕྱིར་ཐོན།</string>
+    <string name="settings_phone_connectors_keep">དེ་སྦེ་བཞག།</string>
+    <string name="settings_phone_connectors_footer">འགྲུལ་འཕྲིན་ནང་དཔེ་ཚད་གཅིག་%1$d ལག་ཆ་ཚུ་བརྟན་པར་བྱེད། ཁྱོད་དགོ་བཞིན་བཏང་བྱེད།</string>
+</resources>

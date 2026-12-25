@@ -45,14 +45,8 @@ object TuningAccess {
 object DeveloperMode {
     val isEnabled: Boolean get() = runCatching { shared(SharedKeys.developerMode).value }.getOrDefault(false)
 
-    /**
-     * Developer Mode's uploads go to the upstream project's log servers, so only an internal build
-     * makes them; a Google Play install never does (privacy policy #p-openrho).
-     */
-    val uploads: Boolean get() = isEnabled && InternalBuild.isEnabled
-
-    /** Report a Problem needs the upload, so a Play install doesn't offer it rather than fail every time. */
-    val reportsProblems: Boolean get() = uploads
+    /** Report a Problem is for internal builds; a Google Play install doesn't offer it. */
+    val reportsProblems: Boolean get() = isEnabled && InternalBuild.isEnabled
 }
 
 /** The Tuning switch, kept across launches. */

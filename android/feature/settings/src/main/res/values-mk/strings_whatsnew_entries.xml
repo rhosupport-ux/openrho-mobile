@@ -9,4 +9,89 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">Испраќај текст, фотографии и датотеки или диктирај наместо да пишуваш.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">Споделувај од која било апликација директно во сесија.</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">Отвори го списокот со сесии и продолжи од каде што застана.</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">Најави се со RHOBEAR</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">Пристап до серверите на своја сметка од секаде, без адреса и лозинка.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">Најави се со Apple, Google, GitHub или линк по е-пошта.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">Серверите се прикажуваат веднаш кога OpenRho десктоп е најавен со истата сметка.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">Кога серверот не одговара, првиот екран сега кажува што да се обиде.</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">Поставки › Сервери › Сметка на RHOBEAR</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">Пријави одговор</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">Кажи на RHOBEAR кога одговорот е штетен или неточен, без да напуштите апликацијата.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">Видете точно што се праќа прво: одговорот и моделот кој го напише.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">Работи без сметка.</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">Цврстни на последното копче под завршен одговор.</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">Говорете од полето запорака</string>
+    <string name="settings_whatsnew_entry_talk_summary">Со гласен клуч, празното полето запорака има вал: цврстни на него за да зборувате со агентот на оваа сесија.</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">Напишете нешто и тоа се менува во Испрати.</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">Микрофонот покрај него се уште пишува што кажувате.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Во Поставки › Глас внесувате својот OpenAI клуч на телефона. Клучот на Google се внесува на серверот.</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">Во Поставки › Глас изберете гласот кој чита одговорите ви.</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">Слушањето започнува од веднаш, и на долги одговори и со звонецот на без звук.</string>
+    <string name="settings_whatsnew_entry_talk_example">Цврстни на вал во празно полето запорака.</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">Знаете зоште сте без врска.</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">Вашиот телефон вели кога OpenRho е затворен на вашиот сервер, кога серверот беше последно достапен, или дека немате интернет. Се поврзува сам кога се врати.</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">Видете што го прави.</string>
+    <string name="settings_whatsnew_entry_working_line_summary">Покалку агентот работи, последниот ред на сесијата вели што седеска сега.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">Размислувањето и долгите наредби бројат своите секунди.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">Покажува името на датотеката која чита или пишува, сајтот кој го отвора и наредбата која го извршува.</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">Кога долго време не доаѓа збор, или врската се губува, тоа го вели.</string>
+    <string name="settings_whatsnew_entry_working_line_example">Размислување, 1 мин 12 сек</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">Повици со клуч на Google.</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Клучот на Google на вашиот сервер е доволен за разговор: валто започнува повикот само.</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">Повеќе за секој модел.</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">Листот на модели покажува колку чита секој модел еднаж, ознака за оние кои гледаат слики, и ниво на размислување кое се користи додека не изберете.</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">Читајте одговорите гласно.</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">Еден преклучител во Поставки, Глас, или во менито на сесијата, и секој завршен одговор се чита на вас.</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">Видете што мисли.</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">Цврстни на редот кој вели Размислување и прочитајте мислите на моделот како стигнат.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">Кога одговори, се склопуваат во еден ред кој можете да го отворите повторно, и во сестари сесии.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">Поставки › Сесии › Размислување ги чува винаги отворени, склопени или скриени, на сите ваши уреди.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">По три минути размислување можете да кажете Одговори сега, Помалку размислување или Продолжете.</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">Кога создателот на модел изпрати само сажетоци, или ништо, тоа го вели.</string>
+    <string name="settings_whatsnew_entry_thoughts_example">Мисла за 43 сек.</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">Изберете својот агент.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">Името покрај моделом е агентот кој одговара. Цврстни на него за да изберете друг.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">Поставки › Модели скриваат моделите кои никогаш не ги користите.</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">Поставки › Сесии има деликатни звуци за завршен одговор или прашање. Тие се исклучени додека не ги включите.</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">Прескокни и убрзај.</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">Покалку се читали одговорот гласно, скачете 15 секунди назад или напред, и убрзајте гласот.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">Цврстни на брзина за 1,25, 1,5 или 2 пъти побрзо. Тоа се задржува така за следниот одговор.</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">Редот покажува колку е прочитано.</string>
+    <string name="settings_whatsnew_entry_play_bar_example">Слушајте, потоа цврстни на 1×.</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">Најави се со еден цврстник.</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">Кога сервер од вашата сметка на RHOBEAR побара нова најава, бележката вели Најави се и го отвора сметката, а не скенерот за спарување.</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">Прашано пред големи работи.</string>
+    <string name="settings_whatsnew_entry_big_things_summary">Пред да агент избриши, испрати, објави, плати или отиде во друг сервер, картата вели што, каде и дали може да се отмени.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">Едно да се пресметува еднаш, или за целата оваа сесија.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">Винаги покажува точно што дозволите, и каде.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">Со Не можете да напишете што да се правиме натему.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Поставки › Што може да направа гиdraта секое постојни да. Онимите едно со еден цврстник.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">Потребен е OpenRho 2.6 на вашиот сервер.</string>
+    <string name="settings_whatsnew_entry_big_things_example">Барајте од агентот да избриши папка и гледајте картата.</string>
 </resources>

@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Pripojené k %1$s</string>
     <string name="app_account_your_servers">Vaše servery</string>
-    <string name="app_account_sign_in_rhobear">Prihlásiť sa cez RHOBEAR</string>
     <string name="app_account_sign_in_hint">Prihláste sa do RHOBEAR a získate prístup k serverom na svojom účte odkiaľkoľvek, bez adresy aj hesla.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Radšej mi pošlite prihlasovací odkaz e-mailom</string>
@@ -138,6 +137,21 @@
     <string name="app_account_signed_out">Vaše prihlásenie do RHOBEAR skončilo. Prihláste sa znova, aby ste videli svoje servery.</string>
     <string name="app_account_expired">Prihlasovanie trvalo príliš dlho a vypršalo. Skúste znova.</string>
     <string name="app_account_failed">Prihlásenie sa nedokončilo (%1$s). Skúste znova.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plán</string>
+    <string name="app_plans_per_month">%1$s mesačne</string>
+    <string name="app_plans_get">Získať %1$s</string>
+    <string name="app_plans_terms">Obnovuje sa každý mesiac za túto cenu, kým ho nezrušíte v Google Play.</string>
+    <string name="app_plans_credits_left">Zostáva %1$s z %2$s kreditov</string>
+    <string name="app_plans_renews">Obnoví sa %1$s</string>
+    <string name="app_plans_ends">Končí %1$s</string>
+    <string name="app_plans_manage">Spravovať v Google Play</string>
+    <string name="app_plans_pending">Google Play stále čaká na vašu platbu. Plán sa otvorí, keď dorazí.</string>
+    <string name="app_plans_has_one">Tento účet už má plán.</string>
+    <string name="app_plans_other_account">Plán v tomto účte Google patrí inému účtu RHOBEAR. Ak ho chcete používať, prihláste sa ním.</string>
+    <string name="app_plans_paid_not_open">Zaplatili ste, ale plán sa nám zatiaľ nepodarilo otvoriť. Dvakrát platiť nebudete.</string>
+    <string name="app_plans_failed">Plán sa nepodarilo získať. Skúste to znova.</string>
+    <string name="app_plans_delete_first">Google Play stále obnovuje váš plán. Najprv ho zrušte tam a potom odstráňte účet.</string>
     <string name="app_pairing_invalid_code">To nie je párovací kód OpenRho. V OpenRho desktop na vašom serveri otvorte Nastavenia → Párovanie a potom naskenujte jeho QR kód alebo skopírujte jeho odkaz.</string>
     <string name="app_pairing_unusable_address">Nepodarilo sa použiť „%1$s“ z tohto párovacieho kódu: %2$s.</string>
     <string name="app_pairing_loopback">Tento server počúva len na localhoste, takže sa k nemu tento %1$s nedokáže pripojiť. Spárujte radšej v OpenRho desktope: Nastavenia → Párovanie — funguje z akejkoľvek siete.</string>

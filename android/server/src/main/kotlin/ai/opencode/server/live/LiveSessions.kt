@@ -3,10 +3,13 @@ package ai.opencode.server.live
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.strings.localized
+import ai.opencode.server.model.ForYouCard
+import ai.opencode.server.model.OpenCodeThinkingAsk
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
 import ai.opencode.server.SelfViewReceipts
+import ai.opencode.server.ServerLinkStore
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionPage
 import ai.opencode.server.model.OpenCodeSessionPageRequest
@@ -19,6 +22,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonObject
 
 internal val WAIT_POLL_TIMEOUT = 25.seconds
 
@@ -65,6 +69,30 @@ internal suspend fun requestWaitForIdle(server: OpenCodeServer, sessionID: Strin
     }
 }
 
+/** Every chat whose agent runs right now (`GET /api/session/active`), at the address a health probe found. */
+internal suspend fun requestActiveSessionIDs(server: OpenCodeServer): Set<String> {
+    val active = request<DataPayload<Map<String, ActiveSessionPayload>>>(
+        "/api/session/active",
+        timeout = ServerLinkStore.probeTimeout,
+        retry = RetryPolicy.once,
+        isConnectionProbe = true,
+        server = server,
+    )
+    return active.data.keys
+}
+
+/** One chat's title, folder and parent at the address a health probe found, as a probe itself. */
+internal suspend fun requestAtWorkSession(server: OpenCodeServer, sessionID: String): OpenCodeSession {
+    val payload = request<DataPayload<SessionPayload>>(
+        "/api/session/$sessionID",
+        timeout = ServerLinkStore.probeTimeout,
+        retry = RetryPolicy.once,
+        isConnectionProbe = true,
+        server = server,
+    )
+    return session(payload.data)
+}
+
 internal suspend fun requestIsSessionActive(server: OpenCodeServer, sessionID: String): Boolean {
     val active = request<DataPayload<Map<String, ActiveSessionPayload>>>("/api/session/active", server = server)
     return active.data[sessionID] != null
@@ -77,6 +105,40 @@ internal suspend fun requestInterrupt(server: OpenCodeServer, sessionID: String)
         method = "POST",
         server = server,
     ).interrupted
+
+internal suspend fun requestAskThinking(server: OpenCodeServer, sessionID: String, ask: OpenCodeThinkingAsk): Boolean =
+    request<InterruptPayload>(
+        "/api/session/$sessionID/interrupt",
+        query = listOf("think" to ask.wire),
+        method = "POST",
+        server = server,
+    ).interrupted
+
+/** Since OpenRho 2.6. An unknown version doesn't. */
+internal fun takesThinkingAsks(server: OpenCodeServer): Boolean =
+    versionTakesThinkingAsks(OpenCodeReadCache.shared.serverVersion(server.persistenceID))
+
+internal fun versionTakesThinkingAsks(version: String?): Boolean {
+    val (major, minor) = version?.split(".")?.takeIf { it.size >= 3 }?.take(2)?.map { it.toIntOrNull() ?: return false } ?: return false
+    return major > 2 || major == 2 && minor >= 6
+}
+
+/** Since OpenRho 2.6, as [takesThinkingAsks]. */
+internal fun offersForYou(server: OpenCodeServer): Boolean = takesThinkingAsks(server)
+
+internal suspend fun requestUpdateForYou(server: OpenCodeServer, sessionID: String, cardID: String, restored: ForYouCard?) {
+    // PATCH replaces the whole metadata object, so change only the card in what's there.
+    val current = request<DataPayload<SessionPayload>>("/api/session/$sessionID", server = server).data.metadata as? JsonObject ?: JsonObject(emptyMap())
+    val shown = ForYouCard.read(current, sessionID)?.id
+    if (if (restored == null) shown != cardID else shown != null) return
+    val metadata = if (restored == null) current - ForYouCard.metadataKey else current + (ForYouCard.metadataKey to ForYouCard.encoded(restored))
+    perform(
+        "/api/session/$sessionID", method = "PATCH", body = encodedBody(MetadataBody(JsonObject(metadata))),
+        timeout = 10.seconds, idempotency = RequestIdempotency.Idempotent, server = server,
+    )
+}
+
+@Serializable private data class MetadataBody(val metadata: JsonObject)
 
 internal suspend fun requestSearchSessions(server: OpenCodeServer, query: String, limit: Int): List<OpenCodeSession> =
     requestRootSessions(server, search = query, includeEmptySearch = true, limit = limit)
@@ -143,7 +205,7 @@ internal suspend fun requestGetSession(server: OpenCodeServer, sessionID: String
 @Serializable private data class ArchiveBody(val archived: Boolean)
 @Serializable private data class IdleBody(val idle: Long)
 @Serializable private data class MessageIDBody(val messageID: String)
-@Serializable private data class CreateBody(val id: String? = null, val location: Location) {
+@Serializable private data class CreateBody(val id: String? = null, val location: Location, val agent: String? = null) {
     @Serializable data class Location(val directory: String)
 }
 
@@ -220,6 +282,17 @@ internal suspend fun requestForkSession(server: OpenCodeServer, sessionID: Strin
 internal suspend fun requestExportSession(server: OpenCodeServer, sessionID: String): ByteArray =
     perform("/api/experimental/session/$sessionID/export", timeout = 60.seconds, server = server).data
 
+/**
+ * Gives [server] a whole chat, in the form its export has (`POST /api/experimental/session/import`). It refuses
+ * an identifier it knows, so a repeat can't make a second copy.
+ */
+suspend fun requestImportSession(server: OpenCodeServer, body: JsonObject) {
+    perform(
+        "/api/experimental/session/import", method = "POST", body = body.toString().encodeToByteArray(), timeout = 60.seconds,
+        idempotency = RequestIdempotency.Unsafe, server = server,
+    )
+}
+
 internal suspend fun requestViewSession(server: OpenCodeServer, sessionID: String, idle: Long) {
     val receipts = dependency(SelfViewReceipts)
     val receiptID = receipts.begin(server.persistenceID, sessionID, idle)
@@ -241,12 +314,16 @@ internal suspend fun requestViewSession(server: OpenCodeServer, sessionID: Strin
     }
 }
 
-internal suspend fun requestCreateSession(server: OpenCodeServer, directory: String, id: String?): OpenCodeSession {
+internal suspend fun requestCreateSession(server: OpenCodeServer, directory: String, id: String?): OpenCodeSession =
+    requestCreateSessionAsAgent(server, directory, id, agent = null)
+
+/** Creates a session as `agent` (`POST /api/session` with `agent`), which the engine runs the chat with. */
+internal suspend fun requestCreateSessionAsAgent(server: OpenCodeServer, directory: String, id: String?, agent: String?): OpenCodeSession {
     // With a client-made ID the server returns the existing session on a repeat; without one a retry could create a second.
     val payload = request<DataPayload<SessionPayload>>(
         "/api/session",
         method = "POST",
-        body = encodedBody(CreateBody(id, CreateBody.Location(directory))),
+        body = encodedBody(CreateBody(id, CreateBody.Location(directory), agent)),
         idempotency = if (id == null) RequestIdempotency.Unsafe else RequestIdempotency.Idempotent,
         server = server,
     )

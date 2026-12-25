@@ -15,7 +15,6 @@
     <string name="core_session_list_grouping_project_title">Proje</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Ajan seçimi</string>
-    <string name="core_experiment_hide_models_title">Kullanılmayan modelleri gizle</string>
     <string name="core_experiment_auto_accept_permissions_title">İzinleri otomatik kabul et</string>
     <string name="core_experiment_background_call_intent_title">Arka planda arama kısayolu</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho oturum yönlendiricisi</string>

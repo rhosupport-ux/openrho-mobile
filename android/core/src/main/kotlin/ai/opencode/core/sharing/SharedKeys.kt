@@ -36,15 +36,20 @@ object SharedKeys {
      * On a hardware keyboard, Ctrl/Cmd-Enter always sends and Shift-Enter always inserts a new line.
      */
     val returnKeySends = SharedKey.appStorage("return-key-sends", false)
+    /** Settings › Notifications › Hide words: a notification says only that something waits, not what. */
+    val hidesNotificationWords = SharedKey.appStorage("hides-notification-words", false)
     val sendVoiceAsAudio = SharedKey.appStorage("send-voice-as-audio", false)
 
-    /** Settings › Sessions › Show Thinking: the transcript shows the model's thoughts. Off by default. */
-    val showThinking = SharedKey.appStorage("show-thinking", false)
+    /** Settings › Chats › Thinking. [ThinkingView.Folded] by default; the account keeps it the same on every device. */
+    val thinkingView = SharedKey.appStorage("thinking-view", ThinkingView.Folded)
 
-    /** Settings › Sessions › Verbosity. [TranscriptVerbosity.Low] by default. */
-    val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Low)
+    /** [thinkingView] was changed here and the account doesn't have it yet. */
+    val thinkingViewUnsent = SharedKey.appStorage("thinking-view-unsent", false)
 
-    /** Settings › Sessions › Dictation: the composer shows the mic. On by default. */
+    /** Settings › Chats › Verbosity. [TranscriptVerbosity.Medium] by default. */
+    val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Medium)
+
+    /** Settings › Chats › Dictation: the composer shows the mic. On by default. */
     val dictation = SharedKey.appStorage("dictation", true)
 
     /** The file viewer's Wrap Lines choice, kept across files and launches. Off by default. */
@@ -53,7 +58,7 @@ object SharedKeys {
     /** Gates experimental Voice Mode inside Settings → Experimental. Off by default. */
     val voiceModeEnabled = SharedKey.appStorage("voice-mode-enabled", false)
 
-    /** Developer Mode: upload voice calls and traces to the log server. Off by default. Keeps the voice-only switch's key. */
+    /** Developer Mode: the developer tools and Report a Problem. Off by default. Keeps the voice-only switch's key. */
     val developerMode = SharedKey.appStorage("voice-call-uploads", false)
 
     /** Demo Mode: voice calls play as media so a recording captures them. Off by default. */
@@ -62,7 +67,7 @@ object SharedKeys {
     /** Raise to Talk: raising the phone to your ear on a session starts an earpiece call. Off by default. */
     val raiseToTalk = SharedKey.appStorage("raise-to-talk", false)
 
-    /** Settings › Sessions › Agent Selection: the composer shows the agent and sends with the one picked. On by default. */
+    /** Settings › Chats › Agent Selection: the composer shows the agent and sends with the one picked. On by default. */
     val agentSelection = SharedKey.appStorage("agent-selection", true)
 
     /** Agent Selection: the agent new sessions start with (an agent ID); empty is the server's default. */
@@ -77,11 +82,11 @@ object SharedKeys {
     /** Your own OpenAI project key for voice calls; never sent to the OpenCode server. Empty/null disables Voice. */
     val openAIAPIKey = SharedKey.keychain<String?>("openai-api-key", null)
 
+    /** Your own Hugging Face key, for a model behind the maker's terms. Kept on this phone only; never sent to a computer. */
+    val huggingFaceAPIKey = SharedKey.keychain<String?>("huggingface-api-key", null)
+
     /** Your own xAI key for Grok Voice calls; never sent to the OpenCode server. */
     val xaiAPIKey = SharedKey.keychain<String?>("xai-api-key", null)
-
-    /** The random key that owns this phone's uploaded voice calls; whoever has it can view them. Made on first upload. */
-    val developerModeOwner = SharedKey.keychain<String?>("voice-call-upload-owner", null)
 
     /**
      * SHA-256 fingerprint of the last voice key and model accepted by the preflight. Not a
@@ -133,11 +138,21 @@ object SharedKeys {
     /** The drawer keeps opened sessions in an Open section. */
     val sessionListShowsOpen = SharedKey.appStorage("session-list-shows-open", true)
 
-    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.None)
+    /** By computer until the person picks another; with one computer that is the plain list. */
+    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.Computer)
 
     /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
+
+    /** The side the drawer last showed: `chat` or `code`. Null until the first look or a press chooses one. */
+    val chatSide = SharedKey.appStorage<String?>("chat-side", null)
 }
+
+/**
+ * Whether the drawer's Session List Options show: the experiment is on, or a second computer is saved.
+ * One answer for the list, its other computers' read and Settings.
+ */
+fun sessionListOptionsOn(experimentOn: Boolean, savedServers: Int): Boolean = experimentOn || savedServers > 1
 
 /** How the drawer groups the sessions under Pinned and Open. */
 @Serializable
@@ -145,10 +160,19 @@ enum class SessionListGrouping(@StringRes private val titleRes: Int) {
     @SerialName("none") None(R.string.core_session_list_grouping_none_title),
     @SerialName("date") Date(R.string.core_session_list_grouping_date_title),
     @SerialName("project") Project(R.string.core_session_list_grouping_project_title),
+    @SerialName("server") Computer(R.string.core_session_list_grouping_server_title),
     ;
 
     val title: String get() = localized(titleRes)
 }
+
+/** What Settings shows as picked: with one computer, Computer is the plain list. */
+fun SessionListGrouping.shown(savedServers: Int): SessionListGrouping =
+    if (this == SessionListGrouping.Computer && savedServers < 2) SessionListGrouping.None else this
+
+/** The groupings Settings offers: Computer needs a second saved computer to say anything. */
+fun sessionListGroupingOptions(savedServers: Int): List<SessionListGrouping> =
+    SessionListGrouping.entries.filter { it != SessionListGrouping.Computer || savedServers > 1 }
 
 /** ISO-8601 instants, for keys that store dates. */
 object InstantSerializer : KSerializer<Instant> {

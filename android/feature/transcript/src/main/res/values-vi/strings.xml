@@ -52,11 +52,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Báo cáo câu trả lời này</string>
     <string name="transcript_reply_listen_description">Nghe phản hồi</string>
-    <string name="transcript_reply_listen_loading">Đang tải âm thanh phản hồi</string>
     <string name="transcript_reply_listen_pause">Tạm dừng</string>
     <string name="transcript_reply_listen_resume">Tiếp tục</string>
-    <string name="transcript_reply_listen_failed">Không thể phát phản hồi này</string>
-    <string name="transcript_reply_listen_unavailable">Tính năng Nghe không khả dụng trên máy chủ này</string>
+    <string name="transcript_reply_listen_stop">Dừng nghe</string>
+    <string name="transcript_reply_listen_retry">Nghe lại</string>
+    <string name="transcript_listen_back">Lùi 15 giây</string>
+    <string name="transcript_listen_forward">Tiến 15 giây</string>
+    <string name="transcript_listen_speed">Tốc độ</string>
+    <string name="transcript_listen_ready">Đang chuẩn bị giọng đọc…</string>
+    <string name="transcript_listen_volume">Âm lượng đang ở mức thấp nhất.</string>
+    <string name="transcript_listen_busy">Một cuộc gọi đang dùng âm thanh. Nhấn ! để thử lại.</string>
+    <string name="transcript_listen_no_sound">Không có tiếng. Nhấn ! để dùng giọng khác.</string>
+    <string name="transcript_listen_no_voice">Điện thoại này không có giọng đọc. Hãy thêm trong phần cài đặt chuyển văn bản thành giọng nói của Android.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Sao chép lỗi</string>
@@ -141,11 +148,14 @@
     <string name="transcript_tool_group_updates">Bản cập nhật</string>
     <string name="transcript_thought">Suy nghĩ</string>
     <string name="transcript_thinking">Đang suy nghĩ</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Đã suy nghĩ trong %1$s</string>
+    <string name="transcript_seconds">%1$d giây</string>
+    <string name="transcript_minutes_seconds">%1$d phút %2$d giây</string>
+    <string name="transcript_thought_not_shared">Mô hình này không chia sẻ suy nghĩ của nó.</string>
+    <string name="transcript_thought_summary">Đây là bản tóm tắt. Nhà phát triển mô hình không gửi toàn bộ suy nghĩ.</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d suy nghĩ</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="other">Đã dùng %1$d công cụ</item>
     </plurals>
 
     <!-- Question rows -->

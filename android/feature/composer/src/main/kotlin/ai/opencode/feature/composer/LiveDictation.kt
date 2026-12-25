@@ -1,5 +1,10 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.log.AppLog
+import ai.opencode.feature.voice.ComputerSpeechClient
+import ai.opencode.feature.voice.VoiceMakerSay
+import ai.opencode.feature.voice.VoiceTranscriptRequest
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -29,6 +34,14 @@ import kotlin.time.Duration.Companion.seconds
 class LiveDictation(
     private val engine: DictationEngine,
     private val actor: CoroutineDispatcher = Dispatchers.Default.limitedParallelism(1),
+    /** The picked maker's words for a press's whole recording; [DictationMaker] says which maker and computer. */
+    private val transcribe: suspend (DictationMaker, ByteArray) -> String = { maker, audio ->
+        dependency(ComputerSpeechClient).transcribe(
+            maker.server,
+            VoiceTranscriptRequest(maker.pick.maker, maker.pick.model, contentType = "audio/wav"),
+            audio,
+        )
+    },
 ) {
     /**
      * One press's resources. A stop or cancel only ever reaches its own
@@ -60,6 +73,12 @@ class LiveDictation(
             micStopped = true
             capture?.stop()
         }
+
+        /** Why this phone wrote nothing down itself, while a maker still can. */
+        var unheard: Throwable? = null
+
+        /** What ended the recognizer's words, after them. */
+        var resultsError: Throwable? = null
 
         /** Interrupted, or the recognizer failed: never held after. */
         var failed = false
@@ -314,12 +333,13 @@ class LiveDictation(
                             recording.output.trySend(text)
                         }
                     }
-                    deliver(recording)
+                    // A maker gets the whole recording at the press's end: its stream stays open.
+                    if (recording.input.maker == null) deliver(recording)
                 } catch (cancellation: CancellationException) {
-                    deliver(recording)
                     throw cancellation
                 } catch (error: Throwable) {
-                    deliver(recording, error)
+                    recording.resultsError = error
+                    if (recording.input.maker == null) deliver(recording, error)
                 }
             }
         } catch (cancellation: CancellationException) {
@@ -329,7 +349,13 @@ class LiveDictation(
             throw cancellation
         } catch (error: Throwable) {
             if (recording.load === load) recording.load = null
-            deliver(recording, error)
+            val format = recording.capture?.format
+            if (recording.input.maker == null || format == null) {
+                deliver(recording, error)
+                return
+            }
+            recording.input.recordOnly(format)
+            recording.unheard = error
         }
     }
 
@@ -351,7 +377,41 @@ class LiveDictation(
             else -> failure
         }
         if (error != null) recording.failed = true
-        recording.output.close(error.takeUnless { recording.hasWords })
+        recording.output.close(error.takeUnless { recording.hasWords && error !is DictationError.Maker })
+    }
+
+    /**
+     * The last step of a press: the picked maker's words take the place of this phone's own, or
+     * those stay and one sentence says why.
+     */
+    private suspend fun settle(recording: Recording, failure: Throwable? = null) {
+        val maker = recording.input.maker
+        val audio = recording.input.takeAudio()
+        if (maker == null || audio == null || recording.delivered) {
+            deliver(recording, failure)
+            return
+        }
+        val text = try {
+            transcribe(maker, audio)
+        } catch (_: CancellationException) {
+            // The press is ending: the maker's answer is lost, and the stream still closes.
+            deliver(recording)
+            return
+        } catch (error: Throwable) {
+            if (recording.input.isDiscarded) return deliver(recording)
+            AppLog.voice.error("Dictation by maker failed: ${error::class.java.simpleName}")
+            val name = maker.pick.makerName
+            deliver(
+                recording,
+                DictationError.Maker(
+                    if (failure == null) VoiceMakerSay.dictation(error, name) else VoiceMakerSay.why(error, name),
+                ),
+            )
+            return
+        }
+        if (recording.input.isDiscarded) return deliver(recording)
+        if (text.isNotEmpty()) recording.output.trySend(text)
+        deliver(recording)
     }
 
     /** Something outside stalled or changed the mic: what was heard is finalized, and the session isn't held after. */
@@ -423,6 +483,8 @@ class LiveDictation(
                 recording.recognition?.cancel()
                 recording.results?.cancel()
                 recording.model?.cancel?.invoke()
+            } else if (finished != null && !recording.isReleased) {
+                settle(recording, recording.unheard ?: recording.resultsError)
             }
             release(recording)
         } finally {

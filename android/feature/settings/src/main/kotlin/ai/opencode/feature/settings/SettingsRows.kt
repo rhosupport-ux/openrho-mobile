@@ -558,6 +558,7 @@ fun <T> SettingsSegmentedControl(
     title: (T) -> String,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    accessibilityLabel: String? = null,
 ) {
     val colors = OpenCodeTheme.colors
     val shape = RoundedCornerShape(OpenCodeRadius.sm)
@@ -575,7 +576,10 @@ fun <T> SettingsSegmentedControl(
         MotionRole.MicroOut.animation(),
         label = "segmentIndicator",
     )
-    Box(modifier.fillMaxWidth().height(SegmentTapHeight), contentAlignment = Alignment.Center) {
+    Box(
+        modifier.fillMaxWidth().height(SegmentTapHeight).semantics { if (accessibilityLabel != null) contentDescription = accessibilityLabel },
+        contentAlignment = Alignment.Center,
+    ) {
         Box(
             Modifier
                 .fillMaxWidth()

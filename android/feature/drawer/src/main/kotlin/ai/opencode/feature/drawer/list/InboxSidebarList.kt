@@ -18,6 +18,7 @@ import ai.opencode.feature.drawer.catchUpSessions
 import ai.opencode.feature.drawer.inboxSidebarRows
 import ai.opencode.feature.drawer.style.DrawerHeaderScrollState
 import ai.opencode.feature.drawer.style.DrawerTunables
+import ai.opencode.feature.session.state.AgentStateLabel
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -97,6 +98,7 @@ internal fun InboxSidebarList(
     val rows by store.observe { it.inboxSidebarRows() }
     val archivedCount by store.observe { it.inboxSidebarStatus.archived.size }
     val catchUpCount by store.observe { it.catchUpSessions.size }
+    val isForYou by store.observe { it.offersForYou }
     val snapshotLoaded by store.observe { it.snapshotLoaded }
     val catchUpSessionCount = pluralStringResource(R.plurals.drawer_catch_up_session_count, catchUpCount, catchUpCount)
     // Ages tick over on the minute.
@@ -152,7 +154,7 @@ internal fun InboxSidebarList(
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         OpenCodeIcon(SFSymbol.RectangleStack, contentDescription = null, tint = colors.signal)
-                        Text(stringResource(R.string.drawer_catch_up_title), style = OpenCodeTextStyles.body, color = colors.text, modifier = Modifier.weight(1f))
+                        Text(stringResource(if (isForYou) R.string.drawer_for_you_title else R.string.drawer_catch_up_title), style = OpenCodeTextStyles.body, color = colors.text, modifier = Modifier.weight(1f))
                         Text("$catchUpCount", style = OpenCodeTextStyles.body.copy(fontFeatureSettings = "tnum"), color = colors.secondaryText)
                     }
                 }
@@ -252,17 +254,11 @@ internal fun InboxSidebarSessionRow(
 internal fun InboxSidebarRowView(row: InboxSidebarRow, now: Instant, checked: Boolean?) {
     val colors = OpenCodeTheme.colors
     val age = InboxSidebarRow.age(row.updatedAt, now)
-    val needsInputText = stringResource(R.string.drawer_inbox_needs_input)
-    val workingText = stringResource(R.string.drawer_inbox_working)
     val unreadText = stringResource(R.string.drawer_inbox_unread)
     val description = buildList {
         row.project?.let(::add)
-        when (val line = row.line) {
-            InboxSidebarRow.Line.NeedsInput -> add(needsInputText)
-            InboxSidebarRow.Line.Working -> add(workingText)
-            is InboxSidebarRow.Line.Reply -> add(line.text)
-            InboxSidebarRow.Line.None -> Unit
-        }
+        row.state?.let { add(it.words()) }
+        (row.line as? InboxSidebarRow.Line.Reply)?.let { add(it.text) }
         if (row.unread) add(unreadText)
         add(age)
     }.joinToString(", ")
@@ -305,14 +301,9 @@ internal fun InboxSidebarRowView(row: InboxSidebarRow, now: Instant, checked: Bo
             row.project?.let { project ->
                 Text(project, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            when (val line = row.line) {
-                InboxSidebarRow.Line.NeedsInput -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    OpenCodeIcon(SFSymbol.ExclamationmarkCircleFill, null, size = 16.dp, tint = OpenCodeTheme.colors.warning)
-                    Text(needsInputText, style = OpenCodeTextStyles.subheadline, fontWeight = FontWeight.Medium, color = colors.text)
-                }
-                InboxSidebarRow.Line.Working -> Text(workingText, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText)
-                is InboxSidebarRow.Line.Reply -> Text(line.text, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                InboxSidebarRow.Line.None -> Unit
+            row.state?.let { AgentStateLabel(it, still = LocalDrawerHidden.current.value) }
+            (row.line as? InboxSidebarRow.Line.Reply)?.let {
+                Text(it.text, style = OpenCodeTextStyles.subheadline, color = colors.secondaryText, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

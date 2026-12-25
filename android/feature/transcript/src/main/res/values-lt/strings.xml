@@ -55,11 +55,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Pranešti apie šį atsakymą</string>
     <string name="transcript_reply_listen_description">Klausyti atsakymo</string>
-    <string name="transcript_reply_listen_loading">Įkeliamas atsakymo garsas</string>
     <string name="transcript_reply_listen_pause">Pristabdyti</string>
     <string name="transcript_reply_listen_resume">Tęsti</string>
-    <string name="transcript_reply_listen_failed">Nepavyko atkurti šio atsakymo</string>
-    <string name="transcript_reply_listen_unavailable">Klausymas neprieinamas šiame serveryje</string>
+    <string name="transcript_reply_listen_stop">Nebeklausyti</string>
+    <string name="transcript_reply_listen_retry">Klausyti dar kartą</string>
+    <string name="transcript_listen_back">15 sekundžių atgal</string>
+    <string name="transcript_listen_forward">15 sekundžių pirmyn</string>
+    <string name="transcript_listen_speed">Greitis</string>
+    <string name="transcript_listen_ready">Balsas ruošiamas…</string>
+    <string name="transcript_listen_volume">Garsas visiškai nutildytas.</string>
+    <string name="transcript_listen_busy">Garsą naudoja skambutis. Bakstelėkite !, kad bandytumėte dar kartą.</string>
+    <string name="transcript_listen_no_sound">Garso nėra. Bakstelėkite !, kad išbandytumėte kitą balsą.</string>
+    <string name="transcript_listen_no_voice">Šiame telefone nėra skaitymo balso. Pridėkite jį „Android“ teksto vertimo kalba nustatymuose.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kopijavimo klaida</string>
@@ -147,17 +154,17 @@
     <string name="transcript_tool_group_updates">Atnaujinimai</string>
     <string name="transcript_thought">Mintis</string>
     <string name="transcript_thinking">Mąstymas</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Mąstė %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Šis modelis savo minčių nepasidalijo.</string>
+    <string name="transcript_thought_summary">Tai santrauka. Modelio kūrėjas nesiunčia visų minčių.</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d mintis</item>
         <item quantity="few">%1$d mintys</item>
         <item quantity="many">%1$d minties</item>
         <item quantity="other">%1$d minčių</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="one">Naudotas %1$d įrankis</item>
-        <item quantity="few">Naudoti %1$d įrankiai</item>
-        <item quantity="many">Naudota %1$d įrankio</item>
-        <item quantity="other">Naudota %1$d įrankių</item>
     </plurals>
 
     <!-- Question rows -->

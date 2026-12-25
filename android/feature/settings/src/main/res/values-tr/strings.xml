@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirimler</string>
     <string name="settings_email_support">Desteğe e-posta gönder</string>
-    <string name="settings_notifications_notify_about">Bildirilecekler</string>
-    <string name="settings_notifications_level_all">Her şey</string>
-    <string name="settings_notifications_level_attention">Yalnızca beni beklediğinde</string>
     <string name="settings_notifications_off_footer">Bir oturum tamamlandığında, soru sorduğunda veya izin gerektiğinde bildirim alın.</string>
     <string name="settings_notifications_blocked_footer">Android ayarlarında OpenRho için bildirimler kapalı.</string>
     <string name="settings_notifications_unsupported_footer">Bu sunucu bildirimleri desteklemiyor. Sunucunuzda OpenRho\'u güncelleyin.</string>
@@ -74,9 +71,12 @@
     <string name="settings_sessions_verbosity_medium">Orta</string>
     <string name="settings_sessions_verbosity_high">Yüksek</string>
     <string name="settings_sessions_verbosity_low_summary">Araç çağrıları tek satırda toplanır.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Her araç çağrısı kendi satırında görünür.</string>
-    <string name="settings_sessions_verbosity_high_summary">Kabuk komutları, düzenlemeler ve düşünceler de ayrıntılarıyla gösterilir.</string>
-    <string name="settings_sessions_show_thinking">Düşünmeyi göster</string>
+    <string name="settings_sessions_verbosity_medium_summary">Aracı çalışırken her araç çağrısı kendi satırında görünür.</string>
+    <string name="settings_sessions_verbosity_high_summary">Kabuk komutları ve düzenlemeler de ayrıntılarıyla gösterilir.</string>
+    <string name="settings_sessions_thinking">Düşünme</string>
+    <string name="settings_sessions_thinking_open">Her zaman açık</string>
+    <string name="settings_sessions_thinking_folded">Katlanmış</string>
+    <string name="settings_sessions_thinking_hidden">Gizli</string>
     <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>
     <string name="settings_sessions_default_agent">Varsayılan ajan</string>
@@ -90,6 +90,8 @@
         <item quantity="one">%1$d sunucuyu göster</item>
         <item quantity="other">%1$d sunucunun tümünü göster</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Bağlantılar</string>
@@ -149,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s oturum açmak için bu komutu çalıştırır.</string>
     <string name="settings_connections_run_command">Komutu çalıştır</string>
     <string name="settings_connections_command_waiting">Komutun tamamlanması bekleniyor</string>
-    <string name="settings_connections_claude_description">Claude planınızı veya başka bir Claude Code oturumunu kullanın. Önce %1$s üzerine Claude Code yükleyin ve orada oturum açın.</string>
     <string name="settings_connections_connected_title">%1$s bağlandı</string>
     <string name="settings_connections_loading_models">Modeller yükleniyor…</string>
     <string name="settings_connections_choose_model">Bir model seçin</string>
@@ -227,6 +228,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ses</string>
     <string name="settings_voice_call_setup_header">Arama ayarları</string>
+    <string name="settings_voice_read_aloud_header">Sesli Okuma</string>
+    <string name="settings_voice_read_aloud_automatic">Otomatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android’in diliniz için kullandığı ses</string>
+    <string name="settings_voice_read_aloud_numbered">Ses %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Android’in metin okuma ayarlarından daha fazla ses indirin.</string>
+    <string name="settings_voice_read_aloud_sample">Merhaba, ben Rho. Yanıtlarınızı böyle okuyorum.</string>
+    <string name="settings_voice_read_aloud_failed">Bu ses çalınamadı.</string>
     <string name="settings_voice_calls_header">Aramalar</string>
     <string name="settings_voice_raise_to_talk_hint">Bir oturumdayken telefonu kulağınıza götürdüğünüzde ahizeden arama başlatmayı açın veya kapatın</string>
     <string name="settings_voice_enable">Sesi etkinleştir</string>

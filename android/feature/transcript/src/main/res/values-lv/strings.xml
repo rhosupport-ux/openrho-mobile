@@ -54,11 +54,18 @@
     <!-- The button under a reply and the title of the sheet it opens. -->
     <string name="transcript_reply_report">Ziņot par šo atbildi</string>
     <string name="transcript_reply_listen_description">Klausīt atbildi</string>
-    <string name="transcript_reply_listen_loading">Ielādē atbildes audio</string>
     <string name="transcript_reply_listen_pause">Pauzēt</string>
     <string name="transcript_reply_listen_resume">Turpināt</string>
-    <string name="transcript_reply_listen_failed">Neizdevās atskaņot šo atbildi</string>
-    <string name="transcript_reply_listen_unavailable">Klausīšanās šajā serverī nav pieejama</string>
+    <string name="transcript_reply_listen_stop">Pārtraukt klausīšanos</string>
+    <string name="transcript_reply_listen_retry">Klausīties vēlreiz</string>
+    <string name="transcript_listen_back">15 sekundes atpakaļ</string>
+    <string name="transcript_listen_forward">15 sekundes uz priekšu</string>
+    <string name="transcript_listen_speed">Ātrums</string>
+    <string name="transcript_listen_ready">Balss tiek sagatavota…</string>
+    <string name="transcript_listen_volume">Skaļums ir pilnībā nogriezts.</string>
+    <string name="transcript_listen_busy">Skaņu izmanto zvans. Pieskarieties !, lai mēģinātu vēlreiz.</string>
+    <string name="transcript_listen_no_sound">Nav skaņas. Pieskarieties !, lai izmēģinātu citu balsi.</string>
+    <string name="transcript_listen_no_voice">Šajā tālrunī nav lasīšanas balss. Pievienojiet to Android teksta pārveides runā iestatījumos.</string>
 
     <!-- Run errors and undo -->
     <string name="transcript_run_error_copy">Kļūda kopējot</string>
@@ -145,15 +152,16 @@
     <string name="transcript_tool_group_updates">Atjauninājumi</string>
     <string name="transcript_thought">Doma</string>
     <string name="transcript_thinking">Domā</string>
+    <!-- %1$s is a time such as “43 s” or “2 min 5 s”. -->
+    <string name="transcript_thought_for">Domāja %1$s</string>
+    <string name="transcript_seconds">%1$d s</string>
+    <string name="transcript_minutes_seconds">%1$d min %2$d s</string>
+    <string name="transcript_thought_not_shared">Šis modelis savas domas neatklāja.</string>
+    <string name="transcript_thought_summary">Šis ir kopsavilkums. Modeļa veidotājs nesūta pilnas domas.</string>
     <plurals name="transcript_thought_count">
         <item quantity="zero">%1$d domu</item>
         <item quantity="one">%1$d doma</item>
         <item quantity="other">%1$d domas</item>
-    </plurals>
-    <plurals name="transcript_tool_group_used">
-        <item quantity="zero">Izmantots %1$d instrumentu</item>
-        <item quantity="one">Izmantots %1$d instruments</item>
-        <item quantity="other">Izmantoti %1$d instrumenti</item>
     </plurals>
 
     <!-- Question rows -->

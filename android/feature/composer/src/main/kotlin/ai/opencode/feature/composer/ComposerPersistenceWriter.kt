@@ -604,6 +604,8 @@ internal class ComposerPersistenceWriter(
         mentions = pending.mentions,
         chips = pending.chips,
         quotes = pending.quotes,
+        connectors = pending.connectors,
+        chatHome = pending.chatHome,
     )
 
     private fun makeRestoredOutboxEntry(record: PersistedComposerState.OutboxRecord) = RestoredOutboxEntry(
@@ -632,6 +634,8 @@ internal class ComposerPersistenceWriter(
         mentions = record.mentions,
         chips = record.chips,
         quotes = record.quotes,
+        connectors = record.connectors,
+        chatHome = record.chatHome,
     )
 
     private fun restoreAttachment(record: PersistedComposerState.AttachmentRecord): OpenCodeOutgoingAttachment? {

@@ -1,5 +1,10 @@
 package ai.opencode.feature.composer
 
+import ai.opencode.core.ui.ThisDevice
+import ai.opencode.feature.voice.VoiceMakerPick
+import ai.opencode.feature.voice.VoiceMakerProblem
+import ai.opencode.feature.voice.VoiceSpeechError
+import ai.opencode.server.OpenCodeServer
 import android.speech.ModelDownloadListener
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -14,13 +19,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runTest
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicReference
 
 /**
  * Presses, stops and cancels against a fake microphone and model: each only
@@ -541,5 +549,75 @@ class LiveDictationTests {
         adopting.join()
         settle()
         assertFalse("the mic outlived its cancelled press", fake.micIsOn)
+    }
+
+    /** A press that a picked maker writes down, with one sound in it. */
+    private fun makerInput(): DictationInput {
+        val input = DictationInput(
+            capturesAudio = true,
+            maker = DictationMaker(
+                OpenCodeServer(url = "http://127.0.0.1:4110", username = "opencode", password = ""),
+                VoiceMakerPick(maker = "deepgram", makerName = "Deepgram", model = "nova", modelName = "Nova"),
+            ),
+        )
+        val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
+        input.recordOnly(format)
+        input.append(DictationBuffer(ShortArray(1_600), format))
+        return input
+    }
+
+    private class Heard(val words: Log<String>, val failure: AtomicReference<Throwable?>)
+
+    private fun hear(stream: ReceiveChannel<String>): Heard {
+        val words = Log<String>()
+        val failure = AtomicReference<Throwable?>(null)
+        background.launch {
+            try {
+                for (text in stream) words.append(text)
+            } catch (error: Throwable) {
+                failure.set(error)
+            }
+        }
+        return Heard(words, failure)
+    }
+
+    /** This phone's words show while one talks; the maker's take their place at the end. */
+    @Test fun theMakersWordsTakeThePlaceOfThisDevices() = runBlocking {
+        val fake = Fake()
+        val recordings = Log<ByteArray>()
+        val dictation = LiveDictation(fake.engine, transcribe = { maker, audio ->
+            assertEquals("deepgram", maker.pick.maker)
+            recordings.append(audio)
+            "Meet me at six."
+        })
+        val press = dictation.begin(makerInput())
+        val heard = hear(dictation.start(press))
+        until { fake.started.value.size == 1 }
+        fake.say("Meat me at sicks", model = 1)
+        until { heard.words.value.isNotEmpty() }
+        dictation.stop(press)
+        until { heard.words.value.size == 2 }
+        assertEquals(listOf("Meat me at sicks", "Meet me at six."), heard.words.value)
+        assertArrayEquals("RIFF".toByteArray(), recordings.value.first().copyOf(4))
+        assertNull(heard.failure.get())
+    }
+
+    /** A maker that doesn't answer leaves this phone's words, and says so. */
+    @Test fun aMakerThatFailsLeavesThisDevicesWords() = runBlocking {
+        val fake = Fake()
+        val dictation = LiveDictation(fake.engine, transcribe = { _, _ ->
+            throw VoiceSpeechError.Code(VoiceMakerProblem.NoCredit)
+        })
+        val press = dictation.begin(makerInput())
+        val heard = hear(dictation.start(press))
+        until { fake.started.value.size == 1 }
+        fake.say("Meet me at six", model = 1)
+        dictation.stop(press)
+        until { heard.failure.get() != null }
+        assertEquals(listOf("Meet me at six"), heard.words.value)
+        assertEquals(
+            "Deepgram has no credit left. Your ${ThisDevice.name} wrote this down.",
+            heard.failure.get()?.message,
+        )
     }
 }

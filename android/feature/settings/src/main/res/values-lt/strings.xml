@@ -3,6 +3,7 @@
     <!-- Appearance -->
     <string name="settings_appearance_title">Išvaizda</string>
     <string name="settings_appearance_mode_header">Režimas</string>
+    <string name="settings_appearance_mode_menu">Šviesi ar tamsi</string>
     <string name="settings_appearance_theme">Tema</string>
 
     <!-- Appearance › Themes -->
@@ -55,9 +56,14 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Pranešimai</string>
     <string name="settings_email_support">Rašyti pagalbai</string>
-    <string name="settings_notifications_notify_about">Pranešti apie</string>
-    <string name="settings_notifications_level_all">Viskas</string>
-    <string name="settings_notifications_level_attention">Tik kai manęs reikia</string>
+    <string name="settings_privacy_policy">Privatumo politika</string>
+    <string name="settings_licenses_title">Atviro kodo licencijos</string>
+    <string name="settings_notifications_kind_needs_you">Reikia jūsų</string>
+    <string name="settings_notifications_kind_finished">Baigta</string>
+    <string name="settings_notifications_kind_failed">Kažkas nepavyko</string>
+    <string name="settings_notifications_kind_other_agents">Jūsų Claude ar Codex klausia</string>
+    <string name="settings_notifications_hide_words">Slėpti žodžius užrakintame ekrane</string>
+    <string name="settings_notifications_hide_words_summary">Slėpiant žodžius, pranešime bus tik tai, kad agentas baigė darbą arba reikia jūsų.</string>
     <string name="settings_notifications_off_footer">Gaukite pranešimą, kai seansas baigia darbą, užduoda klausimą arba jam reikia leidimo.</string>
     <string name="settings_notifications_blocked_footer">OpenRho pranešimai išjungti Android nustatymuose.</string>
     <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite OpenRho savo serveryje.</string>
@@ -76,9 +82,12 @@
     <string name="settings_sessions_verbosity_medium">Vidutinis</string>
     <string name="settings_sessions_verbosity_high">Aukštas</string>
     <string name="settings_sessions_verbosity_low_summary">Įrankių iškvietimai sutraukiami į vieną eilutę.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Kiekvienas įrankio iškvietimas rodomas atskiroje eilutėje.</string>
-    <string name="settings_sessions_verbosity_high_summary">Taip pat rodoma išsami apvalkalo komandų, pataisymų ir minčių informacija.</string>
-    <string name="settings_sessions_show_thinking">Rodyti mąstymą</string>
+    <string name="settings_sessions_verbosity_medium_summary">Kol agentas dirba, kiekvienas įrankio iškvietimas rodomas atskiroje eilutėje.</string>
+    <string name="settings_sessions_verbosity_high_summary">Taip pat rodoma išsami apvalkalo komandų ir pataisymų informacija.</string>
+    <string name="settings_sessions_thinking">Mąstymas</string>
+    <string name="settings_sessions_thinking_open">Visada atverta</string>
+    <string name="settings_sessions_thinking_folded">Suskleista</string>
+    <string name="settings_sessions_thinking_hidden">Paslėpta</string>
     <string name="settings_sessions_new_sessions_header">Nauji seansai</string>
     <string name="settings_sessions_server_default">Serverio numatytasis</string>
     <string name="settings_sessions_default_agent">Numatytasis agentas</string>
@@ -94,6 +103,42 @@
         <item quantity="many">Rodyti visus %1$d serverio</item>
         <item quantity="other">Rodyti visus %1$d serverių</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
+    <string name="settings_keydoor_title">Leisti šiam telefonui pridėti raktus</string>
+    <string name="settings_keydoor_let_in">Įleisti šį telefoną</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s dar nepažįsta šio telefono. Įleiskite jį vieną kartą, paskui čia matysite jo teikėjus ir galėsite pridėti raktus iš bet kurios vietos.</string>
+    <string name="settings_keydoor_start">Nuskaityti kodą</string>
+    <string name="settings_keydoor_hint">Serveryje atidarykite Machines programoje OpenRho ir pasirinkite „Leisti telefonui pridėti raktus“.</string>
+    <string name="settings_keydoor_no_camera">Nėra kameros?</string>
+    <string name="settings_keydoor_use_digits">Naudoti skaičių</string>
+    <string name="settings_keydoor_without_camera">Serveryje atidarykite Machines programoje OpenRho ir pasirinkite „Leisti telefonui pridėti raktus“. Veikia ir su skaičiumi.</string>
+    <string name="settings_keydoor_camera_off">Leiskite kameros prieigą Nustatymuose, kad nuskaitytumėte serveryje rodomą kodą, arba naudokite skaičių.</string>
+    <string name="settings_keydoor_digits">Serveryje po kodu pasirinkite „Nėra kameros?“ ir įveskite šį skaičių:</string>
+    <string name="settings_keydoor_answer">Paskui įveskite keturis skaičius, kuriuos rodo serveris:</string>
+    <string name="settings_keydoor_answer_label">Keturi skaičiai</string>
+    <plurals name="settings_keydoor_wrong">
+        <item quantity="one">Ne tas skaičius. Liko %1$d bandymas.</item>
+        <item quantity="few">Ne tas skaičius. Liko %1$d bandymai.</item>
+        <item quantity="many">Ne tas skaičius. Liko %1$d bandymų.</item>
+        <item quantity="other">Ne tas skaičius. Liko %1$d bandymų.</item>
+    </plurals>
+    <string name="settings_keydoor_scan_instead">Vieto to nuskaityti kodą</string>
+    <string name="settings_keydoor_connecting">Jungiamasi prie %1$s…</string>
+    <string name="settings_keydoor_connected">Prisijungta prie %1$s</string>
+    <string name="settings_keydoor_other_code">Tai kitas kodas. Nuskaitykite tą, kuris yra po „Leisti telefonui pridėti raktus“ serveryje.</string>
+    <string name="settings_keydoor_unsupported">OpenRho serveryje %1$s per senas tam. Atnaujinkite jį ten ir paskui bandykite dar kartą.</string>
+    <string name="settings_keydoor_closed">To kodo laikas baigėsi. Serveryje vėl pasirinkite „Leisti telefonui pridėti raktus“.</string>
+    <string name="settings_keydoor_not_that_computer">%1$s nėra serveris, kuris rodo kodą, todėl nieko nebuvo prijungta. Pirmiausia peršokite prie to serverio ir bandykite dar kartą.</string>
+    <string name="settings_keydoor_wrong_digits">Trys neteisingi bandymai. Pradėkite iš naujo su naujais skaičiais.</string>
+    <string name="settings_keydoor_unreachable">Nepavyko pasiekti %1$s. Patikrinkite, ar jis įjungtas ir ar OpenRho atidaryta.</string>
+    <string name="settings_keydoor_other">Nepavyko. Bandykite dar kartą.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s dar nepažįsta šio telefono. Pirmiausia leiskite jam pridėti raktus.</string>
+    <string name="settings_keydoor_key_gone">To rakto jau nėra serveryje %1$s.</string>
+    <string name="settings_keydoor_key_format">Ne panašu į API raktą.</string>
+    <string name="settings_keydoor_key_refused">%1$s negalėjo išsaugoti to rakto.</string>
+    <string name="settings_keydoor_key_footer">Tik %1$s gali atverti raktą. Jis išsaugotas ten, ir joks telefonas negali jo perskaityti.</string>
+    <string name="settings_keydoor_away_footer">Raktai saugomi serveryje %1$s. Iš čia galite pridėti OpenAI ir Google raktus. Visas kita atliekama serveryje.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Jungtys</string>
@@ -155,7 +200,6 @@
     <string name="settings_connections_command_note">%1$s įvykdo šią komandą, kad prisijungtumėte.</string>
     <string name="settings_connections_run_command">Vykdyti komandą</string>
     <string name="settings_connections_command_waiting">Laukiama, kol komanda bus baigta</string>
-    <string name="settings_connections_claude_description">Naudokite savo Claude planą arba kitą Claude Code prisijungimą. Pirmiausia įdiekite Claude Code (%1$s) ir ten prisijunkite.</string>
     <string name="settings_connections_connected_title">%1$s prijungta</string>
     <string name="settings_connections_loading_models">Įkeliami modeliai…</string>
     <string name="settings_connections_choose_model">Pasirinkite modelį</string>
@@ -174,6 +218,48 @@
     <string name="settings_connections_sign_out_title">Atsijungti nuo %1$s visur?</string>
     <string name="settings_connections_remove_description">%1$s nustos naudoti šią paskyrą (%2$s).</string>
     <string name="settings_connections_needs_sign_in">Reikia prisijungti</string>
+    <!-- Skills and Connectors -->
+    <string name="settings_skills_title">Įgūdžiai</string>
+    <string name="settings_skills_empty">Serveryje %1$s įgūdžių dar nėra. Pridėkite jų ten OpenRho.</string>
+    <string name="settings_skills_load_failed_title">Nepavyko įkelti įgūdžių</string>
+    <string name="settings_skills_loading">Įkeliami įgūdžiai</string>
+    <string name="settings_skills_on">Įjungta</string>
+    <string name="settings_skills_gone">Šio įgūdžio jau nėra</string>
+    <string name="settings_skills_turn_failed_on">Nepavyko įjungti %1$s</string>
+    <string name="settings_skills_turn_failed_off">Nepavyko išjungti %1$s</string>
+    <string name="settings_connectors_title">Sąsajos</string>
+    <string name="settings_connectors_empty">Serveryje %1$s sąsajų dar nėra. Pridėkite jų ten OpenRho.</string>
+    <string name="settings_connectors_load_failed_title">Nepavyko įkelti sąsajų</string>
+    <string name="settings_connectors_loading">Įkeliamos sąsajos</string>
+    <string name="settings_connectors_state_ready">Paruošta</string>
+    <string name="settings_connectors_state_connecting">Jungiamasi</string>
+    <string name="settings_connectors_state_needs_sign_in">Reikia prisijungimo</string>
+    <string name="settings_connectors_state_off">Išjungta</string>
+    <string name="settings_connectors_state_failed">Nepavyko prisijungti</string>
+    <string name="settings_connectors_sign_in">Prisijungti</string>
+    <string name="settings_connectors_sign_in_on_computer">Prisijunkite serveryje %1$s</string>
+    <string name="settings_connectors_change_at_computer">Tai pakeiskite serveryje %1$s</string>
+    <string name="settings_connectors_try_again">Bandyti dar kartą</string>
+    <string name="settings_connectors_sign_in_failed">Nepavyko prisijungti prie %1$s</string>
+    <string name="settings_connectors_may">Ką agentai gali daryti su %1$s</string>
+    <string name="settings_connectors_may_allow">Leista</string>
+    <string name="settings_connectors_may_ask">Klausti</string>
+    <string name="settings_connectors_may_never">Niekada</string>
+    <string name="settings_connectors_may_reads">Skaitymas</string>
+    <string name="settings_connectors_allow_title">Leisti %1$s?</string>
+    <string name="settings_connectors_allow_away">Jis naudos %1$s jūsų neklaudamas, įskaitant ir jūsų serverį.</string>
+    <string name="settings_connectors_no_lock">Šiame telefone nėra ekrano užrakto. Nustatykite jį „Android“ nustatymuose, tada vėl pasirinkite „Leista“.</string>
+    <string name="settings_connectors_may_note">Klausti: agentai klausia kiekvieną kartą prieš jį naudodami. Leista: jie klausia tik prieš siųsdami arba trindami. Niekada: joks agentas nenaudoja. Skaitymas, kol nepasirinksite kitaip: agentai juo skaito ir klausia prieš ką nors pakeitę.</string>
+    <string name="settings_connectors_change_failed">Nepavyko pakeisti %1$s</string>
+    <string name="settings_connectors_unknown_reason">Serveris nepasakė, kas tai per sąsaja.</string>
+    <string name="settings_connectors_reason_title">Nepavyko prisijungti %1$s</string>
+    <string name="settings_capabilities_unreachable_title">Nepavyko pasiekti %1$s</string>
+    <string name="settings_capabilities_unreachable_description">Patikrinkite, ar jis įjungtas ir ar OpenRho atidarytas.</string>
+    <string name="settings_capabilities_unreachable">Nepavyko pasiekti %1$s. Patikrinkite, ar jis įjungtas ir ar OpenRho atidarytas.</string>
+    <string name="settings_capabilities_update_title">Atnaujinti OpenRho serveryje %1$s</string>
+    <string name="settings_capabilities_update_description">Jo versijoje dar nėra šio sąrašo.</string>
+    <string name="settings_capabilities_too_old">OpenRho ten yra per senas tam. Atnaujinkite jį, tada bandykite dar kartą.</string>
+
     <!-- Shared values -->
     <string name="settings_value_on">Įjungta</string>
     <string name="settings_value_off">Išjungta</string>
@@ -235,6 +321,16 @@
     <!-- Voice -->
     <string name="settings_voice_title">Balsas</string>
     <string name="settings_voice_call_setup_header">Skambučių nustatymai</string>
+    <string name="settings_voice_read_aloud_header">Skaitymas balsu</string>
+    <string name="settings_voice_read_aloud_automatic">Automatinis</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Balsas, kurį „Android“ naudoja jūsų kalbai</string>
+    <string name="settings_voice_read_aloud_numbered">Balsas %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Daugiau balsų atsisiųskite „Android“ teksto į kalbą nustatymuose.</string>
+    <string name="settings_voice_read_aloud_footer_phone">Nustatymai, Modeliai šiame %1$s, turi ir dar vieną: %2$s, anglų kalbai.</string>
+    <string name="settings_voice_read_aloud_downloaded">Parsisiųsta · skaito angliškai</string>
+    <string name="settings_voice_read_aloud_sample">Sveiki, aš Rho. Štai kaip skaitau jūsų atsakymus.</string>
+    <string name="settings_voice_read_aloud_failed">Šio balso paleisti nepavyko.</string>
+    <string name="settings_voice_key_signed_in">Prisijungta</string>
     <string name="settings_voice_calls_header">Skambučiai</string>
     <string name="settings_voice_raise_to_talk_hint">Įjungti arba išjungti skambučio pradžią per ausinę, kai peržiūrėdami seansą pakeliate telefoną prie ausies</string>
     <string name="settings_voice_enable">Įgalinti balso funkciją</string>
@@ -299,6 +395,7 @@
     <string name="settings_server_status_milliseconds">%1$s · %2$d ms</string>
 
     <!-- Servers section -->
+    <string name="settings_servers_phones_footer">Kad matytumėte arba pašalintumėte telefonus, galinčius pasiekti serverį, atidarykite „Machines“ programoje OpenRho ten.</string>
     <string name="settings_servers_header">Serveriai</string>
     <string name="settings_servers_edit_server">Redaguoti %1$s…</string>
     <string name="settings_servers_rename_message">Pavadinimą naudoja tik %1$s. Palikite lauką tuščią, kad būtų naudojamas serverio pavadinimas.</string>
@@ -326,4 +423,40 @@
     <string name="settings_pairing_point_camera">Nukreipkite kamerą į QR kodą</string>
     <string name="settings_pairing_paste_link">Įklijuoti susiejimo nuorodą</string>
     <string name="settings_pairing_computer_hint">Jūsų serveryje atidarykite Nustatymai → Susiejama OpenRho darbalaukio programoje arba paleiskite rho pair terminale.</string>
+
+    <!-- At Work Now -->
+    <string name="settings_at_work_now_title">Dabar dirba</string>
+    <string name="settings_at_work_now_checking">Tikrinama…</string>
+    <string name="settings_at_work_now_at_work">Dirba</string>
+    <string name="settings_at_work_now_quiet">Tylu</string>
+    <string name="settings_at_work_now_off">Išjungta arba nepasiekiama</string>
+    <string name="settings_at_work_now_sign_in_failed">Prisijungimas nepavyko</string>
+    <string name="settings_at_work_now_processor">Procesorius</string>
+    <string name="settings_at_work_now_memory">Atmintis</string>
+    <string name="settings_at_work_now_disk">Diskas</string>
+    <string name="settings_at_work_now_percent_busy">%1$d%% apkrautas</string>
+    <string name="settings_at_work_now_free">Laisvos vietos: %1$s</string>
+    <string name="settings_at_work_now_free_of">Laisvos vietos: %1$s iš %2$s</string>
+    <string name="settings_at_work_now_not_known">Nežinoma</string>
+    <string name="settings_at_work_now_gigabytes">%1$s GB</string>
+    <string name="settings_at_work_now_low">Žemas</string>
+    <string name="settings_at_work_now_update">Kad matytumėte tai, atnaujinkite OpenRho šiame serveryje</string>
+    <string name="settings_at_work_now_add_computer">Pridėkite serverį, kad matytumėte jo agentus.</string>
+    <string name="settings_at_work_now_last_seen">Paskutinį kartą matytas %1$s</string>
+    <string name="settings_at_work_now_just_now">ką tik</string>
+    <string name="settings_at_work_now_minutes_ago">prieš %1$d min.</string>
+    <string name="settings_at_work_now_hours_ago">prieš %1$d val.</string>
+    <string name="settings_at_work_now_days_ago">prieš %1$d d.</string>
+    <string name="settings_at_work_now_helper_one">ir 1 padėjėjas</string>
+    <string name="settings_at_work_now_helpers_many">ir %1$d padėjėjų</string>
+    <string name="settings_at_work_now_untitled">Seansas be pavadinimo</string>
+    <string name="settings_at_work_now_opens">Atidaro šį seansą</string>
+    <string name="settings_at_work_now_header">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
+    <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Žemas</string>
+    <string name="settings_at_work_now_session_row">%1$s, %2$s</string>
+    <string name="settings_at_work_now_session_row_helpers_one">%1$s, %2$s ir 1 padėjėjas</string>
+    <string name="settings_at_work_now_session_row_helpers_many">%1$s, %2$s ir %3$d padėjėjų</string>
+    <string name="settings_at_work_now_session_row_no_folder_one">%1$s ir 1 padėjėjas</string>
+    <string name="settings_at_work_now_session_row_no_folder_many">%1$s ir %2$d padėjėjų</string>
 </resources>

@@ -92,7 +92,7 @@
     <string name="app_error_title_connect">Nu s-a putut conecta la %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Conectarea la %1$s nu a reușit</string>
-    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
     <string name="app_resonance_server_fallback_name">server</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Nume</string>
@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Conectat la %1$s</string>
     <string name="app_account_your_servers">Serverele tale</string>
-    <string name="app_account_sign_in_rhobear">Autentificare cu RHOBEAR</string>
     <string name="app_account_sign_in_hint">Autentifică-te în RHOBEAR pentru a ajunge la serverele din contul tău de oriunde, fără adresă sau parolă.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Trimite-mi în schimb un link de autentificare</string>
@@ -138,6 +137,38 @@
     <string name="app_account_signed_out">Autentificarea în RHOBEAR s-a încheiat. Autentifică-te din nou ca să vezi serverele.</string>
     <string name="app_account_expired">Autentificarea a durat prea mult și a expirat. Încearcă din nou.</string>
     <string name="app_account_failed">Autentificarea nu s-a finalizat (%1$s). Încearcă din nou.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plan</string>
+    <string name="app_plans_per_month">%1$s pe lună</string>
+    <string name="app_plans_get">Ia %1$s</string>
+    <string name="app_plans_terms">Se reînnoiește lunar la acest preț până îl anulezi în Google Play.</string>
+    <string name="app_plans_credits_left">Au rămas %1$s din %2$s credite</string>
+    <string name="app_plans_renews">Se reînnoiește pe %1$s</string>
+    <string name="app_plans_ends">Se încheie pe %1$s</string>
+    <string name="app_plans_manage">Gestionează în Google Play</string>
+    <string name="app_plans_pending">Google Play încă așteaptă plata ta. Planul se deschide când ajunge.</string>
+    <string name="app_plans_has_one">Acest cont are deja un plan.</string>
+    <string name="app_plans_other_account">Planul din acest cont Google aparține altui cont RHOBEAR. Conectează-te cu acela ca să îl folosești.</string>
+    <string name="app_plans_paid_not_open">Ai plătit, dar încă nu am putut deschide planul tău. Nu vei plăti de două ori.</string>
+    <string name="app_plans_failed">Planul nu a putut fi obținut. Încearcă din nou.</string>
+    <string name="app_plans_you_renews">Se reînnoiește pe %1$s</string>
+    <string name="app_plans_you_ends">Se încheie pe %1$s</string>
+    <string name="app_plans_you_google">Google ține acest plan, anulează-l de pe pagina Google.</string>
+    <string name="app_plans_you_ended">Planul tău se încheie pe %1$s. Păstrezi totul până atunci.</string>
+    <string name="app_plans_cancel_title">Anulezi %1$s?</string>
+    <string name="app_plans_cancel_did_since">Ce ai făcut cu el de la %1$s</string>
+    <string name="app_plans_cancel_did">Ce ai făcut cu el</string>
+    <string name="app_plans_cancel_until">Planul tău rulează până la %1$s. Păstrezi totul până atunci. După aceea, creditele din acest plan se termină.</string>
+    <string name="app_plans_cancel_credit">Creditul cumpărat de tine rămâne tău.</string>
+    <string name="app_plans_cancel_why">De ce? Numai dacă vrei să spui.</string>
+    <string name="app_plans_cancel_why_costs">Costa prea mult</string>
+    <string name="app_plans_cancel_why_unused">Nu îl folosesc destul de mult</string>
+    <string name="app_plans_cancel_why_missing">Lipește ceva</string>
+    <string name="app_plans_cancel_why_broken">Ceva n-a funcționat</string>
+    <string name="app_plans_cancel_why_once">M-am nevoie de o singură dată</string>
+    <string name="app_plans_cancel_keep">Păstrez planul meu</string>
+    <string name="app_plans_cancel_at_google">Anulează de la Google</string>
+    <string name="app_plans_delete_first">Google Play încă îți reînnoiește planul. Anulează-l întâi acolo, apoi șterge-ți contul.</string>
     <string name="app_pairing_invalid_code">Acesta nu este un cod de asociere OpenRho. În OpenRho desktop pe serverul tău, deschide Settings → Pairing, apoi scanează codul QR sau copiază linkul.</string>
     <string name="app_pairing_unusable_address">Nu s-a putut folosi adresa „%1$s” din acest cod de asociere: %2$s.</string>
     <string name="app_pairing_loopback">Acest server ascultă doar pe localhost, așa că nu te poți conecta la el de pe %1$s. Asociază în schimb din Settings → Pairing în OpenRho desktop, care funcționează din orice rețea.</string>
@@ -150,4 +181,5 @@
     <string name="app_server_form_hint_new">Lipește linkul de asociere din Setări → Asociere în OpenRho desktop sau folosește adresa și parola cu care rulează serverul tău OpenRho.</string>
     <string name="app_server_form_hint_edit_paired">Modificările se salvează când serverul se conectează. Acest server a fost asociat, deci parola sa este un token de sesiune; scanează un cod de asociere nou în loc să o schimbi.</string>
     <string name="app_server_form_hint_edit">Modificările se salvează când serverul se conectează.</string>
+    <string name="app_account_unreachable">Autentificarea nu este disponibilă momentan. Verifică internetul, sau conectează-ți serverul.</string>
 </resources>

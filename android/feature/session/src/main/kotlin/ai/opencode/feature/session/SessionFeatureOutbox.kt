@@ -271,7 +271,7 @@ internal fun SessionFeature.retry(failed: FailedSend, state: State): Reduced<Sta
             it.voiceTranscript == null || (state.sendVoiceAsAudio.value && state.currentModelReads("audio"))
         },
         delivery = pending.delivery, page = pending.page, mentions = pending.mentions, chips = pending.chips,
-        quotes = pending.quotes, isRetry = true, state = next,
+        quotes = pending.quotes, connectors = pending.connectors, isRetry = true, state = next,
     )
 }
 

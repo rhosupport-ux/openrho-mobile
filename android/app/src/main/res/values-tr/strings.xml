@@ -107,7 +107,6 @@
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">%1$s ile bağlantı kuruldu</string>
     <string name="app_account_your_servers">Sunucularınız</string>
-    <string name="app_account_sign_in_rhobear">RHOBEAR ile oturum aç</string>
     <string name="app_account_sign_in_hint">Hesabınızdaki sunuculara her yerden erişmek için RHOBEAR\'da oturum açın; adres ya da parola gerekmez.</string>
     <!-- The providers' approved button titles (Apple, Google and GitHub sign-in guidelines), kept as they publish them. -->
     <string name="app_account_email_instead">Bunun yerine oturum açma bağlantısını e-postayla gönder</string>
@@ -138,6 +137,21 @@
     <string name="app_account_signed_out">RHOBEAR oturumunuz sona erdi. Sunucularınızı görmek için yeniden oturum açın.</string>
     <string name="app_account_expired">Oturum açma çok uzun sürdü ve süresi doldu. Tekrar deneyin.</string>
     <string name="app_account_failed">Oturum açma tamamlanamadı (%1$s). Tekrar deneyin.</string>
+    <!-- The account's plan. Lite, Pro and Max are names and stay as they are. -->
+    <string name="app_plans_title">Plan</string>
+    <string name="app_plans_per_month">Ayda %1$s</string>
+    <string name="app_plans_get">%1$s al</string>
+    <string name="app_plans_terms">Google Play’de iptal edene kadar her ay bu fiyattan yenilenir.</string>
+    <string name="app_plans_credits_left">%2$s krediden %1$s kaldı</string>
+    <string name="app_plans_renews">%1$s tarihinde yenilenir</string>
+    <string name="app_plans_ends">%1$s tarihinde biter</string>
+    <string name="app_plans_manage">Google Play’de yönet</string>
+    <string name="app_plans_pending">Google Play hâlâ ödemenizi bekliyor. Ödeme ulaştığında planınız açılır.</string>
+    <string name="app_plans_has_one">Bu hesabın zaten bir planı var.</string>
+    <string name="app_plans_other_account">Bu Google hesabındaki plan başka bir RHOBEAR hesabına ait. Kullanmak için o hesapla giriş yapın.</string>
+    <string name="app_plans_paid_not_open">Ödeme yaptınız ama planınızı henüz açamadık. İki kez ödemezsiniz.</string>
+    <string name="app_plans_failed">Plan alınamadı. Tekrar deneyin.</string>
+    <string name="app_plans_delete_first">Google Play planınızı hâlâ yeniliyor. Önce orada iptal edin, sonra hesabınızı silin.</string>
     <string name="app_pairing_invalid_code">Bu bir OpenRho eşleştirme kodu değil. Sunucunuzdaki OpenRho masaüstünde Ayarlar → Eşleştirme bölümünü açın, sonra QR kodunu tarayın veya bağlantısını kopyalayın.</string>
     <string name="app_pairing_unusable_address">Bu eşleştirme kodundaki “%1$s” kullanılamadı: %2$s.</string>
     <string name="app_pairing_loopback">Bu sunucu yalnızca localhost\'ta dinliyor, bu yüzden bu %1$s ona erişemiyor. Bunun yerine OpenRho masaüstünde Ayarlar → Eşleştirme bölümünden eşleştirin; bu yöntem her ağda çalışır.</string>

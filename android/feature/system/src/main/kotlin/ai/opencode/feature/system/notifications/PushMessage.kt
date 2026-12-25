@@ -29,6 +29,7 @@ data class PushMessage(
     val permission: Permission? = null,
     val form: Form? = null,
     val turn: Turn? = null,
+    val agent: Agent? = null,
 ) {
     @Serializable
     data class Permission(
@@ -41,6 +42,9 @@ data class PushMessage(
         val resourceCount: Int? = null,
         val decisions: List<String> = emptyList(),
         val truncated: Boolean = false,
+        /** A big thing (delete, send, publish, pay, another computer): the computer's words for it. */
+        val message: String? = null,
+        val isBigThing: Boolean = false,
     )
 
     @Serializable
@@ -76,6 +80,18 @@ data class PushMessage(
         val background: Map<String, Int> = emptyMap(),
     )
 
+    /** The person's own agent in another app asks something there. */
+    @Serializable
+    data class Agent(val harness: String? = null, val reason: String? = null) {
+        /** The phone app this agent answers in, where one is known. */
+        val appPackage: String?
+            get() = when (harness) {
+                "claude" -> "com.anthropic.claude"
+                "codex" -> "com.openai.chatgpt"
+                else -> null
+            }
+    }
+
     companion object {
         /** Null when [text] isn't a push message at all. */
         fun parse(text: String): PushMessage? {
@@ -96,6 +112,7 @@ data class PushMessage(
                 permission = if (type == "permission") data?.let(::permission) else null,
                 form = if (type == "form") data?.let(::form) else null,
                 turn = if (type == "turn") data?.let(::turn) else null,
+                agent = if (type == "agent") Agent(data?.string("harness"), data?.string("reason")) else null,
             )
         }
 
@@ -109,6 +126,8 @@ data class PushMessage(
                 resourceCount = data.int("resourceCount"),
                 decisions = data.strings("decisions"),
                 truncated = data.boolean("truncated"),
+                message = data.string("message"),
+                isBigThing = "guard" in data,
             )
         }
 

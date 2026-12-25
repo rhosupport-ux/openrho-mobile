@@ -81,7 +81,6 @@
     <string name="composer_request_summary_show_command_action">Visa hela kommandot</string>
     <string name="composer_request_summary_show_details_action">Visa alla detaljer</string>
     <string name="composer_request_show_scope_action">Visa vad agenten inte frågar om igen</string>
-    <string name="composer_request_allow_once">Tillåt en gång</string>
     <string name="composer_request_sending_description">Skickar</string>
 
     <!-- Request review sheet -->
@@ -192,7 +191,6 @@
     <string name="composer_request_dismiss_failed">Kunde inte avfärda förfrågan</string>
     <string name="composer_request_answer_failed">Kunde inte skicka svaret</string>
     <string name="composer_request_reply_failed">Kunde inte skicka svaret</string>
-    <string name="composer_request_deny">Neka</string>
     <string name="composer_request_decline_placeholder">Berätta vad agenten ska göra i stället</string>
     <string name="composer_request_reason_description">Anledning</string>
     <string name="composer_request_failed">Förfrågan misslyckades</string>
@@ -210,4 +208,9 @@
     <string name="composer_model_list_full_description">Hel</string>
     <string name="composer_model_list_half_description">Halv</string>
     <string name="composer_model_favorite_description">Markera som favorit</string>
+    <!-- TalkBack, a model's row: how much it reads at once; the placeholder is a short number such as 131K. -->
+    <string name="composer_model_context_description">%1$s kontext</string>
+    <string name="composer_model_sees_pictures_description">Ser bilder</string>
+    <!-- Above the thinking levels: providers charge a model's thinking like the words it writes. -->
+    <string name="composer_model_thinking_billed">Tänkande debiteras som utdata.</string>
 </resources>

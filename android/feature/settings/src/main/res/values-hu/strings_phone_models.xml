@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_models_title">Modellek ezen: %1$s</string>
+    <!-- The button before there is a computer, and the one that opens the first chat. -->
+    <string name="settings_phone_models_without_computer">Modell használata ezen: %1$s</string>
+    <string name="settings_phone_models_chat">Munkamenet indítása</string>
+    <string name="settings_phone_models_cannot_run">A modellek nem futnak ezen: %1$s. Újabb processzorra van szükségük.</string>
+    <string name="settings_phone_models_reading">Ellenőrzés: %1$s tartalma</string>
+    <string name="settings_phone_models_no_internet">Most nincs internet.</string>
+    <string name="settings_phone_models_no_internet_more">A már itt lévő modellek válaszolnak. A letöltések és a keresés a Wi-Fi-t vagy a mobil adatot várja.</string>
+    <string name="settings_phone_models_note_ready">%1$s kész.</string>
+    <string name="settings_phone_models_note_freed">%1$s törölve. %2$s újra szabad.</string>
+    <string name="settings_phone_models_note_deleted">%1$s törölve.</string>
+    <string name="settings_phone_models_on_phone">Ezen: %1$s</string>
+    <string name="settings_phone_models_empty">Ezen még nincs semmi: %1$s.</string>
+    <string name="settings_phone_models_empty_offered">Ezen még nincs semmi: %1$s. A „Jól fut itt” modellek passzolnak hozzá.</string>
+    <string name="settings_phone_models_space_none">Nincs foglalt hely.</string>
+    <string name="settings_phone_models_space_used">%1$s foglalt.</string>
+    <string name="settings_phone_models_space">%1$s foglalt, %2$s szabad.</string>
+    <string name="settings_phone_models_runs_well_here">Jól fut itt</string>
+    <string name="settings_phone_models_runs_slowly">Fut, de lassan</string>
+    <string name="settings_phone_models_runs_slowly_more">Ezek itt is válaszolnak, de minden válaszhoz tovább kell várni.</string>
+    <string name="settings_phone_models_too_big">Túl nagy ehhez: %1$s</string>
+    <string name="settings_phone_models_too_big_more">Ezek több memóriát igényelnek, mint amennyi van. Azért vannak itt, hogy tudja, mi kapható.</string>
+    <string name="settings_phone_models_fits">Belefér ide: %1$s</string>
+    <string name="settings_phone_models_runs_well">Jól fut</string>
+
+    <string name="settings_phone_models_in_use">Használatban</string>
+    <string name="settings_phone_models_ready">Kész</string>
+    <string name="settings_phone_models_paused">Szüneteltetve</string>
+    <string name="settings_phone_models_checking">Ellenőrzés</string>
+    <string name="settings_phone_models_checking_file">A fájl ellenőrzése</string>
+    <string name="settings_phone_models_waits_for">Vár: %1$s</string>
+    <string name="settings_phone_models_paused_at">Szüneteltetve: %1$s</string>
+    <string name="settings_phone_models_downloading">%1$s letöltése</string>
+    <string name="settings_phone_models_download">Letöltés</string>
+    <string name="settings_phone_models_pause">Szünet</string>
+    <string name="settings_phone_models_resume">Folytatás</string>
+    <string name="settings_phone_models_use">Használat</string>
+    <!-- What TalkBack says for a row's button: the button's word, then the model's name. -->
+    <string name="settings_phone_models_button_for">%1$s %2$s</string>
+
+    <string name="settings_phone_models_gigabytes">%1$s GB</string>
+    <string name="settings_phone_models_megabytes">%1$s MB</string>
+    <string name="settings_phone_models_progress">%1$s / %2$s</string>
+
+    <string name="settings_phone_models_no_space">Ehhez %1$s kell, de ezen: %3$s csak %2$s szabad. Felszabadít némi helyet, aztán próbálja újra.</string>
+    <string name="settings_phone_models_needs_wifi">A letöltések a Wi-Fi-t várják. Kapcsolja be a Wi-Fi-t, vagy engedje át a mobil adatot.</string>
+    <string name="settings_phone_models_offline">Most nincs internet. Ellenőrizze a Wi-Fi-t vagy a mobil adatot, aztán próbálja újra.</string>
+    <string name="settings_phone_models_gated">A Hugging Face csak olyan fióknál adja át ezt a fájlt, amelyik elfogadta a fejlesztő feltételeit. Nyissa meg a modell oldalát, fogadja el azokat, aztán próbálja újra.</string>
+    <string name="settings_phone_models_gone">A fejlesztő eltávolította ezt a fájlt. Semmit nem mentett el. Távolítsa el a listáról.</string>
+    <string name="settings_phone_models_wrong_file">A fájl ujjlenyrata nem felelt meg, ezért eldobtuk. Semmi nem maradt meg. Próbálja újra.</string>
+    <string name="settings_phone_models_use_mobile">Mobil adatok használata</string>
+    <string name="settings_phone_models_open_page">Oldal megnyitása</string>
+    <string name="settings_phone_models_remove">Eltávolítás</string>
+
+    <string name="settings_phone_models_mobile_title">Mobil adatok használata?</string>
+    <string name="settings_phone_models_mobile_message">%1$s mérete %2$s. A mostani letöltés az Ön mobiladatait használja.</string>
+    <string name="settings_phone_models_wait_wifi">Várakozás a Wi-Fi-re</string>
+    <string name="settings_phone_models_delete_title">Törli ezt a modellt?</string>
+    <string name="settings_phone_models_delete_message">%1$s visszatér. Később újra letöltheti.</string>
+    <string name="settings_phone_models_delete_message_empty">Ez a modell kiesik a listáról. Később újra letöltheti.</string>
+    <string name="settings_phone_models_keep">Megtartom</string>
+
+    <string name="settings_phone_models_search">Keresés: Hugging Face</string>
+    <string name="settings_phone_models_search_more">Minden fájlnál látszik, hogyan futna itt, mielőtt letölti.</string>
+    <string name="settings_phone_models_search_field">Modell neve vagy fejlesztője</string>
+    <string name="settings_phone_models_search_hint">Írjon be legalább két betűt.</string>
+    <string name="settings_phone_models_searching">Keresés</string>
+    <string name="settings_phone_models_search_none">Nincs találat erre: „%1$s”.</string>
+    <string name="settings_phone_models_search_none_more">Próbálja a készítő nevét, vagy írjon kevesebb szót.</string>
+    <string name="settings_phone_models_search_offline">A kereséshez internet kell. Ellenőrizze a Wi-Fi-t vagy a mobilnetet, aztán próbálja újra.</string>
+    <string name="settings_phone_models_search_wrong_key">A Hugging Face nem fogadta el a(z) %1$s-en tárolt kulcsot. Illesszen be újat alább.</string>
+    <string name="settings_phone_models_search_failed">Nem sikerült keresni a Hugging Facében. Próbálja újra.</string>
+    <string name="settings_phone_models_search_gated">A Hugging Face olyan fiókot kér, amely elfogadta a készítő feltételeit. Nyissa meg a modell oldalát.</string>
+    <string name="settings_phone_models_needs_account">Fiók kell hozzá</string>
+
+    <string name="settings_phone_models_files">Fájlok</string>
+    <string name="settings_phone_models_files_more">Minden fájlnál ott áll, hogyan futna ezen a %1$s-en. Töltse le, amelyet szeretne.</string>
+    <string name="settings_phone_models_files_checking">Fájlok ellenőrzése</string>
+    <string name="settings_phone_models_files_none">Ennek a modellnek nincs olyan fájlja, amit ez a %1$s el tudna olvasni.</string>
+    <string name="settings_phone_models_files_failed">Nem sikerült megjeleníteni a modell fájljait. Próbálja újra.</string>
+    <string name="settings_phone_models_add_failed">Nem sikerült hozzáadni ezt a modellt. Próbálja újra.</string>
+    <string name="settings_phone_models_no_check_value">A weboldal nem adott meg ellenőrző értéket ehhez a fájlhoz, így nem ellenőrizhető.</string>
+    <string name="settings_phone_models_no_version">A weboldal nem adott meg rögzített verziót. Próbálja újra.</string>
+
+    <string name="settings_phone_models_own_key">Saját kulcs használata</string>
+    <string name="settings_phone_models_key_title">Az Ön Hugging Face-kulcsa</string>
+    <string name="settings_phone_models_key_asked">Ez a modell kulcsot kér</string>
+    <string name="settings_phone_models_key_field">A Hugging Face-kulcsa</string>
+    <string name="settings_phone_models_key_saved">A kulcs mentve. Illesszen be másikat a módosításhoz.</string>
+    <string name="settings_phone_models_key_more">Csak ezen a %1$s-en tároljuk, és csak a kulcsot kérő modelleknél használjuk.</string>
+    <string name="settings_phone_models_key_check">Kulcs ellenőrzése</string>
+    <string name="settings_phone_models_key_gated">A Hugging Face olyan fiókot vár el, amely elfogadta a készítő feltételeit, mielőtt átadja ezt a fájlt.</string>
+    <string name="settings_phone_models_key_works">A Hugging Face elfogadja ezt a kulcsot.</string>
+    <string name="settings_phone_models_key_wrong">A Hugging Face nem fogadta el ezt a kulcsot. Ellenőrizze az oldalon, aztán illessze be újra.</string>
+    <string name="settings_phone_models_key_none">Még nincs kulcs mentve. Előbb illessze be a kulcsát.</string>
+    <string name="settings_phone_models_key_offline">Nincs internet, így a kulcs most nem ellenőrizhető. Próbálja újra, amikor már van.</string>
+    <string name="settings_phone_models_key_failed">Nem sikerült ellenőrizni a kulcsot. Próbálja újra.</string>
+    <string name="settings_phone_models_key_status">A Hugging Face ezt válaszolta: %1$d. Próbálja újra később.</string>
+
+    <string name="settings_phone_models_line_code">Kódot ír és ellenőriz.</string>
+    <string name="settings_phone_models_line_questions_code">Kérdésekre válaszol, és kódban is segít.</string>
+    <string name="settings_phone_models_line_short_writing">Rövid kérdésekre válaszol, és rendezi a szövegeit.</string>
+    <string name="settings_phone_models_line_questions_notes">Kérdésekre válaszol, és hosszú jegyzeteket foglal össze.</string>
+    <string name="settings_phone_models_line_questions_writing">Kérdésekre válaszol, és rendezi a szövegeit.</string>
+    <string name="settings_phone_models_line_short">Rövid kérdésekre válaszol.</string>
+    <string name="settings_phone_models_voices">Hangok</string>
+    <string name="settings_phone_models_line_voice">Felolvassa a válaszokat angolul. Alba MacKenna hangján, a Kyutai készítette.</string>
+    <string name="settings_phone_models_line_quick">Gyorsan válaszol rövid kérdésekre.</string>
+    <string name="settings_phone_models_line_found">Kérdésekre válaszol.</string>
+</resources>

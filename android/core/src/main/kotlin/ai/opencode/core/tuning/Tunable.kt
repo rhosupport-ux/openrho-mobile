@@ -166,7 +166,7 @@ data class TuningContext(val id: String, val label: String? = null, val groups: 
         val catchUp = TuningContext("catchUp")
         val settings = TuningContext("settings")
         val transcriptPlayground = TuningContext("transcriptPlayground", label = "Transcript", groups = listOf("transcript", "session", "composer", "launch"))
-        val sessionListPlayground = TuningContext("sessionListPlayground", label = "Session List", groups = listOf("drawer", "catchUp", "launch"))
+        val sessionListPlayground = TuningContext("sessionListPlayground", label = "Chat List", groups = listOf("drawer", "catchUp", "launch"))
         val catchUpPlayground = TuningContext("catchUpPlayground", label = "Catch Up", groups = listOf("catchUp", "drawer"))
         val motionPlayground = TuningContext("motionPlayground", label = "Motion", groups = listOf("motion"))
         val composerPlayground = TuningContext("composerPlayground", label = "Composer", groups = listOf("launch", "composer", "modelPicker", "projectPicker", "drawer", "transcript", "call"))

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">ການເຊື່ອມຕໍ່ໃນ %1$s ນີ້</string>
+    <string name="settings_phone_connectors_intro">%1$s ນີ້ເວົ້າກັບການເຊື່ອມຕໍ່ໂດຍກົງ. ສິ່ງທີ່ຕົວແບບຂຽນໄປຫາມັນຈະອອກໄປນອກ %1$s ນີ້; ແຕ່ລະຄັ້ງຈະຖາມເຈົ້າກ່ອນ.</string>
+    <string name="settings_phone_connectors_no_model">ຍັງບໍ່ມີຕົວແບບໃດໃນນີ້ທີ່ໃຊ້ໄດ້. ຕົວທີ່ໃຊ້ໄດ້ນັ້ນບອກໄວ້ໃນໜ້າກ່ອນໜ້ານີ້.</string>
+    <string name="settings_phone_connectors_ours">ເຊື່ອມຕໍ່ RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">ເຄື່ອງມືຂອງພວກເຮົາເອງ. ເຈົ້າເຂົ້າສູ່ລະບົບຄັ້ງດຽວ.</string>
+    <string name="settings_phone_connectors_ours_footer">ເຄື່ອງມືບາງຢ່າງຂອງມັນໃຊ້ເຄດິດ RHOBEAR ຂອງເຈົ້າ.</string>
+    <string name="settings_phone_connectors_another">ອັນອື່ນດ້ວຍທີ່ຢູ່ຂອງມັນ</string>
+    <string name="settings_phone_connectors_key">ລະຫັດ</string>
+    <string name="settings_phone_connectors_key_show">ຂ້ອຍມີລະຫັດສຳລັບມັນ</string>
+    <string name="settings_phone_connectors_connect">ເຊື່ອມຕໍ່</string>
+    <string name="settings_phone_connectors_another_footer">ເຊີບເວີ MCP ໃດກໍໃຊ້ໄດ້. ຖ້າມັນຕ້ອງການເຂົ້າສູ່ລະບົບ, ໜ້າຂອງມັນກໍຈະເປີດຂຶ້ນ. ລະຫັດຈະຢູ່ໃນ %1$s ນີ້.</string>
+    <string name="settings_phone_connectors_pick">ເລືອກເຄື່ອງມືຂອງມັນ</string>
+    <string name="settings_phone_connectors_on">ເປີດ %1$d ຈາກ %2$d ເຄື່ອງມື</string>
+    <string name="settings_phone_connectors_check">ກວດໃໝ່</string>
+    <string name="settings_phone_connectors_remove">ເອົາອອກ</string>
+    <string name="settings_phone_connectors_remove_title">ເອົາການເຊື່ອມຕໍ່ນີ້ອອກບໍ?</string>
+    <string name="settings_phone_connectors_remove_more">ຕົວແບບໃນ %1$s ນີ້ຈະໃຊ້ %2$s ບໍ່ໄດ້ອີກ ແລະ ເຈົ້າຈະອອກຈາກລະບົບຂອງມັນຢູ່ບ່ອນນີ້.</string>
+    <string name="settings_phone_connectors_keep">ຮັກສາໄວ້</string>
+    <string name="settings_phone_connectors_footer">ໃນໂທລະສັບໜຶ່ງຕົວແບບແຍກເຄື່ອງມືໄດ້ສູງສຸດ %1$d ຕົວ. ເປີດໃຊ້ສະເພາະທີ່ເຈົ້າຕ້ອງການ.</string>
+</resources>

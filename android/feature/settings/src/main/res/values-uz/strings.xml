@@ -53,9 +53,6 @@
     <!-- Notifications -->
     <string name="settings_notifications_title">Bildirishnomalar</string>
     <string name="settings_email_support">Yordamga email yuborish</string>
-    <string name="settings_notifications_notify_about">Nima haqida xabar berish</string>
-    <string name="settings_notifications_level_all">Hammasi</string>
-    <string name="settings_notifications_level_attention">Faqat e’tiborim kerak bo‘lganda</string>
     <string name="settings_notifications_off_footer">Sessiya yakunlanganda, savol berganda yoki ruxsat kerak bo‘lganda bildirishnoma oling.</string>
     <string name="settings_notifications_blocked_footer">Android sozlamalarida OpenRho uchun bildirishnomalar o‘chirilgan.</string>
     <string name="settings_notifications_unsupported_footer">Bu server bildirishnomalarni qo‘llab-quvvatlamaydi. Serveringizdagi OpenRho’ni yangilang.</string>
@@ -74,9 +71,12 @@
     <string name="settings_sessions_verbosity_medium">O‘rtacha</string>
     <string name="settings_sessions_verbosity_high">Yuqori</string>
     <string name="settings_sessions_verbosity_low_summary">Vosita chaqiruvlari bitta qatorga yig‘iladi.</string>
-    <string name="settings_sessions_verbosity_medium_summary">Har bir vosita chaqiruvi alohida qatorda ko‘rsatiladi.</string>
-    <string name="settings_sessions_verbosity_high_summary">Shell buyruqlari, tahrirlar va fikrlarning tafsilotlari ham ko‘rsatiladi.</string>
-    <string name="settings_sessions_show_thinking">Fikrlashni ko‘rsatish</string>
+    <string name="settings_sessions_verbosity_medium_summary">Agent ishlayotganda har bir vosita chaqiruvi alohida qatorda ko‘rsatiladi.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell buyruqlari va tahrirlarning tafsilotlari ham ko‘rsatiladi.</string>
+    <string name="settings_sessions_thinking">Fikrlash</string>
+    <string name="settings_sessions_thinking_open">Doim ochiq</string>
+    <string name="settings_sessions_thinking_folded">Yig‘ilgan</string>
+    <string name="settings_sessions_thinking_hidden">Yashirin</string>
     <string name="settings_sessions_new_sessions_header">Yangi sessiyalar</string>
     <string name="settings_sessions_server_default">Server standarti</string>
     <string name="settings_sessions_default_agent">Standart agent</string>
@@ -90,6 +90,8 @@
         <item quantity="one">Barcha %1$d ta serverni ko‘rsatish</item>
         <item quantity="other">Barcha %1$d ta serverni ko‘rsatish</item>
     </plurals>
+
+    <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
 
     <!-- Connections -->
     <string name="settings_connections_title">Ulanishlar</string>
@@ -149,7 +151,6 @@
     <string name="settings_connections_command_note">%1$s kirish uchun ushbu buyruqni ishga tushiradi.</string>
     <string name="settings_connections_run_command">Buyruqni ishga tushirish</string>
     <string name="settings_connections_command_waiting">Buyruq tugashi kutilmoqda</string>
-    <string name="settings_connections_claude_description">Claude tarifingiz yoki boshqa Claude Code hisobidan foydalaning. Avval %1$s ga Claude Code’ni o‘rnating va u yerda tizimga kiring.</string>
     <string name="settings_connections_connected_title">%1$s ulandi</string>
     <string name="settings_connections_loading_models">Modellar yuklanmoqda…</string>
     <string name="settings_connections_choose_model">Modelni tanlang</string>
@@ -227,6 +228,13 @@
     <!-- Voice -->
     <string name="settings_voice_title">Ovoz</string>
     <string name="settings_voice_call_setup_header">Qo‘ng‘iroqni sozlash</string>
+    <string name="settings_voice_read_aloud_header">Ovoz chiqarib o‘qish</string>
+    <string name="settings_voice_read_aloud_automatic">Avtomatik</string>
+    <string name="settings_voice_read_aloud_automatic_detail">Android tilingiz uchun ishlatadigan ovoz</string>
+    <string name="settings_voice_read_aloud_numbered">Ovoz %1$d</string>
+    <string name="settings_voice_read_aloud_footer">Boshqa ovozlarni Android’ning matnni nutqqa aylantirish sozlamalaridan yuklab oling.</string>
+    <string name="settings_voice_read_aloud_sample">Salom, men Rho. Javoblaringizni shunday o‘qiyman.</string>
+    <string name="settings_voice_read_aloud_failed">Bu ovozni ijro etib bo‘lmadi.</string>
     <string name="settings_voice_calls_header">Qo‘ng‘iroqlar</string>
     <string name="settings_voice_raise_to_talk_hint">Sessiyada telefonni quloqqa tutganda quloq dinamigi orqali qo‘ng‘iroq boshlashni yoqish yoki o‘chirish</string>
     <string name="settings_voice_enable">Ovozni yoqish</string>

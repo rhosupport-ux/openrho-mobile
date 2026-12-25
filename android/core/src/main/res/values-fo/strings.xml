@@ -13,9 +13,9 @@
     <string name="core_session_list_grouping_none_title">Einki</string>
     <string name="core_session_list_grouping_date_title">Dagfesting</string>
     <string name="core_session_list_grouping_project_title">Verkætlan</string>
+    <string name="core_session_list_grouping_server_title">Ambætari</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Val av agenti</string>
-    <string name="core_experiment_hide_models_title">Goym óbrúkt modell</string>
     <string name="core_experiment_auto_accept_permissions_title">Sjálvvirkandi góðtaka loyvi</string>
     <string name="core_experiment_background_call_intent_title">Snarvegur til bakgrundarsamrøðu</string>
     <string name="core_experiment_voice_session_delegator_title">OpenRho-setuútbýtari</string>
@@ -36,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Skipan</string>
+    <string name="core_theme_graphite_title">Grafitt</string>
+    <string name="core_theme_pink_title">Rosa</string>
+    <string name="core_theme_clear_title">Skýrir litir</string>
     <string name="core_appearance_color_scheme_system_title">Skipan</string>
     <string name="core_appearance_color_scheme_light_title">Ljós</string>
     <string name="core_appearance_color_scheme_dark_title">Myrkt</string>
