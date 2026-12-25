@@ -1,0 +1,41 @@
+# Temporary: compiles the iPhone app and runs its unit tests on GitHub's free Mac. Never merged.
+name: iPhone check (temporary)
+on:
+  push:
+    branches: [chore/ios-check]
+permissions:
+  contents: read
+concurrency:
+  group: ios-check-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  mac:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-26, macos-15] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Compile
+        run: |
+          set +e
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)"; xcodebuild -version
+          defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
+          xcrun metal --version > /dev/null 2>&1 || xcodebuild -downloadComponent MetalToolchain > /dev/null 2>&1
+          ios/scripts/ensure-project.sh > project.log 2>&1 || tail -30 project.log
+          sim=$(xcrun simctl list devices available -j | python3 -c "import json,sys; print([d['udid'] for r,l in sorted(json.load(sys.stdin)['devices'].items()) if 'iOS-26' in r for d in l if d['name'].startswith('iPhone')][-1])"); echo "SIM=$sim" >> "$GITHUB_ENV"
+          xcodebuild build-for-testing -project ios/OpenCode.xcodeproj -scheme OpenCode -configuration Debug -destination "id=$sim" -derivedDataPath dd ONLY_ACTIVE_ARCH=YES CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO > dd.log 2>&1; c=$?
+          [ $c = 0 ] && echo "BUILT for $(uname -m)" || grep -E "error:|ld: |Undefined symbols|building for" dd.log | sort -u | cut -c1-300 | head -60
+          exit $c
+      - name: Unit tests
+        run: |
+          set +e
+          sim=$SIM
+          xcrun simctl boot "$sim"; xcrun simctl bootstatus "$sim" > /dev/null
+          xcodebuild test-without-building -xctestrun "$(ls -t dd/Build/Products/*.xctestrun | head -1)" -destination "id=$sim" -only-testing:OpenCodeTests -parallel-testing-enabled NO > unit.log 2>&1; c=$?
+          grep -E "recorded an issue|Test run with|Restarting after|Terminating app" unit.log | grep -v "known issue" | cut -c1-300 | sort | uniq -c
+          grep -qE "Test run with [1-9]" unit.log || { echo "NO TEST RAN"; tail -30 unit.log; exit 1; }; exit $c
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: "ios-check-logs-${{ matrix.os }}", path: "*.log", retention-days: 2 }
