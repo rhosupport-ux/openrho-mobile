@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">ການເຮັດວຽກຂອງເຊດຊັນ</string>
     <string name="system_channel_session_updates">ອັບເດດເຊດຊັນ</string>
     <string name="system_channel_shared_items">ລາຍການທີ່ແບ່ງປັນ</string>
+    <string name="system_channel_mail">ເມລ</string>
     <string name="system_channel_push_attention">ຕ້ອງການເຈົ້າ</string>
     <string name="system_channel_push_finished">ສຳເລັດແລ້ວ</string>
     <string name="system_channel_push_failed">ລົ້ມເຫລວ</string>
@@ -179,4 +180,15 @@
     <string name="system_share_sessions_title">ເຊດຊັນ</string>
     <string name="system_share_pinned_header">ປັກໝຸດໄວ້</string>
     <string name="system_share_recents_header">ຫຼ້າສຸດ</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="other">%1$d ເມລຕ້ອງການທ່ານ</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="other">%1$d ເມລໃໝ່</item>
+    </plurals>
+    <string name="system_mail_not_sorted">ຍັງບໍ່ໄດ້ຈັດລຽງ. ເປີດໜ້ານີ້ເພື່ອເບິ່ງວ່າສິ່ງໃດສຳຄັນ.</string>
 </resources>

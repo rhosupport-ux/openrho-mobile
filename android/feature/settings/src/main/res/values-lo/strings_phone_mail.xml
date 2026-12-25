@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">ເມລຢູ່ເທິງ%1$sນີ້</string>
+    <string name="settings_phone_mail_intro">%1$sນີ້ດຶງເມລຂອງທ່ານເອງ ແລະ ໂມເດວເທິງມັນບອກທ່ານວ່າສິ່ງໃດຕ້ອງການທ່ານ. ບໍ່ມີຫຍັງຖືກສົ່ງໄປຫາພວກເຮົາ ຫຼື ຄອມພິວເຕີຂອງທ່ານ.</string>
+    <string name="settings_phone_mail_no_model">ເອົາໂມເດວໜຶ່ງ ແລ້ວມັນຈະບອກທ່ານວ່າສິ່ງໃດສຳຄັນ.</string>
+    <string name="settings_phone_mail_check">ກວດເບິ່ງດຽວນີ້</string>
+    <string name="settings_phone_mail_checking">ກຳລັງກວດ…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">ເບິ່ງຄັ້ງຫຼ້າສຸດ: %1$s</string>
+    <string name="settings_phone_mail_by_itself">ກວດເອງ</string>
+    <string name="settings_phone_mail_by_itself_footer">ປະມານທຸກໆ 15 ນາທີ, ຫຼຸດລົງເມື່ອໂທລະສັບວາງຢູ່ນິ່ງໆ. ທ່ານຈະໄດ້ຮັບການແຈ້ງເຕືອນເມື່ອມີສິ່ງໃດຕ້ອງການທ່ານ.</string>
+    <string name="settings_phone_mail_no_notices">ການແຈ້ງເຕືອນຂອງແອັບນີ້ຖືກປິດຢູ່, ດັ່ງນັ້ນທ່ານຈະບໍ່ໄດ້ຮັບ. ເປີດມັນໃນການຕັ້ງຄ່າ Android.</string>
+    <string name="settings_phone_mail_matters">ຕ້ອງການທ່ານ</string>
+    <string name="settings_phone_mail_unsorted">ຍັງບໍ່ໄດ້ຈັດລຽງ</string>
+    <string name="settings_phone_mail_rest">ບໍ່ມີຫຍັງຮີບດ່ວນ (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">ໂມເດວບອກວ່າ: %1$s</string>
+    <string name="settings_phone_mail_no_sender">ບໍ່ມີຜູ້ສົ່ງ</string>
+    <string name="settings_phone_mail_no_subject">ບໍ່ມີຫົວຂໍ້</string>
+    <string name="settings_phone_mail_boxes">ກ່ອງເມລ</string>
+    <string name="settings_phone_mail_add">ເພີ່ມກ່ອງເມລ</string>
+    <string name="settings_phone_mail_address">ທີ່ຢູ່ອີເມວ</string>
+    <string name="settings_phone_mail_app_password">ລະຫັດຜ່ານແອັບ</string>
+    <string name="settings_phone_mail_server">ເຊີບເວີ, ຕົວຢ່າງ imap.example.com</string>
+    <string name="settings_phone_mail_port">ພອດ</string>
+    <string name="settings_phone_mail_reads_only">ມັນອ່ານຢ່າງດຽວ: ບໍ່ມີຫຍັງປ່ຽນໃນກ່ອງເມລຂອງທ່ານ ແລະ ເມລຍັງຄົງບໍ່ໄດ້ອ່ານ. ລະຫັດຜ່ານຢູ່ເທິງ%1$sນີ້.</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">ລະຫັດຜ່ານແອັບແມ່ນລະຫັດຜ່ານທີ່ %1$s ສ້າງສະເພາະແອັບນີ້. ທ່ານສາມາດຖອນມັນຄືນຢູ່ບ່ອນນັ້ນໄດ້ທຸກເວລາ. ມັນຢູ່ເທິງ%2$sນີ້.</string>
+    <string name="settings_phone_mail_make_password">ວິທີສ້າງໃນ %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s ອະນຸຍາດໃຫ້ແອັບເຂົ້າຜ່ານໜ້າເຂົ້າສູ່ລະບົບຂອງຕົນເອງເທົ່ານັ້ນ. ອັນນີ້ຍັງໃຊ້ບໍ່ໄດ້ຢູ່ທີ່ນີ້.</string>
+    <string name="settings_phone_mail_read_why">ອ່ານເຫດຜົນໃນ %1$s</string>
+    <string name="settings_phone_mail_server_more">ໜ້າຊ່ວຍເຫຼືອຂອງບໍລິສັດເມລຂອງທ່ານລະບຸເຊີບເວີ IMAP ຂອງເຂົາ. ພອດເກືອບສະເໝີແມ່ນ 993.</string>
+    <string name="settings_phone_mail_remove">ເອົາອອກ</string>
+    <string name="settings_phone_mail_remove_title">ເອົາກ່ອງເມລນີ້ອອກບໍ?</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">ລະຫັດຜ່ານຂອງ %1$s ແລະ ທຸກຢ່າງທີ່ອ່ານດ້ວຍມັນຈະອອກຈາກ%2$sນີ້. ເມລຂອງທ່ານຢູ່ບ່ອນເກົ່າ.</string>
+    <string name="settings_phone_mail_keep">ເກັບໄວ້</string>
+</resources>
