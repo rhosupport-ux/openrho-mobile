@@ -2,7 +2,7 @@ import Foundation
 import Testing
 @testable import OpenCode
 
-/// OpenRho opens nothing at, and sends nothing to, the companies it was forked from (Neo,
+/// OpenRho opens nothing at, and sends nothing to, the companies it was forked from (decided
 /// 25 Dec 2026). Fails when a source file of the app names one of their addresses again.
 /// License notices live in `Licenses/` and the credit line at the top of a file names a
 /// repository, not an address; neither is meant here.
