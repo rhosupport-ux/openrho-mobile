@@ -79,6 +79,7 @@
     <string name="system_channel_session_runs">Běhy chatů</string>
     <string name="system_channel_session_updates">Aktualizace chatů</string>
     <string name="system_channel_shared_items">Sdílené položky</string>
+    <string name="system_channel_mail">Pošta</string>
     <string name="system_channel_push_attention">Potřebuje vás</string>
     <string name="system_channel_push_finished">Dokončeno</string>
     <string name="system_channel_push_failed">Selhalo</string>
@@ -218,4 +219,21 @@
     <string name="system_share_sessions_title">Chaty</string>
     <string name="system_share_pinned_header">Připnuté</string>
     <string name="system_share_recents_header">Nedávné</string>
+
+    <!-- Widget configuration -->
+
+    <!-- Notices of Mail on this phone. -->
+    <plurals name="system_mail_needs_you">
+        <item quantity="one">%1$d zpráva vás potřebuje</item>
+        <item quantity="few">%1$d zprávy vás potřebují</item>
+        <item quantity="many">%1$d zprávy vás potřebuje</item>
+        <item quantity="other">%1$d zpráv vás potřebuje</item>
+    </plurals>
+    <plurals name="system_mail_new">
+        <item quantity="one">%1$d nová zpráva</item>
+        <item quantity="few">%1$d nové zprávy</item>
+        <item quantity="many">%1$d nové zprávy</item>
+        <item quantity="other">%1$d nových zpráv</item>
+    </plurals>
+    <string name="system_mail_not_sorted">Ještě netříděno. Otevřete stránku, abyste viděli, na čem záleží.</string>
 </resources>
