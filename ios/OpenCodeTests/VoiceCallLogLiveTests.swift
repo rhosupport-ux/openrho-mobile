@@ -300,7 +300,7 @@ struct VoiceCallLogLiveTests {
   @Test func leavingHomeMidCallSavesTheCallLog() async throws {
     let directory = temporaryDirectory()
     defer { try? FileManager.default.removeItem(at: directory) }
-    let recorder = makeRecorder(directory, developerMode: false)
+    let recorder = makeRecorder(directory)
     let server = OpenCodeServer(url: "http://localhost:4096", username: "", password: "")
     let session = OpenCodeSession(id: "ses_1", title: "Live call", projectID: "p", directory: "/project", updatedAt: .distantPast)
     let callLogID = UUID()
