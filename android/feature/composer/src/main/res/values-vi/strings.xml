@@ -262,7 +262,7 @@
     <string name="composer_guard_level_live">Máy chủ này được đánh dấu Live: đang có người dùng. Vì vậy lần nào cũng phải hỏi, không bao giờ dùng Cho phép luôn.</string>
     <string name="composer_guard_level_change">Có thể thay đổi, khởi động lại và xóa tại đây.</string>
     <string name="composer_guard_waits_since">Đang chờ từ %1$s</string>
-    <string name="composer_guard_allowed_from_now">Được phép từ bây giờ: %1$s. Thu hồi lại trong Cài đặt, Những gì được phép làm.</string>
+    <string name="composer_guard_allowed_from_now">Được phép từ bây giờ: %1$s. Thu hồi trong Cài đặt, Quyền.</string>
     <string name="composer_guard_scope_selected">Đã chọn</string>
     <string name="composer_guard_yes_once">Có, một lần</string>
     <string name="composer_guard_yes_chat">Có, trong cuộc trò chuyện này</string>

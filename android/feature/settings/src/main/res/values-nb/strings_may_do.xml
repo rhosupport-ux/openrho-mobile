@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Hva kan den gjøre</string>
+    <string name="settings_may_do_title">Tillatelser</string>
     <string name="settings_may_do_every_chat">Hver chat</string>
     <string name="settings_may_do_every_chat_footer">Endre det for én chat i menyen til den chatten. For alle chatter endrer du det på datamaskinen din.</string>
     <string name="settings_may_do_mode_ask">Spør meg først</string>
-    <string name="settings_may_do_mode_big">Spør om store ting</string>
-    <string name="settings_may_do_mode_go">Kjør bare</string>
+    <string name="settings_may_do_mode_big">Spør før store endringer</string>
+    <string name="settings_may_do_mode_go">Full tilgang</string>
     <string name="settings_may_do_allowed_header">Alltid tillatt</string>
     <string name="settings_may_do_empty">Ingen ennå. Den spør deg hver gang.</string>
-    <string name="settings_may_do_take_back">Ta tilbake</string>
+    <string name="settings_may_do_take_back">Fjern</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Ta tilbake %1$s</string>
     <string name="settings_may_do_take_back_footer">Ta ett tilbake, så spør den deg igjen.</string>

@@ -262,7 +262,7 @@
     <string name="composer_guard_level_live">Server ini ditandai Live: orang sedang memakainya sekarang. Jadi setiap kali ditanya, tidak pernah Selalu.</string>
     <string name="composer_guard_level_change">Di sana ia bisa mengubah, memulai ulang, dan menghapus.</string>
     <string name="composer_guard_waits_since">Menunggu sejak %1$s</string>
-    <string name="composer_guard_allowed_from_now">Diizinkan sejak sekarang: %1$s. Batalkan di Pengaturan, Yang Boleh Dilakukannya.</string>
+    <string name="composer_guard_allowed_from_now">Diizinkan mulai sekarang: %1$s. Batalkan di Pengaturan, Izin.</string>
     <string name="composer_guard_scope_selected">Dipilih</string>
     <string name="composer_guard_yes_once">Ya, sekali saja</string>
     <string name="composer_guard_yes_chat">Ya, di obrolan ini</string>

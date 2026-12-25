@@ -23,7 +23,7 @@
     <string name="session_state_stopped_credit">Stoppad: inget saldo</string>
     <string name="session_state_stopped_limit">Stoppad: abonnemangsgräns</string>
     <string name="session_state_stopped_by_you">Stoppad: av dig</string>
-    <string name="session_state_unknown">Okänt</string>
+    <string name="session_state_unknown">Okänd</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Stängd</string>
@@ -147,9 +147,9 @@
     <string name="session_menu_thinking_hidden">Dolt</string>
     <string name="session_guard_menu_title">Hur fritt får den arbeta?</string>
     <string name="session_guard_mode_ask">Fråga mig först</string>
-    <string name="session_guard_mode_big">Fråga vid stora saker</string>
-    <string name="session_guard_mode_go">Kör bara</string>
-    <string name="session_guard_go_sign_description">Kör bara är på. Inga frågor ställs. Tryck för att bli tillfrågad om stora saker igen.</string>
+    <string name="session_guard_mode_big">Fråga före stora ändringar</string>
+    <string name="session_guard_mode_go">Full åtkomst</string>
+    <string name="session_guard_go_sign_description">Full åtkomst är på. Inga frågor ställs. Tryck för att bli tillfrågad före stora ändringar igen.</string>
     <string name="session_guard_switch_on_computer">Slå på det på din dator</string>
     <string name="session_read_answers_aloud">Läs upp svaren</string>
     <string name="session_export">Exportera</string>

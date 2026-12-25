@@ -103,7 +103,7 @@
     <string name="voice_provider_place_phone">Šis telefonas</string>
     <string name="voice_provider_place_tablet">Ši planšetė</string>
     <string name="voice_provider_brand_computer_account">Jūsų kompiuterio paskyra</string>
-    <string name="voice_provider_brand_openai_account">Jūsų OpenAI paskyra</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s (%2$s)</string>
     <string name="voice_provider_subtitle">Vieta: %1$s</string>
     <string name="voice_provider_key_row_title">%1$s raktas</string>

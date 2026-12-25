@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Да важи једном или за цело ово ћаскање.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Увек показује тачно шта дозвољавате и где.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Не носи реч са собом: напишите шта уместо тога треба да уради.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Подешавања › Шта сме да ради наводи сваки трајни да. Једног повуците додиром.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Подешавања › Дозволе приказују све трајне дозволе. Опозовите било коју једним додиром.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">На вашем рачунару је потребан OpenRho 2.6.</string>
     <string name="settings_whatsnew_entry_big_things_example">Замолите агента да обрише фолдер и погледајте картицу</string>
 

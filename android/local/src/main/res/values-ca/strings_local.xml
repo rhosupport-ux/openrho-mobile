@@ -25,7 +25,7 @@
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">L\'inici de sessió s\'ha tancat, i no ha canviat res. Torna-hi a tocar quan estiguis a punt.</string>
-    <string name="local_connector_sign_in_failed">Iniciar la sessió aquí no ha funcionat. Si el creador del connector t\'ha donat una tecla, enganxa-la i torna-ho a provar.</string>
+    <string name="local_connector_sign_in_failed">Iniciar la sessió aquí no ha funcionat. Si el creador del connector t\'ha donat una clau, enganxa-la i torna-ho a provar.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">No hi ha res que respongui a aquesta adreça. Comprova-la, i que aquest %1$s estigui connectat a Internet.</string>
     <string name="local_connector_not_a_connector">Aquesta adreça respon, però no com un connector. Comprova-ho amb qui te l\'ha donada.</string>

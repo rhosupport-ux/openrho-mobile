@@ -265,7 +265,7 @@
     <string name="composer_guard_level_live">ეს სერვერი მონიშნულია როგორც Live: ახლა ადამიანები სარგებლობენ მისით. ამიტომ ყოველ ჯერზე გკითხავენ, და არა „ყოველთვის“.</string>
     <string name="composer_guard_level_change">შუა შეუძლია შეცვალოს, თავიდან გაუშვას და წაშალოს.</string>
     <string name="composer_guard_waits_since">ელოდება %1$s-დან</string>
-    <string name="composer_guard_allowed_from_now">ახლადან ნებადართულია: %1$s. უკან აღება შეგიძლიათ პარამეტრებში, „რა შეუძლია მას“.</string>
+    <string name="composer_guard_allowed_from_now">ამიერიდან ნებადართულია: %1$s. გაუქმება შეგიძლიათ პარამეტრებში, „ნებართვები“.</string>
     <string name="composer_guard_scope_selected">არჩეულია</string>
     <string name="composer_guard_yes_once">დიახ, ერთხელ</string>
     <string name="composer_guard_yes_chat">დიახ, ამ ჩატში</string>

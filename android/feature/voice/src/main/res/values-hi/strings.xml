@@ -99,7 +99,7 @@
     <string name="voice_provider_place_phone">यह फ़ोन</string>
     <string name="voice_provider_place_tablet">यह टैबलेट</string>
     <string name="voice_provider_brand_computer_account">आपके कंप्यूटर का खाता</string>
-    <string name="voice_provider_brand_openai_account">आपका OpenAI खाता</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s पर %1$s</string>
     <string name="voice_provider_subtitle">%1$s पर</string>
     <string name="voice_provider_key_row_title">%1$s कुंजी</string>
