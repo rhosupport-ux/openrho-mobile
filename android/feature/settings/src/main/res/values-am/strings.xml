@@ -170,7 +170,7 @@
     <string name="settings_connections_key_label">የ%1$s API ቁልፍ</string>
     <string name="settings_connections_continue">ቀጥል</string>
     <string name="settings_connections_skip">ዝለል</string>
-    <string name="settings_connections_cancel">ሰርዝ</string>
+    <string name="settings_connections_cancel">ይቅር</string>
     <string name="settings_connections_copy">ኮፒ</string>
     <string name="settings_connections_form_yes">አዎ</string>
     <string name="settings_connections_form_no">አይ</string>
