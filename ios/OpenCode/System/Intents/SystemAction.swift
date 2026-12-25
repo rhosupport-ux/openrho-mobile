@@ -81,6 +81,19 @@ nonisolated extension SystemAction {
     }
   }
 
+  /// Names one chat and its computer: what the computer's QR code for a chat holds.
+  var isChatLink: Bool {
+    guard case .session = destination, !startsCall, let serverKey else { return false }
+    return serverKey.count == 12 && serverKey.allSatisfy { $0.isHexDigit }
+  }
+
+  /// The text of a scanned or pasted code, when it is a chat's.
+  init?(chatLink text: String) {
+    guard let url = URL(string: text.trimmingCharacters(in: .whitespacesAndNewlines)),
+          let action = SystemAction(url: url), action.isChatLink else { return nil }
+    self = action
+  }
+
   static let wordsLimit = 2_000
 
   /// What a page may type into the message box: visible text, up to `wordsLimit`.

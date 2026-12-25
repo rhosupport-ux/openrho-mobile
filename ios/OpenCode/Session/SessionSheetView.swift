@@ -23,6 +23,9 @@ struct SessionListContext: Equatable {
   var connection: ServerConnectionNotice?
   /// Server's default location directory, used to infer $HOME for `~/…` links.
   var defaultDirectory: String?
+  /// The computer lets in only single chats: none is forked, archived or
+  /// deleted from here.
+  var onlyChats = false
 
   nonisolated static let globalProjectID = "global"
 
@@ -238,8 +241,10 @@ private struct SessionSheetContent: View {
       actionTile("Compact", systemImage: "rectangle.compress.vertical", inFlight: sheet.operation == .compacting, id: "compact") {
         sheet.send(.compactTapped)
       }
-      actionTile("Fork", systemImage: "arrow.triangle.branch", inFlight: sheet.operation == .forking, id: "fork") {
-        sheet.send(.forkTapped)
+      if !context.onlyChats {
+        actionTile("Fork", systemImage: "arrow.triangle.branch", inFlight: sheet.operation == .forking, id: "fork") {
+          sheet.send(.forkTapped)
+        }
       }
       exportTile
     }

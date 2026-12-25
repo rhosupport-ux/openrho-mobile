@@ -68,10 +68,7 @@ extension HomeFeature.State {
       .read(isUnread: isUnread(session)),
     ]
     if isHidden(session.id) { items.append(.unhide) }
-    items += [
-      .archive,
-      .delete,
-    ]
+    if !onlyChats { items += [.archive, .delete] }
     return opensWindows ? [[.openInNewWindow], items] : [items]
   }
 }

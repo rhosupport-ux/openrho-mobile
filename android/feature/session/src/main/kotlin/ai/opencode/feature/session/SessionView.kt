@@ -188,6 +188,7 @@ fun SessionView(
     val composerHost = remember {
         SessionComposerHost().apply {
             connection = listContext.connection
+            onlyChats = listContext.onlyChats
             showsJumpButton = scrollEdgeBridge.reportedShowsJumpButton
         }
     }
@@ -285,6 +286,7 @@ fun SessionView(
         composerHost.sideQuestionsAnchor = sideQuestionsAnchor
         composerHost.isCatchUpCard = onCatchUpOpen != null
         composerHost.connection = listContext.connection
+        composerHost.onlyChats = listContext.onlyChats
         composerHost.onConnectionAction = onConnectionAction
         composerHost.onJumpToLatest = { scrollEdgeBridge.jumpRequest += 1 }
         composerHost.borrowedDrag = scrollEdgeBridge.borrowedDrag

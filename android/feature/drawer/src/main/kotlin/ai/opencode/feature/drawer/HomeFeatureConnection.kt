@@ -273,7 +273,7 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
             (keepsOlderPages || session.id == openRootID || s.isPinned(session.id) || session.id in adopted)
     }
     // Server copies don't carry the first prompt an unnamed session is shown by; keep what's known.
-    s = s.copy(sessions = snapshotSessions.keepingFirstPrompts(s.sessions) + carried, activeSessionIDs = snapshotActive, offersForYou = dependency(OpenCodeClient).offersForYou(s.server))
+    s = s.copy(sessions = snapshotSessions.keepingFirstPrompts(s.sessions) + carried, activeSessionIDs = snapshotActive, offersForYou = dependency(OpenCodeClient).offersForYou(s.server), onlyChats = incoming.onlyChats ?: s.onlyChats)
     if (!keepsOlderPages && !s.sessionPages.older.isLoading) {
         s = s.copy(sessionPages = s.sessionPages.copy(older = s.sessionPages.older.copy(next = incoming.nextCursor, failed = false)))
     }
@@ -421,7 +421,11 @@ private fun HomeFeature.snapshotRefreshed(state: State, action: Action.SnapshotR
             ),
         )
     }
-    return Reduced(s, Effect.merge(attention, ancestry, prefetch, drained.effect, voiceSnapshot, detailActivity, subagentRuns, searchesServer, detailReconnected))
+    // No chat can start here: an untouched draft gives way to one that is let in.
+    val onlyChat = s.lastViewedOrNewestSession?.takeIf {
+        s.onlyChats && detail?.isDraft == true && detail.voice == null && detail.sessionComposer.isEmpty
+    }?.let { Effect.send<Action>(Action.SessionTapped(it.id)) } ?: Effect.none()
+    return Reduced(s, Effect.merge(attention, ancestry, prefetch, drained.effect, voiceSnapshot, detailActivity, subagentRuns, searchesServer, detailReconnected, onlyChat))
 }
 
 private fun HomeFeature.activeAncestryResolved(state: State, resolved: Map<String, String>): HomeReduced {
@@ -649,7 +653,7 @@ internal fun State.returnedToApp(now: Instant): State {
     val leftAt = shared(SharedKeys.appLeftAt).value
     val awayLongEnough = wasAwayLongEnoughForNewSession(now)
     val s = forgettingAppLeft()
-    if (!awayLongEnough || leftAt == null) return s
+    if (!awayLongEnough || leftAt == null || onlyChats) return s
     if (leftGeneration != detailGeneration) return s
     if (selectedTranscriptFetch != null || pendingSubagentPush != null) return s
     val detail = sessionDetail ?: return s

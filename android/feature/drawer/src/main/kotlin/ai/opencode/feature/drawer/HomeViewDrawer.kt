@@ -200,6 +200,7 @@ fun HomeDrawer(
     val isDrawerVisible = rememberIsDrawerVisible(store, viewState)
     val selectedSessionID by store.observe { viewState.drawerSelectedSessionID(it) }
     val disconnected by store.observe { it.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected }
+    val onlyChats by store.observe { it.onlyChats }
     val search by store.observe { it.search }
     val failure by store.observe { it.deletionError ?: it.inboxSidebarStatus.archiveError }
     val inboxSidebarOn = rememberInboxSidebarOn()
@@ -490,7 +491,7 @@ fun HomeDrawer(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                DrawerNewSessionButton(enabled = !disconnected, onClick = viewState::startNewSessionFromDrawer)
+                if (!onlyChats) DrawerNewSessionButton(enabled = !disconnected, onClick = viewState::startNewSessionFromDrawer)
                 Spacer(Modifier.weight(1f))
                 DrawerFooterTrailing(store, disconnected, reducedMotion, onOpenSettings = viewState::openSettings)
             }

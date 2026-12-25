@@ -67,7 +67,7 @@ extension HomeFeature.State {
       leaveCatchUp()
       return launchSession
     }
-    guard openAtLaunch == .newSession, !detail.isDraft else { return nil }
+    guard openAtLaunch == .newSession, !detail.isDraft, !onlyChats else { return nil }
     AppLog.app.info("away \(Int(now.timeIntervalSince(leftAt)))s opens a new session")
     leaveCatchUp()
     sessionDetail = makeDraft(reason: "you came back after a while")

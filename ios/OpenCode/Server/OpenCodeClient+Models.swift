@@ -442,6 +442,9 @@ nonisolated struct OpenCodeHomeSnapshot: Equatable, Codable, Sendable {
   var defaultDirectory: String? = nil
   /// The server's agents can put up For You cards; nil in older saved ones.
   var offersForYou: Bool? = nil
+  /// The computer lets in only single chats, not all of itself; nil when it
+  /// didn't say.
+  var onlyChats: Bool? = nil
 }
 
 /// One page of root, unarchived sessions, newest first (`GET /api/session`).

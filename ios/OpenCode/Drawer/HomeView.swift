@@ -404,7 +404,8 @@ struct HomeView: View {
               store: child,
               listContext: SessionListContext(
                 project: SessionListContext.project(for: session, in: store.projects),
-                defaultDirectory: store.defaultDirectory
+                defaultDirectory: store.defaultDirectory,
+                onlyChats: store.onlyChats
               ),
               sidebarShown: sidebarShown,
               onBack: { store.send(.subagentsPopped(toDepth: index)) },
@@ -434,7 +435,8 @@ struct HomeView: View {
       elsewhere: isCatchUp ? nil : store.state.drawerBadge(excluding: session?.id),
       notice: isCatchUp ? nil : store.inAppNotice,
       connection: isCatchUp ? nil : serverConnectionNotice,
-      defaultDirectory: store.defaultDirectory
+      defaultDirectory: store.defaultDirectory,
+      onlyChats: store.onlyChats
     )
   }
 

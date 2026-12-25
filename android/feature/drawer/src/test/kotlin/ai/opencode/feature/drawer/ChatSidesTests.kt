@@ -255,7 +255,7 @@ class ChatSidesTests {
     fun theRefusalFromAnOlderComputerSaysWhatToDo() {
         val refused = OpenCodeClientError("Forbidden", statusCode = 403, refusal = "machine_scope")
         assertEquals(
-            "Update OpenRho on this computer to start something here.",
+            "This computer doesn’t take new chats from away. Start it there, or update OpenRho on it.",
             chatRefusalMessage(refused),
         )
         assertNull(chatRefusalMessage(OpenCodeClientError("Forbidden", statusCode = 403)))

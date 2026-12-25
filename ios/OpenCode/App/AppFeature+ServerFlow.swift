@@ -35,14 +35,17 @@ extension AppFeature {
     )
   }
 
-  /// A chat, or a new one, on a saved computer: it opens once the switch is
-  /// there, and is forgotten when the switch goes back.
+  /// A chat, or a new one, on a saved computer or one of the account's: it
+  /// opens once the switch is there, and is forgotten when the switch goes back.
   func open(_ destination: SystemAction.Destination, on server: OpenCodeServer, _ state: inout State) -> Effect<Action> {
     let key = SessionDirectory.serverKey(for: server.persistenceID)
     let action = SystemAction(serverKey: key, destination: destination)
     if state.home?.server.persistenceID == server.persistenceID { return .send(.systemActionReceived(action)) }
     state.pendingNotification = nil
     state.pendingSystemAction = action
+    guard state.home != nil else {
+      return selectServer(server, &state, preservingPending: true, pairing: .first(server, among: state.knownServers))
+    }
     return switchServer(to: server, &state, preservingPending: true)
   }
 

@@ -176,6 +176,7 @@ internal fun statusError(
         status == 401 -> localized(R.string.server_error_credentials_rejected)
         locationMissing -> OpenCodeClientError.FOLDER_GONE_MESSAGE
         commandFailure != null -> commandFailure
+        refusal == "machine_scope" -> OpenCodeClientError.NOT_FROM_AWAY_MESSAGE
         else -> localized(R.string.server_error_http_status, status)
     },
     statusCode = status,
