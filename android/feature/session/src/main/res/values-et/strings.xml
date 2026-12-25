@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">Peatatud: krediiti pole</string>
     <string name="session_state_stopped_limit">Peatatud: plaani piirang</string>
     <string name="session_state_stopped_by_you">Peatasid sina</string>
+    <string name="session_state_unknown">Teadmata</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Suletud</string>
@@ -146,6 +147,9 @@
     <string name="session_menu_thinking_hidden">Peidetud</string>
     <string name="session_guard_menu_title">Kui vabalt töötab?</string>
     <string name="session_guard_mode_ask">Küsi minult kõigepealt</string>
+    <string name="session_guard_mode_big">Küsi enne suuri muudatusi</string>
+    <string name="session_guard_mode_go">Täielik juurdepääs</string>
+    <string name="session_guard_go_sign_description">Täielik juurdepääs on sees. Midagi ei küsita. Puuduta, et enne suuri muudatusi jälle küsitaks.</string>
     <string name="session_guard_switch_on_computer">Lülita see oma arvutis sisse</string>
     <string name="session_read_answers_aloud">Loe vastused ette</string>
     <string name="session_export">Ekspordi</string>
@@ -336,9 +340,9 @@
     <string name="session_stop_description">Peata</string>
     <string name="session_talk_title">Vestle Rho\'ga</string>
     <string name="session_talk_how">Ütle, mida tahad, ja pea: Rho vastab häälega. Räägi talle peale või puuduta palli, kui tahad peatada.</string>
-    <string name="session_talk_stays_here">Tasuta, klahvi pole vaja. Sinu hääl jääb sellesse seadmesse; sellesse vestlusesse lähevad ainult sõnad.</string>
-    <string name="session_talk_leaves">Klahvi pole vaja. See seade ei suuda kõnet sinu keeles veel ise sõnadeks muuta, seega teeb selle kõneteenus seda tootja serverites. Sõnad lähevad sellesse vestlusesse.</string>
-    <string name="session_talk_needs_key">Valitud hääl ei oma veel klahvi. Seni saad tasuta rääkida.</string>
+    <string name="session_talk_stays_here">Tasuta, võtit pole vaja. Sinu hääl jääb sellesse seadmesse; sellesse vestlusesse lähevad ainult sõnad.</string>
+    <string name="session_talk_leaves">Võtit pole vaja. See seade ei suuda kõnet sinu keeles veel ise sõnadeks muuta, seega teeb selle kõneteenus seda tootja serverites. Sõnad lähevad sellesse vestlusesse.</string>
+    <string name="session_talk_needs_key">Valitud hääl ei oma veel võtit. Seni saad tasuta rääkida.</string>
     <string name="session_talk_needs_update">Valitud hääl vajab serveris uuemat OpenRho\'d. Seni saad tasuta rääkida.</string>
     <string name="session_talk_start">Alusta häälkõnet</string>
     <string name="session_start_voice_call_description">Alusta häälkõnet</string>

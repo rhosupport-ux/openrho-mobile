@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Hesin ambætarin er markeraður sum Live: fólk brúka hann nú. Soleiðis er spurt hvørjaferð, ongantíð Altíð.</string>
     <string name="composer_guard_level_change">Tað kann broyta, starta aftur og strika har.</string>
     <string name="composer_guard_waits_since">Ventar síðani %1$s</string>
+    <string name="composer_guard_allowed_from_now">Loyvt frá nú av: %1$s. Tú kanst taka tað aftur í Innstillingum, Loyvi.</string>
     <string name="composer_guard_scope_selected">Vald</string>
     <string name="composer_guard_yes_once">Ja, einaferð</string>
     <string name="composer_guard_yes_chat">Ja, í hesum kjakinum</string>

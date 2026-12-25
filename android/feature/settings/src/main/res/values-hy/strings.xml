@@ -303,6 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Այս հեռախոսում</string>
     <string name="settings_voice_account_place_tablet">Այս պլանշետում</string>
     <string name="settings_voice_account_key_footer">Զանգերն օգտագործում են ձեր OpenAI հաշիվը՝ սերվերի փոխարեն։</string>
@@ -425,6 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% զբաղված է</string>
     <string name="settings_at_work_now_free">%1$s ազատ է</string>
     <string name="settings_at_work_now_free_of">%2$s-ից %1$s ազատ է</string>
+    <string name="settings_at_work_now_not_known">Անհայտ</string>
     <string name="settings_at_work_now_gigabytes">%1$s ԳԲ</string>
     <string name="settings_at_work_now_low">Ցածր</string>
     <string name="settings_at_work_now_update">Սա տեսնելու համար թարմացրեք OpenRho-ն այս համակարգչում</string>

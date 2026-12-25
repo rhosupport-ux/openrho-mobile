@@ -271,6 +271,7 @@
     <string name="composer_guard_level_live">Ten serwer jest oznaczony jako Live: jest teraz używany, więc pytanie pojawia się za każdym razem, nigdy „Zawsze”.</string>
     <string name="composer_guard_level_change">Może tam wprowadzać zmiany, restartować i usuwać.</string>
     <string name="composer_guard_waits_since">Czeka od %1$s</string>
+    <string name="composer_guard_allowed_from_now">Zezwolono od teraz: %1$s. Możesz to cofnąć w: Ustawienia, Uprawnienia.</string>
     <string name="composer_guard_scope_selected">Wybrana</string>
     <string name="composer_guard_yes_once">Tak, raz</string>
     <string name="composer_guard_yes_chat">Tak, w tym czacie</string>

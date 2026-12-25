@@ -102,6 +102,7 @@
     <string name="voice_provider_place_phone">Овој телефон</string>
     <string name="voice_provider_place_tablet">Овој таблет</string>
     <string name="voice_provider_brand_computer_account">Сметката на вашиот компјутер</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s на %2$s</string>
     <string name="voice_provider_subtitle">На %1$s</string>
     <string name="voice_provider_key_row_title">Клуч за %1$s</string>

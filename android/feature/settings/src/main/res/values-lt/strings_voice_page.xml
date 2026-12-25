@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Savaime</string>
     <string name="settings_voice_page_turns_itself_note">%1$s girdi pats, kai baigiate. Nieko nereikia nustatyti.</string>
     <string name="settings_voice_page_turns_realtime">Nustatysiu pats, su „Realtime“</string>
+    <string name="settings_voice_page_connect">Prijungti</string>
+    <string name="settings_voice_page_api_keys">API raktai</string>
+    <string name="settings_voice_page_where">Kur laikomi raktai</string>
+    <string name="settings_voice_page_where_kept">Jūsų įklijuotas raktas lieka šiame įrenginyje. „Google“ raktas laikomas jūsų kompiuteryje.</string>
+    <string name="settings_voice_page_on">Įjungta</string>
+    <string name="settings_voice_page_rhobear_free">Planas, tada kreditas</string>
+    <string name="settings_voice_page_on_phone">Šiame telefone</string>
+    <string name="settings_voice_page_on_tablet">Šiame planšetiniame kompiuteryje</string>
+    <string name="settings_voice_page_not_connected">Neprijungta</string>
+    <string name="settings_voice_page_android_speech">„Android“ kalbos atpažinimas</string>
+    <string name="settings_voice_page_android_voice">„Android“ balsas</string>
     <string name="settings_voice_page_key_google">Tai „Google“ raktas. „Google“ pokalbiai vyksta per jūsų kompiuterį – pridėkite raktą ten.</string>
     <string name="settings_voice_page_key_chat">Tai %1$s raktas. Balsui reikalingas „OpenAI“ raktas.</string>
     <string name="settings_voice_page_read_answers">Skaityti atsakymus garsiai</string>

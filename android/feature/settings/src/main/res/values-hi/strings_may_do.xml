@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">अनुमतियाँ</string>
     <string name="settings_may_do_every_chat">हर चैट</string>
     <string name="settings_may_do_every_chat_footer">किसी एक चैट के लिए इसे उस चैट के मेन्यू में बदलें। हर चैट के लिए, इसे अपने कंप्यूटर पर बदलें।</string>
     <string name="settings_may_do_mode_ask">पहले मुझसे पूछें</string>
+    <string name="settings_may_do_mode_big">बड़े बदलावों से पहले पूछें</string>
+    <string name="settings_may_do_mode_go">पूरा ऐक्सेस</string>
     <string name="settings_may_do_allowed_header">हमेशा अनुमत</string>
     <string name="settings_may_do_empty">अभी कुछ नहीं। यह हर बार पूछता है।</string>
+    <string name="settings_may_do_take_back">हटाएँ</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s वापस लें</string>
     <string name="settings_may_do_take_back_footer">एक वापस लें, तो यह फिर आपसे पूछेगा।</string>

@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">หยุดแล้ว: เครดิตหมด</string>
     <string name="session_state_stopped_limit">หยุดแล้ว: ถึงขีดจำกัดแพ็กเกจ</string>
     <string name="session_state_stopped_by_you">หยุดแล้ว: โดยคุณ</string>
+    <string name="session_state_unknown">ไม่ทราบ</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">ใช้งานอยู่</string>
     <string name="session_pushed_closed">ปิดแล้ว</string>
@@ -144,6 +145,9 @@
     <string name="session_menu_thinking_hidden">ซ่อน</string>
     <string name="session_guard_menu_title">ให้ทำงานอิสระแค่ไหน?</string>
     <string name="session_guard_mode_ask">ถามฉันก่อน</string>
+    <string name="session_guard_mode_big">ถามก่อนการเปลี่ยนแปลงครั้งใหญ่</string>
+    <string name="session_guard_mode_go">สิทธิ์เต็มรูปแบบ</string>
+    <string name="session_guard_go_sign_description">“สิทธิ์เต็มรูปแบบ” เปิดอยู่ จะไม่มีการถาม แตะเพื่อให้ถามอีกครั้งก่อนการเปลี่ยนแปลงครั้งใหญ่</string>
     <string name="session_guard_switch_on_computer">เปิดใช้งานที่คอมพิวเตอร์ของคุณ</string>
     <string name="session_read_answers_aloud">อ่านคำตอบออกเสียง</string>
     <string name="session_export">ส่งออก</string>

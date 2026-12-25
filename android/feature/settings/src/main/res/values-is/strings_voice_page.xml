@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Sjálfkrafa</string>
     <string name="settings_voice_page_turns_itself_note">%1$s heyrir sjálft þegar þú ert búin(n). Ekkert þarf að stilla.</string>
     <string name="settings_voice_page_turns_realtime">Stilla sjálf(ur), með Realtime</string>
+    <string name="settings_voice_page_connect">Tengdu</string>
+    <string name="settings_voice_page_api_keys">API-lyklar</string>
+    <string name="settings_voice_page_where">Hvar lyklar eru geymdir</string>
+    <string name="settings_voice_page_where_kept">Lykill sem þú límir inn verður áfram í þessu tæki. Google-lykillinn er geymdur á tölvunni þinni.</string>
+    <string name="settings_voice_page_on">Kveikt</string>
+    <string name="settings_voice_page_rhobear_free">Áskrift, síðan inneign</string>
+    <string name="settings_voice_page_on_phone">Á þessum síma</string>
+    <string name="settings_voice_page_on_tablet">Á þessari spjaldtölvu</string>
+    <string name="settings_voice_page_not_connected">Ekki tengt</string>
+    <string name="settings_voice_page_android_speech">Talgreining Android</string>
+    <string name="settings_voice_page_android_voice">Android-rödd</string>
     <string name="settings_voice_page_key_google">Þetta er Google-lykill. Google-samtöl keyra í gegnum tölvuna þína: bættu lyklinum við þar.</string>
     <string name="settings_voice_page_key_chat">Þetta er %1$s-lykill. Raddnotkun þarf OpenAI-lykil.</string>
     <string name="settings_voice_page_read_answers">Lesa svör upphátt</string>

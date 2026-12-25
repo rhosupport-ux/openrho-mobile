@@ -298,6 +298,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Trên điện thoại này</string>
     <string name="settings_voice_account_place_tablet">Trên máy tính bảng này</string>
     <string name="settings_voice_account_key_footer">Cuộc gọi dùng tài khoản OpenAI của bạn thay vì máy chủ.</string>
@@ -419,6 +420,7 @@
     <string name="settings_at_work_now_percent_busy">Bận %1$d%%</string>
     <string name="settings_at_work_now_free">Còn trống %1$s</string>
     <string name="settings_at_work_now_free_of">Còn trống %1$s trên %2$s</string>
+    <string name="settings_at_work_now_not_known">Không rõ</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Thấp</string>
     <string name="settings_at_work_now_update">Hãy cập nhật OpenRho trên máy tính này để xem mục này</string>

@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">ရပ်ထားသည်: ကရက်ဒစ် မရှိ</string>
     <string name="session_state_stopped_limit">ရပ်ထားသည်: အစီအစဉ် ကန့်သတ်ချက်</string>
     <string name="session_state_stopped_by_you">ရပ်ထားသည်: သင် ရပ်ထားသည်</string>
+    <string name="session_state_unknown">အမည်မသိ</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">တိုက်ရိုက်</string>
     <string name="session_pushed_closed">ပိတ်ထားသည်</string>
@@ -144,6 +145,9 @@
     <string name="session_menu_thinking_hidden">ဝှက်ထား</string>
     <string name="session_guard_menu_title">ဘယ်လောက် လွတ်လပ်စွာ လုပ်ဆောင်စေမလဲ?</string>
     <string name="session_guard_mode_ask">အရင်ဆုံး မေးပါ</string>
+    <string name="session_guard_mode_big">အပြောင်းအလဲကြီးများမတိုင်မီ မေးပါ</string>
+    <string name="session_guard_mode_go">အပြည့်အဝ ဝင်ရောက်ခွင့်</string>
+    <string name="session_guard_go_sign_description">“အပြည့်အဝ ဝင်ရောက်ခွင့်” ဖွင့်ထားသည်။ ဘာမှ မမေးပါ။ အပြောင်းအလဲကြီးများမတိုင်မီ ပြန်မေးစေရန် နှိပ်ပါ။</string>
     <string name="session_guard_switch_on_computer">သင့်ကွန်ပျူတာတွင် ဖွင့်ပါ</string>
     <string name="session_read_answers_aloud">အဖြေများကို အသံထွက်ဖတ်ခြင်း</string>
     <string name="session_export">တင်ပို့ခြင်း။</string>

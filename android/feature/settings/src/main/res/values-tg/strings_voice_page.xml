@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Худкор</string>
     <string name="settings_voice_page_turns_itself_note">%1$s худаш мешунавад, ки шумо тамом кардед. Чизе танзим кардан лозим нест.</string>
     <string name="settings_voice_page_turns_realtime">Худам танзим мекунам, бо Realtime</string>
+    <string name="settings_voice_page_connect">Пайваст кунед</string>
+    <string name="settings_voice_page_api_keys">Калидҳои API</string>
+    <string name="settings_voice_page_where">Калидҳо дар куҷо нигоҳ дошта мешаванд</string>
+    <string name="settings_voice_page_where_kept">Калиде, ки мегузоред, дар ин дастгоҳ мемонад. Калиди Google дар компютери шумо нигоҳ дошта мешавад.</string>
+    <string name="settings_voice_page_on">Фаъол</string>
+    <string name="settings_voice_page_rhobear_free">Аввал нақша, баъд кредит</string>
+    <string name="settings_voice_page_on_phone">Дар ин телефон</string>
+    <string name="settings_voice_page_on_tablet">Дар ин планшет</string>
+    <string name="settings_voice_page_not_connected">Пайваст нашудааст</string>
+    <string name="settings_voice_page_android_speech">Шинохти нутқи Android</string>
+    <string name="settings_voice_page_android_voice">Овози Android</string>
     <string name="settings_voice_page_key_google">Ин калиди Google аст. Суҳбатҳои Google тавассути компютери шумо кор мекунанд: калидро он ҷо илова кунед.</string>
     <string name="settings_voice_page_key_chat">Ин калиди %1$s аст. Барои овоз калиди OpenAI лозим аст.</string>
     <string name="settings_voice_page_read_answers">Баланд хондани ҷавобҳо</string>

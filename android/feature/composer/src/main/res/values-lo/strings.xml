@@ -262,6 +262,7 @@
     <string name="composer_guard_level_live">ເຊີບເວີນີ້ຖືກໝາຍວ່າ Live: ຄົນກຳລັງໃຊ້ມັນຢູ່ດຽວນີ້. ສະນັ້ນຈະຖາມທຸກຄັ້ງ, ບໍ່ເຄີຍ “ສະເໝີ”.</string>
     <string name="composer_guard_level_change">ຢູ່ນັ້ນມັນສາມາດແກ້ໄຂ, ເປີດໃໝ່ ແລະ ລຶບໄດ້</string>
     <string name="composer_guard_waits_since">ລໍຖ້າມາຕັ້ງແຕ່ %1$s</string>
+    <string name="composer_guard_allowed_from_now">ອະນຸຍາດຕັ້ງແຕ່ດຽວນີ້: %1$s. ຍົກເລີກໄດ້ໃນການຕັ້ງຄ່າ ສ່ວນ “ການອະນຸຍາດ”</string>
     <string name="composer_guard_scope_selected">ເລືອກແລ້ວ</string>
     <string name="composer_guard_yes_once">ແມ່ນ, ຄັ້ງດຽວ</string>
     <string name="composer_guard_yes_chat">ແມ່ນ, ໃນແຊັດນີ້</string>

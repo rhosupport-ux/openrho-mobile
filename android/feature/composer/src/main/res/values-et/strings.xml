@@ -214,8 +214,8 @@
     <string name="composer_guard_publish_package">avalikustada pakett kõigile</string>
     <string name="composer_guard_publish_site">panna uus versioon võrku</string>
     <string name="composer_guard_money">kulutada raha: %1$s</string>
-    <string name="composer_guard_secret_read">lugeda %1$s, kus on klahvid või paroolid</string>
-    <string name="composer_guard_secret_write">muuta %1$s, kus on klahvid või paroolid</string>
+    <string name="composer_guard_secret_read">lugeda %1$s, kus on võtmed või paroolid</string>
+    <string name="composer_guard_secret_write">muuta %1$s, kus on võtmed või paroolid</string>
     <string name="composer_guard_install_add">paigaldada %1$s sellesse arvutisse</string>
     <string name="composer_guard_install_remove">eemaldada %1$s sellest arvutist</string>
     <string name="composer_guard_install_connector">lisada ühendus %1$s</string>
@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">See server on märgitud elavaks: inimesed kasutavad seda praegu. Küsitakse seega iga kord, mitte kunagi Alati.</string>
     <string name="composer_guard_level_change">Seal saab ta muuta, taaskäivitada ja kustutada.</string>
     <string name="composer_guard_waits_since">Ootab alates %1$s</string>
+    <string name="composer_guard_allowed_from_now">Alates nüüd on lubatud: %1$s. Võta see tagasi: Seaded → Õigused.</string>
     <string name="composer_guard_scope_selected">Valitud</string>
     <string name="composer_guard_yes_once">Jah, üks kord</string>
     <string name="composer_guard_yes_chat">Jah, selles vestluses</string>

@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Този сървър е означен като Live: използва се от хора в момента. Затова се пита всеки път, никога „Винаги“.</string>
     <string name="composer_guard_level_change">Може да променя, рестартира и изтрива там.</string>
     <string name="composer_guard_waits_since">Чака от %1$s</string>
+    <string name="composer_guard_allowed_from_now">Разрешено оттук нататък: %1$s. Отменете го в Настройки, Разрешения.</string>
     <string name="composer_guard_scope_selected">Избрана</string>
     <string name="composer_guard_yes_once">Да, веднъж</string>
     <string name="composer_guard_yes_chat">Да, в този чат</string>

@@ -102,6 +102,7 @@
     <string name="voice_provider_place_phone">Deze telefoon</string>
     <string name="voice_provider_place_tablet">Deze tablet</string>
     <string name="voice_provider_brand_computer_account">Account op je computer</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s op %2$s</string>
     <string name="voice_provider_subtitle">Op %1$s</string>
     <string name="voice_provider_key_row_title">%1$s-sleutel</string>

@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Այս սերվերը նշված է Live՝ մարդիկ այն հիմա օգտագործում են։ Ուստի հարցվում է ամեն անգամ, երբեք՝ «Միշտ»։</string>
     <string name="composer_guard_level_change">Այն կարող է այդտեղ փոխել, վերագործարկել և ջնջել։</string>
     <string name="composer_guard_waits_since">Սպասում է %1$s-ից</string>
+    <string name="composer_guard_allowed_from_now">Այսուհետ թույլատրված է՝ %1$s։ Կարող եք չեղարկել Կարգավորումներում՝ «Թույլտվություններ» բաժնում։</string>
     <string name="composer_guard_scope_selected">Ընտրված է</string>
     <string name="composer_guard_yes_once">Այո, մեկ անգամ</string>
     <string name="composer_guard_yes_chat">Այո, այս չատում</string>

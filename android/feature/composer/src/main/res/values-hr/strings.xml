@@ -268,6 +268,7 @@
     <string name="composer_guard_level_live">Ovaj je poslužitelj označen kao Live: ljudi ga sada koriste. Pa se svaki put pita, nikad Uvijek.</string>
     <string name="composer_guard_level_change">Tamo može mijenjati, ponovno pokretati i brisati.</string>
     <string name="composer_guard_waits_since">Čeka od %1$s</string>
+    <string name="composer_guard_allowed_from_now">Dozvoljeno od sada: %1$s. To opozovite u Postavkama, pod Dopuštenja.</string>
     <string name="composer_guard_scope_selected">Odabrano</string>
     <string name="composer_guard_yes_once">Da, jednom</string>
     <string name="composer_guard_yes_chat">Da, u ovom razgovoru</string>

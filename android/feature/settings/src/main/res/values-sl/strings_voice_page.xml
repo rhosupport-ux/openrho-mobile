@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Samodejno</string>
     <string name="settings_voice_page_turns_itself_note">%1$s sam sliši, ko končate. Nič ni treba nastavljati.</string>
     <string name="settings_voice_page_turns_realtime">Nastavim sam, z Realtime</string>
+    <string name="settings_voice_page_connect">Poveži</string>
+    <string name="settings_voice_page_api_keys">Ključi API</string>
+    <string name="settings_voice_page_where">Kje so shranjeni ključi</string>
+    <string name="settings_voice_page_where_kept">Prilepljeni ključ ostane v tej napravi. Googlov ključ je shranjen v vašem računalniku.</string>
+    <string name="settings_voice_page_on">Vklopljeno</string>
+    <string name="settings_voice_page_rhobear_free">Paket, nato dobroimetje</string>
+    <string name="settings_voice_page_on_phone">Na tem telefonu</string>
+    <string name="settings_voice_page_on_tablet">Na tem tabličnem računalniku</string>
+    <string name="settings_voice_page_not_connected">Ni povezano</string>
+    <string name="settings_voice_page_android_speech">Prepoznavanje govora Android</string>
+    <string name="settings_voice_page_android_voice">Glas Android</string>
     <string name="settings_voice_page_key_google">To je Googlov ključ. Googlovi pogovori potekajo prek vašega računalnika: ključ dodajte tam.</string>
     <string name="settings_voice_page_key_chat">To je ključ za %1$s. Glas potrebuje ključ za OpenAI.</string>
     <string name="settings_voice_page_read_answers">Beri odgovore na glas</string>

@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Αυτόματα</string>
     <string name="settings_voice_page_turns_itself_note">Το %1$s καταλαβαίνει μόνο του πότε έχετε τελειώσει. Δεν έχετε κάτι να ρυθμίσετε.</string>
     <string name="settings_voice_page_turns_realtime">Το ρυθμίζω μόνος μου, με Realtime</string>
+    <string name="settings_voice_page_connect">Σύνδεση</string>
+    <string name="settings_voice_page_api_keys">Κλειδιά API</string>
+    <string name="settings_voice_page_where">Πού φυλάσσονται τα κλειδιά</string>
+    <string name="settings_voice_page_where_kept">Το κλειδί που επικολλάτε μένει σε αυτή τη συσκευή. Της Google φυλάσσεται στον υπολογιστή σας.</string>
+    <string name="settings_voice_page_on">Ενεργό</string>
+    <string name="settings_voice_page_rhobear_free">Πρόγραμμα, μετά πίστωση</string>
+    <string name="settings_voice_page_on_phone">Σε αυτό το κινητό</string>
+    <string name="settings_voice_page_on_tablet">Σε αυτό το τάμπλετ</string>
+    <string name="settings_voice_page_not_connected">Δεν είναι συνδεδεμένος</string>
+    <string name="settings_voice_page_android_speech">Αναγνώριση ομιλίας Android</string>
+    <string name="settings_voice_page_android_voice">Φωνή Android</string>
     <string name="settings_voice_page_key_google">Αυτό είναι κλειδί Google. Οι φωνητικές κλήσεις Google εκτελούνται μέσω του υπολογιστή σας: προσθέστε το κλειδί εκεί.</string>
     <string name="settings_voice_page_key_chat">Αυτό είναι κλειδί %1$s. Η φωνή χρειάζεται κλειδί OpenAI.</string>
     <string name="settings_voice_page_read_answers">Ανάγνωση απαντήσεων</string>

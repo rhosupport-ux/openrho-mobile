@@ -7,10 +7,10 @@
     <string name="settings_phone_connectors_ours_more">Les nostres eines pròpies. Inicies la sessió una vegada.</string>
     <string name="settings_phone_connectors_ours_footer">Algunes de les seves eines fan servir el teu crèdit de RHOBEAR.</string>
     <string name="settings_phone_connectors_another">Un altre, amb la seva adreça</string>
-    <string name="settings_phone_connectors_key">Tecla</string>
-    <string name="settings_phone_connectors_key_show">Tinc una tecla per a ell</string>
+    <string name="settings_phone_connectors_key">Clau</string>
+    <string name="settings_phone_connectors_key_show">Tinc una clau per a ell</string>
     <string name="settings_phone_connectors_connect">Connecta</string>
-    <string name="settings_phone_connectors_another_footer">Val qualsevol servidor MCP. Si vol un inici de sessió, s\'obre la seva pàgina. La tecla es queda en aquest %1$s.</string>
+    <string name="settings_phone_connectors_another_footer">Val qualsevol servidor MCP. Si vol un inici de sessió, s\'obre la seva pàgina. La clau es queda en aquest %1$s.</string>
     <string name="settings_phone_connectors_pick">Tria les seves eines</string>
     <string name="settings_phone_connectors_on">%1$d de %2$d eines activades</string>
     <string name="settings_phone_connectors_check">Torna-ho a comprovar</string>

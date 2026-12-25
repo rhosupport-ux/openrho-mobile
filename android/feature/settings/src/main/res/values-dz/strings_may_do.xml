@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">གནང་བ་ཚུ།</string>
     <string name="settings_may_do_every_chat">ཁ་སླབ་ཆ་མཉམ།</string>
     <string name="settings_may_do_every_chat_footer">ཁ་སླབ་གཅིག་གི་དོན་ལུ་ ཁ་སླབ་དེ་གི་དཀར་ཆག་ནང་སོར། ཁ་སླབ་ཆ་མཉམ་གྱི་དོན་ལུ་ ཁྱོད་ཀྱི་གློག་རིག་གུ་སོར།</string>
     <string name="settings_may_do_mode_ask">ང་ལུ་ཧེ་མ་འདྲི།</string>
+    <string name="settings_may_do_mode_big">བསྒྱུར་བཅོས་ཆེན་པོ་མ་འབད་བའི་ཧེ་མ་འདྲི།</string>
+    <string name="settings_may_do_mode_go">འཛུལ་སྤྱོད་ཆ་ཚང་།</string>
     <string name="settings_may_do_allowed_header">ཨ་རྟག་ར་གནང་ཡོདཔ།</string>
     <string name="settings_may_do_empty">ད་ལྟོ་མེད། རེ་རེའི་སྐབས་ཁྱོད་ལུ་འདྲིཝ་ཨིན།</string>
+    <string name="settings_may_do_take_back">རྩ་བསྐྲད་གཏང་།</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s ལོག་བསྡུ་འབད།</string>
     <string name="settings_may_do_take_back_footer">གཅིག་ལོག་བསྡུ་བཏང་པ་ཅིན་ ལོག་ཁྱོད་ལུ་འདྲིཝ་ཨིན།</string>

@@ -303,6 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">এই ফোনে</string>
     <string name="settings_voice_account_place_tablet">এই ট্যাবলেটে</string>
     <string name="settings_voice_account_key_footer">কলে সার্ভারের বদলে আপনার OpenAI অ্যাকাউন্ট ব্যবহার হয়।</string>
@@ -425,6 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% ব্যস্ত</string>
     <string name="settings_at_work_now_free">%1$s খালি</string>
     <string name="settings_at_work_now_free_of">%2$s-এর %1$s খালি</string>
+    <string name="settings_at_work_now_not_known">অজানা</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">কম</string>
     <string name="settings_at_work_now_update">এটি দেখতে এই সার্ভারে OpenRho আপডেট করুন</string>

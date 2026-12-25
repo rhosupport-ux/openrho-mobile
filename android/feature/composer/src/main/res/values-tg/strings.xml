@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Ин сервер ҳамчун Live қайд шудааст: ҳоло одамон онро истифода мебаранд. Бинобар ин ҳар дафъа пурсида мешавад, на ҳамеша.</string>
     <string name="composer_guard_level_change">Дар он ҷо метавонад тағйир диҳад, бозоғоз кунад ва нест кунад.</string>
     <string name="composer_guard_waits_since">Интизор аз %1$s</string>
+    <string name="composer_guard_allowed_from_now">Аз ин ба баъд иҷозат дода шуд: %1$s. Онро метавонед дар «Танзимот, Иҷозатҳо» бекор кунед.</string>
     <string name="composer_guard_scope_selected">Интихобшуда</string>
     <string name="composer_guard_yes_once">Ҳа, як бор</string>
     <string name="composer_guard_yes_chat">Ҳа, дар ин чат</string>

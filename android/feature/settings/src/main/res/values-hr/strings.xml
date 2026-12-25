@@ -308,6 +308,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Na ovom telefonu</string>
     <string name="settings_voice_account_place_tablet">Na ovom tabletu</string>
     <string name="settings_voice_account_key_footer">Pozivi koriste vaš OpenAI račun umjesto poslužitelja.</string>
@@ -431,6 +432,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% zauzeto</string>
     <string name="settings_at_work_now_free">%1$s slobodno</string>
     <string name="settings_at_work_now_free_of">%1$s od %2$s slobodno</string>
+    <string name="settings_at_work_now_not_known">Nepoznato</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Niska</string>
     <string name="settings_at_work_now_update">Ažurirajte OpenRho na ovom računalu da vidite ovo</string>

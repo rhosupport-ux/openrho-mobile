@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Ky server është shënuar si Live: njerëzit po e përdorin tani. Prandaj pyetet çdo herë, kurrë Gjithmonë.</string>
     <string name="composer_guard_level_change">Mund të ndryshojë, rinisë dhe fshijë atje.</string>
     <string name="composer_guard_waits_since">Pret që nga %1$s</string>
+    <string name="composer_guard_allowed_from_now">Lejohet që tani e tutje: %1$s. Hiqe te Cilësimet, Lejet.</string>
     <string name="composer_guard_scope_selected">I zgjedhur</string>
     <string name="composer_guard_yes_once">Po, një herë</string>
     <string name="composer_guard_yes_chat">Po, në këtë bisedë</string>

@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">İleti Kutusundan Konuşun</string>
-    <string name="settings_whatsnew_entry_talk_summary">Ses tuşu sayesinde boş mesaj kutusunda bir dalga belirir: bu sohbetin ajanıyla konuşmak için dokunun.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Ses anahtarı sayesinde boş mesaj kutusunda bir dalga belirir: bu sohbetin ajanıyla konuşmak için dokunun.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Bir şey yazın, Gönder\'e dönüşür.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">Yanındaki mikrofon söylediklerinizi yazmaya devam eder.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">Ayarlar › Ses, kendi OpenAI anahtarınızı doğrudan telefonunuzda alır. Google anahtarı bilgisayarınıza girer.</string>
@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Bir evet tek sefer için ya da bu sohbetin tamamı için sayılır.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Neye ve nerede izin verdiğinizi her zaman tam olarak gösterir.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Hayır bir not taşır: bunun yerine ne yapması gerektiğini yazın.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Ayarlar › İzinler, kalıcı izinlerin hepsini gösterir. Birini tek dokunuşla geri alın.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Bilgisayarınızda OpenRho 2.6 gerekir.</string>
     <string name="settings_whatsnew_entry_big_things_example">Ajandan bir klasörü silmesini isteyin ve kartı görün</string>
 

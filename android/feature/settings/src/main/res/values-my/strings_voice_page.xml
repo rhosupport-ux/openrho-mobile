@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">အလိုအလျောက်</string>
     <string name="settings_voice_page_turns_itself_note">သင်ပြီးသောအခါ %1$s ကိုယ်တိုင်ကြားသည်။ သတ်မှတ်စရာ မလို။</string>
     <string name="settings_voice_page_turns_realtime">ကိုယ်တိုင်သတ်မှတ်မည်၊ Realtime ဖြင့်</string>
+    <string name="settings_voice_page_connect">ချိတ်ဆက်ပါ</string>
+    <string name="settings_voice_page_api_keys">API သော့များ</string>
+    <string name="settings_voice_page_where">သော့များ သိမ်းထားရာနေရာ</string>
+    <string name="settings_voice_page_where_kept">သင်ထည့်လိုက်သော သော့သည် ဤစက်ထဲတွင်သာ ရှိနေသည်။ Google ၏ သော့ကို သင့်ကွန်ပျူတာတွင် သိမ်းထားသည်။</string>
+    <string name="settings_voice_page_on">ဖွင့်</string>
+    <string name="settings_voice_page_rhobear_free">အစီအစဉ်ဦးစွာ၊ ထို့နောက် ခရက်ဒစ်</string>
+    <string name="settings_voice_page_on_phone">ဤဖုန်းတွင်</string>
+    <string name="settings_voice_page_on_tablet">ဤတက်ဘလက်တွင်</string>
+    <string name="settings_voice_page_not_connected">မချိတ်ဆက်ထားပါ</string>
+    <string name="settings_voice_page_android_speech">Android စကားပြောမှတ်သားမှု</string>
+    <string name="settings_voice_page_android_voice">Android အသံ</string>
     <string name="settings_voice_page_key_google">ဒါက Google သော့ ဖြစ်သည်။ Google စကားပြောဆိုမှုများသည် သင့်ကွန်ပျူတာမှတစ်ဆင့် လုပ်ဆောင်သဖြင့် သော့ကို ထိုနေရာတွင် ထည့်ပါ။</string>
     <string name="settings_voice_page_key_chat">ဒါက %1$s သော့ ဖြစ်သည်။ အသံအတွက် OpenAI သော့ လိုအပ်သည်။</string>
     <string name="settings_voice_page_read_answers">အဖြေများကို အသံထွက်ဖတ်ပါ</string>

@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">თავისით</string>
     <string name="settings_voice_page_turns_itself_note">%1$s თავად გრძნობს, როცა დაამთავრებთ. დასაყენებელი არაფერია.</string>
     <string name="settings_voice_page_turns_realtime">თავად დავაყენებ, Realtime-ით</string>
+    <string name="settings_voice_page_connect">დაკავშირება</string>
+    <string name="settings_voice_page_api_keys">API გასაღებები</string>
+    <string name="settings_voice_page_where">სად ინახება გასაღებები</string>
+    <string name="settings_voice_page_where_kept">თქვენი ჩასმული გასაღები ამ მოწყობილობაზე რჩება. Google-ის გასაღები თქვენს კომპიუტერში ინახება.</string>
+    <string name="settings_voice_page_on">ჩართული</string>
+    <string name="settings_voice_page_rhobear_free">ჯერ გეგმა, მერე კრედიტი</string>
+    <string name="settings_voice_page_on_phone">ამ ტელეფონზე</string>
+    <string name="settings_voice_page_on_tablet">ამ ტაბლეტზე</string>
+    <string name="settings_voice_page_not_connected">არ არის დაკავშირებული</string>
+    <string name="settings_voice_page_android_speech">Android-ის მეტყველების ამოცნობა</string>
+    <string name="settings_voice_page_android_voice">Android-ის ხმა</string>
     <string name="settings_voice_page_key_google">ეს არის Google-ის გასაღები. Google-თან საუბარი თქვენი კომპიუტერის გავლით მუშაობს: დაამატეთ გასაღები იქ.</string>
     <string name="settings_voice_page_key_chat">ეს არის %1$s-ის გასაღები. ხმისთვის საჭიროა OpenAI-ს გასაღები.</string>
     <string name="settings_voice_page_read_answers">პასუხების ხმამაღლა კითხვა</string>

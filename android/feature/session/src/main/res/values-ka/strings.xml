@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">შეჩერებულია: კრედიტი ამოიწურა</string>
     <string name="session_state_stopped_limit">შეჩერებულია: გეგმის ლიმიტი</string>
     <string name="session_state_stopped_by_you">შეჩერებულია: თქვენ მიერ</string>
+    <string name="session_state_unknown">Უცნობი</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">აქტიური</string>
     <string name="session_pushed_closed">დახურული</string>
@@ -146,6 +147,9 @@
     <string name="session_menu_thinking_hidden">დამალული</string>
     <string name="session_guard_menu_title">რამდენად თავისუფლად იმუშაოს?</string>
     <string name="session_guard_mode_ask">ჯერ მკითხოს</string>
+    <string name="session_guard_mode_big">დიდ ცვლილებებამდე მკითხოს</string>
+    <string name="session_guard_mode_go">სრული წვდომა</string>
+    <string name="session_guard_go_sign_description">„სრული წვდომა“ ჩართულია. არაფერს გეკითხებათ. შეეხეთ, რომ დიდ ცვლილებებამდე ისევ გკითხოთ.</string>
     <string name="session_guard_switch_on_computer">ჩართეთ თქვენს კომპიუტერზე</string>
     <string name="session_read_answers_aloud">პასუხების ხმამაღლა კითხვა</string>
     <string name="session_export">ექსპორტი</string>

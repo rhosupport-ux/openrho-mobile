@@ -100,6 +100,7 @@
     <string name="voice_provider_place_phone">이 휴대폰</string>
     <string name="voice_provider_place_tablet">이 태블릿</string>
     <string name="voice_provider_brand_computer_account">내 컴퓨터의 계정</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s의 %1$s</string>
     <string name="voice_provider_subtitle">%1$s에서</string>
     <string name="voice_provider_key_row_title">%1$s 키</string>

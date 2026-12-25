@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">已停止：余额不足</string>
     <string name="session_state_stopped_limit">已停止：超出套餐限制</string>
     <string name="session_state_stopped_by_you">已停止：由你停止</string>
+    <string name="session_state_unknown">未知</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">线上</string>
     <string name="session_pushed_closed">已关闭</string>
@@ -144,6 +145,9 @@
     <string name="session_menu_thinking_hidden">隐藏</string>
     <string name="session_guard_menu_title">允许自主操作的程度？</string>
     <string name="session_guard_mode_ask">先询问我</string>
+    <string name="session_guard_mode_big">重大更改前先询问</string>
+    <string name="session_guard_mode_go">完全访问</string>
+    <string name="session_guard_go_sign_description">已开启“完全访问”。不会询问任何事项。点击可恢复在重大更改前询问。</string>
     <string name="session_guard_switch_on_computer">在你的服务器上开启它</string>
     <string name="session_read_answers_aloud">朗读回答</string>
     <string name="session_export">导出</string>

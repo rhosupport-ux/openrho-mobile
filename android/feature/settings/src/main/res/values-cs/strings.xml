@@ -313,6 +313,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Na tomto telefonu</string>
     <string name="settings_voice_account_place_tablet">Na tomto tabletu</string>
     <string name="settings_voice_account_key_footer">Hovory používají váš účet OpenAI místo serveru.</string>
@@ -437,6 +438,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% vytížení</string>
     <string name="settings_at_work_now_free">%1$s volno</string>
     <string name="settings_at_work_now_free_of">%1$s z %2$s volno</string>
+    <string name="settings_at_work_now_not_known">Neznámý</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Nízká</string>
     <string name="settings_at_work_now_update">Aktualizujte OpenRho na tomto počítači a uvidíte to</string>

@@ -102,6 +102,7 @@
     <string name="voice_provider_place_phone">Tämä puhelin</string>
     <string name="voice_provider_place_tablet">Tämä tabletti</string>
     <string name="voice_provider_brand_computer_account">Oman koneen tili</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s kohteessa %2$s</string>
     <string name="voice_provider_subtitle">Kohteessa %1$s</string>
     <string name="voice_provider_key_row_title">%1$s-avain</string>

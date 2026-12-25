@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Едно „Да“ важи за веднъж или за целия този чат.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">„Винаги“ показва точно какво разрешавате и къде.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">„Не“ приема и дума: напишете какво да прави вместо това.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Настройки › Разрешения показва всяко трайно разрешение. Отменете го с едно докосване.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Нужен е OpenRho 2.6 на компютъра ви.</string>
     <string name="settings_whatsnew_entry_big_things_example">Поискайте от агента да изтрие папка и погледнете картата</string>
 

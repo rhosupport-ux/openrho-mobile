@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">สิทธิ์</string>
     <string name="settings_may_do_every_chat">ทุกแชท</string>
     <string name="settings_may_do_every_chat_footer">เปลี่ยนสำหรับแชทใดแชทหนึ่งได้ในเมนูของแชทนั้น หากต้องการเปลี่ยนสำหรับทุกแชท ให้เปลี่ยนที่คอมพิวเตอร์ของคุณ</string>
     <string name="settings_may_do_mode_ask">ถามฉันก่อน</string>
+    <string name="settings_may_do_mode_big">ถามก่อนการเปลี่ยนแปลงครั้งใหญ่</string>
+    <string name="settings_may_do_mode_go">สิทธิ์เต็มรูปแบบ</string>
     <string name="settings_may_do_allowed_header">อนุญาตเสมอ</string>
     <string name="settings_may_do_empty">ยังไม่มี จะถามคุณทุกครั้ง</string>
+    <string name="settings_may_do_take_back">เอาออก</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">ยกเลิกสิทธิ์ %1$s</string>
     <string name="settings_may_do_take_back_footer">หากยกเลิกสิทธิ์ จะถามคุณอีกครั้ง</string>

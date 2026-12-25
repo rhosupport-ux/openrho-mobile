@@ -262,6 +262,7 @@
     <string name="composer_guard_level_live">이 서버는 Live로 표시돼요: 지금 사람들이 쓰고 있어요. 그래서 항상이 아니라 매번 물어봐요.</string>
     <string name="composer_guard_level_change">그곳에서 수정, 재시작, 삭제를 할 수 있어요.</string>
     <string name="composer_guard_waits_since">%1$s부터 대기 중</string>
+    <string name="composer_guard_allowed_from_now">이제부터 허용: %1$s. 설정의 \'권한\'에서 되돌릴 수 있어요.</string>
     <string name="composer_guard_scope_selected">선택됨</string>
     <string name="composer_guard_yes_once">예, 한 번만</string>
     <string name="composer_guard_yes_chat">예, 이 채팅에서</string>

@@ -27,7 +27,7 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Звонок из поля сообщения</string>
-    <string name="settings_whatsnew_entry_talk_summary">С клавишей голоса в пустом поле сообщения появится волна: нажмите её, чтобы поговорить с агентом этого чата.</string>
+    <string name="settings_whatsnew_entry_talk_summary">С ключом для голоса в пустом поле сообщения появится волна: нажмите её, чтобы поговорить с агентом этого чата.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Напишите сообщение — и она превратится в «Отправить».</string>
     <string name="settings_whatsnew_entry_talk_detail_2">Микрофон рядом по-прежнему переводит вашу речь в текст.</string>
     <string name="settings_whatsnew_entry_talk_detail_3">В «Настройках › Голос» можно указать свой ключ OpenAI прямо на телефоне. Ключ Google задаётся на компьютере.</string>
@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Да считается один раз или для всего этого чата.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">«Всегда» показывает точно, что и где вы разрешаете.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">«Нет» позволяет добавить слово: напишите, что нужно сделать вместо этого.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">В «Настройки › Разрешения» показаны все постоянные разрешения. Любое можно отозвать одним нажатием.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Нужен OpenRho 2.6 на компьютере.</string>
     <string name="settings_whatsnew_entry_big_things_example">Попросите агента удалить папку и посмотрите карточку</string>
 

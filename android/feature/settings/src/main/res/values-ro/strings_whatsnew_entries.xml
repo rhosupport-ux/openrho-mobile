@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Un „Da” contează o singură dată sau pentru tot acest chat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Arată mereu exact ce permiți și unde.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Nu poate lua o notă: scrie ce ar trebui să facă în schimb.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Setări › Permisiuni arată toate permisiunile permanente. Revocă una cu o atingere.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Are nevoie de OpenRho 2.6 pe calculatorul tău.</string>
     <string name="settings_whatsnew_entry_big_things_example">Cere agentului să șteargă un folder și vezi cardul</string>
 

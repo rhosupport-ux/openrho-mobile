@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">권한</string>
     <string name="settings_may_do_every_chat">모든 채팅</string>
     <string name="settings_may_do_every_chat_footer">특정 채팅은 해당 채팅 메뉴에서 변경하세요. 모든 채팅은 컴퓨터에서 변경하세요.</string>
     <string name="settings_may_do_mode_ask">먼저 물어보기</string>
+    <string name="settings_may_do_mode_big">큰 변경 전에 물어보기</string>
+    <string name="settings_may_do_mode_go">전체 접근</string>
     <string name="settings_may_do_allowed_header">항상 허용</string>
     <string name="settings_may_do_empty">아직 없어요. 매번 물어볼 거예요.</string>
+    <string name="settings_may_do_take_back">제거</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s 거두기</string>
     <string name="settings_may_do_take_back_footer">하나를 거두면 다시 물어볼 거예요.</string>

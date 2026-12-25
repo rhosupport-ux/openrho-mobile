@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Un «Sí» cuenta una vez, o para todo este chat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Siempre muestra exactamente qué permites y dónde.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">«No» se lleva una palabra: escribe qué debería hacer en su lugar.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Ajustes › Permisos muestra todos los permisos permanentes. Quita uno con un toque.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Necesita OpenRho 2.6 en tu computadora.</string>
     <string name="settings_whatsnew_entry_big_things_example">Pide al agente que elimine una carpeta y mira la tarjeta</string>
 

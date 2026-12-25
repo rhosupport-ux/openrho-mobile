@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Deze server is gemarkeerd als Live: mensen gebruiken hem nu. Daarom wordt er elke keer om gevraagd, nooit Altijd.</string>
     <string name="composer_guard_level_change">Het kan daar wijzigen, herstarten en verwijderen.</string>
     <string name="composer_guard_waits_since">Wacht sinds %1$s</string>
+    <string name="composer_guard_allowed_from_now">Vanaf nu toegestaan: %1$s. Trek het in bij Instellingen, Machtigingen.</string>
     <string name="composer_guard_scope_selected">Geselecteerd</string>
     <string name="composer_guard_yes_once">Ja, één keer</string>
     <string name="composer_guard_yes_chat">Ja, in deze chat</string>
