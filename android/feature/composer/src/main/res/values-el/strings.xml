@@ -5,7 +5,7 @@
     <string name="composer_agent_loading">Φόρτωση πρακτόρων…</string>
     <string name="composer_agent_server_default">Προεπιλογή διακομιστή</string>
     <string name="composer_agent_default_title">Προεπιλεγμένος πράκτορας</string>
-    <string name="composer_agent_default_footer">Οι νέες συνεδρίες ξεκινούν με αυτόν τον πράκτορα. Κάθε συνεδρία θυμάται ποιον επιλέγετε.</string>
+    <string name="composer_agent_default_footer">Οι νέες συνομιλίες ξεκινούν με αυτόν τον πράκτορα. Κάθε συνομιλία θυμάται αυτόν που επιλέγετε.</string>
 
     <!-- Camera -->
     <string name="composer_camera_viewfinder_description">Σκόπευτρο</string>
@@ -108,7 +108,7 @@
     <string name="composer_model_no_results_message">Ελέγξτε την ορθογραφία ή δοκιμάστε νέα αναζήτηση.</string>
     <string name="composer_model_load_failed_title">Αδυναμία φόρτωσης μοντέλων</string>
     <string name="composer_model_empty_title">Δεν υπάρχουν μοντέλα</string>
-    <string name="composer_model_empty_message">Συνδέστε έναν πάροχο στο OpenRho στον διακομιστή σας και μετά δοκιμάστε ξανά.</string>
+    <string name="composer_model_empty_message">Συνδέστε έναν πάροχο στο OpenRho στον υπολογιστή σας, μετά δοκιμάστε ξανά.</string>
     <string name="composer_model_unfavorite">Αφαίρεση από τα αγαπημένα</string>
     <string name="composer_model_favorite">Προσθήκη στα αγαπημένα</string>
     <string name="composer_model_choose_description">Επιλογή μοντέλου</string>
@@ -160,7 +160,7 @@
     <string name="composer_attachment_menu_paste">Επικόλληση</string>
     <string name="composer_attachment_menu_connectors">Συνδετήρες</string>
     <!-- Autocomplete items (AutocompleteModels) -->
-    <string name="composer_autocomplete_new_session">Νέα συνεδρία</string>
+    <string name="composer_autocomplete_new_session">Νέα συνομιλία</string>
     <string name="composer_autocomplete_skill">Ικανότητα</string>
     <string name="composer_autocomplete_subagent">Υποπράκτορας</string>
     <string name="composer_autocomplete_command">Εντολή</string>
@@ -170,7 +170,7 @@
     <string name="composer_autocomplete_skill_description">Ικανότητα, %1$s</string>
     <string name="composer_autocomplete_subagent_description">Υποπράκτορας, %1$s</string>
     <string name="composer_autocomplete_file_description">Αρχείο, %1$s, %2$s</string>
-    <string name="composer_autocomplete_session_description">Συνεδρία, %1$s, %2$s</string>
+    <string name="composer_autocomplete_session_description">Συνομιλία, %1$s, %2$s</string>
     <string name="composer_autocomplete_command_description">Εντολή, %1$s</string>
     <string name="composer_autocomplete_command_with_label_description">Εντολή, %1$s, %2$s</string>
     <!-- Send and upload failures -->

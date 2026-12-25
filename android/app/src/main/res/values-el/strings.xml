@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Αδυναμία προσθήκης κοινόχρηστων στοιχείων</string>
-    <string name="app_alert_open_session_failed_title">Αδυναμία ανοίγματος συνεδρίας</string>
+    <string name="app_alert_open_session_failed_title">Δεν ανοίχτηκε η συνομιλία</string>
     <string name="app_alert_pairing_failed_title">Αδυναμία ζευγοποίησης με διακομιστή</string>
     <string name="app_pairing_confirm">Ζευγοποίηση</string>
 
@@ -31,11 +31,11 @@
     <string name="app_servers_edit_description">Επεξεργασία %1$s</string>
     <string name="app_servers_remove_description">Αφαίρεση %1$s</string>
     <string name="app_servers_remove_confirm_title">Αφαίρεση %1$s;</string>
-    <string name="app_servers_remove_confirm_message">Η διεύθυνση και ο κωδικός πρόσβασης θα διαγραφούν από αυτό το %1$s. Οι συνεδρίες στον διακομιστή δεν επηρεάζονται.</string>
+    <string name="app_servers_remove_confirm_message">Αυτό ξεχνά τη διεύθυνση και τον κωδικό πρόσβασης σε αυτό το %1$s. Οι συνομιλίες στον διακομιστή δεν επηρεάζονται.</string>
     <string name="app_servers_remove_confirm">Αφαίρεση διακομιστή</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Ελέγξτε ότι ο υπολογιστής είναι ανοιχτός, ότι το OpenRho είναι ανοιχτό σε αυτόν και ότι αυτό το τηλέφωνο είναι στο ίδιο Wi-Fi.</string>
+    <string name="app_error_check_same_network">Ελέγξτε ότι ο υπολογιστής είναι ανοιχτός, ότι το OpenRho είναι ανοιχτό σε αυτόν και ότι αυτό το κινητό είναι στο ίδιο Wi-Fi.</string>
     <string name="app_error_check_computer">Ελέγξτε ότι ο υπολογιστής είναι ανοιχτός και ότι το OpenRho είναι ανοιχτό σε αυτόν.</string>
     <string name="app_error_check_address">Ελέγξτε τη διεύθυνση για λάθη. Αν τελειώνει σε .ts.net, ενεργοποιήστε το Tailscale σε αυτό το τηλέφωνο.</string>
     <string name="app_error_check_internet">Ελέγξτε τη σύνδεση αυτού του τηλεφώνου στο διαδίκτυο.</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Προαιρετικό</string>
     <string name="app_connection_progress_pairing">Ζευγοποίηση</string>
     <string name="app_connection_progress_connecting">Σύνδεση</string>
-    <string name="app_connection_progress_loading_sessions">Φόρτωση συνεδριών</string>
+    <string name="app_connection_progress_loading_sessions">Φόρτωση συνομιλιών</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Ζευγοποίηση με %1$s;</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Ζευγοποίηση</string>
     <string name="app_error_phase_connect">Σύνδεση</string>
-    <string name="app_error_phase_load_sessions">Φόρτωση συνεδριών</string>
+    <string name="app_error_phase_load_sessions">Φόρτωση συνομιλιών</string>
     <string name="app_error_candidate_detail">Υποψήφια σύνδεση %1$d: %2$s</string>
     <string name="app_error_invalid_address">Μη διαθέσιμο (μη έγκυρη διεύθυνση)</string>
     <string name="app_error_title_pair">Αδυναμία ζευγοποίησης</string>
-    <string name="app_error_title_load_sessions">Αδυναμία φόρτωσης συνεδριών</string>
+    <string name="app_error_title_load_sessions">Δεν φορτώθηκαν οι συνομιλίες</string>
     <string name="app_error_title_connect">Αδυναμία σύνδεσης με %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Αδυναμία σύνδεσης με %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">τον διακομιστή</string>
+    <string name="app_resonance_server_fallback_name">Ο υπολογιστής σας</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Όνομα</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Το πρόχειρό σας είναι άδειο</string>
     <string name="app_paste_not_a_pairing_link">Αυτός δεν είναι σύνδεσμος ζευγοποίησης</string>
-    <string name="app_server_no_longer_saved">Αυτός ο διακομιστής δεν είναι πλέον αποθηκευμένος σε αυτό το %1$s. Συνδεθείτε ξανά για να ανοίξετε τη συνεδρία.</string>
-    <string name="app_session_no_longer_available">Ίσως διαγράφηκε ή ο διακομιστής δεν είναι διαθέσιμος.</string>
+    <string name="app_server_no_longer_saved">Αυτός ο διακομιστής δεν είναι πια αποθηκευμένος σε αυτό το %1$s. Συνδεθείτε ξανά για να ανοίξετε τη συνομιλία.</string>
+    <string name="app_session_no_longer_available">Ίσως έχει διαγραφεί, ή ο διακομιστής μπορεί να είναι μη διαθέσιμος.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Έγινε σύνδεση με %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Για να διαγράψετε τον λογαριασμό σας, αποσυνδεθείτε, συνδεθείτε ξανά και διαγράψτε τον μέσα σε 5 λεπτά. Έτσι βεβαιωνόμαστε ότι είστε εσείς.</string>
     <string name="app_account_delete_apple_plan">Έχετε συνδρομή μέσω του App Store. Ακυρώστε τη πρώτα εκεί και μετά διαγράψτε τον λογαριασμό σας.</string>
     <string name="app_account_delete_failed">Δεν ήταν δυνατή η διαγραφή του λογαριασμού σας. Δοκιμάστε ξανά ή γράψτε στο support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Δεν υπάρχουν ακόμη διακομιστές στον λογαριασμό σας. Ανοίξτε το OpenRho για υπολογιστή στον διακομιστή σας και συνδεθείτε εκεί με τον ίδιο λογαριασμό.</string>
+    <string name="app_account_no_servers">Δεν υπάρχουν ακόμα διακομιστές στον λογαριασμό σας. Ανοίξτε το OpenRho στον υπολογιστή σας και συνδεθείτε εκεί με τον ίδιο λογαριασμό.</string>
     <string name="app_account_server_online">Σε σύνδεση</string>
     <string name="app_account_server_offline">Εκτός σύνδεσης</string>
     <string name="app_account_no_browser">Δεν υπάρχει πρόγραμμα περιήγησης σε αυτό το κινητό για τη σύνδεση. Εγκαταστήστε ή ενεργοποιήστε ένα πρόγραμμα περιήγησης και δοκιμάστε ξανά.</string>
@@ -169,17 +169,17 @@
     <string name="app_plans_cancel_keep">Κρατήστε το πακέτο μου</string>
     <string name="app_plans_cancel_at_google">Ακύρωση στη Google</string>
     <string name="app_plans_delete_first">Το Google Play ανανεώνει ακόμη το πρόγραμμά σας. Ακυρώστε το πρώτα εκεί και μετά διαγράψτε τον λογαριασμό σας.</string>
-    <string name="app_pairing_invalid_code">Αυτός δεν είναι κωδικός ζευγοποίησης OpenRho. Στον διακομιστή σας, ανοίξτε Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές και μετά σαρώστε τον κωδικό QR ή αντιγράψτε τον σύνδεσμο ζευγοποίησης.</string>
+    <string name="app_pairing_invalid_code">Δεν είναι κωδικός ζευγοποίησης OpenRho. Στο OpenRho στον υπολογιστή σας, ανοίξτε Machines → Ζευγοποίηση κινητού (σε παλαιότερες εκδόσεις: Ρυθμίσεις → Ζευγοποίηση) και μετά σαρώστε τον κωδικό QR ή αντιγράψτε τον σύνδεσμό του.</string>
     <string name="app_pairing_unusable_address">Αδυναμία χρήσης του «%1$s» από αυτόν τον κωδικό ζευγοποίησης: %2$s.</string>
-    <string name="app_pairing_loopback">Αυτός ο διακομιστής ακούει μόνο στο localhost, οπότε αυτό το %1$s δεν μπορεί να συνδεθεί σε αυτόν. Εναλλακτικά, κάντε ζευγοποίηση από Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστές, κάτι που λειτουργεί από οποιοδήποτε δίκτυο.</string>
+    <string name="app_pairing_loopback">Αυτός ο διακομιστής ακούει μόνο στο localhost, γι\' αυτό αυτό το %1$s δεν μπορεί να τον φτάσει. Κάντε ζευγοποίηση από Machines → Ζευγοποίηση κινητού στο OpenRho στον υπολογιστή σας (σε παλαιότερες εκδόσεις: Ρυθμίσεις → Ζευγοποίηση), που λειτουργεί από οποιοδήποτε δίκτυο.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Ο διακομιστής στον οποίο κάνατε κοινοποίηση δεν είναι πλέον αποθηκευμένος σε αυτή τη συσκευή. Συνδεθείτε ξανά και επαναλάβετε την κοινοποίηση.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">τελευταία χρήση</string>
-    <string name="app_server_form_hint_new">Επικολλήστε τον σύνδεσμο ζευγοποίησης από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho για υπολογιστή, ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης με τους οποίους εκτελείται ο διακομιστής OpenRho σας.</string>
+    <string name="app_server_form_hint_new">Επικολλήστε τον σύνδεσμο ζευγοποίησης από Machines → Ζευγοποίηση κινητού στο OpenRho στον υπολογιστή σας (σε παλαιότερες εκδόσεις: Ρυθμίσεις → Ζευγοποίηση), ή χρησιμοποιήστε τη διεύθυνση και τον κωδικό πρόσβασης με τον οποίο τρέχει ο διακομιστής OpenRho σας.</string>
     <string name="app_server_form_hint_edit_paired">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής. Έχει γίνει ζευγοποίηση, οπότε ο κωδικός πρόσβασής του είναι διακριτικό συνεδρίας. Σαρώστε νέο κωδικό ζευγοποίησης αντί να τον αλλάξετε.</string>
     <string name="app_server_form_hint_edit">Οι αλλαγές αποθηκεύονται μόλις συνδεθεί ο διακομιστής.</string>
-    <string name="app_account_unreachable">Δεν είναι δυνατή η σύνδεση αυτή τη στιγμή. Ελέγξτε το ίντερνετ ή συνδέστε τον διακομιστή σας αντί γι\' αυτό.</string>
+    <string name="app_account_unreachable">Δεν είναι δυνατή η σύνδεση αυτή τη στιγμή. Ελέγξτε το Διαδίκτυο, ή συνδεθείτε στον υπολογιστή σας.</string>
 </resources>

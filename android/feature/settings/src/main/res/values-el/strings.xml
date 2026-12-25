@@ -11,7 +11,7 @@
     <string name="settings_themes_search_placeholder">Αναζήτηση θεμάτων</string>
     <string name="settings_themes_no_matches">Δεν βρέθηκαν αντίστοιχα θέματα</string>
     <string name="settings_themes_preview_description">Προεπισκόπηση καταγραφής συνομιλίας</string>
-    <string name="settings_themes_preview_user_message">Βοήθησέ με να βελτιώσω την οθόνη της συνεδρίας. Δείξε μου τι βρίσκεις και εξήγησε τις αλλαγές.</string>
+    <string name="settings_themes_preview_user_message">Βοηθήστε με να βελτιώσω την οθόνη συνομιλίας. Δείξτε μου τι θα βρείτε και εξηγήστε τις αλλαγές.</string>
     <string name="settings_themes_preview_reply">Βρήκα το πρόβλημα διάταξης στο %1$s. Η καταγραφή συνομιλίας και η σύνταξη μοιράζονται το διαθέσιμο ύψος, οπότε το πληκτρολόγιο είναι μια καλή δοκιμή αντοχής.</string>
 
     <!-- Language -->
@@ -62,13 +62,13 @@
     <string name="settings_notifications_kind_other_agents">Ο δικός σας Claude ή Codex ρωτάει</string>
     <string name="settings_notifications_hide_words">Απόκρυψη λέξεων στην οθόνη κλειδώματος</string>
     <string name="settings_notifications_hide_words_summary">Με κρυμμένες λέξεις, μια ειδοποίηση λέει μόνο ότι ο πράκτορας ολοκλήρωσε ή σας χρειάζεται.</string>
-    <string name="settings_notifications_off_footer">Λάβετε ειδοποίηση όταν μια συνεδρία ολοκληρωθεί, κάνει μια ερώτηση ή χρειαστεί άδεια.</string>
+    <string name="settings_notifications_off_footer">Λαμβάνετε ειδοποίηση όταν μια συνομιλία τελειώνει, κάνει μια ερώτηση ή χρειάζεται άδεια.</string>
     <string name="settings_notifications_blocked_footer">Οι ειδοποιήσεις για το OpenRho είναι απενεργοποιημένες στις ρυθμίσεις του Android.</string>
-    <string name="settings_notifications_unsupported_footer">Αυτός ο διακομιστής δεν υποστηρίζει ειδοποιήσεις. Ενημερώστε το OpenRho στον διακομιστή σας.</string>
+    <string name="settings_notifications_unsupported_footer">Αυτός ο υπολογιστής δεν στέλνει ακόμη ειδοποιήσεις. Κάντε ενημέρωση του OpenRho σε αυτόν.</string>
     <string name="settings_notifications_open_android_settings">Άνοιγμα ρυθμίσεων Android</string>
 
     <!-- Sessions -->
-    <string name="settings_sessions_title">Συνεδρίες</string>
+    <string name="settings_sessions_title">Συνομιλίες</string>
     <string name="settings_sessions_composer_header">Σύνταξη</string>
     <string name="settings_sessions_return_key_sends">Αποστολή με Enter</string>
     <string name="settings_sessions_dictation">Υπαγόρευση</string>
@@ -86,15 +86,15 @@
     <string name="settings_sessions_thinking_open">Πάντα ανοιχτή</string>
     <string name="settings_sessions_thinking_folded">Διπλωμένη</string>
     <string name="settings_sessions_thinking_hidden">Κρυφή</string>
-    <string name="settings_sessions_new_sessions_header">Νέες συνεδρίες</string>
+    <string name="settings_sessions_new_sessions_header">Νέες συνομιλίες</string>
     <string name="settings_sessions_server_default">Προεπιλογή διακομιστή</string>
     <string name="settings_sessions_default_agent">Προεπιλεγμένος πράκτορας</string>
-    <string name="settings_sessions_list_header">Λίστα συνεδριών</string>
+    <string name="settings_sessions_list_header">Λίστα συνομιλιών</string>
     <string name="settings_sessions_group_by">Ομαδοποίηση κατά</string>
-    <string name="settings_sessions_open_sessions">Ανοιχτές συνεδρίες</string>
-    <string name="settings_sessions_open_sessions_footer">Η επιλογή «Ανοιχτές συνεδρίες» διατηρεί τις συνεδρίες που ανοίγετε στην κορυφή της λίστας μέχρι να τις κλείσετε.</string>
-    <string name="settings_sessions_servers_header">Εμφάνιση συνεδριών από</string>
-    <string name="settings_sessions_servers_footer">Η λίστα συνεδριών εμφανίζει επίσης συνεδρίες από τους άλλους διακομιστές σας. Αν ανοίξετε μία, γίνεται εναλλαγή στον διακομιστή της.</string>
+    <string name="settings_sessions_open_sessions">Ανοικτές συνομιλίες</string>
+    <string name="settings_sessions_open_sessions_footer">Οι ανοικτές συνομιλίες κρατούν στην κορυφή της λίστας όσες συνομιλίες ανοίγετε, έως ότου τις κλείσετε.</string>
+    <string name="settings_sessions_servers_header">Εμφάνιση συνομιλιών από</string>
+    <string name="settings_sessions_servers_footer">Η λίστα συνομιλιών εμφανίζει και συνομιλίες από τους άλλους διακομιστές σας. Ανοίγοντας μία, μεταβαίνετε στον διακομιστή της.</string>
     <plurals name="settings_sessions_servers_show_all">
         <item quantity="one">Εμφάνιση του %1$d διακομιστή</item>
         <item quantity="other">Εμφάνιση όλων των %1$d διακομιστών</item>
@@ -243,7 +243,7 @@
     <string name="settings_connectors_no_lock">Αυτό το κινητό δεν έχει κλείδωμα οθόνης. Ορίστε ένα στις ρυθμίσεις του Android και μετά διαλέξτε ξανά Επιτρέπεται.</string>
     <string name="settings_connectors_may_note">Ρωτάει: οι πράκτορες ρωτάνε κάθε φορά πριν το χρησιμοποιήσουν. Επιτρέπεται: ρωτάνε μόνο πριν στείλουν ή διαγράψουν. Ποτέ: κανένας πράκτορας δεν το χρησιμοποιεί. Διαβάζει, έως ότου το διαλέξετε: οι πράκτορες διαβάζουν με αυτό και ρωτούν πριν αλλάξουν κάτι.</string>
     <string name="settings_connectors_change_failed">Δεν ήταν δυνατή η αλλαγή του %1$s</string>
-    <string name="settings_connectors_unknown_reason">Ο διακομιστής δεν είπε τι είναι αυτός ο συνδετήρας.</string>
+    <string name="settings_connectors_unknown_reason">Ο υπολογιστής δεν είπε τι είναι αυτός ο συνδετήρας.</string>
     <string name="settings_connectors_reason_title">Δεν ήταν δυνατή η σύνδεση με το %1$s</string>
     <string name="settings_capabilities_unreachable_title">Δεν είναι προσβάσιμο το %1$s</string>
     <string name="settings_capabilities_unreachable_description">Ελέγξτε ότι είναι σε λειτουργία και ότι το OpenRho είναι ανοιχτό.</string>
@@ -264,21 +264,21 @@
     <!-- Voice › Delegator -->
     <string name="settings_delegator_title">Αναθέτης</string>
     <string name="settings_delegator_other_server_note">Το «%1$s» βρίσκεται σε άλλον διακομιστή. Επιλέξτε ένα σε αυτόν τον διακομιστή ή αλλάξτε διακομιστή.</string>
-    <string name="settings_delegator_mode_footer">Η ενσωματωμένη λειτουργία εκτελείται στο OpenAI, χωρίς συνεδρία. Η συνεδρία OpenRho λειτουργεί σε μια συνεδρία στον διακομιστή σας.</string>
+    <string name="settings_delegator_mode_footer">Το Ενσωματωμένο τρέχει στο OpenAI, χωρίς συνομιλία. Το OpenRho Chat λειτουργεί σε μια συνομιλία στον υπολογιστή σας.</string>
     <string name="settings_delegator_built_in">Ενσωματωμένο</string>
-    <string name="settings_delegator_opencode_session">Συνεδρία OpenRho</string>
-    <string name="settings_delegator_target_header">Συνεδρία προορισμού</string>
-    <string name="settings_delegator_target_footer">Η αυτόματη επιλογή χρησιμοποιεί μια συνεδρία «Φωνή» σε αυτόν τον διακομιστή. Η προβαλλόμενη συνεδρία είναι αυτή που βλέπετε στην οθόνη.</string>
+    <string name="settings_delegator_opencode_session">Συνομιλία OpenRho</string>
+    <string name="settings_delegator_target_header">Προορισμός συνομιλίας</string>
+    <string name="settings_delegator_target_footer">Τα Αυτόματα χρησιμοποιούν μια συνομιλία «Φωνή» σε αυτόν τον διακομιστή. Η Συνομιλία στην οθόνη χρησιμοποιεί αυτή που είναι εμφανής.</string>
     <string name="settings_delegator_automatic">Αυτόματα</string>
-    <string name="settings_delegator_viewed_session">Προβαλλόμενη συνεδρία</string>
-    <string name="settings_delegator_search_placeholder">Συνεδρίες αναζήτησης</string>
-    <string name="settings_delegator_sessions_header">Επιλογή συνεδρίας</string>
-    <string name="settings_delegator_sessions_footer">Η επιλεγμένη συνεδρία διατηρεί το μοντέλο της.</string>
-    <string name="settings_delegator_no_sessions">Δεν υπάρχουν συνεδρίες σε αυτόν τον διακομιστή</string>
-    <string name="settings_delegator_no_matching_sessions">Δεν βρέθηκαν αντίστοιχες συνεδρίες</string>
-    <string name="settings_delegator_new_session">Νέα συνεδρία</string>
+    <string name="settings_delegator_viewed_session">Συνομιλία στην οθόνη</string>
+    <string name="settings_delegator_search_placeholder">Αναζήτηση συνομιλιών</string>
+    <string name="settings_delegator_sessions_header">Επιλέξτε συνομιλία</string>
+    <string name="settings_delegator_sessions_footer">Η συνομιλία που επιλέγετε κρατά το μοντέλο της.</string>
+    <string name="settings_delegator_no_sessions">Δεν υπάρχουν συνομιλίες σε αυτόν τον διακομιστή</string>
+    <string name="settings_delegator_no_matching_sessions">Δεν υπάρχουν αντίστοιχες συνομιλίες</string>
+    <string name="settings_delegator_new_session">Νέα συνομιλία</string>
     <string name="settings_delegator_direct">Άμεση</string>
-    <string name="settings_delegator_direct_session_unavailable">Άμεση · Μη διαθέσιμη συνεδρία</string>
+    <string name="settings_delegator_direct_session_unavailable">Άμεση · Η συνομιλία δεν είναι διαθέσιμη</string>
     <string name="settings_delegator_another_server">%1$s · Άλλος διακομιστής</string>
 
     <!-- Voice › Key Editor -->
@@ -322,7 +322,7 @@
     <string name="settings_voice_read_aloud_failed">Δεν ήταν δυνατή η αναπαραγωγή αυτής της φωνής.</string>
     <string name="settings_voice_key_signed_in">Συνδεδεμένος</string>
     <string name="settings_voice_calls_header">Κλήσεις</string>
-    <string name="settings_voice_raise_to_talk_hint">Ενεργοποίηση ή απενεργοποίηση έναρξης κλήσης μέσω του ακουστικού όταν σηκώνετε το κινητό στο αυτί μέσα σε μια συνεδρία</string>
+    <string name="settings_voice_raise_to_talk_hint">Εναλλαγή της έναρξης κλήσης από το ακουστικό όταν σηκώνετε το κινητό στο αυτί σας κατά τη διάρκεια μιας συνομιλίας</string>
     <string name="settings_voice_enable">Ενεργοποίηση φωνής</string>
     <string name="settings_voice_model">Μοντέλο</string>
     <string name="settings_voice_model_description">Μοντέλο φωνής</string>
@@ -361,7 +361,7 @@
     <string name="settings_connection_status_reconnecting">Επανασύνδεση</string>
     <string name="settings_connection_status_offline">Εκτός σύνδεσης</string>
     <string name="settings_connection_status_sign_in_failed">Η είσοδος απέτυχε</string>
-    <string name="settings_connection_status_switching">Αλλαγή</string>
+    <string name="settings_connection_status_switching">Εναλλαγή</string>
     <string name="settings_connection_status_switching_to">Αλλαγή σε %1$s</string>
     <string name="settings_connection_status_code">%1$s · %2$d</string>
     <string name="settings_connection_status_http_description">%1$s, HTTP %2$d</string>
@@ -388,7 +388,7 @@
     <string name="settings_servers_edit_server">Επεξεργασία %1$s…</string>
     <string name="settings_servers_rename_message">Το όνομα ισχύει μόνο για αυτό το %1$s. Αφήστε το πεδίο κενό για να χρησιμοποιείται το όνομα του διακομιστή.</string>
     <string name="settings_servers_remove_title">Αφαίρεση %1$s;</string>
-    <string name="settings_servers_remove_message">Η διεύθυνση και ο κωδικός πρόσβασης διαγράφονται από αυτό το %1$s. Οι συνεδρίες στον διακομιστή δεν επηρεάζονται.</string>
+    <string name="settings_servers_remove_message">Αυτό ξεχνά τη διεύθυνση και τον κωδικό πρόσβασης του %1$s. Οι συνομιλίες σας παραμένουν εκεί.</string>
     <string name="settings_servers_remove_server">Αφαίρεση διακομιστή</string>
     <string name="settings_servers_current_server_state">Τρέχων διακομιστής, %1$s</string>
     <string name="settings_servers_switch_label">Αλλαγή σε αυτόν τον διακομιστή</string>
@@ -403,14 +403,14 @@
     <!-- Pairing scanner -->
     <string name="settings_pairing_paste">Επικόλληση</string>
     <string name="settings_pairing_no_camera_title">Δεν υπάρχει διαθέσιμη κάμερα</string>
-    <string name="settings_pairing_no_camera_message">Αντιγράψτε τον σύνδεσμο ζευγοποίησης από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho desktop του διακομιστή σας και μετά επικολλήστε τον εδώ.</string>
+    <string name="settings_pairing_no_camera_message">Αντιγράψτε τον σύνδεσμο ζευγοποίησης από Machines → Pair a Phone στο OpenRho στον υπολογιστή σας (σε παλαιότερες εκδόσεις: Settings → Pairing) και μετά επικολλήστε τον εδώ.</string>
     <string name="settings_pairing_camera_off_title">Η πρόσβαση στην κάμερα είναι ανενεργή</string>
     <string name="settings_pairing_camera_off_message">Επιτρέψτε την πρόσβαση στην κάμερα στις Ρυθμίσεις για να σαρώσετε τον κωδικό QR ή επικολλήστε τον σύνδεσμο ζευγοποίησης από το OpenRho desktop.</string>
     <string name="settings_pairing_nothing_to_paste_title">Δεν υπάρχει κάτι για επικόλληση</string>
-    <string name="settings_pairing_nothing_to_paste_message">Δεν υπάρχει σύνδεσμος ζευγοποίησης στο πρόχειρο. Αντιγράψτε τον από τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho desktop και μετά δοκιμάστε ξανά.</string>
+    <string name="settings_pairing_nothing_to_paste_message">Η πρόχειρη μνήμη δεν έχει σύνδεσμο ζευγοποίησης. Αντιγράψτε τον από Machines → Pair a Phone στο OpenRho στον υπολογιστή σας (σε παλαιότερες εκδόσεις: Settings → Pairing), μετά δοκιμάστε ξανά.</string>
     <string name="settings_pairing_point_camera">Στρέψτε την κάμερα στον κωδικό QR</string>
     <string name="settings_pairing_paste_link">Επικόλληση συνδέσμου ζευγοποίησης</string>
-    <string name="settings_pairing_computer_hint">Στον διακομιστή σας, ανοίξτε τις Ρυθμίσεις → Ζευγοποίηση στο OpenRho στον υπολογιστή ή εκτελέστε rho pair σε τερματικό.</string>
+    <string name="settings_pairing_computer_hint">Στο OpenRho στον υπολογιστή σας, ανοίξτε Machines → Pair a Phone (σε παλαιότερες εκδόσεις: Settings → Pairing) ή εκτελέστε rho pair σε τερματικό.</string>
 
     <!-- At Work Now -->
     <string name="settings_at_work_now_title">Σε εργασία τώρα</string>
@@ -428,8 +428,8 @@
     <string name="settings_at_work_now_not_known">Άγνωστο</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Χαμηλό</string>
-    <string name="settings_at_work_now_update">Ενημερώστε το OpenRho σε αυτόν τον διακομιστή για να δείτε αυτό</string>
-    <string name="settings_at_work_now_add_computer">Προσθέστε έναν διακομιστή για να δείτε τους πράκτορές του.</string>
+    <string name="settings_at_work_now_update">Κάντε ενημέρωση του OpenRho σε αυτόν τον υπολογιστή για να δείτε αυτό</string>
+    <string name="settings_at_work_now_add_computer">Προσθέστε έναν υπολογιστή για να δείτε τους πράκτορές του.</string>
     <string name="settings_at_work_now_last_seen">Τελευταία προβολή %1$s</string>
     <string name="settings_at_work_now_just_now">μόλις τώρα</string>
     <string name="settings_at_work_now_minutes_ago">πριν από %1$d λεπ.</string>
@@ -437,8 +437,8 @@
     <string name="settings_at_work_now_days_ago">πριν από %1$d μέρες</string>
     <string name="settings_at_work_now_helper_one">και 1 βοηθός</string>
     <string name="settings_at_work_now_helpers_many">και %1$d βοηθοί</string>
-    <string name="settings_at_work_now_untitled">Συνεδρία χωρίς τίτλο</string>
-    <string name="settings_at_work_now_opens">Ανοίγει αυτή τη συνεδρία</string>
+    <string name="settings_at_work_now_untitled">Νέα συνομιλία</string>
+    <string name="settings_at_work_now_opens">Ανοίγει αυτή τη συνομιλία</string>
     <string name="settings_at_work_now_header">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line">%1$s, %2$s</string>
     <string name="settings_at_work_now_health_line_low">%1$s, %2$s, Χαμηλό</string>
