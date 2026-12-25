@@ -79,6 +79,7 @@
     <string name="server_error_unreachable">Nepodařilo se spojit se serverem OpenRho</string>
     <string name="server_error_folder_gone">Složka už neexistuje</string>
     <string name="server_error_uploads_unsupported">Tento server nepodporuje přílohy. Aktualizujte OpenRho na svém serveru.</string>
+    <string name="server_error_chat_connectors_unsupported">Tento server nemá connectory relací. Aktualizujte na něm OpenRho.</string>
     <string name="server_error_archiving_unsupported">Tento server nepodporuje archivaci. Aktualizujte OpenRho na svém serveru.</string>
 
     <!-- LocalNetworkPermission.kt -->

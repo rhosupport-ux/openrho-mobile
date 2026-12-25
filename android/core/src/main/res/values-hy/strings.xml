@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Ոչ մեկը</string>
     <string name="core_session_list_grouping_date_title">Ամսաթիվ</string>
     <string name="core_session_list_grouping_project_title">Նախագիծ</string>
+    <string name="core_session_list_grouping_server_title">Սերվեր</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Գործակալի ընտրություն</string>
     <string name="core_experiment_auto_accept_permissions_title">Ավտոմատ ընդունել թույլտվությունները</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Համակարգ</string>
+    <string name="core_theme_graphite_title">Գրաֆիտ</string>
+    <string name="core_theme_pink_title">Վարդագույն</string>
+    <string name="core_theme_clear_title">Մաքուր գույներ</string>
     <string name="core_appearance_color_scheme_system_title">Համակարգ</string>
     <string name="core_appearance_color_scheme_light_title">Բաց</string>
     <string name="core_appearance_color_scheme_dark_title">Մուգ</string>

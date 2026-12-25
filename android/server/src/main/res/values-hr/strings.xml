@@ -73,6 +73,7 @@
     <string name="server_error_unreachable">Nije moguće pristupiti poslužitelju OpenRho</string>
     <string name="server_error_folder_gone">Mapa više ne postoji</string>
     <string name="server_error_uploads_unsupported">Ovaj poslužitelj ne podržava datotečne privitke. Ažuriraj OpenRho na svom poslužitelju.</string>
+    <string name="server_error_chat_connectors_unsupported">Ovaj poslužitelj nema poveznike za sesije. Ažurirajte OpenRho na njemu.</string>
     <string name="server_error_archiving_unsupported">Ovaj poslužitelj ne podržava arhiviranje. Ažuriraj OpenRho na svom poslužitelju.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -220,4 +221,6 @@
     <string name="server_model_variant_max">Maksimalno</string>
     <string name="server_delivery_steering">Usmjeravanje</string>
     <string name="server_delivery_queued">U redu čekanja</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Odgovara bez interneta</string>
 </resources>

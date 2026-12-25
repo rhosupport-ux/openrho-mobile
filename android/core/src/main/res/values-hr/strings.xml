@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Ništa</string>
     <string name="core_session_list_grouping_date_title">Datum</string>
     <string name="core_session_list_grouping_project_title">Projekt</string>
+    <string name="core_session_list_grouping_server_title">Poslužitelj</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Odabir agenta</string>
     <string name="core_experiment_auto_accept_permissions_title">Automatsko prihvaćanje dopuštenja</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sustav</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Roza</string>
+    <string name="core_theme_clear_title">Čiste boje</string>
     <string name="core_appearance_color_scheme_system_title">Sustav</string>
     <string name="core_appearance_color_scheme_light_title">Svijetlo</string>
     <string name="core_appearance_color_scheme_dark_title">Tamno</string>

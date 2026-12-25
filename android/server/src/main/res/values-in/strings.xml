@@ -61,6 +61,7 @@
     <string name="server_error_unreachable">Tidak dapat menjangkau server OpenRho</string>
     <string name="server_error_folder_gone">Folder sudah tidak ada</string>
     <string name="server_error_uploads_unsupported">Server ini tidak mendukung lampiran berkas. Perbarui OpenRho di server Anda.</string>
+    <string name="server_error_chat_connectors_unsupported">Server ini tidak punya konektor sesi. Perbarui OpenRho di sana.</string>
     <string name="server_error_archiving_unsupported">Server ini tidak mendukung pengarsipan. Perbarui OpenRho di server Anda.</string>
 
     <!-- LocalNetworkPermission.kt -->
@@ -194,4 +195,6 @@
     <string name="server_model_variant_max">Maksimal</string>
     <string name="server_delivery_steering">Mengarahkan</string>
     <string name="server_delivery_queued">Dalam antrean</string>
+    <!-- Under the phone itself in the list of servers: a model on the phone answers there. -->
+    <string name="server_answers_without_internet">Menjawab tanpa internet</string>
 </resources>

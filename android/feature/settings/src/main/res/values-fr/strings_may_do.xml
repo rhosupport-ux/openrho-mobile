@@ -1,3 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Ce qu’il peut faire</string>
+    <string name="settings_may_do_every_chat">Chaque session</string>
+    <string name="settings_may_do_every_chat_footer">Modifiez-le pour une session dans le menu de cette session. Pour toutes les sessions, changez-le depuis votre serveur.</string>
+    <string name="settings_may_do_mode_ask">Me demander d’abord</string>
+    <string name="settings_may_do_mode_big">Demander avant les grandes actions</string>
+    <string name="settings_may_do_mode_go">Avancer tout seul</string>
+    <string name="settings_may_do_allowed_header">Toujours autorisé</string>
+    <string name="settings_may_do_empty">Rien pour l’instant. Il vous demande à chaque fois.</string>
+    <string name="settings_may_do_take_back">Retirer</string>
+    <!-- %1$s is what was allowed, such as a command -->
+    <string name="settings_may_do_take_back_label">Retirer %1$s</string>
+    <string name="settings_may_do_take_back_footer">Retirez-en une, et il vous la demandera à nouveau.</string>
+    <string name="settings_may_do_place_chat">Dans une session</string>
+    <!-- %1$s is a folder’s name -->
+    <string name="settings_may_do_place_folder">Dans le dossier %1$s</string>
+    <string name="settings_may_do_place_one_folder">Dans un dossier</string>
+    <!-- %1$s is another computer’s name -->
+    <string name="settings_may_do_place_server">Sur %1$s</string>
+    <string name="settings_may_do_place_one_server">Sur un serveur</string>
+    <!-- %1$s is a connector’s name -->
+    <string name="settings_may_do_place_connector">Avec %1$s</string>
+    <string name="settings_may_do_place_one_connector">Avec un connecteur</string>
+    <string name="settings_may_do_place_everywhere">Partout sur ce serveur</string>
+    <string name="settings_may_do_place_computer">Sur ce serveur</string>
+    <string name="settings_may_do_load_failed_title">Impossible de charger ce qu’il peut faire</string>
+    <string name="settings_may_do_update_title">Mettre OpenRho à jour sur votre serveur</string>
+    <string name="settings_may_do_update_description">Sa version n’a pas encore cette liste.</string>
 </resources>

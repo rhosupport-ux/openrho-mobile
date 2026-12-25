@@ -9,4 +9,89 @@
     <string name="settings_whatsnew_entry_openrho_1_0_detail_2">ጽሑፍ፣ ፎቶዎችና ፋይሎች ይላኩ፤ ወይም ከመተየብ ይልቅ በድምጽ ይናገሩ።</string>
     <string name="settings_whatsnew_entry_openrho_1_0_detail_3">ከማንኛውም መተግበሪያ በቀጥታ ወደ ክፍለ ጊዜ ያጋሩ።</string>
     <string name="settings_whatsnew_entry_openrho_1_0_example">የክፍለ ጊዜ ዝርዝሩን ክፈትና ካቆምክበት ቀጥል</string>
+
+    <!-- 2026-12-22-01-rhobear-sign-in -->
+    <string name="settings_whatsnew_entry_rhobear_sign_in_title">በRHOBEAR ይግቡ</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_summary">በመለያዎ ላይ ያሉትን አገልጋዮች ከየትኛውም ቦታ ያግኙ፤ አድራሻም የይለፍ ቃልም አያስፈልግም።</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_1">በApple፣ Google፣ GitHub ወይም በኢሜል በተላከ አገናኝ ይግቡ።</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_2">የOpenRho ዴስክቶፕ በተመሳሳይ መለያ ሲገባ፣ አገልጋዮችዎ ወዲያውኑ ይታያሉ።</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_detail_3">አገልጋይ ምላሽ ሲሰጥ፣ የመጀመሪያው ስክሪን ምን ማድረግ እንደሚገባ አሁን ይናገራል።</string>
+    <string name="settings_whatsnew_entry_rhobear_sign_in_example">ቅንብሮች › አገልጋዮች › የRHOBEAR መለያ</string>
+
+    <!-- 2026-12-23-01-report-a-reply -->
+    <string name="settings_whatsnew_entry_report_a_reply_title">ምላሽ ሪፖርት ያድርጉ</string>
+    <string name="settings_whatsnew_entry_report_a_reply_summary">አንድ መልስ ጎጂ ወይም ስህተት ሲሆን ለRHOBEAR ያሳውቁ፤ መተግበሪያውን ሳያቆኑ።</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_1">የሚላከውን በትክክል በመጀመሪያ ያያሉ፡ ምላሹንና ያጻፈውን ሞዴል።</string>
+    <string name="settings_whatsnew_entry_report_a_reply_detail_2">ያለ መለያም ይሰራል።</string>
+    <string name="settings_whatsnew_entry_report_a_reply_example">ከተጠናቀቀ ምላሽ በታች ያለውን የመጨረሻ ቁልፍ ይንኩ</string>
+
+    <!-- 2026-12-23-03-talk -->
+    <string name="settings_whatsnew_entry_talk_title">ከመልእክት ሳጥን ይናገሩ</string>
+    <string name="settings_whatsnew_entry_talk_summary">የድምፅ ቁልፍ ሲኖር፣ ባዶው የመልእክት ሳጥን ማዕበል አለው፤ ከዚህ ክፍለ ጊዜ ወኪል ጋር ለመናገር ይንኩት።</string>
+    <string name="settings_whatsnew_entry_talk_detail_1">የሆነ ጽሑፍ ሲጽፉ ወደ ላክ ይቀየራል።</string>
+    <string name="settings_whatsnew_entry_talk_detail_2">አጠገቡ ያለው ማይክሮፎን የሚሉትን አሁንም ይጽፋል።</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">ቅንብሮች › ድምፅ የራስዎን OpenAI ቁልፍ በስልክዎ ላይ ይቀበላል። የGoogle ቁልፍ ግን በአገልጋይዎ ላይ ይቀመጣል።</string>
+    <string name="settings_whatsnew_entry_talk_detail_4">ቅንብሮች › ድምፅ መልሶችን ለእርስዎ የሚያነቡበትን ድምፅም ይመርጣል።</string>
+    <string name="settings_whatsnew_entry_talk_detail_5">ማዳመጥ ወዲያውኑ ይጀምራል፤ ረጅም መልሶች ላይም፣ ስልኩ በዝምት ላይ ሆኖም ይሰራል።</string>
+    <string name="settings_whatsnew_entry_talk_example">ባዶ በሆነ የመልእክት ሳጥን ውስጥ ያለውን ማዕበል ይንኩ</string>
+
+    <!-- 2026-12-23-04-computer-away -->
+    <string name="settings_whatsnew_entry_computer_away_title">ለምን ከመስመር ውጭ እንደሆኑ ይወቁ</string>
+    <string name="settings_whatsnew_entry_computer_away_summary">ስልክዎ OpenRho በአገልጋይዎ ላይ ሲዘጋ፣ አገልጋዩ በመጨረሻ የታየው መቼ ነው፣ ወይም በይነመረብ እንደሌለዎት ይላል። አገልጋዩ ተመልሶ ሲመጣ ደግሞ ራሱ ይገናኛል።</string>
+
+    <!-- 2026-12-23-04-working-line -->
+    <string name="settings_whatsnew_entry_working_line_title">ምን እየሰራ እንደሆነ ይመልከቱ</string>
+    <string name="settings_whatsnew_entry_working_line_summary">ወኪሉ በሚሰራበት ጊዜ፣ የክፍለ ጊዜው የመጨረሻ መስመር አሁን የሚከናወነውን ይነግራል።</string>
+    <string name="settings_whatsnew_entry_working_line_detail_1">ማሰብና ረጅም ትዕዛዞች ሰከንዶቻቸውን ይቆጥራሉ።</string>
+    <string name="settings_whatsnew_entry_working_line_detail_2">የሚያነበውን ወይም የሚጽፈውን ፋይል፣ የሚከፍተውን ድህረ ገጽ እና የሚያስከናውነውን ትዕዛዝ ይጠቅሳል።</string>
+    <string name="settings_whatsnew_entry_working_line_detail_3">ቃል ለተወሰነ ጊዜ ሳይመጣ ወይም ግንኙነቱ ሲጠፋ፣ ይህንኑ ይነግራል።</string>
+    <string name="settings_whatsnew_entry_working_line_example">ማሰብ፣ 1 ደቂቃ 12 ሰከንድ</string>
+
+    <!-- 2026-12-23-05-google-calls -->
+    <string name="settings_whatsnew_entry_google_calls_title">በGoogle ቁልፍ ጥሪዎች</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">በአገልጋይዎ ላይ የGoogle ቁልፍ ብቻ ለመናገር በቂ ነው፡ ማዕበሉ ጥሪውን ራሱ ይጀምራል።</string>
+
+    <!-- 2026-12-23-05-model-facts -->
+    <string name="settings_whatsnew_entry_model_facts_title">ስለ እያንዳንዱ ሞዴል ተጨማሪ</string>
+    <string name="settings_whatsnew_entry_model_facts_summary">የሞዴሎች ዝርዝር እያንዳንዱ በአንዴ ስንት እንደሚያነብ፣ ምስል የሚያዩት ላይ ዓይን ምልክት እና እርስዎ እስኪመርጡ የሚጠቀመውን የማሰብ ደረጃ ያሳያል።</string>
+
+    <!-- 2026-12-23-06-read-answers-aloud -->
+    <string name="settings_whatsnew_entry_read_answers_aloud_title">መልሶችን በድምፅ አንብብ</string>
+    <string name="settings_whatsnew_entry_read_answers_aloud_summary">በቅንብሮች፣ ድምፅ ወይም በክፍለ ጊዜ ምናሌ ውስጥ አንድ ቁልፍ፤ የተጠናቀቀ እያንዳንዱ መልስ ለእርስዎ ይነበባል።</string>
+
+    <!-- 2026-12-23-06-thoughts -->
+    <string name="settings_whatsnew_entry_thoughts_title">የሚያስባውን ይመልከቱ</string>
+    <string name="settings_whatsnew_entry_thoughts_summary">ማሰብ የሚለውን መስመር ይንኩ፤ ሞዴሉ ሐሳቦቹን እንደሚመጡ ያንብቡ።</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_1">መልስ ሲሰጥ ወደ አንድ መስመር ይታጠፋሉ፤ እንደገና ክፍትም ማድረግ ይችላሉ፣ በቀድሞ ክፍለ-ጊዜዎችም ይሰራል።</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_2">ቅንብሮች › ክፍለ-ጊዜዎች › ማሰብ በሁሉም መሣሪያዎችዎ ሁልጊዜ ክፍት፣ የታጠፈ ወይም የተደበቀ አድርጎ ይይዛል።</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_3">ሦስት ደቂቃ ካሰበ በኋላ አሁን መልስ፣ ያነሰ አስብ ወይም ቀጥል ማለት ይችላሉ።</string>
+    <string name="settings_whatsnew_entry_thoughts_detail_4">የሞዴሉ አምራች ማጠቃለያ ብቻ ሲልክ ወይም ምንም ሳይልክ፣ ይህንኑ ይነግራል።</string>
+    <string name="settings_whatsnew_entry_thoughts_example">በ43 ሰከንድ የፈጀ ሐሳብ</string>
+
+    <!-- 2026-12-23-07-agents-models-sounds -->
+    <string name="settings_whatsnew_entry_agents_models_sounds_title">ወኪልዎን ይምረጡ</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_summary">ከሞዴሉ ጋር በአጠገቡ ያለው ስም መልስ የሚሰጠው ወኪል ነው። ሌላ ለመምረጥ ይንኩት።</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_1">ቅንብሮች › ሞዴሎች ጠቅሞ ማይጠቀሙባቸው የሌሉትን ሞዴሎች ይደብቃል።</string>
+    <string name="settings_whatsnew_entry_agents_models_sounds_detail_2">ቅንብሮች › ክፍለ-ጊዜዎች ለተጠናቀቀ ምላሽ ወይም ለጥያቄ ለስላሳ ድምፆች አሉ። አንተው ወዲያውኑ ጠፍተዋል።</string>
+
+    <!-- 2026-12-23-08-play-bar -->
+    <string name="settings_whatsnew_entry_play_bar_title">ዝለልና ፍጥነት አሳድግ</string>
+    <string name="settings_whatsnew_entry_play_bar_summary">ምላሽ በድምፅ በሚነበብበት ጊዜ 15 ሰከንድ ወደ ኋላ ወይም ወደ ፊት ይዝለሉ፤ ድምፁንም ያፋጥኑ።</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_1">ፍጥነቱን ንከው 1.25፣ 1.5 ወይም 2 እጥፍ ፍጥነት ይሁን። ለቀጣዩ ምላሽም ይህኑ ይቆያል።</string>
+    <string name="settings_whatsnew_entry_play_bar_detail_2">መስመሩ የተነበበውን መጠን ያሳያል።</string>
+    <string name="settings_whatsnew_entry_play_bar_example">ያዳምጡ፣ ከዚያ 1× ይንኩ</string>
+
+    <!-- 2026-12-23-09-sign-in-again -->
+    <string name="settings_whatsnew_entry_sign_in_again_title">በአንድ ንካ እንደገና ይግቡ</string>
+    <string name="settings_whatsnew_entry_sign_in_again_summary">ከRHOBEAR መለያዎ አንድ አገልጋይ አዲስ መግባት ሲጠይቅ፣ ማስታወሻው ግባ የሚል ሆኖ መለያውን ይከፍታል፤ የማጣመሪያ ስካነሩን አይደለም።</string>
+
+    <!-- 2026-12-24-01-big-things -->
+    <string name="settings_whatsnew_entry_big_things_title">ትልቅ ሥራ ከመፈጸሙ በፊት ይጠይቃል</string>
+    <string name="settings_whatsnew_entry_big_things_summary">ወኪል አቃፊ ሲሰርዝ፣ ሲልክ፣ ሲያሳትፍ፣ ሲከፍል ወይም ወደ ሌላ አገልጋይ ሲገባ፣ አንድ ካርድ ምን፣ የት እንደሆነና ሊመለስ እንደሚችል ይናገራል።</string>
+    <string name="settings_whatsnew_entry_big_things_detail_1">አዎ ለአንድ ጊዜ ብቻ ወይም ለዚህ ክፍለ ጊዜው በሙሉ ይቆጠራል።</string>
+    <string name="settings_whatsnew_entry_big_things_detail_2">ሁልጊዜ የፈቀዱትን በትክክልና የትኛው ቦታ እንደሆነ ያሳያል።</string>
+    <string name="settings_whatsnew_entry_big_things_detail_3">አይ ሲሉ አንድ ቃል ይጨምሩ፤ በምትኩ ምን እንዲሠራ ይጻፉ።</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">ቅንብሮች › ምን ማድረግ እንደሚችል ሁሉንም ቋሚ አዎዎችን ይዘርዝራል። በአንድ ንካ አንዱን መልሰው ማንሳት ይችላሉ።</string>
+    <string name="settings_whatsnew_entry_big_things_detail_5">በአገልጋይዎ ላይ OpenRho 2.6 ያስፈልጋል።</string>
+    <string name="settings_whatsnew_entry_big_things_example">ወኪሉ አቃፊ እንዲሰርዝ ይሏቸው፤ ካርዱንም ይመልከቱ</string>
 </resources>

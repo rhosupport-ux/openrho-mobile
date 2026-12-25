@@ -1,3 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_phone_connectors_title">Connecteurs sur ce %1$s</string>
+    <string name="settings_phone_connectors_intro">Ce %1$s parle directement à un connecteur. Ce qu’un modèle lui écrit quitte ce %1$s ; à chaque fois, il vous demande d’abord.</string>
+    <string name="settings_phone_connectors_no_model">Aucun modèle ici ne peut encore en utiliser. Ceux qui le peuvent l’indiquent sur la page précédente.</string>
+    <string name="settings_phone_connectors_ours">Connecter RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Nos propres outils. Vous vous connectez une seule fois.</string>
+    <string name="settings_phone_connectors_ours_footer">Certains de ses outils utilisent votre crédit RHOBEAR.</string>
+    <string name="settings_phone_connectors_another">Un autre, par son adresse</string>
+    <string name="settings_phone_connectors_key">Clé</string>
+    <string name="settings_phone_connectors_key_show">J’ai une clé pour lui</string>
+    <string name="settings_phone_connectors_connect">Se connecter</string>
+    <string name="settings_phone_connectors_another_footer">Tout serveur MCP fonctionne. S’il demande une connexion, sa page s’ouvre. Une clé reste sur ce %1$s.</string>
+    <string name="settings_phone_connectors_pick">Choisir ses outils</string>
+    <string name="settings_phone_connectors_on">%1$d outils activés sur %2$d</string>
+    <string name="settings_phone_connectors_check">Vérifier à nouveau</string>
+    <string name="settings_phone_connectors_remove">Supprimer</string>
+    <string name="settings_phone_connectors_remove_title">Supprimer ce connecteur ?</string>
+    <string name="settings_phone_connectors_remove_more">Les modèles de ce %1$s ne peuvent plus utiliser %2$s, et vous êtes déconnecté de celui-ci ici.</string>
+    <string name="settings_phone_connectors_keep">Le garder</string>
+    <string name="settings_phone_connectors_footer">Sur un téléphone, un modèle garde jusqu’à %1$d outils à part. Activez ceux dont vous avez besoin.</string>
 </resources>

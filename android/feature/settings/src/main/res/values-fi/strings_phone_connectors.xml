@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_connectors_title">Liitännät tässä %1$s:ssa</string>
+    <string name="settings_phone_connectors_intro">Tämä %1$s puhuu liitännän kanssa suoraan. Mitä malli kirjoittaa sille, ei jää tähän %1$s:seen. Joka kerta se kysyy ensin sinulta.</string>
+    <string name="settings_phone_connectors_no_model">Yksikään malli ei osaa vielä käyttää liitäntää. Ne, jotka osaavat, kertoo edellisellä sivulla.</string>
+    <string name="settings_phone_connectors_ours">Yhdistä RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Omat työkalut. Kirjaudut sisään kerran.</string>
+    <string name="settings_phone_connectors_ours_footer">Osa sen työkaluista käyttää RHOBEAR-kredittejäsi.</string>
+    <string name="settings_phone_connectors_another">Muu liitäntä, sen osoitteella</string>
+    <string name="settings_phone_connectors_key">Avain</string>
+    <string name="settings_phone_connectors_key_show">Minulla on avain siihen</string>
+    <string name="settings_phone_connectors_connect">Yhdistä</string>
+    <string name="settings_phone_connectors_another_footer">Mikä tahansa MCP-palvelin käy. Jos se vaatii kirjautumisen, sen sivu aukeaa. Avain pysyy tässä %1$s:ssa.</string>
+    <string name="settings_phone_connectors_pick">Valitse sen työkalut</string>
+    <string name="settings_phone_connectors_on">%1$d/%2$d työkalua päällä</string>
+    <string name="settings_phone_connectors_check">Tarkista uudelleen</string>
+    <string name="settings_phone_connectors_remove">Poista</string>
+    <string name="settings_phone_connectors_remove_title">Poistetaanko tämä liitäntä?</string>
+    <string name="settings_phone_connectors_remove_more">Mallit tässä %1$s:ssa eivät enää käytä %2$s:aa, etkä ole enää kirjautunut sinne.</string>
+    <string name="settings_phone_connectors_keep">Säilytä se</string>
+    <string name="settings_phone_connectors_footer">Puhelimessa jokainen malli pitää enintään %1$d työkalua erillään muista. Kytke päälle ne, joita tarvitset.</string>
+</resources>

@@ -21,11 +21,14 @@
     <string name="settings_resonance_clipboard_empty">Votre presse-papiers est vide</string>
     <string name="settings_resonance_link_problem">Saisissez le lien d’appairage complet disponible dans Paramètres → Couplage d’OpenRho pour ordinateur.</string>
     <string name="settings_resonance_scan_code">Scanner le code</string>
+    <string name="settings_resonance_scan_hint">Visez le code</string>
     <string name="settings_resonance_paste_link">Coller le lien</string>
     <string name="settings_resonance_no_camera_title">Aucune caméra disponible</string>
     <string name="settings_resonance_camera_off_title">Accès à la caméra désactivé</string>
     <string name="settings_resonance_camera_off_message">Autorisez l’accès à la caméra dans les Paramètres pour scanner un code de couplage, ou collez plutôt le lien.</string>
     <string name="settings_resonance_no_camera_message">Dans OpenRho pour ordinateur sur votre serveur, copiez le lien d’appairage depuis Paramètres → Couplage, puis collez-le ici.</string>
+    <string name="settings_resonance_pairing">Connexion en cours…</string>
+    <string name="settings_resonance_connected">Votre serveur est connecté.</string>
     <string name="settings_resonance_failure_title">Impossible d’effectuer le couplage</string>
     <string name="settings_resonance_copy_error_report">Copier le rapport d’erreur</string>
     <string name="settings_resonance_add_server">Ajouter un serveur</string>
@@ -55,4 +58,8 @@
     <string name="settings_resonance_header_add">Ajouter un en-tête</string>
     <string name="settings_resonance_headers_detail">Envoyés avec chaque requête, pour un proxy placé devant le serveur, comme Cloudflare Access.</string>
     <string name="settings_resonance_pair">Coupler</string>
+    <string name="settings_resonance_scan_where">Dans OpenRho sur votre serveur : Machines, puis Coupler un téléphone.</string>
+    <string name="settings_resonance_scan_older">OpenRho plus ancien : Paramètres, puis Couplage.</string>
+    <string name="settings_resonance_pairing_note">Votre téléphone et votre serveur\nse cherchent.</string>
+    <string name="settings_resonance_connected_picked">Choisi pour lui : %1$s.</string>
 </resources>

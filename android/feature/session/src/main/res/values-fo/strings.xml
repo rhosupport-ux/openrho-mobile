@@ -2,12 +2,62 @@
 <resources>
     <!-- Agent activity glyph -->
     <string name="session_activity_running_description">Koyrir</string>
+    <!-- What a session is doing, beside a small drawn symbol -->
+    <string name="session_state_done">Liðugt</string>
+    <string name="session_state_pull_request_open">Samanleggingarumbøn opin</string>
+    <string name="session_state_merged">Lagt saman</string>
+    <string name="session_state_needs_you">Hevur brúk fyri tær</string>
+    <string name="session_state_needs_you_sign_in">Hevur brúk fyri tær: rita inn</string>
+    <string name="session_state_working">Arbeiða</string>
+    <string name="session_state_waiting">Væntar</string>
+    <string name="session_state_waiting_timer">Væntar tímakka</string>
+    <!-- %1$s is a time of day -->
+    <string name="session_state_waiting_timer_until">Væntar tímakka til %1$s</string>
+    <!-- The limit of the person's plan -->
+    <string name="session_state_waiting_limit">Væntar markinum</string>
+    <string name="session_state_waiting_limit_until">Væntar markinum til %1$s</string>
+    <string name="session_state_waiting_agent">Væntar ein agent</string>
+    <string name="session_state_waiting_agent_until">Væntar ein agent til %1$s</string>
+    <string name="session_state_stopped">Støðgað</string>
+    <string name="session_state_stopped_error">Støðgað: ein feilur</string>
+    <string name="session_state_stopped_credit">Støðgað: ongin kredit</string>
+    <string name="session_state_stopped_limit">Støðgað: ætlanarmark</string>
+    <string name="session_state_stopped_by_you">Støðgað: av tær</string>
+    <string name="session_state_unknown">Ikki kent</string>
+    <!-- What the agent pushed to GitHub, on a card above the message field -->
+    <string name="session_pushed_live">Lívandi</string>
+    <string name="session_pushed_closed">Stongt</string>
+    <string name="session_pushed_draft">Uppkast</string>
+    <string name="session_pushed_conflict">Mótseting</string>
+    <string name="session_pushed_checks_failed">Kanningar mistókust</string>
+    <string name="session_pushed_needs_work">Kravir arbeiði</string>
+    <string name="session_pushed_checks_running">Kanningar koyra</string>
+    <string name="session_pushed_reviewed">Skoðað</string>
+    <string name="session_pushed_pushed">Send</string>
+    <!-- %1$s is the name of a branch -->
+    <string name="session_pushed_straight">Send beinleiðis til %1$s</string>
+    <!-- %1$s project, %2$d files, %3$d lines added, %4$d lines removed -->
+    <plurals name="session_pushed_changes">
+        <item quantity="one">%1$s, %2$d skrá, +%3$d −%4$d</item>
+        <item quantity="other">%1$s, %2$d fílur, +%3$d −%4$d</item>
+    </plurals>
+    <plurals name="session_pushed_more">
+        <item quantity="one">%1$d afturat</item>
+        <item quantity="other">%1$d afturat</item>
+    </plurals>
+    <string name="session_pushed_open_site">Opna síðu</string>
+    <string name="session_pushed_view_pull_request">Vís samanleggingarumbøn</string>
+    <string name="session_pushed_open_pull_request">Opna samanleggingarumbøn</string>
+    <string name="session_pushed_sign_in">Rita inn á GitHub á ambætaranum tínum fyri at síggja kanningar her.</string>
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Vís koyrandi undirumboð, skript og shellar</string>
     <string name="session_background_work_collapsed_description">Samanlagt</string>
     <string name="session_background_work_expanded_description">Víðkað</string>
     <string name="session_background_work_open_subagent_label">Opna setuna hjá undirumboðinum</string>
     <string name="session_background_work_show_shell_label">Vís úttakið frá shellinum</string>
+    <!-- For You card: what an agent chose to show, or asks -->
+    <string name="session_for_you_recommended">Viðmælt</string>
+    <string name="session_for_you_placeholder">Sig tað við tínum egnum orðum</string>
     <!-- Goal capsule and panel -->
     <string name="session_goal_show_label">Vís málið</string>
     <string name="session_goal_following">Fylgir málinum</string>
@@ -49,6 +99,7 @@
     <string name="session_delivery_queue">Set í bíðirøð</string>
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vel, hvar setan byrjar</string>
+    <string name="session_draft_computer_choose">Vel ambætara</string>
     <string name="session_project_choose_folder">Vel mappu…</string>
     <string name="session_project_all_projects">Allar verkætlanir</string>
     <string name="session_project_selected_description">Vald</string>
@@ -62,9 +113,19 @@
     <string name="session_folder_empty_title">Ongar mappur</string>
     <string name="session_folder_search_empty_title">Einki úrslit fyri „%1$s“</string>
     <string name="session_folder_search_empty_message">Kanna stavsetingina ella royn eina nýggja leiting.</string>
+    <string name="session_files_title">Fílur</string>
+    <string name="session_files_search">Leita í fílum</string>
+    <string name="session_files_menu">Meira</string>
+    <string name="session_files_show_hidden">Vís fjaldar fílur</string>
+    <string name="session_files_empty">Einki í hesari mappuni.</string>
+    <string name="session_files_no_match">Ongin skrá við tí navninum.</string>
+    <string name="session_files_open_failed">Kundi ikki opna mappu</string>
+    <string name="session_files_search_failed">Kundi ikki leita í hesari mappu</string>
+    <string name="session_files_add_to_message">Legg afturat boði</string>
     <!-- Server connection pill -->
     <string name="session_server_edit">Rætta ambætara…</string>
     <!-- Starter prompts -->
+    <string name="session_starter_prompts_title">Hvat gera vit fyrst?</string>
     <string name="session_starter_prompt_pick_label">Set tað í boðini</string>
     <!-- Session sheet -->
     <string name="session_sheet_rename_failed">Kundi ikki umnevna</string>
@@ -80,6 +141,17 @@
     <string name="session_fork">Greina</string>
     <string name="session_toggle_on_description">Tendrað</string>
     <string name="session_toggle_off_description">Sløkt</string>
+    <string name="session_menu_thinking">At hugsa</string>
+    <string name="session_menu_thinking_open">Altíð opin</string>
+    <string name="session_menu_thinking_folded">Faldað</string>
+    <string name="session_menu_thinking_hidden">Fjalt</string>
+    <string name="session_guard_menu_title">Hvussu frílt kann tað arbeiða?</string>
+    <string name="session_guard_mode_ask">Spyr meg fyrst</string>
+    <string name="session_guard_mode_big">Spyr um stórar sakir</string>
+    <string name="session_guard_mode_go">Bara koyr</string>
+    <string name="session_guard_go_sign_description">Bara koyr er tendrað. Einki verður spurt. Trýst fyri at spurt verður um stórar sakir aftur.</string>
+    <string name="session_guard_switch_on_computer">Tendra tað á ambætaranum tínum</string>
+    <string name="session_read_answers_aloud">Les svar upp</string>
     <string name="session_export">Útflutningur</string>
     <string name="session_export_markdown">Markdown</string>
     <string name="session_export_json">JSON</string>
@@ -88,6 +160,18 @@
     <string name="session_sheet_unknown_description">Ókent</string>
     <string name="session_sheet_context_tokens">%1$s token</string>
     <string name="session_sheet_cost">Kostnaður</string>
+    <string name="session_timers">Tímakkar</string>
+    <string name="session_timers_every">Hvør %1$s</string>
+    <string name="session_timers_next">Næsta: %1$s</string>
+    <string name="session_timers_waits">Væntar í %1$s</string>
+    <string name="session_timers_paused">Steðgað fyribils</string>
+    <string name="session_timers_last_failed">Seinasta koyrslan mistókst</string>
+    <string name="session_timers_options">Møguleikar fyri %1$s</string>
+    <string name="session_timers_pause">Steðga fyribils</string>
+    <string name="session_timers_resume">Halt fram</string>
+    <string name="session_timers_delete">Strika tímakkin</string>
+    <string name="session_timers_delete_title">Strika hendan tímakkin?</string>
+    <string name="session_timers_failed">Kundi ikki broyta tímakkin</string>
     <string name="session_sheet_media">Miðlar</string>
     <string name="session_sheet_media_value">Fílur og leinkjur</string>
     <string name="session_delete_session">Strika setu</string>
@@ -150,6 +234,8 @@
     <string name="session_menu_export_expanded_description">Víðkað</string>
     <string name="session_menu_export_collapsed_description">Samanlagt</string>
     <string name="session_info">Upplýsingar um setuna</string>
+    <!-- In the menu of a chat with the phone’s own model. %1$s is a computer’s name: the chat goes on there. -->
+    <string name="session_hand_over">Halt fram á %1$s</string>
     <!-- Session screen -->
     <string name="session_load_failed_title">Kundi ikki heinta setuna</string>
     <string name="session_location_share_failed_title">Kundi ikki deila staðseting</string>
@@ -252,6 +338,13 @@
     <!-- Composer buttons -->
     <string name="session_send_message_description">Send boð</string>
     <string name="session_stop_description">Steðga</string>
+    <string name="session_talk_title">Tosa við Rho</string>
+    <string name="session_talk_how">Sig tað, tú vil, og steðga so: Rho svarar hátt. Tosa omaná, ella trýst á kúluna, fyri at steðga tað.</string>
+    <string name="session_talk_stays_here">Frítt, ikki brúk fyri lykil. Rødd tín verður á telefonini; bert orðini fara til hesu setu.</string>
+    <string name="session_talk_leaves">Ikkki brúk fyri lykil. Hesa telefonin kann enn ikki sjálv gera rødd um til orð á tínum máli, so raddutænaran ger tað á ambættarum hjá framleiðaranum. Orðini fara til hesu setu.</string>
+    <string name="session_talk_needs_key">Røddina, ið tú valdi, hevur enn ongan lykil. Til tá kanst tú tosa frítt.</string>
+    <string name="session_talk_needs_update">Røddina, ið tú valdi, hevur brúk fyri nýggjari OpenRho á ambætaranum tín. Til tá kanst tú tosa frítt.</string>
+    <string name="session_talk_start">Byrja at tosa</string>
     <string name="session_start_voice_call_description">Byrja raddsamrøðu</string>
     <string name="session_model_level_default">Forsett</string>
 
@@ -287,6 +380,20 @@
     <string name="session_move_failed_reason">Kundi ikki flyta setuna</string>
     <string name="session_delivery_waiting_to_send">Bíðar eftir at senda</string>
     <string name="session_create_failed">Kundi ikki stovna setuna.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Dagfør OpenRho á hesum ambætara fyri at byrja nakað her.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Kundi ikki tendra %1$s. Boðið væntar.</string>
+    <string name="session_chat_connectors_title">Sambindingar</string>
+    <string name="session_chat_connectors_loading">Heintar…</string>
+    <string name="session_chat_connectors_empty">Hesin ambætari hevur ongar sambindingar.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Lesur eitt sindur meira: %1$s token</string>
+    <string name="session_chat_connectors_not_ready">Ikki sambond</string>
+    <string name="session_chat_connectors_connect_hint">Set tað í samband á tínum ambætara.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Tað, ið er tendrað, leggur eitt sindur afturat hvørjum svari: uml. %1$s token.</string>
+    <string name="session_chat_connectors_free">Allt er sløkt. Tendra tað, ið hesa setu brúkir. Hvør ein leggur eitt sindur afturat hvørjum svari.</string>
     <string name="session_switch_agent_failed">Kundi ikki skifta agent: %1$s</string>
     <string name="session_switch_model_failed">Kundi ikki skifta modell: %1$s</string>
     <string name="session_pending_send_now_failed_details">Kundi ikki senda bíðandi boðini nú: %1$s</string>
@@ -331,6 +438,11 @@
     <string name="session_context_accessibility_value">%1$d%% av %2$s token brúkt</string>
 
     <!-- Starter prompts (shown, then sent as the person’s message) -->
+    <string name="session_starter_downloads">Kig gjøgnum niðurhalsmappuna mína og sig mær, hvat kann strikast. Broyt einki enn.</string>
+    <string name="session_no_models_title">Eitt er eftir á ambætaranum tín</string>
+    <string name="session_no_models_note">OpenRho har spyr, við hvat tað skal hugsa. Vel eitt, so kanst tú tosa við tað héðan.</string>
+    <string name="session_no_models_done">Liðugt, byrja</string>
+    <string name="session_starter_set_up">Hjálpa mær at seta %1$s upp í OpenRho.</string>
 
     <!-- Shell output -->
     <string name="session_shell_refresh_failed">Kundi ikki dagføra úttakið</string>

@@ -13,6 +13,7 @@
     <string name="core_session_list_grouping_none_title">Tidak ada</string>
     <string name="core_session_list_grouping_date_title">Tanggal</string>
     <string name="core_session_list_grouping_project_title">Proyek</string>
+    <string name="core_session_list_grouping_server_title">Server</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Pemilihan agen</string>
     <string name="core_experiment_auto_accept_permissions_title">Terima izin otomatis</string>
@@ -35,6 +36,9 @@
 
     <!-- Themes and appearance -->
     <string name="core_theme_system_title">Sistem</string>
+    <string name="core_theme_graphite_title">Grafit</string>
+    <string name="core_theme_pink_title">Merah muda</string>
+    <string name="core_theme_clear_title">Warna bening</string>
     <string name="core_appearance_color_scheme_system_title">Sistem</string>
     <string name="core_appearance_color_scheme_light_title">Terang</string>
     <string name="core_appearance_color_scheme_dark_title">Gelap</string>
