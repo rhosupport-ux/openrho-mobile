@@ -1195,6 +1195,12 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
     )?.let { report ->
         ReplyReportView(report, onClose = { store.send(Action.ReplyReport(PresentationAction.Dismiss)) })
     }
+    store.rememberOptionalScope<AnswerVoteFeature.State, AnswerVoteFeature.Action>(
+        { it.answerVote },
+        { Action.AnswerVoteSheet(PresentationAction.Presented(it)) },
+    )?.let { vote ->
+        AnswerVoteView(vote, onClose = { store.send(Action.AnswerVoteSheet(PresentationAction.Dismiss)) })
+    }
 }
 
 @Immutable

@@ -487,4 +487,18 @@
     <string name="session_report_failed">Couldn’t confirm that the report arrived. Check your connection and try again.</string>
     <!-- %1$s is the report's reference, such as RB-20261223-ABCDEFGH. -->
     <string name="session_report_sent_message">Thank you. RHOBEAR has your report. Its reference is %1$s.</string>
+
+    <!-- The sheet under a thumb down -->
+    <string name="session_vote_why">What was wrong? (optional)</string>
+    <string name="session_vote_include">Include the Answer</string>
+    <string name="session_vote_too_long">The answer is too long to send with it.</string>
+    <!-- %1$s is a model's name. -->
+    <string name="session_vote_consent">Your thumb on %1$s goes to RHOBEAR with your account. Send adds what you wrote, and the answer only if you switch it on.</string>
+    <string name="session_vote_send">Send to RHOBEAR</string>
+    <string name="session_vote_sent">Sent. Thank you.</string>
+    <string name="session_vote_failed">It did not go through. Check your connection and try again.</string>
+    <!-- Asks the model for the answer again. -->
+    <string name="session_vote_retry">Try Again</string>
+    <!-- The message Try Again sends to the model. -->
+    <string name="session_vote_retry_prompt">Please try that answer again.</string>
 </resources>

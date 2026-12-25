@@ -286,6 +286,10 @@ and `ellipsis` (every overflow menu) is the vertical `more_vert`, as on other An
 | `hand.raised.fill` | `back_hand` (fill) | `ms_back_hand_fill` | `SFSymbol.HandRaisedFill` | RunErrorRow, ShellOutputView, VoiceCallCenterButton, WhatsNewList |
 | `hand.tap` | `touch_app` | `ms_touch_app` | `SFSymbol.HandTap` | WhatsNewList |
 | `hand.tap.fill` | `touch_app` (fill) | `ms_touch_app_fill` | `SFSymbol.HandTapFill` | TraceTriggers |
+| `hand.thumbsdown` | `thumb_down` | `ms_thumb_down` | `SFSymbol.HandThumbsdown` | TranscriptEntryView |
+| `hand.thumbsdown.fill` | `thumb_down` (fill) | `ms_thumb_down_fill` | `SFSymbol.HandThumbsdownFill` | TranscriptEntryView |
+| `hand.thumbsup` | `thumb_up` | `ms_thumb_up` | `SFSymbol.HandThumbsup` | TranscriptEntryView |
+| `hand.thumbsup.fill` | `thumb_up` (fill) | `ms_thumb_up_fill` | `SFSymbol.HandThumbsupFill` | TranscriptEntryView |
 | `hand.wave` | `waving_hand` | `ms_waving_hand` | `SFSymbol.HandWave` | WelcomePreviewExperiment, WhatsNew/Entries |
 | `hourglass` | `hourglass` | `ms_hourglass` | `SFSymbol.Hourglass` | WhatsNewList |
 | `info.circle` | `info` | `ms_info` | `SFSymbol.InfoCircle` | ServerTitleView, SessionView+Header, SettingsView |

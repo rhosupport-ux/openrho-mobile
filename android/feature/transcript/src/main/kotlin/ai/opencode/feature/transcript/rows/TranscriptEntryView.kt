@@ -1,5 +1,9 @@
 package ai.opencode.feature.transcript.rows
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.collectAsState
+import ai.opencode.core.sharing.shared
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
@@ -75,6 +79,8 @@ fun TranscriptEntryView(
             is TranscriptEntry.UserGroup -> Unit
             is TranscriptEntry.ToolGroup -> InlineToolGroupView(entry, rowID, entry.tools, props.subagents, props.isRunningTurn)
             is TranscriptEntry.ReplyEnd -> {
+                val votes by remember { shared(SharedKeys.answerVotes).flow }.collectAsState()
+                val vote = votes[entry.replyID]
                 val actions: @Composable () -> Unit = {
                     ReplyActions(
                         entry.texts,
@@ -86,6 +92,12 @@ fun TranscriptEntryView(
                         },
                         onListenMove = { context.send(TranscriptAction.ListenMoved(it)) },
                         onListenSpeed = { context.send(TranscriptAction.ListenSpeedTapped) },
+                        vote = vote,
+                        onVote = if (context.offersReport) {
+                            { context.send(TranscriptAction.VoteTapped(entry.replyID, entry.texts, it)) }
+                        } else {
+                            null
+                        },
                         onReport = if (context.offersReport) {
                             { context.send(TranscriptAction.ReportTapped(entry.replyID, entry.texts)) }
                         } else {

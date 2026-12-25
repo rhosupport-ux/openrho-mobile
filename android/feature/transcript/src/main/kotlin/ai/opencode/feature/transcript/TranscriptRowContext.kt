@@ -140,7 +140,7 @@ class TranscriptRowContext(
     val listenStates: Map<String, ReplyListen> = emptyMap(),
     /** Replies can be read aloud. */
     val offersListen: Boolean = false,
-    /** Replies can be reported. */
+    /** Replies take a thumb and can be reported. */
     val offersReport: Boolean = false,
 )
 

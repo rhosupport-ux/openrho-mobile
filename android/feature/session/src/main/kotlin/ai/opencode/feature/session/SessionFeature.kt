@@ -1,5 +1,6 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.sharing.AnswerVote
 import ai.opencode.core.sharing.ThinkingView
 import ai.opencode.core.sound.SoundEffectsClient
 import ai.opencode.feature.composer.modelpicker.ModelDisplayNames
@@ -407,6 +408,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val shellOutput: ShellOutputFeature.State? = null,
         /** The report sheet for one reply (OpenRho; `@Presents`). */
         val replyReport: ReplyReportFeature.State? = null,
+        /** The sheet under a thumb down (OpenRho; `@Presents`). */
+        val answerVote: AnswerVoteFeature.State? = null,
         /** The sheet over the session: what a call is, the first time, and when the picked voice can't call yet. */
         val talkNeed: TalkNeed? = null,
         /** What a long thought was offered, and whether it was answered. */
@@ -803,6 +806,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** The reply's Report glyph (OpenRho). */
         data class ReportTapped(val replyID: String, val texts: List<String>) : Action
         data class ReplyReport(val action: PresentationAction<ReplyReportFeature.Action>) : Action
+        /** A thumb under a reply (OpenRho). */
+        data class VoteTapped(val replyID: String, val texts: List<String>, val vote: AnswerVote) : Action
+        data class AnswerVoteSheet(val action: PresentationAction<AnswerVoteFeature.Action>) : Action
         data class BackgroundHintElapsed(val key: String) : Action
         /** The Working line showed one thought for [ThinkingOffer.AFTER]. */
         data class ThinkingRanLong(val thoughtID: String) : Action
