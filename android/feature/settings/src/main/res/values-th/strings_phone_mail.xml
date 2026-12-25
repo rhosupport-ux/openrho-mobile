@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_phone_mail_title">อีเมลบน%1$sนี้</string>
+    <string name="settings_phone_mail_intro">%1$sนี้ดึงอีเมลของคุณเอง และโมเดลบนเครื่องจะบอกว่าอะไรต้องการคุณ ไม่มีอะไรส่งไปที่เราหรือคอมพิวเตอร์ของคุณ</string>
+    <string name="settings_phone_mail_no_model">รับโมเดลแล้วมันจะบอกว่าอะไรสำคัญ</string>
+    <string name="settings_phone_mail_check">ตรวจสอบตอนนี้</string>
+    <string name="settings_phone_mail_checking">กำลังตรวจสอบ…</string>
+    <!-- %1$s is a time such as “2 min ago”. -->
+    <string name="settings_phone_mail_checked">ดูล่าสุด: %1$s</string>
+    <string name="settings_phone_mail_by_itself">ตรวจสอบเอง</string>
+    <string name="settings_phone_mail_by_itself_footer">ประมาณทุก 15 นาที และห่างขึ้นเมื่อโทรศัพท์วางนิ่งๆ คุณจะได้รับการแจ้งเตือนเมื่อมีอะไรที่ต้องการคุณ</string>
+    <string name="settings_phone_mail_no_notices">การแจ้งเตือนของแอปนี้ปิดอยู่ คุณจึงจะไม่ได้รับ เปิดได้ในการตั้งค่า Android</string>
+    <string name="settings_phone_mail_matters">ต้องการคุณ</string>
+    <string name="settings_phone_mail_unsorted">ยังไม่ได้จัดเรียง</string>
+    <string name="settings_phone_mail_rest">ไม่มีอะไรเร่งด่วน (%1$d)</string>
+    <!-- %1$s is one line a model wrote about a mail. -->
+    <string name="settings_phone_mail_line">โมเดลบอกว่า: %1$s</string>
+    <string name="settings_phone_mail_no_sender">ไม่มีผู้ส่ง</string>
+    <string name="settings_phone_mail_no_subject">ไม่มีหัวข้อ</string>
+    <string name="settings_phone_mail_boxes">กล่องจดหมาย</string>
+    <string name="settings_phone_mail_add">เพิ่มกล่องจดหมาย</string>
+    <string name="settings_phone_mail_address">ที่อยู่อีเมล</string>
+    <string name="settings_phone_mail_app_password">รหัสผ่านแอป</string>
+    <string name="settings_phone_mail_server">เซิร์ฟเวอร์ เช่น imap.example.com</string>
+    <string name="settings_phone_mail_port">พอร์ต</string>
+    <string name="settings_phone_mail_reads_only">มันอ่านอย่างเดียว: ไม่มีอะไรในกล่องจดหมายของคุณเปลี่ยน และอีเมลยังคงเป็นยังไม่อ่าน รหัสผ่านอยู่บน%1$sนี้เท่านั้น</string>
+    <!-- %1$s is a mail company, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_app_password_more">รหัสผ่านแอปคือรหัสผ่านที่ %1$s สร้างให้แอปนี้โดยเฉพาะ คุณเพิกถอนได้ที่นั่นทุกเมื่อ และมันอยู่บน%2$sนี้เท่านั้น</string>
+    <string name="settings_phone_mail_make_password">วิธีสร้างที่ %1$s</string>
+    <string name="settings_phone_mail_no_password_here">%1$s ให้แอปเข้าได้เฉพาะผ่านหน้าลงชื่อเข้าใช้ของตัวเอง ซึ่งยังใช้ที่นี่ไม่ได้</string>
+    <string name="settings_phone_mail_read_why">อ่านเหตุผลที่ %1$s</string>
+    <string name="settings_phone_mail_server_more">หน้าช่วยเหลือของบริษัทอีเมลของคุณระบุเซิร์ฟเวอร์ IMAP ของเขา พอร์ตเกือบทุกครั้งคือ 993</string>
+    <string name="settings_phone_mail_remove">ลบ</string>
+    <string name="settings_phone_mail_remove_title">ลบกล่องจดหมายนี้ไหม</string>
+    <!-- %1$s is a mail address, %2$s “phone” or “tablet”. -->
+    <string name="settings_phone_mail_remove_more">รหัสผ่านของ %1$s และทุกอย่างที่อ่านจากมันจะออกจาก%2$sนี้ อีเมลของคุณยังอยู่ที่เดิม</string>
+    <string name="settings_phone_mail_keep">เก็บไว้</string>
+</resources>
