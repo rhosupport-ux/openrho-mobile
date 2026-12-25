@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Odaberi gdje razgovor počinje</string>
     <string name="session_draft_computer_choose">Odaberi računalo</string>
+    <string name="session_place_copy">Kopiraj putanju</string>
+    <string name="session_place_whole">Prikaži cijelu putanju</string>
+    <string name="session_place_search">Pretražite ili zalijepite putanju</string>
+    <string name="session_place_open_path">Otvori %1$s</string>
     <string name="session_project_choose_folder">Odaberite mapu…</string>
     <string name="session_project_all_projects">Svi projekti</string>
     <string name="session_project_selected_description">Odabrano</string>

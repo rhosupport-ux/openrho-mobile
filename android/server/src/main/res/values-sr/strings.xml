@@ -76,6 +76,12 @@
     <string name="server_error_chat_connectors_unsupported">Овај рачунар нема конекторе за ћаскање. Ажурирајте OpenRho на њему.</string>
     <string name="server_error_archiving_unsupported">Овај сервер не подржава архивирање. Ажурирајте OpenRho на вашем серверу.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Ваша почетна фасцикла</string>
+    <string name="server_place_none">Изаберите фасциклу</string>
+    <string name="server_place_gone">Ове фасцикле више нема. Изаберите другу.</string>
+    <string name="server_place_on">%1$s на %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho нема дозволу за приступ уређајима на локалној мрежи. У подешавањима укључите дозволу „Уређаји у близини“ за OpenRho, па покушајте поново.</string>
 

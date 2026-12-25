@@ -7,6 +7,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.ServerPath
 import ai.opencode.server.R
 import ai.opencode.server.ServerLinkClient
 import ai.opencode.server.OpenCodeTransport
@@ -253,18 +254,12 @@ internal suspend fun requestListDirectory(server: OpenCodeServer, path: String?)
 
 /** Entry paths are relative to the location. Entries sort by name, hidden ones after the rest. */
 internal fun directoryListing(location: String, path: String?, entries: List<Pair<String, String>>): OpenCodeDirectoryListing {
-    val base = File(location)
-    fun resolve(relative: String): String {
-        val file = if (relative.startsWith("/")) File(relative) else File(base, relative)
-        val normalized = file.toPath().normalize().toString()
-        return normalized.ifEmpty { "/" }
-    }
+    fun resolve(relative: String): String = ServerPath.resolve(relative, base = location)
     val directory = resolve(path ?: location)
-    fun name(path: String) = path.trimEnd('/').substringAfterLast('/')
     val collator = standardCollator()
     fun sorted(paths: List<String>) = paths.toSet().sortedWith { x, y ->
-        val a = name(x)
-        val b = name(y)
+        val a = ServerPath.name(x)
+        val b = ServerPath.name(y)
         if (a.startsWith(".") != b.startsWith(".")) (if (!a.startsWith(".")) -1 else 1) else naturalCompare(a, b, collator)
     }
     val folders = sorted(entries.filter { it.second == "directory" }.map { resolve(it.first) }.filter { it != directory })

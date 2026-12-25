@@ -64,6 +64,12 @@
     <string name="server_error_chat_connectors_unsupported">ម៉ាស៊ីនមេនេះគ្មានឧបករណ៍ភ្ជាប់សម័យទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើវា។</string>
     <string name="server_error_archiving_unsupported">ម៉ាស៊ីនមេនេះមិនគាំទ្រការដាក់បណ្ណសារទេ។ ធ្វើបច្ចុប្បន្នភាព OpenRho លើម៉ាស៊ីនមេរបស់អ្នក។</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">ថតដើមរបស់អ្នក</string>
+    <string name="server_place_none">ជ្រើសរើសថត</string>
+    <string name="server_place_gone">ថតនេះលែងមានហើយ។ សូមជ្រើសរើសមួយផ្សេងទៀត។</string>
+    <string name="server_place_on">%1$s នៅលើ %2$s</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho មិនត្រូវបានអនុញ្ញាតឱ្យភ្ជាប់ទៅឧបករណ៍នៅលើបណ្តាញមូលដ្ឋានរបស់អ្នកទេ។ សូមបើកសិទ្ធិឧបករណ៍នៅក្បែរសម្រាប់ OpenRho ក្នុងការកំណត់ រួចព្យាយាមម្តងទៀត។</string>
 

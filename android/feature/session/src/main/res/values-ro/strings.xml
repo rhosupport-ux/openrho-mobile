@@ -102,6 +102,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Alege unde începe chat-ul</string>
     <string name="session_draft_computer_choose">Alege computerul</string>
+    <string name="session_place_copy">Copiază calea</string>
+    <string name="session_place_whole">Arată toată calea</string>
+    <string name="session_place_search">Caută sau lipește o cale</string>
+    <string name="session_place_open_path">Deschide %1$s</string>
     <string name="session_project_choose_folder">Alege folderul…</string>
     <string name="session_project_all_projects">Toate proiectele</string>
     <string name="session_project_selected_description">Selectat</string>

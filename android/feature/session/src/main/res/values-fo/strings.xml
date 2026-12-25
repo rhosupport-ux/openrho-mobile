@@ -100,6 +100,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Vel, hvar setan byrjar</string>
     <string name="session_draft_computer_choose">Vel ambætara</string>
+    <string name="session_place_copy">Avrita leið</string>
+    <string name="session_place_whole">Vís alla leiðina</string>
+    <string name="session_place_search">Leita, ella set eina leið inn</string>
+    <string name="session_place_open_path">Lat %1$s upp</string>
     <string name="session_project_choose_folder">Vel mappu…</string>
     <string name="session_project_all_projects">Allar verkætlanir</string>
     <string name="session_project_selected_description">Vald</string>

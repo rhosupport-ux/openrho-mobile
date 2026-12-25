@@ -1,5 +1,7 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeTextField
 import ai.opencode.core.ui.OpenCodeSheetHandle
@@ -26,6 +28,8 @@ import ai.opencode.feature.session.header.SessionContextRing
 import ai.opencode.feature.session.header.SessionContextText
 import ai.opencode.feature.session.header.titleBreathing
 import ai.opencode.feature.session.state.AgentState
+import ai.opencode.server.ChatPlace
+import ai.opencode.server.chat.CHAT_AGENT
 import ai.opencode.server.model.ModelVariant
 import ai.opencode.server.model.isUntitled
 import ai.opencode.server.model.OpenCodeContextUsage
@@ -159,18 +163,6 @@ enum class DrawerBadge { Attention, Unread }
 
 /** How the sheet writes what it shows. */
 object SessionSheetFormat {
-    /** A home directory reads as `~`: `/Users/kit/code/app` is `~/code/app`. */
-    fun displayPath(directory: String): String {
-        val parts = directory.split("/")
-        val homeDepth = when (if (parts.size > 1) parts[1] else "") {
-            "Users", "home" -> if (parts.size > 2 && parts[2].isNotEmpty()) 3 else null
-            "root" -> 2
-            else -> null
-        } ?: return directory
-        val rest = parts.drop(homeDepth).joinToString("/")
-        return if (rest.isEmpty()) "~" else "~/$rest"
-    }
-
     fun cost(value: Double, locale: Locale = appFormattingLocale()): String =
         NumberFormat.getCurrencyInstance(locale).apply { currency = Currency.getInstance("USD") }.format(value)
 }
@@ -278,6 +270,10 @@ private fun SessionSheetContent(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Hero(state, details, context, statusOrb, onRename = { sheet.send(SessionSheetFeature.Action.RenameTapped(details.session?.let { if (it.isUntitled) "" else it.title }.orEmpty())) })
+        val scope = rememberCoroutineScope()
+        details.session?.takeUnless { it.agent == CHAT_AGENT }?.directory?.takeIf { it.isNotEmpty() }?.let { directory ->
+            PlacePath(directory, onCopy = { scope.launch { dependency(PasteboardClient).setString(it) } })
+        }
         Tiles(state, isListRow, context, details.session?.title, sheet::send)
         DetailsCard(details, onModelTapped, providerIcon)
         if (state.timers.isNotEmpty()) {
@@ -492,7 +488,7 @@ private fun Hero(
 
 @Composable
 private fun LocationLine(session: OpenCodeSession, project: OpenCodeProject?, autoRenameFailed: Boolean) {
-    val name = project?.name ?: session.directory.trimEnd('/').substringAfterLast('/').ifEmpty { session.directory }
+    val name = ChatPlace(session.directory, project = project?.takeIf { it.directory == session.directory }?.name).folder.orEmpty()
     Column(
         Modifier.semantics(mergeDescendants = true) {}.testTag("session-sheet-location"),
         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -500,17 +496,8 @@ private fun LocationLine(session: OpenCodeSession, project: OpenCodeProject?, au
         if (autoRenameFailed) {
             Text(stringResource(R.string.session_sheet_rename_failed), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            Text(name, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText, maxLines = 1, modifier = Modifier.alignByBaseline())
-            Text(
-                SessionSheetFormat.displayPath(session.directory),
-                style = OpenCodeTextStyles.footnote,
-                color = OpenCodeTheme.colors.tertiaryText,
-                maxLines = 1,
-                overflow = TextOverflow.StartEllipsis,
-                modifier = Modifier.weight(1f, fill = false).alignByBaseline(),
-            )
-        }
+        // Its path stands below the title, where a press can show it whole and copy it.
+        Text(name, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
     }
 }
 

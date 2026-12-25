@@ -98,6 +98,10 @@
     <!-- Draft project picker -->
     <string name="session_draft_project_choose_label">Chọn nơi bắt đầu cuộc trò chuyện</string>
     <string name="session_draft_computer_choose">Chọn Máy tính</string>
+    <string name="session_place_copy">Sao chép đường dẫn</string>
+    <string name="session_place_whole">Hiện toàn bộ đường dẫn</string>
+    <string name="session_place_search">Tìm hoặc dán đường dẫn</string>
+    <string name="session_place_open_path">Mở %1$s</string>
     <string name="session_project_choose_folder">Chọn thư mục…</string>
     <string name="session_project_all_projects">Tất cả dự án</string>
     <string name="session_project_selected_description">Đã chọn</string>

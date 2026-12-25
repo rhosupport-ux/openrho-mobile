@@ -70,6 +70,12 @@
     <string name="server_error_chat_connectors_unsupported">Bu serverdə sessiya konnektorları yoxdur. OpenRho-u orada yeniləyin.</string>
     <string name="server_error_archiving_unsupported">Bu server arxivləşdirməni dəstəkləmir. Serverinizdə OpenRho-u yeniləyin.</string>
 
+    <!-- ChatPlace.kt -->
+    <string name="server_place_home">Ev qovluğunuz</string>
+    <string name="server_place_none">Qovluq seçin</string>
+    <string name="server_place_gone">Bu qovluq artıq yoxdur. Başqasını seçin.</string>
+    <string name="server_place_on">%1$s, %2$s kompüterində</string>
+
     <!-- LocalNetworkPermission.kt -->
     <string name="server_local_network_denied">OpenRho-un yerli şəbəkənizdəki cihazlara qoşulmasına icazə verilməyib. Tənzimləmələrdə OpenRho üçün Yaxınlıqdakı cihazlar icazəsini aktivləşdirin və yenidən cəhd edin.</string>
 
