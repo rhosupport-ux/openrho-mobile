@@ -195,4 +195,22 @@
     <string name="settings_whatsnew_entry_chat_and_code_detail_2">Kod radi kao i ranije, sa svim alatima.</string>
     <string name="settings_whatsnew_entry_chat_and_code_detail_3">Server koji još nema karticu Sesija zadržava listu potpuno kao i prije.</string>
     <string name="settings_whatsnew_entry_chat_and_code_example">Dodirni Sesija iznad liste, pa Sesija bez naslova</string>
+
+    <!-- 2026-12-24-18-for-you -->
+    <string name="settings_whatsnew_entry_for_you_title">Za tebe</string>
+    <string name="settings_whatsnew_entry_for_you_summary">„Pregled novosti“ je sada „Za tebe“: razgovor ti pokaže jednu stvar koju vrijedi vidjeti i postavi jedno pitanje koje mu treba.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_1">Dodirni ponuđeni odgovor ili napiši svojim riječima. Tvoj odgovor ide u taj razgovor kao obična poruka.</string>
+    <string name="settings_whatsnew_entry_for_you_detail_2">„Kasnije“ čuva karticu za sljedeći put. „Gotovo“ je sklanja, a „Poništi“ je vraća.</string>
+    <string name="settings_whatsnew_entry_for_you_example">Otvori „Za tebe“ iznad razgovora i odgovori na prvu karticu</string>
+    <!-- 2026-12-24-19-models-on-this-phone -->
+    <string name="settings_whatsnew_entry_phone_models_title">Modeli na ovom telefonu</string>
+    <string name="settings_whatsnew_entry_phone_models_summary">Modeli mogu odgovarati direktno na telefonu, besplatno i bez interneta. Tvoje riječi ostaju na njemu, osim ako konektoru ne dozvoliš da ih koristi.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_1">Izaberi model koji odgovara, vidi koliko prostora zauzima i pauziraj ili nastavi preuzimanje.</string>
+    <string name="settings_whatsnew_entry_phone_models_detail_2">Nastavi razgovor na računaru: meni razgovora ima „Nastavi na“ s imenom računara.</string>
+    <string name="settings_whatsnew_entry_phone_models_example">Otvori Postavke, pa Modeli na ovom telefonu</string>
+    <!-- 2026-12-24-21-at-work-now -->
+    <string name="settings_whatsnew_entry_at_work_now_title">Trenutno radi</string>
+    <string name="settings_whatsnew_entry_at_work_now_summary">Serveri imaju stranicu za svaki računar koji si sačuvao: kako mu ide i koji razgovori trenutno rade na njemu.</string>
+    <string name="settings_whatsnew_entry_at_work_now_detail_1">Dodirni razgovor da ga otvoriš, čak i na drugom računaru: telefon se prvo prebaci tamo.</string>
+    <string name="settings_whatsnew_entry_at_work_now_example">Otvori Ti, Serveri, pa Trenutno radi</string>
 </resources>
