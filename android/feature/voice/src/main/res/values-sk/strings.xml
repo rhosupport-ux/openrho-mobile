@@ -135,6 +135,7 @@
     <string name="voice_diagnosis_missing_phone_key">Pridajte svoj API kľúč %1$s, aby ste mohli volať cez tento %2$s.</string>
 
     <!-- Call errors -->
+    <string name="voice_free_cannot_hear">Tento telefón teraz nevie premeniť reč na slová. Skúste to o chvíľu znova.</string>
     <string name="voice_error_microphone_denied">Povoľte v Nastaveniach prístup k mikrofónu, aby ste hovorili so svojím agentom.</string>
     <string name="voice_error_audio_format_unavailable">Zvukový formát hardvéru nie je podporovaný.</string>
     <string name="voice_error_audio_engine_rejected">Nepodarilo sa spustiť zvuk hovoru. Skúste to o chvíľu znova.</string>
@@ -202,18 +203,40 @@
     <string name="voice_maker_problem_check_key">Skontrolujte kľúč</string>
     <string name="voice_maker_problem_add_key">Pridajte kľúč vo vašom počítači</string>
     <string name="voice_maker_problem_no_credit">Kredit sa minul</string>
+    <string name="voice_maker_problem_busy">Zaneprázdnené. Skúste to o chvíľu znova</string>
+    <string name="voice_maker_problem_too_long">Pre neho príliš dlhé</string>
+    <string name="voice_maker_problem_unsupported">S týmto modelom nie je možné</string>
+    <string name="voice_maker_problem_maker_down">Neodpovedá</string>
     <string name="voice_maker_says_key_refused">%1$s neprijal kľúč vo vašom počítači.</string>
     <string name="voice_maker_says_no_key">%1$s nemá kľúč vo vašom počítači.</string>
     <string name="voice_maker_says_no_credit">%1$s už nemá žiadny kredit.</string>
+    <string name="voice_maker_says_busy">%1$s je teraz zaneprázdnený.</string>
     <string name="voice_maker_says_too_long">%1$s nedokázal prečítať toľko textu.</string>
     <string name="voice_maker_says_unsupported">%1$s nedokáže čítať týmto hlasom.</string>
+    <string name="voice_maker_says_maker_down">%1$s neodpovedá.</string>
+    <string name="voice_maker_says_no_answer">%1$s neodpovedal.</string>
     <string name="voice_maker_needs_newer_openrho">Váš počítač potrebuje novší OpenRho.</string>
     <string name="voice_maker_reads_instead">%1$s Toto prečíta váš %2$s.</string>
+    <string name="voice_maker_writes_instead">%1$s Váš %2$s si to zapísal.</string>
+    <string name="voice_maker_error_broken">Zvuk sa nepodarilo dokončiť</string>
     <string name="voice_maker_error_needs_update">Aktualizujte OpenRho vo svojom počítači</string>
+    <string name="voice_maker_sample_text">Dobrý deň, som pripravený čítať vaše odpovede.</string>
+    <string name="voice_maker_price_see">Cena: pozrite %1$s</string>
+    <string name="voice_maker_price_free">Zadarmo</string>
+    <string name="voice_maker_price_hour">za hodinu</string>
+    <string name="voice_maker_price_a_unit">za %1$s</string>
+    <string name="voice_maker_price_per">%1$s %2$s</string>
+    <string name="voice_maker_price_in_out">%1$s vstup, %2$s výstup %3$s</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="one">%1$s kredit za %2$s</item>
         <item quantity="few">%1$s kredity za %2$s</item>
         <item quantity="many">%1$s kreditov za %2$s</item>
         <item quantity="other">%1$s kreditov za %2$s</item>
+    </plurals>
+    <plurals name="voice_maker_voices_count">
+        <item quantity="one">%1$d hlas</item>
+        <item quantity="few">%1$d hlasy</item>
+        <item quantity="many">%1$d hlasu</item>
+        <item quantity="other">%1$d hlasov</item>
     </plurals>
 </resources>

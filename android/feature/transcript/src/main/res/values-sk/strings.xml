@@ -167,7 +167,55 @@
         <item quantity="other">%1$d myšlienok</item>
     </plurals>
     <!-- What a group of tool calls did. The second part starts in lower case. -->
+    <string name="transcript_tools_two">%1$s, %2$s</string>
+    <string name="transcript_tools_two_and_more">%1$s, %2$s a ďalšie</string>
+    <string name="transcript_tools_searched_web">Prehľadal web</string>
+    <string name="transcript_tools_searched_files">Prehľadal súbory</string>
     <!-- A file name or a site. -->
+    <string name="transcript_tools_read_one">Prečítal %1$s</string>
+    <string name="transcript_tools_changed_one">Zmenil %1$s</string>
+    <plurals name="transcript_tools_read_pages">
+        <item quantity="one">Prečítal %1$d stránku</item>
+        <item quantity="few">Prečítal %1$d stránky</item>
+        <item quantity="many">Prečítal %1$d stránky</item>
+        <item quantity="other">Prečítal %1$d stránok</item>
+    </plurals>
+    <plurals name="transcript_tools_read_files">
+        <item quantity="one">Prečítal %1$d súbor</item>
+        <item quantity="few">Prečítal %1$d súbory</item>
+        <item quantity="many">Prečítal %1$d súboru</item>
+        <item quantity="other">Prečítal %1$d súborov</item>
+    </plurals>
+    <plurals name="transcript_tools_changed_files">
+        <item quantity="one">Zmenil %1$d súbor</item>
+        <item quantity="few">Zmenil %1$d súbory</item>
+        <item quantity="many">Zmenil %1$d súboru</item>
+        <item quantity="other">Zmenil %1$d súborov</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_commands">
+        <item quantity="one">Spustil %1$d príkaz</item>
+        <item quantity="few">Spustil %1$d príkazy</item>
+        <item quantity="many">Spustil %1$d príkazu</item>
+        <item quantity="other">Spustil %1$d príkazov</item>
+    </plurals>
+    <plurals name="transcript_tools_ran_scripts">
+        <item quantity="one">Spustil %1$d skript</item>
+        <item quantity="few">Spustil %1$d skripty</item>
+        <item quantity="many">Spustil %1$d skriptu</item>
+        <item quantity="other">Spustil %1$d skriptov</item>
+    </plurals>
+    <plurals name="transcript_tools_asked_agents">
+        <item quantity="one">Spýtal sa %1$d agenta</item>
+        <item quantity="few">Spýtal sa %1$d agentov</item>
+        <item quantity="many">Spýtal sa %1$d agenta</item>
+        <item quantity="other">Spýtal sa %1$d agentov</item>
+    </plurals>
+    <plurals name="transcript_tools_used">
+        <item quantity="one">%1$s použité %2$d raz</item>
+        <item quantity="few">%1$s použité %2$d razy</item>
+        <item quantity="many">%1$s použité %2$d raza</item>
+        <item quantity="other">%1$s použité %2$d ráz</item>
+    </plurals>
 
     <!-- Question rows -->
     <string name="transcript_question">Otázka</string>
