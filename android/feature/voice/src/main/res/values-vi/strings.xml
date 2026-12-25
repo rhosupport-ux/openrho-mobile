@@ -22,7 +22,7 @@
     <string name="voice_unmute">Bật tiếng</string>
     <string name="voice_stage_pause">Tạm dừng</string>
     <string name="voice_stage_camera">Camera</string>
-    <string name="voice_transcript_empty">Hãy nói gì đó với phiên của bạn.</string>
+    <string name="voice_transcript_empty">Hãy nói gì đó với tác nhân của bạn.</string>
     <string name="voice_transcript_you">Bạn</string>
     <string name="voice_transcript_user_line_description">Bạn: %1$s</string>
 
@@ -79,7 +79,7 @@
     <string name="voice_status_listening">Đang nghe</string>
     <string name="voice_status_ending">Đang kết thúc…</string>
     <string name="voice_status_ended">Đã kết thúc</string>
-    <string name="voice_session_new_title">Phiên mới</string>
+    <string name="voice_session_new_title">Cuộc trò chuyện mới</string>
     <string name="voice_call_note_builtin_fallback">Dùng tác nhân điều phối tích hợp sẵn cho cuộc gọi này</string>
 
     <!-- Floating call tag and spoken length -->
@@ -99,6 +99,7 @@
     <string name="voice_provider_state_offline">Ngoại tuyến</string>
     <string name="voice_provider_place_phone">Điện thoại này</string>
     <string name="voice_provider_place_tablet">Máy tính bảng này</string>
+    <string name="voice_provider_brand_computer_account">Tài khoản máy tính của bạn</string>
     <string name="voice_provider_brand_openai_account">Tài khoản OpenAI của bạn</string>
     <string name="voice_provider_name">%1$s trên %2$s</string>
     <string name="voice_provider_subtitle">Trên %1$s</string>
@@ -106,10 +107,10 @@
     <string name="voice_provider_key_placeholder">Khóa API %1$s</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Khóa trên máy chủ của bạn</string>
+    <string name="voice_key_source_server_row_title">Khóa trên máy tính của bạn</string>
     <string name="voice_key_source_phone_footer">Cuộc gọi dùng khóa OpenAI hoặc xAI của bạn.</string>
-    <string name="voice_key_source_server_footer">Cuộc gọi dùng khóa %1$s trên máy chủ của bạn.</string>
-    <string name="voice_key_source_opencode_footer">Phí cuộc gọi được tính vào không gian làm việc OpenRho Console của bạn.</string>
+    <string name="voice_key_source_server_footer">Cuộc gọi dùng khóa %1$s trên máy tính của bạn.</string>
+    <string name="voice_key_source_opencode_footer">Cuộc gọi được tính vào tài khoản mà máy tính của bạn đang đăng nhập.</string>
 
     <!-- Call failure fixes and diagnosis -->
     <string name="voice_fix_set_up_on_phone">Thiết lập trên điện thoại này</string>
@@ -117,18 +118,18 @@
     <string name="voice_fix_choose_provider">Chọn nhà cung cấp</string>
     <string name="voice_fix_update_opencode">Cập nhật OpenRho</string>
     <string name="voice_diagnosis_needs_update">%1$s cần OpenRho mới hơn để gọi thoại.</string>
-    <string name="voice_diagnosis_your_server_needs_update">Máy chủ của bạn cần OpenRho mới hơn để gọi thoại.</string>
+    <string name="voice_diagnosis_your_server_needs_update">Máy tính của bạn cần OpenRho mới hơn để gọi thoại.</string>
     <string name="voice_diagnosis_no_key">%1$s chưa có khóa để gọi thoại.</string>
-    <string name="voice_diagnosis_your_server_no_key">Máy chủ của bạn chưa có khóa để gọi thoại.</string>
+    <string name="voice_diagnosis_your_server_no_key">Máy tính của bạn chưa có khóa cho cuộc gọi thoại.</string>
     <string name="voice_diagnosis_unreachable">Không thể kết nối với %1$s.</string>
-    <string name="voice_diagnosis_your_server_unreachable">Không thể kết nối với máy chủ của bạn.</string>
+    <string name="voice_diagnosis_your_server_unreachable">Không kết nối được với máy tính của bạn.</string>
     <string name="voice_diagnosis_failed">%1$s không thể bắt đầu cuộc gọi.</string>
-    <string name="voice_diagnosis_your_server_failed">Máy chủ của bạn không thể bắt đầu cuộc gọi.</string>
+    <string name="voice_diagnosis_your_server_failed">Máy tính của bạn không thể bắt đầu cuộc gọi.</string>
     <string name="voice_diagnosis_key_rejected">OpenAI không chấp nhận khóa trên %1$s này.</string>
     <string name="voice_diagnosis_missing_phone_key">Thêm khóa API %1$s của bạn để gọi từ %2$s này.</string>
 
     <!-- Call errors -->
-    <string name="voice_error_microphone_denied">Cho phép truy cập micrô trong Cài đặt để trò chuyện với phiên của bạn.</string>
+    <string name="voice_error_microphone_denied">Cho phép truy cập micro trong Cài đặt để nói với tác nhân của bạn.</string>
     <string name="voice_error_audio_format_unavailable">Định dạng âm thanh của phần cứng không được hỗ trợ.</string>
     <string name="voice_error_audio_engine_rejected">Không thể bật âm thanh cuộc gọi. Hãy thử lại sau giây lát.</string>
     <string name="voice_error_server_unsupported">Máy chủ này cần OpenRho mới hơn để gọi thoại</string>
@@ -176,9 +177,9 @@
     <string name="voice_open_link_card_title">Mở %1$s?</string>
 
     <!-- Delegator choice -->
-    <string name="voice_delegator_session_fallback">Phiên</string>
-    <string name="voice_delegator_unavailable_gemini">Gemini Live giao việc trực tiếp cho phiên đang xem. Chọn nhà cung cấp giọng nói OpenAI để dùng một phiên OpenRho.</string>
-    <string name="voice_delegator_unavailable_engine">%1$s giao việc trực tiếp cho phiên đang xem. Đổi mô hình giọng nói sang GPT-Live để dùng một phiên OpenRho.</string>
+    <string name="voice_delegator_session_fallback">Cuộc trò chuyện</string>
+    <string name="voice_delegator_unavailable_gemini">Gemini Live chuyển thẳng sang cuộc trò chuyện trên màn hình. Chọn một Nhà cung cấp giọng nói OpenAI để dùng cuộc trò chuyện OpenRho.</string>
+    <string name="voice_delegator_unavailable_engine">%1$s chuyển thẳng sang cuộc trò chuyện trên màn hình. Đổi Mô hình giọng nói sang GPT-Live để dùng cuộc trò chuyện OpenRho.</string>
 
     <!-- Call log list and replay -->
     <string name="voice_call_log_duration_seconds">%1$d giây</string>
@@ -200,7 +201,9 @@
     <string name="voice_maker_says_no_credit">%1$s không còn tín dụng.</string>
     <string name="voice_maker_says_too_long">%1$s không đọc được nhiều văn bản đến vậy.</string>
     <string name="voice_maker_says_unsupported">%1$s không đọc được với giọng đó.</string>
+    <string name="voice_maker_needs_newer_openrho">Máy tính của bạn cần OpenRho mới hơn.</string>
     <string name="voice_maker_reads_instead">%1$s %2$s của bạn sẽ đọc mục này.</string>
+    <string name="voice_maker_error_needs_update">Cập nhật OpenRho trên máy tính của bạn</string>
     <plurals name="voice_maker_price_credits">
         <item quantity="other">%1$s tín dụng cho mỗi %2$s</item>
     </plurals>

@@ -1,5 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_start_intro">Hãy nói cho nó biết bạn muốn gì.\nNó sẽ làm việc đó, ngay trên máy tính của bạn.</string>
+    <string name="settings_start_models_title">Dùng bất kỳ mô hình nào: của chúng tôi, khóa riêng của bạn, hoặc mô hình miễn phí chạy trên chính máy tính của bạn.</string>
+    <string name="settings_start_brain_here_note">Chạy trên máy tính của bạn, không tốn gì. Chúng tôi sẽ chỉ bạn cách</string>
+    <string name="settings_start_keep_title">Cuộc trò chuyện và tệp của bạn vẫn ở với bạn.</string>
+    <string name="settings_start_server_intro">Máy chủ là máy tính luôn bật. Tác nhân của bạn tiếp tục làm việc ở đó khi máy của bạn đã tắt.</string>
+    <string name="settings_start_choose_sign_in_note">Apple, Google, GitHub hoặc Email. Nó tự tìm ra máy tính của bạn</string>
+    <string name="settings_start_choose_computer">Kết nối máy tính của tôi</string>
+    <string name="settings_start_connect_title">Kết nối máy tính của bạn</string>
+    <string name="settings_start_connect_intro">OpenRho chạy trên máy tính của bạn. Kết nối nó và bạn có thể trò chuyện với nó từ bất kỳ đâu.</string>
+    <string name="settings_start_connect_scan">Quét mã trên máy tính của tôi</string>
+    <string name="settings_start_connect_signed_in">Đã đăng nhập trên máy tính rồi? Nó sẽ tự hiện ra ở đây.</string>
+    <string name="settings_start_link_title">Mở mục này trên máy tính của bạn</string>
+    <string name="settings_start_tab_chat">Trò chuyện</string>
+    <string name="settings_start_print_by">Được tạo từ trước bởi engine 3D của chúng tôi. Trình chỉnh sửa chạy trên máy tính hoặc iPad của bạn.</string>
+    <string name="settings_start_servers_line">Một chiếc máy tính luôn bật, để AI của bạn tiếp tục làm việc khi máy của bạn tắt.</string>
+    <string name="settings_start_card_skill">AI của bạn học điều này. Nó chạy trên máy tính của bạn.</string>
+    <string name="settings_start_card_model">Chọn nó trong bất kỳ cuộc trò chuyện nào, bằng khóa riêng hoặc gói của bạn.</string>
+    <string name="settings_start_card_ours">AI của bạn dùng nó từ máy tính của bạn.</string>
+    <string name="settings_start_ask_model">Chọn nó trong một cuộc trò chuyện</string>
+    <string name="settings_start_sample_note">Một cuộc trò chuyện mẫu, chỉ để xem. Hình ảnh và câu trả lời đều thật.</string>
     <string name="settings_start_you_signed_in">Đã đăng nhập bằng %1$s</string>
     <string name="settings_start_you_sign_in">Đăng nhập</string>
     <string name="settings_start_you_sign_out">Đăng xuất</string>

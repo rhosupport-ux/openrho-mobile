@@ -7,7 +7,7 @@
 
     <!-- App alerts -->
     <string name="app_alert_share_failed_title">Không thể thêm mục được chia sẻ</string>
-    <string name="app_alert_open_session_failed_title">Không thể mở phiên</string>
+    <string name="app_alert_open_session_failed_title">Không mở được cuộc trò chuyện</string>
     <string name="app_alert_pairing_failed_title">Không thể ghép cặp với máy chủ</string>
     <string name="app_pairing_confirm">Ghép cặp</string>
 
@@ -31,12 +31,12 @@
     <string name="app_servers_edit_description">Chỉnh sửa %1$s</string>
     <string name="app_servers_remove_description">Xóa %1$s</string>
     <string name="app_servers_remove_confirm_title">Xóa %1$s?</string>
-    <string name="app_servers_remove_confirm_message">Địa chỉ và mật khẩu đã lưu trên %1$s này sẽ bị xóa. Các phiên trên máy chủ không bị ảnh hưởng.</string>
+    <string name="app_servers_remove_confirm_message">Việc này sẽ xóa địa chỉ và mật khẩu trên %1$s này. Các cuộc trò chuyện trên máy chủ không bị ảnh hưởng.</string>
     <string name="app_servers_remove_confirm">Xóa máy chủ</string>
 
     <!-- Connection error card -->
-    <string name="app_error_check_same_network">Kiểm tra xem máy tính đã bật, OpenRho đang mở trên đó và điện thoại này dùng cùng mạng Wi-Fi chưa.</string>
-    <string name="app_error_check_computer">Kiểm tra xem máy tính đã bật và OpenRho đang mở trên đó chưa.</string>
+    <string name="app_error_check_same_network">Hãy kiểm tra máy tính đang bật, OpenRho đang mở trên đó và điện thoại này cùng mạng Wi-Fi.</string>
+    <string name="app_error_check_computer">Hãy kiểm tra máy tính đang bật và OpenRho đang mở trên đó.</string>
     <string name="app_error_check_address">Kiểm tra xem địa chỉ có lỗi gõ không. Nếu địa chỉ kết thúc bằng .ts.net, hãy bật Tailscale trên điện thoại này.</string>
     <string name="app_error_check_internet">Kiểm tra kết nối internet của điện thoại này.</string>
     <string name="app_error_phase">Giai đoạn: %1$s</string>
@@ -71,7 +71,7 @@
     <string name="app_server_form_name_placeholder">Tùy chọn</string>
     <string name="app_connection_progress_pairing">Đang ghép cặp</string>
     <string name="app_connection_progress_connecting">Đang kết nối</string>
-    <string name="app_connection_progress_loading_sessions">Đang tải phiên</string>
+    <string name="app_connection_progress_loading_sessions">Đang tải cuộc trò chuyện</string>
 
     <!-- Pairing confirmation (AppFeature.PendingPairing) -->
     <string name="app_pairing_confirm_title">Ghép cặp với %1$s?</string>
@@ -84,16 +84,16 @@
     <!-- Connection error (AppFeature.FailureContext, AppView) -->
     <string name="app_error_phase_pair">Ghép cặp</string>
     <string name="app_error_phase_connect">Kết nối</string>
-    <string name="app_error_phase_load_sessions">Tải phiên</string>
+    <string name="app_error_phase_load_sessions">Tải cuộc trò chuyện</string>
     <string name="app_error_candidate_detail">Phương án %1$d: %2$s</string>
     <string name="app_error_invalid_address">Không có sẵn (địa chỉ không hợp lệ)</string>
     <string name="app_error_title_pair">Không thể ghép cặp</string>
-    <string name="app_error_title_load_sessions">Không thể tải phiên</string>
+    <string name="app_error_title_load_sessions">Không tải được cuộc trò chuyện</string>
     <string name="app_error_title_connect">Không thể kết nối với %1$s</string>
     <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
     <string name="app_resonance_title_connect">Không thể kết nối với %1$s</string>
     <!-- Stands in for the computer's name in “Couldn’t Connect to Your Computer” when it has none. -->
-    <string name="app_resonance_server_fallback_name">máy chủ</string>
+    <string name="app_resonance_server_fallback_name">Máy tính của bạn</string>
     <!-- Placeholder of the onboarding's server name field before anything is typed. -->
     <string name="app_resonance_name_prompt">Tên</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
@@ -101,8 +101,8 @@
     <!-- App messages (AppFeature) -->
     <string name="app_paste_clipboard_empty">Bảng tạm của bạn trống</string>
     <string name="app_paste_not_a_pairing_link">Đó không phải liên kết ghép cặp</string>
-    <string name="app_server_no_longer_saved">Máy chủ này không còn được lưu trên %1$s này. Kết nối lại để mở phiên.</string>
-    <string name="app_session_no_longer_available">Phiên có thể đã bị xóa hoặc máy chủ không có sẵn.</string>
+    <string name="app_server_no_longer_saved">Máy chủ này không còn được lưu trên %1$s này. Hãy kết nối lại để mở cuộc trò chuyện.</string>
+    <string name="app_session_no_longer_available">Có thể nó đã bị xóa, hoặc máy chủ hiện không có sẵn.</string>
 
     <!-- Pairing (AppFeaturePairing) -->
     <string name="app_pairing_connected_announcement">Đã kết nối với %1$s</string>
@@ -128,7 +128,7 @@
     <string name="app_account_delete_sign_in_again">Để xóa tài khoản, hãy đăng xuất, đăng nhập lại rồi xóa trong vòng 5 phút. Cách này giúp xác nhận đó chính là bạn.</string>
     <string name="app_account_delete_apple_plan">Bạn có gói đăng ký qua App Store. Hãy hủy gói tại đó trước, rồi xóa tài khoản.</string>
     <string name="app_account_delete_failed">Không thể xóa tài khoản của bạn. Thử lại hoặc viết thư tới support@rhobear.ai.</string>
-    <string name="app_account_no_servers">Chưa có máy chủ nào trên tài khoản của bạn. Mở OpenRho desktop trên máy chủ của bạn và đăng nhập tại đó bằng cùng một tài khoản.</string>
+    <string name="app_account_no_servers">Tài khoản của bạn chưa có máy chủ nào. Hãy mở OpenRho trên máy tính và đăng nhập ở đó bằng cùng tài khoản.</string>
     <string name="app_account_server_online">Trực tuyến</string>
     <string name="app_account_server_offline">Ngoại tuyến</string>
     <string name="app_account_no_browser">Trên điện thoại này không có trình duyệt để đăng nhập. Hãy cài đặt hoặc bật trình duyệt, rồi thử lại.</string>
@@ -169,16 +169,17 @@
     <string name="app_plans_cancel_keep">Giữ lại gói</string>
     <string name="app_plans_cancel_at_google">Hủy trên Google</string>
     <string name="app_plans_delete_first">Google Play vẫn đang gia hạn gói của bạn. Hãy hủy ở đó trước, rồi xóa tài khoản.</string>
-    <string name="app_pairing_invalid_code">Đó không phải là mã ghép cặp OpenRho. Trong OpenRho desktop trên máy chủ của bạn, mở Cài đặt → Ghép cặp, rồi quét mã QR hoặc sao chép liên kết của nó.</string>
+    <string name="app_pairing_invalid_code">Đó không phải là mã ghép cặp OpenRho. Trong OpenRho trên máy tính của bạn, hãy mở Machines → Pair a Phone (bản cũ: Settings → Pairing), rồi quét mã QR của nó hoặc sao chép liên kết.</string>
     <string name="app_pairing_unusable_address">Không thể dùng “%1$s” từ mã ghép cặp này vì địa chỉ này %2$s.</string>
-    <string name="app_pairing_loopback">Máy chủ đó chỉ lắng nghe trên localhost, nên %1$s này không thể truy cập được. Thay vào đó, hãy ghép cặp từ Cài đặt → Ghép cặp trong OpenRho desktop, cách này hoạt động trên mọi mạng.</string>
+    <string name="app_pairing_loopback">Máy chủ đó chỉ nhận kết nối trên localhost nên %1$s này không tới được. Thay vào đó, hãy ghép cặp từ Machines → Pair a Phone trong OpenRho trên máy tính của bạn (bản cũ: Settings → Pairing), cách này dùng được từ mọi mạng.</string>
 
     <!-- Shares (AppFeatureShares) -->
     <string name="app_share_server_no_longer_saved">Máy chủ bạn đã chia sẻ đến không còn được lưu trên thiết bị này. Hãy kết nối lại rồi chia sẻ lần nữa.</string>
 
     <!-- Saved server rows and server form hints (AppView) -->
     <string name="app_servers_last_used">dùng lần cuối</string>
-    <string name="app_server_form_hint_new">Dán liên kết ghép cặp từ Cài đặt → Ghép cặp trong OpenRho desktop, hoặc dùng địa chỉ và mật khẩu khi chạy máy chủ OpenRho của bạn.</string>
+    <string name="app_server_form_hint_new">Dán liên kết ghép cặp từ Machines → Pair a Phone trong OpenRho trên máy tính của bạn (bản cũ: Settings → Pairing), hoặc dùng địa chỉ và mật khẩu mà máy chủ OpenRho của bạn đang chạy.</string>
     <string name="app_server_form_hint_edit_paired">Thay đổi sẽ được lưu khi kết nối với máy chủ này. Máy chủ đã được ghép cặp nên mật khẩu là mã thông báo phiên; hãy quét mã ghép cặp mới thay vì đổi mật khẩu.</string>
     <string name="app_server_form_hint_edit">Thay đổi sẽ được lưu khi kết nối với máy chủ này.</string>
+    <string name="app_account_unreachable">Hiện không truy cập được phần đăng nhập. Hãy kiểm tra Internet của bạn, hoặc kết nối máy tính của bạn thay thế.</string>
 </resources>
