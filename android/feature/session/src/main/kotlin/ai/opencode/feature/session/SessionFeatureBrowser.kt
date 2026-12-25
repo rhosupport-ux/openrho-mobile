@@ -1,8 +1,13 @@
 package ai.opencode.feature.session
 
+import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.sharing.AnswerVote
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.cancellable
 import ai.opencode.core.strings.localized
@@ -22,6 +27,12 @@ import ai.opencode.feature.transcript.markdown.sessionLinkIDs
 import ai.opencode.feature.transcript.markdown.sessionLinkTarget
 import ai.opencode.feature.transcript.SessionLinkTarget
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.rhobear.AnswerNote
+import ai.opencode.server.rhobear.RhobearAccountClient
+import ai.opencode.server.rhobear.RhobearAccountError
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import ai.opencode.server.OpenCodePairingLink
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeTranscriptItem
@@ -30,6 +41,34 @@ import java.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 
 // The browser, links, background work, and family updates.
+
+/** Keeps the thumb and tells RHOBEAR when its own model wrote the answer. The same thumb again takes it back; down always asks why. */
+private fun SessionFeature.voteTapped(state: State, action: Action.VoteTapped): Reduced<State, Action> {
+    val answer = action.texts.joinToString("\n\n")
+    if (answer.isBlank()) return Reduced(state)
+    haptics.play(Haptic.tap)
+    val votes = shared(SharedKeys.answerVotes)
+    val old = votes.value[action.replyID]
+    val new = action.vote.takeIf { it != old || it == AnswerVote.Down }
+    votes.update { if (new == null) it - action.replyID else it + (action.replyID to new) }
+    val account = shared(ServerSharedKeys.rhobearAccount).value
+    val writer = state.writer(action.replyID)?.takeIf { account != null && it.providerID == AnswerNote.PROVIDER }
+    val next = if (new != AnswerVote.Down) {
+        state
+    } else {
+        val model = writer?.let { AnswerVoteFeature.Model(it.id, state.modelName(action.replyID) ?: it.id) }
+        state.copy(answerVote = AnswerVoteFeature.State(answer = answer, model = model))
+    }
+    if (account == null || writer == null || new == old) return Reduced(next)
+    val cloud = dependency(RhobearAccountClient)
+    return Reduced(
+        next,
+        Effect.run {
+            // A thumb that doesn't arrive costs the person nothing: no message.
+            try { withContext(NonCancellable) { cloud.vote(account, writer.id, new) } } catch (_: RhobearAccountError) { }
+        },
+    )
+}
 
 /**
  * Opens a public web link in the app that claims it as a universal link, falling back to the in-app
@@ -185,6 +224,25 @@ internal fun SessionFeature.reduceBrowserAndBackgroundWork(state: State, action:
         // A page opening is a later navigation than any tap still waiting.
         is BrowserFeature.Action.Open -> dropLinkProbe(state)
         else -> Reduced(state)
+    }
+
+    is Action.VoteTapped -> voteTapped(state, action)
+
+    is Action.AnswerVoteSheet -> {
+        val sheet = state.answerVote
+        val asks = action.action == PresentationAction.Presented(AnswerVoteFeature.Action.TryAgainTapped)
+        if (!asks || sheet == null || state.session == null) {
+            Reduced(state)
+        } else {
+            haptics.play(Haptic.tap)
+            // It waits for a run to end, so it interrupts nothing.
+            submit(
+                messageID = serverID.messageID(),
+                text = AnswerVoteFeature.retryPrompt(localized(R.string.session_vote_retry_prompt), sheet.answer, sheet.reason),
+                attachments = emptyList(), files = emptyList(), delivery = OpenCodeDelivery.Queue, isRetry = false,
+                state = state.copy(answerVote = null),
+            )
+        }
     }
 
     is Action.ShellOutput, is Action.ReplyReport -> Reduced(state)

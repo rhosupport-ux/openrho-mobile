@@ -238,7 +238,7 @@ extension SessionFeature {
          .draftProjectTapped, .starterPromptTapped, .familyPicked, .subagentTapped, .familyRefreshRequested, .familyResponse, .sessionSnapshotUpdated,
          .familyRunStateChanged, .activeSessionsRead, .familySessionRenamed, .familySessionDeleted, .shellsResponse,
          .shellStarted, .shellEnded, .jobsResponse, .jobUpdated, .stopScriptTapped, .stopSubagentTapped, .stopFinished, .shellOutputTapped, .shellOutput,
-         .reportReplyTapped, .replyReport,
+         .reportReplyTapped, .replyReport, .voteTapped, .answerVote,
          .moveToBackgroundFinished, .autoBackgroundClaimLapsed, .composerAttachments,
          .forYouChoiceTapped, .failedSendRetryTapped, .failedSendEditTapped, .failedSendDeleteTapped,
          .failedSendMoveTapped, .missingFolderMoved, .missingFolderMoveFailed, .sessionMoved,
