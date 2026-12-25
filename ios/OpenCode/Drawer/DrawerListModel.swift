@@ -90,6 +90,9 @@ struct DrawerListRow: Equatable {
   /// Session List Options: the row is in Open, with its Close.
   var closable = false
 
+  /// The project its square shows. A Chat chat has a folder of its own that says nothing: no square.
+  var shownProject: OpenCodeProject? { session.agent == ChatSideModel.chatAgent ? nil : project }
+
   /// The row's project among every listed computer's.
   var groupID: String? {
     guard let project else { return nil }

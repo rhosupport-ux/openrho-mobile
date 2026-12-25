@@ -86,6 +86,8 @@ struct ChatSideHomeTests {
     state.sessionPages.search = SessionSearch(query: "chat", results: [chat, code])
     #expect(state.drawerSessions.pinned.map(\.id) == ["chat1"])
     #expect(state.visibleSessions.map(\.id) == ["chat1"])
+    // The pins are shared with every test.
+    state.pinnedSessionKeys = []
   }
 
   @Test func theFirstLookHasFourCases() {
@@ -148,7 +150,10 @@ struct ChatSideHomeTests {
   @Test func tappingASideRemembersIt() async {
     let state = home([session("a", agent: "build"), session("b", agent: "chat")], side: .code)
     let store = TestStore(initialState: state) { HomeFeature() }
-    await store.send(.chatSideTapped(.chat)) { $0.chatSide = .chat }
+    await store.send(.chatSideTapped(.chat)) {
+      $0.chatSide = .chat
+      $0.chatAgentServer = $0.server.persistenceID
+    }
     #expect(store.state.chatSide == .chat)
     #expect(store.state.storedChatSide == "chat")
   }

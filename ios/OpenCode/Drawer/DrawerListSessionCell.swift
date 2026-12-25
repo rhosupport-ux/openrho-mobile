@@ -165,7 +165,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
       reducedMotion: row.reducedMotion
     )
 
-    if let project = row.project {
+    if let project = row.shownProject {
       tile.isHidden = false
       tile.reducedMotion = row.reducedMotion
       tile.increasedContrast = row.increasedContrast
@@ -405,7 +405,7 @@ final class DrawerListSessionCell: UICollectionViewCell {
     let style = row.style
     let font = DrawerListFonts.font(style.row.rowFont.uiTextStyle, weight: row.selected ? .semibold : .regular, traits: traits)
     var line = ceil(font.lineHeight)
-    if row.project != nil {
+    if row.shownProject != nil {
       line = max(line, DrawerListProjectTile.side(base: style.row.projectIconSize, category: traits.preferredContentSizeCategory))
     }
     if row.detail != nil { line += wordsHeight(traits) + 4 }

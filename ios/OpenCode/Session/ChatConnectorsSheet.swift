@@ -26,8 +26,8 @@ struct ChatConnectorsSheet: View {
             }
             Text(
               costOf(shown) > 0
-                ? "Uses a little more in all: \(about(costOf(shown)))"
-                : "Adds nothing to an answer."
+                ? "What is on adds a little to every answer: about \(about(costOf(shown)).formatted()) tokens."
+                : "All off. Turn on what this chat needs. Each one adds a little to every answer."
             )
             .font(.footnote)
             .foregroundStyle(.secondary)
@@ -57,7 +57,7 @@ struct ChatConnectorsSheet: View {
           Text(does).font(.footnote).foregroundStyle(.secondary)
         }
         if connector.connected {
-          Text("Uses a little more: \(about(connector.tokens))")
+          Text("Reads a little more: \(about(connector.tokens).formatted()) tokens")
             .font(.footnote)
             .foregroundStyle(.secondary)
         } else {
