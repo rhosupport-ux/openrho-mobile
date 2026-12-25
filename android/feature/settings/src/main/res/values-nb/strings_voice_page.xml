@@ -2,16 +2,20 @@
 <resources>
     <string name="settings_voice_page_hears_footer">Det er mikrofonen i meldingsfeltet. I en direktesamtale lytter AI-en selv: %1$s.</string>
     <string name="settings_voice_page_free_note">Android hører deg og snakker; denne chattens egen modell svarer. Ingen nøkkel.</string>
+    <string name="settings_voice_page_free_value">Chattens modell</string>
     <string name="settings_voice_page_own_key_note">Med din egen %1$s-nøkkel</string>
     <string name="settings_voice_page_key_header">Nøkler for direktesamtale</string>
     <string name="settings_voice_page_key_footer">Bare en direkte talemodell trenger én. En OpenAI- eller xAI-nøkkel blir på denne enheten, en Google-nøkkel legges på datamaskinen din. For chattene dine fungerer enhver leverandør.</string>
     <string name="settings_voice_page_key_chats">Nøkler for chattene dine</string>
     <string name="settings_voice_page_key_google">Det er en Google-nøkkel. Google-samtaler kjører via datamaskinen din: legg til nøkkelen der.</string>
     <string name="settings_voice_page_key_chat">Det er en %1$s-nøkkel. Tale trenger en OpenAI-nøkkel.</string>
+    <string name="settings_voice_page_read_answers_footer">Hvert fullført svar i chatten du ser på blir lest opp av seg selv. Et trykk på høyttaleren under det stopper det.</string>
 
     <!-- Voices from every maker: Hears and Speaks -->
+    <string name="settings_voice_page_maker_on_computer">På datamaskinen din</string>
     <string name="settings_voice_page_maker_needs_key">Trenger en nøkkel på datamaskinen din</string>
     <string name="settings_voice_page_maker_make_key">Opprett en nøkkel hos %1$s</string>
+    <string name="settings_voice_page_maker_needs_update">Oppdater OpenRho på datamaskinen din for å se hva %1$s tilbyr.</string>
     <string name="settings_voice_page_maker_speaks_footer">Velg en modell og deretter en stemme for hvordan %1$s leser svarene dine.</string>
     <string name="settings_voice_page_maker_paid_play_footer">Avspillingsknappen spiller av én setning, ca. %1$d tegn, på din saldo hos %2$s.</string>
     <string name="settings_voice_page_maker_stop">Stopp %1$s</string>

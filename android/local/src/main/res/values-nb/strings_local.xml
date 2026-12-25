@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_chat_gone">Denne chatten er borte</string>
     <string name="local_chat_delete_failed">Kunne ikke slette denne samtalen</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Kunne ikke lagre chatten på denne %1$s</string>
     <string name="local_still_answering">Svarer fortsatt. Stopp den først, eller vent.</string>
     <string name="local_answering_elsewhere">Svarer fortsatt i en annen samtale. Stopp den først, eller vent.</string>
     <string name="local_text_only">Modellen på denne %1$s leser bare tekst. Send dette til datamaskinen din.</string>
@@ -10,8 +12,11 @@
     <string name="local_left_the_app">Svaret stoppet da du forlot appen. En modell på denne %1$s kan bare svare mens appen er åpen.</string>
     <string name="local_tool_stopped">Stanset</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_hand_over_too_old">%1$s kan ikke ta over en chat ennå. Oppdater OpenRho der.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Kunne ikke overdra chatten til %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_model_gone">Modellen til denne chatten er ikke lenger på denne %1$s. Velg en annen.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Påloggingen ble lukket, så ingenting ble endret. Trykk igjen når du er klar.</string>
