@@ -28,6 +28,10 @@
     <string name="drawer_delete_session_title">Delete “%1$s”?</string>
     <string name="drawer_delete_session_message">This removes the chat from the server for all clients.</string>
     <string name="drawer_new_session">New Chat</string>
+    <!-- Chat beside Code: the two sides, and the control's name for a screen reader. -->
+    <string name="drawer_side_chat">Chat</string>
+    <string name="drawer_side_code">Code</string>
+    <string name="drawer_side_label">Chat or Code</string>
     <string name="drawer_start_voice_call_description">Start Voice Call</string>
 
     <!-- Archived page -->

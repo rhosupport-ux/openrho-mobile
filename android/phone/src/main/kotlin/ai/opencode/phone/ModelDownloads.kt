@@ -143,6 +143,9 @@ object ModelDownloads {
         context.stopService(Intent(context, ModelDownloadService::class.java))
     }
 
+    /** The card as the job and the service carry it: one JSON string, files and all. */
+    internal fun cardJson(card: PhoneModelCard): String = json.encodeToString(PhoneModelCard.serializer(), card)
+
     internal fun command(cardJson: String?, allowsCellular: Boolean): Command? {
         synchronized(lock) { command }?.let { return it }
         val text = cardJson ?: return null
@@ -274,7 +277,7 @@ object ModelDownloads {
     private fun scheduleJob(context: Context, card: PhoneModelCard, allowsCellular: Boolean): Boolean {
         val scheduler = context.getSystemService(JobScheduler::class.java) ?: return false
         val extras = PersistableBundle().apply {
-            putString(EXTRA_CARD, json.encodeToString(PhoneModelCard.serializer(), card))
+            putString(EXTRA_CARD, cardJson(card))
             putBoolean(EXTRA_ALLOWS_CELLULAR, allowsCellular)
         }
         val info = JobInfo.Builder(JOB_ID, ComponentName(context, ModelDownloadJobService::class.java))
@@ -295,7 +298,7 @@ object ModelDownloads {
     private fun startService(context: Context, card: PhoneModelCard, allowsCellular: Boolean): Boolean {
         val intent = Intent(context, ModelDownloadService::class.java)
             .setAction(ACTION_START)
-            .putExtra(EXTRA_CARD, json.encodeToString(PhoneModelCard.serializer(), card))
+            .putExtra(EXTRA_CARD, cardJson(card))
             .putExtra(EXTRA_ALLOWS_CELLULAR, allowsCellular)
         return try {
             ContextCompat.startForegroundService(context, intent)

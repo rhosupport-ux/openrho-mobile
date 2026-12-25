@@ -200,6 +200,8 @@ fun DraftProjectList(
     /** The saved computers, the one in use first: with a second, the list leads with it. */
     computers: List<OpenCodeServer> = emptyList(),
     onPickComputer: (OpenCodeServer) -> Unit = {},
+    /** A Chat chat has no folder to pick: only the computer row shows. */
+    showsFolders: Boolean = true,
 ) {
     val reducedMotion = rememberReduceMotion()
     var order by remember { mutableStateOf(DraftProjectOrder()) }
@@ -238,7 +240,7 @@ fun DraftProjectList(
     if (computers.size > 1) {
         DraftComputerRow(computers = computers, iconWidth = iconWidth, onPick = onPickComputer)
     }
-    AnimatedContent(
+    if (showsFolders) AnimatedContent(
         targetState = reducedMotion && isComposing,
         transitionSpec = { fadeIn(Motion.reduced.animation(reduceMotion = true)) togetherWith fadeOut(Motion.reduced.animation(reduceMotion = true)) },
         label = "draftProjectsReduced",

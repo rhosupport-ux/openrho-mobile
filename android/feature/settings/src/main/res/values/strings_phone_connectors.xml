@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings › Connectors on this phone (iOS PhoneConnectorsView). %1$s after "this" is "phone" or "tablet". -->
+<resources>
+    <string name="settings_phone_connectors_title">Connectors on this %1$s</string>
+    <string name="settings_phone_connectors_intro">This %1$s talks to a connector directly. What a model writes to it leaves this %1$s; each time, it asks you first.</string>
+    <string name="settings_phone_connectors_no_model">No model here can use one yet. The ones that can say so on the page before this.</string>
+    <string name="settings_phone_connectors_ours">Connect RHOBEAR</string>
+    <string name="settings_phone_connectors_ours_more">Our own tools. You sign in once.</string>
+    <string name="settings_phone_connectors_ours_footer">Some of its tools use your RHOBEAR credit.</string>
+    <string name="settings_phone_connectors_another">Another One, by Its Address</string>
+    <string name="settings_phone_connectors_address_hint">https://example.com/mcp</string>
+    <string name="settings_phone_connectors_key">Key</string>
+    <string name="settings_phone_connectors_key_show">I Have a Key for It</string>
+    <string name="settings_phone_connectors_connect">Connect</string>
+    <string name="settings_phone_connectors_another_footer">Any MCP server works. If it wants a sign-in, its page opens. A key stays on this %1$s.</string>
+    <string name="settings_phone_connectors_pick">Pick its tools</string>
+    <string name="settings_phone_connectors_on">%1$d of %2$d tools on</string>
+    <string name="settings_phone_connectors_check">Check Again</string>
+    <string name="settings_phone_connectors_remove">Remove</string>
+    <string name="settings_phone_connectors_remove_title">Remove This Connector?</string>
+    <string name="settings_phone_connectors_remove_more">The models on this %1$s can no longer use %2$s, and you are signed out of it here.</string>
+    <string name="settings_phone_connectors_keep">Keep It</string>
+    <string name="settings_phone_connectors_footer">A model on a phone keeps up to %1$d tools apart. Turn on the ones you need.</string>
+</resources>

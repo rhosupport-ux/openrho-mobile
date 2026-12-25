@@ -760,6 +760,7 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
                 stopSessionWork,
                 loadModels.effect,
                 Effect.send(Action.AgentsRequested),
+                if (s.isChatSide) Effect.send(Action.ChatConnectorsRequested) else Effect.none(),
                 commands.effect,
                 outbox.effect,
                 Effect.run<Action> { dictation.prepare() },
@@ -776,6 +777,7 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
         s,
         Effect.merge(
             Effect.concatenate(stopSessionWork, Effect.send(Action.RefreshRequested(RefreshReason.Open))),
+            if (s.isChatSide) Effect.send(Action.ChatConnectorsRequested) else Effect.none(),
             outbox.effect,
         ),
     )

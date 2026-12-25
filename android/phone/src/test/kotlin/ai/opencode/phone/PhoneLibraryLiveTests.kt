@@ -3,6 +3,9 @@ package ai.opencode.phone
 import java.io.File
 import java.net.InetAddress
 import java.util.UUID
+import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import mockwebserver3.MockResponse
 import mockwebserver3.MockWebServer
@@ -13,6 +16,7 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Before
 import org.junit.Test
@@ -142,6 +146,49 @@ class PhoneLibraryLiveTests {
         val forwarded = second.takeRequest()
         assertEquals("cdn.test", forwarded.url.host)
         assertNull("The secret went to the file host.", forwarded.headers["Authorization"])
+        live.close()
+    }
+
+    /** A pause stops the pieces writing into the part folder and into every folder below it, and nothing beside it. */
+    @Test
+    fun testCancelStopsPiecesInSubFoldersOnly() = runBlocking {
+        val server = server()
+        server.enqueue(MockResponse.Builder().code(206).body("abcd").bodyDelay(3, TimeUnit.SECONDS).build())
+        server.enqueue(MockResponse.Builder().code(206).body("wxyz").bodyDelay(3, TimeUnit.SECONDS).build())
+        val part = File(folder, "abc.part").apply { mkdirs() }
+        val sibling = File(folder, "abc.part-other").apply { mkdirs() }
+        val live = session()
+        val first = async(Dispatchers.IO) {
+            runCatching {
+                live.perform(
+                    PhoneDownloadGuard.request(
+                        server.url("/repo/resolve/abc/speech.gguf").toString().toHttpUrl(),
+                        "bytes=0-3",
+                        null,
+                    ),
+                    File(part, ".f00000/00000"),
+                    allowsCellular = true,
+                )
+            }
+        }
+        val second = async(Dispatchers.IO) {
+            runCatching {
+                live.perform(
+                    PhoneDownloadGuard.request(
+                        server.url("/repo/resolve/abc/speech.gguf").toString().toHttpUrl(),
+                        "bytes=0-3",
+                        null,
+                    ),
+                    File(sibling, ".f00000/00000"),
+                    allowsCellular = true,
+                )
+            }
+        }
+        server.takeRequest()
+        server.takeRequest()
+        live.cancelDownloads(part)
+        assertTrue("The piece below the folder was not stopped.", first.await().isFailure)
+        assertTrue("A folder that only begins with the same letters was stopped.", second.await().isSuccess)
         live.close()
     }
 

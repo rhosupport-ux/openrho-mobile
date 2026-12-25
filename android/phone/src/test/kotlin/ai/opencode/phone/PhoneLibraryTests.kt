@@ -77,6 +77,20 @@ class PhoneLibraryTests {
     private fun savedFile(card: PhoneModelCard): ByteArray =
         File(File(folder, card.sha256), "model.gguf").readBytes()
 
+    /** Two of our apps share the folder: what the other one finished is ready here too. */
+    @Test
+    fun testAModelTheOtherAppFinishedIsReadyAfterWeRemovedIt() = runBlocking {
+        val payload = ByteArray(40) { it.toByte() }
+        val card = makeCard(payload)
+        val library = makeLibrary(FakeSession().apply { this.payload = payload })
+        library.load(card)
+        library.delete(card)
+        assertEquals(PhoneModelState.None, library.state(card))
+        makeLibrary(FakeSession().apply { this.payload = payload }, who = "other").load(card)
+        assertEquals(PhoneModelState.Ready, library.state(card))
+        assertEquals(listOf(card), library.ready())
+    }
+
     // MARK: - The whole job
 
     @Test

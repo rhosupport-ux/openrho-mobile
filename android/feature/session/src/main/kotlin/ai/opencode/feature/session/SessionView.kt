@@ -656,6 +656,7 @@ private fun SessionAttachmentMenu(
 ) {
     val isOpen = menu.plusMenuIsOpen
     var showsCamera by remember { mutableStateOf(false) }
+    var showsConnectors by remember { mutableStateOf(false) }
     val pasteboard = remember { dependency(ai.opencode.core.dependencies.PasteboardClient) }
     var opened by remember { mutableIntStateOf(0) }
     var tapped by remember { mutableIntStateOf(0) }
@@ -761,6 +762,10 @@ private fun SessionAttachmentMenu(
                 showsCamera = true
                 menu.closeAttachmentMenu()
             }
+            AttachmentMenuItem.Connectors -> {
+                menu.closeAttachmentMenu()
+                showsConnectors = true
+            }
             AttachmentMenuItem.Paste -> Unit
         }
     }
@@ -777,6 +782,7 @@ private fun SessionAttachmentMenu(
     if (showsCamera) {
         SessionAttachmentCamera(importer, onDismiss = { showsCamera = false }, onAdded = host::focusComposer)
     }
+    if (showsConnectors) SessionChatConnectorsSheet(store, onDismiss = { showsConnectors = false })
 }
 
 /** The + menu's rows, hanging from the + button. */
@@ -792,12 +798,14 @@ private fun SessionAttachmentDropdown(
     val wantsLocation by store.observe { it.pendingLocation != null || it.isLocating }
     val packageManager = LocalContext.current.packageManager
     val hasCamera = remember(packageManager) { packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
+    val showsConnectors by store.observe { it.chatConnectorsVisible }
     val items = sessionAttachmentMenuItems(
         hasCamera = hasCamera,
         supportsFileUploads = supportsFileUploads,
         wantsLocationAttachment = wantsLocation,
         keepingLocationRowWhileMenuCloses = menu.keepingLocationRow,
         clipboardHasImages = menu.clipboardHasImages,
+        showsConnectors = showsConnectors,
     )
     val hostView = LocalView.current
     val firstRow = remember { AccessibilityFocusTarget() }

@@ -3,6 +3,7 @@ package ai.opencode.server
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.strings.localized
 import ai.opencode.server.live.MarkdownImageCache
 import ai.opencode.server.live.markdownImageCacheKey
 import ai.opencode.server.live.requestActiveSessionIDs
@@ -23,7 +24,10 @@ import ai.opencode.server.live.requestCompactSession
 import ai.opencode.server.live.requestCompleteIntegrationOAuth
 import ai.opencode.server.live.requestConnectIntegrationKey
 import ai.opencode.server.live.requestContextUsage
+import ai.opencode.server.live.requestChatConnectors
 import ai.opencode.server.live.requestCreateSession
+import ai.opencode.server.live.requestCreateSessionAsAgent
+import ai.opencode.server.live.requestDefaultDirectory
 import ai.opencode.server.live.requestDeleteSession
 import ai.opencode.server.live.requestExportSession
 import ai.opencode.server.live.requestFamilyPendingRequests
@@ -73,6 +77,7 @@ import ai.opencode.server.live.requestSendDeliveredPrompt
 import ai.opencode.server.live.requestSendPrompt
 import ai.opencode.server.live.requestServerCapabilities
 import ai.opencode.server.live.requestSessionFamily
+import ai.opencode.server.live.requestSetChatConnector
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
 import ai.opencode.server.live.requestSetPushSessionMuted
@@ -109,6 +114,7 @@ import ai.opencode.server.model.OpenCodeAutocompleteCommand
 import ai.opencode.server.model.OpenCodeAutocompleteFile
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeAutocompleteSkill
+import ai.opencode.server.model.ChatConnectors
 import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeDirectoryListing
@@ -383,8 +389,30 @@ data class OpenCodeClient(
      * (`PUT` or `DELETE /api/experimental/push/device/:deviceID/session/:sessionID`).
      */
     val setPushSessionMuted: suspend (server: OpenCodeServer, deviceID: String, sessionID: String, muted: Boolean) -> Unit,
+    /**
+     * A Chat chat's connectors (`GET /api/experimental/chat-connectors`); a computer without the route
+     * throws an [OpenCodeClientError.isUnsupported] error, so the drawer leaves the entry out.
+     */
+    val chatConnectors: suspend (server: OpenCodeServer, directory: String?, sessionID: String?) -> ChatConnectors =
+        { _, _, _ -> throw chatConnectorsUnsupported },
+    /** Turns one connector on or off in one Chat chat (`POST /api/experimental/chat-connectors`). */
+    val setChatConnector: suspend (
+        server: OpenCodeServer,
+        directory: String?,
+        sessionID: String,
+        serverName: String,
+        on: Boolean,
+    ) -> Unit = { _, _, _, _, _ -> throw chatConnectorsUnsupported },
+    /** Creates a session as `agent` in `directory`, for the Chat side; null keeps [createSession] as it was. */
+    val createSessionAsAgent: (suspend (server: OpenCodeServer, directory: String, id: String?, agent: String) -> OpenCodeSession)? = null,
+    /** The folder the server was started in (`GET /api/location`); null when the read fails. */
+    val defaultDirectory: suspend (server: OpenCodeServer) -> String? = { null },
 ) {
     companion object Key : DependencyKey<OpenCodeClient> {
+        /** A computer that doesn't have the chat-connectors routes: the drawer leaves the entry out. */
+        val chatConnectorsUnsupported: OpenCodeClientError
+            get() = OpenCodeClientError(localized(R.string.server_error_chat_connectors_unsupported), isUnsupported = true)
+
         /** The cache key [cachedMarkdownImage] takes for a Markdown image on `server`. */
         fun markdownImageKey(server: OpenCodeServer, directory: String?, source: String): String =
             markdownImageCacheKey(server, directory, source).removePrefix("markdown:")
@@ -504,6 +532,10 @@ data class OpenCodeClient(
             offersPush = ::requestOffersPush,
             mutedPushSessions = ::requestMutedPushSessions,
             setPushSessionMuted = ::requestSetPushSessionMuted,
+            chatConnectors = ::requestChatConnectors,
+            setChatConnector = ::requestSetChatConnector,
+            createSessionAsAgent = ::requestCreateSessionAsAgent,
+            defaultDirectory = ::requestDefaultDirectory,
         )
 
         /**

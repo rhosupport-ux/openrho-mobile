@@ -8,6 +8,7 @@ import ai.opencode.phone.PhoneHTTPResult
 import ai.opencode.phone.PhoneLibrary
 import ai.opencode.phone.PhoneLibrarySession
 import ai.opencode.phone.PhoneModelCard
+import ai.opencode.phone.PhoneModelFile
 import ai.opencode.phone.pickedPhoneModelCards
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.ServerSharedKeys
@@ -16,6 +17,7 @@ import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import okhttp3.Request
@@ -48,6 +50,36 @@ class ThisPhoneTests {
     private fun ready(card: PhoneModelCard) {
         val folder = File(models, card.sha256).apply { mkdirs() }
         File(folder, "model.gguf").writeText("a model")
+        File(folder, "about.json").writeText(Json.encodeToString(PhoneModelCard.serializer(), card))
+    }
+
+    private fun voiceCard(): PhoneModelCard {
+        val files = listOf(
+            PhoneModelFile(path = "speech.gguf", bytes = 4, sha256 = "aa"),
+            PhoneModelFile(path = "hearing/model.bin", bytes = 4, sha256 = "bb"),
+        )
+        return PhoneModelCard(
+            name = "Voice model",
+            maker = "Test maker",
+            country = "Test country",
+            licence = "MIT",
+            repo = "test/voice-kit",
+            commit = "a".repeat(40),
+            file = "",
+            bytes = files.sumOf { it.bytes },
+            sha256 = PhoneModelCard.sha256(files),
+            usesTools = false,
+            files = files,
+        )
+    }
+
+    private fun readyVoice(card: PhoneModelCard) {
+        val folder = File(models, card.sha256).apply { mkdirs() }
+        for (file in card.files.orEmpty()) {
+            val target = File(folder, file.path)
+            target.parentFile?.mkdirs()
+            target.writeBytes(ByteArray(file.bytes.toInt()))
+        }
         File(folder, "about.json").writeText(Json.encodeToString(PhoneModelCard.serializer(), card))
     }
 
@@ -99,6 +131,18 @@ class ThisPhoneTests {
         assertFalse(phone.canRun)
         phone.use(small.sha256)
         assertFalse(isListed)
+    }
+
+    @Test fun aReadyVoiceIsNoChatModelAndDoesNotListThePhone() = runBlocking {
+        servers.set(listOf(computer))
+        val card = voiceCard()
+        readyVoice(card)
+        val phone = phone()
+        assertTrue("A voice of several files is no chat model.", phone.catalog().models.isEmpty())
+        phone.start()
+        delay(200)
+        assertFalse("A voice of several files does not make the phone able to answer.", isListed)
+        assertEquals(listOf(computer), servers.value)
     }
 
     @Test fun thePickedModelAnswersFirst() = runBlocking {

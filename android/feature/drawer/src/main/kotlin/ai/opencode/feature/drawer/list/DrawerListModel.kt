@@ -22,6 +22,7 @@ import ai.opencode.feature.session.words
 import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.friendlyName
+import ai.opencode.server.isThisPhone
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
@@ -183,6 +184,8 @@ data class DrawerListInputs(
     val sessionList: DrawerSessionListOptions? = null,
     /** The names of each saved server's models, by its persistence ID. */
     val modelNames: Map<String, ModelDisplayNames> = emptyMap(),
+    /** The side the drawer shows when the computer has both; null leaves the list as it always was. */
+    val chatSide: ai.opencode.server.chat.ChatSide? = null,
 )
 
 data class DrawerSessionListOptions(
@@ -357,6 +360,10 @@ data class DrawerListModel(
                     val prefix = other.server.persistenceID + "|"
                     for (session in other.snapshot.sessions) {
                         if (session.parentID != null || session.isArchived || prefix + session.id in state.hiddenSessionKeys) continue
+                        // This phone's own chats stand in Chat; every other computer's by its agent.
+                        val remoteSide = if (other.server.isThisPhone) ai.opencode.server.chat.ChatSide.Chat
+                        else ai.opencode.server.chat.sideOf(session.agent)
+                        if (inputs.chatSide != null && remoteSide != inputs.chatSide) continue
                         if (!seen.add(session.id)) continue
                         remoteRows[prefix + session.id] = DrawerListRow(
                             session = session,

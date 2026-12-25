@@ -36,6 +36,7 @@ import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
 import ai.opencode.feature.settings.keydoor.KeyDoorPresenter
+import ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsView
 import ai.opencode.feature.settings.phonemodels.PhoneModelsView
 import ai.opencode.feature.settings.serverdetails.ConnectorsSettingsView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
@@ -161,6 +162,7 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Connectors -> ConnectorsSettingsView(store)
         SettingsPage.Voice -> VoiceSettingsView(store)
         SettingsPage.PhoneModels -> PhoneModelsView(store)
+        SettingsPage.PhoneConnectors -> PhoneConnectorsView(store)
         is SettingsPage.VoiceProvider -> VoiceProviderDetailPage(store, page.opensAccount)
         SettingsPage.VoiceAccount -> VoiceProviderAccountPage(store)
         SettingsPage.VoiceDelegator -> VoiceDelegatorSettingsPage(store)
@@ -342,6 +344,10 @@ private fun SettingsRootPage(store: SettingsStore) {
                 SettingsDivider(inset = true)
                 SettingsRow(stringResource(R.string.settings_phone_models_title, ThisDevice.name), "iphone", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.PhoneModels)) {
                     push(SettingsPage.PhoneModels)
+                }
+                SettingsDivider(inset = true)
+                SettingsRow(stringResource(R.string.settings_phone_connectors_title, ThisDevice.name), "link", SettingsTint.Teal, modifier = returnFocus.on(SettingsPage.PhoneConnectors)) {
+                    push(SettingsPage.PhoneConnectors)
                 }
                 if (notificationPermission != null) {
                     SettingsDivider(inset = true)

@@ -60,6 +60,15 @@ class ThisPhone(
 
     val server = LocalServer(chats, makeTalk = ::talk)
 
+    /** The connectors the models on this phone may use, and which of their tools are on. */
+    val connectors: PhoneConnectorBook by lazy {
+        PhoneConnectorBook(
+            file = File(chats.parentFile ?: File("."), "connectors.json"),
+            reach = phoneConnectorReach(),
+            changed = { scope.launch { server.toolsChanged() } },
+        )
+    }
+
     /** False on a device the engine isn't made for: the models page says so and offers nothing. */
     val canRun: Boolean get() = engine.isHere
 
@@ -78,7 +87,7 @@ class ThisPhone(
     }
 
     suspend fun catalog(): OpenCodeModelCatalog {
-        val offered = library.ready().map { OpenCodeModel(modelID = it.sha256, providerID = PROVIDER_ID, name = it.name, providerName = thisPhoneName()) }
+        val offered = library.chatModels().map { OpenCodeModel(modelID = it.sha256, providerID = PROVIDER_ID, name = it.name, providerName = thisPhoneName()) }
         val picked = inUse
         return OpenCodeModelCatalog(models = offered, defaultModel = offered.firstOrNull { it.modelID == picked } ?: offered.firstOrNull())
     }
@@ -113,14 +122,18 @@ class ThisPhone(
         always: Set<String>,
         ask: suspend (ToolQuestion) -> ToolAnswer,
     ): Talk {
-        val files = library.ready()
+        val files = library.chatModels()
         val wanted = model?.id ?: inUse
         val card = files.firstOrNull { it.sha256 == wanted } ?: files.firstOrNull().takeIf { wanted == null }
         val file = card?.let { library.path(it) }
         if (card == null || file == null) {
             throw OpenCodeClientError(localized(if (files.isEmpty()) R.string.local_no_model else R.string.local_model_gone, ThisDevice.name))
         }
-        val chat = PhoneChat(running(card, file), instructions(), history, always = always, ask = ask)
+        val chat = PhoneChat(
+            running(card, file), instructions(), history,
+            tools = if (card.usesTools) connectors.tools() else emptyList(),
+            always = always, ask = ask,
+        )
         return { chat.send(it) }
     }
 
@@ -139,7 +152,7 @@ class ThisPhone(
 
     // MARK: The row in the server list
 
-    private suspend fun canAnswer(): Boolean = canRun && library.ready().isNotEmpty()
+    private suspend fun canAnswer(): Boolean = canRun && library.chatModels().isNotEmpty()
 
     /** At launch: nothing is read or started for a person who never opened the page. */
     fun startIfUsed() {

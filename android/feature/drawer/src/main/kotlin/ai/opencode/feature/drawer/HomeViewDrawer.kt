@@ -63,7 +63,9 @@ import ai.opencode.feature.drawer.style.DrawerSectionBreak
 import ai.opencode.feature.drawer.style.DrawerTunables
 import ai.opencode.feature.drawer.switcher.ServerFlowTitle
 import ai.opencode.feature.session.ComposerTunables
+import ai.opencode.feature.settings.SettingsSegmentedControl
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
+import ai.opencode.server.chat.ChatSide
 import ai.opencode.feature.voice.FloatingCallCenter
 import ai.opencode.feature.voice.floatingCallDrawerButton
 import androidx.compose.animation.AnimatedVisibility
@@ -280,6 +282,8 @@ fun HomeDrawer(
         drawerOtherServers(savedServers, hiddenServerIDs, cachedSnapshots, serverID)
     }
     val modelNames by remember { shared(ModelDisplayNames.modelDisplayNamesByServer).flow }.collectAsState()
+    val chatSides by store.observe { it.chatSides }
+    val activeChatSide by store.observe { it.activeChatSide }
     val inputs = DrawerListInputs(
         modelNames = modelNames,
         sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen && sessionListExperiment, grouping, otherServers) else null,
@@ -289,6 +293,7 @@ fun HomeDrawer(
         alwaysShowsHeaders = DrawerTunables.sectionBreak == DrawerSectionBreak.Header,
         serverSwap = serverSwapTarget,
         checkedIDs = selection.ids,
+        chatSide = if (chatSides.size > 1) activeChatSide else null,
     )
     val actions = remember(store, viewState) {
         DrawerListActions(
@@ -373,32 +378,47 @@ fun HomeDrawer(
                 scrollState = viewState.headerScroll,
                 modifier = Modifier.matchParentSize(),
             )
-            Box(
+            Column(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = DrawerMetrics.rowEdge)
                     .padding(top = insetTop + DrawerHeaderTop, bottom = DrawerTunables.headerBottom),
-                contentAlignment = Alignment.CenterEnd,
             ) {
-                SelectionHeaderSwap(
-                    active = selection.isActive,
-                    bar = {
-                        val (main, overflow) = selectionActions(store, selection, pins = !inboxSidebarOn)
-                        DrawerSelectionBar(count = shownCount, onClose = selection::clear, actions = main, overflow = overflow)
-                    },
-                ) {
-                    val titleModifier = Modifier
-                        .fillMaxWidth()
-                        .padding(start = DrawerMetrics.textInset, end = DrawerSearchPillDefaults.size + DrawerTunables.searchGap)
-                        .drawerSearchTitleFade(viewState.search)
-                    ServerFlowTitle(store = store, onManage = viewState::manageServers, modifier = titleModifier)
-                    DrawerSearchPill(
-                        state = viewState.search,
-                        text = search,
-                        onTextChange = { store.send(HomeFeature.Action.SearchChanged(it)) },
-                        reducedMotion = reducedMotion,
-                        onEnd = viewState::endSearch,
-                        keyboardHold = viewState.keyboardHold,
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
+                    SelectionHeaderSwap(
+                        active = selection.isActive,
+                        bar = {
+                            val (main, overflow) = selectionActions(store, selection, pins = !inboxSidebarOn)
+                            DrawerSelectionBar(count = shownCount, onClose = selection::clear, actions = main, overflow = overflow)
+                        },
+                    ) {
+                        val titleModifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = DrawerMetrics.textInset, end = DrawerSearchPillDefaults.size + DrawerTunables.searchGap)
+                            .drawerSearchTitleFade(viewState.search)
+                        ServerFlowTitle(store = store, onManage = viewState::manageServers, modifier = titleModifier)
+                        DrawerSearchPill(
+                            state = viewState.search,
+                            text = search,
+                            onTextChange = { store.send(HomeFeature.Action.SearchChanged(it)) },
+                            reducedMotion = reducedMotion,
+                            onEnd = viewState::endSearch,
+                            keyboardHold = viewState.keyboardHold,
+                        )
+                    }
+                }
+                val chatSides by store.observe { it.chatSides }
+                if (chatSides.size > 1) {
+                    val activeSide by store.observe { it.activeChatSide }
+                    val chat = stringResource(R.string.drawer_side_chat)
+                    val code = stringResource(R.string.drawer_side_code)
+                    SettingsSegmentedControl(
+                        options = chatSides,
+                        selected = activeSide,
+                        title = { if (it == ChatSide.Chat) chat else code },
+                        onSelect = { store.send(HomeFeature.Action.ChatSideTapped(it)) },
+                        accessibilityLabel = stringResource(R.string.drawer_side_label),
+                        modifier = Modifier.padding(top = 8.dp, start = DrawerMetrics.textInset),
                     )
                 }
             }

@@ -66,6 +66,19 @@ fun OpenCodeClient.answering(phone: LocalServer, models: suspend () -> OpenCodeM
         takesThinkingAsks = { server -> !server.isThisPhone && computer.takesThinkingAsks(server) },
         offersForYou = { server -> !server.isThisPhone && computer.offersForYou(server) },
         createSession = { server, directory, id -> server.pick({ phone.create(id) }, { computer.createSession(server, directory, id) }) },
+        createSessionAsAgent = { server, directory, id, agent ->
+            server.pick(
+                { phone.create(id) },
+                { computer.createSessionAsAgent?.invoke(server, directory, id, agent) ?: computer.createSession(server, directory, id) },
+            )
+        },
+        defaultDirectory = { server -> server.pick({ LocalServer.DIRECTORY }, { computer.defaultDirectory(server) }) },
+        chatConnectors = { server, directory, sessionID ->
+            server.pick({ throw OpenCodeClient.chatConnectorsUnsupported }, { computer.chatConnectors(server, directory, sessionID) })
+        },
+        setChatConnector = { server, directory, sessionID, serverName, on ->
+            server.pick({ throw OpenCodeClient.chatConnectorsUnsupported }, { computer.setChatConnector(server, directory, sessionID, serverName, on) })
+        },
         getSession = { server, id -> server.pick({ phone.session(id) }, { computer.getSession(server, id) }) },
         deleteSession = { server, id -> server.pick({ phone.delete(id) }, { computer.deleteSession(server, id) }) },
         renameSession = { server, id, title -> server.pick({ phone.rename(id, title) }, { computer.renameSession(server, id, title) }) },

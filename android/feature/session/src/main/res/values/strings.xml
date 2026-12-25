@@ -380,6 +380,20 @@
     <string name="session_move_failed_reason">Couldn’t move the chat</string>
     <string name="session_delivery_waiting_to_send">Waiting to send</string>
     <string name="session_create_failed">Couldn’t create the chat.</string>
+    <!-- Chat beside Code: an older computer refuses a new Chat chat. -->
+    <string name="session_chat_needs_newer">Update OpenRho on this computer to start something here.</string>
+    <!-- %1$s is the connector's name. -->
+    <string name="session_chat_connector_failed">Couldn’t turn on %1$s. The message waits.</string>
+    <string name="session_chat_connectors_title">Connectors</string>
+    <string name="session_chat_connectors_loading">Loading…</string>
+    <string name="session_chat_connectors_empty">This computer offers no connectors.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_each">Uses a little more: %1$s</string>
+    <string name="session_chat_connectors_not_ready">Not connected</string>
+    <string name="session_chat_connectors_connect_hint">Connect it on your computer.</string>
+    <!-- %1$s is a rounded number, such as 290. -->
+    <string name="session_chat_connectors_cost">Uses a little more in all: %1$s</string>
+    <string name="session_chat_connectors_free">Adds nothing to an answer.</string>
     <string name="session_switch_agent_failed">Couldn’t switch agent: %1$s</string>
     <string name="session_switch_model_failed">Couldn’t switch model: %1$s</string>
     <string name="session_pending_send_now_failed_details">Couldn’t send the pending message now: %1$s</string>

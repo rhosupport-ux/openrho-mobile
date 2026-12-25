@@ -1,9 +1,13 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.feature.session.primaryAgents
+import ai.opencode.server.chat.CHAT_AGENT
 import ai.opencode.server.EventStreamFocusClient
 import ai.opencode.feature.session.*
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.dependency
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.diagnostics.LabMarks
 import ai.opencode.core.log.AppLog
 import ai.opencode.core.store.Effect
@@ -97,6 +101,24 @@ private fun HomeFeature.fullBody(): Reducer<State, Action> =
             if (old == null || new != null) Reduced(state) else Reduced(settingsClosed(old, state))
         }
         .onChange({ it.search }) { _, _, state -> sessionSearchChanged(state) }
+        // The side the drawer shows is kept on this phone; the first look is stored once the list is read.
+        .onChange({ it.chatSide }) { _, new, state ->
+            if (new != null && shared(SharedKeys.chatSide).value != new.rawValue) shared(SharedKeys.chatSide).set(new.rawValue)
+            Reduced(state)
+        }
+        .onChange({ it.sessionDetail?.primaryAgents.orEmpty() }) { _, agents, state ->
+            val knows = if (agents.any { it.id == CHAT_AGENT }) state.server.persistenceID else null
+            // An empty list is one not read yet, and says nothing.
+            Reduced(if (agents.isEmpty() || state.chatAgentServer == knows) state else state.copy(chatAgentServer = knows))
+        }
+        .onChange({ it.firstLookChatSide }) { _, new, state ->
+            if (new == null || state.chatSide != null) {
+                Reduced(state)
+            } else {
+                if (shared(SharedKeys.chatSide).value != new.rawValue) shared(SharedKeys.chatSide).set(new.rawValue)
+                Reduced(state.copy(chatSide = new))
+            }
+        }
         // Only the screen on top shows its transcript: a subagent pushed over it, its browser or
         // Settings covers it (what arrives is new there).
         .onChange({ it.transcriptCoverIsStale }) { _, _, state ->

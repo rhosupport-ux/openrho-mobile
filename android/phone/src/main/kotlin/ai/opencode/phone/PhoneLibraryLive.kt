@@ -102,8 +102,10 @@ class PhoneLibraryLiveSession(
 
     private val active = ConcurrentHashMap<String, MutableSet<Call>>()
 
+    private fun folderKey(folder: File): String = folder.absolutePath.trimEnd(File.separatorChar)
+
     private fun callsIn(folder: File): MutableSet<Call> =
-        active.computeIfAbsent(folder.absolutePath) { ConcurrentHashMap.newKeySet() }
+        active.computeIfAbsent(folderKey(folder)) { ConcurrentHashMap.newKeySet() }
 
     override suspend fun perform(request: Request, writeBodyTo: File?, allowsCellular: Boolean): PhoneHTTPResult {
         if (!allowsCellular && device.isMetered()) throw PhoneModelFailure.NeedsWiFi
@@ -111,9 +113,17 @@ class PhoneLibraryLiveSession(
         return withContext(Dispatchers.IO) { execute(request, writeBodyTo, job) }
     }
 
-    /** Stops the downloads writing into this folder now. A piece that was not finished is fetched again later. */
+    /**
+     * Stops the downloads writing into this folder now, and into every folder below it. A piece that was not
+     * finished is fetched again later.
+     */
     override suspend fun cancelDownloads(inFolder: File) {
-        active[inFolder.absolutePath]?.toList()?.forEach { it.cancel() }
+        val prefix = folderKey(inFolder)
+        for ((path, calls) in active) {
+            if (path == prefix || path.startsWith(prefix + File.separator)) {
+                calls.toList().forEach { it.cancel() }
+            }
+        }
     }
 
     override suspend fun freeBytes(inFolder: File): Long = device.freeBytes(inFolder)
@@ -208,7 +218,7 @@ class PhoneLibraryLiveSession(
 
     private fun untrack(writeBodyTo: File?, call: Call) {
         val part = writeBodyTo?.parentFile ?: return
-        active[part.absolutePath]?.remove(call)
+        active[folderKey(part)]?.remove(call)
     }
 
     private data class ByteRange(val start: Long, val end: Long) {

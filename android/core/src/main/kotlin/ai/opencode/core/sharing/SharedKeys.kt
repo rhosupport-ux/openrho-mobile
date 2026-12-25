@@ -146,6 +146,9 @@ object SharedKeys {
 
     /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
     val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
+
+    /** The side the drawer last showed: `chat` or `code`. Null until the first look or a press chooses one. */
+    val chatSide = SharedKey.appStorage<String?>("chat-side", null)
 }
 
 /**

@@ -205,7 +205,7 @@ internal suspend fun requestGetSession(server: OpenCodeServer, sessionID: String
 @Serializable private data class ArchiveBody(val archived: Boolean)
 @Serializable private data class IdleBody(val idle: Long)
 @Serializable private data class MessageIDBody(val messageID: String)
-@Serializable private data class CreateBody(val id: String? = null, val location: Location) {
+@Serializable private data class CreateBody(val id: String? = null, val location: Location, val agent: String? = null) {
     @Serializable data class Location(val directory: String)
 }
 
@@ -314,12 +314,16 @@ internal suspend fun requestViewSession(server: OpenCodeServer, sessionID: Strin
     }
 }
 
-internal suspend fun requestCreateSession(server: OpenCodeServer, directory: String, id: String?): OpenCodeSession {
+internal suspend fun requestCreateSession(server: OpenCodeServer, directory: String, id: String?): OpenCodeSession =
+    requestCreateSessionAsAgent(server, directory, id, agent = null)
+
+/** Creates a session as `agent` (`POST /api/session` with `agent`), which the engine runs the chat with. */
+internal suspend fun requestCreateSessionAsAgent(server: OpenCodeServer, directory: String, id: String?, agent: String?): OpenCodeSession {
     // With a client-made ID the server returns the existing session on a repeat; without one a retry could create a second.
     val payload = request<DataPayload<SessionPayload>>(
         "/api/session",
         method = "POST",
-        body = encodedBody(CreateBody(id, CreateBody.Location(directory))),
+        body = encodedBody(CreateBody(id, CreateBody.Location(directory), agent)),
         idempotency = if (id == null) RequestIdempotency.Unsafe else RequestIdempotency.Idempotent,
         server = server,
     )

@@ -49,4 +49,5 @@ val State.recentProjects: List<OpenCodeProject>
     }
 
 /** A draft's project can change until its first send leaves; a call started here creates the session in it straight away. */
-val State.canChooseProject: Boolean get() = session == null && outboxDraftID == null && callSessionID == null && items.isEmpty()
+val State.canChooseProject: Boolean get() =
+    session == null && outboxDraftID == null && callSessionID == null && items.isEmpty() && !isChatSide

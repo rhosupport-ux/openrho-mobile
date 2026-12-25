@@ -41,10 +41,12 @@ data class PhoneModelUpdate(val card: PhoneModelCard, val state: PhoneModelState
 /**
  * Fetches, checks, keeps and deletes model files in one folder that two of our apps may share.
  *
- * The folder holds `<sha256>/model.gguf` and `about.json` for a model that is ready, and `<sha256>.part/`
- * with numbered pieces while it is being fetched. A finished piece is kept, so a pause or a restart of the
- * app continues from what is on disk. No file locks are used: a small `loading.json` says who is fetching
- * and since when, and is ignored after fifteen minutes without change.
+ * The folder holds `<sha256>/model.gguf` and `about.json` for a model of one file that is ready, and
+ * `<sha256>/<path>` for every file of a model of several files. While it is fetched, `<sha256>.part/` holds
+ * numbered pieces: in the part folder itself for a model of one file, and in one hidden sub-folder per file for a
+ * model of several. A finished piece is kept, so a pause or a restart of the app continues from what is on disk.
+ * No file locks are used: a small `loading.json` says who is fetching and since when, and is ignored after
+ * fifteen minutes without change.
  *
  * Pass the app's package name as [who] so two instances of the same app do not refuse each other.
  */
@@ -71,6 +73,9 @@ class PhoneLibrary(
         const val atOnceSignedIn: Int = 3
 
         const val DEFAULT_WHO: String = "phone-library"
+
+        /** The mark beside a joined file that says it was checked. It goes before the model folder is moved into place. */
+        private const val checkedName: String = "checked"
     }
 
     private val pieceBytes: Long = maxOf(1L, pieceBytes)
@@ -100,15 +105,35 @@ class PhoneLibrary(
         emitAll(changes.filter { it.first > start.first }.map { it.second })
     }
 
-    /** The model file, only when it is ready. */
+    /** The model file, only when it is ready. Null for a model of several files: use [folder] and its paths. */
     suspend fun path(card: PhoneModelCard): File? {
         remember(card)
+        if (!card.files.isNullOrEmpty()) return null
         val model = modelFile(card.sha256)
         return if (model.isFile) model else null
     }
 
-    /** The models that can answer now. */
+    /** The model's folder, only when every file of it is there with its size. */
+    suspend fun folder(card: PhoneModelCard): File? {
+        remember(card)
+        val ready = readyFolder(card.sha256)
+        val files = card.files
+        if (!files.isNullOrEmpty()) {
+            for (file in files) {
+                val path = File(ready, file.path)
+                if (!path.isFile || fileSize(path) != file.bytes) return null
+            }
+            return ready
+        }
+        val model = File(ready, "model.gguf")
+        return if (model.isFile) ready else null
+    }
+
+    /** Every model whose files are all here and checked. */
     suspend fun ready(): List<PhoneModelCard> = snapshot().filter { it.state == PhoneModelState.Ready }.map { it.card }
+
+    /** The models that can answer in a chat now. A model of several files is a voice or an ear: it is no chat model. */
+    suspend fun chatModels(): List<PhoneModelCard> = ready().filter { it.files.isNullOrEmpty() }
 
     /** Everything the models take in the folder, in bytes. */
     suspend fun usedBytes(): Long = withContext(Dispatchers.IO) { sizeOfItem(folder) }
@@ -165,7 +190,7 @@ class PhoneLibrary(
             runCatching { session.cancelDownloads(partFolder(sha)) }
             runCatching { job.join() }
         }
-        val done = pieceBytesOnDisk(sha)
+        val done = doneBytes(card)
         broadcast {
             if (current[sha] != PhoneModelState.Ready && (wasLoading || done > 0)) {
                 current[sha] = PhoneModelState.Paused(done, card.bytes)
@@ -211,8 +236,9 @@ class PhoneLibrary(
 
     private suspend fun run(card: PhoneModelCard, allowsCellular: Boolean, token: String?) {
         val sha = card.sha256.lowercase()
-        val model = modelFile(sha)
-        if (model.isFile) {
+        // A card whose list does not add up is refused before anything is asked of the network.
+        card.refusal()?.let { throw fail(card, it) }
+        if (folderIsReady(card, readyFolder(sha))) {
             setState(PhoneModelState.Ready, card)
             return
         }
@@ -225,8 +251,9 @@ class PhoneLibrary(
             throw fail(card, PhoneModelFailure.Other("The folder for models could not be made."))
         }
         val free = runCatching { session.freeBytes(folder) }.getOrDefault(0L)
-        // What is already here takes no more room.
-        val needed = maxOf(0L, card.bytes - pieceBytesOnDisk(sha)) + spareBytes
+        // What is already here takes no more room. Joining needs no second copy: each piece goes as soon as it is
+        // written, so there is only ever one piece twice, and the spare room holds that.
+        val needed = added(maxOf(0L, card.bytes - doneBytes(card)), spareBytes)
         if (free < needed) throw fail(card, PhoneModelFailure.NoSpace(needed = needed, free = free))
         val part = partFolder(sha)
         try {
@@ -241,7 +268,7 @@ class PhoneLibrary(
         } catch (error: Throwable) {
             releaseClaim(part)
             if (isPaused(sha)) {
-                setState(PhoneModelState.Paused(pieceBytesOnDisk(sha), card.bytes), card)
+                setState(PhoneModelState.Paused(doneBytes(card), card.bytes), card)
                 throw CancellationException("paused")
             }
             if (isStopping(sha)) throw CancellationException("deleted")
@@ -264,36 +291,66 @@ class PhoneLibrary(
         allowsCellular: Boolean,
         token: String?,
     ) {
+        val places = places(card, part)
         val missing = mutableListOf<PieceJob>()
-        val joined = joinedPieces(part, pieceBytes, card.bytes)
-        var done = minOf(card.bytes, joined * pieceBytes)
-        val count = pieceCount(card.bytes)
-        for (index in joined until count) {
-            val destination = File(part, pieceName(index))
-            val expected = pieceLength(index, card.bytes)
-            val have = fileSize(destination)
-            if (have == expected) {
-                done += expected
+        var done = 0L
+        val toJoin = mutableListOf<FilePlace>()
+        for (place in places) {
+            val file = place.file
+            if (place.mark) place.folder.mkdirs()
+            val joined = File(place.folder, "model.gguf")
+            var joinedSize = fileSize(joined)
+            if (place.mark && joinedSize == 0L && !joined.exists()) {
+                // An app that was ended while the files were being put at their paths left this one there already.
+                val arranged = File(part, file.path)
+                if (fileSize(arranged) == file.bytes && arranged.renameTo(joined)) {
+                    joinedSize = file.bytes
+                }
+            }
+            if (joinedSize == file.bytes) {
+                // Joined already. It is read again only when it was not marked as checked.
+                if (place.mark && File(place.folder, checkedName).isFile) {
+                    done += file.bytes
+                    continue
+                }
+                done += file.bytes
+                toJoin.add(place)
                 continue
             }
-            if (have != 0L) destination.delete()
-            missing.add(PieceJob(index, destination, range(index, card.bytes), expected))
+            val pieces = joinedPieces(place.folder, pieceBytes, file.bytes)
+            done += minOf(file.bytes, pieces.toLong() * pieceBytes)
+            val count = pieceCount(file.bytes)
+            for (index in pieces until count) {
+                val destination = File(place.folder, pieceName(index))
+                val expected = pieceLength(index, file.bytes)
+                val have = fileSize(destination)
+                if (have == expected) {
+                    done += expected
+                    continue
+                }
+                if (have != 0L) destination.delete()
+                missing.add(PieceJob(index, file, destination, range(index, file.bytes), expected))
+            }
+            toJoin.add(place)
         }
+        // Every missing piece of every file goes to the session in one call, so a free download hands them all over
+        // at once.
         setState(PhoneModelState.Loading(done, card.bytes), card)
         if (missing.isNotEmpty()) fetch(missing, card, part, allowsCellular, token)
         setState(PhoneModelState.Checking, card)
-        val hash = withContext(Dispatchers.IO) { join(part, count, pieceBytes, card.bytes) }
-        if (!hash.equals(card.sha256, ignoreCase = true)) {
-            part.deleteRecursively()
-            throw PhoneModelFailure.WrongFile
+        for (place in toJoin) {
+            val count = pieceCount(place.file.bytes)
+            // Seconds of reading and writing: not on the lock, or a chat asking for its model would wait for it.
+            val hash = withContext(Dispatchers.IO) { join(place.folder, count, pieceBytes, place.file.bytes) }
+            if (!hash.equals(place.file.sha256, ignoreCase = true)) {
+                // Only this file is thrown away. The files before it stay checked, and the next try fetches only it.
+                place.folder.deleteRecursively()
+                throw PhoneModelFailure.WrongFile
+            }
+            if (place.mark) File(place.folder, checkedName).writeBytes(ByteArray(0))
         }
         File(part, "loading.json").delete()
-        val ready = readyFolder(card.sha256)
-        if (ready.isDirectory) {
-            part.deleteRecursively()
-        } else if (!part.renameTo(ready)) {
-            throw PhoneModelFailure.Other("The file could not be moved into place.")
-        }
+        moveIntoPlace(card, part, places)
         AppLog.network.info { "Model ${card.sha256.take(8)} ready" }
         setState(PhoneModelState.Ready, card)
     }
@@ -316,7 +373,7 @@ class PhoneLibrary(
                         if (index >= jobs.size) break
                         downloadPiece(jobs[index], card, token, session, allowsCellular)
                         runCatching { writeClaim(part) }
-                        setState(PhoneModelState.Loading(pieceBytesOnDisk(card.sha256), card.bytes), card)
+                        setState(PhoneModelState.Loading(doneBytes(card), card.bytes), card)
                     }
                 }
             }
@@ -334,16 +391,17 @@ class PhoneLibrary(
         session: PhoneLibrarySession,
         allowsCellular: Boolean,
     ) {
-        val resolve = resolveURL(card)
+        val repo = job.file.repo ?: card.repo
+        val resolve = resolveURL(card, job.file)
         // Without a secret the website's redirect may be followed, so every piece gets a fresh address.
         val base = if (token == null) {
             resolve
         } else {
-            signedAddress(resolve, card, token, session, allowsCellular)
+            signedAddress(resolve, repo, token, session, allowsCellular)
         }
         currentCoroutineContext().ensureActive()
         val result = session.perform(PhoneDownloadGuard.request(base, job.range, token), job.destination, allowsCellular)
-        val failure = PhoneLibraryHTTP.failure(result, card.repo)
+        val failure = PhoneLibraryHTTP.failure(result, repo)
         if (failure != null) {
             job.destination.delete()
             throw failure
@@ -357,13 +415,13 @@ class PhoneLibrary(
     /** Where the file host keeps a file behind a sign-in. Only this question carries the secret. */
     private suspend fun signedAddress(
         resolve: HttpUrl,
-        card: PhoneModelCard,
+        repo: String,
         token: String?,
         session: PhoneLibrarySession,
         allowsCellular: Boolean,
     ): HttpUrl {
         val head = session.perform(PhoneDownloadGuard.request(resolve, "bytes=0-0", token), null, allowsCellular)
-        PhoneLibraryHTTP.failure(head, card.repo)?.let { throw it }
+        PhoneLibraryHTTP.failure(head, repo)?.let { throw it }
         if (head.status == 200 || head.status == 206) return head.url
         val location = head.header("location")
             ?: throw PhoneModelFailure.Other("The website did not say where the file is.")
@@ -419,24 +477,26 @@ class PhoneLibrary(
 
     private fun stateLocked(card: PhoneModelCard): PhoneModelState {
         val sha = card.sha256.lowercase()
-        // The file on disk is the truth about being ready.
-        if (modelFile(sha).isFile) {
+        // The files on disk are the truth about being ready: our other app may have finished the model.
+        if (folderIsReady(card, readyFolder(sha))) {
             current[sha] = PhoneModelState.Ready
             return PhoneModelState.Ready
         }
         val known = current[sha]
-        if (known is PhoneModelState.Ready) {
-            // The other app removed it. Say so at once instead of pointing at a file that is gone.
-            current[sha] = PhoneModelState.None
-            return PhoneModelState.None
+        if (known != null) {
+            if (known == PhoneModelState.Ready) {
+                // The other app removed a file of it. Say so at once instead of pointing at a model that is gone.
+                current[sha] = PhoneModelState.None
+                return PhoneModelState.None
+            }
+            return known
         }
-        return known ?: diskStateLocked(card)
+        return diskStateLocked(card)
     }
 
     private fun diskStateLocked(card: PhoneModelCard): PhoneModelState {
-        val sha = card.sha256.lowercase()
-        if (modelFile(sha).isFile) return PhoneModelState.Ready
-        val done = pieceBytesOnDisk(sha)
+        if (folderIsReady(card, readyFolder(card.sha256))) return PhoneModelState.Ready
+        val done = doneBytes(card)
         if (done > 0) return PhoneModelState.Paused(done, card.bytes)
         return PhoneModelState.None
     }
@@ -511,17 +571,41 @@ class PhoneLibrary(
         return "bytes=$start-$end"
     }
 
-    private fun pieceBytesOnDisk(sha: String): Long {
-        val part = partFolder(sha)
-        val names = part.list() ?: return 0
+    /**
+     * Bytes of the card that are on disk: whole pieces of every file, and the whole pieces of a file that was being
+     * joined when the app ended. The progress of the whole card is one sum.
+     */
+    private fun doneBytes(card: PhoneModelCard): Long {
+        val part = partFolder(card.sha256)
+        val files = card.files
+        if (files.isNullOrEmpty()) return partBytes(part, pieceBytes, card.bytes)
         var total = 0L
-        for (name in names) {
-            if (name.isNotEmpty() && name.all { it.isDigit() }) total += fileSize(File(part, name))
+        for ((index, file) in files.withIndex()) {
+            total = added(total, partBytes(File(part, fileFolder(index)), pieceBytes, file.bytes))
         }
-        // An app that was ended while joining left the first pieces in one file.
-        val model = fileSize(File(part, "model.gguf"))
-        return total + model / pieceBytes * pieceBytes
+        return total
     }
+
+    /** Whole bytes on disk in one file's part folder: finished pieces, and the whole pieces of a file being joined. */
+    private fun partBytes(part: File, pieceBytes: Long, total: Long): Long {
+        val names = part.list() ?: return 0
+        var done = 0L
+        for (name in names) {
+            if (name.isNotEmpty() && name.all { it.isDigit() }) done += fileSize(File(part, name))
+        }
+        val model = minOf(fileSize(File(part, "model.gguf")), total)
+        return done + if (model >= total) total else model / pieceBytes * pieceBytes
+    }
+
+    /** A sum that stops at the largest number instead of wrapping. */
+    private fun added(a: Long, b: Long): Long = try {
+        Math.addExact(a, b)
+    } catch (_: ArithmeticException) {
+        Long.MAX_VALUE
+    }
+
+    /** Where one file of a model of several files keeps its pieces and its joined self. */
+    private fun fileFolder(index: Int): String = String.format(Locale.ROOT, ".f%05d", index)
 
     private fun pieceName(index: Int): String = String.format(Locale.ROOT, "%05d", index)
 
@@ -581,24 +665,93 @@ class PhoneLibrary(
         return digest.digest().joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
     }
 
-    private fun resolveURL(card: PhoneModelCard): HttpUrl {
+    private fun resolveURL(card: PhoneModelCard, file: PhoneModelFile): HttpUrl {
         val builder = HttpUrl.Builder().scheme("https").host("huggingface.co")
-        for (part in card.repo.split("/")) builder.addPathSegment(part)
+        for (part in (file.repo ?: card.repo).split("/")) builder.addPathSegment(part)
         builder.addPathSegment("resolve")
-        builder.addPathSegment(card.commit)
-        for (part in card.file.split("/")) builder.addPathSegment(part)
+        builder.addPathSegment(file.commit ?: card.commit)
+        for (part in (file.from ?: file.path).split("/")) builder.addPathSegment(part)
         return builder.build()
+    }
+
+    /** Every file of the card is in this folder with its size. For a model of one file, the one file is model.gguf. */
+    private fun folderIsReady(card: PhoneModelCard, folder: File): Boolean {
+        val files = card.files
+        if (!files.isNullOrEmpty()) {
+            for (file in files) {
+                val path = File(folder, file.path)
+                if (!path.isFile || fileSize(path) != file.bytes) return false
+            }
+            return true
+        }
+        return File(folder, "model.gguf").isFile
+    }
+
+    /**
+     * Where each file of the card is fetched and joined: the part folder itself for a model of one file, as before,
+     * and one hidden sub-folder per file for a model of several files.
+     */
+    private fun places(card: PhoneModelCard, part: File): List<FilePlace> {
+        val files = card.files
+        if (!files.isNullOrEmpty()) {
+            return files.mapIndexed { index, file ->
+                FilePlace(file = file, folder = File(part, fileFolder(index)), mark = true)
+            }
+        }
+        val file = PhoneModelFile(path = card.file, bytes = card.bytes, sha256 = card.sha256)
+        return listOf(FilePlace(file = file, folder = part, mark = false))
+    }
+
+    /**
+     * Puts every file at its path inside the part folder, then moves the whole folder into place in one step, so a
+     * model folder never appears half written.
+     */
+    private fun moveIntoPlace(card: PhoneModelCard, part: File, places: List<FilePlace>) {
+        val ready = readyFolder(card.sha256)
+        if (folderIsReady(card, ready)) {
+            // The other app finished first; its files were checked before they were moved into place.
+            part.deleteRecursively()
+            return
+        }
+        if (!card.files.isNullOrEmpty()) {
+            for (place in places) {
+                val joined = File(place.folder, "model.gguf")
+                val destination = File(part, place.file.path)
+                if (joined.isFile) {
+                    if (destination.exists()) destination.deleteRecursively()
+                    destination.parentFile?.mkdirs()
+                    if (!joined.renameTo(destination)) {
+                        throw PhoneModelFailure.Other("The file could not be moved into place.")
+                    }
+                }
+                // The per-file folder holds our pieces and our mark only. A model folder holds its files only.
+                place.folder.deleteRecursively()
+            }
+        }
+        if (ready.exists()) {
+            // A folder that is there but not complete is not a model: replace it.
+            ready.deleteRecursively()
+        }
+        if (!part.renameTo(ready)) throw PhoneModelFailure.Other("The file could not be moved into place.")
     }
 
     private fun nowSeconds(): Double = System.currentTimeMillis() / 1000.0
 }
 
-/** One piece to fetch: where it goes, which bytes, and how many bytes it must be. */
+/** One piece to fetch: which file it belongs to, where it goes, which bytes, and how many bytes it must be. */
 private data class PieceJob(
     val index: Int,
+    val file: PhoneModelFile,
     val destination: File,
     val range: String,
     val expected: Long,
+)
+
+/** Where one file of a card is fetched and joined, and whether its checked mark is kept beside it. */
+private data class FilePlace(
+    val file: PhoneModelFile,
+    val folder: File,
+    val mark: Boolean,
 )
 
 /** The note in the part folder: who is fetching, and since when. */
