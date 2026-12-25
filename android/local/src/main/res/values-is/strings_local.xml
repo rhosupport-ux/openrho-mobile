@@ -1,21 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="local_this_phone">Þessi sími</string>
+    <string name="local_this_tablet">Þessi spjaldtölva</string>
+    <string name="local_chat_gone">Þetta spjall er horfið</string>
     <string name="local_chat_delete_failed">Gat ekki eytt þessu spjalli</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_chat_save_failed">Tókst ekki að vista þetta spjall á þessu tæki (%1$s)</string>
     <string name="local_still_answering">Enn að svara. Stöðvaðu það fyrst eða bíddu.</string>
     <string name="local_answering_elsewhere">Enn að svara í öðru spjalli. Stöðvaðu það fyrst eða bíddu.</string>
     <string name="local_text_only">Líkanið sem þessi %1$s notar les aðeins texta. Sendu þetta í tölvuna þína.</string>
     <string name="local_no_words">Líkanið stöðvaðist áður en það svaraði. Segðu það með öðrum orðum eða veldu stærra líkan.</string>
     <string name="local_model_stopped">Líkanið sem þessi %1$s notar stöðvaðist. Sendu skilaboðin aftur eða veldu minna líkan.</string>
     <string name="local_left_the_app">Svarið stöðvaðist þegar þú fórst úr forritinu. Líkan sem þessi %1$s notar getur aðeins svarað á meðan forritið er opið.</string>
+    <string name="local_question_answered">Þessari spurningu var þegar svarað</string>
     <string name="local_tool_stopped">Stöðvað</string>
     <!-- %1$s is a computer’s name. -->
+    <string name="local_computer_silent">%1$s svaraði ekki.</string>
+    <string name="local_hand_over_too_old">%1$s getur ekki enn tekið við spjalli. Uppfærðu OpenRho þar.</string>
     <!-- %1$s is a computer’s name, %2$s a sentence that says why. -->
+    <string name="local_hand_over_failed">Tókst ekki að afhenda þetta spjall til %1$s. %2$s</string>
     <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_no_model">Það er ekkert líkan á þessu tæki (%1$s). Náðu í eitt í Stillingum, undir Líkön.</string>
+    <string name="local_model_gone">Líkan þessa spjalls er ekki lengur á þessu tæki (%1$s). Veldu annað.</string>
 
     <!-- Connectors on this phone (iOS PhoneConnectorProblem, PhoneConnectorBook). -->
     <string name="local_connector_sign_in_closed">Innskráningunni var lokað og ekkert breyttist. Pikkaðu aftur þegar þú ert tilbúinn.</string>
     <string name="local_connector_sign_in_failed">Innskráning hér tókst ekki. Ef framleiðandi tengingarinnar gaf þér lykil skaltu líma hann og reyna aftur.</string>
     <!-- %1$s is “phone” or “tablet”. -->
     <string name="local_connector_no_answer">Ekkert svaraði á þessu heimilisfangi. Athugaðu það og að þessi %1$s sé á netinu.</string>
+    <string name="local_connector_not_a_connector">Þetta heimilisfang svarar, en ekki eins og tenging. Athugaðu það hjá þeim sem gaf þér það.</string>
+    <string name="local_connector_already_here">Þessi tenging er þegar hér.</string>
+    <string name="local_connector_no_tools">Þessi tenging hefur engin verkfæri enn.</string>
+    <string name="local_connector_bad_address">Þetta er ekki heimilisfang. Það lítur út eins og https://example.com/mcp.</string>
+    <string name="local_connector_full">Kveikt er á %1$d verkfærum og líkan í síma getur ekki haldið fleirum aðgreindum. Slökktu fyrst á einu.</string>
+    <!-- %1$s is “phone” or “tablet”. -->
+    <string name="local_connector_save_failed">Þetta tæki (%1$s) gat ekki vistað þetta. Athugaðu hvort það hafi pláss eftir.</string>
 </resources>
