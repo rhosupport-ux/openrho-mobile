@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">추천</string>
     <string name="settings_language_all_header">모든 언어</string>
     <string name="settings_language_no_matches">일치하는 언어 없음</string>
+    <string name="settings_language_machine_made">기계가 만들었어요. 어색한 부분을 알려 주세요.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">실험적</string>

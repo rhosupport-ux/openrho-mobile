@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Санал болгосон</string>
     <string name="settings_language_all_header">Бүх хэл</string>
     <string name="settings_language_no_matches">Тохирох хэл алга</string>
+    <string name="settings_language_machine_made">Машин хийсэн. Юу буруу байгааг бидэнд хэлээрэй.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Туршилтын</string>

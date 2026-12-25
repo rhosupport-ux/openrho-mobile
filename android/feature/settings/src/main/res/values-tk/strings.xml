@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Teklip edilýär</string>
     <string name="settings_language_all_header">Ähli diller</string>
     <string name="settings_language_no_matches">Gabat gelýän dil ýok</string>
+    <string name="settings_language_machine_made">Maşyn tarapyndan edilen. Nämäniň ýalňyşdygyny bize aýdyň.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Synag</string>

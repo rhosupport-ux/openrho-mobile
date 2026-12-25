@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Foreslått</string>
     <string name="settings_language_all_header">Alle språk</string>
     <string name="settings_language_no_matches">Ingen språk funnet</string>
+    <string name="settings_language_machine_made">Laget av en maskin. Si fra hva som er feil.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentell</string>

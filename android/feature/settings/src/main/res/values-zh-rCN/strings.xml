@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">建议</string>
     <string name="settings_language_all_header">所有语言</string>
     <string name="settings_language_no_matches">没有匹配的语言</string>
+    <string name="settings_language_machine_made">由机器翻译。如有不当之处，请告诉我们。</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">实验</string>

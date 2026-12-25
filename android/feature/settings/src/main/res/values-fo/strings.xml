@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Tillagað</string>
     <string name="settings_language_all_header">Øll mál</string>
     <string name="settings_language_no_matches">Eingi samsvarandi mál</string>
+    <string name="settings_language_machine_made">Gjørt av eini maskinu. Fortel okkum, hvat er skeivt.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Royndar</string>

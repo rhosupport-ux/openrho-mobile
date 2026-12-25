@@ -69,6 +69,17 @@ fun Locale.languageName(display: Locale): String {
 }
 
 object AppLanguages {
+    /**
+     * Languages written by a machine and not yet read by a native speaker: the picker says so under their name.
+     * Take a language out when someone who speaks it has read the app.
+     */
+    private val machineMade = setOf(
+        "am", "az", "bn", "bs", "dz", "et", "fo", "hy", "is", "ka", "km", "lo", "lt", "lv",
+        "mk", "mn", "ms", "my", "ne", "si", "sl", "sq", "sr", "tg", "tk", "uz",
+    )
+
+    fun isMachineMade(language: Locale): Boolean = language.language in machineMade
+
     fun suggested(system: List<Locale>, supported: List<Locale>): List<Locale> {
         val result = mutableListOf<Locale>()
         for (wanted in system) {

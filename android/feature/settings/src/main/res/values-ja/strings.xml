@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">おすすめ</string>
     <string name="settings_language_all_header">すべての言語</string>
     <string name="settings_language_no_matches">一致する言語がありません</string>
+    <string name="settings_language_machine_made">機械翻訳です。おかしいところを教えてください。</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">実験的</string>

@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Tillögur</string>
     <string name="settings_language_all_header">Öll tungumál</string>
     <string name="settings_language_no_matches">Engin samsvarandi tungumál</string>
+    <string name="settings_language_machine_made">Gert af vél. Segðu okkur hvað er að.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Tilraunakennt</string>

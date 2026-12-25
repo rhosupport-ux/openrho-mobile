@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Sugjeruar</string>
     <string name="settings_language_all_header">Të gjitha gjuhët</string>
     <string name="settings_language_no_matches">Nuk ka gjuhë që përputhen</string>
+    <string name="settings_language_machine_made">Bërë nga një makinë. Na tregoni çfarë nuk është në rregull.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentale</string>

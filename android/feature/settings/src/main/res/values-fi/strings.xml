@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Ehdotetut</string>
     <string name="settings_language_all_header">Kaikki kielet</string>
     <string name="settings_language_no_matches">Ei vastaavia kieliä</string>
+    <string name="settings_language_machine_made">Koneen tekemä. Kerro meille, mikä on pielessä.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Kokeellinen</string>

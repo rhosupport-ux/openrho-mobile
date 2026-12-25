@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Voorgesteld</string>
     <string name="settings_language_all_header">Alle talen</string>
     <string name="settings_language_no_matches">Geen overeenkomende talen</string>
+    <string name="settings_language_machine_made">Gemaakt door een machine. Vertel ons wat er niet klopt.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Experimenteel</string>

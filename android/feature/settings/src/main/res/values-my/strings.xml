@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">အကြံပြုထားသည်။</string>
     <string name="settings_language_all_header">ဘာသာစကားအားလုံး</string>
     <string name="settings_language_no_matches">ကိုက်ညီသော ဘာသာစကား မရှိပါ</string>
+    <string name="settings_language_machine_made">စက်က ပြုလုပ်ထားသည်။ ဘာမှားနေသလဲ ကျွန်ုပ်တို့ကို ပြောပြပါ။</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">သမ္ဘာ</string>

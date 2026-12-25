@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">යෝජනා කර ඇත</string>
     <string name="settings_language_all_header">සියලු භාෂා</string>
     <string name="settings_language_no_matches">ගැළපෙන භාෂා නැත</string>
+    <string name="settings_language_machine_made">යන්ත්‍රයක් විසින් සාදන ලදී. වැරදි දේ අපට කියන්න.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">පර්යේෂණාත්මක</string>

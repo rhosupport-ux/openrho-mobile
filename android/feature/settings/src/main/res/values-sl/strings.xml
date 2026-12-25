@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Predlagano</string>
     <string name="settings_language_all_header">Vsi jeziki</string>
     <string name="settings_language_no_matches">Ni ustreznih jezikov</string>
+    <string name="settings_language_machine_made">Naredil stroj. Povejte nam, kaj ni prav.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentalno</string>

@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Đề xuất</string>
     <string name="settings_language_all_header">Tất cả ngôn ngữ</string>
     <string name="settings_language_no_matches">Không có ngôn ngữ phù hợp</string>
+    <string name="settings_language_machine_made">Do máy tạo ra. Hãy cho chúng tôi biết chỗ nào chưa đúng.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Thực nghiệm</string>

@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Siūloma</string>
     <string name="settings_language_all_header">Visos kalbos</string>
     <string name="settings_language_no_matches">Nėra atitinkančių kalbų</string>
+    <string name="settings_language_machine_made">Sukūrė mašina. Pasakykite mums, kas negerai.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Eksperimentinis</string>

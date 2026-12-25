@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">የሚመከር</string>
     <string name="settings_language_all_header">ሁሉም ቋንቋዎች</string>
     <string name="settings_language_no_matches">የሚዛመዱ ቋንቋዎች የሉም</string>
+    <string name="settings_language_machine_made">በማሽን የተሠራ። ምን እንደተሳሳተ ንገሩን።</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">ሙከራዊ</string>

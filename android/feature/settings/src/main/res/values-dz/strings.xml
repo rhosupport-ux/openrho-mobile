@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">བསམ་འཆར།</string>
     <string name="settings_language_all_header">སྐད་ཡིག་ཆ་མཉམ།</string>
     <string name="settings_language_no_matches">མཐུན་པའི་སྐད་ཡིག་མེད།</string>
+    <string name="settings_language_machine_made">འཕྲུལ་ཆས་ཀྱིས་བཟོ་བའི་ཨིན། གང་ཡང་ལོགས་ཏེ་འདུག་པ་ཅིན་ང་བཅས་ལུ་སླབ་གནང་།</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">བརྟག་དཔྱད་འབད་མི།</string>

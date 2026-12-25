@@ -21,6 +21,7 @@
     <string name="settings_language_suggested_header">Тавсия дода мешавад</string>
     <string name="settings_language_all_header">Ҳамаи забонҳо</string>
     <string name="settings_language_no_matches">Забони мувофиқ нест</string>
+    <string name="settings_language_machine_made">Аз ҷониби мошин сохта шудааст. Ба мо бигӯед, ки чӣ нодуруст аст.</string>
 
     <!-- Experimental -->
     <string name="settings_experimental_title">Озмоишӣ</string>
