@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Secara automatik</string>
     <string name="settings_voice_page_turns_itself_note">%1$s sendiri yang mendengar apabila anda selesai. Tiada yang perlu diatur.</string>
     <string name="settings_voice_page_turns_realtime">Saya atur sendiri, dengan Realtime</string>
+    <string name="settings_voice_page_connect">Sambung</string>
+    <string name="settings_voice_page_api_keys">Kunci API</string>
+    <string name="settings_voice_page_where">Tempat kunci disimpan</string>
+    <string name="settings_voice_page_where_kept">Kunci yang anda tampal kekal pada peranti ini. Kunci Google disimpan pada komputer anda.</string>
+    <string name="settings_voice_page_on">Dihidupkan</string>
+    <string name="settings_voice_page_rhobear_free">Pelan, kemudian kredit</string>
+    <string name="settings_voice_page_on_phone">Pada telefon ini</string>
+    <string name="settings_voice_page_on_tablet">Pada tablet ini</string>
+    <string name="settings_voice_page_not_connected">Tidak disambungkan</string>
+    <string name="settings_voice_page_android_speech">Pengecaman pertuturan Android</string>
+    <string name="settings_voice_page_android_voice">Suara Android</string>
     <string name="settings_voice_page_key_google">Itu kunci Google. Panggilan Google berjalan melalui komputer anda: tambah kunci di sana.</string>
     <string name="settings_voice_page_key_chat">Itu kunci %1$s. Suara memerlukan kunci OpenAI.</string>
     <string name="settings_voice_page_read_answers">Baca jawapan keras</string>

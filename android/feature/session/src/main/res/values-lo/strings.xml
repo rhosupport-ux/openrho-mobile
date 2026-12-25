@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">ຢຸດ: ບໍ່ມີເຄຣດິດ</string>
     <string name="session_state_stopped_limit">ຢຸດ: ຮອດຂີດຈຳກັດແຜນ</string>
     <string name="session_state_stopped_by_you">ຢຸດ: ໂດຍເຈົ້າ</string>
+    <string name="session_state_unknown">ບໍ່ຮູ້ຈັກ</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">ເປີດໃຊ້ງານ</string>
     <string name="session_pushed_closed">ປິດແລ້ວ</string>
@@ -144,6 +145,9 @@
     <string name="session_menu_thinking_hidden">ເຊື່ອງໄວ້</string>
     <string name="session_guard_menu_title">ໃຫ້ມັນເຮັດວຽກໄດ້ອິດສະຫຼະແຕ່ໃດ?</string>
     <string name="session_guard_mode_ask">ຖາມຂ້ອຍກ່ອນ</string>
+    <string name="session_guard_mode_big">ຖາມກ່ອນປ່ຽນແປງຄັ້ງໃຫຍ່</string>
+    <string name="session_guard_mode_go">ເຂົ້າເຖິງໄດ້ທັງໝົດ</string>
+    <string name="session_guard_go_sign_description">“ເຂົ້າເຖິງໄດ້ທັງໝົດ” ເປີດຢູ່. ບໍ່ຖາມຫຍັງເລີຍ. ແຕະເພື່ອໃຫ້ຖາມອີກກ່ອນປ່ຽນແປງຄັ້ງໃຫຍ່.</string>
     <string name="session_guard_switch_on_computer">ເປີດຢູ່ຄອມພິວເຕີຂອງເຈົ້າ</string>
     <string name="session_read_answers_aloud">ອ່ານຄຳຕອບອອກສຽງ</string>
     <string name="session_export">ສົ່ງອອກ</string>

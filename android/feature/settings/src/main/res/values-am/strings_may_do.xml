@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">ፈቃዶች</string>
     <string name="settings_may_do_every_chat">ሁሉም ውይይቶች</string>
     <string name="settings_may_do_every_chat_footer">ለአንድ ውይይት በዚያው ውይይት ምናሌ ውስጥ ይቀይሩት። ለሁሉም ውይይቶች በኮምፒውተርዎ ላይ ይቀይሩት።</string>
     <string name="settings_may_do_mode_ask">መጀመሪያ ጠይቀኝ</string>
+    <string name="settings_may_do_mode_big">ከትልቅ ለውጦች በፊት ጠይቅ</string>
+    <string name="settings_may_do_mode_go">ሙሉ መዳረሻ</string>
     <string name="settings_may_do_allowed_header">ሁልጊዜ ተፍቅዷል</string>
     <string name="settings_may_do_empty">ገና ምንም የለም። በየጊዜው ይጠይቅዎታል።</string>
+    <string name="settings_may_do_take_back">አስወግድ</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$sን አስወግድ</string>
     <string name="settings_may_do_take_back_footer">አንዱን አስወግዱ፣ እንደገና ይጠይቅዎታል።</string>

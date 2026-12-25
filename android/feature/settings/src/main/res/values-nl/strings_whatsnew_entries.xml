@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Een ja telt één keer, of voor deze hele chat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Altijd toont precies wat je toestaat, en waar.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Bij Nee kun je iets bijschrijven: zet erbij wat hij dan wel moet doen.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">In Instellingen › Machtigingen staan alle blijvende toestemmingen. Trek er één in met een tik.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Heeft OpenRho 2.6 op je computer nodig.</string>
     <string name="settings_whatsnew_entry_big_things_example">Vraag de agent een map te verwijderen en zie de kaart</string>
 

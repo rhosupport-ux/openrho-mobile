@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Den här servern är markerad som Live: den används nu. Därför frågas det varje gång, aldrig Alltid.</string>
     <string name="composer_guard_level_change">Den kan ändra, starta om och radera där.</string>
     <string name="composer_guard_waits_since">Väntar sedan %1$s</string>
+    <string name="composer_guard_allowed_from_now">Tillåtet från och med nu: %1$s. Ta tillbaka det i Inställningar, Behörigheter.</string>
     <string name="composer_guard_scope_selected">Vald</string>
     <string name="composer_guard_yes_once">Ja, en gång</string>
     <string name="composer_guard_yes_chat">Ja, i den här chatten</string>

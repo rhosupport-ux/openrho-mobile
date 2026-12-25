@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Engedélyek</string>
     <string name="settings_may_do_every_chat">Minden csevegés</string>
     <string name="settings_may_do_every_chat_footer">Egy csevegéshez az adott csevegés menüjében módosíthatja. Minden csevegéshez a számítógépén módosíthatja.</string>
     <string name="settings_may_do_mode_ask">Előbb kérdezzen meg</string>
+    <string name="settings_may_do_mode_big">Kérdezzen nagy változtatások előtt</string>
+    <string name="settings_may_do_mode_go">Teljes hozzáférés</string>
     <string name="settings_may_do_allowed_header">Mindig megengedett</string>
     <string name="settings_may_do_empty">Még semmi. Mindig megkérdezi.</string>
+    <string name="settings_may_do_take_back">Eltávolítás</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">%1$s visszavétele</string>
     <string name="settings_may_do_take_back_footer">Vegyen vissza egyet, és újra megkérdezi.</string>

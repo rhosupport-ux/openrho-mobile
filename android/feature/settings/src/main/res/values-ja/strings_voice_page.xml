@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">自動で</string>
     <string name="settings_voice_page_turns_itself_note">%1$sが話し終えたかを自動で聞き分けます。設定は不要です。</string>
     <string name="settings_voice_page_turns_realtime">Realtimeで自分で設定</string>
+    <string name="settings_voice_page_connect">接続</string>
+    <string name="settings_voice_page_api_keys">APIキー</string>
+    <string name="settings_voice_page_where">キーの保存場所</string>
+    <string name="settings_voice_page_where_kept">貼り付けたキーはこの端末に残ります。Googleのキーはパソコンに保存されます。</string>
+    <string name="settings_voice_page_on">オン</string>
+    <string name="settings_voice_page_rhobear_free">プラン、次にクレジット</string>
+    <string name="settings_voice_page_on_phone">このスマホ上</string>
+    <string name="settings_voice_page_on_tablet">このタブレット上</string>
+    <string name="settings_voice_page_not_connected">未接続</string>
+    <string name="settings_voice_page_android_speech">Androidの音声認識</string>
+    <string name="settings_voice_page_android_voice">Androidの音声</string>
     <string name="settings_voice_page_key_google">これはGoogleのキーです。Googleの音声通話はパソコンを経由するため、キーはパソコン側に追加してください。</string>
     <string name="settings_voice_page_key_chat">それは%1$sのキーです。音声にはOpenAIのキーが必要です。</string>
     <string name="settings_voice_page_read_answers">回答を読み上げる</string>

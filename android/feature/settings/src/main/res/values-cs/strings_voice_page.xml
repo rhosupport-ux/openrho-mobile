@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Samo</string>
     <string name="settings_voice_page_turns_itself_note">%1$s naslouchá samo, až dopovíte. Nic není nutné nastavit.</string>
     <string name="settings_voice_page_turns_realtime">Nastavím si to sám, přes Realtime</string>
+    <string name="settings_voice_page_connect">Připojit</string>
+    <string name="settings_voice_page_api_keys">API klíče</string>
+    <string name="settings_voice_page_where">Kde jsou klíče uložené</string>
+    <string name="settings_voice_page_where_kept">Vložený klíč zůstává v tomto zařízení. Klíč Google je uložený ve vašem počítači.</string>
+    <string name="settings_voice_page_on">Zapnuto</string>
+    <string name="settings_voice_page_rhobear_free">Tarif, potom kredit</string>
+    <string name="settings_voice_page_on_phone">Na tomto telefonu</string>
+    <string name="settings_voice_page_on_tablet">Na tomto tabletu</string>
+    <string name="settings_voice_page_not_connected">Nepřipojeno</string>
+    <string name="settings_voice_page_android_speech">Rozpoznávání řeči Android</string>
+    <string name="settings_voice_page_android_voice">Hlas Android</string>
     <string name="settings_voice_page_key_google">To je klíč Google. Hovory Google běží přes váš počítač: přidejte klíč tam.</string>
     <string name="settings_voice_page_key_chat">To je klíč pro %1$s. Hlas potřebuje klíč OpenAI.</string>
     <string name="settings_voice_page_read_answers">Číst odpovědi nahlas</string>

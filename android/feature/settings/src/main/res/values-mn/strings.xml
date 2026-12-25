@@ -303,6 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Энэ утсан дээр</string>
     <string name="settings_voice_account_place_tablet">Энэ таблет дээр</string>
     <string name="settings_voice_account_key_footer">Дуудлагад серверийн оронд таны OpenAI бүртгэлийг ашиглана.</string>
@@ -425,6 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% ачаалалтай</string>
     <string name="settings_at_work_now_free">%1$s чөлөөтэй</string>
     <string name="settings_at_work_now_free_of">%2$s-аас %1$s чөлөөтэй</string>
+    <string name="settings_at_work_now_not_known">Үл мэдэгдэх</string>
     <string name="settings_at_work_now_gigabytes">%1$s ГБ</string>
     <string name="settings_at_work_now_low">Бага</string>
     <string name="settings_at_work_now_update">Үүнийг харахын тулд энэ сервер дээрх OpenRho-г шинэчлэ</string>

@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">ການອະນຸຍາດ</string>
     <string name="settings_may_do_every_chat">ທຸກແຊັດ</string>
     <string name="settings_may_do_every_chat_footer">ປ່ຽນສຳລັບແຊັດໜຶ່ງໃນເມນູຂອງແຊັດນັ້ນ. ສຳລັບທຸກແຊັດ, ປ່ຽນທີ່ຄອມພິວເຕີຂອງເຈົ້າ.</string>
     <string name="settings_may_do_mode_ask">ຖາມຂ້ອຍກ່ອນ</string>
+    <string name="settings_may_do_mode_big">ຖາມກ່ອນປ່ຽນແປງຄັ້ງໃຫຍ່</string>
+    <string name="settings_may_do_mode_go">ເຂົ້າເຖິງໄດ້ທັງໝົດ</string>
     <string name="settings_may_do_allowed_header">ອະນຸຍາດສະເໝີ</string>
     <string name="settings_may_do_empty">ຍັງບໍ່ມີຫຍັງ. ມັນຈະຖາມເຈົ້າທຸກເທື່ອ.</string>
+    <string name="settings_may_do_take_back">ເອົາອອກ</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">ຖອນກັບ %1$s</string>
     <string name="settings_may_do_take_back_footer">ຖອນອັນໃດໜຶ່ງກັບ ມັນກໍຈະຖາມເຈົ້າໃໝ່.</string>

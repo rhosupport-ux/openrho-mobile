@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">Կանգնեցված է՝ միջոցները սպառվել են</string>
     <string name="session_state_stopped_limit">Կանգնեցված է՝ պլանի սահմանաչափ</string>
     <string name="session_state_stopped_by_you">Կանգնեցված է՝ ձեր կողմից</string>
+    <string name="session_state_unknown">Անհայտ</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Գործում է</string>
     <string name="session_pushed_closed">Փակված է</string>
@@ -146,6 +147,9 @@
     <string name="session_menu_thinking_hidden">Թաքնված</string>
     <string name="session_guard_menu_title">Որքա՞ն ազատ կարող է աշխատել</string>
     <string name="session_guard_mode_ask">Նախ հարցնել ինձ</string>
+    <string name="session_guard_mode_big">Հարցնել մեծ փոփոխություններից առաջ</string>
+    <string name="session_guard_mode_go">Լիարժեք մուտք</string>
+    <string name="session_guard_go_sign_description">«Լիարժեք մուտքը» միացված է։ Ոչինչ չի հարցվում։ Հպեք, որ մեծ փոփոխություններից առաջ նորից հարցնի։</string>
     <string name="session_guard_switch_on_computer">Միացրեք ձեր համակարգչում</string>
     <string name="session_read_answers_aloud">Բարձրաձայն կարդալ պատասխանները</string>
     <string name="session_export">Արտահանում</string>

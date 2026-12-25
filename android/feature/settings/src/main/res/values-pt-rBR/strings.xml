@@ -308,6 +308,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Neste celular</string>
     <string name="settings_voice_account_place_tablet">Neste tablet</string>
     <string name="settings_voice_account_key_footer">As chamadas usam sua conta OpenAI em vez de um servidor.</string>
@@ -431,6 +432,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% em uso</string>
     <string name="settings_at_work_now_free">%1$s livres</string>
     <string name="settings_at_work_now_free_of">%1$s de %2$s livres</string>
+    <string name="settings_at_work_now_not_known">Desconhecido</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Baixo</string>
     <string name="settings_at_work_now_update">Atualize o OpenRho neste computador para ver isto</string>

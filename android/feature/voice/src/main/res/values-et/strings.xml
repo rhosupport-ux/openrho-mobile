@@ -4,7 +4,7 @@
     <string name="voice_call_ended_title">Kõne lõppes</string>
     <string name="voice_call_ended_rejoin">Liitu uuesti</string>
     <string name="voice_failure_title">Häälühenduse loomine ebaõnnestus</string>
-    <string name="voice_failure_check_api_key">Kontrolli API klahvi</string>
+    <string name="voice_failure_check_api_key">Kontrolli API võtit</string>
     <string name="voice_failure_start_title">Kõne alustamine ebaõnnestus</string>
 
     <!-- Floating call -->
@@ -96,21 +96,22 @@
 
     <!-- Voice providers -->
     <string name="voice_provider_state_ready">Valmis</string>
-    <string name="voice_provider_state_no_key">Klahv puudub</string>
+    <string name="voice_provider_state_no_key">Võti puudub</string>
     <string name="voice_provider_state_needs_update">Uuenda OpenRho\'i</string>
     <string name="voice_provider_state_offline">Võrguühenduseta</string>
     <string name="voice_provider_place_phone">See telefon</string>
     <string name="voice_provider_place_tablet">See tahvelarvuti</string>
     <string name="voice_provider_brand_computer_account">Sinu serveri konto</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s (%2$s)</string>
     <string name="voice_provider_subtitle">Asukoht: %1$s</string>
-    <string name="voice_provider_key_row_title">%1$s klahv</string>
-    <string name="voice_provider_key_placeholder">%1$s API klahv</string>
+    <string name="voice_provider_key_row_title">%1$s võti</string>
+    <string name="voice_provider_key_placeholder">%1$s API võti</string>
 
     <!-- Voice key source -->
-    <string name="voice_key_source_server_row_title">Klahv sinu serveris</string>
-    <string name="voice_key_source_phone_footer">Kõned kasutavad sinu OpenAI või xAI klahvi.</string>
-    <string name="voice_key_source_server_footer">Kõned kasutavad sinu serveri %1$s klahvi.</string>
+    <string name="voice_key_source_server_row_title">Võti sinu serveris</string>
+    <string name="voice_key_source_phone_footer">Kõned kasutavad sinu OpenAI või xAI võtit.</string>
+    <string name="voice_key_source_server_footer">Kõned kasutavad sinu serveri %1$s võtit.</string>
     <string name="voice_key_source_opencode_footer">Kõnede eest tasutakse sinu OpenRho Console\'i tööruumi kaudu.</string>
 
     <!-- Call failure fixes and diagnosis -->
@@ -120,14 +121,14 @@
     <string name="voice_fix_update_opencode">Uuenda OpenRho\'i</string>
     <string name="voice_diagnosis_needs_update">%1$s vajab häälkõnedeks uuemat OpenRho\'i.</string>
     <string name="voice_diagnosis_your_server_needs_update">Sinu server vajab häälkõnedeks uuemat OpenRho\'i.</string>
-    <string name="voice_diagnosis_no_key">%1$s ei sisalda häälkõnede klahvi.</string>
-    <string name="voice_diagnosis_your_server_no_key">Sinu serveris puudub häälkõnede klahv.</string>
+    <string name="voice_diagnosis_no_key">%1$s ei sisalda häälkõnede võtit.</string>
+    <string name="voice_diagnosis_your_server_no_key">Sinu serveris puudub häälkõnede võti.</string>
     <string name="voice_diagnosis_unreachable">%1$s pole kättesaadav.</string>
     <string name="voice_diagnosis_your_server_unreachable">Sinu server pole kättesaadav.</string>
     <string name="voice_diagnosis_failed">%1$s ei saanud kõnet alustada.</string>
     <string name="voice_diagnosis_your_server_failed">Sinu server ei saanud kõnet alustada.</string>
-    <string name="voice_diagnosis_key_rejected">OpenAI ei võtnud vastu klahvi, mida see %1$s kasutab.</string>
-    <string name="voice_diagnosis_missing_phone_key">Lisa oma %1$s API klahv, et see %2$s saaks helistada.</string>
+    <string name="voice_diagnosis_key_rejected">OpenAI ei võtnud vastu võtit, mida see %1$s kasutab.</string>
+    <string name="voice_diagnosis_missing_phone_key">Lisa oma %1$s API võti, et see %2$s saaks helistada.</string>
 
     <!-- Call errors -->
     <string name="voice_free_cannot_hear">See telefon ei saa praegu kõnet sõnaks teisendada. Proovi uuesti varsti.</string>
@@ -139,21 +140,21 @@
     <string name="voice_error_invalid_response">Häälkõnet ei saanud alustada: server tagastas vigase vastuse.</string>
     <string name="voice_error_start_voice_detail">Häälkõnet ei saanud alustada: %1$s</string>
     <string name="voice_error_start_voice_http">Häälkõnet ei saanud alustada (HTTP %1$d).</string>
-    <string name="voice_error_openai_rejected_key">OpenAI lükkas API klahvi tagasi.</string>
-    <string name="voice_error_openai_verify_http">OpenAI ei saanud seda klahvi kontrollida (HTTP %1$d).</string>
+    <string name="voice_error_openai_rejected_key">OpenAI lükkas API võtme tagasi.</string>
+    <string name="voice_error_openai_verify_http">OpenAI ei saanud seda võtit kontrollida (HTTP %1$d).</string>
     <string name="voice_error_no_connection">Ühendus puudub.</string>
     <string name="voice_error_model_address_invalid">Häälemudeli aadress on vigane.</string>
-    <string name="voice_error_xai_rejected_key">xAI lükkas API klahvi tagasi.</string>
-    <string name="voice_error_xai_verify_http">xAI ei saanud seda klahvi kontrollida (HTTP %1$d).</string>
-    <string name="voice_error_xai_key_disabled">See xAI API klahv on keelatud.</string>
-    <string name="voice_error_xai_key_blocked">See xAI API klahv on blokeeritud.</string>
+    <string name="voice_error_xai_rejected_key">xAI lükkas API võtme tagasi.</string>
+    <string name="voice_error_xai_verify_http">xAI ei saanud seda võtit kontrollida (HTTP %1$d).</string>
+    <string name="voice_error_xai_key_disabled">See xAI API võti on keelatud.</string>
+    <string name="voice_error_xai_key_blocked">See xAI API võti on blokeeritud.</string>
     <string name="voice_error_service_address_invalid">Häälteenuse aadress on vigane.</string>
     <string name="voice_error_connection_lost">Häälühendus katkes.</string>
     <string name="voice_error_connection_closed">Häälühendus on suletud.</string>
     <string name="voice_error_connection_setup">Häälühendust ei saanud luua.</string>
     <string name="voice_error_safety_filter">Turvafilter lõpetas häälkõne.</string>
     <string name="voice_error_audio_reset">Süsteem lähtestas heli. Alusta kõnet uuesti.</string>
-    <string name="voice_error_missing_phone_key">Hääle kasutamiseks lisa seadetes oma %1$s API klahv.</string>
+    <string name="voice_error_missing_phone_key">Hääle kasutamiseks lisa seadetes oma %1$s API võti.</string>
 
     <!-- Voice accents -->
     <string name="voice_accent_australian_english">Austraalia inglise keel</string>
@@ -195,15 +196,15 @@
     <string name="voice_replay_track_tools">Tööriistad</string>
 
     <!-- Voices from every maker: what the computer's speech calls say -->
-    <string name="voice_maker_problem_check_key">Kontrolli klahvi</string>
-    <string name="voice_maker_problem_add_key">Lisa oma arvutis klahv</string>
+    <string name="voice_maker_problem_check_key">Kontrolli võtit</string>
+    <string name="voice_maker_problem_add_key">Lisa oma arvutis võti</string>
     <string name="voice_maker_problem_no_credit">Krediit on lopu.</string>
     <string name="voice_maker_problem_busy">Koormatud. Proovi uuesti varsti.</string>
     <string name="voice_maker_problem_too_long">Liiga pikk.</string>
     <string name="voice_maker_problem_unsupported">Ei ole võimalik selle mudeliga.</string>
     <string name="voice_maker_problem_maker_down">Ei vasta.</string>
-    <string name="voice_maker_says_key_refused">%1$s ei aktsepteerinud klahvi sinu arvutis.</string>
-    <string name="voice_maker_says_no_key">%1$s jaoks pole sinu arvutis klahvi.</string>
+    <string name="voice_maker_says_key_refused">%1$s ei aktsepteerinud võtit sinu arvutis.</string>
+    <string name="voice_maker_says_no_key">%1$s jaoks pole sinu arvutis võtit.</string>
     <string name="voice_maker_says_no_credit">%1$s pole krediiti jäänud.</string>
     <string name="voice_maker_says_busy">%1$s on koormatud praegu.</string>
     <string name="voice_maker_says_too_long">%1$s ei saanud seda palju teksti lugeda.</string>

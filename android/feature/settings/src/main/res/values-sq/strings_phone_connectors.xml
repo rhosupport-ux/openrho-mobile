@@ -7,10 +7,10 @@
     <string name="settings_phone_connectors_ours_more">Mjetet tona. Hyn vetëm një herë.</string>
     <string name="settings_phone_connectors_ours_footer">Disa nga mjetet e tij përdorin kreditë e tua RHOBEAR.</string>
     <string name="settings_phone_connectors_another">Një tjetër, sipas adresës</string>
-    <string name="settings_phone_connectors_key">Tasti</string>
-    <string name="settings_phone_connectors_key_show">Kam një tast për të</string>
+    <string name="settings_phone_connectors_key">Çelësi</string>
+    <string name="settings_phone_connectors_key_show">Kam një çelës për të</string>
     <string name="settings_phone_connectors_connect">Lidhu</string>
-    <string name="settings_phone_connectors_another_footer">Çdo server MCP funksionon. Nëse kërkon hyrje, hapet faqja e tij. Tasti mbetet në këtë %1$s.</string>
+    <string name="settings_phone_connectors_another_footer">Çdo server MCP funksionon. Nëse kërkon hyrje, hapet faqja e tij. Çelësi mbetet në këtë %1$s.</string>
     <string name="settings_phone_connectors_pick">Zgjidh mjetet e tij</string>
     <string name="settings_phone_connectors_on">%1$d nga %2$d mjete aktive</string>
     <string name="settings_phone_connectors_check">Kontrollo sërish</string>

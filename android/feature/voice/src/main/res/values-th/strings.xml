@@ -100,6 +100,7 @@
     <string name="voice_provider_place_phone">มือถือเครื่องนี้</string>
     <string name="voice_provider_place_tablet">แท็บเล็ตเครื่องนี้</string>
     <string name="voice_provider_brand_computer_account">บัญชีบนคอมพิวเตอร์ของคุณ</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s บน %2$s</string>
     <string name="voice_provider_subtitle">บน %1$s</string>
     <string name="voice_provider_key_row_title">คีย์ %1$s</string>

@@ -271,6 +271,7 @@
     <string name="composer_guard_level_live">Цей сервер позначено як Live: ним зараз користуються. Запит з\'являтиметься щоразу, без вибору «Завжди».</string>
     <string name="composer_guard_level_change">Тут можна змінювати, перезапускати й видаляти.</string>
     <string name="composer_guard_waits_since">Очікує з %1$s</string>
+    <string name="composer_guard_allowed_from_now">Відтепер дозволено: %1$s. Це можна скасувати в меню «Налаштування» → «Дозволи».</string>
     <string name="composer_guard_scope_selected">Вибрано</string>
     <string name="composer_guard_yes_once">Так, один раз</string>
     <string name="composer_guard_yes_chat">Так, у цьому чаті</string>

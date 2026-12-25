@@ -298,6 +298,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">บนมือถือเครื่องนี้</string>
     <string name="settings_voice_account_place_tablet">บนแท็บเล็ตเครื่องนี้</string>
     <string name="settings_voice_account_key_footer">การโทรใช้บัญชี OpenAI ของคุณแทนเซิร์ฟเวอร์</string>
@@ -419,6 +420,7 @@
     <string name="settings_at_work_now_percent_busy">ไม่ว่าง %1$d%%</string>
     <string name="settings_at_work_now_free">ว่าง %1$s</string>
     <string name="settings_at_work_now_free_of">ว่าง %1$s จาก %2$s</string>
+    <string name="settings_at_work_now_not_known">ไม่ทราบ</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">ต่ำ</string>
     <string name="settings_at_work_now_update">อัปเดต OpenRho บนคอมพิวเตอร์เครื่องนี้เพื่อดูส่วนนี้</string>

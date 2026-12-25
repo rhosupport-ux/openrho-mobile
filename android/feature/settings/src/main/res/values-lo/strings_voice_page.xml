@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">ອັດຕະໂນມັດ</string>
     <string name="settings_voice_page_turns_itself_note">%1$s ໄດ້ຍິນເອງເມື່ອເຈົ້າເວົ້າຈົບ. ບໍ່ມີຫຍັງຕ້ອງຕັ້ງ.</string>
     <string name="settings_voice_page_turns_realtime">ຂ້ອຍຕັ້ງເອງ, ດ້ວຍ Realtime</string>
+    <string name="settings_voice_page_connect">ເຊື່ອມຕໍ່</string>
+    <string name="settings_voice_page_api_keys">ລະຫັດ API</string>
+    <string name="settings_voice_page_where">ບ່ອນເກັບລະຫັດ</string>
+    <string name="settings_voice_page_where_kept">ລະຫັດທີ່ເຈົ້າວາງຈະຢູ່ໃນອຸປະກອນນີ້. ລະຫັດຂອງ Google ຈະເກັບໄວ້ໃນຄອມພິວເຕີຂອງເຈົ້າ.</string>
+    <string name="settings_voice_page_on">ເປີດ</string>
+    <string name="settings_voice_page_rhobear_free">ແພັກເກດກ່ອນ ແລ້ວຈຶ່ງເຄຣດິດ</string>
+    <string name="settings_voice_page_on_phone">ໃນໂທລະສັບນີ້</string>
+    <string name="settings_voice_page_on_tablet">ໃນແທັບເລັດນີ້</string>
+    <string name="settings_voice_page_not_connected">ຍັງບໍ່ໄດ້ເຊື່ອມຕໍ່</string>
+    <string name="settings_voice_page_android_speech">ການຮູ້ຈຳສຽງເວົ້າຂອງ Android</string>
+    <string name="settings_voice_page_android_voice">ສຽງ Android</string>
     <string name="settings_voice_page_key_google">ນັ້ນແມ່ນລະຫັດ Google. ການລົມ Google ແລ່ນຜ່ານຄອມພິວເຕີຂອງເຈົ້າ: ເພີ່ມລະຫັດຢູ່ທີ່ນັ້ນ.</string>
     <string name="settings_voice_page_key_chat">ນັ້ນແມ່ນລະຫັດ %1$s. ສຽງຕ້ອງໃຊ້ລະຫັດ OpenAI.</string>
     <string name="settings_voice_page_read_answers">ອ່ານຄຳຕອບອອກສຽງ</string>

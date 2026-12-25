@@ -262,6 +262,7 @@
     <string name="composer_guard_level_live">Pelayan ini ditanda Live: orang guna sekarang. Jadi setiap kali akan ditanya, bukan Sentiasa.</string>
     <string name="composer_guard_level_change">Ia boleh tukar, mulakan semula dan padam di sana.</string>
     <string name="composer_guard_waits_since">Menunggu sejak %1$s</string>
+    <string name="composer_guard_allowed_from_now">Dibenarkan mulai sekarang: %1$s. Tarik balik dalam Tetapan, Kebenaran.</string>
     <string name="composer_guard_scope_selected">Dipilih</string>
     <string name="composer_guard_yes_once">Ya, sekali sahaja</string>
     <string name="composer_guard_yes_chat">Ya, dalam sembang ini</string>

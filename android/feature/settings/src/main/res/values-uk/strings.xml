@@ -313,6 +313,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">На цьому телефоні</string>
     <string name="settings_voice_account_place_tablet">На цьому планшеті</string>
     <string name="settings_voice_account_key_footer">Для дзвінків використовується ваш обліковий запис OpenAI замість сервера.</string>
@@ -437,6 +438,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% зайнято</string>
     <string name="settings_at_work_now_free">%1$s вільно</string>
     <string name="settings_at_work_now_free_of">%1$s з %2$s вільно</string>
+    <string name="settings_at_work_now_not_known">Невідомо</string>
     <string name="settings_at_work_now_gigabytes">%1$s ГБ</string>
     <string name="settings_at_work_now_low">Низька</string>
     <string name="settings_at_work_now_update">Оновіть OpenRho на цьому комп\'ютері, щоб побачити це</string>

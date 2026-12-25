@@ -102,9 +102,9 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
-    <string name="settings_keydoor_title">Luba sellel telefonil klahve lisada</string>
+    <string name="settings_keydoor_title">Luba sellel telefonil võtmeid lisada</string>
     <string name="settings_keydoor_let_in">Lase sellel telefonil sisse</string>
-    <string name="settings_keydoor_unknown_phone_description">%1$s ei tunne seda telefonit veel. Lase tal üks kord sisse, siis näed siin tema pakkujaid ja saad klahve lisada ükskõik kust.</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s ei tunne seda telefonit veel. Lase tal üks kord sisse, siis näed siin tema pakkujaid ja saad võtmeid lisada ükskõik kust.</string>
     <string name="settings_keydoor_start">Skaneeri kood</string>
     <string name="settings_keydoor_hint">Ava oma arvutis OpenRhos Machines ja vali Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Kaamerat pole?</string>
@@ -128,11 +128,11 @@
     <string name="settings_keydoor_wrong_digits">Kolm vale katset. Alusta uute numbritega uuesti.</string>
     <string name="settings_keydoor_unreachable">Ei saanud ühendust serveriga %1$s. Kontrolli, et see on sisse lülitatud ja OpenRho on avatud.</string>
     <string name="settings_keydoor_other">See ei töötanud. Proovi uuesti.</string>
-    <string name="settings_keydoor_unknown_phone">%1$s ei tunne seda telefonit veel. Lase tal kõigepealt klahve lisada.</string>
-    <string name="settings_keydoor_key_gone">Seda klahvi ei ole serveris %1$s enam.</string>
-    <string name="settings_keydoor_key_format">See ei meenuta API klahvi.</string>
-    <string name="settings_keydoor_key_refused">Server %1$s ei suutnud seda klahvi salvestada.</string>
-    <string name="settings_keydoor_key_footer">Ainult %1$s suudab klahvi avada. See salvestatakse sinna ja ükski telefon ei saa seda tagasi lugeda.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s ei tunne seda telefonit veel. Lase tal kõigepealt võtmeid lisada.</string>
+    <string name="settings_keydoor_key_gone">Seda võtit ei ole serveris %1$s enam.</string>
+    <string name="settings_keydoor_key_format">See ei meenuta API võtit.</string>
+    <string name="settings_keydoor_key_refused">Server %1$s ei suutnud seda võtit salvestada.</string>
+    <string name="settings_keydoor_key_footer">Ainult %1$s suudab võtme avada. See salvestatakse sinna ja ükski telefon ei saa seda tagasi lugeda.</string>
     <string name="settings_keydoor_away_footer">Võtmed salvestatakse arvutisse %1$s. Siit saad lisada OpenAI ja Google\'i võtmeid. Kõik muu tehakse sinu arvutis.</string>
 
     <!-- Connections -->
@@ -140,7 +140,7 @@
     <string name="settings_connections_connected_header">Ühendatud</string>
     <string name="settings_connections_none">Ühtegi pakkujat pole veel ühendatud</string>
     <string name="settings_connections_add_provider">Lisa pakkuja</string>
-    <string name="settings_connections_saved_footer">Klahvid ja sisselogimised salvestatakse serverisse %1$s.</string>
+    <string name="settings_connections_saved_footer">Võtmed ja sisselogimised salvestatakse serverisse %1$s.</string>
     <string name="settings_connections_load_failed_title">Ühenduste laadimine ebaõnnestus</string>
     <string name="settings_connections_search_placeholder">Otsi pakkujaid</string>
     <string name="settings_connections_popular_header">Populaarne</string>
@@ -152,13 +152,13 @@
         <item quantity="other">%1$d kontot</item>
     </plurals>
     <string name="settings_connections_method_sign_in">Sisselogimine</string>
-    <string name="settings_connections_api_key">API klahv</string>
+    <string name="settings_connections_api_key">API võti</string>
     <string name="settings_connections_method_external">Väline</string>
     <string name="settings_connections_method_environment">Keskkond</string>
-    <string name="settings_connections_key_from">Klahv allikast %1$s</string>
+    <string name="settings_connections_key_from">Võti allikast %1$s</string>
     <string name="settings_connections_status_connected">Ühendatud</string>
     <string name="settings_connections_account_default">Vaikimisi</string>
-    <string name="settings_connections_key_footer">Klahv saadetakse serverisse %1$s ja salvestatakse seal, mitte selles seadmes (%2$s).</string>
+    <string name="settings_connections_key_footer">Võti saadetakse serverisse %1$s ja salvestatakse seal, mitte selles seadmes (%2$s).</string>
     <string name="settings_connections_code_label">Autoriseerimiskood</string>
     <string name="settings_connections_sign_in_expired">Sisselogimine teenusesse %1$s aegus. Proovi uuesti.</string>
     <string name="settings_connections_connect_failed">Pakkuja %1$s ühendamine ebaõnnestus</string>
@@ -167,8 +167,8 @@
     <string name="settings_connections_connect_title">Ühenda %1$s</string>
     <string name="settings_connections_methods_description">Vali, kuidas %1$s ühendada.</string>
     <string name="settings_connections_environment_only">%1$s on keskkonnamuutujatega seadistatud (%2$s). Siin (%3$s) pole vaja midagi ühendada.</string>
-    <string name="settings_connections_key_description">Sisesta oma %1$s API klahv, et kasutada OpenRho\'is %1$s mudeleid.</string>
-    <string name="settings_connections_key_label">%1$s API klahv</string>
+    <string name="settings_connections_key_description">Sisesta oma %1$s API võti, et kasutada OpenRho\'is %1$s mudeleid.</string>
+    <string name="settings_connections_key_label">%1$s API võti</string>
     <string name="settings_connections_continue">Jätka</string>
     <string name="settings_connections_skip">Jäta vahele</string>
     <string name="settings_connections_cancel">Tühista</string>
@@ -283,14 +283,14 @@
     <string name="settings_delegator_another_server">%1$s · Teine server</string>
 
     <!-- Voice › Key Editor -->
-    <string name="settings_voice_key_hide_description">Peida klahv</string>
-    <string name="settings_voice_key_show_description">Näita klahvi</string>
+    <string name="settings_voice_key_hide_description">Peida võti</string>
+    <string name="settings_voice_key_show_description">Näita võtit</string>
     <string name="settings_voice_key_verify">Kontrolli</string>
 
     <!-- Voice › Voice Provider -->
     <string name="settings_voice_provider_title">Hääleteenuse pakkuja</string>
     <string name="settings_voice_provider_place">Serveris %1$s</string>
-    <string name="settings_voice_api_key_title">API klahv</string>
+    <string name="settings_voice_api_key_title">API võti</string>
     <string name="settings_voice_provider_automatic_footer">Kui %1$s pole valmis, kasutavad kõned mõnd teist, mis on.</string>
     <string name="settings_voice_provider_choose_automatically">Vali automaatselt</string>
     <string name="settings_voice_provider_others_header">Muud pakkujad</string>
@@ -303,6 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Selles telefonis</string>
     <string name="settings_voice_account_place_tablet">Selles tahvelarvutis</string>
     <string name="settings_voice_account_key_footer">Kõned kasutavad serveri asemel sinu OpenAI kontot.</string>
@@ -330,15 +331,15 @@
     <string name="settings_voice_raise_to_talk">Tõsta rääkimiseks</string>
     <string name="settings_voice_call_sounds">Kõnehelid</string>
     <string name="settings_voice_call_history">Kõneajalugu</string>
-    <string name="settings_voice_edit_key_label">Muuda oma %1$s API klahvi</string>
+    <string name="settings_voice_edit_key_label">Muuda oma %1$s API võtit</string>
     <string name="settings_voice_key_verified">Kontrollitud</string>
     <string name="settings_voice_key_checking">Kontrollimine…</string>
     <string name="settings_voice_key_saved">Salvestatud</string>
     <string name="settings_voice_key_missing">Puudub</string>
-    <string name="settings_voice_preview_disabled_hint">Häälte kuulamiseks lisa oma %1$s klahv</string>
+    <string name="settings_voice_preview_disabled_hint">Häälte kuulamiseks lisa oma %1$s võti</string>
 
     <!-- Voice › Voice Picker -->
-    <string name="settings_voice_picker_add_key_footer">Häälte kuulamiseks lisa oma %1$s klahv.</string>
+    <string name="settings_voice_picker_add_key_footer">Häälte kuulamiseks lisa oma %1$s võti.</string>
     <string name="settings_voice_picker_unavailable_footer">%1$s pole serveris %2$s saadaval, seega kasutavad kõned valikut %3$s.</string>
     <string name="settings_voice_stop_preview_description">Peata eelkuulamine: %1$s</string>
     <string name="settings_voice_preview_description">Kuula: %1$s</string>
@@ -425,6 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% koormatud</string>
     <string name="settings_at_work_now_free">%1$s vaba</string>
     <string name="settings_at_work_now_free_of">%1$s / %2$s vaba</string>
+    <string name="settings_at_work_now_not_known">Teadmata</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Madal</string>
     <string name="settings_at_work_now_update">Selle nägemiseks uuenda OpenRho selles serveris</string>

@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Дозволе</string>
     <string name="settings_may_do_every_chat">Сваки чет</string>
     <string name="settings_may_do_every_chat_footer">Промените за један чет у менију тог чета. За све четове, промените на свом рачунару.</string>
     <string name="settings_may_do_mode_ask">Прво ме питај</string>
+    <string name="settings_may_do_mode_big">Питај пре великих промена</string>
+    <string name="settings_may_do_mode_go">Пун приступ</string>
     <string name="settings_may_do_allowed_header">Увек дозвољено</string>
     <string name="settings_may_do_empty">Још ништа. Пита вас сваки пут.</string>
+    <string name="settings_may_do_take_back">Уклони</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Повуци %1$s</string>
     <string name="settings_may_do_take_back_footer">Повуците неку и поново ће вас питати.</string>

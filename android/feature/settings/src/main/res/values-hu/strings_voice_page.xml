@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Magától.</string>
     <string name="settings_voice_page_turns_itself_note">%1$s magától hall, ha Ön befejezett. Nincs beállítandó.</string>
     <string name="settings_voice_page_turns_realtime">Saját beállítás Realtime-vel.</string>
+    <string name="settings_voice_page_connect">Csatlakozás</string>
+    <string name="settings_voice_page_api_keys">API-kulcsok</string>
+    <string name="settings_voice_page_where">Hol vannak a kulcsok</string>
+    <string name="settings_voice_page_where_kept">A beillesztett kulcs ezen az eszközön marad. A Google-kulcsot a számítógépe őrzi.</string>
+    <string name="settings_voice_page_on">Bekapcsolva</string>
+    <string name="settings_voice_page_rhobear_free">Előbb csomag, aztán kredit</string>
+    <string name="settings_voice_page_on_phone">Ezen a telefonon</string>
+    <string name="settings_voice_page_on_tablet">Ezen a táblagépen</string>
+    <string name="settings_voice_page_not_connected">Nincs csatlakoztatva</string>
+    <string name="settings_voice_page_android_speech">Android beszédfelismerés</string>
+    <string name="settings_voice_page_android_voice">Android hang</string>
     <string name="settings_voice_page_key_google">Ez egy Google-kulcs. A Google-beszélgetések a számítógépén keresztül futnak: ott adja hozzá a kulcsot.</string>
     <string name="settings_voice_page_key_chat">Ez egy %1$s-kulcs. A hanghoz OpenAI-kulcs szükséges.</string>
     <string name="settings_voice_page_read_answers">Válaszok felolvasása.</string>

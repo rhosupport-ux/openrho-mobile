@@ -268,6 +268,7 @@
     <string name="composer_guard_level_live">Este servidor está marcado como Live: la gente lo usa ahora. Por eso se pregunta cada vez, nunca Siempre.</string>
     <string name="composer_guard_level_change">Allí puede cambiar, reiniciar y eliminar.</string>
     <string name="composer_guard_waits_since">Esperando desde %1$s</string>
+    <string name="composer_guard_allowed_from_now">Permitido de ahora en adelante: %1$s. Puedes quitarlo en Ajustes, Permisos.</string>
     <string name="composer_guard_scope_selected">Seleccionada</string>
     <string name="composer_guard_yes_once">Sí, una vez</string>
     <string name="composer_guard_yes_chat">Sí, en este chat</string>

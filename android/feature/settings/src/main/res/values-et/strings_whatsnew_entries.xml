@@ -27,10 +27,10 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Alusta häälkõnet sõnumiväljast</string>
-    <string name="settings_whatsnew_entry_talk_summary">Kui sul on häälklahv, saab tühi sõnumiväli laine: puuduta seda ja räägi selle seansi agendiga.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Kui sul on häälvõti, saab tühi sõnumiväli laine: puuduta seda ja räägi selle seansi agendiga.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Kirjuta midagi ja see muutub Saada nupuks.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">Kõrval olev mikrofon kirjutab endiselt, mida sa räägid.</string>
-    <string name="settings_whatsnew_entry_talk_detail_3">Seaded › Hääl võtab sinu oma OpenAI klahvi, otse telefonis. Google’i klahv läheb arvutisse.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Seaded › Hääl võtab sinu oma OpenAI võtit, otse telefonis. Google’i võti läheb arvutisse.</string>
     <string name="settings_whatsnew_entry_talk_detail_4">Seaded › Hääl saab valida ka hääle, mis vastused sulle ette loeb.</string>
     <string name="settings_whatsnew_entry_talk_detail_5">Kuula algab kohe, ka pikematel vastustel ja siis, kui helin on vaigistatud.</string>
     <string name="settings_whatsnew_entry_talk_example">Puuduta lainet tühjas sõnumiväljas</string>
@@ -48,8 +48,8 @@
     <string name="settings_whatsnew_entry_working_line_example">Mõtlemine, 1 min 12 s</string>
 
     <!-- 2026-12-23-05-google-calls -->
-    <string name="settings_whatsnew_entry_google_calls_title">Kõned Google’i klahviga</string>
-    <string name="settings_whatsnew_entry_google_calls_summary">Google’i klahv arvutis on rääkimiseks piisav: laine käivitab kõne ise.</string>
+    <string name="settings_whatsnew_entry_google_calls_title">Kõned Google’i võtmega</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Google’i võti arvutis on rääkimiseks piisav: laine käivitab kõne ise.</string>
 
     <!-- 2026-12-23-05-model-facts -->
     <string name="settings_whatsnew_entry_model_facts_title">Rohkem teavet iga mudeli kohta</string>
@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Jah loeb ühe korra või kogu selle seansi jaoks.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Alati näitab täpselt, mida sa lubad, ja kus.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Ei võtab kaasa sõna: kirjuta, mida ta selle asemel peaks tegema.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Seaded › Õigused näitab kõiki püsivaid lube. Ühe saad puudutusega tagasi võtta.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Vaja on OpenRho 2.6 arvutis.</string>
     <string name="settings_whatsnew_entry_big_things_example">Palu agentil kustutada kaust ja vaata kaarti</string>
 
@@ -108,20 +109,20 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Hääled igalt tootjalt</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Hääle leht loetleb kõik tootjad, kelle klahv sinu serveril on, et lugeda vastuseid ette ja kirja panna, mida sa räägid.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Tootja klahv jääb sinu serverisse: sinu telefon ei näe seda kunagi.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">Hääle leht loetleb kõik tootjad, kelle võti sinu serveril on, et lugeda vastuseid ette ja kirja panna, mida sa räägid.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">Tootja võti jääb sinu serverisse: sinu telefon ei näe seda kunagi.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Esita hääl enne, kui valid selle.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Kui tootja ei vasta, võtab telefoni oma hääl üle ja ütleb nii.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Ava Seaded, Hääl, siis Räägib, vali tootja, vali hääl ja puuduta Esita.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Lisa ühendused telefonist</string>
-    <string name="settings_whatsnew_entry_keys_summary">Seaded › Ühendused näitab, milliste mudelitootjate klahv sinu serveril on, ja lisab siit uue. Klahvid salvestuvad sinu serverisse, mitte sellesse telefoni.</string>
-    <string name="settings_whatsnew_entry_keys_detail_1">Vali tootja, kleebi tema klahv ja salvesta.</string>
-    <string name="settings_whatsnew_entry_keys_detail_2">Mitu klahv ühe tootja jaoks? Vali see, mida kasutada.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Seaded › Ühendused näitab, milliste mudelitootjate võti sinu serveril on, ja lisab siit uue. Võtmed salvestuvad sinu serverisse, mitte sellesse telefoni.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Vali tootja, kleebi tema võti ja salvesta.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Mitu võtit ühe tootja jaoks? Vali see, mida kasutada.</string>
     <string name="settings_whatsnew_entry_keys_detail_3">Kaugeist ühendades luba see telefon kõigepealt üks kord oma serveris.</string>
-    <string name="settings_whatsnew_entry_keys_detail_4">Ta saab klahvi lisada ja valida. Klahve ta kunagi lugeda ei saa.</string>
-    <string name="settings_whatsnew_entry_keys_example">Lisa OpenAI klahv, siis alusta seanssi</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Ta saab võtme lisada ja valida. Võtmeid ta kunagi lugeda ei saa.</string>
+    <string name="settings_whatsnew_entry_keys_example">Lisa OpenAI võti, siis alusta seanssi</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Loe oma koodi telefonis</string>

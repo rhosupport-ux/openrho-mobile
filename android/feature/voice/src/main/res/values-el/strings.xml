@@ -102,6 +102,7 @@
     <string name="voice_provider_place_phone">Αυτό το κινητό</string>
     <string name="voice_provider_place_tablet">Αυτό το τάμπλετ</string>
     <string name="voice_provider_brand_computer_account">Λογαριασμός στον υπολογιστή σας</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s σε %2$s</string>
     <string name="voice_provider_subtitle">Σε %1$s</string>
     <string name="voice_provider_key_row_title">Κλειδί %1$s</string>

@@ -303,6 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">यो फोनमा</string>
     <string name="settings_voice_account_place_tablet">यो ट्याब्लेटमा</string>
     <string name="settings_voice_account_key_footer">कलहरूले सर्भरको सट्टा तपाईंको OpenAI खाता प्रयोग गर्छन्।</string>
@@ -425,6 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% व्यस्त</string>
     <string name="settings_at_work_now_free">%1$s खाली</string>
     <string name="settings_at_work_now_free_of">%2$s मा %1$s खाली</string>
+    <string name="settings_at_work_now_not_known">अज्ञात</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">कम</string>
     <string name="settings_at_work_now_update">यो देख्नको लागि यो सर्भरमा OpenRho अपडेट गर्नुहोस्।</string>

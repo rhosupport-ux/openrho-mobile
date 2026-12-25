@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Bu sunucu Canlı olarak işaretlendi: şu anda kullanılıyor. Bu yüzden her seferinde sorulur, asla Her zaman denemez.</string>
     <string name="composer_guard_level_change">Burada değişiklik yapabilir, yeniden başlatabilir ve silebilir.</string>
     <string name="composer_guard_waits_since">%1$s anından beri bekliyor</string>
+    <string name="composer_guard_allowed_from_now">Artık izin verildi: %1$s. Ayarlar, İzinler bölümünden geri alabilirsiniz.</string>
     <string name="composer_guard_scope_selected">Seçili</string>
     <string name="composer_guard_yes_once">Evet, bir kez</string>
     <string name="composer_guard_yes_chat">Evet, bu sohbette</string>

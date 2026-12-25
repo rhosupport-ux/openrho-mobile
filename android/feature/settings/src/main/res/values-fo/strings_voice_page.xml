@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Sjálvt</string>
     <string name="settings_voice_page_turns_itself_note">%1$s hoyrir sjálvt, tá ið liðugt er. Tað er einki at seta.</string>
     <string name="settings_voice_page_turns_realtime">Eg seti tað sjálvur, við Realtime</string>
+    <string name="settings_voice_page_connect">Set samband</string>
+    <string name="settings_voice_page_api_keys">API-lyklar</string>
+    <string name="settings_voice_page_where">Hvar lyklar verða goymdir</string>
+    <string name="settings_voice_page_where_kept">Ein lykil, sum tú setir inn, verður verandi á hesi eindini. Google-lykilin verður goymdur á tíni teldu.</string>
+    <string name="settings_voice_page_on">Tendrað</string>
+    <string name="settings_voice_page_rhobear_free">Hald, síðani inneign</string>
+    <string name="settings_voice_page_on_phone">Á hesi telefonini</string>
+    <string name="settings_voice_page_on_tablet">Á hesi teldlini</string>
+    <string name="settings_voice_page_not_connected">Ikki sambond</string>
+    <string name="settings_voice_page_android_speech">Android talukenning</string>
+    <string name="settings_voice_page_android_voice">Android rødd</string>
     <string name="settings_voice_page_key_google">Hetta er ein Google-lykil. Google-samrøður koyra gjøgnum tína teldu: legg lykilin afturat har.</string>
     <string name="settings_voice_page_key_chat">Hetta er ein %1$s-lykil. Rødd krevur ein OpenAI-lykil.</string>
     <string name="settings_voice_page_read_answers">Les svar upp</string>

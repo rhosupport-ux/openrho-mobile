@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Da se broji jednom, ili za cijeli ovaj razgovor.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Uvijek pokazuje točno što dopuštate i gdje.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Uz Ne dodajte i riječ: napišite što bi umjesto toga trebao raditi.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Postavke › Dopuštenja prikazuju svako trajno dopuštenje. Možete ga opozvati jednim dodirom.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Potreban je OpenRho 2.6 na poslužitelju.</string>
     <string name="settings_whatsnew_entry_big_things_example">Zamolite agenta da izbriše mapu i vidite karticu</string>
 

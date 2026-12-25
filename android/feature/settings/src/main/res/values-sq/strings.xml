@@ -102,9 +102,9 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
-    <string name="settings_keydoor_title">Lejo këtë telefon të shtojë taste</string>
+    <string name="settings_keydoor_title">Lejo këtë telefon të shtojë çelësa</string>
     <string name="settings_keydoor_let_in">Lejo këtë telefon të hyjë</string>
-    <string name="settings_keydoor_unknown_phone_description">%1$s nuk e njeh ende këtë telefon. Lejoje të hyjë një herë, pastaj do të shohësh ofruesit e tij këtu dhe mund të shtosh taste nga kudo.</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s nuk e njeh ende këtë telefon. Lejoje të hyjë një herë, pastaj do të shohësh ofruesit e tij këtu dhe mund të shtosh çelësa nga kudo.</string>
     <string name="settings_keydoor_start">Skano kodin</string>
     <string name="settings_keydoor_hint">Në kompjuterin tënd, hap Machines në OpenRho dhe zgjidh Let a Phone Add Keys.</string>
     <string name="settings_keydoor_no_camera">Pa kamerë?</string>
@@ -128,19 +128,19 @@
     <string name="settings_keydoor_wrong_digits">Tre prova të gabuara. Fillo sërish me shifra të reja.</string>
     <string name="settings_keydoor_unreachable">Nuk mund të arrihej %1$s. Kontrollo nëse është ndezur dhe OpenRho është hapur.</string>
     <string name="settings_keydoor_other">Nuk funksionoi. Provo sërish.</string>
-    <string name="settings_keydoor_unknown_phone">%1$s nuk e njeh ende këtë telefon. Lejoje më parë të shtojë taste.</string>
-    <string name="settings_keydoor_key_gone">Ky tast nuk gjendet më në %1$s.</string>
-    <string name="settings_keydoor_key_format">Kjo nuk duket si tast API.</string>
-    <string name="settings_keydoor_key_refused">%1$s nuk mundi ta ruante atë tast.</string>
-    <string name="settings_keydoor_key_footer">Vetëm %1$s mund ta hapë tastin. Ai ruhet atje dhe asnjë telefon nuk mund ta lexojë mbrapsht.</string>
-    <string name="settings_keydoor_away_footer">Tastet ruhen në %1$s. Nga këtu mund të shtosh taste OpenAI dhe Google. Çdo gjë tjetër bëhet në kompjuterin tënd.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s nuk e njeh ende këtë telefon. Lejoje më parë të shtojë çelësa.</string>
+    <string name="settings_keydoor_key_gone">Ky çelës nuk gjendet më në %1$s.</string>
+    <string name="settings_keydoor_key_format">Kjo nuk duket si çelës API.</string>
+    <string name="settings_keydoor_key_refused">%1$s nuk mundi ta ruante atë çelës.</string>
+    <string name="settings_keydoor_key_footer">Vetëm %1$s mund ta hapë çelësin. Ai ruhet atje dhe asnjë telefon nuk mund ta lexojë mbrapsht.</string>
+    <string name="settings_keydoor_away_footer">Çelësat ruhen në %1$s. Nga këtu mund të shtosh çelësa OpenAI dhe Google. Çdo gjë tjetër bëhet në kompjuterin tënd.</string>
 
     <!-- Connections -->
     <string name="settings_connections_title">Lidhjet</string>
     <string name="settings_connections_connected_header">Të lidhur</string>
     <string name="settings_connections_none">Ende nuk ka ofrues të lidhur</string>
     <string name="settings_connections_add_provider">Shto ofrues</string>
-    <string name="settings_connections_saved_footer">Tastet dhe hyrjet ruhen në %1$s.</string>
+    <string name="settings_connections_saved_footer">Çelësat dhe hyrjet ruhen në %1$s.</string>
     <string name="settings_connections_load_failed_title">Nuk u ngarkuan dot lidhjet</string>
     <string name="settings_connections_search_placeholder">Kërko ofruesit</string>
     <string name="settings_connections_popular_header">Popullore</string>
@@ -152,13 +152,13 @@
         <item quantity="other">%1$d llogari</item>
     </plurals>
     <string name="settings_connections_method_sign_in">Hyrje</string>
-    <string name="settings_connections_api_key">Tasti API</string>
+    <string name="settings_connections_api_key">Çelësi API</string>
     <string name="settings_connections_method_external">E jashtme</string>
     <string name="settings_connections_method_environment">Mjedisi</string>
-    <string name="settings_connections_key_from">Tasti nga %1$s</string>
+    <string name="settings_connections_key_from">Çelësi nga %1$s</string>
     <string name="settings_connections_status_connected">I lidhur</string>
     <string name="settings_connections_account_default">E paracaktuar</string>
-    <string name="settings_connections_key_footer">Tasti dërgohet te %1$s dhe ruhet atje, jo në këtë %2$s.</string>
+    <string name="settings_connections_key_footer">Çelësi dërgohet te %1$s dhe ruhet atje, jo në këtë %2$s.</string>
     <string name="settings_connections_code_label">Kodi i autorizimit</string>
     <string name="settings_connections_sign_in_expired">Hyrja në %1$s skadoi. Provo sërish.</string>
     <string name="settings_connections_connect_failed">Nuk u lidh dot %1$s</string>
@@ -167,8 +167,8 @@
     <string name="settings_connections_connect_title">Lidh %1$s</string>
     <string name="settings_connections_methods_description">Zgjidh si ta lidhësh %1$s.</string>
     <string name="settings_connections_environment_only">%1$s është konfiguruar me variabla mjedisi në %2$s. Nuk ka asgjë për të lidhur nga ky %3$s.</string>
-    <string name="settings_connections_key_description">Vendos tastin API të %1$s për të përdorur modelet e %1$s në OpenRho.</string>
-    <string name="settings_connections_key_label">Tasti API i %1$s</string>
+    <string name="settings_connections_key_description">Vendos çelësin API të %1$s për të përdorur modelet e %1$s në OpenRho.</string>
+    <string name="settings_connections_key_label">Çelësi API i %1$s</string>
     <string name="settings_connections_continue">Vazhdoni</string>
     <string name="settings_connections_skip">Kapërce</string>
     <string name="settings_connections_cancel">Anulo</string>
@@ -283,14 +283,14 @@
     <string name="settings_delegator_another_server">%1$s · Server tjetër</string>
 
     <!-- Voice › Key Editor -->
-    <string name="settings_voice_key_hide_description">Fshih tastin</string>
-    <string name="settings_voice_key_show_description">Trego tastin</string>
+    <string name="settings_voice_key_hide_description">Fshih çelësin</string>
+    <string name="settings_voice_key_show_description">Trego çelësin</string>
     <string name="settings_voice_key_verify">Verifiko</string>
 
     <!-- Voice › Voice Provider -->
     <string name="settings_voice_provider_title">Ofruesi i zërit</string>
     <string name="settings_voice_provider_place">Në %1$s</string>
-    <string name="settings_voice_api_key_title">Tasti API</string>
+    <string name="settings_voice_api_key_title">Çelësi API</string>
     <string name="settings_voice_provider_automatic_footer">Kur %1$s nuk është gati, thirrjet përdorin një ofrues që është.</string>
     <string name="settings_voice_provider_choose_automatically">Zgjidh automatikisht</string>
     <string name="settings_voice_provider_others_header">Ofrues të tjerë</string>
@@ -303,6 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Në këtë telefon</string>
     <string name="settings_voice_account_place_tablet">Në këtë tablet</string>
     <string name="settings_voice_account_key_footer">Thirrjet përdorin llogarinë tënde OpenAI në vend të një serveri.</string>
@@ -330,15 +331,15 @@
     <string name="settings_voice_raise_to_talk">Ngrije për të folur</string>
     <string name="settings_voice_call_sounds">Tingujt e thirrjeve</string>
     <string name="settings_voice_call_history">Historiku i thirrjeve</string>
-    <string name="settings_voice_edit_key_label">Redakto tastin tënd API për %1$s</string>
+    <string name="settings_voice_edit_key_label">Redakto çelësin tënd API për %1$s</string>
     <string name="settings_voice_key_verified">I verifikuar</string>
     <string name="settings_voice_key_checking">Po kontrollon…</string>
     <string name="settings_voice_key_saved">I ruajtur</string>
     <string name="settings_voice_key_missing">Mungon</string>
-    <string name="settings_voice_preview_disabled_hint">Shto tastin tënd për %1$s për të provuar zërat</string>
+    <string name="settings_voice_preview_disabled_hint">Shto çelësin tënd për %1$s për të provuar zërat</string>
 
     <!-- Voice › Voice Picker -->
-    <string name="settings_voice_picker_add_key_footer">Shto tastin tënd për %1$s për të provuar zërat.</string>
+    <string name="settings_voice_picker_add_key_footer">Shto çelësin tënd për %1$s për të provuar zërat.</string>
     <string name="settings_voice_picker_unavailable_footer">%1$s nuk disponohet në %2$s, ndaj thirrjet përdorin %3$s.</string>
     <string name="settings_voice_stop_preview_description">Ndalo provën e %1$s</string>
     <string name="settings_voice_preview_description">Provo %1$s</string>
@@ -425,6 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% i zënë</string>
     <string name="settings_at_work_now_free">%1$s të lira</string>
     <string name="settings_at_work_now_free_of">%1$s nga %2$s të lira</string>
+    <string name="settings_at_work_now_not_known">I panjohur</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">E ulët</string>
     <string name="settings_at_work_now_update">Përditësoni OpenRho në këtë kompjuter për ta parë këtë</string>

@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Þessi netþjónn er merkður sem virkur: fólk notar hann núna. Þar af leiðandi er spurt hverju sinni, ekki alltaf.</string>
     <string name="composer_guard_level_change">Hægt er að breyta, endurstarta og eyða þar.</string>
     <string name="composer_guard_waits_since">Biðir síðan %1$s</string>
+    <string name="composer_guard_allowed_from_now">Leyft héðan í frá: %1$s. Þú getur afturkallað það í Stillingum, Heimildir.</string>
     <string name="composer_guard_scope_selected">Valið</string>
     <string name="composer_guard_yes_once">Já, einu sinni</string>
     <string name="composer_guard_yes_chat">Já, í þessu spjalli</string>

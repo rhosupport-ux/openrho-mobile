@@ -313,6 +313,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Šiame telefone</string>
     <string name="settings_voice_account_place_tablet">Šioje planšetėje</string>
     <string name="settings_voice_account_key_footer">Skambučiams vietoj serverio naudojama jūsų OpenAI paskyra.</string>
@@ -437,6 +438,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% apkrautas</string>
     <string name="settings_at_work_now_free">Laisvos vietos: %1$s</string>
     <string name="settings_at_work_now_free_of">Laisvos vietos: %1$s iš %2$s</string>
+    <string name="settings_at_work_now_not_known">Nežinomas</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Žemas</string>
     <string name="settings_at_work_now_update">Kad matytumėte tai, atnaujinkite OpenRho šiame serveryje</string>

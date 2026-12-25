@@ -104,9 +104,9 @@
     </plurals>
 
     <!-- Let This Phone Add Keys: “Machines” and “Let a Phone Add Keys” are what OpenRho on the computer shows -->
-    <string name="settings_keydoor_title">Deixa que aquest mòbil afegeixi tecles</string>
+    <string name="settings_keydoor_title">Deixa que aquest mòbil afegeixi claus</string>
     <string name="settings_keydoor_let_in">Deixa entrar aquest mòbil</string>
-    <string name="settings_keydoor_unknown_phone_description">%1$s encara no coneix aquest mòbil. Deixa-lo entrar una vegada i després veuràs els seus proveïdors aquí i podràs afegir tecles des de qualsevol lloc.</string>
+    <string name="settings_keydoor_unknown_phone_description">%1$s encara no coneix aquest mòbil. Deixa-lo entrar una vegada i després veuràs els seus proveïdors aquí i podràs afegir claus des de qualsevol lloc.</string>
     <string name="settings_keydoor_start">Escaneja el codi</string>
     <string name="settings_keydoor_hint">Al teu ordinador, obre Màquines a l\'OpenRho i tria «Permet que un mòbil afegeixi claus».</string>
     <string name="settings_keydoor_no_camera">Sense càmera?</string>
@@ -131,11 +131,11 @@
     <string name="settings_keydoor_wrong_digits">Tres intents incorrectes. Torna a començar amb dígits nous.</string>
     <string name="settings_keydoor_unreachable">No s\'ha pogut contactar amb %1$s. Comprova que estigui encès i que l\'OpenRho sigui obert.</string>
     <string name="settings_keydoor_other">No ha funcionat. Torna-ho a provar.</string>
-    <string name="settings_keydoor_unknown_phone">%1$s encara no coneix aquest mòbil. Deixa-li afegir primer les tecles.</string>
-    <string name="settings_keydoor_key_gone">Aquesta tecla ja no és a %1$s.</string>
-    <string name="settings_keydoor_key_format">Això no sembla una tecla API.</string>
-    <string name="settings_keydoor_key_refused">%1$s no ha pogut guardar aquesta tecla.</string>
-    <string name="settings_keydoor_key_footer">Només %1$s pot obrir la tecla. Es guarda allà, i cap mòbil la pot tornar a llegir.</string>
+    <string name="settings_keydoor_unknown_phone">%1$s encara no coneix aquest mòbil. Deixa-li afegir primer les claus.</string>
+    <string name="settings_keydoor_key_gone">Aquesta clau ja no és a %1$s.</string>
+    <string name="settings_keydoor_key_format">Això no sembla una clau API.</string>
+    <string name="settings_keydoor_key_refused">%1$s no ha pogut guardar aquesta clau.</string>
+    <string name="settings_keydoor_key_footer">Només %1$s pot obrir la clau. Es guarda allà, i cap mòbil la pot tornar a llegir.</string>
     <string name="settings_keydoor_away_footer">Les claus es desen a %1$s. Des d\'aquí pots afegir claus d\'OpenAI i Google. La resta es fa al teu ordinador.</string>
 
     <!-- Connections -->
@@ -287,14 +287,14 @@
     <string name="settings_delegator_another_server">%1$s · Un altre servidor</string>
 
     <!-- Voice › Key Editor -->
-    <string name="settings_voice_key_hide_description">Amaga la tecla</string>
-    <string name="settings_voice_key_show_description">Mostra la tecla</string>
+    <string name="settings_voice_key_hide_description">Amaga la clau</string>
+    <string name="settings_voice_key_show_description">Mostra la clau</string>
     <string name="settings_voice_key_verify">Verifica</string>
 
     <!-- Voice › Voice Provider -->
     <string name="settings_voice_provider_title">Proveïdor de veu</string>
     <string name="settings_voice_provider_place">A %1$s</string>
-    <string name="settings_voice_api_key_title">Tecla API</string>
+    <string name="settings_voice_api_key_title">Clau API</string>
     <string name="settings_voice_provider_automatic_footer">Quan %1$s no està a punt, les trucades fan servir un proveïdor que sí que ho està.</string>
     <string name="settings_voice_provider_choose_automatically">Tria automàticament</string>
     <string name="settings_voice_provider_others_header">Altres proveïdors</string>
@@ -308,6 +308,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">En aquest mòbil</string>
     <string name="settings_voice_account_place_tablet">En aquesta tauleta</string>
     <string name="settings_voice_account_key_footer">Les trucades fan servir el teu compte d\'OpenAI en lloc d\'un servidor.</string>
@@ -335,15 +336,15 @@
     <string name="settings_voice_raise_to_talk">Apropa\'l per parlar</string>
     <string name="settings_voice_call_sounds">Sons de trucada</string>
     <string name="settings_voice_call_history">Historial de trucades</string>
-    <string name="settings_voice_edit_key_label">Edita la teva tecla API de %1$s</string>
+    <string name="settings_voice_edit_key_label">Edita la teva clau API de %1$s</string>
     <string name="settings_voice_key_verified">Verificada</string>
     <string name="settings_voice_key_checking">S\'està comprovant…</string>
     <string name="settings_voice_key_saved">Desada</string>
     <string name="settings_voice_key_missing">Falta</string>
-    <string name="settings_voice_preview_disabled_hint">Afegeix la teva tecla de %1$s per escoltar les veus</string>
+    <string name="settings_voice_preview_disabled_hint">Afegeix la teva clau de %1$s per escoltar les veus</string>
 
     <!-- Voice › Voice Picker -->
-    <string name="settings_voice_picker_add_key_footer">Afegeix la teva tecla de %1$s per escoltar les veus.</string>
+    <string name="settings_voice_picker_add_key_footer">Afegeix la teva clau de %1$s per escoltar les veus.</string>
     <string name="settings_voice_picker_unavailable_footer">%1$s no està disponible a %2$s, així que les trucades fan servir %3$s.</string>
     <string name="settings_voice_stop_preview_description">Atura la mostra de %1$s</string>
     <string name="settings_voice_preview_description">Escolta %1$s</string>
@@ -431,6 +432,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% ocupat</string>
     <string name="settings_at_work_now_free">%1$s lliures</string>
     <string name="settings_at_work_now_free_of">%1$s de %2$s lliures</string>
+    <string name="settings_at_work_now_not_known">Desconegut</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Baix</string>
     <string name="settings_at_work_now_update">Actualitza l\'OpenRho d\'aquest ordinador per veure-ho</string>

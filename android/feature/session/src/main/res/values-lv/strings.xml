@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">Aptuņināts: nav kredīta</string>
     <string name="session_state_stopped_limit">Aptuņināts: plāna ierobežojums</string>
     <string name="session_state_stopped_by_you">Aptuņināts: tev</string>
+    <string name="session_state_unknown">Nezināms</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Publicēts</string>
     <string name="session_pushed_closed">Aizvērts</string>
@@ -148,6 +149,9 @@
     <string name="session_menu_thinking_hidden">Paslēpta</string>
     <string name="session_guard_menu_title">Kā brīvi darboties?</string>
     <string name="session_guard_mode_ask">Jautā pirms</string>
+    <string name="session_guard_mode_big">Jautāt pirms lielām izmaiņām</string>
+    <string name="session_guard_mode_go">Pilna piekļuve</string>
+    <string name="session_guard_go_sign_description">Pilna piekļuve ir ieslēgta. Nekas netiek jautāts. Pieskaries, lai pirms lielām izmaiņām atkal jautātu.</string>
     <string name="session_guard_switch_on_computer">Ieslēdz to savā datorā</string>
     <string name="session_read_answers_aloud">Lasīt atbildes balsī</string>
     <string name="session_export">Eksportēt</string>

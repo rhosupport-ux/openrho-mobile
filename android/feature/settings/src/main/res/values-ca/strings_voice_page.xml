@@ -9,10 +9,10 @@
     <string name="settings_voice_page_hears_note">Gratuït. A la llengua del teu mòbil, sense descarregar res</string>
     <string name="settings_voice_page_hears_footer">És el micròfon del quadre de missatges. En una trucada en directe la IA escolta per si mateixa: %1$s.</string>
     <string name="settings_voice_page_free_title">Gratuït, en aquest %1$s</string>
-    <string name="settings_voice_page_free_note">Android t\'escolta i parla; respon el propi model d\'aquest xat. Sense tecla.</string>
+    <string name="settings_voice_page_free_note">Android t\'escolta i parla; respon el propi model d\'aquest xat. Sense clau.</string>
     <string name="settings_voice_page_free_footer">Rho parla amb la veu que tries a «Parla».</string>
     <string name="settings_voice_page_free_value">El model del teu xat</string>
-    <string name="settings_voice_page_own_key_note">Amb la teva tecla %1$s</string>
+    <string name="settings_voice_page_own_key_note">Amb la teva clau %1$s</string>
     <string name="settings_voice_page_speaks_talk">En una trucada en directe</string>
     <string name="settings_voice_page_speaks_aloud">Llegeix les respostes en veu alta</string>
     <string name="settings_voice_page_speaks_note">Gratuït, el teu mòbil ja el té</string>
@@ -35,8 +35,19 @@
     <string name="settings_voice_page_turns_itself">Per si sol</string>
     <string name="settings_voice_page_turns_itself_note">%1$s escolta per si sol quan has acabat. No hi ha res a configurar.</string>
     <string name="settings_voice_page_turns_realtime">Ho configuro jo, amb Realtime</string>
-    <string name="settings_voice_page_key_google">Això és una tecla de Google. Les converses de Google passen pel teu ordinador: afegeix-hi la tecla.</string>
-    <string name="settings_voice_page_key_chat">Això és una tecla de %1$s. La veu necessita una tecla d\'OpenAI.</string>
+    <string name="settings_voice_page_connect">Connecta</string>
+    <string name="settings_voice_page_api_keys">Claus API</string>
+    <string name="settings_voice_page_where">On es guarden les claus</string>
+    <string name="settings_voice_page_where_kept">La clau que enganxes es queda en aquest dispositiu. La de Google es guarda al teu ordinador.</string>
+    <string name="settings_voice_page_on">Activat</string>
+    <string name="settings_voice_page_rhobear_free">Pla i després crèdit</string>
+    <string name="settings_voice_page_on_phone">En aquest mòbil</string>
+    <string name="settings_voice_page_on_tablet">En aquesta tauleta</string>
+    <string name="settings_voice_page_not_connected">No connectat</string>
+    <string name="settings_voice_page_android_speech">Reconeixement de veu d\'Android</string>
+    <string name="settings_voice_page_android_voice">Veu d\'Android</string>
+    <string name="settings_voice_page_key_google">Això és una clau de Google. Les converses de Google passen pel teu ordinador: afegeix-hi la clau.</string>
+    <string name="settings_voice_page_key_chat">Això és una clau de %1$s. La veu necessita una clau d\'OpenAI.</string>
     <string name="settings_voice_page_read_answers">Llegeix les respostes en veu alta</string>
     <string name="settings_voice_page_read_answers_footer">Cada resposta acabada del xat que estàs mirant es llegeix per si sola. Un toc a l\'altaveu de sota l\'atura.</string>
 
@@ -46,8 +57,8 @@
     <string name="settings_voice_page_maker_on_computer">Al teu ordinador</string>
     <string name="settings_voice_page_maker_own_address">La teva pròpia adreça</string>
     <string name="settings_voice_page_maker_add_another">Afegeix-ne un altre</string>
-    <string name="settings_voice_page_maker_needs_key">Necessita una tecla al teu ordinador</string>
-    <string name="settings_voice_page_maker_make_key">Crea una tecla a %1$s</string>
+    <string name="settings_voice_page_maker_needs_key">Necessita una clau al teu ordinador</string>
+    <string name="settings_voice_page_maker_make_key">Crea una clau a %1$s</string>
     <string name="settings_voice_page_maker_asking">Demanant a %1$s…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s no ha respost.</string>
     <string name="settings_voice_page_maker_try_again">Torna-ho a provar</string>
@@ -67,9 +78,9 @@
     <string name="settings_voice_page_maker_stop">Atura %1$s</string>
     <string name="settings_voice_page_maker_playing">S\'està reproduint</string>
     <string name="settings_voice_page_maker_play_hint">Reprodueix una frase i et cobra dels teus crèdits a %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Quan deixes de parlar, %1$s escriu les teves paraules, amb la tecla del teu ordinador. Si no respon, es mantenen les paraules d\'aquest %2$s.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Quan deixes de parlar, %1$s escriu les teves paraules, amb la clau del teu ordinador. Si no respon, es mantenen les paraules d\'aquest %2$s.</string>
     <string name="settings_voice_page_maker_who_reads">Qui ho llegeix</string>
-    <string name="settings_voice_page_maker_reads_footer">Cada resposta acabada al xat que mires es llegeix per si sola, amb la tecla del teu ordinador. Si el creador no respon, el teu %1$s la llegeix i ho diu.</string>
+    <string name="settings_voice_page_maker_reads_footer">Cada resposta acabada al xat que mires es llegeix per si sola, amb la clau del teu ordinador. Si el creador no respon, el teu %1$s la llegeix i ho diu.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Toca Escolta sota una resposta per sentir-la llegida pel fabricant que triïs aquí.</string>
     <string name="settings_voice_page_maker_on_this_phone">En aquest mòbil</string>
     <string name="settings_voice_page_maker_on_this_tablet">En aquesta tauleta</string>

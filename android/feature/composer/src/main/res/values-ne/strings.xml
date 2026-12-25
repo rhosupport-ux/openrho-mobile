@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">यो सर्भर लाइभ भनेर चिनिन्छ: मानिसहरूले अहिले प्रयोग गर्छन्। त्यसैले हरेक पटक सोधिन्छ, सधैं कहिल्यै होइन।</string>
     <string name="composer_guard_level_change">यसले त्यहाँ परिवर्तन, पुन: सुरु र मेटाउन सक्छ।</string>
     <string name="composer_guard_waits_since">%1$s यतादेखि पर्खिरहेको छ</string>
+    <string name="composer_guard_allowed_from_now">अबदेखि अनुमति: %1$s। यो फिर्ता लिन सेटिङहरूको “अनुमतिहरू” मा जानुहोस्।</string>
     <string name="composer_guard_scope_selected">चयन गरिएको</string>
     <string name="composer_guard_yes_once">हो, एक पटक</string>
     <string name="composer_guard_yes_chat">हो, यो च्याटमा</string>

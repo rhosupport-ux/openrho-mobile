@@ -100,6 +100,7 @@
     <string name="voice_provider_place_phone">ဤဖုန်း</string>
     <string name="voice_provider_place_tablet">ဤတက်ဘလက်</string>
     <string name="voice_provider_brand_computer_account">သင့်ကွန်ပျူတာ၏ အကောင့်</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%2$s ရှိ %1$s</string>
     <string name="voice_provider_subtitle">%1$s တွင်</string>
     <string name="voice_provider_key_row_title">%1$s သော့</string>

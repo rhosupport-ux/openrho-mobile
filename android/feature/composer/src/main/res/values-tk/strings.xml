@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Bu serwer Live diýlip bellenen: adamlar ony häzir ulanýar. Şonuň üçin her gezek soralar, asla Elmydama däl.</string>
     <string name="composer_guard_level_change">Ol ol ýerde üýtgedip, gaýtadan işledip we pozup biler.</string>
     <string name="composer_guard_waits_since">%1$s bäri garaşýar</string>
+    <string name="composer_guard_allowed_from_now">Indiden beýläk rugsat berildi: %1$s. Ony Sazlamalar, Rugsatlar bölüminden yzyna alyň.</string>
     <string name="composer_guard_scope_selected">Saýlanan</string>
     <string name="composer_guard_yes_once">Hawa, bir gezek</string>
     <string name="composer_guard_yes_chat">Hawa, bu çatda</string>

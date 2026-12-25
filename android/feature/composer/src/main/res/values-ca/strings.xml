@@ -268,6 +268,7 @@
     <string name="composer_guard_level_live">Aquest servidor està marcat com a Live: s\'està fent servir ara. Per tant, es pregunta cada vegada, mai Sempre.</string>
     <string name="composer_guard_level_change">Hi pot modificar, reiniciar i suprimir.</string>
     <string name="composer_guard_waits_since">En espera des de %1$s</string>
+    <string name="composer_guard_allowed_from_now">Permès a partir d\'ara: %1$s. Revoca-ho a Configuració, Permisos.</string>
     <string name="composer_guard_scope_selected">Seleccionada</string>
     <string name="composer_guard_yes_once">Sí, una vegada</string>
     <string name="composer_guard_yes_chat">Sí, en aquest xat</string>
