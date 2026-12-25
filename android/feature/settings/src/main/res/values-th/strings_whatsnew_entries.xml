@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">ตอบใช่ได้ครั้งเดียว หรือใช้ได้ทั้งแชตนี้ทั้งแชต</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">แสดงให้เห็นเสมอว่าคุณอนุญาตอะไร และที่ไหน</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">การตอบ ไม่ อาจแนบข้อความ: เขียนว่าควรทำอะไรแทน</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">การตั้งค่า › สิ่งที่ทำได้ แสดงรายการ ใช่ ระยะยาวทุกรายการ แตะหนึ่งครั้งเพื่อเอาคืน</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">การตั้งค่า › สิทธิ์ แสดงการอนุญาตถาวรทั้งหมด แตะหนึ่งครั้งเพื่อยกเลิก</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">ต้องใช้ OpenRho 2.6 บนคอมพิวเตอร์ของคุณ</string>
     <string name="settings_whatsnew_entry_big_things_example">ลองสั่งให้เอเจนต์ลบโฟลเดอร์แล้วดูการ์ด</string>
 

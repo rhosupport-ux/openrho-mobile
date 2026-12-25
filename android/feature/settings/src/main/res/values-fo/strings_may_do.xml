@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Hvat kan tað gera</string>
+    <string name="settings_may_do_title">Loyvi</string>
     <string name="settings_may_do_every_chat">Hvørt prát</string>
     <string name="settings_may_do_every_chat_footer">Broyt tað fyri eitt prát í valmyndini hjá tí práti. Fyri hvørt prát, broyt tað á teldu tíni.</string>
     <string name="settings_may_do_mode_ask">Spyr meg fyrst</string>
-    <string name="settings_may_do_mode_big">Spyr um stóra saker</string>
-    <string name="settings_may_do_mode_go">Bara koyr</string>
+    <string name="settings_may_do_mode_big">Spyr áðrenn stórar broytingar</string>
+    <string name="settings_may_do_mode_go">Full atgongd</string>
     <string name="settings_may_do_allowed_header">Altíð loyst</string>
     <string name="settings_may_do_empty">Einki enn. Tað spyr tær hvártann sinn.</string>
-    <string name="settings_may_do_take_back">Taka aftur</string>
+    <string name="settings_may_do_take_back">Tak burtur</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Taka aftur %1$s</string>
     <string name="settings_may_do_take_back_footer">Taka ein aftur, og tað spyr tær aftur.</string>

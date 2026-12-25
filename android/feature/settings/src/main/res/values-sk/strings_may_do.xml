@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Čo môže robiť</string>
+    <string name="settings_may_do_title">Povolenia</string>
     <string name="settings_may_do_every_chat">Každý čet</string>
     <string name="settings_may_do_every_chat_footer">Pre jeden čet to zmeňte v ponuke daného četu. Pre každý čet to zmeňte vo svojom počítači.</string>
     <string name="settings_may_do_mode_ask">Najprv sa opýtať</string>
-    <string name="settings_may_do_mode_big">Pýtať sa na veľké veci</string>
-    <string name="settings_may_do_mode_go">Bez pýtania</string>
+    <string name="settings_may_do_mode_big">Pýtať sa pred veľkými zmenami</string>
+    <string name="settings_may_do_mode_go">Plný prístup</string>
     <string name="settings_may_do_allowed_header">Vždy povolené</string>
     <string name="settings_may_do_empty">Zatiaľ nič. Zakaždým sa vás opýta.</string>
-    <string name="settings_may_do_take_back">Odvolať</string>
+    <string name="settings_may_do_take_back">Odstrániť</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Odvolať %1$s</string>
     <string name="settings_may_do_take_back_footer">Ak niečo odvoláte, znova sa vás opýta.</string>

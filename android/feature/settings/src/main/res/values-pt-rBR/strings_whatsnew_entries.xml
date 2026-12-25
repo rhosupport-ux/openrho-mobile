@@ -91,7 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Um sim vale uma vez, ou por esta conversa inteira.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">A opção Sempre mostra exatamente o que você permite e onde.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">A opção Não vem com uma palavra: escreva o que ele deve fazer em vez disso.</string>
-    <string name="settings_whatsnew_entry_big_things_detail_4">Configurações › O que ele pode fazer lista cada sim que ficou. Desfaça um com um toque.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Configurações › Permissões mostra todas as permissões permanentes. Remova uma com um toque.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Precisa do OpenRho 2.6 no computador.</string>
     <string name="settings_whatsnew_entry_big_things_example">Peça ao agente para excluir uma pasta e veja o cartão</string>
 

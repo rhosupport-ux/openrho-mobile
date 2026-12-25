@@ -271,7 +271,7 @@
     <string name="composer_guard_level_live">Tento server je označený ako Live: ľudia ho teraz používajú. Preto sa pýta zakaždým, nikdy nie Vždy.</string>
     <string name="composer_guard_level_change">Môže tam meniť, reštartovať a mazať.</string>
     <string name="composer_guard_waits_since">Čaká od %1$s</string>
-    <string name="composer_guard_allowed_from_now">Odteraz povolené: %1$s. Nastavenie môžete vrátiť v sekcii Nastavenia, Čo smie robiť.</string>
+    <string name="composer_guard_allowed_from_now">Odteraz povolené: %1$s. Zrušiť to môžete v časti Nastavenia, Povolenia.</string>
     <string name="composer_guard_scope_selected">Vybrané</string>
     <string name="composer_guard_yes_once">Áno, raz</string>
     <string name="composer_guard_yes_chat">Áno, v tomto chate</string>

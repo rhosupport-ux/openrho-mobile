@@ -131,7 +131,7 @@ data class DrawerListRow(
     /**
      * The small line under the title: what it does, who started it, its model, what became of its work, as on the desktop. In a
      * narrow row the end gives way first. The sign says the same as "Merged" or "Pull request open", only more
-     * exactly, and more than "Not known".
+     * exactly, and more than "Unknown".
      */
     val detail: List<String>
         get() {

@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
-    <string name="settings_may_do_title">Apa boleh dilakukannya</string>
+    <string name="settings_may_do_title">Izin</string>
     <string name="settings_may_do_every_chat">Semua obrolan</string>
     <string name="settings_may_do_every_chat_footer">Ubah untuk satu obrolan di menu obrolan tersebut. Untuk semua obrolan, ubah di komputer Anda.</string>
     <string name="settings_may_do_mode_ask">Tanya saya dulu</string>
-    <string name="settings_may_do_mode_big">Tanya untuk hal besar</string>
-    <string name="settings_may_do_mode_go">Langsung jalan</string>
+    <string name="settings_may_do_mode_big">Tanya sebelum perubahan besar</string>
+    <string name="settings_may_do_mode_go">Akses penuh</string>
     <string name="settings_may_do_allowed_header">Selalu diizinkan</string>
     <string name="settings_may_do_empty">Belum ada. Ia akan bertanya setiap kali.</string>
-    <string name="settings_may_do_take_back">Tarik kembali</string>
+    <string name="settings_may_do_take_back">Hapus</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Tarik kembali %1$s</string>
     <string name="settings_may_do_take_back_footer">Tarik salah satunya, dan ia akan bertanya lagi.</string>
