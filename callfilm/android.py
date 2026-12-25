@@ -3,7 +3,7 @@ import os, sys
 os.environ.setdefault("STORE_PASSWORD", "unused-here")
 from phone import *
 PKG, ACT, NIGHT = os.environ["PKG"], os.environ["STORE_ACTIVITY"], sys.argv[1] == "night"
-TAG = "night" if NIGHT else "day"
+TAG = sys.argv[2] if len(sys.argv) > 2 else "night" if NIGHT else "day"
 def either(*labels, wait=20, exact=True):
     end = time.time() + wait
     while time.time() < end:
@@ -25,6 +25,9 @@ sh("am", "start", "-W", "-n", ACT, "--es", "lab-server-url", "http://10.0.2.2:41
 time.sleep(14); pic("00-start"); print("START", seen()[:60], flush=True)
 press("Open chats", "Open sessions"); time.sleep(2); pic("01-list"); print("LIST", seen()[:60], flush=True)
 press("New Chat", "New Session"); time.sleep(4); pic("02-new-chat"); print("NEW", seen()[:60], flush=True)
+box = find("Message") or {"x": 500, "y": 1900}; sh("input", "tap", str(box["x"]), str(box["y"])); time.sleep(1.5); sh("input", "text", "hello"); time.sleep(2); pic("02a-written"); sh("input", "keyevent", "4"); time.sleep(1)
+for name in ("Look around", "You"): press(name, wait=6); time.sleep(2.5); pic("02b-" + name.split()[0].lower())
+press("Chat", wait=6); time.sleep(2)
 press("Open chats", "Open sessions"); time.sleep(2)
 press("Session rendering lab", exact=False); time.sleep(5); pic("03-chat-before"); print("CHAT", seen()[:60], flush=True)
 talk = either("Talk", "Start voice call", "Start Voice Call")
