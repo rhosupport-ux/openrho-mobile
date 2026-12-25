@@ -2,6 +2,11 @@ package ai.opencode.server.terminals
 
 import ai.opencode.server.OpenCodeServer
 import java.io.File
+import java.net.InetAddress
+import java.net.ServerSocket
+import java.net.Socket
+import java.net.URI
+import kotlin.concurrent.thread
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -41,9 +46,28 @@ class RealEngineTests {
         return connection to launch(Dispatchers.IO) { connection.run() }
     }
 
+    /** Tests may only talk to this machine itself; the engine may stand beside the build's container. */
+    private fun relay(to: URI): ServerSocket = ServerSocket(0, 50, InetAddress.getLoopbackAddress()).also { door ->
+        fun pump(from: Socket, into: Socket) = thread(isDaemon = true) {
+            runCatching { from.getInputStream().copyTo(into.getOutputStream(), 512) }
+            runCatching { into.close() }
+        }
+        thread(isDaemon = true) {
+            runCatching {
+                while (true) {
+                    val near = door.accept()
+                    val far = Socket(to.host, to.port)
+                    pump(near, far)
+                    pump(far, near)
+                }
+            }
+        }
+    }
+
     @Test fun aRealTmuxFromTheListToTheKeys() = runBlocking {
         assumeTrue("no engine here", place != null)
-        val server = OpenCodeServer(url = place!![0], username = "opencode", password = place[1], name = "Studio")
+        val door = relay(URI(place!![0]))
+        val server = OpenCodeServer(url = "http://127.0.0.1:${door.localPort}", username = "opencode", password = place[1], name = "Studio")
         val client = TerminalsClient.liveValue
         val tiles = client.list(server).terminals
         assertEquals(listOf("claude-a", "claude-b", "claude-c"), tiles.mapNotNull { it.tmux?.session })
@@ -77,5 +101,6 @@ class RealEngineTests {
         asked.until("Done.")
         withTimeout(20.seconds) { while (client.list(server).terminals.first { it.tmux?.session == "claude-b" }.state == Terminal.State.NeedsYou) delay(500) }
         third.cancelAndJoin()
+        door.close()
     }
 }
