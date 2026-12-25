@@ -104,6 +104,7 @@
     <string name="voice_provider_place_phone">Este teléfono</string>
     <string name="voice_provider_place_tablet">Esta tableta</string>
     <string name="voice_provider_brand_computer_account">La cuenta de tu equipo</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s en %2$s</string>
     <string name="voice_provider_subtitle">En %1$s</string>
     <string name="voice_provider_key_row_title">Clave de %1$s</string>

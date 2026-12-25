@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Por sí solo</string>
     <string name="settings_voice_page_turns_itself_note">%1$s detecta solo cuándo has terminado. No hay nada que ajustar.</string>
     <string name="settings_voice_page_turns_realtime">Lo ajusto yo, con Realtime</string>
+    <string name="settings_voice_page_connect">Conectar</string>
+    <string name="settings_voice_page_api_keys">Claves API</string>
+    <string name="settings_voice_page_where">Dónde se guardan las claves</string>
+    <string name="settings_voice_page_where_kept">La clave que pegas se queda en este dispositivo. La de Google se guarda en tu ordenador.</string>
+    <string name="settings_voice_page_on">Activado</string>
+    <string name="settings_voice_page_rhobear_free">Plan y después crédito</string>
+    <string name="settings_voice_page_on_phone">En este teléfono</string>
+    <string name="settings_voice_page_on_tablet">En esta tableta</string>
+    <string name="settings_voice_page_not_connected">No conectado</string>
+    <string name="settings_voice_page_android_speech">Reconocimiento de voz de Android</string>
+    <string name="settings_voice_page_android_voice">Voz de Android</string>
     <string name="settings_voice_page_key_google">Esa es una clave de Google. Las llamadas de Google funcionan a través de tu ordenador: añade la clave allí.</string>
     <string name="settings_voice_page_key_chat">Esa es una clave de %1$s. La voz necesita una clave de OpenAI.</string>
     <string name="settings_voice_page_read_answers">Leer respuestas en voz alta</string>

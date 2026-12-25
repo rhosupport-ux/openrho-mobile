@@ -106,6 +106,7 @@
     <string name="voice_provider_place_phone">Tento telefon</string>
     <string name="voice_provider_place_tablet">Tento tablet</string>
     <string name="voice_provider_brand_computer_account">Účet vašeho počítače</string>
+    <string name="voice_provider_brand_openai_account">OpenAI</string>
     <string name="voice_provider_name">%1$s na %2$s</string>
     <string name="voice_provider_subtitle">Na %1$s</string>
     <string name="voice_provider_key_row_title">Klíč %1$s</string>

@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">නැවතුණි: ක්‍රෙඩිට් නැත</string>
     <string name="session_state_stopped_limit">නැවතුණි: සැලැස්මේ සීමාව</string>
     <string name="session_state_stopped_by_you">නැවතුණි: ඔබ විසින්</string>
+    <string name="session_state_unknown">නොදන්නා</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">සජීවී</string>
     <string name="session_pushed_closed">වසා ඇත</string>
@@ -146,6 +147,9 @@
     <string name="session_menu_thinking_hidden">සැඟවූ</string>
     <string name="session_guard_menu_title">කොපමණ නිදහසේ වැඩ කළ හැකිද?</string>
     <string name="session_guard_mode_ask">පළමුව මගෙන් අසන්න</string>
+    <string name="session_guard_mode_big">විශාල වෙනස්කම්වලට පෙර අසන්න</string>
+    <string name="session_guard_mode_go">සම්පූර්ණ ප්‍රවේශය</string>
+    <string name="session_guard_go_sign_description">\'සම්පූර්ණ ප්‍රවේශය\' සක්‍රියයි. කිසිවක් අසන්නේ නැත. විශාල වෙනස්කම්වලට පෙර නැවත ඇසීමට තට්ටු කරන්න.</string>
     <string name="session_guard_switch_on_computer">ඔබේ පරිගණකයෙන් එය ක්‍රියාත්මක කරන්න</string>
     <string name="session_read_answers_aloud">පිළිතුරු හඬ නඟා කියවන්න</string>
     <string name="session_export">අපනයනය කරන්න</string>

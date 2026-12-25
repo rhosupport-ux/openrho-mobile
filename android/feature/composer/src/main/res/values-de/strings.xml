@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">Dieser Server ist als Live markiert: Er wird gerade genutzt. Daher wird jedes Mal nachgefragt, nie „Immer“.</string>
     <string name="composer_guard_level_change">Kann dort ändern, neu starten und löschen.</string>
     <string name="composer_guard_waits_since">Wartet seit %1$s</string>
+    <string name="composer_guard_allowed_from_now">Ab jetzt erlaubt: %1$s. In den Einstellungen unter „Berechtigungen“ zurücknehmen.</string>
     <string name="composer_guard_scope_selected">Ausgewählt</string>
     <string name="composer_guard_yes_once">Ja, einmal</string>
     <string name="composer_guard_yes_chat">Ja, in diesem Chat</string>

@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">Самостојно</string>
     <string name="settings_voice_page_turns_itself_note">%1$s сам слуша кога ќе завршиш. Нема што да се поставува.</string>
     <string name="settings_voice_page_turns_realtime">Да го поставам сам, со Realtime</string>
+    <string name="settings_voice_page_connect">Поврзи се</string>
+    <string name="settings_voice_page_api_keys">API-клучеви</string>
+    <string name="settings_voice_page_where">Каде се чуваат клучевите</string>
+    <string name="settings_voice_page_where_kept">Клучот што ќе го залепиш останува на овој уред. Клучот за Google се чува на твојот компјутер.</string>
+    <string name="settings_voice_page_on">Вклучено</string>
+    <string name="settings_voice_page_rhobear_free">План, па кредит</string>
+    <string name="settings_voice_page_on_phone">На овој телефон</string>
+    <string name="settings_voice_page_on_tablet">На овој таблет</string>
+    <string name="settings_voice_page_not_connected">Не е поврзано</string>
+    <string name="settings_voice_page_android_speech">Препознавање говор од Android</string>
+    <string name="settings_voice_page_android_voice">Глас на Android</string>
     <string name="settings_voice_page_key_google">Тоа е клуч за Google. Разговорите со Google се одвиваат преку твојот компјутер: додај го клучот таму.</string>
     <string name="settings_voice_page_key_chat">Тоа е клуч за %1$s. За глас е потребен клуч за OpenAI.</string>
     <string name="settings_voice_page_read_answers">Читај одговорите на глас</string>

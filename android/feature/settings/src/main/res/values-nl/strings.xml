@@ -303,6 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Op deze telefoon</string>
     <string name="settings_voice_account_place_tablet">Op deze tablet</string>
     <string name="settings_voice_account_key_footer">Oproepen gebruiken je OpenAI-account in plaats van een server.</string>
@@ -425,6 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% bezig</string>
     <string name="settings_at_work_now_free">%1$s vrij</string>
     <string name="settings_at_work_now_free_of">%1$s van %2$s vrij</string>
+    <string name="settings_at_work_now_not_known">Onbekend</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Laag</string>
     <string name="settings_at_work_now_update">Werk OpenRho op deze computer bij om dit te zien</string>

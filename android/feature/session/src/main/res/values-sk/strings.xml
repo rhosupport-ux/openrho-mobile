@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">Zastavené: žiadny kredit</string>
     <string name="session_state_stopped_limit">Zastavené: limit plánu</string>
     <string name="session_state_stopped_by_you">Zastavené: vami</string>
+    <string name="session_state_unknown">Neznáme</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Live</string>
     <string name="session_pushed_closed">Zatvorené</string>
@@ -150,6 +151,9 @@
     <string name="session_menu_thinking_hidden">Skryté</string>
     <string name="session_guard_menu_title">Ako voľne môže pracovať?</string>
     <string name="session_guard_mode_ask">Najprv sa opýtať</string>
+    <string name="session_guard_mode_big">Pýtať sa pred veľkými zmenami</string>
+    <string name="session_guard_mode_go">Plný prístup</string>
+    <string name="session_guard_go_sign_description">Plný prístup je zapnutý. Na nič sa nepýta. Ťuknutím sa bude znova pýtať pred veľkými zmenami.</string>
     <string name="session_guard_switch_on_computer">Zapnite to na svojom počítači</string>
     <string name="session_read_answers_aloud">Čítať odpovede nahlas</string>
     <string name="session_export">Exportovať</string>

@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">Arrêté : plus de crédit</string>
     <string name="session_state_stopped_limit">Arrêté : limite du forfait</string>
     <string name="session_state_stopped_by_you">Arrêté : par vous</string>
+    <string name="session_state_unknown">Inconnu</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">En ligne</string>
     <string name="session_pushed_closed">Fermé</string>
@@ -148,6 +149,9 @@
     <string name="session_menu_thinking_hidden">Masquée</string>
     <string name="session_guard_menu_title">Jusqu’où peut-il agir ?</string>
     <string name="session_guard_mode_ask">Me demander d’abord</string>
+    <string name="session_guard_mode_big">Demander avant les gros changements</string>
+    <string name="session_guard_mode_go">Accès complet</string>
+    <string name="session_guard_go_sign_description">« Accès complet » est activé. Rien ne vous est demandé. Appuyez pour être de nouveau consulté avant les gros changements.</string>
     <string name="session_guard_switch_on_computer">Activez-le sur votre ordinateur</string>
     <string name="session_read_answers_aloud">Lire les réponses à voix haute</string>
     <string name="session_export">Exporter</string>

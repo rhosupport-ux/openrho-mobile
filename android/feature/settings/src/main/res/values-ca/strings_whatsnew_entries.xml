@@ -27,10 +27,10 @@
 
     <!-- 2026-12-23-03-talk -->
     <string name="settings_whatsnew_entry_talk_title">Parla des de la caixa de missatges</string>
-    <string name="settings_whatsnew_entry_talk_summary">Amb una tecla de veu, el camp de missatge buit té una ona: toca-la per parlar amb l\'agent d\'aquest xat.</string>
+    <string name="settings_whatsnew_entry_talk_summary">Amb una clau de veu, el camp de missatge buit té una ona: toca-la per parlar amb l\'agent d\'aquest xat.</string>
     <string name="settings_whatsnew_entry_talk_detail_1">Escriu alguna cosa i es converteix en Envia.</string>
     <string name="settings_whatsnew_entry_talk_detail_2">El micròfon que en té al costat segueix escrivint el que dius.</string>
-    <string name="settings_whatsnew_entry_talk_detail_3">Configuració › Veu accepta la tecla OpenAI que tinguis, directament al mòbil. Una tecla de Google va a l\'ordinador.</string>
+    <string name="settings_whatsnew_entry_talk_detail_3">Configuració › Veu accepta la clau OpenAI que tinguis, directament al mòbil. Una clau de Google va a l\'ordinador.</string>
     <string name="settings_whatsnew_entry_talk_detail_4">Configuració › Veu també tria la veu que et llegeix les respostes.</string>
     <string name="settings_whatsnew_entry_talk_detail_5">Escolta comença a l\'instant, també en respostes llargues i amb el to de trucada en silenci.</string>
     <string name="settings_whatsnew_entry_talk_example">Toca l\'ona en una caixa de missatges buida</string>
@@ -48,8 +48,8 @@
     <string name="settings_whatsnew_entry_working_line_example">Pensant, 1 min 12 s</string>
 
     <!-- 2026-12-23-05-google-calls -->
-    <string name="settings_whatsnew_entry_google_calls_title">Trucades amb una tecla de Google</string>
-    <string name="settings_whatsnew_entry_google_calls_summary">Amb una tecla de Google a l\'ordinador n\'hi ha prou per parlar: l\'ona inicia la trucada tota sola.</string>
+    <string name="settings_whatsnew_entry_google_calls_title">Trucades amb una clau de Google</string>
+    <string name="settings_whatsnew_entry_google_calls_summary">Amb una clau de Google a l\'ordinador n\'hi ha prou per parlar: l\'ona inicia la trucada tota sola.</string>
 
     <!-- 2026-12-23-05-model-facts -->
     <string name="settings_whatsnew_entry_model_facts_title">Més sobre cada model</string>
@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Un «sí» compta una vegada, o per tot aquest xat.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Sempre mostra exactament què permetes, i on.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">El «No» s\'acompanya d\'una paraula: escriu què ha de fer en lloc.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Configuració › Permisos mostra tots els permisos permanents. Revoca\'n un amb un toc.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Necessita l\'OpenRho 2.6 a l\'ordinador.</string>
     <string name="settings_whatsnew_entry_big_things_example">Deman a l\'agent que suprimeixi una carpeta i mira la targeta</string>
 
@@ -108,20 +109,20 @@
 
     <!-- 2026-12-24-05-voices-from-every-maker -->
     <string name="settings_whatsnew_entry_voices_from_every_maker_title">Veus de cada fabricant</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">La pàgina Veu llista tots els fabricants per als quals el teu ordinador té una tecla, per llegir-te les respostes i per escriure el que dius.</string>
-    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">La tecla d\'un fabricant es queda al teu ordinador: el teu mòbil no la veu mai.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_summary">La pàgina Veu llista tots els fabricants per als quals el teu ordinador té una clau, per llegir-te les respostes i per escriure el que dius.</string>
+    <string name="settings_whatsnew_entry_voices_from_every_maker_detail_1">La clau d\'un fabricant es queda al teu ordinador: el teu mòbil no la veu mai.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_2">Reprodueix una veu abans de triar-la.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_detail_3">Si un fabricant no respon, la veu del propi mòbil agafa el relleu i ho diu.</string>
     <string name="settings_whatsnew_entry_voices_from_every_maker_example">Obre Configuració, Veu i després Parla, tria un fabricant, tria una veu i prem Reprodueix.</string>
 
     <!-- 2026-12-24-06-keys -->
     <string name="settings_whatsnew_entry_keys_title">Afegeix connexions des del mòbil</string>
-    <string name="settings_whatsnew_entry_keys_summary">Configuració › Connexions mostra quins fabricants de models tenen una tecla al teu ordinador, i n\'afegeix una aquí. Les tecles es desen al teu ordinador, no en aquest mòbil.</string>
-    <string name="settings_whatsnew_entry_keys_detail_1">Tria un fabricant, enganxa-ne la tecla i desa.</string>
-    <string name="settings_whatsnew_entry_keys_detail_2">Diverses tecles per a un fabricant? Tria la que vols fer servir.</string>
+    <string name="settings_whatsnew_entry_keys_summary">Configuració › Connexions mostra quins fabricants de models tenen una clau al teu ordinador, i n\'afegeix una aquí. Les claus es desen al teu ordinador, no en aquest mòbil.</string>
+    <string name="settings_whatsnew_entry_keys_detail_1">Tria un fabricant, enganxa-ne la clau i desa.</string>
+    <string name="settings_whatsnew_entry_keys_detail_2">Diverses claus per a un fabricant? Tria la que vols fer servir.</string>
     <string name="settings_whatsnew_entry_keys_detail_3">Des de fora, autoritza primer aquest mòbil una vegada al teu ordinador.</string>
-    <string name="settings_whatsnew_entry_keys_detail_4">Pot afegir una tecla i triar-ne una. Mai no pot llegir-ne cap.</string>
-    <string name="settings_whatsnew_entry_keys_example">Afegeix una tecla d\'OpenAI i després comença un xat</string>
+    <string name="settings_whatsnew_entry_keys_detail_4">Pot afegir una clau i triar-ne una. Mai no pot llegir-ne cap.</string>
+    <string name="settings_whatsnew_entry_keys_example">Afegeix una clau d\'OpenAI i després comença un xat</string>
 
     <!-- 2026-12-24-07-files-page -->
     <string name="settings_whatsnew_entry_files_page_title">Llegeix el teu codi al mòbil</string>

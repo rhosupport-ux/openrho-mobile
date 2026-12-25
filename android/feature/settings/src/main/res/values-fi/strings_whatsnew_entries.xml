@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Kyllä lasketaan kerraksi tai koko tämän keskustelun ajaksi.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">Aina näyttää tarkalleen mihin annat luvan ja missä.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">Ei saa lisäsanoman: kirjoita, mitä sen pitäisi tehdä sen sijaan.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">Asetukset › Käyttöoikeudet näyttää jokaisen pysyvän luvan. Peru yksi napautuksella.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">Tarvitsee OpenRho 2.6 palvelimellasi.</string>
     <string name="settings_whatsnew_entry_big_things_example">Pyydä agenttia poistamaan kansio ja näe kortti</string>
 

@@ -303,6 +303,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">Á hesi telefonini</string>
     <string name="settings_voice_account_place_tablet">Á hesum teldlinum</string>
     <string name="settings_voice_account_key_footer">Samrøður brúka tína OpenAI-kontu í staðin fyri ein ambætara.</string>
@@ -425,6 +426,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% belastadur</string>
     <string name="settings_at_work_now_free">%1$s ledigt</string>
     <string name="settings_at_work_now_free_of">%1$s af %2$s ledigt</string>
+    <string name="settings_at_work_now_not_known">Ókent</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">Lágt</string>
     <string name="settings_at_work_now_update">Uppfær OpenRho á henda ambætari fyri at séa tað</string>

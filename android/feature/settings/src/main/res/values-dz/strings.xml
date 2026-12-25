@@ -298,6 +298,7 @@
     </plurals>
 
     <!-- Voice › API Key -->
+    <string name="settings_voice_account_title">OpenAI</string>
     <string name="settings_voice_account_place">འགྲུལ་འཕྲིན་འདི་གུ།</string>
     <string name="settings_voice_account_place_tablet">ཊེབ་ལེཊ་འདི་གུ།</string>
     <string name="settings_voice_account_key_footer">བོད་བརྡ་ཚུ་གིས་སར་བར་གྱི་ཚབ་ལུ་ ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ་ལག་ལེན་འཐབ་ཨིན།</string>
@@ -419,6 +420,7 @@
     <string name="settings_at_work_now_percent_busy">%1$d%% ལཱ་ཐོག་ལུ</string>
     <string name="settings_at_work_now_free">%1$s ལཱ་མེདཔ།</string>
     <string name="settings_at_work_now_free_of">%2$s གྱི་ %1$s ལཱ་མེདཔ།</string>
+    <string name="settings_at_work_now_not_known">མ་ཤེསཔ་</string>
     <string name="settings_at_work_now_gigabytes">%1$s GB</string>
     <string name="settings_at_work_now_low">དམའ་བ།</string>
     <string name="settings_at_work_now_update">འདི་ལྷོད་ནི་ཨིན་ན་ སར་བ་འདི་གུ་ OpenRho དུས་མཐུན་འབད།</string>

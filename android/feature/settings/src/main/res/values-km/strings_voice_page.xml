@@ -35,6 +35,17 @@
     <string name="settings_voice_page_turns_itself">ដោយខ្លួនឯង</string>
     <string name="settings_voice_page_turns_itself_note">%1$s ឮដោយខ្លួនឯងនៅពេលអ្នកនិយាយចប់។ មិនមានអ្វីត្រូវកំណត់ទេ។</string>
     <string name="settings_voice_page_turns_realtime">កំណត់ដោយខ្លួនឯង ជាមួយ Realtime</string>
+    <string name="settings_voice_page_connect">ភ្ជាប់</string>
+    <string name="settings_voice_page_api_keys">សោ API</string>
+    <string name="settings_voice_page_where">កន្លែងរក្សាទុកសោ</string>
+    <string name="settings_voice_page_where_kept">សោដែលអ្នកបិទភ្ជាប់ នៅលើឧបករណ៍នេះ។ សោ Google ត្រូវបានរក្សាទុកនៅលើកុំព្យូទ័ររបស់អ្នក។</string>
+    <string name="settings_voice_page_on">បើក</string>
+    <string name="settings_voice_page_rhobear_free">គម្រោងមុន បន្ទាប់មកឥណទាន</string>
+    <string name="settings_voice_page_on_phone">លើទូរសព្ទនេះ</string>
+    <string name="settings_voice_page_on_tablet">លើថេប្លេតនេះ</string>
+    <string name="settings_voice_page_not_connected">មិនបានភ្ជាប់</string>
+    <string name="settings_voice_page_android_speech">ការសម្គាល់សំឡេងនិយាយរបស់ Android</string>
+    <string name="settings_voice_page_android_voice">សំឡេង Android</string>
     <string name="settings_voice_page_key_google">នោះគឺជាសោ Google។ ការសន្ទនា Google ដំណើរការតាមកុំព្យូទ័ររបស់អ្នក៖ សូមបន្ថែមសោនៅទីនោះ។</string>
     <string name="settings_voice_page_key_chat">នោះគឺជាសោ %1$s។ សំឡេងត្រូវការសោ OpenAI។</string>
     <string name="settings_voice_page_read_answers">អានចម្លើយឮៗ</string>

@@ -265,6 +265,7 @@
     <string name="composer_guard_level_live">ይህ አገልጋይ Live ተብሎ ምልክት ተደርጎበታል፦ ሰዎች አሁን ይጠቀሙበታል። ስለዚህ በእያንዳንዱ ጊዜ ይጠየቃል፣ በፍጹም «ሁልጊዜ» አይሆንም።</string>
     <string name="composer_guard_level_change">እዚያ መለወጥ፣ ዳግም ማስጀመር እና መሰረዝ ይችላል።</string>
     <string name="composer_guard_waits_since">ከ%1$s ጀምሮ እየጠበቀ ነው</string>
+    <string name="composer_guard_allowed_from_now">ከአሁን ጀምሮ ተፈቅዷል፦ %1$s። በቅንብሮች፣ ፈቃዶች ውስጥ መልሰው ማንሳት ይችላሉ።</string>
     <string name="composer_guard_scope_selected">ተመርጧል</string>
     <string name="composer_guard_yes_once">አዎ፣ አንድ ጊዜ</string>
     <string name="composer_guard_yes_chat">አዎ፣ በዚህ ቻት ውስጥ</string>

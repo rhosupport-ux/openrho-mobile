@@ -23,6 +23,7 @@
     <string name="session_state_stopped_credit">Zaustavljeno: nema kredita</string>
     <string name="session_state_stopped_limit">Zaustavljeno: limit plana</string>
     <string name="session_state_stopped_by_you">Zaustavljeno: ti</string>
+    <string name="session_state_unknown">Nepoznato</string>
     <!-- What the agent pushed to GitHub, on a card above the message field -->
     <string name="session_pushed_live">Uživo</string>
     <string name="session_pushed_closed">Zatvoreno</string>
@@ -148,6 +149,9 @@
     <string name="session_menu_thinking_hidden">Skriveno</string>
     <string name="session_guard_menu_title">Koliko slobodno može raditi?</string>
     <string name="session_guard_mode_ask">Prvo me pitaj</string>
+    <string name="session_guard_mode_big">Pitaj prije velikih promjena</string>
+    <string name="session_guard_mode_go">Puni pristup</string>
+    <string name="session_guard_go_sign_description">Puni pristup je uključen. Ništa se ne pita. Dodirni da se ponovo pita prije velikih promjena.</string>
     <string name="session_guard_switch_on_computer">Uključi na svom računaru</string>
     <string name="session_read_answers_aloud">Pročitaj odgovore naglas</string>
     <string name="session_export">Izvezi</string>

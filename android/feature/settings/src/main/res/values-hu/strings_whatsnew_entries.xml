@@ -91,6 +91,7 @@
     <string name="settings_whatsnew_entry_big_things_detail_1">Az „igen” egyszer érvényes, vagy egész csevegésre.</string>
     <string name="settings_whatsnew_entry_big_things_detail_2">A Mindig pontosan mutatja, mit engedélyez, és hol.</string>
     <string name="settings_whatsnew_entry_big_things_detail_3">A Nem mellé ír is: adja meg, mit tegyen helyette.</string>
+    <string name="settings_whatsnew_entry_big_things_detail_4">A Beállítások › Engedélyek minden tartós engedélyt felsorol. Egy koppintással bármelyiket visszavonhatja.</string>
     <string name="settings_whatsnew_entry_big_things_detail_5">OpenRho 2.6 szükséges a számítógépén.</string>
     <string name="settings_whatsnew_entry_big_things_example">Kérje meg az ügynököt, hogy töröljön egy mappát, és lássa a kártyát</string>
 

@@ -262,6 +262,7 @@
     <string name="composer_guard_level_live">此伺服器已標記為 Live：目前有人正在使用。因此每次都會詢問，絕不永遠允許。</string>
     <string name="composer_guard_level_change">可在此進行修改、重新啟動與刪除。</string>
     <string name="composer_guard_waits_since">自 %1$s 起等待中</string>
+    <string name="composer_guard_allowed_from_now">從現在起允許：%1$s。可在「設定」的「權限」中撤銷。</string>
     <string name="composer_guard_scope_selected">已選取</string>
     <string name="composer_guard_yes_once">是，僅此一次</string>
     <string name="composer_guard_yes_chat">是，在此聊天中</string>

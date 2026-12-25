@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Settings › What may it do: how freely agents work, and every lasting yes -->
+    <string name="settings_may_do_title">Atļaujas</string>
     <string name="settings_may_do_every_chat">Katrā čatā</string>
     <string name="settings_may_do_every_chat_footer">Vienam čatam to maini tā izvēlnē. Visos čatos to maini savā datorā.</string>
     <string name="settings_may_do_mode_ask">Jautā pirms</string>
+    <string name="settings_may_do_mode_big">Jautāt pirms lielām izmaiņām</string>
+    <string name="settings_may_do_mode_go">Pilna piekļuve</string>
     <string name="settings_may_do_allowed_header">Vienmēr atļauts</string>
     <string name="settings_may_do_empty">Vēl nav neviena. Tā jautā ikreiz.</string>
+    <string name="settings_may_do_take_back">Noņemt</string>
     <!-- %1$s is what was allowed, such as a command -->
     <string name="settings_may_do_take_back_label">Atcelt %1$s</string>
     <string name="settings_may_do_take_back_footer">Atceliet vienu, un tā jautā atkārtoti.</string>

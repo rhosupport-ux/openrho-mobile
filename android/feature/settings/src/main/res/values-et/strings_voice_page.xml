@@ -9,10 +9,10 @@
     <string name="settings_voice_page_hears_note">Tasuta. Sinu telefoni keeles, alla laadida pole midagi</string>
     <string name="settings_voice_page_hears_footer">See on mikrofon sõnumiväljas. Live-kõnes kuuleb AI ise: %1$s.</string>
     <string name="settings_voice_page_free_title">Tasuta, käib siin: %1$s</string>
-    <string name="settings_voice_page_free_note">Android kuuleb sind ja räägib; selle vestluse oma mudel vastab. Klahv puudub.</string>
+    <string name="settings_voice_page_free_note">Android kuuleb sind ja räägib; selle vestluse oma mudel vastab. Võti puudub.</string>
     <string name="settings_voice_page_free_footer">Rho räägib häälega, mille valid allpool jaotises Räägib.</string>
     <string name="settings_voice_page_free_value">Sinu seansi mudel</string>
-    <string name="settings_voice_page_own_key_note">Oma %1$s klahviga</string>
+    <string name="settings_voice_page_own_key_note">Oma %1$s võtmega</string>
     <string name="settings_voice_page_speaks_talk">Live-kõnes</string>
     <string name="settings_voice_page_speaks_aloud">Vastuste ettelugemine</string>
     <string name="settings_voice_page_speaks_note">Tasuta, sinu telefonis see juba on</string>
@@ -35,8 +35,19 @@
     <string name="settings_voice_page_turns_itself">Iseenesest</string>
     <string name="settings_voice_page_turns_itself_note">%1$s kuuleb iseenesest, kui oled lõpetanud. Seadistada pole midagi.</string>
     <string name="settings_voice_page_turns_realtime">Seadistan ise, Realtime\'iga</string>
-    <string name="settings_voice_page_key_google">See on Google\'i klahv. Google\'i häälkõned käivad läbi sinu arvuti: lisa klahv sinna.</string>
-    <string name="settings_voice_page_key_chat">See on %1$s klahv. Hääl vajab OpenAI klahvi.</string>
+    <string name="settings_voice_page_connect">Ühenda</string>
+    <string name="settings_voice_page_api_keys">API võtmed</string>
+    <string name="settings_voice_page_where">Kus võtmeid hoitakse</string>
+    <string name="settings_voice_page_where_kept">Kleebitud võti jääb sellesse seadmesse. Google\'i võtit hoitakse sinu arvutis.</string>
+    <string name="settings_voice_page_on">Sees</string>
+    <string name="settings_voice_page_rhobear_free">Pakett, siis krediit</string>
+    <string name="settings_voice_page_on_phone">Selles telefonis</string>
+    <string name="settings_voice_page_on_tablet">Selles tahvelarvutis</string>
+    <string name="settings_voice_page_not_connected">Pole ühendatud</string>
+    <string name="settings_voice_page_android_speech">Androidi kõnetuvastus</string>
+    <string name="settings_voice_page_android_voice">Androidi hääl</string>
+    <string name="settings_voice_page_key_google">See on Google\'i võti. Google\'i häälkõned käivad läbi sinu arvuti: lisa võti sinna.</string>
+    <string name="settings_voice_page_key_chat">See on %1$s võti. Hääl vajab OpenAI võtit.</string>
     <string name="settings_voice_page_read_answers">Loe vastused ette</string>
     <string name="settings_voice_page_read_answers_footer">Avatud seansi kõik lõppeunud vastused loetakse ette iseenesest. Vastuse all oleva kõlariikoni puudutus peatab selle.</string>
 
@@ -46,8 +57,8 @@
     <string name="settings_voice_page_maker_on_computer">Sinu serveris</string>
     <string name="settings_voice_page_maker_own_address">Oma aadress</string>
     <string name="settings_voice_page_maker_add_another">Lisa teine</string>
-    <string name="settings_voice_page_maker_needs_key">Vajab klahvi sinu arvutis</string>
-    <string name="settings_voice_page_maker_make_key">Loo klahv saidil %1$s</string>
+    <string name="settings_voice_page_maker_needs_key">Vajab võtit sinu arvutis</string>
+    <string name="settings_voice_page_maker_make_key">Loo võti saidil %1$s</string>
     <string name="settings_voice_page_maker_asking">Küsin %1$s käest…</string>
     <string name="settings_voice_page_maker_didnt_answer">%1$s ei vastanud.</string>
     <string name="settings_voice_page_maker_try_again">Proovi uuesti</string>
@@ -67,9 +78,9 @@
     <string name="settings_voice_page_maker_stop">Peata %1$s</string>
     <string name="settings_voice_page_maker_playing">Esitamine</string>
     <string name="settings_voice_page_maker_play_hint">Esitab ühe lause sinu krediidi arvelt, teenuselt %1$s</string>
-    <string name="settings_voice_page_maker_hears_footer_with_pick">Kui lõpetad rääkimise, paneb %1$s sinu sõnad kirja sinu arvutis oleva klahviga. Kui see ei vasta, jäävad selle %2$s sõnad alles.</string>
+    <string name="settings_voice_page_maker_hears_footer_with_pick">Kui lõpetad rääkimise, paneb %1$s sinu sõnad kirja sinu arvutis oleva võtmega. Kui see ei vasta, jäävad selle %2$s sõnad alles.</string>
     <string name="settings_voice_page_maker_who_reads">Kes loeb</string>
-    <string name="settings_voice_page_maker_reads_footer">Iga valmis vastus vaadatavas vestluses loetakse ette iseenesest, sinu arvutis oleva klahviga. Kui tegija ei vasta, loeb sinu %1$s selle ette ja ütleb seda.</string>
+    <string name="settings_voice_page_maker_reads_footer">Iga valmis vastus vaadatavas vestluses loetakse ette iseenesest, sinu arvutis oleva võtmega. Kui tegija ei vasta, loeb sinu %1$s selle ette ja ütleb seda.</string>
     <string name="settings_voice_page_maker_reads_tap_footer">Puuduta vastuse all olevat \"Kuula\", et kuulata, kuidas selle ette loeb siin valitud tootja.</string>
     <string name="settings_voice_page_maker_on_this_phone">Selles telefonis</string>
     <string name="settings_voice_page_maker_on_this_tablet">Selles tahvelarvutis</string>

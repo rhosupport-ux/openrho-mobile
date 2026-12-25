@@ -271,6 +271,7 @@
     <string name="composer_guard_level_live">Tenhle server je označený jako Live: právě ho teď používají lidé. Takže se ptá pokaždé, nikdy ne Vždy.</string>
     <string name="composer_guard_level_change">Umí tam měnit, restartovat a mazat.</string>
     <string name="composer_guard_waits_since">Čeká od %1$s</string>
+    <string name="composer_guard_allowed_from_now">Od teď povoleno: %1$s. Zpět to vezmete v Nastavení, Oprávnění.</string>
     <string name="composer_guard_scope_selected">Vybráno</string>
     <string name="composer_guard_yes_once">Ano, jednou</string>
     <string name="composer_guard_yes_chat">Ano, v tomto chatu</string>

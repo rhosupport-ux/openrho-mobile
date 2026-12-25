@@ -271,6 +271,7 @@
     <string name="composer_guard_level_live">Šis serveris pažymėtas kaip Live: jį naudojama dabar. Todėl klausiamas kiekvieną kartą, niekada visada.</string>
     <string name="composer_guard_level_change">Jį galima keisti, perkrauti ir ištrinti ten.</string>
     <string name="composer_guard_waits_since">Laukiama nuo %1$s</string>
+    <string name="composer_guard_allowed_from_now">Leista nuo šiol: %1$s. Atšaukti galima nustatymuose, skyriuje „Leidimai“.</string>
     <string name="composer_guard_scope_selected">Pasirinktas</string>
     <string name="composer_guard_yes_once">Taip, vieną kartą</string>
     <string name="composer_guard_yes_chat">Taip, šiame pokalbyje</string>

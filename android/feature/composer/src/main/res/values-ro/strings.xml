@@ -268,6 +268,7 @@
     <string name="composer_guard_level_live">Acest server este marcat Live: este folosit acum. Așadar, se întreabă de fiecare dată, niciodată Mereu.</string>
     <string name="composer_guard_level_change">Poate modifica, reporni și șterge acolo.</string>
     <string name="composer_guard_waits_since">Așteaptă de la %1$s</string>
+    <string name="composer_guard_allowed_from_now">Permis de acum înainte: %1$s. Poți revoca din Setări, Permisiuni.</string>
     <string name="composer_guard_scope_selected">Selectată</string>
     <string name="composer_guard_yes_once">Da, o dată</string>
     <string name="composer_guard_yes_chat">Da, în acest chat</string>
