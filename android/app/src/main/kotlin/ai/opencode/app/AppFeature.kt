@@ -118,6 +118,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val notificationError: String? = null,
         /** An intent, shortcut or link, waiting for its server's home to load. */
         val pendingSystemAction: SystemAction? = null,
+        /** A link to one chat, on a computer not saved here: waiting for the account's list, or for the sign-in before it. */
+        val chatLink: SystemAction? = null,
         val systemActionError: String? = null,
         /** Share-sheet items whose server is still connecting. */
         val pendingShares: List<ReceivedShare> = emptyList(),
@@ -907,11 +909,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             state.homeServer ?: state.savedServer.value
         }
         if (server == null) {
+            if (action.isChatLink) return findComputer(action, state)
             // Nothing to open before a server is paired; the app is open now.
             if (key == null) return Reduced(state)
             return Reduced(state.copy(systemActionError = serverNoLongerSavedMessage))
         }
-        val next = state.copy(systemActionError = null)
+        val next = state.copy(systemActionError = null, chatLink = null)
         // As with notifications, a home for this server handles it even while still reconnecting.
         if (next.homeServer?.persistenceID == server.persistenceID) return routeSystemAction(action, next)
         val pending = action.copy(serverKey = SessionDirectory.serverKey(server.persistenceID))
@@ -931,7 +934,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (action.action.destination == SystemAction.Destination.LastViewed) {
             return Reduced(state, openInHome(action.action, SystemAction.Destination.LastViewed))
         }
-        return Reduced(state.copy(systemActionError = sessionNoLongerAvailableMessage))
+        val refused = (action.result.exceptionOrNull() as? OpenCodeClientError)?.refusal == "machine_scope"
+        return Reduced(state.copy(systemActionError = if (refused) chatNotOnThisDeviceMessage else sessionNoLongerAvailableMessage))
     }
 
     /**
@@ -1019,6 +1023,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
      */
     internal fun pair(state: State, text: String, tap: Boolean, naming: String? = null): Reduced<State, Action> {
         LaunchBloomController.completeColdLaunch()
+        SystemAction.fromChatLink(text)?.let { link ->
+            if (tap) dependency(HapticsClient).play(Haptic.tap)
+            val closed = state.copy(pasteError = null, isScanningPairingCode = false)
+            // Opened over Home, Home carries on.
+            val closing = if (closed.home == null) cancelConnection(closed) else Reduced(closed)
+            return Reduced(closing.state, Effect.concatenate(closing.effect, Effect.send(Action.SystemActionReceived(link))))
+        }
         val next = leaveHome(
             state.copy(
                 pasteError = null,
@@ -1264,4 +1275,5 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 internal val serverNoLongerSavedMessage: String
     get() = localized(R.string.app_server_no_longer_saved, ThisDevice.name)
 
+internal val chatNotOnThisDeviceMessage: String get() = localized(R.string.app_chat_not_on_this_device, ThisDevice.name)
 internal val sessionNoLongerAvailableMessage: String get() = localized(R.string.app_session_no_longer_available)

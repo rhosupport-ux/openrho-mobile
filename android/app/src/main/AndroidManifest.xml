@@ -60,6 +60,14 @@
                 <data android:scheme="openrho" />
                 <data android:host="new-session" />
             </intent-filter>
+            <!-- openrho://session/<id>?server=<key>: the code a computer shows for one chat. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="openrho" />
+                <data android:host="session" />
+            </intent-filter>
             <!-- The pairing link's non-fetching deep link (`OpenCodePairingLink.deepLinkURL`). -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

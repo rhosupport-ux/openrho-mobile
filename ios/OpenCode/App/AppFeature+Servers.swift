@@ -65,7 +65,7 @@ extension AppFeature {
       state.pasteError = emptyClipboardMessage
       return cancelConnection(&state)
     }
-    if case let .failure(error) = validatePairing(text) {
+    if SystemAction(chatLink: text) == nil, case let .failure(error) = validatePairing(text) {
       haptics.play(.error)
       state.pasteError = pairingProblem(for: error.message)
       return cancelConnection(&state)

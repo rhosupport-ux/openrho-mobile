@@ -48,6 +48,8 @@ struct AppFeature {
     /// An intent, quick action, Spotlight tap or link, waiting for its
     /// server's home to load.
     var pendingSystemAction: SystemAction?
+    /// A link to one chat, on a computer not saved here: waiting for the account's list, or for the sign-in before it.
+    var chatLink: SystemAction?
     var systemActionError: String?
     /// Share-extension items whose server is still connecting.
     var pendingShares: [ReceivedShare] = []
@@ -684,12 +686,14 @@ struct AppFeature {
           state.knownServers.first { SessionDirectory.serverKey(for: $0.persistenceID) == key }
         } else { state.home?.server ?? state.savedServer }
         guard let server else {
+          if action.isChatLink { return findComputer(for: action, &state) }
           // Nothing to open before a server is paired; the app is open now.
           if action.serverKey != nil {
             state.systemActionError = serverNoLongerSavedMessage
           }
           return .none
         }
+        state.chatLink = nil
         state.systemActionError = nil
         // As with notifications, a home for this server handles it even
         // while still reconnecting after a cold launch.
@@ -715,7 +719,7 @@ struct AppFeature {
           if action.destination == .lastViewed {
             return .send(.home(.systemActionOpened(.lastViewed, startsCall: action.startsCall, inBackground: action.startsInBackground, origin: action.origin)))
           }
-          state.systemActionError = sessionNoLongerAvailableMessage
+          state.systemActionError = if case let .failure(error) = result, error.refusal == "machine_scope" { chatNotOnThisDeviceMessage } else { sessionNoLongerAvailableMessage }
           return .none
         }
 
@@ -1186,6 +1190,8 @@ struct AppFeature {
 }
 
 let serverNoLongerSavedMessage = "This server is no longer saved on this \(ThisDevice.name). Connect to it again to open the chat."
+let chatNotOnThisDeviceMessage = "This chat is no longer on your \(ThisDevice.name)."
+let computerNotInAccountMessage = "This chat’s computer isn’t in your RHOBEAR account. Sign in with the account that computer uses, then open the link again."
 let sessionNoLongerAvailableMessage = "It may have been deleted, or the server may be unavailable."
 
 private var developmentServicePassword: String {

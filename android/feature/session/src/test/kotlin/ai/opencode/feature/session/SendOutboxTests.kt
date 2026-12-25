@@ -1268,6 +1268,26 @@ class SendOutboxTests {
         assertEquals(1, posts.count)
     }
 
+    @Test fun aConnectorTurnedOffWhileAMessageWaitsIsOffAfterARestartToo() = outboxTest { h ->
+        val created = OpenCodeSession(id = "ses_chat", serverTitle = "Chat", projectID = "p", directory = "/project", updatedAt = SessionTestSupport.distantPast)
+        val kept = UndeliveredPrompts()
+        val store = h.store(h.chatDraft("Hello", listOf("notion", "linear")), Posts(), dependencies = {
+            this[UndeliveredPrompts] = kept
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                createSessionAsAgent = { _, directory, _, _ -> created.copy(directory = directory) },
+                setChatConnector = { _, _, _, name, on -> if (on && name == "linear") throw OpenCodeClientError("Refused", statusCode = 500) },
+            )
+        })
+        store.send(Action.SendTapped)
+        store.receive(Action.PromptFailed::class, timeout = 2.seconds)
+        val sessionID = store.state.session?.id
+        store.send(Action.ChatConnectorsResponse(Result.success(ai.opencode.server.model.ChatConnectors(listOf(ai.opencode.server.model.ChatConnector(server = "notion", name = "Notion", on = true))))))
+
+        store.send(Action.ChatConnectorToggled("notion", on = false))
+        assertEquals(listOf("linear"), store.state.failedSends.single().pending.connectors)
+        assertEquals("What a restart brings back has it off too", listOf("linear"), kept.entries(server.persistenceID, sessionID).single().pending.connectors)
+    }
+
     // endregion
 
     /** A second phase of a test on a fresh [Harness] (own scope and shared store) after the first's effects were skipped. */

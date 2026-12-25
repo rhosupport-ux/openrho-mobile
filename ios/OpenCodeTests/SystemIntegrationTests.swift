@@ -753,6 +753,24 @@ struct SystemRoutingTests {
     #expect(store.state.home?.sessionDetail?.voice == nil)
   }
 
+  /// `/remote-control off` on the computer: the chat is refused, not gone.
+  @Test
+  func aChatNoLongerLetInSaysSo() async {
+    var state = AppFeature.State()
+    state.$savedServers.withLock { $0 = [server] }
+    defer { state.$savedServers.withLock { $0 = [] } }
+    state.home = home()
+    let store = TestStore(initialState: state) { AppFeature() } withDependencies: {
+      $0.openCodeClient.getSession = { _, _ throws(OpenCodeClientError) in
+        throw OpenCodeClientError(message: "", statusCode: 403, refusal: "machine_scope")
+      }
+    }
+    store.exhaustivity = .off(showSkippedAssertions: false)
+    await store.send(.systemActionReceived(SystemAction(serverKey: serverKey, destination: .session("ses_off"))))
+    await store.receive(\.systemSessionLoaded)
+    #expect(store.state.systemActionError == "This chat is no longer on your iPhone.")
+  }
+
   @Test
   func listensForTheWholeRun() async {
     let actions = AsyncStream<SystemAction>.makeStream()

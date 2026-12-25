@@ -203,6 +203,20 @@ class SystemRoutingTests {
         effects.skipInFlightEffects()
     }
 
+    /** `/remote-control off` on the computer: the chat is refused, not gone. */
+    @Test
+    fun aChatNoLongerLetInSaysSo() = runTest {
+        saveAll(listOf(server))
+        val store = store(shared.appState().copy(home = home())) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(getSession = { _, _ -> throw OpenCodeClientError("", statusCode = 403, refusal = "machine_scope") })
+        }
+        store.exhaustive = false
+        store.send(AppFeature.Action.SystemActionReceived(SystemAction(serverKey, SystemAction.Destination.Session("ses_off"))))
+        store.receiveCase<AppFeature.Action.SystemSessionLoaded>()
+        assertEquals("This chat is no longer on your phone.", store.state.systemActionError)
+        effects.skipInFlightEffects()
+    }
+
     @Test
     fun listensForTheWholeRun() = runTest {
         val actions = Channel<SystemAction>(Channel.UNLIMITED)

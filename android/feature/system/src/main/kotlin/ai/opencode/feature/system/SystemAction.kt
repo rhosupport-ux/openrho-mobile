@@ -44,7 +44,16 @@ data class SystemAction(
         data class Words(val text: String) : Destination
     }
 
+    /** Names one chat and its computer: what the computer's QR code for a chat holds. */
+    val isChatLink: Boolean
+        get() = destination is Destination.Session && !startsCall && serverKey?.matches(SERVER_KEY) == true
+
     companion object {
+        private val SERVER_KEY = Regex("[0-9a-f]{12}")
+
+        /** The text of a scanned or pasted code, when it is a chat's. */
+        fun fromChatLink(text: String): SystemAction? = fromUrl(text.trim())?.takeIf { it.isChatLink }
+
         const val URL_SCHEME = "opencode"
         const val WORDS_LIMIT = 2_000
 
@@ -52,12 +61,13 @@ data class SystemAction(
          * `opencode://session/<id>?server=<key>`, `opencode://last-session?server=<key>` and
          * `opencode://new-session?server=<key>&project=<id>`, where `<key>` may also be an address.
          * `opencode://server/<base64url address>[/session/<id>]` is the web app's session route.
+         * `openrho://session/<id>?server=<key>` is the same for one chat: a computer's QR code holds it.
          * `openrho://new-session?prompt=<words>` types percent-encoded plain text into a new draft.
          * Links only open: a web page must never be able to start a call or send a message.
          */
         fun fromUrl(url: String): SystemAction? {
             val uri = runCatching { URI(url) }.getOrNull() ?: return null
-            val isOurs = uri.scheme?.lowercase() == "openrho" && uri.host?.lowercase() == "new-session"
+            val isOurs = uri.scheme?.lowercase() == "openrho" && uri.host?.lowercase() in setOf("new-session", "session")
             if (uri.scheme?.lowercase() != URL_SCHEME && !isOurs) return null
             val query = linkedMapOf<String, String>()
             uri.rawQuery?.split("&")?.forEach { item ->

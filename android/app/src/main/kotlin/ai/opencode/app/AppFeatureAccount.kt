@@ -9,6 +9,8 @@ import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.feature.settings.phoneconnectors.PhoneConnectorsClient
+import ai.opencode.feature.system.SessionDirectory
+import ai.opencode.feature.system.SystemAction
 import ai.opencode.server.rhobear.RhobearAccount
 import ai.opencode.server.rhobear.RhobearAccountClient
 import ai.opencode.server.rhobear.RhobearAccountError
@@ -75,7 +77,7 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
         AccountAction.Opened ->
             if (state.rhobearAccount.value == null) Reduced(with(flow.copy(isPresented = true, notice = null, error = localized(R.string.app_account_signed_out))))
             else Reduced(with(flow.copy(isPresented = true, notice = null, error = null)), Effect.send(AppFeature.Action.Account(AccountAction.MachinesRequested)))
-        AccountAction.Closed -> Reduced(with(flow.copy(isPresented = false)))
+        AccountAction.Closed -> Reduced(with(flow.copy(isPresented = false)).copy(chatLink = null))
         AccountAction.OptionsRequested -> {
             val client = dependency(RhobearAccountClient)
             Reduced(state, Effect.run { send -> send(AppFeature.Action.Account(AccountAction.OptionsLoaded(runCatching { client.options() }))) })
@@ -163,9 +165,13 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
             val machines = action.result.getOrElse { error ->
                 val loaded = state.copy(account = flow.copy(isLoadingMachines = false, error = accountProblem(error)))
                 // Signed out from another device or expired: the saved signed-in servers can't connect either.
-                return if ((error as? RhobearAccountError)?.isSignedOut == true) signedOutHere(loaded) else Reduced(loaded)
+                if ((error as? RhobearAccountError)?.isSignedOut != true) return Reduced(loaded.chatLinkFailed(accountProblem(error)))
+                val signedOut = signedOutHere(loaded)
+                if (state.chatLink == null || flow.isPresented) return signedOut
+                // The sign-in shows, and the chat opens after it.
+                return Reduced(signedOut.state, Effect.merge(signedOut.effect, Effect.send(AppFeature.Action.Account(AccountAction.Opened))))
             }
-            Reduced(with(flow.copy(isLoadingMachines = false, machines = machines, error = null)))
+            openChatLink(machines, with(flow.copy(isLoadingMachines = false, machines = machines, error = null)))
         }
         AccountAction.CreditRequested -> {
             val account = state.rhobearAccount.value ?: return Reduced(state)
@@ -228,6 +234,31 @@ internal fun AppFeature.reduceAccount(state: AppFeature.State, action: AccountAc
         }
         AccountAction.ErrorDismissed -> Reduced(with(flow.copy(error = null)))
     }
+}
+
+/** A link to a chat on a computer not saved here: found among the account's computers, after signing in if needed. */
+internal fun findComputer(link: SystemAction, state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> = Reduced(
+    state.copy(systemActionError = null, chatLink = link),
+    Effect.send(AppFeature.Action.Account(if (state.rhobearAccount.value == null) AccountAction.Opened else AccountAction.MachinesRequested)),
+)
+
+/** Connects to a waiting link's computer as a tap in the account's list does; the chat opens once its list is there. */
+private fun AppFeature.openChatLink(machines: List<RhobearMachine>, state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
+    val link = state.chatLink ?: return Reduced(state)
+    val account = state.rhobearAccount.value ?: return Reduced(state)
+    val client = dependency(RhobearAccountClient)
+    val server = machines.map { client.server(it, account) }.firstOrNull { SessionDirectory.serverKey(it.persistenceID) == link.serverKey }
+        ?: return Reduced(state.chatLinkFailed(localized(R.string.app_chat_computer_not_in_account)))
+    val next = state.copy(chatLink = null, pendingNotification = null, pendingSystemAction = link, account = state.account.copy(isPresented = false))
+    return if (state.home == null) selectServer(server, next, preservingPending = true, pairing = PairingArrival.ofFirst(server, state.knownServers))
+    else switchServer(server, next, preservingPending = true)
+}
+
+/** The open sheet says it, and signing in to the right account there still opens the chat. */
+private fun AppFeature.State.chatLinkFailed(problem: String): AppFeature.State = when {
+    chatLink == null -> this
+    account.isPresented -> copy(account = account.copy(error = problem))
+    else -> copy(chatLink = null, systemActionError = problem)
 }
 
 /** Asks Home, once there is one, to bring the Thinking choice and the signed-in account together. */
