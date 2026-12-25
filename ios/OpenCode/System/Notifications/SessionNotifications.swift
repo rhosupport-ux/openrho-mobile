@@ -763,6 +763,8 @@ final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcur
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
     UNUserNotificationCenter.current().delegate = self
+    // iOS wants these before the launch ends, also when it starts the app in the background.
+    if !isTesting { PhoneMailSchedule.register() }
     return true
   }
 
@@ -821,6 +823,10 @@ final class NotificationAppDelegate: NSObject, UIApplicationDelegate, @preconcur
     // The share sheet's "sent" notification opens the session it sent to,
     // through the same router as links and quick actions.
     let request = response.notification.request
+    if PhoneMailNotice.isOurs(request) {
+      SystemActionInbox.shared.post(SystemAction(destination: .mail))
+      return completionHandler()
+    }
     if !(request.trigger is UNPushNotificationTrigger), let share = ShareConversation.destination(in: request.content.userInfo) {
       SystemActionInbox.shared.post(SystemAction(serverKey: share.serverKey, destination: .session(share.sessionID)))
       return completionHandler()

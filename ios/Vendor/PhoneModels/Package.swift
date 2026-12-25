@@ -14,6 +14,8 @@ let package = Package(
     .library(name: "PhoneTurns", targets: ["PhoneTurns"]),
     // Finding, fetching, checking and deleting model files. No engine in it.
     .library(name: "PhoneLibrary", targets: ["PhoneLibrary"]),
+    // Reading a mailbox from the phone and sorting it with the phone's model. No engine and no screen in it.
+    .library(name: "PhoneMail", targets: ["PhoneMail"]),
     // Measuring only: the spike app and the Mac command use it, no app ships it.
     .library(name: "PhoneModelsBench", targets: ["PhoneModelsBench"]),
   ],
@@ -25,9 +27,11 @@ let package = Package(
     .target(name: "PhoneModels", dependencies: [.product(name: "AnyLanguageModel", package: "AnyLanguageModel")]),
     .target(name: "PhoneConnectors", dependencies: ["PhoneModels", .product(name: "MCP", package: "swift-sdk")]),
     .target(name: "PhoneLibrary"),
+    .target(name: "PhoneMail"),
     .target(name: "PhoneTurns", resources: [.copy("silero-vad.mlmodelc")]),
     .target(name: "PhoneModelsBench", dependencies: ["PhoneModels"], resources: [.copy("Fixtures/asks.json")]),
     .executableTarget(name: "phone-bench", dependencies: ["PhoneModelsBench", "PhoneConnectors"]),
+    .testTarget(name: "PhoneMailTests", dependencies: ["PhoneMail"]),
     .testTarget(name: "PhoneLibraryTests", dependencies: ["PhoneLibrary"]),
     .testTarget(name: "PhoneModelsTests", dependencies: ["PhoneModels", "PhoneConnectors", "PhoneTurns"], resources: [.copy("Fixtures/voice.wav")]),
   ]

@@ -127,6 +127,7 @@ class SystemActionActivity : Activity() {
                             putExtra(EXTRA_DESTINATION, "draft").putExtra(EXTRA_PROJECT, destination.projectID)
                         // Only links carry words, and they don't pass through here.
                         is SystemAction.Destination.Words -> putExtra(EXTRA_DESTINATION, "draft")
+                        SystemAction.Destination.Mail -> putExtra(EXTRA_DESTINATION, "mail")
                     }
                     // Distinct data keeps PendingIntents for different actions apart.
                     data = Uri.parse("opencode-system://${action.hashCode()}")
@@ -162,6 +163,7 @@ class SystemActionActivity : Activity() {
                 val startsCall = intent.getBooleanExtra(EXTRA_STARTS_CALL, false)
                 val resolved = when (destination) {
                     "last" -> SystemAction.Destination.LastViewed
+                    "mail" -> SystemAction.Destination.Mail
                     "session" -> SystemAction.Destination.Session(intent.getStringExtra(EXTRA_SESSION) ?: return null)
                     "draft" -> SystemAction.Destination.Draft(intent.getStringExtra(EXTRA_PROJECT))
                     else -> return null
