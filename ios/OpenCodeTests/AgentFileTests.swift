@@ -299,6 +299,14 @@ struct AgentFileLoadingTests {
     #expect(StreamingFileLoader.rangeHeader(offset: 1000, length: 500, toEnd: true) == "bytes=1000-")
   }
 
+  @Test func aClosedStreamStartsNoMoreRequests() {
+    let request = URLRequest(url: URL(string: "https://box.local:4096/api/fs/read/a.mp4")!)
+    let loader = StreamingFileLoader(request: request, mime: "video/mp4", fileName: "a.mp4")
+    #expect(loader.task(for: request) != nil)
+    loader.invalidate()
+    #expect(loader.task(for: request) == nil)
+  }
+
   @Test func errorsReadAsUserFacingCopy() async {
     #expect(AgentFileError.from(status: 404) == .notFound)
     #expect(AgentFileError.from(status: 206) == nil)
